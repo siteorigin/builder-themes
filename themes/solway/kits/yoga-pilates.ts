@@ -1,20 +1,17 @@
 /**
  * The Open Form Studio kit (solway-yoga-pilates): a small yoga and Pilates studio. Beginners come first: Home leads
  * with a welcoming room, a plain route in for newcomers, the five classes with their levels in words, a short list of
- * beginner-friendly sessions, the three teachers, the pass options and the steps of a first class. Everything is
- * informational; no section shows capacity or books a place, and every action is an enquiry to the studio.
+ * beginner-friendly sessions, three teachers and a first class unrolled on a mat. About shows the rooms and a
+ * checklist, Contact shows the entrance and hours, and FAQs covers choosing, paying for and moving a class.
  *
- * One source for the lists. The classes, instructors, weekly sessions and passes are collections (their entries are
- * made from yoga-pilates-content.ts), and every section that lists them is connected to its collection (`connect`):
- * Home's class guide and teachers, Home's beginner timetable and the Timetable page's week, the Pricing page's passes and
- * fees. Editing a class, a session or a pass changes it everywhere it appears, and removing a session removes it from
- * every timetable. A session names its class (a reference), so a class cannot be removed while a timetable lists it.
- * Level and format are restated on each session (a connected row reads its own entry's fields, not a referenced
- * entry's), which is the one place the two can drift.
+ * The guide, roster, timetables, enquiry suggestions, price cards and drop-in fees read their own collections. A
+ * session names its class by link and repeats the class title, format and level so the timetable can filter them.
+ * The pass drawing and trial notes use the starter figures. Update these when changing the corresponding prices.
+ * A timetable is a regular week. Only the studio confirms a place.
  */
 import type { SiteKit } from '@catalogue/content';
-import type { ContentBuilder } from '@catalogue/content-dsl';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
+import { connect, teamSource } from './connect';
 import {
   ADDRESS_TEXT,
   CLASSES,
@@ -29,6 +26,7 @@ import {
   NO_LINK,
   PASSES,
   PASS_LIST,
+  FORM_PHONE,
   PHONE_LINK,
   PHONE_TEXT,
   SESSIONS,
@@ -57,24 +55,20 @@ type KitEntries = NonNullable<SiteKit['collections']>[number]['entries'];
  */
 const asEntries = (rows: unknown[]): KitEntries => rows as KitEntries;
 
-/** Connect one of a placed section's list properties to a collection, in the section's node (builder `listSources`). */
-function connect(b: ContentBuilder, id: string, prop: string, connection: Record<string, unknown>): string {
-  (b.nodes[id] as unknown as { listSources?: Record<string, unknown> }).listSources = { [prop]: connection };
-  return id;
-}
-
 /** Plain text rich-text rows, as a feature list. */
 const checks = (rows: string[]): string => rows.map((r) => `- [x] ${r}`).join('\n');
 
+const ENQUIRY = { ...pageLink('book'), anchor: 'ask' };
+
 const FIRST_CLASS_STEPS = [
   { when: 'Ten minutes before', title: 'Come in, shoes off', description: 'Your teacher will meet you and find you a mat. Everything you need is here.', note: '' },
-  { when: 'To begin', title: 'Say what hurts', description: 'Or that you are pregnant, or tired, or have never done this. It helps us look after you.', note: '' },
-  { when: 'For most of the class', title: 'Move at your pace', description: 'Every pose has an easier version. Resting counts as joining in.', note: '' },
+  { when: 'To begin', title: 'Meet your teacher', description: 'Say it’s your first time. You can ask for a quiet word before the class starts.', note: '' },
+  { when: 'For most of the class', title: 'Move at your pace', description: 'Your teacher shows a few ways to try each movement. Resting counts as joining in.', note: '' },
   { when: 'At the end', title: 'Lie down', description: 'A few quiet minutes with nothing to do. Then stay and ask us anything.', note: '' }
 ];
 
 const FIRST_CLASS_FACTS = [
-  { icon: 'map-pin', label: 'Where', value: `${ADDRESS_TEXT}. Step-free entrance from the yard.`, link: NO_LINK },
+  { icon: 'map-pin', label: 'Where', value: `${ADDRESS_TEXT}. Step-free entrance from the yard.`, link: pageLink('contact') },
   { icon: 'clock', label: 'How long', value: 'Classes last 50 to 60 minutes. Arrive ten minutes early the first time.', link: NO_LINK },
   { icon: 'shirt', label: 'What to bring', value: 'Comfortable clothes and a water bottle. Mats, blocks and bolsters are provided.', link: NO_LINK },
   { icon: 'phone', label: 'Questions', value: PHONE_TEXT, link: PHONE_LINK }
@@ -116,6 +110,7 @@ const classRows = () =>
     suits: c.suits,
     duration: c.duration,
     format: `${c.format} class, ${c.level.toLowerCase()}`,
+    fee: c.fee,
     linkLabel: 'About this class',
     link: { type: 'entry', target: c.id }
   }));
@@ -128,7 +123,7 @@ const teacherRows = () =>
     focus: i.teaches,
     days: i.days,
     credentials: '',
-    linkLabel: `About ${i.name.split(' ')[0]}`,
+    linkLabel: 'Meet the teacher',
     link: { type: 'entry', target: i.id }
   }));
 
@@ -143,7 +138,7 @@ const passRows = (passes: Pass[]) =>
     badge: '',
     features: checks(p.features),
     actionLabel: p.actionLabel,
-    actionLink: pageLink('book')
+    actionLink: ENQUIRY
   }));
 
 const feeRows = () =>
@@ -165,10 +160,11 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
     id: 'solway-yoga-pilates',
     name: 'Open Form Studio',
     description:
-      'For a small yoga and Pilates studio: leads with someone lying down and “Resting counts as joining in.”, then a beginner’s way in, classes with their levels in plain words, a weekly timetable, instructor profiles, passes and membership pricing and a class enquiry form (no online booking).',
+      'A beginner-friendly yoga and Pilates studio with a room tour, class guide, weekly timetable, teachers, first class checklist and pass calculator. The enquiry form suggests times from the timetable.',
     siteTypes: ['business'],
     tags: ['yoga', 'pilates', 'yoga studio', 'pilates studio', 'reformer', 'classes', 'timetable', 'beginners', 'memberships', 'instructors'],
     variation: 'first-light',
+    sampleSiteName: 'Open Form Studio',
     siteDescription:
       '{siteName} is a small yoga and Pilates studio at Linton Yard, with beginner classes, mat and reformer sessions and teachers who explain as they go.',
     pages: [
@@ -206,13 +202,14 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
               ],
               points: [
                 { text: 'Foundations yoga, Pilates foundations and Reformer foundations are all for beginners' },
-                { text: 'Every class on the timetable is marked Beginner, All levels or Some experience' },
+                { text: 'Every class lists its level and how long it lasts' },
                 { text: 'Mats, blocks, bolsters and the reformer equipment are provided' }
               ],
               image: sampleImage('studio-tea'),
               actionLabel: 'What a first class is like',
               actionLink: { type: 'anchor', target: 'first-class' },
-              linkLabel: ''
+              linkLabel: 'Look around the studio',
+              link: pageLink('about')
             },
             { variant: { tone: 'muted', layout: 'media-end' } }
           );
@@ -221,7 +218,7 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
             b.place('features.grid', {
               eyebrow: 'Classes',
               heading: 'Find a class that suits your experience',
-              lead: 'Five classes, on the mat and on the reformer. Each says who it suits, how long it is and what level it expects, in words.',
+              lead: 'On the mat or the reformer. Prices are for a single drop-in class. If you’re new, look for Beginner.',
               suitsLabel: 'Who it suits',
               items: classRows()
             }, { variant: { layout: 'list', tone: 'muted' } }),
@@ -235,6 +232,7 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
                 suits: 'field.suits',
                 duration: 'field.duration',
                 format: 'field.formatLevel',
+                fee: 'field.fee',
                 linkLabel: 'field.linkText',
                 link: 'entryLink'
               }
@@ -247,9 +245,11 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
               {
                 eyebrow: 'The timetable',
                 heading: 'Beginner classes this week',
-                lead: 'Classes repeat every week. These are the beginner sessions; the full timetable shows every class.',
+                lead: 'These sessions are open to complete beginners. See the full week for all our classes.',
+                filterBy: 'format',
+                allLabel: 'Any format',
                 items: sessionRows((level) => level === 'Beginner'),
-                note: 'For information only: it does not show whether a class has space. Enquire through the studio and we will confirm a place with you.',
+                note: 'Ask the studio about a place. We’ll confirm it with you.',
                 actionLabel: 'See the full timetable',
                 actionLink: pageLink('timetable')
               },
@@ -266,16 +266,13 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
             b.place('team.grid', {
               eyebrow: 'Your teachers',
               heading: 'Who you will meet',
-              lead: 'Three teachers share the classes. Each one explains as they go and is happy to be asked.',
+              lead: 'We teach in small groups so there’s time to explain each movement and answer questions.',
               focusLabel: 'Teaches',
               daysLabel: 'On the timetable',
               people: teacherRows()
             }, { variant: { layout: 'centered' } }),
             'people',
-            {
-              query: { collectionId: INSTRUCTORS, sort: [{ field: 'entryOrder' }] },
-              fields: { name: 'title', role: 'field.role', bio: 'excerpt', focus: 'field.specialisms', days: 'field.days', linkLabel: 'field.linkText', portrait: 'featuredImage', link: 'entryLink' }
-            }
+            teamSource(INSTRUCTORS)
           );
           const steps = b.place(
             'content.visit',
@@ -300,11 +297,11 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
             heading: 'Ask about your first class',
             lead: 'Tell us a little about you and what you would like to try. We will suggest a class and confirm a place with you.',
             primaryLabel: 'Enquire about classes',
-            primaryLink: pageLink('book'),
+            primaryLink: ENQUIRY,
             secondaryLabel: 'See the timetable',
             secondaryLink: pageLink('timetable'),
             facts: [
-              { icon: 'map-pin', label: 'Linton Yard, 8 Orchard Row' },
+              { icon: 'map-pin', label: ADDRESS_TEXT },
               { icon: 'pound-sterling', label: `First beginner class ${PASS_LIST[0].price}` }
             ],
             altNote: 'Or talk to the desk',
@@ -323,14 +320,17 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
           b.place('content.schedule', {
             eyebrow: '',
             heading: 'The weekly timetable',
+            emptyMessage: 'No classes are listed this week. Ask the studio about our next dates.',
             headingLevel: 'h1',
-            lead: 'Find a day and a time that suits you. Classes last 50 to 60 minutes, and those for complete beginners are tinted.',
+            lead: 'Classes last 50 to 60 minutes. Look for the Beginner label if this is your first time.',
+            filterBy: 'level',
+            allLabel: 'All classes',
             items: sessionRows(),
             markedLevel: 'Beginner',
-            note: 'This timetable is for information and does not show whether a class has space. To book a place, enquire through the studio and we will confirm it with you.',
+            note: 'This is our regular week. Ask us to check availability and confirm your place.',
             actionLabel: 'Enquire about classes',
             actionStyle: 'primary',
-            actionLink: pageLink('book')
+            actionLink: ENQUIRY
           }, { variant: { layout: 'board' } }),
           'items',
           { query: { collectionId: SESSIONS, sort: sessionSort }, fields: sessionFields }
@@ -350,6 +350,7 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
                 suits: 'People who have never done it, or would like to go back to the start.',
                 duration: '',
                 format: '',
+                fee: '',
                 linkLabel: '',
                 link: NO_LINK
               },
@@ -360,6 +361,7 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
                 suits: 'Anyone, new or experienced.',
                 duration: '',
                 format: '',
+                fee: '',
                 linkLabel: '',
                 link: NO_LINK
               },
@@ -370,6 +372,7 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
                 suits: 'People who have done a few classes and would like more.',
                 duration: '',
                 format: '',
+                fee: '',
                 linkLabel: '',
                 link: NO_LINK
               }
@@ -388,8 +391,8 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
             ],
             points: [],
             image: sampleImage('studio-reformer'),
-            actionLabel: '',
-            actionLink: pageLink('book'),
+            actionLabel: 'Look around both rooms',
+            actionLink: pageLink('about'),
             linkLabel: ''
           },
           { variant: { layout: 'media-end' } }
@@ -400,7 +403,7 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
           heading: 'Ask which class suits you',
           lead: 'Tell us whether you are new to it and which days suit you, and we will suggest a class to begin with.',
           primaryLabel: 'Enquire about classes',
-          primaryLink: pageLink('book'),
+          primaryLink: ENQUIRY,
           secondaryLabel: '',
           facts: [
             { icon: 'calendar', label: 'Change a class with twelve hours’ notice' }
@@ -414,9 +417,9 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
       kitPage({ key: 'pricing', title: 'Pricing', route: '/pricing/', description: 'Passes, memberships and single-class fees at {siteName}.' }, (b) => [
         // A reformer class uses two of a pass, which is hard to say and easy to see: ten marks, dealt again as you choose.
         b.place('pricing.pass', {
-          heading: 'Ten classes, your own mix',
+          heading: 'Ten credits, your own mix',
           headingLevel: 'h1',
-          lead: 'On the ten-class pass a mat class uses one and a reformer class uses two. Come when you can, within three months.',
+          lead: 'A mat class uses one credit and a reformer class uses two. Mix them as you like over three months.',
           total: 10,
           firstOne: 'mat class',
           firstMany: 'mat classes',
@@ -428,14 +431,14 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
           price: PASS_LIST[1].price,
           terms: PASS_LIST[1].period,
           actionLabel: PASS_LIST[1].actionLabel,
-          actionLink: pageLink('book')
+          actionLink: ENQUIRY
         }, { variant: { tone: 'opening' } }),
         connect(
           b,
           b.place('pricing.plans', {
             eyebrow: '',
-            heading: 'Or one class, or every month',
-            lead: 'The pass beside the two other ways to pay.',
+            heading: 'How often would you like to come?',
+            lead: 'Try a class, choose a pass or take a regular place each month. We check availability for every visit.',
             plans: passRows(PASS_LIST)
           }, { anchor: 'passes' }),
           'plans',
@@ -460,9 +463,9 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
             {
               eyebrow: 'Single classes',
               heading: 'The fee for each class',
-              lead: 'What one class costs, by class, with its length and level.',
+              lead: 'Drop in without a pass. Each price is for one visit.',
               items: feeRows(),
-              note: 'A mat class counts as one on a pass or membership, a reformer class as two.'
+              note: 'Using a pass or membership? Allow one credit for a mat class and two for a reformer class.'
             },
             { variant: { tone: 'muted' } }
           ),
@@ -487,7 +490,7 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
           heading: 'Ask us which suits you',
           lead: 'Tell us how often you would like to come and whether you are new to it, and we will suggest where to begin.',
           primaryLabel: 'Enquire about classes',
-          primaryLink: pageLink('book'),
+          primaryLink: ENQUIRY,
           secondaryLabel: '',
           facts: [
             { icon: 'credit-card', label: 'Pay at the studio' },
@@ -499,6 +502,136 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'centered' } })
       ]),
 
+      kitPage({ key: 'about', title: 'About the studio', route: '/about/', description: 'Look around the two rooms at {siteName}, meet the teachers and see what to bring to Linton Yard.' }, (b) => [
+        b.place('intro.page', {
+          eyebrow: 'About the studio',
+          heading: 'We keep the last few minutes free.',
+          lead: 'For lying down, for asking the question you thought of halfway through, or simply for taking your time getting up.',
+          image: sampleImage('studio-hero'),
+          actionLabel: 'Meet the teachers',
+          actionLink: collectionLink(INSTRUCTORS)
+        }, { variant: { layout: 'media-start', tone: 'opening' } }),
+        b.place('content.steps-media', {
+          eyebrow: 'Look around',
+          heading: 'Two rooms off a little yard',
+          lead: 'Freya, Daniel and Marisol teach yoga and Pilates here, in groups small enough to learn everyone’s name.',
+          steps: [
+            { title: 'The main studio', description: 'Yoga and mat Pilates share this room. Pick a spot by the window or stay near the door. Your teacher will help you set up.', note: 'Mats, blocks and blankets are here.', image: sampleImage('studio-space') },
+            { title: 'The reformer room', description: 'A row of wooden frames with springs and sliding carriages. Daniel explains each part before anyone gets on.', note: 'Ask about Reformer foundations for a first visit.', image: sampleImage('studio-reformer') },
+            { title: 'After class', description: 'We make tea. Some people stay for a chat, others roll up their mats and head straight out.', note: 'There’s time for a quiet word with your teacher, too.', image: sampleImage('studio-tea') }
+          ]
+        }),
+        b.place('content.rest', {
+          heading: 'A rest can last a whole pose.',
+          text: 'Nobody’s counting how many you do. Take the time you need and join back in when you’re ready.'
+        }, { variant: { tone: 'inverse' } }),
+        b.place('content.checklist', {
+          eyebrow: 'Your first class',
+          heading: 'What to bring',
+          lead: 'Tick off what you need. This list is just for you.',
+          items: [
+            { title: 'Your class confirmation', note: 'Check the day, time and room in our reply before you set out.' },
+            { title: 'Clothes you can move in', note: 'There’s a changing room and a place to leave your things.' },
+            { title: 'A water bottle', note: 'You can fill it at the studio.' },
+            { title: 'Grip socks for the reformer', note: 'Bring a pair if you have them. There are pairs for sale at reception.' }
+          ],
+          note: 'Leave your mat at home if you like. There’s one here for you.'
+        }, { anchor: 'first-class' }),
+        b.place('cta.banner', {
+          eyebrow: 'Linton Yard',
+          heading: 'See a room before you try a class',
+          lead: 'Get in touch and we’ll find a quiet time between classes to show you round.',
+          primaryLabel: 'Contact the studio',
+          primaryLink: pageLink('contact'),
+          secondaryLabel: 'First class questions',
+          secondaryLink: pageLink('faqs'),
+          facts: [{ icon: 'map-pin', label: ADDRESS_TEXT }, { icon: 'accessibility', label: 'Step-free from the yard' }],
+          altNote: 'Or ring us',
+          altLabel: PHONE_TEXT,
+          altLink: PHONE_LINK
+        }, { variant: { layout: 'centered' } })
+      ]),
+
+      kitPage({ key: 'faqs', title: 'FAQs', route: '/faqs/', description: 'Choosing your first yoga or Pilates class, what to wear and how to enquire, use a pass or change a class at {siteName}.' }, (b) => [
+        b.place('intro.page', {
+          eyebrow: 'Studio questions',
+          heading: 'Do I need to touch my toes?',
+          lead: 'No. Your hands can rest on your knees, a block or a chair. The teacher will show you a few ways to begin.',
+          image: sampleImage('studio-detail'),
+          actionLabel: 'What to bring',
+          actionLink: { ...pageLink('about'), anchor: 'first-class' }
+        }, { variant: { layout: 'split' } }),
+        b.place('faq.list', {
+          heading: 'Before your first class',
+          items: FAQ_ITEMS,
+          startingState: 'first',
+          actionLabel: 'Find a time',
+          actionLink: pageLink('timetable')
+        }),
+        b.place('faq.list', {
+          heading: 'Paying for classes',
+          items: [
+            { question: 'Can I try one class?', linkLabel: 'Ask for a trial place', link: ENQUIRY, answer: [`Yes. Your first Beginner class is ${PASS_LIST[0].price}, including Reformer foundations. Ask us for a trial place and pay at the studio.`] },
+            { question: 'How far does a pass go?', answer: ['A pass has ten credits. A mat class uses one and a reformer class uses two. For example, six mat classes and two reformer classes use all ten credits. Use them within three months.'] },
+            { question: 'Can I bring a friend on my pass?', answer: ['Ask us first so we can check for two places. We’ll confirm both names and how many credits the visit will use.'] },
+            { question: 'How do I pause my membership?', linkLabel: 'Email the studio', link: EMAIL_LINK, answer: ['Contact the desk with the dates you have in mind. We’ll confirm when your classes will resume. To stop a monthly membership, give us a month’s notice.'] }
+          ],
+          actionLabel: 'Work out your mix of classes',
+          actionLink: pageLink('pricing')
+        }, { variant: { tone: 'muted' } }),
+        b.place('contact.booking', {
+          heading: 'Where to start',
+          items: [
+            { title: 'I know my class', icon: 'calendar', heading: 'Ask for a place', text: 'Tell us which day and time you’d like. We’ll check and get back to you.', note: 'Wait for our reply before coming in.', actionLabel: 'Make an enquiry', actionLink: ENQUIRY },
+            { title: 'I’d like some help', icon: 'phone', heading: 'Talk it through with the desk', text: 'Tell us what you enjoy and when you’re free. We can help you choose a class.', note: 'Open Monday to Saturday.', actionLabel: `Call ${PHONE_TEXT}`, actionLink: PHONE_LINK },
+            { title: 'I’m changing a class', icon: 'mail', heading: 'Let the studio know', text: 'Send us your name, the original class and the day you’d like to move to.', note: 'Please give at least twelve hours’ notice.', actionLabel: 'Email the studio', actionLink: EMAIL_LINK }
+          ]
+        }, { anchor: 'start' })
+      ]),
+
+      kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Studio hours, directions through Linton Yard and ways to reach {siteName} about a class or a visit.' }, (b) => [
+        b.place('contact.details', {
+          eyebrow: 'Contact',
+          heading: 'Find us in Linton Yard',
+          headingLevel: 'h1',
+          lead: 'Look for the arch at 8 Orchard Row. Go through to the yard and take the glass door on the left.',
+          items: [
+            { icon: 'phone', label: 'Phone', value: PHONE_TEXT, link: PHONE_LINK },
+            { icon: 'mail', label: 'Email', value: EMAIL_TEXT, link: EMAIL_LINK },
+            { icon: 'map-pin', label: 'Studio', value: ADDRESS_TEXT, link: NO_LINK }
+          ],
+          hoursLabel: 'Studio hours',
+          hours: HOURS,
+          image: sampleImage('studio-space'),
+          actionLabel: 'Ask for a place',
+          actionLink: ENQUIRY,
+          actionStyle: 'primary'
+        }, { variant: { layout: 'panel' } }),
+        b.place('layout.section', {}, {
+          variant: { tone: 'muted' },
+          slots: { content: [b.place('block.facts', {
+            heading: 'When you arrive',
+            items: [
+              { icon: 'clock', label: 'For a first class', value: 'Come ten minutes early. We’ll show you around before everyone settles in.', link: NO_LINK },
+              { icon: 'accessibility', label: 'From the street', value: 'The entrance is step-free from the yard. Call ahead if you’d like someone to meet you at the arch.', link: NO_LINK },
+              { icon: 'door-open', label: 'At the desk', value: 'Tell us your name and which class you’re here for. We’ll point you to the right room.', link: NO_LINK },
+              { icon: 'shirt', label: 'Before you start', value: 'There’s a changing room and space for shoes and bags inside.', link: NO_LINK }
+            ]
+          }, { variant: { layout: 'grid' } })] }
+        }),
+        b.place('cta.banner', {
+          eyebrow: 'Change of plan',
+          heading: 'Need to move a class?',
+          lead: 'Please call or email at least twelve hours before it starts. We’ll check the other times with you.',
+          primaryLabel: 'Email the studio',
+          primaryLink: EMAIL_LINK,
+          altLabel: PHONE_TEXT,
+          altLink: PHONE_LINK,
+          altNote: 'Or call the desk',
+          facts: []
+        }, { variant: { tone: 'default', layout: 'phone' } })
+      ]),
+
       kitPage({ key: 'book', title: 'Enquire', route: '/book/', description: 'Enquire about a class at {siteName}, or call or visit.' }, (b) => [
         // Booking a class is knowing which one and which day, so the week is turned round: each class, and when it runs.
         connect(
@@ -506,78 +639,81 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
           b.place('content.schedule', {
             eyebrow: '',
             heading: 'Which class, and which day?',
+            emptyMessage: 'New dates are coming. Tell us which days suit you and we’ll be in touch.',
             headingLevel: 'h1',
-            lead: `Pick one, then ring ${PHONE_TEXT} or ask below. We keep you a place and write back to say so. New to it? Start with one marked Beginner.`,
+            lead: `Choose a class and day, then ask below or call ${PHONE_TEXT}. We’ll check for a place and confirm with you.`,
             items: sessionRows(),
             markedLevel: 'Beginner',
+            filterBy: 'day',
+            allLabel: 'Whole week',
             note: '',
             actionLabel: 'Ask for a place',
             actionStyle: 'primary',
-            actionLink: { ...pageLink('book'), anchor: 'ask' }
+            actionLink: ENQUIRY
           }, { variant: { layout: 'classes', tone: 'muted' } }),
           'items',
           { query: { collectionId: SESSIONS, sort: sessionSort }, fields: sessionFields }
         ),
-        b.place('contact.form', {
-          offlinePhone: PHONE_TEXT,
-          offlineEmail: EMAIL_TEXT,
-          eyebrow: '',
-          heading: 'Ask for a place',
-          headingLevel: 'h2',
-          lead: 'Tell us the class and the day, or ask us to suggest one. We reply by email or phone.',
-          fields: [
-            { label: 'Name', name: 'name', type: 'text', required: true, placeholder: '', hint: '' },
-            { label: 'Email', name: 'email', type: 'email', required: true, placeholder: '', hint: '' },
-            { label: 'Phone', name: 'phone', type: 'tel', required: false, placeholder: '', hint: 'Optional. Add it if you would rather we called.' },
-            {
-              label: 'What would you like to try?',
-              name: 'interest',
-              type: 'choice',
-              required: false,
-              options: [
-                { label: 'Yoga', value: 'yoga' },
-                { label: 'Pilates on the mat', value: 'pilates-mat' },
-                { label: 'Pilates on the reformer', value: 'pilates-reformer' },
-                { label: 'Not sure, please suggest', value: 'not-sure' }
-              ]
-            },
-            {
-              label: 'Your experience',
-              name: 'experience',
-              type: 'choice',
-              required: false,
-              options: [
-                { label: 'New to it', value: 'new' },
-                { label: 'Some experience', value: 'some' },
-                { label: 'Regular practice', value: 'regular' }
-              ]
-            },
-            { label: 'Anything we should know?', name: 'message', type: 'textarea', required: false, placeholder: '', hint: '' }
-          ],
-          submitLabel: 'Send enquiry',
-          successMessage: 'Thank you. We have your enquiry and will be in touch about your first class.',
-          errorMessage: 'Your enquiry was not sent. Please try again, or call or email us.',
-          note: 'Please do not include medical details here. Tell the teacher in person, or ask us when we reply.'
-        }, { variant: { layout: 'default' }, anchor: 'ask' }),
-        b.place(
-          'contact.details',
-          {
+        // The same sessions as the board. A visitor can also type a different day or ask us to suggest a class.
+        connect(
+          b,
+          b.place('contact.form', {
+            privacyNotice: 'The studio uses your details to reply about a class and confirm a place with you.',
+            offlinePhone: FORM_PHONE,
+            offlineEmail: EMAIL_TEXT,
+            offlineMessage: 'Please call or email the studio for a place while the form is unavailable.',
             eyebrow: '',
-            heading: 'Come by the studio',
-            lead: 'The front desk is open when classes run. Have a look round before you decide.',
-            items: [
-              { icon: 'map-pin', label: 'Address', value: ADDRESS_TEXT, link: NO_LINK }
+            heading: 'Ask for a place',
+            headingLevel: 'h2',
+            lead: 'Name a class and a day, or give us a time and we’ll suggest a class. We reply by email or phone.',
+            showSuggestions: true,
+            suggestFor: 'session',
+            suggestions: sessionRows().map(({ day, title, time }) => ({ before: day, title, after: time })),
+            fields: [
+              { label: 'Name', name: 'name', type: 'text', required: true, placeholder: '', hint: '' },
+              { label: 'Email', name: 'email', type: 'email', required: true, placeholder: '', hint: '' },
+              { label: 'Phone', name: 'phone', type: 'tel', required: false, placeholder: '', hint: 'Optional. Add it if you would rather we called.' },
+              {
+                label: 'What would you like to try?',
+                name: 'interest',
+                type: 'choice',
+                required: false,
+                options: [
+                  { label: 'Yoga', value: 'yoga' },
+                  { label: 'Pilates on the mat', value: 'pilates-mat' },
+                  { label: 'Pilates on the reformer', value: 'pilates-reformer' },
+                  { label: 'Not sure, please suggest', value: 'not-sure' }
+                ]
+              },
+              {
+                label: 'Your experience',
+                name: 'experience',
+                type: 'choice',
+                required: false,
+                options: [
+                  { label: 'New to it', value: 'new' },
+                  { label: 'Some experience', value: 'some' },
+                  { label: 'Regular practice', value: 'regular' }
+                ]
+              },
+              { label: 'Which class and day suit you?', name: 'session', type: 'text', required: false, hint: 'Choose a suggestion or write your own answer. A day and time are enough.' }
             ],
-            hoursLabel: 'Opening hours',
-            hours: HOURS.map((h) => ({ day: h.day, time: h.time }))
-          },
-          { variant: { layout: 'columns' } }
+            submitLabel: 'Send enquiry',
+            successMessage: 'Thank you. We’ll check for a place and contact you to confirm.',
+            errorMessage: 'Your enquiry was not sent. Please try again, or call or email us.',
+            note: 'Please do not include medical details here. Tell the teacher in person, or ask us when we reply.'
+          }, { anchor: 'ask' }),
+          'suggestions',
+          { query: { collectionId: SESSIONS, sort: sessionSort }, fields: { before: 'field.day', title: 'field.classTitle', after: 'field.time' } }
         ),
-        b.place('faq.list', {
-          eyebrow: 'Questions',
-          heading: 'Questions people ask before they come',
-          items: FAQ_ITEMS.map((f) => ({ question: f.question, answer: f.answer }))
-        })
+        b.place('content.pages', {
+          heading: 'Before you set out',
+          items: [
+            { title: 'A look inside', description: 'See the rooms and tick off what to bring.', pageLink: pageLink('about'), image: sampleImage('studio-hero') },
+            { title: 'First class questions', description: 'Clothes, equipment and choosing a class.', pageLink: pageLink('faqs'), image: sampleImage('studio-detail') },
+            { title: 'Getting here', description: 'Find the entrance and check studio hours.', pageLink: pageLink('contact'), image: sampleImage('studio-space') }
+          ]
+        }, { variant: { tone: 'muted' } })
       ])
     ],
     collections: [
@@ -596,7 +732,7 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
             role: { type: 'string', label: 'Role', default: '' },
             specialisms: { type: 'string', label: 'Classes taught', default: '' },
             days: { type: 'string', label: 'Days on the timetable', default: '' },
-            linkText: { type: 'string', label: 'Link words', description: 'The words of the link to this instructor, such as About Freya.', default: '' },
+            linkText: { type: 'string', label: 'Profile link on Home', default: 'Meet the teacher' },
             credentials: { type: 'string', label: 'Qualifications', description: 'Owner-supplied. Shown only when filled in.', default: '' },
             bookingLink: { type: 'link', label: 'Next step', default: { type: 'page', target: '@page:book' } },
             bookingLabel: { type: 'string', label: 'Next step words', default: 'Enquire about classes' }
@@ -611,7 +747,7 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
           publishedAt: `2026-01-${String(20 - n).padStart(2, '0')}`,
           excerpt: i.excerpt,
           featuredImage: sampleRef(i.picture),
-          values: { role: i.role, specialisms: i.teaches, days: i.days, linkText: `About ${i.name.split(' ')[0]}` },
+          values: { role: i.role, specialisms: i.teaches, days: i.days, linkText: 'Meet the teacher' },
           body: i.body.join('\n\n')
         })))
       },
@@ -673,8 +809,8 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
             fee: c.fee,
             feeNote: c.feeQualifier,
             // The trial price is named where it applies, so a beginner can tell it from the drop-in fee.
-            feeLink: pageLink('pricing'),
-            feeLinkLabel: c.level === 'Beginner' ? `First class ${PASS_LIST[0].price}: see passes` : 'See passes and memberships'
+            feeLink: { ...pageLink('pricing'), anchor: 'passes' },
+            feeLinkLabel: c.level === 'Beginner' ? `First class ${PASS_LIST[0].price} · See passes` : 'See passes and memberships'
           },
           body: c.body.join('\n\n')
         })))
@@ -752,7 +888,7 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
             priceNote: p.priceNote,
             features: checks(p.features),
             actionLabel: p.actionLabel,
-            actionLink: pageLink('book')
+            actionLink: ENQUIRY
           }
         })))
       }
@@ -767,8 +903,11 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
         links: [
           { label: 'Classes', link: collectionLink(CLASSES), sub: false },
           { label: 'Timetable', link: pageLink('timetable'), sub: false },
-          { label: 'Instructors', link: collectionLink(INSTRUCTORS), sub: false },
-          { label: 'Pricing', link: pageLink('pricing'), sub: false }
+          { label: 'About', link: pageLink('about'), sub: false },
+          { label: 'Teachers', link: collectionLink(INSTRUCTORS), sub: false },
+          { label: 'Pricing', link: pageLink('pricing'), sub: false },
+          { label: 'FAQs', link: pageLink('faqs'), sub: false },
+          { label: 'Contact', link: pageLink('contact'), sub: false }
         ],
         ctaLabel: 'Enquire about classes',
         ctaShortLabel: 'Enquire',
@@ -781,18 +920,24 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
       b.place('shell.footer', {
         siteName: '{siteName}',
         tagline: 'Small yoga and Pilates classes at Linton Yard, with a gentle way in for beginners.',
+        linksHeading: 'Classes',
+        links2Heading: 'Visiting',
         links: [
-          { label: 'Classes', link: collectionLink(CLASSES), column: '1' },
+          { label: 'Class guide', link: collectionLink(CLASSES), column: '1' },
           { label: 'Timetable', link: pageLink('timetable'), column: '1' },
           { label: 'Instructors', link: collectionLink(INSTRUCTORS), column: '1' },
           { label: 'Pricing', link: pageLink('pricing'), column: '1' },
-          { label: 'Enquire', link: pageLink('book'), column: '1' }
+          { label: 'About the studio', link: pageLink('about'), column: '2' },
+          { label: 'FAQs', link: pageLink('faqs'), column: '2' },
+          { label: 'Contact', link: pageLink('contact'), column: '2' },
+          { label: 'Enquire', link: pageLink('book'), column: '2' }
         ],
         contact: [
           { label: PHONE_TEXT, link: PHONE_LINK },
           { label: EMAIL_TEXT, link: EMAIL_LINK },
-          { label: ADDRESS_TEXT, link: NO_LINK }
+          { label: ADDRESS_TEXT, link: pageLink('contact') }
         ],
+        hoursHeading: 'Studio hours',
         hours: HOURS.map((h) => ({ days: h.day, times: h.time })),
         copyright: '© {year} {siteName}.'
       })

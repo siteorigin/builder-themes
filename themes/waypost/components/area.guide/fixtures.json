@@ -934,7 +934,6 @@
 		"overrides": {
 			"container": {
 				"base": {
-					"maxWidth": "58rem",
 					"rowGap": "3rem",
 					"var:headingShare": 5
 				}
@@ -952,6 +951,11 @@
 			"text": {
 				"base": {
 					"maxWidth": "14em"
+				}
+			},
+			"wrap": {
+				"base": {
+					"maxWidth": "58rem"
 				}
 			}
 		},
@@ -1176,6 +1180,630 @@
 					"across": 100
 				}
 			]
+		}
+	},
+	"filters": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"name": "The river path",
+					"kind": "Walk",
+					"distance": "10 min walk",
+					"text": "A flat riverside path to the old stone bridge and back, with benches along the way.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/item-1"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Aldermoor village market",
+					"kind": "Food",
+					"distance": "15 min walk",
+					"text": "Bread, cheese and coffee on Saturday mornings, in the square beside the church.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/item-2"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "The old schoolhouse pottery",
+					"kind": "Workshop",
+					"distance": "5 min drive",
+					"text": "Short wheel-throwing sessions for beginners, and a small shop.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/item-3"
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Heron Hill viewpoint",
+					"kind": "Walk",
+					"distance": "30 min walk",
+					"text": "A steady climb with a wide view back over the valley and the river.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/item-4"
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "The market town and station",
+					"kind": "Travel",
+					"distance": "12 min drive",
+					"text": "Shops, a pharmacy and trains to the city.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/item-5"
+					}
+				}
+			],
+			"filterByKind": true,
+			"stickyIntro": false
+		}
+	},
+	"filters-rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "الجوار",
+			"heading": "حول بيت الدردار",
+			"lead": "أماكن نوصي بها ضيوفنا، من نزهة على ضفة النهر إلى سوق القرية.",
+			"note": "المسافات يقدّمها المالك وهي تقريبية.",
+			"items": [
+				{
+					"id": "item-1",
+					"name": "مسار النهر",
+					"kind": "مشي",
+					"distance": "١٠ دقائق سيرًا",
+					"text": "مسار مستوٍ على ضفة النهر حتى الجسر الحجري.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "سوق القرية",
+					"kind": "طعام",
+					"distance": "١٥ دقيقة سيرًا",
+					"text": "خبز وجبن وقهوة صباح السبت.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/m"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "ورشة الفخار",
+					"kind": "ورشة",
+					"distance": "٥ دقائق بالسيارة",
+					"text": "جلسات قصيرة للمبتدئين.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"filterByKind": true
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "columns"
+		}
+	},
+	"filters-no-kinds": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"name": "The river path",
+					"kind": "Walk",
+					"distance": "10 min walk",
+					"text": "A flat riverside path to the old stone bridge and back, with benches along the way.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/item-1"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Aldermoor village market",
+					"kind": "Food",
+					"distance": "15 min walk",
+					"text": "Bread, cheese and coffee on Saturday mornings, in the square beside the church.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/item-2"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "The old schoolhouse pottery",
+					"kind": "Workshop",
+					"distance": "5 min drive",
+					"text": "Short wheel-throwing sessions for beginners, and a small shop.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/item-3"
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Heron Hill viewpoint",
+					"kind": "Walk",
+					"distance": "30 min walk",
+					"text": "A steady climb with a wide view back over the valley and the river.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/item-4"
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "The market town and station",
+					"kind": "Travel",
+					"distance": "12 min drive",
+					"text": "Shops, a pharmacy and trains to the city.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/item-5"
+					}
+				}
+			],
+			"showKinds": false,
+			"filterByKind": true
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"filters-one-kind": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"name": "The river path",
+					"kind": "Walk",
+					"distance": "10 min walk",
+					"text": "A flat riverside path to the old stone bridge and back, with benches along the way.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/item-1"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Aldermoor village market",
+					"kind": "Walk",
+					"distance": "15 min walk",
+					"text": "Bread, cheese and coffee on Saturday mornings, in the square beside the church.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/item-2"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "The old schoolhouse pottery",
+					"kind": "Walk",
+					"distance": "5 min drive",
+					"text": "Short wheel-throwing sessions for beginners, and a small shop.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/item-3"
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Heron Hill viewpoint",
+					"kind": "Walk",
+					"distance": "30 min walk",
+					"text": "A steady climb with a wide view back over the valley and the river.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/item-4"
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "The market town and station",
+					"kind": "Walk",
+					"distance": "12 min drive",
+					"text": "Shops, a pharmacy and trains to the city.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/item-5"
+					}
+				}
+			],
+			"filterByKind": true
+		}
+	},
+	"far": {
+		"props": {
+			"heading": "Leave the car",
+			"headingLevel": "h1",
+			"lead": "Only the last of these needs it.",
+			"items": [
+				{
+					"id": "a",
+					"name": "The coast path",
+					"kind": "Walk",
+					"distance": "At the gate",
+					"text": "It runs along the headland in both directions.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"across": 0
+				},
+				{
+					"id": "b",
+					"name": "The pebble bay",
+					"kind": "Walk",
+					"distance": "3 minutes on foot",
+					"text": "A sheltered bay with a stream running onto the pebbles. Swimming is at your own risk.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com"
+					},
+					"across": 20
+				},
+				{
+					"id": "c",
+					"name": "The harbour village",
+					"kind": "Walk",
+					"distance": "15 minutes on foot",
+					"text": "A pub, a bakery, a fish counter near the quay, and a shop with a post box.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"across": 60
+				},
+				{
+					"id": "d",
+					"name": "Market Harborough-on-the-Wolds",
+					"kind": "Walk",
+					"distance": "25 minutes by car",
+					"text": "A supermarket, a pharmacy and a station.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"across": 100
+				}
+			],
+			"showKinds": true,
+			"filterByKind": true
+		},
+		"variants": {
+			"layout": "across",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:extent": 65
+				}
+			}
+		}
+	},
+	"near": {
+		"props": {
+			"heading": "Leave the car",
+			"headingLevel": "h1",
+			"lead": "Only the last of these needs it.",
+			"items": [
+				{
+					"id": "a",
+					"name": "The coast path",
+					"kind": "Walk",
+					"distance": "",
+					"text": "It runs along the headland in both directions.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/walk"
+					},
+					"across": 0
+				},
+				{
+					"id": "b",
+					"name": "The pebble bay",
+					"kind": "Walk",
+					"distance": "",
+					"text": "A sheltered bay with a stream running onto the pebbles. Swimming is at your own risk.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/walk"
+					},
+					"across": 20
+				},
+				{
+					"id": "c",
+					"name": "The harbour village",
+					"kind": "Walk",
+					"distance": "",
+					"text": "A pub, a bakery, a fish counter near the quay, and a shop with a post box.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/walk"
+					},
+					"across": 60
+				},
+				{
+					"id": "d",
+					"name": "Market Harborough-on-the-Wolds",
+					"kind": "Walk",
+					"distance": "",
+					"text": "A supermarket, a pharmacy and a station.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/walk"
+					},
+					"across": 100
+				}
+			]
+		},
+		"variants": {
+			"layout": "across"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:extent": 25
+				}
+			}
+		}
+	},
+	"long-word": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"name": "TheLongAndWindingRoadToTheWesternBeaches",
+					"kind": "TheGuidedWalksAndRamblingClubFromTheVillage",
+					"distance": "FifteenMinutesOnFootFromTheEndOfTheRoad",
+					"text": "A flat riverside path to the old stone bridge and back, with benches along the way.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/item-1"
+					}
+				}
+			]
+		}
+	},
+	"single-column": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"name": "The river path",
+					"kind": "Walk",
+					"distance": "10 min walk",
+					"text": "A flat riverside path to the old stone bridge and back, with benches along the way.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/item-1"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "columns"
+		}
+	},
+	"narrow-column": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"name": "The river path",
+					"kind": "Walk",
+					"distance": "10 min walk",
+					"text": "A flat riverside path to the old stone bridge and back, with benches along the way.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/item-1"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Aldermoor village market",
+					"kind": "Food",
+					"distance": "15 min walk",
+					"text": "Bread, cheese and coffee on Saturday mornings, in the square beside the church.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/item-2"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "The old schoolhouse pottery",
+					"kind": "Workshop",
+					"distance": "5 min drive",
+					"text": "Short wheel-throwing sessions for beginners, and a small shop.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/item-3"
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Heron Hill viewpoint",
+					"kind": "Walk",
+					"distance": "30 min walk",
+					"text": "A steady climb with a wide view back over the valley and the river.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/item-4"
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "The market town and station",
+					"kind": "Travel",
+					"distance": "12 min drive",
+					"text": "Shops, a pharmacy and trains to the city.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/item-5"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"wrap": {
+				"base": {
+					"maxWidth": "32rem"
+				}
+			}
+		}
+	},
+	"share-5": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"name": "The river path",
+					"kind": "Walk",
+					"distance": "10 min walk",
+					"text": "A flat riverside path to the old stone bridge and back, with benches along the way.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/item-1"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Aldermoor village market",
+					"kind": "Food",
+					"distance": "15 min walk",
+					"text": "Bread, cheese and coffee on Saturday mornings, in the square beside the church.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/item-2"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "The old schoolhouse pottery",
+					"kind": "Workshop",
+					"distance": "5 min drive",
+					"text": "Short wheel-throwing sessions for beginners, and a small shop.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/item-3"
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Heron Hill viewpoint",
+					"kind": "Walk",
+					"distance": "30 min walk",
+					"text": "A steady climb with a wide view back over the valley and the river.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/item-4"
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "The market town and station",
+					"kind": "Travel",
+					"distance": "12 min drive",
+					"text": "Shops, a pharmacy and trains to the city.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/item-5"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "distances"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:distanceShare": 5
+				}
+			}
+		}
+	},
+	"share-8": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"name": "The river path",
+					"kind": "Walk",
+					"distance": "10 min walk",
+					"text": "A flat riverside path to the old stone bridge and back, with benches along the way.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/item-1"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Aldermoor village market",
+					"kind": "Food",
+					"distance": "15 min walk",
+					"text": "Bread, cheese and coffee on Saturday mornings, in the square beside the church.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/item-2"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "The old schoolhouse pottery",
+					"kind": "Workshop",
+					"distance": "5 min drive",
+					"text": "Short wheel-throwing sessions for beginners, and a small shop.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/item-3"
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Heron Hill viewpoint",
+					"kind": "Walk",
+					"distance": "30 min walk",
+					"text": "A steady climb with a wide view back over the valley and the river.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/item-4"
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "The market town and station",
+					"kind": "Travel",
+					"distance": "12 min drive",
+					"text": "Shops, a pharmacy and trains to the city.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/item-5"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "distances"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:distanceShare": 8
+				}
+			}
 		}
 	}
 }

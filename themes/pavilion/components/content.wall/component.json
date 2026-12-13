@@ -2,7 +2,7 @@
 	"componentId": "content.wall",
 	"contractVersion": 1,
 	"name": "Along the wall",
-	"description": "A few steps or parts of a day, each drawn as what hangs on a child’s coat peg at that point, or as papers pinned up one after another and growing. For a nursery, playgroup or school: settling in, a morning, a project.",
+	"description": "Tell a story along a nursery wall. Hang clothes on pegs for a daily routine, pin up a growing project or arrange a row of pictures at the same size.",
 	"category": "content",
 	"tags": [
 		"steps",
@@ -15,7 +15,9 @@
 		"school",
 		"settling in",
 		"project",
-		"morning"
+		"morning",
+		"first days",
+		"settling in"
 	],
 	"icon": "shirt",
 	"properties": {
@@ -23,7 +25,8 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
@@ -63,7 +66,16 @@
 				}
 			],
 			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
-			"group": "Text"
+			"group": "Text",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "tone",
+						"equals": "opening"
+					},
+					"value": "h1"
+				}
+			]
 		},
 		"lead": {
 			"type": "string",
@@ -84,7 +96,8 @@
 				"time": {
 					"type": "string",
 					"label": "Time",
-					"default": ""
+					"default": "",
+					"maxLength": 64
 				},
 				"title": {
 					"type": "string",
@@ -151,7 +164,8 @@
 							"value": "painting",
 							"label": "Painting"
 						}
-					]
+					],
+					"description": "Try the coats and aprons on pegs, or pin up the drawings on paper."
 				}
 			},
 			"default": [
@@ -185,11 +199,22 @@
 				}
 			]
 		},
+		"drawingColor": {
+			"type": "token",
+			"label": "Drawing colour",
+			"tokenGroup": "color",
+			"default": {
+				"token": "color.accent"
+			},
+			"description": "Recolours the small coat, leaves and tape. Text keeps the colours of the wall."
+		},
 		"actionLabel": {
 			"type": "string",
 			"label": "Button label",
 			"default": "",
-			"group": "Action"
+			"group": "Action",
+			"maxLength": 72,
+			"description": "Add a label and a destination to show this button."
 		},
 		"actionLink": {
 			"type": "link",
@@ -210,6 +235,19 @@
 		"items.description",
 		"actionLabel"
 	],
+	"shownWhen": {
+		"actionLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"intro",
+					"asideColumn",
+					"action"
+				]
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -470,7 +508,33 @@
 			"label": "Row",
 			"styleControls": [
 				"columnGap"
-			]
+			],
+			"variables": {
+				"drawingSize": {
+					"css": "--wall-size",
+					"kind": "number",
+					"label": "Drawing size (%)",
+					"description": "Scale all the drawings within their columns on wider screens.",
+					"min": 60,
+					"max": 100,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 60,
+							"label": "Small"
+						},
+						{
+							"value": 80,
+							"label": "Medium"
+						},
+						{
+							"value": 100,
+							"label": "Fill column"
+						}
+					]
+				}
+			}
 		},
 		"item": {
 			"nodeId": "item",
@@ -544,19 +608,28 @@
 				},
 				"pinned": {
 					"label": "Pinned up, growing"
+				},
+				"level": {
+					"label": "Pinned up, equal sizes"
 				}
 			}
 		},
 		"tone": {
-			"label": "Ground",
+			"label": "Tone",
 			"prop": "variant_tone",
 			"default": "page",
 			"options": {
 				"page": {
-					"label": "Page background"
+					"label": "Page"
+				},
+				"muted": {
+					"label": "Soft background"
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"opening": {
+					"label": "Page opening"
 				}
 			}
 		}

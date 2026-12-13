@@ -24,13 +24,15 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 96
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
 			"default": "Two rooms above a hardware store",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 240
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -69,7 +71,15 @@
 			"label": "Supporting text",
 			"default": "Readers are welcome on Thursday afternoons from two until six. Ring the bell marked Review and come up the back stairs.",
 			"sampleDefault": true,
-			"multiline": true
+			"multiline": true,
+			"maxLength": 660
+		},
+		"details": {
+			"type": "richtext",
+			"label": "Visitor information",
+			"default": [],
+			"codeForm": "blocks",
+			"description": "Directions, public transport and step-free access. This stays visible even with no frame."
 		},
 		"provider": {
 			"type": "enum",
@@ -99,27 +109,47 @@
 			"label": "Latitude",
 			"default": "",
 			"maxLength": 24,
-			"description": "How far north or south the place is, such as 51.4545. OpenStreetMap needs it: on openstreetmap.org, right-click the place and choose Show address, or copy it from Google Maps."
+			"description": "How far north or south the place is, such as 51.4545. OpenStreetMap needs it: on openstreetmap.org, right-click the place and choose Show address, or copy it from Google Maps.",
+			"rules": [
+				{
+					"effect": "required",
+					"when": {
+						"prop": "provider",
+						"equals": "openstreetmap"
+					}
+				}
+			]
 		},
 		"longitude": {
 			"type": "string",
 			"label": "Longitude",
 			"default": "",
 			"maxLength": 24,
-			"description": "How far east or west the place is, such as -2.5879. OpenStreetMap needs it with the latitude."
+			"description": "How far east or west the place is, such as -2.5879. OpenStreetMap needs it with the latitude.",
+			"rules": [
+				{
+					"effect": "required",
+					"when": {
+						"prop": "provider",
+						"equals": "openstreetmap"
+					}
+				}
+			]
 		},
 		"title": {
 			"type": "string",
 			"label": "Map title",
 			"default": "",
 			"maxLength": 200,
-			"description": "What the map shows, such as “Our studio on Harbour Street”. Screen readers announce it, and the Show map button shows it. Without one, the address stands in."
+			"description": "The name screen readers announce for the map. The address shows under it and names the map when the title is empty."
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead"
+		"lead",
+		"details",
+		"title"
 	],
 	"parts": {
 		"root": {
@@ -197,6 +227,15 @@
 				"maxWidth"
 			]
 		},
+		"details": {
+			"nodeId": "details",
+			"label": "Visitor information",
+			"styleControls": [
+				"maxWidth",
+				"textStyle",
+				"color"
+			]
+		},
 		"figure": {
 			"nodeId": "figure",
 			"label": "Map"
@@ -206,7 +245,37 @@
 			"label": "Frame",
 			"styleControls": [
 				"maxWidth"
-			]
+			],
+			"variables": {
+				"heightLimit": {
+					"css": "--map-limit",
+					"kind": "number",
+					"label": "Map height limit",
+					"description": "Maximum height in rem on wide screens. A small map or long label keeps the space it needs.",
+					"min": 14,
+					"max": 52,
+					"step": 2,
+					"default": 40,
+					"presets": [
+						{
+							"value": 14,
+							"label": "Compact"
+						},
+						{
+							"value": 24,
+							"label": "Column"
+						},
+						{
+							"value": 40,
+							"label": "Feature"
+						},
+						{
+							"value": 52,
+							"label": "Tall"
+						}
+					]
+				}
+			}
 		}
 	},
 	"fullListingOnly": true,

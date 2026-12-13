@@ -2,7 +2,7 @@
 	"componentId": "block.testimonial",
 	"contractVersion": 1,
 	"name": "Testimonial card",
-	"description": "One note from a guest, regular or client on a paper card: the words at a reading size, their name and occasion, a portrait or monogram, and an optional link to where it first appeared with a disclosure. Set as a card or a roomier featured note. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "One guest’s own words on a paper card. Set their name below the note or in the margin. Add a portrait or initials, a link to the original and a disclosure if needed.",
 	"category": "social-proof",
 	"tags": [
 		"testimonial",
@@ -30,7 +30,7 @@
 		},
 		"role": {
 			"type": "string",
-			"label": "Role or project",
+			"label": "Role or occasion",
 			"default": "Their role or occasion",
 			"sampleDefault": true
 		},
@@ -47,13 +47,15 @@
 			"label": "Initials",
 			"default": "GN",
 			"description": "Shown in place of the portrait when there is none.",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 4
 		},
 		"sourceLabel": {
 			"type": "string",
 			"label": "Source link label",
 			"default": "",
-			"description": "Where the quote first appeared, such as a review or a case study."
+			"description": "Add a label and the original link to show the source.",
+			"maxLength": 85
 		},
 		"sourceLink": {
 			"type": "link",
@@ -66,7 +68,7 @@
 		"disclosure": {
 			"type": "string",
 			"label": "Disclosure",
-			"default": "A sample note: replace it with a guest’s own words, used with their permission.",
+			"default": "Sample only. Replace this note with a guest’s own words, shared with permission.",
 			"multiline": true,
 			"sampleDefault": true
 		}
@@ -88,7 +90,7 @@
 			"children": [
 				{
 					"kind": "element",
-					"id": "md-quote",
+					"id": "body",
 					"tag": "blockquote",
 					"children": [
 						{
@@ -108,7 +110,18 @@
 					"children": [
 						{
 							"kind": "text",
-							"id": "md-name",
+							"id": "initials",
+							"tag": "span",
+							"text": {
+								"$prop": "initials"
+							},
+							"unless": {
+								"$prop": "portrait"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "name",
 							"tag": "p",
 							"text": {
 								"$prop": "name"
@@ -116,29 +129,39 @@
 						},
 						{
 							"kind": "text",
-							"id": "md-role",
+							"id": "role",
 							"tag": "p",
 							"text": {
 								"$prop": "role"
 							}
 						},
 						{
-							"kind": "link",
-							"id": "source",
-							"link": {
+							"kind": "element",
+							"id": "md-link",
+							"tag": "div",
+							"when": {
 								"$prop": "sourceLink"
 							},
-							"label": {
-								"$prop": "sourceLabel"
-							},
-							"appearance": "text",
-							"when": {
-								"$prop": "sourceLabel"
-							}
+							"children": [
+								{
+									"kind": "link",
+									"id": "source",
+									"link": {
+										"$prop": "sourceLink"
+									},
+									"label": {
+										"$prop": "sourceLabel"
+									},
+									"appearance": "text",
+									"when": {
+										"$prop": "sourceLabel"
+									}
+								}
+							]
 						},
 						{
 							"kind": "text",
-							"id": "md-disclosure",
+							"id": "disclosure",
 							"tag": "p",
 							"text": {
 								"$prop": "disclosure"
@@ -171,6 +194,13 @@
 				"maxWidth"
 			]
 		},
+		"body": {
+			"nodeId": "body",
+			"label": "Quotation",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
 		"quote": {
 			"nodeId": "quote",
 			"label": "Quote",
@@ -196,7 +226,43 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"objectPosition"
+			]
+		},
+		"initials": {
+			"nodeId": "initials",
+			"label": "Initials",
+			"styleControls": [
+				"color",
+				"background",
+				"border",
+				"radius"
+			]
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"role": {
+			"nodeId": "role",
+			"label": "Role or occasion",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"disclosure": {
+			"nodeId": "disclosure",
+			"label": "Disclosure",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
 			]
 		},
 		"source": {
@@ -233,7 +299,224 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Signature below"
+				},
+				"aside": {
+					"label": "Signature in margin"
+				}
+			}
 		}
 	},
-	"insertAs": "element"
+	"insertAs": "element",
+	"clippedPictures": [
+		"portrait"
+	],
+	"shownWhen": {
+		"initials": {
+			"lacks": [
+				"portrait"
+			],
+			"parts": [
+				[
+					"root",
+					"attribution",
+					"initials"
+				]
+			]
+		},
+		"sourceLabel": {
+			"has": [
+				"sourceLink"
+			],
+			"parts": [
+				[
+					"root",
+					"attribution",
+					"source"
+				]
+			]
+		}
+	},
+	"paint": {
+		"tag": "figure",
+		"classes": [
+			"testimonial"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.surface"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "blockquote",
+				"classes": [
+					"testimonial__body"
+				],
+				"part": "body",
+				"children": [
+					{
+						"tag": "p",
+						"classes": [
+							"testimonial__quote"
+						],
+						"part": "quote",
+						"rules": {
+							"base": {
+								"textStyle": "text.lead"
+							},
+							"size-featured": {
+								"textStyle": "text.h3"
+							}
+						},
+						"text": {
+							"prop": "quote"
+						}
+					}
+				]
+			},
+			{
+				"tag": "figcaption",
+				"classes": [
+					"testimonial__attribution"
+				],
+				"part": "attribution",
+				"rules": {
+					"base": {
+						"textStyle": "text.small"
+					}
+				},
+				"children": [
+					{
+						"tag": "span",
+						"classes": [
+							"testimonial__initials"
+						],
+						"part": "initials",
+						"rules": {
+							"base": {
+								"textStyle": "text.body",
+								"color": {
+									"token": "color.muted"
+								}
+							},
+							"tone-inverse": {
+								"color": {
+									"token": "color.accent"
+								}
+							}
+						},
+						"text": {
+							"prop": "initials"
+						}
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"testimonial__who"
+						],
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"testimonial__name"
+								],
+								"part": "name",
+								"rules": {
+									"base": {
+										"textStyle": "text.button"
+									}
+								},
+								"text": {
+									"prop": "name"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"testimonial__role"
+								],
+								"part": "role",
+								"rules": {
+									"base": {
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "role"
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"testimonial__notes"
+						],
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"testimonial__disclosure"
+								],
+								"part": "disclosure",
+								"rules": {
+									"base": {
+										"textStyle": "text.small",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "disclosure"
+								}
+							}
+						]
+					}
+				]
+			}
+		]
+	}
 }

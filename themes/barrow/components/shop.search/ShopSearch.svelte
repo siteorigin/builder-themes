@@ -14,11 +14,12 @@
 	import { fill, visitorText } from '../runtime/visitor-text.js';
 
 	let {
-		heading = 'Search our products',
+		heading = 'Search the shop',
 		headingLevel = 'h2',
 		lead = '',
 		label = '',
 		placeholder = '',
+		submitLabel = '',
 		pageSize = 12,
 		showVendor = false,
 		showBadge = true,
@@ -56,7 +57,7 @@
 	const counted = $derived(total > shown && text().imageCount ? fill(text().imageCount, { index: shown, count: total }) : total);
 	// A search of one character is not run; submitted, it says why instead of doing nothing.
 	let short = $state(false);
-	const outcome = $derived(short ? text().searchShort : !settled ? '' : total === 0 ? emptyMessage || text().browseNone : total === 1 ? text().browseOne : fill(text().browseMany, { count: counted }));
+	const outcome = $derived(short ? text().searchShort : !settled ? '' : total === 0 ? emptyMessage.trim() || text().browseNone : total === 1 ? text().browseOne : fill(text().browseMany, { count: counted }));
 
 	// Back from a product brings the search back, with what it found.
 	onMount(() => (input ? rememberSearch(input, search.history) : undefined));
@@ -91,11 +92,11 @@
 			{/if}
 			{#if shopOn}
 				<div class={['shop-search__side', so_o?.searchColumn]}>
-					<form class={['shop-search__form', so_o?.form]} role="search" onsubmit={submit}>
-						<label class="shop-search__label" for="{uid}-q">{label || text().searchLabel}</label>
+					<form class={['shop-search__form', so_o?.form]} role="search" aria-label={has(heading) ? heading : label.trim() || text().searchLabel} onsubmit={submit}>
+						<label class="shop-search__label" for="{uid}-q">{label.trim() || text().searchLabel}</label>
 						<div class={['shop-search__row', so_o?.searchRow]}>
 							<input class={['shop-search__field', so_o?.field]} id="{uid}-q" type="search" autocomplete="off" {placeholder} bind:this={input} bind:value={search.typed} oninput={() => (short = false)} onkeydown={keydown} aria-controls="{uid}-found" />
-							<button type="submit" class={['so-btn', 'so-btn--primary', 'shop-search__submit', so_o?.submit]}>{text().searchButton}</button>
+							<button type="submit" class={['so-btn', 'so-btn--primary', 'shop-search__submit', so_o?.submit]}>{submitLabel.trim() || text().searchButton}</button>
 						</div>
 					</form>
 				</div>
@@ -106,18 +107,18 @@
 				<div class={['shop-search__outcome', settled && total === 0 && 'shop-search__outcome--none']}>
 					<p class="shop-search__count" role="status">{outcome}</p>
 					{#if settled && total === 0}<p class="shop-search__advice">{text().searchAdvice}</p>
-					{:else if settled && total > shown && narrowMessage}<p class="shop-search__advice">{narrowMessage}</p>{/if}
+					{:else if settled && total > shown && has(narrowMessage)}<p class="shop-search__advice">{narrowMessage}</p>{/if}
 				</div>
 				{#if searched}
 					<ShopNote status={found.status} empty={false} sampled={found.unreached} retry={found.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
 					{#if variant_layout === 'suggestions' && (products.length || links.length)}
-						<ul class={['shop-search__suggestions', so_o?.suggestions]}>
+						<ul role="list" class={['shop-search__suggestions', so_o?.suggestions]}>
 							{#each products as item (item.id)}<li><a class="shop-search__link" href={productHref(item.handle)}>{item.title}</a></li>{/each}
 							{#each links as item (item.id)}<li><a class="shop-search__link" href={collectionHref(item.handle)}>{item.title}</a></li>{/each}
 						</ul>
 					{:else if products.length}
-						<ul class={['shop-search__grid', so_o?.grid]}>
-							{#each products as product (product.id)}<li><ShopCard {product} sample={found.sampled} {showVendor} {showBadge} quickAddOn={quickAdd} {quickAddLabel} cardClass={so_o?.card} imageClass={so_o?.cardImage} titleClass={so_o?.cardTitle} vendorClass={so_o?.cardVendor} priceClass={so_o?.cardPrice} badgeClass={so_o?.cardBadge} actionClass={so_o?.cardAction} /></li>{/each}
+						<ul role="list" class={['shop-search__grid', so_o?.grid]}>
+							{#each products as product (product.id)}<li><ShopCard {product} sample={found.sampled} {showVendor} {showBadge} quickAddOn={quickAdd} quickAddLabel={quickAddLabel.trim()} cardClass={so_o?.card} imageClass={so_o?.cardImage} titleClass={so_o?.cardTitle} vendorClass={so_o?.cardVendor} priceClass={so_o?.cardPrice} badgeClass={so_o?.cardBadge} actionClass={so_o?.cardAction} /></li>{/each}
 						</ul>
 					{/if}
 				{/if}
@@ -166,7 +167,7 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xs);
-		max-width: 760px;
+		max-width: 47.5rem;
 	}
 	.shop-search__heading {
 		font-family: var(--so-text-h2-family);
@@ -232,6 +233,11 @@
 		.shop-search__form:where(.shop-search--arranged-rail *) {
 			max-width: none;
 		}
+		:where(.shop-search--arranged-rail) .shop-search__side:where(:only-child),
+		:where(.shop-search--arranged-rail) .shop-search__intro:where(:only-child) {
+			grid-column: 1 / -1;
+			max-width: 48rem;
+		}
 	}
 	/* One result lies across the row on the grid's own columns, its picture a card's width and its name and price
 	   beside it, as in the product grid. */
@@ -281,17 +287,20 @@
 		font-size: var(--so-text-small-size);
 		font-weight: var(--so-text-button-weight);
 	}
-	/* The box and its button on one row; the button keeps its label's width and the box takes the rest. */
+	/* Longer translations move the button to a line of its own, leaving room to read the query. */
 	.shop-search__row {
 		display: flex;
+		flex-wrap: wrap;
 		gap: var(--so-space-xs);
 	}
 	:where(.shop-search__row) .shop-search__field {
-		flex: 1 1 auto;
+		flex: 999 1 10rem;
 		min-width: 0;
 	}
-	:where(.shop-search__row) :global(.shop-search__submit) {
-		flex: none;
+	:where(.shop-search__row) .shop-search__submit {
+		flex: 1 1 auto;
+		max-width: 100%;
+		overflow-wrap: anywhere;
 		min-height: 48px;
 	}
 	/* The results sit closer to the box than the box to the heading. Before a search they take no room at all, so the
@@ -351,10 +360,11 @@
 		width: 100%;
 		min-height: 48px;
 		padding: var(--so-space-sm) var(--so-space-md);
-		border: 1px solid color-mix(in srgb, currentColor 45%, transparent);
-		border-radius: var(--so-radius-md);
-		background: transparent;
-		color: inherit;
+		border: 1px solid var(--so-color-muted);
+		border-radius: var(--so-radius-sm);
+		background: var(--so-color-surface);
+		color: var(--so-color-text);
+		caret-color: currentColor;
 		font: inherit;
 	}
 	/* A column with no gap of its own, so a gap the owner gives the list spaces the suggestions. */
@@ -368,18 +378,14 @@
 	}
 	.shop-search__link {
 		display: block;
+		min-height: 44px;
 		padding-block: var(--so-space-sm);
 		color: inherit;
 	}
 
-	/* Barrow's search field is the page's one control, so it stands on the surface with the controls' muted edge, like
-	   the sort and the quantity, instead of a faint outline on the ground. */
-	.shop-search__field {
-		border-color: var(--so-color-muted);
-		border-radius: var(--so-radius-sm);
-		background: var(--so-color-surface);
-		color: var(--so-color-text);
-		caret-color: var(--so-color-text);
+	.shop-search__field::placeholder {
+		color: var(--so-color-muted);
+		opacity: 1;
 	}
 	/* The browser's own clear button is drawn for a white box and is a few pixels wide: this one takes the box's ink and
 	   is a fingertip across, its cross in the middle. Escape clears the box as well. */
@@ -387,7 +393,7 @@
 		appearance: none;
 		width: 44px;
 		height: 44px;
-		margin-block: -12px;
+		margin-block: calc(-1 * var(--so-space-sm));
 		margin-inline-end: calc(-1 * var(--so-space-sm));
 		background: currentColor;
 		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M1 1l12 12M13 1L1 13' stroke='%23000' stroke-width='1.75' stroke-linecap='round'/%3E%3C/svg%3E") center / 14px no-repeat;

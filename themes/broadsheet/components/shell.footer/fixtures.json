@@ -1375,5 +1375,776 @@
 				}
 			}
 		}
+	},
+	"logo-with-name": {
+		"props": {
+			"showLogo": true,
+			"logo": {
+				"assetId": "@media:year-in-print",
+				"alt": ""
+			},
+			"links": [
+				{
+					"id": "l1",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l2",
+					"label": "Essays",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l3",
+					"label": "Archive",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					},
+					"column": "1"
+				}
+			],
+			"contact": []
+		}
+	},
+	"logo-only": {
+		"props": {
+			"showLogo": true,
+			"showSiteName": false,
+			"logo": {
+				"assetId": "@media:night-bus",
+				"alt": ""
+			},
+			"links": [
+				{
+					"id": "l1",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l2",
+					"label": "Essays",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l3",
+					"label": "Archive",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					},
+					"column": "1"
+				}
+			]
+		},
+		"variants": {
+			"layout": "minimal"
+		}
+	},
+	"logo-without-name": {
+		"props": {
+			"showLogo": true,
+			"siteName": "",
+			"logo": {
+				"assetId": "@media:year-in-print",
+				"alt": "The Lantern Review"
+			},
+			"contact": []
+		},
+		"variants": {
+			"layout": "signoff",
+			"tone": "light"
+		}
+	},
+	"logo-missing": {
+		"props": {
+			"showLogo": true,
+			"showSiteName": false,
+			"logo": {
+				"assetId": null,
+				"alt": ""
+			},
+			"contact": []
+		},
+		"variants": {
+			"layout": "statement"
+		}
+	},
+	"logo-sized": {
+		"props": {
+			"showLogo": true,
+			"siteName": "The International Review of Architecture and the City",
+			"logo": {
+				"assetId": "@media:night-bus",
+				"alt": ""
+			},
+			"contact": []
+		},
+		"overrides": {
+			"logo": {
+				"base": {
+					"height": "88px"
+				}
+			},
+			"root": {
+				"base": {
+					"background": {
+						"token": "color.brand"
+					},
+					"color": {
+						"token": "color.on-brand"
+					}
+				}
+			}
+		}
+	},
+	"small-print": {
+		"props": {
+			"siteName": "",
+			"tagline": "",
+			"contact": [],
+			"links": [],
+			"social": [
+				{
+					"id": "s1",
+					"icon": "instagram",
+					"label": "Instagram",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"no-small-print": {
+		"props": {
+			"copyright": "",
+			"legal": [],
+			"contact": [],
+			"links": [
+				{
+					"id": "l1",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l2",
+					"label": "Essays",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l3",
+					"label": "Archive",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					},
+					"column": "1"
+				}
+			]
+		}
+	},
+	"right-to-left": {
+		"props": {
+			"siteName": "مجلة المدينة",
+			"showLogo": true,
+			"logo": {
+				"assetId": "@media:year-in-print",
+				"alt": ""
+			},
+			"tagline": "مجلة فصلية عن الحياة في المدن والقرى.",
+			"linksHeading": "تصفّح",
+			"contactHeading": "راسلنا",
+			"contact": [
+				{
+					"id": "email",
+					"label": "letters@example.com",
+					"link": {
+						"type": "email",
+						"target": "letters@example.com"
+					}
+				}
+			],
+			"links": [
+				{
+					"id": "s0",
+					"label": "المقالات",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/0"
+					},
+					"column": "1"
+				},
+				{
+					"id": "s1",
+					"label": "الأعداد السابقة",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/1"
+					},
+					"column": "1"
+				},
+				{
+					"id": "s2",
+					"label": "عن المجلة",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/2"
+					},
+					"column": "1"
+				}
+			],
+			"copyright": "© {year} مجلة المدينة"
+		},
+		"lang": "ar"
+	},
+	"full-index": {
+		"props": {
+			"linksHeading": "Sections",
+			"links2Heading": "The review",
+			"links3Heading": "Editorial",
+			"links4Heading": "Subscriptions",
+			"links": [
+				{
+					"id": "l0",
+					"label": "Essays",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-0"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l1",
+					"label": "Reviews",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-1"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l2",
+					"label": "Notes",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-2"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l3",
+					"label": "Poetry",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-3"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l4",
+					"label": "Interviews",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-4"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l5",
+					"label": "Letters",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-5"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l6",
+					"label": "Sketchbooks",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-6"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l7",
+					"label": "In translation",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-7"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l8",
+					"label": "Latest issue",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-8"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l9",
+					"label": "Archive",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-9"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l10",
+					"label": "Special editions",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-10"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l11",
+					"label": "Indexes",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-11"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l12",
+					"label": "Contributors",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-12"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l13",
+					"label": "Audio editions",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-13"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l14",
+					"label": "Reading groups",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-14"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l15",
+					"label": "Newsletters",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-15"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l16",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-16"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l17",
+					"label": "Our editors",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-17"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l18",
+					"label": "Masthead",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-18"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l19",
+					"label": "Annual report",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-19"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l20",
+					"label": "Corrections",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-20"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l21",
+					"label": "Submissions",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-21"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l22",
+					"label": "Events",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-22"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l23",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-23"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l24",
+					"label": "Subscribe",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-24"
+					},
+					"column": "4"
+				},
+				{
+					"id": "l25",
+					"label": "Renew",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-25"
+					},
+					"column": "4"
+				},
+				{
+					"id": "l26",
+					"label": "Give a gift",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-26"
+					},
+					"column": "4"
+				},
+				{
+					"id": "l27",
+					"label": "Back issues",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-27"
+					},
+					"column": "4"
+				},
+				{
+					"id": "l28",
+					"label": "For libraries",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-28"
+					},
+					"column": "4"
+				},
+				{
+					"id": "l29",
+					"label": "Stockists",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-29"
+					},
+					"column": "4"
+				},
+				{
+					"id": "l30",
+					"label": "Support",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-30"
+					},
+					"column": "4"
+				},
+				{
+					"id": "l31",
+					"label": "Manage a subscription",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-31"
+					},
+					"column": "4"
+				}
+			],
+			"legal": [
+				{
+					"id": "p0",
+					"label": "Terms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/policy-0"
+					}
+				},
+				{
+					"id": "p1",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/policy-1"
+					}
+				},
+				{
+					"id": "p2",
+					"label": "Cookies",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/policy-2"
+					}
+				},
+				{
+					"id": "p3",
+					"label": "Permissions",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/policy-3"
+					}
+				},
+				{
+					"id": "p4",
+					"label": "Accessibility",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/policy-4"
+					}
+				},
+				{
+					"id": "p5",
+					"label": "Site credits",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/policy-5"
+					}
+				}
+			],
+			"contact": [
+				{
+					"id": "c0",
+					"label": "desk@example.com",
+					"link": {
+						"type": "email",
+						"target": "desk@example.com"
+					}
+				},
+				{
+					"id": "c1",
+					"label": "subscriptions@example.com",
+					"link": {
+						"type": "email",
+						"target": "subscriptions@example.com"
+					}
+				},
+				{
+					"id": "c2",
+					"label": "letters@example.com",
+					"link": {
+						"type": "email",
+						"target": "letters@example.com"
+					}
+				},
+				{
+					"id": "c3",
+					"label": "permissions@example.com",
+					"link": {
+						"type": "email",
+						"target": "permissions@example.com"
+					}
+				},
+				{
+					"id": "c4",
+					"label": "orders@example.com",
+					"link": {
+						"type": "email",
+						"target": "orders@example.com"
+					}
+				},
+				{
+					"id": "c5",
+					"label": "events@example.com",
+					"link": {
+						"type": "email",
+						"target": "events@example.com"
+					}
+				},
+				{
+					"id": "c6",
+					"label": "access@example.com",
+					"link": {
+						"type": "email",
+						"target": "access@example.com"
+					}
+				},
+				{
+					"id": "c7",
+					"label": "advertising@example.com",
+					"link": {
+						"type": "email",
+						"target": "advertising@example.com"
+					}
+				}
+			],
+			"social": [
+				{
+					"id": "s0",
+					"icon": "instagram",
+					"label": "The Lantern Review on Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/instagram"
+					}
+				},
+				{
+					"id": "s1",
+					"icon": "facebook",
+					"label": "The Lantern Review on Facebook",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/facebook"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "linkedin",
+					"label": "The Lantern Review on LinkedIn",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/linkedin"
+					}
+				},
+				{
+					"id": "s3",
+					"icon": "bluesky",
+					"label": "The Lantern Review on Bluesky",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/bluesky"
+					}
+				},
+				{
+					"id": "s4",
+					"icon": "mastodon",
+					"label": "The Lantern Review on Mastodon",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/mastodon"
+					}
+				},
+				{
+					"id": "s5",
+					"icon": "rss",
+					"label": "The Lantern Review on RSS",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rss"
+					}
+				},
+				{
+					"id": "s6",
+					"icon": "youtube",
+					"label": "The Lantern Review on YouTube",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/youtube"
+					}
+				},
+				{
+					"id": "s7",
+					"icon": "spotify",
+					"label": "The Lantern Review on Spotify",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/spotify"
+					}
+				},
+				{
+					"id": "s8",
+					"icon": "pinterest",
+					"label": "The Lantern Review on Pinterest",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/pinterest"
+					}
+				},
+				{
+					"id": "s9",
+					"icon": "vimeo",
+					"label": "The Lantern Review on Vimeo",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/vimeo"
+					}
+				},
+				{
+					"id": "s10",
+					"icon": "tiktok",
+					"label": "The Lantern Review on TikTok",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tiktok"
+					}
+				},
+				{
+					"id": "s11",
+					"icon": "twitch",
+					"label": "The Lantern Review on Twitch",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/twitch"
+					}
+				}
+			]
+		}
 	}
 }

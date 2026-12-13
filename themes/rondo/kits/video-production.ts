@@ -85,6 +85,7 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
     variation: 'mono',
     siteTypes: ['business', 'portfolio'],
     tags: ['video production', 'film production', 'production company', 'videographer', 'documentary', 'brand film', 'showreel', 'commercials', 'transcript', 'treatment'],
+    sampleSiteName: 'Frame Current',
     siteDescription:
       '{siteName} is a film production studio making commercial, documentary and brand films, from a lit wheelhouse to a bakery at three in the morning.',
     pages: [

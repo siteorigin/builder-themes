@@ -1,19 +1,19 @@
 <script>
 	/**
-	 * Split layout. Two content areas, Primary then Secondary, for an author's own headings, text, pictures and
-	 * components, Primary taking the share of twelve columns its split sets beside Secondary. Options: tone, the
-	 * divider between the columns (none, a hairline, or Ruled panel, which sets Secondary in a white information
-	 * panel on a hairline, the theme's way of holding facts beside the main text), a Secondary that stays in view as
-	 * the page scrolls, and which side Primary takes on wider screens while phones keep it on top. The panel is a light
-	 * surface of its own (so-surface), so buttons and links inside it take the light ground's colours on any tone.
+	 * An introduction can span both sides. The primary column leads in reading order on either side,
+	 * and the optional panel keeps its own light surface. An editor drop target also counts as content.
 	 */
 	let {
+		edgeColor,
 		variant_tone = 'default',
 		variant_divider = 'none',
 		variant_sticky = 'flow',
 		variant_side = 'start',
+		variant_spacing = 'default',
+		slot_intro = undefined,
 		slot_primary = undefined,
 		slot_secondary = undefined,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -22,6 +22,7 @@
 	} = $props();
 </script>
 
+{#if slot_primary || slot_secondary || slot_intro || so_editing}
 <section
 	class={[
 		'split',
@@ -30,20 +31,26 @@
 		`split--divider-${variant_divider}`,
 		`split--sticky-${variant_sticky}`,
 		`split--side-${variant_side}`,
+		`split--spacing-${variant_spacing}`,
 		so_o?.root,
 		className
 	]}
+	style:--split-edge={variant_divider === 'marked' && edgeColor ? edgeColor : undefined}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['split__container', so_o?.container]}>
+		<div class={['split__intro', so_o?.intro]}>
+			{@render slot_intro?.()}
+		</div>
 		<div class={['split__primary', so_o?.primary]}>
 			{@render slot_primary?.()}
 		</div>
-		<div class={['split__secondary', variant_divider === 'panel' && 'so-surface', so_o?.secondary]}>
+		<div class={['split__secondary', so_o?.secondary]}>
 			{@render slot_secondary?.()}
 		</div>
 	</div>
 </section>
+{/if}
 
 <style>
 	.split {
@@ -51,6 +58,7 @@
 		padding-inline: var(--so-container-gutter);
 		/* A minimum height taller than the columns centres them in the band; with none set, this does nothing. */
 		align-content: center;
+		overflow-wrap: anywhere;
 		background: var(--so-color-background);
 		color: var(--so-color-text);
 	}
@@ -62,6 +70,20 @@
 		color: var(--so-color-on-inverse);
 	}
 
+	.split:where(.split--tone-brand) {
+		background: var(--so-color-brand);
+		color: var(--so-color-on-brand);
+	}
+	.split:where(.split--spacing-compact) {
+		padding-block: max(var(--so-space-2xl), calc(var(--so-space-section) * 0.66));
+	}
+	.split:where(.split--spacing-spacious) {
+		padding-block: calc(var(--so-space-section) * 1.33);
+	}
+	.split:where(.split--spacing-none) {
+		padding-block: 0;
+	}
+
 	/* The Container part: its row gap spaces the columns stacked on a phone; from tablet up its column gap is the site
 	   grid's gutter. Its split is how many of twelve columns Primary takes beside Secondary from tablet up: the owner
 	   drags it between the two. */
@@ -70,12 +92,13 @@
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		align-items: start;
-		gap: var(--so-space-xl) var(--so-space-2xl);
+		row-gap: var(--so-space-xl);
 		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
 	}
 
+	.split__intro,
 	.split__primary,
 	.split__secondary {
 		display: flex;
@@ -84,27 +107,40 @@
 		min-width: 0;
 	}
 
-	/* Ruled panel: Secondary as one white panel on a hairline with 10 px corners and no shadow. Its padding is the
-	   panel's own; it keeps its ink on a dark band. */
-	.split__secondary:where(.so-surface) {
+	/* Intro and a single filled column span the board. A missing column leaves neither panel nor rule. */
+	.split__intro {
+		grid-column: 1 / -1;
+	}
+	.split__intro:where(:empty),
+	.split__primary:where(:empty),
+	.split__secondary:where(:empty) {
+		display: none;
+	}
+
+	/* The secondary panel carries its own ink, even on a brand or inverse band. */
+	:where(.split--divider-panel) .split__secondary,
+	:where(.split--divider-marked) .split__secondary {
+		--so-surface-ink: initial;
+		--so-surface-ink-text: initial;
+		--so-surface-ink-hover: initial;
+		--so-surface-ink-secondary: initial;
+		--so-surface-ink-secondary-edge: initial;
+		--so-table-pin-fill: var(--so-color-surface);
 		padding: var(--so-space-lg);
-		border: 1px solid var(--so-color-border);
-		border-radius: var(--so-radius-md);
+		border: var(--so-border-default);
+		border-radius: var(--so-radius-board, var(--so-radius-md));
 		background: var(--so-color-surface);
 		color: var(--so-color-text);
 	}
+	:where(.split--divider-marked) .split__secondary {
+		border-block-start: var(--so-space-xs) solid var(--split-edge, var(--so-color-accent));
+	}
 
-	/* Stacked on a phone, a column left empty takes no gap. From tablet up it keeps its place, so what is in the other
-	   column keeps its side. (The editor's own copy puts a drop target in an empty column.) */
 	@media (max-width: 767.98px) {
-		.split__primary:where(:empty),
-		.split__secondary:where(:empty) {
-			display: none;
-		}
 		:where(.split--divider-line) > .split__container {
 			row-gap: var(--so-space-lg);
 		}
-		:where(.split--divider-line > .split__container) > .split__primary {
+		:where(.split--divider-line) .split__primary:where(:has(+ .split__secondary:not(:empty))) {
 			padding-block-end: var(--so-space-lg);
 			border-block-end: 1px solid color-mix(in srgb, currentColor 14%, transparent);
 		}
@@ -130,8 +166,8 @@
 		.split__secondary {
 			grid-column: var(--split-line) / -1;
 		}
-		.split__secondary:where(.so-surface) {
-			padding: var(--so-space-xl);
+		:where(.split--divider-panel, .split--divider-marked) .split__secondary {
+			padding: min(3vw, var(--so-space-xl));
 		}
 
 		/* A hairline the full height of the taller column, down the middle of the gutter between the two: Primary
@@ -140,7 +176,7 @@
 		:where(.split--divider-line) > .split__container {
 			align-items: stretch;
 		}
-		:where(.split--divider-line:not(.split--side-end) > .split__container) > .split__primary {
+		:where(.split--divider-line:not(.split--side-end) > .split__container) > .split__primary:where(:has(+ .split__secondary:not(:empty))) {
 			margin-inline-end: calc(var(--so-grid-gutter) / -2);
 			padding-inline-end: calc(var(--so-grid-gutter) / 2 - 1px);
 			border-inline-end: 1px solid color-mix(in srgb, currentColor 14%, transparent);
@@ -156,7 +192,7 @@
 		:where(.split--side-end > .split__container) > .split__secondary {
 			grid-column: 1 / var(--split-line);
 		}
-		:where(.split--divider-line.split--side-end > .split__container) > .split__primary {
+		:where(.split--divider-line.split--side-end > .split__container) > .split__primary:where(:has(+ .split__secondary:not(:empty))) {
 			margin-inline-start: calc(var(--so-grid-gutter) / -2);
 			padding-inline-start: calc(var(--so-grid-gutter) / 2 - 1px);
 			border-inline-start: 1px solid color-mix(in srgb, currentColor 14%, transparent);
@@ -164,8 +200,12 @@
 
 		:where(.split--sticky-pin-secondary > .split__container) > .split__secondary {
 			position: sticky;
-			inset-block-start: calc(var(--so-header-offset, 4.5rem) + 1.5rem);
+			inset-block-start: calc(var(--so-header-offset, 0px) + var(--so-space-md));
 			align-self: start;
+		}
+		.split__primary:where(:has(+ .split__secondary:empty)),
+		:where(.split__primary:empty) + .split__secondary {
+			grid-column: 1 / -1;
 		}
 	}
 

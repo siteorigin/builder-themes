@@ -2,7 +2,7 @@
 	"componentId": "block.download",
 	"contractVersion": 1,
 	"name": "Downloads",
-	"description": "Files to download, such as a menu, a price list or a form, each a row with the file’s format, name and size and an optional line on what is in it. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "Attach printable menus, order forms or a catering guide. Link each file to its document and list the format and size. Keep a text menu on the page for guests reading on a phone.",
 	"category": "content",
 	"tags": [
 		"download",
@@ -64,19 +64,22 @@
 					"label": "Name",
 					"default": "File name",
 					"required": true,
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 140
 				},
 				"format": {
 					"type": "string",
 					"label": "Format",
 					"default": "PDF",
-					"description": "The file’s format, such as PDF, DOCX or ZIP."
+					"description": "The file’s format, such as PDF, DOCX or ZIP.",
+					"maxLength": 14
 				},
 				"size": {
 					"type": "string",
 					"label": "Size",
 					"default": "",
-					"description": "As it should read, such as 240 KB or 2.4 MB."
+					"description": "As it should read, such as 240 KB or 2.4 MB.",
+					"maxLength": 32
 				},
 				"description": {
 					"type": "string",
@@ -178,19 +181,42 @@
 									"children": [
 										{
 											"kind": "element",
-											"id": "md-card",
+											"id": "fileRow",
 											"tag": "div",
 											"link": {
 												"$item": "file"
 											},
 											"children": [
 												{
-													"kind": "text",
-													"id": "title",
-													"tag": "p",
-													"text": {
-														"$item": "title"
-													}
+													"kind": "element",
+													"id": "fileDetails",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "text",
+															"id": "title",
+															"tag": "p",
+															"text": {
+																"$item": "title"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "size",
+															"tag": "p",
+															"text": {
+																"$item": "size"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "description",
+															"tag": "p",
+															"text": {
+																"$item": "description"
+															}
+														}
+													]
 												},
 												{
 													"kind": "element",
@@ -206,22 +232,6 @@
 															}
 														}
 													]
-												},
-												{
-													"kind": "text",
-													"id": "md-size",
-													"tag": "p",
-													"text": {
-														"$item": "size"
-													}
-												},
-												{
-													"kind": "text",
-													"id": "md-description",
-													"tag": "p",
-													"text": {
-														"$item": "description"
-													}
 												}
 											]
 										}
@@ -277,15 +287,18 @@
 			"label": "File row",
 			"styleControls": [
 				"paddingBlock",
-				"paddingInline"
-			]
+				"paddingInline",
+				"gap"
+			],
+			"list": "files"
 		},
 		"fileDetails": {
 			"nodeId": "fileDetails",
 			"label": "File details",
 			"styleControls": [
 				"rowGap"
-			]
+			],
+			"list": "files"
 		},
 		"tile": {
 			"nodeId": "tile",
@@ -302,8 +315,10 @@
 				"transitionDuration",
 				"transitionEasing",
 				"width",
-				"height"
-			]
+				"height",
+				"color"
+			],
+			"list": "files"
 		},
 		"title": {
 			"nodeId": "title",
@@ -311,7 +326,26 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "files"
+		},
+		"size": {
+			"nodeId": "size",
+			"label": "File size",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "files"
+		},
+		"description": {
+			"nodeId": "description",
+			"label": "File description",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "files"
 		}
 	},
 	"variantAxes": {
@@ -328,6 +362,19 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "File list"
+				},
+				"grid": {
+					"label": "Columns"
 				}
 			}
 		}

@@ -19,13 +19,15 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
 			"default": "Contact details",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 180
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -66,7 +68,43 @@
 			"default": "A sentence on the best way to reach you and how soon you reply.",
 			"multiline": true,
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 520
+		},
+		"iconPlacement": {
+			"type": "enum",
+			"label": "Icons",
+			"default": "side",
+			"options": [
+				{
+					"value": "side",
+					"label": "Beside the details"
+				},
+				{
+					"value": "above",
+					"label": "Above the details"
+				},
+				{
+					"value": "hidden",
+					"label": "Hide"
+				}
+			],
+			"group": "Display",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "columns"
+					},
+					"value": "above"
+				}
+			]
+		},
+		"showRules": {
+			"type": "boolean",
+			"label": "Dividing lines",
+			"default": true,
+			"group": "Display"
 		},
 		"items": {
 			"type": "list",
@@ -81,12 +119,14 @@
 				"label": {
 					"type": "string",
 					"label": "Label",
-					"default": "Email"
+					"default": "Email",
+					"maxLength": 80
 				},
 				"value": {
 					"type": "string",
 					"label": "Value",
-					"default": ""
+					"default": "",
+					"maxLength": 300
 				},
 				"link": {
 					"type": "link",
@@ -147,7 +187,8 @@
 			"type": "string",
 			"label": "Action label",
 			"default": "",
-			"group": "Action"
+			"group": "Action",
+			"maxLength": 80
 		},
 		"actionLink": {
 			"type": "link",
@@ -156,6 +197,26 @@
 				"type": "none",
 				"target": ""
 			},
+			"group": "Action"
+		},
+		"actionStyle": {
+			"type": "enum",
+			"label": "Action style",
+			"default": "primary",
+			"options": [
+				{
+					"value": "primary",
+					"label": "Filled button"
+				},
+				{
+					"value": "secondary",
+					"label": "Outlined button"
+				},
+				{
+					"value": "link",
+					"label": "Text link"
+				}
+			],
 			"group": "Action"
 		}
 	},
@@ -394,6 +455,24 @@
 				"background"
 			],
 			"list": "items"
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Label",
+			"styleControls": [
+				"color",
+				"textStyle"
+			],
+			"list": "items"
+		},
+		"value": {
+			"nodeId": "value",
+			"label": "Contact details",
+			"styleControls": [
+				"color",
+				"textStyle"
+			],
+			"list": "items"
 		}
 	},
 	"handles": [
@@ -424,6 +503,25 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Text beside details"
+				},
+				"details-first": {
+					"label": "Details beside text"
+				},
+				"stacked": {
+					"label": "Stacked list"
+				},
+				"columns": {
+					"label": "Columns"
 				}
 			}
 		}

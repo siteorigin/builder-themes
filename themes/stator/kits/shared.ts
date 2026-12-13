@@ -1,4 +1,5 @@
 import type { ContentBuilder } from '@catalogue/content-dsl';
+import { paragraphs } from '../rich';
 
 /**
  * Elements (a callout, a facts sheet, a code block, store buttons) are not sections: they take no page gutter of their
@@ -15,16 +16,31 @@ export function inSection(b: ContentBuilder, children: string[], tone: 'default'
   });
 }
 
-/**
- * A kit's contact form: a name, an email, a topic chosen from the kit's own list and a message, with the
- * kit's heading, lead and addresses, arranged the way the kit's Contact page asks for. Every kit writes its own, so no product's questions reach another's Contact page.
- */
-export function contactForm(
-  b: ContentBuilder,
-  form: { heading: string; lead: string; contacts?: Array<[label: string, email: string]>; /** The address to use while the form is not connected, when none is listed beside it. */ instead?: string; emailLabel?: string; topics: Array<[label: string, value: string]>; message: string; extra?: Array<{ label: string; name: string }>; /** What the topic is asked as, when not by that name. */ topicLabel?: string; /** What is asked first: the topic, as choices to tick, or the question whole (the topic, then the message). */ first?: 'topic' | 'question' },
-  /** How the page is arranged: the form's tone and layout, and Heading 1 where the form opens the page. */
-  look: { tone?: 'default' | 'muted' | 'stage'; layout?: 'default' | 'split' | 'centered' | 'page' | 'options' | 'prompt' | 'handover'; title?: boolean; /** Handover: what its two groups and its reply are headed, and the reply. */ handover?: { firstHeading: string; secondHeading: string; replyHeading: string; replyText: string } } = {}
-): string {
+interface ContactCopy {
+  heading: string;
+  lead: string;
+  privacy: string;
+  contacts?: Array<[label: string, email: string]>;
+  /** Where to write while the form is disconnected and there are no listed contacts. */
+  instead?: string;
+  emailLabel?: string;
+  topics: Array<[label: string, value: string]>;
+  topicLabel?: string;
+  message: string;
+  extra?: Array<{ label: string; name: string }>;
+  /** Open with radio buttons, or ask the full question (topic and message) before the visitor’s details. */
+  first?: 'topic' | 'question';
+}
+
+interface ContactLayout {
+  tone?: 'default' | 'muted' | 'inverse' | 'stage';
+  layout?: 'default' | 'split' | 'centered' | 'page' | 'options' | 'prompt' | 'handover';
+  title?: boolean;
+  handover?: { firstHeading: string; secondHeading: string; replyHeading: string; replyText: string };
+}
+
+/** Each kit supplies its own questions, contact addresses and notice about the answers. */
+export function contactForm(b: ContentBuilder, form: ContactCopy, look: ContactLayout = {}): string {
   const asked = [
     { label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
     { label: form.emailLabel ?? 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
@@ -49,7 +65,9 @@ export function contactForm(
     ...(look.handover ?? {}),
     contacts: (form.contacts ?? []).map(([label, email], i) => ({ id: `address-${i + 1}`, label, value: email, link: { type: 'email', target: email } })),
     ...(form.instead ? { insteadLabel: form.instead, insteadLink: { type: 'email', target: form.instead } } : {}),
-    fields, endpoint: '',
+    fields,
+    privacyNotice: paragraphs(form.privacy),
+    endpoint: '',
     accessKey: ''
   }, { variant: { tone: look.tone ?? 'muted', layout: look.layout ?? 'default' } });
 }

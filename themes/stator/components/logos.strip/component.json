@@ -102,6 +102,15 @@
 					"value": "standard",
 					"label": "Standard"
 				}
+			],
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "ticker"
+					}
+				}
 			]
 		},
 		"direction": {
@@ -116,6 +125,15 @@
 				{
 					"value": "end",
 					"label": "Toward the end"
+				}
+			],
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "ticker"
+					}
 				}
 			]
 		}
@@ -311,5 +329,154 @@
 			"of": 12,
 			"sizing": "space"
 		}
-	]
+	],
+	"shownWhen": {
+		"logos.name": {
+			"lacks": [
+				"logos.logo"
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"logos",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"logos__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"logos__heading-rail"
+						],
+						"part": "headingRail",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"logos__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.72
+									}
+								},
+								"text": {
+									"prop": "heading"
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"logos__stage"
+						],
+						"part": "logoStage",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"logos__viewport"
+								],
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"logos__track"
+										],
+										"children": [
+											{
+												"tag": "ul",
+												"classes": [
+													"logos__row"
+												],
+												"part": "row",
+												"children": [
+													{
+														"tag": "li",
+														"classes": [
+															"logos__item"
+														],
+														"each": "logos",
+														"children": [
+															{
+																"tag": "span",
+																"classes": [
+																	"logos__wordmark"
+																],
+																"part": "wordmark",
+																"rules": {
+																	"base": {
+																		"textStyle": "text.h3",
+																		"color": {
+																			"token": "color.muted"
+																		}
+																	},
+																	"tone-inverse": {
+																		"color": {
+																			"token": "color.on-inverse"
+																		},
+																		"opacity": 0.72
+																	}
+																},
+																"text": {
+																	"field": "name"
+																}
+															}
+														]
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
+	}
 }

@@ -10,6 +10,7 @@ import { copyFileSync, cpSync, mkdtempSync, readFileSync, renameSync, rmSync, sy
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { PACK_MANIFEST, type PackManifest } from '@catalogue/pack';
+import { CATALOGUE_PICTURE_LIMITS } from '@catalogue/catalogue-index';
 import { coverFile, coverPixels, type KitCover } from '@catalogue/content';
 import { COVERS_INDEX, writeCovers } from '@builder-scripts/packs/previews';
 import { listThemes } from '@catalogue/index';
@@ -213,7 +214,7 @@ describe('the release record', () => {
   const sha256 = (b: Buffer) => createHash('sha256').update(b).digest('hex');
   type Kit = NonNullable<PackManifest['siteKits']>[number];
   /** A cover as covers.json lists it. */
-  type Listed = KitCover & { size: number; sha256: string };
+  type Listed = Omit<KitCover, 'sizes'> & { size: number; sha256: string };
 
   /** The smallest WebP of the size given, carrying `mark` in a chunk of its own so no two covers are the same bytes. */
   const marked = (width: number, height: number, mark: string) => {
@@ -252,13 +253,14 @@ describe('the release record', () => {
             const at = coverFile(kit.id, p.key, viewport, variation);
             bytes.set(at, marked(width, height, at));
             const shown = `${kit.name}: its ${p.title} page, ${viewport === 'desktop' ? 'at desktop width' : 'on a phone'}`;
-            list.push({ kit: kit.id, page: p.key, viewport, ...(variation ? { variation } : {}), file: at, width, height, alt: variation ? `${shown}, in ${variation}.` : `${shown}.` });
+            list.push({ kit: kit.id, page: p.key, viewport, ...(variation ? { variation } : {}), file: at, width, height, sizes: [], alt: variation ? `${shown}, in ${variation}.` : `${shown}.` });
           }
     }
     const pictures = temp('so-sopack-pictures-');
     const release = { id: theme.id, version: manifest.version, digest: packed.manifestDigest };
     writeCovers(pictures, { list, bytes, count: list.length, weight: 0, drawn: list.length }, release);
-    const listed = (JSON.parse(readFileSync(join(pictures, COVERS_INDEX), 'utf8')) as { covers: Listed[] }).covers;
+    // A release record lists a picture at its full size alone, not the smaller sizes the Builder makes beside it.
+    const listed = (JSON.parse(readFileSync(join(pictures, COVERS_INDEX), 'utf8')) as { covers: (Listed & Pick<KitCover, 'sizes'>)[] }).covers.map(({ sizes: _sizes, ...c }) => c);
     /** The covers beside the release with covers.json listing `change(listed)` instead, put back afterwards. */
     const coversWith = (change: (covers: Listed[]) => unknown[], offers = releaseOffers(manifest), named = release) => {
       const index = join(pictures, COVERS_INDEX);
@@ -295,9 +297,9 @@ describe('the release record', () => {
     const offers = releaseOffers(manifest);
     const covers = releaseCovers(pictures, release, offers);
     expect(offers.siteKits.map((k) => [k.id, k.siteTypes, k.home, k.pages.map((p) => p.key)])).toEqual([
-      ['business', ['business'], 'home', ['home', 'about', 'contact']],
-      ['studio', ['portfolio', 'business'], 'home', ['home', 'work', 'process', 'about', 'contact']],
-      ['journal', ['publication', 'personal'], 'home', ['home', 'about', 'contact']]
+      ['business', ['business'], 'home', ['home', 'first-visit', 'one-room', 'whole-house', 'about', 'contact']],
+      ['studio', ['portfolio', 'business'], 'home', ['home', 'work', 'light-study', 'process', 'about', 'open-studio', 'contact']],
+      ['journal', ['publication', 'personal'], 'home', ['home', 'at-home', 'about', 'write-for-us', 'contact']]
     ]);
     const business = manifest.siteKits!.find((k) => k.id === 'business')!;
     expect(offers.siteKits.map(({ id, name, description, tags, pages, samplePictures }) => ({ id, name, description, tags, pages, samplePictures }))).toEqual(
@@ -307,13 +309,13 @@ describe('the release record', () => {
     for (const kit of offers.siteKits) expect(kit.variation, kit.id).toBe(manifest.siteKits!.find((k) => k.id === kit.id)!.variation);
     expect(offers.defaultKit).toBe('business');
     expect(offers.styleVariations.map((v) => v.id)).toEqual(['night', 'dusk', 'terracotta', 'mono', 'harbour']);
-    // Surface, ink and accent, as the Builder's picker shows an installed theme's variations.
-    expect(offers.styleVariations[0]).toEqual({ id: 'night', name: 'Night', swatches: ['#10231f', '#eef2e8', '#e6b672'] });
+    // Surface, ink, primary and accent, as the Builder's picker shows an installed theme's variations.
+    expect(offers.styleVariations[0]).toEqual({ id: 'night', name: 'Night', swatches: ['#10231f', '#eef2e8', '#b4e8ce', '#e6b672'] });
     expect(offers.fonts).toEqual(['Inter', 'Fraunces', 'Lora']);
     // Every page of every kit on both screens, in its own style and in each of the theme's others (five for Business,
     // four for Studio and Journal, each made in one of them), in the Builder's order, each the bytes beside the release
     // that covers.json lists.
-    expect(covers).toHaveLength(2 * (3 * 6 + 5 * 5 + 3 * 5));
+    expect(covers).toHaveLength(2 * (6 * 6 + 7 * 5 + 5 * 5));
     expect(covers.slice(0, 2).map((c) => [c.kit, c.page, c.viewport, c.variation, c.file, c.width, c.height])).toEqual([
       ['business', 'home', 'desktop', undefined, 'covers/desktop.business.home.webp', 2560, 1600],
       ['business', 'home', 'phone', undefined, 'covers/phone.business.home.webp', 780, 1688]
@@ -340,7 +342,7 @@ describe('the release record', () => {
     expect(() => releaseOffers(away)).toThrow('The Studio site kit (studio) has no Home page');
     // Home is the page at /, whatever its key and wherever it comes in the kit.
     const start = releaseOffers(studio(manifest, (k) => ({ pages: [k.pages[1], { ...k.pages[0], key: 'start' }, ...k.pages.slice(2)] })));
-    expect(start.siteKits[1]).toMatchObject({ home: 'start', pages: [{ key: 'work' }, { key: 'start' }, { key: 'process' }, { key: 'about' }, { key: 'contact' }] });
+    expect(start.siteKits[1]).toMatchObject({ home: 'start', pages: [{ key: 'work' }, { key: 'start' }, { key: 'light-study' }, { key: 'process' }, { key: 'about' }, { key: 'open-studio' }, { key: 'contact' }] });
     // Of another release, or another build of this one.
     expect(() => releaseCovers(pictures, { ...release, digest: '0'.repeat(64) }, releaseOffers(manifest))).toThrow(/covers\.json is of foundation .*, not this release/);
     // One byte changed, its size kept.
@@ -417,12 +419,14 @@ describe('the release record', () => {
       const bare = marked(width, height, '').length;
       return marked(width, height, 'x'.repeat(total - bare));
     };
-    // As heavy as a cover may be on each screen, and just over (a chunk's length is even).
-    expect(weighing('desktop', 256 * 1024)).toHaveLength(256 * 1024);
-    expect(() => replaced(0, weighing('desktop', 256 * 1024))).not.toThrow();
-    expect(() => replaced(0, weighing('desktop', 256 * 1024 + 2))).toThrow(`${listed[0].file} weighs ${256 * 1024 + 2} bytes, more than the ${256 * 1024} a desktop cover may.`);
-    expect(() => replaced(1, weighing('phone', 128 * 1024))).not.toThrow();
-    expect(() => replaced(1, weighing('phone', 128 * 1024 + 2))).toThrow(`${listed[1].file} weighs ${128 * 1024 + 2} bytes, more than the ${128 * 1024} a phone cover may.`);
+    // A detailed photograph weighs what it weighs: a cover is taken up to what the app fetches for one picture, on either
+    // screen, and refused just over it (a chunk's length is even).
+    const most = CATALOGUE_PICTURE_LIMITS.bytes;
+    for (const [at, viewport] of [[0, 'desktop'], [1, 'phone']] as const) {
+      expect(() => replaced(at, weighing(viewport, 600 * 1024))).not.toThrow();
+      expect(() => replaced(at, weighing(viewport, most))).not.toThrow();
+      expect(() => replaced(at, weighing(viewport, most + 2))).toThrow(`${listed[at].file} weighs ${most + 2} bytes, more than the ${most} the app fetches for one picture.`);
+    }
     // Not a WebP, a RIFF file of another kind, one cut short inside the chunk that says its size, and one longer than its
     // RIFF header says.
     const png = Buffer.from(original);
@@ -492,9 +496,9 @@ describe('the release record', () => {
     expect(() => coversWith((c) => c.filter((x) => x.variation !== 'harbour'))).toThrow('The Business site kit (business) has no desktop or phone cover of its Home page (home) in the Harbour style (harbour)');
     expect(() => coversWith((c) => c.filter((x) => x.kit !== 'studio' || x.variation === undefined))).toThrow('The Studio site kit (studio) has no desktop or phone cover of its Home page (home) in the Night style (night)');
     // A kit made in one of the theme's styles is drawn in the others, never again in its own.
-    expect(coversWith((c) => c, offers).filter((c) => c.kit === 'studio')).toHaveLength(2 * 5 * 5);
+    expect(coversWith((c) => c, offers).filter((c) => c.kit === 'studio')).toHaveLength(2 * 7 * 5);
     const night = releaseOffers({ ...manifest, siteKits: manifest.siteKits!.map((k) => (k.id === 'business' ? { ...k, variation: 'night' } : k)) });
-    expect(coversWith((c) => c.filter((x) => !(x.kit === 'business' && x.variation === 'night')), night).filter((c) => c.kit === 'business')).toHaveLength(2 * 3 * 5);
+    expect(coversWith((c) => c.filter((x) => !(x.kit === 'business' && x.variation === 'night')), night).filter((c) => c.kit === 'business')).toHaveLength(2 * 6 * 5);
     expect(() => coversWith((c) => c, night)).toThrow('covers.json lists a cover of business/home in the style "night", which is not one of the theme\'s other style variations.');
     const covers = releaseCovers(pictures, release, offers);
     const all = { ...offers, covers };

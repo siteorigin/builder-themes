@@ -1577,5 +1577,710 @@
 				}
 			}
 		}
+	},
+	"compact": {
+		"props": {
+			"siteName": "Alder House",
+			"descriptor": "Country house hotel",
+			"links": [
+				{
+					"id": "n1",
+					"label": "Rooms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Garden Room",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms/garden"
+					},
+					"sub": true
+				},
+				{
+					"id": "n3",
+					"label": "Valley Room",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms/valley"
+					},
+					"sub": true
+				},
+				{
+					"id": "n4",
+					"label": "Loft Suite",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms/loft"
+					},
+					"sub": true
+				},
+				{
+					"id": "n5",
+					"label": "Eat and drink",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/dining"
+					}
+				},
+				{
+					"id": "n6",
+					"label": "The valley",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/valley"
+					}
+				},
+				{
+					"id": "n7",
+					"label": "Arrival",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/arrival"
+					}
+				},
+				{
+					"id": "n8",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			],
+			"ctaLabel": "Request availability",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			},
+			"compactMenu": true
+		}
+	},
+	"large-logo": {
+		"props": {
+			"siteName": "Alder House",
+			"descriptor": "Country house hotel",
+			"links": [
+				{
+					"id": "n1",
+					"label": "Rooms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Eat and drink",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/dining"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "The valley",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/valley"
+					}
+				},
+				{
+					"id": "n4",
+					"label": "Arrival",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/arrival"
+					}
+				},
+				{
+					"id": "n5",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			],
+			"ctaLabel": "Request availability",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			},
+			"logoSize": "large",
+			"logo": {
+				"assetId": "@media:sw-bed-double",
+				"alt": "The sleeping rooms"
+			},
+			"showSiteName": false
+		}
+	},
+	"small-logo-name": {
+		"props": {
+			"siteName": "Alder House",
+			"descriptor": "Country house hotel",
+			"links": [
+				{
+					"id": "n1",
+					"label": "Rooms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Eat and drink",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/dining"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "The valley",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/valley"
+					}
+				},
+				{
+					"id": "n4",
+					"label": "Arrival",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/arrival"
+					}
+				},
+				{
+					"id": "n5",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			],
+			"ctaLabel": "Request availability",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			},
+			"logoSize": "small",
+			"logo": {
+				"assetId": "@media:sw-bed-double",
+				"alt": "Alder House"
+			},
+			"showSiteName": true
+		}
+	},
+	"missing-logo": {
+		"props": {
+			"siteName": "",
+			"showSiteName": false,
+			"logo": {
+				"assetId": null,
+				"alt": ""
+			},
+			"ctaLabel": "Ask",
+			"ctaLink": {
+				"type": "none",
+				"target": ""
+			},
+			"links": [
+				{
+					"id": "n1",
+					"label": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Ask",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					},
+					"sub": true
+				}
+			]
+		}
+	},
+	"unlabelled": {
+		"props": {
+			"siteName": "",
+			"ctaLabel": "",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			},
+			"links": [
+				{
+					"id": "n1",
+					"label": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			]
+		}
+	},
+	"full-menu": {
+		"props": {
+			"siteName": "Alder House",
+			"descriptor": "Country house hotel",
+			"links": [
+				{
+					"id": "m0",
+					"label": "River house",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/places/0"
+					},
+					"sub": false
+				},
+				{
+					"id": "m1",
+					"label": "Room details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/places/1"
+					},
+					"sub": true
+				},
+				{
+					"id": "m2",
+					"label": "Access and arrival",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/places/2"
+					},
+					"sub": true
+				},
+				{
+					"id": "m3",
+					"label": "Local walks",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/places/3"
+					},
+					"sub": true
+				},
+				{
+					"id": "m4",
+					"label": "Mill cottage",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/places/4"
+					},
+					"sub": false
+				},
+				{
+					"id": "m5",
+					"label": "Room details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/places/5"
+					},
+					"sub": true
+				},
+				{
+					"id": "m6",
+					"label": "Access and arrival",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/places/6"
+					},
+					"sub": true
+				},
+				{
+					"id": "m7",
+					"label": "Local walks",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/places/7"
+					},
+					"sub": true
+				},
+				{
+					"id": "m8",
+					"label": "Old school",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/places/8"
+					},
+					"sub": false
+				},
+				{
+					"id": "m9",
+					"label": "Room details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/places/9"
+					},
+					"sub": true
+				},
+				{
+					"id": "m10",
+					"label": "Access and arrival",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/places/10"
+					},
+					"sub": true
+				},
+				{
+					"id": "m11",
+					"label": "Local walks",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/places/11"
+					},
+					"sub": true
+				},
+				{
+					"id": "m12",
+					"label": "Garden lodge",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/places/12"
+					},
+					"sub": false
+				},
+				{
+					"id": "m13",
+					"label": "Room details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/places/13"
+					},
+					"sub": true
+				},
+				{
+					"id": "m14",
+					"label": "Access and arrival",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/places/14"
+					},
+					"sub": true
+				},
+				{
+					"id": "m15",
+					"label": "Local walks",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/places/15"
+					},
+					"sub": true
+				},
+				{
+					"id": "m16",
+					"label": "Half-way barn",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/places/16"
+					},
+					"sub": false
+				},
+				{
+					"id": "m17",
+					"label": "Room details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/places/17"
+					},
+					"sub": true
+				},
+				{
+					"id": "m18",
+					"label": "Access and arrival",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/places/18"
+					},
+					"sub": true
+				},
+				{
+					"id": "m19",
+					"label": "Local walks",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/places/19"
+					},
+					"sub": true
+				},
+				{
+					"id": "m20",
+					"label": "Coach house",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/places/20"
+					},
+					"sub": false
+				},
+				{
+					"id": "m21",
+					"label": "Room details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/places/21"
+					},
+					"sub": true
+				},
+				{
+					"id": "m22",
+					"label": "Access and arrival",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/places/22"
+					},
+					"sub": true
+				},
+				{
+					"id": "m23",
+					"label": "Local walks",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/places/23"
+					},
+					"sub": true
+				},
+				{
+					"id": "m24",
+					"label": "Harbour rooms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/places/24"
+					},
+					"sub": false
+				},
+				{
+					"id": "m25",
+					"label": "Room details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/places/25"
+					},
+					"sub": true
+				},
+				{
+					"id": "m26",
+					"label": "Access and arrival",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/places/26"
+					},
+					"sub": true
+				},
+				{
+					"id": "m27",
+					"label": "Local walks",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/places/27"
+					},
+					"sub": true
+				},
+				{
+					"id": "m28",
+					"label": "Dairy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/places/28"
+					},
+					"sub": false
+				},
+				{
+					"id": "m29",
+					"label": "Room details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/places/29"
+					},
+					"sub": true
+				},
+				{
+					"id": "m30",
+					"label": "Access and arrival",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/places/30"
+					},
+					"sub": true
+				},
+				{
+					"id": "m31",
+					"label": "Local walks",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/places/31"
+					},
+					"sub": true
+				},
+				{
+					"id": "m32",
+					"label": "Gatehouse",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/places/32"
+					},
+					"sub": false
+				},
+				{
+					"id": "m33",
+					"label": "Room details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/places/33"
+					},
+					"sub": true
+				},
+				{
+					"id": "m34",
+					"label": "Access and arrival",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/places/34"
+					},
+					"sub": true
+				},
+				{
+					"id": "m35",
+					"label": "Local walks",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/places/35"
+					},
+					"sub": true
+				},
+				{
+					"id": "m36",
+					"label": "Station rooms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/places/36"
+					},
+					"sub": false
+				},
+				{
+					"id": "m37",
+					"label": "Room details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/places/37"
+					},
+					"sub": true
+				},
+				{
+					"id": "m38",
+					"label": "Access and arrival",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/places/38"
+					},
+					"sub": true
+				},
+				{
+					"id": "m39",
+					"label": "Local walks",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/places/39"
+					},
+					"sub": true
+				}
+			],
+			"ctaLabel": "Request availability",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			}
+		}
+	},
+	"many-groups": {
+		"props": {
+			"siteName": "Walks",
+			"links": [
+				{
+					"id": "n0",
+					"label": "Trips",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tour/0"
+					},
+					"sub": false
+				},
+				{
+					"id": "n1",
+					"label": "Afternoon tickets",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tour/1"
+					},
+					"sub": true
+				},
+				{
+					"id": "n2",
+					"label": "Day walks",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tour/2"
+					},
+					"sub": false
+				},
+				{
+					"id": "n3",
+					"label": "The river path",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tour/3"
+					},
+					"sub": true
+				},
+				{
+					"id": "n4",
+					"label": "Weekends",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tour/4"
+					},
+					"sub": false
+				},
+				{
+					"id": "n5",
+					"label": "Walk the length of the ridge",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tour/5"
+					},
+					"sub": true
+				},
+				{
+					"id": "n6",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tour/6"
+					},
+					"sub": false
+				},
+				{
+					"id": "n7",
+					"label": "Get directions",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tour/7"
+					},
+					"sub": true
+				}
+			]
+		}
 	}
 }

@@ -37,5 +37,20 @@
 				"color"
 			]
 		}
+	},
+	"variantAxes": {
+		"size": {
+			"label": "Price size",
+			"prop": "variant_size",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Lead text"
+				},
+				"compact": {
+					"label": "Body text"
+				}
+			}
+		}
 	}
 }

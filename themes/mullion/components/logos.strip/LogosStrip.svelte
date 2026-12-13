@@ -10,7 +10,8 @@
 
 	let {
 		heading = 'Worked with',
-		logos,
+		logos = [],
+		so_editing,
 		variant_tone = 'default',
 		variant_layout = 'wrap',
 		so_text,
@@ -21,9 +22,11 @@
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
-
+	// A blank entry has no credit to show. Keep the heading available while editing the list.
+	const populated = $derived(Array.isArray(logos) && logos.some((entry) => has(entry?.name) || has(entry?.logo)));
 </script>
 
+{#if populated || so_editing === true}
 <section
 	class={[
 		'logos',
@@ -42,23 +45,27 @@
 			</div>
 		{/if}
 		{#if has(logos)}
-			<ul class={['logos__row', so_o?.row]}>
+			<ul role="list" class={['logos__row', so_o?.row]}>
 				{#each logos as logo (logo.id)}
-					<li class="logos__item">
-						{#if has(logo.logo)}
-							<SoImage image={logo.logo} fallbackAlt={logo.name} sizes="auto, 100vw" class={['logos__image', so_o?.logo, so_oi?.[logo.id]?.logo]} />
-						{:else}
-							<span data-so-text={so_text?.('logos.name', logo.id)} class={['logos__wordmark', so_o?.wordmark, so_oi?.[logo.id]?.wordmark]}>{logo.name}</span>
-						{/if}
-					</li>
+					{#if has(logo.logo) || has(logo.name) || so_editing === true}
+						<li class="logos__item">
+							{#if has(logo.logo)}
+								<SoImage image={logo.logo} fallbackAlt={logo.name} sizes="auto, 18rem" class={['logos__image', so_o?.logo, so_oi?.[logo.id]?.logo]} />
+							{:else}
+								<span data-so-text={so_text?.('logos.name', logo.id)} class={['logos__wordmark', so_o?.wordmark, so_oi?.[logo.id]?.wordmark]}>{logo.name}</span>
+							{/if}
+						</li>
+					{/if}
 				{/each}
 			</ul>
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	.logos {
+		container-type: inline-size;
 		/* Its small pictures are never mounted, whatever the look does with photographs. */
 		--so-space-mount: 0px;
 		--so-color-mount: transparent;
@@ -108,6 +115,7 @@
 
 	/* The Logo row part: names and marks flowing on one baseline, as far apart as they need to be. */
 	.logos__row {
+		--logos-scale: 1;
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
@@ -123,8 +131,8 @@
 	   needs a light version from the owner on the dark tone; a filter that guessed would turn a solid ground white. */
 	:where(.logos__item) :global(.logos__image) {
 		width: auto;
-		max-width: 9rem;
-		height: var(--so-space-xl);
+		max-width: min(100%, 9rem * var(--logos-scale));
+		height: calc(var(--so-space-xl) * var(--logos-scale));
 		object-fit: contain;
 		filter: grayscale(1);
 	}
@@ -141,15 +149,16 @@
 	/* The ruled layout: each name on a hairline of its own, in as many columns as fit. */
 	:where(.logos--layout-ruled) .logos__row {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
 		gap: 0 var(--so-grid-gutter);
 	}
 	:where(.logos--layout-ruled) .logos__item {
 		min-height: var(--so-space-3xl);
+		padding-block: var(--so-space-xs);
 		border-block-end: 1px solid var(--logos-rule);
 	}
 
-	@media (min-width: 1024px) {
+	@container (min-width: 58rem) {
 		.logos__inner {
 			--logos-columns: max(2, var(--so-grid-columns));
 			--logos-rail: round(max(1, min(var(--logos-columns) - 1, var(--logos-columns) * var(--logos-split) / 12)), 1);

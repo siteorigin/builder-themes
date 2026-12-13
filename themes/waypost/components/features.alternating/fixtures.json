@@ -1176,7 +1176,7 @@
 			"layout": "daylight"
 		},
 		"overrides": {
-			"rowImage": {
+			"daylightImage": {
 				"base": {
 					"aspectRatio": "3/2"
 				}
@@ -1255,16 +1255,16 @@
 					"paddingInline": "24px"
 				}
 			},
-			"rowImage": {
-				"base": {
-					"aspectRatio": "3/4"
-				}
-			},
 			"rows": {
 				"base": {
 					"var:copyShare": 7,
 					"var:daylightPictureWidth": 42,
 					"var:daylightHeightScale": 115
+				}
+			},
+			"daylightImage": {
+				"base": {
+					"aspectRatio": "3/4"
 				}
 			}
 		}
@@ -1315,6 +1315,473 @@
 					"var:copyShare": 8
 				}
 			}
+		}
+	},
+	"daylight-five": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Along the lane and back again",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Label 1",
+					"title": "Row 1",
+					"text": "A sentence or two about row 1, to show six rows in a column.",
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "Row 1"
+					},
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Label 2",
+					"title": "Row 2",
+					"text": "A sentence or two about row 2, to show six rows in a column.",
+					"image": {
+						"assetId": "@media:alder-lounge",
+						"alt": "Row 2"
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "Label 3",
+					"title": "Row 3",
+					"text": "A sentence or two about row 3, to show six rows in a column.",
+					"image": {
+						"assetId": "@media:alder-dining",
+						"alt": "Row 3"
+					},
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"eyebrow": "Label 4",
+					"title": "Row 4",
+					"text": "A sentence or two about row 4, to show six rows in a column.",
+					"image": {
+						"assetId": "@media:alder-valley-2",
+						"alt": "Row 4"
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"eyebrow": "Label 5",
+					"title": "Row 5",
+					"text": "A sentence or two about row 5, to show six rows in a column.",
+					"image": {
+						"assetId": "@media:alder-loft-1",
+						"alt": "Row 5"
+					},
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"enlarge": true
+		},
+		"variants": {
+			"layout": "daylight",
+			"tone": "muted"
+		}
+	},
+	"daylight-stack": {
+		"props": {
+			"eyebrow": "Alder House",
+			"heading": "Rooms and spaces worth a closer look",
+			"lead": "A few of the places guests spend most of their time at Alder House.",
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "The rooms",
+					"title": "The Valley Room",
+					"text": "A wide bed, linen curtains and a window seat looking over the river valley.",
+					"image": {
+						"assetId": "@media:alder-valley-1",
+						"alt": "Valley Room bed"
+					},
+					"side": "end",
+					"linkLabel": "See the room",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms/valley"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "The garden",
+					"title": "The walled garden",
+					"text": "Clipped hedges, a gravel path and a bench that catches the afternoon sun.",
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "The walled garden"
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "Breakfast",
+					"title": "The breakfast room",
+					"text": "One long oak table, window seats over the garden and breakfast until late morning.",
+					"image": {
+						"assetId": "@media:alder-dining",
+						"alt": "The breakfast room"
+					},
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"stackPictures": true,
+			"enlarge": true
+		},
+		"variants": {
+			"layout": "daylight",
+			"tone": "inverse"
+		}
+	},
+	"daylight-unfinished": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "",
+					"title": "",
+					"text": "",
+					"image": {
+						"assetId": "@media:alder-valley-1",
+						"alt": "Valley Room bed"
+					},
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "second",
+					"title": "The garden",
+					"text": "A path beyond the gate.",
+					"linkLabel": "Later"
+				},
+				{
+					"id": "empty",
+					"title": "",
+					"text": "",
+					"eyebrow": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "Breakfast",
+					"title": "The breakfast room",
+					"text": "One long oak table, window seats over the garden and breakfast until late morning.",
+					"image": {
+						"assetId": "@media:alder-dining",
+						"alt": "The breakfast room"
+					},
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "daylight"
+		}
+	},
+	"daylight-without-photos": {
+		"props": {
+			"eyebrow": "Stonewater Residences",
+			"heading": "What each plan includes",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Plan A",
+					"title": "One bedroom",
+					"text": "A compact plan with a south-facing living room.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Plan B",
+					"title": "Two bedrooms",
+					"text": "Two doubles and a study alcove.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "Plan C",
+					"title": "Three bedrooms",
+					"text": "A corner plan with a balcony.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "daylight",
+			"tone": "muted"
+		}
+	},
+	"blank": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "empty",
+					"title": "",
+					"text": "",
+					"eyebrow": "",
+					"linkLabel": "See the house",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"picture-first": {
+		"props": {
+			"eyebrow": "Alder House",
+			"heading": "Rooms and spaces worth a closer look",
+			"lead": "A few of the places guests spend most of their time at Alder House.",
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "The rooms",
+					"title": "The Valley Room",
+					"text": "A wide bed, linen curtains and a window seat looking over the river valley.",
+					"image": {
+						"assetId": "@media:alder-valley-1",
+						"alt": "Valley Room bed"
+					},
+					"side": "end",
+					"linkLabel": "See the room",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms/valley"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "The garden",
+					"title": "The walled garden",
+					"text": "Clipped hedges, a gravel path and a bench that catches the afternoon sun.",
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "The walled garden"
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "Breakfast",
+					"title": "The breakfast room",
+					"text": "One long oak table, window seats over the garden and breakfast until late morning.",
+					"image": {
+						"assetId": "@media:alder-dining",
+						"alt": "The breakfast room"
+					},
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"sequence": "start",
+			"showNumbers": false,
+			"enlarge": true
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"text-first": {
+		"props": {
+			"eyebrow": "Alder House",
+			"heading": "Rooms and spaces worth a closer look",
+			"lead": "A few of the places guests spend most of their time at Alder House.",
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "The rooms",
+					"title": "The Valley Room",
+					"text": "A wide bed, linen curtains and a window seat looking over the river valley.",
+					"image": {
+						"assetId": "@media:alder-valley-1",
+						"alt": "Valley Room bed"
+					},
+					"side": "end",
+					"linkLabel": "See the room",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms/valley"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "The garden",
+					"title": "The walled garden",
+					"text": "Clipped hedges, a gravel path and a bench that catches the afternoon sun.",
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "The walled garden"
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "Breakfast",
+					"title": "The breakfast room",
+					"text": "One long oak table, window seats over the garden and breakfast until late morning.",
+					"image": {
+						"assetId": "@media:alder-dining",
+						"alt": "The breakfast room"
+					},
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"sequence": "end",
+			"showWhole": true
+		},
+		"variants": {
+			"tone": "inverse",
+			"shape": "square"
+		}
+	},
+	"partial": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "",
+					"title": "",
+					"text": "",
+					"image": {
+						"assetId": "@media:alder-valley-1",
+						"alt": "Valley Room bed"
+					},
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "text",
+					"title": "",
+					"text": "Meet at the gate at 17:00."
+				},
+				{
+					"id": "plain",
+					"title": "Meet here",
+					"text": "Walk back along the ridge.",
+					"linkLabel": "Walk",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/walk"
+					}
+				},
+				{
+					"id": "label",
+					"title": "",
+					"eyebrow": "Meet at the market"
+				}
+			]
 		}
 	}
 }

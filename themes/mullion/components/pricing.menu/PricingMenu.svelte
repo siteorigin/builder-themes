@@ -1,9 +1,7 @@
 <script>
 	/**
-	 * Menu / price list as ruled rows: items grouped under their category, each a row with its name, a short description
-	 * and badges on the start side and its price on the one end edge, on a hairline. The category's name sits in a rail at
-	 * the start beside its rows, or, in the two-column layout, over them. Badges (GF, Vegan, 45 min) are plain words in a
-	 * line, not pills.
+	 * A price list ruled across the page. Each category heads a column or
+	 * sits beside its rows. A long list can start with links to its categories.
 	 */
 	import { has } from '../runtime/util.js';
 
@@ -12,7 +10,10 @@
 		heading = 'Price list',
 		headingLevel = 'h2',
 		lead = 'Prices include editing, a private gallery and a licence for personal use. Commercial licensing is quoted with the commission.',
+		showIndex = false,
+		indexLabel = 'Price categories',
 		items,
+		so_editing,
 		note = 'Prices are in US dollars and exclude travel beyond 40 km.',
 		variant_tone = 'default',
 		variant_layout = 'default',
@@ -24,11 +25,12 @@
 		class: className = ''
 	} = $props();
 
+	const prefix = $props.id();
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	/** Each category's heading sits one level below the section's (Heading 6 at most), so the page's outline skips none. */
+	// One level below the section, as the Builder writes it in the page outline.
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 	/** A value's words, a number a collection's field gives among them. */
-	const words = (value) => (value && (typeof value === 'string' || typeof value === 'number') ? String(value).trim() : '');
+	const words = (value) => ((typeof value === 'string' || typeof value === 'number') ? String(value).trim() : '');
 	/** An item's badges, each of the words between its commas (Arabic, Chinese and Japanese ones too). */
 	const badges = (tags) => words(tags).split(/[,،，、]/).map(words).filter(Boolean);
 	/**
@@ -49,16 +51,19 @@
 		}
 		return [plain, ...named].filter((g) => g.items.length);
 	});
+	const categories = $derived(groups.filter((group) => has(group.label)));
+	const indexed = $derived(showIndex && categories.length > 1);
+	const anchor = (group) => `price-${prefix}-${group.items[0].id}`;
 </script>
 
 <section
-	class={['menu', 'so-section', `menu--tone-${variant_tone}`, `menu--layout-${variant_layout}`, so_o?.root, className]}
+	class={['menu', 'so-section', `menu--tone-${variant_tone}`, `menu--layout-${variant_layout}`, !so_editing && !hasIntro && !has(groups) && !has(note) && 'menu--empty', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['menu__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['menu__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="menu__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['menu__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['menu__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
@@ -66,25 +71,34 @@
 			</div>
 		{/if}
 		{#if has(groups)}
+			{#if indexed}
+				<nav class={['menu__index', so_o?.index]} aria-label={has(indexLabel) ? indexLabel : heading || 'Price categories'}>
+					{#each categories as group (group.key)}
+						<a class="menu__jump so-link" href={`#${anchor(group)}`}>{group.label}</a>
+					{/each}
+				</nav>
+			{/if}
 			<div class={['menu__groups', groups.length === 1 && 'menu__groups--single', so_o?.groups]}>
 				{#each groups as group (group.key)}
 					<div class={['menu__group', !has(group.label) && 'menu__group--plain', so_o?.group]}>
 						{#if has(group.label)}
-							<svelte:element this={itemHeading} class={['menu__category', so_o?.category]}>{group.label}</svelte:element>
+							<svelte:element this={itemHeading} id={indexed ? anchor(group) : undefined} tabindex={indexed ? -1 : undefined} class={['menu__category', so_o?.category]}>{group.label}</svelte:element>
 						{/if}
 						<ul class="menu__items">
 							{#each group.items as item (item.id)}
 								<li class={['menu__item', so_o?.item]}>
-									<div class="menu__row">
-										{#if has(item.name)}<p data-so-text={so_text?.('items.name', item.id)} class={['menu__name', so_o?.name]}>{item.name}</p>{/if}
-										{#if has(item.price)}
-											<!-- A price reads in its own direction, so "$12–$15" never runs backwards in right-to-left text. -->
-											<p class={['menu__price', so_o?.price]}><bdi data-so-text={so_text?.('items.price', item.id)}>{item.price}</bdi></p>
-										{/if}
-									</div>
+									{#if has(item.name) || has(item.price)}
+										<div class="menu__row">
+											{#if has(item.name)}<p data-so-text={so_text?.('items.name', item.id)} class={['menu__name', so_o?.name]}>{item.name}</p>{/if}
+											{#if has(item.price)}
+												<!-- A price reads in its own direction, so "$12–$15" never runs backwards in right-to-left text. -->
+												<p class={['menu__price', so_o?.price]}><bdi data-so-text={so_text?.('items.price', item.id)}>{item.price}</bdi></p>
+											{/if}
+										</div>
+									{/if}
 									{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['menu__description', so_o?.description]}>{item.description}</p>{/if}
 									{#if has(badges(item.tags))}
-										<ul class="menu__badges">
+										<ul class={['menu__badges', so_o?.badges]}>
 											{#each badges(item.tags) as badge, i (i)}<li class="menu__badge"><bdi>{badge}</bdi></li>{/each}
 										</ul>
 									{/if}
@@ -121,7 +135,11 @@
 		color: var(--so-color-on-inverse);
 	}
 
+	.menu--empty {
+		display: none;
+	}
 	.menu__inner {
+		container: price-list / inline-size;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-2xl);
@@ -163,7 +181,7 @@
 		letter-spacing: var(--so-text-lead-tracking);
 		color: var(--menu-muted);
 	}
-	@media (min-width: 768px) {
+	@container price-list (width >= 40rem) {
 		.menu__intro {
 			grid-template-columns: repeat(12, minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
@@ -184,6 +202,23 @@
 		}
 	}
 
+	.menu__index {
+		display: flex;
+		flex-wrap: wrap;
+		column-gap: var(--so-space-lg);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-small-tracking);
+	}
+	.menu__jump {
+		min-width: min(44px, 100%);
+		min-height: 44px;
+		align-content: center;
+		color: inherit;
+	}
+
 	/* The groups run on from one another: each group's first hairline is the one that divides it from the last. */
 	/* How many of twelve columns a category takes beside its rows on desktop; a tablet gives it one more. */
 	.menu__groups {
@@ -199,9 +234,10 @@
 		align-content: start;
 		row-gap: var(--so-space-md);
 	}
-	/* The category's name is the same size as an item's, set in the heading weight: a label for the rows, not a title. */
+	/* Align the focus ring with the heading on a jump from the index. */
 	.menu__category {
-		padding-block-start: var(--so-space-lg);
+		align-self: start;
+		margin-block-start: var(--so-space-lg);
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
@@ -209,8 +245,14 @@
 		letter-spacing: var(--so-text-h3-tracking);
 		text-transform: var(--so-text-h3-transform, none);
 	}
+	@container price-list (width < 40rem) {
+		:where(.menu__group:first-child) .menu__category {
+			margin-block-start: 0;
+		}
+	}
 	/* One ruled column: a hairline above every row. */
 	.menu__items {
+		container: prices / inline-size;
 		display: block;
 	}
 	.menu__item {
@@ -245,7 +287,23 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-body-tracking);
 		font-variant-numeric: tabular-nums;
+		margin-inline-start: auto;
 		text-align: end;
+	}
+	/* A price set as a phrase can use the line below the name. */
+	@container prices (width < 26rem) {
+		.menu__row {
+			flex-wrap: wrap;
+			row-gap: var(--so-space-2xs);
+		}
+		.menu__name {
+			flex: 1 1 min(9em, 100%);
+		}
+		.menu__price {
+			max-width: 100%;
+			margin-inline-start: 0;
+			text-align: start;
+		}
 	}
 	.menu__description {
 		max-width: 34em;
@@ -284,14 +342,14 @@
 	}
 
 	/* From tablet the category stands at the start beside its rows. */
-	@media (min-width: 768px) {
+	@container price-list (width >= 40rem) {
 		.menu__group {
 			grid-template-columns: repeat(12, minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 		}
 		.menu__category {
 			grid-column: 1 / calc(var(--menu-category-split) + 2);
-			padding-block-start: var(--so-space-md);
+			margin-block-start: var(--so-space-md);
 		}
 		.menu__items {
 			grid-column: calc(var(--menu-category-split) + 2) / -1;
@@ -300,7 +358,7 @@
 			grid-column: 1 / -1;
 		}
 	}
-	@media (min-width: 1024px) {
+	@container price-list (width >= 58rem) {
 		.menu__category {
 			grid-column: 1 / calc(var(--menu-category-split) + 1);
 		}
@@ -311,8 +369,8 @@
 			grid-column: 1 / -1;
 		}
 	}
-	/* Two columns, each category over its rows: read down the first, then the second. Each column closes on its own hairline. */
-	@media (min-width: 768px) {
+	/* Two categories per row, each column closing on its own hairline. */
+	@container price-list (width >= 40rem) {
 		:where(.menu--layout-columns) .menu__groups {
 			display: grid;
 			grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -331,11 +389,23 @@
 		}
 		:where(.menu--layout-columns) .menu__category {
 			grid-column: 1;
-			padding-block-start: 0;
+			margin-block-start: 0;
 		}
 		:where(.menu--layout-columns) .menu__items {
 			grid-column: 1;
 			border-block-end: 1px solid var(--menu-rule);
+		}
+	}
+
+	@media print {
+		.menu__index {
+			display: none;
+		}
+		.menu__category {
+			break-after: avoid;
+		}
+		.menu__item {
+			break-inside: avoid;
 		}
 	}
 </style>

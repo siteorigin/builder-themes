@@ -561,7 +561,8 @@
 						}
 					}
 				]
-			}
+			},
+			"rowHeaders": false
 		}
 	},
 	"rtl": {
@@ -613,6 +614,2373 @@
 					}
 				]
 			}
+		}
+	},
+	"one-row": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "c0",
+						"label": "Appointment"
+					},
+					{
+						"id": "c1",
+						"label": "Length",
+						"align": "center"
+					},
+					{
+						"id": "c2",
+						"label": "Fee",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "r1",
+						"cells": {
+							"c0": [
+								{
+									"text": "Appointment"
+								}
+							],
+							"c1": [
+								{
+									"text": "60 min"
+								}
+							],
+							"c2": [
+								{
+									"text": "£65"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"empty": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "c0",
+						"label": "Appointment"
+					},
+					{
+						"id": "c1",
+						"label": "Length",
+						"align": "center"
+					},
+					{
+						"id": "c2",
+						"label": "Fee",
+						"align": "end"
+					}
+				],
+				"rows": []
+			},
+			"caption": "Fees"
+		}
+	},
+	"blank-row": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "c0",
+						"label": "Appointment"
+					},
+					{
+						"id": "c1",
+						"label": "Length",
+						"align": "center"
+					},
+					{
+						"id": "c2",
+						"label": "Fee",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "r1",
+						"cells": {
+							"c0": [
+								{
+									"text": "  "
+								}
+							],
+							"c1": [],
+							"c2": []
+						}
+					}
+				]
+			}
+		}
+	},
+	"heading-without-values": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "c0",
+						"label": "Appointment"
+					},
+					{
+						"id": "c1",
+						"label": "Length",
+						"align": "center"
+					},
+					{
+						"id": "c2",
+						"label": "Fee",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "r1",
+						"cells": {
+							"c0": [
+								{
+									"text": "At the practice"
+								}
+							],
+							"c1": [],
+							"c2": []
+						},
+						"groupColumnId": "c0"
+					}
+				]
+			}
+		}
+	},
+	"groups": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "c0",
+						"label": "Appointment"
+					},
+					{
+						"id": "c1",
+						"label": "Length",
+						"align": "center"
+					},
+					{
+						"id": "c2",
+						"label": "Fee",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "r1",
+						"cells": {
+							"c0": [
+								{
+									"text": "At the studio"
+								}
+							],
+							"c1": [],
+							"c2": []
+						},
+						"groupColumnId": "c0"
+					},
+					{
+						"id": "r2",
+						"cells": {
+							"c0": [
+								{
+									"text": "First session"
+								}
+							],
+							"c1": [
+								{
+									"text": "60 min"
+								}
+							],
+							"c2": [
+								{
+									"text": "£65"
+								}
+							]
+						}
+					},
+					{
+						"id": "r3",
+						"cells": {
+							"c0": [
+								{
+									"text": "Follow-up"
+								}
+							],
+							"c1": [
+								{
+									"text": "45 min"
+								}
+							],
+							"c2": [
+								{
+									"text": "£50"
+								}
+							]
+						}
+					},
+					{
+						"id": "r4",
+						"cells": {
+							"c0": [
+								{
+									"text": "Online"
+								}
+							],
+							"c1": [],
+							"c2": []
+						},
+						"groupColumnId": "c0"
+					},
+					{
+						"id": "r5",
+						"cells": {
+							"c0": [
+								{
+									"text": "One-to-one"
+								}
+							],
+							"c1": [
+								{
+									"text": "45 min"
+								}
+							],
+							"c2": [
+								{
+									"text": "£45"
+								}
+							]
+						}
+					},
+					{
+						"id": "r6",
+						"cells": {
+							"c0": [
+								{
+									"text": "Check-in"
+								}
+							],
+							"c1": [
+								{
+									"text": "20 min"
+								}
+							],
+							"c2": [
+								{
+									"text": "£28"
+								}
+							]
+						}
+					}
+				]
+			},
+			"caption": "Individual sessions"
+		},
+		"variants": {
+			"rows": "banded"
+		}
+	},
+	"booking-links": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "c0",
+						"label": "Appointment"
+					},
+					{
+						"id": "c1",
+						"label": "Length",
+						"align": "center"
+					},
+					{
+						"id": "c2",
+						"label": "Bookings",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "r0",
+						"cells": {
+							"c0": [
+								{
+									"text": "Open class"
+								}
+							],
+							"c1": [
+								{
+									"text": "60 min"
+								}
+							],
+							"c2": [
+								{
+									"text": "Book a place",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/sessions"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "r1",
+						"cells": {
+							"c0": [
+								{
+									"text": "Private session"
+								}
+							],
+							"c1": [
+								{
+									"text": "60 min"
+								}
+							],
+							"c2": [
+								{
+									"text": "Ask about a time",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/sessions"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "r2",
+						"cells": {
+							"c0": [
+								{
+									"text": "Morning group"
+								}
+							],
+							"c1": [
+								{
+									"text": "60 min"
+								}
+							],
+							"c2": [
+								{
+									"text": "Join the list",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/sessions"
+									}
+								}
+							]
+						}
+					}
+				]
+			},
+			"caption": "Choose a session"
+		},
+		"variants": {
+			"rows": "banded",
+			"density": "compact"
+		}
+	},
+	"one-column": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "c0",
+						"label": "Appointment"
+					}
+				],
+				"rows": [
+					{
+						"id": "r1",
+						"cells": {
+							"c0": [
+								{
+									"text": "Morning class"
+								}
+							]
+						}
+					},
+					{
+						"id": "r2",
+						"cells": {
+							"c0": [
+								{
+									"text": "Lunch break"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"maximum": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "c0",
+						"label": "Session"
+					},
+					{
+						"id": "c1",
+						"label": "Day 1"
+					},
+					{
+						"id": "c2",
+						"label": "Day 2"
+					},
+					{
+						"id": "c3",
+						"label": "Day 3"
+					},
+					{
+						"id": "c4",
+						"label": "Day 4"
+					},
+					{
+						"id": "c5",
+						"label": "Day 5"
+					},
+					{
+						"id": "c6",
+						"label": "Day 6"
+					},
+					{
+						"id": "c7",
+						"label": "Day 7"
+					},
+					{
+						"id": "c8",
+						"label": "Day 8"
+					},
+					{
+						"id": "c9",
+						"label": "Day 9"
+					},
+					{
+						"id": "c10",
+						"label": "Day 10"
+					},
+					{
+						"id": "c11",
+						"label": "Day 11"
+					}
+				],
+				"rows": [
+					{
+						"id": "row1",
+						"cells": {
+							"c0": [
+								{
+									"text": "Group 1"
+								}
+							],
+							"c1": [
+								{
+									"text": "10.30"
+								}
+							],
+							"c6": [
+								{
+									"text": "14.00"
+								}
+							],
+							"c11": [
+								{
+									"text": "16.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row2",
+						"cells": {
+							"c0": [
+								{
+									"text": "Group 2"
+								}
+							],
+							"c1": [
+								{
+									"text": "10.30"
+								}
+							],
+							"c6": [
+								{
+									"text": "14.00"
+								}
+							],
+							"c11": [
+								{
+									"text": "16.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row3",
+						"cells": {
+							"c0": [
+								{
+									"text": "Group 3"
+								}
+							],
+							"c1": [
+								{
+									"text": "10.30"
+								}
+							],
+							"c6": [
+								{
+									"text": "14.00"
+								}
+							],
+							"c11": [
+								{
+									"text": "16.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row4",
+						"cells": {
+							"c0": [
+								{
+									"text": "Group 4"
+								}
+							],
+							"c1": [
+								{
+									"text": "10.30"
+								}
+							],
+							"c6": [
+								{
+									"text": "14.00"
+								}
+							],
+							"c11": [
+								{
+									"text": "16.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row5",
+						"cells": {
+							"c0": [
+								{
+									"text": "Group 5"
+								}
+							],
+							"c1": [
+								{
+									"text": "10.30"
+								}
+							],
+							"c6": [
+								{
+									"text": "14.00"
+								}
+							],
+							"c11": [
+								{
+									"text": "16.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row6",
+						"cells": {
+							"c0": [
+								{
+									"text": "Group 6"
+								}
+							],
+							"c1": [
+								{
+									"text": "10.30"
+								}
+							],
+							"c6": [
+								{
+									"text": "14.00"
+								}
+							],
+							"c11": [
+								{
+									"text": "16.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row7",
+						"cells": {
+							"c0": [
+								{
+									"text": "Group 7"
+								}
+							],
+							"c1": [
+								{
+									"text": "10.30"
+								}
+							],
+							"c6": [
+								{
+									"text": "14.00"
+								}
+							],
+							"c11": [
+								{
+									"text": "16.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row8",
+						"cells": {
+							"c0": [
+								{
+									"text": "Group 8"
+								}
+							],
+							"c1": [
+								{
+									"text": "10.30"
+								}
+							],
+							"c6": [
+								{
+									"text": "14.00"
+								}
+							],
+							"c11": [
+								{
+									"text": "16.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row9",
+						"cells": {
+							"c0": [
+								{
+									"text": "Group 9"
+								}
+							],
+							"c1": [
+								{
+									"text": "10.30"
+								}
+							],
+							"c6": [
+								{
+									"text": "14.00"
+								}
+							],
+							"c11": [
+								{
+									"text": "16.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row10",
+						"cells": {
+							"c0": [
+								{
+									"text": "Group 10"
+								}
+							],
+							"c1": [
+								{
+									"text": "10.30"
+								}
+							],
+							"c6": [
+								{
+									"text": "14.00"
+								}
+							],
+							"c11": [
+								{
+									"text": "16.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row11",
+						"cells": {
+							"c0": [
+								{
+									"text": "Group 11"
+								}
+							],
+							"c1": [
+								{
+									"text": "10.30"
+								}
+							],
+							"c6": [
+								{
+									"text": "14.00"
+								}
+							],
+							"c11": [
+								{
+									"text": "16.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row12",
+						"cells": {
+							"c0": [
+								{
+									"text": "Group 12"
+								}
+							],
+							"c1": [
+								{
+									"text": "10.30"
+								}
+							],
+							"c6": [
+								{
+									"text": "14.00"
+								}
+							],
+							"c11": [
+								{
+									"text": "16.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row13",
+						"cells": {
+							"c0": [
+								{
+									"text": "Group 13"
+								}
+							],
+							"c1": [
+								{
+									"text": "10.30"
+								}
+							],
+							"c6": [
+								{
+									"text": "14.00"
+								}
+							],
+							"c11": [
+								{
+									"text": "16.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row14",
+						"cells": {
+							"c0": [
+								{
+									"text": "Group 14"
+								}
+							],
+							"c1": [
+								{
+									"text": "10.30"
+								}
+							],
+							"c6": [
+								{
+									"text": "14.00"
+								}
+							],
+							"c11": [
+								{
+									"text": "16.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row15",
+						"cells": {
+							"c0": [
+								{
+									"text": "Group 15"
+								}
+							],
+							"c1": [
+								{
+									"text": "10.30"
+								}
+							],
+							"c6": [
+								{
+									"text": "14.00"
+								}
+							],
+							"c11": [
+								{
+									"text": "16.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row16",
+						"cells": {
+							"c0": [
+								{
+									"text": "Group 16"
+								}
+							],
+							"c1": [
+								{
+									"text": "10.30"
+								}
+							],
+							"c6": [
+								{
+									"text": "14.00"
+								}
+							],
+							"c11": [
+								{
+									"text": "16.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row17",
+						"cells": {
+							"c0": [
+								{
+									"text": "Group 17"
+								}
+							],
+							"c1": [
+								{
+									"text": "10.30"
+								}
+							],
+							"c6": [
+								{
+									"text": "14.00"
+								}
+							],
+							"c11": [
+								{
+									"text": "16.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row18",
+						"cells": {
+							"c0": [
+								{
+									"text": "Group 18"
+								}
+							],
+							"c1": [
+								{
+									"text": "10.30"
+								}
+							],
+							"c6": [
+								{
+									"text": "14.00"
+								}
+							],
+							"c11": [
+								{
+									"text": "16.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row19",
+						"cells": {
+							"c0": [
+								{
+									"text": "Group 19"
+								}
+							],
+							"c1": [
+								{
+									"text": "10.30"
+								}
+							],
+							"c6": [
+								{
+									"text": "14.00"
+								}
+							],
+							"c11": [
+								{
+									"text": "16.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row20",
+						"cells": {
+							"c0": [
+								{
+									"text": "Group 20"
+								}
+							],
+							"c1": [
+								{
+									"text": "10.30"
+								}
+							],
+							"c6": [
+								{
+									"text": "14.00"
+								}
+							],
+							"c11": [
+								{
+									"text": "16.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row21",
+						"cells": {
+							"c0": [
+								{
+									"text": "Group 21"
+								}
+							],
+							"c1": [
+								{
+									"text": "10.30"
+								}
+							],
+							"c6": [
+								{
+									"text": "14.00"
+								}
+							],
+							"c11": [
+								{
+									"text": "16.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row22",
+						"cells": {
+							"c0": [
+								{
+									"text": "Group 22"
+								}
+							],
+							"c1": [
+								{
+									"text": "10.30"
+								}
+							],
+							"c6": [
+								{
+									"text": "14.00"
+								}
+							],
+							"c11": [
+								{
+									"text": "16.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row23",
+						"cells": {
+							"c0": [
+								{
+									"text": "Group 23"
+								}
+							],
+							"c1": [
+								{
+									"text": "10.30"
+								}
+							],
+							"c6": [
+								{
+									"text": "14.00"
+								}
+							],
+							"c11": [
+								{
+									"text": "16.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row24",
+						"cells": {
+							"c0": [
+								{
+									"text": "Group 24"
+								}
+							],
+							"c1": [
+								{
+									"text": "10.30"
+								}
+							],
+							"c6": [
+								{
+									"text": "14.00"
+								}
+							],
+							"c11": [
+								{
+									"text": "16.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row25",
+						"cells": {
+							"c0": [
+								{
+									"text": "Group 25"
+								}
+							],
+							"c1": [
+								{
+									"text": "10.30"
+								}
+							],
+							"c6": [
+								{
+									"text": "14.00"
+								}
+							],
+							"c11": [
+								{
+									"text": "16.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row26",
+						"cells": {
+							"c0": [
+								{
+									"text": "Group 26"
+								}
+							],
+							"c1": [
+								{
+									"text": "10.30"
+								}
+							],
+							"c6": [
+								{
+									"text": "14.00"
+								}
+							],
+							"c11": [
+								{
+									"text": "16.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row27",
+						"cells": {
+							"c0": [
+								{
+									"text": "Group 27"
+								}
+							],
+							"c1": [
+								{
+									"text": "10.30"
+								}
+							],
+							"c6": [
+								{
+									"text": "14.00"
+								}
+							],
+							"c11": [
+								{
+									"text": "16.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row28",
+						"cells": {
+							"c0": [
+								{
+									"text": "Group 28"
+								}
+							],
+							"c1": [
+								{
+									"text": "10.30"
+								}
+							],
+							"c6": [
+								{
+									"text": "14.00"
+								}
+							],
+							"c11": [
+								{
+									"text": "16.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row29",
+						"cells": {
+							"c0": [
+								{
+									"text": "Group 29"
+								}
+							],
+							"c1": [
+								{
+									"text": "10.30"
+								}
+							],
+							"c6": [
+								{
+									"text": "14.00"
+								}
+							],
+							"c11": [
+								{
+									"text": "16.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row30",
+						"cells": {
+							"c0": [
+								{
+									"text": "Group 30"
+								}
+							],
+							"c1": [
+								{
+									"text": "10.30"
+								}
+							],
+							"c6": [
+								{
+									"text": "14.00"
+								}
+							],
+							"c11": [
+								{
+									"text": "16.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row31",
+						"cells": {
+							"c0": [
+								{
+									"text": "Group 31"
+								}
+							],
+							"c1": [
+								{
+									"text": "10.30"
+								}
+							],
+							"c6": [
+								{
+									"text": "14.00"
+								}
+							],
+							"c11": [
+								{
+									"text": "16.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row32",
+						"cells": {
+							"c0": [
+								{
+									"text": "Group 32"
+								}
+							],
+							"c1": [
+								{
+									"text": "10.30"
+								}
+							],
+							"c6": [
+								{
+									"text": "14.00"
+								}
+							],
+							"c11": [
+								{
+									"text": "16.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row33",
+						"cells": {
+							"c0": [
+								{
+									"text": "Group 33"
+								}
+							],
+							"c1": [
+								{
+									"text": "10.30"
+								}
+							],
+							"c6": [
+								{
+									"text": "14.00"
+								}
+							],
+							"c11": [
+								{
+									"text": "16.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row34",
+						"cells": {
+							"c0": [
+								{
+									"text": "Group 34"
+								}
+							],
+							"c1": [
+								{
+									"text": "10.30"
+								}
+							],
+							"c6": [
+								{
+									"text": "14.00"
+								}
+							],
+							"c11": [
+								{
+									"text": "16.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row35",
+						"cells": {
+							"c0": [
+								{
+									"text": "Group 35"
+								}
+							],
+							"c1": [
+								{
+									"text": "10.30"
+								}
+							],
+							"c6": [
+								{
+									"text": "14.00"
+								}
+							],
+							"c11": [
+								{
+									"text": "16.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row36",
+						"cells": {
+							"c0": [
+								{
+									"text": "Group 36"
+								}
+							],
+							"c1": [
+								{
+									"text": "10.30"
+								}
+							],
+							"c6": [
+								{
+									"text": "14.00"
+								}
+							],
+							"c11": [
+								{
+									"text": "16.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row37",
+						"cells": {
+							"c0": [
+								{
+									"text": "Group 37"
+								}
+							],
+							"c1": [
+								{
+									"text": "10.30"
+								}
+							],
+							"c6": [
+								{
+									"text": "14.00"
+								}
+							],
+							"c11": [
+								{
+									"text": "16.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row38",
+						"cells": {
+							"c0": [
+								{
+									"text": "Group 38"
+								}
+							],
+							"c1": [
+								{
+									"text": "10.30"
+								}
+							],
+							"c6": [
+								{
+									"text": "14.00"
+								}
+							],
+							"c11": [
+								{
+									"text": "16.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row39",
+						"cells": {
+							"c0": [
+								{
+									"text": "Group 39"
+								}
+							],
+							"c1": [
+								{
+									"text": "10.30"
+								}
+							],
+							"c6": [
+								{
+									"text": "14.00"
+								}
+							],
+							"c11": [
+								{
+									"text": "16.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row40",
+						"cells": {
+							"c0": [
+								{
+									"text": "Group 40"
+								}
+							],
+							"c1": [
+								{
+									"text": "10.30"
+								}
+							],
+							"c6": [
+								{
+									"text": "14.00"
+								}
+							],
+							"c11": [
+								{
+									"text": "16.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row41",
+						"cells": {
+							"c0": [
+								{
+									"text": "Group 41"
+								}
+							],
+							"c1": [
+								{
+									"text": "10.30"
+								}
+							],
+							"c6": [
+								{
+									"text": "14.00"
+								}
+							],
+							"c11": [
+								{
+									"text": "16.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row42",
+						"cells": {
+							"c0": [
+								{
+									"text": "Group 42"
+								}
+							],
+							"c1": [
+								{
+									"text": "10.30"
+								}
+							],
+							"c6": [
+								{
+									"text": "14.00"
+								}
+							],
+							"c11": [
+								{
+									"text": "16.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row43",
+						"cells": {
+							"c0": [
+								{
+									"text": "Group 43"
+								}
+							],
+							"c1": [
+								{
+									"text": "10.30"
+								}
+							],
+							"c6": [
+								{
+									"text": "14.00"
+								}
+							],
+							"c11": [
+								{
+									"text": "16.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row44",
+						"cells": {
+							"c0": [
+								{
+									"text": "Group 44"
+								}
+							],
+							"c1": [
+								{
+									"text": "10.30"
+								}
+							],
+							"c6": [
+								{
+									"text": "14.00"
+								}
+							],
+							"c11": [
+								{
+									"text": "16.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row45",
+						"cells": {
+							"c0": [
+								{
+									"text": "Group 45"
+								}
+							],
+							"c1": [
+								{
+									"text": "10.30"
+								}
+							],
+							"c6": [
+								{
+									"text": "14.00"
+								}
+							],
+							"c11": [
+								{
+									"text": "16.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row46",
+						"cells": {
+							"c0": [
+								{
+									"text": "Group 46"
+								}
+							],
+							"c1": [
+								{
+									"text": "10.30"
+								}
+							],
+							"c6": [
+								{
+									"text": "14.00"
+								}
+							],
+							"c11": [
+								{
+									"text": "16.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row47",
+						"cells": {
+							"c0": [
+								{
+									"text": "Group 47"
+								}
+							],
+							"c1": [
+								{
+									"text": "10.30"
+								}
+							],
+							"c6": [
+								{
+									"text": "14.00"
+								}
+							],
+							"c11": [
+								{
+									"text": "16.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row48",
+						"cells": {
+							"c0": [
+								{
+									"text": "Group 48"
+								}
+							],
+							"c1": [
+								{
+									"text": "10.30"
+								}
+							],
+							"c6": [
+								{
+									"text": "14.00"
+								}
+							],
+							"c11": [
+								{
+									"text": "16.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row49",
+						"cells": {
+							"c0": [
+								{
+									"text": "Group 49"
+								}
+							],
+							"c1": [
+								{
+									"text": "10.30"
+								}
+							],
+							"c6": [
+								{
+									"text": "14.00"
+								}
+							],
+							"c11": [
+								{
+									"text": "16.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row50",
+						"cells": {
+							"c0": [
+								{
+									"text": "Group 50"
+								}
+							],
+							"c1": [
+								{
+									"text": "10.30"
+								}
+							],
+							"c6": [
+								{
+									"text": "14.00"
+								}
+							],
+							"c11": [
+								{
+									"text": "16.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row51",
+						"cells": {
+							"c0": [
+								{
+									"text": "Group 51"
+								}
+							],
+							"c1": [
+								{
+									"text": "10.30"
+								}
+							],
+							"c6": [
+								{
+									"text": "14.00"
+								}
+							],
+							"c11": [
+								{
+									"text": "16.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row52",
+						"cells": {
+							"c0": [
+								{
+									"text": "Group 52"
+								}
+							],
+							"c1": [
+								{
+									"text": "10.30"
+								}
+							],
+							"c6": [
+								{
+									"text": "14.00"
+								}
+							],
+							"c11": [
+								{
+									"text": "16.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row53",
+						"cells": {
+							"c0": [
+								{
+									"text": "Group 53"
+								}
+							],
+							"c1": [
+								{
+									"text": "10.30"
+								}
+							],
+							"c6": [
+								{
+									"text": "14.00"
+								}
+							],
+							"c11": [
+								{
+									"text": "16.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row54",
+						"cells": {
+							"c0": [
+								{
+									"text": "Group 54"
+								}
+							],
+							"c1": [
+								{
+									"text": "10.30"
+								}
+							],
+							"c6": [
+								{
+									"text": "14.00"
+								}
+							],
+							"c11": [
+								{
+									"text": "16.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row55",
+						"cells": {
+							"c0": [
+								{
+									"text": "Group 55"
+								}
+							],
+							"c1": [
+								{
+									"text": "10.30"
+								}
+							],
+							"c6": [
+								{
+									"text": "14.00"
+								}
+							],
+							"c11": [
+								{
+									"text": "16.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row56",
+						"cells": {
+							"c0": [
+								{
+									"text": "Group 56"
+								}
+							],
+							"c1": [
+								{
+									"text": "10.30"
+								}
+							],
+							"c6": [
+								{
+									"text": "14.00"
+								}
+							],
+							"c11": [
+								{
+									"text": "16.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row57",
+						"cells": {
+							"c0": [
+								{
+									"text": "Group 57"
+								}
+							],
+							"c1": [
+								{
+									"text": "10.30"
+								}
+							],
+							"c6": [
+								{
+									"text": "14.00"
+								}
+							],
+							"c11": [
+								{
+									"text": "16.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row58",
+						"cells": {
+							"c0": [
+								{
+									"text": "Group 58"
+								}
+							],
+							"c1": [
+								{
+									"text": "10.30"
+								}
+							],
+							"c6": [
+								{
+									"text": "14.00"
+								}
+							],
+							"c11": [
+								{
+									"text": "16.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row59",
+						"cells": {
+							"c0": [
+								{
+									"text": "Group 59"
+								}
+							],
+							"c1": [
+								{
+									"text": "10.30"
+								}
+							],
+							"c6": [
+								{
+									"text": "14.00"
+								}
+							],
+							"c11": [
+								{
+									"text": "16.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row60",
+						"cells": {
+							"c0": [
+								{
+									"text": "Group 60"
+								}
+							],
+							"c1": [
+								{
+									"text": "10.30"
+								}
+							],
+							"c6": [
+								{
+									"text": "14.00"
+								}
+							],
+							"c11": [
+								{
+									"text": "16.00"
+								}
+							]
+						}
+					}
+				]
+			},
+			"caption": "Eleven days of classes"
+		},
+		"variants": {
+			"density": "compact",
+			"rows": "banded"
+		}
+	},
+	"narrow": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "c0",
+						"label": "Appointment"
+					},
+					{
+						"id": "c1",
+						"label": "Length",
+						"align": "center"
+					},
+					{
+						"id": "c2",
+						"label": "Fee",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "r1",
+						"cells": {
+							"c0": [
+								{
+									"text": "At the studio"
+								}
+							],
+							"c1": [],
+							"c2": []
+						},
+						"groupColumnId": "c0"
+					},
+					{
+						"id": "r2",
+						"cells": {
+							"c0": [
+								{
+									"text": "First session"
+								}
+							],
+							"c1": [
+								{
+									"text": "60 min"
+								}
+							],
+							"c2": [
+								{
+									"text": "£65"
+								}
+							]
+						}
+					},
+					{
+						"id": "r3",
+						"cells": {
+							"c0": [
+								{
+									"text": "Follow-up"
+								}
+							],
+							"c1": [
+								{
+									"text": "45 min"
+								}
+							],
+							"c2": [
+								{
+									"text": "£50"
+								}
+							]
+						}
+					},
+					{
+						"id": "r4",
+						"cells": {
+							"c0": [
+								{
+									"text": "Online"
+								}
+							],
+							"c1": [],
+							"c2": []
+						},
+						"groupColumnId": "c0"
+					},
+					{
+						"id": "r5",
+						"cells": {
+							"c0": [
+								{
+									"text": "One-to-one"
+								}
+							],
+							"c1": [
+								{
+									"text": "45 min"
+								}
+							],
+							"c2": [
+								{
+									"text": "£45"
+								}
+							]
+						}
+					},
+					{
+						"id": "r6",
+						"cells": {
+							"c0": [
+								{
+									"text": "Check-in"
+								}
+							],
+							"c1": [
+								{
+									"text": "20 min"
+								}
+							],
+							"c2": [
+								{
+									"text": "£28"
+								}
+							]
+						}
+					}
+				]
+			},
+			"caption": "Individual sessions"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"maxWidth": "17rem"
+				}
+			}
+		}
+	},
+	"long-cell": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "c0",
+						"label": "Appointment"
+					},
+					{
+						"id": "c1",
+						"label": "Length",
+						"align": "center"
+					},
+					{
+						"id": "c2",
+						"label": "Fee",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "r1",
+						"cells": {
+							"c0": [
+								{
+									"text": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+								}
+							],
+							"c1": [
+								{
+									"text": "60 min"
+								}
+							],
+							"c2": [
+								{
+									"text": "£65"
+								}
+							]
+						}
+					},
+					{
+						"id": "r2",
+						"cells": {
+							"c0": [
+								{
+									"text": "Session"
+								}
+							],
+							"c1": [
+								{
+									"text": "90 min"
+								}
+							],
+							"c2": [
+								{
+									"text": "£75"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"rtl-groups": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "c0",
+						"label": "الجلسة"
+					},
+					{
+						"id": "c1",
+						"label": "المدة"
+					},
+					{
+						"id": "c2",
+						"label": "الوقت",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "r1",
+						"cells": {
+							"c0": [
+								{
+									"text": "في الاستوديو"
+								}
+							],
+							"c1": [],
+							"c2": []
+						},
+						"groupColumnId": "c0"
+					},
+					{
+						"id": "r2",
+						"cells": {
+							"c0": [
+								{
+									"text": "فردي"
+								}
+							],
+							"c1": [
+								{
+									"text": "ساعة"
+								}
+							],
+							"c2": [
+								{
+									"text": "09:00–10:00"
+								}
+							]
+						}
+					},
+					{
+						"id": "r3",
+						"cells": {
+							"c0": [
+								{
+									"text": "عبر الإنترنت"
+								}
+							],
+							"c1": [],
+							"c2": []
+						},
+						"groupColumnId": "c0"
+					},
+					{
+						"id": "r4",
+						"cells": {
+							"c0": [
+								{
+									"text": "جلسة خاصة"
+								}
+							],
+							"c1": [
+								{
+									"text": "ساعة"
+								}
+							],
+							"c2": [
+								{
+									"text": "10:00–11:00"
+								}
+							]
+						}
+					}
+				]
+			},
+			"caption": "مواعيد الدروس"
+		},
+		"variants": {
+			"rows": "banded",
+			"density": "compact"
+		},
+		"lang": "ar"
+	},
+	"long-caption": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "c0",
+						"label": "Appointment"
+					},
+					{
+						"id": "c1",
+						"label": "Length",
+						"align": "center"
+					},
+					{
+						"id": "c2",
+						"label": "Bookings",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "r0",
+						"cells": {
+							"c0": [
+								{
+									"text": "Open class"
+								}
+							],
+							"c1": [
+								{
+									"text": "60 min"
+								}
+							],
+							"c2": [
+								{
+									"text": "Book a place",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/sessions"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "r1",
+						"cells": {
+							"c0": [
+								{
+									"text": "Private session"
+								}
+							],
+							"c1": [
+								{
+									"text": "60 min"
+								}
+							],
+							"c2": [
+								{
+									"text": "Ask about a time",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/sessions"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "r2",
+						"cells": {
+							"c0": [
+								{
+									"text": "Morning group"
+								}
+							],
+							"c1": [
+								{
+									"text": "60 min"
+								}
+							],
+							"c2": [
+								{
+									"text": "Join the list",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/sessions"
+									}
+								}
+							]
+						}
+					}
+				]
+			},
+			"caption": "Morning classes at the studio, including cover teachers on Thursdays and the occasional early session before the school run."
 		}
 	}
 }

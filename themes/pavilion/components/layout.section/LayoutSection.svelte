@@ -4,7 +4,7 @@
 	 * Pavilion's grounds: the page's soft neutral, the alternate, the dark band and the brand. Its options are tone,
 	 * spacing, width, height, where the content sits, and a frame: with Ruled panel the content area is one white panel
 	 * on a hairline, the theme's device for a set of related facts, which is how an author makes an information block
-	 * of their own. The panel is a light surface of its own (so-surface), so the buttons and links inside it take the
+	 * of their own. The panel is a light surface of its own, so the buttons and links inside it take the
 	 * light ground's colours even in a dark band.
 	 */
 	let {
@@ -41,7 +41,7 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	{#if so_px?.root}<span class="so-px-layer" aria-hidden="true"></span>{/if}
-	<div class={['section__container', variant_frame === 'panel' && 'so-surface', so_o?.container]}>
+	<div class={['section__container', so_o?.container]}>
 		{@render slot_content?.()}
 	</div>
 </section>
@@ -129,23 +129,31 @@
 		max-width: 100%;
 	}
 
-	/* Ruled panel: the content area as one white information panel, 10 px corners on a hairline, no shadow. It keeps
-	   its own ink, so a dark or brand band around it never changes what is written inside. Its padding is the
-	   panel's, the band's air stays outside. */
-	.section__container:where(.so-surface) {
+	/* A white board carries its own button, link, focus and table colours even on a dark band.
+	   The optional top edge picks up the highlight used for dates. */
+	:where(.section--frame-panel) > .section__container,
+	:where(.section--frame-marked) > .section__container {
+		--so-surface-ink: initial;
+		--so-surface-ink-text: initial;
+		--so-surface-ink-hover: initial;
+		--so-surface-ink-secondary: initial;
+		--so-surface-ink-secondary-edge: initial;
+		--so-table-pin-fill: var(--so-color-surface);
 		padding: var(--so-space-lg);
-		border: 1px solid var(--so-color-border);
+		border: var(--so-border-default);
 		border-radius: var(--so-radius-md);
 		background: var(--so-color-surface);
 		color: var(--so-color-text);
 	}
-	:where(.section--frame-panel.section--width-full) > .section__container {
+	:where(.section--frame-marked) > .section__container {
+		border-block-start: var(--so-space-xs) solid var(--so-color-accent);
+	}
+	:where(.section--frame-panel.section--width-full, .section--frame-marked.section--width-full) > .section__container {
 		border-inline: 0;
 		border-radius: 0;
 	}
-
 	@media (min-width: 768px) {
-		.section__container:where(.so-surface) {
+		:where(.section--frame-panel, .section--frame-marked) > .section__container {
 			padding: var(--so-space-xl);
 		}
 	}

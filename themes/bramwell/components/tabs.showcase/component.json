@@ -2,7 +2,7 @@
 	"componentId": "tabs.showcase",
 	"contractVersion": 1,
 	"name": "Ruled tabs",
-	"description": "Two to six tabs on a ruled strip, each opening a heading, rich text, an optional action and a framed picture. Use for services, client types or stages that a visitor wants to compare one at a time.",
+	"description": "One to six topics on a ruled strip, each with a heading, notes and an optional picture and link. Let readers switch between topics or show the full list. A single topic stands on its own.",
 	"category": "content",
 	"tags": [
 		"tabs",
@@ -27,7 +27,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Three kinds of business we know well",
+			"default": "Where owners ask for a second opinion",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -67,7 +67,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Choose the one that sounds most like yours to see how we usually begin.",
+			"default": "From a founder stretched thin to a family planning a handover, the first question is often who gets to make a decision.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -242,9 +242,25 @@
 					}
 				}
 			],
-			"min": 2,
+			"min": 1,
 			"max": 6,
 			"sampleDefault": true
+		},
+		"listLabel": {
+			"type": "string",
+			"label": "Accessible name for the tab list",
+			"default": "",
+			"maxLength": 80,
+			"description": "Optional. Screen readers use the section heading by default.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "tabs"
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -459,6 +475,10 @@
 						{
 							"value": 7,
 							"label": "Wide copy"
+						},
+						{
+							"value": 8,
+							"label": "Widest copy"
 						}
 					]
 				}
@@ -469,7 +489,8 @@
 			"label": "Panel copy",
 			"styleControls": [
 				"rowGap"
-			]
+			],
+			"list": "tabs"
 		},
 		"panelText": {
 			"nodeId": "panelText",
@@ -478,7 +499,8 @@
 				"textStyle",
 				"color",
 				"maxWidth"
-			]
+			],
+			"list": "tabs"
 		},
 		"frame": {
 			"nodeId": "frame",
@@ -489,15 +511,40 @@
 				"radius",
 				"paddingBlock",
 				"paddingInline"
-			]
+			],
+			"list": "tabs"
 		},
 		"image": {
 			"nodeId": "image",
 			"label": "Image",
 			"styleControls": [
 				"aspectRatio",
-				"radius"
+				"radius",
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "tabs"
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
+		},
+		"panelTitle": {
+			"nodeId": "panelTitle",
+			"label": "Topic heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "tabs"
 		}
 	},
 	"variantAxes": {
@@ -514,6 +561,32 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Topics",
+			"prop": "variant_layout",
+			"default": "tabs",
+			"options": {
+				"tabs": {
+					"label": "Switch with tabs"
+				},
+				"expanded": {
+					"label": "Show all topics"
+				}
+			}
+		},
+		"picture": {
+			"label": "Picture on wide screens",
+			"prop": "variant_picture",
+			"default": "end",
+			"options": {
+				"end": {
+					"label": "After the text"
+				},
+				"start": {
+					"label": "Before the text"
 				}
 			}
 		}
@@ -575,5 +648,8 @@
 				]
 			}
 		}
+	],
+	"clippedPictures": [
+		"image"
 	]
 }

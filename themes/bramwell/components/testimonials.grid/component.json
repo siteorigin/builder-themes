@@ -2,7 +2,7 @@
 	"componentId": "testimonials.grid",
 	"contractVersion": 1,
 	"name": "Testimonials",
-	"description": "A plain set of client quotes, each with a provenance line (name, role, where and when it was said) and an optional small portrait. One quote can be set large; a single quote is set large too.",
+	"description": "Give client comments a source and a date. Set a short quotation across the page or give longer accounts a row each. Link back to the original with the speaker’s permission.",
 	"category": "social-proof",
 	"tags": [
 		"testimonials",
@@ -60,7 +60,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Sample quotes: replace them with your clients’ own words, used with their permission.",
+			"default": "Use your clients’ own words here, with their permission.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -75,13 +75,15 @@
 					"default": "Sample quote in the client’s own words.",
 					"multiline": true,
 					"required": true,
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 1800
 				},
 				"name": {
 					"type": "string",
 					"label": "Name",
 					"default": "Client name",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 150
 				},
 				"role": {
 					"type": "string",
@@ -92,7 +94,17 @@
 					"type": "string",
 					"label": "Source",
 					"default": "",
-					"description": "Where and when the quote was given, such as \"Client survey, May 2026\", so readers can tell a real quote from marketing copy."
+					"description": "Where and when the quote was given, such as \"Client survey, May 2026\", so readers can tell a real quote from marketing copy.",
+					"maxLength": 240
+				},
+				"sourceLink": {
+					"type": "link",
+					"label": "Source link",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "Link the source text to the original review or interview. Leave it empty for a plain credit."
 				},
 				"portrait": {
 					"type": "image",
@@ -106,25 +118,29 @@
 					"type": "boolean",
 					"label": "Set large",
 					"default": false,
-					"description": "Set this quote large across the full row. Use it on the first quote, and on one quote only. A single quote is set large without it."
+					"description": "Set this quote across the full row. A single comment gets the full row automatically."
 				}
 			},
 			"default": [
 				{
 					"id": "item-1",
-					"quote": "Sample quote: say what the engagement was for, what changed afterwards and who you would recommend it to.",
+					"quote": "Choose a passage about a particular decision and the part your firm played in it.",
 					"name": "Client name",
 					"role": "Role, organisation",
-					"source": "Where and when this was said, such as a client survey, May 2026",
+					"source": "Source and date",
 					"portrait": {
 						"assetId": null,
 						"alt": ""
 					},
-					"featured": true
+					"featured": true,
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-2",
-					"quote": "Sample quote: one or two plain sentences in the client’s own words, used with their permission.",
+					"quote": "Add a sentence about the experience of working together.",
 					"name": "Client name",
 					"role": "Role, organisation",
 					"source": "",
@@ -132,11 +148,15 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"featured": false
+					"featured": false,
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-3",
-					"quote": "Sample quote: keep it specific. A real detail reads as more credible than praise.",
+					"quote": "Choose a short comment about the handover.",
 					"name": "Client name",
 					"role": "Role, organisation",
 					"source": "",
@@ -144,12 +164,22 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"featured": false
+					"featured": false,
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			],
 			"max": 12,
 			"titleField": "name",
 			"sampleDefault": true
+		},
+		"quotationMarks": {
+			"type": "boolean",
+			"label": "Add quotation marks",
+			"default": true,
+			"description": "Uses the language of the page. A quote that already starts with quotation marks keeps its own."
 		}
 	},
 	"copyFields": [
@@ -238,7 +268,7 @@
 												{
 													"kind": "text",
 													"id": "featuredCard-name",
-													"tag": "cite",
+													"tag": "span",
 													"text": {
 														"$item": "name"
 													}
@@ -257,6 +287,23 @@
 													"tag": "span",
 													"text": {
 														"$item": "source"
+													},
+													"unless": {
+														"$item": "sourceLink"
+													}
+												},
+												{
+													"kind": "link",
+													"id": "featuredCard-source-link",
+													"link": {
+														"$item": "sourceLink"
+													},
+													"label": {
+														"$item": "source"
+													},
+													"appearance": "plain",
+													"when": {
+														"$item": "sourceLink"
 													}
 												}
 											]
@@ -294,7 +341,7 @@
 												{
 													"kind": "text",
 													"id": "card-name",
-													"tag": "cite",
+													"tag": "span",
 													"text": {
 														"$item": "name"
 													}
@@ -313,6 +360,23 @@
 													"tag": "span",
 													"text": {
 														"$item": "source"
+													},
+													"unless": {
+														"$item": "sourceLink"
+													}
+												},
+												{
+													"kind": "link",
+													"id": "card-source-link",
+													"link": {
+														"$item": "sourceLink"
+													},
+													"label": {
+														"$item": "source"
+													},
+													"appearance": "plain",
+													"when": {
+														"$item": "sourceLink"
 													}
 												}
 											]
@@ -332,6 +396,7 @@
 			"label": "Section",
 			"styleControls": [
 				"paddingBlock",
+				"paddingInline",
 				"background",
 				"minHeight"
 			]
@@ -375,6 +440,14 @@
 			"label": "Intro",
 			"styleControls": [
 				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		},
 		"heading": {
@@ -465,12 +538,24 @@
 			],
 			"list": "items"
 		},
+		"frame": {
+			"nodeId": "frame",
+			"label": "Portrait frame",
+			"styleControls": [
+				"width",
+				"aspectRatio",
+				"radius"
+			],
+			"list": "items"
+		},
 		"portrait": {
 			"nodeId": "portrait",
 			"label": "Portrait",
 			"styleControls": [
-				"width",
-				"aspectRatio"
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			],
 			"list": "items"
 		},
@@ -479,6 +564,33 @@
 			"label": "Portrait and name",
 			"styleControls": [
 				"columnGap"
+			],
+			"list": "items"
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"role": {
+			"nodeId": "role",
+			"label": "Role",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"source": {
+			"nodeId": "source",
+			"label": "Source",
+			"styleControls": [
+				"textStyle",
+				"color"
 			],
 			"list": "items"
 		}
@@ -513,6 +625,19 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Paired quotes"
+				},
+				"rows": {
+					"label": "One per row"
+				}
+			}
 		}
 	},
 	"examples": [
@@ -520,19 +645,23 @@
 			"description": "A recruitment agency’s employer quote",
 			"props": {
 				"heading": "From employers",
-				"lead": "Quotes are used with permission and dated where we can.",
+				"lead": "Replace each prompt with an approved client comment.",
 				"items": [
 					{
 						"id": "r1",
-						"quote": "We had a shortlist we could act on within the week, and the interviews matched the brief we had written.",
-						"name": "Head of operations",
-						"role": "Regional logistics company",
-						"source": "Where and when this was said",
+						"quote": "Add an employer’s words about the interview process.",
+						"name": "Client name",
+						"role": "Role, organisation",
+						"source": "Source and date",
 						"portrait": {
 							"assetId": null,
 							"alt": ""
 						},
-						"featured": true
+						"featured": true,
+						"sourceLink": {
+							"type": "none",
+							"target": ""
+						}
 					}
 				]
 			}
@@ -541,34 +670,45 @@
 			"description": "A law firm’s two client comments",
 			"props": {
 				"heading": "Comments from clients",
-				"lead": "",
+				"lead": "Replace each prompt with an approved client comment.",
 				"items": [
 					{
 						"id": "l1",
-						"quote": "The advice was plain and the fee was what we were told it would be.",
-						"name": "Managing director",
-						"role": "Family manufacturer",
-						"source": "Post-matter review, 2026",
+						"quote": "Add an approved comment about the first meeting.",
+						"name": "Client name",
+						"role": "Role, organisation",
+						"source": "Source and date",
 						"portrait": {
 							"assetId": null,
 							"alt": ""
 						},
-						"featured": false
+						"featured": false,
+						"sourceLink": {
+							"type": "none",
+							"target": ""
+						}
 					},
 					{
 						"id": "l2",
-						"quote": "Every email said what would happen next and when.",
-						"name": "Practice manager",
-						"role": "Dental group",
-						"source": "Post-matter review, 2026",
+						"quote": "Add a comment about how the work was explained.",
+						"name": "Client name",
+						"role": "Role, organisation",
+						"source": "Source and date",
 						"portrait": {
 							"assetId": null,
 							"alt": ""
 						},
-						"featured": false
+						"featured": false,
+						"sourceLink": {
+							"type": "none",
+							"target": ""
+						}
 					}
 				]
 			}
 		}
+	],
+	"clippedPictures": [
+		"portrait"
 	]
 }

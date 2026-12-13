@@ -2,7 +2,7 @@
 	"componentId": "content.schedule",
 	"contractVersion": 1,
 	"name": "Schedule",
-	"description": "An event's running order: each item with its time, a title, optional details and place, grouped under day headings, in the order the author sets.",
+	"description": "List talks, visits or workshops with their times and locations. Group consecutive entries under the same day, in the order you set.",
 	"category": "content",
 	"tags": [
 		"schedule",
@@ -25,6 +25,7 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
+			"maxLength": 80,
 			"default": "Open studio",
 			"group": "Text",
 			"sampleDefault": true
@@ -32,6 +33,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
+			"maxLength": 144,
 			"default": "Open studio weekend",
 			"group": "Text",
 			"sampleDefault": true
@@ -66,13 +68,14 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"description": "Item titles sit one level below this heading. If you leave it blank and the items follow the page title directly, choose Heading 1 to give each item a Heading 2. The type size stays the same.",
 			"group": "Text"
 		},
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Come and see the work in the room it is made in. No booking needed; talks are first come, first seated.",
+			"maxLength": 440,
+			"default": "Watch a print come off the press or bring your portfolio to the back room. Take a seat for the talks when you arrive.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -85,33 +88,37 @@
 				"day": {
 					"type": "string",
 					"label": "Day",
+					"maxLength": 80,
 					"default": "",
-					"description": "Each run of items in a row with the same day is listed under it as a heading, in the order the items are in. Items without one are listed without a heading."
+					"description": "Repeat a day on consecutive events to group them under one heading. Leave it empty for a programme with no day heading."
 				},
 				"time": {
 					"type": "string",
 					"label": "Time or time range",
+					"maxLength": 80,
 					"default": "10:00",
-					"description": "As visitors should read it, such as 9:00, 10:30–11:15 or Evening.",
-					"sampleDefault": true,
-					"required": true
+					"description": "Use a time, a range or words such as Evening. Leave it blank for an event that runs all day.",
+					"sampleDefault": true
 				},
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "Item",
+					"maxLength": 144,
+					"default": "Meet the artist",
 					"required": true,
 					"sampleDefault": true
 				},
 				"details": {
 					"type": "string",
 					"label": "Details",
+					"maxLength": 540,
 					"default": "",
 					"multiline": true
 				},
 				"place": {
 					"type": "string",
 					"label": "Place",
+					"maxLength": 164,
 					"default": "",
 					"description": "Where it happens, such as a room or a stage. Leave it empty to show none."
 				}
@@ -165,6 +172,7 @@
 		"actionLabel": {
 			"type": "string",
 			"label": "Action label",
+			"maxLength": 90,
 			"default": "",
 			"group": "Action"
 		},
@@ -188,6 +196,18 @@
 		"items.place",
 		"actionLabel"
 	],
+	"shownWhen": {
+		"actionLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"days",
+					"action"
+				]
+			]
+		}
+	},
 	"outline": {
 		"buttonsOnly": true,
 		"root": {
@@ -250,6 +270,15 @@
 			"styleControls": [
 				"maxWidth",
 				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
 			]
 		},
 		"heading": {
@@ -349,6 +378,14 @@
 				"maxWidth"
 			]
 		},
+		"place": {
+			"nodeId": "place",
+			"label": "Places",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"action": {
 			"nodeId": "action",
 			"label": "Action",
@@ -376,13 +413,26 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Day beside events"
+				},
+				"stacked": {
+					"label": "Day above events"
 				}
 			}
 		}

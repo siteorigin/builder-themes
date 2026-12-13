@@ -4,19 +4,22 @@
 	 * at the start, then the department, headline, standfirst and byline on the reading measure,
 	 * rows parted by space (and by a hairline only when there are no standfirsts, the compact index). Grid and Featured
 	 * first set the entries as columns of type parted by column rules, Featured first under a lead entry that takes the
-	 * row; every entry, the lead too, is a Heading 3 under the section's Heading 2, so the index never opens a second
-	 * lead under the page's own (REVIEW.md D11). As editorial indexes set them, an entry's department stands over its
+	 * row. Each headline takes the face of a Heading 3 and sits one level under the section's heading in the outline
+	 * (REVIEW.md D11). As editorial indexes set them, an entry's department stands over its
 	 * headline in the muted capitals a repeated label takes (D32), the date beside it, and the writer's name under the
 	 * standfirst in plain small type (D58);
 	 * Masonry lets the columns run to their own heights under the same rules; Image left, Image right and Alternating set
 	 * a 3:2 picture beside each entry's text. Pictures are optional everywhere: an entry without one reads complete.
 	 *
 	 * The Builder fills `items` from the collection, category, tag and count chosen; the component only draws them. With
-	 * none the visitor sees no section at all, not a heading over nothing, unless its heading is the page's title; the
-	 * editor keeps it in view. The Read more cue is words only: the entry's one link is its headline, which stretches
+	 * none the visitor sees the section only if it carries the page title or a link to the archive. The editor keeps
+	 * it in view. The Read more cue is words only: the entry's one link is its headline, which stretches
 	 * over the entry wherever a finger can tap, and under a mouse while the cue shows.
 	 */
-	import { has, isDate } from '../runtime/util.js';
+	import { onMount } from 'svelte';
+	import { rememberSearch } from '../runtime/search-history.js';
+	import { fill, visitorText, visitorTextLang } from '../runtime/visitor-text.js';
+	import { filterCategories, filterKey, has, isDate } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
 
@@ -24,7 +27,11 @@
 		eyebrow = '',
 		heading = 'Recently published',
 		headingLevel = 'h2',
-		lead = 'The newest pieces first, each with its writer and the day it was published.',
+		lead = '',
+		filterBy = 'none',
+		emptyMessage = '',
+		linkLabel = '',
+		link,
 		collection = '',
 		category = '',
 		tag = '',
@@ -39,6 +46,7 @@
 		readMoreLabel = 'Continue reading',
 		items = [],
 		so_editing = false,
+		so_eager = false,
 		variant_tone = 'default',
 		variant_layout = 'grid',
 		so_text,
@@ -51,7 +59,7 @@
 
 	/** The shape each layout crops its pictures to unless told otherwise. Masonry keeps each picture's own; Text only shows none. */
 	const SHAPES = { standard: '3/2', 'image-left': '3/2', 'image-right': '3/2', alternating: '3/2', grid: '3/2', featured: '3/2' };
-	const SHAPE_CHOICES = ['16/9', '3/2', '4/3', '1/1', '3/4'];
+	const SHAPE_CHOICES = ['natural', '16/9', '3/2', '4/3', '1/1', '3/4'];
 	/** The layouts in columns, the index rows with a dateline column, and those that set the picture beside the text. */
 	const IN_COLUMNS = ['grid', 'masonry', 'featured'];
 	const INDEX = ['standard', 'text'];
@@ -67,22 +75,58 @@
 	};
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	const entries = $derived(items.filter((item) => has(item.pageLink)));
+	const itemHeading = $derived(has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}` : headingLevel);
+	const entries = $derived((items ?? []).filter((item) => has(item.pageLink) && has(item.title)));
+	const pageTitle = $derived(has(heading) && headingLevel === 'h1');
+	const text = visitorText();
+	const language = visitorTextLang();
+	const uid = $props.id();
+
+	// The selection works within this feed, after the collection, category, tag and count have been applied.
+	// Use the feed's department as printed. A year comes from the source date, independent of its localised label.
+	const group = (entry) => filterBy === 'year' ? (isDate(entry.date) ? entry.date.slice(0, 4) : '') : entry.category;
+	const groups = $derived(filterBy === 'none' ? [] : filterCategories(entries.map((entry) => ({ label: group(entry) })), 'label'));
+	let ready = $state(false);
+	let chosen = $state(null);
+	onMount(() => { ready = true; });
+	const filtering = $derived(ready && groups.length > 1);
+	const active = $derived(filtering && !so_editing && groups.some((g) => g.key === chosen) ? chosen : null);
+	const shown = $derived(active === null ? entries : entries.filter((entry) => filterKey(group(entry)) === active));
+	const order = $derived(new Map(shown.map((entry, i) => [entry.id, i])));
+	const countKey = $derived(shown.length === 1 ? 'filterOne' : 'filterMany');
+
+	function remember(bar) {
+		return rememberSearch(bar, {
+			capture: () => ({ filterBy, chosen }),
+			restore: (saved) => {
+				chosen = saved.filterBy === filterBy && typeof saved.chosen === 'string' ? saved.chosen : null;
+			}
+		});
+	}
+
 	const pictured = $derived(variant_layout !== 'text');
 	const beside = $derived(BESIDE.includes(variant_layout));
 	const indexed = $derived(INDEX.includes(variant_layout));
-	const across = $derived(IN_COLUMNS.includes(variant_layout) && ['2', '3', '4'].includes(String(columns)) ? String(columns) : '3');
+	const columned = $derived(IN_COLUMNS.includes(variant_layout));
+	const rest = $derived(shown.length - (variant_layout === 'featured' ? 1 : 0));
+	const desired = $derived(['2', '3', '4'].includes(String(columns)) ? Number(columns) : 3);
+	// A pair fills the measure. Four stories in three columns would leave the fourth on a line by itself.
+	const across = $derived(!columned ? 1 : Math.min(Math.max(1, rest), rest === 4 && desired === 3 ? 2 : desired));
 	const shape = $derived(Object.hasOwn(SHAPES, variant_layout) ? (SHAPE_CHOICES.includes(imageShape) ? imageShape : SHAPES[variant_layout]) : '');
 	const more = $derived(showReadMore && has(readMoreLabel));
 	// The compact index: rows with no standfirst under the headline, which a hairline parts where space alone would not.
-	const compact = $derived(indexed && !(showExcerpt && entries.some((item) => has(item.excerpt))));
+	const compact = $derived(indexed && !(showExcerpt && shown.some((item) => has(item.excerpt))));
 	// An index with no date to show keeps no empty dateline column: its rows start at the section's edge, under the heading.
-	const undated = $derived(indexed && !(showDate && entries.some((item) => has(item.dateLabel))));
-	const sizes = (first) => (first ? SIZES.lead : indexed ? SIZES.index : beside ? SIZES.side : SIZES[across]);
+	const undated = $derived(indexed && !(showDate && shown.some((item) => has(item.dateLabel))));
+	function sizes(first) {
+		if (first) return SIZES.lead;
+		if (indexed) return SIZES.index;
+		return beside || across === 1 ? SIZES.side : SIZES[across];
+	}
 </script>
 
-{#if entries.length > 0 || so_editing || headingLevel === 'h1'}
 <section
+	hidden={!entries.length && !so_editing && !pageTitle && !(has(linkLabel) && has(link))}
 	class={['posts', 'so-section', `posts--tone-${variant_tone}`, `posts--layout-${variant_layout}`, shape && `posts--shape-${shape.replace('/', '-')}`, compact && 'posts--compact', undated && 'posts--undated', so_o?.root, className]}
 	id={so_id}
 	data-appear={so_appear}
@@ -99,29 +143,38 @@
 			</div>
 		{/if}
 		{#if entries.length > 0}
-			<ul class={['posts__list', `posts__list--columns-${across}`, so_o?.list]}>
-				{#each entries as item, index (item.id)}
+			{#if filtering}
+				<div class={['posts__filter', 'so-filter', so_o?.filter]} role="group" aria-label={text().filterLabel} {@attach remember}>
+					<button type="button" class="so-filter__pill posts__choice" aria-pressed={active === null} aria-controls={uid} lang={language('filterAll')} disabled={so_editing} onclick={() => (chosen = null)}>{text().filterAll}</button>
+					{#each groups as option (option.key)}
+						<button type="button" class="so-filter__pill posts__choice" aria-pressed={active === option.key} aria-controls={uid} disabled={so_editing} onclick={() => (chosen = option.key)}>{option.label}</button>
+					{/each}
+					<p class="so-visually-hidden" role="status" aria-atomic="true" lang={language(countKey)}>{fill(text()[countKey], { count: shown.length })}</p>
+				</div>
+			{/if}
+			<ul id={uid} role="list" class={['posts__list', `posts__list--columns-${across}`, so_o?.list]}>
+				{#each entries as item (item.id)}
+					{@const index = order.get(item.id)}
 					{@const first = variant_layout === 'featured' && index === 0}
 					{@const image = pictured && has(item.image)}
 					{@const dated = showDate && has(item.dateLabel)}
 					{@const authored = showAuthor && has(item.byline)}
 					{@const filed = showCategories && has(item.category)}
-					{@const cue = more && has(item.title)}
-					<li class={['posts__item', first && 'posts__item--lead', so_o?.row]}>
+					<li data-miss={index === undefined || undefined} class={['posts__item', first && 'posts__item--lead', so_o?.row]}>
 						<article
 							class={[
 								'posts__card',
 								first && 'posts__card--lead',
 								image && 'posts__card--pictured',
-								image && beside && 'posts__card--side',
+								image && (beside || (columned && across === 1 && !first)) && 'posts__card--side',
 								image && variant_layout === 'alternating' && index % 2 === 1 && 'posts__card--flip',
-								cue && 'posts__card--more',
+								more && 'posts__card--more',
 								so_o?.card
 							]}
 						>
 							{#if image}
 								<div class="posts__media">
-									<SoImage image={item.image} sizes={sizes(first)} class={['posts__image', so_o?.cardImage]} />
+									<SoImage image={item.image} eager={so_eager && index === 0} sizes={sizes(first)} class={['posts__image', so_o?.cardImage]} />
 								</div>
 							{/if}
 							<div class="posts__body">
@@ -133,24 +186,30 @@
 										{/if}
 									</p>
 								{/if}
-								<!-- An entry with no title has no headline link: a link with no words would name nothing. -->
-								{#if has(item.title)}<SoLink link={item.pageLink} appearance="plain" class={['posts__title', 'so-stretched-link', so_o?.cardTitle]}>{item.title}</SoLink>{/if}
+								<svelte:element this={itemHeading} class={['posts__title', so_o?.cardTitle]}>
+									<SoLink link={item.pageLink} appearance="plain" class="posts__headline so-stretched-link">{item.title}</SoLink>
+								</svelte:element>
 								{#if showExcerpt && has(item.excerpt)}<p class={['posts__text', so_o?.cardText]}>{item.excerpt}</p>{/if}
 								{#if authored}<p class={['posts__byline', so_o?.cardByline]}>{item.byline}</p>{/if}
-								{#if cue}<span class={['posts__more', so_o?.cardReadMore]} aria-hidden="true">{readMoreLabel}</span>{/if}
+								{#if more}<span class={['posts__more', so_o?.cardReadMore]} aria-hidden="true">{readMoreLabel}</span>{/if}
 							</div>
 						</article>
 					</li>
 				{/each}
 			</ul>
+		{:else if pageTitle && has(emptyMessage)}
+			<p data-so-text={so_text?.('emptyMessage')} class={['posts__empty', so_o?.empty]}>{emptyMessage}</p>
+		{/if}
+		{#if has(linkLabel)}
+			<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['posts__archive', so_o?.link]}>{linkLabel}</SoLink>
 		{/if}
 	</div>
 </section>
-{/if}
 
 <style>
 	.posts {
 		align-content: center;
+		overflow-wrap: anywhere;
 		padding-block: var(--so-space-section);
 		padding-inline: max(var(--so-container-gutter), calc((100% - var(--so-container-content)) / 2));
 		background-color: var(--so-color-background);
@@ -177,11 +236,13 @@
 	/* The kicker, heading and an italic standfirst on one start edge, then the index `space.xl` below: closer than the
 	   entries' `space.2xl` to each other, so the heading reads as its entries' own (REVIEW.md D1); the opening's parts
 	   are spaced by D19 (label `space.lg` over the heading, the heading `space.md` over the standfirst). */
-	.posts__intro {
+	.posts__intro:where(:not(:last-child)) {
 		margin-block-end: var(--so-space-xl);
 	}
-	.posts__eyebrow {
+	.posts__eyebrow:where(:not(:last-child)) {
 		margin-block-end: var(--so-space-lg);
+	}
+	.posts__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -211,9 +272,11 @@
 		text-transform: var(--so-text-h1-transform, none);
 	}
 	/* The standfirst in the ground's own ink, not the small print's grey (REVIEW.md D8). */
+	.posts__lead:where(:not(:first-child)) {
+		margin-block-start: var(--so-space-md);
+	}
 	.posts__lead {
 		max-width: var(--so-container-reading);
-		margin-block-start: var(--so-space-md);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -222,6 +285,32 @@
 		text-transform: var(--so-text-lead-transform, none);
 		font-style: italic;
 		text-wrap: pretty;
+	}
+
+	.posts__empty {
+		max-width: var(--so-container-reading);
+		margin-inline: auto;
+	}
+	.posts__filter {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--so-space-xs);
+		margin-block-end: var(--so-space-xl);
+	}
+	.posts__choice {
+		min-block-size: 44px;
+		min-inline-size: min(44px, 100%);
+		max-inline-size: 100%;
+		white-space: normal;
+		overflow-wrap: anywhere;
+	}
+	:where(.posts__inner) :global(.posts__archive) {
+		min-block-size: 44px;
+		min-inline-size: min(44px, 100%);
+		margin-block-start: var(--so-space-xl);
+	}
+	:where(.posts__inner) :global(.posts__archive:where(:only-child)) {
+		margin-block-start: 0;
 	}
 
 	/* The dated index's date column in rem, wide enough for the longest English date in its tracked capitals ("September
@@ -254,6 +343,8 @@
 		height: 100%;
 	}
 	.posts__media {
+		overflow: clip;
+		border-radius: var(--so-radius-md);
 		width: 100%;
 		min-width: 0;
 	}
@@ -283,11 +374,15 @@
 	:where(.posts--shape-3-4 .posts__card) :global(.posts__image) {
 		aspect-ratio: 3/4;
 	}
-	/* Masonry leaves each picture its own shape. */
-	:where(.posts--layout-masonry .posts__card) :global(.posts__image) {
+	/* Keep the entire picture in Masonry and when the author chooses the original shape. */
+	:where(.posts--shape-natural .posts__card, .posts--layout-masonry .posts__card) :global(.posts__image) {
 		aspect-ratio: auto;
 	}
 
+	.posts__body > :where(*) {
+		min-inline-size: 0;
+		max-inline-size: 100%;
+	}
 	.posts__body {
 		display: flex;
 		flex-direction: column;
@@ -296,7 +391,7 @@
 		min-width: 0;
 	}
 	/* Every entry's headline is a Heading 3 and takes its column (REVIEW.md D4, D11). */
-	:where(.posts__body) :global(.posts__title) {
+	:where(.posts__body) .posts__title {
 		order: 1;
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
@@ -305,7 +400,8 @@
 		letter-spacing: var(--so-text-h3-tracking);
 		text-transform: var(--so-text-h3-transform, none);
 		text-wrap: balance;
-		overflow-wrap: break-word;
+		max-inline-size: 100%;
+		overflow-wrap: anywhere;
 	}
 	/* The excerpt is a sentence the reader reads: body text in full ink, taking its column (REVIEW.md D4, D8). */
 	.posts__text {
@@ -385,13 +481,13 @@
 	.posts__item:where(.posts--compact *) {
 		padding-block: var(--so-space-lg);
 	}
-	.posts__item:where(.posts--compact *:not(:first-child)) {
+	.posts__item:where(.posts--compact *:not(:nth-child(1 of :not([data-miss])))) {
 		border-block-start: var(--posts-rule);
 	}
-	.posts__item:where(.posts--compact *:first-child) {
+	.posts__item:where(.posts--compact *:nth-child(1 of :not([data-miss]))) {
 		padding-block-start: 0;
 	}
-	.posts__item:where(.posts--compact *:last-child) {
+	.posts__item:where(.posts--compact *:nth-last-child(1 of :not([data-miss]))) {
 		padding-block-end: 0;
 	}
 
@@ -411,9 +507,18 @@
 	 * Measured against the section's own width, at about the widths a section across the page has on a 768, 1024 and
 	 * 1280 px screen. Below the first, every layout is one column, each picture above its text.
 	 */
-	@container posts (min-width: 680px) {
+	@container posts (min-width: 42.5rem) {
+		.posts__card--side:where(.posts__list--columns-1 *) {
+			align-items: center;
+		}
+		.posts__filter {
+			justify-content: center;
+		}
+		.posts__empty {
+			text-align: center;
+		}
 		/* A picture fills its column, so the rules beside one stand in the gutter's middle. */
-		.posts__list:where(:has(> .posts__item:not(.posts__item--lead) .posts__media)) {
+		.posts__list:where(:has(> .posts__item:not(.posts__item--lead, [data-miss]) .posts__media)) {
 			--posts-lean: 0px;
 		}
 		/* Columns of type: each entry carries a column rule in the gutter before it, and the list clips the
@@ -452,7 +557,7 @@
 		}
 		/* Two across by the owner's choice, the entries are stories, not an index: each headline stands between the
 		   section's heading and an index's titles. */
-		:where(.posts--layout-grid .posts__list--columns-2) :global(.posts__title) {
+		:where(.posts--layout-grid .posts__list--columns-2) .posts__title {
 			font-family: var(--so-text-story-family, var(--so-text-h3-family));
 			font-size: var(--so-text-story-size, var(--so-text-h3-size));
 			line-height: var(--so-text-story-line-height, var(--so-text-h3-line-height));
@@ -498,13 +603,13 @@
 			max-width: calc(var(--posts-date-track) + var(--so-space-lg) + var(--so-container-reading));
 			margin-inline: auto;
 		}
-		.posts__list:where(.posts--layout-standard *):where(:has(.posts__card--pictured)) {
+		.posts__list:where(.posts--layout-standard *):where(:has(.posts__item:not([data-miss]) .posts__card--pictured)) {
 			max-width: calc(var(--posts-date-track) + 2 * var(--so-space-lg) + var(--so-container-reading) + 14rem);
 		}
 		.posts__list:where(.posts--undated *) {
 			max-width: var(--so-container-reading);
 		}
-		.posts__list:where(.posts--undated.posts--layout-standard *):where(:has(.posts__card--pictured)) {
+		.posts__list:where(.posts--undated.posts--layout-standard *):where(:has(.posts__item:not([data-miss]) .posts__card--pictured)) {
 			max-width: calc(var(--so-space-lg) + var(--so-container-reading) + 14rem);
 		}
 
@@ -517,15 +622,15 @@
 		}
 		/* One picture gives every row its track, so the entries without one keep the same measure; the words sit together
 		 * at the top of a taller picture. */
-		.posts__card:where(.posts--layout-standard .posts__list:has(.posts__card--pictured) *) {
+		.posts__card:where(.posts--layout-standard .posts__list:has(.posts__item:not([data-miss]) .posts__card--pictured) *) {
 			grid-template-columns: var(--posts-date-track) minmax(0, var(--so-container-reading)) minmax(0, min(14rem, 18vw));
 			grid-template-rows: repeat(4, auto) 1fr;
 		}
 		/* A square is taller than a landscape for its width, so it takes less of the row. */
-		.posts__card:where(.posts--layout-standard.posts--shape-1-1 .posts__list:has(.posts__card--pictured) *) {
+		.posts__card:where(.posts--layout-standard.posts--shape-1-1 .posts__list:has(.posts__item:not([data-miss]) .posts__card--pictured) *) {
 			grid-template-columns: var(--posts-date-track) minmax(0, var(--so-container-reading)) minmax(0, min(11rem, 18vw));
 		}
-		.posts__list:where(.posts--layout-standard.posts--shape-1-1 *):where(:has(.posts__card--pictured)) {
+		.posts__list:where(.posts--layout-standard.posts--shape-1-1 *):where(:has(.posts__item:not([data-miss]) .posts__card--pictured)) {
 			max-width: calc(var(--posts-date-track) + 2 * var(--so-space-lg) + var(--so-container-reading) + 11rem);
 		}
 		:where(.posts--layout-standard, .posts--layout-text) .posts__body {
@@ -534,7 +639,7 @@
 		:where(.posts--layout-standard, .posts--layout-text) .posts__media {
 			grid-area: 1 / 3 / span 5;
 		}
-		:where(.posts--layout-standard .posts__body, .posts--layout-text .posts__body) :global(.posts__title) {
+		:where(.posts--layout-standard .posts__body, .posts--layout-text .posts__body) .posts__title {
 			grid-area: 2 / 2;
 		}
 		:where(.posts--layout-standard, .posts--layout-text) .posts__text {
@@ -567,7 +672,7 @@
 		:where(.posts--undated) .posts__media {
 			grid-area: 1 / 2 / span 5;
 		}
-		:where(.posts--undated .posts__body) :global(.posts__title) {
+		:where(.posts--undated .posts__body) .posts__title {
 			grid-area: 2 / 1;
 		}
 		:where(.posts--undated) .posts__text {
@@ -603,15 +708,14 @@
 			grid-area: 1 / 1;
 		}
 	}
-	/* Two tracks on a tablet: an entry left alone on the last row takes the row, its text still on the reading measure,
-	   rather than standing beside an empty track. (A grid of two columns the author chose keeps its pairs at every width.) */
-	@container posts (min-width: 680px) and (max-width: 899.98px) {
-		.posts__item:where(.posts--layout-grid *):where(:last-child:nth-child(odd)),
-		.posts__item:where(.posts--layout-featured *):where(:last-child:nth-child(even):not(:first-child)) {
+	/* Let an odd last entry use the whole line in a pair of columns on a tablet. */
+	@container posts (min-width: 42.5rem) and (max-width: 56.24rem) {
+		.posts__item:where(.posts--layout-grid *):where(:nth-last-child(1 of :not([data-miss])):nth-child(odd of :not([data-miss]))),
+		.posts__item:where(.posts--layout-featured *):where(:nth-last-child(1 of :not([data-miss])):nth-child(even of :not([data-miss]))) {
 			grid-column: 1 / -1;
 		}
 	}
-	@container posts (min-width: 900px) {
+	@container posts (min-width: 56.25rem) {
 		.posts__list:where(.posts--layout-grid *, .posts--layout-featured *):where(:not(.posts__list--columns-2)) {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
@@ -619,7 +723,7 @@
 			column-count: 3;
 		}
 	}
-	@container posts (min-width: 1100px) {
+	@container posts (min-width: 68.75rem) {
 		.posts__list:where(.posts--layout-grid *, .posts--layout-featured *):where(.posts__list--columns-4) {
 			grid-template-columns: repeat(4, minmax(0, 1fr));
 		}
@@ -628,17 +732,16 @@
 		}
 	}
 
-	/* The headline is a fingertip tall however short it is (WCAG 2.5.5's 44 px) where a finger is likely: its box grows
-	   into the space around it and gives that space back, so a one-line headline sits as close to its date and
-	   standfirst as two lines do. */
-	:where(.posts__body) :global(a.posts__title) {
-		min-block-size: 24px;
+	/* Enlarge the clickable headline into its surrounding space, keeping the type on its original baseline. */
+	.posts__title {
+		display: flow-root;
+		min-inline-size: min(44px, 100%);
+		margin-block: min(0px, calc((1lh - 44px) / 2));
 	}
-	@media (any-pointer: coarse) {
-		:where(.posts__body) :global(a.posts__title) {
-			padding-block: max(0px, calc((44px - 1lh) / 2));
-			margin-block: min(0px, calc((1lh - 44px) / 2));
-		}
+	:where(.posts__title) :global(.posts__headline) {
+		display: block;
+		min-block-size: 44px;
+		padding-block: max(0px, calc((44px - 1lh) / 2));
 	}
 	/*
 	 * Wherever a finger can tap, the whole entry follows its headline's link, and under a mouse too while it shows Read
@@ -647,7 +750,7 @@
 	.posts__card:where(.posts__card--more) {
 		isolation: isolate;
 	}
-	:where(.posts__card--more) :global(a.posts__title:where(.so-stretched-link))::after {
+	:where(.posts__card--more) :global(a.posts__headline:where(.so-stretched-link))::after {
 		content: '';
 		position: absolute;
 		inset: 0;
@@ -657,11 +760,37 @@
 		.posts__card:where(*) {
 			isolation: isolate;
 		}
-		:where(.posts__card) :global(a.posts__title:where(.so-stretched-link))::after {
+		:where(.posts__card) :global(a.posts__headline:where(.so-stretched-link))::after {
 			content: '';
 			position: absolute;
 			inset: 0;
 			z-index: 1;
+		}
+	}
+	/* A single result can fill the row, even in a four-column grid or after filtering. */
+	.posts__list:where(.posts__list--columns-1) {
+		column-count: 1;
+	}
+	.posts__list:where(.posts--layout-grid .posts__list--columns-1, .posts--layout-featured .posts__list--columns-1) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.posts__body:where(.posts__list--columns-1 .posts__card:not(.posts__card--pictured) *) {
+		max-width: var(--so-container-reading);
+	}
+	.posts__item:where(.posts--layout-masonry *:nth-last-child(1 of :not([data-miss]))) {
+		padding-block-end: 0;
+	}
+	@media screen {
+		.posts__item:where([data-miss]) {
+			display: none;
+		}
+	}
+	@media print {
+		.posts__filter {
+			display: none;
+		}
+		.posts__item {
+			break-inside: avoid;
 		}
 	}
 	@media (hover: hover) {

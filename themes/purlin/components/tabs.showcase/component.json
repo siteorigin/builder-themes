@@ -2,7 +2,7 @@
 	"componentId": "tabs.showcase",
 	"contractVersion": 1,
 	"name": "Tabbed showcase",
-	"description": "Two to six tabs, each opening an image, a heading, rich text and an optional action.",
+	"description": "A tab for each service or a bank of wall switches. Show the job, a picture and a way to ask. Choose which to open first.",
 	"category": "content",
 	"tags": [
 		"tabs",
@@ -13,7 +13,10 @@
 		"process",
 		"steps",
 		"switcher",
-		"product tour"
+		"product tour",
+		"lighting",
+		"switches",
+		"electrician"
 	],
 	"icon": "layout-panel-top",
 	"properties": {
@@ -61,13 +64,13 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"description": "Choose Heading 1 for the page title. It uses the larger title style. Other levels keep the section style and set the order for screen readers.",
 			"group": "Text"
 		},
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Choose a job type to see how we approach it.",
+			"default": "How we trace a fault, plan a repair or fit something new.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -76,20 +79,30 @@
 			"type": "boolean",
 			"label": "Show tab icons",
 			"default": true,
-			"description": "Turn off to show every tab as text only. Each tab keeps the icon it was given."
+			"description": "Turn off to show every tab as text only. Each tab keeps the icon it was given.",
+			"rules": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "switches"
+					},
+					"effect": "hide"
+				}
+			]
 		},
 		"tabs": {
 			"type": "list",
 			"label": "Tabs",
 			"itemLabel": "Tab",
 			"titleField": "label",
-			"description": "Two to six. The first tab is open when the page loads.",
+			"description": "Up to six services. A single service stands alone. Choose the tab to open first under Tabs.",
 			"fields": {
 				"label": {
 					"type": "string",
 					"label": "Tab label",
 					"default": "Tab",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 56
 				},
 				"icon": {
 					"type": "icon",
@@ -122,7 +135,8 @@
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": ""
+					"default": "",
+					"maxLength": 80
 				},
 				"actionLink": {
 					"type": "link",
@@ -218,9 +232,18 @@
 					}
 				}
 			],
-			"min": 2,
+			"min": 0,
 			"max": 6,
 			"sampleDefault": true
+		},
+		"openAt": {
+			"type": "number",
+			"label": "Open at tab",
+			"default": 1,
+			"min": 1,
+			"max": 6,
+			"group": "Tabs",
+			"description": "The first tab is 1. If you choose a higher number than the number of tabs, the last opens."
 		}
 	},
 	"copyFields": [
@@ -240,104 +263,118 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
-					"kind": "repeat",
-					"id": "md-tabs",
-					"list": "tabs",
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
 							"kind": "element",
-							"id": "list",
+							"id": "intro",
 							"tag": "div",
 							"children": [
 								{
-									"kind": "element",
-									"id": "md-tab",
-									"tag": "dt",
-									"children": [
-										{
-											"kind": "text",
-											"id": "md-label",
-											"tag": "span",
-											"text": {
-												"$item": "label"
-											}
-										}
-									]
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
 								}
 							]
 						},
 						{
-							"kind": "element",
-							"id": "panels",
-							"tag": "div",
+							"kind": "repeat",
+							"id": "md-tabs",
+							"list": "tabs",
 							"children": [
 								{
 									"kind": "element",
-									"id": "md-panel",
+									"id": "list",
 									"tag": "div",
-									"shownWhenChosen": true,
 									"children": [
 										{
-											"kind": "text",
-											"id": "md-heading",
-											"tag": "h3",
-											"text": {
-												"$item": "heading"
-											},
-											"when": {
-												"$item": "heading"
-											},
-											"itemHeading": true
-										},
+											"kind": "element",
+											"id": "tab",
+											"tag": "dt",
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-label",
+													"tag": "span",
+													"text": {
+														"$item": "label"
+													}
+												}
+											]
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "panels",
+									"tag": "div",
+									"children": [
 										{
-											"kind": "rich",
-											"id": "md-copy",
-											"text": {
-												"$item": "copy"
-											}
-										},
-										{
-											"kind": "link",
-											"id": "md-action",
-											"link": {
-												"$item": "actionLink"
-											},
-											"label": {
-												"$item": "actionLabel"
-											},
-											"appearance": "text",
-											"when": {
-												"$item": "actionLabel"
-											}
+											"kind": "element",
+											"id": "panel",
+											"tag": "div",
+											"shownWhenChosen": true,
+											"children": [
+												{
+													"kind": "text",
+													"id": "panelTitle",
+													"tag": "h3",
+													"text": {
+														"$item": "heading"
+													},
+													"when": {
+														"$item": "heading"
+													},
+													"itemHeading": true
+												},
+												{
+													"kind": "rich",
+													"id": "panelCopy",
+													"text": {
+														"$item": "copy"
+													}
+												},
+												{
+													"kind": "link",
+													"id": "panelAction",
+													"link": {
+														"$item": "actionLink"
+													},
+													"label": {
+														"$item": "actionLabel"
+													},
+													"appearance": "text",
+													"when": {
+														"$item": "actionLabel"
+													}
+												}
+											]
 										}
 									]
 								}
@@ -371,7 +408,7 @@
 			"label": "Intro",
 			"styleControls": [
 				"maxWidth",
-				"gap"
+				"rowGap"
 			]
 		},
 		"heading": {
@@ -398,7 +435,33 @@
 			"styleControls": [
 				"gap",
 				"justify"
-			]
+			],
+			"variables": {
+				"switchScale": {
+					"css": "--tabs-switch-size",
+					"kind": "number",
+					"label": "Switch size",
+					"description": "Size of the rockers on the wall switch layout, as a percentage.",
+					"min": 70,
+					"max": 130,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 70,
+							"label": "Small"
+						},
+						{
+							"value": 100,
+							"label": "Standard"
+						},
+						{
+							"value": 130,
+							"label": "Large"
+						}
+					]
+				}
+			}
 		},
 		"tab": {
 			"nodeId": "tab",
@@ -454,14 +517,16 @@
 			"label": "Panel",
 			"styleControls": [
 				"rowGap"
-			]
+			],
+			"list": "tabs"
 		},
 		"panelCopy": {
 			"nodeId": "panelCopy",
 			"label": "Panel text",
 			"styleControls": [
 				"maxWidth"
-			]
+			],
+			"list": "tabs"
 		},
 		"panelAction": {
 			"nodeId": "panelAction",
@@ -482,15 +547,32 @@
 				"shadow",
 				"paddingBlock",
 				"paddingInline"
-			]
+			],
+			"list": "tabs"
 		},
 		"image": {
 			"nodeId": "image",
 			"label": "Image",
 			"styleControls": [
 				"aspectRatio",
-				"radius"
-			]
+				"radius",
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "tabs"
+		},
+		"panelTitle": {
+			"nodeId": "panelTitle",
+			"label": "Panel heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "tabs"
 		}
 	},
 	"variantAxes": {
@@ -509,7 +591,26 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Picture position",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "After the text"
+				},
+				"media-first": {
+					"label": "Before the text"
+				},
+				"switches": {
+					"label": "Wall switches"
+				}
+			}
 		}
 	},
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"clippedPictures": [
+		"image"
+	]
 }

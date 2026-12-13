@@ -39,7 +39,7 @@
 		submitLabel = 'Send me the notes',
 		successMessage = '',
 		errorMessage = '',
-		privacyNotice = [],
+		privacyNotice = [{ type: 'p', spans: [{ text: 'We use your address to send these notes. You can ask us to stop at any time.' }] }],
 		redirect = null,
 		variant_tone = 'default',
 		so_text,
@@ -172,6 +172,13 @@
 		} catch {
 			return undefined;
 		}
+	}
+
+	// Keep the question visible and the control named even while its label is being edited.
+	function question(field, i) {
+		if (has(field.label)) return field.label;
+		if (has(field.placeholder)) return field.placeholder;
+		return has(field.name) ? field.name : fieldName(field, i);
 	}
 
 	function fieldName(field, i) {
@@ -342,7 +349,7 @@
 			aria-invalid={problems[i] ? 'true' : undefined}
 			aria-describedby={problems[i] ? uid + '-' + i + '-error' : undefined}
 			rows="5"
-			placeholder={field.placeholder || undefined}
+			placeholder={has(field.label) && field.placeholder || undefined}
 			oninput={(event) => edited(i, event)}
 		></textarea>
 	{:else if field.type === 'select'}
@@ -359,7 +366,7 @@
 			oninput={(event) => edited(i, event)}
 		>
 			<!-- Empty, so a required question is not answered until a choice is picked; picked again, an optional one is cleared. -->
-			<option value="">{field.placeholder || text().formChoose}</option>
+			<option value="">{has(field.label) && field.placeholder || text().formChoose}</option>
 			{#each choicesOf(field) as choice (choice.key)}
 				<option value={choice.value} data-draft-choice={choice.id || undefined}>{choice.label}</option>
 			{/each}
@@ -384,6 +391,7 @@
 			class={['so-form__control', so_o?.field]}
 			id={uid + '-' + i}
 			type={INPUT_TYPES.includes(field.type) ? field.type : 'text'}
+			dir={VERBATIM.includes(field.type) || field.type === 'tel' ? 'ltr' : undefined}
 			name={names[i]}
 			data-field={i}
 			data-draft-field={field.id ?? i}
@@ -396,7 +404,7 @@
 			step={field.type === 'number' ? 'any' : undefined}
 			spellcheck={VERBATIM.includes(field.type) ? 'false' : undefined}
 			autocapitalize={VERBATIM.includes(field.type) ? 'none' : undefined}
-			placeholder={field.placeholder || undefined}
+			placeholder={has(field.label) && field.placeholder || undefined}
 			oninput={(event) => edited(i, event)}
 			onblur={VERBATIM.includes(field.type) ? (event) => trimmed(i, event) : undefined}
 		/>
@@ -446,7 +454,7 @@
 					     its legend. Disabled while a message sends: its answers were already taken. Only a radio button says the
 					     group is required: a required checkbox would have to be ticked itself. -->
 					<fieldset class="so-form__field so-form__choices" role={field.type === 'choice' ? 'radiogroup' : undefined} aria-invalid={problems[i] ? 'true' : undefined} disabled={status === 'sending'}>
-						<legend class={['so-form__label', so_o?.label]}>{field.label}{@render required(field)}</legend>
+						<legend class={['so-form__label', so_o?.label]}>{question(field, i)}{@render required(field)}</legend>
 						{#each choicesOf(field) as choice, j (choice.key)}
 							<label class="so-form__option">
 								<input
@@ -486,13 +494,13 @@
 								aria-describedby={problems[i] ? uid + '-' + i + '-error' : undefined}
 								oninput={(event) => edited(i, event)}
 							/>
-							<span class={['so-form__option-text', so_o?.label]}>{field.label}{@render required(field)}</span>
+							<span class={['so-form__option-text', so_o?.label]}>{question(field, i)}{@render required(field)}</span>
 						</label>
 						{@render fieldError(i)}
 					</div>
 				{:else}
 					<div class="so-form__field">
-						<label class={['so-form__label', so_o?.label]} for={uid + '-' + i}>{field.label}{@render required(field)}</label>
+						<label class={['so-form__label', so_o?.label]} for={uid + '-' + i}>{question(field, i)}{@render required(field)}</label>
 						{@render control(field, i)}
 						{@render fieldError(i)}
 					</div>
@@ -787,6 +795,17 @@
 		font-weight: var(--so-text-small-weight);
 		line-height: var(--so-text-small-line-height);
 		letter-spacing: var(--so-text-small-tracking);
+	}
+
+	/* A notice may finish with a link on its own line. Leave inline links in the prose alone. */
+	:where(.so-form__form) :global(.so-form__privacy :where(p + p:has(> a:only-child))) {
+		margin-block-start: var(--so-space-2xs);
+	}
+	:where(.so-form__form) :global(.so-form__privacy :where(p + p > a:only-child)) {
+		display: inline-flex;
+		align-items: center;
+		max-width: 100%;
+		min-height: 2.75rem;
 	}
 
 	.so-form__messages {

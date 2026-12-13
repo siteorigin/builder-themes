@@ -24,6 +24,7 @@
 		note = 'Free to read online. Print copies of each issue go out by post.',
 		variant_tone = 'default',
 		variant_layout = 'default',
+		so_editing,
 		so_text,
 		so_o = undefined,
 		so_px = undefined,
@@ -33,17 +34,30 @@
 		class: className = ''
 	} = $props();
 
-	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
-	const hasContent = $derived(has(eyebrow) || has(heading) || has(lead) || hasActions || has(note));
+	// Edit keeps unfinished buttons visible so the owner can give them a destination.
+	const primary = $derived(has(primaryLabel) && (has(primaryLink) || so_editing));
+	const secondary = $derived(has(secondaryLabel) && (has(secondaryLink) || so_editing));
+	const hasActions = $derived(primary || secondary);
+	const hasDeck = $derived(has(lead) || hasActions || has(note));
+	const hasContent = $derived(has(eyebrow) || has(heading) || hasDeck);
 </script>
 
-<section
-	class={['hero', 'so-section', `hero--tone-${variant_tone}`, `hero--layout-${variant_layout}`, so_px?.root && 'so-px', so_o?.root, className]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
->
-	{#if so_px?.root}<span class="so-px-layer" aria-hidden="true"></span>{/if}
-	<div class={['hero__container', so_o?.container]}>
-		{#if hasContent}
+{#if hasContent || so_px?.root || so_editing}
+	<section
+		class={[
+			'hero',
+			'so-section',
+			`hero--tone-${variant_tone}`,
+			`hero--layout-${variant_layout}`,
+			has(heading) && hasDeck && 'hero--paired',
+			so_px?.root && 'so-px',
+			so_o?.root,
+			className
+		]}
+		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	>
+		{#if so_px?.root}<span class="so-px-layer" aria-hidden="true"></span>{/if}
+		<div class={['hero__container', so_o?.container]}>
 			<div class={['hero__content', so_o?.content]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
@@ -56,15 +70,15 @@
 						>{heading}</svelte:element>
 					</div>
 				{/if}
-				{#if has(lead) || hasActions || has(note)}
+				{#if hasDeck}
 					<div class={['hero__deck', so_o?.deckColumn]}>
 						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
 						{#if hasActions}
 							<div class={['hero__actions', so_o?.actions]}>
-								{#if has(primaryLabel)}
+								{#if primary}
 									<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
 								{/if}
-								{#if has(secondaryLabel)}
+								{#if secondary}
 									<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="text" class={['hero__action', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
 								{/if}
 							</div>
@@ -73,9 +87,11 @@
 					</div>
 				{/if}
 			</div>
-		{/if}
-	</div>
-</section>
+		</div>
+	</section>
+{:else if so_id}
+	<span id={so_id}></span>
+{/if}
 
 <style>
 	/* Each tone paints its ground and sets the rule, muted-text and kicker colours the rest of the block reads. */
@@ -94,18 +110,19 @@
 	:where(.hero--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
-		--hero-muted: color-mix(in srgb, var(--so-color-on-inverse) 74%, var(--so-color-inverse));
+		--hero-muted: var(--so-color-on-inverse);
 		--hero-kicker: var(--so-color-accent);
 	}
 	:where(.hero--tone-brand) {
 		background-color: var(--so-color-brand);
 		color: var(--so-color-on-brand);
-		--hero-muted: color-mix(in srgb, var(--so-color-on-brand) 82%, var(--so-color-brand));
+		--hero-muted: var(--so-color-on-brand);
 		--hero-kicker: var(--so-color-on-brand);
 	}
 
 	/* Compact: a statement, not a banner. */
 	.hero {
+		container-type: inline-size;
 		align-content: center;
 		padding-block: var(--so-space-2xl);
 	}
@@ -119,6 +136,7 @@
 	.hero__content {
 		--hero-split: 6;
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		justify-items: start;
 		align-content: start;
 	}
@@ -145,6 +163,7 @@
 	/* A display line of about thirty-five characters, so a longer promise wraps above its deck rather than running past it. */
 	.hero__heading {
 		max-width: 18em;
+		overflow-wrap: anywhere;
 		text-wrap: balance;
 		font-family: var(--so-text-display-family);
 		font-size: var(--so-text-display-size);
@@ -167,6 +186,7 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-items: baseline;
+		max-inline-size: 100%;
 		gap: var(--so-space-md) var(--so-space-lg);
 		margin-block-start: var(--so-space-lg);
 	}
@@ -174,7 +194,7 @@
 	:where(.hero__actions) :global(.hero__action:where(.so-btn--text)) {
 		display: inline-flex;
 		align-items: center;
-		min-height: 2.75rem;
+		min-height: 44px;
 	}
 	.hero__note {
 		max-width: 34em;
@@ -187,37 +207,40 @@
 		color: var(--hero-muted);
 	}
 
+	.hero__deck:where(:first-child) > :where(:first-child) {
+		margin-block-start: 0;
+	}
+
 	/*
 	 * Deck beside: the heading takes its share of the site grid's columns, less one empty column where there is room, so
 	 * the deck stays close to the words it follows; the deck, actions and note take the rest. A site of eight or sixteen
 	 * columns keeps the same proportions. Both start on the same row, under the kicker when there is one. Stacked below
 	 * desktop.
 	 */
-	@media (min-width: 1024px) {
-		:where(.hero--layout-start) .hero__content {
+	@container (min-width: 64rem) {
+		:where(.hero--layout-start.hero--paired) .hero__content {
 			--hero-columns: max(2, var(--so-grid-columns));
 			--hero-span: round(max(1, min(var(--hero-columns) - 1, var(--hero-columns) * var(--hero-split) / 12)), 1);
 			grid-template-columns: repeat(var(--hero-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 		}
-		:where(.hero--layout-start) .hero__eyebrow {
+		:where(.hero--layout-start.hero--paired) .hero__eyebrow {
 			grid-column: 1 / -1;
 		}
-		:where(.hero--layout-start) .hero__title {
+		:where(.hero--layout-start.hero--paired) .hero__title {
 			--hero-inset: clamp(0, var(--hero-span) - 1, 1);
 			grid-column: 1 / span var(--hero-span);
 			align-content: start;
 			padding-inline-end: calc((100% + var(--so-grid-gutter)) * var(--hero-inset) / var(--hero-span));
 		}
 		/* Beside a longer heading, a deck of three parts opens out to its height; one or two stay together at the top. */
-		:where(.hero--layout-start) .hero__deck:where(:not(:has(> :nth-child(3)))) {
+		:where(.hero--layout-start.hero--paired) .hero__deck:where(:not(:has(> :nth-child(3)))) {
 			align-content: start;
 		}
-		:where(.hero--layout-start) .hero__deck {
+		:where(.hero--layout-start.hero--paired) .hero__deck {
 			grid-column: calc(var(--hero-span) + 1) / -1;
-			grid-template-rows: repeat(3, auto);
 		}
-		:where(.hero--layout-start) .hero__lead {
+		:where(.hero--layout-start.hero--paired .hero__deck) > :is(.hero__lead, .hero__actions, .hero__note):where(:first-child) {
 			margin-block-start: 0;
 		}
 	}

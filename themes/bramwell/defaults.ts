@@ -30,6 +30,7 @@ export const teamWithPortraits = (): Item[] =>
 /** The enquiry form's rail on a generic contact page: the ways to write or call (contact.details' own), and the usual
  * first steps of a professional firm, which the owner rewrites to say what really happens. */
 export const enquiryRail = () => ({
+  privacyNotice: ['We use your details to reply to this enquiry. Please leave out confidential information.'],
   steps: [
     { title: 'We read your message', text: 'And reply by email.' },
     { title: 'A first conversation', text: 'About what you need, and whether we are the right firm for it.' },

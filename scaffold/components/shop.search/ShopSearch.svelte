@@ -13,7 +13,7 @@
 	import ShopCard from '../runtime/ShopCard.svelte';
 	import ShopNote from '../runtime/ShopNote.svelte';
 	import { rememberSearch } from '../runtime/search-history.js';
-	import { collectionHref, productHref, productSearch } from '../runtime/shop.svelte.js';
+	import { collectionHref, productHref, productSearch, shopOn } from '../runtime/shop.svelte.js';
 	import { fill, visitorText } from '../runtime/visitor-text.js';
 
 	let {
@@ -31,9 +31,15 @@
 		loadingMessage = '',
 		errorMessage = '',
 		retryLabel = '',
+		imageShape = 'portrait',
+		imageFit = 'cover',
+		showLabel = false,
+		showButton = true,
+		buttonLabel = '',
 		variant_tone = 'default',
 		variant_layout = 'results',
 		so_text,
+		so_editing = false,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -43,7 +49,7 @@
 
 	const uid = $props.id();
 	const text = visitorText();
-	let input;
+	let input = $state();
 	const suggest = $derived(variant_layout === 'suggestions');
 	const search = productSearch(() => ({ suggest, count: pageSize }));
 	const found = $derived(suggest ? search.suggestions : search.results);
@@ -53,10 +59,14 @@
 	/** Each card's title sits one level below the section's heading (Heading 6 at most), or at its level without one. */
 	const cardLevel = $derived(has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}` : headingLevel);
 
-	onMount(() => rememberSearch(input, search.history));
+	onMount(() => input ? rememberSearch(input, search.history) : undefined);
 
 	function submit(event) {
 		event.preventDefault();
+		if (search.typed.trim().length < 2) {
+			input?.focus();
+			return;
+		}
 		search.submit();
 	}
 	function keydown(event) {
@@ -67,68 +77,90 @@
 	}
 </script>
 
-<section
-	class={['shop-search', 'so-section', `shop-search--tone-${variant_tone}`, `shop-search--layout-${variant_layout}`, so_o?.root, className]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
->
-	<div class={['shop-search__inner', so_o?.container]}>
-		<div class={['shop-search__intro', so_o?.intro]}>
-			{#if has(heading)}
-				<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['shop-search__heading', so_o?.heading]}>{heading}</svelte:element>
-			{/if}
-			{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['shop-search__lead', so_o?.lead]}>{lead}</p>{/if}
-		</div>
-		<form class="shop-search__form" role="search" onsubmit={submit}>
-			<label class="shop-search__label" for="{uid}-q">{label || text().searchLabel}</label>
-			<input
-				class={['shop-search__field', so_o?.field]}
-				id="{uid}-q"
-				type="search"
-				autocomplete="off"
-				{placeholder}
-				bind:this={input}
-				bind:value={search.typed}
-				onkeydown={keydown}
-				aria-controls="{uid}-found"
-			/>
-		</form>
-		<div class="shop-search__found" id="{uid}-found">
-			{#if search.query.length >= 2}
-				<ShopNote status={found.status} empty={!total} sampled={found.unreached} retry={found.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
-				{#if suggest && total}
-					<ul class={['shop-search__suggestions', so_o?.suggestions]}>
-						{#each products as item (item.id)}<li><a href={productHref(item.handle)}>{item.title}</a></li>{/each}
-						{#each links as item (item.id)}<li><a href={collectionHref(item.handle)}>{item.title}</a></li>{/each}
-					</ul>
-				{:else if products.length}
-					<ul class={['shop-search__grid', so_o?.grid]}>
-						{#each products as product (product.id)}
-							<li>
-								<ShopCard
-									{product}
-									heading={cardLevel}
-									sample={found.sampled}
-									{showVendor}
-									{showBadge}
-									quickAddOn={quickAdd}
-									{quickAddLabel}
-									cardClass={so_o?.card}
-									imageClass={so_o?.cardImage}
-									titleClass={so_o?.cardTitle}
-									vendorClass={so_o?.cardVendor}
-									priceClass={so_o?.cardPrice}
-									badgeClass={so_o?.cardBadge}
-									actionClass={so_o?.cardAction}
-								/>
-							</li>
-						{/each}
-					</ul>
+{#if so_editing || shopOn}
+	<section
+		class={[
+			'shop-search',
+			'so-section',
+			`shop-search--tone-${variant_tone}`,
+			`shop-search--layout-${variant_layout}`,
+			`shop-search--shape-${imageShape}`,
+			`shop-search--fit-${imageFit}`,
+			so_o?.root,
+			className
+		]}
+		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	>
+		<div class={['shop-search__inner', so_o?.container]}>
+			<div class={['shop-search__intro', so_o?.intro]}>
+				{#if has(heading)}
+					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['shop-search__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
-				<p class="so-visually-hidden" role="status">{found.status === 'ready' && total ? fill(total === 1 ? text().browseOne : text().browseMany, { count: total }) : ''}</p>
-			{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['shop-search__lead', so_o?.lead]}>{lead}</p>{/if}
+			</div>
+			<form class="shop-search__form" role="search" aria-labelledby="{uid}-label" onsubmit={submit}>
+				<label class={['shop-search__label', !showLabel && 'so-visually-hidden', so_o?.label]} id="{uid}-label" for="{uid}-q">{has(label) ? label : text().searchLabel}</label>
+				<input
+					class={['shop-search__field', so_o?.field]}
+					id="{uid}-q"
+					type="search" minlength="2" maxlength="200" enterkeyhint="search"
+					autocomplete="off"
+					{placeholder}
+					bind:this={input}
+					bind:value={search.typed}
+					onkeydown={keydown}
+					aria-controls="{uid}-found"
+				/>
+				{#if showButton}
+					<button type="submit" class={['so-btn', 'so-btn--primary', 'shop-search__button', so_o?.button]}>{has(buttonLabel) ? buttonLabel : text().searchButton}</button>
+				{/if}
+			</form>
+			<div class="shop-search__found" id="{uid}-found">
+				{#if search.query.length >= 2}
+					<ShopNote
+						status={found.status} empty={!total}
+						sampled={found.unreached}
+						retry={found.retry}
+						loadingMessage={loadingMessage?.trim()}
+						emptyMessage={emptyMessage?.trim()}
+						errorMessage={errorMessage?.trim()}
+						retryLabel={retryLabel?.trim()}
+					/>
+					{#if suggest && total}
+						<ul class={['shop-search__suggestions', so_o?.suggestions]}>
+							{#each products as item (item.id)}<li><a href={productHref(item.handle)}>{item.title}</a></li>{/each}
+							{#each links as item (item.id)}<li><a href={collectionHref(item.handle)}>{item.title}</a></li>{/each}
+						</ul>
+					{:else if products.length}
+						<ul class={['shop-search__grid', so_o?.grid]}>
+							{#each products as product (product.id)}
+								<li>
+									<ShopCard
+										{product}
+										heading={cardLevel}
+										sample={found.sampled}
+										{showVendor}
+										{showBadge}
+										quickAddOn={quickAdd}
+										quickAddLabel={quickAddLabel?.trim()}
+										cardClass={so_o?.card}
+										imageClass={so_o?.cardImage}
+										titleClass={so_o?.cardTitle}
+										vendorClass={so_o?.cardVendor}
+										priceClass={so_o?.cardPrice}
+										badgeClass={so_o?.cardBadge}
+										actionClass={so_o?.cardAction}
+									/>
+								</li>
+							{/each}
+						</ul>
+					{/if}
+					<p class="so-visually-hidden" role="status">{found.status === 'ready' && total ? fill(total === 1 ? text().browseOne : text().browseMany, { count: total }) : ''}</p>
+				{/if}
+			</div>
 		</div>
-	</div>
-</section>
+	</section>
+{/if}
 
 <style>
 	/*

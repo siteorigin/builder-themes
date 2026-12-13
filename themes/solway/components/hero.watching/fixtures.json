@@ -42,5 +42,63 @@
 				}
 			}
 		}
+	},
+	"rtl": {
+		"props": {
+			"heading": "هل تريني كيف تتحرك؟",
+			"answer": "إلى الحد الذي يناسبك فقط.",
+			"title": "موعدك الأول",
+			"lead": "نتحدث أولاً عن يومك.",
+			"primaryLabel": "طلب موعد",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"lang": "ar"
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"answer": "",
+			"title": "",
+			"lead": "",
+			"primaryLabel": "",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"page-with-no-link": {
+		"props": {
+			"heading": "Where shall we start?",
+			"answer": "",
+			"title": "",
+			"lead": "Bring your questions.",
+			"primaryLabel": "Ask about an appointment"
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"question-with-action": {
+		"props": {
+			"title": "",
+			"lead": "",
+			"primaryLabel": "Arrange a conversation about your first visit",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		}
+	},
+	"just-answer": {
+		"props": {
+			"heading": "",
+			"answer": "Show me as much or as little as you like.",
+			"title": "",
+			"lead": ""
+		}
 	}
 }

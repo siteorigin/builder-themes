@@ -2,7 +2,7 @@
 	"componentId": "pricing.menu",
 	"contractVersion": 1,
 	"name": "Menu / price list",
-	"description": "A menu set like a printed one: a line of course links, courses under a ruled name, each dish with its price on the same line, its badges as words and a short description. Two columns, one, a centred set menu, or an excerpt of a few dishes with links to the full menus and a plate picture beside them.",
+	"description": "Group dishes by course and link to each course from the top. Set out a printed menu, a counter display, an order board or a short excerpt with a photo. Prices can be hidden across the menu.",
 	"category": "conversion",
 	"tags": [
 		"menu",
@@ -26,12 +26,15 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "Served from 5 pm",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"group": "Text"
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Dinner menu"
+			"default": "Dinner menu",
+			"sampleDefault": true,
+			"group": "Text"
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -57,22 +60,94 @@
 				{
 					"value": "h5",
 					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate; the course names sit one level below it. With no heading, the course names take this level, so under a page title keep Heading 2. It does not change how anything looks."
+			"description": "Course headings sit one level below this heading, up to Heading 6. If you clear the heading, the courses use this level.",
+			"group": "Text"
 		},
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
 			"default": "Cooked in small batches and changed with the market.",
 			"multiline": true,
-			"sampleDefault": true
+			"sampleDefault": true,
+			"group": "Text"
+		},
+		"showPrices": {
+			"type": "boolean",
+			"label": "Show prices",
+			"default": true,
+			"group": "Menu",
+			"description": "Turn off the prices for a sample menu. Keep the amounts in the list for later."
 		},
 		"showNav": {
 			"type": "boolean",
 			"label": "Category links",
 			"default": true,
-			"description": "A line of links to each course above the menu. Shown when there are two or more named categories."
+			"description": "Link to the courses above the menu if at least two have names. Set menus shown side by side use links when stacked.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "excerpt"
+					}
+				}
+			],
+			"group": "Menu"
+		},
+		"navLabel": {
+			"type": "string",
+			"label": "Category links name",
+			"maxLength": 90,
+			"default": "Menu categories",
+			"description": "Used by screen readers when the menu has no heading.",
+			"group": "Menu",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "excerpt"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "showNav",
+						"equals": false
+					}
+				}
+			]
+		},
+		"customMarks": {
+			"type": "boolean",
+			"label": "Choose a diamond color",
+			"group": "Menu",
+			"default": false,
+			"description": "Change just the small diamonds by course links and badges. Otherwise they follow the menu’s colors."
+		},
+		"markColor": {
+			"type": "token",
+			"tokenGroup": "color",
+			"default": {
+				"token": "color.brand"
+			},
+			"label": "Diamond color",
+			"group": "Menu",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "customMarks",
+						"equals": true
+					}
+				}
+			]
 		},
 		"items": {
 			"type": "list",
@@ -108,7 +183,7 @@
 					"type": "string",
 					"label": "Badges",
 					"default": "",
-					"description": "Short words shown beside the name, such as Seasonal, Shareable or Spicy, separated by commas."
+					"description": "Short notes below the name, such as Seasonal, Shareable or Spicy. Separate them with commas."
 				}
 			},
 			"default": [
@@ -196,21 +271,24 @@
 			"max": 100,
 			"titleField": "name",
 			"sampleDefault": true,
-			"description": "An excerpt on a home page repeats dishes from the full menu on another page: when a dish or its price changes, change it in both."
+			"description": "Use the same course name to group dishes together. Prices can be hidden without clearing them. If a dish also appears in an excerpt, update it in both places.",
+			"group": "Menu"
 		},
 		"note": {
 			"type": "string",
 			"label": "Note under the list",
-			"default": "Please tell your server about any allergy before you order. Prices include tax; we add no service charge.",
+			"default": "Please tell your server about any allergies before ordering.",
 			"multiline": true,
 			"description": "A short line under the items, such as what the badges mean or how to ask about allergies.",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"group": "Menu"
 		},
 		"linkLabel": {
 			"type": "string",
 			"label": "Link label",
 			"default": "",
-			"description": "A link to the full menu, such as the menus page or one menu on it. Shown at the foot of the menu, under the note. A label needs a link."
+			"description": "A link to the full menu, such as the menus page or one menu on it. Shown at the foot of the menu, under the note. A label needs a link.",
+			"group": "Links"
 		},
 		"link": {
 			"type": "link",
@@ -219,13 +297,15 @@
 				"type": "none",
 				"target": ""
 			},
-			"description": "Where the first link goes."
+			"description": "Where the first link goes.",
+			"group": "Links"
 		},
 		"secondaryLinkLabel": {
 			"type": "string",
 			"label": "Second link label",
 			"default": "",
-			"description": "A second link beside the first, such as to another menu (Read the weekend lunch menu). A label needs a link."
+			"description": "A second link beside the first, such as to another menu (Read the weekend lunch menu). A label needs a link.",
+			"group": "Links"
 		},
 		"secondaryLink": {
 			"type": "link",
@@ -234,7 +314,8 @@
 				"type": "none",
 				"target": ""
 			},
-			"description": "Where the second link goes."
+			"description": "Where the second link goes.",
+			"group": "Links"
 		},
 		"image": {
 			"type": "image",
@@ -243,7 +324,17 @@
 				"assetId": null,
 				"alt": ""
 			},
-			"description": "A plate from this menu, in the Excerpt layout only. On wide screens it fills the side beside the dishes, cropped to their height; on a tablet or phone it follows them. Left empty, the courses stand side by side."
+			"description": "Show a dish next to the menu on wide screens or below it on smaller screens. Clear the picture for a menu on its own.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "excerpt"
+					}
+				}
+			],
+			"group": "Picture"
 		}
 	},
 	"copyFields": [
@@ -386,6 +477,14 @@
 				"paddingBlock"
 			]
 		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -409,6 +508,14 @@
 			"label": "Category links",
 			"styleControls": [
 				"marginBlockEnd"
+			]
+		},
+		"jump": {
+			"nodeId": "jump",
+			"label": "Category links",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		},
 		"body": {
@@ -504,6 +611,14 @@
 				"color"
 			]
 		},
+		"badge": {
+			"nodeId": "badge",
+			"label": "Dish badges",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"description": {
 			"nodeId": "description",
 			"label": "Item descriptions",
@@ -544,7 +659,11 @@
 			"label": "Picture",
 			"styleControls": [
 				"aspectRatio",
-				"radius"
+				"radius",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			]
 		}
 	},
@@ -627,6 +746,213 @@
 					"label": "Order board"
 				}
 			}
+		}
+	},
+	"shownWhen": {
+		"items.price": {
+			"has": [
+				"showPrices"
+			]
+		}
+	},
+	"clippedPictures": [
+		"media"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "body",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "courseColumns",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "element",
+											"id": "courseGroup",
+											"tag": "ul",
+											"children": [
+												{
+													"kind": "repeat",
+													"id": "md-items",
+													"list": "items",
+													"children": [
+														{
+															"kind": "element",
+															"id": "item",
+															"tag": "li",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "category",
+																	"tag": "h3",
+																	"text": {
+																		"$item": "category"
+																	},
+																	"itemHeading": true,
+																	"when": {
+																		"$item": "category"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "name",
+																	"tag": "p",
+																	"text": {
+																		"$item": "name"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "price",
+																	"tag": "p",
+																	"text": {
+																		"$item": "price"
+																	},
+																	"when": {
+																		"$prop": "showPrices"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "badge",
+																	"tag": "p",
+																	"text": {
+																		"$item": "tags"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "description",
+																	"tag": "p",
+																	"text": {
+																		"$item": "description"
+																	}
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								},
+								{
+									"kind": "text",
+									"id": "note",
+									"tag": "p",
+									"text": {
+										"$prop": "note"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "links",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "md-md-primary",
+									"tag": "div",
+									"when": {
+										"$prop": "link"
+									},
+									"children": [
+										{
+											"kind": "link",
+											"id": "md-primary",
+											"link": {
+												"$prop": "link"
+											},
+											"label": {
+												"$prop": "linkLabel"
+											},
+											"appearance": "text",
+											"when": {
+												"$prop": "linkLabel"
+											}
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "md-md-secondary",
+									"tag": "div",
+									"when": {
+										"$prop": "secondaryLink"
+									},
+									"children": [
+										{
+											"kind": "link",
+											"id": "md-secondary",
+											"link": {
+												"$prop": "secondaryLink"
+											},
+											"label": {
+												"$prop": "secondaryLinkLabel"
+											},
+											"appearance": "text",
+											"when": {
+												"$prop": "secondaryLinkLabel"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
 		}
 	}
 }

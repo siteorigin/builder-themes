@@ -151,7 +151,8 @@
 	"empty": {
 		"props": {
 			"eyebrow": "",
-			"lead": ""
+			"lead": "",
+			"heading": ""
 		}
 	},
 	"narrow-intro": {
@@ -194,6 +195,87 @@
 					"var:introShare": 8
 				}
 			}
+		}
+	},
+	"compact": {
+		"variants": {
+			"layout": "compact"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "Have a site in mind?",
+			"lead": "",
+			"primaryLabel": "Tell us about it",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.org/contact"
+			}
+		}
+	},
+	"no-line": {
+		"variants": {
+			"tone": "muted",
+			"layout": "start"
+		},
+		"props": {
+			"showRule": false,
+			"buttonStyle": "secondary",
+			"primaryLabel": "Start an enquiry",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See recent work",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			}
+		}
+	},
+	"paired-links": {
+		"variants": {
+			"layout": "compact",
+			"tone": "inverse"
+		},
+		"props": {
+			"primaryLabel": "Start an enquiry",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See recent work",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			},
+			"buttonStyle": "text"
+		}
+	},
+	"only-second": {
+		"props": {
+			"eyebrow": "",
+			"heading": "An afternoon on the wharf",
+			"lead": "",
+			"primaryLabel": "See the session",
+			"secondaryLabel": "Read the notes",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.org/notes"
+			}
+		}
+	},
+	"no-destination": {
+		"props": {
+			"primaryLabel": "Send a note",
+			"secondaryLabel": "Another way in"
+		}
+	},
+	"unlinked-only": {
+		"props": {
+			"primaryLabel": "Get in touch",
+			"heading": "",
+			"lead": "",
+			"eyebrow": ""
 		}
 	}
 }

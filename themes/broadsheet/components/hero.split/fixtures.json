@@ -5,7 +5,12 @@
 			"primaryLink": {
 				"type": "url",
 				"target": "https://example.com/essay"
-			}
+			},
+			"image": {
+				"assetId": "@media:essay-river",
+				"alt": "The woven willow bank with a section torn out by the flood"
+			},
+			"caption": "The bank after the flood, from a sketch by Ruth Ainsley."
 		}
 	},
 	"long-copy": {
@@ -244,6 +249,468 @@
 					"maxWidth": "18rem"
 				}
 			}
+		}
+	},
+	"whole-cover": {
+		"props": {
+			"image": {
+				"assetId": "@media:issue-14-cover",
+				"alt": "The cover of Crossings, a white bridge on red"
+			},
+			"fit": "whole",
+			"caption": "No. 14, Crossings. Cover by Isobel Shaw.",
+			"heading": "What we cross to get home",
+			"lead": "Nine writers on the distance between one side of the river and the other.",
+			"primaryLabel": "Read the essay",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/essay"
+			}
+		}
+	},
+	"original-ratio": {
+		"props": {
+			"image": {
+				"assetId": "@media:essay-river",
+				"alt": "The woven willow bank with a section torn out by the flood"
+			},
+			"caption": "The bank after the flood, from a sketch by Ruth Ainsley.",
+			"fit": "original",
+			"primaryLabel": "Read the essay",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/essay"
+			},
+			"secondaryLabel": "In this issue",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/issue"
+			}
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "media-start"
+		}
+	},
+	"short-title": {
+		"props": {
+			"heading": "Spring tide",
+			"lead": "",
+			"image": {
+				"assetId": "@media:print-sea-holly",
+				"alt": "A forked stem of sea holly with two spiny heads"
+			},
+			"printed": true
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"wide": {
+		"props": {
+			"heading": "A bridge before the city wakes",
+			"lead": "One boat, five arches and still water at first light.",
+			"image": {
+				"assetId": "@media:crossings-bridge",
+				"alt": "A sculler below the middle arch of a bridge and its reflection"
+			},
+			"caption": "The harbour before six. Drawing by Ada Long."
+		},
+		"variants": {
+			"layout": "wide",
+			"tone": "inverse"
+		}
+	},
+	"wide-with-actions": {
+		"props": {
+			"heading": "Where the bank gave way",
+			"image": {
+				"assetId": "@media:essay-river",
+				"alt": "The woven willow bank with a section torn out by the flood"
+			},
+			"caption": "Field drawing, May 14.",
+			"primaryLabel": "Read the essay",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/essay"
+			},
+			"secondaryLabel": "In this issue",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/issue"
+			},
+			"fit": "whole"
+		},
+		"variants": {
+			"layout": "wide",
+			"tone": "muted"
+		}
+	},
+	"wide-original": {
+		"props": {
+			"heading": "Fourteen issues on one shelf",
+			"lead": "",
+			"image": {
+				"assetId": "@media:review-shelf",
+				"alt": "The spines of fourteen issues on a shelf, with Crossings leaning on the rest"
+			},
+			"fit": "original"
+		},
+		"variants": {
+			"layout": "wide"
+		}
+	},
+	"wide-crop": {
+		"props": {
+			"heading": "The late garden",
+			"lead": "A notebook for the first week of November.",
+			"image": {
+				"assetId": "@media:print-sea-holly",
+				"alt": "A forked stem of sea holly with two spiny heads"
+			},
+			"fit": "crop",
+			"printed": true
+		},
+		"variants": {
+			"layout": "wide",
+			"tone": "inverse"
+		}
+	},
+	"wide-no-image": {
+		"props": {
+			"heading": "A letter from a town built on the water",
+			"lead": "Our writers return to the river in every season, from the first spring tide to the ice at the end of winter.",
+			"primaryLabel": "Read the essay",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/essay"
+			},
+			"caption": "A hidden credit",
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"printed": true
+		},
+		"variants": {
+			"layout": "wide"
+		}
+	},
+	"letterpress": {
+		"props": {
+			"heading": "A winter on the coast",
+			"eyebrow": "Field notes",
+			"lead": "A mile of shingle and a notebook.",
+			"image": {
+				"assetId": "@media:print-sea-holly",
+				"alt": "A forked stem of sea holly with two spiny heads"
+			},
+			"printed": true,
+			"caption": "Sun print of sea holly, the last of the year."
+		},
+		"variants": {
+			"layout": "media-start"
+		}
+	},
+	"long-credit": {
+		"props": {
+			"heading": "A letter from a town built on the water",
+			"lead": "Our writers return to the river in every season, from the first spring tide to the ice at the end of winter.",
+			"primaryLabel": "Read the essay",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/essay"
+			},
+			"image": {
+				"assetId": "@media:issue-14-cover",
+				"alt": "The cover of Crossings, a white bridge on red"
+			},
+			"fit": "whole",
+			"caption": "A proof of the fourteenth issue before the spine was folded. The bridge is printed in red on unbleached stock at the press on Sutter Street, with the white of the paper left for the arches and the lettering."
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "media-start"
+		}
+	},
+	"focus-and-shape": {
+		"props": {
+			"heading": "A letter from a town built on the water",
+			"lead": "Our writers return to the river in every season, from the first spring tide to the ice at the end of winter.",
+			"image": {
+				"assetId": "@media:essay-river",
+				"alt": "The woven willow bank with a section torn out by the flood"
+			},
+			"caption": "The bank after the flood, from a sketch by Ruth Ainsley.",
+			"fit": "crop"
+		},
+		"overrides": {
+			"media": {
+				"base": {
+					"aspectRatio": "5/4",
+					"objectPosition": "35% 60%"
+				}
+			},
+			"caption": {
+				"base": {
+					"maxWidth": "22rem"
+				}
+			}
+		}
+	},
+	"editorial-label": {
+		"props": {
+			"heading": "A letter from a town built on the water",
+			"lead": "Our writers return to the river in every season, from the first spring tide to the ice at the end of winter.",
+			"primaryLabel": "Read the essay",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/essay"
+			},
+			"image": {
+				"assetId": "@media:essay-river",
+				"alt": "The woven willow bank with a section torn out by the flood"
+			},
+			"caption": "The bank after the flood, from a sketch by Ruth Ainsley.",
+			"eyebrow": "From the archive",
+			"headingLevel": "h2"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"no-link": {
+		"props": {
+			"image": {
+				"assetId": "@media:essay-river",
+				"alt": "The woven willow bank with a section torn out by the flood"
+			},
+			"caption": "The bank after the flood, from a sketch by Ruth Ainsley.",
+			"primaryLabel": "Read on",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLabel": "Subscribe",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"second-button": {
+		"props": {
+			"image": {
+				"assetId": "@media:essay-river",
+				"alt": "The woven willow bank with a section torn out by the flood"
+			},
+			"caption": "The bank after the flood, from a sketch by Ruth Ainsley.",
+			"primaryLabel": "",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/read"
+			},
+			"secondaryLabel": "Read the issue",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/issue"
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"long-buttons": {
+		"props": {
+			"image": {
+				"assetId": "@media:essay-river",
+				"alt": "The woven willow bank with a section torn out by the flood"
+			},
+			"caption": "The bank after the flood, from a sketch by Ruth Ainsley.",
+			"heading": "The river we crossed to school each morning is gone. Who will tell the children where it ran?",
+			"lead": "Long before it was a road, this was a stream with three bridges, a mill and a name. We asked the people who remember it to draw the course it followed through the neighbourhood, from the old station to the sea.",
+			"primaryLabel": "Read the full account from our archive",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/field-notes"
+			},
+			"secondaryLabel": "Meet the writers and photographers",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/people"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"rtl": {
+		"props": {
+			"eyebrow": "العدد الرابع عشر",
+			"heading": "تسعة جسور فوق نهر واحد",
+			"lead": "من ضفة إلى أخرى نسير مع سكان المدينة لنتعرّف إلى الجسور التي تربط بين أحيائها.",
+			"primaryLabel": "اقرأ المقال",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/essay"
+			},
+			"secondaryLabel": "العدد السابق",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/previous"
+			},
+			"image": {
+				"assetId": "@media:essay-nine",
+				"alt": "تسعة جسور مرسومة في ثلاثة صفوف"
+			},
+			"caption": "رسم لتسعة جسور فوق النهر",
+			"fit": "whole"
+		},
+		"lang": "ar",
+		"variants": {
+			"tone": "inverse",
+			"layout": "media-start"
+		}
+	},
+	"japanese": {
+		"props": {
+			"heading": "一本の川に架かる九つの橋",
+			"lead": "町に暮らす人たちと一緒に、朝から晩まで川沿いを歩きました。",
+			"headingEntrance": "words",
+			"image": {
+				"assetId": "@media:essay-nine",
+				"alt": "川に架かる九つの橋の絵"
+			},
+			"caption": "川に架かる九つの橋の絵",
+			"fit": "whole"
+		},
+		"lang": "ja"
+	},
+	"unbroken": {
+		"props": {
+			"heading": "RiversideCommunityRestorationProgramme",
+			"lead": "councilforthepreservationofhistoricbridges.example.org",
+			"image": {
+				"assetId": "@media:essay-river",
+				"alt": "The woven willow bank with a section torn out by the flood"
+			},
+			"caption": "The bank after the flood, from a sketch by Ruth Ainsley.",
+			"primaryLabel": "RiversideCommunityRestorationProgramme",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/read"
+			}
+		}
+	},
+	"words": {
+		"props": {
+			"heading": "A letter from a town built on the water",
+			"lead": "Our writers return to the river in every season, from the first spring tide to the ice at the end of winter.",
+			"image": {
+				"assetId": "@media:essay-river",
+				"alt": "The woven willow bank with a section torn out by the flood"
+			},
+			"caption": "The bank after the flood, from a sketch by Ruth Ainsley.",
+			"primaryLabel": "Read the essay",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/essay"
+			},
+			"secondaryLabel": "In this issue",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/issue"
+			},
+			"headingEntrance": "words",
+			"headingLevel": "h2"
+		}
+	},
+	"actions-only": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"primaryLabel": "Read the essay",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/essay"
+			},
+			"secondaryLabel": "In this issue",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/issue"
+			}
+		}
+	},
+	"no-heading": {
+		"props": {
+			"heading": "",
+			"image": {
+				"assetId": "@media:essay-river",
+				"alt": "The woven willow bank with a section torn out by the flood"
+			},
+			"caption": "The bank after the flood, from a sketch by Ruth Ainsley.",
+			"primaryLabel": "Read the essay",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/essay"
+			}
+		}
+	},
+	"picture-only": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"image": {
+				"assetId": "@media:crossings-bridge",
+				"alt": "A sculler below the middle arch of a bridge and its reflection"
+			},
+			"caption": "Before the first ferry.",
+			"fit": "original"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"narrow-container": {
+		"props": {
+			"image": {
+				"assetId": "@media:issue-14-cover",
+				"alt": "The cover of Crossings, a white bridge on red"
+			},
+			"fit": "whole",
+			"caption": "No. 14, Crossings. Cover by Isobel Shaw.",
+			"heading": "What we cross to get home",
+			"lead": "Nine writers on the distance between one side of the river and the other.",
+			"primaryLabel": "Read the essay",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/essay"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "39rem"
+				}
+			}
+		}
+	},
+	"wide-square": {
+		"props": {
+			"heading": "Spring tide",
+			"lead": "",
+			"image": {
+				"assetId": "@media:print-sea-holly",
+				"alt": "A forked stem of sea holly with two spiny heads"
+			},
+			"printed": true,
+			"fit": "whole"
+		},
+		"variants": {
+			"layout": "wide",
+			"tone": "inverse"
 		}
 	}
 }

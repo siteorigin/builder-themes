@@ -2,7 +2,7 @@
 	"componentId": "hero.screenshot",
 	"contractVersion": 1,
 	"name": "Statement with figure",
-	"description": "An opening statement above a framed figure: a strong rule, a kicker, a sans headline and serif deck, then a plate with hairline chrome and an editorial caption.",
+	"description": "A ruled headline and deck above a picture. Add a title bar and a caption to set it like a plate in a book.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -21,7 +21,7 @@
 	"properties": {
 		"eyebrow": {
 			"type": "string",
-			"label": "Eyebrow",
+			"label": "Kicker",
 			"default": "The winter issue",
 			"group": "Text",
 			"sampleDefault": true
@@ -85,7 +85,7 @@
 		},
 		"lead": {
 			"type": "string",
-			"label": "Supporting text",
+			"label": "Deck",
 			"default": "Fifteen short pieces on bus shelters, door handles and the maps we keep in drawers, with a reading order for a slow Sunday.",
 			"multiline": true,
 			"group": "Text",
@@ -93,13 +93,14 @@
 		},
 		"primaryLabel": {
 			"type": "string",
-			"label": "Primary action label",
+			"label": "Button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"description": "Add a link to show the button to visitors."
 		},
 		"primaryLink": {
 			"type": "link",
-			"label": "Primary action link",
+			"label": "Button link",
 			"default": {
 				"type": "none",
 				"target": ""
@@ -110,11 +111,12 @@
 			"type": "string",
 			"label": "Text link label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"description": "Add a destination to show the quieter text link with an arrow."
 		},
 		"secondaryLink": {
 			"type": "link",
-			"label": "Text link",
+			"label": "Text link destination",
 			"default": {
 				"type": "none",
 				"target": ""
@@ -128,16 +130,25 @@
 				"assetId": null,
 				"alt": ""
 			},
-			"description": "A 3:2 picture: a page, a spread, a cover or a photograph. On a phone the same frame shows a smaller area around its Image focus.",
+			"description": "A page, a spread, a book cover or a photograph. Choose a crop and focal point in the picture controls.",
 			"group": "Picture"
 		},
 		"frameTitle": {
 			"type": "string",
 			"label": "Frame title",
 			"default": "Winter issue: contents",
-			"description": "A one-line title above the picture when the frame is a window: the page or issue name. Leave it empty for none.",
+			"description": "A title for the bar above the picture. Leave it empty to keep the frame without the bar.",
 			"group": "Picture",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "frame",
+						"equals": "window"
+					}
+				}
+			]
 		},
 		"caption": {
 			"type": "string",
@@ -331,7 +342,7 @@
 		},
 		"eyebrow": {
 			"nodeId": "eyebrow",
-			"label": "Eyebrow",
+			"label": "Kicker",
 			"styleControls": [
 				"textStyle",
 				"color"
@@ -348,7 +359,7 @@
 		},
 		"lead": {
 			"nodeId": "lead",
-			"label": "Supporting text",
+			"label": "Deck",
 			"styleControls": [
 				"textStyle",
 				"color",
@@ -425,7 +436,9 @@
 			"label": "Window title",
 			"styleControls": [
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"textStyle",
+				"color"
 			]
 		},
 		"media": {
@@ -433,7 +446,11 @@
 			"label": "Picture",
 			"styleControls": [
 				"aspectRatio",
-				"objectPosition"
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			]
 		},
 		"caption": {
@@ -502,5 +519,195 @@
 				}
 			}
 		}
+	},
+	"clippedPictures": [
+		"media"
+	],
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"hero",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"hero__container"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"hero__intro"
+						],
+						"part": "content",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"hero__title"
+								],
+								"part": "title",
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"hero__eyebrow"
+										],
+										"part": "eyebrow",
+										"rules": {
+											"base": {
+												"textStyle": "text.eyebrow",
+												"color": {
+													"token": "color.brand"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.accent"
+												}
+											}
+										},
+										"text": {
+											"prop": "eyebrow"
+										}
+									},
+									{
+										"tag": "h1",
+										"classes": [
+											"hero__heading"
+										],
+										"part": "heading",
+										"rules": {
+											"base": {
+												"textStyle": "text.display"
+											}
+										},
+										"text": {
+											"prop": "heading",
+											"tagProp": "headingLevel"
+										}
+									}
+								]
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"hero__copy"
+								],
+								"part": "copy",
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"hero__lead"
+										],
+										"part": "lead",
+										"rules": {
+											"base": {
+												"textStyle": "text.lead"
+											}
+										},
+										"text": {
+											"prop": "lead"
+										}
+									}
+								]
+							}
+						]
+					},
+					{
+						"tag": "figure",
+						"classes": [
+							"hero__figure"
+						],
+						"part": "figure",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"hero__frame"
+								],
+								"part": "frame",
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"hero__frame-title"
+										],
+										"part": "frameTitle",
+										"rules": {
+											"base": {
+												"textStyle": "text.small",
+												"color": {
+													"token": "color.muted"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												}
+											}
+										},
+										"text": {
+											"prop": "frameTitle"
+										}
+									}
+								]
+							},
+							{
+								"tag": "figcaption",
+								"classes": [
+									"hero__caption"
+								],
+								"part": "caption",
+								"rules": {
+									"base": {
+										"textStyle": "text.small",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "caption"
+								}
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }

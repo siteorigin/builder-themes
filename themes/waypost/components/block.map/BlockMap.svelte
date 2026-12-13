@@ -1,13 +1,4 @@
 <script>
-	/**
-	 * Map, plain: one place on a map and an optional caption, in a figure with nothing around it for the column, slot or
-	 * design it is placed in. Its tone is a modifier class for the theme to design. It keeps the contract and carries no
-	 * design: redesign it in the theme's own language.
-	 *
-	 * The site's runtime MapFrame does the mapping: it loads the OpenStreetMap or Google Maps frame only once a visitor
-	 * presses Show map, and gives the address and a directions link before then too. With no place named, nothing
-	 * shows.
-	 */
 	import { has } from '../runtime/util.js';
 	import MapFrame from '../runtime/MapFrame.svelte';
 	import { readMap } from '../runtime/map.js';
@@ -21,25 +12,26 @@
 		caption = '',
 		variant_tone = 'default',
 		so_text,
+		so_editing = false,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
-
-	// Settings with nothing to load show nothing to visitors, caption and tone's box included; Edit keeps the box and its note.
-	const empty = $derived(!readMap({ provider, address, latitude, longitude }));
+	const ready = $derived(readMap({ provider, address, latitude, longitude }));
 </script>
 
-<figure class={['map-block', `map-block--tone-${variant_tone}`, empty && `map-block--empty`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<MapFrame {provider} {address} {latitude} {longitude} {title} class={so_o?.frame} />
-	{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['map-block__caption', so_o?.caption]}>{caption}</figcaption>{/if}
-</figure>
+{#if ready || so_editing}
+	<figure class={['map-block', variant_tone !== 'default' && `map-block--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+		<MapFrame {provider} {address} {latitude} {longitude} {title} class={so_o?.frame} />
+		{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['map-block__caption', so_o?.caption]}>{caption}</figcaption>{/if}
+	</figure>
+{:else if so_id}
+	<span id={so_id}></span>
+{/if}
 
 <style>
-	/* Waypost: square, ruled and token-only. A block sits inside a column or slot, so it carries no section padding. */
-
 	.map-block {
 		display: flex;
 		flex-direction: column;
@@ -48,29 +40,27 @@
 		min-width: 0;
 		max-width: 100%;
 		margin: 0;
-	--map-rule: var(--so-color-border);
-	--map-muted: var(--so-color-muted);
-	--map-accent: var(--so-color-brand);
-		color: var(--so-color-text);
-	}
-	.map-block:where(.map-block--tone-default) {
-		background: none;
+		overflow-wrap: anywhere;
+		color: inherit;
+		--map-rule: color-mix(in srgb, currentColor 26%, transparent);
+		--map-muted: currentColor;
 	}
 	.map-block:where(.map-block--tone-card) {
-		padding: var(--so-space-lg);
+		--map-rule: var(--so-color-border);
+		--map-muted: var(--so-color-muted);
+		padding: var(--so-space-lg) min(8%, var(--so-space-lg));
 		border: 1px solid var(--map-rule);
 		border-radius: var(--so-radius-md);
 		background: var(--so-color-surface);
 		color: var(--so-color-text);
 	}
 	.map-block:where(.map-block--tone-inverse) {
-		padding: var(--so-space-lg);
+		padding: var(--so-space-lg) min(8%, var(--so-space-lg));
 		border-radius: var(--so-radius-md);
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 		--map-rule: color-mix(in srgb, var(--so-color-on-inverse) 30%, transparent);
 		--map-muted: color-mix(in srgb, var(--so-color-on-inverse) 76%, var(--so-color-inverse));
-		--map-accent: var(--so-color-accent);
 	}
 
 	/* The caption hangs under the frame, start-aligned and small, with a hairline above it. */
@@ -84,9 +74,5 @@
 		font-weight: var(--so-text-small-weight);
 		letter-spacing: var(--so-text-small-tracking);
 		color: var(--map-muted);
-	}
-	/* Nothing to show: nothing at all outside Edit, where the box and its note stay for the author. */
-	:global(:where(html:not([data-so-editing]))) .map-block--empty {
-		display: none !important;
 	}
 </style>

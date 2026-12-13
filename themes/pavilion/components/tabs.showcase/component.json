@@ -2,7 +2,7 @@
 	"componentId": "tabs.showcase",
 	"contractVersion": 1,
 	"name": "Tabbed showcase",
-	"description": "Two to six tabs, each opening an image, a heading, rich text and an optional action.",
+	"description": "A row of tabs above a joined board of text and an optional picture. Put the picture on either side and choose the tab to open first.",
 	"category": "content",
 	"tags": [
 		"tabs",
@@ -21,12 +21,13 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "A week at the hall",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -66,7 +67,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "Choose a session to see when to come and what to bring.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -77,29 +78,45 @@
 			"default": true,
 			"description": "Turn off to show every tab as text only. Each tab keeps the icon it was given."
 		},
+		"startTab": {
+			"type": "number",
+			"label": "Open first",
+			"default": 1,
+			"min": 1,
+			"max": 6,
+			"description": "Position of the tab to open on arrival. If there are fewer tabs, the last one opens."
+		},
+		"tabListLabel": {
+			"type": "string",
+			"label": "Tab group label",
+			"default": "Tabs",
+			"maxLength": 100,
+			"description": "Screen readers use this name when the section has no heading."
+		},
 		"tabs": {
 			"type": "list",
 			"label": "Tabs",
 			"itemLabel": "Tab",
 			"titleField": "label",
-			"description": "Two to six. The first tab is open when the page loads.",
+			"description": "Give each tab a short name and add a heading, text, picture or link. A cleared panel drops out of the row.",
 			"fields": {
 				"label": {
 					"type": "string",
 					"label": "Tab label",
-					"default": "Tab",
-					"sampleDefault": true
+					"default": "Seeds",
+					"sampleDefault": true,
+					"maxLength": 60
 				},
 				"icon": {
 					"type": "icon",
 					"label": "Tab icon",
-					"default": "sparkles",
+					"default": "leaf",
 					"description": "Shown before the tab's label when Show tab icons is on."
 				},
 				"heading": {
 					"type": "string",
 					"label": "Heading",
-					"default": "What this tab covers",
+					"default": "Bring seeds to swap",
 					"sampleDefault": true
 				},
 				"copy": {
@@ -110,7 +127,7 @@
 							"type": "p",
 							"spans": [
 								{
-									"text": "Say what this involves and who it is for, in a sentence or two."
+									"text": "Write the name and sowing season on each packet. You can still take seeds home if you have none to share."
 								}
 							]
 						}
@@ -121,7 +138,9 @@
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": ""
+					"default": "",
+					"description": "Add a label and destination together to show this link.",
+					"maxLength": 72
 				},
 				"actionLink": {
 					"type": "link",
@@ -143,15 +162,15 @@
 			"default": [
 				{
 					"id": "item-1",
-					"label": "First tab",
-					"icon": "calendar",
-					"heading": "What the first tab covers",
+					"label": "Lunch",
+					"icon": "utensils",
+					"heading": "Wednesday at the table",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two about the first tab."
+									"text": "Lunch is served from noon until two. Come at ten if you’d like to help cook. Find us at the kitchen hatch in Millbrook Community Hall."
 								}
 							]
 						}
@@ -168,15 +187,15 @@
 				},
 				{
 					"id": "item-2",
-					"label": "Second tab",
-					"icon": "users",
-					"heading": "What the second tab covers",
+					"label": "Repairs",
+					"icon": "wrench",
+					"heading": "Thursday at the repair bench",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two about the second tab."
+									"text": "Bring a chair with a loose leg or a torn jumper. The workshop opens at six in the evening and finishes at half past eight."
 								}
 							]
 						}
@@ -193,15 +212,15 @@
 				},
 				{
 					"id": "item-3",
-					"label": "Third tab",
-					"icon": "map-pin",
-					"heading": "What the third tab covers",
+					"label": "Garden",
+					"icon": "sprout",
+					"heading": "Saturday in the garden",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two about the third tab."
+									"text": "We meet at the raised beds at ten and finish by one. Wear shoes you can get muddy. Tools and gloves are in the shed."
 								}
 							]
 						}
@@ -232,6 +251,19 @@
 		"tabs.actionLabel",
 		"tabs.image"
 	],
+	"shownWhen": {
+		"tabs.actionLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"panels",
+					"panelCopy",
+					"panelAction"
+				]
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -380,6 +412,14 @@
 				"gap"
 			]
 		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -413,7 +453,8 @@
 				"paddingBlock",
 				"paddingInline",
 				"minHeight"
-			]
+			],
+			"list": "tabs"
 		},
 		"panels": {
 			"nodeId": "panels",
@@ -461,13 +502,34 @@
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline"
-			]
+			],
+			"list": "tabs"
+		},
+		"panelTitle": {
+			"nodeId": "panelTitle",
+			"label": "Panel heading",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "tabs"
+		},
+		"panelAction": {
+			"nodeId": "panelAction",
+			"label": "Panel link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "tabs"
 		},
 		"panelText": {
 			"nodeId": "md-copy",
 			"label": "Panel text",
 			"styleControls": [
-				"maxWidth"
+				"maxWidth",
+				"color",
+				"textStyle"
 			]
 		},
 		"frame": {
@@ -480,15 +542,22 @@
 				"shadow",
 				"paddingBlock",
 				"paddingInline"
-			]
+			],
+			"list": "tabs"
 		},
 		"image": {
 			"nodeId": "image",
 			"label": "Image",
 			"styleControls": [
 				"aspectRatio",
-				"radius"
-			]
+				"radius",
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "tabs"
 		}
 	},
 	"variantAxes": {
@@ -498,7 +567,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -507,7 +576,79 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Picture after text"
+				},
+				"media-start": {
+					"label": "Picture before text"
+				}
+			}
 		}
 	},
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"clippedPictures": [
+		"image"
+	],
+	"examples": [
+		{
+			"description": "Practical details by activity",
+			"props": {
+				"heading": "A week at the hall",
+				"lead": "Choose a session to see when to come and what to bring.",
+				"tabs": [
+					{
+						"label": "Lunch",
+						"icon": "utensils",
+						"heading": "Wednesday at the table",
+						"copy": [
+							{
+								"type": "p",
+								"spans": [
+									{
+										"text": "Lunch is served from noon until two. Come at ten if you’d like to help cook. Find us at the kitchen hatch in Millbrook Community Hall."
+									}
+								]
+							}
+						]
+					},
+					{
+						"label": "Repairs",
+						"icon": "wrench",
+						"heading": "Thursday at the repair bench",
+						"copy": [
+							{
+								"type": "p",
+								"spans": [
+									{
+										"text": "Bring a chair with a loose leg or a torn jumper. The workshop opens at six in the evening and finishes at half past eight."
+									}
+								]
+							}
+						]
+					},
+					{
+						"label": "Garden",
+						"icon": "sprout",
+						"heading": "Saturday in the garden",
+						"copy": [
+							{
+								"type": "p",
+								"spans": [
+									{
+										"text": "We meet at the raised beds at ten and finish by one. Wear shoes you can get muddy. Tools and gloves are in the shed."
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		}
+	]
 }

@@ -312,5 +312,80 @@
       ]
     },
     "props": {}
+  },
+  "rtl": {
+    "lang": "ar",
+    "variants": {
+      "tone": "cover-3",
+      "width": "reading",
+      "spacing": "compact"
+    },
+    "slots": {
+      "content": [
+        {
+          "kind": "text",
+          "tag": "h2",
+          "text": "حافلة يوم الأحد",
+          "styles": {
+            "base": {
+              "textStyle": "text.h2"
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "كتب أحد الركاب اسم الشارع بالطبشور على اللوحة. وفي الصباح التالي كتب شخص آخر موعد الحافلة الأولى والأخيرة."
+        }
+      ]
+    }
+  },
+  "reading-note": {
+    "variants": {
+      "width": "reading",
+      "position": "end",
+      "height": "medium"
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "gap": {
+            "token": "space.lg"
+          }
+        }
+      }
+    },
+    "slots": {
+      "content": [
+        {
+          "kind": "text",
+          "tag": "h2",
+          "text": "The Sunday bus",
+          "styles": {
+            "base": {
+              "textStyle": "text.h2"
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "The shelter on Marsh Road came out of a catalogue. It had a sloping bench and a metal frame for a timetable. For the first eleven years, the frame stayed empty."
+        },
+        {
+          "component": "block.callout",
+          "props": {
+            "eyebrow": "",
+            "heading": "A note on timetables",
+            "text": "These times come from a notebook kept at the stop. Follow the printed timetable for the current service.",
+            "actionLabel": "Find your bus",
+            "actionLink": {
+              "type": "url",
+              "target": "https://example.com/timetable"
+            }
+          }
+        }
+      ]
+    }
   }
 }

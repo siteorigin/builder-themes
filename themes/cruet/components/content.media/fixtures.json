@@ -112,6 +112,7 @@
 	},
 	"empty": {
 		"props": {
+			"eyebrow": "",
 			"heading": "",
 			"body": [],
 			"note": "",
@@ -373,16 +374,26 @@
 					"text": "Cooked to order"
 				}
 			],
-			"actionLabel": "Hire the truck",
+			"actionLabel": "Ask about a date",
 			"actionLink": {
 				"type": "url",
-				"target": "https://example.com"
+				"target": "https://example.com/hire"
 			},
 			"linkLabel": "Ask first",
 			"link": {
 				"type": "url",
 				"target": "https://example.com/ask"
-			}
+			},
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A flat space about seven metres long is enough for our truck. We bring the generator, grill and plates."
+						}
+					]
+				}
+			]
 		},
 		"variants": {
 			"layout": "parking",
@@ -398,10 +409,153 @@
 			"image": {
 				"assetId": "@media:truck-street",
 				"alt": "A rust-red food truck"
+			},
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A flat space about seven metres long is enough for our truck. We bring the generator, grill and plates."
+						}
+					]
+				}
+			],
+			"actionLabel": "Ask about a date",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/hire"
 			}
 		},
 		"variants": {
 			"layout": "parking"
+		}
+	},
+	"portrait-caption": {
+		"variants": {
+			"shape": "portrait",
+			"layout": "media-end",
+			"tone": "inverse"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:dough-hands",
+				"alt": "Hands shaping dough on a floured bench"
+			},
+			"caption": "At the bench, just before sunrise.",
+			"markers": "diamond"
+		}
+	},
+	"just-picture": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"body": [],
+			"note": "",
+			"points": [],
+			"image": {
+				"assetId": "@media:dough-hands",
+				"alt": "Hands shaping dough on a floured bench"
+			},
+			"caption": "At the bench, just before sunrise."
+		},
+		"variants": {
+			"shape": "wide",
+			"tone": "muted"
+		}
+	},
+	"square-and-points": {
+		"props": {
+			"image": {
+				"assetId": "@media:dough-hands",
+				"alt": "Hands shaping dough on a floured bench"
+			},
+			"markers": "none",
+			"caption": "At the bench, just before sunrise."
+		},
+		"variants": {
+			"shape": "square"
+		}
+	},
+	"no-picture-caption": {
+		"props": {
+			"caption": "At the bench, just before sunrise.",
+			"points": [],
+			"note": ""
+		}
+	},
+	"labels-only": {
+		"props": {
+			"actionLabel": "Visit us",
+			"linkLabel": "Where to find us",
+			"note": "",
+			"points": []
+		}
+	},
+	"full-list": {
+		"props": {
+			"points": [
+				{"id": "point-0", "text": "Milled locally"},
+				{"id": "point-1", "text": "Sourdough starter"},
+				{"id": "point-2", "text": "An overnight rise"},
+				{"id": "point-3", "text": "Shaped by hand"},
+				{"id": "point-4", "text": "Baked in a deck oven"},
+				{"id": "point-5", "text": "Sold by the loaf or half"}
+			]
+		},
+		"variants": {
+			"layout": "rail",
+			"tone": "muted"
+		}
+	},
+	"half-filled": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"body": [],
+			"note": "",
+			"points": [
+				{"id": "first", "text": "Baked daily"},
+				{"id": "empty", "text": ""},
+				{"id": "second", "text": "Ready at seven"}
+			],
+			"linkLabel": "Find us",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			}
+		}
+	},
+	"right-to-left": {
+		"lang": "ar",
+		"variants": {
+			"tone": "inverse",
+			"layout": "media-end",
+			"shape": "wide"
+		},
+		"props": {
+			"eyebrow": "المخبز",
+			"heading": "خبز كل صباح",
+			"note": "نعجن في المساء ونخبز عند الفجر",
+			"body": [],
+			"image": {
+				"assetId": "@media:dough-hands",
+				"alt": "Hands shaping dough on a floured bench"
+			},
+			"caption": "نعمل باليد في مخبزنا الصغير",
+			"points": [
+				{"id": "a", "text": "دقيق من المزارع المحلية"},
+				{"id": "b", "text": "رغيف كامل أو نصف رغيف"}
+			],
+			"actionLabel": "اتصل بنا",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com"
+			},
+			"linkLabel": "زيارة المخبز",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			}
 		}
 	}
 }

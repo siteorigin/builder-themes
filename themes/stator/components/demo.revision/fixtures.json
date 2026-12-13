@@ -1,0 +1,638 @@
+{
+	"page-title": {
+		"props": {
+			"headingLevel": "h1",
+			"actionLabel": "Compare other examples",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/examples"
+			}
+		},
+		"variants": {
+			"tone": "stage",
+			"layout": "margin"
+		}
+	},
+	"dark": {
+		"props": {
+			"actionLabel": "Compare other examples",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/examples"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:rowSpace": 60,
+					"var:draftShare": 5
+				}
+			},
+			"paper": {
+				"base": {
+					"var:inset": 70
+				}
+			}
+		}
+	},
+	"stacked": {
+		"props": {
+			"showCopy": false
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "stacked"
+		}
+	},
+	"stacked-stage": {
+		"props": {
+			"headingLevel": "h1",
+			"actionLabel": "Compare other examples",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/examples"
+			}
+		},
+		"variants": {
+			"tone": "stage",
+			"layout": "stacked"
+		}
+	},
+	"no-rings": {
+		"props": {
+			"stageRings": "off"
+		},
+		"variants": {
+			"tone": "stage"
+		}
+	},
+	"centred": {
+		"props": {
+			"stageRings": "center",
+			"items": [
+				{
+					"id": "passage-3",
+					"text": "Please reply by Wednesday.",
+					"label": "Not in the brief",
+					"note": "Nobody asked for a reply by a particular day.",
+					"optional": true,
+					"alternative": ""
+				}
+			]
+		},
+		"variants": {
+			"tone": "stage"
+		}
+	},
+	"static": {
+		"props": {
+			"interactive": false,
+			"actionLabel": "Compare other examples",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/examples"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"only-notes": {
+		"props": {
+			"items": [
+				{
+					"id": "passage-1",
+					"text": "Launch day is Friday.",
+					"label": "Calendar",
+					"note": "The event is scheduled for Friday.",
+					"optional": false,
+					"alternative": ""
+				},
+				{
+					"id": "passage-2",
+					"text": "Bring a notebook.",
+					"label": "",
+					"note": "",
+					"optional": false,
+					"alternative": ""
+				}
+			]
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"single": {
+		"props": {
+			"items": [
+				{
+					"id": "passage-3",
+					"text": "Please reply by Wednesday.",
+					"label": "Not in the brief",
+					"note": "Nobody asked for a reply by a particular day.",
+					"optional": true,
+					"alternative": ""
+				}
+			]
+		},
+		"variants": {}
+	},
+	"single-edit": {
+		"props": {
+			"items": [
+				{
+					"id": "passage-1",
+					"text": "One more thing.",
+					"label": "",
+					"note": "",
+					"optional": true,
+					"alternative": "One last point."
+				}
+			]
+		},
+		"variants": {
+			"layout": "stacked"
+		}
+	},
+	"no-notes": {
+		"props": {
+			"title": "",
+			"provenance": "",
+			"items": [
+				{
+					"id": "passage-1",
+					"text": "Dear colleagues,",
+					"label": "",
+					"note": "",
+					"optional": false,
+					"alternative": ""
+				},
+				{
+					"id": "passage-2",
+					"text": "We will meet tomorrow.",
+					"label": "",
+					"note": "",
+					"optional": true,
+					"alternative": ""
+				},
+				{
+					"id": "passage-3",
+					"text": "See you then!",
+					"label": "",
+					"note": "",
+					"optional": false,
+					"alternative": "See you there."
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"full": {
+		"props": {
+			"items": [
+				{
+					"id": "passage-1",
+					"text": "Write a short update about project 1.",
+					"label": "Request 1",
+					"note": "Choose whether to include it in this week’s message.",
+					"optional": false,
+					"alternative": "Add project 1 to the weekly report."
+				},
+				{
+					"id": "passage-2",
+					"text": "Write a short update about project 2.",
+					"label": "Request 2",
+					"note": "Choose whether to include it in this week’s message.",
+					"optional": true,
+					"alternative": ""
+				},
+				{
+					"id": "passage-3",
+					"text": "Write a short update about project 3.",
+					"label": "Request 3",
+					"note": "Choose whether to include it in this week’s message.",
+					"optional": false,
+					"alternative": "Add project 3 to the weekly report."
+				},
+				{
+					"id": "passage-4",
+					"text": "Write a short update about project 4.",
+					"label": "Request 4",
+					"note": "Choose whether to include it in this week’s message.",
+					"optional": true,
+					"alternative": ""
+				},
+				{
+					"id": "passage-5",
+					"text": "Write a short update about project 5.",
+					"label": "Request 5",
+					"note": "Choose whether to include it in this week’s message.",
+					"optional": false,
+					"alternative": "Add project 5 to the weekly report."
+				},
+				{
+					"id": "passage-6",
+					"text": "Write a short update about project 6.",
+					"label": "Request 6",
+					"note": "Choose whether to include it in this week’s message.",
+					"optional": true,
+					"alternative": ""
+				},
+				{
+					"id": "passage-7",
+					"text": "Write a short update about project 7.",
+					"label": "Request 7",
+					"note": "Choose whether to include it in this week’s message.",
+					"optional": false,
+					"alternative": "Add project 7 to the weekly report."
+				},
+				{
+					"id": "passage-8",
+					"text": "Write a short update about project 8.",
+					"label": "Request 8",
+					"note": "Choose whether to include it in this week’s message.",
+					"optional": true,
+					"alternative": ""
+				},
+				{
+					"id": "passage-9",
+					"text": "Write a short update about project 9.",
+					"label": "Request 9",
+					"note": "Choose whether to include it in this week’s message.",
+					"optional": false,
+					"alternative": "Add project 9 to the weekly report."
+				},
+				{
+					"id": "passage-10",
+					"text": "Write a short update about project 10.",
+					"label": "Request 10",
+					"note": "Choose whether to include it in this week’s message.",
+					"optional": true,
+					"alternative": ""
+				},
+				{
+					"id": "passage-11",
+					"text": "Write a short update about project 11.",
+					"label": "Request 11",
+					"note": "Choose whether to include it in this week’s message.",
+					"optional": false,
+					"alternative": "Add project 11 to the weekly report."
+				},
+				{
+					"id": "passage-12",
+					"text": "Write a short update about project 12.",
+					"label": "Request 12",
+					"note": "Choose whether to include it in this week’s message.",
+					"optional": true,
+					"alternative": ""
+				},
+				{
+					"id": "passage-13",
+					"text": "Write a short update about project 13.",
+					"label": "Request 13",
+					"note": "Choose whether to include it in this week’s message.",
+					"optional": false,
+					"alternative": "Add project 13 to the weekly report."
+				},
+				{
+					"id": "passage-14",
+					"text": "Write a short update about project 14.",
+					"label": "Request 14",
+					"note": "Choose whether to include it in this week’s message.",
+					"optional": true,
+					"alternative": ""
+				},
+				{
+					"id": "passage-15",
+					"text": "Write a short update about project 15.",
+					"label": "Request 15",
+					"note": "Choose whether to include it in this week’s message.",
+					"optional": false,
+					"alternative": "Add project 15 to the weekly report."
+				},
+				{
+					"id": "passage-16",
+					"text": "Write a short update about project 16.",
+					"label": "Request 16",
+					"note": "Choose whether to include it in this week’s message.",
+					"optional": true,
+					"alternative": ""
+				}
+			]
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"empty": {
+		"props": {
+			"items": [],
+			"actionLabel": "Compare other examples",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/examples"
+			}
+		},
+		"variants": {}
+	},
+	"no-intro": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"actionLabel": "Compare examples"
+		},
+		"variants": {}
+	},
+	"same-edit": {
+		"props": {
+			"items": [
+				{
+					"id": "passage-1",
+					"text": "Keep this sentence.",
+					"label": "No changes",
+					"note": "Exactly the same wording.",
+					"optional": false,
+					"alternative": " Keep this sentence. "
+				},
+				{
+					"id": "passage-2",
+					"text": "No response needed.",
+					"label": "",
+					"note": "",
+					"optional": true,
+					"alternative": "No response needed."
+				}
+			]
+		},
+		"variants": {}
+	},
+	"missing-text": {
+		"props": {
+			"items": [
+				{
+					"id": "passage-1",
+					"text": " ",
+					"label": "Note",
+					"note": "Without a passage",
+					"optional": true,
+					"alternative": ""
+				},
+				{
+					"id": "passage-2",
+					"text": "",
+					"label": "",
+					"note": "",
+					"optional": false,
+					"alternative": "Alternative only"
+				},
+				{
+					"id": "passage-3",
+					"text": "Please reply by Wednesday.",
+					"label": "Not in the brief",
+					"note": "Nobody asked for a reply by a particular day.",
+					"optional": true,
+					"alternative": ""
+				}
+			]
+		},
+		"variants": {}
+	},
+	"no-labels": {
+		"props": {
+			"keepLabel": "",
+			"removeLabel": "",
+			"replaceLabel": "",
+			"editLabel": "",
+			"reviewedLabel": "",
+			"readLabel": "",
+			"backLabel": "",
+			"resetLabel": "",
+			"emptyLabel": "",
+			"copyLabel": "",
+			"copyFailedLabel": "",
+			"copiedLabel": ""
+		},
+		"variants": {}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "Which of these sentences would you keep in the message to everyone involved in the relaunch?",
+			"lead": "Read through the original notes first. Compare the dates and the responsibilities, then decide what to keep in the announcement and what belongs in a private note to a colleague.",
+			"title": "What we agreed at the planning meeting for the spring release of our new website",
+			"provenance": "This is a handwritten example of the sort of conversation a team might have after a meeting. Your choices are visible only in this example.",
+			"items": [
+				{
+					"id": "passage-1",
+					"text": "The following paragraphs sum up what we agreed at the meeting and what each of us still needs to check with a colleague before the end of the day.\n\nWe will talk again next Thursday.",
+					"label": "From the meeting",
+					"note": "The project team agreed on three next steps. Two have owners.",
+					"optional": false,
+					"alternative": "Here are the next steps we agreed on. We will talk again next Thursday."
+				},
+				{
+					"id": "passage-2",
+					"text": "UploadTheFinalApprovedDesignToTheSharedFolderUnderThePersonWhoRequestedTheChangeBeforeFridayAfternoon",
+					"label": "A very long note title for a passage with no spaces at all",
+					"note": "ThisIsTheVeryLongNameOfTheTaskToConfirmWithTheEntireWorkingGroupBeforeTheAnnouncementIsApproved",
+					"optional": true,
+					"alternative": ""
+				}
+			],
+			"keepLabel": "Keep the original wording",
+			"replaceLabel": "Use the shorter suggestion",
+			"removeLabel": "Remove the entire passage",
+			"reviewedLabel": "Passages you have reviewed",
+			"resetLabel": "Clear all the choices you made",
+			"readLabel": "Read the current version of the document",
+			"backLabel": "Return to the original draft and your notes",
+			"copyLabel": "Copy the full text to the clipboard",
+			"copiedLabel": "Copied the reviewed document",
+			"copyFailedLabel": "Copying was declined. Use your normal keyboard shortcut or the browser menu to copy the text now selected.",
+			"actionLabel": "Compare other examples",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/examples"
+			}
+		},
+		"variants": {
+			"tone": "stage"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:rowSpace": 150,
+					"var:draftShare": 9
+				}
+			},
+			"paper": {
+				"base": {
+					"var:inset": 150
+				}
+			}
+		}
+	},
+	"long-stacked": {
+		"props": {
+			"heading": "Which of these sentences would you keep in the message to everyone involved in the relaunch?",
+			"lead": "Read through the original notes first. Compare the dates and the responsibilities, then decide what to keep in the announcement and what belongs in a private note to a colleague.",
+			"title": "What we agreed at the planning meeting for the spring release of our new website",
+			"provenance": "This is a handwritten example of the sort of conversation a team might have after a meeting. Your choices are visible only in this example.",
+			"items": [
+				{
+					"id": "passage-1",
+					"text": "The following paragraphs sum up what we agreed at the meeting and what each of us still needs to check with a colleague before the end of the day.\n\nWe will talk again next Thursday.",
+					"label": "From the meeting",
+					"note": "The project team agreed on three next steps. Two have owners.",
+					"optional": false,
+					"alternative": "Here are the next steps we agreed on. We will talk again next Thursday."
+				},
+				{
+					"id": "passage-2",
+					"text": "UploadTheFinalApprovedDesignToTheSharedFolderUnderThePersonWhoRequestedTheChangeBeforeFridayAfternoon",
+					"label": "A very long note title for a passage with no spaces at all",
+					"note": "ThisIsTheVeryLongNameOfTheTaskToConfirmWithTheEntireWorkingGroupBeforeTheAnnouncementIsApproved",
+					"optional": true,
+					"alternative": ""
+				}
+			],
+			"keepLabel": "Keep the original wording",
+			"replaceLabel": "Use the shorter suggestion",
+			"removeLabel": "Remove the entire passage",
+			"reviewedLabel": "Passages you have reviewed",
+			"resetLabel": "Clear all the choices you made",
+			"readLabel": "Read the current version of the document",
+			"backLabel": "Return to the original draft and your notes",
+			"copyLabel": "Copy the full text to the clipboard",
+			"copiedLabel": "Copied the reviewed document",
+			"copyFailedLabel": "Copying was declined. Use your normal keyboard shortcut or the browser menu to copy the text now selected.",
+			"actionLabel": "Compare other examples",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/examples"
+			}
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "stacked"
+		}
+	},
+	"rtl": {
+		"props": {
+			"heading": "هل ترسل هذه المسودة؟",
+			"eyebrow": "مراجعة تجريبية",
+			"lead": "قارن النص بملاحظات الاجتماع.",
+			"title": "إطلاق الموقع الجديد",
+			"provenance": "مثال مكتوب يدوياً. تبقى اختياراتك على هذه الصفحة.",
+			"items": [
+				{
+					"id": "passage-1",
+					"text": "موعد الإطلاق في ١٤ مارس.",
+					"label": "من الاجتماع",
+					"note": "هذا هو الموعد المؤكد.",
+					"optional": false,
+					"alternative": ""
+				},
+				{
+					"id": "passage-2",
+					"text": "سيعمل سام على تعديل الأسعار.",
+					"label": "اقتراح",
+					"note": "تولى سام مسؤولية الصفحة، وليس تغيير الأسعار.",
+					"optional": false,
+					"alternative": "يتولى سام صفحة الأسعار."
+				},
+				{
+					"id": "passage-3",
+					"text": "يرجى الرد قبل الأربعاء.",
+					"label": "خارج الموجز",
+					"note": "لم يحدد الفريق موعداً للرد.",
+					"optional": true,
+					"alternative": ""
+				}
+			],
+			"editLabel": "تعديل مقترح",
+			"keepLabel": "إبقاء",
+			"replaceLabel": "استخدام التعديل",
+			"removeLabel": "حذف",
+			"reviewedLabel": "تمت المراجعة",
+			"readLabel": "قراءة المسودة",
+			"resetLabel": "البدء من جديد",
+			"backLabel": "العودة للمراجعة",
+			"copyLabel": "نسخ النص",
+			"copiedLabel": "تم النسخ",
+			"copyFailedLabel": "تم تحديد النص. انسخه يدوياً.",
+			"emptyLabel": "لم يتبق نص في المسودة.",
+			"actionLabel": "أمثلة أخرى",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/examples"
+			}
+		},
+		"variants": {
+			"tone": "stage"
+		},
+		"lang": "ar"
+	},
+	"rtl-stacked": {
+		"props": {
+			"heading": "هل ترسل هذه المسودة؟",
+			"eyebrow": "مراجعة تجريبية",
+			"lead": "قارن النص بملاحظات الاجتماع.",
+			"title": "إطلاق الموقع الجديد",
+			"provenance": "مثال مكتوب يدوياً. تبقى اختياراتك على هذه الصفحة.",
+			"items": [
+				{
+					"id": "passage-1",
+					"text": "موعد الإطلاق في ١٤ مارس.",
+					"label": "من الاجتماع",
+					"note": "هذا هو الموعد المؤكد.",
+					"optional": false,
+					"alternative": ""
+				},
+				{
+					"id": "passage-2",
+					"text": "سيعمل سام على تعديل الأسعار.",
+					"label": "اقتراح",
+					"note": "تولى سام مسؤولية الصفحة، وليس تغيير الأسعار.",
+					"optional": false,
+					"alternative": "يتولى سام صفحة الأسعار."
+				},
+				{
+					"id": "passage-3",
+					"text": "يرجى الرد قبل الأربعاء.",
+					"label": "خارج الموجز",
+					"note": "لم يحدد الفريق موعداً للرد.",
+					"optional": true,
+					"alternative": ""
+				}
+			],
+			"editLabel": "تعديل مقترح",
+			"keepLabel": "إبقاء",
+			"replaceLabel": "استخدام التعديل",
+			"removeLabel": "حذف",
+			"reviewedLabel": "تمت المراجعة",
+			"readLabel": "قراءة المسودة",
+			"resetLabel": "البدء من جديد",
+			"backLabel": "العودة للمراجعة",
+			"copyLabel": "نسخ النص",
+			"copiedLabel": "تم النسخ",
+			"copyFailedLabel": "تم تحديد النص. انسخه يدوياً.",
+			"emptyLabel": "لم يتبق نص في المسودة.",
+			"actionLabel": "أمثلة أخرى",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/examples"
+			}
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "stacked"
+		},
+		"lang": "ar"
+	}
+}

@@ -22,7 +22,8 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
@@ -75,7 +76,9 @@
 			"type": "string",
 			"label": "Button label",
 			"default": "",
-			"group": "Action"
+			"group": "Action",
+			"description": "Add a label and a destination to show this button.",
+			"maxLength": 72
 		},
 		"actionLink": {
 			"type": "link",
@@ -168,6 +171,18 @@
 		"shelves.title",
 		"shelves.description"
 	],
+	"shownWhen": {
+		"actionLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"intro",
+					"action"
+				]
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -447,6 +462,36 @@
 			"sizing": "space"
 		}
 	],
-	"variantAxes": {},
-	"examples": []
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "opening",
+			"options": {
+				"opening": {
+					"label": "Page opening"
+				},
+				"page": {
+					"label": "Page"
+				},
+				"muted": {
+					"label": "Soft background"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "A supply list with a way to check what is needed",
+			"props": {
+				"heading": "What a gift pays for",
+				"lead": "Ask the team what the cupboard needs before bringing anything to the hall.",
+				"actionLabel": "Email the team",
+				"actionLink": {
+					"type": "email",
+					"target": "hello@openhands.example"
+				}
+			}
+		}
+	]
 }

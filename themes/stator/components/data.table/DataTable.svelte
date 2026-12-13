@@ -6,6 +6,7 @@
 	 * by the caption, else the heading) and prints every column.
 	 */
 	import { has } from '../runtime/util.js';
+	import SoRichText from '../runtime/RichText.svelte';
 	import SoTable from '../runtime/Table.svelte';
 
 	let {
@@ -16,6 +17,10 @@
 		caption = 'Workspace limits by plan',
 		table,
 		rowHeaders = true,
+		emptyMessage = '',
+		so_editing,
+		note = [],
+		variant_density = 'default',
 		variant_tone = 'default',
 		so_text,
 		so_o = undefined,
@@ -29,20 +34,27 @@
 </script>
 
 <section
-	class={['data-table', 'so-section', `data-table--tone-${variant_tone}`, so_o?.root, className]}
+	class={['data-table', 'so-section', `data-table--tone-${variant_tone}`, `data-table--density-${variant_density}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['data-table__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['data-table__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="data-table__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['data-table__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['data-table__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['data-table__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<SoTable {table} {caption} label={has(heading) ? heading.trim() : ''} {rowHeaders} class="data-table__region" tableClass="data-table__grid" columnHeadClass={['data-table__head', so_o?.columnHead]} rowHeadClass={['data-table__row-head', so_o?.rowHead]} cellClass={['data-table__cell', so_o?.cell]} />
+		{#if so_editing || table?.rows?.length}
+			<SoTable {table} {caption} label={has(heading) ? heading.trim() : ''} {rowHeaders} class="data-table__region" tableClass={['data-table__grid', so_o?.table]} columnHeadClass={['data-table__head', so_o?.columnHead]} rowHeadClass={['data-table__row-head', so_o?.rowHead]} groupHeadClass={so_o?.groupHead} cellClass={['data-table__cell', so_o?.cell]} />
+			{#if has(note)}
+				<SoRichText data-so-text={so_text?.('note')} value={note} class={['data-table__note', so_o?.note]} />
+			{/if}
+		{:else if has(emptyMessage)}
+			<p data-so-text={so_text?.('emptyMessage')} class={['data-table__empty', so_o?.emptyMessage]}>{emptyMessage}</p>
+		{/if}
 	</div>
 </section>
 
@@ -80,6 +92,10 @@
 		--so-table-cell-padding-block: var(--so-space-md);
 		--so-table-cell-padding-inline: var(--so-space-lg);
 	}
+	.data-table:where(.data-table--density-compact) {
+		--so-table-cell-padding-block: var(--so-space-xs);
+		--so-table-cell-padding-inline: var(--so-space-md);
+	}
 	.data-table__inner {
 		max-width: var(--so-container-content);
 		margin-inline: auto;
@@ -105,6 +121,20 @@
 		line-height: var(--so-text-h2-line-height);
 		font-weight: var(--so-text-h2-weight);
 		letter-spacing: var(--so-text-h2-tracking);
+	}
+	.data-table__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+	}
+	:where(.data-table__inner) :global(.data-table__note) {
+		max-width: var(--so-container-reading);
+		margin-block-start: var(--so-space-md);
+		color: var(--data-table-muted);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
 	}
 	.data-table__lead {
 		max-width: 34em;

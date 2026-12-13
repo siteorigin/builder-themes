@@ -23,7 +23,8 @@
 			"type": "string",
 			"label": "Back link label",
 			"default": "",
-			"group": "Back link"
+			"group": "Back link",
+			"maxLength": 72
 		},
 		"backLink": {
 			"type": "link",
@@ -100,7 +101,7 @@
 			"label": "Time zone",
 			"default": "",
 			"group": "When and where",
-			"description": "Optional: shown after the time, such as CET."
+			"description": "Shown only beside the date and time. Leave blank if the time already includes a zone."
 		},
 		"length": {
 			"type": "string",
@@ -120,14 +121,13 @@
 			"type": "list",
 			"label": "Speakers",
 			"itemLabel": "Speaker",
-			"max": 4,
 			"titleField": "name",
 			"group": "Speakers",
 			"fields": {
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Speaker name",
+					"default": "Elena Voss",
 					"sampleDefault": true
 				},
 				"role": {
@@ -157,13 +157,47 @@
 					}
 				}
 			},
-			"default": []
+			"default": [],
+			"description": "People on stage, in the order listed. A speaker needs a name. Connect a full directory with profile links to reuse it for multiple sessions."
+		},
+		"onlyListed": {
+			"type": "boolean",
+			"label": "Only show selected speakers",
+			"default": false,
+			"description": "Match each speaker’s page against the links selected for this session. No selection leaves the stage empty.",
+			"group": "Speakers"
+		},
+		"speakerLinks": {
+			"type": "richtext",
+			"label": "Selected speaker links",
+			"default": [],
+			"group": "Speakers",
+			"description": "Connect to the session’s speaker reference field with links. Only profiles whose links appear here are shown.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "onlyListed",
+						"equals": true
+					}
+				}
+			],
+			"codeForm": "blocks"
+		},
+		"showAudience": {
+			"type": "boolean",
+			"label": "Show audience",
+			"default": true,
+			"description": "Turn off the rows of heads for a remote session or a simpler title slide.",
+			"group": "Stage"
 		},
 		"actionLabel": {
 			"type": "string",
 			"label": "Button label",
 			"default": "",
-			"group": "Action"
+			"group": "Action",
+			"description": "Add a label and a destination to show this button.",
+			"maxLength": 72
 		},
 		"actionLink": {
 			"type": "link",
@@ -190,6 +224,76 @@
 		"speakers.portrait",
 		"actionLabel"
 	],
+	"shownWhen": {
+		"backLabel": {
+			"has": [
+				"backLink"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"screen",
+					"titlePanel",
+					"back"
+				]
+			]
+		},
+		"actionLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"stage",
+					"action"
+				]
+			]
+		},
+		"zone": {
+			"has": [
+				"when"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"screen",
+					"foot",
+					"when"
+				]
+			]
+		},
+		"speakers.role": {
+			"has": [
+				"speakers.name"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"stage",
+					"speakers",
+					"speaker",
+					"role"
+				]
+			]
+		},
+		"speakers.organisation": {
+			"has": [
+				"speakers.name"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"stage",
+					"speakers",
+					"speaker",
+					"role"
+				]
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -217,7 +321,7 @@
 									},
 									"appearance": "plain",
 									"when": {
-										"$prop": "backLabel"
+										"$prop": "backLink"
 									}
 								},
 								{
@@ -369,11 +473,17 @@
 														"$item": "organisation"
 													}
 												}
-											]
+											],
+											"when": {
+												"$item": "name"
+											}
 										}
 									]
 								}
-							]
+							],
+							"unless": {
+								"$prop": "onlyListed"
+							}
 						},
 						{
 							"kind": "link",
@@ -386,7 +496,7 @@
 							},
 							"appearance": "secondary",
 							"when": {
-								"$prop": "actionLabel"
+								"$prop": "actionLink"
 							}
 						}
 					]
@@ -566,6 +676,62 @@
 			]
 		}
 	},
-	"variantAxes": {},
-	"examples": []
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "inverse",
+			"options": {
+				"inverse": {
+					"label": "Dark"
+				},
+				"brand": {
+					"label": "Brand"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"page": {
+					"label": "Page"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "A live online session",
+			"variants": {
+				"tone": "muted"
+			},
+			"props": {
+				"heading": "Making space for a community garden",
+				"when": "Thursday 18 March at 11.15 am",
+				"zone": "CET",
+				"length": "30 minutes",
+				"room": "Online",
+				"showAudience": false,
+				"actionLabel": "Request a joining link",
+				"actionLink": {
+					"type": "email",
+					"target": "forum@example.org"
+				},
+				"speakers": [
+					{
+						"id": "item-1",
+						"name": "Elena Voss",
+						"role": "Facilities and partnerships manager",
+						"organisation": "Eastside Commons Cooperative",
+						"portrait": {
+							"assetId": "@media:conference-speaker-elena",
+							"alt": "Elena Voss"
+						},
+						"link": {
+							"type": "url",
+							"target": "https://example.com/elena"
+						}
+					}
+				]
+			}
+		}
+	]
 }

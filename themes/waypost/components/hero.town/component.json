@@ -96,7 +96,7 @@
 				"assetId": null,
 				"alt": ""
 			},
-			"description": "A wide picture (about 2.2 to 1) with a plain white sky that is emptiest at its top left, where the title stands. For an ordinary photograph, put the homes in a row under it."
+			"description": "Use a wide drawing (about 2.2 to 1) with a white sky, clear at top left for the title. A drawing with homes on it always stands on light paper, even on a dark page."
 		},
 		"homes": {
 			"type": "list",
@@ -165,12 +165,21 @@
 					"label": "In a row under the picture"
 				}
 			],
-			"description": "Choose the row for an ordinary photograph. With no home placed on the picture they are in a row anyway."
+			"description": "Use the row for an ordinary photograph. Without a wide picture or a position for any home, the names also appear in a row."
 		},
 		"awayLabel": {
 			"type": "string",
 			"label": "Words before the homes not in the picture",
-			"default": ""
+			"default": "",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "homesStand",
+						"equals": "row"
+					}
+				}
+			]
 		},
 		"note": {
 			"type": "string",
@@ -450,5 +459,19 @@
 		}
 	},
 	"handles": [],
-	"variantAxes": {}
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "muted",
+			"options": {
+				"default": {
+					"label": "Plain background"
+				},
+				"muted": {
+					"label": "Soft background"
+				}
+			}
+		}
+	}
 }

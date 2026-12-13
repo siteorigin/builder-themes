@@ -5,7 +5,7 @@
  * through `{ $entry: field }` (an index repeats over `{ $archive: true }`, reading `{ $item: field }`), and a field an
  * entry lacks makes its element disappear, so no empty wrapper or label is left behind.
  */
-import { archiveLayout, closingBand, column, each, entryLayout, INTRO_GROUND, OTHERS, wayBack, type ArchiveOptions, type B, ENTRY_LINK, entryTitle, type EntryOptions } from './entry';
+import { linkedNames, archiveLayout, closingBand, column, each, entryLayout, INTRO_GROUND, OTHERS, wayBack, type ArchiveOptions, type B, ENTRY_LINK, entryTitle, type EntryOptions } from './entry';
 import type { CollectionLayout } from '@catalogue/content';
 import { collectionLayout, type ContentBuilder } from '@catalogue/content-dsl';
 import { tok } from '@catalogue/dsl';
@@ -81,6 +81,7 @@ function practiceEntryLayout(o: {
         b.el('yours', 'aside', { name: 'If it is yours', ariaLabel: 'If it is yours', styles: { base: { layout: 'stack', gap: tok('space.lg'), align: 'start' }, desktop: { columnSpan: '4', columnStart: '9', position: 'sticky', top: '7rem' } } }, [
           b.text('yours-first', 'p', field('firstStep'), { name: 'First step', when: field('firstStep'), styles: { textStyle: tok('text.h3'), customCss: 'text-wrap: pretty' } }),
           b.link('contact', CONTACT, o.contactLabel, 'primary', { name: 'Contact action' }),
+          linkedNames(b, 'solicitors', 'Who to ask for'),
           b.el('yours-facts', 'dl', { name: 'Matters and clients', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.md'), marginBlock: '0' } } }, [
             fact('typicalMatters', 'Typical matters'),
             fact('forWhom', 'Who we act for')
@@ -240,6 +241,7 @@ function readingColumn(b: B): string[] {
           ])
         ]),
         b.rich('body', { $entry: 'body' } as never, { name: 'Text', when: { $entry: 'body' } as never, styles: { maxWidth: '34rem' } }),
+        linkedNames(b, 'solicitors', 'Who to ask for'),
         b.el('take', 'div', { name: 'Words to take with you', when: entryField('takeThis'), styles: { base: { layout: 'stack', gap: tok('space.xs'), maxWidth: '44rem', paddingBlockStart: tok('space.md') } } }, [
           b.text('take-lead', 'p', 'And something to say when you ring', { name: 'Before the words', styles: { textStyle: tok('text.body') } }),
           b.text('take-words', 'p', entryField('takeThis'), { name: 'The words', styles: { textStyle: tok('text.h2'), fontWeight: '400', customCss: `font-size: clamp(1.625rem, 2.8vw, 2.5rem); line-height: 1.2; ${SPOKEN}` } }),

@@ -63,5 +63,411 @@
 				}
 			}
 		}
+	},
+	"index": {
+		"props": {
+			"eyebrow": "Institute",
+			"heading": "How the city works",
+			"lead": "All our reporting and the tables behind it.",
+			"links": [
+				{
+					"id": "jump-1",
+					"label": "Reports",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/chapter-1"
+					}
+				},
+				{
+					"id": "jump-2",
+					"label": "People",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/chapter-2"
+					}
+				},
+				{
+					"id": "jump-3",
+					"label": "Sources and methods",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/chapter-3"
+					}
+				},
+				{
+					"id": "jump-4",
+					"label": "Public seminars",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/chapter-4"
+					}
+				}
+			],
+			"dateline": "Updated 19 April"
+		}
+	},
+	"index-full": {
+		"props": {
+			"eyebrow": "",
+			"heading": "The full record",
+			"lead": "Read the research by subject, or ask us for the original figures.",
+			"links": [
+				{
+					"id": "jump-1",
+					"label": "Reports",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/chapter-1"
+					}
+				},
+				{
+					"id": "jump-2",
+					"label": "People",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/chapter-2"
+					}
+				},
+				{
+					"id": "jump-3",
+					"label": "Sources and methods",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/chapter-3"
+					}
+				},
+				{
+					"id": "jump-4",
+					"label": "Public seminars",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/chapter-4"
+					}
+				},
+				{
+					"id": "jump-5",
+					"label": "Letters",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/chapter-5"
+					}
+				},
+				{
+					"id": "jump-6",
+					"label": "For the press",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/chapter-6"
+					}
+				},
+				{
+					"id": "jump-7",
+					"label": "Corrections",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/chapter-7"
+					}
+				},
+				{
+					"id": "jump-8",
+					"label": "Contact the research desk",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/chapter-8"
+					}
+				}
+			],
+			"showBreadcrumbs": true
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "brief"
+		}
+	},
+	"index-across": {
+		"props": {
+			"eyebrow": "Research",
+			"heading": "Make your own comparisons",
+			"links": [
+				{
+					"id": "jump-1",
+					"label": "Reports",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/chapter-1"
+					}
+				},
+				{
+					"id": "jump-2",
+					"label": "People",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/chapter-2"
+					}
+				},
+				{
+					"id": "jump-3",
+					"label": "Sources and methods",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/chapter-3"
+					}
+				},
+				{
+					"id": "jump-4",
+					"label": "Public seminars",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/chapter-4"
+					}
+				}
+			],
+			"lead": "The numbers behind our housing, transport and labour reports.",
+			"dateline": "Harbour Policy Lab · April"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "across"
+		}
+	},
+	"one-link": {
+		"props": {
+			"heading": "People",
+			"eyebrow": "",
+			"lead": "",
+			"links": [
+				{
+					"id": "jump-1",
+					"label": "Write to the editors",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/chapter-1"
+					}
+				}
+			]
+		}
+	},
+	"unlinked": {
+		"props": {
+			"links": [
+				{
+					"id": "first",
+					"label": "No destination",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "second",
+					"label": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read"
+					}
+				}
+			]
+		}
+	},
+	"mixed-links": {
+		"props": {
+			"lead": "",
+			"links": [
+				{
+					"id": "jump-1",
+					"label": "Go",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/chapter-1"
+					}
+				},
+				{
+					"id": "jump-2",
+					"label": "A contributor’s guide to the winter issue and the research behind it",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/chapter-2"
+					}
+				},
+				{
+					"id": "empty",
+					"label": "Not connected",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"words": {
+		"props": {
+			"headingEntrance": "words",
+			"headingLevel": "h2",
+			"heading": "A letter from a town built on the water",
+			"lead": "Our writers return to the river in every season, from the first spring tide to the ice at the end of winter."
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"trail": {
+		"props": {
+			"showBreadcrumbs": true,
+			"eyebrow": "",
+			"heading": "How to send us a letter",
+			"lead": "A guide for contributors.",
+			"dateline": "First published 14 April"
+		}
+	},
+	"rtl": {
+		"props": {
+			"eyebrow": "العدد الرابع عشر",
+			"heading": "تسعة جسور فوق نهر واحد",
+			"lead": "من ضفة إلى أخرى نسير مع سكان المدينة لنتعرّف إلى الجسور التي تربط بين أحيائها.",
+			"links": [
+				{
+					"id": "jump-1",
+					"label": "الجسور",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/chapter-1"
+					}
+				},
+				{
+					"id": "jump-2",
+					"label": "صور من المدينة",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/chapter-2"
+					}
+				},
+				{
+					"id": "jump-3",
+					"label": "أرشيف التقارير",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/chapter-3"
+					}
+				}
+			],
+			"showBreadcrumbs": true,
+			"dateline": "العدد ١٤"
+		},
+		"lang": "ar",
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"rtl-across": {
+		"props": {
+			"eyebrow": "العدد الرابع عشر",
+			"heading": "تسعة جسور فوق نهر واحد",
+			"lead": "من ضفة إلى أخرى نسير مع سكان المدينة لنتعرّف إلى الجسور التي تربط بين أحيائها.",
+			"links": [
+				{
+					"id": "jump-1",
+					"label": "ملخص",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/chapter-1"
+					}
+				},
+				{
+					"id": "jump-2",
+					"label": "التقارير",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/chapter-2"
+					}
+				},
+				{
+					"id": "jump-3",
+					"label": "المصادر",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/chapter-3"
+					}
+				}
+			],
+			"dateline": "العدد ١٤"
+		},
+		"lang": "ar",
+		"variants": {
+			"layout": "across"
+		}
+	},
+	"japanese": {
+		"props": {
+			"heading": "一本の川に架かる九つの橋",
+			"lead": "町に暮らす人たちと一緒に、朝から晩まで川沿いを歩きました。",
+			"eyebrow": "読者の皆様へ",
+			"dateline": "十二月号"
+		},
+		"lang": "ja",
+		"variants": {
+			"layout": "brief"
+		}
+	},
+	"dateline-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"dateline": "Issue 17, published 7 September"
+		}
+	},
+	"long-dateline": {
+		"props": {
+			"eyebrow": "",
+			"heading": "A letter from a town built on the water",
+			"lead": "Our writers return to the river in every season, from the first spring tide to the ice at the end of winter.",
+			"dateline": "From the western bank of the River Wye, by Ruth Ainsley with illustrations by Isobel Shaw. First printed in the March issue of the Review."
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "across"
+		}
+	},
+	"unbroken": {
+		"props": {
+			"eyebrow": "Correspondence",
+			"heading": "InternationalWaterwayRestorationPartnership",
+			"lead": "",
+			"links": [
+				{
+					"id": "jump-1",
+					"label": "partnershipfortherestorationofwaterways.example.org",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/chapter-1"
+					}
+				}
+			],
+			"dateline": "researchcorrespondent@example.org"
+		},
+		"variants": {
+			"layout": "brief"
+		}
+	},
+	"no-words": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
+	},
+	"description-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "Four issues a year, each built around one subject."
+		},
+		"variants": {
+			"layout": "across"
+		}
 	}
 }

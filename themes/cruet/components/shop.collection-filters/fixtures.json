@@ -8,5 +8,36 @@
 		"props": {
 			"showSort": false
 		}
+	},
+	"compact": {
+		"props": {
+			"foldLabel": "Choose by price and availability"
+		},
+		"variants": {
+			"layout": "fold"
+		}
+	},
+	"compact-rtl": {
+		"lang": "ar",
+		"props": {
+			"foldLabel": "التصنيف والتصفية"
+		},
+		"variants": {
+			"layout": "fold"
+		}
+	},
+	"neither": {
+		"props": {
+			"showSort": false,
+			"showFilters": false
+		}
+	},
+	"blank-label": {
+		"props": {
+			"foldLabel": " "
+		},
+		"variants": {
+			"layout": "fold"
+		}
 	}
 }

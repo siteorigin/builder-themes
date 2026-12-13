@@ -242,5 +242,85 @@
 				}
 			}
 		}
+	},
+	"maximum": {
+		"props": {
+			"count": 24,
+			"columns": "4",
+			"actionLabel": "All garden stories",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.org/stories"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"quiet-date": {
+		"props": {
+			"count": 5,
+			"showDateChip": false,
+			"showImage": false,
+			"actionLabel": "All stories",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.org/stories"
+			}
+		},
+		"variants": {
+			"layout": "standard"
+		}
+	},
+	"cue-no-link": {
+		"props": {
+			"showReadMore": true,
+			"readMoreLabel": "",
+			"actionLabel": "All stories",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"layout": "featured"
+		}
+	},
+	"opening-grid": {
+		"props": {
+			"count": 3,
+			"heading": "Garden notes",
+			"headingLevel": "h1",
+			"actionLabel": "All garden stories",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.org/stories"
+			}
+		},
+		"variants": {
+			"layout": "grid",
+			"tone": "opening"
+		}
+	},
+	"masonry-keeps-shape": {
+		"props": {
+			"imageShape": "1/1",
+			"count": 6
+		},
+		"variants": {
+			"layout": "masonry"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "من الحديقة",
+			"heading": "كيف نجمع بذور الموسم المقبل؟",
+			"lead": "يشارك فريق الحديقة قصص البذور والأشخاص الذين يعتنون بها."
+		},
+		"variants": {
+			"layout": "image-right",
+			"tone": "inverse"
+		}
 	}
 }

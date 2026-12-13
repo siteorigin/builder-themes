@@ -1,8 +1,8 @@
 {
 	"componentId": "features.braced",
 	"contractVersion": 1,
-	"name": "Gathered by a brace",
-	"description": "A few things that belong to a client, large, one to a line, and a great brace gathering them into the service that looks after them, with a link to it and a line under its name. Two to five groups. Connected to a Services collection, each service is a group.",
+	"name": "Services gathered by a brace",
+	"description": "Group the things a client recognises under the service that looks after them. A printer’s brace fits each group. Choose the large setting for a few groups, or the ruled index for a longer list.",
 	"category": "features",
 	"tags": [
 		"services",
@@ -59,25 +59,28 @@
 			"type": "list",
 			"label": "Groups",
 			"itemLabel": "Group",
-			"description": "Two to five services, each with the things it looks after.",
+			"description": "Up to eight groups, each with an optional service link. Write the client’s words first and give the service its usual name.",
 			"fields": {
 				"title": {
 					"type": "string",
 					"label": "Service",
-					"default": "Service"
+					"default": "Financial planning",
+					"maxLength": 120
 				},
 				"things": {
 					"type": "string",
 					"label": "What it looks after",
 					"default": "",
 					"multiline": true,
-					"description": "Two or three things, one to a line."
+					"description": "Two or three things, one to a line.",
+					"maxLength": 480
 				},
 				"detail": {
 					"type": "string",
 					"label": "Line under the name",
 					"default": "",
-					"description": "A few words, such as who does the work."
+					"description": "A few words, such as who does the work.",
+					"maxLength": 240
 				},
 				"link": {
 					"type": "link",
@@ -122,7 +125,14 @@
 			],
 			"titleField": "title",
 			"group": "Groups",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"max": 8
+		},
+		"showDetails": {
+			"type": "boolean",
+			"label": "Show the supporting lines",
+			"group": "Groups",
+			"default": true
 		}
 	},
 	"copyFields": [
@@ -259,7 +269,33 @@
 			"label": "Groups",
 			"styleControls": [
 				"rowGap"
-			]
+			],
+			"variables": {
+				"weight": {
+					"css": "--braced-weight",
+					"kind": "number",
+					"label": "Brace weight",
+					"description": "Thickness of the printer’s mark, in pixels.",
+					"min": 1,
+					"max": 3,
+					"step": 0.5,
+					"default": 2,
+					"presets": [
+						{
+							"value": 1,
+							"label": "Fine"
+						},
+						{
+							"value": 2,
+							"label": "Regular"
+						},
+						{
+							"value": 3,
+							"label": "Bold"
+						}
+					]
+				}
+			}
 		},
 		"group": {
 			"nodeId": "group",
@@ -320,6 +356,172 @@
 					"label": "Deep"
 				}
 			}
+		},
+		"layout": {
+			"label": "Setting",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Large statements"
+				},
+				"index": {
+					"label": "Ruled index"
+				}
+			}
 		}
+	},
+	"shownWhen": {
+		"items.detail": {
+			"has": [
+				"showDetails"
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"braced",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"tone-default": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"braced__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "h2",
+						"classes": [
+							"braced__heading"
+						],
+						"part": "heading",
+						"rules": {
+							"base": {
+								"textStyle": "text.h3"
+							}
+						},
+						"text": {
+							"prop": "heading",
+							"tagProp": "headingLevel"
+						}
+					},
+					{
+						"tag": "ul",
+						"classes": [
+							"braced__list"
+						],
+						"part": "list",
+						"children": [
+							{
+								"tag": "li",
+								"classes": [
+									"braced__group"
+								],
+								"part": "group",
+								"each": "items",
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"braced__things"
+										],
+										"part": "things",
+										"rules": {
+											"base": {
+												"textStyle": "text.display"
+											},
+											"layout-index": {
+												"textStyle": "text.h3"
+											}
+										},
+										"text": {
+											"field": "things"
+										}
+									},
+									{
+										"tag": "div",
+										"classes": [
+											"braced__words"
+										],
+										"part": "words",
+										"children": [
+											{
+												"tag": "h3",
+												"classes": [
+													"braced__title"
+												],
+												"part": "title",
+												"rules": {
+													"base": {
+														"textStyle": "text.h3",
+														"color": {
+															"token": "color.brand"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.accent"
+														}
+													}
+												},
+												"text": {
+													"field": "title",
+													"itemHeading": true
+												}
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"braced__detail"
+												],
+												"part": "detail",
+												"rules": {
+													"base": {
+														"textStyle": "text.small"
+													}
+												},
+												"text": {
+													"field": "detail"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }

@@ -10,17 +10,23 @@
 	 * Answers open is for a page that is read: nothing to press, each question over its whole answer in the page's own ink.
 	 */
 	import { has } from '../runtime/util.js';
+	import SoLink from '../runtime/Link.svelte';
 	import SoRichText from '../runtime/RichText.svelte';
 
 	let {
 		eyebrow = 'Questions',
 		heading = 'Before you start',
 		headingLevel = 'h2',
-		lead = 'How Taskline plans, billing and moving over from another tool work. Not here? Write to us and we will answer.',
+		lead = 'Find out how to bring your projects over, change plans and choose who can see your work.',
+		linkLabel = '',
+		link = null,
+		pinHeading = true,
+		disclosure = 'auto',
 		items,
 		structuredData = true,
 		variant_tone = 'default',
 		variant_layout = 'default',
+		so_editing,
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -30,43 +36,58 @@
 		class: className = ''
 	} = $props();
 
-	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	const linked = $derived(has(linkLabel) && (so_editing || has(link)));
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead) || linked);
+	const cards = $derived(variant_layout === 'cards');
+	const split = $derived(variant_layout === 'split' && hasIntro);
+	// Native disclosure groups work before scripts load. Each FAQ on a page has its own name.
+	const group = $props.id();
+	const shown = (item) => so_editing || (has(item.question) && has(item.answer));
+	const visible = $derived((items ?? []).filter(shown));
+	const startOpen = (item) => disclosure === 'all' || (disclosure === 'auto' && cards)
+		|| ((disclosure === 'first' || disclosure === 'single') && item === visible[0]);
 </script>
 
 <section
-	class={['faq', 'so-section', `faq--tone-${variant_tone}`, `faq--layout-${variant_layout}`, !hasIntro && 'faq--bare', variant_layout === 'split' && 'faq--ends-on-stage', so_o?.root, className]}
+	class={['faq', 'so-section', `faq--tone-${variant_tone}`, `faq--layout-${variant_layout}`, !hasIntro && 'faq--bare', split && 'faq--ends-on-stage', pinHeading && variant_layout === 'default' && 'faq--pinned', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['faq__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['faq__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="faq__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['faq__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['faq__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['faq__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if linked}
+					<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['faq__link', so_o?.link]}>{linkLabel}</SoLink>
+				{/if}
 			</div>
 		{/if}
-		{#if has(items)}
+		{#if visible.length}
 			<svelte:element this={variant_layout === 'open' ? 'dl' : 'div'} class={['faq__list', so_o?.list]}>
 				{#each items as item (item.id)}
-					{#if variant_layout === 'open'}
-						<div class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]}>
-							<dt data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</dt>
-							<dd class={['faq__answer', so_o?.answer, so_oi?.[item.id]?.answer]}>
-								<SoRichText data-so-text={so_text?.('items.answer', item.id)} value={item.answer} />
-							</dd>
-						</div>
-					{:else}
-						<details open={variant_layout === 'cards'} class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]}>
-							<summary class={['faq__summary', so_o?.summary, so_oi?.[item.id]?.summary]}>
-								<span data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</span>
-								<span class="faq__glyph" aria-hidden="true"></span>
-							</summary>
-							<div class={['faq__answer', so_o?.answer, so_oi?.[item.id]?.answer]}>
-								<SoRichText data-so-text={so_text?.('items.answer', item.id)} value={item.answer} />
+					{#if shown(item)}
+						{#if variant_layout === 'open'}
+							<div class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]}>
+								<dt data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</dt>
+								<dd class={['faq__answer', so_o?.answer, so_oi?.[item.id]?.answer]}>
+									<SoRichText data-so-text={so_text?.('items.answer', item.id)} value={item.answer} />
+								</dd>
 							</div>
-						</details>
+						{:else}
+							<details open={startOpen(item)} name={disclosure === 'single' ? group : undefined}
+								class={['faq__item', cards && 'so-surface', so_o?.item, so_oi?.[item.id]?.item]}>
+								<summary class={['faq__summary', so_o?.summary, so_oi?.[item.id]?.summary]}>
+									<span data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</span>
+									<span class="faq__glyph" aria-hidden="true"></span>
+								</summary>
+								<div class={['faq__answer', so_o?.answer, so_oi?.[item.id]?.answer]}>
+									<SoRichText data-so-text={so_text?.('items.answer', item.id)} value={item.answer} />
+								</div>
+							</details>
+						{/if}
 					{/if}
 				{/each}
 			</svelte:element>
@@ -145,6 +166,11 @@
 		color: var(--faq-muted);
 	}
 
+	:where(.faq__intro) :global(.faq__link) {
+		justify-self: start;
+		min-height: 44px;
+		max-width: 100%;
+	}
 	/* The list: a strong rule above, hairlines between rows. */
 	.faq__list {
 		display: grid;
@@ -166,6 +192,8 @@
 		padding-block: var(--so-space-lg);
 	}
 	.faq__question {
+		min-width: 0;
+		overflow-wrap: anywhere;
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
@@ -215,18 +243,23 @@
 			column-gap: var(--so-space-2xl);
 		}
 		.faq__intro {
-			position: sticky;
-			inset-block-start: calc(var(--so-header-offset, 0px) + var(--so-space-lg));
 			flex: var(--faq-split) 1 0;
 		}
 		.faq__list { flex: calc(12 - var(--faq-split)) 1 0; }
+	}
+
+	@media (min-width: 1024px) and (min-height: 38rem) {
+		:where(.faq--pinned) .faq__intro {
+			position: sticky;
+			inset-block-start: calc(var(--so-header-offset, 0px) + var(--so-space-lg));
+		}
 	}
 
 	/* Product stage: the section opens a page on the theme's stage colour. */
 	:where(.faq--tone-stage) {
 		background-color: var(--so-color-stage, var(--so-color-brand));
 		background-image: repeating-radial-gradient(
-			circle at 12% 120%,
+			circle at var(--faq-origin, 12%) 120%,
 			transparent 0 calc(var(--so-space-stage-ring, 72px) - 1.5px),
 			var(--so-color-stage-line, transparent) calc(var(--so-space-stage-ring, 72px) - 1px) var(--so-space-stage-ring, 72px)
 		);
@@ -241,6 +274,7 @@
 		--faq-rule: currentColor;
 		--faq-label: currentColor;
 	}
+	:where(.faq:dir(rtl)) { --faq-origin: 88%; --faq-rail-origin: 70%; }
 	/* Opening a page, the heading is the page's title, at the size every other page's title takes. */
 	.faq__heading:where(h1) {
 		font-family: var(--so-text-h1-family);
@@ -256,7 +290,7 @@
 	}
 	/* Split: the heading's share of the section is the stage itself, out to the page's edge, the questions on the
 	   page beside it. On a phone the heading's stage sits across the top. */
-	.faq:where(.faq--layout-split) {
+	.faq:where(.faq--layout-split:not(.faq--bare)) {
 		overflow: clip;
 	}
 	.faq__intro:where(.faq--layout-split *) {
@@ -266,6 +300,7 @@
 		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-stage-action, var(--so-color-on-brand)) 88%, var(--so-color-stage, var(--so-color-brand)));
 		--so-surface-ink-secondary: currentColor;
 		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+		--so-surface-link: var(--so-color-on-stage, var(--so-color-on-brand));
 		position: relative;
 		isolation: isolate;
 		color: var(--so-color-on-stage, var(--so-color-on-brand));
@@ -278,30 +313,32 @@
 		inset-inline: -100vw;
 		background-color: var(--so-color-stage, var(--so-color-brand));
 		background-image: repeating-radial-gradient(
-			circle at 30% 100%,
+			circle at var(--faq-rail-origin, 30%) 100%,
 			transparent 0 calc(var(--so-space-stage-ring, 72px) - 1.5px),
 			var(--so-color-stage-line, transparent) calc(var(--so-space-stage-ring, 72px) - 1px) var(--so-space-stage-ring, 72px)
 		);
 	}
-	.faq__list:where(.faq--layout-split *) {
-		padding-block-start: var(--so-space-sm);
+	.faq__list:where(.faq--layout-split:not(.faq--bare) *) {
+		padding-block-start: var(--so-space-xs);
 		border-block-start: 0;
 	}
 	@media (min-width: 1024px) {
-		.faq__inner:where(.faq--layout-split *) {
-			column-gap: var(--so-space-3xl);
+		.faq__inner:where(.faq--layout-split:not(.faq--bare) *) {
+			column-gap: calc(var(--so-space-xl) * 2);
 			min-height: 26rem;
 		}
+		/* Stretch the coloured rail to the last answer, however many are open. */
+		.faq__intro:where(.faq--layout-split *) { align-self: stretch; }
 		.faq__intro:where(.faq--layout-split *)::before {
 			inset-block-end: -200vh;
 			inset-inline: -100vw calc(var(--so-space-xl) * -1);
 		}
-		.faq__list:where(.faq--layout-split *) {
+		.faq__list:where(.faq--layout-split:not(.faq--bare) *) {
 			padding-block-start: 0;
 		}
 	}
 
-	/* Cards: every answer open, two to a row, the heading across the top. */
+	/* Cards open by default, with the heading across the top. */
 	.faq__inner:where(.faq--layout-cards *) {
 		display: grid;
 		row-gap: var(--so-space-xl);
@@ -334,6 +371,18 @@
 		.faq__list:where(.faq--layout-cards *) {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
+		/* Open cards share a bottom edge. A closed one shrinks to its question. */
+		.faq__item:where(.faq--layout-cards :not([open])) { align-self: start; }
+	}
+
+	/* A single answer keeps its reading measure. */
+	.faq__item:where(.faq--layout-cards :only-child) {
+		grid-column: 1 / -1;
+		max-width: var(--so-container-reading);
+	}
+	@media print {
+		.faq__glyph { display: none; }
+		.faq__intro { position: static; }
 	}
 
 	/* Answers open: each question over its whole answer, as many columns as hold a comfortable line, with space between
@@ -362,7 +411,7 @@
 	}
 	.faq__answer:where(.faq--layout-open *) {
 		max-width: 34em;
-		margin: var(--so-space-sm) 0 0;
+		margin: var(--so-space-xs) 0 0;
 		padding: 0;
 		color: inherit;
 	}

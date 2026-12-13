@@ -18,6 +18,25 @@
 			"type": "boolean",
 			"label": "Show thumbnails",
 			"default": true
+		},
+		"frame": {
+			"type": "enum",
+			"label": "Main picture",
+			"options": [
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "portrait",
+					"label": "Portrait"
+				},
+				{
+					"value": "fit",
+					"label": "Fit the whole picture"
+				}
+			],
+			"default": "square"
 		}
 	},
 	"parts": {

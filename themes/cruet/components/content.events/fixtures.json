@@ -1,0 +1,1437 @@
+{
+	"photos": {
+		"props": {
+			"items": [
+				{
+					"id": "event-1",
+					"name": "The long table",
+					"date": "First Thursday",
+					"time": "7 pm",
+					"detail": "Supper in the back room, served in three courses. Pass the bowls along and leave room for quince tart.",
+					"price": "$48 per person",
+					"status": "Three courses",
+					"image": {
+						"assetId": "@media:private-dinner",
+						"alt": "A plate of sliced roast lamb, charred greens and bean purée on a dark wooden table, seen from above"
+					},
+					"actionLabel": "Ask about supper",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/events/1"
+					}
+				},
+				{
+					"id": "event-2",
+					"name": "Pasta by hand",
+					"date": "Second Sunday",
+					"time": "10 am to 1 pm",
+					"detail": "Roll a sheet of pasta, cut it into ribbons and stay for lunch at the kitchen table.",
+					"price": "$65 with lunch",
+					"status": "Waiting list only",
+					"image": {
+						"assetId": "@media:pasta-finish",
+						"alt": "Wide ribbons of pappardelle in tomato sauce in a cream bowl as a hand scatters torn basil over them"
+					},
+					"actionLabel": "Join the waiting list",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/events/2"
+					}
+				},
+				{
+					"id": "event-3",
+					"name": "The bread oven",
+					"date": "Last Saturday",
+					"time": "8 am",
+					"detail": "Come to the side door for coffee and a look inside as we take out the first loaves.",
+					"price": "Free",
+					"status": "Walk in",
+					"image": {
+						"assetId": "@media:oven-loaves",
+						"alt": "Dark-crusted sourdough loaves and golden buns in front of a lit oven"
+					},
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"actionLabel": "Ask about a private class",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.org/enquiries"
+			},
+			"note": "All times are local. Let us know about allergies before booking."
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "programme"
+		}
+	},
+	"invitations": {
+		"props": {
+			"items": [
+				{
+					"id": "event-1",
+					"name": "The long table",
+					"date": "First Thursday",
+					"time": "7 pm",
+					"detail": "Supper in the back room, served in three courses. Pass the bowls along and leave room for quince tart.",
+					"price": "$48 per person",
+					"status": "Three courses",
+					"image": {
+						"assetId": "@media:private-dinner",
+						"alt": "A plate of sliced roast lamb, charred greens and bean purée on a dark wooden table, seen from above"
+					},
+					"actionLabel": "Ask about supper",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/events/1"
+					}
+				},
+				{
+					"id": "event-2",
+					"name": "Pasta by hand",
+					"date": "Second Sunday",
+					"time": "10 am to 1 pm",
+					"detail": "Roll a sheet of pasta, cut it into ribbons and stay for lunch at the kitchen table.",
+					"price": "$65 with lunch",
+					"status": "Waiting list only",
+					"image": {
+						"assetId": "@media:pasta-finish",
+						"alt": "Wide ribbons of pappardelle in tomato sauce in a cream bowl as a hand scatters torn basil over them"
+					},
+					"actionLabel": "Join the waiting list",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/events/2"
+					}
+				},
+				{
+					"id": "event-3",
+					"name": "The bread oven",
+					"date": "Last Saturday",
+					"time": "8 am",
+					"detail": "Come to the side door for coffee and a look inside as we take out the first loaves.",
+					"price": "Free",
+					"status": "Walk in",
+					"image": {
+						"assetId": "@media:oven-loaves",
+						"alt": "Dark-crusted sourdough loaves and golden buns in front of a lit oven"
+					},
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"actionLabel": "Ask about a private class",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.org/enquiries"
+			},
+			"note": "All times are local. Let us know about allergies before booking."
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "tickets"
+		}
+	},
+	"after-dark": {
+		"props": {
+			"items": [
+				{
+					"id": "event-1",
+					"name": "The long table",
+					"date": "First Thursday",
+					"time": "7 pm",
+					"detail": "Supper in the back room, served in three courses. Pass the bowls along and leave room for quince tart.",
+					"price": "$48 per person",
+					"status": "Three courses",
+					"image": {
+						"assetId": "@media:private-dinner",
+						"alt": "A plate of sliced roast lamb, charred greens and bean purée on a dark wooden table, seen from above"
+					},
+					"actionLabel": "Ask about supper",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/events/1"
+					}
+				},
+				{
+					"id": "event-2",
+					"name": "Pasta by hand",
+					"date": "Second Sunday",
+					"time": "10 am to 1 pm",
+					"detail": "Roll a sheet of pasta, cut it into ribbons and stay for lunch at the kitchen table.",
+					"price": "$65 with lunch",
+					"status": "Waiting list only",
+					"image": {
+						"assetId": "@media:pasta-finish",
+						"alt": "Wide ribbons of pappardelle in tomato sauce in a cream bowl as a hand scatters torn basil over them"
+					},
+					"actionLabel": "Join the waiting list",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/events/2"
+					}
+				},
+				{
+					"id": "event-3",
+					"name": "The bread oven",
+					"date": "Last Saturday",
+					"time": "8 am",
+					"detail": "Come to the side door for coffee and a look inside as we take out the first loaves.",
+					"price": "Free",
+					"status": "Walk in",
+					"image": {
+						"assetId": "@media:oven-loaves",
+						"alt": "Dark-crusted sourdough loaves and golden buns in front of a lit oven"
+					},
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "tickets"
+		}
+	},
+	"on-dark": {
+		"props": {
+			"items": [
+				{
+					"id": "event-1",
+					"name": "The long table",
+					"date": "First Thursday",
+					"time": "7 pm",
+					"detail": "Supper in the back room, served in three courses. Pass the bowls along and leave room for quince tart.",
+					"price": "$48 per person",
+					"status": "Three courses",
+					"image": {
+						"assetId": "@media:private-dinner",
+						"alt": "A plate of sliced roast lamb, charred greens and bean purée on a dark wooden table, seen from above"
+					},
+					"actionLabel": "Ask about supper",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/events/1"
+					}
+				},
+				{
+					"id": "event-2",
+					"name": "Pasta by hand",
+					"date": "Second Sunday",
+					"time": "10 am to 1 pm",
+					"detail": "Roll a sheet of pasta, cut it into ribbons and stay for lunch at the kitchen table.",
+					"price": "$65 with lunch",
+					"status": "Waiting list only",
+					"image": {
+						"assetId": "@media:pasta-finish",
+						"alt": "Wide ribbons of pappardelle in tomato sauce in a cream bowl as a hand scatters torn basil over them"
+					},
+					"actionLabel": "Join the waiting list",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/events/2"
+					}
+				},
+				{
+					"id": "event-3",
+					"name": "The bread oven",
+					"date": "Last Saturday",
+					"time": "8 am",
+					"detail": "Come to the side door for coffee and a look inside as we take out the first loaves.",
+					"price": "Free",
+					"status": "Walk in",
+					"image": {
+						"assetId": "@media:oven-loaves",
+						"alt": "Dark-crusted sourdough loaves and golden buns in front of a lit oven"
+					},
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "programme"
+		}
+	},
+	"without-photos": {
+		"props": {
+			"items": [
+				{
+					"id": "event-1",
+					"name": "The long table",
+					"date": "First Thursday",
+					"time": "7 pm",
+					"detail": "Supper in the back room, served in three courses. Pass the bowls along and leave room for quince tart.",
+					"price": "$48 per person",
+					"status": "Ask for a seat",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-2",
+					"name": "Pasta by hand",
+					"date": "Second Sunday",
+					"time": "10 am to 1 pm",
+					"detail": "Roll a sheet of pasta, cut it into ribbons and stay for lunch at the kitchen table.",
+					"price": "$65 with lunch",
+					"status": "Six places per class",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-3",
+					"name": "The bread oven",
+					"date": "Last Saturday",
+					"time": "8 am",
+					"detail": "Come to the side door for coffee and a look inside as we take out the first loaves.",
+					"price": "Free",
+					"status": "Walk in",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "tickets"
+		}
+	},
+	"hidden-photos": {
+		"props": {
+			"items": [
+				{
+					"id": "event-1",
+					"name": "The long table",
+					"date": "First Thursday",
+					"time": "7 pm",
+					"detail": "Supper in the back room, served in three courses. Pass the bowls along and leave room for quince tart.",
+					"price": "$48 per person",
+					"status": "Three courses",
+					"image": {
+						"assetId": "@media:private-dinner",
+						"alt": "A plate of sliced roast lamb, charred greens and bean purée on a dark wooden table, seen from above"
+					},
+					"actionLabel": "Ask about supper",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/events/1"
+					}
+				},
+				{
+					"id": "event-2",
+					"name": "Pasta by hand",
+					"date": "Second Sunday",
+					"time": "10 am to 1 pm",
+					"detail": "Roll a sheet of pasta, cut it into ribbons and stay for lunch at the kitchen table.",
+					"price": "$65 with lunch",
+					"status": "Waiting list only",
+					"image": {
+						"assetId": "@media:pasta-finish",
+						"alt": "Wide ribbons of pappardelle in tomato sauce in a cream bowl as a hand scatters torn basil over them"
+					},
+					"actionLabel": "Join the waiting list",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/events/2"
+					}
+				},
+				{
+					"id": "event-3",
+					"name": "The bread oven",
+					"date": "Last Saturday",
+					"time": "8 am",
+					"detail": "Come to the side door for coffee and a look inside as we take out the first loaves.",
+					"price": "Free",
+					"status": "Walk in",
+					"image": {
+						"assetId": "@media:oven-loaves",
+						"alt": "Dark-crusted sourdough loaves and golden buns in front of a lit oven"
+					},
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"showPictures": false
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "programme"
+		}
+	},
+	"one-item": {
+		"props": {
+			"items": [
+				{
+					"id": "event-1",
+					"name": "The long table",
+					"date": "First Thursday",
+					"time": "7 pm",
+					"detail": "Supper in the back room, served in three courses. Pass the bowls along and leave room for quince tart.",
+					"price": "$48 per person",
+					"status": "Three courses",
+					"image": {
+						"assetId": "@media:private-dinner",
+						"alt": "A plate of sliced roast lamb, charred greens and bean purée on a dark wooden table, seen from above"
+					},
+					"actionLabel": "Ask about supper",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/events/1"
+					}
+				}
+			],
+			"shape": "landscape"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "programme"
+		}
+	},
+	"one-invitation": {
+		"props": {
+			"items": [
+				{
+					"id": "event-2",
+					"name": "Pasta by hand",
+					"date": "Second Sunday",
+					"time": "10 am to 1 pm",
+					"detail": "Roll a sheet of pasta, cut it into ribbons and stay for lunch at the kitchen table.",
+					"price": "$65 with lunch",
+					"status": "Waiting list only",
+					"image": {
+						"assetId": "@media:pasta-finish",
+						"alt": "Wide ribbons of pappardelle in tomato sauce in a cream bowl as a hand scatters torn basil over them"
+					},
+					"actionLabel": "Join the waiting list",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/events/2"
+					}
+				}
+			],
+			"shape": "square"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "tickets"
+		}
+	},
+	"two-invitations": {
+		"props": {
+			"items": [
+				{
+					"id": "event-1",
+					"name": "The long table",
+					"date": "First Thursday",
+					"time": "7 pm",
+					"detail": "Supper in the back room, served in three courses. Pass the bowls along and leave room for quince tart.",
+					"price": "$48 per person",
+					"status": "Three courses",
+					"image": {
+						"assetId": "@media:private-dinner",
+						"alt": "A plate of sliced roast lamb, charred greens and bean purée on a dark wooden table, seen from above"
+					},
+					"actionLabel": "Ask about supper",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/events/1"
+					}
+				},
+				{
+					"id": "event-2",
+					"name": "Pasta by hand",
+					"date": "Second Sunday",
+					"time": "10 am to 1 pm",
+					"detail": "Roll a sheet of pasta, cut it into ribbons and stay for lunch at the kitchen table.",
+					"price": "$65 with lunch",
+					"status": "Waiting list only",
+					"image": {
+						"assetId": "@media:pasta-finish",
+						"alt": "Wide ribbons of pappardelle in tomato sauce in a cream bowl as a hand scatters torn basil over them"
+					},
+					"actionLabel": "Join the waiting list",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/events/2"
+					}
+				}
+			],
+			"shape": "wide"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "tickets"
+		}
+	},
+	"whole-pictures": {
+		"props": {
+			"items": [
+				{
+					"id": "event-1",
+					"name": "The long table",
+					"date": "First Thursday",
+					"time": "7 pm",
+					"detail": "Supper in the back room, served in three courses. Pass the bowls along and leave room for quince tart.",
+					"price": "$48 per person",
+					"status": "Three courses",
+					"image": {
+						"assetId": "@media:private-dinner",
+						"alt": "A plate of sliced roast lamb, charred greens and bean purée on a dark wooden table, seen from above"
+					},
+					"actionLabel": "Ask about supper",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/events/1"
+					}
+				},
+				{
+					"id": "event-2",
+					"name": "Pasta by hand",
+					"date": "Second Sunday",
+					"time": "10 am to 1 pm",
+					"detail": "Roll a sheet of pasta, cut it into ribbons and stay for lunch at the kitchen table.",
+					"price": "$65 with lunch",
+					"status": "Waiting list only",
+					"image": {
+						"assetId": "@media:pasta-finish",
+						"alt": "Wide ribbons of pappardelle in tomato sauce in a cream bowl as a hand scatters torn basil over them"
+					},
+					"actionLabel": "Join the waiting list",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/events/2"
+					}
+				},
+				{
+					"id": "event-3",
+					"name": "The bread oven",
+					"date": "Last Saturday",
+					"time": "8 am",
+					"detail": "Come to the side door for coffee and a look inside as we take out the first loaves.",
+					"price": "Free",
+					"status": "Walk in",
+					"image": {
+						"assetId": "@media:oven-loaves",
+						"alt": "Dark-crusted sourdough loaves and golden buns in front of a lit oven"
+					},
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"shape": "whole"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "tickets"
+		}
+	},
+	"no-heading": {
+		"props": {
+			"items": [
+				{
+					"id": "event-1",
+					"name": "The long table",
+					"date": "First Thursday",
+					"time": "7 pm",
+					"detail": "Supper in the back room, served in three courses. Pass the bowls along and leave room for quince tart.",
+					"price": "$48 per person",
+					"status": "Ask for a seat",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-2",
+					"name": "Pasta by hand",
+					"date": "Second Sunday",
+					"time": "10 am to 1 pm",
+					"detail": "Roll a sheet of pasta, cut it into ribbons and stay for lunch at the kitchen table.",
+					"price": "$65 with lunch",
+					"status": "Six places per class",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-3",
+					"name": "The bread oven",
+					"date": "Last Saturday",
+					"time": "8 am",
+					"detail": "Come to the side door for coffee and a look inside as we take out the first loaves.",
+					"price": "Free",
+					"status": "Walk in",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"headingLevel": "h2"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "programme"
+		}
+	},
+	"compact": {
+		"props": {
+			"items": [
+				{
+					"id": "event-1",
+					"name": "Thursday supper",
+					"date": "",
+					"time": "",
+					"detail": "",
+					"price": "",
+					"status": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "programme"
+		}
+	},
+	"mixed": {
+		"props": {
+			"items": [
+				{
+					"id": "event-1",
+					"name": "The long table",
+					"date": "First Thursday",
+					"time": "7 pm",
+					"detail": "Supper in the back room, served in three courses. Pass the bowls along and leave room for quince tart.",
+					"price": "$48 per person",
+					"status": "Three courses",
+					"image": {
+						"assetId": "@media:private-dinner",
+						"alt": "A plate of sliced roast lamb, charred greens and bean purée on a dark wooden table, seen from above"
+					},
+					"actionLabel": "Ask about supper",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/events/1"
+					}
+				},
+				{
+					"id": "event-2",
+					"name": "Next class to be announced",
+					"date": "",
+					"time": "",
+					"detail": "",
+					"price": "",
+					"status": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-3",
+					"name": "The bread oven",
+					"date": "Last Saturday",
+					"time": "8 am",
+					"detail": "Come to the side door for coffee and a look inside as we take out the first loaves.",
+					"price": "Free",
+					"status": "Walk in",
+					"image": {
+						"assetId": "@media:oven-loaves",
+						"alt": "Dark-crusted sourdough loaves and golden buns in front of a lit oven"
+					},
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "tickets"
+		}
+	},
+	"blank-names": {
+		"props": {
+			"items": [
+				{
+					"id": "event-0",
+					"name": "The long table",
+					"date": "First Thursday",
+					"time": "7 pm",
+					"detail": "Supper in the back room, served in three courses. Pass the bowls along and leave room for quince tart.",
+					"price": "$48 per person",
+					"status": "Three courses",
+					"image": {
+						"assetId": "@media:private-dinner",
+						"alt": "A plate of sliced roast lamb, charred greens and bean purée on a dark wooden table, seen from above"
+					},
+					"actionLabel": "Ask about supper",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/events/1"
+					}
+				},
+				{
+					"id": "event-1",
+					"name": " ",
+					"date": "Second Sunday",
+					"time": "10 am to 1 pm",
+					"detail": "Roll a sheet of pasta, cut it into ribbons and stay for lunch at the kitchen table.",
+					"price": "$65 with lunch",
+					"status": "Waiting list only",
+					"image": {
+						"assetId": "@media:pasta-finish",
+						"alt": "Wide ribbons of pappardelle in tomato sauce in a cream bowl as a hand scatters torn basil over them"
+					},
+					"actionLabel": "Join the waiting list",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/events/2"
+					}
+				},
+				{
+					"id": "event-2",
+					"name": "",
+					"date": "",
+					"time": "",
+					"detail": "",
+					"price": "",
+					"status": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "programme"
+		}
+	},
+	"dangling-links": {
+		"props": {
+			"items": [
+				{
+					"id": "event-1",
+					"name": "The long table",
+					"date": "First Thursday",
+					"time": "7 pm",
+					"detail": "Supper in the back room, served in three courses. Pass the bowls along and leave room for quince tart.",
+					"price": "$48 per person",
+					"status": "Three courses",
+					"image": {
+						"assetId": "@media:private-dinner",
+						"alt": "A plate of sliced roast lamb, charred greens and bean purée on a dark wooden table, seen from above"
+					},
+					"actionLabel": "Ask about supper",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "event-2",
+					"name": "Pasta by hand",
+					"date": "Second Sunday",
+					"time": "10 am to 1 pm",
+					"detail": "Roll a sheet of pasta, cut it into ribbons and stay for lunch at the kitchen table.",
+					"price": "$65 with lunch",
+					"status": "Waiting list only",
+					"image": {
+						"assetId": "@media:pasta-finish",
+						"alt": "Wide ribbons of pappardelle in tomato sauce in a cream bowl as a hand scatters torn basil over them"
+					},
+					"actionLabel": "",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/events/2"
+					}
+				}
+			],
+			"actionLabel": "No destination"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "programme"
+		}
+	},
+	"empty": {
+		"props": {
+			"items": [],
+			"note": "Our next dates will be announced in October."
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "programme"
+		}
+	},
+	"all-cleared": {
+		"props": {
+			"items": [
+				{
+					"id": "event-1",
+					"name": "",
+					"date": "",
+					"time": "",
+					"detail": "",
+					"price": "",
+					"status": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "tickets"
+		}
+	},
+	"only-note": {
+		"props": {
+			"items": [],
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"actionLabel": "Ask about a private class",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.org/enquiries"
+			},
+			"note": "All times are local. Let us know about allergies before booking."
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "tickets"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"items": [
+				{
+					"id": "event-1",
+					"name": "An autumn supper in the orchard with a guest cook from the mill down the road",
+					"date": "First Wednesday after the autumn equinox",
+					"time": "Doors at half past six, seated by seven",
+					"detail": "Spend an hour picking pears with the orchard team. Then sit down to a supper of roast roots, braised lentils and a warm pear pudding. We’ll bring the table under cover in wet weather.",
+					"price": "NZ$129.50 per person including drinks",
+					"status": "Contact us to join the waiting list for groups of six or more.",
+					"image": {
+						"assetId": "@media:garden-table",
+						"alt": "A long banquet table laid under trees with bread, vegetables and wildflowers"
+					},
+					"actionLabel": "Tell the kitchen about your group and any dietary requirements",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/events/"
+					}
+				},
+				{
+					"id": "event-2",
+					"name": "AWalkAlongTheWaterfrontAndLunchWithTheGrowersAndProducers",
+					"date": "Second Sunday",
+					"time": "10:00–12:30",
+					"detail": "Roll a sheet of pasta, cut it into ribbons and stay for lunch at the kitchen table.",
+					"price": "NZ$123,456,789.00",
+					"status": "Waiting list only",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"actionLabel": "Join the waiting list",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/events/2"
+					}
+				},
+				{
+					"id": "event-3",
+					"name": "The long table",
+					"date": "",
+					"time": "7 pm",
+					"detail": "Supper in the back room, served in three courses. Pass the bowls along and leave room for quince tart.",
+					"price": "",
+					"status": "",
+					"image": {
+						"assetId": "@media:private-dinner",
+						"alt": "A plate of sliced roast lamb, charred greens and bean purée on a dark wooden table, seen from above"
+					},
+					"actionLabel": "Ask about supper",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/events/1"
+					}
+				}
+			],
+			"actionLabel": "Ask about a private class",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.org/enquiries"
+			},
+			"note": "All times are local. Let us know about allergies before booking.",
+			"heading": "Evenings and weekends in the kitchen and out in the fields",
+			"lead": "We’ll send directions and a list of what to bring with each booking."
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "programme"
+		}
+	},
+	"long-invitations": {
+		"props": {
+			"items": [
+				{
+					"id": "event-1",
+					"name": "An autumn supper in the orchard with a guest cook from the mill down the road",
+					"date": "First Wednesday after the autumn equinox",
+					"time": "Doors at half past six, seated by seven",
+					"detail": "Spend an hour picking pears with the orchard team. Then sit down to a supper of roast roots, braised lentils and a warm pear pudding. We’ll bring the table under cover in wet weather.",
+					"price": "NZ$129.50 per person including drinks",
+					"status": "Contact us to join the waiting list for groups of six or more.",
+					"image": {
+						"assetId": "@media:garden-table",
+						"alt": "A long banquet table laid under trees with bread, vegetables and wildflowers"
+					},
+					"actionLabel": "Tell the kitchen about your group and any dietary requirements",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/events/"
+					}
+				},
+				{
+					"id": "event-2",
+					"name": "AWalkAlongTheWaterfrontAndLunchWithTheGrowersAndProducers",
+					"date": "Second Sunday",
+					"time": "10:00–12:30",
+					"detail": "Roll a sheet of pasta, cut it into ribbons and stay for lunch at the kitchen table.",
+					"price": "NZ$123,456,789.00",
+					"status": "Waiting list only",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"actionLabel": "Join the waiting list",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/events/2"
+					}
+				},
+				{
+					"id": "event-3",
+					"name": "The long table",
+					"date": "",
+					"time": "7 pm",
+					"detail": "Supper in the back room, served in three courses. Pass the bowls along and leave room for quince tart.",
+					"price": "",
+					"status": "",
+					"image": {
+						"assetId": "@media:private-dinner",
+						"alt": "A plate of sliced roast lamb, charred greens and bean purée on a dark wooden table, seen from above"
+					},
+					"actionLabel": "Ask about supper",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/events/1"
+					}
+				}
+			],
+			"actionLabel": "Ask about a private class",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.org/enquiries"
+			},
+			"note": "All times are local. Let us know about allergies before booking.",
+			"headingLevel": "h6"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "tickets"
+		}
+	},
+	"rtl": {
+		"props": {
+			"items": [
+				{
+					"id": "event-1",
+					"name": "على مائدة واحدة",
+					"date": "أول خميس",
+					"time": "١٩:٠٠–٢٢:٠٠",
+					"detail": "ثلاثة أطباق من خضار السوق مع الخبز الساخن.",
+					"price": "١٢٥ ر.س. للشخص",
+					"status": "الحجز مسبقاً",
+					"image": {
+						"assetId": "@media:evening-table",
+						"alt": "A long table with candles and plum-coloured leaves laid under garden trees at dusk"
+					},
+					"actionLabel": "اسأل عن العشاء",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/events/"
+					}
+				},
+				{
+					"id": "event-2",
+					"name": "خبز الصباح",
+					"date": "آخر سبت",
+					"time": "من الساعة الثامنة",
+					"detail": "شاهدوا الخبز عند خروجه من الفرن وتذوقوا قهوة الصباح.",
+					"price": "مجاناً",
+					"status": "دون حجز",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "programme"
+		},
+		"lang": "ar"
+	},
+	"rtl-invitations": {
+		"props": {
+			"items": [
+				{
+					"id": "event-1",
+					"name": "على مائدة واحدة",
+					"date": "أول خميس",
+					"time": "١٩:٠٠–٢٢:٠٠",
+					"detail": "ثلاثة أطباق من خضار السوق مع الخبز الساخن.",
+					"price": "١٢٥ ر.س. للشخص",
+					"status": "الحجز مسبقاً",
+					"image": {
+						"assetId": "@media:evening-table",
+						"alt": "A long table with candles and plum-coloured leaves laid under garden trees at dusk"
+					},
+					"actionLabel": "اسأل عن العشاء",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/events/"
+					}
+				},
+				{
+					"id": "event-2",
+					"name": "خبز الصباح",
+					"date": "آخر سبت",
+					"time": "من الساعة الثامنة",
+					"detail": "شاهدوا الخبز عند خروجه من الفرن وتذوقوا قهوة الصباح.",
+					"price": "مجاناً",
+					"status": "دون حجز",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "tickets"
+		},
+		"lang": "ar"
+	},
+	"short-date": {
+		"props": {
+			"items": [
+				{
+					"id": "event-1",
+					"name": "The long table",
+					"date": "First Thursday",
+					"time": "7 pm",
+					"detail": "Supper in the back room, served in three courses. Pass the bowls along and leave room for quince tart.",
+					"price": "$48 per person",
+					"status": "Three courses",
+					"image": {
+						"assetId": "@media:private-dinner",
+						"alt": "A plate of sliced roast lamb, charred greens and bean purée on a dark wooden table, seen from above"
+					},
+					"actionLabel": "Ask about supper",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/events/1"
+					}
+				},
+				{
+					"id": "event-2",
+					"name": "Pasta by hand",
+					"date": "Second Sunday",
+					"time": "10 am to 1 pm",
+					"detail": "Roll a sheet of pasta, cut it into ribbons and stay for lunch at the kitchen table.",
+					"price": "$65 with lunch",
+					"status": "Waiting list only",
+					"image": {
+						"assetId": "@media:pasta-finish",
+						"alt": "Wide ribbons of pappardelle in tomato sauce in a cream bowl as a hand scatters torn basil over them"
+					},
+					"actionLabel": "Join the waiting list",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/events/2"
+					}
+				},
+				{
+					"id": "event-3",
+					"name": "The bread oven",
+					"date": "Last Saturday",
+					"time": "8 am",
+					"detail": "Come to the side door for coffee and a look inside as we take out the first loaves.",
+					"price": "Free",
+					"status": "Walk in",
+					"image": {
+						"assetId": "@media:oven-loaves",
+						"alt": "Dark-crusted sourdough loaves and golden buns in front of a lit oven"
+					},
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"shape": "wide"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "programme"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:dateSpace": 7
+				}
+			}
+		}
+	},
+	"wide-date": {
+		"props": {
+			"items": [
+				{
+					"id": "event-1",
+					"name": "An autumn supper in the orchard with a guest cook from the mill down the road",
+					"date": "First Wednesday after the autumn equinox",
+					"time": "Doors at half past six, seated by seven",
+					"detail": "Spend an hour picking pears with the orchard team. Then sit down to a supper of roast roots, braised lentils and a warm pear pudding. We’ll bring the table under cover in wet weather.",
+					"price": "NZ$129.50 per person including drinks",
+					"status": "Contact us to join the waiting list for groups of six or more.",
+					"image": {
+						"assetId": "@media:garden-table",
+						"alt": "A long banquet table laid under trees with bread, vegetables and wildflowers"
+					},
+					"actionLabel": "Tell the kitchen about your group and any dietary requirements",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/events/"
+					}
+				},
+				{
+					"id": "event-2",
+					"name": "AWalkAlongTheWaterfrontAndLunchWithTheGrowersAndProducers",
+					"date": "Second Sunday",
+					"time": "10:00–12:30",
+					"detail": "Roll a sheet of pasta, cut it into ribbons and stay for lunch at the kitchen table.",
+					"price": "NZ$123,456,789.00",
+					"status": "Waiting list only",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"actionLabel": "Join the waiting list",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/events/2"
+					}
+				},
+				{
+					"id": "event-3",
+					"name": "The long table",
+					"date": "",
+					"time": "7 pm",
+					"detail": "Supper in the back room, served in three courses. Pass the bowls along and leave room for quince tart.",
+					"price": "",
+					"status": "",
+					"image": {
+						"assetId": "@media:private-dinner",
+						"alt": "A plate of sliced roast lamb, charred greens and bean purée on a dark wooden table, seen from above"
+					},
+					"actionLabel": "Ask about supper",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/events/1"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "programme"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:dateSpace": 15
+				}
+			}
+		}
+	},
+	"zoom": {
+		"props": {
+			"items": [
+				{
+					"id": "event-2",
+					"name": "Pasta by hand",
+					"date": "Second Sunday",
+					"time": "10 am to 1 pm",
+					"detail": "Roll a sheet of pasta, cut it into ribbons and stay for lunch at the kitchen table.",
+					"price": "$65 with lunch",
+					"status": "Waiting list only",
+					"image": {
+						"assetId": "@media:pasta-finish",
+						"alt": "Wide ribbons of pappardelle in tomato sauce in a cream bowl as a hand scatters torn basil over them"
+					},
+					"actionLabel": "Join the waiting list",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/events/2"
+					}
+				},
+				{
+					"id": "event-3",
+					"name": "The bread oven",
+					"date": "Last Saturday",
+					"time": "8 am",
+					"detail": "Come to the side door for coffee and a look inside as we take out the first loaves.",
+					"price": "Free",
+					"status": "Walk in",
+					"image": {
+						"assetId": "@media:oven-loaves",
+						"alt": "Dark-crusted sourdough loaves and golden buns in front of a lit oven"
+					},
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "tickets"
+		},
+		"overrides": {
+			"media": {
+				"hover": {
+					"scale": 1.08
+				}
+			}
+		}
+	},
+	"narrow": {
+		"props": {
+			"items": [
+				{
+					"id": "event-1",
+					"name": "The long table",
+					"date": "First Thursday",
+					"time": "7 pm",
+					"detail": "Supper in the back room, served in three courses. Pass the bowls along and leave room for quince tart.",
+					"price": "$48 per person",
+					"status": "Three courses",
+					"image": {
+						"assetId": "@media:private-dinner",
+						"alt": "A plate of sliced roast lamb, charred greens and bean purée on a dark wooden table, seen from above"
+					},
+					"actionLabel": "Ask about supper",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/events/1"
+					}
+				},
+				{
+					"id": "event-2",
+					"name": "Pasta by hand",
+					"date": "Second Sunday",
+					"time": "10 am to 1 pm",
+					"detail": "Roll a sheet of pasta, cut it into ribbons and stay for lunch at the kitchen table.",
+					"price": "$65 with lunch",
+					"status": "Waiting list only",
+					"image": {
+						"assetId": "@media:pasta-finish",
+						"alt": "Wide ribbons of pappardelle in tomato sauce in a cream bowl as a hand scatters torn basil over them"
+					},
+					"actionLabel": "Join the waiting list",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/events/2"
+					}
+				},
+				{
+					"id": "event-3",
+					"name": "The bread oven",
+					"date": "Last Saturday",
+					"time": "8 am",
+					"detail": "Come to the side door for coffee and a look inside as we take out the first loaves.",
+					"price": "Free",
+					"status": "Walk in",
+					"image": {
+						"assetId": "@media:oven-loaves",
+						"alt": "Dark-crusted sourdough loaves and golden buns in front of a lit oven"
+					},
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "programme"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "410px"
+				}
+			}
+		}
+	},
+	"full-list": {
+		"props": {
+			"items": [
+				{"id": "event-1", "name": "The long table", "date": "Jan 9", "time": "7 pm", "detail": "Supper in the back room, served in three courses. Pass the bowls along and leave room for quince tart.", "price": "$48 per person", "status": "Ask for a seat", "image": {"assetId": null, "alt": ""}, "actionLabel": "", "actionLink": {"type": "none", "target": ""}},
+				{"id": "event-2", "name": "Pasta by hand", "date": "Jan 23", "time": "10 am to 1 pm", "detail": "Roll a sheet of pasta, cut it into ribbons and stay for lunch at the kitchen table.", "price": "$65 with lunch", "status": "Six places per class", "image": {"assetId": null, "alt": ""}, "actionLabel": "", "actionLink": {"type": "none", "target": ""}},
+				{"id": "event-3", "name": "The bread oven", "date": "Feb 9", "time": "8 am", "detail": "Come to the side door for coffee and a look inside as we take out the first loaves.", "price": "Free", "status": "Walk in", "image": {"assetId": null, "alt": ""}, "actionLabel": "", "actionLink": {"type": "none", "target": ""}},
+				{"id": "event-4", "name": "The long table", "date": "Feb 23", "time": "7 pm", "detail": "Supper in the back room, served in three courses. Pass the bowls along and leave room for quince tart.", "price": "$48 per person", "status": "Ask for a seat", "image": {"assetId": null, "alt": ""}, "actionLabel": "", "actionLink": {"type": "none", "target": ""}},
+				{"id": "event-5", "name": "Pasta by hand", "date": "Mar 9", "time": "10 am to 1 pm", "detail": "Roll a sheet of pasta, cut it into ribbons and stay for lunch at the kitchen table.", "price": "$65 with lunch", "status": "Six places per class", "image": {"assetId": null, "alt": ""}, "actionLabel": "", "actionLink": {"type": "none", "target": ""}},
+				{"id": "event-6", "name": "The bread oven", "date": "Mar 23", "time": "8 am", "detail": "Come to the side door for coffee and a look inside as we take out the first loaves.", "price": "Free", "status": "Walk in", "image": {"assetId": null, "alt": ""}, "actionLabel": "", "actionLink": {"type": "none", "target": ""}},
+				{"id": "event-7", "name": "The long table", "date": "Apr 9", "time": "7 pm", "detail": "Supper in the back room, served in three courses. Pass the bowls along and leave room for quince tart.", "price": "$48 per person", "status": "Ask for a seat", "image": {"assetId": null, "alt": ""}, "actionLabel": "", "actionLink": {"type": "none", "target": ""}},
+				{"id": "event-8", "name": "Pasta by hand", "date": "Apr 23", "time": "10 am to 1 pm", "detail": "Roll a sheet of pasta, cut it into ribbons and stay for lunch at the kitchen table.", "price": "$65 with lunch", "status": "Six places per class", "image": {"assetId": null, "alt": ""}, "actionLabel": "", "actionLink": {"type": "none", "target": ""}},
+				{"id": "event-9", "name": "The bread oven", "date": "May 9", "time": "8 am", "detail": "Come to the side door for coffee and a look inside as we take out the first loaves.", "price": "Free", "status": "Walk in", "image": {"assetId": null, "alt": ""}, "actionLabel": "", "actionLink": {"type": "none", "target": ""}},
+				{"id": "event-10", "name": "The long table", "date": "May 23", "time": "7 pm", "detail": "Supper in the back room, served in three courses. Pass the bowls along and leave room for quince tart.", "price": "$48 per person", "status": "Ask for a seat", "image": {"assetId": null, "alt": ""}, "actionLabel": "", "actionLink": {"type": "none", "target": ""}},
+				{"id": "event-11", "name": "Pasta by hand", "date": "Jun 9", "time": "10 am to 1 pm", "detail": "Roll a sheet of pasta, cut it into ribbons and stay for lunch at the kitchen table.", "price": "$65 with lunch", "status": "Six places per class", "image": {"assetId": null, "alt": ""}, "actionLabel": "", "actionLink": {"type": "none", "target": ""}},
+				{"id": "event-12", "name": "The bread oven", "date": "Jun 23", "time": "8 am", "detail": "Come to the side door for coffee and a look inside as we take out the first loaves.", "price": "Free", "status": "Walk in", "image": {"assetId": null, "alt": ""}, "actionLabel": "", "actionLink": {"type": "none", "target": ""}},
+				{"id": "event-13", "name": "The long table", "date": "Jul 9", "time": "7 pm", "detail": "Supper in the back room, served in three courses. Pass the bowls along and leave room for quince tart.", "price": "$48 per person", "status": "Ask for a seat", "image": {"assetId": null, "alt": ""}, "actionLabel": "", "actionLink": {"type": "none", "target": ""}},
+				{"id": "event-14", "name": "Pasta by hand", "date": "Jul 23", "time": "10 am to 1 pm", "detail": "Roll a sheet of pasta, cut it into ribbons and stay for lunch at the kitchen table.", "price": "$65 with lunch", "status": "Six places per class", "image": {"assetId": null, "alt": ""}, "actionLabel": "", "actionLink": {"type": "none", "target": ""}},
+				{"id": "event-15", "name": "The bread oven", "date": "Aug 9", "time": "8 am", "detail": "Come to the side door for coffee and a look inside as we take out the first loaves.", "price": "Free", "status": "Walk in", "image": {"assetId": null, "alt": ""}, "actionLabel": "", "actionLink": {"type": "none", "target": ""}},
+				{"id": "event-16", "name": "The long table", "date": "Aug 23", "time": "7 pm", "detail": "Supper in the back room, served in three courses. Pass the bowls along and leave room for quince tart.", "price": "$48 per person", "status": "Ask for a seat", "image": {"assetId": null, "alt": ""}, "actionLabel": "", "actionLink": {"type": "none", "target": ""}},
+				{"id": "event-17", "name": "Pasta by hand", "date": "Sep 9", "time": "10 am to 1 pm", "detail": "Roll a sheet of pasta, cut it into ribbons and stay for lunch at the kitchen table.", "price": "$65 with lunch", "status": "Six places per class", "image": {"assetId": null, "alt": ""}, "actionLabel": "", "actionLink": {"type": "none", "target": ""}},
+				{"id": "event-18", "name": "The bread oven", "date": "Sep 23", "time": "8 am", "detail": "Come to the side door for coffee and a look inside as we take out the first loaves.", "price": "Free", "status": "Walk in", "image": {"assetId": null, "alt": ""}, "actionLabel": "", "actionLink": {"type": "none", "target": ""}},
+				{"id": "event-19", "name": "The long table", "date": "Oct 9", "time": "7 pm", "detail": "Supper in the back room, served in three courses. Pass the bowls along and leave room for quince tart.", "price": "$48 per person", "status": "Ask for a seat", "image": {"assetId": null, "alt": ""}, "actionLabel": "", "actionLink": {"type": "none", "target": ""}},
+				{"id": "event-20", "name": "Pasta by hand", "date": "Oct 23", "time": "10 am to 1 pm", "detail": "Roll a sheet of pasta, cut it into ribbons and stay for lunch at the kitchen table.", "price": "$65 with lunch", "status": "Six places per class", "image": {"assetId": null, "alt": ""}, "actionLabel": "", "actionLink": {"type": "none", "target": ""}},
+				{"id": "event-21", "name": "The bread oven", "date": "Nov 9", "time": "8 am", "detail": "Come to the side door for coffee and a look inside as we take out the first loaves.", "price": "Free", "status": "Walk in", "image": {"assetId": null, "alt": ""}, "actionLabel": "", "actionLink": {"type": "none", "target": ""}},
+				{"id": "event-22", "name": "The long table", "date": "Nov 23", "time": "7 pm", "detail": "Supper in the back room, served in three courses. Pass the bowls along and leave room for quince tart.", "price": "$48 per person", "status": "Ask for a seat", "image": {"assetId": null, "alt": ""}, "actionLabel": "", "actionLink": {"type": "none", "target": ""}},
+				{"id": "event-23", "name": "Pasta by hand", "date": "Dec 9", "time": "10 am to 1 pm", "detail": "Roll a sheet of pasta, cut it into ribbons and stay for lunch at the kitchen table.", "price": "$65 with lunch", "status": "Six places per class", "image": {"assetId": null, "alt": ""}, "actionLabel": "", "actionLink": {"type": "none", "target": ""}},
+				{"id": "event-24", "name": "The bread oven", "date": "Dec 23", "time": "8 am", "detail": "Come to the side door for coffee and a look inside as we take out the first loaves.", "price": "Free", "status": "Walk in", "image": {"assetId": null, "alt": ""}, "actionLabel": "", "actionLink": {"type": "none", "target": ""}}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "tickets"
+		}
+	}
+}

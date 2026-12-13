@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * A phrase struck out by a pen, and under it what it means in plain words. The plain words are the page's title;
-	 * the phrase above them is marked as deleted, so a screen reader hears the same correction a reader sees.
+	 * the phrase above them is marked as deleted in the document as well as crossed out on the page.
 	 */
 	import { getContext } from 'svelte';
 	import { resolve } from '$app/paths';
@@ -17,7 +17,10 @@
 		showBreadcrumbs = true,
 		primaryLabel = '',
 		primaryLink = null,
+		customInk = false,
+		ink = 'var(--so-color-accent)',
 		variant_tone = 'default',
+		so_editing,
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -32,11 +35,13 @@
 	const text = visitorText();
 	const textLang = visitorTextLang();
 	const uid = $props.id();
+	const primary = $derived(has(primaryLabel) && (so_editing || has(primaryLink)));
+	const present = $derived(has(struck) || has(heading) || has(lead) || primary || steps.length);
 	const nameId = `so-crumbs:${uid}`;
 </script>
 
 <section
-	class={['amended', 'so-section', `amended--tone-${variant_tone}`, so_o?.root, className]}
+	class={['amended', 'so-section', has(struck) && 'amended--correction', !present && 'amended--empty', `amended--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id}
 	data-appear={so_appear}
 	data-appear-stagger={so_stagger}
@@ -58,14 +63,22 @@
 				</ol>
 			</nav>
 		{/if}
-		<div class="amended__words">
-			{#if has(struck)}<p class={['amended__struck', so_o?.struck]}><del class="amended__stroke" data-so-text={so_text?.('struck')}>{struck}</del></p>{/if}
-			{#if has(heading)}<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['amended__heading', so_o?.heading]}>{heading}</svelte:element>{/if}
-		</div>
-		{#if has(lead) || has(primaryLabel)}
+		{#if has(struck) || has(heading)}
+			<div class="amended__words">
+				{#if has(struck)}
+					<p class={['amended__struck', so_o?.struck]}>
+						<del class={['amended__stroke', customInk && 'amended__stroke--chosen']} style:--amended-ink={customInk ? ink : undefined}>
+							<span class="amended__phrase" data-so-text={so_text?.('struck')}>{struck}</span>
+						</del>
+					</p>
+				{/if}
+				{#if has(heading)}<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['amended__heading', so_o?.heading]}>{heading}</svelte:element>{/if}
+			</div>
+		{/if}
+		{#if has(lead) || primary}
 			<div class={['amended__foot', so_o?.foot]}>
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['amended__lead', so_o?.lead]}>{lead}</p>{/if}
-				{#if has(primaryLabel)}<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance={variant_tone === 'inverse' ? 'light' : 'primary'} class={['amended__action', so_o?.action]}>{primaryLabel}</SoLink>{/if}
+				{#if primary}<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['amended__action', so_o?.action]}>{primaryLabel}</SoLink>{/if}
 			</div>
 		{/if}
 	</div>
@@ -74,7 +87,7 @@
 <style>
 	.amended {
 		padding-block: var(--so-space-md) var(--so-space-2xl);
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 	}
 	:where(.amended) {
 		--amended-pen: var(--so-color-brand);
@@ -96,7 +109,7 @@
 	}
 	/* The light sheet: the plaque's two colours exchanged, so a page in a dark look opens on paper. */
 	:where(.amended--tone-sheet) {
-		--amended-pen: color-mix(in srgb, var(--so-color-accent) 82%, var(--so-color-inverse));
+		--amended-pen: color-mix(in srgb, var(--so-color-accent) 50%, var(--so-color-inverse));
 		--so-color-brand: var(--so-color-inverse);
 		--so-color-brand-strong: color-mix(in srgb, var(--so-color-inverse) 86%, var(--so-color-on-inverse));
 		--so-color-on-brand: var(--so-color-on-inverse);
@@ -106,6 +119,7 @@
 		color: var(--so-color-inverse);
 	}
 	.amended__inner {
+		--amended-indent: 3;
 		container-type: inline-size;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
@@ -175,7 +189,16 @@
 	.amended__stroke {
 		padding-inline: 0.08em;
 		margin-inline: -0.08em;
-		background-image: linear-gradient(to bottom right, transparent calc(50% - 0.052em), var(--amended-pen) calc(50% - 0.04em), var(--amended-pen) calc(50% + 0.04em), transparent calc(50% + 0.052em));
+		--amended-direction: to bottom right;
+		--amended-edge: var(--amended-pen);
+		background-image: linear-gradient(var(--amended-direction),
+			transparent calc(50% - 0.052em),
+			var(--amended-edge) calc(50% - 0.04em),
+			var(--amended-ink, var(--amended-pen)) calc(50% - 0.04em + 1px),
+			var(--amended-ink, var(--amended-pen)) calc(50% + 0.04em - 1px),
+			var(--amended-edge) calc(50% + 0.04em),
+			transparent calc(50% + 0.052em)
+		);
 		background-position: 0 56%;
 		background-size: 100% 0.42em;
 		background-repeat: no-repeat;
@@ -183,8 +206,11 @@
 		box-decoration-break: clone;
 		text-decoration: none;
 	}
-	:where(.amended__stroke:dir(rtl)) {
-		background-image: linear-gradient(to bottom left, transparent calc(50% - 0.052em), var(--amended-pen) calc(50% - 0.04em), var(--amended-pen) calc(50% + 0.04em), transparent calc(50% + 0.052em));
+	.amended__stroke:where(.amended__stroke--chosen) {
+		--amended-edge: currentColor;
+	}
+	.amended__stroke:where(:dir(rtl)) {
+		--amended-direction: to bottom left;
 	}
 	@media (forced-colors: active) {
 		.amended__stroke {
@@ -221,9 +247,12 @@
 		.amended__words {
 			row-gap: var(--so-space-xl);
 		}
-		.amended__heading,
-		.amended__foot {
-			margin-inline-start: calc(100% * 3 / 12);
+		:where(.amended--correction) .amended__heading,
+		:where(.amended--correction) .amended__foot {
+			margin-inline-start: calc(100% * var(--amended-indent) / 12);
 		}
+	}
+	.amended:where(.amended--empty) {
+		padding-block: 0;
 	}
 </style>

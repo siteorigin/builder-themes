@@ -15,6 +15,7 @@
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
 	import { has } from '../runtime/util.js';
+	import SoLink from '../runtime/Link.svelte';
 	import { searchSite, searchWords } from '../runtime/site-search.js';
 	import { rememberSearch } from '../runtime/search-history.js';
 	import { fill, fillParts, visitorLanguage, visitorText, visitorTextLang } from '../runtime/visitor-text.js';
@@ -23,15 +24,24 @@
 		eyebrow = '',
 		heading = 'Search this site',
 		headingLevel = 'h2',
-		lead = 'Find a page by its title, or by words you remember from it.',
+		lead = 'Search titles and page text for a word or phrase.',
 		label = '',
 		placeholder = '',
 		buttonLabel = '',
 		clearLabel = '',
 		emptyMessage = '',
 		noResultsMessage = '',
+		searchAsYouType = false,
+		suggestions = [],
+		resultLimit = 20,
+		showExcerpts = true,
+		linkLabel = '',
+		link = null,
 		variant_tone = 'default',
+		variant_layout = 'default',
+		so_editing,
 		so_text,
+		so_oi,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -46,6 +56,9 @@
 	// The pages in the page's language are what its search finds, while any of them match.
 	const language = visitorLanguage();
 
+	const help = $derived(has(linkLabel) && (so_editing || has(link)));
+	const useful = (item) => has(item?.query) && searchWords(item.query).length > 0;
+	const limit = $derived(Math.max(1, Math.min(20, Math.round(Number(resultLimit) || 20))));
 	let input;
 	let query = $state('');
 	/** idle, empty (searched for nothing), searching, done or failed. */
@@ -61,7 +74,9 @@
 	// Until the script starts (or where it never runs) the section says that searching needs it.
 	let live = $state(false);
 
+	let pending;
 	function stopAsking() {
+		clearTimeout(pending);
 		asking?.abort();
 		asking = null;
 	}
@@ -87,7 +102,7 @@
 		status = 'searching';
 		const mineAsking = (asking = new AbortController());
 		try {
-			const answer = await searchSite(words, { signal: mineAsking.signal, language: language() });
+			const answer = await searchSite(words, { signal: mineAsking.signal, language: language(), limit });
 			if (mine !== run) return;
 			found = { words, ...answer };
 			status = 'done';
@@ -96,6 +111,23 @@
 		} finally {
 			if (asking === mineAsking) asking = null;
 		}
+	}
+
+	// Remove stale results right away. Wait for a pause in typing (and the end of IME composition)
+	// before asking the index or sending the query to a configured search service.
+	function typed(event) {
+		const words = event.currentTarget.value.trim();
+		if (words === sent && (status === 'done' || status === 'searching')) return;
+		reset();
+		if (!searchAsYouType || event.isComposing || !searchWords(words).length) return;
+		sent = words;
+		pending = setTimeout(() => search(words), 350);
+	}
+
+	function tryQuery(words) {
+		query = words.trim();
+		search();
+		input?.focus();
 	}
 
 	function submit(event) {
@@ -161,99 +193,132 @@
 	});
 
 	// What the status line says while there is no outcome to give: nothing typed, a search on its way, or one that failed.
-	const message = $derived(status === 'empty' ? emptyMessage || text().searchEmpty : status === 'searching' ? text().searchSearching : status === 'failed' ? text().searchFailed : '');
+	const message = $derived.by(() => {
+		if (status === 'empty') return has(emptyMessage) ? emptyMessage : text().searchEmpty;
+		if (status === 'searching') return text().searchSearching;
+		if (status === 'failed') return text().searchFailed;
+		return '';
+	});
 	const shown = $derived(found ? found.results.length : 0);
-	// How many pages matched, in pieces: the words searched for are set apart, keeping their own direction.
-	const outcome = $derived(
-		found ? fillParts(found.total === 0 ? text().searchNone : found.total === 1 ? text().searchOne : found.total > shown ? text().searchLimited : text().searchMany, { count: found.total, query: found.words, shown }) : []
-	);
+	// Keep a different writing direction for the visitor's words and the result count.
+	const outcome = $derived.by(() => {
+		if (!found) return [];
+		const { total, words } = found;
+		const message = total === 0 ? text().searchNone : total === 1 ? text().searchOne : total > shown ? text().searchLimited : text().searchMany;
+		return fillParts(message, { count: total, query: words, shown });
+	});
 </script>
 
 <section
-	class={['site-search', 'so-section', `site-search--tone-${variant_tone}`, so_o?.root, className]}
+	class={['site-search', 'so-section', `site-search--tone-${variant_tone}`, `site-search--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['site-search__inner', so_o?.container]}>
 		{#if has(eyebrow) || has(heading) || has(lead)}
 			<div class={['site-search__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['site-search__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-				<!-- The heading's level is the placement's choice; a literal tag for each, as the assistant's code check requires. -->
 				{#if has(heading)}
-					{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</h1>
-					{:else if headingLevel === 'h3'}<h3 data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</h3>
-					{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</h4>
-					{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</h5>
-					{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</h6>
-					{:else}<h2 data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</h2>
-					{/if}
+					<svelte:element this={headingLevel} id={uid + '-heading'} data-so-text={so_text?.('heading')} class={['site-search__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['site-search__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
 		<div class={['site-search__main', so_o?.body]}>
-		<!-- Shown where the page's scripts never run, and gone once they start, so it never prints from a working page. -->
-		{#if !live}
-			<p class={['site-search__unavailable', 'so-state-off']} data-search-ignore lang={textLang('searchUnavailable')}>{text().searchUnavailable}</p>
-		{/if}
-		<form
-			class="site-search__form"
-			role="search"
-			aria-labelledby={has(heading) ? uid + '-heading' : undefined}
-			aria-label={has(heading) ? undefined : text().searchLandmark}
-			data-search-ignore
-			onsubmit={submit}
-		>
-			<label class={['site-search__label', so_o?.label]} for={uid + '-q'}>{label || text().searchLabel}</label>
-			<div class={['site-search__field', so_o?.field]}>
-				<svg class="site-search__icon" viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.75" /><path d="m10.6 10.6 3.4 3.4" /></svg>
-				<input
-					bind:this={input}
-					id={uid + '-q'}
-					class={['site-search__input', so_o?.query]}
-					type="search"
-					name="q"
-					autocomplete="off"
-					enterkeyhint="search"
-					spellcheck="false"
-					placeholder={placeholder || undefined}
-					aria-describedby={uid + '-status'}
-					bind:value={query}
-					onkeydown={keydown}
-				/>
-				<!-- Only while there is something to clear; Escape does the same from the keyboard. -->
-				{#if query}
-					<button class="site-search__clear" type="button" onclick={clear}>{String(clearLabel ?? '').trim() || text().searchClear}</button>
+			<!-- Shown where the page's scripts never run, and gone once they start, so it never prints from a working page. -->
+			{#if !live}
+				<p class={['site-search__unavailable', 'so-state-off']} data-search-ignore lang={textLang('searchUnavailable')}>{text().searchUnavailable}</p>
+			{/if}
+			<form
+				class="site-search__form"
+				role="search"
+				aria-labelledby={has(heading) ? uid + '-heading' : undefined}
+				aria-label={has(heading) ? undefined : text().searchLandmark}
+				data-search-ignore
+				onsubmit={submit}
+			>
+				<label class={['site-search__label', so_o?.label]} for={uid + '-q'} data-so-text={so_text?.('label')}
+					lang={has(label) ? undefined : textLang('searchLabel')}>{has(label) ? label : text().searchLabel}</label>
+				<div class={['site-search__field', so_o?.field]}>
+					<svg class="site-search__icon" viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.75" /><path d="m10.6 10.6 3.4 3.4" /></svg>
+					<input
+						bind:this={input}
+						id={uid + '-q'}
+						class={['site-search__input', so_o?.query]}
+						type="search"
+						name="q"
+						autocomplete="off"
+						enterkeyhint="search"
+						spellcheck="false"
+						placeholder={has(placeholder) ? placeholder : undefined}
+						dir="auto"
+						aria-describedby={uid + '-status'}
+						bind:value={query}
+						oninput={typed}
+						oncompositionend={typed}
+						onkeydown={keydown}
+					/>
+					<!-- Only while there is something to clear; Escape does the same from the keyboard. -->
+					{#if query}
+						<button class="site-search__clear" type="button" onclick={clear}
+							aria-label={has(clearLabel) ? clearLabel : text().searchClear}
+							title={has(clearLabel) ? clearLabel : text().searchClear}
+							lang={has(clearLabel) ? undefined : textLang('searchClear')}>
+							<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="m3 3 10 10M3 13 13 3" /></svg>
+						</button>
+					{/if}
+					<button class={['so-btn', 'so-btn--primary', 'site-search__button', so_o?.submit]} type="submit"
+						data-so-text={so_text?.('buttonLabel')} lang={has(buttonLabel) ? undefined : textLang('searchButton')}>{has(buttonLabel) ? buttonLabel : text().searchButton}</button>
+				</div>
+				{#if (suggestions ?? []).some(useful)}
+					<ul class={['site-search__topics', so_o?.topics]}>
+						{#each suggestions as item (item.id)}
+							{#if useful(item)}
+								<li>
+									<button class={['site-search__topic', so_o?.topic, so_oi?.[item.id]?.topic]} type="button"
+										onclick={() => tryQuery(item.query)}>
+										<svg class="site-search__icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.75" /><path d="m10.6 10.6 3.4 3.4" /></svg>
+										<bdi data-so-text={so_text?.('suggestions.query', item.id)}>{item.query}</bdi>
+									</button>
+								</li>
+							{/if}
+						{/each}
+					</ul>
 				{/if}
-				<button class={['so-btn', 'so-btn--primary', 'site-search__button', so_o?.submit]} type="submit">{buttonLabel || text().searchButton}</button>
-			</div>
-		</form>
-		<!-- Stays in the page while it is empty, so screen readers announce what it says next. -->
-		<p class="site-search__status" id={uid + '-status'} role="status" data-search-ignore>{message}{#if status === 'done' && found}{#each outcome as part}{#if part.name === 'query'}<bdi>{part.text}</bdi>{:else}{part.text}{/if}{/each}{#if found.total === 0}{' '}{noResultsMessage || text().searchAdvice}{/if}{/if}</p>
-		{#if status === 'done' && found && shown}
-			<ol class="site-search__results" aria-label={fill(text().searchResults, { query: found.words })} data-search-ignore>
-				{#each found.results as result (result.route)}
-					<li class={['site-search__result', so_o?.result]}>
-						<!-- A result found by a search service can open its page at the words found, which takes a fresh load. -->
-						<a class="site-search__link" href={resolve(result.route) + (result.hash || '')} data-sveltekit-reload={result.reload ? '' : undefined}>
-							<span lang={result.lang} dir={result.dir}>{#each result.title as part}{#if part.mark}<mark>{part.text}</mark>{:else}{part.text}{/if}{/each}</span>
-						</a>
-						{#if result.excerpt.length}
-							<div>
-								<p class={['site-search__excerpt', so_o?.excerpt]} lang={result.lang} dir={result.dir}>
-									{#each result.excerpt as part}{#if part.mark}<mark>{part.text}</mark>{:else}{part.text}{/if}{/each}
-								</p>
-							</div>
-						{/if}
-					</li>
-				{/each}
-			</ol>
-		{/if}
+			</form>
+			<!-- Stays in the page while it is empty, so screen readers announce what it says next. -->
+			<p class="site-search__status" id={uid + '-status'} role="status" data-search-ignore>
+				{#if status === 'done' && found}
+					{#each outcome as part}{#if part.name === 'query'}<bdi>{part.text}</bdi>{:else}{part.text}{/if}{/each}
+					{#if found.total === 0}{' '}{has(noResultsMessage) ? noResultsMessage : text().searchAdvice}{/if}
+				{:else}{message}{/if}
+			</p>
+			{#if help && (so_editing || status === 'failed' || (status === 'done' && !shown))}
+				<SoLink appearance="text" {link} class={['site-search__help', so_o?.link]} data-so-text={so_text?.('linkLabel')}>{linkLabel}</SoLink>
+			{/if}
+			{#if status === 'done' && found && shown}
+				<ol class="site-search__results" aria-label={fill(text().searchResults, { query: found.words })} data-search-ignore>
+					{#each found.results as result (result.route)}
+						<li class={['site-search__result', so_o?.result]}>
+							<!-- A result found by a search service can open its page at the words found, which takes a fresh load. -->
+							<a class="site-search__link" href={resolve(result.route) + (result.hash || '')} data-sveltekit-reload={result.reload ? '' : undefined}>
+								<span lang={result.lang} dir={result.dir}>{#each result.title as part}{#if part.mark}<mark>{part.text}</mark>{:else}{part.text}{/if}{/each}</span>
+							</a>
+							{#if showExcerpts && result.excerpt.length}
+								<div>
+									<p class={['site-search__excerpt', so_o?.excerpt]} lang={result.lang} dir={result.dir}>
+										{#each result.excerpt as part}{#if part.mark}<mark>{part.text}</mark>{:else}{part.text}{/if}{/each}
+									</p>
+								</div>
+							{/if}
+						</li>
+					{/each}
+				</ol>
+			{/if}
 		</div>
 	</div>
 </section>
 
 <style>
-	/* design-lint-allow-component spacing-budget: a rail, a one-object control row and ruled results are three groups with their own gaps */
 	/*
 	 * A rail at the start (eyebrow, heading, lead) beside one wide column: the search drawn as a single control row, a
 	 * mono status line, and results as ruled rows with the matched words marked. Stacked below desktop.
@@ -270,7 +335,18 @@
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
+	:where(.site-search--tone-stage) {
+		background-color: var(--so-color-stage, var(--so-color-brand));
+		color: var(--so-color-on-stage, var(--so-color-on-brand));
+		--so-surface-link: var(--so-color-on-stage, var(--so-color-on-brand));
+		--so-surface-ink: var(--so-color-stage-action, var(--so-color-on-brand));
+		--so-surface-ink-text: var(--so-color-on-stage-action, var(--so-color-brand-strong));
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-surface-ink) 88%, var(--so-color-stage, var(--so-color-brand)));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+	}
 	.site-search {
+		--search-focus: var(--so-surface-ink, var(--so-color-focus));
 		align-content: center;
 		padding-block: var(--so-space-section);
 	}
@@ -291,10 +367,11 @@
 		align-self: start;
 	}
 	.site-search__main {
+		container-type: inline-size;
 		min-width: 0;
 	}
 	.site-search__eyebrow {
-		color: color-mix(in srgb, currentColor 68%, transparent);
+		color: color-mix(in srgb, currentColor 84%, transparent);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -302,12 +379,12 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform);
 	}
-	:where(.site-search--tone-inverse) .site-search__eyebrow::before {
+	:where(.site-search--tone-inverse, .site-search--tone-stage) .site-search__eyebrow::before {
 		content: '';
 		display: inline-block;
 		width: 0.5em;
 		height: 0.5em;
-		margin-inline-end: 0.75em;
+		margin-inline-end: var(--so-space-xs);
 		border-radius: calc(var(--so-radius-sm) / 6);
 		background: var(--so-color-accent);
 		vertical-align: 0.05em;
@@ -321,14 +398,14 @@
 	}
 	.site-search__lead {
 		max-width: 30em;
-		color: color-mix(in srgb, currentColor 68%, transparent);
+		color: color-mix(in srgb, currentColor 84%, transparent);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
 		letter-spacing: var(--so-text-lead-tracking);
 	}
 	.site-search__unavailable {
 		margin-block-end: var(--so-space-md);
-		color: color-mix(in srgb, currentColor 68%, transparent);
+		color: color-mix(in srgb, currentColor 84%, transparent);
 		font-size: var(--so-text-small-size);
 	}
 
@@ -341,30 +418,39 @@
 		font-weight: var(--so-text-button-weight);
 	}
 	.site-search__field {
-		display: flex;
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr) auto;
+		gap: var(--so-space-xs);
+		--so-surface-link: initial;
+		--so-surface-ink: initial;
+		--so-surface-ink-text: initial;
+		--so-surface-ink-hover: initial;
+		--so-surface-ink-secondary: initial;
+		--so-surface-ink-secondary-edge: initial;
 		align-items: center;
 		min-height: 3.5rem;
 		padding: var(--so-space-xs);
-		padding-inline-start: var(--so-space-md);
-		gap: var(--so-space-sm);
 		background: var(--so-color-surface);
 		color: var(--so-color-text);
-		border: 1px solid color-mix(in srgb, var(--so-color-text) 45%, var(--so-color-border));
+		border: 1px solid color-mix(in srgb, var(--so-color-text) 55%, var(--so-color-border));
 		border-radius: var(--so-radius-md);
 		box-shadow: var(--so-shadow-sm);
 		transition: border-color 150ms cubic-bezier(0.2, 0, 0, 1);
 	}
 	.site-search__field:where(:focus-within) {
 		border-color: var(--so-color-focus);
-		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
+		outline: 2px solid var(--search-focus);
 		outline-offset: 2px;
 	}
 	.site-search__icon {
 		flex: none;
 		color: var(--so-color-muted);
 	}
+	:where(.site-search__field) .site-search__icon {
+		margin-inline-start: var(--so-space-xs);
+	}
 	.site-search__input {
-		flex: 1;
+		width: 100%;
 		min-width: 0;
 		min-height: 2.75rem;
 		padding: 0;
@@ -375,13 +461,18 @@
 		font-size: var(--so-text-body-size);
 		outline: none;
 	}
+	.site-search__input::-webkit-search-cancel-button {
+		appearance: none;
+	}
 	.site-search__input::placeholder {
 		color: var(--so-color-muted);
 	}
 	.site-search__clear {
-		flex: none;
+		display: grid;
+		place-items: center;
+		width: 2.75rem;
 		min-height: 2.75rem;
-		padding-inline: var(--so-space-sm);
+		padding: 0;
 		border: 0;
 		border-radius: var(--so-radius-sm);
 		background: none;
@@ -397,23 +488,71 @@
 		}
 	}
 	.site-search__button {
-		flex: none;
-		/* One radius step inside the field's, since the button sits one padding inside it. */
+		grid-column: 1 / -1;
+		width: 100%;
 		border-radius: var(--so-radius-sm);
 	}
-	/* The field is a light surface even in a dark section: its button takes the light ground's colours. */
-	:where(.site-search--tone-inverse) .site-search__field {
-		--so-surface-ink: initial;
-		--so-surface-ink-text: initial;
-		--so-surface-ink-hover: initial;
-		--so-surface-ink-secondary: initial;
-		--so-surface-ink-secondary-edge: initial;
+	@container (min-width: 32rem) {
+		.site-search__field {
+			grid-template-columns: auto minmax(0, 1fr) auto fit-content(40%);
+		}
+		.site-search__button {
+			grid-column: 4;
+			grid-row: 1;
+		}
+	}
+
+	/* A few queries the author knows will find useful pages. */
+	.site-search__topics {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--so-space-xs);
+		margin-block-start: var(--so-space-md);
+	}
+	:where(:global(:root:not(.so-js))) .site-search__topics {
+		display: none;
+	}
+	.site-search__topic {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--so-space-xs);
+		min-height: 2.75rem;
+		padding: var(--so-space-xs) var(--so-space-sm);
+		border: 1px solid color-mix(in srgb, currentColor 58%, transparent);
+		border-radius: var(--so-radius-button);
+		background: none;
+		color: inherit;
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		text-align: start;
+		overflow-wrap: anywhere;
+		cursor: pointer;
+	}
+	:where(.site-search__topic) .site-search__icon {
+		color: inherit;
+	}
+	@media (hover: hover) {
+		.site-search__topic:where(:hover) {
+			background: color-mix(in srgb, currentColor 7%, transparent);
+			border-color: currentColor;
+		}
+	}
+	:where(.site-search__main) :global(.site-search__help) {
+		min-height: 2.75rem;
+	}
+	@media print {
+		.site-search__topics,
+		.site-search__clear,
+		.site-search__button {
+			display: none;
+		}
 	}
 
 	.site-search__status {
 		min-height: 1.5em;
 		margin-block: var(--so-space-md);
-		color: color-mix(in srgb, currentColor 68%, transparent);
+		color: color-mix(in srgb, currentColor 84%, transparent);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -432,12 +571,14 @@
 	}
 	.site-search__result {
 		display: grid;
-		gap: var(--so-space-2xs);
+		gap: var(--so-space-xs);
 		padding-block: var(--so-space-md);
 		border-block-end: 1px solid color-mix(in srgb, currentColor 18%, transparent);
 	}
 	.site-search__link {
 		justify-self: start;
+		min-width: 2.75rem;
+		max-width: 100%;
 		display: inline-flex;
 		align-items: center;
 		min-height: 2.75rem;
@@ -457,26 +598,27 @@
 	}
 	.site-search__excerpt {
 		max-width: 60ch;
-		color: color-mix(in srgb, currentColor 72%, transparent);
+		color: color-mix(in srgb, currentColor 84%, transparent);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-body-line-height);
 	}
-	.site-search mark {
-		padding-inline: 0.15em;
-		margin-inline: -0.15em;
-		border-radius: var(--so-radius-sm);
-		background: color-mix(in srgb, var(--so-color-brand) 18%, transparent);
-		color: inherit;
+	.site-search :where(mark) {
+		padding-inline: calc(var(--so-space-xs) / 4);
+		border-radius: calc(var(--so-radius-sm) / 2);
+		box-decoration-break: clone;
+		background: var(--so-color-highlight, var(--so-color-surface-alt));
+		color: var(--so-color-text);
 	}
-	:where(.site-search--tone-inverse) mark {
-		background: color-mix(in srgb, var(--so-color-accent) 30%, transparent);
+
+	.site-search__inner:where(.site-search--layout-stacked *, :not(:has(> .site-search__intro))) {
+		max-width: min(calc(52rem + 2 * var(--so-container-gutter)), calc(var(--so-container-content) + 2 * var(--so-container-gutter)));
 	}
 
 	@media (min-width: 1024px) {
-		.site-search__inner:where(:has(> .site-search__intro)) {
+		:where(.site-search--layout-default) .site-search__inner:where(:has(> .site-search__intro)) {
 			grid-template-columns: minmax(0, calc((100% - var(--so-space-3xl)) * var(--search-split) / 12)) minmax(0, 1fr);
 		}
-		.site-search__heading {
+		:where(.site-search--layout-default) .site-search__heading {
 			font-size: calc(var(--so-text-h2-size) * 0.8);
 		}
 	}

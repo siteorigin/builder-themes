@@ -15,10 +15,11 @@
 		eyebrow = '',
 		heading = 'A busy building',
 		headingLevel = 'h2',
-		lead = 'A few of the things that go on here most weeks.',
+		lead = 'Come in for a cup of tea and see what’s on at Millbrook Community Hall this week.',
+		includeFeatured = true,
 		featured = {
-			title: 'The featured item',
-			description: 'A few sentences about the item that leads the grid.',
+			title: 'The community café',
+			description: 'Take a seat by the window on weekday mornings. There’s tea in the pot and a volunteer at the counter if you’d like a chat.',
 			image: { src: null, alt: '' },
 			linkLabel: '',
 			link: null
@@ -37,6 +38,9 @@
 		class: className = ''
 	} = $props();
 
+	// Count only published cells when sharing the last row. In Edit, empty items stay available to fill.
+	const visible = (item) => !!so_editing || has(item.title) || has(item.description) || has(item.image) || (has(item.linkLabel) && has(item.link));
+	const cards = $derived((items ?? []).filter(visible));
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	/**
 	 * The featured cell is left off the published page when its title, text, link and picture are all cleared; the
@@ -45,9 +49,9 @@
 	/** A link shows only with both its words and somewhere to go: a label whose link was cleared is left out. */
 	const featuredLink = $derived(has(featured?.linkLabel) && has(featured?.link));
 	const hasFeatured = $derived(has(featured?.title) || has(featured?.description) || featuredLink || has(featured?.image));
-	const showFeatured = $derived(hasFeatured || !!so_editing);
+	const showFeatured = $derived(includeFeatured && (hasFeatured || !!so_editing));
 	/** A section with nothing in it is left off the published page; the editor still shows it, to be filled. */
-	const shown = $derived(hasIntro || showFeatured || has(items));
+	const shown = $derived(hasIntro || showFeatured || cards.length > 0 || !!so_editing);
 	/**
 	 * How many text cells sit beside the featured one on wide screens: two rows of two, or one row when there are five,
 	 * so the other three share a row beneath rather than one of them running alone across the panel.
@@ -55,7 +59,7 @@
 	const besideCount = (n) => (n === 5 ? 2 : 4);
 	const isBeside = (i, n) => showFeatured && i < besideCount(n);
 	/** The rows of text cells beside the featured one on wide screens, two cells to a row. */
-	const cardRows = $derived(Math.min(besideCount(items?.length ?? 0) / 2, Math.max(1, Math.ceil((items?.length ?? 0) / 2))));
+	const cardRows = $derived(Math.min(besideCount(cards.length) / 2, Math.max(1, Math.ceil(cards.length / 2))));
 	/**
 	 * How many of the twelve wide-screen tracks a text cell takes. The first four (two of five) sit two to a row beside
 	 * the featured cell (three tracks each, the featured cell taking the other six), the rest four to a row beneath it. A cell left
@@ -96,46 +100,55 @@
 	<div class={['bento__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['bento__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="bento__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['bento__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['bento__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['bento__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#if showFeatured || has(items)}
-		<ul class={['bento__grid', !showFeatured && 'bento__grid--plain', so_o?.grid]} style:--bento-rows={cardRows}>
-			{#if showFeatured}
-			<li class={['bento__featured', !has(featured?.image) && 'bento__featured--type', so_o?.featured]}>
-				{#if has(featured?.title) || has(featured?.description) || featuredLink}
-					<div class={['bento__body', so_o?.featuredBody]}>
-						{#if has(featured?.title)}<svelte:element this={itemHeading} class="bento__title">{featured.title}</svelte:element>{/if}
-						{#if has(featured?.description)}<p class="bento__text">{@render prose(featured.description)}</p>{/if}
-						{#if featuredLink}
-							<SoLink link={featured.link} appearance="text" class="bento__link">{featured.linkLabel}</SoLink>
+		{#if showFeatured || cards.length > 0}
+			<ul role="list" class={['bento__grid', !showFeatured && 'bento__grid--plain', (cards.length + Number(showFeatured) === 1) && 'bento__grid--single', so_o?.grid]} style:--bento-rows={cardRows}>
+				{#if showFeatured}
+					<li class={['bento__featured', !has(featured?.image) && 'bento__featured--type', so_o?.featured]}>
+						{#if has(featured?.title) || has(featured?.description) || featuredLink}
+							<div class={['bento__body', so_o?.featuredBody]}>
+								{#if has(featured?.title)}<svelte:element this={itemHeading} data-so-text={so_text?.('featured.title')} class={['bento__title', so_o?.featuredTitle]}>{featured.title}</svelte:element>{/if}
+								{#if has(featured?.description)}<p data-so-text={so_text?.('featured.description')} class={['bento__text', so_o?.featuredText]}>{@render prose(featured.description)}</p>{/if}
+								{#if featuredLink}
+									<SoLink data-so-text={so_text?.('featured.linkLabel')} link={featured.link} appearance="text" class={['bento__link', so_o?.featuredLink]}>{featured.linkLabel}</SoLink>
+								{/if}
+							</div>
 						{/if}
-					</div>
-				{/if}
-				{#if has(featured?.image)}
-					<SoImage image={featured.image} eager={so_eager} sizes="auto, 100vw" class={['bento__featured-image', so_o?.featuredImage]} />
-				{/if}
-			</li>
-			{/if}
-			{#each items as item, i (item.id)}
-				<li class={['bento__card', `bento__card--span-${wideSpan(i, items.length)}`, isBeside(i, items.length) && 'bento__card--beside', so_o?.card, so_oi?.[item.id]?.card]}>
-					<div class={['bento__body', so_o?.cardBody, so_oi?.[item.id]?.cardBody]}>
-						<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['bento__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>
-						{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class="bento__text">{@render prose(item.description)}</p>{/if}
-						{#if has(item.linkLabel) && has(item.link)}
-							<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="bento__link">{item.linkLabel}</SoLink>
+						{#if has(featured?.image)}
+							<div class="bento__featured-frame">
+								<SoImage image={featured.image} eager={so_eager} sizes="auto, 100vw" class={['bento__featured-image', so_o?.featuredImage]} />
+							</div>
 						{/if}
-					</div>
-					{#if has(item.image)}
-						<SoImage image={item.image} sizes="auto, 100vw" class={['bento__card-image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+					</li>
+				{/if}
+				{#each items as item (item.id)}
+					{#if visible(item)}
+						{@const i = cards.indexOf(item)}
+						<li class={['bento__card', `bento__card--span-${wideSpan(i, cards.length)}`, isBeside(i, cards.length) && 'bento__card--beside', so_o?.card, so_oi?.[item.id]?.card]}>
+							{#if so_editing || has(item.title) || has(item.description) || (has(item.linkLabel) && has(item.link))}
+								<div class={['bento__body', so_o?.cardBody, so_oi?.[item.id]?.cardBody]}>
+									{#if has(item.title)}<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['bento__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>{/if}
+									{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['bento__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>{/if}
+									{#if has(item.linkLabel) && has(item.link)}
+										<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class={['bento__link', so_o?.cardLink, so_oi?.[item.id]?.cardLink]}>{item.linkLabel}</SoLink>
+									{/if}
+								</div>
+							{/if}
+							{#if has(item.image)}
+								<div class="bento__card-frame">
+									<SoImage image={item.image} sizes="auto, 100vw" class={['bento__card-image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+								</div>
+							{/if}
+						</li>
 					{/if}
-				</li>
-			{/each}
-		</ul>
+				{/each}
+			</ul>
 		{/if}
 	</div>
 </section>
@@ -262,15 +275,19 @@
 	/* The text link follows its own copy a step after it, as in the featured cell, so a short cell beside a long one
 	   never leaves its link stranded at the foot of the row; the cells stay level, any spare height below. */
 	:where(.bento__body) :global(.bento__link) {
-		margin-block-start: var(--so-space-xs);
-		padding-block: 0.8em;
-		margin-block-end: -0.6em;
+		min-height: 44px;
+		padding-block: var(--so-space-xs);
+		margin-block-end: calc(-1 * var(--so-space-xs));
 	}
 
 	/* Pictures run to the cell's edges, above the text. */
+	.bento__featured-frame,
+	.bento__card-frame {
+		order: -1;
+		overflow: hidden;
+	}
 	:where(.bento__featured) :global(.bento__featured-image),
 	:where(.bento__card) :global(.bento__card-image) {
-		order: -1;
 		width: 100%;
 		aspect-ratio: 3 / 2;
 		object-fit: cover;
@@ -386,13 +403,17 @@
 		.bento__card:where(.bento__card--span-12) {
 			grid-column: 1 / -1;
 		}
-		/* The picture fills whatever height the rows beside it give, cropped, from a floor of its own; it grows from
-		   nothing rather than from its own proportions, so a tall picture never stretches the rows. */
+		/* The picture fills whatever height the rows beside it give, cropped, from a floor of its own; it takes only
+		   its minimum height into the row sizing, so a tall picture never stretches the rows. */
 		:where(.bento__featured) :global(.bento__featured-image) {
 			aspect-ratio: auto;
-			flex: 1 1 0;
-			height: 0;
+			height: 100%;
 			min-height: 18rem;
+			contain: size;
+		}
+		.bento__featured-frame {
+			display: grid;
+			flex: 1 0 auto;
 		}
 		/* Beside a picture the words take their own height, so the picture has all the rest of the cell. */
 		:where(.bento__featured:not(.bento__featured--type)) .bento__body {
@@ -402,5 +423,14 @@
 		:where(.bento__featured--type) .bento__body {
 			padding: var(--so-space-2xl);
 		}
+	}
+
+	/* A feature by itself still fills its panel. A lone standard card shares that measure. */
+	.bento__grid:where(.bento__grid--single) {
+		max-width: var(--so-container-reading);
+		width: 100%;
+	}
+	:where(.bento__grid--single) .bento__featured {
+		grid-column: 1 / -1;
 	}
 </style>

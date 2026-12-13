@@ -1,8 +1,8 @@
 {
 	"componentId": "content.cycle",
 	"contractVersion": 1,
-	"name": "Cycle",
-	"description": "Stages that come round again, such as plan, put in place and review: a ruled row for each, led by when it happens in the display face, then its name and a sentence, closed by the words that say the sequence returns.",
+	"name": "Review cycle",
+	"description": "What happens each season or at each review. Start each ruled line with the time, follow it with the work and a reference to the record, then close the year in one sentence.",
 	"category": "content",
 	"tags": [
 		"process",
@@ -17,15 +17,18 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "After that",
-			"group": "Text"
+			"default": "Ongoing advice",
+			"group": "Text",
+			"maxLength": 96,
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A review every year, and when life changes",
+			"default": "A yearly review, with room for changes",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 220
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -63,10 +66,11 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Once the plan is in place we come back to it, so it keeps fitting the life it is for.",
+			"default": "We meet once a year to read the plan together. A change at home or at work may bring that conversation forward.",
 			"multiline": true,
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 720
 		},
 		"stages": {
 			"type": "list",
@@ -76,41 +80,72 @@
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "Stage",
-					"sampleDefault": true
+					"default": "",
+					"maxLength": 160
 				},
 				"timing": {
 					"type": "string",
 					"label": "When",
 					"default": "",
-					"description": "A short note of when it happens, such as First meeting or Every year. It leads the row, before the title; leave it empty when the stage has no set time."
+					"description": "A short note of when it happens, such as First meeting or Every year. It leads the row, before the title; leave it empty when the stage has no set time.",
+					"maxLength": 100
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
-					"default": "Say what happens at this stage and what the client gets from it.",
+					"default": "",
 					"multiline": true,
-					"sampleDefault": true
+					"maxLength": 700
+				},
+				"record": {
+					"type": "string",
+					"label": "Document or further reading",
+					"default": "",
+					"maxLength": 128,
+					"description": "A reference under this stage, with an optional link to material you can share publicly."
+				},
+				"recordLink": {
+					"type": "link",
+					"label": "Public link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			},
 			"default": [
 				{
 					"id": "item-1",
 					"title": "Review",
-					"timing": "At least once a year",
-					"description": "We meet to see what has changed in your life, your finances and the world."
+					"timing": "Once a year",
+					"description": "Bring your questions and any news about your family, home or work.",
+					"record": "",
+					"recordLink": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-2",
-					"title": "Adjust",
-					"timing": "Where something has changed",
-					"description": "We change the plan where it needs changing, in writing, with the reasons."
+					"title": "Revise",
+					"timing": "If the plan needs to change",
+					"description": "We write down the changes we suggest and the reasons for each.",
+					"record": "",
+					"recordLink": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-3",
-					"title": "Put in place",
+					"title": "Confirm",
 					"timing": "Once you agree",
-					"description": "We arrange any change and tell you as each part is done."
+					"description": "We make the changes and send you a copy of the revised plan.",
+					"record": "",
+					"recordLink": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			],
 			"min": 2,
@@ -122,22 +157,26 @@
 		"returnLabel": {
 			"type": "string",
 			"label": "Return words",
-			"default": "Then we meet again at the next review",
+			"default": "At the next review we start with what has changed since we last met.",
 			"description": "The words under the last stage that say the sequence returns to its first. Leave empty for a sequence that ends.",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 250,
+			"sampleDefault": true
 		},
 		"note": {
 			"type": "string",
 			"label": "Note",
 			"default": "",
 			"description": "A qualification that belongs to the whole sequence (who decides, what is not promised), set in the ink under a hairline right below the ledger. Leave empty for none.",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 980
 		},
 		"actionLabel": {
 			"type": "string",
 			"label": "Action label",
 			"default": "",
-			"group": "Action"
+			"group": "Action",
+			"maxLength": 96
 		},
 		"actionLink": {
 			"type": "link",
@@ -146,7 +185,8 @@
 				"type": "none",
 				"target": ""
 			},
-			"group": "Action"
+			"group": "Action",
+			"description": "Pair a label with a destination for the link below the cycle."
 		}
 	},
 	"parts": {
@@ -186,6 +226,10 @@
 					"step": 1,
 					"default": 7,
 					"presets": [
+						{
+							"value": 5,
+							"label": "More room for the lead"
+						},
 						{
 							"value": 6,
 							"label": "Equal"
@@ -237,7 +281,9 @@
 		"stages": {
 			"nodeId": "stages",
 			"label": "Stages",
-			"styleControls": []
+			"styleControls": [
+				"rowGap"
+			]
 		},
 		"stage": {
 			"nodeId": "stage",
@@ -245,14 +291,16 @@
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline"
-			]
+			],
+			"list": "stages"
 		},
 		"words": {
 			"nodeId": "words",
 			"label": "Stage words",
 			"styleControls": [
 				"rowGap"
-			]
+			],
+			"list": "stages"
 		},
 		"stageTiming": {
 			"nodeId": "stageTiming",
@@ -260,7 +308,8 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "stages"
 		},
 		"stageTitle": {
 			"nodeId": "stageTitle",
@@ -268,7 +317,8 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "stages"
 		},
 		"stageText": {
 			"nodeId": "stageText",
@@ -277,7 +327,8 @@
 				"textStyle",
 				"color",
 				"maxWidth"
-			]
+			],
+			"list": "stages"
 		},
 		"returnLabel": {
 			"nodeId": "returnLabel",
@@ -305,6 +356,16 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"record": {
+			"nodeId": "stageRecord",
+			"label": "Document reference",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "stages"
 		}
 	},
 	"handles": [
@@ -340,6 +401,19 @@
 					"label": "Light sheet"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Three columns"
+				},
+				"journal": {
+					"label": "Timing beside the account"
+				}
+			}
 		}
 	},
 	"examples": [],
@@ -350,6 +424,7 @@
 		"stages.title",
 		"stages.timing",
 		"stages.description",
+		"stages.record",
 		"returnLabel",
 		"note",
 		"actionLabel"
@@ -413,15 +488,6 @@
 									"children": [
 										{
 											"kind": "text",
-											"id": "stageTitle",
-											"tag": "h3",
-											"text": {
-												"$item": "title"
-											},
-											"itemHeading": true
-										},
-										{
-											"kind": "text",
 											"id": "stageTiming",
 											"tag": "p",
 											"text": {
@@ -433,6 +499,18 @@
 										},
 										{
 											"kind": "text",
+											"id": "stageTitle",
+											"tag": "h3",
+											"text": {
+												"$item": "title"
+											},
+											"itemHeading": true,
+											"when": {
+												"$item": "title"
+											}
+										},
+										{
+											"kind": "text",
 											"id": "stageText",
 											"tag": "p",
 											"text": {
@@ -440,6 +518,17 @@
 											},
 											"when": {
 												"$item": "description"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "stageRecord",
+											"tag": "span",
+											"text": {
+												"$item": "record"
+											},
+											"when": {
+												"$item": "record"
 											}
 										}
 									]
@@ -486,5 +575,320 @@
 				}
 			]
 		}
+	},
+	"shownWhen": {
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"cycle",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"tone-default": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			},
+			"tone-sheet": {
+				"background": {
+					"token": "color.on-inverse"
+				},
+				"color": {
+					"token": "color.inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"cycle__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"cycle__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"cycle__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									},
+									"tone-sheet": {
+										"color": {
+											"token": "color.inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"cycle__heading-side"
+								],
+								"part": "headingColumn",
+								"children": [
+									{
+										"tag": "h2",
+										"classes": [
+											"cycle__heading"
+										],
+										"part": "heading",
+										"rules": {
+											"base": {
+												"textStyle": "text.h2"
+											}
+										},
+										"text": {
+											"prop": "heading",
+											"tagProp": "headingLevel"
+										}
+									}
+								]
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"cycle__lead-side"
+								],
+								"part": "leadColumn",
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"cycle__lead"
+										],
+										"part": "lead",
+										"rules": {
+											"base": {
+												"textStyle": "text.lead"
+											}
+										},
+										"text": {
+											"prop": "lead"
+										}
+									}
+								]
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"cycle__loop"
+						],
+						"children": [
+							{
+								"tag": "ol",
+								"classes": [
+									"cycle__stages"
+								],
+								"part": "stages",
+								"children": [
+									{
+										"tag": "li",
+										"classes": [
+											"cycle__stage"
+										],
+										"part": "stage",
+										"each": "stages",
+										"children": [
+											{
+												"tag": "div",
+												"classes": [
+													"cycle__words"
+												],
+												"part": "words",
+												"children": [
+													{
+														"tag": "p",
+														"classes": [
+															"cycle__timing"
+														],
+														"part": "stageTiming",
+														"rules": {
+															"base": {
+																"textStyle": "text.h3",
+																"color": {
+																	"token": "color.brand"
+																}
+															},
+															"tone-inverse": {
+																"color": {
+																	"token": "color.accent"
+																}
+															},
+															"tone-sheet": {
+																"color": {
+																	"token": "color.inverse"
+																}
+															}
+														},
+														"text": {
+															"field": "timing"
+														}
+													},
+													{
+														"tag": "h3",
+														"classes": [
+															"cycle__title"
+														],
+														"part": "stageTitle",
+														"rules": {
+															"base": {
+																"textStyle": "text.h3"
+															}
+														},
+														"text": {
+															"field": "title",
+															"itemHeading": true
+														}
+													},
+													{
+														"tag": "div",
+														"classes": [
+															"cycle__detail"
+														],
+														"children": [
+															{
+																"tag": "p",
+																"classes": [
+																	"cycle__text"
+																],
+																"part": "stageText",
+																"rules": {
+																	"base": {
+																		"textStyle": "text.body"
+																	}
+																},
+																"text": {
+																	"field": "description"
+																}
+															},
+															{
+																"tag": "span",
+																"classes": [
+																	"cycle__record"
+																],
+																"part": "record",
+																"rules": {
+																	"base": {
+																		"textStyle": "text.small",
+																		"color": {
+																			"token": "color.brand"
+																		}
+																	},
+																	"tone-inverse": {
+																		"color": {
+																			"token": "color.accent"
+																		}
+																	},
+																	"tone-sheet": {
+																		"color": {
+																			"token": "color.inverse"
+																		}
+																	}
+																},
+																"text": {
+																	"field": "record"
+																}
+															}
+														]
+													}
+												]
+											}
+										]
+									}
+								]
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"cycle__return"
+								],
+								"part": "returnLabel",
+								"children": [
+									{
+										"tag": "span",
+										"classes": [
+											"cycle__return-words"
+										],
+										"rules": {
+											"base": {
+												"textStyle": "text.lead"
+											}
+										},
+										"text": {
+											"prop": "returnLabel"
+										}
+									}
+								]
+							}
+						]
+					},
+					{
+						"tag": "p",
+						"classes": [
+							"cycle__note"
+						],
+						"part": "note",
+						"rules": {
+							"base": {
+								"textStyle": "text.body"
+							}
+						},
+						"text": {
+							"prop": "note"
+						}
+					}
+				]
+			}
+		]
 	}
 }

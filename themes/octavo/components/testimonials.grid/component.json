@@ -1,8 +1,8 @@
 {
 	"componentId": "testimonials.grid",
 	"contractVersion": 1,
-	"name": "Pull quotes",
-	"description": "Typeset quotes with the source named beneath, each under a strong rule: an optional role and source and a small square portrait. One quote can be set large across two columns. No stars, no ratings. In its First words layout each answer opens on its first phrase at the size of a headline and the rest follows small, for several people answering one question.",
+	"name": "Pull quotes and answers",
+	"description": "A spread of pull quotes or a series of answers to one question. Credit each speaker with a portrait, a role and a source that can link to the original.",
 	"category": "social-proof",
 	"tags": [
 		"testimonials",
@@ -16,13 +16,14 @@
 	"properties": {
 		"eyebrow": {
 			"type": "string",
-			"label": "Eyebrow",
-			"default": ""
+			"label": "Kicker",
+			"default": "",
+			"maxLength": 96
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "What readers write back",
+			"default": "Lines from the magazine",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -59,8 +60,8 @@
 		},
 		"lead": {
 			"type": "string",
-			"label": "Supporting text",
-			"default": "Sample quotes: replace them with your readers’ own words, used with their permission.",
+			"label": "Deck",
+			"default": "Five passages the editors marked in the margins of the print edition.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -72,7 +73,7 @@
 				"quote": {
 					"type": "string",
 					"label": "Quote",
-					"default": "A line or two from a reader, in their own words.",
+					"default": "A few lines from the piece, exactly as they appeared.",
 					"multiline": true,
 					"required": true,
 					"sampleDefault": true
@@ -80,7 +81,7 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Reader name",
+					"default": "Contributor",
 					"sampleDefault": true
 				},
 				"role": {
@@ -93,7 +94,15 @@
 					"type": "string",
 					"label": "Source",
 					"default": "",
-					"description": "Where it was said or written, such as “Letter, March”. Shown under the role, muted."
+					"description": "Where the words appeared or were spoken. Add a destination to make the source a link."
+				},
+				"sourceLink": {
+					"type": "link",
+					"label": "Source link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				"portrait": {
 					"type": "image",
@@ -108,16 +117,20 @@
 					"type": "boolean",
 					"label": "Set large",
 					"default": false,
-					"description": "Set this quote large across two columns. Use it on the first quote, and on one quote only; it fills its rows best when the number of quotes plus one is a multiple of three."
+					"description": "Give a pull quote twice the usual width. Remaining quotes share the rest of each line."
 				}
 			},
 			"default": [
 				{
 					"id": "item-1",
-					"quote": "A line or two from a reader about what the magazine gave them, in their own words.",
-					"name": "First reader",
-					"role": "Where they read, or what they do",
-					"source": "",
+					"quote": "A shelter is the only building on most roads that anyone may use, for as long as they like, without being asked why.",
+					"name": "Nell Okafor",
+					"source": "What the bus shelter taught the town",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"role": "",
 					"portrait": {
 						"assetId": null,
 						"alt": ""
@@ -126,10 +139,14 @@
 				},
 				{
 					"id": "item-2",
-					"quote": "A line or two from a reader about what the magazine gave them, in their own words.",
-					"name": "Second reader",
-					"role": "Where they read, or what they do",
-					"source": "",
+					"quote": "A bench is the cheapest invitation a street can make.",
+					"name": "Tomas Reyes",
+					"source": "The quiet argument for benches",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"role": "",
 					"portrait": {
 						"assetId": null,
 						"alt": ""
@@ -138,10 +155,14 @@
 				},
 				{
 					"id": "item-3",
-					"quote": "A line or two from a reader about what the magazine gave them, in their own words.",
-					"name": "Third reader",
-					"role": "Where they read, or what they do",
-					"source": "",
+					"quote": "A paper map shows you where everything else is, and that is a different kind of help.",
+					"name": "Dara Quill",
+					"source": "A map you are allowed to write on",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"role": "",
 					"portrait": {
 						"assetId": null,
 						"alt": ""
@@ -150,10 +171,14 @@
 				},
 				{
 					"id": "item-4",
-					"quote": "A line or two from a reader about what the magazine gave them, in their own words.",
-					"name": "Fourth reader",
-					"role": "Where they read, or what they do",
-					"source": "",
+					"quote": "By the time the lamps catch up, the street has already made up its mind.",
+					"name": "Nell Okafor",
+					"source": "How a street decides it is evening",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"role": "",
 					"portrait": {
 						"assetId": null,
 						"alt": ""
@@ -162,10 +187,14 @@
 				},
 				{
 					"id": "item-5",
-					"quote": "A line or two from a reader about what the magazine gave them, in their own words.",
-					"name": "Fifth reader",
-					"role": "Where they read, or what they do",
-					"source": "",
+					"quote": "What it offers is permission to be wrong.",
+					"name": "Dara Quill",
+					"source": "The pencil on the desk",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"role": "",
 					"portrait": {
 						"assetId": null,
 						"alt": ""
@@ -176,6 +205,55 @@
 			"max": 12,
 			"titleField": "name",
 			"sampleDefault": true
+		},
+		"opening": {
+			"type": "enum",
+			"label": "First words",
+			"default": "phrase",
+			"options": [
+				{
+					"value": "phrase",
+					"label": "Opening phrase"
+				},
+				{
+					"value": "word",
+					"label": "First word"
+				},
+				{
+					"value": "two",
+					"label": "First two words"
+				},
+				{
+					"value": "three",
+					"label": "First three words"
+				}
+			],
+			"group": "Layout",
+			"description": "A phrase ends at the first punctuation mark near the start of an answer. Without one the answer stays at reading size.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "answers"
+					}
+				}
+			]
+		},
+		"marks": {
+			"type": "boolean",
+			"label": "Add quotation marks",
+			"default": true,
+			"group": "Layout",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "grid"
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -230,76 +308,17 @@
 					"children": [
 						{
 							"kind": "repeat",
-							"id": "md-items",
+							"id": "quotes",
 							"list": "items",
 							"children": [
 								{
 									"kind": "element",
-									"id": "featuredCard",
-									"tag": "li",
-									"when": {
-										"$item": "featured"
-									},
-									"children": [
-										{
-											"kind": "element",
-											"id": "featuredCard-quote",
-											"tag": "blockquote",
-											"children": [
-												{
-													"kind": "text",
-													"id": "featuredQuote",
-													"tag": "p",
-													"text": {
-														"$item": "quote"
-													}
-												}
-											]
-										},
-										{
-											"kind": "element",
-											"id": "featuredCard-person",
-											"tag": "div",
-											"children": [
-												{
-													"kind": "text",
-													"id": "featuredCard-name",
-													"tag": "cite",
-													"text": {
-														"$item": "name"
-													}
-												},
-												{
-													"kind": "text",
-													"id": "featuredCard-role",
-													"tag": "span",
-													"text": {
-														"$item": "role"
-													}
-												},
-												{
-													"kind": "text",
-													"id": "featuredCard-source",
-													"tag": "span",
-													"text": {
-														"$item": "source"
-													}
-												}
-											]
-										}
-									]
-								},
-								{
-									"kind": "element",
 									"id": "card",
 									"tag": "li",
-									"unless": {
-										"$item": "featured"
-									},
 									"children": [
 										{
 											"kind": "element",
-											"id": "card-quote",
+											"id": "quoteBlock",
 											"tag": "blockquote",
 											"children": [
 												{
@@ -308,42 +327,50 @@
 													"tag": "p",
 													"text": {
 														"$item": "quote"
+													},
+													"when": {
+														"$item": "quote"
 													}
 												}
 											]
 										},
 										{
-											"kind": "element",
-											"id": "card-person",
-											"tag": "div",
-											"children": [
-												{
-													"kind": "text",
-													"id": "card-name",
-													"tag": "cite",
-													"text": {
-														"$item": "name"
-													}
-												},
-												{
-													"kind": "text",
-													"id": "card-role",
-													"tag": "span",
-													"text": {
-														"$item": "role"
-													}
-												},
-												{
-													"kind": "text",
-													"id": "card-source",
-													"tag": "span",
-													"text": {
-														"$item": "source"
-													}
-												}
-											]
+											"kind": "text",
+											"id": "name",
+											"tag": "p",
+											"text": {
+												"$item": "name"
+											},
+											"when": {
+												"$item": "name"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "role",
+											"tag": "p",
+											"text": {
+												"$item": "role"
+											},
+											"when": {
+												"$item": "role"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "source",
+											"tag": "p",
+											"text": {
+												"$item": "source"
+											},
+											"when": {
+												"$item": "source"
+											}
 										}
-									]
+									],
+									"when": {
+										"$item": "quote"
+									}
 								}
 							]
 						}
@@ -389,7 +416,7 @@
 		},
 		"lead": {
 			"nodeId": "lead",
-			"label": "Supporting text",
+			"label": "Deck",
 			"styleControls": [
 				"textStyle",
 				"color",
@@ -400,8 +427,6 @@
 			"nodeId": "grid",
 			"label": "Quotes grid",
 			"styleControls": [
-				"gridTemplate",
-				"gridAutoFlow",
 				"rowGap"
 			],
 			"variables": {
@@ -433,7 +458,7 @@
 		},
 		"card": {
 			"nodeId": "card",
-			"label": "Quote",
+			"label": "Quote and credit",
 			"styleControls": [
 				"background",
 				"border",
@@ -460,36 +485,6 @@
 			],
 			"list": "items"
 		},
-		"featuredCard": {
-			"nodeId": "featuredCard",
-			"label": "Large quote",
-			"styleControls": [
-				"background",
-				"border",
-				"radius",
-				"shadow",
-				"paddingBlock",
-				"paddingInline",
-				"translateX",
-				"translateY",
-				"scale",
-				"transition",
-				"transitionDuration",
-				"transitionEasing",
-				"columnGap"
-			],
-			"list": "items"
-		},
-		"featuredQuote": {
-			"nodeId": "featuredQuote",
-			"label": "Large quote",
-			"styleControls": [
-				"textStyle",
-				"color",
-				"maxWidth"
-			],
-			"list": "items"
-		},
 		"quoteBlock": {
 			"nodeId": "quoteBlock",
 			"label": "Quotation",
@@ -505,6 +500,41 @@
 				"aspectRatio"
 			],
 			"list": "items"
+		},
+		"role": {
+			"nodeId": "role",
+			"label": "Role",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"source": {
+			"nodeId": "source",
+			"label": "Source",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Kicker",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"variantAxes": {
@@ -537,5 +567,214 @@
 				}
 			}
 		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"testimonials",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"testimonials__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"testimonials__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"testimonials__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"testimonials__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"testimonials__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead"
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "ul",
+						"classes": [
+							"testimonials__grid"
+						],
+						"part": "grid",
+						"children": [
+							{
+								"tag": "li",
+								"classes": [
+									"testimonials__card"
+								],
+								"part": "card",
+								"children": [
+									{
+										"tag": "blockquote",
+										"classes": [
+											"testimonials__blockquote"
+										],
+										"part": "quoteBlock",
+										"children": [
+											{
+												"tag": "p",
+												"classes": [
+													"testimonials__quote"
+												],
+												"part": "quote",
+												"rules": {
+													"base": {
+														"textStyle": "text.lead"
+													}
+												},
+												"text": {
+													"field": "quote"
+												}
+											}
+										]
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"testimonials__name"
+										],
+										"part": "name",
+										"rules": {
+											"base": {
+												"textStyle": "text.small"
+											}
+										},
+										"text": {
+											"field": "name"
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"testimonials__role"
+										],
+										"part": "role",
+										"rules": {
+											"base": {
+												"textStyle": "text.small",
+												"color": {
+													"token": "color.muted"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												}
+											}
+										},
+										"text": {
+											"field": "role"
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"testimonials__source"
+										],
+										"part": "source",
+										"rules": {
+											"base": {
+												"textStyle": "text.small",
+												"color": {
+													"token": "color.muted"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												}
+											}
+										},
+										"text": {
+											"field": "source"
+										}
+									}
+								],
+								"each": "items"
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }

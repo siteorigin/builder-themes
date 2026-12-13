@@ -83,6 +83,8 @@
 	// An open phone menu with no room for one row under the masthead stops sticking, so it scrolls with the page.
 	let cramped = $state(false);
 	let crampedAt = 0;
+	// With enlarged text or many rows of links, leave the visitor at least half a window for reading.
+	let tooTall = $state(false);
 	// Until the script starts (or where it never runs) no submenu is hidden.
 	let live = $state(false);
 
@@ -178,6 +180,31 @@
 		}
 		nav.style.setProperty('--so-header-nav-top', `${top}px`);
 	}
+
+	// A section can end up at either edge when the row wraps. Keep its open list inside the masthead, even
+	// when a translation, font change or resized window moves that section to another row.
+	$effect(() => {
+		if (openSub === null || !nav) return;
+		const list = nav.querySelector(`[id="${subId(openSub)}"]`);
+		if (!list) return;
+		const row = nav;
+		const fit = () => {
+			list.style.removeProperty('--submenu-shift');
+			if (getComputedStyle(list).position !== 'absolute') return;
+			const bounds = row.getBoundingClientRect();
+			const box = list.getBoundingClientRect();
+			const shift = Math.max(bounds.left - box.left, Math.min(0, bounds.right - box.right));
+			if (shift) list.style.setProperty('--submenu-shift', shift + 'px');
+		};
+		fit();
+		const observer = new ResizeObserver(fit);
+		observer.observe(row);
+		observer.observe(list);
+		return () => {
+			observer.disconnect();
+			list.style.removeProperty('--submenu-shift');
+		};
+	});
 
 	// Arriving on another page closes any open submenu.
 	$effect(() => {
@@ -293,6 +320,7 @@
 		const win = el.ownerDocument.defaultView;
 		const style = getComputedStyle(el);
 		const box = el.getBoundingClientRect();
+		if (!menu?.open) tooTall = box.height - Math.max(0, lifted) > win.innerHeight / 2;
 		const top = parseFloat(style.top);
 		const inset = style.position === 'sticky' && Number.isFinite(top) ? top : style.position === 'fixed' ? box.top : NaN;
 		const bottom = inset + box.height;
@@ -315,6 +343,7 @@
 		const el = header;
 		if (!el) return;
 		void sticky;
+		void tooTall;
 		const win = el.ownerDocument.defaultView;
 		const pin = () => markPinned(el);
 		const update = () => {
@@ -432,7 +461,7 @@
 
 <svelte:window onkeydown={onKeydown} onpointerdown={onPointerdown} onfocusin={onFocusin} />
 
-<header class={['so-header', `so-header--surface-${surface}`, sticky && 'so-header--sticky', sticky && revealed && 'so-header--revealed', sticky && pinned && 'so-header--pinned', cramped && 'so-header--cramped', live && 'so-header--live', so_o?.root, className]} id={so_id} data-search-ignore bind:this={header}>
+<header class={['so-header', `so-header--surface-${surface}`, sticky && 'so-header--sticky', sticky && revealed && 'so-header--revealed', sticky && pinned && 'so-header--pinned', (cramped || tooTall) && 'so-header--cramped', live && 'so-header--live', so_o?.root, className]} id={so_id} data-search-ignore bind:this={header}>
 	{#if noticeText}
 		<p class={['so-header__notice', so_o?.notice]}>
 			<span data-so-text={so_text?.('notice')}>{noticeText}</span>
@@ -463,7 +492,7 @@
 			aria-label={nameShown || logoAlt ? undefined : name || text().home}
 			lang={nameShown || logoAlt || name ? undefined : textLang('home')}
 		>
-			<span class={['so-header__plate', so_o?.logo && 'so-header__plate--set']}>
+			<span class="so-header__plate">
 				{#if logo?.src}<SoImage image={nameShown ? { ...logo, decorative: true } : logo} eager class={['so-header__logo', so_o?.logo]} />{/if}
 				{#if nameShown}<span data-so-text={so_text?.('siteName')} class={['so-header__name', so_o?.brand]}>{name}</span>
 				{:else if !logo?.src}<span class={['so-header__name', so_o?.brand]} aria-hidden="true">{text().home}</span>{/if}
@@ -581,6 +610,7 @@
 	.so-header {
 		position: relative;
 		z-index: 50;
+		container: masthead / inline-size;
 		background: var(--so-color-background);
 		color: var(--so-color-text);
 	}
@@ -684,12 +714,12 @@
 
 	/* On a phone the nameplate's row holds the name, the action and the Menu button (REVIEW.md D13). The Menu button
 	 * keeps its label on one line; then the name comes first: its column grows to the whole name before the action's
-	 * grows past its longest word, so the action's label wraps before the name does, and neither column is ever
-	 * narrower than its longest word. */
+	 * grows past its longest word, so the action's label wraps before the name does, and even a single long word can break
+	 * before it pushes the menu off the page. */
 	.so-header__inner {
 		position: relative;
 		display: grid;
-		grid-template-columns: minmax(min-content, max-content) minmax(min-content, 1fr) max-content;
+		grid-template-columns: minmax(0, max-content) minmax(min-content, 1fr) max-content;
 		grid-template-areas: 'brand end menu' 'nav nav nav';
 		align-items: center;
 		column-gap: var(--so-space-md);
@@ -748,8 +778,9 @@
 		font-weight: var(--so-text-h3-weight);
 		line-height: var(--so-text-h3-line-height);
 		letter-spacing: var(--so-text-h3-tracking);
-		/* The name breaks between its words; inside one only where a column is narrower than the word (never on a phone). */
-		overflow-wrap: break-word;
+		min-width: 0;
+		overflow-wrap: anywhere;
+		hyphens: auto;
 	}
 	:where(.so-header__brand--small) :global(.so-header__logo) {
 		height: 28px;
@@ -764,9 +795,16 @@
 		width: auto;
 	}
 
-	/* A logo set to a height of its own keeps its shape where the row is too narrow for it. */
-	:where(.so-header__plate--set) :global(.so-header__logo) {
+	/* A wordmark keeps its shape when the plate is narrower than its natural width. A mark beside a name
+	 * gives the name room first, at every logo size and at a height the author sets. */
+	:where(.so-header__plate) :global(.so-header__logo) {
+		min-width: 0;
+		max-width: 100%;
 		object-fit: contain;
+	}
+	:where(.so-header__plate:has(.so-header__name)) :global(.so-header__logo) {
+		max-width: 25%;
+		flex-shrink: 0;
 	}
 
 	/* The nameplate's two sides, each centred on the nameplate's height: search and a utility link at the start, a
@@ -947,11 +985,12 @@
 	 * button's size and type are kept (REVIEW.md D13, D17). A long label wraps between its words rather than squeezing
 	 * the nameplate. */
 	:where(.so-header__end) :global(.so-header__cta) {
-		min-inline-size: 0;
+		min-inline-size: 44px;
 		max-inline-size: 100%;
 		white-space: normal;
 		text-wrap: balance;
 		overflow-wrap: break-word;
+		hyphens: auto;
 	}
 
 	/* Below desktop width: the nameplate, the action and the Menu button (REVIEW.md D13); the sections, then search and
@@ -1039,9 +1078,13 @@
 		.so-header__inner {
 			column-gap: var(--so-space-sm);
 		}
+		.so-header__plate {
+			gap: var(--so-space-xs);
+		}
 		/* Room for a long label on three lines beside a long name, which would otherwise take all there is to spare. */
 		.so-header__end {
-			min-inline-size: 6.25rem;
+			min-inline-size: min(6.25rem, 32vw);
+			max-inline-size: 38vw;
 		}
 		:where(.so-header__end) :global(.so-header__cta) {
 			padding-inline: 0.7em;
@@ -1053,29 +1096,13 @@
 		.so-header__inner {
 			column-gap: var(--so-space-xs);
 		}
-		.so-header__end {
-			min-inline-size: 0;
-		}
 		.so-header__name {
 			font-size: calc(var(--so-text-h3-size) * 0.9);
-			overflow-wrap: anywhere;
 		}
 		.so-header__toggle,
 		:where(.so-header__end) :global(.so-header__cta) {
 			padding-inline: 0.5em;
 			letter-spacing: var(--so-text-small-tracking);
-		}
-	}
-
-	/* On a phone a logo set to a height of its own gives way, in its own shape, before the name beside it breaks inside
-	 * a word or runs under the action. */
-	@media (max-width: 767.98px) {
-		:where(.so-header__plate--set) :global(.so-header__logo) {
-			min-width: 0;
-		}
-		.so-header__name:where(.so-header__plate--set *) {
-			min-width: min-content;
-			overflow-wrap: break-word;
 		}
 	}
 
@@ -1112,7 +1139,8 @@
 		}
 		/* Room for a long label on two lines. */
 		.so-header__end {
-			min-inline-size: 8.25rem;
+			min-inline-size: min(8.25rem, 30vw);
+			max-inline-size: 30vw;
 		}
 	}
 
@@ -1169,7 +1197,8 @@
 		:where(.so-header__list > li) > :global(.so-header__link),
 		:where(.so-header__start, .so-header__end) :global(.so-header__quiet) {
 			display: block;
-			min-height: 0;
+			min-height: 44px;
+			min-width: 44px;
 			padding-block: calc((44px - 1cap) / 2);
 			text-box: trim-both cap alphabetic;
 		}
@@ -1190,14 +1219,23 @@
 			inset-block-start: 100%;
 			inset-inline-start: calc(-1 * var(--so-space-md));
 			z-index: 2;
-			min-width: 15rem;
+			min-width: min(15rem, 50vw);
+			max-width: min(22rem, 50vw);
+			max-height: 60dvh;
+			overflow-y: auto;
+			translate: var(--submenu-shift, 0px) 0;
 			padding-block: var(--so-space-xs);
 			background: var(--so-color-background);
 			color: var(--so-color-text);
 			border: 1px solid var(--so-color-border);
 			box-shadow: var(--so-shadow-md);
 		}
+		/* Before the script can fit the list, open the last section back towards the row. */
+		.so-header__sub:where(.so-header__group:last-child:not(:first-child) > .so-header__sub-toggle[hidden] ~ *) {
+			inset-inline: auto calc(-1 * var(--so-space-md));
+		}
 		:where(.so-header__sub) :global(.so-header__link) {
+			outline-offset: calc(-1 * var(--so-space-2xs));
 			display: flex;
 			padding-inline: var(--so-space-md);
 		}
@@ -1220,6 +1258,9 @@
 			flex-wrap: wrap;
 			column-gap: var(--so-space-lg);
 			min-width: 0;
+			max-width: none;
+			max-height: none;
+			overflow: visible;
 			margin-inline-start: var(--so-space-lg);
 			padding: 0;
 			border: 0;
@@ -1241,10 +1282,58 @@
 			transition: padding-block-end 150ms cubic-bezier(0.2, 0, 0, 1);
 		}
 	}
+	/* When a visitor enlarges the type there may be less than a word of room for the name. Give the
+	 * controls their own line and let them wrap in reading order on the narrowest screens. */
+	@container masthead (max-width: 19rem) {
+		.so-header__inner {
+			grid-template-columns: minmax(0, 1fr) auto;
+			grid-template-areas: 'brand brand' 'end menu' 'nav nav';
+		}
+		.so-header__end {
+			min-inline-size: 0;
+			max-inline-size: 100%;
+			justify-self: start;
+		}
+		.so-header__menu,
+		.so-header__end:where(:has(:global(.so-header__cta))) {
+			margin-block-end: var(--so-space-md);
+		}
+		.so-header__toggle,
+		:where(.so-header__end) :global(.so-header__cta) {
+			padding-inline: 0.35em;
+			letter-spacing: var(--so-text-small-tracking);
+			overflow-wrap: anywhere;
+		}
+	}
+	@container masthead (max-width: 12.5rem) {
+		.so-header__inner {
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-areas: 'brand' 'end' 'menu' 'nav';
+		}
+		.so-header__end {
+			justify-self: stretch;
+		}
+		.so-header__toggle,
+		:where(.so-header__end) :global(.so-header__cta) {
+			justify-content: center;
+			width: 100%;
+		}
+	}
+
 	/* Any coarse pointer, a touch-capable desktop's included, keeps the 44 px chevron. */
 	@media (min-width: 1024px) and (any-pointer: coarse) {
 		.so-header__sub-toggle {
 			min-width: 44px;
+		}
+	}
+	/* In high contrast the chevron still needs a visible shape and the current page a mark of its own. */
+	@media (forced-colors: active) {
+		.so-header__chevron {
+			forced-color-adjust: none;
+			background: ButtonText;
+		}
+		:where(.so-header__list) :global(.so-header__link:where([aria-current='page'], .so-header__item--current > *)) {
+			text-decoration: underline;
 		}
 	}
 	/* On paper the masthead is the name alone, as the theme's print rules leave the navigation and search. */

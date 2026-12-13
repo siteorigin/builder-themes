@@ -125,5 +125,138 @@
 				}
 			}
 		}
+	},
+	"unfinished-actions": {
+		"props": {
+			"primaryLabel": "Ask about dates",
+			"secondaryLabel": "Check the rooms"
+		}
+	},
+	"secondary-only": {
+		"props": {
+			"primaryLabel": "Ask about dates",
+			"secondaryLabel": "View the rooms and compare the nightly rates",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			}
+		}
+	},
+	"copy-cleared": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"primaryLabel": "Ask about dates"
+		}
+	},
+	"long-actions": {
+		"props": {
+			"primaryLabel": "Ask about adjoining rooms for your whole family",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			},
+			"secondaryLabel": "Read the terms for changing your arrival date",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/terms"
+			}
+		}
+	},
+	"inset-on-page": {
+		"props": {
+			"primaryLabel": "Request availability",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			},
+			"secondaryLabel": "Call reception",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+441632960018"
+			},
+			"inset": true,
+			"secondButton": true
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"two-buttons": {
+		"props": {
+			"primaryLabel": "Request availability",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			},
+			"secondaryLabel": "Call reception",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+441632960018"
+			},
+			"secondButton": true
+		},
+		"variants": {
+			"tone": "brand"
+		}
+	},
+	"just-links": {
+		"props": {
+			"primaryLabel": "Request availability",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			},
+			"secondaryLabel": "Call reception",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+441632960018"
+			},
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"secondButton": true
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"one-inset": {
+		"props": {
+			"primaryLabel": "Request availability",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			},
+			"inset": true
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "start"
+		}
+	},
+	"tight-frame": {
+		"props": {
+			"primaryLabel": "Ask about adjoining rooms for your whole family",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			},
+			"secondaryLabel": "Read the terms for changing your arrival date",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/terms"
+			},
+			"inset": true,
+			"secondButton": true
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "34rem"
+				}
+			}
+		}
 	}
 }

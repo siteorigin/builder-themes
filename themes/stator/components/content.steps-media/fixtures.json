@@ -499,5 +499,973 @@
 				}
 			}
 		}
+	},
+	"tour": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Capture the task",
+					"description": "Add a task from anywhere in Taskline, with a title, an owner and a due date.",
+					"image": {
+						"assetId": "@media:taskline-task",
+						"alt": "An open task with an owner and a checklist"
+					},
+					"imagePhone": {
+						"assetId": "@media:taskline-task",
+						"alt": "Details of a task"
+					},
+					"linkLabel": "Create a task",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tasks"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Plan the week",
+					"description": "Drag tasks into the week and see what each person already has on.",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "Taskline’s board for the week"
+					},
+					"imagePhone": {
+						"assetId": "@media:taskline-board-phone",
+						"alt": "Tasks due this week"
+					},
+					"linkLabel": "Plan a week",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/plan"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Ask for a review",
+					"description": "Request a review from a teammate. Their comments stay on the task.",
+					"image": {
+						"assetId": "@media:taskline-review",
+						"alt": "A design in the review queue"
+					},
+					"imagePhone": {
+						"assetId": "@media:taskline-review-phone",
+						"alt": "Review inbox"
+					},
+					"linkLabel": "Set up approvals",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/review"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Close it out",
+					"description": "Approve the task and it moves to done in every view of the plan.",
+					"image": {
+						"assetId": "@media:taskline-weekly",
+						"alt": "The weekly summary of tasks"
+					},
+					"imagePhone": {
+						"assetId": "@media:taskline-weekly-focus",
+						"alt": "The weekly summary"
+					},
+					"linkLabel": "Send the summary",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/summary"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "default"
+		}
+	},
+	"stage-dark": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Capture the task",
+					"description": "Add a task from anywhere in Taskline, with a title, an owner and a due date.",
+					"image": {
+						"assetId": "@media:taskline-task",
+						"alt": "An open task with an owner and a checklist"
+					},
+					"imagePhone": {
+						"assetId": "@media:taskline-task",
+						"alt": "Details of a task"
+					},
+					"linkLabel": "Create a task",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tasks"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Plan the week",
+					"description": "Drag tasks into the week and see what each person already has on.",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "Taskline’s board for the week"
+					},
+					"imagePhone": {
+						"assetId": "@media:taskline-board-phone",
+						"alt": "Tasks due this week"
+					},
+					"linkLabel": "Plan a week",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/plan"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Ask for a review",
+					"description": "Request a review from a teammate. Their comments stay on the task.",
+					"image": {
+						"assetId": "@media:taskline-review",
+						"alt": "A design in the review queue"
+					},
+					"imagePhone": {
+						"assetId": "@media:taskline-review-phone",
+						"alt": "Review inbox"
+					},
+					"linkLabel": "Set up approvals",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/review"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Close it out",
+					"description": "Approve the task and it moves to done in every view of the plan.",
+					"image": {
+						"assetId": "@media:taskline-weekly",
+						"alt": "The weekly summary of tasks"
+					},
+					"imagePhone": {
+						"assetId": "@media:taskline-weekly-focus",
+						"alt": "The weekly summary"
+					},
+					"linkLabel": "Send the summary",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/summary"
+					}
+				}
+			],
+			"initialStep": 4,
+			"stageRings": "off",
+			"pictureFit": "contain"
+		},
+		"variants": {
+			"layout": "stage",
+			"tone": "inverse"
+		}
+	},
+	"guide": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Capture the task",
+					"description": "Add a task from anywhere in Taskline, with a title, an owner and a due date.",
+					"image": {
+						"assetId": "@media:taskline-task",
+						"alt": "An open task with an owner and a checklist"
+					},
+					"imagePhone": {
+						"assetId": "@media:taskline-task",
+						"alt": "Details of a task"
+					},
+					"linkLabel": "Create a task",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tasks"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Plan the week",
+					"description": "Drag tasks into the week and see what each person already has on.",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "Taskline’s board for the week"
+					},
+					"imagePhone": {
+						"assetId": "@media:taskline-board-phone",
+						"alt": "Tasks due this week"
+					},
+					"linkLabel": "Plan a week",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/plan"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Ask for a review",
+					"description": "Request a review from a teammate. Their comments stay on the task.",
+					"image": {
+						"assetId": "@media:taskline-review",
+						"alt": "A design in the review queue"
+					},
+					"imagePhone": {
+						"assetId": "@media:taskline-review-phone",
+						"alt": "Review inbox"
+					},
+					"linkLabel": "Set up approvals",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/review"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Close it out",
+					"description": "Approve the task and it moves to done in every view of the plan.",
+					"image": {
+						"assetId": "@media:taskline-weekly",
+						"alt": "The weekly summary of tasks"
+					},
+					"imagePhone": {
+						"assetId": "@media:taskline-weekly-focus",
+						"alt": "The weekly summary"
+					},
+					"linkLabel": "Send the summary",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/summary"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "guide",
+			"tone": "muted"
+		}
+	},
+	"mixed-guide": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Capture the task",
+					"description": "Add a task from anywhere in Taskline, with a title, an owner and a due date.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"imagePhone": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Create a task",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tasks"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Plan the week",
+					"description": "Drag tasks into the week and see what each person already has on.",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "Taskline’s board for the week"
+					},
+					"imagePhone": {
+						"assetId": "@media:taskline-board-phone",
+						"alt": "Tasks due this week"
+					},
+					"linkLabel": "Plan a week",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/plan"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Ask for a review",
+					"description": "Request a review from a teammate. Their comments stay on the task.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"imagePhone": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Set up approvals",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/review"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Close it out",
+					"description": "Approve the task and it moves to done in every view of the plan.",
+					"image": {
+						"assetId": "@media:taskline-weekly",
+						"alt": "The weekly summary of tasks"
+					},
+					"imagePhone": {
+						"assetId": "@media:taskline-weekly-focus",
+						"alt": "The weekly summary"
+					},
+					"linkLabel": "Send the summary",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/summary"
+					}
+				}
+			],
+			"pictureFit": "cover"
+		},
+		"variants": {
+			"layout": "guide",
+			"tone": "inverse"
+		}
+	},
+	"guide-text": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Capture the task",
+					"description": "Add a task from anywhere in Taskline, with a title, an owner and a due date.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"imagePhone": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Plan the week",
+					"description": "Drag tasks into the week and see what each person already has on.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"imagePhone": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Ask for a review",
+					"description": "Request a review from a teammate. Their comments stay on the task.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"imagePhone": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Close it out",
+					"description": "Approve the task and it moves to done in every view of the plan.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"imagePhone": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "guide",
+			"tone": "default"
+		}
+	},
+	"picture-first-tour": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Capture the task",
+					"description": "Add a task from anywhere in Taskline, with a title, an owner and a due date.",
+					"image": {
+						"assetId": "@media:taskline-task",
+						"alt": "An open task with an owner and a checklist"
+					},
+					"imagePhone": {
+						"assetId": "@media:taskline-task",
+						"alt": "Details of a task"
+					},
+					"linkLabel": "Create a task",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tasks"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Plan the week",
+					"description": "Drag tasks into the week and see what each person already has on.",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "Taskline’s board for the week"
+					},
+					"imagePhone": {
+						"assetId": "@media:taskline-board-phone",
+						"alt": "Tasks due this week"
+					},
+					"linkLabel": "Plan a week",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/plan"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Ask for a review",
+					"description": "Request a review from a teammate. Their comments stay on the task.",
+					"image": {
+						"assetId": "@media:taskline-review",
+						"alt": "A design in the review queue"
+					},
+					"imagePhone": {
+						"assetId": "@media:taskline-review-phone",
+						"alt": "Review inbox"
+					},
+					"linkLabel": "Set up approvals",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/review"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Close it out",
+					"description": "Approve the task and it moves to done in every view of the plan.",
+					"image": {
+						"assetId": "@media:taskline-weekly",
+						"alt": "The weekly summary of tasks"
+					},
+					"imagePhone": {
+						"assetId": "@media:taskline-weekly-focus",
+						"alt": "The weekly summary"
+					},
+					"linkLabel": "Send the summary",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/summary"
+					}
+				}
+			],
+			"initialStep": 3
+		},
+		"variants": {
+			"layout": "media-first",
+			"tone": "muted"
+		}
+	},
+	"mixed-stage": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Capture the task",
+					"description": "Add a task from anywhere in Taskline, with a title, an owner and a due date.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"imagePhone": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Create a task",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tasks"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Plan the week",
+					"description": "Drag tasks into the week and see what each person already has on.",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "Taskline’s board for the week"
+					},
+					"imagePhone": {
+						"assetId": "@media:taskline-board-phone",
+						"alt": "Tasks due this week"
+					},
+					"linkLabel": "Plan a week",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/plan"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Ask for a review",
+					"description": "Request a review from a teammate. Their comments stay on the task.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"imagePhone": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Set up approvals",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/review"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Close it out",
+					"description": "Approve the task and it moves to done in every view of the plan.",
+					"image": {
+						"assetId": "@media:taskline-weekly",
+						"alt": "The weekly summary of tasks"
+					},
+					"imagePhone": {
+						"assetId": "@media:taskline-weekly-focus",
+						"alt": "The weekly summary"
+					},
+					"linkLabel": "Send the summary",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/summary"
+					}
+				}
+			],
+			"stageRings": "center"
+		},
+		"variants": {
+			"layout": "stage",
+			"tone": "muted"
+		}
+	},
+	"title-only": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Capture the task",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Plan the week",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Ask for a review",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "inverse"
+		}
+	},
+	"missing-titles": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "",
+					"description": "Add a task from anywhere in Taskline, with a title, an owner and a due date.",
+					"image": {
+						"assetId": "@media:taskline-task",
+						"alt": "An open task with an owner and a checklist"
+					},
+					"imagePhone": {
+						"assetId": "@media:taskline-task",
+						"alt": "Details of a task"
+					},
+					"linkLabel": "Create a task",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"imagePhone": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Plan a week",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"imagePhone": {
+						"assetId": "@media:taskline-review-phone",
+						"alt": "Review inbox"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/review"
+					}
+				}
+			],
+			"initialStep": 8
+		},
+		"variants": {
+			"layout": "stage",
+			"tone": "default"
+		}
+	},
+	"just-one": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Capture the task",
+					"description": "Add a task from anywhere in Taskline, with a title, an owner and a due date.",
+					"image": {
+						"assetId": "@media:taskline-task",
+						"alt": "An open task with an owner and a checklist"
+					},
+					"imagePhone": {
+						"assetId": "@media:taskline-task",
+						"alt": "Details of a task"
+					},
+					"linkLabel": "Create a task",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tasks"
+					}
+				}
+			],
+			"heading": "Assign a task",
+			"lead": "Set an owner so the next handover is clear."
+		},
+		"variants": {
+			"layout": "stage",
+			"tone": "default"
+		}
+	},
+	"full-tour": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Capture the task",
+					"description": "Add a task from anywhere in Taskline, with a title, an owner and a due date.",
+					"image": {
+						"assetId": "@media:taskline-task",
+						"alt": "An open task with an owner and a checklist"
+					},
+					"imagePhone": {
+						"assetId": "@media:taskline-task",
+						"alt": "Details of a task"
+					},
+					"linkLabel": "Create a task",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tasks"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Plan the week",
+					"description": "Drag tasks into the week and see what each person already has on.",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "Taskline’s board for the week"
+					},
+					"imagePhone": {
+						"assetId": "@media:taskline-board-phone",
+						"alt": "Tasks due this week"
+					},
+					"linkLabel": "Plan a week",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/plan"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Ask for a review",
+					"description": "Request a review from a teammate. Their comments stay on the task.",
+					"image": {
+						"assetId": "@media:taskline-review",
+						"alt": "A design in the review queue"
+					},
+					"imagePhone": {
+						"assetId": "@media:taskline-review-phone",
+						"alt": "Review inbox"
+					},
+					"linkLabel": "Set up approvals",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/review"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Close it out",
+					"description": "Approve the task and it moves to done in every view of the plan.",
+					"image": {
+						"assetId": "@media:taskline-weekly",
+						"alt": "The weekly summary of tasks"
+					},
+					"imagePhone": {
+						"assetId": "@media:taskline-weekly-focus",
+						"alt": "The weekly summary"
+					},
+					"linkLabel": "Send the summary",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/summary"
+					}
+				},
+				{
+					"id": "item-5",
+					"title": "Capture the task",
+					"description": "Add a task from anywhere in Taskline, with a title, an owner and a due date.",
+					"image": {
+						"assetId": "@media:taskline-task",
+						"alt": "An open task with an owner and a checklist"
+					},
+					"imagePhone": {
+						"assetId": "@media:taskline-task",
+						"alt": "Details of a task"
+					},
+					"linkLabel": "Create a task",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tasks"
+					}
+				},
+				{
+					"id": "item-6",
+					"title": "Plan the week",
+					"description": "Drag tasks into the week and see what each person already has on.",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "Taskline’s board for the week"
+					},
+					"imagePhone": {
+						"assetId": "@media:taskline-board-phone",
+						"alt": "Tasks due this week"
+					},
+					"linkLabel": "Plan a week",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/plan"
+					}
+				},
+				{
+					"id": "item-7",
+					"title": "Ask for a review",
+					"description": "Request a review from a teammate. Their comments stay on the task.",
+					"image": {
+						"assetId": "@media:taskline-review",
+						"alt": "A design in the review queue"
+					},
+					"imagePhone": {
+						"assetId": "@media:taskline-review-phone",
+						"alt": "Review inbox"
+					},
+					"linkLabel": "Set up approvals",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/review"
+					}
+				},
+				{
+					"id": "item-8",
+					"title": "Close it out",
+					"description": "Approve the task and it moves to done in every view of the plan.",
+					"image": {
+						"assetId": "@media:taskline-weekly",
+						"alt": "The weekly summary of tasks"
+					},
+					"imagePhone": {
+						"assetId": "@media:taskline-weekly-focus",
+						"alt": "The weekly summary"
+					},
+					"linkLabel": "Send the summary",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/summary"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "stage",
+			"tone": "default"
+		}
+	},
+	"long-words": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "ProjectOwnerAndContributorProjectOwnerAndContributorProjectOwnerAndContributorProjectOwnerAndContributor",
+					"description": "RevisionRevisionRevisionRevisionRevisionRevisionRevisionRevisionRevisionRevisionRevisionRevisionRevisionRevisionRevisionRevisionRevisionRevisionRevisionRevisionRevisionRevisionRevisionRevisionRevisionRevisionRevision",
+					"image": {
+						"assetId": "@media:taskline-task",
+						"alt": "An open task with an owner and a checklist"
+					},
+					"imagePhone": {
+						"assetId": "@media:taskline-task",
+						"alt": "Details of a task"
+					},
+					"linkLabel": "DownloadTheEntireReportIncludingCorrectionsAndUpdatesToTheProject",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tasks"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Plan the week",
+					"description": "Drag tasks into the week and see what each person already has on.",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "Taskline’s board for the week"
+					},
+					"imagePhone": {
+						"assetId": "@media:taskline-board-phone",
+						"alt": "Tasks due this week"
+					},
+					"linkLabel": "Plan a week",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/plan"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "media-first",
+			"tone": "default"
+		}
+	},
+	"rtl-stage": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "أضف المهمة",
+					"description": "وصف قصير لهذه الخطوة.",
+					"image": {
+						"assetId": "@media:taskline-task",
+						"alt": "An open task with an owner and a checklist"
+					},
+					"linkLabel": "اقرأ المزيد",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/more"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "خطط الأسبوع",
+					"description": "وصف قصير لهذه الخطوة.",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "Taskline’s board for the week"
+					},
+					"linkLabel": "اقرأ المزيد",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/more"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "اطلب مراجعة",
+					"description": "وصف قصير لهذه الخطوة.",
+					"image": {
+						"assetId": "@media:taskline-review",
+						"alt": "A design in the review queue"
+					},
+					"linkLabel": "اقرأ المزيد",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/more"
+					}
+				}
+			],
+			"heading": "تابع مهمة من الفكرة إلى الإنجاز",
+			"lead": "اختر خطوة.",
+			"eyebrow": "جولة"
+		},
+		"variants": {
+			"layout": "stage",
+			"tone": "inverse"
+		},
+		"lang": "ar"
 	}
 }

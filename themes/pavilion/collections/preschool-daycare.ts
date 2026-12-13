@@ -10,9 +10,9 @@
  */
 import { tok } from '@catalogue/dsl';
 import { collectionLayout, collectionLink, pageLink } from '@catalogue/content-dsl';
+import { connectLists } from '../connections';
 import type { CollectionLayout } from '@catalogue/content';
 import { backBar, entryBody, entryListPanel, entryNeighbours } from './dated';
-
 
 const NO_LINK = { type: 'none', target: '' } as const;
 
@@ -62,8 +62,8 @@ export const PRESCHOOL_AGE_GROUP_LAYOUT = collectionLayout(
         heading: 'Practical information',
         lead: 'Fees and group sizes are explained in full at a visit.',
         items: { $entry: 'field.practical' },
-        actionLabel: '',
-        actionLink: NO_LINK
+        actionLabel: 'Settling in and what to bring',
+        actionLink: pageLink('settling-in')
       },
       { variant: { tone: 'muted' } }
     );
@@ -106,13 +106,13 @@ export const PRESCHOOL_AGE_GROUPS_LAYOUT = collectionLayout(
       { eyebrow: '', heading: '', headingLevel: 'h2', lead: 'Children move up when they are ready, with visits to the next room first.' },
       { id: 'groups' }
     );
-    (b.nodes[groups] as unknown as { listSources: unknown }).listSources = {
+    connectLists(b, groups, {
       items: {
         query: { collectionId: 'age-groups', sort: [{ field: 'field.order', direction: 'asc' }], limit: 6 },
         fields: { label: 'field.ageRange', title: 'title', description: 'excerpt', image: 'featuredImage', linkLabel: 'field.routeLabel', link: 'entryLink' },
         empty: 'The groups are being arranged. Phone or email us to ask about a place.'
       }
-    };
+    });
     const note = b.place(
       'cta.banner',
       {
@@ -120,7 +120,9 @@ export const PRESCHOOL_AGE_GROUPS_LAYOUT = collectionLayout(
         heading: 'Not sure which group fits?',
         lead: 'Age ranges can overlap. Tell us your child’s age when you arrange a visit and we will talk it through with you.',
         primaryLabel: 'Arrange a visit',
-        primaryLink: pageLink('contact')
+        primaryLink: pageLink('contact'),
+        secondaryLabel: 'Your first few days',
+        secondaryLink: pageLink('settling-in')
       },
       { variant: { layout: 'band' } }
     );

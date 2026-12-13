@@ -4,10 +4,11 @@
  * sample words are plain language for no particular organisation and claim nothing (no number, rating, place left or
  * name), and none uses a picture. The newsletter sign-up is not connected to any service until its author connects it.
  */
+import { tok } from '@catalogue/dsl';
 import type { Pattern } from '@catalogue/content';
 import { pageLink, pattern } from '@catalogue/content-dsl';
 import { defaultItems } from '../defaults';
-import { APPLY_STEPS, JOIN_STEPS, NO_LINK, PEOPLE, START_STEPS, VOLUNTEER_STEPS, faq, planWords } from '../layouts/samples';
+import { APPLY_STEPS, JOIN_STEPS, NO_LINK, PEOPLE, START_STEPS, VOLUNTEER_STEPS, faq, feeQuestions } from '../layouts/samples';
 
 const muted = { variant: { tone: 'muted' } };
 /** How a page ends above the dark footer: the closing call to action as a full-width band in the look's closing color. */
@@ -33,7 +34,7 @@ const VISIT_ROWS = [
 export const PAVILION_PATTERNS: Pattern[] = [
   // Openings.
   pattern({ id: 'hero-with-routes', name: 'Opening with routes', description: 'A type-led opening with two buttons, then routes for each kind of visitor.', category: 'hero', tags: ['hero', 'routes', 'audiences', 'opening', 'home'] }, (b) => [
-    b.place('hero.centered', { eyebrow: '', heading: 'Help and company for the people next door', lead: 'Weekly sessions, a shared lunch and a garden on Cedar Lane, open to everyone nearby.', primaryLabel: 'Get involved', primaryLink: pageLink('get-involved'), secondaryLabel: 'About us', secondaryLink: pageLink('about'), note: '' }, { variant: { layout: 'start' } }),
+    b.place('hero.centered', { eyebrow: '', heading: 'Help and company for the people next door', lead: 'Weekly sessions, a shared lunch and a garden on Cedar Lane, open to everyone nearby.', primaryLabel: 'Get involved', primaryLink: pageLink('get-involved'), secondaryLabel: 'About us', secondaryLink: pageLink('about'), note: '' }, { variant: { layout: 'split' } }),
     b.place('routes.audience', { heading: 'Find your way in', items: ROUTES })
   ]),
   pattern({ id: 'hero-with-visit-information', name: 'Opening with practical information', description: 'A split opening with a statement and one action, then where, when and how to get there in a ruled panel.', category: 'hero', tags: ['hero', 'visit', 'practical', 'where and when', 'opening'] }, (b) => [
@@ -104,10 +105,11 @@ export const PAVILION_PATTERNS: Pattern[] = [
       eyebrow: '',
       heading: 'The agenda',
       lead: '',
+      filterDays: true,
       items: [
         { day: 'First day', time: '09:00', title: 'Registration and coffee', details: '', place: 'Main entrance' },
         { day: 'First day', time: '10:00', title: 'Opening session', details: 'A short welcome and the plan for the day.', place: 'Main hall' },
-        { day: 'Second day', time: '09:30', title: 'Workshop: planning a busy week', details: 'Work through a real calendar in groups of four.', place: 'Room 2' }
+        { day: 'Second day', time: '09:30', title: 'Plan a busy week', details: 'Work through a real calendar in groups of four.', place: 'Room 2' }
       ]
     }),
     b.place('info.panel', {
@@ -145,20 +147,27 @@ export const PAVILION_PATTERNS: Pattern[] = [
     }),
     b.place('team.grid', { heading: 'The people behind it', lead: '', people: PEOPLE }, muted)
   ]),
-  pattern({ id: 'facts-and-callout', name: 'Facts beside a note', description: 'Two columns: the key facts on one side, a callout with a button on the other.', category: 'layout', tags: ['split', 'facts', 'callout', 'columns', 'note'] }, (b) => {
+  pattern({ id: 'facts-and-callout', name: 'Facts beside a note', description: 'A day in the garden, with practical details and a note for first-time visitors.', category: 'layout', tags: ['split', 'facts', 'callout', 'columns', 'note'] }, (b) => {
+    const heading = b.text('garden-heading', 'h2', 'Saturday in the garden', { name: 'Heading', styles: { textStyle: tok('text.h2') } });
     const facts = b.place('block.facts', {
-      heading: 'Key facts',
+      heading: 'Where to meet',
       items: [
-        { label: 'Where', value: '12 Cedar Lane', link: NO_LINK },
-        { label: 'When', value: 'Monday to Saturday, 9:30 to 17:00', link: NO_LINK },
-        { label: 'Cost', value: 'Free. Tea and materials are included', link: NO_LINK }
+        { label: 'Where', value: 'The raised beds beside Millbrook Community Hall, 12 Cedar Lane', link: NO_LINK },
+        { label: 'When', value: 'Saturdays, 10:00–13:00', emphasis: 'accent', link: NO_LINK },
+        { label: 'Bring', value: 'Gloves if you have them. We have spares.', link: NO_LINK }
       ]
     });
-    const callout = b.place('block.callout', { heading: 'Questions first?', text: 'Ask us anything before you come. We reply within a few days.', actionLabel: 'Get in touch', actionLink: pageLink('contact') });
-    return [b.place('layout.split', {}, { slots: { primary: [facts], secondary: [callout] } })];
+    const callout = b.place('block.callout', {
+      heading: 'First time?', text: 'Tell us what you’d like to try. We can pair you with someone who knows the garden.',
+      actionLabel: 'Ask about the garden', actionLink: pageLink('contact')
+    });
+    return [b.place('layout.split', {}, { variant: { tone: 'muted' }, slots: { intro: [heading], primary: [facts], secondary: [callout] } })];
   }),
 
   // Asking people to take part.
+  pattern({ id: 'visit-invitation', name: 'Invitation to visit', description: 'A centred invitation with a direct route to the contact page.', category: 'conversion', tags: ['cta', 'banner', 'visit', 'contact', 'invitation'] }, (b) => [
+    b.place('cta.banner', closing({ heading: 'Would you like to look around?', lead: 'Tell us when you’d like to visit. We’ll arrange for someone to meet you at the door.', primaryLabel: 'Arrange a visit' }), { variant: { layout: 'centered' } })
+  ]),
   pattern({ id: 'volunteer-invitation', name: 'Volunteer invitation', description: 'How volunteering works in steps, then a closing call on a full-width band in the look’s closing color, above the footer.', category: 'conversion', tags: ['volunteer', 'get involved', 'help', 'charity', 'community'] }, (b) => [
     b.place('content.steps', { eyebrow: '', heading: 'How volunteering works', lead: '', steps: VOLUNTEER_STEPS }),
     b.place('cta.banner', closing({ heading: 'Ready to help?', lead: 'Tell us a little about yourself and when you are free.', primaryLabel: 'Ask about volunteering' }), band)
@@ -185,28 +194,39 @@ export const PAVILION_PATTERNS: Pattern[] = [
   pattern({ id: 'contact-and-form', name: 'Contact details and form', description: 'The ways to get in touch with where and when, then a contact form on a soft ground.', category: 'conversion', tags: ['contact', 'form', 'enquiry', 'find us'] }, (b) => [
     b.place('contact.details', { eyebrow: '' }),
     // Not connected to any form service until the author connects it.
-    b.place('contact.form', { eyebrow: '', lead: 'Say what you would like to ask. A person reads every message and replies within a few days.', endpoint: '', accessKey: '' }, muted)
+    b.place('contact.form', {
+      eyebrow: '',
+      lead: 'Ask about a session or tell us when you’d like to visit.',
+      privacyNotice: ['We use your name, email and message to respond to your enquiry.'],
+      endpoint: '',
+      accessKey: ''
+    }, muted)
   ]),
   pattern({ id: 'newsletter-signup', name: 'Newsletter sign-up', description: 'A sign-up form in a section of its own, at reading width. Not connected to any service until you connect it.', category: 'layout', tags: ['newsletter', 'signup', 'email', 'subscribe', 'mailing list'] }, (b) => {
     // Not connected to any form service until the author connects it.
-    const signup = b.place('block.signup', { endpoint: '', accessKey: '', lead: 'Dates, programmes and stories, once a month. Leave whenever you like.' });
+    const signup = b.place('block.signup', {
+      endpoint: '',
+      accessKey: '',
+      lead: 'Dates, programmes and stories from the hall, once a month.',
+      privacyNotice: ['We use your email address to send this newsletter. You can leave the list at any time.']
+    });
     return [b.place('layout.section', {}, { variant: { tone: 'muted', width: 'reading' }, slots: { content: [signup] } })];
   }),
 
-  pattern({ id: 'fees-and-questions', name: 'Fees and questions', description: 'The options side by side with what each costs, then the questions people ask about fees.', category: 'conversion', tags: ['fees', 'pricing', 'membership', 'tickets', 'faq'] }, (b) => [
+  pattern({ id: 'fees-and-questions', name: 'Fees and questions', description: 'The options side by side with what each includes, then the questions people ask about fees.', category: 'conversion', tags: ['fees', 'pricing', 'membership', 'tickets', 'faq'] }, (b) => [
     // The plans' buttons start as an email to an example address: they go to Contact.
-    b.place('pricing.plans', { lead: 'Ask for a fee and we will explain what it covers.', plans: defaultItems('pricing.plans', 'plans', (_plan, i) => ({ ...planWords(i), actionLink: pageLink('contact') })) }),
+    b.place('pricing.plans', { plans: defaultItems('pricing.plans', 'plans', () => ({ actionLink: pageLink('contact') })) }),
     b.place('faq.list', {
       lead: '',
       heading: 'Questions about fees',
-      items: faq(
-        ['Is there help with the cost?', 'Yes. Tell us what you can manage and we will agree a fee that works. You do not need to explain why.'],
-        ['How do I pay?', 'By card or bank transfer at the start of each month. If a payment is missed we write to you before doing anything else.']
-      )
+      items: feeQuestions()
     }, muted)
   ]),
 
   // Entries of a collection (they show the site's own, once it has some).
+  pattern({ id: 'featured-story', name: 'Story from the hall', description: 'The latest entry on open ground, with its picture beside the words. Pin a story to keep it here.', category: 'content', tags: ['news', 'story', 'post', 'featured'] }, (b) => [
+    b.place('blog.featured', { eyebrow: 'From the hall', moreLabel: 'Read the story', showDateChip: false }, { variant: { layout: 'image-right' } })
+  ]),
   pattern({ id: 'date-rows', name: 'Dates and news', description: "The site's latest entries as ruled date rows with the date first, then a closing call.", category: 'content', tags: ['events', 'news', 'dates', 'list', 'what is on'] }, (b) => [
     b.place('blog.posts', { heading: 'What is on', count: 4 }, { variant: { layout: 'text' } }),
     b.place('cta.banner', closing({ heading: 'Do not miss the next one', lead: 'Ask to hear about new dates as soon as they are set.' }), muted)

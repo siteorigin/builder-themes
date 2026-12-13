@@ -2,7 +2,7 @@
 	"componentId": "blog.posts",
 	"contractVersion": 1,
 	"name": "Posts",
-	"description": "The newest entries of a collection (the blog unless you choose another), filled in automatically, in the layout you choose: Standard, Image left, Image right, Alternating, Grid, Masonry, Featured first or Text only. Each entry shows its title (its link) and, as you choose, its featured image, categories, date, author, excerpt and a Read more cue. Choose a category or tag, and how many to show. Use for a “Latest articles” strip, a list of recent posts, a blog index or “Related posts”. Drafts are left out; on a post’s own page that post is left out, so it works as “Related posts”.",
+	"description": "A live index of published entries. Choose a collection, category or tag and a layout, from compact datelines to a lead story with columns underneath. Each headline links to the article. Let readers narrow the list by department or year, and give them a link to the complete archive. An article’s own page leaves it out of the list.",
 	"category": "content",
 	"tags": [
 		"blog",
@@ -30,20 +30,25 @@
 		"archive",
 		"masonry",
 		"featured first",
-		"text only"
+		"text only",
+		"department",
+		"filter",
+		"year"
 	],
 	"icon": "layout-grid",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 96
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
 			"default": "Recently published",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 180
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -80,9 +85,26 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "The newest pieces first, each with its writer and the day it was published.",
+			"default": "",
 			"multiline": true,
-			"sampleDefault": true
+			"maxLength": 500
+		},
+		"emptyMessage": {
+			"type": "string",
+			"label": "Empty page message",
+			"default": "",
+			"maxLength": 240,
+			"multiline": true,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "headingLevel",
+						"equals": "h1"
+					}
+				}
+			],
+			"description": "Below a page title when no entries match yet. A list inside another page disappears when empty."
 		},
 		"collection": {
 			"type": "string",
@@ -114,6 +136,27 @@
 			"description": "The most entries shown, newest first.",
 			"group": "Entries shown"
 		},
+		"filterBy": {
+			"type": "enum",
+			"label": "Reader filters",
+			"default": "none",
+			"options": [
+				{
+					"value": "none",
+					"label": "None"
+				},
+				{
+					"value": "category",
+					"label": "Department"
+				},
+				{
+					"value": "year",
+					"label": "Year"
+				}
+			],
+			"group": "Entries shown",
+			"description": "Offer a choice when the entries shown have two or more distinct category labels or publication years. An entry with several categories uses the complete label."
+		},
 		"columns": {
 			"type": "enum",
 			"label": "Columns",
@@ -143,6 +186,10 @@
 				{
 					"value": "auto",
 					"label": "Layout default"
+				},
+				{
+					"value": "natural",
+					"label": "Original proportions"
 				},
 				{
 					"value": "16/9",
@@ -203,7 +250,34 @@
 			"type": "string",
 			"label": "Read more wording",
 			"default": "Continue reading",
-			"group": "Each entry shows"
+			"group": "Each entry shows",
+			"maxLength": 80,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showReadMore",
+						"equals": true
+					}
+				}
+			],
+			"description": "A cue under each entry. The headline and the full entry share the same link."
+		},
+		"linkLabel": {
+			"type": "string",
+			"label": "Archive link label",
+			"default": "",
+			"group": "Actions",
+			"maxLength": 96
+		},
+		"link": {
+			"type": "link",
+			"label": "Archive link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
 		},
 		"items": {
 			"type": "list",
@@ -269,7 +343,9 @@
 		"eyebrow",
 		"heading",
 		"lead",
-		"readMoreLabel"
+		"readMoreLabel",
+		"emptyMessage",
+		"linkLabel"
 	],
 	"outline": {
 		"root": {
@@ -330,21 +406,21 @@
 											},
 											"children": [
 												{
-													"kind": "link",
-													"id": "cardTitle",
-													"link": {
-														"$item": "pageLink"
-													},
-													"label": {
-														"$item": "title"
-													},
-													"appearance": "plain"
-												},
-												{
 													"kind": "element",
 													"id": "cardMeta",
 													"tag": "p",
 													"children": [
+														{
+															"kind": "text",
+															"id": "cardCategory",
+															"tag": "span",
+															"text": {
+																"$item": "category"
+															},
+															"when": {
+																"$prop": "showCategories"
+															}
+														},
 														{
 															"kind": "text",
 															"id": "cardMeta-date",
@@ -355,37 +431,20 @@
 															"when": {
 																"$prop": "showDate"
 															}
-														},
-														{
-															"kind": "element",
-															"id": "cardMeta-credit",
-															"tag": "span",
-															"children": [
-																{
-																	"kind": "text",
-																	"id": "cardCategory",
-																	"tag": "span",
-																	"text": {
-																		"$item": "category"
-																	},
-																	"when": {
-																		"$prop": "showCategories"
-																	}
-																},
-																{
-																	"kind": "text",
-																	"id": "cardMeta-byline",
-																	"tag": "span",
-																	"text": {
-																		"$item": "byline"
-																	},
-																	"when": {
-																		"$prop": "showAuthor"
-																	}
-																}
-															]
 														}
 													]
+												},
+												{
+													"kind": "link",
+													"id": "cardTitle",
+													"link": {
+														"$item": "pageLink"
+													},
+													"label": {
+														"$item": "title"
+													},
+													"appearance": "plain",
+													"itemHeading": true
 												},
 												{
 													"kind": "text",
@@ -397,6 +456,17 @@
 													"when": {
 														"$prop": "showExcerpt"
 													}
+												},
+												{
+													"kind": "text",
+													"id": "cardByline",
+													"tag": "p",
+													"text": {
+														"$item": "byline"
+													},
+													"when": {
+														"$prop": "showAuthor"
+													}
 												}
 											]
 										}
@@ -405,6 +475,28 @@
 							]
 						}
 					]
+				},
+				{
+					"kind": "text",
+					"id": "empty",
+					"tag": "p",
+					"text": {
+						"$prop": "emptyMessage"
+					},
+					"unless": {
+						"$prop": "items"
+					}
+				},
+				{
+					"kind": "link",
+					"id": "link",
+					"link": {
+						"$prop": "link"
+					},
+					"label": {
+						"$prop": "linkLabel"
+					},
+					"appearance": "text"
 				}
 			]
 		}
@@ -551,7 +643,7 @@
 		},
 		"cardTitle": {
 			"nodeId": "cardTitle",
-			"label": "Card title",
+			"label": "Headline",
 			"styleControls": [
 				"textStyle",
 				"color"
@@ -583,7 +675,7 @@
 		},
 		"cardReadMore": {
 			"nodeId": "cardReadMore",
-			"label": "Read more",
+			"label": "Read more cue",
 			"styleControls": [
 				"textStyle",
 				"color"
@@ -611,6 +703,29 @@
 			"label": "Entry row",
 			"styleControls": [
 				"paddingBlock"
+			]
+		},
+		"link": {
+			"nodeId": "link",
+			"label": "Archive link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"empty": {
+			"nodeId": "empty",
+			"label": "Empty page message",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"filter": {
+			"nodeId": "filter",
+			"label": "Filter buttons",
+			"styleControls": [
+				"gap"
 			]
 		}
 	},
@@ -662,5 +777,23 @@
 				}
 			}
 		}
-	}
+	},
+	"shownWhen": {
+		"linkLabel": {
+			"parts": [
+				[
+					"root",
+					"link"
+				]
+			]
+		},
+		"emptyMessage": {
+			"has": [
+				"heading"
+			]
+		}
+	},
+	"clippedPictures": [
+		"cardImage"
+	]
 }

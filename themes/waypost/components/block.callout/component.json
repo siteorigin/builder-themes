@@ -2,7 +2,7 @@
 	"componentId": "block.callout",
 	"contractVersion": 1,
 	"name": "Callout box",
-	"description": "A box with an icon, a short heading, a sentence or two and an optional button, for a note, an offer or a next step. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "Set off a short arrival note or practical instruction with an icon, a hairline and an optional button. The line can use any colour from the site.",
 	"category": "conversion",
 	"tags": [
 		"callout",
@@ -25,7 +25,8 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 80
 		},
 		"heading": {
 			"type": "string",
@@ -68,14 +69,15 @@
 		"text": {
 			"type": "string",
 			"label": "Text",
-			"default": "Tell us when you ask for your dates and we will leave the porch light on and your key inside.",
+			"default": "Tell us when you expect to arrive so we can arrange a late key handover.",
 			"multiline": true,
 			"sampleDefault": true
 		},
 		"actionLabel": {
 			"type": "string",
 			"label": "Button label",
-			"default": ""
+			"default": "",
+			"maxLength": 80
 		},
 		"actionLink": {
 			"type": "link",
@@ -84,6 +86,29 @@
 				"type": "none",
 				"target": ""
 			}
+		},
+		"customLine": {
+			"type": "boolean",
+			"label": "Choose the rule colour",
+			"default": false
+		},
+		"lineColour": {
+			"type": "token",
+			"tokenGroup": "color",
+			"default": {
+				"token": "color.brand"
+			},
+			"label": "Rule colour",
+			"description": "A decorative line at the start of the note. The icon and text keep their own colours.",
+			"rules": [
+				{
+					"when": {
+						"prop": "customLine",
+						"equals": true
+					},
+					"effect": "show"
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -206,6 +231,14 @@
 				"paddingInline",
 				"minHeight"
 			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"variantAxes": {
@@ -215,13 +248,26 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Tinted"
+					"label": "Sand"
 				},
 				"muted": {
 					"label": "Soft background"
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "stack",
+			"options": {
+				"stack": {
+					"label": "Icon above"
+				},
+				"beside": {
+					"label": "Icon beside"
 				}
 			}
 		}

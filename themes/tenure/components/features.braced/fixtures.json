@@ -35,7 +35,8 @@
 			]
 		},
 		"variants": {
-			"tone": "inverse"
+			"tone": "inverse",
+			"layout": "default"
 		}
 	},
 	"one-line": {
@@ -81,7 +82,295 @@
 						"target": "https://example.com/"
 					}
 				}
+			],
+			"heading": "Was wir betreuen"
+		},
+		"lang": "de",
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"one-group": {
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-5",
+					"things": "School fees.\nA first home.",
+					"title": "Gifts",
+					"detail": "Decide how much to set aside.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/gifts"
+					}
+				}
 			]
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:weight": 3
+				}
+			}
+		}
+	},
+	"eight-services": {
+		"variants": {
+			"tone": "muted",
+			"layout": "index"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"things": "Your home.\nThe flat you rent out.",
+					"title": "Property",
+					"detail": "Bring both mortgage statements.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/home"
+					}
+				},
+				{
+					"id": "item-2",
+					"things": "Shares in the company.\nThe partnership agreement.",
+					"title": "A change of ownership",
+					"detail": "Who will take over when you leave?",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/business"
+					}
+				},
+				{
+					"id": "item-3",
+					"things": "The pension you pay into.\nThe one from your first job.",
+					"title": "Retirement planning",
+					"detail": "Bring any letters from former employers.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/pension"
+					}
+				},
+				{
+					"id": "item-4",
+					"things": "Your mother’s piano.\nThe photographs in the attic.",
+					"title": "Personal wishes",
+					"detail": "Include the names that go with the photographs.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/wishes"
+					}
+				},
+				{
+					"id": "item-5",
+					"things": "School fees.\nA first home.",
+					"title": "Gifts",
+					"detail": "Decide how much to set aside.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/gifts"
+					}
+				},
+				{
+					"id": "item-6",
+					"things": "The will.\nA note to the executors.",
+					"title": "Estate planning",
+					"detail": "We work alongside your solicitor.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/will"
+					}
+				},
+				{
+					"id": "item-7",
+					"things": "The family trust.\nNext year’s accounts.",
+					"title": "Trust administration",
+					"detail": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-8",
+					"things": "The renewal notice.\nThe policy schedule.",
+					"title": "Reviewing cover",
+					"detail": "Find the latest copy of each.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/cover"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:weight": 1
+				}
+			}
+		}
+	},
+	"no-details": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "index"
+		},
+		"props": {
+			"heading": "",
+			"items": [
+				{
+					"id": "item-3",
+					"things": "The pension you pay into.\nThe one from your first job.",
+					"title": "Retirement planning",
+					"detail": "Bring any letters from former employers.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/pension"
+					}
+				},
+				{
+					"id": "item-4",
+					"things": "Your mother’s piano.\nThe photographs in the attic.",
+					"title": "Personal wishes",
+					"detail": "Include the names that go with the photographs.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/wishes"
+					}
+				},
+				{
+					"id": "item-5",
+					"things": "School fees.\nA first home.",
+					"title": "Gifts",
+					"detail": "Decide how much to set aside.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/gifts"
+					}
+				}
+			],
+			"showDetails": false
+		}
+	},
+	"partially-written": {
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		},
+		"props": {
+			"heading": "",
+			"items": [
+				{
+					"id": "item-1",
+					"things": "",
+					"title": "Personal wishes",
+					"detail": "Start with the names of those closest to you.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/wishes"
+					}
+				},
+				{
+					"id": "item-2",
+					"things": "The family album.",
+					"title": "",
+					"detail": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"things": "",
+					"title": "",
+					"detail": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"things": "The deeds.\nThe agreement.",
+					"title": "",
+					"detail": "One copy for each of you.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"one-name": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "index"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"things": "",
+					"title": "Our work",
+					"detail": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				}
+			]
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"variants": {
+			"tone": "inverse",
+			"layout": "default"
+		},
+		"props": {
+			"heading": "ما الذي نراجعه معك؟",
+			"items": [
+				{
+					"id": "item-1",
+					"things": "البيت.\nالشقة المؤجرة.",
+					"title": "العقارات",
+					"detail": "نراجع الوثائق معك.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/home"
+					}
+				},
+				{
+					"id": "item-2",
+					"things": "صور العائلة.\nرسائل الأجداد.",
+					"title": "الذكريات",
+					"detail": "اكتب أسماء الأشخاص في الصور.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/family"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:weight": 1.5
+				}
+			}
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"items": []
 		}
 	}
 }

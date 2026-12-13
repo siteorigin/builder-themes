@@ -10,6 +10,7 @@
 	 */
 	import { has } from '../runtime/util.js';
 	import MapFrame from '../runtime/MapFrame.svelte';
+	import { readMap } from '../runtime/map.js';
 
 	let {
 		eyebrow = '',
@@ -21,34 +22,54 @@
 		latitude = '',
 		longitude = '',
 		title = '',
+		inset = false,
+		align = 'center',
+		variant_layout = 'default',
 		variant_tone = 'default',
 		so_text,
+		so_editing = false,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
-	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+
+	// Follow the map's own test. Keep a place to finish the settings in Edit.
+	const shown = $derived(Boolean(so_editing || so_text || readMap({ provider, address, latitude, longitude })));
 </script>
 
-<section
-	class={['map-section', 'so-section', `map-section--tone-${variant_tone}`, so_o?.root, className]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
->
-	<div class={['map-section__inner', so_o?.container]}>
-		{#if hasIntro}
-			<div class={['map-section__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['map-section__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['map-section__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['map-section__lead', so_o?.lead]}>{lead}</p>{/if}
+{#if shown}
+	<section
+		class={[
+			'map-section', 'so-section',
+			`map-section--tone-${variant_tone}`,
+			`map-section--layout-${variant_layout}`,
+			`map-section--align-${align}`,
+			inset && 'map-section--inset',
+			so_o?.root,
+			className
+		]}
+		id={so_id}
+		data-appear={so_appear}
+		data-appear-stagger={so_stagger}
+	>
+		<div class={['map-section__inner', so_o?.container]}>
+			{#if has(eyebrow) || has(heading) || has(lead)}
+				<div class={['map-section__intro', so_o?.intro]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['map-section__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['map-section__heading', so_o?.heading]}>{heading}</svelte:element>
+					{/if}
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['map-section__lead', so_o?.lead]}>{lead}</p>{/if}
+				</div>
+			{/if}
+			<div class={['map-section__media', so_o?.media]}>
+				<MapFrame {provider} {address} {latitude} {longitude} {title} class={['map-section__map', so_o?.frame]} />
 			</div>
-		{/if}
-		<MapFrame {provider} {address} {latitude} {longitude} {title} class={['map-section__map', so_o?.frame]} />
-	</div>
-</section>
+		</div>
+	</section>
+{/if}
 
 <style>
 	/*
@@ -68,5 +89,25 @@
 	:where(.map-section--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+
+	:where(.map-section__inner) {
+		--map-split: 4;
+	}
+	@media (min-width: 768px) {
+		:where(.map-section--layout-split .map-section__inner, .map-section--layout-media-first .map-section__inner) {
+			display: flex;
+		}
+		:where(.map-section__inner > .map-section__intro) {
+			flex: var(--map-split) 1 0;
+			min-width: 0;
+		}
+		:where(.map-section__inner > .map-section__media) {
+			flex: calc(12 - var(--map-split)) 1 0;
+			min-width: 0;
+		}
+		:where(.map-section--layout-media-first .map-section__intro) {
+			order: 1;
+		}
 	}
 </style>

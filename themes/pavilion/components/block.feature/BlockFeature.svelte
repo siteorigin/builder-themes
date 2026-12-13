@@ -12,13 +12,16 @@
 	let {
 		icon = 'clock',
 		image = { src: null, alt: '' },
-		title = 'Saturday walking group',
+		title = 'Community garden',
 		headingLevel = 'h3',
-		badge = 'Weekly',
-		description = 'A relaxed two-hour walk with tea afterwards. Meet at the hall at ten; all paces are welcome.',
+		badge = 'Saturdays',
+		description = 'Help plant and pick vegetables behind the hall from 10:00 to 13:00. Gloves and tools are in the shed.',
 		linkLabel = '',
 		link = null,
+		pictureShape = 'landscape',
 		variant_tone = 'default',
+		variant_layout = 'default',
+		so_editing = false,
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -30,31 +33,42 @@
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
+	const linked = $derived(has(link) && has(linkLabel));
+	const hasCopy = $derived(has(title) || has(badge) || has(description) || linked);
 </script>
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
-<div class={['feature', `feature--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+{#if hasCopy || has(image) || so_editing}
+<div class={['feature', `feature--layout-${variant_layout}`, `feature--picture-${pictureShape}`, `feature--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	{#if has(image)}
 		<div class="feature__media"><SoImage {image} eager={so_eager} sizes="auto, 100vw" class={['feature__image', so_o?.image]} /></div>
-	{:else if has(icon)}
+	{:else if has(icon) && hasCopy}
 		<SoIcon name={icon} class={['feature__icon', so_o?.icon]} />
 	{/if}
-	{#if has(title)}
-		<svelte:element this={headingLevel} data-so-text={so_text?.('title')} class={['feature__title', so_o?.title]}>{title}</svelte:element>
-	{/if}
-	{#if has(badge)}<p data-so-text={so_text?.('badge')} class={['feature__badge', so_o?.badge]}>{badge}</p>{/if}
-	{#if has(description)}<p data-so-text={so_text?.('description')} class={['feature__description', so_o?.description]}>{@render prose(description)}</p>{/if}
-	{#if has(link) && has(linkLabel)}
-		<div class="feature__foot">
-			<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['feature__link', so_o?.link]}>{linkLabel}</SoLink>
+	{#if hasCopy}
+		<div class="feature__copy">
+			{#if has(title)}
+				<svelte:element this={headingLevel} data-so-text={so_text?.('title')} class={['feature__title', so_o?.title]}>{title}</svelte:element>
+			{/if}
+			{#if has(badge)}<p data-so-text={so_text?.('badge')} class={['feature__badge', so_o?.badge]}>{badge}</p>{/if}
+			{#if has(description)}<p data-so-text={so_text?.('description')} class={['feature__description', so_o?.description]}>{@render prose(description)}</p>{/if}
+			{#if linked}
+				<div class="feature__foot">
+					<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['feature__link', so_o?.link]}>{linkLabel}</SoLink>
+				</div>
+			{/if}
 		</div>
 	{/if}
 </div>
+{/if}
 
 <style>
 	/* One ruled panel: a white surface on a hairline, no shadow. The muted and dark tones keep the same edge and size. */
 	.feature {
+		--feature-picture: 35;
+		min-width: 0;
+		overflow-wrap: anywhere;
 		display: flex;
 		flex-direction: column;
 		flex-grow: 1;
@@ -75,8 +89,32 @@
 		color: var(--so-color-on-inverse);
 	}
 
+	.feature__copy {
+		display: contents;
+	}
+	/* These are blocks in a slot. The width available to the block, including a narrow grid cell
+	   on a desktop, decides whether there is room for the picture beside the words. */
+	.feature:where(.feature--layout-beside) {
+		flex-flow: row wrap;
+		align-items: center;
+		column-gap: var(--so-space-lg);
+	}
+	:where(.feature--layout-beside) .feature__media {
+		flex: 1 1 max(12rem, calc((100% - var(--so-space-lg)) * var(--feature-picture) / 100));
+	}
+	:where(.feature--layout-beside) .feature__copy {
+		flex: 999 1 16rem;
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		gap: inherit;
+	}
+	:where(.feature--layout-beside) :global(.feature__icon) {
+		align-self: start;
+	}
 	/* The picture, framed inside the panel; its corners one step tighter than the panel's. */
 	.feature__media {
+		min-width: 0;
 		overflow: clip;
 		border-radius: var(--so-radius-sm);
 		background: var(--so-color-surface-alt);
@@ -85,6 +123,12 @@
 		width: 100%;
 		aspect-ratio: 3 / 2;
 		object-fit: cover;
+	}
+	:where(.feature--picture-square .feature__media) :global(.feature__image) {
+		aspect-ratio: 1;
+	}
+	:where(.feature--picture-wide .feature__media) :global(.feature__image) {
+		aspect-ratio: 2 / 1;
 	}
 	/* Without a picture: a plain icon in the brand colour, never in a tinted tile. */
 	:where(.feature) :global(.feature__icon) {
@@ -97,6 +141,7 @@
 	.feature__badge {
 		order: -1;
 		align-self: start;
+		max-width: 100%;
 		padding-block: var(--so-space-2xs);
 		padding-inline: var(--so-space-xs);
 		border-radius: var(--so-radius-sm);

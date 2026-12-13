@@ -11,6 +11,109 @@
 			"address": "1 Example Street, Example Town",
 			"title": "A short title for the map",
 			"caption": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "default"
+		}
+	},
+	"with-contact": {
+		"variants": {
+			"layout": "beside",
+			"tone": "card"
+		},
+		"props": {
+			"provider": "openstreetmap",
+			"address": "Market Hall, Victoria Street",
+			"latitude": "51.4545",
+			"longitude": "-2.5879",
+			"title": "Collection counter at Market Hall",
+			"linkLabel": "Ask about collection",
+			"link": {
+				"type": "email",
+				"target": "orders@example.com"
+			},
+			"label": "Collect an order",
+			"caption": "Bring the order number to the side entrance by the flower stall."
+		}
+	},
+	"above": {
+		"variants": {
+			"layout": "above",
+			"tone": "inverse"
+		},
+		"props": {
+			"provider": "google",
+			"title": "Market Hall",
+			"address": "Market Hall, Victoria Street",
+			"label": "Collect an order",
+			"caption": "Bring the order number to the side entrance by the flower stall."
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"variants": {
+			"tone": "campaign",
+			"layout": "beside"
+		},
+		"props": {
+			"provider": "google",
+			"title": "مدخل المتجر",
+			"address": "السوق، المدخل الرئيسي",
+			"linkLabel": "اسأل عن الطلب",
+			"link": {
+				"type": "email",
+				"target": "orders@example.com"
+			},
+			"label": "استلام طلبك",
+			"caption": "ادخل من الباب المجاور لمحل الزهور."
+		}
+	},
+	"just-frame": {
+		"variants": {
+			"layout": "beside",
+			"tone": "card"
+		},
+		"props": {
+			"provider": "openstreetmap",
+			"address": "Market Hall, Victoria Street",
+			"latitude": "51.4545",
+			"longitude": "-2.5879",
+			"title": "Collection counter at Market Hall",
+			"linkLabel": "Email the shop"
+		}
+	},
+	"alternative-only": {
+		"variants": {
+			"layout": "beside",
+			"tone": "campaign"
+		},
+		"props": {
+			"linkLabel": "Ask about collection",
+			"link": {
+				"type": "email",
+				"target": "orders@example.com"
+			},
+			"label": "Collect an order",
+			"caption": "Bring the order number to the side entrance by the flower stall."
+		}
+	},
+	"address-only": {
+		"variants": {
+			"tone": "card",
+			"layout": "beside"
+		},
+		"props": {
+			"address": "Market Hall, Victoria Street",
+			"caption": "Bring the order number to the side entrance by the flower stall.",
+			"label": "Collect from the shop"
+		}
+	},
+	"half-a-pin": {
+		"props": {
+			"latitude": "51.4",
+			"address": "Market Hall",
+			"caption": "The counter is inside the market."
 		}
 	}
 }

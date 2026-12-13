@@ -1,4 +1,1798 @@
 {
+	"week": {
+		"props": {
+			"eyebrow": "Open Hands Initiative",
+			"heading": "This week at the hall",
+			"lead": "Come along to Millbrook Community Hall on Cedar Lane. If you want to help in the kitchen, we start at ten on Wednesday.",
+			"caption": "Weekly sessions at Millbrook Community Hall"
+		},
+		"variants": {
+			"layout": "beside",
+			"tone": "muted",
+			"treatment": "striped"
+		}
+	},
+	"groups": {
+		"props": {
+			"caption": "Where and when to join us",
+			"table": {
+				"columns": [
+					{
+						"id": "c0",
+						"label": "Session"
+					},
+					{
+						"id": "c1",
+						"label": "Day"
+					},
+					{
+						"id": "c2",
+						"label": "Time",
+						"align": "end"
+					},
+					{
+						"id": "c3",
+						"label": "Where"
+					},
+					{
+						"id": "c4",
+						"label": "What to bring"
+					},
+					{
+						"id": "c5",
+						"label": "Arrive by",
+						"align": "center"
+					},
+					{
+						"id": "c6",
+						"label": "Questions"
+					}
+				],
+				"rows": [
+					{
+						"id": "r0",
+						"groupColumnId": "c0",
+						"cells": {
+							"c0": [
+								{
+									"text": "At the hall"
+								}
+							],
+							"c1": [],
+							"c2": [],
+							"c3": [],
+							"c4": [],
+							"c5": [],
+							"c6": []
+						}
+					},
+					{
+						"id": "r1",
+						"cells": {
+							"c0": [
+								{
+									"text": "Shared table"
+								}
+							],
+							"c1": [
+								{
+									"text": "Wednesday"
+								}
+							],
+							"c2": [
+								{
+									"text": "12:00–14:00"
+								}
+							],
+							"c3": [
+								{
+									"text": "Main hall"
+								}
+							],
+							"c4": [
+								{
+									"text": "Come as you are"
+								}
+							],
+							"c5": [
+								{
+									"text": "Noon"
+								}
+							],
+							"c6": [
+								{
+									"text": "Ask about lunch",
+									"link": {
+										"type": "email",
+										"target": "hello@openhands.example"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "r2",
+						"cells": {
+							"c0": [
+								{
+									"text": "Repair workshop"
+								}
+							],
+							"c1": [
+								{
+									"text": "Thursday"
+								}
+							],
+							"c2": [
+								{
+									"text": "18:00–20:30"
+								}
+							],
+							"c3": [
+								{
+									"text": "Repair benches"
+								}
+							],
+							"c4": [
+								{
+									"text": "One small item to mend"
+								}
+							],
+							"c5": [
+								{
+									"text": "18:00"
+								}
+							],
+							"c6": [
+								{
+									"text": "Ask about repairs",
+									"link": {
+										"type": "email",
+										"target": "hello@openhands.example"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "r3",
+						"groupColumnId": "c0",
+						"cells": {
+							"c0": [
+								{
+									"text": "Outside in the garden and by the tool shed on the far side of Millbrook Community Hall"
+								}
+							],
+							"c1": [],
+							"c2": [],
+							"c3": [],
+							"c4": [],
+							"c5": [],
+							"c6": []
+						}
+					},
+					{
+						"id": "r4",
+						"cells": {
+							"c0": [
+								{
+									"text": "Garden day"
+								}
+							],
+							"c1": [
+								{
+									"text": "Saturday"
+								}
+							],
+							"c2": [
+								{
+									"text": "10:00–13:00"
+								}
+							],
+							"c3": [
+								{
+									"text": "Raised beds"
+								}
+							],
+							"c4": [
+								{
+									"text": "A pair of gloves"
+								}
+							],
+							"c5": [
+								{
+									"text": "10:00"
+								}
+							],
+							"c6": [
+								{
+									"text": "Ask about the garden",
+									"link": {
+										"type": "email",
+										"target": "hello@openhands.example"
+									}
+								}
+							]
+						}
+					}
+				]
+			}
+		},
+		"variants": {
+			"treatment": "brand"
+		}
+	},
+	"links": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "c0",
+						"label": "Session"
+					},
+					{
+						"id": "c1",
+						"label": "Find out more"
+					},
+					{
+						"id": "c2",
+						"label": "Get in touch"
+					}
+				],
+				"rows": [
+					{
+						"id": "r0",
+						"cells": {
+							"c0": [
+								{
+									"text": "Shared table",
+									"link": {
+										"type": "url",
+										"target": "https://example.org/table"
+									}
+								}
+							],
+							"c1": [
+								{
+									"text": "Read the menu",
+									"link": {
+										"type": "url",
+										"target": "https://example.org/menu"
+									}
+								}
+							],
+							"c2": [
+								{
+									"text": "+1 555 0134",
+									"link": {
+										"type": "tel",
+										"target": "+15550134"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "r1",
+						"cells": {
+							"c0": [
+								{
+									"text": "Repair workshop"
+								}
+							],
+							"c1": [
+								{
+									"text": "See "
+								},
+								{
+									"text": "what we can fix",
+									"link": {
+										"type": "url",
+										"target": "https://example.org/repairs"
+									}
+								},
+								{
+									"text": " before bringing an item."
+								}
+							],
+							"c2": [
+								{
+									"text": "hello@openhands.example",
+									"link": {
+										"type": "email",
+										"target": "hello@openhands.example"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "r2",
+						"cells": {
+							"c0": [
+								{
+									"text": "Garden day"
+								}
+							],
+							"c1": [
+								{
+									"text": "Ask us ",
+									"strong": true
+								},
+								{
+									"text": "about the seed swap.",
+									"em": true
+								}
+							],
+							"c2": [
+								{
+									"text": "Send a message",
+									"link": {
+										"type": "email",
+										"target": "hello@openhands.example"
+									}
+								}
+							]
+						}
+					}
+				]
+			},
+			"caption": "Ways to get in touch"
+		},
+		"variants": {
+			"treatment": "striped"
+		}
+	},
+	"rtl": {
+		"props": {
+			"heading": "برنامج الأسبوع",
+			"caption": "موعد اللقاء",
+			"table": {
+				"columns": [
+					{
+						"id": "c0",
+						"label": "الجلسة"
+					},
+					{
+						"id": "c1",
+						"label": "اليوم"
+					},
+					{
+						"id": "c2",
+						"label": "الوقت",
+						"align": "end"
+					},
+					{
+						"id": "c3",
+						"label": "ملاحظات"
+					}
+				],
+				"rows": [
+					{
+						"id": "r0",
+						"groupColumnId": "c0",
+						"cells": {
+							"c0": [
+								{
+									"text": "في القاعة"
+								}
+							],
+							"c1": [],
+							"c2": [],
+							"c3": []
+						}
+					},
+					{
+						"id": "r1",
+						"cells": {
+							"c0": [
+								{
+									"text": "الغداء"
+								}
+							],
+							"c1": [
+								{
+									"text": "الأربعاء"
+								}
+							],
+							"c2": [
+								{
+									"text": "١٢:٠٠–١٤:٠٠"
+								}
+							],
+							"c3": [
+								{
+									"text": "راسلنا",
+									"link": {
+										"type": "email",
+										"target": "hello@openhands.example"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "r2",
+						"cells": {
+							"c0": [
+								{
+									"text": "ورشة الإصلاح"
+								}
+							],
+							"c1": [
+								{
+									"text": "الخميس"
+								}
+							],
+							"c2": [
+								{
+									"text": "١٨:٠٠–٢٠:٣٠"
+								}
+							],
+							"c3": [
+								{
+									"text": "أحضر شيئاً لإصلاحه"
+								}
+							]
+						}
+					},
+					{
+						"id": "r3",
+						"groupColumnId": "c0",
+						"cells": {
+							"c0": [
+								{
+									"text": "في الحديقة"
+								}
+							],
+							"c1": [],
+							"c2": [],
+							"c3": []
+						}
+					},
+					{
+						"id": "r4",
+						"cells": {
+							"c0": [
+								{
+									"text": "زراعة"
+								}
+							],
+							"c1": [
+								{
+									"text": "السبت"
+								}
+							],
+							"c2": [
+								{
+									"text": "١٠:٠٠–١٣:٠٠"
+								}
+							],
+							"c3": [
+								{
+									"text": "أحضر القفازات"
+								}
+							]
+						}
+					}
+				]
+			}
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "beside",
+			"density": "compact"
+		}
+	},
+	"one-row": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "c0",
+						"label": "Session"
+					},
+					{
+						"id": "c1",
+						"label": "Day"
+					},
+					{
+						"id": "c2",
+						"label": "Time"
+					}
+				],
+				"rows": [
+					{
+						"id": "r0",
+						"cells": {
+							"c0": [
+								{
+									"text": "Shared table"
+								}
+							],
+							"c1": [
+								{
+									"text": "Wednesday"
+								}
+							],
+							"c2": [
+								{
+									"text": "12:00–14:00"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"one-column": {
+		"props": {
+			"caption": "Bring these to the hall",
+			"table": {
+				"columns": [
+					{
+						"id": "c0",
+						"label": "What to bring"
+					}
+				],
+				"rows": [
+					{
+						"id": "r0",
+						"cells": {
+							"c0": [
+								{
+									"text": "A tea towel"
+								}
+							]
+						}
+					},
+					{
+						"id": "r1",
+						"cells": {
+							"c0": [
+								{
+									"text": "An apron"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"no-rows": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "c0",
+						"label": "Session"
+					},
+					{
+						"id": "c1",
+						"label": "Day"
+					},
+					{
+						"id": "c2",
+						"label": "Time"
+					}
+				],
+				"rows": []
+			},
+			"emptyText": "We’ll put up the next dates here."
+		}
+	},
+	"no-message": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "c0",
+						"label": "Session"
+					},
+					{
+						"id": "c1",
+						"label": "Time"
+					}
+				],
+				"rows": []
+			},
+			"emptyText": ""
+		}
+	},
+	"no-pin": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "c0",
+						"label": "Session"
+					},
+					{
+						"id": "c1",
+						"label": "Day"
+					},
+					{
+						"id": "c2",
+						"label": "Time",
+						"align": "end"
+					},
+					{
+						"id": "c3",
+						"label": "Where"
+					},
+					{
+						"id": "c4",
+						"label": "What to bring"
+					},
+					{
+						"id": "c5",
+						"label": "Arrive by",
+						"align": "center"
+					},
+					{
+						"id": "c6",
+						"label": "Questions"
+					}
+				],
+				"rows": [
+					{
+						"id": "r0",
+						"groupColumnId": "c0",
+						"cells": {
+							"c0": [
+								{
+									"text": "At the hall"
+								}
+							],
+							"c1": [],
+							"c2": [],
+							"c3": [],
+							"c4": [],
+							"c5": [],
+							"c6": []
+						}
+					},
+					{
+						"id": "r1",
+						"cells": {
+							"c0": [
+								{
+									"text": "Shared table"
+								}
+							],
+							"c1": [
+								{
+									"text": "Wednesday"
+								}
+							],
+							"c2": [
+								{
+									"text": "12:00–14:00"
+								}
+							],
+							"c3": [
+								{
+									"text": "Main hall"
+								}
+							],
+							"c4": [
+								{
+									"text": "Come as you are"
+								}
+							],
+							"c5": [
+								{
+									"text": "Noon"
+								}
+							],
+							"c6": [
+								{
+									"text": "Ask about lunch",
+									"link": {
+										"type": "email",
+										"target": "hello@openhands.example"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "r2",
+						"cells": {
+							"c0": [
+								{
+									"text": "Repair workshop"
+								}
+							],
+							"c1": [
+								{
+									"text": "Thursday"
+								}
+							],
+							"c2": [
+								{
+									"text": "18:00–20:30"
+								}
+							],
+							"c3": [
+								{
+									"text": "Repair benches"
+								}
+							],
+							"c4": [
+								{
+									"text": "One small item to mend"
+								}
+							],
+							"c5": [
+								{
+									"text": "18:00"
+								}
+							],
+							"c6": [
+								{
+									"text": "Ask about repairs",
+									"link": {
+										"type": "email",
+										"target": "hello@openhands.example"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "r3",
+						"groupColumnId": "c0",
+						"cells": {
+							"c0": [
+								{
+									"text": "Outside in the garden and by the tool shed on the far side of Millbrook Community Hall"
+								}
+							],
+							"c1": [],
+							"c2": [],
+							"c3": [],
+							"c4": [],
+							"c5": [],
+							"c6": []
+						}
+					},
+					{
+						"id": "r4",
+						"cells": {
+							"c0": [
+								{
+									"text": "Garden day"
+								}
+							],
+							"c1": [
+								{
+									"text": "Saturday"
+								}
+							],
+							"c2": [
+								{
+									"text": "10:00–13:00"
+								}
+							],
+							"c3": [
+								{
+									"text": "Raised beds"
+								}
+							],
+							"c4": [
+								{
+									"text": "A pair of gloves"
+								}
+							],
+							"c5": [
+								{
+									"text": "10:00"
+								}
+							],
+							"c6": [
+								{
+									"text": "Ask about the garden",
+									"link": {
+										"type": "email",
+										"target": "hello@openhands.example"
+									}
+								}
+							]
+						}
+					}
+				]
+			},
+			"rowHeaders": false
+		}
+	},
+	"narrow": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "c0",
+						"label": "Session"
+					},
+					{
+						"id": "c1",
+						"label": "Find out more"
+					},
+					{
+						"id": "c2",
+						"label": "Get in touch"
+					}
+				],
+				"rows": [
+					{
+						"id": "r0",
+						"cells": {
+							"c0": [
+								{
+									"text": "Shared table",
+									"link": {
+										"type": "url",
+										"target": "https://example.org/table"
+									}
+								}
+							],
+							"c1": [
+								{
+									"text": "Read the menu",
+									"link": {
+										"type": "url",
+										"target": "https://example.org/menu"
+									}
+								}
+							],
+							"c2": [
+								{
+									"text": "+1 555 0134",
+									"link": {
+										"type": "tel",
+										"target": "+15550134"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "r1",
+						"cells": {
+							"c0": [
+								{
+									"text": "Repair workshop"
+								}
+							],
+							"c1": [
+								{
+									"text": "See "
+								},
+								{
+									"text": "what we can fix",
+									"link": {
+										"type": "url",
+										"target": "https://example.org/repairs"
+									}
+								},
+								{
+									"text": " before bringing an item."
+								}
+							],
+							"c2": [
+								{
+									"text": "hello@openhands.example",
+									"link": {
+										"type": "email",
+										"target": "hello@openhands.example"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "r2",
+						"cells": {
+							"c0": [
+								{
+									"text": "Garden day"
+								}
+							],
+							"c1": [
+								{
+									"text": "Ask us ",
+									"strong": true
+								},
+								{
+									"text": "about the seed swap.",
+									"em": true
+								}
+							],
+							"c2": [
+								{
+									"text": "Send a message",
+									"link": {
+										"type": "email",
+										"target": "hello@openhands.example"
+									}
+								}
+							]
+						}
+					}
+				]
+			},
+			"caption": "A long caption stays in place and wraps to the available width, even as the columns move."
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "260px"
+				}
+			}
+		}
+	},
+	"thirty-columns": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "c0",
+						"label": "Group"
+					},
+					{
+						"id": "c1",
+						"label": "Week 1"
+					},
+					{
+						"id": "c2",
+						"label": "Week 2"
+					},
+					{
+						"id": "c3",
+						"label": "Week 3"
+					},
+					{
+						"id": "c4",
+						"label": "Week 4"
+					},
+					{
+						"id": "c5",
+						"label": "Week 5"
+					},
+					{
+						"id": "c6",
+						"label": "Week 6"
+					},
+					{
+						"id": "c7",
+						"label": "Week 7"
+					},
+					{
+						"id": "c8",
+						"label": "Week 8"
+					},
+					{
+						"id": "c9",
+						"label": "Week 9"
+					},
+					{
+						"id": "c10",
+						"label": "Week 10"
+					},
+					{
+						"id": "c11",
+						"label": "Week 11"
+					},
+					{
+						"id": "c12",
+						"label": "Week 12"
+					},
+					{
+						"id": "c13",
+						"label": "Week 13"
+					},
+					{
+						"id": "c14",
+						"label": "Week 14"
+					},
+					{
+						"id": "c15",
+						"label": "Week 15"
+					},
+					{
+						"id": "c16",
+						"label": "Week 16"
+					},
+					{
+						"id": "c17",
+						"label": "Week 17"
+					},
+					{
+						"id": "c18",
+						"label": "Week 18"
+					},
+					{
+						"id": "c19",
+						"label": "Week 19"
+					},
+					{
+						"id": "c20",
+						"label": "Week 20"
+					},
+					{
+						"id": "c21",
+						"label": "Week 21"
+					},
+					{
+						"id": "c22",
+						"label": "Week 22"
+					},
+					{
+						"id": "c23",
+						"label": "Week 23"
+					},
+					{
+						"id": "c24",
+						"label": "Week 24"
+					},
+					{
+						"id": "c25",
+						"label": "Week 25"
+					},
+					{
+						"id": "c26",
+						"label": "Week 26"
+					},
+					{
+						"id": "c27",
+						"label": "Week 27"
+					},
+					{
+						"id": "c28",
+						"label": "Week 28"
+					},
+					{
+						"id": "c29",
+						"label": "Week 29"
+					}
+				],
+				"rows": [
+					{
+						"id": "r0",
+						"cells": {
+							"c0": [
+								{
+									"text": "Kitchen"
+								}
+							],
+							"c1": [
+								{
+									"text": "2"
+								}
+							],
+							"c2": [
+								{
+									"text": "3"
+								}
+							],
+							"c3": [
+								{
+									"text": "4"
+								}
+							],
+							"c4": [
+								{
+									"text": "5"
+								}
+							],
+							"c5": [
+								{
+									"text": "6"
+								}
+							],
+							"c6": [
+								{
+									"text": "7"
+								}
+							],
+							"c7": [
+								{
+									"text": "8"
+								}
+							],
+							"c8": [
+								{
+									"text": "9"
+								}
+							],
+							"c9": [
+								{
+									"text": "2"
+								}
+							],
+							"c10": [
+								{
+									"text": "3"
+								}
+							],
+							"c11": [
+								{
+									"text": "4"
+								}
+							],
+							"c12": [
+								{
+									"text": "5"
+								}
+							],
+							"c13": [
+								{
+									"text": "6"
+								}
+							],
+							"c14": [
+								{
+									"text": "7"
+								}
+							],
+							"c15": [
+								{
+									"text": "8"
+								}
+							],
+							"c16": [
+								{
+									"text": "9"
+								}
+							],
+							"c17": [
+								{
+									"text": "2"
+								}
+							],
+							"c18": [
+								{
+									"text": "3"
+								}
+							],
+							"c19": [
+								{
+									"text": "4"
+								}
+							],
+							"c20": [
+								{
+									"text": "5"
+								}
+							],
+							"c21": [
+								{
+									"text": "6"
+								}
+							],
+							"c22": [
+								{
+									"text": "7"
+								}
+							],
+							"c23": [
+								{
+									"text": "8"
+								}
+							],
+							"c24": [
+								{
+									"text": "9"
+								}
+							],
+							"c25": [
+								{
+									"text": "2"
+								}
+							],
+							"c26": [
+								{
+									"text": "3"
+								}
+							],
+							"c27": [
+								{
+									"text": "4"
+								}
+							],
+							"c28": [
+								{
+									"text": "5"
+								}
+							],
+							"c29": [
+								{
+									"text": "6"
+								}
+							]
+						}
+					},
+					{
+						"id": "r1",
+						"cells": {
+							"c0": [
+								{
+									"text": "Workshop"
+								}
+							],
+							"c1": [
+								{
+									"text": "3"
+								}
+							],
+							"c2": [
+								{
+									"text": "4"
+								}
+							],
+							"c3": [
+								{
+									"text": "5"
+								}
+							],
+							"c4": [
+								{
+									"text": "6"
+								}
+							],
+							"c5": [
+								{
+									"text": "7"
+								}
+							],
+							"c6": [
+								{
+									"text": "8"
+								}
+							],
+							"c7": [
+								{
+									"text": "9"
+								}
+							],
+							"c8": [
+								{
+									"text": "2"
+								}
+							],
+							"c9": [
+								{
+									"text": "3"
+								}
+							],
+							"c10": [
+								{
+									"text": "4"
+								}
+							],
+							"c11": [
+								{
+									"text": "5"
+								}
+							],
+							"c12": [
+								{
+									"text": "6"
+								}
+							],
+							"c13": [
+								{
+									"text": "7"
+								}
+							],
+							"c14": [
+								{
+									"text": "8"
+								}
+							],
+							"c15": [
+								{
+									"text": "9"
+								}
+							],
+							"c16": [
+								{
+									"text": "2"
+								}
+							],
+							"c17": [
+								{
+									"text": "3"
+								}
+							],
+							"c18": [
+								{
+									"text": "4"
+								}
+							],
+							"c19": [
+								{
+									"text": "5"
+								}
+							],
+							"c20": [
+								{
+									"text": "6"
+								}
+							],
+							"c21": [
+								{
+									"text": "7"
+								}
+							],
+							"c22": [
+								{
+									"text": "8"
+								}
+							],
+							"c23": [
+								{
+									"text": "9"
+								}
+							],
+							"c24": [
+								{
+									"text": "2"
+								}
+							],
+							"c25": [
+								{
+									"text": "3"
+								}
+							],
+							"c26": [
+								{
+									"text": "4"
+								}
+							],
+							"c27": [
+								{
+									"text": "5"
+								}
+							],
+							"c28": [
+								{
+									"text": "6"
+								}
+							],
+							"c29": [
+								{
+									"text": "7"
+								}
+							]
+						}
+					},
+					{
+						"id": "r2",
+						"cells": {
+							"c0": [
+								{
+									"text": "Garden"
+								}
+							],
+							"c1": [
+								{
+									"text": "4"
+								}
+							],
+							"c2": [
+								{
+									"text": "5"
+								}
+							],
+							"c3": [
+								{
+									"text": "6"
+								}
+							],
+							"c4": [
+								{
+									"text": "7"
+								}
+							],
+							"c5": [
+								{
+									"text": "8"
+								}
+							],
+							"c6": [
+								{
+									"text": "9"
+								}
+							],
+							"c7": [
+								{
+									"text": "2"
+								}
+							],
+							"c8": [
+								{
+									"text": "3"
+								}
+							],
+							"c9": [
+								{
+									"text": "4"
+								}
+							],
+							"c10": [
+								{
+									"text": "5"
+								}
+							],
+							"c11": [
+								{
+									"text": "6"
+								}
+							],
+							"c12": [
+								{
+									"text": "7"
+								}
+							],
+							"c13": [
+								{
+									"text": "8"
+								}
+							],
+							"c14": [
+								{
+									"text": "9"
+								}
+							],
+							"c15": [
+								{
+									"text": "2"
+								}
+							],
+							"c16": [
+								{
+									"text": "3"
+								}
+							],
+							"c17": [
+								{
+									"text": "4"
+								}
+							],
+							"c18": [
+								{
+									"text": "5"
+								}
+							],
+							"c19": [
+								{
+									"text": "6"
+								}
+							],
+							"c20": [
+								{
+									"text": "7"
+								}
+							],
+							"c21": [
+								{
+									"text": "8"
+								}
+							],
+							"c22": [
+								{
+									"text": "9"
+								}
+							],
+							"c23": [
+								{
+									"text": "2"
+								}
+							],
+							"c24": [
+								{
+									"text": "3"
+								}
+							],
+							"c25": [
+								{
+									"text": "4"
+								}
+							],
+							"c26": [
+								{
+									"text": "5"
+								}
+							],
+							"c27": [
+								{
+									"text": "6"
+								}
+							],
+							"c28": [
+								{
+									"text": "7"
+								}
+							],
+							"c29": [
+								{
+									"text": "8"
+								}
+							]
+						}
+					}
+				]
+			},
+			"caption": "Volunteers by week"
+		},
+		"variants": {
+			"density": "compact",
+			"treatment": "striped"
+		}
+	},
+	"row-headings": {
+		"props": {
+			"rowHeaders": true,
+			"table": {
+				"columns": [
+					{
+						"id": "col_item",
+						"label": "Programme"
+					},
+					{
+						"id": "col_1",
+						"label": "Second column",
+						"align": "end"
+					},
+					{
+						"id": "col_2",
+						"label": "Third column"
+					},
+					{
+						"id": "col_3",
+						"label": "Fourth column",
+						"align": "end"
+					},
+					{
+						"id": "col_4",
+						"label": "Fifth column"
+					},
+					{
+						"id": "col_5",
+						"label": "Sixth column",
+						"align": "end"
+					},
+					{
+						"id": "col_6",
+						"label": "Seventh column"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_item": [
+								{
+									"text": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it"
+								}
+							],
+							"col_1": [
+								{
+									"text": "Set a fee"
+								}
+							],
+							"col_2": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_3": [
+								{
+									"text": "Set a fee"
+								}
+							],
+							"col_4": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_5": [
+								{
+									"text": "Set a fee"
+								}
+							],
+							"col_6": [
+								{
+									"text": "A short entry"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Second row"
+								}
+							],
+							"col_1": [
+								{
+									"text": "Set a fee"
+								}
+							],
+							"col_2": [
+								{
+									"text": "Bold",
+									"strong": true
+								},
+								{
+									"text": ", "
+								},
+								{
+									"text": "italic",
+									"em": true
+								},
+								{
+									"text": " and "
+								},
+								{
+									"text": "the full timetable",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/"
+									}
+								}
+							],
+							"col_3": [
+								{
+									"text": "Set a fee"
+								}
+							],
+							"col_4": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_5": [
+								{
+									"text": "Set a fee"
+								}
+							],
+							"col_6": [
+								{
+									"text": "A short entry"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Third row"
+								}
+							],
+							"col_1": [
+								{
+									"text": "Set a fee"
+								}
+							],
+							"col_2": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_3": [
+								{
+									"text": "Set a fee"
+								}
+							],
+							"col_4": [
+								{
+									"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+								}
+							],
+							"col_5": [
+								{
+									"text": "Set a fee"
+								}
+							],
+							"col_6": [
+								{
+									"text": "A short entry"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_4",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Fourth row"
+								}
+							],
+							"col_1": [
+								{
+									"text": "Set a fee"
+								}
+							],
+							"col_2": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_3": [
+								{
+									"text": "Set a fee"
+								}
+							],
+							"col_4": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_5": [
+								{
+									"text": "Set a fee"
+								}
+							],
+							"col_6": [
+								{
+									"text": "A short entry"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_5",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Fifth row"
+								}
+							],
+							"col_1": [
+								{
+									"text": "Set a fee"
+								}
+							],
+							"col_2": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_3": [
+								{
+									"text": "Set a fee"
+								}
+							],
+							"col_4": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_5": [
+								{
+									"text": "Set a fee"
+								}
+							],
+							"col_6": [
+								{
+									"text": "A short entry"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
 	"long-copy": {
 		"props": {
 			"eyebrow": "Short label",
@@ -109,7 +1903,7 @@
 									"text": " and "
 								},
 								{
-									"text": "a link",
+									"text": "the full timetable",
 									"link": {
 										"type": "url",
 										"target": "https://example.com/"
@@ -254,309 +2048,6 @@
 							"col_6": [
 								{
 									"text": "A short entry"
-								}
-							]
-						}
-					}
-				]
-			}
-		}
-	},
-	"row-headings": {
-		"props": {
-			"rowHeaders": true,
-			"table": {
-				"columns": [
-					{
-						"id": "col_item",
-						"label": "Programme"
-					},
-					{
-						"id": "col_1",
-						"label": "Second column",
-						"align": "end"
-					},
-					{
-						"id": "col_2",
-						"label": "Third column"
-					},
-					{
-						"id": "col_3",
-						"label": "Fourth column",
-						"align": "end"
-					},
-					{
-						"id": "col_4",
-						"label": "Fifth column"
-					},
-					{
-						"id": "col_5",
-						"label": "Sixth column",
-						"align": "end"
-					},
-					{
-						"id": "col_6",
-						"label": "Seventh column"
-					}
-				],
-				"rows": [
-					{
-						"id": "row_1",
-						"cells": {
-							"col_item": [
-								{
-									"text": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it"
-								}
-							],
-							"col_1": [
-								{
-									"text": "Set a fee"
-								}
-							],
-							"col_2": [
-								{
-									"text": "A short entry"
-								}
-							],
-							"col_3": [
-								{
-									"text": "Set a fee"
-								}
-							],
-							"col_4": [
-								{
-									"text": "A short entry"
-								}
-							],
-							"col_5": [
-								{
-									"text": "Set a fee"
-								}
-							],
-							"col_6": [
-								{
-									"text": "A short entry"
-								}
-							]
-						}
-					},
-					{
-						"id": "row_2",
-						"cells": {
-							"col_item": [
-								{
-									"text": "Second row"
-								}
-							],
-							"col_1": [
-								{
-									"text": "Set a fee"
-								}
-							],
-							"col_2": [
-								{
-									"text": "Bold",
-									"strong": true
-								},
-								{
-									"text": ", "
-								},
-								{
-									"text": "italic",
-									"em": true
-								},
-								{
-									"text": " and "
-								},
-								{
-									"text": "a link",
-									"link": {
-										"type": "url",
-										"target": "https://example.com/"
-									}
-								}
-							],
-							"col_3": [
-								{
-									"text": "Set a fee"
-								}
-							],
-							"col_4": [
-								{
-									"text": "A short entry"
-								}
-							],
-							"col_5": [
-								{
-									"text": "Set a fee"
-								}
-							],
-							"col_6": [
-								{
-									"text": "A short entry"
-								}
-							]
-						}
-					},
-					{
-						"id": "row_3",
-						"cells": {
-							"col_item": [
-								{
-									"text": "Third row"
-								}
-							],
-							"col_1": [
-								{
-									"text": "Set a fee"
-								}
-							],
-							"col_2": [
-								{
-									"text": "A short entry"
-								}
-							],
-							"col_3": [
-								{
-									"text": "Set a fee"
-								}
-							],
-							"col_4": [
-								{
-									"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
-								}
-							],
-							"col_5": [
-								{
-									"text": "Set a fee"
-								}
-							],
-							"col_6": [
-								{
-									"text": "A short entry"
-								}
-							]
-						}
-					},
-					{
-						"id": "row_4",
-						"cells": {
-							"col_item": [
-								{
-									"text": "Fourth row"
-								}
-							],
-							"col_1": [
-								{
-									"text": "Set a fee"
-								}
-							],
-							"col_2": [
-								{
-									"text": "A short entry"
-								}
-							],
-							"col_3": [
-								{
-									"text": "Set a fee"
-								}
-							],
-							"col_4": [
-								{
-									"text": "A short entry"
-								}
-							],
-							"col_5": [
-								{
-									"text": "Set a fee"
-								}
-							],
-							"col_6": [
-								{
-									"text": "A short entry"
-								}
-							]
-						}
-					},
-					{
-						"id": "row_5",
-						"cells": {
-							"col_item": [
-								{
-									"text": "Fifth row"
-								}
-							],
-							"col_1": [
-								{
-									"text": "Set a fee"
-								}
-							],
-							"col_2": [
-								{
-									"text": "A short entry"
-								}
-							],
-							"col_3": [
-								{
-									"text": "Set a fee"
-								}
-							],
-							"col_4": [
-								{
-									"text": "A short entry"
-								}
-							],
-							"col_5": [
-								{
-									"text": "Set a fee"
-								}
-							],
-							"col_6": [
-								{
-									"text": "A short entry"
-								}
-							]
-						}
-					}
-				]
-			}
-		}
-	},
-	"one-row": {
-		"props": {
-			"table": {
-				"columns": [
-					{
-						"id": "col_item",
-						"label": "Programme"
-					},
-					{
-						"id": "col_when",
-						"label": "When"
-					},
-					{
-						"id": "col_price",
-						"label": "Fee",
-						"align": "end"
-					}
-				],
-				"rows": [
-					{
-						"id": "row_1",
-						"cells": {
-							"col_item": [
-								{
-									"text": "First programme"
-								}
-							],
-							"col_when": [
-								{
-									"text": "Day and time"
-								}
-							],
-							"col_price": [
-								{
-									"text": "Set a fee"
 								}
 							]
 						}
@@ -567,31 +2058,334 @@
 	},
 	"table-only": {
 		"props": {
-			"eyebrow": "",
 			"heading": "",
-			"lead": "",
-			"caption": ""
-		}
-	},
-	"no-rows": {
-		"props": {
 			"table": {
 				"columns": [
 					{
-						"id": "col_item",
-						"label": "Programme"
+						"id": "c0",
+						"label": "Session"
 					},
 					{
-						"id": "col_when",
-						"label": "When"
+						"id": "c1",
+						"label": "Day"
 					},
 					{
-						"id": "col_price",
-						"label": "Fee",
+						"id": "c2",
+						"label": "Time",
 						"align": "end"
 					}
 				],
-				"rows": []
+				"rows": [
+					{
+						"id": "r0",
+						"cells": {
+							"c0": [
+								{
+									"text": "Shared table"
+								}
+							],
+							"c1": [
+								{
+									"text": "Wednesday"
+								}
+							],
+							"c2": [
+								{
+									"text": "12:00–14:00"
+								}
+							]
+						}
+					},
+					{
+						"id": "r1",
+						"cells": {
+							"c0": [
+								{
+									"text": "Repair workshop"
+								}
+							],
+							"c1": [
+								{
+									"text": "Thursday"
+								}
+							],
+							"c2": [
+								{
+									"text": "18:00–20:30"
+								}
+							]
+						}
+					},
+					{
+						"id": "r2",
+						"cells": {
+							"c0": [
+								{
+									"text": "Garden day"
+								}
+							],
+							"c1": [
+								{
+									"text": "Saturday"
+								}
+							],
+							"c2": [
+								{
+									"text": "10:00–13:00"
+								}
+							]
+						}
+					}
+				]
+			}
+		},
+		"variants": {
+			"layout": "beside"
+		}
+	},
+	"centered": {
+		"props": {
+			"eyebrow": "Open Hands Initiative",
+			"heading": "This week at the hall",
+			"lead": "Come along to Millbrook Community Hall on Cedar Lane. If you want to help in the kitchen, we start at ten on Wednesday.",
+			"caption": "Drop-in sessions"
+		},
+		"variants": {
+			"layout": "centered",
+			"tone": "inverse",
+			"treatment": "brand"
+		}
+	},
+	"every-control": {
+		"props": {
+			"eyebrow": "Open Hands Initiative",
+			"heading": "This week at the hall",
+			"lead": "Come along to Millbrook Community Hall on Cedar Lane. If you want to help in the kitchen, we start at ten on Wednesday.",
+			"table": {
+				"columns": [
+					{
+						"id": "c0",
+						"label": "Session"
+					},
+					{
+						"id": "c1",
+						"label": "Day"
+					},
+					{
+						"id": "c2",
+						"label": "Time",
+						"align": "end"
+					},
+					{
+						"id": "c3",
+						"label": "Where"
+					},
+					{
+						"id": "c4",
+						"label": "What to bring"
+					},
+					{
+						"id": "c5",
+						"label": "Arrive by",
+						"align": "center"
+					},
+					{
+						"id": "c6",
+						"label": "Questions"
+					}
+				],
+				"rows": [
+					{
+						"id": "r0",
+						"groupColumnId": "c0",
+						"cells": {
+							"c0": [
+								{
+									"text": "At the hall"
+								}
+							],
+							"c1": [],
+							"c2": [],
+							"c3": [],
+							"c4": [],
+							"c5": [],
+							"c6": []
+						}
+					},
+					{
+						"id": "r1",
+						"cells": {
+							"c0": [
+								{
+									"text": "Shared table"
+								}
+							],
+							"c1": [
+								{
+									"text": "Wednesday"
+								}
+							],
+							"c2": [
+								{
+									"text": "12:00–14:00"
+								}
+							],
+							"c3": [
+								{
+									"text": "Main hall"
+								}
+							],
+							"c4": [
+								{
+									"text": "Come as you are"
+								}
+							],
+							"c5": [
+								{
+									"text": "Noon"
+								}
+							],
+							"c6": [
+								{
+									"text": "Ask about lunch",
+									"link": {
+										"type": "email",
+										"target": "hello@openhands.example"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "r2",
+						"cells": {
+							"c0": [
+								{
+									"text": "Repair workshop"
+								}
+							],
+							"c1": [
+								{
+									"text": "Thursday"
+								}
+							],
+							"c2": [
+								{
+									"text": "18:00–20:30"
+								}
+							],
+							"c3": [
+								{
+									"text": "Repair benches"
+								}
+							],
+							"c4": [
+								{
+									"text": "One small item to mend"
+								}
+							],
+							"c5": [
+								{
+									"text": "18:00"
+								}
+							],
+							"c6": [
+								{
+									"text": "Ask about repairs",
+									"link": {
+										"type": "email",
+										"target": "hello@openhands.example"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "r3",
+						"groupColumnId": "c0",
+						"cells": {
+							"c0": [
+								{
+									"text": "Outside in the garden and by the tool shed on the far side of Millbrook Community Hall"
+								}
+							],
+							"c1": [],
+							"c2": [],
+							"c3": [],
+							"c4": [],
+							"c5": [],
+							"c6": []
+						}
+					},
+					{
+						"id": "r4",
+						"cells": {
+							"c0": [
+								{
+									"text": "Garden day"
+								}
+							],
+							"c1": [
+								{
+									"text": "Saturday"
+								}
+							],
+							"c2": [
+								{
+									"text": "10:00–13:00"
+								}
+							],
+							"c3": [
+								{
+									"text": "Raised beds"
+								}
+							],
+							"c4": [
+								{
+									"text": "A pair of gloves"
+								}
+							],
+							"c5": [
+								{
+									"text": "10:00"
+								}
+							],
+							"c6": [
+								{
+									"text": "Ask about the garden",
+									"link": {
+										"type": "email",
+										"target": "hello@openhands.example"
+									}
+								}
+							]
+						}
+					}
+				]
+			},
+			"caption": "Plan your visit"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "beside",
+			"treatment": "brand",
+			"density": "compact"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 4
+				}
+			},
+			"groupHead": {
+				"base": {
+					"textStyle": "text.h3"
+				}
+			},
+			"cell": {
+				"base": {
+					"paddingBlock": "18px"
+				}
 			}
 		}
 	}

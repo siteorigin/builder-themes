@@ -12,6 +12,7 @@
  *                                                           discretion, example minimums and alternatives
  *   /investments/              Investment approach          static page: approach, mandates by level of risk, risk
  *                                                           notice, questions
+ *   /sample-letter/            A quarterly letter           static page: an example, the record and the papers sent with it
  *   /reporting/                Reporting and reviews        static page: the cycle, what you receive and how often
  *   /services/                 Services index               collection `services` (structured), archive layout
  *   /services/<slug>/          Service (3 entries)          collection `services`, entry layout
@@ -20,6 +21,8 @@
  *   /fees/                     How we are paid              static page: the fee schedule, worked examples, questions
  *   /insights/                 Insights index               collection `insights` (editorial), archive layout
  *   /insights/<slug>/          Insight (3 entries)          collection `insights`, entry layout
+ *   /search/                   Search                       static page, from the header
+ *   /privacy/                  Privacy notice               static page, from the form and footer
  *   /disclosures/              Disclosures                  static page, footer only: registration, complaints,
  *                                                           the investment notice, documents
  *   /contact/                  Contact                      static page: the ledger, the form, its notice
@@ -39,7 +42,7 @@ import type { LinkValue } from '@shared/types';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { table } from '../defaults';
 import { clientDocument } from '../layouts/index';
-import { personId, personLink, EXAMPLE_NOTICE,
+import { linkedEntry, personId, personLink, EXAMPLE_NOTICE,
   connect,
   contactItems,
   footer,
@@ -56,6 +59,8 @@ import { personId, personLink, EXAMPLE_NOTICE,
   adviserQuestion,
   DEMO_PROFILE,
   registrationBlock,
+  privacyPage,
+  searchPage,
   PRIVACY_LINE
 } from './shared';
 
@@ -144,10 +149,11 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
     id: 'private-office',
     name: 'Private office',
     description:
-      'For a small wealth manager, private office or family office. Opens in type on what one family has to keep track of, then who the office is for and its four people. With a philosophy page, investment mandates, reporting through the year, a fee drawn in steps, articles as letters and an introduction form.',
+      'For a small wealth manager, private office or family office. Opens in type on what one family has to keep track of, then who the office is for and its four people. With a philosophy page, investment mandates, an example of a quarterly letter, a fee drawn in steps, articles as letters and an introduction form.',
     siteTypes: ['business'],
-    tags: ['wealth manager', 'wealth management', 'private office', 'family office', 'investment manager', 'portfolio management', 'trustees', 'private client', 'blog'],
+    tags: ['wealth manager', 'wealth management', 'private office', 'family office', 'investment manager', 'portfolio management', 'quarterly letter', 'trustees', 'private client', 'blog'],
     variation: 'graphite',
+    sampleSiteName: 'Calder Private Office',
     siteDescription: '{siteName} is a private office looking after the investments, planning and family affairs of a small number of households.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: a private office for families whose affairs have grown more than one person can keep track of.' }, (b) => {
@@ -216,12 +222,12 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
           {
             eyebrow: 'The year',
             heading: 'How a year with us runs',
-            lead: 'The same rhythm every year, so you always know what is coming and when.',
+            lead: 'Two meetings give the year its shape. Between them, a letter arrives every quarter.',
             stages: [
               { title: 'Review', timing: 'Each spring', description: 'A full meeting on the portfolio, the plan and anything that has changed in the family.' },
               { title: 'Report', timing: 'Every quarter', description: 'A written valuation and a letter explaining what we did and why.' },
               { title: 'Check in', timing: 'Each autumn', description: 'A shorter meeting to look ahead to the tax year end and any gifts or withdrawals.' },
-              { title: 'Prepare', timing: 'Before the tax year ends', description: 'Allowances used, papers gathered for your accountant, the year’s summary sent.' }
+              { title: 'Prepare', timing: 'Before the tax year ends', description: 'We gather papers for your accountant and send a summary of the year.' }
             ],
             returnLabel: 'Then the year begins again',
             actionLabel: 'Reporting and reviews',
@@ -230,7 +236,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
         );
         const insights = b.place(
           'blog.posts',
-          { eyebrow: 'Insights', heading: 'Notes from the office', lead: '', collection: '@collection:insights', count: 3, showExcerpt: true, showReadMore: false },
+          { eyebrow: 'Insights', heading: 'Notes from the office', lead: '', collection: '@collection:insights', count: 3, showExcerpt: true, showReadMore: false, archiveLabel: 'All notes from the office', archiveLink: collectionLink('insights') },
           { variant: { layout: 'text' } }
         );
         const begin = b.place(
@@ -400,9 +406,10 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
           ),
           b.place('data.table', {
             eyebrow: 'Mandates',
-            heading: 'Where each part of the family’s money belongs',
-            lead: 'Most families hold more than one mandate: what they need soon in the first, what is for the children in the last.',
+            heading: 'Different plans for different pots',
+            lead: 'A family may have several mandates. Here are four examples, from a reserve for the next few years to a portfolio for the next generation.',
             caption: 'Our mandates, by what they are for and how much they can move',
+            noteLabel: 'Investment risk',
             levelColumn: 'Risk',
             levelWords: 'Lower, Medium, Higher',
             table: table(
@@ -435,20 +442,20 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
         b.place(
           'content.cycle',
           {
-            eyebrow: 'The cycle',
+            eyebrow: 'The review year',
             heading: 'Plan, manage, report, review',
-            lead: 'We agree how to invest your money before we place it. Once your portfolio is in place, we manage it year-round, and plan, report and review on this schedule.',
+            lead: 'You agree the mandate before we invest. This is how we keep in touch from one spring to the next.',
             stages: [
               { title: 'Plan', timing: 'Each spring', description: 'We revisit what the money is for, the mandate and what you will need from it in the year ahead.' },
-              { title: 'Manage', timing: 'All year, within the mandate', description: 'We manage the portfolio within the mandate, and confirm every change to you in writing.' },
-              { title: 'Report', timing: 'Every quarter', description: 'A valuation, the costs as amounts, and a letter from Hugo explaining the quarter.' },
-              { title: 'Review', timing: 'Twice a year', description: 'We meet, look at the plan against the life it is for, and change what needs changing.' }
+              { title: 'Manage', timing: 'Throughout the year', description: 'We manage the portfolio within your mandate and confirm each change in writing.', record: 'How the mandates differ', recordLink: pageLink('investments') },
+              { title: 'Report', timing: 'Every quarter', description: 'We send a valuation and the costs in pounds, with a letter from Hugo explaining the quarter.', record: 'Read a quarterly letter', recordLink: pageLink('sample-letter') },
+              { title: 'Review', timing: 'Twice a year', description: 'We read the plan together and agree what needs to change before we meet again.' }
             ],
-            returnLabel: 'Then we plan the year ahead again',
+            returnLabel: 'Next spring we begin with the decisions recorded at the last review.',
             actionLabel: '',
             actionLink: null
           },
-          sheet
+          { variant: { tone: 'sheet', layout: 'journal' } }
         ),
         b.place('data.table', {
           eyebrow: 'What you receive',
@@ -468,7 +475,56 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
           ),
           note: ''
         }, { variant: { narrow: 'brief' } }),
-        b.place('cta.banner', { ...introduction('See a sample report', 'Ask at your introductory meeting and we will walk you through one, with the names taken out.', HUGO) }, closing)
+        b.place('cta.banner', { ...introduction('Read a report with us', 'At your introductory meeting we can go through an example, from the covering letter to the list of charges.', HUGO), secondaryLabel: 'A quarterly letter', secondaryLink: pageLink('sample-letter') }, closing)
+      ]),
+
+      kitPage({
+        key: 'sample-letter', title: 'A quarterly letter', route: '/sample-letter/',
+        description: 'Read a sample quarterly letter from {siteName} and the record that travels with it. The family and the events in the letter are fictional.'
+      }, (b) => [
+        b.place('content.letter', {
+          reference: 'A sample quarterly letter',
+          date: '30 September',
+          heading: 'The date of the move',
+          headingLevel: 'h1',
+          greeting: 'Dear Rose and Peter,',
+          body: [
+            'The good news in your note was that you have found a house with a garden. I remember how much you missed the apple trees when you moved to the flat.',
+            'You asked me to check one date. The first payment to the builder has moved from January to November. We have brought it forward in the plan and set out both versions on the same page so you can see the difference.',
+            'The money you took out for the deposit is on a separate line in the valuation. That explains the change we talked about on Friday. We made no changes to the holdings this quarter.',
+            'I have left the cost of the kitchen open. We can fill it in together when the second estimate arrives.'
+          ],
+          closing: 'With best wishes,',
+          portrait: sampleImage(HUGO.portrait),
+          signName: HUGO.name,
+          signRole: HUGO.role,
+          linkLabel: 'Meet Hugo',
+          link: personLink('hugo-ferreira'),
+          printLabel: 'Print the letter',
+          recordLabel: 'Our next dates',
+          items: [
+            { timing: 'By 10 October', title: 'The revised plan', detail: 'David will post the two versions together, with a copy for your daughter as you asked.' },
+            { timing: '18 October', title: 'The second estimate', detail: 'Peter will call the office when the builder has been back to measure.' },
+            { timing: '24 October', title: 'At your flat', detail: 'I will bring the report. We will check the November payment and agree the figure for the kitchen.' }
+          ],
+          note: 'This family and these events are fictional. The letter illustrates how we record a decision and the work still to do.'
+        }, { variant: { tone: 'sheet', layout: 'beside' } }),
+        b.place('content.media', {
+          eyebrow: 'The quarterly papers',
+          heading: 'What travels with the letter',
+          body: ['The letter explains the decisions. The report lets you check the figures for yourself. We will go through both with you if you wish.'],
+          points: [
+            { text: 'The valuation, with money in and out on separate lines' },
+            { text: 'The holdings and any changes to them' },
+            { text: 'Each charge as an amount in pounds' }
+          ],
+          markers: 'numbers',
+          image: sampleImage('quarterly-letter'),
+          actionLabel: ACTION,
+          actionLink: pageLink('contact'),
+          linkLabel: 'How to read the report',
+          link: { type: 'entry', target: 'en_readingyourreport' }
+        }, { variant: { layout: 'media-end', tone: 'default' } })
       ]),
 
       kitPage({ key: 'fees', title: 'How we are paid', route: '/fees/', description: 'How {siteName} is paid: by you alone, on a schedule agreed at the outset.' }, (b) => [
@@ -487,13 +543,13 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
                 ['The next £1 million', '0.75%', '£7,500'],
                 ['The remaining £1 million', '0.5%', '£5,000'],
                 { group: 'In all' },
-                ['Each year', 'The three parts together: 0.75% of the portfolio overall, and more than our £12,000 minimum', '£22,500'],
+                ['Each year', 'Together the three bands cost 0.75% of the portfolio, above the £12,000 minimum.', '£22,500'],
                 ['The first year', 'With £6,000 for setting up', '£28,500']
               ]
             ),
             levelColumn: '',
             totals: true,
-            note: 'Until the three parts add up to more than the minimum, the fee is the minimum. Above it, each rate applies only to the part of the portfolio in its band, so as the portfolio grows the fee as an amount rises while the overall rate falls.'
+            note: 'The annual fee is at least £12,000. For a larger portfolio, the fee in pounds rises while the percentage you pay overall falls.'
           },
           { variant: { tone: 'sheet', measure: 'steps' } }
         ),
@@ -521,6 +577,14 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
         }, answered),
         b.place('cta.banner', introduction('Ask for a proposal', 'After the introductory meetings we set out in writing what we would do and what it would cost, within two weeks. Nothing is charged until you agree it.'), closing)
       ]),
+
+      searchPage('Search the office', 'Find a member of the office, an investment report or a letter.', ['Mandates', 'Reporting', 'Quarterly letter', 'Fees']),
+
+      privacyPage({
+        opening, phone: PHONE, email: EMAIL, office: OFFICE,
+        question: 'One or two lines about the decision facing your family will do. If you would like to speak to a particular principal, include their name.',
+        leaveOut: 'Please keep family papers, bank details and the names of other family members out of the form. We can agree how to exchange documents when we speak.'
+      }),
 
       kitPage({ key: 'disclosures', title: 'Disclosures', route: '/disclosures/', description: 'The regulatory information {siteName} publishes: registration, complaints and client documents.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'For the record', lead: 'Who regulates the office, the risk in what we do, and what to do if we fall short.' }, { variant: { layout: 'statement' } }),
@@ -711,7 +775,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
           },
           {
             title: 'How to read your quarterly report',
-            slug: 'reading-your-report',
+            ...linkedEntry('reading-your-report'),
             terms: { categories: ['reporting'] },
             publishedAt: '2026-10-15',
             draft: false,
@@ -722,10 +786,10 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
               meant: 'The family took out £8,000.'
             },
             body: [
-              'Read the first sentence alone and it was a poor quarter. Add the second and the investments gained £3,000, after costs. The figures are an example; the habit of looking for the second sentence is the useful part.',
+              'Read the first sentence alone and it was a poor quarter. Add the second and the investments gained £3,000, after costs. The figures are an example. What matters is asking for the second sentence.',
               'A good report should take ten minutes to read. These are the pages I would read first.',
               '## The letter',
-              'What happened, what we did, and why, in a page. Money you paid in or took out should be named here, so it is never mistaken for a gain or a loss.',
+              'What happened, what we did and why, on one page. Look for money you paid in or took out so you can distinguish it from a gain or a loss. [Read a sample letter](/sample-letter/).',
               '## The costs',
               'Every charge, as an amount and not only a percentage. Of everything in the report, it is what you can do most about.',
               '## The holdings',
@@ -771,6 +835,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
           { label: 'Services', link: collectionLink('services') },
           { label: 'Investment approach', link: pageLink('investments') },
           { label: 'Reporting and reviews', link: pageLink('reporting'), sub: true },
+          { label: 'A quarterly letter', link: pageLink('sample-letter'), sub: true },
           { label: 'People', link: collectionLink('people') },
           { label: 'How we are paid', link: pageLink('fees') }
         ],
@@ -786,7 +851,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
         disclosure: `${EXAMPLE_NOTICE} The value of investments can fall as well as rise, and you may get back less than you invest. The information on this site is general information, not personal advice.`,
         columns: [
           ['The office', [{ label: 'Philosophy', link: pageLink('philosophy') }, { label: 'Who we are right for', link: pageLink('who-we-serve') }, { label: 'People', link: collectionLink('people') }, { label: 'Contact', link: pageLink('contact') }]],
-          ['Our work', [{ label: 'Services', link: collectionLink('services') }, { label: 'Investment approach', link: pageLink('investments') }, { label: 'Reporting and reviews', link: pageLink('reporting') }, { label: 'How we are paid', link: pageLink('fees') }, { label: 'Insights', link: collectionLink('insights') }]]
+          ['Our work', [{ label: 'Services', link: collectionLink('services') }, { label: 'Investment approach', link: pageLink('investments') }, { label: 'Reporting and reviews', link: pageLink('reporting') }, { label: 'A quarterly letter', link: pageLink('sample-letter') }, { label: 'How we are paid', link: pageLink('fees') }, { label: 'Insights', link: collectionLink('insights') }]]
         ],
         phone: PHONE,
         email: EMAIL,

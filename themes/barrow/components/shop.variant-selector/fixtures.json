@@ -1,12 +1,46 @@
 {
 	"dropdowns": {
 		"variants": {
-			"presentation": "dropdowns"
+			"presentation": "dropdowns",
+			"layout": "row"
 		}
 	},
 	"swatches": {
 		"variants": {
-			"presentation": "swatches"
+			"presentation": "swatches",
+			"layout": "row"
+		}
+	},
+	"size-guide": {
+		"props": {
+			"guideLabel": "Check your size",
+			"guideLink": {
+				"type": "url",
+				"target": "https://example.com/size"
+			}
+		},
+		"variants": {
+			"presentation": "buttons",
+			"layout": "default"
+		}
+	},
+	"missing-link": {
+		"props": {
+			"guideLabel": "Compare finishes"
+		}
+	},
+	"grind-guide": {
+		"lang": "ar",
+		"props": {
+			"guideLabel": "كيف تختار درجة الطحن المناسبة لطريقة تحضير القهوة؟",
+			"guideLink": {
+				"type": "url",
+				"target": "https://example.com/grind"
+			}
+		},
+		"variants": {
+			"presentation": "swatches",
+			"layout": "row"
 		}
 	}
 }

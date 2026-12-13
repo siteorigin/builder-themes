@@ -2,7 +2,7 @@
 	"componentId": "media.gallery",
 	"contractVersion": 1,
 	"name": "Gallery",
-	"description": "A responsive grid of images with optional captions. Each image can do nothing when clicked, open full size, or link to a page such as a case study, and the images can settle in as they scroll into view.",
+	"description": "Lead with one wide photograph, set the title on a coloured panel or use an even grid with category filters. Each picture can open full size, follow a link or stand alone.",
 	"category": "media",
 	"tags": [
 		"gallery",
@@ -10,14 +10,19 @@
 		"photos",
 		"portfolio",
 		"work",
-		"grid"
+		"grid",
+		"rooms",
+		"plans",
+		"filter",
+		"contact sheet"
 	],
 	"icon": "images",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 80
 		},
 		"heading": {
 			"type": "string",
@@ -80,6 +85,13 @@
 					"label": "Caption",
 					"default": ""
 				},
+				"category": {
+					"type": "string",
+					"label": "Category",
+					"default": "",
+					"maxLength": 60,
+					"description": "In the grid, use the same name for pictures that belong together."
+				},
 				"action": {
 					"type": "enum",
 					"label": "When clicked",
@@ -105,12 +117,73 @@
 					"default": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"description": "For Follow link, give the picture a caption or alternative text to name its destination."
 				}
 			},
 			"default": [],
 			"max": 24,
 			"titleField": "caption"
+		},
+		"columns": {
+			"type": "enum",
+			"label": "Pictures per row",
+			"default": "three",
+			"options": [
+				{
+					"value": "three",
+					"label": "Three"
+				},
+				{
+					"value": "two",
+					"label": "Two"
+				},
+				{
+					"value": "four",
+					"label": "Four"
+				}
+			],
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "grid"
+					}
+				}
+			],
+			"group": "Grid",
+			"description": "On wide screens. Narrower screens use fewer columns."
+		},
+		"filterByCategory": {
+			"type": "boolean",
+			"label": "Filter by category",
+			"default": true,
+			"description": "Offer a choice once two or more categories have pictures. Pictures without a category appear under All.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "grid"
+					}
+				}
+			],
+			"group": "Grid"
+		},
+		"showCaptions": {
+			"type": "boolean",
+			"label": "Captions below photographs",
+			"default": true,
+			"description": "Captions are always available in the full-size viewer.",
+			"group": "Photographs"
+		},
+		"fitPictures": {
+			"type": "boolean",
+			"label": "Show whole pictures",
+			"default": false,
+			"description": "Keep the edges of plans, maps and portraits in view.",
+			"group": "Photographs"
 		},
 		"imageEntrance": {
 			"type": "enum",
@@ -126,7 +199,8 @@
 					"label": "Settle in"
 				}
 			],
-			"description": "How the images come in the first time they scroll into view. Settle in brings each one in, one after another when several come into view together. Images already on screen when the page opens simply show."
+			"description": "How the images come in the first time they scroll into view. Settle in brings each one in, one after another when several come into view together. Images already on screen when the page opens simply show.",
+			"group": "Photographs"
 		}
 	},
 	"copyFields": [
@@ -224,12 +298,17 @@
 				"minHeight"
 			]
 		},
-		"container": {
-			"nodeId": "container",
+		"wrap": {
+			"nodeId": "wrap",
 			"label": "Container",
 			"styleControls": [
 				"maxWidth"
-			],
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Columns",
+			"styleControls": [],
 			"variables": {
 				"headingShare": {
 					"css": "--gallery-rail-share",
@@ -267,6 +346,14 @@
 				"paddingInline"
 			]
 		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -289,11 +376,6 @@
 			"nodeId": "grid",
 			"label": "Grid",
 			"styleControls": [
-				"columns",
-				"gridTemplateRows",
-				"gridAutoFlow",
-				"gridAutoRows",
-				"gridAutoColumns",
 				"rowGap"
 			]
 		},
@@ -335,7 +417,8 @@
 				"textStyle",
 				"color",
 				"maxWidth"
-			]
+			],
+			"list": "images"
 		},
 		"tile": {
 			"nodeId": "tile",
@@ -353,7 +436,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -369,12 +452,35 @@
 			"default": "rail",
 			"options": {
 				"rail": {
-					"label": "Heading on the page"
+					"label": "First picture and mosaic"
 				},
 				"panel": {
-					"label": "Heading on a panel of colour"
+					"label": "Title panel and mosaic"
+				},
+				"grid": {
+					"label": "Even grid with optional filters"
 				}
 			}
 		}
-	}
+	},
+	"shownWhen": {
+		"images.caption": {
+			"has": [
+				"images.image"
+			]
+		},
+		"images.category": {
+			"has": [
+				"images.image"
+			],
+			"variant": {
+				"layout": [
+					"grid"
+				]
+			}
+		}
+	},
+	"clippedPictures": [
+		"image"
+	]
 }

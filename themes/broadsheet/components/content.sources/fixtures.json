@@ -1,0 +1,1285 @@
+{
+	"filled": {
+		"props": {}
+	},
+	"method": {
+		"props": {
+			"lead": "The tables come from two surveys and a file of listings. Write to the data desk for a copy of the figures."
+		},
+		"variants": {
+			"layout": "margin",
+			"tone": "muted"
+		}
+	},
+	"dark": {
+		"props": {
+			"heading": "In this essay",
+			"items": [
+				{
+					"id": "one",
+					"title": "A map of the old river",
+					"credit": "Mina Park, The Lantern Review, Issue 14, pp. 12–23",
+					"note": "The bend that vanished from the maps in 1948 is still there under the towpath.",
+					"linkText": "See the river map",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/river-map"
+					}
+				},
+				{
+					"id": "two",
+					"title": "The work of repair",
+					"credit": "The editors, Issue 13, pp. 4–6",
+					"note": "",
+					"linkText": "Read the editorial",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/repair"
+					}
+				},
+				{
+					"id": "three",
+					"title": "Seven minutes at the lock",
+					"credit": "Ruth Ainsley, 2026",
+					"note": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "margin",
+			"tone": "inverse"
+		}
+	},
+	"reading-list": {
+		"props": {
+			"heading": "Further reading",
+			"items": [
+				{
+					"id": "one",
+					"title": "A map of the old river",
+					"credit": "Mina Park, The Lantern Review, Issue 14, pp. 12–23",
+					"note": "The bend that vanished from the maps in 1948 is still there under the towpath.",
+					"linkText": "See the river map",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/river-map"
+					}
+				},
+				{
+					"id": "two",
+					"title": "The work of repair",
+					"credit": "The editors, Issue 13, pp. 4–6",
+					"note": "",
+					"linkText": "Read the editorial",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/repair"
+					}
+				},
+				{
+					"id": "three",
+					"title": "Seven minutes at the lock",
+					"credit": "Ruth Ainsley, 2026",
+					"note": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "stacked",
+			"tone": "default"
+		}
+	},
+	"reading-list-muted": {
+		"props": {
+			"heading": "Further reading",
+			"lead": "Three pieces from the river issue.",
+			"items": [
+				{
+					"id": "one",
+					"title": "A map of the old river",
+					"credit": "Mina Park, The Lantern Review, Issue 14, pp. 12–23",
+					"note": "The bend that vanished from the maps in 1948 is still there under the towpath.",
+					"linkText": "See the river map",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/river-map"
+					}
+				},
+				{
+					"id": "two",
+					"title": "The work of repair",
+					"credit": "The editors, Issue 13, pp. 4–6",
+					"note": "",
+					"linkText": "Read the editorial",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/repair"
+					}
+				},
+				{
+					"id": "three",
+					"title": "Seven minutes at the lock",
+					"credit": "Ruth Ainsley, 2026",
+					"note": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "stacked",
+			"tone": "muted"
+		}
+	},
+	"reading-list-dark": {
+		"props": {
+			"heading": "Further reading",
+			"items": [
+				{
+					"id": "one",
+					"title": "A map of the old river",
+					"credit": "Mina Park, The Lantern Review, Issue 14, pp. 12–23",
+					"note": "The bend that vanished from the maps in 1948 is still there under the towpath.",
+					"linkText": "See the river map",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/river-map"
+					}
+				},
+				{
+					"id": "two",
+					"title": "The work of repair",
+					"credit": "The editors, Issue 13, pp. 4–6",
+					"note": "",
+					"linkText": "Read the editorial",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/repair"
+					}
+				},
+				{
+					"id": "three",
+					"title": "Seven minutes at the lock",
+					"credit": "Ruth Ainsley, 2026",
+					"note": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "stacked",
+			"tone": "inverse"
+		}
+	},
+	"continued": {
+		"props": {
+			"heading": "",
+			"numbered": true,
+			"start": 17,
+			"items": [
+				{
+					"id": "riders",
+					"title": "The night bus survey",
+					"credit": "Ruth Kimani, October 2026",
+					"note": "On routes N1, N4, N7 and N9 we asked passengers why they were traveling after midnight. Each passenger gave one main reason.",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "work",
+					"title": "Shift notices at the port",
+					"credit": "Tom Bell, summer 2026",
+					"note": "Forty terminal workers told us when they first saw their shift on the rota. We counted the days from that notice to the start of work.",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "stacked",
+			"tone": "default"
+		}
+	},
+	"only-titles": {
+		"props": {
+			"heading": "Books at the desk",
+			"items": [
+				{
+					"id": "one",
+					"title": "The bus map",
+					"credit": "",
+					"note": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "two",
+					"title": "A field guide to canals",
+					"credit": "",
+					"note": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "three",
+					"title": "The island census",
+					"credit": "",
+					"note": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "margin",
+			"tone": "default"
+		}
+	},
+	"only-citation": {
+		"props": {
+			"heading": "",
+			"items": [
+				{
+					"id": "source",
+					"title": "The canal below the road",
+					"credit": "The Lantern Review, Issue 13, 2026, p. 96",
+					"note": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "margin",
+			"tone": "default"
+		}
+	},
+	"one": {
+		"props": {
+			"heading": "The original",
+			"items": [
+				{
+					"id": "long",
+					"title": "The distribution of asking rents on either side of the old freight line and what it tells us about the new ferry crossing",
+					"credit": "Harbor City Municipal Archives, Committee for Ports, Streets and Bridges, proceedings of the public hearings on the proposed crossing, volume IV, appendix 3, pages 246–251, December 1968",
+					"note": "The hand-drawn map on the back of the last page shows the walking route to both proposed landings. The committee marked it in pencil. It is missing from the microfilm, but the original is available in the reading room.",
+					"linkText": "Request a copy of the map from the municipal archive",
+					"link": {
+						"type": "email",
+						"target": "reading-room@example.com"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "margin",
+			"tone": "default"
+		}
+	},
+	"one-plain": {
+		"props": {
+			"heading": "One more to read",
+			"items": [
+				{
+					"id": "one",
+					"title": "A map of the old river",
+					"credit": "Mina Park, The Lantern Review, Issue 14, pp. 12–23",
+					"note": "The bend that vanished from the maps in 1948 is still there under the towpath.",
+					"linkText": "See the river map",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/river-map"
+					}
+				}
+			],
+			"numbered": false
+		},
+		"variants": {
+			"layout": "margin",
+			"tone": "default"
+		}
+	},
+	"maximum": {
+		"props": {
+			"heading": "Ten years of timetables",
+			"items": [
+				{
+					"id": "source-1",
+					"title": "Timetable for route N1, 2017",
+					"credit": "Harbor City Transport Archive, box 1, sheet 1",
+					"note": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "source-2",
+					"title": "Timetable for route N2, 2017",
+					"credit": "Harbor City Transport Archive, box 1, sheet 2",
+					"note": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "source-3",
+					"title": "Timetable for route N3, 2017",
+					"credit": "Harbor City Transport Archive, box 1, sheet 3",
+					"note": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "source-4",
+					"title": "Timetable for route N4, 2017",
+					"credit": "Harbor City Transport Archive, box 1, sheet 4",
+					"note": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "source-5",
+					"title": "Timetable for route N1, 2018",
+					"credit": "Harbor City Transport Archive, box 2, sheet 1",
+					"note": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "source-6",
+					"title": "Timetable for route N2, 2018",
+					"credit": "Harbor City Transport Archive, box 2, sheet 2",
+					"note": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "source-7",
+					"title": "Timetable for route N3, 2018",
+					"credit": "Harbor City Transport Archive, box 2, sheet 3",
+					"note": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "source-8",
+					"title": "Timetable for route N4, 2018",
+					"credit": "Harbor City Transport Archive, box 2, sheet 4",
+					"note": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "source-9",
+					"title": "Timetable for route N1, 2019",
+					"credit": "Harbor City Transport Archive, box 3, sheet 1",
+					"note": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "source-10",
+					"title": "Timetable for route N2, 2019",
+					"credit": "Harbor City Transport Archive, box 3, sheet 2",
+					"note": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "source-11",
+					"title": "Timetable for route N3, 2019",
+					"credit": "Harbor City Transport Archive, box 3, sheet 3",
+					"note": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "source-12",
+					"title": "Timetable for route N4, 2019",
+					"credit": "Harbor City Transport Archive, box 3, sheet 4",
+					"note": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "source-13",
+					"title": "Timetable for route N1, 2020",
+					"credit": "Harbor City Transport Archive, box 4, sheet 1",
+					"note": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "source-14",
+					"title": "Timetable for route N2, 2020",
+					"credit": "Harbor City Transport Archive, box 4, sheet 2",
+					"note": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "source-15",
+					"title": "Timetable for route N3, 2020",
+					"credit": "Harbor City Transport Archive, box 4, sheet 3",
+					"note": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "source-16",
+					"title": "Timetable for route N4, 2020",
+					"credit": "Harbor City Transport Archive, box 4, sheet 4",
+					"note": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "source-17",
+					"title": "Timetable for route N1, 2021",
+					"credit": "Harbor City Transport Archive, box 5, sheet 1",
+					"note": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "source-18",
+					"title": "Timetable for route N2, 2021",
+					"credit": "Harbor City Transport Archive, box 5, sheet 2",
+					"note": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "source-19",
+					"title": "Timetable for route N3, 2021",
+					"credit": "Harbor City Transport Archive, box 5, sheet 3",
+					"note": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "source-20",
+					"title": "Timetable for route N4, 2021",
+					"credit": "Harbor City Transport Archive, box 5, sheet 4",
+					"note": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "source-21",
+					"title": "Timetable for route N1, 2022",
+					"credit": "Harbor City Transport Archive, box 6, sheet 1",
+					"note": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "source-22",
+					"title": "Timetable for route N2, 2022",
+					"credit": "Harbor City Transport Archive, box 6, sheet 2",
+					"note": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "source-23",
+					"title": "Timetable for route N3, 2022",
+					"credit": "Harbor City Transport Archive, box 6, sheet 3",
+					"note": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "source-24",
+					"title": "Timetable for route N4, 2022",
+					"credit": "Harbor City Transport Archive, box 6, sheet 4",
+					"note": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "source-25",
+					"title": "Timetable for route N1, 2023",
+					"credit": "Harbor City Transport Archive, box 7, sheet 1",
+					"note": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "source-26",
+					"title": "Timetable for route N2, 2023",
+					"credit": "Harbor City Transport Archive, box 7, sheet 2",
+					"note": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "source-27",
+					"title": "Timetable for route N3, 2023",
+					"credit": "Harbor City Transport Archive, box 7, sheet 3",
+					"note": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "source-28",
+					"title": "Timetable for route N4, 2023",
+					"credit": "Harbor City Transport Archive, box 7, sheet 4",
+					"note": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "source-29",
+					"title": "Timetable for route N1, 2024",
+					"credit": "Harbor City Transport Archive, box 8, sheet 1",
+					"note": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "source-30",
+					"title": "Timetable for route N2, 2024",
+					"credit": "Harbor City Transport Archive, box 8, sheet 2",
+					"note": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "source-31",
+					"title": "Timetable for route N3, 2024",
+					"credit": "Harbor City Transport Archive, box 8, sheet 3",
+					"note": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "source-32",
+					"title": "Timetable for route N4, 2024",
+					"credit": "Harbor City Transport Archive, box 8, sheet 4",
+					"note": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "source-33",
+					"title": "Timetable for route N1, 2025",
+					"credit": "Harbor City Transport Archive, box 9, sheet 1",
+					"note": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "source-34",
+					"title": "Timetable for route N2, 2025",
+					"credit": "Harbor City Transport Archive, box 9, sheet 2",
+					"note": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "source-35",
+					"title": "Timetable for route N3, 2025",
+					"credit": "Harbor City Transport Archive, box 9, sheet 3",
+					"note": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "source-36",
+					"title": "Timetable for route N4, 2025",
+					"credit": "Harbor City Transport Archive, box 9, sheet 4",
+					"note": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "source-37",
+					"title": "Timetable for route N1, 2026",
+					"credit": "Harbor City Transport Archive, box 10, sheet 1",
+					"note": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "source-38",
+					"title": "Timetable for route N2, 2026",
+					"credit": "Harbor City Transport Archive, box 10, sheet 2",
+					"note": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "source-39",
+					"title": "Timetable for route N3, 2026",
+					"credit": "Harbor City Transport Archive, box 10, sheet 3",
+					"note": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "source-40",
+					"title": "Timetable for route N4, 2026",
+					"credit": "Harbor City Transport Archive, box 10, sheet 4",
+					"note": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "margin",
+			"tone": "default"
+		}
+	},
+	"high-numbers": {
+		"props": {
+			"start": 999,
+			"items": [
+				{
+					"id": "one",
+					"title": "A map of the old river",
+					"credit": "Mina Park, The Lantern Review, Issue 14, pp. 12–23",
+					"note": "The bend that vanished from the maps in 1948 is still there under the towpath.",
+					"linkText": "See the river map",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/river-map"
+					}
+				},
+				{
+					"id": "two",
+					"title": "The work of repair",
+					"credit": "The editors, Issue 13, pp. 4–6",
+					"note": "",
+					"linkText": "Read the editorial",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/repair"
+					}
+				},
+				{
+					"id": "three",
+					"title": "Seven minutes at the lock",
+					"credit": "Ruth Ainsley, 2026",
+					"note": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"heading": "Continued"
+		},
+		"variants": {
+			"layout": "margin",
+			"tone": "default"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "What the official record of the crossing left out",
+			"lead": "Before we published this essay, we took the account back to the library and asked the archivist to check it against the original.",
+			"items": [
+				{
+					"id": "long",
+					"title": "The distribution of asking rents on either side of the old freight line and what it tells us about the new ferry crossing",
+					"credit": "Harbor City Municipal Archives, Committee for Ports, Streets and Bridges, proceedings of the public hearings on the proposed crossing, volume IV, appendix 3, pages 246–251, December 1968",
+					"note": "The hand-drawn map on the back of the last page shows the walking route to both proposed landings. The committee marked it in pencil. It is missing from the microfilm, but the original is available in the reading room.",
+					"linkText": "Request a copy of the map from the municipal archive",
+					"link": {
+						"type": "email",
+						"target": "reading-room@example.com"
+					}
+				},
+				{
+					"id": "one",
+					"title": "A map of the old river",
+					"credit": "Mina Park, The Lantern Review, Issue 14, pp. 12–23",
+					"note": "The bend that vanished from the maps in 1948 is still there under the towpath.",
+					"linkText": "See the river map",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/river-map"
+					}
+				},
+				{
+					"id": "two",
+					"title": "The work of repair",
+					"credit": "The editors, Issue 13, pp. 4–6",
+					"note": "",
+					"linkText": "Read the editorial",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/repair"
+					}
+				},
+				{
+					"id": "three",
+					"title": "Seven minutes at the lock",
+					"credit": "Ruth Ainsley, 2026",
+					"note": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "margin",
+			"tone": "inverse"
+		}
+	},
+	"unbroken": {
+		"props": {
+			"heading": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+			"lead": "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+			"items": [
+				{
+					"id": "source",
+					"title": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+					"credit": "urn:archive:QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ",
+					"note": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+					"linkText": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/long"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "margin",
+			"tone": "default"
+		}
+	},
+	"missing-destinations": {
+		"props": {
+			"items": [
+				{
+					"id": "one",
+					"title": "A map of the old river",
+					"credit": "Mina Park, The Lantern Review, Issue 14, pp. 12–23",
+					"note": "The bend that vanished from the maps in 1948 is still there under the towpath.",
+					"linkText": "See the river map",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "two",
+					"title": "The work of repair",
+					"credit": "The editors, Issue 13, pp. 4–6",
+					"note": "",
+					"linkText": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/repair"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "margin",
+			"tone": "default"
+		}
+	},
+	"empty-list": {
+		"props": {
+			"heading": "Before publication",
+			"lead": "The archive opens in May. We’ll add the transcripts then.",
+			"items": []
+		},
+		"variants": {
+			"layout": "margin",
+			"tone": "default"
+		}
+	},
+	"page-title": {
+		"props": {
+			"headingLevel": "h1",
+			"heading": "Sources",
+			"items": [
+				{
+					"id": "one",
+					"title": "A map of the old river",
+					"credit": "Mina Park, The Lantern Review, Issue 14, pp. 12–23",
+					"note": "The bend that vanished from the maps in 1948 is still there under the towpath.",
+					"linkText": "See the river map",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/river-map"
+					}
+				},
+				{
+					"id": "two",
+					"title": "The work of repair",
+					"credit": "The editors, Issue 13, pp. 4–6",
+					"note": "",
+					"linkText": "Read the editorial",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/repair"
+					}
+				},
+				{
+					"id": "three",
+					"title": "Seven minutes at the lock",
+					"credit": "Ruth Ainsley, 2026",
+					"note": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "margin",
+			"tone": "default"
+		}
+	},
+	"deep-heading": {
+		"props": {
+			"headingLevel": "h6",
+			"items": [
+				{
+					"id": "rent",
+					"title": "Rental listings near the terminal",
+					"credit": "Lena Ortiz and Sam Adeyemi, January 2016–2026",
+					"note": "We took the asking price of each one-bedroom apartment listed on three rental sites in the first week of January. Two ads for the same apartment counted once.",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "margin",
+			"tone": "default"
+		}
+	},
+	"rtl": {
+		"props": {
+			"heading": "المصادر والملاحظات",
+			"lead": "نعرض هنا المصادر التي اعتمد عليها التقرير.",
+			"items": [
+				{
+					"id": "first",
+					"title": "مسح الإيجارات بالقرب من الميناء",
+					"credit": "يناير ٢٠٢٦، سارة علي",
+					"note": "ترد كل شقة مرة واحدة فقط في الجدول حتى إذا ظهرت في أكثر من إعلان.",
+					"linkText": "اقرأ التقرير",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/report"
+					}
+				},
+				{
+					"id": "last",
+					"title": "مقابلات مع عمال الميناء",
+					"credit": "صيف ٢٠٢٦",
+					"note": "شارك أربعون شخصاً في هذه المقابلات.",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "margin",
+			"tone": "default"
+		},
+		"lang": "ar"
+	},
+	"rtl-unnumbered": {
+		"props": {
+			"heading": "المصادر والملاحظات",
+			"lead": "نعرض هنا المصادر التي اعتمد عليها التقرير.",
+			"items": [
+				{
+					"id": "first",
+					"title": "مسح الإيجارات بالقرب من الميناء",
+					"credit": "يناير ٢٠٢٦، سارة علي",
+					"note": "ترد كل شقة مرة واحدة فقط في الجدول حتى إذا ظهرت في أكثر من إعلان.",
+					"linkText": "اقرأ التقرير",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/report"
+					}
+				},
+				{
+					"id": "last",
+					"title": "مقابلات مع عمال الميناء",
+					"credit": "صيف ٢٠٢٦",
+					"note": "شارك أربعون شخصاً في هذه المقابلات.",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "stacked",
+			"tone": "inverse"
+		},
+		"lang": "ar"
+	},
+	"japanese": {
+		"props": {
+			"heading": "参考文献",
+			"items": [
+				{
+					"id": "source",
+					"title": "夜行バスの利用者調査",
+					"credit": "市立図書館、二〇二六年十月",
+					"note": "一人ずつ、深夜にバスを利用する理由を聞きました。",
+					"linkText": "調査結果を読む",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "margin",
+			"tone": "default"
+		},
+		"lang": "ja"
+	},
+	"numbered-reading": {
+		"props": {
+			"heading": "Reading order",
+			"items": [
+				{
+					"id": "one",
+					"title": "A map of the old river",
+					"credit": "Mina Park, The Lantern Review, Issue 14, pp. 12–23",
+					"note": "The bend that vanished from the maps in 1948 is still there under the towpath.",
+					"linkText": "See the river map",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/river-map"
+					}
+				},
+				{
+					"id": "two",
+					"title": "The work of repair",
+					"credit": "The editors, Issue 13, pp. 4–6",
+					"note": "",
+					"linkText": "Read the editorial",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/repair"
+					}
+				},
+				{
+					"id": "three",
+					"title": "Seven minutes at the lock",
+					"credit": "Ruth Ainsley, 2026",
+					"note": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"numbered": true
+		},
+		"variants": {
+			"layout": "stacked",
+			"tone": "default"
+		}
+	},
+	"wide-list": {
+		"props": {
+			"heading": "A reading list",
+			"items": [
+				{
+					"id": "one",
+					"title": "A map of the old river",
+					"credit": "Mina Park, The Lantern Review, Issue 14, pp. 12–23",
+					"note": "The bend that vanished from the maps in 1948 is still there under the towpath.",
+					"linkText": "See the river map",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/river-map"
+					}
+				},
+				{
+					"id": "two",
+					"title": "The work of repair",
+					"credit": "The editors, Issue 13, pp. 4–6",
+					"note": "",
+					"linkText": "Read the editorial",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/repair"
+					}
+				},
+				{
+					"id": "three",
+					"title": "Seven minutes at the lock",
+					"credit": "Ruth Ainsley, 2026",
+					"note": "",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "stacked",
+			"tone": "default"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"maxWidth": {
+						"token": "container.content"
+					}
+				}
+			}
+		}
+	},
+	"plain-margin": {
+		"props": {
+			"numbered": false,
+			"lead": "The tables come from two surveys and a file of listings. Write to the data desk for a copy of the figures."
+		},
+		"variants": {
+			"layout": "margin",
+			"tone": "default"
+		}
+	},
+	"initial-only": {
+		"props": {
+			"heading": "",
+			"lead": "The tables come from two surveys and a file of listings. Write to the data desk for a copy of the figures.",
+			"items": [
+				{
+					"id": "rent",
+					"title": "Rental listings near the terminal",
+					"credit": "Lena Ortiz and Sam Adeyemi, January 2016–2026",
+					"note": "We took the asking price of each one-bedroom apartment listed on three rental sites in the first week of January. Two ads for the same apartment counted once.",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "margin",
+			"tone": "default"
+		}
+	},
+	"numbered-initial": {
+		"props": {
+			"start": 3,
+			"items": [
+				{
+					"id": "rent",
+					"title": "Rental listings near the terminal",
+					"credit": "Lena Ortiz and Sam Adeyemi, January 2016–2026",
+					"note": "We took the asking price of each one-bedroom apartment listed on three rental sites in the first week of January. Two ads for the same apartment counted once.",
+					"linkText": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"muted-ink": {
+		"props": {
+			"lead": "The reading list for the next lecture is on the board."
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"background": {
+						"token": "color.surface-alt"
+					}
+				}
+			},
+			"credit": {
+				"base": {
+					"color": {
+						"token": "color.text"
+					}
+				}
+			}
+		}
+	}
+}

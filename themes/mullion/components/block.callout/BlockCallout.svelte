@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Callout: one note set apart by a firm rule above it, not a box. A small mark in the quiet ink at the start, an
+	 * A callout hangs from a firm rule above it. A small mark in the quiet ink at the start, an
 	 * optional label, a heading, a sentence or two and at most one action. The muted and dark tones give it a ground of its
 	 * own.
 	 */
@@ -9,14 +9,17 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
+		showIcon = true,
 		icon = 'calendar',
 		eyebrow = 'Availability',
 		heading = 'Taking commissions from spring',
 		headingLevel = 'h3',
-		text = 'Every project starts with a conversation. Tell us about the place and the timing, and we will reply within two working days.',
+		text = 'Send us a few lines about the site and your timing. We’ll suggest a date for a first visit.',
 		actionLabel = '',
 		actionLink = null,
+		variant_layout = 'default',
 		variant_tone = 'default',
+		so_editing,
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -27,13 +30,16 @@
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
+	const shown = $derived(has(eyebrow) || has(heading) || has(text) || (has(actionLabel) && has(actionLink)));
+	// Only a block that paints its own background starts a new colour scheme.
+	const ground = $derived(variant_tone === 'default' ? 'plain' : `tone-${variant_tone}`);
 </script>
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
-<div class={['callout', `callout--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	{#if has(icon)}<SoIcon name={icon} class={['callout__icon', so_o?.icon]} />{/if}
-	{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="callout__eyebrow">{eyebrow}</p>{/if}
+<div hidden={!shown && !so_editing} class={['callout', `callout--layout-${variant_layout}`, `callout--${ground}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+	{#if showIcon && has(icon)}<SoIcon name={icon} class={['callout__icon', so_o?.icon]} />{/if}
+	{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['callout__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 	{#if has(heading) || has(text) || has(actionLabel)}
 		<div class={['callout__content', so_o?.content]}>
 			{#if has(heading)}
@@ -50,15 +56,16 @@
 <style>
 	/* On the page's ground it takes the ground's ink (a dark section's too), its quieter text and rules mixed from it;
 	   a tone with a ground of its own sets its own. */
-	.callout {
+	.callout:where(:not([hidden])) {
 		display: grid;
+	}
+	.callout {
 		grid-template-columns: auto minmax(0, 1fr);
 		align-items: start;
 		row-gap: var(--so-space-xs);
 		width: 100%;
 		padding-block-start: var(--so-space-md);
 		border-block-start: 1px solid var(--callout-rule);
-		--callout-quiet: color-mix(in srgb, currentColor 70%, transparent);
 		--callout-rule: currentColor;
 	}
 	.callout:where(.callout--tone-muted) {
@@ -68,7 +75,6 @@
 		background: var(--so-color-surface-alt);
 	}
 	.callout:where(.callout--tone-inverse) {
-		--callout-quiet: color-mix(in srgb, var(--so-color-on-inverse) 72%, var(--so-color-inverse));
 		--callout-rule: var(--so-color-on-inverse);
 		padding: var(--so-space-lg);
 		border-block-start: 0;
@@ -82,7 +88,7 @@
 		width: 1.25em;
 		height: 1.25em;
 		margin-inline-end: var(--so-space-md);
-		color: var(--callout-quiet);
+		opacity: 0.78;
 	}
 	.callout__eyebrow {
 		grid-column: 2;
@@ -92,7 +98,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
-		color: var(--callout-quiet);
+		opacity: 0.78;
 	}
 	.callout__content {
 		grid-column: 2;
@@ -118,9 +124,25 @@
 		line-height: var(--so-text-body-line-height);
 		font-weight: var(--so-text-body-weight);
 		letter-spacing: var(--so-text-body-tracking);
-		color: var(--callout-quiet);
+		opacity: 0.78;
 	}
 	:where(.callout) :global(.callout__action) {
+		max-width: 100%;
 		margin-block-start: var(--so-space-sm);
+	}
+
+	/* In a narrow column, the mark can have its own row. */
+	:where(.callout--layout-stack) :global(.callout__icon) {
+		grid-row: auto;
+		margin-inline-end: 0;
+	}
+	:where(.callout--layout-stack) .callout__eyebrow,
+	:where(.callout--layout-stack) .callout__content {
+		grid-column: 1 / -1;
+	}
+	:where(.callout--plain) :global(.callout__action) {
+		color: inherit;
+		outline-color: currentColor;
+		border-color: color-mix(in srgb, currentColor 60%, transparent);
 	}
 </style>

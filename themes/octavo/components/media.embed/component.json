@@ -31,8 +31,9 @@
 	"properties": {
 		"eyebrow": {
 			"type": "string",
-			"label": "Eyebrow",
-			"default": ""
+			"label": "Kicker",
+			"default": "",
+			"maxLength": 96
 		},
 		"heading": {
 			"type": "string",
@@ -73,7 +74,7 @@
 		},
 		"lead": {
 			"type": "string",
-			"label": "Supporting text",
+			"label": "Deck",
 			"default": "",
 			"multiline": true
 		},
@@ -122,19 +123,35 @@
 			"min": 100,
 			"max": 1600,
 			"step": 10,
-			"description": "Used with Fixed height. Booking calendars usually need 600 to 700, audio players 150 to 380."
+			"description": "Used with Fixed height. Booking calendars usually need 600 to 700, audio players 150 to 380.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "size",
+						"equals": "fixed"
+					}
+				}
+			]
 		},
 		"clickToLoad": {
 			"type": "boolean",
 			"label": "Load only when visitors press Show",
 			"default": true,
 			"description": "Visitors’ browsers load nothing from the content’s site until they press Show, so it learns nothing about visitors who don’t. Turn off to load it as the page opens."
+		},
+		"caption": {
+			"type": "string",
+			"label": "Caption",
+			"default": "",
+			"maxLength": 300
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead"
+		"lead",
+		"caption"
 	],
 	"parts": {
 		"root": {
@@ -191,7 +208,7 @@
 		},
 		"eyebrow": {
 			"nodeId": "eyebrow",
-			"label": "Eyebrow",
+			"label": "Kicker",
 			"styleControls": [
 				"textStyle",
 				"color"
@@ -208,7 +225,7 @@
 		},
 		"lead": {
 			"nodeId": "lead",
-			"label": "Lead",
+			"label": "Deck",
 			"styleControls": [
 				"textStyle",
 				"color",
@@ -223,6 +240,15 @@
 			"nodeId": "frame",
 			"label": "Frame",
 			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Caption",
+			"styleControls": [
+				"textStyle",
+				"color",
 				"maxWidth"
 			]
 		}
@@ -258,6 +284,167 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "rail",
+			"options": {
+				"rail": {
+					"label": "Introduction beside"
+				},
+				"stack": {
+					"label": "Reading column"
+				},
+				"wide": {
+					"label": "Full column"
+				}
+			}
 		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"embed-section",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"embed-section__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"embed-section__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"embed-section__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"embed-section__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"embed-section__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "figure",
+						"classes": [
+							"embed-section__main"
+						],
+						"part": "media",
+						"children": [
+							{
+								"tag": "figcaption",
+								"classes": [
+									"embed-section__caption"
+								],
+								"part": "caption",
+								"rules": {
+									"base": {
+										"textStyle": "text.small",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "caption"
+								}
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }

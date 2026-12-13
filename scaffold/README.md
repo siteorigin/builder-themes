@@ -14,7 +14,7 @@ Each template is Foundation's component **contract** with a **plain rendering**:
   on its element, every option a modifier class on the root, the behaviour the contract needs (tabs, a disclosure, the
   forms' services, the store, search, the header's menu) and nothing else: no wrapper that is only Foundation's design
   (the elements its parts name, such as a container, an intro or a button row, stay), no picture-frame or motion of
-  its own, and no styles but the grounds its tone options paint (below). What must stay out of sight, such as the
+  its own, and only the grounds and structural rules described below. What must stay out of sight, such as the
   forms' trap field, uses the core `so-visually-hidden`. The theme's base stylesheet still draws the core
   classes (buttons, links, rich text, images, forms, the header's hooks), so the page reads, but it carries none of
   Foundation's design.
@@ -51,11 +51,14 @@ keeping the contract or changing it deliberately, and writes its own defaults, f
   light ground's unless it is inverse or brand), even inside a darker section, so a template paints each tone's ground
   itself, and nothing more: one rule a tone option, `:where(.<block>--tone-<option>)` with `background-color` and
   `color` from the core tokens: default on `color.background`, card on `color.surface`, muted and light on
-  `color.surface-alt` (all with `color.text`), inverse and brand on their own colours. The one other rule a template
-  may have is the contract's: a block with nothing to load (Compact map, video, embed) marks its root
+  `color.surface-alt` (all with `color.text`), inverse and brand on their own colours. A block with nothing to load
+  (Compact map, video, embed) marks its root
   `<block>--empty` and hides it outside Edit, `:global(:where(html:not([data-so-editing]))) .<block>--empty` with
   `display: none !important`. A plain card paints no surface
   of its own, so it takes no `so-surface` either; a redesign that paints one adds it.
+- **Comparison slider.** On screen with scripts, `media.compare` puts the two pictures in the same grid cell
+  and clips the first at the value of a native range input. In print or without scripts it shows two pictures in
+  document order and hides the range. The scaffold test checks these structural rules exactly.
 - **Runtime only.** Links and buttons through `SoLink`, pictures `SoImage`, rich text `SoRichText`, tables `SoTable`,
   icons `SoIcon`; the forms, search and store through the runtime as Foundation's do. Nothing from another theme.
 - **No copy, no proof.** Neutral sample text that says what goes there, clearly illustrative and marked

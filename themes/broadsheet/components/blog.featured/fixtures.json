@@ -3,19 +3,57 @@
 		"props": {
 			"eyebrow": "Issue 14, Winter 2026",
 			"heading": "Crossings",
-			"headingLevel": "h2",
-			"titleLevel": "h3",
+			"headingLevel": "h3",
+			"titleLevel": "h2",
 			"lead": "A year with the volunteers who mend a riverbank by hand, nine bridges walked in a single night, and the reading rooms that stay open until ten: essays on the places where a city meets itself.",
 			"collection": "essays",
 			"category": "lead",
-			"tag": "issue-14"
+			"tag": "issue-14",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/1"
+					},
+					"title": "What the river keeps, and the people who take it back by hand",
+					"date": "2026-12-04",
+					"dateLabel": "December 4, 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "Four seasons with the volunteers who rebuild the banks of the lower river by hand.",
+					"image": {
+						"assetId": "@media:essay-river",
+						"alt": "A river winding between two woven banks"
+					},
+					"category": "Essays"
+				}
+			]
 		}
 	},
 	"long-copy": {
 		"props": {
 			"eyebrow": "Issue 14, the winter issue, published 4 December and on sale until the end of February",
 			"heading": "Inside this issue, and what we left out of it for the spring",
-			"lead": "Six essays on the crossings that hold a city together, from the night crew on the Orchard Street bridge to the last ferry on the estuary and the librarians who keep a branch open until midnight. Two of them run past 9,000 words. We also print a correction to Issue 13, three letters about bus fares and a reading list for the long evenings."
+			"lead": "Six essays on the crossings that hold a city together, from the night crew on the Orchard Street bridge to the last ferry on the estuary and the librarians who keep a branch open until midnight. Two of them run past 9,000 words. We also print a correction to Issue 13, three letters about bus fares and a reading list for the long evenings.",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/1"
+					},
+					"title": "What the river keeps, and the people who take it back by hand",
+					"date": "2026-12-04",
+					"dateLabel": "December 4, 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "Four seasons with the volunteers who rebuild the banks of the lower river by hand.",
+					"image": {
+						"assetId": "@media:essay-river",
+						"alt": "A river winding between two woven banks"
+					},
+					"category": "Essays"
+				}
+			]
 		}
 	},
 	"filtered": {
@@ -25,7 +63,26 @@
 			"lead": "",
 			"collection": "posts",
 			"category": "dispatches",
-			"tag": ""
+			"tag": "",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/1"
+					},
+					"title": "What the river keeps, and the people who take it back by hand",
+					"date": "2026-12-04",
+					"dateLabel": "December 4, 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "Four seasons with the volunteers who rebuild the banks of the lower river by hand.",
+					"image": {
+						"assetId": "@media:essay-river",
+						"alt": "A river winding between two woven banks"
+					},
+					"category": "Essays"
+				}
+			]
 		}
 	},
 	"empty": {
@@ -39,7 +96,26 @@
 		"props": {
 			"eyebrow": "Fieldnotes No. 212, Sunday 6 December",
 			"heading": "Also this week",
-			"lead": "The first hard frost, what to do with the dahlias now, and a reader’s question about leaf mold."
+			"lead": "The first hard frost, what to do with the dahlias now, and a reader’s question about leaf mold.",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/1"
+					},
+					"title": "What the river keeps, and the people who take it back by hand",
+					"date": "2026-12-04",
+					"dateLabel": "December 4, 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "Four seasons with the volunteers who rebuild the banks of the lower river by hand.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Essays"
+				}
+			]
 		},
 		"variants": {
 			"layout": "standard",
@@ -52,14 +128,52 @@
 			"heading": "Crossings",
 			"headingLevel": "h2",
 			"titleLevel": "h1",
-			"lead": "A year with the volunteers who mend a riverbank by hand, nine bridges walked in a single night, and the reading rooms that stay open until ten."
+			"lead": "A year with the volunteers who mend a riverbank by hand, nine bridges walked in a single night, and the reading rooms that stay open until ten.",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/1"
+					},
+					"title": "What the river keeps, and the people who take it back by hand",
+					"date": "2026-12-04",
+					"dateLabel": "December 4, 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "Four seasons with the volunteers who rebuild the banks of the lower river by hand.",
+					"image": {
+						"assetId": "@media:essay-river",
+						"alt": "A river winding between two woven banks"
+					},
+					"category": "Essays"
+				}
+			]
 		}
 	},
 	"story-least": {
 		"props": {
 			"eyebrow": "Fieldnotes No. 212, Sunday 6 December",
 			"heading": "Also this week",
-			"lead": "The first hard frost, what to do with the dahlias now, and a reader’s question about leaf mold."
+			"lead": "The first hard frost, what to do with the dahlias now, and a reader’s question about leaf mold.",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/1"
+					},
+					"title": "What the river keeps, and the people who take it back by hand",
+					"date": "2026-12-04",
+					"dateLabel": "December 4, 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "Four seasons with the volunteers who rebuild the banks of the lower river by hand.",
+					"image": {
+						"assetId": "@media:essay-river",
+						"alt": "A river winding between two woven banks"
+					},
+					"category": "Essays"
+				}
+			]
 		},
 		"variants": {
 			"layout": "standard",
@@ -77,7 +191,26 @@
 		"props": {
 			"eyebrow": "Issue 14, the winter issue, published 4 December and on sale until the end of February",
 			"heading": "Inside this issue, and what we left out of it for the spring",
-			"lead": "Six essays on the crossings that hold a city together, from the night crew on the Orchard Street bridge to the last ferry on the estuary and the librarians who keep a branch open until midnight. Two of them run past 9,000 words. We also print a correction to Issue 13, three letters about bus fares and a reading list for the long evenings."
+			"lead": "Six essays on the crossings that hold a city together, from the night crew on the Orchard Street bridge to the last ferry on the estuary and the librarians who keep a branch open until midnight. Two of them run past 9,000 words. We also print a correction to Issue 13, three letters about bus fares and a reading list for the long evenings.",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/1"
+					},
+					"title": "What the river keeps, and the people who take it back by hand",
+					"date": "2026-12-04",
+					"dateLabel": "December 4, 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "Four seasons with the volunteers who rebuild the banks of the lower river by hand.",
+					"image": {
+						"assetId": "@media:essay-river",
+						"alt": "A river winding between two woven banks"
+					},
+					"category": "Essays"
+				}
+			]
 		},
 		"variants": {
 			"layout": "standard"
@@ -94,12 +227,31 @@
 		"props": {
 			"eyebrow": "Issue 14, Winter 2026",
 			"heading": "Crossings",
-			"headingLevel": "h2",
-			"titleLevel": "h3",
+			"headingLevel": "h3",
+			"titleLevel": "h2",
 			"lead": "A year with the volunteers who mend a riverbank by hand, nine bridges walked in a single night, and the reading rooms that stay open until ten: essays on the places where a city meets itself.",
 			"collection": "essays",
 			"category": "lead",
-			"tag": "issue-14"
+			"tag": "issue-14",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/1"
+					},
+					"title": "What the river keeps, and the people who take it back by hand",
+					"date": "2026-12-04",
+					"dateLabel": "December 4, 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "Four seasons with the volunteers who rebuild the banks of the lower river by hand.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Essays"
+				}
+			]
 		},
 		"overrides": {
 			"spread": {
@@ -113,7 +265,26 @@
 		"props": {
 			"eyebrow": "Issue 14, the winter issue, published 4 December and on sale until the end of February",
 			"heading": "Inside this issue, and what we left out of it for the spring",
-			"lead": "Six essays on the crossings that hold a city together, from the night crew on the Orchard Street bridge to the last ferry on the estuary and the librarians who keep a branch open until midnight. Two of them run past 9,000 words. We also print a correction to Issue 13, three letters about bus fares and a reading list for the long evenings."
+			"lead": "Six essays on the crossings that hold a city together, from the night crew on the Orchard Street bridge to the last ferry on the estuary and the librarians who keep a branch open until midnight. Two of them run past 9,000 words. We also print a correction to Issue 13, three letters about bus fares and a reading list for the long evenings.",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/1"
+					},
+					"title": "What the river keeps, and the people who take it back by hand",
+					"date": "2026-12-04",
+					"dateLabel": "December 4, 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "Four seasons with the volunteers who rebuild the banks of the lower river by hand.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Essays"
+				}
+			]
 		},
 		"overrides": {
 			"spread": {
@@ -127,7 +298,26 @@
 		"props": {
 			"eyebrow": "Fieldnotes No. 212, Sunday 6 December",
 			"heading": "Also this week",
-			"lead": "The first hard frost, what to do with the dahlias now, and a reader’s question about leaf mold."
+			"lead": "The first hard frost, what to do with the dahlias now, and a reader’s question about leaf mold.",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/1"
+					},
+					"title": "What the river keeps, and the people who take it back by hand",
+					"date": "2026-12-04",
+					"dateLabel": "December 4, 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "Four seasons with the volunteers who rebuild the banks of the lower river by hand.",
+					"image": {
+						"assetId": "@media:essay-river",
+						"alt": "A river winding between two woven banks"
+					},
+					"category": "Essays"
+				}
+			]
 		},
 		"variants": {
 			"layout": "image-left",
@@ -160,8 +350,8 @@
 		"props": {
 			"eyebrow": "Issue 14, Winter 2026",
 			"heading": "Crossings",
-			"headingLevel": "h2",
-			"titleLevel": "h3",
+			"headingLevel": "h3",
+			"titleLevel": "h2",
 			"lead": "A year with the volunteers who mend a riverbank by hand, nine bridges walked in a single night, and the reading rooms that stay open until ten: essays on the places where a city meets itself.",
 			"collection": "essays",
 			"category": "lead",
@@ -169,7 +359,26 @@
 			"coverImage": {
 				"assetId": "@media:crossings-bridge",
 				"alt": ""
-			}
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/1"
+					},
+					"title": "What the river keeps, and the people who take it back by hand",
+					"date": "2026-12-04",
+					"dateLabel": "December 4, 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "Four seasons with the volunteers who rebuild the banks of the lower river by hand.",
+					"image": {
+						"assetId": "@media:essay-river",
+						"alt": "A river winding between two woven banks"
+					},
+					"category": "Essays"
+				}
+			]
 		},
 		"variants": {
 			"layout": "cover"
@@ -179,7 +388,26 @@
 		"props": {
 			"eyebrow": "Issue 14, the winter issue, published 4 December and on sale until the end of February",
 			"heading": "Inside this issue, and what we left out of it for the spring",
-			"lead": "Six essays on the crossings that hold a city together, from the night crew on the Orchard Street bridge to the last ferry on the estuary and the librarians who keep a branch open until midnight. Two of them run past 9,000 words. We also print a correction to Issue 13, three letters about bus fares and a reading list for the long evenings."
+			"lead": "Six essays on the crossings that hold a city together, from the night crew on the Orchard Street bridge to the last ferry on the estuary and the librarians who keep a branch open until midnight. Two of them run past 9,000 words. We also print a correction to Issue 13, three letters about bus fares and a reading list for the long evenings.",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/1"
+					},
+					"title": "What the river keeps, and the people who take it back by hand",
+					"date": "2026-12-04",
+					"dateLabel": "December 4, 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "Four seasons with the volunteers who rebuild the banks of the lower river by hand.",
+					"image": {
+						"assetId": "@media:essay-river",
+						"alt": "A river winding between two woven banks"
+					},
+					"category": "Essays"
+				}
+			]
 		},
 		"variants": {
 			"layout": "cover"
@@ -189,8 +417,8 @@
 		"props": {
 			"eyebrow": "Issue 14, Winter 2026",
 			"heading": "Crossings",
-			"headingLevel": "h2",
-			"titleLevel": "h3",
+			"headingLevel": "h3",
+			"titleLevel": "h2",
 			"lead": "A year with the volunteers who mend a riverbank by hand, nine bridges walked in a single night, and the reading rooms that stay open until ten: essays on the places where a city meets itself.",
 			"collection": "essays",
 			"category": "lead",
@@ -198,7 +426,26 @@
 			"coverImage": {
 				"assetId": "@media:crossings-bridge",
 				"alt": ""
-			}
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/1"
+					},
+					"title": "What the river keeps, and the people who take it back by hand",
+					"date": "2026-12-04",
+					"dateLabel": "December 4, 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "Four seasons with the volunteers who rebuild the banks of the lower river by hand.",
+					"image": {
+						"assetId": "@media:essay-river",
+						"alt": "A river winding between two woven banks"
+					},
+					"category": "Essays"
+				}
+			]
 		},
 		"variants": {
 			"layout": "cover"
@@ -216,5 +463,744 @@
 				}
 			}
 		}
+	},
+	"signed": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/1"
+					},
+					"title": "What the river keeps, and the people who take it back by hand",
+					"date": "2026-12-04",
+					"dateLabel": "December 4, 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "Four seasons with the volunteers who rebuild the banks of the lower river by hand.",
+					"image": {
+						"assetId": "@media:essay-river",
+						"alt": "A river winding between two woven banks"
+					},
+					"category": "Essays"
+				}
+			],
+			"lead": "When the city took the railings down, neighbours began to plant willows along the banks. By October, there was a whole new path to the water.",
+			"signature": "Joan Halloran, editor",
+			"imageShape": "portrait",
+			"titleLevel": "h1",
+			"headingLevel": "h2"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "image-right",
+			"initial": "default"
+		}
+	},
+	"art-at-start": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/1"
+					},
+					"title": "What the river keeps, and the people who take it back by hand",
+					"date": "2026-12-04",
+					"dateLabel": "December 4, 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "Four seasons with the volunteers who rebuild the banks of the lower river by hand.",
+					"image": {
+						"assetId": "@media:essay-river",
+						"alt": "A river winding between two woven banks"
+					},
+					"category": "Essays"
+				}
+			],
+			"heading": "",
+			"signature": "Joan Halloran",
+			"imageShape": "square"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "image-left",
+			"initial": "default"
+		}
+	},
+	"natural": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/1"
+					},
+					"title": "What the river keeps, and the people who take it back by hand",
+					"date": "2026-12-04",
+					"dateLabel": "December 4, 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "Four seasons with the volunteers who rebuild the banks of the lower river by hand.",
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four copies of the quarterly"
+					},
+					"category": "Essays"
+				}
+			],
+			"imageShape": "original",
+			"showCategory": false,
+			"showDate": false,
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "standard",
+			"initial": "default"
+		}
+	},
+	"wide": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/1"
+					},
+					"title": "What the river keeps, and the people who take it back by hand",
+					"date": "2026-12-04",
+					"dateLabel": "December 4, 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "Four seasons with the volunteers who rebuild the banks of the lower river by hand.",
+					"image": {
+						"assetId": "@media:essay-river",
+						"alt": "A river winding between two woven banks"
+					},
+					"category": "Essays"
+				}
+			],
+			"imageShape": "wide",
+			"showAuthor": false,
+			"showExcerpt": false
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "image-right",
+			"initial": "default"
+		}
+	},
+	"no-picture": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/1"
+					},
+					"title": "What the river keeps, and the people who take it back by hand",
+					"date": "2026-12-04",
+					"dateLabel": "December 4, 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "Four seasons with the volunteers who rebuild the banks of the lower river by hand.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Essays"
+				}
+			],
+			"lead": "When the city took the railings down, neighbours began to plant willows along the banks. By October, there was a whole new path to the water.",
+			"signature": "Joan Halloran"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "image-right",
+			"initial": "tall"
+		}
+	},
+	"front-page": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/1"
+					},
+					"title": "What the river keeps, and the people who take it back by hand",
+					"date": "2026-12-04",
+					"dateLabel": "December 4, 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "Four seasons with the volunteers who rebuild the banks of the lower river by hand.",
+					"image": {
+						"assetId": "@media:essay-river",
+						"alt": "A river winding between two woven banks"
+					},
+					"category": "Essays"
+				}
+			],
+			"lead": "When the city took the railings down, neighbours began to plant willows along the banks. By October, there was a whole new path to the water.",
+			"heading": "Crossings",
+			"signature": "Joan Halloran, editor"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "text",
+			"initial": "tall"
+		}
+	},
+	"quotation": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/1"
+					},
+					"title": "What the river keeps, and the people who take it back by hand",
+					"date": "2026-12-04",
+					"dateLabel": "December 4, 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "Four seasons with the volunteers who rebuild the banks of the lower river by hand.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Essays"
+				}
+			],
+			"lead": "“A night like this one,” he told us, “is when you can see which way the river used to run.”"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "text",
+			"initial": "tall"
+		}
+	},
+	"plain": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/1"
+					},
+					"title": "What the river keeps, and the people who take it back by hand",
+					"date": "2026-12-04",
+					"dateLabel": "December 4, 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "Four seasons with the volunteers who rebuild the banks of the lower river by hand.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Essays"
+				}
+			],
+			"lead": "When the city took the railings down, neighbours began to plant willows along the banks. By October, there was a whole new path to the water."
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "text",
+			"initial": "none"
+		}
+	},
+	"short-note": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/1"
+					},
+					"title": "What the river keeps, and the people who take it back by hand",
+					"date": "2026-12-04",
+					"dateLabel": "December 4, 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "Four seasons with the volunteers who rebuild the banks of the lower river by hand.",
+					"image": {
+						"assetId": "@media:essay-river",
+						"alt": "A river winding between two woven banks"
+					},
+					"category": "Essays"
+				}
+			],
+			"lead": "For my father.",
+			"signature": "Mara"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "text",
+			"initial": "tall"
+		}
+	},
+	"whole": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/1"
+					},
+					"title": "What the river keeps, and the people who take it back by hand",
+					"date": "2026-12-04",
+					"dateLabel": "December 4, 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "Four seasons with the volunteers who rebuild the banks of the lower river by hand.",
+					"image": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "The Review, issue 14. A red volume with a drawing of a bridge"
+					},
+					"category": "Essays"
+				}
+			],
+			"heading": "Crossings",
+			"coverFit": "whole",
+			"signature": "Joan Halloran"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "cover",
+			"initial": "default"
+		}
+	},
+	"strip": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/1"
+					},
+					"title": "What the river keeps, and the people who take it back by hand",
+					"date": "2026-12-04",
+					"dateLabel": "December 4, 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "Four seasons with the volunteers who rebuild the banks of the lower river by hand.",
+					"image": {
+						"assetId": "@media:essay-river",
+						"alt": "A river winding between two woven banks"
+					},
+					"category": "Essays"
+				}
+			],
+			"coverFit": "strip",
+			"showDate": false,
+			"showAuthor": false,
+			"lead": "",
+			"coverImage": {
+				"assetId": "@media:essay-nine",
+				"alt": "Nine drawings of bridges"
+			}
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "cover",
+			"initial": "default"
+		}
+	},
+	"one-credit": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/1"
+					},
+					"title": "What the river keeps, and the people who take it back by hand",
+					"date": "2026-12-04",
+					"dateLabel": "December 4, 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "Four seasons with the volunteers who rebuild the banks of the lower river by hand.",
+					"image": {
+						"assetId": "@media:essay-river",
+						"alt": "A river winding between two woven banks"
+					},
+					"category": "Essays"
+				}
+			],
+			"showExcerpt": false,
+			"showDate": false,
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "cover",
+			"initial": "default"
+		}
+	},
+	"bare": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/1"
+					},
+					"title": "I",
+					"date": "2026-12-04",
+					"dateLabel": "December 4, 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "Four seasons with the volunteers who rebuild the banks of the lower river by hand.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Essays"
+				}
+			],
+			"showDate": false,
+			"showCategory": false,
+			"showAuthor": false,
+			"showExcerpt": false,
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "text",
+			"initial": "default"
+		}
+	},
+	"issue-title": {
+		"props": {
+			"items": [],
+			"heading": "Crossings",
+			"titleLevel": "h1",
+			"coverImage": {
+				"assetId": "@media:issue-14-cover",
+				"alt": "The Review, issue 14. A red volume with a drawing of a bridge"
+			},
+			"coverFit": "whole",
+			"lead": "",
+			"collection": "unpublished"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "cover",
+			"initial": "default"
+		}
+	},
+	"no-title": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/1"
+					},
+					"title": "",
+					"date": "2026-12-04",
+					"dateLabel": "December 4, 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "Four seasons with the volunteers who rebuild the banks of the lower river by hand.",
+					"image": {
+						"assetId": "@media:essay-river",
+						"alt": "A river winding between two woven banks"
+					},
+					"category": "Essays"
+				}
+			],
+			"signature": "Joan Halloran",
+			"titleLevel": "h1"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "standard",
+			"initial": "default"
+		}
+	},
+	"no-link": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "none",
+						"target": ""
+					},
+					"title": "What the river keeps, and the people who take it back by hand",
+					"date": "2026-12-04",
+					"dateLabel": "December 4, 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "Four seasons with the volunteers who rebuild the banks of the lower river by hand.",
+					"image": {
+						"assetId": "@media:essay-river",
+						"alt": "A river winding between two woven banks"
+					},
+					"category": "Essays"
+				}
+			],
+			"heading": "In the next issue"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "image-right",
+			"initial": "default"
+		}
+	},
+	"issue-only": {
+		"props": {
+			"items": [],
+			"eyebrow": "Autumn issue",
+			"heading": "",
+			"lead": "",
+			"signature": "Hidden"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "cover",
+			"initial": "default"
+		}
+	},
+	"unbroken": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/1"
+					},
+					"title": "AMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+					"date": "2026-12-04",
+					"dateLabel": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+					"byline": "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+					"excerpt": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+					"image": {
+						"assetId": "@media:essay-river",
+						"alt": "A river winding between two woven banks"
+					},
+					"category": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+				}
+			],
+			"eyebrow": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+			"heading": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+			"lead": "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"signature": "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "cover",
+			"initial": "default"
+		}
+	},
+	"unbroken-rail": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/1"
+					},
+					"title": "AMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+					"date": "2026-12-04",
+					"dateLabel": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+					"byline": "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+					"excerpt": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+					"image": {
+						"assetId": "@media:essay-river",
+						"alt": "A river winding between two woven banks"
+					},
+					"category": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+				}
+			],
+			"eyebrow": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+			"heading": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+			"lead": "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"signature": "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "text",
+			"initial": "tall"
+		}
+	},
+	"unbroken-split": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/1"
+					},
+					"title": "AMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+					"date": "2026-12-04",
+					"dateLabel": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+					"byline": "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+					"excerpt": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+					"image": {
+						"assetId": "@media:essay-river",
+						"alt": "A river winding between two woven banks"
+					},
+					"category": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+				}
+			],
+			"eyebrow": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+			"heading": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+			"lead": "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "image-right",
+			"initial": "default"
+		}
+	},
+	"narrow-split": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/1"
+					},
+					"title": "What the river keeps, and the people who take it back by hand",
+					"date": "2026-12-04",
+					"dateLabel": "December 4, 2026",
+					"byline": "Ruth Ainsley",
+					"excerpt": "Four seasons with the volunteers who rebuild the banks of the lower river by hand.",
+					"image": {
+						"assetId": "@media:essay-river",
+						"alt": "A river winding between two woven banks"
+					},
+					"category": "Essays"
+				}
+			],
+			"lead": "When the city took the railings down, neighbours began to plant willows along the banks. By October, there was a whole new path to the water.",
+			"signature": "Joan Halloran"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "image-right",
+			"initial": "default"
+		},
+		"overrides": {
+			"spread": {
+				"base": {
+					"var:storyShare": 6
+				}
+			},
+			"card": {
+				"base": {
+					"var:pictureShare": 8
+				}
+			}
+		}
+	},
+	"arabic": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/1"
+					},
+					"title": "نهاية الخط",
+					"date": "2026-12-04",
+					"dateLabel": "٥ شباط ٢٠٢٦",
+					"byline": "مريم علي",
+					"excerpt": "ننتظر آخر قطار في محطة المدينة القديمة.",
+					"image": {
+						"assetId": "@media:essay-river",
+						"alt": "A river winding between two woven banks"
+					},
+					"category": "رسائل"
+				}
+			],
+			"eyebrow": "أرشيف",
+			"heading": "رسائل من المدينة",
+			"lead": "ثلاثة تقارير من العدد الأخير.",
+			"signature": "رئيسة التحرير"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "image-right",
+			"initial": "default"
+		},
+		"lang": "ar"
+	},
+	"joined-script": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/1"
+					},
+					"title": "نهاية الخط",
+					"date": "2026-12-04",
+					"dateLabel": "٥ شباط ٢٠٢٦",
+					"byline": "مريم علي",
+					"excerpt": "ننتظر آخر قطار في محطة المدينة القديمة.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "رسائل"
+				}
+			],
+			"eyebrow": "أرشيف",
+			"heading": "رسائل من المدينة",
+			"lead": "ننتظر آخر قطار في محطة المدينة القديمة. تعمل العبارة من ١٦:٣٠–١٧:٣٠ في أيام الشتاء."
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "text",
+			"initial": "tall"
+		},
+		"lang": "ar"
+	},
+	"japanese": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/1"
+					},
+					"title": "市立図書館",
+					"date": "2026-12-04",
+					"dateLabel": "2026年2月10日",
+					"byline": "佐藤美香",
+					"excerpt": "平日は午後十時まで開いています。",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "手紙"
+				}
+			],
+			"eyebrow": "特集",
+			"heading": "夜の街を歩く",
+			"lead": "冬号より"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "text",
+			"initial": "tall"
+		},
+		"lang": "ja"
 	}
 }

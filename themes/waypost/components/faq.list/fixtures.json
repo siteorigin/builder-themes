@@ -1167,5 +1167,839 @@
 		"variants": {
 			"layout": "beside"
 		}
+	},
+	"single": {
+		"props": {
+			"singleOpen": true,
+			"openFirst": true,
+			"actionLabel": "Ask another question",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquiries"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"partial": {
+		"props": {
+			"openFirst": true,
+			"items": [
+				{
+					"id": "empty",
+					"question": "",
+					"answer": []
+				},
+				{
+					"id": "left",
+					"question": "Rooms",
+					"answer": []
+				},
+				{
+					"id": "right",
+					"question": "",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Ask us for a room on the ground floor."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-1",
+					"question": "When can we check in?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Your room is ready from 3pm. If you arrive earlier, leave your bags with us and take a walk in the garden."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"everything": {
+		"props": {
+			"stickyIntro": false,
+			"items": [
+				{
+					"id": "f1",
+					"question": "1. When can we check in?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Your room is ready from 3pm. If you arrive earlier, leave your bags with us and take a walk in the garden."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "f2",
+					"question": "2. Can we arrive without a car?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. The nearest station has a regular service, and we can arrange a taxi for you if you tell us your train in advance."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "f3",
+					"question": "3. Are the rooms suitable for children?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Most rooms sleep two. Tell us how many people are coming and whether you need a cot or an extra bed."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "f4",
+					"question": "4. Do you serve dinner?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Please reserve a table when you ask about a room. We serve breakfast in the dining room each morning."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "f5",
+					"question": "5. Is a request the same as a booking?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "No. A request tells us your dates. We reply to say what is available, and nothing is held until we have agreed the details with you."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "f6",
+					"question": "6. When can we check in?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Your room is ready from 3pm. If you arrive earlier, leave your bags with us and take a walk in the garden."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "f7",
+					"question": "7. Can we arrive without a car?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. The nearest station has a regular service, and we can arrange a taxi for you if you tell us your train in advance."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "f8",
+					"question": "8. Are the rooms suitable for children?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Most rooms sleep two. Tell us how many people are coming and whether you need a cot or an extra bed."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "f9",
+					"question": "9. Do you serve dinner?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Please reserve a table when you ask about a room. We serve breakfast in the dining room each morning."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "f10",
+					"question": "10. Is a request the same as a booking?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "No. A request tells us your dates. We reply to say what is available, and nothing is held until we have agreed the details with you."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "f11",
+					"question": "11. When can we check in?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Your room is ready from 3pm. If you arrive earlier, leave your bags with us and take a walk in the garden."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "f12",
+					"question": "12. Can we arrive without a car?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. The nearest station has a regular service, and we can arrange a taxi for you if you tell us your train in advance."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "f13",
+					"question": "13. Are the rooms suitable for children?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Most rooms sleep two. Tell us how many people are coming and whether you need a cot or an extra bed."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "f14",
+					"question": "14. Do you serve dinner?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Please reserve a table when you ask about a room. We serve breakfast in the dining room each morning."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "f15",
+					"question": "15. Is a request the same as a booking?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "No. A request tells us your dates. We reply to say what is available, and nothing is held until we have agreed the details with you."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "f16",
+					"question": "16. When can we check in?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Your room is ready from 3pm. If you arrive earlier, leave your bags with us and take a walk in the garden."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "f17",
+					"question": "17. Can we arrive without a car?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. The nearest station has a regular service, and we can arrange a taxi for you if you tell us your train in advance."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "f18",
+					"question": "18. Are the rooms suitable for children?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Most rooms sleep two. Tell us how many people are coming and whether you need a cot or an extra bed."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "f19",
+					"question": "19. Do you serve dinner?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Please reserve a table when you ask about a room. We serve breakfast in the dining room each morning."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "f20",
+					"question": "20. Is a request the same as a booking?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "No. A request tells us your dates. We reply to say what is available, and nothing is held until we have agreed the details with you."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "f21",
+					"question": "21. When can we check in?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Your room is ready from 3pm. If you arrive earlier, leave your bags with us and take a walk in the garden."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "f22",
+					"question": "22. Can we arrive without a car?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. The nearest station has a regular service, and we can arrange a taxi for you if you tell us your train in advance."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "f23",
+					"question": "23. Are the rooms suitable for children?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Most rooms sleep two. Tell us how many people are coming and whether you need a cot or an extra bed."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "f24",
+					"question": "24. Do you serve dinner?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Please reserve a table when you ask about a room. We serve breakfast in the dining room each morning."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "f25",
+					"question": "25. Is a request the same as a booking?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "No. A request tells us your dates. We reply to say what is available, and nothing is held until we have agreed the details with you."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "f26",
+					"question": "26. When can we check in?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Your room is ready from 3pm. If you arrive earlier, leave your bags with us and take a walk in the garden."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "f27",
+					"question": "27. Can we arrive without a car?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. The nearest station has a regular service, and we can arrange a taxi for you if you tell us your train in advance."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "f28",
+					"question": "28. Are the rooms suitable for children?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Most rooms sleep two. Tell us how many people are coming and whether you need a cot or an extra bed."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "f29",
+					"question": "29. Do you serve dinner?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Please reserve a table when you ask about a room. We serve breakfast in the dining room each morning."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "f30",
+					"question": "30. Is a request the same as a booking?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "No. A request tells us your dates. We reply to say what is available, and nothing is held until we have agreed the details with you."
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"note-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"actionLabel": "Contact us",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"items": [
+				{
+					"id": "empty",
+					"question": "",
+					"answer": []
+				}
+			]
+		}
+	},
+	"headingShare-min": {
+		"props": {
+			"eyebrow": "Short label",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"items": [
+				{
+					"id": "item-1",
+					"question": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+								}
+							]
+						},
+						{
+							"type": "h3",
+							"spans": [
+								{
+									"text": "A subheading inside the text"
+								}
+							]
+						},
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "A first point in a list"
+									}
+								],
+								[
+									{
+										"text": "A second point, a little longer than the first"
+									}
+								],
+								[
+									{
+										"text": "A third point with "
+									},
+									{
+										"text": "a link",
+										"link": {
+											"type": "url",
+											"target": "https://example.com/"
+										}
+									}
+								]
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "Second question?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two that answers the second question."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3",
+					"question": "Third question?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two that answers the third question."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-4",
+					"question": "Fourth question?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two that answers the fourth question."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-5",
+					"question": "Fifth question?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two that answers the fifth question."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-6",
+					"question": "Sixth question?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two that answers the sixth question."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-7",
+					"question": "Seventh question?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two that answers the seventh question."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-8",
+					"question": "Eighth question?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two that answers the eighth question."
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 3
+				}
+			}
+		}
+	},
+	"headingShare-max": {
+		"props": {
+			"eyebrow": "Short label",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"items": [
+				{
+					"id": "item-1",
+					"question": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+								}
+							]
+						},
+						{
+							"type": "h3",
+							"spans": [
+								{
+									"text": "A subheading inside the text"
+								}
+							]
+						},
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "A first point in a list"
+									}
+								],
+								[
+									{
+										"text": "A second point, a little longer than the first"
+									}
+								],
+								[
+									{
+										"text": "A third point with "
+									},
+									{
+										"text": "a link",
+										"link": {
+											"type": "url",
+											"target": "https://example.com/"
+										}
+									}
+								]
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "Second question?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two that answers the second question."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3",
+					"question": "Third question?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two that answers the third question."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-4",
+					"question": "Fourth question?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two that answers the fourth question."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-5",
+					"question": "Fifth question?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two that answers the fifth question."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-6",
+					"question": "Sixth question?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two that answers the sixth question."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-7",
+					"question": "Seventh question?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two that answers the seventh question."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-8",
+					"question": "Eighth question?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two that answers the eighth question."
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
+		}
 	}
 }

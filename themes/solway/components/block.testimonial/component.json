@@ -46,14 +46,16 @@
 			"type": "string",
 			"label": "Initials",
 			"default": "CN",
-			"description": "Shown in place of the portrait when there is none.",
-			"sampleDefault": true
+			"description": "Shown in place of a portrait. Leave this blank to use a name alone.",
+			"sampleDefault": true,
+			"maxLength": 8
 		},
 		"sourceLabel": {
 			"type": "string",
 			"label": "Source link label",
 			"default": "",
-			"description": "Where the quote first appeared, such as a review or a case study."
+			"description": "The publication or service where the quote appeared. Add a link to make this a clickable source.",
+			"maxLength": 120
 		},
 		"sourceLink": {
 			"type": "link",
@@ -191,8 +193,7 @@
 			"nodeId": "portrait",
 			"label": "Portrait",
 			"styleControls": [
-				"width",
-				"radius",
+				"objectPosition",
 				"scale",
 				"transition",
 				"transitionDuration",
@@ -202,6 +203,41 @@
 		"source": {
 			"nodeId": "source",
 			"label": "Source link"
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Name",
+			"styleControls": [
+				"color",
+				"textStyle",
+				"maxWidth"
+			]
+		},
+		"role": {
+			"nodeId": "role",
+			"label": "Role",
+			"styleControls": [
+				"color",
+				"textStyle",
+				"maxWidth"
+			]
+		},
+		"disclosure": {
+			"nodeId": "disclosure",
+			"label": "Disclosure",
+			"styleControls": [
+				"color",
+				"textStyle",
+				"maxWidth"
+			]
+		},
+		"frame": {
+			"nodeId": "frame",
+			"label": "Portrait frame",
+			"styleControls": [
+				"width",
+				"radius"
+			]
 		}
 	},
 	"variantAxes": {
@@ -247,5 +283,38 @@
 				"disclosure": ""
 			}
 		}
+	],
+	"shownWhen": {
+		"name": {
+			"has": [
+				"quote"
+			]
+		},
+		"role": {
+			"has": [
+				"quote"
+			]
+		},
+		"sourceLabel": {
+			"has": [
+				"quote"
+			]
+		},
+		"disclosure": {
+			"has": [
+				"quote"
+			]
+		},
+		"initials": {
+			"has": [
+				"quote"
+			],
+			"lacks": [
+				"portrait"
+			]
+		}
+	},
+	"clippedPictures": [
+		"portrait"
 	]
 }

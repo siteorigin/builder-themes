@@ -1,4 +1,197 @@
 {
+	"garden-days": {
+		"props": {
+			"image": {
+				"assetId": "@media:charity-garden",
+				"alt": "Raised beds of lettuce and kale with a watering can and trowel"
+			},
+			"linkLabel": "See garden days",
+			"link": {
+				"type": "url",
+				"target": "https://example.org/garden"
+			}
+		}
+	},
+	"beside": {
+		"props": {
+			"image": {
+				"assetId": "@media:charity-garden",
+				"alt": "Raised beds of lettuce and kale with a watering can and trowel"
+			},
+			"linkLabel": "See garden days",
+			"link": {
+				"type": "url",
+				"target": "https://example.org/garden"
+			}
+		},
+		"variants": {
+			"layout": "beside",
+			"tone": "muted"
+		}
+	},
+	"wide-picture": {
+		"props": {
+			"image": {
+				"assetId": "@media:charity-garden",
+				"alt": "Raised beds of lettuce and kale with a watering can and trowel"
+			},
+			"linkLabel": "See garden days",
+			"link": {
+				"type": "url",
+				"target": "https://example.org/garden"
+			},
+			"pictureShape": "wide",
+			"badge": "Saturday mornings"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"square-portrait": {
+		"props": {
+			"image": {
+				"assetId": "@media:charity-portrait",
+				"alt": "Mara Ellison in the community garden"
+			},
+			"linkLabel": "Ask Mara about volunteering",
+			"link": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			},
+			"pictureShape": "square",
+			"title": "Meet Mara",
+			"badge": "Volunteer coordinator",
+			"description": "Mara welcomes new volunteers at the garden gate and hands out the first jobs of the day."
+		},
+		"variants": {
+			"layout": "beside"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"var:pictureShare": 25
+				}
+			}
+		}
+	},
+	"half-picture": {
+		"props": {
+			"image": {
+				"assetId": "@media:charity-garden",
+				"alt": "Raised beds of lettuce and kale with a watering can and trowel"
+			},
+			"linkLabel": "See garden days",
+			"link": {
+				"type": "url",
+				"target": "https://example.org/garden"
+			},
+			"pictureShape": "landscape"
+		},
+		"variants": {
+			"layout": "beside",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"var:pictureShare": 50
+				}
+			}
+		}
+	},
+	"missing-picture": {
+		"props": {
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"linkLabel": "See garden days",
+			"link": {
+				"type": "url",
+				"target": "https://example.org/garden"
+			},
+			"icon": "clock"
+		},
+		"variants": {
+			"layout": "beside"
+		}
+	},
+	"narrow-column": {
+		"props": {
+			"image": {
+				"assetId": "@media:charity-garden",
+				"alt": "Raised beds of lettuce and kale with a watering can and trowel"
+			},
+			"linkLabel": "Find the community garden entrance",
+			"link": {
+				"type": "url",
+				"target": "https://example.org/garden"
+			},
+			"badge": "First Saturday of every month",
+			"title": "Bring a neighbour to the garden"
+		},
+		"variants": {
+			"layout": "beside"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"maxWidth": "17rem"
+				}
+			}
+		}
+	},
+	"without-a-link": {
+		"props": {
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"icon": "",
+			"linkLabel": "Find the garden",
+			"link": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"cleared": {
+		"props": {
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"title": "",
+			"description": "",
+			"badge": "",
+			"linkLabel": "",
+			"link": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"arabic-feature": {
+		"lang": "ar",
+		"props": {
+			"image": {
+				"assetId": "@media:charity-garden",
+				"alt": "خضروات تنمو في أحواض الحديقة"
+			},
+			"title": "حديقة الحي",
+			"badge": "يوم السبت",
+			"description": "نزرع الخضروات معًا من 10:00–13:00. ستجد الأدوات عند البوابة.",
+			"linkLabel": "أين نلتقي؟",
+			"link": {
+				"type": "url",
+				"target": "https://example.org/visit"
+			}
+		},
+		"variants": {
+			"layout": "beside",
+			"tone": "inverse"
+		}
+	},
 	"long-copy": {
 		"props": {
 			"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",

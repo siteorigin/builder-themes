@@ -125,11 +125,12 @@ export const FOUNDATION_EXAMPLES: AiExample[] = [
     id: 'steps-media-process',
     componentId: 'content.steps-media',
     keywords: ['process', 'steps', 'how', 'works', 'stages', 'tour', 'journey', 'approach'],
-    description: 'How it works: steps whose buttons each show their own picture',
+    description: 'A numbered garden project with an optional photograph at each stage',
     props: {
       eyebrow: 'How it works',
       heading: 'Three steps to a finished garden',
-      lead: 'Choose a step to see what happens and what it looks like.',
+      lead: 'Start with a site visit, then review the plan before planting begins.',
+      numbered: true,
       steps: [
         { title: 'Survey and ideas', description: 'We visit, measure and talk through how you want to use the space.', image: NO_IMAGE },
         { title: 'Design and quote', description: 'A drawn plan, planting list and fixed quote, revised until it is right.', image: NO_IMAGE },
@@ -181,10 +182,11 @@ export const FOUNDATION_EXAMPLES: AiExample[] = [
     id: 'tabs-showcase-services',
     componentId: 'tabs.showcase',
     keywords: ['tabs', 'tabbed', 'showcase', 'services', 'process', 'stages', 'steps', 'compare', 'options', 'features', 'tour'],
-    description: 'Two to six tabs that each open an image beside a heading, text and an optional action. Each tab: label, icon, heading, copy, actionLabel, actionLink, image',
+    description: 'A service comparison with short tab labels, an optional picture and caption, and a next step for each service.',
     props: {
       eyebrow: 'What we offer',
       heading: 'One studio, three ways to work with us',
+      tabListLabel: 'Design services',
       tabs: [
         { label: 'Consult', icon: 'compass', heading: 'A clear plan in one visit', copy: 'We walk the space with you and talk through what matters.\n\nYou leave with a **written plan** and a budget range.', actionLabel: 'Book a consultation', actionLink: '/contact/', image: NO_IMAGE },
         { label: 'Design', icon: 'pen-tool', heading: 'Drawings you can build from', copy: 'Layouts, finishes and lighting, refined over three reviews.', actionLabel: '', actionLink: '', image: NO_IMAGE },
@@ -376,14 +378,14 @@ export const FOUNDATION_EXAMPLES: AiExample[] = [
     id: 'blog-featured',
     componentId: 'blog.featured',
     keywords: ['featured', 'blog', 'posts', 'lead', 'highlight', 'spotlight'],
-    description: "The newest blog post shown large. It fills itself from a collection's published entries: never send items. Choose which with collection, category and tag, or pin one post to lead with by its entryId with entry",
+    description: "The newest blog post shown large. It fills itself from a collection's published entries: never send items. Choose which with collection, category and tag, or pin a post with entry. Set the layout to image-left, image-right, standard for a picture above or text for just the words",
     props: { heading: 'From the journal' }
   },
   {
     id: 'blog-posts-latest',
     componentId: 'blog.posts',
     keywords: ['blog', 'posts', 'latest', 'related', 'articles', 'journal', 'studies', 'stories', 'grid', 'cards'],
-    description: "Cards for the newest blog posts. They fill themselves from a collection's published entries, newest first: never send items. Choose which with collection, category, tag and count, and how with the layout (standard, image-left, image-right, alternating, grid, masonry, featured, text); in a collection's layout it lists the other posts",
+    description: "Cards for the newest blog posts. They fill themselves from a collection's published entries, newest first: never send items. Choose which with collection, category, tag and count, and how with the layout (standard, image-left, image-right, alternating, grid, masonry, featured, index or text). Use index for a dated table of contents. In a collection layout it lists the other posts",
     variants: { layout: 'grid' },
     props: { heading: 'Latest articles', count: 3 }
   },

@@ -1,23 +1,8 @@
 <script>
 	/**
-	 * Broadsheet's steps with pictures: the kicker, headline and italic standfirst, then the steps as a list of titles
-	 * that open, in order, parted by hairlines and with no numbers (REVIEW.md D34). At most one is open, the first until
-	 * the visitor chooses another or closes it with its own button. Once the page's script runs, its title is a button
-	 * the width of the steps' lane that opens its paragraph and shows its picture, with a chevron at the lane's end, in
-	 * the title's own colour, that turns as it opens. A step whose title is empty is named by its place ("2 of 4"); a
-	 * step with nothing to open is a plain title, with no button. Until the script runs every title is a plain label,
-	 * with no chevron. The picture is a plate at 3:2, with no caption: the open step already names it. From desktop the
-	 * opening stands over the steps in one column, on their start edge, and the plate beside both, level with the opening
-	 * (the plate first with Picture first); below that, the plates follow the steps, or lead them.
-	 *
-	 * Until the page's script runs, nothing is closed: every step shows its paragraph and every plate shows, one under
-	 * another. Once it runs, the closed steps take so-state-off rather than leaving the
-	 * page, so they still print, and the plates share one cell. On a stacked screen, while the open step has no
-	 * picture, the plates' row goes too. With no picture in any step, from desktop the kicker, headline and standfirst
-	 * take a start rail and the steps a reading lane beside it. Published, or in Preview, a step's empty plate never shows, and with
-	 * no picture in any step the plate column goes and the steps keep one reading column. While some step has a
-	 * picture the columns stay put whichever step is open, the plate column simply empty for a step without one. The
-	 * editor keeps the empty plates so pictures can be added.
+	 * A row opens to a paragraph, a link or a plate (REVIEW.md D34). Keep the picture in the same list
+	 * item as its text. On a large screen the open plate stands beside the whole list, level with the
+	 * headline. In print and without scripts each step reads straight through, picture included.
 	 */
 	import { tick } from 'svelte';
 	import { activeItem, has, itemKey } from '../runtime/util.js';
@@ -32,11 +17,15 @@
 		headingLevel = 'h2',
 		lead = 'Four months from the first commission to the copy in your mailbox.',
 		steps,
+		cover = { src: null, alt: '' },
+		firstStep = 1,
+		fit = 'crop',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
 		so_oi,
 		so_editing,
+		so_eager = false,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -46,15 +35,22 @@
 
 	const uid = $props.id();
 
-	/** The step the visitor chose; until then (or once it is removed) the first is open. */
+	const linked = (step) => has(step.linkLabel) && (so_editing || has(step.link));
+	const copy = (step) => has(step.description) || linked(step);
+	const pictured = (step) => so_editing || has(step.image);
+	const opens = (step) => copy(step) || pictured(step);
+	const printed = (step) => has(step.title) || opens(step);
+	const rows = $derived((steps ?? []).filter(printed));
+	const openable = $derived(rows.filter(opens));
+
+	// A choice follows its step through a reorder. If it disappears, return to the opening position.
 	let chosen = $state(null);
-	/** Whether the visitor closed the open step with its own button, leaving every step closed. */
 	let closed = $state(false);
-	/** A step opens when there is something to show: its paragraph or its picture (or an empty plate, in the editor). */
-	const opens = (step) => has(step.description) || has(step.image) || !!so_editing;
-	/** Only a step with something to open can be the open one; the first of those until the visitor chooses. */
-	const openable = $derived((steps ?? []).filter(opens));
-	const open = $derived(closed ? null : activeItem(openable, chosen, 0));
+	const open = $derived(closed || (firstStep === 0 && !openable.some((step) => step.id === chosen))
+		? null
+		: activeItem(openable, chosen, Math.max(0, Math.floor(firstStep) - 1)));
+	const current = $derived(openable.find((step) => step.id === open));
+
 	/**
 	 * A step's button opens it, or closes it when it is the open one. A plate or paragraph closing above it would move
 	 * the button, so the page scrolls by as much to keep it where the visitor pressed it, with focus still on it.
@@ -82,14 +78,13 @@
 		ready = true;
 	});
 
-	/** Published, or in Preview, with no pictures at all: no plates, in print or without scripts either. */
-	const bare = $derived(!so_editing && !(steps ?? []).some((step) => has(step.image)));
-	/** Once the script runs, published or in Preview: the open step has no picture, so on a stacked screen no plate row. */
-	const plain = $derived(ready && !so_editing && !bare && !has(steps?.find((step) => step.id === open)?.image));
+	// Keep a stable reading column when only some steps have pictures. A cover fills the opposite
+	// column between plates. Without one, put each plate under its step, as in the printed list.
+	const alongside = $derived(ready && variant_layout !== 'inline' && rows.length > 0 &&
+		(has(cover) || (openable.length > 0 && openable.every(pictured))));
 	const detailsId = (step) => `${uid}-details-${itemKey(step.id)}`;
 	const pictureId = (step) => `${uid}-picture-${itemKey(step.id)}`;
-	/** What a step's button opens: its description, when it has one, and its picture. */
-	const controls = (step) => [has(step.description) && detailsId(step), pictureId(step)].filter(Boolean).join(' ');
+	const controls = (step) => [copy(step) && detailsId(step), pictured(step) && pictureId(step)].filter(Boolean).join(' ');
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t  ]*[–—-][ \t  ]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
@@ -97,23 +92,13 @@
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
-{#snippet pictures()}
-	<div class={['tour__plates', so_o?.stage]}>
-		{#each steps as step (step.id)}
-			<div class={['tour__figure', !so_editing && !has(step.image) && 'tour__figure--empty', ready && open !== step.id && 'so-state-off']} id={pictureId(step)}>
-				<SoImage image={step.image} sizes="auto, (min-width: 1024px) 60vw, 100vw" class={['tour__picture', so_o?.picture]} />
-			</div>
-		{/each}
-	</div>
-{/snippet}
-
 <section
-	class={['tour', 'so-section', `tour--tone-${variant_tone}`, `tour--layout-${variant_layout}`, so_editing && 'tour--editing', ready && 'tour--ready', bare && 'tour--bare', so_o?.root, className]}
+	class={['tour', 'so-section', `tour--tone-${variant_tone}`, `tour--layout-${variant_layout}`, alongside ? 'tour--spread' : 'tour--inline', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class={['tour__layout', so_o?.layout]}>
+	<div class={['tour__layout', so_o?.layout]} style:--tour-rows={Math.max(1, rows.length)}>
 		{#if has(eyebrow) || has(heading) || has(lead)}
-			<div class="tour__intro">
+			<div class={['tour__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['tour__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['tour__heading', so_o?.heading]}>{heading}</svelte:element>
@@ -121,37 +106,48 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['tour__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#if has(steps)}
-			<div class={['tour__body', bare && 'tour__body--bare', plain && 'tour__body--plain']}>
-				{#if variant_layout === 'media-first'}{@render pictures()}{/if}
-				<ol class={['tour__steps', so_o?.list]}>
-					{#each steps as step, index (step.id)}
-						<li class={['tour__step', ready && open === step.id && 'tour__step--open', so_o?.step, so_oi?.[step.id]?.step]}>
-							{#if ready && opens(step)}
-								<SoLink
-									appearance="plain"
-									so_control
-									class={['tour__title', 'tour__trigger', so_o?.stepTitle]}
-									onclick={(event) => toggle(step, event)}
-									aria-expanded={open === step.id}
-									aria-controls={controls(step)}
-								><span data-so-text={so_text?.('steps.title', step.id)} class="tour__label">{has(step.title) ? step.title : fill(text().imageCount, { index: index + 1, count: steps.length })}</span><SoIcon name="chevron-down" class="tour__chevron" /></SoLink>
-							{:else if has(step.title)}
-								<p data-so-text={so_text?.('steps.title', step.id)} class={['tour__title', 'tour__label', so_o?.stepTitle]}>{step.title}</p>
-							{/if}
-							{#if has(step.description)}
-								<p
-									data-so-text={so_text?.('steps.description', step.id)}
-									id={detailsId(step)}
-									class={['tour__text', so_o?.stepText, so_oi?.[step.id]?.stepText, ready && open !== step.id && 'so-state-off']}
-								>{@render prose(step.description)}</p>
-							{/if}
-						</li>
-					{/each}
-				</ol>
-				{#if variant_layout !== 'media-first'}{@render pictures()}{/if}
+		{#if has(cover)}
+			<div data-fit={fit} class={['tour__figure', 'tour__cover', ready && current && pictured(current) && 'so-state-off', so_o?.stage]}>
+				<SoImage image={cover} eager={so_eager && !current} sizes="auto, (min-width: 1024px) 60vw, 100vw" class={['tour__picture', so_o?.coverPicture]} />
 			</div>
 		{/if}
+		<ol role="list" class="tour__steps" hidden={!rows.length}>
+			{#each steps as step (step.id)}
+				{@const active = open === step.id}
+				<li role="listitem" class="tour__row" hidden={!printed(step)}>
+					<div class={['tour__step', so_o?.step, so_oi?.[step.id]?.step]}>
+						{#if ready && opens(step)}
+							<SoLink
+								appearance="plain"
+								so_control
+								class={['tour__title', 'tour__trigger', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}
+								onclick={(event) => toggle(step, event)}
+								aria-expanded={active}
+								aria-controls={controls(step)}
+							>
+								<span data-so-text={so_text?.('steps.title', step.id)} class="tour__label">{has(step.title) ? step.title : fill(text().imageCount, { index: rows.indexOf(step) + 1, count: rows.length })}</span>
+								<SoIcon name="chevron-down" class="tour__chevron" />
+							</SoLink>
+						{:else if has(step.title)}
+							<p data-so-text={so_text?.('steps.title', step.id)} class={['tour__title', 'tour__label', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</p>
+						{/if}
+						<div hidden={!copy(step)} id={detailsId(step)} class={['tour__details', ready && !active && 'so-state-off']}>
+							{#if has(step.description)}
+								<p data-so-text={so_text?.('steps.description', step.id)} class={['tour__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{@render prose(step.description)}</p>
+							{/if}
+							{#if has(step.linkLabel)}
+								<SoLink data-so-text={so_text?.('steps.linkLabel', step.id)} link={step.link} appearance="text" class={['tour__link', so_o?.stepLink, so_oi?.[step.id]?.stepLink]}>{step.linkLabel}</SoLink>
+							{/if}
+						</div>
+					</div>
+					{#if pictured(step)}
+						<div data-fit={has(step.image) ? fit : 'crop'} class={['tour__figure', ready && !active && 'so-state-off', so_o?.stage]} id={pictureId(step)}>
+							<SoImage image={step.image} eager={so_eager && active} sizes="auto, (min-width: 1024px) 60vw, 100vw" class={['tour__picture', so_o?.picture, so_oi?.[step.id]?.picture]} />
+						</div>
+					{/if}
+				</li>
+			{/each}
+		</ol>
 	</div>
 </section>
 
@@ -160,6 +156,7 @@
 		padding-block: var(--so-space-section);
 		/* A taller minimum height, set by the owner, centres the content; at its own height it changes nothing. */
 		align-content: center;
+		overflow-wrap: anywhere;
 		padding-inline: max(var(--so-container-gutter), calc((100% - var(--so-container-content)) / 2));
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -179,8 +176,10 @@
 
 	/* The opening's label `space.lg` over its heading and the heading `space.md` over its standfirst, so the gaps open
 	   up going down and the label reads at a glance, not stuck to the heading (REVIEW.md D19). */
-	.tour__eyebrow {
+	.tour__eyebrow:where(:not(:last-child)) {
 		margin-block-end: var(--so-space-lg);
+	}
+	.tour__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -203,9 +202,11 @@
 		text-wrap: balance;
 	}
 	/* The standfirst in the ground's own ink, not the small print's grey (REVIEW.md D8). */
+	.tour__lead:where(.tour__heading + *) {
+		margin-block-start: var(--so-space-md);
+	}
 	.tour__lead {
 		max-width: var(--so-container-reading);
-		margin-block-start: var(--so-space-md);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -216,44 +217,32 @@
 		text-wrap: pretty;
 	}
 
-	/* The steps `space.xl` under the opening, under the item tier (`space.2xl`) they keep, so the heading reads as theirs
-	   (REVIEW.md D1). */
-	.tour__body {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
-		row-gap: var(--so-space-2xl);
-		margin-block-start: var(--so-space-xl);
+	.tour__intro:where(:has(~ .tour__steps:not([hidden]), ~ .tour__cover)) {
+		margin-block-end: var(--so-space-xl);
 	}
-	.tour__body:where(:first-child) {
-		margin-block-start: 0;
-	}
-
-	/* The steps: titles parted by hairlines, on a lane no wider than the reading measure, which the buttons and their
-	 * paragraphs share. The lane's two ends carry no line (REVIEW.md D9, D34). */
 	.tour__steps {
-		display: grid;
 		max-inline-size: var(--so-container-reading);
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
+	.tour__row {
+		break-inside: avoid;
+	}
 	.tour__step {
 		min-width: 0;
 		padding-block: var(--so-space-md);
-		border-block-end: 1px solid color-mix(in srgb, currentColor 20%, transparent);
 	}
-	.tour__step:where(:first-child) {
+	/* Draw one hairline between the rows that have something to print. */
+	:where(.tour__row:nth-child(1 of :not([hidden]))) .tour__step {
 		padding-block-start: 0;
 	}
-	.tour__step:where(:last-child) {
+	:where(.tour__row:nth-last-child(1 of :not([hidden]))) .tour__step {
 		padding-block-end: 0;
-		border-block-end: 0;
 	}
-
-	/*
-	 * The title: the headline face in the section's ink, open or closed. Once the script runs it is the step's button,
-	 * the whole width of the lane, its chevron at the lane's end.
-	 */
+	:where(.tour__row:not([hidden]) ~ .tour__row) .tour__step {
+		border-block-start: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+	}
 	:where(.tour__step) :global(.tour__title) {
 		margin: 0;
 		min-block-size: 24px;
@@ -269,6 +258,10 @@
 	}
 	:where(.tour__step) :global(.tour__trigger) {
 		display: flex;
+		/* Extend the target into the space around the type. */
+		min-block-size: 44px;
+		padding-block: max(0px, calc((44px - 1lh) / 2));
+		margin-block: min(0px, calc((1lh - 44px) / 2));
 		align-items: center;
 		justify-content: space-between;
 		gap: var(--so-space-sm);
@@ -292,127 +285,123 @@
 			color: var(--so-color-accent);
 		}
 	}
-	/* Below desktop, and wherever a pointer is coarse, the button reaches 44 px by padding that its negative margins
-	 * take back, so the step keeps its lines where they are. */
-	@media (any-pointer: coarse), (max-width: 1023.98px) {
-		:where(.tour__step) :global(.tour__trigger) {
-			min-block-size: 44px;
-			padding-block: max(0px, calc((44px - 1lh) / 2));
-			margin-block: min(0px, calc((1lh - 44px) / 2));
-		}
+	.tour__label {
+		min-width: 0;
+	}
+	.tour__details:where(:not(:first-child)) {
+		margin-block-start: var(--so-space-xs);
 	}
 	.tour__text {
-		margin-block-start: var(--so-space-xs);
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
 		font-weight: var(--so-text-body-weight);
 		letter-spacing: var(--so-text-body-tracking);
 		text-transform: var(--so-text-body-transform, none);
+		white-space: pre-line;
 		text-wrap: pretty;
 	}
-
-	/* The plates: one under another in print and until the page's script runs; then they share one cell, so switching
-	 * steps never moves the page. */
-	.tour__plates {
-		display: grid;
-		row-gap: var(--so-space-lg);
-		min-width: 0;
+	:where(.tour__details) :global(.tour__link) {
+		min-block-size: 44px;
+		min-width: min(44px, 100%);
+		max-width: 100%;
 	}
+	:where(.tour__text) + :global(.tour__link) {
+		margin-block-start: var(--so-space-xs);
+	}
+
 	.tour__figure {
 		min-width: 0;
-		margin: 0;
+		overflow: hidden;
+		width: 100%;
+		margin-block: var(--so-space-sm) var(--so-space-md);
+		aspect-ratio: 3 / 2;
+		border-radius: var(--so-radius-md);
 	}
-	@media screen {
-		.tour__figure:where(.tour--ready *) {
-			grid-area: 1 / 1;
-		}
+	:where(.tour__row:nth-last-child(1 of :not([hidden]))) .tour__figure {
+		margin-block-end: 0;
 	}
-	:where(.tour__figure) :global(.tour__picture:where(:not(.so-img--placeholder))) {
-		display: block;
+	.tour__cover {
+		max-width: var(--so-container-reading);
+		margin-block: 0 var(--so-space-xl);
+	}
+	.tour__cover:where(:has(+ .tour__steps[hidden])) {
+		margin-block-end: 0;
 	}
 	:where(.tour__figure) :global(.tour__picture) {
 		width: 100%;
-		aspect-ratio: 3 / 2;
-		min-height: 0;
+		height: 100%;
 		object-fit: cover;
-		border-radius: var(--so-radius-md);
+	}
+	:where(.tour__figure[data-fit='whole']) :global(.tour__picture) {
+		object-fit: contain;
+	}
+	.tour__figure:where([data-fit='original']) {
+		aspect-ratio: auto;
+	}
+	:where(.tour__figure[data-fit='original']) :global(.tour__picture) {
+		display: block;
+		height: auto;
+		max-height: 36rem;
+		object-fit: contain;
 	}
 
-	/* From desktop the opening and the steps share one column and the plate stands beside both, level with the opening,
-	 * so no space is left empty under the steps (REVIEW.md D34). The body gives its two parts to the section's grid. */
-	@media (min-width: 1024px) {
-		.tour__layout:where(.tour:not(.tour--bare) *) {
+	/* Make each open plate a peer of the opening, without lifting it out of its step. The final
+	   track absorbs any extra height from a tall picture, keeping the rows on the same rhythm. */
+	@media screen and (min-width: 1024px) {
+		:where(.tour--spread) .tour__layout {
 			display: grid;
-			grid-template-columns: minmax(0, calc((100% - var(--so-space-2xl)) * var(--tour-split) / 12)) minmax(0, 1fr);
-			grid-template-rows: auto 1fr;
-			column-gap: var(--so-space-2xl);
+			grid-template-columns: minmax(0, calc((100% - var(--so-grid-gutter)) * var(--tour-split) / 12)) minmax(0, 1fr);
+			grid-template-rows: auto repeat(var(--tour-rows), max-content) minmax(0, 1fr);
+			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
-		.tour__layout:where(.tour--layout-media-first:not(.tour--bare) *) {
-			grid-template-columns: minmax(0, 1fr) minmax(0, calc((100% - var(--so-space-2xl)) * var(--tour-split) / 12));
-		}
-		.tour__body:where(.tour:not(.tour--bare) *) {
+		:where(.tour--spread) .tour__steps:where(:not([hidden])),
+		:where(.tour--spread) .tour__row:where(:not([hidden])) {
 			display: contents;
 		}
-		/* Each keeps its own track, so the steps hold their lane whether or not the open one has a plate. */
-		.tour__intro:where(.tour:not(.tour--bare) *) {
-			grid-area: 1 / 1;
-		}
-		/* The steps fill their share, so the split's divider stands on their edge. */
-		.tour__steps:where(.tour:not(.tour--bare) *) {
-			grid-area: 2 / 1;
-			max-inline-size: none;
-		}
-		.tour__steps:where(.tour:not(.tour--bare) .tour__intro + .tour__body *) {
-			margin-block-start: var(--so-space-xl);
-		}
-		.tour__plates {
-			grid-area: 1 / 2 / span 2;
-		}
-		.tour__intro:where(.tour--layout-media-first:not(.tour--bare) *) {
-			grid-column: 2;
-		}
-		.tour__steps:where(.tour--layout-media-first:not(.tour--bare) *) {
-			grid-column: 2;
-		}
-		.tour__plates:where(.tour--layout-media-first *) {
+		:where(.tour--spread) .tour__intro,
+		:where(.tour--spread) .tour__step {
 			grid-column: 1;
 		}
-	}
-
-	/*
-	 * Published, or in Preview: a step's empty plate never shows, and with no picture in any step the plate column goes
-	 * and the steps keep one reading column. While some step has a picture the columns stay whichever step is open.
-	 */
-	.tour__figure:where(.tour__figure--empty),
-	.tour__plates:where(.tour__body--bare *) {
-		display: none;
-	}
-	/* Stacked, on screen once the script runs: while the open step has no picture, its empty plate row goes too. */
-	@media screen and (max-width: 1023.98px) {
-		.tour__plates:where(.tour__body--plain *) {
-			display: none;
+		:where(.tour--spread) .tour__figure {
+			grid-column: 2;
+			grid-row: 1 / -1;
+			margin-block: 0;
+			max-width: none;
 		}
-	}
-	/*
-	 * No picture in any step, from desktop: the kicker, headline and standfirst take a start rail, and the steps a lane
-	 * of the reading measure beside it, level with the kicker.
-	 */
-	@media (min-width: 1024px) {
-		.tour__layout:where(.tour--bare *) {
+		:where(.tour--spread.tour--layout-media-first) .tour__layout {
+			grid-template-columns: minmax(0, 1fr) minmax(0, calc((100% - var(--so-grid-gutter)) * var(--tour-split) / 12));
+		}
+		:where(.tour--spread.tour--layout-media-first) .tour__intro,
+		:where(.tour--spread.tour--layout-media-first) .tour__step {
+			grid-column: 2;
+		}
+		:where(.tour--spread.tour--layout-media-first) .tour__figure {
+			grid-column: 1;
+		}
+		/* Reserve space for the title even when the reading measure grows wider than the page. */
+		:where(.tour--inline) .tour__layout:where(:has(.tour__intro):has(.tour__steps:not([hidden]))) {
 			display: grid;
-			grid-template-columns: minmax(0, 1fr) minmax(0, var(--so-container-reading));
-			column-gap: var(--so-space-2xl);
+			grid-template-columns: minmax(min(40%, 20rem), 1fr) minmax(0, var(--so-container-reading));
+			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
-		.tour__body:where(.tour--bare *) {
-			grid-column: 2;
-			margin-block-start: 0;
+		:where(.tour--inline) .tour__intro:where(:has(~ .tour__steps:not([hidden]))) {
+			margin-block-end: 0;
 		}
-		/* With no kicker, headline or standfirst, the steps take the section's start edge. */
-		.tour__body:where(.tour--bare *):where(:first-child) {
-			grid-column: 1 / -1;
+		.tour__cover:where(.tour--inline .tour__intro ~ *),
+		.tour__steps:where(.tour--inline .tour__intro ~ *) {
+			grid-column: 2;
+		}
+	}
+	@media print {
+		.tour__layout {
+			max-width: var(--so-container-reading);
+			margin-inline: auto;
+		}
+		:where(.tour__step) :global(.tour__chevron) {
+			display: none;
 		}
 	}
 </style>

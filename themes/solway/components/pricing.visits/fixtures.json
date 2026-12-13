@@ -82,5 +82,219 @@
 			"heading": "A longer heading that runs over a couple of lines on a phone",
 			"lead": "A line under it."
 		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"firstTitle": "",
+			"firstMinutes": "",
+			"firstPrice": "",
+			"firstNote": "",
+			"nextTitle": "",
+			"nextMinutes": "",
+			"nextPrice": "",
+			"nextNote": "",
+			"unit": "",
+			"actionLabel": "",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"empty-durations": {
+		"props": {
+			"firstMinutes": "0",
+			"nextMinutes": "  "
+		}
+	},
+	"opening": {
+		"props": {
+			"actionLabel": "Arrange a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"lead": "A first visit is longer so we have time to get to know you."
+		},
+		"variants": {
+			"tone": "opening"
+		}
+	},
+	"inverse": {
+		"props": {
+			"actionLabel": "Arrange a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"firstMinutes": "60",
+			"nextMinutes": "20",
+			"lead": "Choose a first visit or a shorter follow-up."
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"equal-space": {
+		"props": {
+			"firstMinutes": "90",
+			"nextMinutes": "20"
+		},
+		"variants": {
+			"scale": "equal",
+			"tone": "muted"
+		}
+	},
+	"rtl": {
+		"props": {
+			"heading": "كم تستغرق الزيارة؟",
+			"firstTitle": "الزيارة الأولى",
+			"firstPrice": "٦٥ ج.م.",
+			"firstMinutes": "٤٥",
+			"firstNote": "نتحدث عمّا تحتاجه.",
+			"nextTitle": "زيارة متابعة",
+			"nextPrice": "٥٠ ج.م.",
+			"nextMinutes": "٣٠",
+			"nextNote": "في العيادة أو عن بعد.",
+			"unit": "دقيقة",
+			"actionLabel": "احجز موعدًا",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"tone": "opening"
+		},
+		"lang": "ar"
+	},
+	"only-next": {
+		"props": {
+			"firstMinutes": "",
+			"actionLabel": "Book a visit"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"long-unit": {
+		"props": {
+			"unit": "Minuten Einzelunterricht",
+			"firstTitle": "Musikunterricht für Fortgeschrittene",
+			"nextTitle": "Schnupperstunde",
+			"firstMinutes": "15",
+			"nextMinutes": "120",
+			"firstPrice": "€ 45,00",
+			"nextPrice": "€ 110,00",
+			"firstNote": "",
+			"nextNote": "",
+			"heading": "Unterrichtszeiten"
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"lang": "de"
+	},
+	"unbroken": {
+		"props": {
+			"firstMinutes": "45",
+			"nextMinutes": "30",
+			"unit": "UnterrichtseinheitenproWoche",
+			"firstPrice": "£1,275.00 per appointment",
+			"firstTitle": "A longer appointment with a specialist before you start",
+			"nextPrice": "",
+			"nextTitle": "",
+			"nextNote": ""
+		}
+	},
+	"compact": {
+		"props": {},
+		"variants": {
+			"tone": "opening"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:visitHeight": 12
+				}
+			}
+		}
+	},
+	"tall": {
+		"props": {
+			"firstMinutes": "120",
+			"nextMinutes": "60"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:visitHeight": 24
+				}
+			}
+		}
+	},
+	"persian": {
+		"props": {
+			"heading": "زمان هر جلسه",
+			"firstMinutes": "۶۰",
+			"nextMinutes": "۳۰",
+			"firstPrice": "",
+			"nextPrice": "",
+			"firstTitle": "جلسه اول",
+			"nextTitle": "جلسه بعدی",
+			"firstNote": "",
+			"nextNote": "",
+			"unit": "دقیقه"
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"lang": "fa"
+	},
+	"fees-page": {
+		"props": {
+			"heading": "What a check-up costs",
+			"headingLevel": "h1",
+			"lead": "We set aside twice as long for your first appointment.",
+			"firstTitle": "First visit",
+			"firstMinutes": "40",
+			"firstPrice": "£58",
+			"firstNote": "We talk and take a look.",
+			"nextTitle": "Routine visit",
+			"nextMinutes": "20",
+			"nextPrice": "£42",
+			"nextNote": "A check-up for returning patients.",
+			"actionLabel": "What happens at a check-up?",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/check-ups"
+			}
+		},
+		"variants": {
+			"tone": "opening"
+		}
+	},
+	"page-without-rows": {
+		"props": {
+			"heading": "How long is a visit?",
+			"headingLevel": "h1",
+			"lead": "",
+			"firstTitle": "",
+			"firstMinutes": "",
+			"firstPrice": "",
+			"firstNote": "",
+			"nextTitle": "",
+			"nextMinutes": "",
+			"nextPrice": "",
+			"nextNote": "",
+			"unit": "",
+			"actionLabel": "",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
 	}
 }

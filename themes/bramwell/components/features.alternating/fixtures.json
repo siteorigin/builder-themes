@@ -54,6 +54,11 @@
 					}
 				}
 			]
+		},
+		"variants": {
+			"tone": "default",
+			"shape": "default",
+			"order": "custom"
 		}
 	},
 	"square-pictures": {
@@ -848,6 +853,237 @@
 					}
 				}
 			]
+		}
+	},
+	"auto-pictures": {
+		"props": {
+			"items": [
+				{
+					"id": "r1",
+					"eyebrow": "Listen first",
+					"title": "We read the numbers before we form an opinion",
+					"text": "Before we recommend anything we spend a week with your accounts, your calendar and the people who run the work. Our first written note says what we saw, not what we would sell.",
+					"image": {
+						"assetId": "@media:strategy-desk",
+						"alt": "An advisory desk with reports and a pen"
+					},
+					"side": "end",
+					"linkLabel": "Read how we start",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/start"
+					}
+				},
+				{
+					"id": "r2",
+					"eyebrow": "Write it down",
+					"title": "One page, in plain words",
+					"text": "Every engagement is summarised on a single page: what we will do, what we need from you and what you will have at the end. If it does not fit on a page, it is not clear enough yet.",
+					"image": {
+						"assetId": "@media:workshop-table",
+						"alt": "Colleagues reviewing a printed process diagram"
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "r3",
+					"eyebrow": "Hand it over",
+					"title": "Leave your team able to run it",
+					"text": "We finish by handing over the working files and a short guide. The aim is that your team can keep the changes going without us.",
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "A meeting table by a window with notebooks and a printed chart"
+					},
+					"side": "end",
+					"linkLabel": "How handover works",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/handover"
+					}
+				}
+			]
+		},
+		"variants": {
+			"order": "picture-first",
+			"shape": "square",
+			"tone": "muted"
+		}
+	},
+	"auto-text": {
+		"props": {
+			"items": [
+				{
+					"id": "r1",
+					"eyebrow": "Listen first",
+					"title": "We read the numbers before we form an opinion",
+					"text": "Before we recommend anything we spend a week with your accounts, your calendar and the people who run the work. Our first written note says what we saw, not what we would sell.",
+					"image": {
+						"assetId": "@media:strategy-desk",
+						"alt": "An advisory desk with reports and a pen"
+					},
+					"side": "end",
+					"linkLabel": "Read how we start",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/start"
+					}
+				},
+				{
+					"id": "r2",
+					"eyebrow": "Write it down",
+					"title": "One page, in plain words",
+					"text": "Every engagement is summarised on a single page: what we will do, what we need from you and what you will have at the end. If it does not fit on a page, it is not clear enough yet.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "r3",
+					"eyebrow": "Hand it over",
+					"title": "Leave your team able to run it",
+					"text": "We finish by handing over the working files and a short guide. The aim is that your team can keep the changes going without us.",
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "A meeting table by a window with notebooks and a printed chart"
+					},
+					"side": "end",
+					"linkLabel": "How handover works",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/handover"
+					}
+				}
+			]
+		},
+		"variants": {
+			"order": "text-first",
+			"tone": "inverse"
+		}
+	},
+	"partial-rows": {
+		"props": {
+			"items": [
+				{
+					"id": "r1",
+					"eyebrow": "Listen first",
+					"title": "",
+					"text": "Before we recommend anything we spend a week with your accounts, your calendar and the people who run the work. Our first written note says what we saw, not what we would sell.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "Read how we start",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "empty",
+					"eyebrow": "",
+					"title": "",
+					"text": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "Read how we start",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "r2",
+					"eyebrow": "Write it down",
+					"title": "One page, in plain words",
+					"text": "Every engagement is summarised on a single page: what we will do, what we need from you and what you will have at the end. If it does not fit on a page, it is not clear enough yet.",
+					"image": {
+						"assetId": "@media:p-priya-nair",
+						"alt": "Portrait of Priya Nair"
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "r3",
+					"eyebrow": "Hand it over",
+					"title": "",
+					"text": "",
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "A meeting table by a window with notebooks and a printed chart"
+					},
+					"side": "end",
+					"linkLabel": "How handover works",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"shape": "wide"
+		}
+	},
+	"tall-pictures": {
+		"props": {
+			"items": [
+				{
+					"id": "r1",
+					"eyebrow": "Listen first",
+					"title": "We read the numbers before we form an opinion",
+					"text": "Before we recommend anything we spend a week with your accounts, your calendar and the people who run the work. Our first written note says what we saw, not what we would sell.",
+					"image": {
+						"assetId": "@media:p-priya-nair",
+						"alt": "Portrait of Priya Nair"
+					},
+					"side": "end",
+					"linkLabel": "Read how we start",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/start"
+					}
+				},
+				{
+					"id": "r2",
+					"eyebrow": "Write it down",
+					"title": "One page, in plain words",
+					"text": "Every engagement is summarised on a single page: what we will do, what we need from you and what you will have at the end. If it does not fit on a page, it is not clear enough yet.",
+					"image": {
+						"assetId": "@media:w-anita-sharma",
+						"alt": "Anita Sharma taking notes during a call"
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"order": "picture-first"
 		}
 	}
 }

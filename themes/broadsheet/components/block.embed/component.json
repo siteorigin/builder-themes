@@ -42,7 +42,7 @@
 			"label": "Embed title",
 			"default": "Reading list for Issue 14",
 			"maxLength": 200,
-			"description": "What the content is, such as “Book a consultation”. Screen readers announce it, and the Show button shows it.",
+			"description": "Name the content for screen readers and for visitors deciding whether to load it.",
 			"sampleDefault": true
 		},
 		"size": {
@@ -76,13 +76,22 @@
 			"min": 100,
 			"max": 1600,
 			"step": 10,
-			"description": "Used with Fixed height. Booking calendars usually need 600 to 700, audio players 150 to 380."
+			"description": "Used with Fixed height. Booking calendars usually need 600 to 700, audio players 150 to 380.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "size",
+						"equals": "fixed"
+					}
+				}
+			]
 		},
 		"clickToLoad": {
 			"type": "boolean",
 			"label": "Load only when visitors press Show",
 			"default": true,
-			"description": "Visitors’ browsers load nothing from the content’s site until they press Show, so it learns nothing about visitors who don’t. Turn off to load it as the page opens."
+			"description": "Wait for visitors to choose Show before loading the frame. The direct link is available either way."
 		},
 		"caption": {
 			"type": "string",
@@ -93,7 +102,8 @@
 		}
 	},
 	"copyFields": [
-		"caption"
+		"caption",
+		"title"
 	],
 	"parts": {
 		"root": {

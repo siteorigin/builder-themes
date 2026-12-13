@@ -19,8 +19,10 @@
 		longitude = '-0.12',
 		title = 'Map showing where to find us',
 		caption = 'The door is on the side street, opposite the bakery.',
+		variant_layout = 'default',
 		variant_tone = 'default',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -28,12 +30,14 @@
 		class: className = ''
 	} = $props();
 
-	// Settings with nothing to load show nothing to visitors, caption and tone's box included; Edit keeps the box and its note.
-	const empty = $derived(!readMap({ provider, address, latitude, longitude }));
+	const place = $derived(readMap({ provider, address, latitude, longitude }));
+	// When the market has no street address, print the same coordinates the directions link uses.
+	const coordinates = $derived(!!place && !place.address);
+	const location = $derived(coordinates ? place.lat + ', ' + place.lon : address);
 </script>
 
-<figure class={['map-block', `map-block--tone-${variant_tone}`, empty && `map-block--empty`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<MapFrame {provider} {address} {latitude} {longitude} {title} class={so_o?.frame} />
+<figure hidden={!place && !so_editing} class={['map-block', variant_tone === 'default' ? 'map-block--plain' : `map-block--tone-${variant_tone}`, `map-block--layout-${variant_layout}`, coordinates && 'map-block--coordinates', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+	<MapFrame {provider} address={location} {latitude} {longitude} {title} class={so_o?.frame} />
 	{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['map-block__caption', so_o?.caption]}>{caption}</figcaption>{/if}
 </figure>
 
@@ -47,9 +51,6 @@
 		--map-pin: var(--so-color-brand);
 		--map-pin-ink: var(--so-color-on-brand);
 		--map-mat: var(--so-color-surface);
-	}
-	:where(.map-block--tone-default) {
-		color: var(--so-color-text);
 	}
 	:where(.map-block--tone-card) {
 		padding: var(--so-space-md);
@@ -70,19 +71,20 @@
 		color: var(--so-color-on-inverse);
 	}
 	.map-block {
+		--map-height: 20;
+		min-inline-size: 0;
+		overflow-wrap: anywhere;
 		margin: 0;
 		container-type: inline-size;
+	}
+	:where(.map-block--plain) .map-block__caption {
+		--map-quiet: var(--so-surface-ink, var(--so-color-muted));
 	}
 	.map-block__caption {
 		margin: var(--so-space-sm) 0 0;
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 		color: var(--map-quiet);
-	}
-	/* Nothing to show: nothing at all outside Edit, where the box and its note stay for the author. Important, since a
-	   placement's own layout would otherwise bring the box back. */
-	:global(:where(html:not([data-so-editing]))) .map-block--empty {
-		display: none !important;
 	}
 
 	/*
@@ -94,9 +96,10 @@
 		gap: var(--so-space-sm);
 	}
 	/* The Plain tone's paper mat: the map and its address on a panel with a hairline edge, like the margin of a print. */
-	.map-block--tone-default :global(.so-map) {
+	.map-block--plain :global(.so-map) {
+		color: var(--so-color-text);
 		box-sizing: border-box;
-		padding: var(--so-space-xs) var(--so-space-xs) var(--so-space-sm);
+		padding: var(--so-space-mat, var(--so-space-xs)) var(--so-space-mat, var(--so-space-xs)) var(--so-space-sm);
 		border: 1px solid var(--map-rule);
 		border-radius: var(--so-radius-md);
 		background-color: var(--map-mat);
@@ -146,5 +149,81 @@
 	}
 	.map-block :global(.so-map__directions) {
 		color: var(--map-link);
+	}
+
+	/* Only the address moves up. The two actions keep their keyboard order. */
+	.map-block--layout-row :global(.so-map__links) {
+		display: contents;
+	}
+	.map-block--layout-row :global(.so-map__address) {
+		order: -1;
+		padding-block: 0 var(--so-space-xs);
+		border-block-end: 1px dotted var(--map-rule);
+	}
+	.map-block--layout-row :global(.so-map__directions) {
+		align-self: flex-start;
+	}
+	.map-block--layout-row :global(.so-map__frame:has(> .so-map__show)) {
+		min-block-size: 0;
+		border: 0;
+		background: none;
+	}
+	.map-block--layout-row :global(.so-map__frame)::before {
+		content: none;
+	}
+	.map-block--layout-row :global(.so-map__show) {
+		flex-direction: row;
+		flex-wrap: wrap;
+		justify-content: flex-start;
+		padding: var(--so-space-xs);
+		text-align: start;
+		min-block-size: 44px;
+		gap: var(--so-space-xs) var(--so-space-sm);
+	}
+	.map-block--layout-row :global(.so-map__title) {
+		position: absolute;
+		clip-path: inset(50%);
+		inline-size: 1px;
+		block-size: 1px;
+		overflow: hidden;
+	}
+	.map-block--layout-row :global(.so-map__icon) {
+		inline-size: 2rem;
+		block-size: 2rem;
+		margin: 0;
+		padding: var(--so-space-2xs);
+	}
+	.map-block :global(.so-map__frame:has(iframe))::before {
+		content: none;
+	}
+	.map-block--coordinates :global(.so-map__address) {
+		direction: ltr;
+		unicode-bidi: isolate;
+		font-variant-numeric: tabular-nums;
+	}
+	.map-block :global(.so-map__frame:has(iframe)) {
+		block-size: calc(var(--map-height) * 1rem);
+	}
+	.map-block :global(.so-map__directions:focus-visible) {
+		outline-color: currentColor;
+	}
+	@media (hover: hover) {
+		.map-block :global(.so-map__show:hover .so-map__label) {
+			text-decoration: underline;
+			text-underline-offset: 0.2em;
+		}
+	}
+	/* Directions are a working link even without the map. A button nobody can press takes no space. */
+	@media print, (scripting: none) {
+		.map-block :global(.so-map__frame:has(> .so-map__show)) {
+			display: none;
+		}
+	}
+	@media print {
+		.map-block :global(.so-map__directions) {
+			display: block;
+			min-block-size: 0;
+			overflow-wrap: anywhere;
+		}
 	}
 </style>

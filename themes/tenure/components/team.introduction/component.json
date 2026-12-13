@@ -45,6 +45,21 @@
 			"group": "Person",
 			"sampleDefault": true
 		},
+		"splitName": {
+			"type": "boolean",
+			"label": "Place short names on either side of the portrait",
+			"default": true,
+			"group": "Person",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "names"
+					}
+				}
+			]
+		},
 		"headingLevel": {
 			"type": "enum",
 			"label": "Heading level",
@@ -172,8 +187,17 @@
 			"type": "string",
 			"label": "Save contact label",
 			"default": "",
-			"description": "With “The number to keep, first”: a button that saves the person’s name, role, number and email to the visitor’s contacts, in place of the button above. Leave empty for none.",
-			"group": "Contact"
+			"description": "On the number layout, replace the main button with a contact card download. It takes the first linked telephone number and email address. Leave blank to keep the main button.",
+			"group": "Contact",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "number"
+					}
+				}
+			]
 		},
 		"secondaryLabel": {
 			"type": "string",
@@ -197,6 +221,22 @@
 			"default": "Background",
 			"group": "Background"
 		},
+		"dropCap": {
+			"type": "boolean",
+			"label": "Open with a large initial",
+			"default": true,
+			"group": "Background",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "story"
+					}
+				}
+			],
+			"description": "Applies to the first paragraph in a left-to-right story."
+		},
 		"body": {
 			"type": "richtext",
 			"label": "Background",
@@ -204,11 +244,26 @@
 			"codeForm": "blocks",
 			"group": "Background"
 		},
+		"showCredentials": {
+			"type": "boolean",
+			"label": "Show qualifications and registration",
+			"default": true,
+			"group": "Registration"
+		},
 		"registrationLabel": {
 			"type": "string",
 			"label": "Credentials heading",
 			"default": "Qualifications and registration",
-			"group": "Registration"
+			"group": "Registration",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showCredentials",
+						"equals": true
+					}
+				}
+			]
 		},
 		"qualifications": {
 			"type": "string",
@@ -216,7 +271,16 @@
 			"default": "Example: a diploma in financial planning, kept up to date every year",
 			"description": "Their professional qualifications, in a line.",
 			"group": "Registration",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showCredentials",
+						"equals": true
+					}
+				}
+			]
 		},
 		"registration": {
 			"type": "string",
@@ -225,14 +289,32 @@
 			"multiline": true,
 			"description": "Their regulatory status in the regulator's words. Leave it empty for someone who is not individually registered.",
 			"group": "Registration",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showCredentials",
+						"equals": true
+					}
+				}
+			]
 		},
 		"firmLabel": {
 			"type": "string",
 			"label": "Firm link label",
 			"default": "",
 			"description": "A link to the firm's own registration and complaints information, such as The firm's registration and complaints.",
-			"group": "Registration"
+			"group": "Registration",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showCredentials",
+						"equals": true
+					}
+				}
+			]
 		},
 		"firmLink": {
 			"type": "link",
@@ -241,7 +323,16 @@
 				"type": "none",
 				"target": ""
 			},
-			"group": "Registration"
+			"group": "Registration",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showCredentials",
+						"equals": true
+					}
+				}
+			]
 		},
 		"peopleLabel": {
 			"type": "string",
@@ -346,7 +437,8 @@
 			"styleControls": [
 				"aspectRatio",
 				"width",
-				"radius"
+				"radius",
+				"objectPosition"
 			]
 		},
 		"eyebrow": {
@@ -490,16 +582,16 @@
 			"default": "names",
 			"options": {
 				"names": {
-					"label": "The portrait between the names"
+					"label": "Name and portrait"
 				},
 				"number": {
-					"label": "The number to keep, first"
+					"label": "Telephone number first"
 				},
 				"office": {
-					"label": "The whole office beside them"
+					"label": "Alongside the office"
 				},
 				"story": {
-					"label": "Their story, the portrait set into it"
+					"label": "Portrait in the story"
 				}
 			}
 		}
@@ -833,6 +925,42 @@
 					]
 				}
 			]
+		}
+	},
+	"shownWhen": {
+		"saveLabel": {
+			"variant": {
+				"layout": [
+					"number"
+				]
+			}
+		},
+		"registrationLabel": {
+			"has": [
+				"showCredentials"
+			]
+		},
+		"qualifications": {
+			"has": [
+				"showCredentials"
+			]
+		},
+		"registration": {
+			"has": [
+				"showCredentials"
+			]
+		},
+		"firmLabel": {
+			"has": [
+				"showCredentials"
+			]
+		},
+		"people.role": {
+			"variant": {
+				"layout": [
+					"office"
+				]
+			}
 		}
 	}
 }

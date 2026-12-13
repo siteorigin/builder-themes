@@ -2,7 +2,7 @@
 	"componentId": "stats.row",
 	"contractVersion": 1,
 	"name": "Ruled figures",
-	"description": "Large sans figures, each with a small muted label and an optional line of context, ruled by a hairline, under an optional heading and with an optional note on where the figures come from.",
+	"description": "Large figures under hairline rules. Set labels above or below the figures, place each unit, and give the source beneath the row.",
 	"category": "social-proof",
 	"tags": [
 		"stats",
@@ -16,14 +16,15 @@
 	"properties": {
 		"eyebrow": {
 			"type": "string",
-			"label": "Eyebrow",
+			"label": "Kicker",
 			"default": "The magazine in figures",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 96
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A few facts about how we work",
+			"default": "How we put an issue together",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -60,7 +61,7 @@
 		},
 		"lead": {
 			"type": "string",
-			"label": "Supporting text",
+			"label": "Deck",
 			"default": "",
 			"multiline": true
 		},
@@ -78,7 +79,27 @@
 				"unit": {
 					"type": "string",
 					"label": "Unit",
-					"default": ""
+					"default": "",
+					"maxLength": 48
+				},
+				"unitPosition": {
+					"type": "enum",
+					"label": "Unit position",
+					"default": "after",
+					"options": [
+						{
+							"value": "after",
+							"label": "After the figure"
+						},
+						{
+							"value": "before",
+							"label": "Before the figure"
+						},
+						{
+							"value": "below",
+							"label": "Below the figure"
+						}
+					]
 				},
 				"label": {
 					"type": "string",
@@ -126,10 +147,16 @@
 			"titleField": "label",
 			"sampleDefault": true
 		},
+		"labelsFirst": {
+			"type": "boolean",
+			"label": "Set labels above the figures",
+			"default": false,
+			"group": "Layout"
+		},
 		"note": {
 			"type": "string",
 			"label": "Source note",
-			"default": "These are the magazine’s working numbers, not audience figures.",
+			"default": "From the production notes for the winter issue.",
 			"multiline": true,
 			"sampleDefault": true
 		}
@@ -319,7 +346,7 @@
 		},
 		"lead": {
 			"nodeId": "lead",
-			"label": "Supporting text",
+			"label": "Deck",
 			"styleControls": [
 				"textStyle",
 				"color",
@@ -388,6 +415,23 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"unit": {
+			"nodeId": "unit",
+			"label": "Unit",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Kicker",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"handles": [
@@ -437,5 +481,270 @@
 				}
 			}
 		}
+	},
+	"shownWhen": {
+		"items.label": {
+			"has": [
+				"items.value"
+			]
+		},
+		"items.context": {
+			"has": [
+				"items.value"
+			]
+		},
+		"items.unit": {
+			"has": [
+				"items.value"
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"stats",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"stats__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"stats__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"stats__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"stats__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"stats__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead"
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"stats__body"
+						],
+						"part": "body",
+						"children": [
+							{
+								"tag": "ul",
+								"classes": [
+									"stats__grid"
+								],
+								"part": "grid",
+								"children": [
+									{
+										"tag": "li",
+										"classes": [
+											"stats__figure"
+										],
+										"part": "figure",
+										"children": [
+											{
+												"tag": "p",
+												"classes": [
+													"stats__label"
+												],
+												"part": "label",
+												"rules": {
+													"base": {
+														"textStyle": "text.small",
+														"color": {
+															"token": "color.muted"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.on-inverse"
+														}
+													}
+												},
+												"text": {
+													"field": "label"
+												}
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"stats__reading"
+												],
+												"children": [
+													{
+														"tag": "span",
+														"classes": [
+															"stats__value"
+														],
+														"part": "value",
+														"rules": {
+															"base": {
+																"textStyle": "text.stat"
+															}
+														},
+														"text": {
+															"field": "value"
+														}
+													},
+													{
+														"tag": "span",
+														"classes": [
+															"stats__unit"
+														],
+														"part": "unit",
+														"rules": {
+															"base": {
+																"textStyle": "text.h3",
+																"color": {
+																	"token": "color.muted"
+																}
+															},
+															"tone-inverse": {
+																"color": {
+																	"token": "color.on-inverse"
+																}
+															}
+														},
+														"text": {
+															"field": "unit"
+														}
+													}
+												]
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"stats__context"
+												],
+												"part": "context",
+												"rules": {
+													"base": {
+														"textStyle": "text.small",
+														"color": {
+															"token": "color.muted"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.on-inverse"
+														}
+													}
+												},
+												"text": {
+													"field": "context"
+												}
+											}
+										],
+										"each": "items"
+									}
+								]
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"stats__note"
+								],
+								"part": "note",
+								"rules": {
+									"base": {
+										"textStyle": "text.small",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "note"
+								}
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }

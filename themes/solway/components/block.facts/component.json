@@ -2,7 +2,7 @@
 	"componentId": "block.facts",
 	"contractVersion": 1,
 	"name": "Practical facts",
-	"description": "Where, how long, in what form and how to reach us: each fact a line icon, a visible label and a value, a telephone number or an email address a real link. A quiet framed panel, the same in two columns, or an open hairline list. A fact with no value is left out. A block that fits a column, a sidebar or beside a booking button.",
+	"description": "A short list of practical details with optional icons and links. Use a framed panel, flexible columns or an open list on the surrounding background. Blank values are omitted.",
 	"category": "content",
 	"tags": [
 		"facts",
@@ -65,19 +65,20 @@
 				"icon": {
 					"type": "icon",
 					"label": "Icon",
-					"default": "",
+					"default": "check",
 					"description": "A line icon shown before the fact. The label always stays visible beside it."
 				},
 				"label": {
 					"type": "string",
 					"label": "Label",
-					"default": "Label",
-					"sampleDefault": true
+					"default": "Access",
+					"sampleDefault": true,
+					"maxLength": 80
 				},
 				"value": {
 					"type": "string",
 					"label": "Value",
-					"default": "Value",
+					"default": "Step-free from the street",
 					"multiline": true,
 					"sampleDefault": true,
 					"description": "A fact with no value is left out of the panel."
@@ -97,7 +98,7 @@
 					"id": "item-1",
 					"icon": "map-pin",
 					"label": "Where",
-					"value": "The address of the practice, with a note on parking",
+					"value": "14 Mill Lane, by the library",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -107,7 +108,7 @@
 					"id": "item-2",
 					"icon": "clock",
 					"label": "How long",
-					"value": "A first appointment takes about an hour",
+					"value": "Allow an hour for your first appointment.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -115,9 +116,9 @@
 				},
 				{
 					"id": "item-3",
-					"icon": "video",
-					"label": "In person or online",
-					"value": "Both are available",
+					"icon": "accessibility",
+					"label": "Access",
+					"value": "Step-free entrance from the street",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -127,17 +128,23 @@
 					"id": "item-4",
 					"icon": "phone",
 					"label": "Phone",
-					"value": "The number to call",
+					"value": "020 7946 0000",
 					"link": {
-						"type": "none",
-						"target": ""
+						"type": "tel",
+						"target": "+442079460000"
 					}
 				}
 			],
 			"max": 12,
-			"min": 1,
+			"min": 0,
 			"titleField": "label",
 			"sampleDefault": true
+		},
+		"showIcons": {
+			"type": "boolean",
+			"default": true,
+			"label": "Show icons",
+			"description": "Keep the icons on file while showing just the labels and values."
 		}
 	},
 	"copyFields": [
@@ -167,7 +174,7 @@
 				{
 					"kind": "element",
 					"id": "md-facts",
-					"tag": "dl",
+					"tag": "ul",
 					"when": {
 						"$prop": "items"
 					},
@@ -180,12 +187,12 @@
 								{
 									"kind": "element",
 									"id": "row",
-									"tag": "div",
+									"tag": "li",
 									"children": [
 										{
 											"kind": "text",
 											"id": "label",
-											"tag": "dt",
+											"tag": "p",
 											"text": {
 												"$item": "label"
 											},
@@ -196,7 +203,7 @@
 										{
 											"kind": "element",
 											"id": "value",
-											"tag": "dd",
+											"tag": "p",
 											"children": [
 												{
 													"kind": "link",
@@ -264,7 +271,33 @@
 			"label": "Details (Grid)",
 			"styleControls": [
 				"gap"
-			]
+			],
+			"variables": {
+				"width": {
+					"kind": "number",
+					"css": "--fact-width",
+					"label": "Minimum column width",
+					"description": "Width in rem in the flexible layout. Columns stack when the details need more room.",
+					"min": 11,
+					"max": 23,
+					"step": 1,
+					"default": 14,
+					"presets": [
+						{
+							"value": 11,
+							"label": "Compact"
+						},
+						{
+							"value": 14,
+							"label": "Standard"
+						},
+						{
+							"value": 20,
+							"label": "Wide"
+						}
+					]
+				}
+			}
 		},
 		"row": {
 			"nodeId": "row",
@@ -310,7 +343,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Match layout"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -332,7 +365,7 @@
 					"label": "Open list"
 				},
 				"grid": {
-					"label": "Panel in two columns"
+					"label": "Flexible columns"
 				}
 			}
 		}

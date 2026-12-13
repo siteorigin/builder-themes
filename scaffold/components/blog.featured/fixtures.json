@@ -20,5 +20,16 @@
 			"heading": "",
 			"lead": ""
 		}
+	},
+	"message": {
+		"props": { "showEmpty": true, "emptyMessage": "No posts yet." }
+	},
+	"right": {
+		"props": { "imageShape": "1/1", "showReadMore": true },
+		"variants": { "layout": "image-right" }
+	},
+	"text": {
+		"props": { "showDate": false, "framed": false },
+		"variants": { "layout": "text" }
 	}
 }

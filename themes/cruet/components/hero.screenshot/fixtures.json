@@ -10,7 +10,13 @@
 			"secondaryLink": {
 				"type": "url",
 				"target": "https://example.com/menu"
-			}
+			},
+			"image": {
+				"assetId": "@media:private-room",
+				"alt": "A long wooden table laid for ten in a small private dining room"
+			},
+			"frameTitle": "The private room · Friday at seven",
+			"caption": "The long table, laid for ten guests."
 		}
 	},
 	"split-with-actions": {
@@ -24,7 +30,13 @@
 			"secondaryLink": {
 				"type": "url",
 				"target": "https://example.com/menu"
-			}
+			},
+			"image": {
+				"assetId": "@media:private-room",
+				"alt": "A long wooden table laid for ten in a small private dining room"
+			},
+			"frameTitle": "The private room · Friday at seven",
+			"caption": "The long table, laid for ten guests."
 		},
 		"variants": {
 			"layout": "split"
@@ -36,7 +48,12 @@
 			"primaryLink": {
 				"type": "url",
 				"target": "https://example.com/reserve"
-			}
+			},
+			"image": {
+				"assetId": "@media:private-room",
+				"alt": "A long wooden table laid for ten in a small private dining room"
+			},
+			"caption": "The long table, laid for ten guests."
 		},
 		"variants": {
 			"frame": "plain"
@@ -48,7 +65,12 @@
 			"primaryLink": {
 				"type": "url",
 				"target": "https://example.com/reserve"
-			}
+			},
+			"image": {
+				"assetId": "@media:private-room",
+				"alt": "A long wooden table laid for ten in a small private dining room"
+			},
+			"caption": "The long table, laid for ten guests."
 		},
 		"variants": {
 			"tone": "inverse",
@@ -71,6 +93,10 @@
 			"secondaryLink": {
 				"type": "url",
 				"target": "https://example.com/supper"
+			},
+			"image": {
+				"assetId": "@media:private-room",
+				"alt": "A long wooden table laid for ten in a small private dining room"
 			}
 		}
 	},
@@ -82,7 +108,13 @@
 			"primaryLink": {
 				"type": "url",
 				"target": "https://example.com/reserve"
-			}
+			},
+			"image": {
+				"assetId": "@media:private-room",
+				"alt": "A long wooden table laid for ten in a small private dining room"
+			},
+			"frameTitle": "The private room · Friday at seven",
+			"caption": "The long table, laid for ten guests."
 		},
 		"variants": {
 			"layout": "split"
@@ -91,7 +123,11 @@
 	"no-frame-title-no-caption": {
 		"props": {
 			"frameTitle": "",
-			"caption": ""
+			"caption": "",
+			"image": {
+				"assetId": "@media:private-room",
+				"alt": "A long wooden table laid for ten in a small private dining room"
+			}
 		}
 	},
 	"heading-only": {
@@ -105,6 +141,7 @@
 	},
 	"empty": {
 		"props": {
+			"heading": "",
 			"eyebrow": "",
 			"lead": "",
 			"caption": ""
@@ -116,7 +153,13 @@
 			"primaryLink": {
 				"type": "url",
 				"target": "https://example.com/reserve"
-			}
+			},
+			"image": {
+				"assetId": "@media:private-room",
+				"alt": "A long wooden table laid for ten in a small private dining room"
+			},
+			"frameTitle": "The private room · Friday at seven",
+			"caption": "The long table, laid for ten guests."
 		},
 		"variants": {
 			"layout": "split"
@@ -130,6 +173,7 @@
 		}
 	},
 	"japanese": {
+		"lang": "ja",
 		"props": {
 			"eyebrow": "厨房から",
 			"heading": "夕食のために整えた長いテーブル",
@@ -140,6 +184,10 @@
 			"primaryLink": {
 				"type": "url",
 				"target": "https://example.com/reserve"
+			},
+			"image": {
+				"assetId": "@media:private-room",
+				"alt": "A long wooden table laid for ten in a small private dining room"
 			}
 		}
 	},
@@ -185,34 +233,15 @@
 				"target": "https://example.com/menu"
 			},
 			"facts": [
-				{
-					"id": "f1",
-					"label": "Dinner",
-					"text": "Tuesday to Sunday, from 5 pm",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/hours"
-					}
-				},
-				{
-					"id": "f2",
-					"label": "Find us",
-					"text": "14 Juniper Lane",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/visit"
-					}
-				},
-				{
-					"id": "f3",
-					"label": "Call",
-					"text": "+1 555 0142",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				}
-			]
+				{"id": "f1", "label": "Dinner", "text": "Tuesday to Sunday, from 5 pm", "link": {"type": "url", "target": "https://example.com/hours"}},
+				{"id": "f2", "label": "Find us", "text": "14 Juniper Lane", "link": {"type": "url", "target": "https://example.com/visit"}},
+				{"id": "f3", "label": "Call", "text": "+1 555 0142", "link": {"type": "none", "target": ""}}
+			],
+			"image": {
+				"assetId": "@media:private-room",
+				"alt": "A long wooden table laid for ten in a small private dining room"
+			},
+			"caption": "The long table, set for Friday supper."
 		},
 		"variants": {
 			"layout": "picture-first",
@@ -232,35 +261,17 @@
 				"target": "https://example.com/menu"
 			},
 			"facts": [
-				{
-					"id": "f1",
-					"label": "Dinner at the long table",
-					"text": "Tuesday to Sunday, from 5 pm, and at other times when there is a party in the room",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/hours"
-					}
-				},
-				{
-					"id": "f2",
-					"label": "Find us at the long table",
-					"text": "14 Juniper Lane, and at other times when there is a party in the room",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/visit"
-					}
-				},
-				{
-					"id": "f3",
-					"label": "Call at the long table",
-					"text": "+1 555 0142, and at other times when there is a party in the room",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				}
+				{"id": "f1", "label": "Dinner at the long table", "text": "Tuesday to Sunday, from 5 pm, and at other times when there is a party in the room", "link": {"type": "url", "target": "https://example.com/hours"}},
+				{"id": "f2", "label": "Find us at the long table", "text": "14 Juniper Lane, and at other times when there is a party in the room", "link": {"type": "url", "target": "https://example.com/visit"}},
+				{"id": "f3", "label": "Call at the long table", "text": "+1 555 0142, and at other times when there is a party in the room", "link": {"type": "none", "target": ""}}
 			],
-			"heading": "Long tables, good food and a team that stays well out of your way on the day of the party"
+			"heading": "Long tables, good food and a team that stays well out of your way on the day of the party",
+			"image": {
+				"assetId": "@media:private-room",
+				"alt": "A long wooden table laid for ten in a small private dining room"
+			},
+			"phoneCrop": "natural",
+			"caption": "The long table, laid for ten guests."
 		},
 		"variants": {
 			"layout": "picture-first",
@@ -280,9 +291,11 @@
 				"target": "https://example.com/menu"
 			},
 			"image": {
-				"assetId": "@media:table-bread",
-				"alt": "A sample picture"
-			}
+				"assetId": "@media:private-room",
+				"alt": "A long wooden table laid for ten in a small private dining room"
+			},
+			"frameTitle": "The private room · Friday at seven",
+			"caption": "The long table, laid for ten guests."
 		},
 		"overrides": {
 			"stage": {
@@ -296,6 +309,347 @@
 					"paddingInline": "32px"
 				}
 			}
+		}
+	},
+	"only-secondary": {
+		"props": {
+			"primaryLabel": "Unlinked action",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLabel": "Find us",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.org/visit"
+			}
+		}
+	},
+	"no-destinations": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"note": "",
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"primaryLabel": "Book a table",
+			"secondaryLabel": "Find us",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"no-labels": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"note": "",
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"primaryLabel": "  ",
+			"secondaryLabel": "",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.org/book"
+			},
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.org/visit"
+			}
+		}
+	},
+	"service-in-copy": {
+		"props": {
+			"primaryLabel": "Reserve a table",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/reserve"
+			},
+			"secondaryLabel": "See the menu",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/menu"
+			},
+			"image": {
+				"assetId": "@media:private-room",
+				"alt": "A long wooden table laid for ten in a small private dining room"
+			},
+			"facts": [
+				{"id": "a", "label": "Kitchen hours", "text": "Tuesday to Saturday, noon to 2.30 and 5.30 to 10", "link": {"type": "url", "target": "https://example.com/hours"}},
+				{"id": "b", "label": "A table for two", "text": "Ask for a table on the terrace in the garden", "link": {"type": "none", "target": ""}},
+				{"id": "c", "label": "Call", "text": "+1 555 0142", "link": {"type": "tel", "target": "+15550142"}}
+			],
+			"actionPosition": "copy",
+			"highlightFacts": true,
+			"frameTitle": "The private room · Friday at seven",
+			"caption": "The long table, laid for ten guests."
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"single-fact": {
+		"props": {
+			"primaryLabel": "Reserve a table",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/reserve"
+			},
+			"secondaryLabel": "See the menu",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/menu"
+			},
+			"image": {
+				"assetId": "@media:private-room",
+				"alt": "A long wooden table laid for ten in a small private dining room"
+			},
+			"facts": [
+				{"id": "a", "label": "", "text": "Tuesday to Saturday, noon to 2.30 and 5.30 to 10", "link": {"type": "url", "target": "https://example.com/hours"}}
+			],
+			"phoneCrop": "square",
+			"frameTitle": "The private room · Friday at seven",
+			"caption": "The long table, laid for ten guests."
+		}
+	},
+	"partial-facts": {
+		"props": {
+			"primaryLabel": "Reserve a table",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/reserve"
+			},
+			"secondaryLabel": "See the menu",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/menu"
+			},
+			"image": {
+				"assetId": "@media:private-room",
+				"alt": "A long wooden table laid for ten in a small private dining room"
+			},
+			"facts": [
+				{"id": "a", "label": "Kitchen hours", "text": "  ", "link": {"type": "url", "target": "https://example.com/hours"}},
+				{"id": "b", "label": "", "text": "Ask for a table on the terrace in the garden", "link": {"type": "none", "target": ""}},
+				{"id": "c", "label": "Call", "text": "+1 555 0142", "link": {"type": "tel", "target": "+15550142"}}
+			],
+			"frameTitle": "The private room · Friday at seven",
+			"caption": "The long table, laid for ten guests."
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"empty-strip": {
+		"props": {
+			"primaryLabel": "Reserve a table",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/reserve"
+			},
+			"secondaryLabel": "See the menu",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/menu"
+			},
+			"image": {
+				"assetId": "@media:private-room",
+				"alt": "A long wooden table laid for ten in a small private dining room"
+			},
+			"facts": [
+				{"id": "a", "label": "Kitchen hours", "text": "", "link": {"type": "url", "target": "https://example.com/hours"}},
+				{"id": "b", "label": "", "text": "", "link": {"type": "none", "target": ""}}
+			],
+			"frameTitle": "The private room · Friday at seven",
+			"caption": "The long table, laid for ten guests."
+		}
+	},
+	"facts-only": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"facts": [
+				{"id": "a", "label": "Kitchen hours", "text": "Tuesday to Saturday, noon to 2.30 and 5.30 to 10", "link": {"type": "url", "target": "https://example.com/hours"}},
+				{"id": "b", "label": "A table for two", "text": "Ask for a table on the terrace in the garden", "link": {"type": "none", "target": ""}},
+				{"id": "c", "label": "Call", "text": "+1 555 0142", "link": {"type": "tel", "target": "+15550142"}}
+			],
+			"primaryLabel": "Ask about a table",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.org/book"
+			}
+		}
+	},
+	"long-strip": {
+		"props": {
+			"primaryLabel": "Reserve a table",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/reserve"
+			},
+			"secondaryLabel": "See the menu",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/menu"
+			},
+			"image": {
+				"assetId": "@media:private-room",
+				"alt": "A long wooden table laid for ten in a small private dining room"
+			},
+			"facts": [
+				{"id": "a", "label": "Kitchen hours", "text": "Sunday to Thursday 5–10 pm, on Fridays and Saturdays 6–11 pm. The kitchen closes half an hour before we do.", "link": {"type": "url", "target": "https://example.com/hours"}},
+				{"id": "b", "label": "A table for two", "text": "Ask for a table on the terrace in the garden", "link": {"type": "none", "target": ""}},
+				{"id": "c", "label": "Email the kitchen regarding a private booking", "text": "thereservationsdeskandkitchenteam@example.org", "link": {"type": "email", "target": "thereservationsdeskandkitchenteam@example.org"}}
+			],
+			"highlightFacts": true,
+			"frameTitle": "The private room · Friday at seven",
+			"caption": "The long table, laid for ten guests."
+		}
+	},
+	"counter": {
+		"props": {
+			"primaryLabel": "See the menu",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/reserve"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/menu"
+			},
+			"facts": [
+				{"id": "f1", "label": "Dinner", "text": "Tuesday to Sunday, from 5 pm", "link": {"type": "url", "target": "https://example.com/hours"}},
+				{"id": "f2", "label": "Find us", "text": "14 Juniper Lane", "link": {"type": "url", "target": "https://example.com/visit"}},
+				{"id": "f3", "label": "Call", "text": "+1 555 0142", "link": {"type": "none", "target": ""}}
+			],
+			"image": {
+				"assetId": "@media:crumb-counter",
+				"alt": "A torn bun between thick slices of sourdough and two glazed buns"
+			},
+			"caption": "",
+			"eyebrow": "",
+			"heading": "Bread, buns and coffee, baked here every morning",
+			"lead": "",
+			"frameTitle": "",
+			"phoneCrop": "wide",
+			"headingEntrance": "words"
+		},
+		"variants": {
+			"frame": "plain"
+		}
+	},
+	"picture-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"caption": "",
+			"image": {
+				"assetId": "@media:private-room",
+				"alt": "A long wooden table laid for ten in a small private dining room"
+			}
+		},
+		"variants": {
+			"frame": "plain"
+		}
+	},
+	"title-and-picture": {
+		"props": {
+			"eyebrow": "",
+			"heading": "A table by the window",
+			"lead": "",
+			"caption": "",
+			"image": {
+				"assetId": "@media:private-room",
+				"alt": "A long wooden table laid for ten in a small private dining room"
+			},
+			"frameTitle": "The private room · Friday at seven"
+		},
+		"variants": {
+			"layout": "split"
+		}
+	},
+	"caption-only": {
+		"props": {
+			"image": {
+				"assetId": "@media:private-room",
+				"alt": "A long wooden table laid for ten in a small private dining room"
+			},
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"caption": "The long table, set for Friday supper."
+		},
+		"variants": {
+			"layout": "picture-first",
+			"tone": "muted"
+		}
+	},
+	"copy-only": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"image": {
+				"assetId": "@media:private-room",
+				"alt": "A long wooden table laid for ten in a small private dining room"
+			},
+			"phoneCrop": "square",
+			"frameTitle": "The private room · Friday at seven",
+			"caption": "The long table, laid for ten guests."
+		},
+		"variants": {
+			"layout": "split",
+			"tone": "inverse"
+		}
+	},
+	"right-to-left": {
+		"lang": "ar",
+		"variants": {
+			"layout": "picture-first",
+			"frame": "plain"
+		},
+		"props": {
+			"eyebrow": "من المطبخ",
+			"heading": "عشاء على الطاولة الطويلة",
+			"lead": "شاركونا يوم الجمعة من الساعة الخامسة",
+			"primaryLabel": "احجز مكاناً",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.org/book"
+			},
+			"facts": [
+				{"id": "one", "label": "اتصل بنا", "text": "+1 555 0142", "link": {"type": "tel", "target": "+15550142"}},
+				{"id": "two", "label": "المواعيد", "text": "من الظهر إلى الثالثة", "link": {"type": "none", "target": ""}}
+			],
+			"image": {
+				"assetId": "@media:private-room",
+				"alt": "طاولة خشبية لعشرة أشخاص في غرفة الطعام"
+			},
+			"caption": "طاولة العشاء في المساء",
+			"highlightFacts": true
+		}
+	},
+	"no-strip": {
+		"props": {
+			"facts": [],
+			"image": {
+				"assetId": "@media:bakery-counter",
+				"alt": "A glass counter of croissants, buns and sourdough loaves in morning light"
+			},
+			"heading": "A counter full of bread"
 		}
 	}
 }

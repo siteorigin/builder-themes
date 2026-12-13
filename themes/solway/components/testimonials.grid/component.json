@@ -2,7 +2,7 @@
 	"componentId": "testimonials.grid",
 	"contractVersion": 1,
 	"name": "Client words",
-	"description": "Quotes set calmly in the display face, each with who said it and where it came from as separate lines (name, role, source, date, and a link to the original), and an optional portrait. A grid of quiet cards, or one reading column; a quote can be set large across the row. With no quotes the section renders nothing, heading included. Only for words a client has given permission to use.",
+	"description": "A client’s own words on a card, in a ruled list or beside the name. Each quotation can carry a portrait, date and link to the original. Only publish words and details you have permission to share. A section without quotes stays out of the published page.",
 	"category": "social-proof",
 	"tags": [
 		"testimonials",
@@ -18,7 +18,8 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 88
 		},
 		"heading": {
 			"type": "string",
@@ -60,10 +61,10 @@
 		},
 		"lead": {
 			"type": "string",
-			"label": "Supporting text",
-			"default": "Sample quotes: replace them with your clients’ own words, used with their permission.",
+			"label": "Introduction",
+			"default": "",
 			"multiline": true,
-			"sampleDefault": true
+			"description": "Only share a client’s words, name and portrait with their permission."
 		},
 		"items": {
 			"type": "list",
@@ -83,19 +84,22 @@
 					"label": "Name",
 					"default": "Client name",
 					"sampleDefault": true,
-					"description": "As the client is happy to be named, for example a first name and initial."
+					"description": "As the client is happy to be named, for example a first name and initial.",
+					"maxLength": 144
 				},
 				"role": {
 					"type": "string",
 					"label": "Role or place",
 					"default": "",
-					"description": "Optional. For example what the client came for, or where they live."
+					"description": "For example, a group or class name. Check which details the client is happy to share.",
+					"maxLength": 164
 				},
 				"source": {
 					"type": "string",
 					"label": "Source",
 					"default": "",
-					"description": "Optional. Where the words were given, for example a review site or a thank-you card."
+					"description": "Optional. Where the words were given, for example a review site or a thank-you card.",
+					"maxLength": 144
 				},
 				"sourceLink": {
 					"type": "link",
@@ -104,13 +108,14 @@
 						"type": "none",
 						"target": ""
 					},
-					"description": "Optional. A link to the review the words come from."
+					"description": "Link the source name to the original review. Leave the link empty for a letter or card."
 				},
 				"date": {
 					"type": "string",
 					"label": "Date",
 					"default": "",
-					"description": "Optional. When the words were given, for example “March 2025”."
+					"description": "Optional. When the words were given, for example “March 2025”.",
+					"maxLength": 64
 				},
 				"portrait": {
 					"type": "image",
@@ -125,7 +130,7 @@
 					"type": "boolean",
 					"label": "Set large",
 					"default": false,
-					"description": "Gives the quote a card across the full width, in larger type."
+					"description": "Start a fresh row and set the words in larger type."
 				}
 			},
 			"default": [
@@ -185,6 +190,12 @@
 			"min": 0,
 			"titleField": "name",
 			"sampleDefault": true
+		},
+		"showPortraits": {
+			"type": "boolean",
+			"label": "Show portraits",
+			"default": true,
+			"description": "Hide all photos here without removing them from the quotes."
 		}
 	},
 	"copyFields": [
@@ -270,7 +281,10 @@
 														"$item": "quote"
 													}
 												}
-											]
+											],
+											"when": {
+												"$item": "quote"
+											}
 										},
 										{
 											"kind": "element",
@@ -280,7 +294,7 @@
 												{
 													"kind": "text",
 													"id": "featuredCard-name",
-													"tag": "cite",
+													"tag": "span",
 													"text": {
 														"$item": "name"
 													},
@@ -308,6 +322,23 @@
 													},
 													"when": {
 														"$item": "source"
+													},
+													"unless": {
+														"$item": "sourceLink"
+													}
+												},
+												{
+													"kind": "link",
+													"id": "featuredCard-sourceLink",
+													"label": {
+														"$item": "source"
+													},
+													"link": {
+														"$item": "sourceLink"
+													},
+													"appearance": "link",
+													"when": {
+														"$item": "sourceLink"
 													}
 												},
 												{
@@ -321,7 +352,10 @@
 														"$item": "date"
 													}
 												}
-											]
+											],
+											"when": {
+												"$item": "quote"
+											}
 										}
 									],
 									"when": {
@@ -346,17 +380,20 @@
 														"$item": "quote"
 													}
 												}
-											]
+											],
+											"when": {
+												"$item": "quote"
+											}
 										},
 										{
 											"kind": "element",
-											"id": "card-person",
+											"id": "caption",
 											"tag": "div",
 											"children": [
 												{
 													"kind": "text",
-													"id": "card-name",
-													"tag": "cite",
+													"id": "name",
+													"tag": "span",
 													"text": {
 														"$item": "name"
 													},
@@ -366,7 +403,7 @@
 												},
 												{
 													"kind": "text",
-													"id": "card-role",
+													"id": "role",
 													"tag": "span",
 													"text": {
 														"$item": "role"
@@ -377,18 +414,35 @@
 												},
 												{
 													"kind": "text",
-													"id": "card-source",
+													"id": "source",
 													"tag": "span",
 													"text": {
 														"$item": "source"
 													},
 													"when": {
 														"$item": "source"
+													},
+													"unless": {
+														"$item": "sourceLink"
+													}
+												},
+												{
+													"kind": "link",
+													"id": "sourceLink",
+													"label": {
+														"$item": "source"
+													},
+													"link": {
+														"$item": "sourceLink"
+													},
+													"appearance": "link",
+													"when": {
+														"$item": "sourceLink"
 													}
 												},
 												{
 													"kind": "text",
-													"id": "card-date",
+													"id": "date",
 													"tag": "span",
 													"text": {
 														"$item": "date"
@@ -397,9 +451,18 @@
 														"$item": "date"
 													}
 												}
-											]
+											],
+											"when": {
+												"$item": "quote"
+											}
 										}
-									]
+									],
+									"unless": {
+										"$item": "featured"
+									},
+									"when": {
+										"$item": "quote"
+									}
 								}
 							]
 						}
@@ -516,7 +579,33 @@
 				"color",
 				"maxWidth"
 			],
-			"list": "items"
+			"list": "items",
+			"variables": {
+				"emphasis": {
+					"kind": "number",
+					"css": "--quote-size",
+					"label": "Large type",
+					"description": "The size of featured quotes, as a percentage of the small heading size.",
+					"min": 95,
+					"max": 150,
+					"step": 5,
+					"default": 110,
+					"presets": [
+						{
+							"value": 95,
+							"label": "Quiet"
+						},
+						{
+							"value": 110,
+							"label": "Standard"
+						},
+						{
+							"value": 135,
+							"label": "Prominent"
+						}
+					]
+				}
+			}
 		},
 		"name": {
 			"nodeId": "name",
@@ -533,7 +622,8 @@
 			"styleControls": [
 				"width",
 				"aspectRatio",
-				"radius"
+				"radius",
+				"objectPosition"
 			],
 			"list": "items"
 		},
@@ -543,6 +633,50 @@
 			"styleControls": [
 				"rowGap"
 			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"role": {
+			"nodeId": "role",
+			"label": "Role or place",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"date": {
+			"nodeId": "date",
+			"label": "Date",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"source": {
+			"nodeId": "source",
+			"label": "Source",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Attribution",
+			"styleControls": [
+				"gap"
+			],
+			"list": "items"
 		}
 	},
 	"variantAxes": {
@@ -552,13 +686,16 @@
 			"default": "muted",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"opening": {
+					"label": "Opening ground"
 				}
 			}
 		},
@@ -572,28 +709,26 @@
 				},
 				"list": {
 					"label": "One column, ruled"
+				},
+				"beside": {
+					"label": "Words beside the name"
 				}
 			}
 		}
 	},
 	"examples": [
 		{
-			"description": "Words from a Pilates studio’s members",
+			"description": "One large quotation with permission and a source",
 			"props": {
-				"heading": "What members say",
-				"lead": "",
+				"heading": "In their own words",
+				"lead": "Only published with permission.",
 				"items": [
 					{
-						"quote": "The classes are small enough that the teacher always notices what you are doing.",
-						"name": "A member",
-						"role": "Monday class",
-						"source": "A thank-you card",
-						"date": "May 2025"
-					},
-					{
-						"quote": "I came after an injury and felt looked after from the first visit.",
-						"name": "A second member",
-						"role": "One-to-one sessions"
+						"quote": "The client’s own words, as agreed with them.",
+						"name": "First name or initials",
+						"source": "A letter",
+						"date": "March 2026",
+						"featured": true
 					}
 				]
 			}

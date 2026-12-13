@@ -914,12 +914,6 @@
 			"tone": "inverse"
 		}
 	},
-	"empty": {
-		"props": {
-			"heading": "Start here",
-			"items": []
-		}
-	},
 	"narrow-intro": {
 		"props": {
 			"eyebrow": "Field Notes Quarterly",
@@ -1006,6 +1000,948 @@
 					"var:introShare": 6
 				}
 			}
+		}
+	},
+	"intro-only": {
+		"props": {
+			"heading": "Start here",
+			"items": []
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": []
+		}
+	},
+	"square": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"title": "About Field Notes Quarterly",
+					"description": "What the magazine is, who writes it and how often it comes out.",
+					"image": {
+						"assetId": "@media:market-morning",
+						"alt": ""
+					},
+					"group": "Magazine"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/contributors"
+					},
+					"title": "Contributors",
+					"description": "The writers, photographers and illustrators behind each issue.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Magazine"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/pitch"
+					},
+					"title": "How to pitch us",
+					"description": "What we commission, what we do not, and how long we take to reply.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Writing for us"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/issues"
+					},
+					"title": "Back issues",
+					"description": "Every issue since the first, in the order it appeared.",
+					"image": {
+						"assetId": "@media:map-desk",
+						"alt": ""
+					},
+					"group": "Archive"
+				},
+				{
+					"id": "item-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/topics/places"
+					},
+					"title": "Places",
+					"description": "Essays on streets, shelters, markets and the small things that hold a town together.",
+					"image": {
+						"assetId": "@media:bus-shelter",
+						"alt": ""
+					},
+					"group": "Topics"
+				},
+				{
+					"id": "item-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/topics/design"
+					},
+					"title": "Design",
+					"description": "How everyday objects get their shape, and who decided.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Topics"
+				}
+			],
+			"heading": "From the magazine",
+			"imageShape": "square"
+		},
+		"variants": {
+			"layout": "two-columns",
+			"tone": "muted"
+		}
+	},
+	"book": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"title": "About Field Notes Quarterly",
+					"description": "What the magazine is, who writes it and how often it comes out.",
+					"image": {
+						"assetId": "@media:book-salt-ledger",
+						"alt": "The Salt Ledger"
+					},
+					"group": "Magazine"
+				}
+			],
+			"heading": "From the magazine",
+			"imageShape": "book"
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "default"
+		}
+	},
+	"exact": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"title": "About Field Notes Quarterly",
+					"description": "What the magazine is, who writes it and how often it comes out.",
+					"image": {
+						"assetId": "@media:market-morning",
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/contributors"
+					},
+					"title": "Contributors",
+					"description": "The writers, photographers and illustrators behind each issue.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/pitch"
+					},
+					"title": "How to pitch us",
+					"description": "What we commission, what we do not, and how long we take to reply.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/issues"
+					},
+					"title": "Back issues",
+					"description": "Every issue since the first, in the order it appeared.",
+					"image": {
+						"assetId": "@media:map-desk",
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/topics/places"
+					},
+					"title": "Places",
+					"description": "Essays on streets, shelters, markets and the small things that hold a town together.",
+					"image": {
+						"assetId": "@media:bus-shelter",
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/topics/design"
+					},
+					"title": "Design",
+					"description": "How everyday objects get their shape, and who decided.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				}
+			],
+			"heading": "From the magazine",
+			"imageShape": "original"
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "default"
+		}
+	},
+	"numbered": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"title": "About Field Notes Quarterly",
+					"description": "What the magazine is, who writes it and how often it comes out.",
+					"image": {
+						"assetId": "@media:market-morning",
+						"alt": ""
+					},
+					"group": "Magazine"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/contributors"
+					},
+					"title": "Contributors",
+					"description": "The writers, photographers and illustrators behind each issue.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Magazine"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/pitch"
+					},
+					"title": "How to pitch us",
+					"description": "What we commission, what we do not, and how long we take to reply.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Writing for us"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/issues"
+					},
+					"title": "Back issues",
+					"description": "Every issue since the first, in the order it appeared.",
+					"image": {
+						"assetId": "@media:map-desk",
+						"alt": ""
+					},
+					"group": "Archive"
+				},
+				{
+					"id": "item-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/topics/places"
+					},
+					"title": "Places",
+					"description": "Essays on streets, shelters, markets and the small things that hold a town together.",
+					"image": {
+						"assetId": "@media:bus-shelter",
+						"alt": ""
+					},
+					"group": "Topics"
+				},
+				{
+					"id": "item-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/topics/design"
+					},
+					"title": "Design",
+					"description": "How everyday objects get their shape, and who decided.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Topics"
+				}
+			],
+			"heading": "From the magazine",
+			"imageShape": "none",
+			"showNumbers": true
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "inverse"
+		}
+	},
+	"titles": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"title": "About Field Notes Quarterly",
+					"description": "What the magazine is, who writes it and how often it comes out.",
+					"image": {
+						"assetId": "@media:market-morning",
+						"alt": ""
+					},
+					"group": "Magazine"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/contributors"
+					},
+					"title": "Contributors",
+					"description": "The writers, photographers and illustrators behind each issue.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Magazine"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/pitch"
+					},
+					"title": "How to pitch us",
+					"description": "What we commission, what we do not, and how long we take to reply.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Writing for us"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/issues"
+					},
+					"title": "Back issues",
+					"description": "Every issue since the first, in the order it appeared.",
+					"image": {
+						"assetId": "@media:map-desk",
+						"alt": ""
+					},
+					"group": "Archive"
+				},
+				{
+					"id": "item-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/topics/places"
+					},
+					"title": "Places",
+					"description": "Essays on streets, shelters, markets and the small things that hold a town together.",
+					"image": {
+						"assetId": "@media:bus-shelter",
+						"alt": ""
+					},
+					"group": "Topics"
+				},
+				{
+					"id": "item-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/topics/design"
+					},
+					"title": "Design",
+					"description": "How everyday objects get their shape, and who decided.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Topics"
+				}
+			],
+			"heading": "From the magazine",
+			"showDescriptions": false,
+			"showFilters": false
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "default"
+		}
+	},
+	"missing-page": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"title": "About Field Notes Quarterly",
+					"description": "What the magazine is, who writes it and how often it comes out.",
+					"image": {
+						"assetId": "@media:market-morning",
+						"alt": ""
+					},
+					"group": "Magazine"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "none",
+						"target": ""
+					},
+					"title": "Contributors",
+					"description": "The writers, photographers and illustrators behind each issue.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Magazine"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/pitch"
+					},
+					"title": "How to pitch us",
+					"description": "What we commission, what we do not, and how long we take to reply.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Writing for us"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/issues"
+					},
+					"title": "",
+					"description": "Every issue since the first, in the order it appeared.",
+					"image": {
+						"assetId": "@media:map-desk",
+						"alt": ""
+					},
+					"group": "Archive"
+				}
+			],
+			"heading": "From the magazine",
+			"showNumbers": true
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "default"
+		}
+	},
+	"max-pages": {
+		"props": {
+			"items": [
+				{
+					"id": "page-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"title": "1. About Field Notes Quarterly",
+					"description": "What the magazine is, who writes it and how often it comes out.",
+					"image": {
+						"assetId": "@media:market-morning",
+						"alt": ""
+					},
+					"group": "Magazine"
+				},
+				{
+					"id": "page-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/contributors"
+					},
+					"title": "2. Contributors",
+					"description": "The writers, photographers and illustrators behind each issue.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Magazine"
+				},
+				{
+					"id": "page-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/pitch"
+					},
+					"title": "3. How to pitch us",
+					"description": "What we commission, what we do not, and how long we take to reply.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Writing for us"
+				},
+				{
+					"id": "page-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/issues"
+					},
+					"title": "4. Back issues",
+					"description": "Every issue since the first, in the order it appeared.",
+					"image": {
+						"assetId": "@media:map-desk",
+						"alt": ""
+					},
+					"group": "Archive"
+				},
+				{
+					"id": "page-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/topics/places"
+					},
+					"title": "5. Places",
+					"description": "Essays on streets, shelters, markets and the small things that hold a town together.",
+					"image": {
+						"assetId": "@media:bus-shelter",
+						"alt": ""
+					},
+					"group": "Topics"
+				},
+				{
+					"id": "page-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/topics/design"
+					},
+					"title": "6. Design",
+					"description": "How everyday objects get their shape, and who decided.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Topics"
+				},
+				{
+					"id": "page-7",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"title": "7. About Field Notes Quarterly",
+					"description": "What the magazine is, who writes it and how often it comes out.",
+					"image": {
+						"assetId": "@media:market-morning",
+						"alt": ""
+					},
+					"group": "Magazine"
+				},
+				{
+					"id": "page-8",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/contributors"
+					},
+					"title": "8. Contributors",
+					"description": "The writers, photographers and illustrators behind each issue.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Magazine"
+				},
+				{
+					"id": "page-9",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/pitch"
+					},
+					"title": "9. How to pitch us",
+					"description": "What we commission, what we do not, and how long we take to reply.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Writing for us"
+				},
+				{
+					"id": "page-10",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/issues"
+					},
+					"title": "10. Back issues",
+					"description": "Every issue since the first, in the order it appeared.",
+					"image": {
+						"assetId": "@media:map-desk",
+						"alt": ""
+					},
+					"group": "Archive"
+				},
+				{
+					"id": "page-11",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/topics/places"
+					},
+					"title": "11. Places",
+					"description": "Essays on streets, shelters, markets and the small things that hold a town together.",
+					"image": {
+						"assetId": "@media:bus-shelter",
+						"alt": ""
+					},
+					"group": "Topics"
+				},
+				{
+					"id": "page-12",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/topics/design"
+					},
+					"title": "12. Design",
+					"description": "How everyday objects get their shape, and who decided.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Topics"
+				},
+				{
+					"id": "page-13",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"title": "13. About Field Notes Quarterly",
+					"description": "What the magazine is, who writes it and how often it comes out.",
+					"image": {
+						"assetId": "@media:market-morning",
+						"alt": ""
+					},
+					"group": "Magazine"
+				},
+				{
+					"id": "page-14",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/contributors"
+					},
+					"title": "14. Contributors",
+					"description": "The writers, photographers and illustrators behind each issue.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Magazine"
+				},
+				{
+					"id": "page-15",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/pitch"
+					},
+					"title": "15. How to pitch us",
+					"description": "What we commission, what we do not, and how long we take to reply.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Writing for us"
+				},
+				{
+					"id": "page-16",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/issues"
+					},
+					"title": "16. Back issues",
+					"description": "Every issue since the first, in the order it appeared.",
+					"image": {
+						"assetId": "@media:map-desk",
+						"alt": ""
+					},
+					"group": "Archive"
+				},
+				{
+					"id": "page-17",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/topics/places"
+					},
+					"title": "17. Places",
+					"description": "Essays on streets, shelters, markets and the small things that hold a town together.",
+					"image": {
+						"assetId": "@media:bus-shelter",
+						"alt": ""
+					},
+					"group": "Topics"
+				},
+				{
+					"id": "page-18",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/topics/design"
+					},
+					"title": "18. Design",
+					"description": "How everyday objects get their shape, and who decided.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Topics"
+				},
+				{
+					"id": "page-19",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"title": "19. About Field Notes Quarterly",
+					"description": "What the magazine is, who writes it and how often it comes out.",
+					"image": {
+						"assetId": "@media:market-morning",
+						"alt": ""
+					},
+					"group": "Magazine"
+				},
+				{
+					"id": "page-20",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/contributors"
+					},
+					"title": "20. Contributors",
+					"description": "The writers, photographers and illustrators behind each issue.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Magazine"
+				},
+				{
+					"id": "page-21",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/pitch"
+					},
+					"title": "21. How to pitch us",
+					"description": "What we commission, what we do not, and how long we take to reply.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Writing for us"
+				},
+				{
+					"id": "page-22",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/issues"
+					},
+					"title": "22. Back issues",
+					"description": "Every issue since the first, in the order it appeared.",
+					"image": {
+						"assetId": "@media:map-desk",
+						"alt": ""
+					},
+					"group": "Archive"
+				},
+				{
+					"id": "page-23",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/topics/places"
+					},
+					"title": "23. Places",
+					"description": "Essays on streets, shelters, markets and the small things that hold a town together.",
+					"image": {
+						"assetId": "@media:bus-shelter",
+						"alt": ""
+					},
+					"group": "Topics"
+				},
+				{
+					"id": "page-24",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/topics/design"
+					},
+					"title": "24. Design",
+					"description": "How everyday objects get their shape, and who decided.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Topics"
+				}
+			],
+			"heading": "From the magazine"
+		},
+		"variants": {
+			"layout": "two-columns",
+			"tone": "default"
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:thumbnailScale": 125
+				}
+			}
+		}
+	},
+	"long-category": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"title": "About Field Notes Quarterly",
+					"description": "What the magazine is, who writes it and how often it comes out.",
+					"image": {
+						"assetId": "@media:market-morning",
+						"alt": ""
+					},
+					"group": "ArchitectureAndTheChangingSocialFabricOfMarketTownsInTheNorth"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/pitch"
+					},
+					"title": "How to pitch us",
+					"description": "What we commission, what we do not, and how long we take to reply.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Writing for us"
+				}
+			],
+			"heading": "From the magazine"
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "default"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"title": "خريطة النهر",
+					"description": "من الساعة ١٦:٣٠–١٧:٣٠ يوم الجمعة",
+					"image": {
+						"assetId": "@media:market-morning",
+						"alt": ""
+					},
+					"group": "احتفالات"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/contributors"
+					},
+					"title": "سوق الجمعة",
+					"description": "من الساعة ١٦:٣٠–١٧:٣٠ يوم الجمعة",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "احتفالات"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/pitch"
+					},
+					"title": "رسائل القراء",
+					"description": "من الساعة ١٦:٣٠–١٧:٣٠ يوم الجمعة",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "رسائل"
+				}
+			],
+			"heading": "من المجلة",
+			"showNumbers": true
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "default"
 		}
 	}
 }

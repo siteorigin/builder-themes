@@ -1,9 +1,7 @@
 /**
- * Tenure's style variations: the same practice in four other buildings, chosen in Site styles, each the look one of the
- * kits ships in. A variation is more than a hue: it sets the grounds, the display face with its weight, scale and
- * tracking, how deep a plaque's words are set and whether a line is engraved inside it, the air between sections, and
- * the colour and corners of the buttons. The theme's own values (tokens.ts) are a look of their own, oxblood on ivory,
- * that none of these repeats. Every pair in contrast.ts reads in each. None is navy.
+ * Tenure's style variations: four kit looks and a second dark option in Site styles. Each sets the grounds,
+ * the display face with its weight, scale and tracking, the inset and engraved line of a plaque, the air between
+ * sections and the button colours. The theme's own oxblood on ivory remains available without a variation.
  *
  * Applying a variation sets its tokens over the site's current values, so one chosen after another would keep what
  * the first set and the second leaves out. Each variation is therefore completed below with Tenure's own value for
@@ -41,7 +39,7 @@ const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'claret',
     name: 'Claret',
-    description: 'Saturated and warm: a rich garnet plaque, closing panel and footer on cream paper, with rose-tinted sections between; firm EB Garamond headings over Source Sans, and cream buttons on the garnet. Confident and welcoming.',
+    description: 'Garnet plaques and cream buttons pick up the warm tones of the paper and rose linen. Firm EB Garamond headings sit close to the text.',
     tags: ['warm', 'claret', 'garnet', 'saturated'],
     tokens: {
       'color.background': '#fdf6ec',
@@ -55,6 +53,7 @@ const VARIATIONS: StyleVariation[] = [
       'color.accent': '#f6c9b0',
       'color.inverse': '#7a182e',
       'color.on-inverse': '#fff6ea',
+      'color.button-inverse-hover': '#efdbd3',
       'color.border': '#e7cfc3',
       'color.focus': '#2d1519',
       'color.error-on-inverse': '#ffd0c6',
@@ -66,7 +65,7 @@ const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'spruce',
     name: 'Spruce',
-    description: 'Cool and airy: pale grey-green paper and sage sections with a deep spruce green for the header, buttons and footer; light Newsreader headings over Source Sans, wide margins inside every panel and unhurried space between sections.',
+    description: 'Light Newsreader headings on grey-green paper and sage linen, with deep spruce buttons. Generous margins give the words room inside each plaque.',
     tags: ['green', 'spruce', 'calm', 'airy'],
     tokens: {
       'color.background': '#f3f6ee',
@@ -80,6 +79,7 @@ const VARIATIONS: StyleVariation[] = [
       'color.accent': '#c5d9ac',
       'color.inverse': '#173a31',
       'color.on-inverse': '#eef4e4',
+      'color.button-inverse-hover': '#d4decf',
       'color.border': '#c6d2bf',
       'color.focus': '#14271f',
       'font.display': NEWSREADER.stack!,
@@ -91,7 +91,7 @@ const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'graphite',
     name: 'Graphite',
-    description: 'Dark: a graphite page with deeper plaques and footer, pearl text, fine pale rules and a brass for buttons, links and the line engraved inside each plaque; solid Source Serif headings over Source Sans. Private and composed.',
+    description: 'Pearl text and solid Source Serif 4 headings on dark graphite. The buttons, links and fine line inside each plaque are brass.',
     tags: ['dark', 'graphite', 'brass', 'formal'],
     tokens: {
       'color.background': '#232325',
@@ -112,7 +112,7 @@ const VARIATIONS: StyleVariation[] = [
       'font.display': SOURCE_SERIF.stack!,
       ...display(500, '-0.026em', TALL, ['1.06', '1.08', '1.12']),
       'space.plaque': 'clamp(1.375rem, 1rem + 1.6vw, 2.25rem)',
-      // The brass fills the buttons on the plaque and the footer too, where the other looks use the light text colour.
+      // The brass fills the buttons on the plaque and the footer too, where the light looks use their paper colour.
       'color.button-inverse': '#f2d396',
       'color.on-button-inverse': '#222224',
       'color.button-inverse-hover': '#f9e4b8',
@@ -122,7 +122,7 @@ const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'oxford-ink',
     name: 'Oxford ink',
-    description: 'Light and expansive: lilac-grey paper and sections with an aubergine for plaques, headlines and the footer, and large, open EB Garamond headings at regular weight over Source Sans; outlined secondary buttons and generous panels.',
+    description: 'Large, open EB Garamond headings on pale lilac paper. Aubergine plaques and a deep footer frame the lighter sections.',
     tags: ['plum', 'aubergine', 'lilac', 'expansive'],
     tokens: {
       'color.background': '#f6f2f7',
@@ -136,11 +136,43 @@ const VARIATIONS: StyleVariation[] = [
       'color.accent': '#dfc0e8',
       'color.inverse': '#2c1636',
       'color.on-inverse': '#f7ebfa',
+      'color.button-inverse-hover': '#dfd1e2',
       'color.border': '#d3c5d8',
       'color.focus': '#241a2a',
       'font.display': EB_GARAMOND.stack!,
       ...display(400, '-0.008em', { ...GARAMOND, display: 'clamp(2.5rem, 1.6rem + 4vw, 5rem)', h2: 'clamp(2.25rem, 1.6rem + 2.5vw, 3.75rem)' }),
       'space.plaque': 'clamp(1.5rem, 0.8rem + 2.6vw, 2.75rem)'
+    }
+  }),
+  // Spruce's own inks, reversed. Keep the pale sheet available for a document on the green desk.
+  styleVariation({
+    id: 'yew',
+    name: 'Yew',
+    description: 'Ivory EB Garamond on deep green, with sage links and buttons. Wide plaques use the darkest green and keep their edges plain.',
+    tags: ['dark', 'green', 'sage', 'quiet'],
+    tokens: {
+      'color.background': '#173a31',
+      'color.surface': '#123128',
+      'color.surface-alt': '#1d4a3d',
+      'color.text': '#f3f6ee',
+      'color.muted': '#c6d2bf',
+      'color.brand': '#c5d9ac',
+      'color.brand-strong': '#eef4e4',
+      'color.on-brand': '#14271f',
+      'color.accent': '#c5d9ac',
+      'color.inverse': '#14271f',
+      'color.on-inverse': '#eef4e4',
+      'color.button-inverse': '#c5d9ac',
+      'color.on-button-inverse': '#14271f',
+      'color.button-inverse-hover': '#dfe8d6',
+      'color.border': '#506b62',
+      'color.focus': '#eef4e4',
+      'color.error': '#ffb4a6',
+      'color.error-on-inverse': '#ffb4a6',
+      'font.display': EB_GARAMOND.stack!,
+      ...display(500, '-0.012em', GARAMOND, ['1.05', '1.08', '1.1']),
+      'space.plaque': 'clamp(1.5rem, 0.8rem + 3.1vw, 3.25rem)',
+      'space.section': 'clamp(3.75rem, 2.6rem + 4.75vw, 7rem)'
     }
   })
 ];

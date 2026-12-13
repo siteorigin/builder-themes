@@ -1,0 +1,860 @@
+{
+	"componentId": "pricing.drinks",
+	"contractVersion": 1,
+	"name": "Drinks list",
+	"description": "Set out wine by the glass, carafe and bottle, or coffee by size. Use up to three measures. Each price keeps its label on a phone.",
+	"category": "conversion",
+	"tags": [
+		"drinks",
+		"wine list",
+		"coffee",
+		"tea",
+		"beer",
+		"bar",
+		"menu",
+		"sizes",
+		"portions",
+		"price list"
+	],
+	"icon": "wine",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "At the bar",
+			"maxLength": 86,
+			"group": "Introduction",
+			"sampleDefault": true
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Wine list",
+			"maxLength": 150,
+			"group": "Introduction"
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Introduction"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "",
+			"maxLength": 480,
+			"group": "Introduction",
+			"multiline": true
+		},
+		"showPrices": {
+			"type": "boolean",
+			"label": "Show prices",
+			"default": true,
+			"group": "Measures"
+		},
+		"firstLabel": {
+			"type": "string",
+			"label": "First measure",
+			"default": "Glass",
+			"maxLength": 42,
+			"group": "Measures",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showPrices",
+						"equals": true
+					}
+				}
+			]
+		},
+		"secondLabel": {
+			"type": "string",
+			"label": "Second measure",
+			"default": "Carafe",
+			"maxLength": 42,
+			"group": "Measures",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showPrices",
+						"equals": true
+					}
+				}
+			]
+		},
+		"thirdLabel": {
+			"type": "string",
+			"label": "Third measure",
+			"default": "Bottle",
+			"maxLength": 42,
+			"group": "Measures",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showPrices",
+						"equals": true
+					}
+				}
+			]
+		},
+		"items": {
+			"type": "list",
+			"label": "Drinks",
+			"itemLabel": "Drink",
+			"titleField": "name",
+			"description": "Match prices to the measures above. Include the currency. Leave a price empty for a measure you don’t serve. A column needs both a measure and at least one price.",
+			"fields": {
+				"group": {
+					"type": "string",
+					"label": "Subheading above this drink",
+					"default": "",
+					"maxLength": 92,
+					"description": "Start a new part of the list here. Add a subheading to the first drink in each group."
+				},
+				"name": {
+					"type": "string",
+					"label": "Name",
+					"default": "Drink name",
+					"maxLength": 150,
+					"sampleDefault": true,
+					"required": true
+				},
+				"detail": {
+					"type": "string",
+					"label": "Description",
+					"default": "",
+					"maxLength": 350,
+					"multiline": true
+				},
+				"first": {
+					"type": "string",
+					"label": "First price",
+					"default": "",
+					"maxLength": 54
+				},
+				"second": {
+					"type": "string",
+					"label": "Second price",
+					"default": "",
+					"maxLength": 54
+				},
+				"third": {
+					"type": "string",
+					"label": "Third price",
+					"default": "",
+					"maxLength": 54
+				}
+			},
+			"default": [
+				{
+					"id": "drink-1",
+					"group": "White",
+					"name": "Picpoul de Pinet",
+					"detail": "Languedoc · Lemon peel and a sea-salt finish",
+					"first": "$9",
+					"second": "$24",
+					"third": "$36"
+				},
+				{
+					"id": "drink-2",
+					"group": "",
+					"name": "Chenin Blanc",
+					"detail": "Swartland · Quince, pear and a little spice",
+					"first": "$11",
+					"second": "$29",
+					"third": "$44"
+				},
+				{
+					"id": "drink-3",
+					"group": "",
+					"name": "Etna Bianco",
+					"detail": "Sicily · Carricante from the eastern slopes",
+					"first": "",
+					"second": "",
+					"third": "$52"
+				},
+				{
+					"id": "drink-4",
+					"group": "Red",
+					"name": "Cinsault",
+					"detail": "Stellenbosch · Chilled, with a sour cherry edge",
+					"first": "$10",
+					"second": "$27",
+					"third": "$40"
+				},
+				{
+					"id": "drink-5",
+					"group": "",
+					"name": "Garnacha",
+					"detail": "Sierra de Gredos · Wild herbs and red fruit",
+					"first": "$12",
+					"second": "$32",
+					"third": "$48"
+				}
+			],
+			"max": 60,
+			"sampleDefault": true,
+			"group": "Menu"
+		},
+		"note": {
+			"type": "string",
+			"label": "Note",
+			"default": "",
+			"maxLength": 460,
+			"group": "Closing note",
+			"multiline": true
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Button label",
+			"default": "",
+			"group": "Action",
+			"maxLength": 85
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Action"
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"items.group",
+		"items.name",
+		"items.detail",
+		"items.first",
+		"items.second",
+		"items.third",
+		"note",
+		"actionLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "sheet",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "intro",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "eyebrow",
+											"tag": "p",
+											"text": {
+												"$prop": "eyebrow"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "heading",
+											"tag": {
+												"$prop": "headingLevel"
+											},
+											"text": {
+												"$prop": "heading"
+											},
+											"when": {
+												"$prop": "heading"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "lead",
+											"tag": "p",
+											"text": {
+												"$prop": "lead"
+											}
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "menu",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "element",
+											"id": "list",
+											"tag": "ul",
+											"children": [
+												{
+													"kind": "repeat",
+													"id": "md-items",
+													"list": "items",
+													"children": [
+														{
+															"kind": "element",
+															"id": "item",
+															"tag": "li",
+															"when": {
+																"$item": "name"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "group",
+																	"tag": "h3",
+																	"text": {
+																		"$item": "group"
+																	},
+																	"itemHeading": true,
+																	"when": {
+																		"$item": "group"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "name",
+																	"tag": "p",
+																	"text": {
+																		"$item": "name"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "detail",
+																	"tag": "p",
+																	"text": {
+																		"$item": "detail"
+																	}
+																},
+																{
+																	"kind": "element",
+																	"id": "md-prices",
+																	"tag": "dl",
+																	"when": {
+																		"$prop": "showPrices"
+																	},
+																	"children": [
+																		{
+																			"kind": "element",
+																			"id": "md-first",
+																			"tag": "div",
+																			"when": {
+																				"$prop": "firstLabel"
+																			},
+																			"children": [
+																				{
+																					"kind": "element",
+																					"id": "md-first-row",
+																					"tag": "div",
+																					"when": {
+																						"$item": "first"
+																					},
+																					"children": [
+																						{
+																							"kind": "text",
+																							"id": "firstLabel",
+																							"tag": "dt",
+																							"text": {
+																								"$prop": "firstLabel"
+																							}
+																						},
+																						{
+																							"kind": "text",
+																							"id": "first",
+																							"tag": "dd",
+																							"text": {
+																								"$item": "first"
+																							}
+																						}
+																					]
+																				}
+																			]
+																		},
+																		{
+																			"kind": "element",
+																			"id": "md-second",
+																			"tag": "div",
+																			"when": {
+																				"$prop": "secondLabel"
+																			},
+																			"children": [
+																				{
+																					"kind": "element",
+																					"id": "md-second-row",
+																					"tag": "div",
+																					"when": {
+																						"$item": "second"
+																					},
+																					"children": [
+																						{
+																							"kind": "text",
+																							"id": "secondLabel",
+																							"tag": "dt",
+																							"text": {
+																								"$prop": "secondLabel"
+																							}
+																						},
+																						{
+																							"kind": "text",
+																							"id": "second",
+																							"tag": "dd",
+																							"text": {
+																								"$item": "second"
+																							}
+																						}
+																					]
+																				}
+																			]
+																		},
+																		{
+																			"kind": "element",
+																			"id": "md-third",
+																			"tag": "div",
+																			"when": {
+																				"$prop": "thirdLabel"
+																			},
+																			"children": [
+																				{
+																					"kind": "element",
+																					"id": "md-third-row",
+																					"tag": "div",
+																					"when": {
+																						"$item": "third"
+																					},
+																					"children": [
+																						{
+																							"kind": "text",
+																							"id": "thirdLabel",
+																							"tag": "dt",
+																							"text": {
+																								"$prop": "thirdLabel"
+																							}
+																						},
+																						{
+																							"kind": "text",
+																							"id": "third",
+																							"tag": "dd",
+																							"text": {
+																								"$item": "third"
+																							}
+																						}
+																					]
+																				}
+																			]
+																		}
+																	]
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "foot",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "note",
+											"tag": "p",
+											"text": {
+												"$prop": "note"
+											}
+										},
+										{
+											"kind": "element",
+											"id": "md-action",
+											"tag": "div",
+											"when": {
+												"$prop": "actionLink"
+											},
+											"children": [
+												{
+													"kind": "link",
+													"id": "action",
+													"link": {
+														"$prop": "actionLink"
+													},
+													"label": {
+														"$prop": "actionLabel"
+													},
+													"appearance": "secondary",
+													"when": {
+														"$prop": "actionLabel"
+													}
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"sheet": {
+			"nodeId": "sheet",
+			"label": "Menu sheet",
+			"styleControls": [
+				"background",
+				"border",
+				"paddingBlock",
+				"paddingInline",
+				"gap"
+			]
+		},
+		"menu": {
+			"nodeId": "menu",
+			"label": "Drinks and prices",
+			"styleControls": [
+				"paddingBlock"
+			],
+			"variables": {
+				"priceShare": {
+					"kind": "number",
+					"label": "Room for prices",
+					"css": "--drinks-share",
+					"min": 34,
+					"max": 56,
+					"default": 44,
+					"step": 1,
+					"description": "The percentage of each line available for prices on a wide list.",
+					"presets": [
+						{
+							"value": 34,
+							"label": "Short prices"
+						},
+						{
+							"value": 44,
+							"label": "Balanced"
+						},
+						{
+							"value": 56,
+							"label": "Long prices"
+						}
+					]
+				}
+			}
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Drink list",
+			"styleControls": [
+				"border"
+			]
+		},
+		"item": {
+			"nodeId": "item",
+			"label": "Drink",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"background",
+				"border"
+			],
+			"list": "items"
+		},
+		"group": {
+			"nodeId": "group",
+			"label": "Subheading",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Drink name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"detail": {
+			"nodeId": "detail",
+			"label": "Description",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"foot": {
+			"nodeId": "foot",
+			"label": "Note and action",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Action",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"firstLabel": {
+			"nodeId": "firstLabel",
+			"label": "First measure",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"first": {
+			"nodeId": "first",
+			"label": "First price",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"secondLabel": {
+			"nodeId": "secondLabel",
+			"label": "Second measure",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"second": {
+			"nodeId": "second",
+			"label": "Second price",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"thirdLabel": {
+			"nodeId": "thirdLabel",
+			"label": "Third measure",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"third": {
+			"nodeId": "third",
+			"label": "Third price",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "sheet",
+			"options": {
+				"sheet": {
+					"label": "Menu sheet"
+				},
+				"rail": {
+					"label": "Title in the margin"
+				},
+				"card": {
+					"label": "Inset card"
+				}
+			}
+		}
+	},
+	"shownWhen": {
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"sheet",
+					"foot",
+					"action"
+				]
+			]
+		},
+		"items.group": [
+			{
+				"has": [
+					"items.name",
+					"heading"
+				]
+			},
+			{
+				"has": [
+					"items.name"
+				],
+				"lacks": [
+					"heading"
+				]
+			}
+		],
+		"items.detail": {
+			"has": [
+				"items.name"
+			]
+		},
+		"items.first": {
+			"has": [
+				"items.name",
+				"firstLabel",
+				"showPrices"
+			]
+		},
+		"items.second": {
+			"has": [
+				"items.name",
+				"secondLabel",
+				"showPrices"
+			]
+		},
+		"items.third": {
+			"has": [
+				"items.name",
+				"thirdLabel",
+				"showPrices"
+			]
+		}
+	}
+}

@@ -57,5 +57,95 @@
 			]
 		},
 		"variants": { "width": "full", "spacing": "none", "tone": "muted" }
+	},
+	"centered-hours": {
+		"variants": {
+			"tone": "brand",
+			"width": "reading",
+			"height": "medium"
+		},
+		"props": {
+			"columnPosition": "center"
+		},
+		"slots": {
+			"content": [
+				{
+					"component": "block.facts"
+				}
+			]
+		}
+	},
+	"end-hours-rtl": {
+		"lang": "ar",
+		"variants": {
+			"tone": "inverse",
+			"width": "reading",
+			"spacing": "compact"
+		},
+		"props": {
+			"columnPosition": "end"
+		},
+		"slots": {
+			"content": [
+				{
+					"component": "block.facts",
+					"props": {
+						"heading": "ساعات العمل",
+						"items": [
+							{
+								"id": "info-1",
+								"label": "الأحد إلى الخميس",
+								"value": "17:00–23:00",
+								"link": {
+									"type": "none",
+									"target": ""
+								}
+							},
+							{
+								"id": "info-2",
+								"label": "الجمعة",
+								"value": "مغلق",
+								"link": {
+									"type": "none",
+									"target": ""
+								}
+							},
+							{
+								"id": "info-3",
+								"label": "التواصل",
+								"value": "+1 202 555 0172",
+								"link": {
+									"type": "tel",
+									"target": "+12025550172"
+								}
+							}
+						]
+					}
+				}
+			]
+		}
+	},
+	"paper-on-dark": {
+		"variants": {
+			"tone": "inverse",
+			"width": "menu"
+		},
+		"slots": {
+			"content": [
+				{
+					"component": "block.facts",
+					"variants": {
+						"tone": "muted"
+					}
+				},
+				{
+					"component": "block.table",
+					"props": {
+						"caption": "At the bar",
+						"rowHeaders": true
+					}
+				}
+			]
+		}
 	}
 }

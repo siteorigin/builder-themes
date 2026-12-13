@@ -36,5 +36,155 @@
 				}
 			}
 		}
+	},
+	"staff-pick": {
+		"props": {
+			"quote": "Warm the cup first. I fill it with water from the kettle while I set up the dripper.",
+			"name": "Jo Lin",
+			"role": "Brewer",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/guide-2"
+			},
+			"portrait": {
+				"assetId": "@media:ember-brewer",
+				"alt": "Jo laughing at the tasting bench"
+			},
+			"disclosure": "",
+			"sourceLabel": "Brew guide"
+		},
+		"variants": {
+			"tone": "inverse",
+			"size": "featured",
+			"voice": "quote"
+		}
+	},
+	"illustrated": {
+		"props": {
+			"quote": "Dark roasts grind more easily. Check the grind again when you change the bag in the hopper.",
+			"name": "Tomás Lopes",
+			"role": "Roaster",
+			"sourceLink": {
+				"type": "none",
+				"target": ""
+			},
+			"portrait": {
+				"assetId": "@media:ember-roaster",
+				"alt": "Tomás in an orange cap in front of the roaster"
+			},
+			"disclosure": "",
+			"sourceLabel": "From the roastery notebook."
+		},
+		"variants": {
+			"tone": "muted",
+			"size": "default",
+			"voice": "note"
+		}
+	},
+	"initials": {
+		"props": {
+			"quote": "Rub a few beans between your fingers and smell them before you grind. Try it again when the coffee is wet.",
+			"name": "Nia Moss",
+			"role": "Green coffee buyer",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/guide-0"
+			},
+			"portrait": {
+				"assetId": null,
+				"alt": ""
+			},
+			"disclosure": "Shared with permission.",
+			"initials": "NM",
+			"sourceLabel": "Meet the producers"
+		},
+		"variants": {
+			"tone": "default",
+			"size": "default",
+			"voice": "quote"
+		}
+	},
+	"no-name": {
+		"props": {
+			"name": "",
+			"role": "",
+			"quote": "Measure the sleeve from the shoulder seam to the end of the cuff.",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/guide"
+			},
+			"sourceLabel": "The fitting guide"
+		},
+		"variants": {
+			"tone": "inverse",
+			"size": "default",
+			"voice": "note"
+		}
+	},
+	"right-to-left": {
+		"props": {
+			"quote": "استعمل قميصاً يناسبك. أغلق الأزرار ثم قس العرض تحت الإبطين.",
+			"name": "ليلى",
+			"role": "مقاسات القمصان",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/size"
+			},
+			"portrait": {
+				"assetId": "@media:alder-measure",
+				"alt": "Two hands holding a cloth measuring tape straight across the chest of an olive overshirt laid flat"
+			},
+			"sourceLabel": "دليل المقاسات"
+		},
+		"variants": {
+			"tone": "muted",
+			"size": "featured",
+			"voice": "note"
+		},
+		"lang": "ar"
+	},
+	"no-label": {
+		"props": {
+			"quote": "Warm the cup first. I fill it with water from the kettle while I set up the dripper.",
+			"name": "Jo Lin",
+			"role": "Brewer",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/guide-2"
+			},
+			"portrait": {
+				"assetId": "@media:ember-brewer",
+				"alt": "Jo laughing at the tasting bench"
+			},
+			"disclosure": "",
+			"sourceLabel": ""
+		},
+		"variants": {
+			"tone": "default",
+			"size": "default",
+			"voice": "quote"
+		}
+	},
+	"cleared": {
+		"props": {
+			"quote": " ",
+			"name": "Nia Moss",
+			"role": "Green coffee buyer",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/guide-0"
+			},
+			"portrait": {
+				"assetId": "@media:ember-buyer",
+				"alt": "Nia in a brown apron beside an open sack of green coffee"
+			},
+			"disclosure": "",
+			"sourceLabel": "Meet the producers"
+		},
+		"variants": {
+			"tone": "default",
+			"size": "default",
+			"voice": "quote"
+		}
 	}
 }

@@ -2,7 +2,7 @@
 	"componentId": "media.audio",
 	"contractVersion": 1,
 	"name": "Audio player",
-	"description": "One recording in the browser's own audio player as a compact ruled panel, hung from a rail heading and one strong rule, with its title, an artist or subtitle, an optional transcript visitors can open and an optional download link. Choose an MP3, M4A, Ogg, Opus or WAV recording from Assets, or paste the address of one. Use for a podcast episode, an interview or a briefing.",
+	"description": "Introduce a recording beside or above a ruled player. Add timed chapters, a transcript and an optional download for a library file.",
 	"category": "media",
 	"tags": [
 		"audio",
@@ -28,13 +28,15 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "Listen",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 90
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Hear it from the team",
-			"sampleDefault": true
+			"default": "From the practice",
+			"sampleDefault": true,
+			"maxLength": 200
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -72,12 +74,13 @@
 			"type": "string",
 			"label": "Supporting text",
 			"default": "",
-			"multiline": true
+			"multiline": true,
+			"maxLength": 640
 		},
 		"title": {
 			"type": "string",
 			"label": "Title",
-			"default": "Planning the year ahead: a conversation",
+			"default": "What to bring to an annual planning meeting",
 			"maxLength": 200,
 			"description": "What the recording is, such as an episode’s or a song’s title. Screen readers name the player with it.",
 			"sampleDefault": true
@@ -98,16 +101,40 @@
 			},
 			"description": "A recording from Assets (MP3, M4A, Ogg, Opus or WAV), or the https:// address of one on the web. The player loads only its length until a visitor presses Play."
 		},
+		"chapters": {
+			"type": "list",
+			"label": "Chapters",
+			"itemLabel": "Chapter",
+			"titleField": "label",
+			"default": [],
+			"max": 12,
+			"description": "Give listeners a way to skip to a topic. Add each title and start time in listening order. Incomplete chapters stay hidden.",
+			"fields": {
+				"start": {
+					"type": "string",
+					"label": "Start time",
+					"default": "",
+					"maxLength": 8,
+					"description": "Minutes and seconds (3:45), or hours, minutes and seconds (1:02:30)."
+				},
+				"label": {
+					"type": "string",
+					"label": "Title",
+					"default": "",
+					"maxLength": 180
+				}
+			}
+		},
 		"transcript": {
 			"type": "richtext",
 			"label": "Transcript",
 			"default": [],
 			"codeForm": "blocks",
-			"description": "What is said in the recording, for visitors who can’t listen or would rather read. It opens under the player."
+			"description": "Write out what is said in the recording. Visitors can read it below the player. It opens automatically when there is no audio."
 		},
 		"transcriptLabel": {
 			"type": "string",
-			"label": "Transcript button",
+			"label": "Transcript label",
 			"default": "Transcript",
 			"maxLength": 60
 		},
@@ -119,16 +146,33 @@
 		},
 		"downloadLabel": {
 			"type": "string",
-			"label": "Download link",
+			"label": "Download label",
 			"default": "Download",
-			"maxLength": 60
+			"maxLength": 60,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showDownload",
+						"equals": true
+					}
+				}
+			]
+		},
+		"transcriptOpen": {
+			"type": "boolean",
+			"label": "Open transcript initially",
+			"default": false,
+			"description": "Show the transcript in full when the page loads."
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
 		"lead",
+		"title",
 		"artist",
+		"chapters.label",
 		"transcript"
 	],
 	"parts": {
@@ -140,7 +184,8 @@
 				"background",
 				"color",
 				"hidden",
-				"minHeight"
+				"minHeight",
+				"paddingInline"
 			]
 		},
 		"container": {
@@ -267,6 +312,41 @@
 				"textStyle",
 				"color"
 			]
+		},
+		"chapters": {
+			"nodeId": "chapters",
+			"label": "Chapters",
+			"styleControls": [
+				"maxWidth",
+				"marginBlockStart"
+			]
+		},
+		"chapter": {
+			"nodeId": "chapter",
+			"label": "Chapter",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"background",
+				"border"
+			],
+			"list": "chapters"
+		},
+		"time": {
+			"nodeId": "time",
+			"label": "Start time",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"topic": {
+			"nodeId": "topic",
+			"label": "Chapter title",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"fullListingOnly": true,
@@ -277,7 +357,22 @@
 				"eyebrow": "Briefing",
 				"heading": "The hiring market this quarter",
 				"title": "Quarterly briefing for employers",
-				"artist": "Bridgefield Talent"
+				"artist": "Bridgefield Talent",
+				"audio": {
+					"url": "https://example.com/quarter.mp3"
+				},
+				"chapters": [
+					{
+						"id": "time",
+						"start": "0:00",
+						"label": "Time to fill a role"
+					},
+					{
+						"id": "notice",
+						"start": "4:32",
+						"label": "Notice periods"
+					}
+				]
 			}
 		},
 		{
@@ -286,7 +381,10 @@
 				"eyebrow": "Listen",
 				"heading": "Pensions in ten minutes",
 				"title": "A plain-language explainer",
-				"artist": "Westmere Planning"
+				"artist": "Westmere Planning",
+				"audio": {
+					"url": "https://example.com/pensions.mp3"
+				}
 			}
 		}
 	],
@@ -305,6 +403,19 @@
 		}
 	],
 	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "rail",
+			"options": {
+				"rail": {
+					"label": "Introduction beside player"
+				},
+				"stacked": {
+					"label": "Introduction above"
+				}
+			}
+		},
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",
@@ -320,6 +431,401 @@
 					"label": "Dark"
 				}
 			}
+		}
+	},
+	"shownWhen": {
+		"transcriptLabel": {
+			"has": [
+				"transcript"
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"audio",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"audio__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"audio__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"audio__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"audio__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"audio__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.body",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "figure",
+						"classes": [
+							"audio__main"
+						],
+						"part": "card",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"audio__title"
+								],
+								"part": "title",
+								"rules": {
+									"base": {
+										"textStyle": "text.h3"
+									}
+								},
+								"text": {
+									"prop": "title"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"audio__artist"
+								],
+								"part": "artist",
+								"rules": {
+									"base": {
+										"textStyle": "text.body",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "artist"
+								}
+							},
+							{
+								"tag": "ol",
+								"classes": [
+									"audio__chapters"
+								],
+								"part": "chapters",
+								"children": [
+									{
+										"tag": "li",
+										"classes": [
+											"audio__chapter"
+										],
+										"part": "chapter",
+										"children": [
+											{
+												"tag": "span",
+												"classes": [
+													"audio__time"
+												],
+												"part": "time",
+												"rules": {
+													"base": {
+														"textStyle": "text.small",
+														"color": {
+															"token": "color.brand"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.on-inverse"
+														}
+													}
+												},
+												"text": {
+													"field": "start"
+												}
+											},
+											{
+												"tag": "span",
+												"classes": [
+													"audio__topic"
+												],
+												"part": "topic",
+												"rules": {
+													"base": {
+														"textStyle": "text.body"
+													}
+												},
+												"text": {
+													"field": "label"
+												}
+											}
+										],
+										"each": "chapters"
+									}
+								]
+							},
+							{
+								"tag": "span",
+								"classes": [
+									"audio__summary"
+								],
+								"part": "transcriptLabel",
+								"rules": {
+									"base": {
+										"textStyle": "text.body"
+									}
+								},
+								"text": {
+									"prop": "transcriptLabel"
+								}
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"audio__transcript-text"
+								],
+								"part": "transcript",
+								"rules": {
+									"base": {
+										"textStyle": "text.body"
+									}
+								},
+								"text": {
+									"prop": "transcript",
+									"rich": true
+								}
+							}
+						]
+					}
+				]
+			}
+		]
+	},
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									},
+									"when": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "card",
+							"tag": "figure",
+							"children": [
+								{
+									"kind": "text",
+									"id": "title",
+									"tag": "p",
+									"text": {
+										"$prop": "title"
+									},
+									"when": {
+										"$prop": "title"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "artist",
+									"tag": "p",
+									"text": {
+										"$prop": "artist"
+									},
+									"when": {
+										"$prop": "artist"
+									}
+								},
+								{
+									"kind": "element",
+									"id": "chapters",
+									"tag": "ol",
+									"children": [
+										{
+											"kind": "repeat",
+											"id": "md-chapters",
+											"list": "chapters",
+											"children": [
+												{
+													"kind": "element",
+													"id": "chapter",
+													"tag": "li",
+													"children": [
+														{
+															"kind": "text",
+															"id": "time",
+															"tag": "span",
+															"text": {
+																"$item": "start"
+															},
+															"when": {
+																"$item": "start"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "topic",
+															"tag": "span",
+															"text": {
+																"$item": "label"
+															},
+															"when": {
+																"$item": "label"
+															}
+														}
+													]
+												}
+											]
+										}
+									]
+								},
+								{
+									"kind": "rich",
+									"id": "transcript",
+									"text": {
+										"$prop": "transcript"
+									},
+									"when": {
+										"$prop": "transcript"
+									}
+								}
+							]
+						}
+					]
+				}
+			]
 		}
 	}
 }

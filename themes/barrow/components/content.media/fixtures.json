@@ -1,13 +1,18 @@
 {
 	"long-copy": {
 		"props": {
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"image": {
+				"assetId": "@media:alder-story",
+				"alt": "A tidy cutting table with wool cloth, shears, chalk, pins and spools of thread"
+			},
+			"eyebrow": "In the workroom",
+			"heading": "A closer look at what goes into the overshirt, the jumper and the belt",
 			"body": [
 				{
 					"type": "p",
 					"spans": [
 						{
-							"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+							"text": "Each run begins by choosing cloth. We keep a sample of everything that passes through the workroom."
 						}
 					]
 				},
@@ -15,89 +20,151 @@
 					"type": "h3",
 					"spans": [
 						{
-							"text": "A subheading inside the text"
+							"text": "Fabric and finish"
 						}
 					]
 				},
 				{
-					"type": "ul",
-					"items": [
-						[
-							{
-								"text": "A first point in a list"
-							}
-						],
-						[
-							{
-								"text": "A second point, a little longer than the first"
-							}
-						],
-						[
-							{
-								"text": "A third point with "
-							},
-							{
-								"text": "a link",
-								"link": {
-									"type": "url",
-									"target": "https://example.com/"
-								}
-							}
-						]
+					"type": "p",
+					"spans": [
+						{
+							"text": "Look for a close weave, the way the yarn takes the dye and how the cloth falls when it hangs."
+						}
 					]
 				}
 			],
-			"actionLabel": "An action",
-			"actionLink": {
-				"type": "url",
-				"target": "https://example.com/action"
-			},
-			"linkLabel": "A text link",
-			"link": {
-				"type": "url",
-				"target": "https://example.com/link"
-			},
 			"points": [
 				{
-					"id": "item-1",
-					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+					"id": "tw",
+					"label": "Twill",
+					"text": "Cotton with a fine diagonal rib.",
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					}
 				},
 				{
-					"id": "item-2",
-					"text": "Second point worth checking off"
+					"id": "kn",
+					"label": "Merino",
+					"text": "Soft wool in a close knit.",
+					"image": {
+						"assetId": "@media:alder-knit",
+						"alt": "The folded cuff of an oat merino sweater seen close"
+					}
 				},
 				{
-					"id": "item-3",
-					"text": "Third point worth checking off"
+					"id": "le",
+					"label": "Leather",
+					"text": "A full-grain strip for the belt.",
+					"image": {
+						"assetId": "@media:alder-leather",
+						"alt": "Brown belt leather seen close, with an edge and a row of stitching"
+					}
 				},
 				{
-					"id": "item-4",
-					"text": "Fourth point worth checking off"
+					"id": "a",
+					"label": "",
+					"text": "A close weave for the collar",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
 				},
 				{
-					"id": "item-5",
-					"text": "Fifth point worth checking off"
+					"id": "b",
+					"label": "",
+					"text": "Room to turn the cuffs back",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
 				},
 				{
-					"id": "item-6",
-					"text": "Sixth point worth checking off"
+					"id": "c",
+					"label": "",
+					"text": "A deep pocket at the chest",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
 				}
-			]
+			],
+			"linkLabel": "See the size chart",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/size"
+			},
+			"actionLabel": "Find a piece from the autumn collection of work shirts and overshirts",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/shirts"
+			}
+		},
+		"variants": {
+			"width": "edge",
+			"layout": "default",
+			"tone": "muted",
+			"points": "rows"
 		}
 	},
 	"one-item": {
 		"props": {
+			"image": {
+				"assetId": "@media:alder-worn",
+				"alt": "The olive field overshirt worn open over an oat merino crew neck, against a charcoal wall"
+			},
 			"points": [
 				{
-					"id": "item-1",
-					"text": "First point worth checking off"
+					"id": "a",
+					"label": "",
+					"text": "A close weave for the collar",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
 				}
-			]
+			],
+			"linkLabel": "See the size chart",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/size"
+			},
+			"actionLabel": "Shop shirts",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/shirts"
+			}
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "media-end",
+			"points": "checks",
+			"width": "inset"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:pictureShare": 8
+				}
+			}
 		}
 	},
 	"empty": {
 		"props": {
-			"points": []
+			"heading": "",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": " "
+						}
+					]
+				}
+			],
+			"points": [],
+			"eyebrow": "",
+			"linkLabel": "Incomplete link"
 		}
 	},
 	"every-control": {
@@ -129,23 +196,389 @@
 	},
 	"no-heading": {
 		"props": {
-			"eyebrow": "Short label",
+			"image": {
+				"assetId": "@media:ember-pull",
+				"alt": "Two streams of espresso falling from a steel spout into a speckled stoneware cup in the dark"
+			},
+			"eyebrow": "",
 			"heading": "",
 			"body": [
 				{
 					"type": "p",
 					"spans": [
 						{
-							"text": "A sentence or two of text for this section."
+							"text": "Measure your dose before you grind. Keep a notebook nearby so you can change one thing at a time."
 						}
 					]
 				}
 			],
-			"actionLabel": "An action",
+			"points": [
+				{
+					"id": "a",
+					"label": "Coffee",
+					"text": "Espresso blend",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "b",
+					"label": "Tools",
+					"text": "Grinder and scale",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			],
+			"caption": "The first few drops of an espresso.",
+			"linkLabel": "See the guide",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/guides"
+			},
+			"actionLabel": "Unlinked"
+		},
+		"variants": {
+			"points": "rows"
+		}
+	},
+	"tall": {
+		"props": {
+			"image": {
+				"assetId": "@media:alder-buttoned",
+				"alt": "The olive field overshirt buttoned to the collar over sand chinos, from the front"
+			},
+			"wholePicture": true,
+			"mat": {
+				"token": "color.background"
+			},
+			"phoneOrder": "image",
+			"caption": "Olive twill, worn buttoned.",
+			"linkLabel": "See the size chart",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/size"
+			},
+			"actionLabel": "Shop shirts",
 			"actionLink": {
 				"type": "url",
-				"target": "https://example.com/action"
+				"target": "https://example.com/shirts"
 			}
+		},
+		"variants": {
+			"tone": "muted"
+		},
+		"overrides": {
+			"well": {
+				"base": {
+					"aspectRatio": "4/5"
+				}
+			},
+			"container": {
+				"base": {
+					"var:pictureShare": 4
+				}
+			}
+		}
+	},
+	"swatches": {
+		"props": {
+			"image": {
+				"assetId": "@media:alder-story",
+				"alt": "A tidy cutting table with wool cloth, shears, chalk, pins and spools of thread"
+			},
+			"eyebrow": "In the workroom",
+			"heading": "Three materials for autumn",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Follow the thread from the cuff of a sweater to the stitching on the belt."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"id": "tw",
+					"label": "Twill",
+					"text": "Cotton with a fine diagonal rib.",
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					}
+				},
+				{
+					"id": "kn",
+					"label": "Merino",
+					"text": "Soft wool in a close knit.",
+					"image": {
+						"assetId": "@media:alder-knit",
+						"alt": "The folded cuff of an oat merino sweater seen close"
+					}
+				},
+				{
+					"id": "le",
+					"label": "Leather",
+					"text": "A full-grain strip for the belt.",
+					"image": {
+						"assetId": "@media:alder-leather",
+						"alt": "Brown belt leather seen close, with an edge and a row of stitching"
+					}
+				}
+			],
+			"linkLabel": "Visit the workroom",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/about"
+			}
+		},
+		"variants": {
+			"tone": "default",
+			"width": "edge",
+			"points": "rows",
+			"layout": "media-end"
+		}
+	},
+	"brewing": {
+		"props": {
+			"image": {
+				"assetId": "@media:ember-pull",
+				"alt": "Two streams of espresso falling from a steel spout into a speckled stoneware cup in the dark"
+			},
+			"eyebrow": "Home brewing",
+			"heading": "A shorter pour",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Measure your dose before you grind. Keep a notebook nearby so you can change one thing at a time."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"id": "a",
+					"label": "Coffee",
+					"text": "Espresso blend",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "b",
+					"label": "Tools",
+					"text": "Grinder and scale",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			],
+			"caption": "The first few drops of an espresso.",
+			"linkLabel": "See the guide",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/guides"
+			},
+			"phoneOrder": "copy"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "default",
+			"width": "edge",
+			"points": "rows"
+		}
+	},
+	"no-picture": {
+		"props": {
+			"linkLabel": "See the size chart",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/size"
+			},
+			"actionLabel": "Shop shirts",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/shirts"
+			},
+			"caption": "Do not show without a picture"
+		},
+		"variants": {
+			"layout": "media-end",
+			"width": "edge",
+			"tone": "muted"
+		}
+	},
+	"picture-only": {
+		"props": {
+			"heading": "",
+			"body": [],
+			"points": [],
+			"eyebrow": "",
+			"image": {
+				"assetId": "@media:form-story",
+				"alt": "A woodworking bench with oak boards, a hand plane and curled wood shavings in soft light"
+			},
+			"caption": "Tools on the workbench."
+		},
+		"variants": {
+			"width": "edge"
+		}
+	},
+	"details-only": {
+		"props": {
+			"heading": "",
+			"body": [],
+			"points": [
+				{
+					"id": "a",
+					"label": "Linen",
+					"text": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "b",
+					"label": "",
+					"text": "Fold and store flat.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "c",
+					"label": "",
+					"text": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			],
+			"eyebrow": ""
+		},
+		"variants": {
+			"points": "rows"
+		}
+	},
+	"word": {
+		"props": {
+			"image": {
+				"assetId": "@media:alder-worn",
+				"alt": "The olive field overshirt worn open over an oat merino crew neck, against a charcoal wall"
+			},
+			"heading": "Bekleidungsgrößenumrechnungstabelle",
+			"points": [
+				{
+					"id": "a",
+					"label": "Stoffzusammensetzung",
+					"text": "Baumwollfaserstoffverarbeitung",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			],
+			"linkLabel": "See the size chart",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/size"
+			},
+			"actionLabel": "Shop shirts",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/shirts"
+			}
+		},
+		"variants": {
+			"points": "rows",
+			"tone": "inverse",
+			"width": "edge"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:pictureShare": 8
+				}
+			}
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "دليل المتجر",
+			"heading": "اختيار المقاس المناسب",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "اختر قميصاً ترتديه كثيراً. أغلق الأزرار ثم ضعه على سطح مستوٍ دون شد القماش."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "عرض الصدر"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "خذ القياس من تحت الإبط الأيمن إلى الإبط الأيسر."
+						}
+					]
+				}
+			],
+			"linkLabel": "افتح جدول المقاسات",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/sizes"
+			},
+			"image": {
+				"assetId": "@media:alder-measure",
+				"alt": "Two hands holding a cloth measuring tape straight across the chest of an olive overshirt laid flat"
+			},
+			"points": [
+				{
+					"id": "a",
+					"label": "الصدر",
+					"text": "أغلق الأزرار ثم ضع القميص على الطاولة.",
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					}
+				},
+				{
+					"id": "b",
+					"label": "الطول",
+					"text": "خذ القياس من أعلى الكتف إلى الأسفل.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			],
+			"caption": "طريقة قياس القميص"
+		},
+		"variants": {
+			"points": "rows",
+			"layout": "media-end",
+			"tone": "inverse"
 		}
 	}
 }

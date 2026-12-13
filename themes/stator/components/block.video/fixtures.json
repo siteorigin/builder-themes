@@ -98,9 +98,251 @@
 			"tone": "card"
 		},
 		"overrides": {
-			"player": {
+			"shape": {
 				"base": {
 					"aspectRatio": "4/3"
+				}
+			}
+		}
+	},
+	"narrow-title": {
+		"props": {
+			"title": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aBcDeFgHiJk"
+			},
+			"poster": {
+				"assetId": "@media:taskline-hero",
+				"alt": "",
+				"decorative": true
+			},
+			"caption": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+		},
+		"overrides": {
+			"player": {
+				"base": {
+					"maxWidth": "16rem"
+				}
+			},
+			"shape": {
+				"base": {
+					"aspectRatio": "16/9"
+				}
+			}
+		}
+	},
+	"open-transcript": {
+		"props": {
+			"title": "Taskline in two minutes",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aBcDeFgHiJk"
+			},
+			"poster": {
+				"assetId": "@media:taskline-hero",
+				"alt": "",
+				"decorative": true
+			},
+			"caption": "The board, the timeline and the review queue.",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Maya moves “Review the draft” into This week. A blue line connects it to the release task."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We can publish as soon as the review is done. If the date changes, everyone on the task gets a note."
+						}
+					]
+				}
+			],
+			"transcriptOpen": true
+		},
+		"variants": {
+			"tone": "card"
+		}
+	},
+	"read-along": {
+		"props": {
+			"title": "Taskline in two minutes",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aBcDeFgHiJk"
+			},
+			"poster": {
+				"assetId": "@media:taskline-hero",
+				"alt": "",
+				"decorative": true
+			},
+			"caption": "The board, the timeline and the review queue.",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Maya moves “Review the draft” into This week. A blue line connects it to the release task."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We can publish as soon as the review is done. If the date changes, everyone on the task gets a note."
+						}
+					]
+				}
+			],
+			"transcriptOpen": false,
+			"transcriptLabel": "Read the transcript"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"text-alternative": {
+		"props": {
+			"title": "The review queue",
+			"url": {
+				"url": ""
+			},
+			"poster": {
+				"assetId": "@media:taskline-hero",
+				"alt": "",
+				"decorative": true
+			},
+			"caption": "The board, the timeline and the review queue.",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Maya moves “Review the draft” into This week. A blue line connects it to the release task."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We can publish as soon as the review is done. If the date changes, everyone on the task gets a note."
+						}
+					]
+				}
+			],
+			"transcriptOpen": true,
+			"transcriptLabel": ""
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"title": "تخطيط العمل للأسبوع القادم",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aBcDeFgHiJk"
+			},
+			"poster": {
+				"assetId": "@media:taskline-hero",
+				"alt": "",
+				"decorative": true
+			},
+			"caption": "تحديد موعد المراجعة",
+			"transcriptLabel": "النص المكتوب",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "ننقل مراجعة المسودة إلى هذا الأسبوع. يصل خط أزرق بين المراجعة ومهمة النشر."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "يمكننا النشر عند انتهاء المراجعة."
+						}
+					]
+				}
+			],
+			"transcriptOpen": true
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"long-label": {
+		"props": {
+			"title": "Taskline in two minutes",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aBcDeFgHiJk"
+			},
+			"poster": {
+				"assetId": "@media:taskline-hero",
+				"alt": "",
+				"decorative": true
+			},
+			"caption": "The board, the timeline and the review queue.",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "ReviewOfProductEngineeringRequirementsReviewOfProductEngineeringRequirementsReviewOfProductEngineeringRequirementsReviewOfProductEngineeringRequirements"
+						}
+					]
+				}
+			],
+			"transcriptOpen": true,
+			"transcriptLabel": "TranscriptOfTheReviewAndHandoffProcessForAProductTeam"
+		}
+	},
+	"long-narrow": {
+		"props": {
+			"title": "TheStoryBehindTheNewReleaseProcessTheStoryBehindTheNewReleaseProcessTheStoryBehindTheNewReleaseProcessTheStoryBehindTheNewReleaseProcessTheStoryBehindTheNewReleaseProcess",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aBcDeFgHiJk"
+			},
+			"poster": {
+				"assetId": "@media:taskline-hero",
+				"alt": "",
+				"decorative": true
+			},
+			"caption": "The board, the timeline and the review queue.",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Maya moves “Review the draft” into This week. A blue line connects it to the release task."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We can publish as soon as the review is done. If the date changes, everyone on the task gets a note."
+						}
+					]
+				}
+			],
+			"transcriptOpen": true
+		},
+		"overrides": {
+			"player": {
+				"base": {
+					"maxWidth": "16rem"
+				}
+			},
+			"shape": {
+				"base": {
+					"aspectRatio": "1/1"
 				}
 			}
 		}

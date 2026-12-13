@@ -18,10 +18,11 @@
 	"properties": {
 		"eyebrow": {
 			"type": "string",
-			"label": "Eyebrow",
+			"label": "Kicker",
 			"default": "For contributors",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 96
 		},
 		"heading": {
 			"type": "string",
@@ -65,7 +66,7 @@
 		},
 		"lead": {
 			"type": "string",
-			"label": "Supporting text",
+			"label": "Deck",
 			"default": "A plain route with no surprises, from the first paragraph to the printed page.",
 			"multiline": true,
 			"group": "Text",
@@ -79,8 +80,8 @@
 				"icon": {
 					"type": "icon",
 					"label": "Icon",
-					"default": "",
-					"description": "Shown in place of the step’s number. Leave it empty to keep the number."
+					"default": "mail",
+					"description": "Shown when Step marker is set to Step icons."
 				},
 				"title": {
 					"type": "string",
@@ -99,39 +100,49 @@
 			"default": [
 				{
 					"id": "item-1",
-					"icon": "",
+					"icon": "mail",
 					"title": "Pitch",
-					"description": "Send a paragraph on what you want to look at, and where. We reply within two weeks."
+					"description": "Send a paragraph on what you want to look at and where. Tell us how much time you’ll need."
 				},
 				{
 					"id": "item-2",
-					"icon": "",
+					"icon": "map-pin",
 					"title": "Go and look",
 					"description": "Spend real time in the place and keep notes, including how long you stayed."
 				},
 				{
 					"id": "item-3",
-					"icon": "",
+					"icon": "pencil",
 					"title": "Draft and edit",
 					"description": "Your editor reads the draft twice and sends back questions, not rewrites."
 				},
 				{
 					"id": "item-4",
-					"icon": "",
+					"icon": "book-open",
 					"title": "Publish",
 					"description": "The piece runs in print and online on the same day, with your notes at the end."
 				}
 			],
 			"max": 6,
 			"titleField": "title",
-			"min": 2,
-			"sampleDefault": true
+			"min": 1,
+			"sampleDefault": true,
+			"description": "Start with one step. Add up to six in the order a reader should follow."
+		},
+		"firstNumber": {
+			"type": "number",
+			"label": "Start numbering at",
+			"default": 1,
+			"min": 1,
+			"max": 99,
+			"description": "Continue the numbering after a section break or an illustration."
 		},
 		"actionLabel": {
 			"type": "string",
 			"label": "Action label",
 			"default": "",
-			"group": "Action"
+			"group": "Action",
+			"maxLength": 96
 		},
 		"actionLink": {
 			"type": "link",
@@ -303,7 +314,7 @@
 		},
 		"lead": {
 			"nodeId": "lead",
-			"label": "Supporting text",
+			"label": "Deck",
 			"styleControls": [
 				"textStyle",
 				"color",
@@ -335,7 +346,7 @@
 		},
 		"marker": {
 			"nodeId": "marker",
-			"label": "Step number",
+			"label": "Number or icon",
 			"styleControls": [
 				"color"
 			],
@@ -377,6 +388,14 @@
 				"paddingBlock",
 				"paddingInline",
 				"minHeight"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Kicker",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		}
 	},
@@ -427,15 +446,189 @@
 		"marker": {
 			"label": "Step marker",
 			"prop": "variant_marker",
-			"default": "auto",
+			"default": "number",
 			"options": {
 				"auto": {
-					"label": "A step’s icon, or its number"
+					"label": "Step icons"
 				},
 				"number": {
-					"label": "Always the number"
+					"label": "Numbers"
+				},
+				"folio": {
+					"label": "Two-digit numbers"
 				}
 			}
 		}
+	},
+	"shownWhen": {
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"steps",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"steps__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"steps__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"steps__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"steps__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"steps__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead"
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"steps__body"
+						],
+						"part": "body",
+						"children": [
+							{
+								"tag": "ol",
+								"classes": [
+									"steps__list"
+								],
+								"part": "list",
+								"children": [
+									{
+										"tag": "li",
+										"classes": [
+											"steps__step"
+										],
+										"part": "step",
+										"children": [
+											{
+												"tag": "h3",
+												"classes": [
+													"steps__title"
+												],
+												"part": "stepTitle",
+												"rules": {
+													"base": {
+														"textStyle": "text.h3"
+													}
+												},
+												"text": {
+													"field": "title",
+													"itemHeading": true
+												}
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"steps__text"
+												],
+												"part": "stepText",
+												"rules": {
+													"base": {
+														"textStyle": "text.body"
+													}
+												},
+												"text": {
+													"field": "description"
+												}
+											}
+										],
+										"each": "steps"
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }

@@ -31,5 +31,29 @@
 			"errorMessage": "A message for when the store cannot be reached",
 			"retryLabel": "Try once more"
 		}
+	},
+	"square": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"quickAdd": true,
+			"quickAddLabel": "Add to my order for workshop collection",
+			"shape": "square",
+			"showVendor": true,
+			"wholePicture": true
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"quickAdd": true,
+			"quickAddLabel": "أضف إلى السلة",
+			"shape": "wide",
+			"showBadge": true
+		}
 	}
 }

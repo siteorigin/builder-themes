@@ -1,8 +1,7 @@
 <script>
 	/**
-	 * Call to action: a closing panel on the page's own ground, with a large heading, a line of copy, one button and an
-	 * optional text link. The tone paints the panel, not the band: brand by default, soft or dark. Centred from tablet
-	 * up, or start-aligned with the actions beside the copy from desktop up.
+	 * The invitation always lives on the panel, including when the panel reaches the edges of the page.
+	 * Its text and focus colours, picture, parallax and part overrides follow that same surface.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
@@ -11,14 +10,17 @@
 		eyebrow = 'Consultations',
 		heading = 'Bring us the room that isn’t working',
 		headingLevel = 'h2',
-		lead = 'A two-hour visit, a written summary and honest budget guidance, for a fixed $350. We reply within two working days.',
+		lead = 'For $350 we spend two hours with you at home and send you a written plan of what to change and what to budget.',
 		primaryLabel = 'Book a consultation',
 		primaryLink = { href: 'mailto:hello@example.com' },
 		secondaryLabel = '',
 		secondaryLink = null,
+		secondaryStyle = 'text',
+		frame = 'panel',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
+		so_editing = false,
 		so_o = undefined,
 		so_px = undefined,
 		so_id = undefined,
@@ -28,11 +30,15 @@
 	} = $props();
 
 	const hasCopy = $derived(has(eyebrow) || has(heading) || has(lead));
-	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
+	// Edit keeps the label selectable while its destination is being chosen. A missing action leaves no row behind.
+	const primary = $derived(has(primaryLabel) && (has(primaryLink) || so_editing));
+	const secondary = $derived(has(secondaryLabel) && (has(secondaryLink) || so_editing));
+	const hasActions = $derived(primary || secondary);
 </script>
 
 <section
-	class={['cta', 'so-section', `cta--tone-${variant_tone}`, `cta--layout-${variant_layout}`, so_o?.root, className]}
+	class={['cta', 'so-section', `cta--tone-${variant_tone}`, `cta--layout-${variant_layout}`, `cta--frame-${frame}`, so_o?.root, className]}
+	hidden={!so_editing && !hasCopy && !hasActions && !so_px?.panel}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['cta__inner', so_o?.container]}>
@@ -49,11 +55,11 @@
 			{/if}
 			{#if hasActions}
 				<div class={['cta__actions', so_o?.actions]}>
-					{#if has(primaryLabel)}
+					{#if primary}
 						<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="light" class={['cta__primary', so_o?.action]}>{primaryLabel}</SoLink>
 					{/if}
-					{#if has(secondaryLabel)}
-						<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="text" class={['cta__secondary', so_o?.link]}>{secondaryLabel}</SoLink>
+					{#if secondary}
+						<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance={secondaryStyle} class={['cta__secondary', so_o?.link]}>{secondaryLabel}</SoLink>
 					{/if}
 				</div>
 			{/if}
@@ -62,8 +68,6 @@
 </section>
 
 <style>
-	/* The band is the page's own ground whatever the tone, so it keeps the theme's colours for what is drawn on it, and
-	   the theme never joins it to a neighbouring band on the panel's tone. */
 	.cta {
 		--so-surface-ink: initial;
 		--so-surface-ink-text: initial;
@@ -74,6 +78,7 @@
 		padding-inline: var(--so-container-gutter);
 		/* A minimum height taller than the panel centres it in the band; with none set, this does nothing. */
 		align-content: center;
+		overflow-wrap: anywhere;
 		background: var(--so-color-background);
 		color: var(--so-color-text);
 	}
@@ -99,7 +104,7 @@
 		justify-content: center;
 		gap: var(--so-space-xl);
 		padding-block: var(--so-space-2xl);
-		padding-inline: var(--so-space-lg);
+		padding-inline: min(var(--so-space-lg), 6vw);
 		/* The frame that holds the theme's pictures holds the invitation too: a band of the surround's colour, the
 		   panel's own corners nested inside it on the same centre. */
 		border: min(6px, calc(var(--so-space-mat, 30px) * 0.2)) solid var(--so-color-mat, var(--so-color-surface-alt));
@@ -134,6 +139,8 @@
 		flex-direction: column;
 		align-items: start;
 		gap: var(--so-space-sm);
+		min-width: 0;
+		max-width: 100%;
 	}
 
 	.cta__eyebrow {
@@ -153,6 +160,7 @@
 
 	.cta__heading {
 		max-width: 13em;
+		text-wrap: balance;
 		font-family: var(--so-text-h1-family);
 		font-size: var(--so-text-h1-size);
 		line-height: var(--so-text-h1-line-height);
@@ -161,9 +169,11 @@
 		text-transform: var(--so-text-h1-transform, none);
 	}
 
+	.cta__lead:where(:not(:first-child)) {
+		margin-block-start: var(--so-space-sm);
+	}
 	.cta__lead {
 		text-wrap: balance;
-		margin-block-start: var(--so-space-xs);
 		max-width: 28em;
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
@@ -179,15 +189,19 @@
 	/* Stacked full width on a phone; from tablet up, a row. */
 	.cta__actions {
 		display: flex;
+		min-width: 0;
+		max-width: 100%;
 		flex-direction: column;
 		align-items: stretch;
-		gap: var(--so-space-xs);
+		gap: var(--so-space-sm);
 	}
 	:where(.cta__actions) :global(.cta__primary) {
 		width: 100%;
 	}
 	:where(.cta__actions) :global(.cta__secondary) {
 		width: 100%;
+	}
+	:where(.cta__actions) :global(.cta__secondary:where(.so-btn--text)) {
 		min-height: 44px;
 	}
 
@@ -224,14 +238,14 @@
 			width: fit-content;
 		}
 
-		:where(.cta--layout-start) .cta__panel {
+		:where(.cta--layout-start, .cta--layout-compact, .cta--layout-stacked) .cta__panel {
 			align-items: start;
 			text-align: start;
 		}
-		:where(.cta--layout-start) .cta__copy {
+		:where(.cta--layout-start, .cta--layout-compact, .cta--layout-stacked) .cta__copy {
 			align-items: start;
 		}
-		:where(.cta--layout-start) .cta__actions {
+		:where(.cta--layout-start, .cta--layout-compact, .cta--layout-stacked) .cta__actions {
 			justify-content: start;
 		}
 	}
@@ -239,23 +253,60 @@
 	/* From desktop the start-aligned panel sets its actions beside the copy, level with its middle. */
 	@media (min-width: 1024px) {
 		.cta__panel {
-			padding-inline: var(--so-space-3xl);
+			padding-inline: min(var(--so-space-3xl), 7vw);
 		}
-		:where(.cta--layout-start) .cta__panel {
+		:where(.cta--layout-start, .cta--layout-compact) .cta__panel {
 			flex-direction: row;
 			flex-wrap: wrap;
 			align-content: center;
 			align-items: center;
 			justify-content: space-between;
-			padding-inline: var(--so-space-3xl);
 		}
-		:where(.cta--layout-start) .cta__copy {
+		:where(.cta--layout-start, .cta--layout-compact) .cta__copy {
 			flex-grow: 1;
 			width: 28rem;
 			max-width: 44rem;
 		}
-		:where(.cta--layout-start) .cta__actions {
+		:where(.cta--layout-start, .cta--layout-compact) .cta__actions {
 			flex-shrink: 0;
 		}
+	}
+	/* A full band keeps the panel’s background and the site’s reading edges.
+	   The width is measured here, so it works inside a narrower container too. */
+	.cta:where(.cta--frame-band) {
+		padding: 0;
+	}
+	:where(.cta--frame-band) .cta__inner {
+		max-width: none;
+	}
+	:where(.cta--frame-band) .cta__panel {
+		padding-block: var(--so-space-section);
+		padding-inline: max(var(--so-container-gutter), (100% - var(--so-container-content)) / 2);
+		border: 0;
+		border-radius: 0;
+	}
+
+	:where(.cta--layout-compact) .cta__panel {
+		padding-block: var(--so-space-xl);
+		gap: var(--so-space-lg);
+	}
+	:where(.cta--layout-compact) .cta__heading {
+		max-width: 24em;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+	}
+	:where(.cta--layout-compact) .cta__lead {
+		max-width: 38em;
+		margin-block-start: 0;
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+		text-transform: var(--so-text-body-transform, none);
 	}
 </style>

@@ -1,0 +1,2290 @@
+{
+	"pictured": {
+		"props": {
+			"items": [
+				{
+					"id": "release-1",
+					"version": "2.4",
+					"date": "2026-03-09",
+					"title": "See what carried over",
+					"summary": "The weekly summary now explains which tasks moved and which ones still need a date.",
+					"image": {
+						"assetId": "@media:taskline-weekly",
+						"alt": "The weekly summary with two tasks carried over"
+					},
+					"added": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Open a carried task to see its previous due date and the reason it moved."
+								}
+							]
+						}
+					],
+					"changed": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Projects with a blocked task come first in the summary."
+								}
+							]
+						}
+					],
+					"fixed": [],
+					"linkLabel": "How weekly summaries work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/weekly"
+					}
+				},
+				{
+					"id": "release-2",
+					"version": "2.3",
+					"date": "2026-02-19",
+					"title": "Keep review requests together",
+					"summary": "",
+					"image": {
+						"assetId": "@media:taskline-review",
+						"alt": "An open request awaiting a review"
+					},
+					"added": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Look under Reviews in your inbox to see every draft waiting for you."
+								}
+							]
+						}
+					],
+					"changed": [],
+					"fixed": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Approving a draft now clears its request on every device."
+								}
+							]
+						}
+					],
+					"linkLabel": "Read the review guide",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/review"
+					}
+				},
+				{
+					"id": "release-3",
+					"version": "2.2",
+					"date": "2026-01-26",
+					"title": "Move a task across weeks",
+					"summary": "",
+					"image": {
+						"assetId": "@media:taskline-timeline-phone",
+						"alt": "A timeline with the previous task dates outlined"
+					},
+					"added": [],
+					"changed": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Drag a task to the next week to move its dependants with it."
+								}
+							]
+						}
+					],
+					"fixed": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Due dates stay on the day you picked when a teammate works in a different time zone."
+								}
+							]
+						}
+					],
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"eyebrow": "Release notes",
+			"actionLabel": "Request a feature",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/feature"
+			}
+		},
+		"variants": {
+			"layout": "ledger",
+			"tone": "default"
+		}
+	},
+	"inline": {
+		"props": {
+			"items": [
+				{
+					"id": "release-1",
+					"version": "2.4",
+					"date": "2026-03-09",
+					"title": "See what carried over",
+					"summary": "The weekly summary now explains which tasks moved and which ones still need a date.",
+					"image": {
+						"assetId": "@media:taskline-weekly",
+						"alt": "The weekly summary with two tasks carried over"
+					},
+					"added": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Open a carried task to see its previous due date and the reason it moved."
+								}
+							]
+						}
+					],
+					"changed": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Projects with a blocked task come first in the summary."
+								}
+							]
+						}
+					],
+					"fixed": [],
+					"linkLabel": "How weekly summaries work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/weekly"
+					}
+				},
+				{
+					"id": "release-2",
+					"version": "2.3",
+					"date": "2026-02-19",
+					"title": "Keep review requests together",
+					"summary": "",
+					"image": {
+						"assetId": "@media:taskline-review",
+						"alt": "An open request awaiting a review"
+					},
+					"added": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Look under Reviews in your inbox to see every draft waiting for you."
+								}
+							]
+						}
+					],
+					"changed": [],
+					"fixed": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Approving a draft now clears its request on every device."
+								}
+							]
+						}
+					],
+					"linkLabel": "Read the review guide",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/review"
+					}
+				},
+				{
+					"id": "release-3",
+					"version": "2.2",
+					"date": "2026-01-26",
+					"title": "Move a task across weeks",
+					"summary": "",
+					"image": {
+						"assetId": "@media:taskline-timeline-phone",
+						"alt": "A timeline with the previous task dates outlined"
+					},
+					"added": [],
+					"changed": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Drag a task to the next week to move its dependants with it."
+								}
+							]
+						}
+					],
+					"fixed": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Due dates stay on the day you picked when a teammate works in a different time zone."
+								}
+							]
+						}
+					],
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "inline",
+			"tone": "muted"
+		}
+	},
+	"inline-screens": {
+		"props": {
+			"items": [
+				{
+					"id": "release-1",
+					"version": "2.4",
+					"date": "2026-03-09",
+					"title": "See what carried over",
+					"summary": "The weekly summary now explains which tasks moved and which ones still need a date.",
+					"image": {
+						"assetId": "@media:taskline-weekly",
+						"alt": "The weekly summary with two tasks carried over"
+					},
+					"added": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Open a carried task to see its previous due date and the reason it moved."
+								}
+							]
+						}
+					],
+					"changed": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Projects with a blocked task come first in the summary."
+								}
+							]
+						}
+					],
+					"fixed": [],
+					"linkLabel": "How weekly summaries work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/weekly"
+					}
+				},
+				{
+					"id": "release-2",
+					"version": "2.3",
+					"date": "2026-02-19",
+					"title": "Keep review requests together",
+					"summary": "",
+					"image": {
+						"assetId": "@media:taskline-review",
+						"alt": "An open request awaiting a review"
+					},
+					"added": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Look under Reviews in your inbox to see every draft waiting for you."
+								}
+							]
+						}
+					],
+					"changed": [],
+					"fixed": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Approving a draft now clears its request on every device."
+								}
+							]
+						}
+					],
+					"linkLabel": "Read the review guide",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/review"
+					}
+				},
+				{
+					"id": "release-3",
+					"version": "2.2",
+					"date": "2026-01-26",
+					"title": "Move a task across weeks",
+					"summary": "",
+					"image": {
+						"assetId": "@media:taskline-timeline-phone",
+						"alt": "A timeline with the previous task dates outlined"
+					},
+					"added": [],
+					"changed": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Drag a task to the next week to move its dependants with it."
+								}
+							]
+						}
+					],
+					"fixed": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Due dates stay on the day you picked when a teammate works in a different time zone."
+								}
+							]
+						}
+					],
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"showImages": true,
+			"markColor": {
+				"token": "color.accent"
+			}
+		},
+		"variants": {
+			"layout": "inline",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:rowSpace": 50,
+					"var:pictureWidth": 70
+				}
+			}
+		}
+	},
+	"dark": {
+		"props": {
+			"items": [
+				{
+					"id": "release-1",
+					"version": "2.4",
+					"date": "2026-03-09",
+					"title": "See what carried over",
+					"summary": "The weekly summary now explains which tasks moved and which ones still need a date.",
+					"image": {
+						"assetId": "@media:taskline-weekly",
+						"alt": "The weekly summary with two tasks carried over"
+					},
+					"added": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Open a carried task to see its previous due date and the reason it moved."
+								}
+							]
+						}
+					],
+					"changed": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Projects with a blocked task come first in the summary."
+								}
+							]
+						}
+					],
+					"fixed": [],
+					"linkLabel": "How weekly summaries work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/weekly"
+					}
+				},
+				{
+					"id": "release-2",
+					"version": "2.3",
+					"date": "2026-02-19",
+					"title": "Keep review requests together",
+					"summary": "",
+					"image": {
+						"assetId": "@media:taskline-review",
+						"alt": "An open request awaiting a review"
+					},
+					"added": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Look under Reviews in your inbox to see every draft waiting for you."
+								}
+							]
+						}
+					],
+					"changed": [],
+					"fixed": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Approving a draft now clears its request on every device."
+								}
+							]
+						}
+					],
+					"linkLabel": "Read the review guide",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/review"
+					}
+				},
+				{
+					"id": "release-3",
+					"version": "2.2",
+					"date": "2026-01-26",
+					"title": "Move a task across weeks",
+					"summary": "",
+					"image": {
+						"assetId": "@media:taskline-timeline-phone",
+						"alt": "A timeline with the previous task dates outlined"
+					},
+					"added": [],
+					"changed": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Drag a task to the next week to move its dependants with it."
+								}
+							]
+						}
+					],
+					"fixed": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Due dates stay on the day you picked when a teammate works in a different time zone."
+								}
+							]
+						}
+					],
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"markColor": {
+				"token": "color.accent"
+			},
+			"pinVersions": false,
+			"actionLabel": "Request a feature",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/feature"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:versionShare": 3,
+					"var:pictureWidth": 40
+				}
+			}
+		}
+	},
+	"single": {
+		"props": {
+			"items": [
+				{
+					"id": "release-4",
+					"version": "v10.24.120-rc.4",
+					"date": "2024-02-29",
+					"title": "Review a request on the board before moving it to the next stage of your project",
+					"summary": "Read a note, open the proposed change and choose the next step from the task. The review record stays available even after someone renames a project.",
+					"image": {
+						"assetId": "@media:taskline-review",
+						"alt": "An open request awaiting a review"
+					},
+					"added": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "Send each review to a colleague."
+									}
+								],
+								[
+									{
+										"text": "Schedule the reminder for the next working day."
+									}
+								],
+								[
+									{
+										"text": "Follow the task until the change is approved."
+									}
+								],
+								[
+									{
+										"text": "Bring a new reviewer into an existing conversation."
+									}
+								]
+							]
+						}
+					],
+					"changed": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "When a task moves to Done, its pending reminders go away."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "You can still bring a task back by opening it and picking a new column."
+								}
+							]
+						}
+					],
+					"fixed": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A reviewer can now read the thread after a new person takes over."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A long task name no longer runs into the list of changes."
+								}
+							]
+						}
+					],
+					"linkLabel": "Read the complete migration notes and check your version",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/change"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:versionShare": 5,
+					"var:rowSpace": 150
+				}
+			}
+		}
+	},
+	"single-fix": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "release-1",
+					"version": "1.2.1",
+					"date": "2026-04-22",
+					"title": "",
+					"summary": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"added": [],
+					"changed": [],
+					"fixed": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "You can open a saved report after changing your email address."
+								}
+							]
+						}
+					],
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {}
+	},
+	"no-releases": {
+		"props": {
+			"items": [],
+			"actionLabel": "Request a feature",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/feature"
+			}
+		},
+		"variants": {}
+	},
+	"full": {
+		"props": {
+			"showFilter": false,
+			"items": [
+				{
+					"id": "release-1",
+					"version": "v1.24",
+					"date": "2026-03-31",
+					"title": "Weekly board update",
+					"summary": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"added": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The project summary now includes the previous week’s dates."
+								}
+							]
+						}
+					],
+					"changed": [],
+					"fixed": [],
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "release-2",
+					"version": "v1.23",
+					"date": "2026-03-30",
+					"title": "Weekly board update",
+					"summary": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"added": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The project summary now includes the previous week’s dates."
+								}
+							]
+						}
+					],
+					"changed": [],
+					"fixed": [],
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "release-3",
+					"version": "v1.22",
+					"date": "2026-03-29",
+					"title": "Weekly board update",
+					"summary": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"added": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The project summary now includes the previous week’s dates."
+								}
+							]
+						}
+					],
+					"changed": [],
+					"fixed": [],
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "release-4",
+					"version": "v1.21",
+					"date": "2026-03-28",
+					"title": "Weekly board update",
+					"summary": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"added": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The project summary now includes the previous week’s dates."
+								}
+							]
+						}
+					],
+					"changed": [],
+					"fixed": [],
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "release-5",
+					"version": "v1.20",
+					"date": "2026-03-27",
+					"title": "Weekly board update",
+					"summary": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"added": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The project summary now includes the previous week’s dates."
+								}
+							]
+						}
+					],
+					"changed": [],
+					"fixed": [],
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "release-6",
+					"version": "v1.19",
+					"date": "2026-03-26",
+					"title": "Weekly board update",
+					"summary": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"added": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The project summary now includes the previous week’s dates."
+								}
+							]
+						}
+					],
+					"changed": [],
+					"fixed": [],
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "release-7",
+					"version": "v1.18",
+					"date": "2026-03-25",
+					"title": "Weekly board update",
+					"summary": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"added": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The project summary now includes the previous week’s dates."
+								}
+							]
+						}
+					],
+					"changed": [],
+					"fixed": [],
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "release-8",
+					"version": "v1.17",
+					"date": "2026-03-24",
+					"title": "Weekly board update",
+					"summary": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"added": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The project summary now includes the previous week’s dates."
+								}
+							]
+						}
+					],
+					"changed": [],
+					"fixed": [],
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "release-9",
+					"version": "v1.16",
+					"date": "2026-03-23",
+					"title": "Weekly board update",
+					"summary": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"added": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The project summary now includes the previous week’s dates."
+								}
+							]
+						}
+					],
+					"changed": [],
+					"fixed": [],
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "release-10",
+					"version": "v1.15",
+					"date": "2026-03-22",
+					"title": "Weekly board update",
+					"summary": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"added": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The project summary now includes the previous week’s dates."
+								}
+							]
+						}
+					],
+					"changed": [],
+					"fixed": [],
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "release-11",
+					"version": "v1.14",
+					"date": "2026-03-21",
+					"title": "Weekly board update",
+					"summary": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"added": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The project summary now includes the previous week’s dates."
+								}
+							]
+						}
+					],
+					"changed": [],
+					"fixed": [],
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "release-12",
+					"version": "v1.13",
+					"date": "2026-03-20",
+					"title": "Weekly board update",
+					"summary": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"added": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The project summary now includes the previous week’s dates."
+								}
+							]
+						}
+					],
+					"changed": [],
+					"fixed": [],
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "release-13",
+					"version": "v1.12",
+					"date": "2026-03-19",
+					"title": "Weekly board update",
+					"summary": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"added": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The project summary now includes the previous week’s dates."
+								}
+							]
+						}
+					],
+					"changed": [],
+					"fixed": [],
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "release-14",
+					"version": "v1.11",
+					"date": "2026-03-18",
+					"title": "Weekly board update",
+					"summary": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"added": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The project summary now includes the previous week’s dates."
+								}
+							]
+						}
+					],
+					"changed": [],
+					"fixed": [],
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "release-15",
+					"version": "v1.10",
+					"date": "2026-03-17",
+					"title": "Weekly board update",
+					"summary": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"added": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The project summary now includes the previous week’s dates."
+								}
+							]
+						}
+					],
+					"changed": [],
+					"fixed": [],
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "release-16",
+					"version": "v1.9",
+					"date": "2026-03-16",
+					"title": "Weekly board update",
+					"summary": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"added": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The project summary now includes the previous week’s dates."
+								}
+							]
+						}
+					],
+					"changed": [],
+					"fixed": [],
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "release-17",
+					"version": "v1.8",
+					"date": "2026-03-15",
+					"title": "Weekly board update",
+					"summary": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"added": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The project summary now includes the previous week’s dates."
+								}
+							]
+						}
+					],
+					"changed": [],
+					"fixed": [],
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "release-18",
+					"version": "v1.7",
+					"date": "2026-03-14",
+					"title": "Weekly board update",
+					"summary": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"added": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The project summary now includes the previous week’s dates."
+								}
+							]
+						}
+					],
+					"changed": [],
+					"fixed": [],
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "release-19",
+					"version": "v1.6",
+					"date": "2026-03-13",
+					"title": "Weekly board update",
+					"summary": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"added": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The project summary now includes the previous week’s dates."
+								}
+							]
+						}
+					],
+					"changed": [],
+					"fixed": [],
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "release-20",
+					"version": "v1.5",
+					"date": "2026-03-12",
+					"title": "Weekly board update",
+					"summary": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"added": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The project summary now includes the previous week’s dates."
+								}
+							]
+						}
+					],
+					"changed": [],
+					"fixed": [],
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "release-21",
+					"version": "v1.4",
+					"date": "2026-03-11",
+					"title": "Weekly board update",
+					"summary": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"added": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The project summary now includes the previous week’s dates."
+								}
+							]
+						}
+					],
+					"changed": [],
+					"fixed": [],
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "release-22",
+					"version": "v1.3",
+					"date": "2026-03-10",
+					"title": "Weekly board update",
+					"summary": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"added": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The project summary now includes the previous week’s dates."
+								}
+							]
+						}
+					],
+					"changed": [],
+					"fixed": [],
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "release-23",
+					"version": "v1.2",
+					"date": "2026-03-09",
+					"title": "Weekly board update",
+					"summary": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"added": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The project summary now includes the previous week’s dates."
+								}
+							]
+						}
+					],
+					"changed": [],
+					"fixed": [],
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "release-24",
+					"version": "v1.1",
+					"date": "2026-03-08",
+					"title": "Weekly board update",
+					"summary": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"added": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The project summary now includes the previous week’s dates."
+								}
+							]
+						}
+					],
+					"changed": [],
+					"fixed": [],
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "inline"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "See the changes to project reviews, task reminders and weekly summaries",
+			"latestLabel": "Most recent production release",
+			"items": [
+				{
+					"id": "release-4",
+					"version": "v10.24.120-rc.4",
+					"date": "2024-02-29",
+					"title": "Review a request on the board before moving it to the next stage of your project",
+					"summary": "Read a note, open the proposed change and choose the next step from the task. The review record stays available even after someone renames a project.",
+					"image": {
+						"assetId": "@media:taskline-review",
+						"alt": "An open request awaiting a review"
+					},
+					"added": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "Send each review to a colleague."
+									}
+								],
+								[
+									{
+										"text": "Schedule the reminder for the next working day."
+									}
+								],
+								[
+									{
+										"text": "Follow the task until the change is approved."
+									}
+								],
+								[
+									{
+										"text": "Bring a new reviewer into an existing conversation."
+									}
+								]
+							]
+						}
+					],
+					"changed": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "When a task moves to Done, its pending reminders go away."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "You can still bring a task back by opening it and picking a new column."
+								}
+							]
+						}
+					],
+					"fixed": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A reviewer can now read the thread after a new person takes over."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A long task name no longer runs into the list of changes."
+								}
+							]
+						}
+					],
+					"linkLabel": "Read the complete migration notes and check your version",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/change"
+					}
+				},
+				{
+					"id": "release-5",
+					"version": "production-2025-03.54.12-RC5",
+					"date": "2025-03-09",
+					"title": "LongUnbrokenReleaseNameThatMustWrapInsideTheNotesColumnEvenOnPhones",
+					"summary": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"added": [],
+					"changed": [],
+					"fixed": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "RecalculateCompletedTaskListWithoutMovingArchivedTasksBackToAnOpenMeetingAndThenRecountIncompleteTasks"
+								}
+							]
+						}
+					],
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"addedLabel": "New in this version",
+			"changedLabel": "Changes to existing features",
+			"fixedLabel": "Reported problems resolved",
+			"actionLabel": "Request a feature",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/feature"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:versionShare": 3
+				}
+			}
+		}
+	},
+	"long-inline": {
+		"props": {
+			"addedLabel": "NewInThisReleaseIncludingEverySmallImprovement",
+			"fixedLabel": "Bugs corrected in this version",
+			"items": [
+				{
+					"id": "release-4",
+					"version": "v10.24.120-rc.4",
+					"date": "2024-02-29",
+					"title": "Review a request on the board before moving it to the next stage of your project",
+					"summary": "Read a note, open the proposed change and choose the next step from the task. The review record stays available even after someone renames a project.",
+					"image": {
+						"assetId": "@media:taskline-review",
+						"alt": "An open request awaiting a review"
+					},
+					"added": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "Send each review to a colleague."
+									}
+								],
+								[
+									{
+										"text": "Schedule the reminder for the next working day."
+									}
+								],
+								[
+									{
+										"text": "Follow the task until the change is approved."
+									}
+								],
+								[
+									{
+										"text": "Bring a new reviewer into an existing conversation."
+									}
+								]
+							]
+						}
+					],
+					"changed": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "When a task moves to Done, its pending reminders go away."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "You can still bring a task back by opening it and picking a new column."
+								}
+							]
+						}
+					],
+					"fixed": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A reviewer can now read the thread after a new person takes over."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A long task name no longer runs into the list of changes."
+								}
+							]
+						}
+					],
+					"linkLabel": "Read the complete migration notes and check your version",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/change"
+					}
+				},
+				{
+					"id": "release-5",
+					"version": "production-2025-03.54.12-RC5",
+					"date": "2025-03-09",
+					"title": "LongUnbrokenReleaseNameThatMustWrapInsideTheNotesColumnEvenOnPhones",
+					"summary": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"added": [],
+					"changed": [],
+					"fixed": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "RecalculateCompletedTaskListWithoutMovingArchivedTasksBackToAnOpenMeetingAndThenRecountIncompleteTasks"
+								}
+							]
+						}
+					],
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "inline"
+		}
+	},
+	"partial": {
+		"props": {
+			"items": [
+				{
+					"id": "release-1",
+					"version": "v2",
+					"date": "2026-03-01",
+					"title": "",
+					"summary": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"added": [],
+					"changed": [],
+					"fixed": [],
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "release-2",
+					"version": "",
+					"date": "",
+					"title": "A change to dates",
+					"summary": "You can start your week on a Sunday.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"added": [],
+					"changed": [],
+					"fixed": [],
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "release-3",
+					"version": "",
+					"date": "",
+					"title": "",
+					"summary": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"added": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Timeline view in a saved search."
+								}
+							]
+						}
+					],
+					"changed": [],
+					"fixed": [],
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "release-4",
+					"version": "2.1",
+					"date": "",
+					"title": "Only the headline",
+					"summary": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"added": [],
+					"changed": [],
+					"fixed": [],
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "release-5",
+					"version": "2.2",
+					"date": "",
+					"title": "",
+					"summary": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"added": [],
+					"changed": [],
+					"fixed": [],
+					"linkLabel": "See all notes",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/notes"
+					}
+				}
+			]
+		},
+		"variants": {}
+	},
+	"dates-only": {
+		"props": {
+			"latestLabel": "",
+			"items": [
+				{
+					"id": "release-1",
+					"version": "",
+					"date": "2026-03-09",
+					"title": "See what carried over",
+					"summary": "The weekly summary now explains which tasks moved and which ones still need a date.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"added": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Open a carried task to see its previous due date and the reason it moved."
+								}
+							]
+						}
+					],
+					"changed": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Projects with a blocked task come first in the summary."
+								}
+							]
+						}
+					],
+					"fixed": [],
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "release-2",
+					"version": "",
+					"date": "2026-02-19",
+					"title": "Keep review requests together",
+					"summary": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"added": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Look under Reviews in your inbox to see every draft waiting for you."
+								}
+							]
+						}
+					],
+					"changed": [],
+					"fixed": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Approving a draft now clears its request on every device."
+								}
+							]
+						}
+					],
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "release-3",
+					"version": "",
+					"date": "2026-01-26",
+					"title": "Move a task across weeks",
+					"summary": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"added": [],
+					"changed": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Drag a task to the next week to move its dependants with it."
+								}
+							]
+						}
+					],
+					"fixed": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Due dates stay on the day you picked when a teammate works in a different time zone."
+								}
+							]
+						}
+					],
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {}
+	},
+	"versions-only": {
+		"props": {
+			"showFilter": false,
+			"latestLabel": "",
+			"items": [
+				{
+					"id": "release-1",
+					"version": "2.4",
+					"date": "",
+					"title": "See what carried over",
+					"summary": "The weekly summary now explains which tasks moved and which ones still need a date.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"added": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Open a carried task to see its previous due date and the reason it moved."
+								}
+							]
+						}
+					],
+					"changed": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Projects with a blocked task come first in the summary."
+								}
+							]
+						}
+					],
+					"fixed": [],
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "release-2",
+					"version": "2.3",
+					"date": "",
+					"title": "Keep review requests together",
+					"summary": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"added": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Look under Reviews in your inbox to see every draft waiting for you."
+								}
+							]
+						}
+					],
+					"changed": [],
+					"fixed": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Approving a draft now clears its request on every device."
+								}
+							]
+						}
+					],
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "release-3",
+					"version": "2.2",
+					"date": "",
+					"title": "Move a task across weeks",
+					"summary": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"added": [],
+					"changed": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Drag a task to the next week to move its dependants with it."
+								}
+							]
+						}
+					],
+					"fixed": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Due dates stay on the day you picked when a teammate works in a different time zone."
+								}
+							]
+						}
+					],
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {}
+	},
+	"no-destinations": {
+		"props": {
+			"items": [
+				{
+					"id": "release-1",
+					"version": "2.4",
+					"date": "2026-03-09",
+					"title": "See what carried over",
+					"summary": "The weekly summary now explains which tasks moved and which ones still need a date.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"added": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Open a carried task to see its previous due date and the reason it moved."
+								}
+							]
+						}
+					],
+					"changed": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Projects with a blocked task come first in the summary."
+								}
+							]
+						}
+					],
+					"fixed": [],
+					"linkLabel": "All releases",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "release-2",
+					"version": "2.3",
+					"date": "2026-02-19",
+					"title": "Keep review requests together",
+					"summary": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"added": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Look under Reviews in your inbox to see every draft waiting for you."
+								}
+							]
+						}
+					],
+					"changed": [],
+					"fixed": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Approving a draft now clears its request on every device."
+								}
+							]
+						}
+					],
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/docs"
+					}
+				}
+			],
+			"actionLabel": "Ask a question"
+		},
+		"variants": {}
+	},
+	"empty-labels": {
+		"props": {
+			"addedLabel": "",
+			"fixedLabel": " ",
+			"changedLabel": "",
+			"filterLabel": "",
+			"allLabel": "",
+			"latestLabel": ""
+		},
+		"variants": {}
+	},
+	"only-fixes": {
+		"props": {
+			"items": [
+				{
+					"id": "release-1",
+					"version": "2.4",
+					"date": "2026-03-09",
+					"title": "See what carried over",
+					"summary": "The weekly summary now explains which tasks moved and which ones still need a date.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"added": [],
+					"changed": [],
+					"fixed": [],
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "release-2",
+					"version": "2.3",
+					"date": "2026-02-19",
+					"title": "Keep review requests together",
+					"summary": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"added": [],
+					"changed": [],
+					"fixed": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Approving a draft now clears its request on every device."
+								}
+							]
+						}
+					],
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "release-3",
+					"version": "2.2",
+					"date": "2026-01-26",
+					"title": "Move a task across weeks",
+					"summary": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"added": [],
+					"changed": [],
+					"fixed": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Due dates stay on the day you picked when a teammate works in a different time zone."
+								}
+							]
+						}
+					],
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"showImages": false
+		},
+		"variants": {}
+	},
+	"rtl": {
+		"props": {
+			"heading": "ما الجديد في تاسكلاين",
+			"lead": "التغييرات الأخيرة في المهام والمراجعات.",
+			"latestLabel": "أحدث إصدار",
+			"allLabel": "كل التغييرات",
+			"filterLabel": "تصفية التغييرات",
+			"addedLabel": "إضافات",
+			"changedLabel": "تغييرات",
+			"fixedLabel": "إصلاحات",
+			"items": [
+				{
+					"id": "release-1",
+					"version": "2.2",
+					"date": "2026-03-09",
+					"title": "راجع المهام في مكان واحد",
+					"summary": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"added": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "قائمة جديدة بالمهام التي تنتظر موافقتك."
+								}
+							]
+						}
+					],
+					"changed": [],
+					"fixed": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "تبقى التواريخ كما هي عند السفر."
+								}
+							]
+						}
+					],
+					"linkLabel": "دليل المراجعات",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/review"
+					}
+				},
+				{
+					"id": "release-2",
+					"version": "2.1",
+					"date": "2026-02-11",
+					"title": "خطط للأسبوع المقبل",
+					"summary": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"added": [],
+					"changed": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "رتب المهام حسب تاريخ التسليم أو اسم المشروع."
+								}
+							]
+						}
+					],
+					"fixed": [],
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "ledger",
+			"tone": "inverse"
+		},
+		"lang": "ar"
+	},
+	"inline-rtl": {
+		"props": {
+			"heading": "ما الجديد في تاسكلاين",
+			"lead": "التغييرات الأخيرة في المهام والمراجعات.",
+			"latestLabel": "أحدث إصدار",
+			"allLabel": "كل التغييرات",
+			"filterLabel": "تصفية التغييرات",
+			"addedLabel": "إضافات",
+			"changedLabel": "تغييرات",
+			"fixedLabel": "إصلاحات",
+			"items": [
+				{
+					"id": "release-1",
+					"version": "2.2",
+					"date": "2026-03-09",
+					"title": "راجع المهام في مكان واحد",
+					"summary": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"added": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "قائمة جديدة بالمهام التي تنتظر موافقتك."
+								}
+							]
+						}
+					],
+					"changed": [],
+					"fixed": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "تبقى التواريخ كما هي عند السفر."
+								}
+							]
+						}
+					],
+					"linkLabel": "دليل المراجعات",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/review"
+					}
+				},
+				{
+					"id": "release-2",
+					"version": "2.1",
+					"date": "2026-02-11",
+					"title": "خطط للأسبوع المقبل",
+					"summary": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"added": [],
+					"changed": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "رتب المهام حسب تاريخ التسليم أو اسم المشروع."
+								}
+							]
+						}
+					],
+					"fixed": [],
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "inline"
+		},
+		"lang": "ar"
+	}
+}

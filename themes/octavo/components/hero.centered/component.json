@@ -16,7 +16,7 @@
 	"properties": {
 		"eyebrow": {
 			"type": "string",
-			"label": "Eyebrow",
+			"label": "Kicker",
 			"default": "About the magazine",
 			"group": "Text",
 			"sampleDefault": true
@@ -80,7 +80,7 @@
 		},
 		"lead": {
 			"type": "string",
-			"label": "Supporting text",
+			"label": "Deck",
 			"default": "Field Notes Quarterly is a small magazine about the signs, objects and places we use without noticing. Four issues a year, each written by someone who went and looked.",
 			"multiline": true,
 			"group": "Text",
@@ -88,13 +88,14 @@
 		},
 		"primaryLabel": {
 			"type": "string",
-			"label": "Primary action label",
+			"label": "Button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"description": "Add a link to show the button to visitors."
 		},
 		"primaryLink": {
 			"type": "link",
-			"label": "Primary action link",
+			"label": "Button link",
 			"default": {
 				"type": "none",
 				"target": ""
@@ -105,11 +106,12 @@
 			"type": "string",
 			"label": "Text link label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"description": "Add a destination to show the quieter text link with an arrow."
 		},
 		"secondaryLink": {
 			"type": "link",
-			"label": "Text link",
+			"label": "Text link destination",
 			"default": {
 				"type": "none",
 				"target": ""
@@ -286,7 +288,7 @@
 		},
 		"eyebrow": {
 			"nodeId": "eyebrow",
-			"label": "Eyebrow",
+			"label": "Kicker",
 			"styleControls": [
 				"textStyle",
 				"color"
@@ -304,7 +306,7 @@
 		},
 		"lead": {
 			"nodeId": "lead",
-			"label": "Supporting text",
+			"label": "Deck",
 			"styleControls": [
 				"textStyle",
 				"color",
@@ -414,5 +416,169 @@
 			"of": 12,
 			"sizing": "tracks"
 		}
-	]
+	],
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"hero",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			},
+			"tone-brand": {
+				"background": {
+					"token": "color.brand"
+				},
+				"color": {
+					"token": "color.on-brand"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"hero__container"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"hero__content"
+						],
+						"part": "content",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"hero__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									},
+									"tone-brand": {
+										"color": {
+											"token": "color.on-brand"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"hero__title"
+								],
+								"part": "titleColumn",
+								"children": [
+									{
+										"tag": "h1",
+										"classes": [
+											"hero__heading"
+										],
+										"part": "heading",
+										"rules": {
+											"base": {
+												"textStyle": "text.display"
+											}
+										},
+										"text": {
+											"prop": "heading",
+											"tagProp": "headingLevel"
+										}
+									}
+								]
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"hero__deck"
+								],
+								"part": "deckColumn",
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"hero__lead"
+										],
+										"part": "lead",
+										"rules": {
+											"base": {
+												"textStyle": "text.lead"
+											}
+										},
+										"text": {
+											"prop": "lead"
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"hero__note"
+										],
+										"part": "note",
+										"rules": {
+											"base": {
+												"textStyle": "text.small",
+												"color": {
+													"token": "color.muted"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												}
+											},
+											"tone-brand": {
+												"color": {
+													"token": "color.on-brand"
+												}
+											}
+										},
+										"text": {
+											"prop": "note"
+										}
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
+	}
 }

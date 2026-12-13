@@ -8,6 +8,26 @@
 				"type": "url",
 				"target": "https://example.com/privacy"
 			}
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"under-fees": {
+		"props": {
+			"label": "About these fees",
+			"date": "From 1 June 2026",
+			"text": "The figures cover work in our office. If you ask us to travel, we will agree the cost of the visit with you before we set out.",
+			"linkLabel": "See an example bill",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/bill"
+			}
+		},
+		"variants": {
+			"tone": "plain",
+			"layout": "beside"
 		}
 	},
 	"linen": {
@@ -19,20 +39,103 @@
 		}
 	},
 	"deep": {
-		"props": {},
+		"props": {
+			"date": "Version 1.2"
+		},
 		"variants": {
 			"tone": "inverse"
 		}
 	},
 	"long-copy": {
 		"props": {
-			"text": "A longer passage that runs to four or five sentences, to show how the notice holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business. A fourth sentence follows. And a fifth, which still reads at the same size."
+			"label": "What happens to the papers you bring us?",
+			"date": "Reviewed at the June meeting of the partners",
+			"text": "We note which papers you’ve brought, who handed them over and whether you would like them returned by post or in person. We give you a copy of that list to take home.\n\nIf you find another paper that could make a difference, call us to describe it before sending it. We may already have a copy on file.\n\nPlease use the number in your letter for the person looking after your matter. If that person is away, a colleague can help.",
+			"linkLabel": "Read the privacy notice",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/privacy"
+			}
+		},
+		"variants": {
+			"layout": "beside"
+		}
+	},
+	"unbroken": {
+		"props": {
+			"label": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+			"date": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+			"text": "999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+			"linkLabel": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "beside"
+		}
+	},
+	"words-only": {
+		"props": {
+			"label": "",
+			"text": "We never ask for a password over the phone."
+		},
+		"variants": {
+			"tone": "plain",
+			"layout": "beside"
+		}
+	},
+	"date-only": {
+		"props": {
+			"label": "",
+			"text": "",
+			"date": "Reviewed 18 March 2026"
+		},
+		"variants": {
+			"layout": "beside"
+		}
+	},
+	"link-only": {
+		"props": {
+			"label": "",
+			"text": "",
+			"linkLabel": "Read the privacy notice",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/privacy"
+			}
+		}
+	},
+	"unlinked": {
+		"props": {
+			"label": "",
+			"text": "",
+			"linkLabel": "More information"
 		}
 	},
 	"empty": {
 		"props": {
 			"label": "",
 			"text": ""
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"props": {
+			"label": "قبل إرسال النموذج",
+			"text": "يرجى عدم إدراج بيانات الحساب أو معلوماتك المالية في الرسالة الأولى.",
+			"linkLabel": "اقرأ إشعار الخصوصية",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/privacy"
+			},
+			"date": "نسخة يونيو ٢٠٢٦"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "beside"
 		}
 	}
 }

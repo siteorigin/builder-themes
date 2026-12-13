@@ -21,7 +21,8 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
@@ -66,10 +67,17 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A few of the things that go on here most weeks.",
+			"default": "Come in for a cup of tea and see what’s on at Millbrook Community Hall this week.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
+		},
+		"includeFeatured": {
+			"type": "boolean",
+			"label": "Show featured card",
+			"default": true,
+			"description": "Keep the card’s details while showing the other cards on their own.",
+			"group": "Text"
 		},
 		"featured": {
 			"type": "object",
@@ -78,13 +86,13 @@
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "The featured item",
+					"default": "The community café",
 					"sampleDefault": true
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
-					"default": "A few sentences about the item that leads the grid.",
+					"default": "Take a seat by the window on weekday mornings. There’s tea in the pot and a volunteer at the counter if you’d like a chat.",
 					"multiline": true,
 					"sampleDefault": true
 				},
@@ -99,7 +107,9 @@
 				"linkLabel": {
 					"type": "string",
 					"label": "Link label",
-					"default": ""
+					"default": "",
+					"description": "Name the destination. Add the label and link together.",
+					"maxLength": 72
 				},
 				"link": {
 					"type": "link",
@@ -111,8 +121,8 @@
 				}
 			},
 			"default": {
-				"title": "The community cafe",
-				"description": "A warm, quiet place to sit on weekday mornings, with hot drinks and someone to talk to if you would like it.",
+				"title": "The community café",
+				"description": "Take a seat by the window on weekday mornings. There’s tea in the pot and a volunteer at the counter if you’d like a chat.",
 				"image": {
 					"assetId": null,
 					"alt": ""
@@ -123,7 +133,16 @@
 					"target": ""
 				}
 			},
-			"description": "The card the section leads with, before the others, with its picture."
+			"description": "The card the section leads with, before the others, with its picture.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "includeFeatured",
+						"equals": true
+					}
+				}
+			]
 		},
 		"items": {
 			"type": "list",
@@ -133,13 +152,13 @@
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "Feature",
+					"default": "A place at the Wednesday table",
 					"sampleDefault": true
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
-					"default": "Say what this is and who it is for, in a sentence or two.",
+					"default": "Join us for a bowl of soup and a loaf to share. We start chopping vegetables at ten if you’d like to cook.",
 					"multiline": true,
 					"sampleDefault": true
 				},
@@ -154,7 +173,9 @@
 				"linkLabel": {
 					"type": "string",
 					"label": "Link label",
-					"default": ""
+					"default": "",
+					"description": "Name the destination. Add the label and link together.",
+					"maxLength": 72
 				},
 				"link": {
 					"type": "link",
@@ -225,7 +246,6 @@
 			],
 			"max": 8,
 			"titleField": "title",
-			"min": 2,
 			"sampleDefault": true
 		}
 	},
@@ -238,6 +258,65 @@
 		"items.image",
 		"items.linkLabel"
 	],
+	"shownWhen": {
+		"items.linkLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"grid",
+					"card",
+					"cardBody",
+					"cardLink"
+				]
+			]
+		},
+		"featured.title": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"grid",
+					"featured",
+					"featuredBody",
+					"featuredTitle"
+				]
+			],
+			"has": [
+				"includeFeatured"
+			]
+		},
+		"featured.description": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"grid",
+					"featured",
+					"featuredBody",
+					"featuredText"
+				]
+			],
+			"has": [
+				"includeFeatured"
+			]
+		},
+		"featured.linkLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"grid",
+					"featured",
+					"featuredBody",
+					"featuredLink"
+				]
+			],
+			"has": [
+				"includeFeatured"
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -319,7 +398,10 @@
 										"field": "linkLabel"
 									}
 								}
-							]
+							],
+							"when": {
+								"$prop": "includeFeatured"
+							}
 						},
 						{
 							"kind": "repeat",
@@ -395,6 +477,14 @@
 			"styleControls": [
 				"maxWidth",
 				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		},
 		"heading": {
@@ -475,6 +565,31 @@
 				"rowGap"
 			]
 		},
+		"featuredTitle": {
+			"nodeId": "featuredTitle",
+			"label": "Featured title",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"featuredText": {
+			"nodeId": "featuredText",
+			"label": "Featured description",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"featuredLink": {
+			"nodeId": "featuredLink",
+			"label": "Featured link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"featuredImage": {
 			"nodeId": "featuredImage",
 			"label": "Featured picture",
@@ -524,6 +639,25 @@
 			],
 			"list": "items"
 		},
+		"cardText": {
+			"nodeId": "cardText",
+			"label": "Card description",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"cardLink": {
+			"nodeId": "cardLink",
+			"label": "Card link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
 		"cardImage": {
 			"nodeId": "cardImage",
 			"label": "Card picture",
@@ -545,7 +679,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -564,7 +698,7 @@
 					"label": "Featured card first"
 				},
 				"featured-end": {
-					"label": "Featured card on the end side"
+					"label": "Featured card last on desktop"
 				}
 			}
 		}
@@ -596,5 +730,9 @@
 				]
 			}
 		}
+	],
+	"clippedPictures": [
+		"cardImage",
+		"featuredImage"
 	]
 }

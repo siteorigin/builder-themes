@@ -21,9 +21,15 @@
 		headingLevel = 'h2',
 		lead = '',
 		items = [],
+		showPictures = true,
+		fitPictures = false,
+		showDescriptions = true,
+		filterByCategory = true,
+		showCategory = false,
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
+		so_editing,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -34,7 +40,8 @@
 
 	const text = visitorText();
 	const cards = $derived(items.filter((item) => has(item.pageLink) && has(item.title)));
-	const anyPicture = $derived(cards.some((item) => has(item.image)));
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	const anyPicture = $derived(showPictures && cards.some((item) => has(item.image)));
 
 	// The contour lines of an entry with no picture: closed rings round one low hill, drawn once from a few sines.
 	const contours = Array.from({ length: 8 }, (_, k) => {
@@ -50,7 +57,7 @@
 	// The category filter, shown once the cards name two categories or more.
 	let chosen = $state(null);
 	const categories = $derived(filterCategories(cards, 'group'));
-	const filtering = $derived(categories.length > 1);
+	const filtering = $derived(filterByCategory && categories.length > 1);
 	const active = $derived(filtering && categories.some((c) => c.key === chosen) ? chosen : null);
 	const shown = $derived(active === null ? cards.length : cards.filter((item) => filterKey(item.group) === active).length);
 	// Back and Forward bring the category back as the visitor left it in that history entry; a fresh visit begins at All.
@@ -74,60 +81,73 @@
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
-<section
-	class={['page-list', 'so-section', `page-list--tone-${variant_tone}`, `page-list--layout-${variant_layout}`, !anyPicture && 'page-list--bare', so_o?.root, className]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
->
-	<div class={['page-list__inner', so_o?.container]}>
-		{#if has(eyebrow) || has(heading) || has(lead)}
-			<div class={['page-list__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="page-list__eyebrow">{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['page-list__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['page-list__lead', so_o?.lead]}>{lead}</p>{/if}
-			</div>
-		{/if}
-		<div class={['page-list__main', so_o?.main]}>
-			{#if filtering}
-				<div class="page-list__filter so-filter" role="group" aria-label={text().filterLabel} {@attach remember}>
-					<button type="button" class="so-filter__pill" aria-pressed={active === null} disabled={!ready} onclick={() => (chosen = null)}>{text().filterAll}</button>
-					{#each categories as category (category.key)}
-						<button type="button" class="so-filter__pill" aria-pressed={active === category.key} disabled={!ready} onclick={() => (chosen = category.key)}>{category.label}</button>
-					{/each}
-					<p class="so-visually-hidden" role="status">{fill(shown === 1 ? text().filterOne : text().filterMany, { count: shown })}</p>
+{#if hasIntro || cards.length || so_editing}
+	<section
+		class={['page-list', 'so-section', `page-list--tone-${variant_tone}`, `page-list--layout-${variant_layout}`, !anyPicture && 'page-list--bare', fitPictures && 'page-list--fit', so_o?.root, className]}
+		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	>
+		<div class={['page-list__inner', so_o?.container]}>
+			{#if hasIntro}
+				<div class={['page-list__intro', so_o?.intro]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['page-list__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['page-list__heading', so_o?.heading]}>{heading}</svelte:element>
+					{/if}
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['page-list__lead', so_o?.lead]}>{lead}</p>{/if}
 				</div>
 			{/if}
-			{#if cards.length > 0}
-				<ul class={['page-list__cards', so_o?.grid]}>
-					{#each items as item (item.id)}
-						{#if has(item.pageLink) && has(item.title)}
-							<li class={['page-list__card', so_o?.card, active !== null && filterKey(item.group) !== active && 'so-state-off']}>
-								{#if has(item.image)}
-									<SoImage image={item.image} sizes="(min-width: 1280px) 400px, (min-width: 768px) 50vw, 100vw" class={['page-list__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
-								{:else if anyPicture}
-									<div class={['page-list__art', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} aria-hidden="true">
-										<svg viewBox="0 0 420 280" preserveAspectRatio="xMidYMid slice" focusable="false">
-											{#each contours as d}<path class="page-list__contour" {d} />{/each}
-										</svg>
+			{#if cards.length}
+				<div class={['page-list__main', so_o?.main]}>
+					{#if filtering}
+						<div class="page-list__filter so-filter" role="group" aria-label={text().filterLabel} {@attach remember}>
+							<button type="button" class="so-filter__pill" aria-pressed={active === null} disabled={!ready} onclick={() => (chosen = null)}>{text().filterAll}</button>
+							{#each categories as category (category.key)}
+								<button type="button" class="so-filter__pill" aria-pressed={active === category.key} disabled={!ready} onclick={() => (chosen = category.key)}>{category.label}</button>
+							{/each}
+							<p class="so-visually-hidden" role="status">{fill(shown === 1 ? text().filterOne : text().filterMany, { count: shown })}</p>
+						</div>
+					{/if}
+					<ul role="list" class={['page-list__cards', shown === 1 && 'page-list__cards--single', so_o?.grid]}
+						style:--pages-columns={variant_layout === 'two-columns' || [2, 4].includes(shown) ? 2 : 3}>
+						{#each items as item (item.id)}
+							{#if has(item.pageLink) && has(item.title)}
+								<li class={['page-list__card', so_o?.card, so_oi?.[item.id]?.card, active !== null && filterKey(item.group) !== active && 'so-state-off']}>
+									{#if anyPicture}
+										<div class="page-list__frame">
+											{#if has(item.image)}
+												<SoImage image={item.image} sizes="auto, (min-width: 768px) 50vw, 100vw" class={['page-list__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+											{:else}
+												<div class="page-list__art" aria-hidden="true">
+													<svg viewBox="0 0 420 280" preserveAspectRatio="xMidYMid slice" focusable="false">
+														{#each contours as d}<path class="page-list__contour" {d} />{/each}
+													</svg>
+												</div>
+											{/if}
+										</div>
+									{/if}
+									<div class="page-list__caption">
+										{#if showCategory && has(item.group)}<p class={['page-list__category', so_o?.category, so_oi?.[item.id]?.category]}>{item.group}</p>{/if}
+										<SoLink link={item.pageLink} appearance="plain" class={['page-list__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</SoLink>
+										{#if showDescriptions && has(item.description)}<p class={['page-list__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>{/if}
 									</div>
-								{/if}
-								<SoLink link={item.pageLink} appearance="plain" class={['page-list__title', so_o?.cardTitle]}>{item.title}</SoLink>
-								{#if has(item.description)}<p class={['page-list__text', so_o?.cardText]}>{@render prose(item.description)}</p>{/if}
-							</li>
-						{/if}
-					{/each}
-				</ul>
+								</li>
+							{/if}
+						{/each}
+					</ul>
+				</div>
 			{/if}
 		</div>
-	</div>
-</section>
+	</section>
+{:else if so_id}
+	<span id={so_id}></span>
+{/if}
 
 <style>
 	.page-list {
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 		align-content: center;
+		overflow-wrap: anywhere;
 		background: var(--so-color-background);
 		color: var(--so-color-text);
 		--pages-rule: var(--so-color-border);
@@ -147,6 +167,7 @@
 	}
 
 	.page-list__inner {
+		container-type: inline-size;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-2xl);
@@ -190,11 +211,23 @@
 	.page-list__main {
 		display: flex;
 		flex-direction: column;
-		row-gap: var(--so-space-xl);
+		row-gap: var(--so-space-lg);
 		min-inline-size: 0;
 	}
 	.page-list__filter {
+		display: none;
 		margin-block-end: 0;
+	}
+	@media screen {
+		:global(:where(.so-js)) .page-list__filter {
+			display: flex;
+		}
+	}
+	.page-list__filter :where(button) {
+		max-inline-size: 100%;
+		min-block-size: 44px;
+		overflow-wrap: anywhere;
+		white-space: normal;
 	}
 
 	/* The index: one column on a phone, each entry a picture over a ruled caption. */
@@ -209,12 +242,17 @@
 	}
 	.page-list__card {
 		position: relative;
+		isolation: isolate;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		align-content: start;
-		gap: var(--so-space-xs);
+		gap: var(--so-space-md);
 		min-width: 0;
 		counter-increment: page;
+	}
+	.page-list__frame {
+		overflow: clip;
+		align-self: start;
 	}
 	:where(.page-list__card) :global(.page-list__image),
 	.page-list__art {
@@ -223,7 +261,10 @@
 		height: auto;
 		aspect-ratio: 3 / 2;
 		object-fit: cover;
-		margin-block-end: var(--so-space-sm);
+	}
+	:where(.page-list--fit) :global(.page-list__image) {
+		object-fit: contain;
+		background: color-mix(in srgb, var(--pages-rule) 45%, transparent);
 	}
 	.page-list__art {
 		overflow: clip;
@@ -240,12 +281,30 @@
 		stroke-width: 1px;
 		vector-effect: non-scaling-stroke;
 	}
-	/* The caption: a hairline above the title, which is the link and covers the whole entry. */
-	:where(.page-list__card) :global(.page-list__title) {
-		display: block;
-		min-height: 44px;
-		padding-block-start: var(--so-space-sm);
+	/* The whole entry is a target. Its link name is just the page title. */
+	.page-list__caption {
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		gap: var(--so-space-xs);
+		padding-block-start: var(--so-space-md);
 		border-block-start: 1px solid var(--pages-rule);
+	}
+	.page-list__category {
+		font-family: var(--so-text-eyebrow-family);
+		font-weight: var(--so-text-eyebrow-weight);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--pages-accent);
+	}
+	:where(.page-list__card) :global(.page-list__title) {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: var(--so-space-xs);
+		min-height: 44px;
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
@@ -258,11 +317,12 @@
 		content: '';
 		position: absolute;
 		inset: 0;
+		z-index: 1;
 	}
 	:where(.page-list__card) :global(.page-list__title)::after {
 		content: '→';
 		content: '→' / '';
-		margin-inline-start: 0.4em;
+		flex: none;
 		font-family: var(--so-text-body-family);
 		font-size: 0.8em;
 		color: var(--pages-accent);
@@ -288,31 +348,31 @@
 		}
 	}
 
-	/* No entry has a picture: the index is ruled text, the caption alone, two across from tablet. */
 	:where(.page-list--bare) .page-list__cards {
 		row-gap: 0;
 	}
 	:where(.page-list--bare) .page-list__card {
 		padding-block-end: var(--so-space-lg);
-		border-block-end: 1px solid var(--pages-rule);
 	}
-	:where(.page-list--bare) :global(.page-list__title) {
-		padding-block: var(--so-space-lg) 0;
-		border-block-start: 0;
-	}
-
-	@media (min-width: 640px) {
-		:where(.page-list--layout-default, .page-list--layout-two-columns) .page-list__cards {
+	@container (min-width: 36rem) {
+		.page-list__cards {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
+		:where(.page-list:not(.page-list--layout-rows)) .page-list__cards--single {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		:where(.page-list:not(.page-list--layout-rows, .page-list--bare) .page-list__cards--single) .page-list__card {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+		}
 	}
-	@media (min-width: 1024px) {
-		:where(.page-list--layout-default) .page-list__cards {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
+	@container (min-width: 56rem) {
+		.page-list__cards:where(:not(.page-list__cards--single)) {
+			grid-template-columns: repeat(var(--pages-columns), minmax(0, 1fr));
 		}
 	}
 
-	/* Ruled rows: a numeral, the title and its text, and a small 3:2 picture at the end. */
+	/* Numbered rows keep the title, description and category together at every width. */
 	:where(.page-list--layout-rows) .page-list__cards {
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: 0;
@@ -320,46 +380,37 @@
 	}
 	:where(.page-list--layout-rows) .page-list__card {
 		grid-template-columns: 2.5rem minmax(0, 1fr);
-		grid-template-areas: 'num title' '. text' '. image';
-		column-gap: var(--so-space-md);
-		row-gap: var(--so-space-2xs);
+		grid-template-areas: 'num caption' '. image';
 		align-items: start;
 		padding-block: var(--so-space-lg);
 		border-block-end: 1px solid var(--pages-rule);
 	}
 	:where(.page-list--layout-rows) .page-list__card::before {
-		content: counter(page, decimal-leading-zero);
+		content: counter(page, decimal-leading-zero) / '';
 		grid-area: num;
-		padding-block-start: 0.45em;
+		padding-block-start: var(--so-space-xs);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		font-variant-numeric: tabular-nums;
 		color: var(--pages-muted);
 	}
-	:where(.page-list--layout-rows) :global(.page-list__title) {
-		grid-area: title;
+	:where(.page-list--layout-rows) .page-list__caption {
+		grid-area: caption;
 		padding-block-start: 0;
 		border-block-start: 0;
 	}
-	:where(.page-list--layout-rows) .page-list__text {
-		grid-area: text;
-	}
-	:where(.page-list--layout-rows) :global(.page-list__image),
-	:where(.page-list--layout-rows) .page-list__art {
+	:where(.page-list--layout-rows) .page-list__frame {
 		grid-area: image;
-		margin-block: var(--so-space-sm) 0;
 	}
-	@media (min-width: 640px) {
-		:where(.page-list--layout-rows) .page-list__card {
-			grid-template-columns: 2.5rem minmax(0, 1fr) minmax(6rem, 9rem);
-			grid-template-areas: 'num title image' '. text image';
-			grid-template-rows: auto 1fr;
-		}
+	:where(.page-list--layout-rows.page-list--bare) .page-list__card {
+		grid-template-areas: 'num caption';
 	}
-	@media (min-width: 1024px) {
-		:where(.page-list--layout-rows) .page-list__card {
-			grid-template-columns: 4rem minmax(0, 1fr) minmax(12rem, 15rem);
+	@container (min-width: 36rem) {
+		:where(.page-list--layout-rows:not(.page-list--bare)) .page-list__card {
+			grid-template-columns: 2.5rem minmax(0, 1fr) minmax(6rem, 18%);
+			grid-template-areas: 'num caption image';
+			column-gap: var(--so-grid-gutter);
 		}
 	}
 </style>

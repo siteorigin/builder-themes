@@ -30,7 +30,7 @@ const SURFACES = `:where(
   --so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
   --so-table-pin-fill: var(--so-color-inverse);
   --so-surface-ink-secondary: currentColor;
-  --so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+  --so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
 }
 :where(${ends('--tone-brand')}) {
   --so-surface-ink: var(--so-color-on-brand);
@@ -38,7 +38,7 @@ const SURFACES = `:where(
   --so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-brand) 88%, var(--so-color-brand));
   --so-table-pin-fill: var(--so-color-brand);
   --so-surface-ink-secondary: currentColor;
-  --so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+  --so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
 }
 :where(${ends('--tone-opening')}) {
   --so-surface-ink: var(--so-color-on-opening);
@@ -166,7 +166,8 @@ address, cite { font-style: normal; }
 /* So does whatever takes focus, even when it is already on screen behind the header. The header's own controls are
    left out, so moving through them never moves the page (which is why this is a margin on the target: scroll
    padding on the page would move it for them too), and so is a dialog's content, which the header never covers. */
-:where(:focus:not(.so-header *, dialog *)) { scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 1rem); }
+/* Leave room below the target too. When Tab brings just the last pixel onto the screen the focus ring still needs space. */
+:where(:focus:not(.so-header *, dialog *)) { scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 1rem); scroll-margin-bottom: 1rem; }
 /* Dark and brand sections set the colours drawn on them (--so-surface-ink and its pair); elsewhere the theme's own apply. */
 ${SURFACES}
 :focus-visible { outline: 2px solid var(--so-surface-ink, var(--so-color-focus)); outline-offset: 3px; }
@@ -258,30 +259,34 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 .so-viewer__step { flex: none; }
 /* Previous sits at the start of the row: right to left, its arrow and Next's point the other way. */
 .so-viewer__step:dir(rtl) svg { transform: scaleX(-1); }
+/* Follow the count's wording even when the page's direction and the available translation differ. */
+.so-viewer__count, .so-carousel__status { unicode-bidi: plaintext; }
 .so-viewer__count { min-width: clamp(0px, calc(100% - 2 * (var(--so-viewer-control) + var(--so-viewer-nav-gap))), 4.5em); text-align: center; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
 @media (min-width: 768px) { .so-viewer { padding: min(1.5rem, 24px); } }
 
 /* A carousel's count of the slides showing, and its Previous and Next buttons, in the colours of the ground they sit on. */
 .so-carousel__status { font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); }
 .so-carousel__step {
-  display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border-radius: 50%;
+  display: grid; place-items: center; flex: none; width: max(44px, 2.75rem); height: max(44px, 2.75rem); padding: 0; border-radius: 50%;
   border: 1px solid color-mix(in srgb, currentColor 28%, transparent); background: none; color: var(--so-surface-ink, currentColor);
   transition: border-color 160ms ease, background-color 160ms ease;
 }
 @media (hover: hover) { .so-carousel__step:not([aria-disabled='true']):hover { border-color: currentColor; background: color-mix(in srgb, currentColor 8%, transparent); } }
 
-/* A list's category filter: a row of pills above its items, the one chosen filled in. Disabled until the page's script
+/* A list's category filter: a row of buttons above its items, the one chosen filled in. Disabled until the page's script
    runs, they look the same, so nothing moves when they start working. */
-.so-filter { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block-end: var(--so-space-lg); }
+.so-filter { display: flex; flex-wrap: wrap; gap: var(--so-space-xs); margin-block-end: var(--so-space-lg); }
 .so-filter__pill {
-  display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0.35em 1.1em; border-radius: var(--so-radius-pill);
-  border: 1px solid color-mix(in srgb, currentColor 28%, transparent); background: none; color: inherit; font: inherit;
+  display: inline-flex; align-items: center; justify-content: center; min-width: min(100%, 44px); min-height: max(44px, 2.5rem);
+  max-width: 100%; padding: 0.35em 1.1em; border-radius: var(--so-radius-button);
+  border: 1px solid color-mix(in srgb, currentColor 58%, transparent); background: none; color: inherit; font: inherit;
   font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); cursor: pointer;
   transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
 }
 .so-filter__pill:disabled { cursor: default; }
-/* At phone width each pill is a fingertip tall (WCAG 2.5.5's 44 px). */
-@media (max-width: 767.98px) { .so-filter__pill { min-width: 44px; min-height: max(44px, 2.5rem); } }
+@media (forced-colors: active) {
+  .so-filter__pill[aria-pressed='true'] { text-decoration: underline; text-underline-offset: 0.2em; }
+}
 @media (hover: hover) { .so-filter__pill:not([aria-pressed='true']):not(:disabled):hover { border-color: currentColor; } }
 .so-filter__pill[aria-pressed='true'] {
   border-color: var(--so-surface-ink, var(--so-color-brand)); background: var(--so-surface-ink, var(--so-color-brand)); color: var(--so-surface-ink-text, var(--so-color-on-brand));
@@ -327,16 +332,16 @@ html:has(.so-viewer[open]) { overflow: hidden; }
   --so-btn-edge-give: calc(var(--so-space-button-secondary-edge, 1px) - 1px);
   color: var(--so-btn-fg, var(--so-surface-ink-secondary, var(--so-color-button-secondary, currentColor)));
   border-width: var(--so-space-button-secondary-edge, 1px);
-  border-color: var(--so-surface-ink-secondary-edge, var(--so-color-button-secondary-edge, color-mix(in srgb, currentColor 52%, transparent)));
+  border-color: var(--so-surface-ink-secondary-edge, var(--so-color-button-secondary-edge, color-mix(in srgb, currentColor 66%, transparent)));
   padding: max(0px, calc(0.7em - var(--so-btn-edge-give))) max(0px, calc(1.35em - var(--so-btn-edge-give)));
 }
 /* The whole button the pointer is over takes a faint tint, so the hover shows the surface a click lands on. */
 @media (hover: hover) { :is(a, button).so-btn--secondary:hover { border-color: currentColor; background: color-mix(in srgb, currentColor 6%, var(--so-btn-bg, transparent)); } }
-.so-btn--text { min-height: 0; padding: 0.2em 0; border: 0; border-radius: 0; --so-btn-fg: var(--so-surface-ink, var(--so-color-brand)); background: none; }
+/* Keep a text button as easy to reach as the filled action beside it, even on wide touch screens. */
+.so-btn--text { min-height: 44px; min-width: min(100%, 44px); padding: 0.2em 0; border: 0; border-radius: 0; --so-btn-fg: var(--so-surface-ink, var(--so-color-brand)); background: none; }
 /* Laid out inline rather than as a flex row, so a label that wraps keeps its arrow on its last word instead of
    leaving it at the far edge; the arrow's nudge is a relative offset, which moves it without moving anything else. */
 .so-btn--text:not(:has(.so-link__icon)) { display: inline-block; text-align: start; align-content: center; }
-@media (any-pointer: coarse), (max-width: 767.98px) { .so-btn--text { min-height: 44px; min-width: 44px; } }
 .so-btn--text::after { content: '→'; content: '→' / ''; position: relative; inset-inline-start: 0; margin-inline-start: 0.4em; transition: inset-inline-start 150ms cubic-bezier(0.2, 0, 0, 1); }
 /* The arrow's nudge only where a pointer hovers and motion is welcome. */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) { :is(a, button).so-btn--text:hover::after { inset-inline-start: 3px; } }

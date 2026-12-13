@@ -19,7 +19,11 @@
 	},
 	"empty": {
 		"props": {
+			"quote": "",
+			"name": "",
 			"role": "",
+			"initials": "",
+			"sourceLabel": "",
 			"disclosure": ""
 		}
 	},
@@ -43,6 +47,112 @@
 					"aspectRatio": "1/1"
 				}
 			}
+		}
+	},
+	"on-muted": {
+		"props": {
+			"quote": "A guest’s words about their stay.",
+			"name": "Guest name",
+			"role": "Room and month of stay",
+			"initials": "GN",
+			"sourceLabel": "Read the full review",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/review"
+			},
+			"disclosure": "Sample quotation."
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"on-inverse": {
+		"props": {
+			"quote": "A guest’s words about their stay.",
+			"name": "Guest name",
+			"role": "Room and month of stay",
+			"initials": "GN",
+			"sourceLabel": "Read the full review",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/review"
+			},
+			"disclosure": "Sample quotation."
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"on-plain": {
+		"props": {
+			"quote": "A guest’s words about their stay.",
+			"name": "Guest name",
+			"role": "Room and month of stay",
+			"initials": "GN",
+			"sourceLabel": "Read the full review",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/review"
+			},
+			"disclosure": "Sample quotation."
+		},
+		"variants": {
+			"tone": "plain"
+		}
+	},
+	"no-quote": {
+		"props": {
+			"quote": ""
+		}
+	},
+	"quote-only": {
+		"props": {
+			"name": "",
+			"role": "",
+			"initials": "",
+			"disclosure": ""
+		}
+	},
+	"unlinked": {
+		"props": {
+			"sourceLabel": "Source",
+			"initials": "",
+			"role": "",
+			"name": "",
+			"disclosure": ""
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"quote": "كلمات أحد الضيوف عن إقامته وتجربته في المنزل.",
+			"name": "اسم الضيف",
+			"role": "الغرفة وتاريخ الزيارة",
+			"initials": "س م",
+			"sourceLabel": "النص الكامل",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/review"
+			},
+			"disclosure": "اقتباس توضيحي."
+		},
+		"variants": {
+			"size": "featured",
+			"tone": "inverse"
+		}
+	},
+	"long-words": {
+		"props": {
+			"quote": "A guest’s words about their stay.",
+			"name": "AnUnexpectedlyLongUnbrokenGuestName",
+			"role": "Room and month of stay",
+			"initials": "ABCDEF",
+			"sourceLabel": "ReadTheFullOriginalQuotationOnTheSite",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/review"
+			},
+			"disclosure": "Sample quotation."
 		}
 	}
 }

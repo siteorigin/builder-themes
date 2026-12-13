@@ -46,8 +46,11 @@
 			},
 			"image": {
 				"assetId": "@media:ember-hero",
-				"alt": ""
-			}
+				"alt": "Coffee dripping from a fluted ceramic dripper into a glass server, with an orange coffee bag behind it in the dark"
+			},
+			"eyebrow": "Coffee at home",
+			"heading": "The first pour",
+			"lead": "Papers, drippers and coffee for a fresh pot of filter."
 		},
 		"overrides": {
 			"container": {
@@ -66,8 +69,11 @@
 			},
 			"image": {
 				"assetId": "@media:ember-hero",
-				"alt": ""
-			}
+				"alt": "Coffee dripping from a fluted ceramic dripper into a glass server, with an orange coffee bag behind it in the dark"
+			},
+			"eyebrow": "Coffee at home",
+			"heading": "The first pour",
+			"lead": "Papers, drippers and coffee for a fresh pot of filter."
 		},
 		"variants": {
 			"layout": "media-start"
@@ -89,8 +95,11 @@
 			},
 			"image": {
 				"assetId": "@media:ember-hero",
-				"alt": ""
-			}
+				"alt": "Coffee dripping from a fluted ceramic dripper into a glass server, with an orange coffee bag behind it in the dark"
+			},
+			"eyebrow": "Coffee at home",
+			"heading": "The first pour",
+			"lead": "Papers, drippers and coffee for a fresh pot of filter."
 		},
 		"variants": {
 			"layout": "wall",
@@ -121,8 +130,11 @@
 			},
 			"image": {
 				"assetId": "@media:ember-hero",
-				"alt": ""
-			}
+				"alt": "Coffee dripping from a fluted ceramic dripper into a glass server, with an orange coffee bag behind it in the dark"
+			},
+			"eyebrow": "Coffee at home",
+			"heading": "The first pour",
+			"lead": "Papers, drippers and coffee for a fresh pot of filter."
 		},
 		"variants": {
 			"layout": "media-start",
@@ -153,8 +165,11 @@
 			},
 			"image": {
 				"assetId": "@media:ember-hero",
-				"alt": ""
-			}
+				"alt": "Coffee dripping from a fluted ceramic dripper into a glass server, with an orange coffee bag behind it in the dark"
+			},
+			"eyebrow": "Coffee at home",
+			"heading": "The first pour",
+			"lead": "Papers, drippers and coffee for a fresh pot of filter."
 		},
 		"variants": {
 			"layout": "wall",
@@ -185,8 +200,11 @@
 			},
 			"image": {
 				"assetId": "@media:ember-hero",
-				"alt": ""
-			}
+				"alt": "Coffee dripping from a fluted ceramic dripper into a glass server, with an orange coffee bag behind it in the dark"
+			},
+			"eyebrow": "Coffee at home",
+			"heading": "The first pour",
+			"lead": "Papers, drippers and coffee for a fresh pot of filter."
 		},
 		"variants": {
 			"layout": "media-start",
@@ -217,8 +235,11 @@
 			},
 			"image": {
 				"assetId": "@media:ember-hero",
-				"alt": ""
-			}
+				"alt": "Coffee dripping from a fluted ceramic dripper into a glass server, with an orange coffee bag behind it in the dark"
+			},
+			"eyebrow": "Coffee at home",
+			"heading": "The first pour",
+			"lead": "Papers, drippers and coffee for a fresh pot of filter."
 		},
 		"variants": {
 			"layout": "stage",
@@ -241,8 +262,11 @@
 			},
 			"image": {
 				"assetId": "@media:ember-hero",
-				"alt": ""
-			}
+				"alt": "Coffee dripping from a fluted ceramic dripper into a glass server, with an orange coffee bag behind it in the dark"
+			},
+			"eyebrow": "Coffee at home",
+			"heading": "The first pour",
+			"lead": "Papers, drippers and coffee for a fresh pot of filter."
 		},
 		"variants": {
 			"layout": "stage",
@@ -265,8 +289,11 @@
 			},
 			"image": {
 				"assetId": "@media:ember-hero",
-				"alt": ""
-			}
+				"alt": "Coffee dripping from a fluted ceramic dripper into a glass server, with an orange coffee bag behind it in the dark"
+			},
+			"eyebrow": "Coffee at home",
+			"heading": "The first pour",
+			"lead": "Papers, drippers and coffee for a fresh pot of filter."
 		},
 		"slots": {
 			"products": [
@@ -305,8 +332,11 @@
 			},
 			"image": {
 				"assetId": "@media:ember-hero",
-				"alt": ""
-			}
+				"alt": "Coffee dripping from a fluted ceramic dripper into a glass server, with an orange coffee bag behind it in the dark"
+			},
+			"eyebrow": "Coffee at home",
+			"heading": "The first pour",
+			"lead": "Papers, drippers and coffee for a fresh pot of filter."
 		},
 		"variants": {
 			"layout": "stage",
@@ -329,8 +359,11 @@
 			},
 			"image": {
 				"assetId": "@media:ember-hero",
-				"alt": ""
-			}
+				"alt": "Coffee dripping from a fluted ceramic dripper into a glass server, with an orange coffee bag behind it in the dark"
+			},
+			"eyebrow": "Coffee at home",
+			"heading": "The first pour",
+			"lead": "Papers, drippers and coffee for a fresh pot of filter."
 		},
 		"variants": {
 			"layout": "stage",
@@ -353,8 +386,12 @@
 			},
 			"image": {
 				"assetId": "@media:ember-hero",
-				"alt": ""
-			}
+				"alt": "Coffee dripping from a fluted ceramic dripper into a glass server, with an orange coffee bag behind it in the dark"
+			},
+			"eyebrow": "Coffee at home",
+			"heading": "The first pour",
+			"lead": "Papers, drippers and coffee for a fresh pot of filter.",
+			"phoneOrder": "title"
 		},
 		"variants": {
 			"layout": "wall",
@@ -367,13 +404,6 @@
 					"props": {}
 				}
 			]
-		},
-		"overrides": {
-			"figure": {
-				"base": {
-					"var:pictureLast": 0
-				}
-			}
 		}
 	},
 	"wall-picture-last": {
@@ -385,8 +415,12 @@
 			},
 			"image": {
 				"assetId": "@media:ember-hero",
-				"alt": ""
-			}
+				"alt": "Coffee dripping from a fluted ceramic dripper into a glass server, with an orange coffee bag behind it in the dark"
+			},
+			"eyebrow": "Coffee at home",
+			"heading": "The first pour",
+			"lead": "Papers, drippers and coffee for a fresh pot of filter.",
+			"phoneOrder": "products"
 		},
 		"variants": {
 			"layout": "wall",
@@ -399,13 +433,6 @@
 					"props": {}
 				}
 			]
-		},
-		"overrides": {
-			"figure": {
-				"base": {
-					"var:pictureLast": 1
-				}
-			}
 		}
 	},
 	"wall-tablet-least": {
@@ -417,8 +444,11 @@
 			},
 			"image": {
 				"assetId": "@media:ember-hero",
-				"alt": ""
-			}
+				"alt": "Coffee dripping from a fluted ceramic dripper into a glass server, with an orange coffee bag behind it in the dark"
+			},
+			"eyebrow": "Coffee at home",
+			"heading": "The first pour",
+			"lead": "Papers, drippers and coffee for a fresh pot of filter."
 		},
 		"variants": {
 			"layout": "wall",
@@ -449,8 +479,11 @@
 			},
 			"image": {
 				"assetId": "@media:ember-hero",
-				"alt": ""
-			}
+				"alt": "Coffee dripping from a fluted ceramic dripper into a glass server, with an orange coffee bag behind it in the dark"
+			},
+			"eyebrow": "Coffee at home",
+			"heading": "The first pour",
+			"lead": "Papers, drippers and coffee for a fresh pot of filter."
 		},
 		"variants": {
 			"layout": "wall",
@@ -470,6 +503,665 @@
 					"var:wallTabletCopyShare": 6
 				}
 			}
+		}
+	},
+	"marked": {
+		"props": {
+			"primaryLabel": "Shop the collection",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/shop"
+			},
+			"secondaryLabel": "Fit and care",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/fit"
+			},
+			"image": {
+				"assetId": "@media:alder-hero",
+				"alt": "A dark-haired person turned away, fastening the cuff of an olive cotton-twill field overshirt worn over an oat merino crew neck, against a charcoal wall"
+			},
+			"pictureLabel": "Shop the field shirt",
+			"pictureLink": {
+				"type": "url",
+				"target": "https://example.com/overshirt"
+			},
+			"phoneOrder": "picture"
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "muted",
+			"height": "default"
+		}
+	},
+	"caption-end": {
+		"props": {
+			"primaryLabel": "Shop the collection",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/shop"
+			},
+			"secondaryLabel": "Fit and care",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/fit"
+			},
+			"image": {
+				"assetId": "@media:alder-hero",
+				"alt": "A dark-haired person turned away, fastening the cuff of an olive cotton-twill field overshirt worn over an oat merino crew neck, against a charcoal wall"
+			},
+			"pictureLabel": "Field overshirt",
+			"pictureLink": {
+				"type": "url",
+				"target": "https://example.com/overshirt"
+			},
+			"phoneOrder": "products"
+		},
+		"variants": {
+			"layout": "media-start",
+			"tone": "inverse",
+			"height": "screen"
+		},
+		"slots": {
+			"products": [
+				{
+					"component": "shop.product-card",
+					"variants": {
+						"layout": "row",
+						"spacing": "compact"
+					}
+				}
+			]
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "من المتجر",
+			"heading": "طبقات للمساء",
+			"lead": "قميص من القطن يناسب الأيام الباردة والليالي الطويلة.",
+			"primaryLabel": "تسوّق المجموعة",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/shop"
+			},
+			"secondaryLabel": "دليل المقاسات",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/fit"
+			},
+			"image": {
+				"assetId": "@media:alder-open",
+				"alt": "قميص أخضر فوق سترة صوفية"
+			},
+			"pictureLabel": "قميص من القطن",
+			"pictureLink": {
+				"type": "url",
+				"target": "https://example.com/shirt"
+			},
+			"phoneOrder": "title"
+		},
+		"variants": {
+			"layout": "media-start",
+			"tone": "muted"
+		}
+	},
+	"arabic-stage": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "من المتجر",
+			"heading": "طبقات للمساء",
+			"lead": "قميص من القطن يناسب الأيام الباردة والليالي الطويلة.",
+			"primaryLabel": "تسوّق المجموعة",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/shop"
+			},
+			"secondaryLabel": "دليل المقاسات",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/fit"
+			},
+			"image": {
+				"assetId": "@media:alder-line",
+				"alt": "قميص على حبل الغسيل"
+			}
+		},
+		"variants": {
+			"layout": "stage",
+			"height": "story",
+			"tone": "inverse"
+		}
+	},
+	"shelf-first": {
+		"props": {
+			"primaryLabel": "Shop the collection",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/shop"
+			},
+			"heading": "Knitwear",
+			"eyebrow": "Wool",
+			"lead": "A warm layer on its own or under a jacket.",
+			"image": {
+				"assetId": "@media:alder-open",
+				"alt": "The olive field overshirt worn open over an oat merino crew, one hand in a chino pocket"
+			},
+			"pictureLabel": "Field overshirt",
+			"pictureLink": {
+				"type": "url",
+				"target": "https://example.com/overshirt"
+			}
+		},
+		"variants": {
+			"layout": "wall",
+			"tone": "default"
+		},
+		"slots": {
+			"products": [
+				{
+					"component": "shop.product-grid",
+					"variants": {
+						"layout": "shelf"
+					},
+					"props": {
+						"heading": "",
+						"lead": "",
+						"pageSize": 3,
+						"linkLabel": ""
+					}
+				}
+			]
+		}
+	},
+	"wall-without-words": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"image": {
+				"assetId": "@media:alder-hero",
+				"alt": "A dark-haired person turned away, fastening the cuff of an olive cotton-twill field overshirt worn over an oat merino crew neck, against a charcoal wall"
+			}
+		},
+		"variants": {
+			"layout": "wall",
+			"tone": "default"
+		},
+		"slots": {
+			"products": [
+				{
+					"component": "shop.product-grid",
+					"variants": {
+						"layout": "shelf"
+					},
+					"props": {
+						"heading": "",
+						"lead": "",
+						"pageSize": 3,
+						"linkLabel": ""
+					}
+				}
+			]
+		}
+	},
+	"picture-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"image": {
+				"assetId": "@media:alder-hero",
+				"alt": "A dark-haired person turned away, fastening the cuff of an olive cotton-twill field overshirt worn over an oat merino crew neck, against a charcoal wall"
+			}
+		},
+		"variants": {
+			"layout": "media-start"
+		}
+	},
+	"three-bays": {
+		"props": {
+			"primaryLabel": "Shop the collection",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/shop"
+			},
+			"eyebrow": "",
+			"heading": "Oak pieces",
+			"lead": "From the workshop.",
+			"image": {
+				"assetId": "@media:form-room",
+				"alt": "A living room corner with the wide, low oak coffee table, a linen sofa, a stoneware vase and the oak floor lamp with a linen shade"
+			},
+			"phoneOrder": "title"
+		},
+		"variants": {
+			"layout": "bays",
+			"height": "default"
+		},
+		"slots": {
+			"products": [
+				{
+					"component": "shop.product-grid",
+					"variants": {
+						"layout": "bays"
+					},
+					"props": {
+						"heading": "",
+						"lead": "",
+						"pageSize": 3,
+						"linkLabel": ""
+					}
+				}
+			]
+		}
+	},
+	"unlinked": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"primaryLabel": "Shop now",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/help"
+			}
+		}
+	},
+	"secondary": {
+		"props": {
+			"primaryLabel": "Shop",
+			"secondaryLabel": "Size guide",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/fit"
+			},
+			"image": {
+				"assetId": "@media:alder-measure",
+				"alt": "Two hands holding a cloth measuring tape straight across the chest of an olive overshirt laid flat"
+			},
+			"pictureLabel": "Missing"
+		}
+	},
+	"unbroken": {
+		"props": {
+			"heading": "Flachsfaserverarbeitungsverfahren",
+			"primaryLabel": "See the new arrivals for cooler days outdoors and evenings by the fire",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/collection"
+			},
+			"secondaryLabel": "Ask the team for help choosing the right size and fit for a gift",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/fit"
+			},
+			"image": {
+				"assetId": "@media:alder-behind",
+				"alt": "The olive field overshirt from behind, both arms reaching forward"
+			},
+			"pictureLabel": "Theoneshirtforeverydayoftheweek",
+			"pictureLink": {
+				"type": "url",
+				"target": "https://example.com/guide"
+			},
+			"wholePicture": true,
+			"mat": {
+				"token": "color.surface-alt"
+			}
+		},
+		"variants": {
+			"layout": "media-start",
+			"height": "story"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 8
+				}
+			}
+		}
+	},
+	"stage-lone": {
+		"props": {
+			"heading": "Flachsfaserverarbeitungsverfahren",
+			"primaryLabel": "See the new arrivals for cooler days outdoors and evenings by the fire",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/collection"
+			},
+			"secondaryLabel": "Ask the team for help choosing the right size and fit for a gift",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/fit"
+			},
+			"eyebrow": "",
+			"lead": ""
+		},
+		"variants": {
+			"layout": "stage",
+			"height": "story"
+		}
+	},
+	"single-product": {
+		"props": {
+			"primaryLabel": "Shop the collection",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/shop"
+			},
+			"image": {
+				"assetId": "@media:alder-open",
+				"alt": "The olive field overshirt worn open over an oat merino crew, one hand in a chino pocket"
+			},
+			"eyebrow": "",
+			"lead": ""
+		},
+		"variants": {
+			"layout": "default",
+			"height": "screen"
+		},
+		"slots": {
+			"products": [
+				{
+					"component": "shop.product-card",
+					"variants": {
+						"layout": "row",
+						"spacing": "compact"
+					}
+				}
+			]
+		}
+	},
+	"whole-on-phone": {
+		"props": {
+			"primaryLabel": "Shop the collection",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/shop"
+			},
+			"secondaryLabel": "Fit and care",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/fit"
+			},
+			"pictureLabel": "Olive cotton field shirt with matching corozo buttons",
+			"pictureLink": {
+				"type": "url",
+				"target": "https://example.com/guide"
+			},
+			"image": {
+				"assetId": "@media:alder-overshirt",
+				"alt": "An olive cotton-twill field overshirt with four flap pockets, laid flat"
+			},
+			"wholePicture": true
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"figure": {
+				"phone": {
+					"aspectRatio": "16/9"
+				}
+			}
+		}
+	},
+	"wall-short": {
+		"props": {
+			"primaryLabel": "Shop the collection",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/shop"
+			},
+			"heading": "Knitwear",
+			"eyebrow": "Wool",
+			"lead": "A warm layer on its own or under a jacket.",
+			"image": {
+				"assetId": "@media:alder-open",
+				"alt": "The olive field overshirt worn open over an oat merino crew, one hand in a chino pocket"
+			},
+			"pictureLabel": "Field overshirt",
+			"pictureLink": {
+				"type": "url",
+				"target": "https://example.com/overshirt"
+			},
+			"phoneOrder": "picture"
+		},
+		"variants": {
+			"layout": "wall",
+			"height": "screen"
+		},
+		"slots": {
+			"products": [
+				{
+					"component": "block.facts",
+					"props": {
+						"heading": "Measurements",
+						"items": [
+							{
+								"id": "chest",
+								"label": "Width",
+								"value": "52 cm"
+							}
+						]
+					}
+				}
+			]
+		}
+	},
+	"picture-behind": {
+		"props": {
+			"primaryLabel": "Shop the collection",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/shop"
+			},
+			"heading": "Knitwear",
+			"eyebrow": "Wool",
+			"lead": "A warm layer on its own or under a jacket.",
+			"image": {
+				"assetId": "@media:alder-open",
+				"alt": "The olive field overshirt worn open over an oat merino crew, one hand in a chino pocket"
+			},
+			"pictureLabel": "Field overshirt",
+			"pictureLink": {
+				"type": "url",
+				"target": "https://example.com/overshirt"
+			},
+			"phoneOrder": "products"
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "default"
+		},
+		"slots": {
+			"products": [
+				{
+					"component": "shop.product-card",
+					"variants": {
+						"layout": "row",
+						"spacing": "none"
+					}
+				}
+			]
+		}
+	},
+	"whole-shelf": {
+		"props": {
+			"eyebrow": "On the move",
+			"heading": "The morning listen",
+			"lead": "Over-ear headphones for the long way to work.",
+			"image": {
+				"assetId": "@media:relay-commute",
+				"alt": "A woman wearing powder-blue over-ear headphones with an orange cable looks through a train window"
+			},
+			"pictureLabel": "Monitor headphones",
+			"pictureLink": {
+				"type": "url",
+				"target": "https://example.com/monitor"
+			},
+			"primaryLabel": "Shop headphones",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/headphones"
+			},
+			"secondaryLabel": "",
+			"fullShelf": true
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "muted"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 4
+				}
+			}
+		},
+		"slots": {
+			"products": [
+				{
+					"component": "shop.product-grid",
+					"props": {
+						"source": "manual",
+						"heading": "",
+						"lead": "",
+						"pageSize": 5,
+						"linkLabel": ""
+					},
+					"variants": {
+						"layout": "shelf"
+					},
+					"overrides": {
+						"grid": {
+							"base": {
+								"var:shelfColumns": 5
+							}
+						}
+					}
+				}
+			]
+		}
+	},
+	"whole-shelf-first": {
+		"props": {
+			"eyebrow": "On the move",
+			"heading": "The morning listen",
+			"lead": "Over-ear headphones for the long way to work.",
+			"image": {
+				"assetId": "@media:relay-commute",
+				"alt": "A woman wearing powder-blue over-ear headphones with an orange cable looks through a train window"
+			},
+			"pictureLabel": "Monitor headphones",
+			"pictureLink": {
+				"type": "url",
+				"target": "https://example.com/monitor"
+			},
+			"primaryLabel": "Shop headphones",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/headphones"
+			},
+			"secondaryLabel": "",
+			"fullShelf": true,
+			"phoneOrder": "title"
+		},
+		"variants": {
+			"layout": "media-start",
+			"tone": "default",
+			"height": "story"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 4
+				}
+			}
+		},
+		"slots": {
+			"products": [
+				{
+					"component": "shop.product-grid",
+					"props": {
+						"source": "manual",
+						"heading": "",
+						"lead": "",
+						"pageSize": 5,
+						"linkLabel": ""
+					},
+					"variants": {
+						"layout": "shelf"
+					},
+					"overrides": {
+						"grid": {
+							"base": {
+								"var:shelfColumns": 5
+							}
+						}
+					}
+				}
+			]
+		}
+	},
+	"narrow-shelf": {
+		"props": {
+			"eyebrow": "On the move",
+			"heading": "The morning listen",
+			"lead": "Over-ear headphones for the long way to work.",
+			"image": {
+				"assetId": "@media:relay-commute",
+				"alt": "A woman wearing powder-blue over-ear headphones with an orange cable looks through a train window"
+			},
+			"pictureLabel": "Monitor headphones",
+			"pictureLink": {
+				"type": "url",
+				"target": "https://example.com/monitor"
+			},
+			"primaryLabel": "Shop headphones",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/headphones"
+			},
+			"secondaryLabel": "",
+			"fullShelf": false
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "muted"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 4
+				}
+			}
+		},
+		"slots": {
+			"products": [
+				{
+					"component": "shop.product-grid",
+					"props": {
+						"source": "manual",
+						"heading": "",
+						"lead": "",
+						"pageSize": 5,
+						"linkLabel": ""
+					},
+					"variants": {
+						"layout": "shelf"
+					},
+					"overrides": {
+						"grid": {
+							"base": {
+								"var:shelfColumns": 5
+							}
+						}
+					}
+				}
+			]
 		}
 	}
 }

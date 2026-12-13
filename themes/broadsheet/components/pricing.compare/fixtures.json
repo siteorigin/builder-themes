@@ -49,7 +49,8 @@
 					"three": "text",
 					"threeNote": "",
 					"four": "text",
-					"fourNote": ""
+					"fourNote": "",
+					"groupHeading": true
 				},
 				{
 					"id": "item-2",
@@ -62,7 +63,8 @@
 					"three": "included",
 					"threeNote": "",
 					"four": "text",
-					"fourNote": ""
+					"fourNote": "",
+					"groupHeading": false
 				},
 				{
 					"id": "item-3",
@@ -75,7 +77,8 @@
 					"three": "included",
 					"threeNote": "",
 					"four": "text",
-					"fourNote": ""
+					"fourNote": "",
+					"groupHeading": false
 				},
 				{
 					"id": "item-4",
@@ -88,7 +91,8 @@
 					"three": "included",
 					"threeNote": "",
 					"four": "text",
-					"fourNote": ""
+					"fourNote": "",
+					"groupHeading": false
 				},
 				{
 					"id": "item-5",
@@ -101,7 +105,8 @@
 					"three": "text",
 					"threeNote": "",
 					"four": "text",
-					"fourNote": ""
+					"fourNote": "",
+					"groupHeading": true
 				},
 				{
 					"id": "item-6",
@@ -114,7 +119,8 @@
 					"three": "included",
 					"threeNote": "",
 					"four": "text",
-					"fourNote": ""
+					"fourNote": "",
+					"groupHeading": false
 				},
 				{
 					"id": "item-7",
@@ -127,7 +133,8 @@
 					"three": "text",
 					"threeNote": "$24 a year",
 					"four": "text",
-					"fourNote": ""
+					"fourNote": "",
+					"groupHeading": false
 				},
 				{
 					"id": "item-8",
@@ -140,7 +147,8 @@
 					"three": "text",
 					"threeNote": "",
 					"four": "text",
-					"fourNote": ""
+					"fourNote": "",
+					"groupHeading": true
 				},
 				{
 					"id": "item-9",
@@ -153,7 +161,8 @@
 					"three": "included",
 					"threeNote": "",
 					"four": "text",
-					"fourNote": ""
+					"fourNote": "",
+					"groupHeading": false
 				},
 				{
 					"id": "item-10",
@@ -166,7 +175,8 @@
 					"three": "included",
 					"threeNote": "",
 					"four": "text",
-					"fourNote": ""
+					"fourNote": "",
+					"groupHeading": false
 				},
 				{
 					"id": "item-11",
@@ -179,7 +189,8 @@
 					"three": "included",
 					"threeNote": "",
 					"four": "text",
-					"fourNote": ""
+					"fourNote": "",
+					"groupHeading": false
 				}
 			]
 		}
@@ -212,7 +223,8 @@
 					"three": "included",
 					"threeNote": "",
 					"four": "text",
-					"fourNote": ""
+					"fourNote": "",
+					"groupHeading": false
 				}
 			]
 		}
@@ -279,7 +291,8 @@
 					"three": "text",
 					"threeNote": "",
 					"four": "text",
-					"fourNote": ""
+					"fourNote": "",
+					"groupHeading": true
 				},
 				{
 					"id": "item-2",
@@ -292,7 +305,8 @@
 					"three": "included",
 					"threeNote": "",
 					"four": "included",
-					"fourNote": ""
+					"fourNote": "",
+					"groupHeading": false
 				},
 				{
 					"id": "item-3",
@@ -305,7 +319,8 @@
 					"three": "excluded",
 					"threeNote": "",
 					"four": "included",
-					"fourNote": ""
+					"fourNote": "",
+					"groupHeading": false
 				},
 				{
 					"id": "item-4",
@@ -318,7 +333,8 @@
 					"three": "text",
 					"threeNote": "",
 					"four": "text",
-					"fourNote": ""
+					"fourNote": "",
+					"groupHeading": true
 				},
 				{
 					"id": "item-5",
@@ -331,7 +347,8 @@
 					"three": "text",
 					"threeNote": "One",
 					"four": "text",
-					"fourNote": "Two"
+					"fourNote": "Two",
+					"groupHeading": false
 				},
 				{
 					"id": "item-6",
@@ -344,7 +361,8 @@
 					"three": "text",
 					"threeNote": "$24 a year",
 					"four": "included",
-					"fourNote": ""
+					"fourNote": "",
+					"groupHeading": false
 				}
 			]
 		},
@@ -366,7 +384,8 @@
 					"three": "included",
 					"threeNote": "",
 					"four": "text",
-					"fourNote": ""
+					"fourNote": "",
+					"groupHeading": false
 				},
 				{
 					"id": "item-2",
@@ -379,7 +398,8 @@
 					"three": "included",
 					"threeNote": "",
 					"four": "text",
-					"fourNote": ""
+					"fourNote": "",
+					"groupHeading": false
 				},
 				{
 					"id": "item-3",
@@ -392,7 +412,8 @@
 					"three": "included",
 					"threeNote": "",
 					"four": "text",
-					"fourNote": ""
+					"fourNote": "",
+					"groupHeading": false
 				},
 				{
 					"id": "item-4",
@@ -405,7 +426,8 @@
 					"three": "included",
 					"threeNote": "",
 					"four": "text",
-					"fourNote": ""
+					"fourNote": "",
+					"groupHeading": false
 				}
 			]
 		}
@@ -457,7 +479,8 @@
 					"three": "text",
 					"threeNote": "6am to 10pm",
 					"four": "text",
-					"fourNote": ""
+					"fourNote": "",
+					"groupHeading": false
 				},
 				{
 					"id": "item-2",
@@ -470,7 +493,8 @@
 					"three": "included",
 					"threeNote": "",
 					"four": "text",
-					"fourNote": ""
+					"fourNote": "",
+					"groupHeading": false
 				},
 				{
 					"id": "item-3",
@@ -483,7 +507,8 @@
 					"three": "text",
 					"threeNote": "Two a month",
 					"four": "text",
-					"fourNote": ""
+					"fourNote": "",
+					"groupHeading": false
 				},
 				{
 					"id": "item-4",
@@ -496,7 +521,8 @@
 					"three": "included",
 					"threeNote": "",
 					"four": "text",
-					"fourNote": ""
+					"fourNote": "",
+					"groupHeading": false
 				}
 			],
 			"note": "Prices include the outdoor pool in season."
@@ -561,5 +587,1262 @@
 				}
 			}
 		}
+	},
+	"filter": {
+		"props": {
+			"allowFiltering": true
+		}
+	},
+	"unlinked": {
+		"props": {
+			"planOne": {
+				"name": "Online",
+				"price": "$6",
+				"period": "a month",
+				"actionLabel": "Subscribe online",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planTwo": {
+				"name": "Print and online",
+				"price": "$80",
+				"period": "a year",
+				"actionLabel": "Subscribe in print",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planThree": {
+				"name": "Gift",
+				"price": "$80",
+				"period": "for one year",
+				"actionLabel": "Give a year",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planFour": {
+				"name": "",
+				"price": "",
+				"period": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			}
+		}
+	},
+	"one-action": {
+		"props": {
+			"planOne": {
+				"name": "Online",
+				"price": "$6",
+				"period": "a month",
+				"actionLabel": "Subscribe online",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/order"
+				}
+			},
+			"planTwo": {
+				"name": "Print and online",
+				"price": "$80",
+				"period": "a year",
+				"actionLabel": "Subscribe in print",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planThree": {
+				"name": "Gift",
+				"price": "$80",
+				"period": "for one year",
+				"actionLabel": "Give a year",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planFour": {
+				"name": "",
+				"price": "",
+				"period": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			}
+		}
+	},
+	"no-features": {
+		"props": {
+			"features": [],
+			"allowFiltering": true
+		}
+	},
+	"no-content": {
+		"props": {
+			"planOne": {
+				"name": "",
+				"period": "",
+				"price": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planTwo": {
+				"name": "",
+				"period": "",
+				"price": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planThree": {
+				"name": "",
+				"period": "",
+				"price": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planFour": {
+				"name": "",
+				"period": "",
+				"price": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"features": [],
+			"note": ""
+		}
+	},
+	"same-rates": {
+		"props": {
+			"features": [
+				{
+					"id": "item-1",
+					"feature": "Reading",
+					"detail": "",
+					"one": "text",
+					"oneNote": "",
+					"two": "text",
+					"twoNote": "",
+					"three": "text",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "",
+					"groupHeading": true
+				},
+				{
+					"id": "item-2",
+					"feature": "The new issue online on publication day",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "",
+					"groupHeading": false
+				},
+				{
+					"id": "item-3",
+					"feature": "All fourteen issues in the archive",
+					"detail": "Searchable by writer, theme and season",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "",
+					"groupHeading": false
+				},
+				{
+					"id": "item-4",
+					"feature": "Save essays to read later",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "",
+					"groupHeading": false
+				}
+			],
+			"allowFiltering": true
+		}
+	},
+	"empty-groups": {
+		"props": {
+			"features": [
+				{
+					"id": "row-1",
+					"feature": "Reading",
+					"detail": "",
+					"one": "text",
+					"oneNote": "",
+					"two": "text",
+					"twoNote": "",
+					"three": "text",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "",
+					"groupHeading": true
+				},
+				{
+					"id": "row-2",
+					"feature": "In print",
+					"detail": "",
+					"one": "text",
+					"oneNote": "",
+					"two": "text",
+					"twoNote": "",
+					"three": "text",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "",
+					"groupHeading": true
+				},
+				{
+					"id": "row-3",
+					"feature": "Four evenings with the writers",
+					"detail": "",
+					"one": "text",
+					"oneNote": "Streamed only",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "",
+					"groupHeading": false
+				},
+				{
+					"id": "row-4",
+					"feature": "",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "",
+					"groupHeading": false
+				},
+				{
+					"id": "row-5",
+					"feature": "Extras",
+					"detail": "",
+					"one": "text",
+					"oneNote": "",
+					"two": "text",
+					"twoNote": "",
+					"three": "text",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "",
+					"groupHeading": true
+				}
+			]
+		}
+	},
+	"differences-in-notes": {
+		"props": {
+			"allowFiltering": true,
+			"features": [
+				{
+					"id": "item-1",
+					"feature": "All fourteen issues in the archive",
+					"detail": "Searchable by writer, theme and season",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "",
+					"groupHeading": false
+				},
+				{
+					"id": "item-2",
+					"feature": "Reading group",
+					"detail": "Searchable by writer, theme and season",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "Two places",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "",
+					"groupHeading": false
+				},
+				{
+					"id": "item-3",
+					"feature": "Save essays to read later",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "Not shown",
+					"groupHeading": false
+				}
+			]
+		}
+	},
+	"maximum": {
+		"props": {
+			"allowFiltering": true,
+			"features": [
+				{
+					"id": "item-1",
+					"feature": "Year 1 · Reading",
+					"detail": "",
+					"one": "text",
+					"oneNote": "",
+					"two": "text",
+					"twoNote": "",
+					"three": "text",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "",
+					"groupHeading": true
+				},
+				{
+					"id": "item-2",
+					"feature": "The new issue online on publication day",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "",
+					"groupHeading": false
+				},
+				{
+					"id": "item-3",
+					"feature": "All fourteen issues in the archive",
+					"detail": "Searchable by writer, theme and season",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "",
+					"groupHeading": false
+				},
+				{
+					"id": "item-4",
+					"feature": "Save essays to read later",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "",
+					"groupHeading": false
+				},
+				{
+					"id": "item-5",
+					"feature": "Year 1 · In print",
+					"detail": "",
+					"one": "text",
+					"oneNote": "",
+					"two": "text",
+					"twoNote": "",
+					"three": "text",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "",
+					"groupHeading": true
+				},
+				{
+					"id": "item-6",
+					"feature": "Four sewn paperbacks a year",
+					"detail": "Posted in the first week of each season",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "",
+					"groupHeading": false
+				},
+				{
+					"id": "item-7",
+					"feature": "Postage abroad",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "text",
+					"twoNote": "$24 a year",
+					"three": "text",
+					"threeNote": "$24 a year",
+					"four": "text",
+					"fourNote": "",
+					"groupHeading": false
+				},
+				{
+					"id": "item-8",
+					"feature": "Year 1 · Extras",
+					"detail": "",
+					"one": "text",
+					"oneNote": "",
+					"two": "text",
+					"twoNote": "",
+					"three": "text",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "",
+					"groupHeading": true
+				},
+				{
+					"id": "item-9",
+					"feature": "Four evenings with the writers",
+					"detail": "",
+					"one": "text",
+					"oneNote": "Streamed only",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "",
+					"groupHeading": false
+				},
+				{
+					"id": "item-10",
+					"feature": "A card with your note in the first parcel",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "",
+					"groupHeading": false
+				},
+				{
+					"id": "item-11",
+					"feature": "Year 2 · Reading",
+					"detail": "",
+					"one": "text",
+					"oneNote": "",
+					"two": "text",
+					"twoNote": "",
+					"three": "text",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "",
+					"groupHeading": true
+				},
+				{
+					"id": "item-12",
+					"feature": "The new issue online on publication day",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "",
+					"groupHeading": false
+				},
+				{
+					"id": "item-13",
+					"feature": "All fourteen issues in the archive",
+					"detail": "Searchable by writer, theme and season",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "",
+					"groupHeading": false
+				},
+				{
+					"id": "item-14",
+					"feature": "Save essays to read later",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "",
+					"groupHeading": false
+				},
+				{
+					"id": "item-15",
+					"feature": "Year 2 · In print",
+					"detail": "",
+					"one": "text",
+					"oneNote": "",
+					"two": "text",
+					"twoNote": "",
+					"three": "text",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "",
+					"groupHeading": true
+				},
+				{
+					"id": "item-16",
+					"feature": "Four sewn paperbacks a year",
+					"detail": "Posted in the first week of each season",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "",
+					"groupHeading": false
+				},
+				{
+					"id": "item-17",
+					"feature": "Postage abroad",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "text",
+					"twoNote": "$24 a year",
+					"three": "text",
+					"threeNote": "$24 a year",
+					"four": "text",
+					"fourNote": "",
+					"groupHeading": false
+				},
+				{
+					"id": "item-18",
+					"feature": "Year 2 · Extras",
+					"detail": "",
+					"one": "text",
+					"oneNote": "",
+					"two": "text",
+					"twoNote": "",
+					"three": "text",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "",
+					"groupHeading": true
+				},
+				{
+					"id": "item-19",
+					"feature": "Four evenings with the writers",
+					"detail": "",
+					"one": "text",
+					"oneNote": "Streamed only",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "",
+					"groupHeading": false
+				},
+				{
+					"id": "item-20",
+					"feature": "A card with your note in the first parcel",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "",
+					"groupHeading": false
+				},
+				{
+					"id": "item-21",
+					"feature": "Year 3 · Reading",
+					"detail": "",
+					"one": "text",
+					"oneNote": "",
+					"two": "text",
+					"twoNote": "",
+					"three": "text",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "",
+					"groupHeading": true
+				},
+				{
+					"id": "item-22",
+					"feature": "The new issue online on publication day",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "",
+					"groupHeading": false
+				},
+				{
+					"id": "item-23",
+					"feature": "All fourteen issues in the archive",
+					"detail": "Searchable by writer, theme and season",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "",
+					"groupHeading": false
+				},
+				{
+					"id": "item-24",
+					"feature": "Save essays to read later",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "",
+					"groupHeading": false
+				},
+				{
+					"id": "item-25",
+					"feature": "Year 3 · In print",
+					"detail": "",
+					"one": "text",
+					"oneNote": "",
+					"two": "text",
+					"twoNote": "",
+					"three": "text",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "",
+					"groupHeading": true
+				},
+				{
+					"id": "item-26",
+					"feature": "Four sewn paperbacks a year",
+					"detail": "Posted in the first week of each season",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "",
+					"groupHeading": false
+				},
+				{
+					"id": "item-27",
+					"feature": "Postage abroad",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "text",
+					"twoNote": "$24 a year",
+					"three": "text",
+					"threeNote": "$24 a year",
+					"four": "text",
+					"fourNote": "",
+					"groupHeading": false
+				},
+				{
+					"id": "item-28",
+					"feature": "Year 3 · Extras",
+					"detail": "",
+					"one": "text",
+					"oneNote": "",
+					"two": "text",
+					"twoNote": "",
+					"three": "text",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "",
+					"groupHeading": true
+				},
+				{
+					"id": "item-29",
+					"feature": "Four evenings with the writers",
+					"detail": "",
+					"one": "text",
+					"oneNote": "Streamed only",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "",
+					"groupHeading": false
+				},
+				{
+					"id": "item-30",
+					"feature": "A card with your note in the first parcel",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "",
+					"groupHeading": false
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"highlight": "two"
+		},
+		"overrides": {
+			"table": {
+				"base": {
+					"var:rowSpace": 75
+				}
+			}
+		}
+	},
+	"large-labels": {
+		"props": {
+			"planOne": {
+				"name": "Online",
+				"price": "$6",
+				"period": "a month",
+				"actionLabel": "Subscribe online",
+				"actionLink": {
+					"type": "email",
+					"target": "hello@example.com"
+				}
+			},
+			"planTwo": {
+				"name": "Print and online",
+				"price": "$80",
+				"period": "a year",
+				"actionLabel": "Subscribe in print",
+				"actionLink": {
+					"type": "email",
+					"target": "hello@example.com"
+				}
+			},
+			"planThree": {
+				"name": "Gift",
+				"price": "$80",
+				"period": "for one year",
+				"actionLabel": "Give a year",
+				"actionLink": {
+					"type": "email",
+					"target": "hello@example.com"
+				}
+			},
+			"planFour": {
+				"name": "Libraries",
+				"price": "$300",
+				"period": "a year",
+				"actionLabel": "Ask about libraries",
+				"actionLink": {
+					"type": "email",
+					"target": "hello@example.com"
+				}
+			},
+			"features": [
+				{
+					"id": "item-1",
+					"feature": "Reading",
+					"detail": "",
+					"one": "text",
+					"oneNote": "",
+					"two": "text",
+					"twoNote": "",
+					"three": "text",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "",
+					"groupHeading": true
+				},
+				{
+					"id": "item-2",
+					"feature": "The archive online",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "included",
+					"fourNote": "",
+					"groupHeading": false
+				},
+				{
+					"id": "item-3",
+					"feature": "Access across a network",
+					"detail": "By network address",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "excluded",
+					"threeNote": "",
+					"four": "included",
+					"fourNote": "",
+					"groupHeading": false
+				},
+				{
+					"id": "item-4",
+					"feature": "In print",
+					"detail": "",
+					"one": "text",
+					"oneNote": "",
+					"two": "text",
+					"twoNote": "",
+					"three": "text",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "",
+					"groupHeading": true
+				},
+				{
+					"id": "item-5",
+					"feature": "Printed copies of each issue",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "text",
+					"twoNote": "One",
+					"three": "text",
+					"threeNote": "One",
+					"four": "text",
+					"fourNote": "Two",
+					"groupHeading": false
+				},
+				{
+					"id": "item-6",
+					"feature": "Postage abroad",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "text",
+					"twoNote": "$24 a year",
+					"three": "text",
+					"threeNote": "$24 a year",
+					"four": "included",
+					"fourNote": "",
+					"groupHeading": false
+				}
+			],
+			"allowFiltering": true,
+			"highlightLabel": "Our recommendation for every library and reading room",
+			"differencesLabel": "Compare only those benefits that differ from one subscription to the next"
+		},
+		"variants": {
+			"highlight": "four",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"table": {
+				"base": {
+					"var:rowSpace": 200
+				}
+			}
+		}
+	},
+	"unbroken": {
+		"props": {
+			"planOne": {
+				"name": "NewspapersEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+				"price": "USD888888888888888888888888888888888888888888888",
+				"period": "EveryMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+				"actionLabel": "OrderAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/planOne"
+				}
+			},
+			"planTwo": {
+				"name": "NewspapersEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+				"price": "USD888888888888888888888888888888888888888888888",
+				"period": "EveryMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+				"actionLabel": "OrderAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/planTwo"
+				}
+			},
+			"planThree": {
+				"name": "NewspapersEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+				"price": "USD888888888888888888888888888888888888888888888",
+				"period": "EveryMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+				"actionLabel": "OrderAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/planThree"
+				}
+			},
+			"planFour": {
+				"name": "NewspapersEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+				"price": "USD888888888888888888888888888888888888888888888",
+				"period": "EveryMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+				"actionLabel": "OrderAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/planFour"
+				}
+			},
+			"features": [
+				{
+					"id": "item-1",
+					"feature": "نهاية الخط",
+					"detail": "Mnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+					"one": "text",
+					"oneNote": "Helloiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii",
+					"two": "included",
+					"twoNote": "WatWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "",
+					"groupHeading": false
+				},
+				{
+					"id": "item-2",
+					"feature": "Reading",
+					"detail": "",
+					"one": "text",
+					"oneNote": "",
+					"two": "text",
+					"twoNote": "",
+					"three": "text",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "",
+					"groupHeading": true
+				},
+				{
+					"id": "item-3",
+					"feature": "The new issue online on publication day",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "included",
+					"fourNote": "",
+					"groupHeading": false
+				}
+			],
+			"allowFiltering": true,
+			"highlightLabel": "ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ",
+			"differencesLabel": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"
+		},
+		"variants": {
+			"highlight": "three",
+			"tone": "muted"
+		}
+	},
+	"ar": {
+		"props": {
+			"planOne": {
+				"name": "نهاية الخط",
+				"price": "100",
+				"period": "",
+				"actionLabel": "اقرأ المزيد",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/read"
+				}
+			},
+			"planTwo": {
+				"name": "على ضفة النهر",
+				"price": "200",
+				"period": "",
+				"actionLabel": "اقرأ المزيد",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/read"
+				}
+			},
+			"planThree": {
+				"name": "قاعات القراءة",
+				"price": "300",
+				"period": "",
+				"actionLabel": "اقرأ المزيد",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/read"
+				}
+			},
+			"planFour": {
+				"name": "جسر المدينة",
+				"price": "400",
+				"period": "",
+				"actionLabel": "اقرأ المزيد",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/read"
+				}
+			},
+			"allowFiltering": true,
+			"heading": "نهاية الخط",
+			"lead": "",
+			"note": "",
+			"features": [
+				{
+					"id": "item-1",
+					"feature": "ننتظر آخر قطار في محطة المدينة القديمة.",
+					"detail": "",
+					"one": "text",
+					"oneNote": "",
+					"two": "text",
+					"twoNote": "",
+					"three": "text",
+					"threeNote": "",
+					"four": "included",
+					"fourNote": "",
+					"groupHeading": true
+				},
+				{
+					"id": "item-2",
+					"feature": "تعمل العبارة من ١٦:٣٠–١٧:٣٠ في أيام الشتاء.",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "included",
+					"fourNote": "",
+					"groupHeading": false
+				},
+				{
+					"id": "item-3",
+					"feature": "تغلق المكتبة أبوابها عند العاشرة مساءً.",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "included",
+					"fourNote": "",
+					"groupHeading": false
+				},
+				{
+					"id": "item-4",
+					"feature": "ننتظر آخر قطار في محطة المدينة القديمة.",
+					"detail": "",
+					"one": "text",
+					"oneNote": "",
+					"two": "text",
+					"twoNote": "",
+					"three": "text",
+					"threeNote": "",
+					"four": "included",
+					"fourNote": "",
+					"groupHeading": true
+				},
+				{
+					"id": "item-5",
+					"feature": "تعمل العبارة من ١٦:٣٠–١٧:٣٠ في أيام الشتاء.",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "included",
+					"fourNote": "",
+					"groupHeading": false
+				}
+			],
+			"highlightLabel": "اختيارنا",
+			"differencesLabel": "إظهار الاختلافات فقط"
+		},
+		"variants": {
+			"tone": "inverse",
+			"highlight": "one"
+		},
+		"lang": "ar"
+	},
+	"ja": {
+		"props": {
+			"planOne": {
+				"name": "市立図書館",
+				"price": "100",
+				"period": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planTwo": {
+				"name": "最終電車",
+				"price": "200",
+				"period": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planThree": {
+				"name": "橋の上から",
+				"price": "300",
+				"period": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"allowFiltering": true,
+			"heading": "市立図書館",
+			"lead": "",
+			"note": "",
+			"features": [
+				{
+					"id": "item-1",
+					"feature": "平日は午後十時まで開いています。",
+					"detail": "",
+					"one": "text",
+					"oneNote": "",
+					"two": "text",
+					"twoNote": "",
+					"three": "text",
+					"threeNote": "",
+					"four": "included",
+					"fourNote": "",
+					"groupHeading": true
+				},
+				{
+					"id": "item-2",
+					"feature": "終電のあともホームは明るい。",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "included",
+					"fourNote": "",
+					"groupHeading": false
+				},
+				{
+					"id": "item-3",
+					"feature": "古い橋を渡ってみた。",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "included",
+					"fourNote": "",
+					"groupHeading": false
+				},
+				{
+					"id": "item-4",
+					"feature": "平日は午後十時まで開いています。",
+					"detail": "",
+					"one": "text",
+					"oneNote": "",
+					"two": "text",
+					"twoNote": "",
+					"three": "text",
+					"threeNote": "",
+					"four": "included",
+					"fourNote": "",
+					"groupHeading": true
+				},
+				{
+					"id": "item-5",
+					"feature": "終電のあともホームは明るい。",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "included",
+					"fourNote": "",
+					"groupHeading": false
+				}
+			],
+			"highlightLabel": "おすすめ",
+			"differencesLabel": "違いのみを表示"
+		},
+		"variants": {
+			"tone": "inverse",
+			"highlight": "one"
+		},
+		"lang": "ja"
 	}
 }

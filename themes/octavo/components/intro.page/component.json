@@ -2,7 +2,7 @@
 	"componentId": "intro.page",
 	"contractVersion": 1,
 	"name": "Page introduction",
-	"description": "A publication page header: an optional breadcrumb trail, a kicker, a plain title and a serif deck, start-aligned and ruled underneath. It opens inner pages (a topic archive, About, Contributors) without becoming a banner.",
+	"description": "A page title and a short serif deck, stacked or side by side. Add a kicker and breadcrumb trail, or open a new section on a field of cover ink.",
 	"category": "hero",
 	"tags": [
 		"intro",
@@ -61,13 +61,13 @@
 		"lead": {
 			"type": "string",
 			"label": "Deck",
-			"default": "A deck says in a sentence or two what the page covers and why it is worth the time.",
+			"default": "The drawing called for a roof and two panes of glass. A pencilled note in the margin made room for a bench.",
 			"multiline": true,
 			"sampleDefault": true
 		},
 		"showBreadcrumbs": {
 			"type": "boolean",
-			"label": "Show breadcrumb",
+			"label": "Show breadcrumbs",
 			"default": false,
 			"description": "A small trail of links back up to Home above the kicker (Home / Topics / Objects), from the pages this one sits under. Nothing shows on Home."
 		}
@@ -84,33 +84,68 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "content",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "columns",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "element",
+											"id": "titleColumn",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "eyebrow",
+													"tag": "p",
+													"text": {
+														"$prop": "eyebrow"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "heading",
+													"tag": {
+														"$prop": "headingLevel"
+													},
+													"text": {
+														"$prop": "heading"
+													},
+													"when": {
+														"$prop": "heading"
+													}
+												}
+											]
+										},
+										{
+											"kind": "element",
+											"id": "deckColumn",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "lead",
+													"tag": "p",
+													"text": {
+														"$prop": "lead"
+													}
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
 				}
 			]
 		}
@@ -142,7 +177,7 @@
 		},
 		"eyebrow": {
 			"nodeId": "eyebrow",
-			"label": "Eyebrow",
+			"label": "Kicker",
 			"styleControls": [
 				"textStyle",
 				"color"
@@ -159,12 +194,57 @@
 		},
 		"lead": {
 			"nodeId": "lead",
-			"label": "Description",
+			"label": "Deck",
 			"styleControls": [
 				"textStyle",
 				"color",
 				"maxWidth"
 			]
+		},
+		"columns": {
+			"nodeId": "columns",
+			"label": "Title and deck",
+			"variables": {
+				"headingShare": {
+					"css": "--intro-split",
+					"kind": "number",
+					"label": "Title width",
+					"description": "With the deck beside the title, how many twelfths of the available width the title takes.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide deck"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide title"
+						},
+						{
+							"value": 8,
+							"label": "Narrow deck"
+						}
+					]
+				}
+			}
+		},
+		"titleColumn": {
+			"nodeId": "titleColumn",
+			"label": "Title column",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"deckColumn": {
+			"nodeId": "deckColumn",
+			"label": "Deck column"
 		}
 	},
 	"variantAxes": {
@@ -177,7 +257,7 @@
 					"label": "Default"
 				},
 				"muted": {
-					"label": "Soft ground"
+					"label": "Soft background"
 				},
 				"inverse": {
 					"label": "Dark"
@@ -190,6 +270,19 @@
 				},
 				"cover-3": {
 					"label": "Cover ink 3"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Stacked"
+				},
+				"beside": {
+					"label": "Deck beside title"
 				}
 			}
 		}
@@ -227,6 +320,199 @@
 				"heading": "Guests",
 				"lead": "The people who have sat down with us, newest first, with the episode each one is in."
 			}
+		},
+		{
+			"description": "A library’s programme page",
+			"props": {
+				"eyebrow": "At the library",
+				"heading": "Saturday workshops",
+				"lead": "Bring a book that needs a new spine or a loose page sewn back in. We supply the thread, paper and tools."
+			}
 		}
-	]
+	],
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Title and deck",
+			"part": "columns",
+			"variable": "headingShare",
+			"between": [
+				"titleColumn",
+				"deckColumn"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"intro",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			},
+			"tone-cover": {
+				"background": {
+					"token": "color.cover"
+				},
+				"color": {
+					"token": "color.on-cover"
+				}
+			},
+			"tone-cover-2": {
+				"background": {
+					"token": "color.cover-2"
+				},
+				"color": {
+					"token": "color.on-cover-2"
+				}
+			},
+			"tone-cover-3": {
+				"background": {
+					"token": "color.cover-3"
+				},
+				"color": {
+					"token": "color.on-cover-3"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"intro__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"intro__content"
+						],
+						"part": "content",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"intro__columns"
+								],
+								"part": "columns",
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"intro__title"
+										],
+										"part": "titleColumn",
+										"children": [
+											{
+												"tag": "p",
+												"classes": [
+													"intro__eyebrow"
+												],
+												"part": "eyebrow",
+												"rules": {
+													"base": {
+														"textStyle": "text.eyebrow",
+														"color": {
+															"token": "color.brand"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.accent"
+														}
+													},
+													"tone-cover": {
+														"color": {
+															"token": "color.on-cover"
+														}
+													},
+													"tone-cover-2": {
+														"color": {
+															"token": "color.on-cover-2"
+														}
+													},
+													"tone-cover-3": {
+														"color": {
+															"token": "color.on-cover-3"
+														}
+													}
+												},
+												"text": {
+													"prop": "eyebrow"
+												}
+											},
+											{
+												"tag": "h1",
+												"classes": [
+													"intro__heading"
+												],
+												"part": "heading",
+												"rules": {
+													"base": {
+														"textStyle": "text.h1"
+													}
+												},
+												"text": {
+													"prop": "heading",
+													"tagProp": "headingLevel"
+												}
+											}
+										]
+									},
+									{
+										"tag": "div",
+										"classes": [
+											"intro__deck"
+										],
+										"part": "deckColumn",
+										"children": [
+											{
+												"tag": "p",
+												"classes": [
+													"intro__lead"
+												],
+												"part": "lead",
+												"rules": {
+													"base": {
+														"textStyle": "text.lead"
+													}
+												},
+												"text": {
+													"prop": "lead"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
+	}
 }

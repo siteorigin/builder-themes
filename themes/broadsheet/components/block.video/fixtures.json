@@ -88,5 +88,250 @@
 				}
 			}
 		}
+	},
+	"poster": {
+		"props": {
+			"url": {
+				"url": "https://vimeo.com/76979871"
+			},
+			"poster": {
+				"assetId": "@media:essay-nine",
+				"alt": "",
+				"decorative": true
+			},
+			"credit": "Photography by Agnes Carter",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "[A bell rings at the landing.]"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The crossing always takes longer at this time of year."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"whole-poster": {
+		"props": {
+			"url": {
+				"url": "https://vimeo.com/76979871"
+			},
+			"poster": {
+				"assetId": "@media:essay-nine",
+				"alt": "",
+				"decorative": true
+			},
+			"credit": "Photography by Agnes Carter",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "[A bell rings at the landing.]"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The crossing always takes longer at this time of year."
+						}
+					]
+				}
+			],
+			"posterFit": "whole",
+			"openTranscript": true
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"transcript-only": {
+		"props": {
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "[Wind in the trees.]"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "It started with a single seedling."
+						}
+					]
+				}
+			],
+			"openTranscript": true
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"title-fallback": {
+		"props": {
+			"url": {
+				"url": "https://vimeo.com/76979871"
+			},
+			"poster": {
+				"assetId": "@media:essay-nine",
+				"alt": "",
+				"decorative": true
+			},
+			"credit": "Photography by Agnes Carter",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "[A bell rings at the landing.]"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The crossing always takes longer at this time of year."
+						}
+					]
+				}
+			],
+			"title": ""
+		},
+		"variants": {
+			"tone": "card"
+		}
+	},
+	"narrow-poster": {
+		"props": {
+			"url": {
+				"url": "https://vimeo.com/76979871"
+			},
+			"poster": {
+				"assetId": "@media:essay-nine",
+				"alt": "",
+				"decorative": true
+			},
+			"credit": "Mnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "[A bell rings at the landing.]"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The crossing always takes longer at this time of year."
+						}
+					]
+				}
+			],
+			"transcriptLabel": "Wuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu"
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"overrides": {
+			"player": {
+				"base": {
+					"maxWidth": "12rem",
+					"aspectRatio": "21 / 9"
+				}
+			}
+		}
+	},
+	"no-caption": {
+		"props": {
+			"url": {
+				"url": "https://vimeo.com/76979871"
+			},
+			"caption": ""
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"blank": {
+		"props": {
+			"title": "",
+			"caption": ""
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"arabic": {
+		"props": {
+			"url": {
+				"url": "https://vimeo.com/76979871"
+			},
+			"poster": {
+				"assetId": "@media:essay-nine",
+				"alt": "",
+				"decorative": true
+			},
+			"credit": "تصوير نور",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "العبّارة في طريقها إلى الضفة المقابلة."
+						}
+					]
+				}
+			],
+			"caption": "فيلم قصير عن العبّارة الأخيرة",
+			"title": "عبر النهر",
+			"transcriptLabel": "النص"
+		},
+		"variants": {
+			"tone": "default"
+		},
+		"lang": "ar"
+	},
+	"muted-loop": {
+		"props": {
+			"url": {
+				"url": "https://example.com/river.webm"
+			},
+			"playback": "loop"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"file": {
+		"props": {
+			"url": {
+				"url": "https://example.com/river.webm"
+			}
+		},
+		"variants": {
+			"tone": "default"
+		}
 	}
 }

@@ -10,9 +10,9 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		heading = 'What ten classes buy',
+		heading = 'How the class pass works',
 		headingLevel = 'h2',
-		lead = 'Say how the pass is used, in a sentence.',
+		lead = 'Bring your pass to each class. We’ll mark off a credit when you arrive.',
 		total = 10,
 		firstOne = 'class',
 		firstMany = 'classes',
@@ -22,11 +22,13 @@
 		secondCount = 2,
 		question = 'How many of each?',
 		price = '£110',
-		terms = 'for ten classes',
+		terms = 'for the pass',
 		actionLabel = '',
 		actionLink = null,
 		variant_tone = 'opening',
+		variant_mix = 'default',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -38,16 +40,20 @@
 	const whole = (value, low, high, other) => Math.min(high, Math.max(low, Math.round(Number(value)) || other));
 	const places = $derived(whole(total, 1, 20, 10));
 	const cost = $derived(whole(secondCost, 1, 5, 2));
-	const mixed = $derived(has(secondOne) || has(secondMany));
+	const hasClasses = $derived(has(firstOne) || has(firstMany));
+	const mixed = $derived(hasClasses && (has(secondOne) || has(secondMany)));
 	const most = $derived(mixed ? Math.floor(places / cost) : 0);
 	/** The visitor's choice; until they make one, the number the owner starts it on. */
 	let picked = $state(null);
 	const second = $derived(Math.min(most, Math.max(0, picked ?? Math.round(Number(secondCount)) ?? 0)) || 0);
 	const first = $derived(places - second * cost);
-	const named = (count, one, many) => `${count} ${count === 1 ? one || many : many || one}`;
+	const named = (count, one, many) => `${count} ${count === 1 ? (has(one) ? one : many) : (has(many) ? many : one)}`;
+	const choose = $derived(most > 0 && variant_mix !== 'fixed');
+	const charges = $derived(has(price) || has(terms));
 	const acts = $derived(has(actionLabel) && has(actionLink));
 </script>
 
+{#if has(heading) || has(lead) || hasClasses || charges || acts || so_editing}
 <section class={['pass', 'so-section', `pass--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['pass__inner', 'so-container', so_o?.container]}>
 		{#if has(heading) || has(lead)}
@@ -56,41 +62,48 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['pass__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<!-- A picture of the line under it, which is what a screen reader hears. -->
-		<div class={['pass__marks', so_o?.marks]} style:--pass-places={places} aria-hidden="true">
-			{#each { length: first } as _, i (`one-${i}`)}<span class="pass__mark"></span>{/each}
-			{#each { length: second } as _, i (`two-${i}`)}<span class="pass__mark pass__mark--long" style:--pass-cost={cost}></span>{/each}
-		</div>
-		<p class={['pass__tally', places <= 10 && first > 0 && second > 0 && 'pass__tally--under', so_o?.tally]} aria-live="polite">
-			{#if first || !second}<span class="pass__count" style:--pass-used={first}>{named(first, firstOne, firstMany)}</span>{/if}
-			{#if second}<span class="pass__count" style:--pass-used={second * cost}>{named(second, secondOne, secondMany)}</span>{/if}
-		</p>
-		<div class={['pass__foot', so_o?.foot]}>
-			{#if mixed && most}
-				<fieldset class="pass__pick">
-					<legend data-so-text={so_text?.('question')} class="pass__question">{question}</legend>
-					<div class="pass__choices">
-						{#each { length: most + 1 } as _, n (n)}
-							<label class="pass__choice">
-								<input class="pass__radio" type="radio" name={`${uid}-second`} value={n} checked={n === second} onchange={() => (picked = n)} />
-								<span class="pass__number">{n}</span>
-							</label>
-						{/each}
+		{#if hasClasses}
+			<!-- A picture of the line under it, which is what a screen reader hears. -->
+			<div class={['pass__marks', so_o?.marks]} style:--pass-places={places} aria-hidden="true">
+				{#each { length: first } as _, i (`one-${i}`)}<span class="pass__mark"></span>{/each}
+				{#each { length: second } as _, i (`two-${i}`)}<span class="pass__mark pass__mark--long" style:--pass-cost={cost}></span>{/each}
+			</div>
+			<p class={['pass__tally', places <= 10 && first > 0 && second > 0 && 'pass__tally--under', so_o?.tally]} aria-live="polite" aria-atomic="true">
+				{#if first || !second}<span class="pass__count" style:--pass-used={first}>{named(first, firstOne, firstMany)}</span>{/if}
+				{#if second}<span class="pass__count" style:--pass-used={second * cost}>{named(second, secondOne, secondMany)}</span>{/if}
+			</p>
+		{/if}
+		{#if choose || charges || acts}
+			<div class={['pass__foot', so_o?.foot]}>
+				{#if choose}
+					<fieldset class="pass__pick">
+						<legend data-so-text={so_text?.('question')} class="pass__question">{has(question) ? question : has(secondMany) ? secondMany : secondOne}</legend>
+						<div class="pass__choices">
+							{#each { length: most + 1 } as _, n (n)}
+								<label class="pass__choice">
+									<input class="pass__radio" type="radio" name={`${uid}-second`} value={n} aria-label={named(n, secondOne, secondMany)} checked={n === second} onchange={() => (picked = n)} />
+									<span class="pass__number">{n}</span>
+								</label>
+							{/each}
+						</div>
+					</fieldset>
+				{/if}
+				{#if charges || acts}
+					<div class={['pass__buy', so_o?.buy]}>
+						{#if charges}
+							<p class="pass__cost">
+								{#if has(price)}<span data-so-text={so_text?.('price')} class={['pass__price', so_o?.price]}>{price}</span>{/if}
+								{#if has(terms)}<span data-so-text={so_text?.('terms')} class={['pass__terms', so_o?.terms]}>{terms}</span>{/if}
+							</p>
+						{/if}
+						{#if acts}<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={so_o?.action}>{actionLabel}</SoLink>{/if}
 					</div>
-				</fieldset>
-			{/if}
-			{#if has(price) || has(terms) || acts}
-				<div class={['pass__buy', so_o?.buy]}>
-					<p class="pass__cost">
-						{#if has(price)}<span data-so-text={so_text?.('price')} class={['pass__price', so_o?.price]}>{price}</span>{/if}
-						{#if has(terms)}<span data-so-text={so_text?.('terms')} class={['pass__terms', so_o?.terms]}>{terms}</span>{/if}
-					</p>
-					{#if acts}<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={so_o?.action}>{actionLabel}</SoLink>{/if}
-				</div>
-			{/if}
-		</div>
+				{/if}
+			</div>
+		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	.pass {
@@ -106,7 +119,7 @@
 		--pass-ink: var(--so-color-on-opening, var(--so-color-brand));
 		--pass-on-ink: var(--so-color-opening, var(--so-color-on-brand));
 		--pass-quiet: var(--so-color-on-opening-muted, var(--so-color-muted));
-		background: var(--so-color-opening, color-mix(in srgb, var(--so-color-brand) 16%, var(--so-color-surface-alt)));
+		background: var(--so-color-opening, var(--so-color-surface-alt));
 		color: var(--so-color-on-opening, var(--so-color-text));
 	}
 	.pass:where(.pass--tone-muted) {
@@ -138,7 +151,7 @@
 		text-wrap: balance;
 	}
 	.pass__lead {
-		max-width: 34em;
+		max-width: 27em;
 		color: var(--pass-quiet);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
@@ -147,8 +160,10 @@
 
 	/* The marks: a round one for a class, a long one over as many places as it uses. Five across on a phone. */
 	.pass__marks {
+		--pass-limit: 12;
 		--pass-across: min(var(--pass-places), 5);
 		--pass-gap: var(--so-space-xs);
+		container-type: inline-size;
 		/* One place's width, so a long mark is as tall as a round one whether or not it has one beside it. */
 		--pass-size: calc((100cqi - (var(--pass-across) - 1) * var(--pass-gap)) / var(--pass-across));
 		display: grid;
@@ -156,11 +171,11 @@
 		align-items: center;
 		grid-auto-flow: row dense;
 		gap: var(--pass-gap);
-		max-width: 100%;
+		width: min(100%, calc(var(--pass-across) * var(--pass-limit) * 1rem + (var(--pass-across) - 1) * var(--pass-gap)));
 	}
 	.pass__mark {
 		aspect-ratio: 1;
-		border-radius: 100vmax;
+		border-radius: var(--so-radius-pill);
 		background: var(--pass-ink);
 	}
 	.pass__mark--long {
@@ -222,7 +237,7 @@
 		min-width: 2.75rem;
 		min-height: 2.75rem;
 		border: 1px solid color-mix(in srgb, currentColor 55%, transparent);
-		border-radius: 100vmax;
+		border-radius: var(--so-radius-pill);
 		font-weight: var(--so-text-button-weight);
 	}
 	.pass__number:where(.pass__radio:checked + .pass__number) {
@@ -231,14 +246,14 @@
 		color: var(--pass-on-ink);
 	}
 	.pass__number:where(.pass__radio:focus-visible + .pass__number) {
-		outline: 2px solid currentColor;
-		outline-offset: 3px;
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
+		outline-offset: 2px;
 	}
 	.pass__buy {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		gap: var(--so-space-md) var(--so-space-xl);
+		gap: var(--so-space-sm) var(--so-space-xl);
 	}
 	.pass__cost {
 		display: flex;
@@ -260,22 +275,41 @@
 			border-color: currentColor;
 		}
 	}
-	@media (min-width: 768px) {
+	@media (scripting: none), print {
+		.pass__pick {
+			display: none;
+		}
+	}
+	@media (forced-colors: active) {
+		.pass__number:where(.pass__radio:checked + .pass__number) {
+			border: 3px solid Highlight;
+			text-decoration: underline;
+		}
+		.pass__mark {
+			background: CanvasText;
+		}
+		.pass__mark--long {
+			background: Canvas;
+			border: 3px solid CanvasText;
+		}
+	}
+	@container (min-width: 40rem) {
 		.pass__marks {
 			--pass-across: min(var(--pass-places), 10);
 		}
 	}
-	@media (min-width: 1024px) {
+	@container (min-width: 56rem) {
 		.pass__marks {
 			--pass-gap: var(--so-space-sm);
 		}
 		/* Each count starts under its own marks, when it has the room. */
 		.pass__tally:where(.pass__tally--under) {
-			column-gap: var(--so-space-lg);
+			column-gap: var(--so-space-sm);
 		}
 		.pass__count:where(.pass__tally--under > *) {
 			flex: var(--pass-used) 1 0;
 			min-width: fit-content;
+			max-width: 100%;
 		}
 	}
 </style>

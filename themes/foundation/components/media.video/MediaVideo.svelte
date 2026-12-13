@@ -8,6 +8,7 @@
 	 */
 	import { has } from '../runtime/util.js';
 	import VideoPlayer from '../runtime/VideoPlayer.svelte';
+	import { parseVideoUrl } from '../runtime/video.js';
 
 	let {
 		eyebrow = '',
@@ -18,8 +19,12 @@
 		url = '',
 		poster = null,
 		playback = 'controls',
+		inset = false,
+		align = 'center',
+		variant_layout = 'default',
 		variant_tone = 'default',
 		so_text,
+		so_editing = false,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -27,31 +32,41 @@
 		class: className = ''
 	} = $props();
 
-	/** Until the video is set the section shows in the editor only: a heading over nothing is no use to a visitor. */
-	const shown = $derived(Boolean(has(url?.url ?? url) || so_text));
-	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	// Follow the player's own test. Keep a place to finish the settings in Edit.
+	const source = $derived(parseVideoUrl(url));
+	const shown = $derived(Boolean(so_editing || so_text || source));
+	// A file has no host to name it. Use the visible text when its title is blank.
+	const playerTitle = $derived(source?.provider === 'file' && !has(title) ? heading : title);
 </script>
 
 {#if shown}
-	<section class={['video', 'so-section', `video--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+	<section
+		class={[
+			'video', 'so-section',
+			`video--tone-${variant_tone}`,
+			`video--layout-${variant_layout}`,
+			`video--align-${align}`,
+			inset && 'video--inset',
+			so_o?.root,
+			className
+		]}
+		id={so_id}
+		data-appear={so_appear}
+		data-appear-stagger={so_stagger}
+	>
 		<div class={['video__inner', so_o?.container]}>
-			{#if hasIntro}
+			{#if has(eyebrow) || has(heading) || has(lead)}
 				<div class={['video__intro', so_o?.intro]}>
 					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['video__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-					<!-- The heading's level is the placement's choice; a literal tag for each, as the assistant's code check requires. -->
 					{#if has(heading)}
-						{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} class={['video__heading', so_o?.heading]}>{heading}</h1>
-						{:else if headingLevel === 'h3'}<h3 data-so-text={so_text?.('heading')} class={['video__heading', so_o?.heading]}>{heading}</h3>
-						{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} class={['video__heading', so_o?.heading]}>{heading}</h4>
-						{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} class={['video__heading', so_o?.heading]}>{heading}</h5>
-						{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} class={['video__heading', so_o?.heading]}>{heading}</h6>
-						{:else}<h2 data-so-text={so_text?.('heading')} class={['video__heading', so_o?.heading]}>{heading}</h2>
-						{/if}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['video__heading', so_o?.heading]}>{heading}</svelte:element>
 					{/if}
 					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['video__lead', so_o?.lead]}>{lead}</p>{/if}
 				</div>
 			{/if}
-			<VideoPlayer {url} {title} {poster} {playback} class={so_o?.player} />
+			<div class={['video__media', so_o?.media]}>
+				<VideoPlayer {url} title={playerTitle} {poster} {playback} class={['video__object', so_o?.player]} />
+			</div>
 		</div>
 	</section>
 {/if}
@@ -76,19 +91,29 @@
 	}
 
 	.video__inner {
-		display: flex;
-		flex-direction: column;
+		--video-split: 4;
+		container: video-wrap / inline-size;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-2xl);
-		min-width: 0;
+		width: 100%;
 		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+	:where(.video--layout-reading) .video__inner {
+		max-width: var(--so-container-reading);
+	}
+	:where(.video--layout-centered) .video__intro {
+		align-items: center;
+		text-align: center;
 		margin-inline: auto;
 	}
 
 	.video__intro {
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-md);
-		max-width: 760px;
+		gap: var(--so-space-xs);
+		max-width: var(--so-container-reading);
 	}
 	.video__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
@@ -108,14 +133,61 @@
 		line-height: var(--so-text-h2-line-height);
 		font-weight: var(--so-text-h2-weight);
 		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+	}
+	.video__lead:where(:not(:first-child)) {
+		margin-block-start: var(--so-space-xs);
 	}
 	.video__lead {
+		max-width: 32em;
+		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
 		color: var(--so-color-muted);
 	}
 	:where(.video--tone-inverse) .video__lead {
 		color: var(--so-color-on-inverse);
 		opacity: 0.78;
+	}
+
+	.video__media {
+		min-width: 0;
+	}
+	:where(.video--inset) .video__media {
+		padding: min(var(--so-space-lg), 5%);
+		border-radius: var(--so-radius-lg);
+		background: color-mix(in srgb, currentColor 6%, transparent);
+	}
+	:where(.video__media) :global(.video__object) {
+		margin-inline: auto;
+	}
+
+	/* Keep the introduction first on phones and when a column or enlarged
+	   text leaves too little room for the two sides. */
+	@media (min-width: 1024px) {
+		:where(.video--layout-split) .video__inner:where(:has(> .video__intro)) {
+			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--video-split) / 12) minmax(0, 1fr);
+		}
+		:where(.video--layout-media-first) .video__inner:where(:has(> .video__intro)) {
+			grid-template-columns: minmax(0, 1fr) calc((100% - var(--so-space-2xl)) * var(--video-split) / 12);
+		}
+		:where(.video--layout-media-first) .video__media {
+			order: -1;
+		}
+		:where(.video--align-center) .video__intro {
+			align-self: center;
+		}
+		:where(.video--align-end) .video__intro {
+			align-self: end;
+		}
+	}
+	@container video-wrap (width < 56rem) {
+		.video__intro,
+		.video__media {
+			grid-column: 1 / -1;
+			order: 0;
+		}
 	}
 </style>

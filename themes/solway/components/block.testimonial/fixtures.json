@@ -108,5 +108,81 @@
 			"initials": "",
 			"disclosure": ""
 		}
+	},
+	"quote-cleared": {
+		"props": {
+			"quote": ""
+		}
+	},
+	"text-credit": {
+		"props": {
+			"initials": "",
+			"sourceLabel": "Practice feedback form",
+			"sourceLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"source-only": {
+		"props": {
+			"initials": "",
+			"name": "",
+			"role": "",
+			"sourceLabel": "Annual practice survey"
+		},
+		"variants": {
+			"size": "featured",
+			"tone": "inverse"
+		}
+	},
+	"long-initials": {
+		"props": {
+			"initials": "S·D·K·L",
+			"role": "",
+			"name": "Anonymous visitor"
+		}
+	},
+	"rtl-with-credit": {
+		"props": {
+			"quote": "استبدل هذا بكلمات العميل نفسه.",
+			"name": "اسم العميل",
+			"role": "ما قام به",
+			"initials": "ع",
+			"disclosure": "",
+			"sourceLabel": "آراء الزوار",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"lang": "ar"
+	},
+	"large-portrait": {
+		"props": {
+			"quote": "Replace this with the client's own words, used with their permission.",
+			"portrait": {
+				"assetId": "@media:therapist-practitioner",
+				"alt": "A counsellor sitting in a daylit consulting room"
+			},
+			"initials": "",
+			"name": "Name",
+			"role": "Role"
+		},
+		"variants": {
+			"tone": "inverse",
+			"size": "featured"
+		},
+		"overrides": {
+			"frame": {
+				"base": {
+					"width": "5rem",
+					"radius": "12px"
+				}
+			}
+		}
 	}
 }

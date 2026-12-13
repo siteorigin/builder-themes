@@ -1,13 +1,46 @@
 {
 	"own-labels": {
 		"props": {
-			"quantityLabel": "A quantity label",
-			"buttonLabel": "A button label"
+			"quantityLabel": "Sets",
+			"buttonLabel": "Add to order"
 		}
 	},
 	"no-quantity": {
 		"props": {
 			"showQuantity": false
+		}
+	},
+	"delivery": {
+		"props": {
+			"note": "Delivery areas and time frames",
+			"noteLink": {
+				"type": "url",
+				"target": "https://example.com/delivery"
+			}
+		}
+	},
+	"long-copy": {
+		"props": {
+			"buttonLabel": "Add the selected set of sample finishes to your order",
+			"note": "We’ll email you to arrange collection once your order is ready. For bulky items, bring a vehicle with room to load from the side."
+		}
+	},
+	"long-word": {
+		"props": {
+			"buttonLabel": "AddThisMadeToOrderComponentToTheCurrentRequisition",
+			"note": "engineeringordersfordelivery@example.com"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"note": "التوصيل والاستلام",
+			"noteLink": {
+				"type": "url",
+				"target": "https://example.com/delivery"
+			},
+			"quantityLabel": "الكمية",
+			"buttonLabel": "أضف إلى الطلب"
 		}
 	}
 }

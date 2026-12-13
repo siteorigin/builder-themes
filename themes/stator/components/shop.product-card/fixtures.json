@@ -4,7 +4,7 @@
 			"showVendor": true,
 			"showBadge": true,
 			"quickAdd": true,
-			"quickAddLabel": "A quick add label"
+			"quickAddLabel": "Add to basket"
 		}
 	},
 	"featured-in-full": {
@@ -12,7 +12,7 @@
 			"showVendor": true,
 			"showBadge": true,
 			"quickAdd": true,
-			"quickAddLabel": "A quick add label",
+			"quickAddLabel": "Add to basket",
 			"headingLevel": "h2"
 		},
 		"variants": {
@@ -30,6 +30,102 @@
 			"emptyMessage": "A message for when nothing is found",
 			"errorMessage": "A message for when the store cannot be reached",
 			"retryLabel": "Try once more"
+		}
+	},
+	"square": {
+		"props": {
+			"pictureShape": "square",
+			"pictureFit": "contain",
+			"showVendor": true,
+			"quickAdd": true,
+			"headingLevel": "h2"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "featured"
+		}
+	},
+	"portrait": {
+		"props": {
+			"pictureShape": "portrait",
+			"showVendor": true,
+			"quickAdd": true,
+			"quickAddLabel": "Add a copy to your team’s shopping basket before checkout"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "card"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"quickAdd": true,
+			"quickAddLabel": "أضف إلى السلة",
+			"showVendor": true,
+			"pictureFit": "contain"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "featured"
+		}
+	},
+	"no-picture": {
+		"props": {
+			"product": {
+				"kind": "product",
+				"connectionId": "samples",
+				"handle": "item-1",
+				"id": "gid://shopify/Product/1002"
+			},
+			"showVendor": true,
+			"quickAdd": true
+		},
+		"variants": {
+			"layout": "featured"
+		}
+	},
+	"sold-out": {
+		"props": {
+			"product": {
+				"kind": "product",
+				"connectionId": "samples",
+				"handle": "item-2",
+				"id": "gid://shopify/Product/1003"
+			},
+			"showBadge": true,
+			"quickAdd": true
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "featured"
+		}
+	},
+	"bare": {
+		"props": {
+			"product": {
+				"kind": "product",
+				"connectionId": "samples",
+				"handle": "item-1",
+				"id": "gid://shopify/Product/1002"
+			},
+			"showBadge": false,
+			"quickAdd": false
+		}
+	},
+	"long-title": {
+		"props": {
+			"product": {
+				"kind": "product",
+				"connectionId": "samples",
+				"handle": "item-3",
+				"id": "gid://shopify/Product/1004"
+			},
+			"showVendor": true,
+			"pictureShape": "portrait"
+		},
+		"variants": {
+			"layout": "featured"
 		}
 	}
 }

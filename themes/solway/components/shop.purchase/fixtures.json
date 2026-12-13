@@ -1,13 +1,47 @@
 {
 	"own-labels": {
 		"props": {
-			"quantityLabel": "A quantity label",
-			"buttonLabel": "A button label"
+			"quantityLabel": "Number of mats",
+			"buttonLabel": "Add to my basket"
 		}
 	},
 	"no-quantity": {
 		"props": {
 			"showQuantity": false
+		}
+	},
+	"empty": {
+		"props": {
+			"quantityLabel": "  ",
+			"buttonLabel": "  "
+		}
+	},
+	"long": {
+		"props": {
+			"buttonLabel": "Add to my order for collection at the end of my next class"
+		},
+		"variants": {
+			"layout": "stacked"
+		}
+	},
+	"rtl": {
+		"props": {
+			"quantityLabel": "العدد",
+			"buttonLabel": "أضف إلى السلة"
+		},
+		"variants": {
+			"layout": "auto"
+		},
+		"lang": "ar"
+	},
+	"every-spacing": {
+		"props": {},
+		"overrides": {
+			"purchase": {
+				"base": {
+					"gap": "24px"
+				}
+			}
 		}
 	}
 }

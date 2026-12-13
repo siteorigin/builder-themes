@@ -2,23 +2,20 @@
 	"componentId": "content.schedule",
 	"contractVersion": 1,
 	"name": "Schedule",
-	"description": "An event's running order: each item with its time, a title, optional details and place, grouped under day headings, in the order the author sets.",
+	"description": "Office hours, visit windows or an itinerary. Group entries by day and link each title to a phone, a service or directions.",
 	"category": "content",
 	"tags": [
 		"schedule",
+		"opening hours",
+		"office hours",
+		"visits",
+		"times",
+		"service windows",
+		"timetable",
 		"agenda",
-		"itinerary",
-		"timeline",
-		"programme",
-		"program",
-		"running order",
-		"order of the day",
-		"event",
-		"conference",
-		"wedding",
-		"festival",
 		"workshop",
-		"times"
+		"itinerary",
+		"event"
 	],
 	"icon": "calendar-clock",
 	"properties": {
@@ -32,7 +29,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "When we are available",
+			"default": "When to call",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -66,41 +63,39 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"description": "Choose Heading 1 for the page title. It uses the larger title style. Other levels keep the section style and set the order for screen readers.",
 			"group": "Text"
 		},
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "The phone is answered and visits are booked in these hours. Out-of-hours work is by arrangement.",
+			"default": "Have your street name and a short description of the work to hand.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
 		},
 		"items": {
 			"type": "list",
-			"label": "Items",
-			"itemLabel": "Item",
+			"label": "Hours or visits",
+			"itemLabel": "Entry",
 			"fields": {
 				"day": {
 					"type": "string",
 					"label": "Day",
 					"default": "",
-					"description": "Each run of items in a row with the same day is listed under it as a heading, in the order the items are in. Items without one are listed without a heading."
+					"description": "Consecutive entries with the same day share a heading. Leave it blank for an entry without a heading."
 				},
 				"time": {
 					"type": "string",
 					"label": "Time or time range",
 					"default": "09:00",
-					"description": "As visitors should read it, such as 9:00, 10:30–11:15 or Evening.",
-					"sampleDefault": true,
-					"required": true
+					"description": "A time, a range such as 7:30–17:00 or a note such as Closed. Leave empty for an untimed row.",
+					"sampleDefault": true
 				},
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "Item title",
-					"required": true,
+					"default": "Home visits",
 					"sampleDefault": true
 				},
 				"details": {
@@ -113,7 +108,16 @@
 					"type": "string",
 					"label": "Place",
 					"default": "",
-					"description": "Where it happens, such as a room or a stage. Leave it empty to show none."
+					"description": "An area, address or meeting point."
+				},
+				"link": {
+					"type": "link",
+					"label": "Title link",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "Link the title to a service, a map or a way to get in touch. Leave it unlinked for a plain entry."
 				}
 			},
 			"default": [
@@ -121,33 +125,25 @@
 					"id": "item-1",
 					"day": "Monday to Friday",
 					"time": "7:30–17:00",
-					"title": "Callouts and visits",
-					"details": "Booked jobs and urgent repairs.",
-					"place": ""
+					"title": "Phone and visits",
+					"details": "Call to arrange a visit or ask about a quote.",
+					"place": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-2",
-					"day": "Monday to Friday",
-					"time": "8:00–16:30",
-					"title": "Phone and quotes",
-					"details": "Call to book, or to ask a question.",
-					"place": ""
-				},
-				{
-					"id": "item-3",
-					"day": "Saturday",
-					"time": "8:00–12:00",
-					"title": "Callouts",
-					"details": "Urgent repairs and booked jobs.",
-					"place": ""
-				},
-				{
-					"id": "item-4",
-					"day": "Sunday",
+					"day": "Saturday and Sunday",
 					"time": "Closed",
-					"title": "Out of hours",
-					"details": "By arrangement only.",
-					"place": ""
+					"title": "Messages",
+					"details": "Send a request online and we’ll follow up when the office opens.",
+					"place": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			],
 			"max": 80,
@@ -158,7 +154,8 @@
 			"type": "string",
 			"label": "Action label",
 			"default": "",
-			"group": "Action"
+			"group": "Action",
+			"description": "A phone call or request button after the last day. Add a link to show it."
 		},
 		"actionLink": {
 			"type": "link",
@@ -233,7 +230,7 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth",
-				"gap"
+				"rowGap"
 			]
 		},
 		"intro": {
@@ -268,7 +265,33 @@
 			"styleControls": [
 				"maxWidth",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"timeWidth": {
+					"css": "--schedule-time",
+					"kind": "number",
+					"label": "Time column width",
+					"description": "Width in rem when the time sits beside the entry. Narrow columns stack automatically.",
+					"min": 8,
+					"max": 16,
+					"step": 1,
+					"default": 11,
+					"presets": [
+						{
+							"value": 8,
+							"label": "Short times"
+						},
+						{
+							"value": 11,
+							"label": "Time ranges"
+						},
+						{
+							"value": 16,
+							"label": "Long labels"
+						}
+					]
+				}
+			}
 		},
 		"day": {
 			"nodeId": "day",
@@ -281,7 +304,7 @@
 		},
 		"item": {
 			"nodeId": "item",
-			"label": "Items",
+			"label": "Entries",
 			"styleControls": [
 				"paddingBlock",
 				"rowGap"
@@ -297,7 +320,7 @@
 		},
 		"title": {
 			"nodeId": "title",
-			"label": "Item titles",
+			"label": "Entry titles",
 			"styleControls": [
 				"textStyle",
 				"color"
@@ -321,6 +344,23 @@
 				"paddingInline",
 				"minHeight"
 			]
+		},
+		"details": {
+			"nodeId": "details",
+			"label": "Details",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"place": {
+			"nodeId": "place",
+			"label": "Place",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"variantAxes": {
@@ -337,6 +377,22 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Schedule below heading"
+				},
+				"split": {
+					"label": "Schedule beside heading"
+				},
+				"hours": {
+					"label": "Opening hours"
 				}
 			}
 		}

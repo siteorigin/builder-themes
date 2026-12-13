@@ -31,13 +31,14 @@
 				"text": {
 					"type": "string",
 					"label": "Words",
-					"default": "The company."
+					"default": "The company.",
+					"sampleDefault": true
 				},
 				"bright": {
 					"type": "boolean",
-					"label": "Bright",
+					"label": "Emphasise this item",
 					"default": false,
-					"description": "Set in the bright tone, as a thing this page is about. The others step back."
+					"description": "Use stronger type and the full accent colour for the things this page covers."
 				}
 			},
 			"default": [
@@ -80,7 +81,8 @@
 			"label": "Heading",
 			"default": "One office for all of it.",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"description": "A single sentence works best here. Longer titles wrap onto more lines."
 		},
 		"headingLevel": {
 			"type": "enum",

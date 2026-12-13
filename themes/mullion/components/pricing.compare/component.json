@@ -2,7 +2,7 @@
 	"componentId": "pricing.compare",
 	"contractVersion": 1,
 	"name": "Pricing comparison",
-	"description": "Two to four services compared feature by feature in a quiet ruled table: each row a check, a dash or a short note per plan, the recommended plan marked by a small square. There is no checkout.",
+	"description": "Compare up to four services with a check, dash or note for each feature. Name a plan to include its column. Let visitors focus on the rows where the offers differ.",
 	"category": "conversion",
 	"tags": [
 		"pricing",
@@ -21,12 +21,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
+			"maxLength": 80,
 			"default": "",
 			"group": "Text"
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
+			"maxLength": 144,
 			"default": "What each service includes",
 			"group": "Text",
 			"sampleDefault": true
@@ -67,6 +69,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
+			"maxLength": 440,
 			"default": "Every service starts with a call about what you need and where the pictures will be used.",
 			"multiline": true,
 			"group": "Text",
@@ -79,24 +82,25 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Plan one",
-					"sampleDefault": true
+					"maxLength": 140,
+					"default": ""
 				},
 				"price": {
 					"type": "string",
 					"label": "Price",
-					"default": "$20",
-					"sampleDefault": true
+					"maxLength": 88,
+					"default": ""
 				},
 				"period": {
 					"type": "string",
 					"label": "Period",
-					"default": "per month",
-					"sampleDefault": true
+					"maxLength": 96,
+					"default": ""
 				},
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
+					"maxLength": 90,
 					"default": ""
 				},
 				"actionLink": {
@@ -110,15 +114,15 @@
 			},
 			"default": {
 				"name": "Portrait session",
-				"price": "$480",
-				"period": "From, per session",
+				"price": "From $480",
+				"period": "Per session",
 				"actionLabel": "Enquire",
 				"actionLink": {
 					"type": "email",
 					"target": "hello@example.com"
 				}
 			},
-			"description": "Always shown.",
+			"description": "Clear the name to leave this column out. Fill it in again to bring back its prices and features.",
 			"group": "Plans"
 		},
 		"planTwo": {
@@ -128,23 +132,25 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Plan two",
-					"sampleDefault": true
+					"maxLength": 140,
+					"default": ""
 				},
 				"price": {
 					"type": "string",
 					"label": "Price",
-					"default": "$40",
-					"sampleDefault": true
+					"maxLength": 88,
+					"default": ""
 				},
 				"period": {
 					"type": "string",
 					"label": "Period",
-					"default": "per month"
+					"maxLength": 96,
+					"default": ""
 				},
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
+					"maxLength": 90,
 					"default": ""
 				},
 				"actionLink": {
@@ -158,15 +164,15 @@
 			},
 			"default": {
 				"name": "Half-day commission",
-				"price": "$1,400",
-				"period": "From, per half day",
+				"price": "From $1,400",
+				"period": "Per half day",
 				"actionLabel": "Start a commission",
 				"actionLink": {
 					"type": "email",
 					"target": "hello@example.com"
 				}
 			},
-			"description": "Always shown.",
+			"description": "Clear the name to leave this column out. Fill it in again to bring back its prices and features.",
 			"group": "Plans"
 		},
 		"planThree": {
@@ -176,23 +182,25 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Plan three",
-					"sampleDefault": true
+					"maxLength": 140,
+					"default": ""
 				},
 				"price": {
 					"type": "string",
 					"label": "Price",
-					"default": "Custom"
+					"maxLength": 88,
+					"default": ""
 				},
 				"period": {
 					"type": "string",
 					"label": "Period",
-					"default": "per month",
-					"sampleDefault": true
+					"maxLength": 96,
+					"default": ""
 				},
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
+					"maxLength": 90,
 					"default": ""
 				},
 				"actionLink": {
@@ -214,7 +222,7 @@
 					"target": "hello@example.com"
 				}
 			},
-			"description": "Shown while it has a name. Enter a name to show this plan; clear it to hide the plan.",
+			"description": "Clear the name to leave this column out. Fill it in again to bring back its prices and features.",
 			"group": "Plans"
 		},
 		"planFour": {
@@ -224,21 +232,25 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
+					"maxLength": 140,
 					"default": ""
 				},
 				"price": {
 					"type": "string",
 					"label": "Price",
+					"maxLength": 88,
 					"default": ""
 				},
 				"period": {
 					"type": "string",
 					"label": "Period",
+					"maxLength": 96,
 					"default": ""
 				},
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
+					"maxLength": 90,
 					"default": ""
 				},
 				"actionLink": {
@@ -260,15 +272,25 @@
 					"target": ""
 				}
 			},
-			"description": "Shown while it has a name. Enter a name to show this plan; clear it to hide the plan.",
+			"description": "Clear the name to leave this column out. Fill it in again to bring back its prices and features.",
 			"group": "Plans"
 		},
 		"highlightLabel": {
 			"type": "string",
 			"label": "Recommended label",
+			"maxLength": 72,
 			"default": "Recommended",
 			"description": "Shown above the recommended plan’s name. Choose the plan in the Recommended plan option. Keep it factual: not a popularity claim you cannot support.",
-			"group": "Plans"
+			"group": "Plans",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "highlight",
+						"equals": "none"
+					}
+				}
+			]
 		},
 		"features": {
 			"type": "list",
@@ -278,6 +300,7 @@
 				"feature": {
 					"type": "string",
 					"label": "Feature",
+					"maxLength": 144,
 					"default": "A feature",
 					"required": true,
 					"sampleDefault": true
@@ -285,6 +308,7 @@
 				"detail": {
 					"type": "string",
 					"label": "Detail",
+					"maxLength": 360,
 					"default": ""
 				},
 				"one": {
@@ -309,6 +333,7 @@
 				"oneNote": {
 					"type": "string",
 					"label": "First plan note",
+					"maxLength": 180,
 					"default": ""
 				},
 				"two": {
@@ -333,6 +358,7 @@
 				"twoNote": {
 					"type": "string",
 					"label": "Second plan note",
+					"maxLength": 180,
 					"default": ""
 				},
 				"three": {
@@ -357,6 +383,7 @@
 				"threeNote": {
 					"type": "string",
 					"label": "Third plan note",
+					"maxLength": 180,
 					"default": ""
 				},
 				"four": {
@@ -381,6 +408,7 @@
 				"fourNote": {
 					"type": "string",
 					"label": "Fourth plan note",
+					"maxLength": 180,
 					"default": ""
 				}
 			},
@@ -481,9 +509,31 @@
 			"titleField": "feature",
 			"sampleDefault": true
 		},
+		"showFilter": {
+			"type": "boolean",
+			"default": false,
+			"label": "Offer a differences filter",
+			"description": "Let visitors hide rows that are the same for all the named plans. Available when there are both shared and different features."
+		},
+		"filterLabel": {
+			"type": "string",
+			"default": "Differences only",
+			"maxLength": 80,
+			"label": "Filter label",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showFilter",
+						"equals": true
+					}
+				}
+			]
+		},
 		"includedLabel": {
 			"type": "string",
 			"label": "Included, for screen readers",
+			"maxLength": 80,
 			"default": "Included",
 			"description": "What screen readers say for a check.",
 			"group": "Labels"
@@ -491,6 +541,7 @@
 		"excludedLabel": {
 			"type": "string",
 			"label": "Not included, for screen readers",
+			"maxLength": 80,
 			"default": "Not included",
 			"description": "What screen readers say for a dash.",
 			"group": "Labels"
@@ -498,6 +549,7 @@
 		"note": {
 			"type": "string",
 			"label": "Note under the comparison",
+			"maxLength": 440,
 			"default": "Fees are for one photographer. Travel beyond 40 km and printing are quoted separately.",
 			"multiline": true,
 			"description": "A short line under the comparison, such as what the prices include.",
@@ -511,6 +563,20 @@
 		"lead",
 		"note"
 	],
+	"shownWhen": {
+		"features.detail": {
+			"has": [
+				"features.feature"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"detail"
+				]
+			]
+		}
+	},
 	"outline": {
 		"buttonsOnly": true,
 		"root": {
@@ -545,7 +611,11 @@
 										"field": "actionLabel"
 									}
 								}
-							]
+							],
+							"when": {
+								"$prop": "planOne",
+								"field": "name"
+							}
 						},
 						{
 							"kind": "element",
@@ -569,7 +639,11 @@
 										"field": "actionLabel"
 									}
 								}
-							]
+							],
+							"when": {
+								"$prop": "planTwo",
+								"field": "name"
+							}
 						},
 						{
 							"kind": "element",
@@ -658,6 +732,15 @@
 				"rowGap"
 			]
 		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -690,6 +773,39 @@
 				"paddingBlock",
 				"paddingInline"
 			]
+		},
+		"planName": {
+			"nodeId": "planName",
+			"label": "Plan name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"planNote": {
+			"nodeId": "planNote",
+			"label": "Price note",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"flag": {
+			"nodeId": "flag",
+			"label": "Recommendation",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"detail": {
+			"nodeId": "detail",
+			"label": "Feature detail",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "features"
 		},
 		"feature": {
 			"nodeId": "feature",
@@ -742,7 +858,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"

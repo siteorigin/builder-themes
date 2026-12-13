@@ -1,10 +1,7 @@
 <script>
 	/**
-	 * Alternating rows, plain: an eyebrow, a heading and supporting copy, then a list of rows, each an eyebrow, a title,
-	 * text and an optional link with a large picture after them, or before them where the row puts its picture at the
-	 * start (a modifier class on the row as well). The picture shape is a modifier class on the section for the theme to
-	 * design; the Phone screen shape sets each picture on a stage of its own, shown whole at a phone's proportions. A row
-	 * with code shows it in place of its picture, as real text on a terminal panel: a command and what it prints.
+	 * A product walkthrough with numbered steps. Each step pairs the text with a screenshot, a phone or a
+	 * command and its output. A narrow-screen picture can stand in for a missing main picture.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -31,6 +28,9 @@
 	/** Each row's title sits one level below the section's heading (Heading 6 at most), or at the section's own level
 	 * when it has no heading, so the outline skips none. */
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	const linkShown = (item) => has(item.linkLabel) && (so_editing || has(item.link));
+	const copyShown = (item) => has(item.eyebrow) || has(item.title) || has(item.text) || linkShown(item);
+	const rowShown = (item) => so_editing || copyShown(item) || has(item.code) || has(item.image) || has(item.imagePhone);
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) ? 1 : 0), 6)}`);
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
@@ -53,40 +53,45 @@
 				{#if has(lead)}<div class={['alternating__lead-column', so_o?.leadColumn]}><p data-so-text={so_text?.('lead')} class={['alternating__lead', so_o?.lead]}>{lead}</p></div>{/if}
 			</div>
 		{/if}
-		{#if has(items)}
+		{#if items?.some(rowShown)}
 			<ul class={['alternating__rows', so_o?.rows]}>
 				{#each items as item (item.id)}
-					<li class={['alternating__row', `alternating__row--side-${item.side === 'start' ? 'start' : 'end'}`, !has(item.code) && !has(item.image) && !so_editing && 'alternating__row--bare', so_o?.row, so_oi?.[item.id]?.row]}>
-						<div class={['alternating__copy', so_o?.rowCopy, so_oi?.[item.id]?.rowCopy]}>
-							{#if has(item.eyebrow)}<p data-so-text={so_text?.('items.eyebrow', item.id)} class="alternating__row-eyebrow">{item.eyebrow}</p>{/if}
-							<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['alternating__title', so_o?.rowTitle, so_oi?.[item.id]?.rowTitle]}>{item.title}</svelte:element>
-							{#if has(item.text)}<p data-so-text={so_text?.('items.text', item.id)} class={['alternating__text', so_o?.rowText, so_oi?.[item.id]?.rowText]}>{@render prose(item.text)}</p>{/if}
-							{#if has(item.linkLabel)}
-								<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="alternating__link">{item.linkLabel}</SoLink>
+					{#if rowShown(item)}
+						{@const picture = has(item.image) ? item.image : item.imagePhone}
+						<li class={['alternating__row', `alternating__row--side-${item.side === 'start' ? 'start' : 'end'}`, !has(item.code) && !has(picture) && !so_editing && 'alternating__row--bare', so_o?.row, so_oi?.[item.id]?.row]}>
+							{#if so_editing || copyShown(item)}
+								<div class={['alternating__copy', so_o?.rowCopy, so_oi?.[item.id]?.rowCopy]}>
+									{#if has(item.eyebrow)}<p data-so-text={so_text?.('items.eyebrow', item.id)} class="alternating__row-eyebrow">{item.eyebrow}</p>{/if}
+									{#if has(item.title)}<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['alternating__title', so_o?.rowTitle, so_oi?.[item.id]?.rowTitle]}>{item.title}</svelte:element>{/if}
+									{#if has(item.text)}<p data-so-text={so_text?.('items.text', item.id)} class={['alternating__text', so_o?.rowText, so_oi?.[item.id]?.rowText]}>{@render prose(item.text)}</p>{/if}
+									{#if linkShown(item)}
+										<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="alternating__link">{item.linkLabel}</SoLink>
+									{/if}
+								</div>
 							{/if}
-						</div>
-						{#if has(item.code)}
-							<!-- Code reads left to right whatever the page's direction; a line wider than the panel scrolls inside
-							     it, so the panel is focusable and named for the keyboard. -->
-							<div class={['alternating__code', so_o?.rowCode, so_oi?.[item.id]?.rowCode]} dir="ltr" role="region" aria-label={has(item.title) ? item.title : 'Code'} tabindex="0">
-								<pre class={['alternating__pre', so_o?.codePadding, so_oi?.[item.id]?.codePadding]}><code data-so-text={so_text?.('items.code', item.id)} class="alternating__code-text">{#if so_editing}{item.code}{:else}{#each String(item.code).split('\n') as line, l}{#if l}{'\n'}{/if}{#if /^[$>] /.test(line)}<b class="alternating__prompt">{line}</b>{:else}{line}{/if}{/each}{/if}</code></pre>
-							</div>
-						{:else if !has(item.image) && !so_editing}
-							<!-- No picture: a published row is its copy alone; the empty frame stays in Edit, to be filled. -->
-						{:else if variant_shape === 'phone'}
-							<div class={['alternating__stage', so_o?.rowStage, so_oi?.[item.id]?.rowStage]}>
-								<SoImage image={item.image} sizes="(min-width: 768px) 288px, 280px" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
-							</div>
-						{:else}
-							<div class={['alternating__field', so_o?.rowStage, so_oi?.[item.id]?.rowStage]}>
-							<SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class={['alternating__picture', has(item.imagePhone) && 'alternating__picture--wide', item.phoneCrop && item.phoneCrop !== 'start' && `alternating__picture--crop-${item.phoneCrop}`, so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
-							{#if has(item.imagePhone)}
-								<!-- A plain width, not `auto`: a lazy picture sized `auto` has no natural shape to be shown whole at. -->
-								<SoImage image={item.imagePhone} sizes="100vw" fallbackAlt="" class={['alternating__picture', 'alternating__picture--phone', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
+							{#if has(item.code)}
+								<!-- Code reads left to right whatever the page's direction; a line wider than the panel scrolls inside
+								     it, so the panel is focusable and named for the keyboard. -->
+								<div class={['alternating__code', so_o?.rowCode, so_oi?.[item.id]?.rowCode]} dir="ltr" role="region" aria-label={has(item.title) ? item.title : 'Code'} tabindex="0">
+									<pre class={['alternating__pre', so_o?.codePadding, so_oi?.[item.id]?.codePadding]}><code data-so-text={so_text?.('items.code', item.id)} class="alternating__code-text">{#if so_editing}{item.code}{:else}{#each String(item.code).split('\n') as line, l}{#if l}{'\n'}{/if}{#if /^[$>] /.test(line)}<b class="alternating__prompt">{line}</b>{:else}{line}{/if}{/each}{/if}</code></pre>
+								</div>
+							{:else if !has(picture) && !so_editing}
+								<!-- No picture: a published row is its copy alone; the empty frame stays in Edit, to be filled. -->
+							{:else if variant_shape === 'phone' || (!has(item.image) && has(item.imagePhone))}
+								<div class={['alternating__stage', so_o?.rowStage, so_oi?.[item.id]?.rowStage]}>
+									<SoImage image={picture} sizes="(min-width: 768px) 288px, 280px" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
+								</div>
+							{:else}
+								<div class={['alternating__field', so_o?.rowStage, so_oi?.[item.id]?.rowStage]}>
+									<SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class={['alternating__picture', has(item.imagePhone) && 'alternating__picture--wide', item.phoneCrop && item.phoneCrop !== 'start' && `alternating__picture--crop-${item.phoneCrop}`, so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
+									{#if has(item.imagePhone)}
+										<!-- A plain width, not `auto`: a lazy picture sized `auto` has no natural shape to be shown whole at. -->
+										<SoImage image={item.imagePhone} sizes="100vw" fallbackAlt={item.image?.alt ?? ''} class={['alternating__picture', 'alternating__picture--phone', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
+									{/if}
+								</div>
 							{/if}
-							</div>
-						{/if}
-					</li>
+						</li>
+					{/if}
 				{/each}
 			</ul>
 		{/if}
@@ -281,10 +286,12 @@
 	}
 	/* The frame: a fine edge, the one elevation, the top left of the interface showing. Landscape is 16:10, the
 	   shape of a laptop screenshot, so a full interface shows whole rather than cut off at its end edge. */
+	:where(.alternating__row) :global(.alternating__picture:where(:not(.alternating__picture--phone))) {
+		aspect-ratio: 16 / 10;
+	}
 	:where(.alternating__row) :global(.alternating__picture) {
 		width: 100%;
 		max-width: 100%;
-		aspect-ratio: 16 / 10;
 		border: 1px solid var(--so-color-frame-edge, var(--so-color-border));
 		border-block-end: 0;
 		border-start-start-radius: var(--so-radius-frame, var(--so-radius-lg));
@@ -300,7 +307,7 @@
 	:where(.alternating--shape-wide) .alternating__rows {
 		--alternating-shape: 16 / 9;
 	}
-	:where(.alternating--shape-square, .alternating--shape-wide) :global(.alternating__picture) {
+	:where(.alternating--shape-square, .alternating--shape-wide) :global(.alternating__picture:where(:not(.alternating__picture--phone))) {
 		aspect-ratio: var(--alternating-shape);
 	}
 	:where(.alternating--tone-inverse) :global(.alternating__picture) {
@@ -328,7 +335,7 @@
 	   image's own position can move), as the screenshot hero does: the interface shows at twice the size a full-width
 	   picture would, with no edge running off the screen. */
 	@media (max-width: 767.98px) {
-		:where(.alternating__row) :global(.alternating__picture:where(:not(.so-img--placeholder))) {
+		:where(.alternating__row) :global(.alternating__picture:where(:not(.so-img--placeholder, .alternating__picture--phone))) {
 			aspect-ratio: 4 / 5;
 			object-fit: cover;
 		}
@@ -443,22 +450,18 @@
 			width: auto;
 		}
 	}
-	@media (min-width: 1024px) {
-		.alternating__row {
-			gap: var(--so-space-2xl);
-		}
-	}
 
 	/* Phone screens: each picture shown whole at its own proportions (9:16 until it has them) in the device hero's frame (a slim dark
 	   edge, generous corners, flat), standing on the same quiet stage, never cropped to a landscape box. The phone keeps a size
 	   whose interface text reads (18rem wide beside the copy, 17.5rem on a phone, as the device hero's) and the stage takes the picture's
 	   share of the row. */
 	.alternating__stage {
+		container-type: inline-size;
 		display: flex;
 		justify-content: center;
 		align-items: center;
 		min-width: 0;
-		padding: var(--so-space-xl) var(--so-space-md);
+		padding: var(--so-space-lg) var(--so-space-md);
 		border-radius: calc(var(--so-radius-frame, var(--so-radius-lg)) + var(--so-space-2xs));
 		background-color: var(--so-color-stage-soft, var(--so-color-surface-alt));
 	}
@@ -467,11 +470,13 @@
 	}
 	:where(.alternating__stage) :global(.alternating__picture) {
 		width: min(17.5rem, 100%);
+		min-height: min(150cqi, 27rem);
+		max-height: min(240cqi, 43.2rem);
 		aspect-ratio: auto 9 / 16;
 		object-fit: cover;
 		object-position: top;
 		border: calc(var(--so-space-2xs) * 1.5) solid var(--so-color-inverse);
-		border-radius: 2.75rem;
+		border-radius: var(--so-radius-device, 2.75rem);
 		background: var(--so-color-inverse);
 		box-shadow: var(--so-shadow-sm);
 	}
@@ -491,13 +496,13 @@
 	}
 	/* A phone is taller than a landscape frame, so its rows sit closer: the row's own rhythm steps down one. */
 	:where(.alternating--shape-phone) .alternating__row {
-		padding-block: var(--so-space-xl);
+		padding-block: var(--so-space-lg);
 	}
 	@media (min-width: 768px) {
 		.alternating__stage {
 			flex: calc(12 - var(--alternating-split)) 1 0;
 			align-self: stretch;
-			padding-block: var(--so-space-xl);
+			padding-block: var(--so-space-lg);
 		}
 		:where(.alternating__stage) :global(.alternating__picture) {
 			flex: none;
@@ -519,9 +524,6 @@
 		:where(.alternating__field) :global(.alternating__picture--wide) {
 			display: none;
 		}
-		:where(.alternating__field) :global(.alternating__picture--phone) {
-			aspect-ratio: auto;
-		}
 	}
 	@media (min-width: 768px) {
 		:where(.alternating__field) :global(.alternating__picture--phone) {
@@ -535,7 +537,7 @@
 		border-block-start: 1px solid var(--alternating-line);
 	}
 	.alternating__rows:where(:has(> .alternating__row--bare)):where(:not(:has(> :not(.alternating__row--bare)))) {
-		row-gap: var(--so-space-xl);
+		row-gap: var(--so-space-lg);
 	}
 	@media (min-width: 768px) {
 		.alternating__copy:where(.alternating__row--bare *) {

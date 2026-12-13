@@ -16,15 +16,19 @@
 		heading = 'Rooms that look out on the valley',
 		headingLevel = 'h1',
 		headingEntrance = 'none',
-		lead = 'Fourteen rooms, each with its own view of the river or the walled garden. Choose one, and tell us when you would like to arrive.',
+		lead = 'Choose a room with a view of the river or the walled garden and tell us when you would like to arrive.',
 		primaryLabel = '',
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
 		image = { src: null, alt: '' },
+		showContours = true,
+		edgeToEdge = true,
+		pictureFirst = false,
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
+		so_editing = false,
 		so_o = undefined,
 		so_px = undefined,
 		so_id = undefined,
@@ -34,9 +38,13 @@
 		class: className = ''
 	} = $props();
 
-	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
+	// Edit keeps an unfinished button selectable. A visitor gets no empty action row.
+	const primaryShown = $derived(has(primaryLabel) && (has(primaryLink) || so_editing));
+	const secondaryShown = $derived(has(secondaryLabel) && (has(secondaryLink) || so_editing));
+	const hasActions = $derived(primaryShown || secondaryShown);
 	const hasContent = $derived(has(eyebrow) || has(heading) || has(lead) || hasActions);
 
+	const pictured = $derived(has(image) || showContours);
 	// The empty frame's contour lines: closed rings round two low hills, drawn once from a few sines.
 	const ring = (cx, cy, rx, ry, phase) => {
 		const points = [];
@@ -47,62 +55,65 @@
 		}
 		return `M${points.join('L')}Z`;
 	};
-	const contours = [
+	const contours = $derived(!has(image) && showContours ? [
 		...Array.from({ length: 9 }, (_, k) => ring(240, 300, 40 + k * 34, 34 + k * 29, k * 0.55)),
 		...Array.from({ length: 6 }, (_, k) => ring(540, 130, 26 + k * 26, 20 + k * 19, 1.3 + k * 0.6))
-	];
-
-	// The canvas also supplies a class for picking an unstyled part.
-	const styled = (classes) => typeof classes === 'string' && classes.split(/\s+/).some((c) => c && !c.startsWith('so-part--'));
+	] : []);
 </script>
 
-<section
-	class={['hero', 'so-section', `hero--tone-${variant_tone}`, `hero--layout-${variant_layout}`, so_o?.root, className]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
->
-	<div class={['hero__container', so_o?.container]}>
-		{#if hasContent}
-			<div class={['hero__content', so_o?.content]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element
-						this={headingLevel}
-						data-so-text={so_text?.('heading')}
-						data-appear={headingEntrance === 'words' ? 'words' : undefined}
-						class={['hero__heading', so_o?.heading]}
-					>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
-				{#if hasActions}
-					<div class={['hero__actions', so_o?.actions]}>
-						{#if has(primaryLabel)}
-							<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
+{#if hasContent || has(image) || so_editing}
+	<section
+		class={['hero', 'so-section', `hero--tone-${variant_tone}`, `hero--layout-${variant_layout}`, edgeToEdge && 'hero--bleed', pictureFirst && 'hero--first', so_o?.root, className]}
+		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	>
+		<div class={['hero__container', pictured && hasContent && 'hero__container--pair', so_o?.container]}>
+			{#if hasContent}
+				<div class={['hero__content', so_o?.content]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element
+							this={headingLevel}
+							data-so-text={so_text?.('heading')}
+							data-appear={headingEntrance === 'words' ? 'words' : undefined}
+							class={['hero__heading', so_o?.heading]}
+						>{heading}</svelte:element>
+					{/if}
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
+					{#if hasActions}
+						<div class={['hero__actions', so_o?.actions]}>
+							{#if primaryShown}
+								<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
+							{/if}
+							{#if secondaryShown}
+								<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance={primaryShown ? 'secondary' : 'primary'} class={['hero__action', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
+							{/if}
+						</div>
+					{/if}
+				</div>
+			{/if}
+			{#if pictured}
+				<div class="hero__picture">
+					<figure class={['hero__figure', !has(image) && 'hero__figure--empty', so_o?.figure]}>
+						{#if has(image)}
+							<SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 60vw, 100vw" frame={so_px?.media} class={['hero__media', so_o?.media]} />
+						{:else}
+							<svg class="hero__art" viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+								{#each contours as d}<path class="hero__contour" {d} />{/each}
+							</svg>
 						{/if}
-						{#if has(secondaryLabel)}
-							<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="secondary" class={['hero__action', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
-						{/if}
-					</div>
-				{/if}
-			</div>
-		{/if}
-		<div class="hero__picture">
-			<figure class={['hero__figure', !has(image) && 'hero__figure--empty', styled(so_o?.figure) && 'hero__figure--sized', so_o?.figure]}>
-				{#if has(image)}
-					<SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 60vw, 100vw" frame={so_px?.media} class={['hero__media', so_o?.media]} />
-				{:else}
-					<svg class="hero__art" viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-						{#each contours as d}<path class="hero__contour" {d} />{/each}
-					</svg>
-				{/if}
-			</figure>
+					</figure>
+				</div>
+			{/if}
 		</div>
-	</div>
-</section>
+	</section>
+{:else if so_id}
+	<span id={so_id}></span>
+{/if}
 
 <style>
 	.hero {
 		/* The picture's end edge is the page's: the container query units below measure the section's own width. */
-		container-type: inline-size;
+		container: split-hero / inline-size;
 		padding-block: var(--so-space-2xl);
 		padding-inline: var(--so-container-gutter);
 		align-content: center;
@@ -138,8 +149,7 @@
 	 */
 	.hero__container {
 		--hero-split: 5;
-		/* From the container's end edge to the page's: the picture runs out to it. */
-		--hero-edge: calc(var(--so-container-gutter) + max(0px, (100cqw - var(--so-container-content)) / 2));
+		--hero-edge: 0px;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xl);
@@ -200,12 +210,18 @@
 	.hero__figure {
 		position: relative;
 		margin: 0;
-		margin-inline: calc(var(--so-container-gutter) * -1);
-		width: calc(100% + 2 * var(--so-container-gutter));
+		width: 100%;
 		aspect-ratio: 4 / 3;
 		overflow: clip;
 		min-width: 0;
 		min-height: 0;
+	}
+	:where(.hero--bleed) .hero__figure {
+		margin-inline: calc((100% - 100cqw) / 2 - var(--so-container-gutter));
+		width: calc(100cqw + 2 * var(--so-container-gutter));
+	}
+	:where(.hero--first) .hero__figure {
+		order: -1;
 	}
 	:where(.hero__figure) :global(.hero__media) {
 		display: block;
@@ -235,7 +251,9 @@
 		.hero {
 			padding-block: var(--so-space-3xl);
 		}
-		.hero__container {
+	}
+	@container split-hero (min-width: 58rem) {
+		.hero__container:where(.hero__container--pair) {
 			--hero-columns: max(2, var(--so-grid-columns));
 			--hero-span: round(max(1, min(var(--hero-columns) - 1, var(--hero-columns) * var(--hero-split) / 12)), 1);
 			--hero-line: calc(var(--hero-span) + 1);
@@ -246,12 +264,12 @@
 		}
 		/* The copy hangs from its rule, level with the picture's top edge: eyebrow, heading, lead and actions read as one
 		   block, spaced on the theme's scale, never pulled apart to fill the picture's height. */
-		.hero__content {
+		:where(.hero__container--pair) .hero__content {
 			grid-row: 1;
 			grid-column: 1 / var(--hero-line);
 			align-self: start;
 		}
-		.hero__picture {
+		:where(.hero__container--pair) .hero__picture {
 			display: block;
 			container-type: inline-size;
 			grid-row: 1;
@@ -263,28 +281,30 @@
 			width: calc(100% + var(--hero-edge));
 			align-self: start;
 		}
-		.hero__figure {
+		:where(.hero__container--pair) .hero__figure {
 			margin: 0;
 			width: 100%;
 			aspect-ratio: 3 / 2;
 		}
-		.hero__figure:where(:not(.hero__figure--sized)) {
-			max-height: min(40rem, 52svh);
-		}
 		@supports (aspect-ratio: calc(1px / 1px)) {
-			.hero__figure:where(:not(.hero__figure--sized)) {
+			:where(.hero__container--pair) .hero__figure {
 				aspect-ratio: max(1.5, calc(100cqi / min(40rem, 52svh)));
-				max-height: none;
 			}
 		}
+		/* The picture's grid area is the basis of its width and margins. Count its tracks
+		   back to the actual row width before finding the distance to the page edge. */
+		:where(.hero--bleed .hero__container--pair) .hero__picture {
+			--hero-row: calc((100% + var(--so-grid-gutter)) * var(--hero-columns) / (var(--hero-columns) - var(--hero-span)) - var(--so-grid-gutter));
+			--hero-edge: calc(var(--so-container-gutter) + max(0px, (100cqw - var(--hero-row)) / 2));
+		}
 		/* The picture first: the copy keeps its columns, at the end, and the picture runs out to the start edge. */
-		:where(.hero--layout-media-start) .hero__container {
+		:where(.hero--layout-media-start) .hero__container:where(.hero__container--pair) {
 			--hero-line: calc(var(--hero-columns) - var(--hero-span) + 1);
 		}
-		:where(.hero--layout-media-start) .hero__content {
+		:where(.hero--layout-media-start) :where(.hero__container--pair) .hero__content {
 			grid-column: var(--hero-line) / -1;
 		}
-		:where(.hero--layout-media-start) .hero__picture {
+		:where(.hero--layout-media-start) :where(.hero__container--pair) .hero__picture {
 			grid-column: 1 / var(--hero-line);
 			margin-inline: calc(var(--hero-edge) * -1) 0;
 		}

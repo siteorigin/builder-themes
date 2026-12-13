@@ -20,8 +20,14 @@
 	"empty": {
 		"props": {
 			"eyebrow": "",
+			"heading": "",
 			"lead": "",
+			"primaryLabel": "",
+			"secondaryLabel": "",
 			"note": ""
+		},
+		"variants": {
+			"tone": "inverse"
 		}
 	},
 	"deck-beside": {
@@ -114,6 +120,136 @@
 					"var:headingShare": 8
 				}
 			}
+		}
+	},
+	"unfinished-actions": {
+		"props": {
+			"primaryLabel": "Read the story",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLabel": "More from this issue",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"layout": "start"
+		}
+	},
+	"long-actions": {
+		"props": {
+			"primaryLabel": "Request a large-print copy of the complete winter issue by post",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/story"
+			},
+			"secondaryLabel": "ReadTheCompleteIssueWithOurEditorialNotesAndContributorsIndex",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/issue"
+			}
+		},
+		"variants": {
+			"layout": "start",
+			"tone": "inverse"
+		}
+	},
+	"action-alone": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"primaryLabel": "",
+			"secondaryLabel": "Browse the archive",
+			"note": "",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/archive"
+			}
+		},
+		"variants": {
+			"layout": "start",
+			"tone": "muted"
+		}
+	},
+	"deck-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "We took a folding chair to each stop and stayed until dusk.",
+			"primaryLabel": "",
+			"secondaryLabel": "",
+			"note": ""
+		},
+		"variants": {
+			"layout": "start"
+		}
+	},
+	"single-title-beside": {
+		"props": {
+			"eyebrow": "",
+			"heading": "The winter issue",
+			"lead": "",
+			"primaryLabel": "",
+			"secondaryLabel": "",
+			"note": ""
+		},
+		"variants": {
+			"layout": "start",
+			"tone": "brand"
+		}
+	},
+	"kicker-and-note": {
+		"props": {
+			"eyebrow": "Delivery",
+			"heading": "",
+			"lead": "",
+			"primaryLabel": "",
+			"secondaryLabel": "",
+			"note": "The first issue ships in January."
+		},
+		"variants": {
+			"layout": "start"
+		}
+	},
+	"note-on-brand": {
+		"props": {
+			"primaryLabel": "Read the full story",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/story"
+			},
+			"secondaryLabel": "More from this issue",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/issue"
+			},
+			"headingEntrance": "words"
+		},
+		"variants": {
+			"layout": "start",
+			"tone": "brand"
+		}
+	},
+	"action-and-heading": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Meet the writers",
+			"lead": "",
+			"primaryLabel": "Contributors",
+			"secondaryLabel": "",
+			"note": "",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contributors"
+			}
+		},
+		"variants": {
+			"layout": "start",
+			"tone": "inverse"
 		}
 	}
 }

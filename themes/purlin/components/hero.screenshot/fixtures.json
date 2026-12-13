@@ -1,20 +1,25 @@
 {
 	"long-copy": {
 		"props": {
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-			"frameTitle": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"caption": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-			"primaryLabel": "An action",
+			"primaryLabel": "Request an estimate for a kitchen or bathroom",
 			"primaryLink": {
 				"type": "url",
-				"target": "https://example.com/primary"
+				"target": "https://example.com/request-a-quote"
 			},
-			"secondaryLabel": "A secondary action",
+			"secondaryLabel": "Discuss the work on (555) 010-0142",
 			"secondaryLink": {
-				"type": "url",
-				"target": "https://example.com/secondary"
-			}
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"eyebrow": "Household plumbing in Harbour Bay and the surrounding suburbs",
+			"heading": "New plumbing for an older kitchen or bathroom",
+			"lead": "A new sink can mean moving the drain or changing where the pipes enter the cupboard. Tell us what’s moving, what’s staying and when the other trades are due on site.",
+			"frameTitle": "Utility room, west wall and connections for a future washing machine",
+			"image": {
+				"assetId": "@media:harbour-pipework",
+				"alt": "Pipework along a utility room wall"
+			},
+			"caption": "The hot and cold feeds run above the waste pipe. The machine will stand in front of the connections, with its valves within reach from the next cupboard."
 		}
 	},
 	"empty": {
@@ -38,7 +43,7 @@
 			},
 			"image": {
 				"assetId": "@media:harbour-hero",
-				"alt": "Tools laid out beside a copper pipe joint"
+				"alt": "A plumber tightening the trap under a sink, with a red bucket below it"
 			},
 			"frameTitle": "Recent job: kitchen sink",
 			"caption": "A recent kitchen job in Harbour Bay."
@@ -121,13 +126,296 @@
 			},
 			"image": {
 				"assetId": "@media:harbour-hero",
-				"alt": ""
+				"alt": "A plumber tightening the trap under a sink, with a red bucket below it"
 			}
 		},
 		"overrides": {
 			"content": {
 				"base": {
 					"var:headingShare": 5
+				}
+			}
+		}
+	},
+	"plan": {
+		"props": {
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/request-a-quote"
+			},
+			"secondaryLabel": "Call (555) 010-0142",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"eyebrow": "Oakline Build",
+			"heading": "A side extension",
+			"lead": "A new room beside the kitchen, with a door out to the garden.",
+			"showWhole": true,
+			"image": {
+				"assetId": "@media:oakline-plan-extension",
+				"alt": "Cross section of a two-storey house with a single-storey extension picked out in orange"
+			},
+			"frameTitle": "Ground floor",
+			"caption": "The orange area marks the extra space."
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"sign-plain": {
+		"props": {
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/request-a-quote"
+			},
+			"secondaryLabel": "Call (555) 010-0142",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"image": {
+				"assetId": "@media:harbour-kitchen",
+				"alt": "A mixer tap under a window, with a small plant on the sill"
+			},
+			"caption": "Mixer tap and timber worktop."
+		},
+		"variants": {
+			"tone": "brand",
+			"frame": "plain",
+			"layout": "centered"
+		}
+	},
+	"image-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"image": {
+				"assetId": "@media:harbour-kitchen",
+				"alt": "A mixer tap under a window, with a small plant on the sill"
+			},
+			"frameTitle": "",
+			"caption": ""
+		},
+		"variants": {
+			"frame": "plain"
+		}
+	},
+	"no-picture": {
+		"props": {
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/request-a-quote"
+			},
+			"secondaryLabel": "Call (555) 010-0142",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"caption": "A note that belongs to the missing photo.",
+			"image": {
+				"assetId": null,
+				"alt": ""
+			}
+		},
+		"variants": {
+			"frame": "window",
+			"tone": "inverse"
+		}
+	},
+	"portrait-frame": {
+		"props": {
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/request-a-quote"
+			},
+			"secondaryLabel": "Call (555) 010-0142",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"image": {
+				"assetId": "@media:oakline-plan-extension",
+				"alt": "Cross section of a two-storey house with a single-storey extension picked out in orange"
+			},
+			"showWhole": true,
+			"heading": "Planning an extension",
+			"eyebrow": "Oakline Build",
+			"lead": "We mark the new room on the drawing and agree how to reach it.",
+			"frameTitle": "Side elevation"
+		},
+		"overrides": {
+			"media": {
+				"base": {
+					"aspectRatio": "4 / 5",
+					"objectPosition": "50% 50%"
+				}
+			}
+		},
+		"variants": {
+			"layout": "centered",
+			"tone": "brand"
+		}
+	},
+	"wide-frame": {
+		"props": {
+			"image": {
+				"assetId": "@media:harbour-kitchen",
+				"alt": "A mixer tap under a window, with a small plant on the sill"
+			},
+			"secondaryLabel": "See the work",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			}
+		},
+		"overrides": {
+			"media": {
+				"base": {
+					"aspectRatio": "3 / 1",
+					"objectPosition": "50% 60%"
+				}
+			}
+		}
+	},
+	"unlinked": {
+		"props": {
+			"primaryLabel": "Ask for a quote",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLabel": "Call",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"tone": "brand"
+		}
+	},
+	"only-call": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"secondaryLabel": "Call the workshop",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			}
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "centered"
+		}
+	},
+	"cleared": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"image": {
+				"assetId": null,
+				"alt": ""
+			}
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "السباكة المنزلية",
+			"heading": "إصلاح صنابير المطبخ والحمام",
+			"lead": "صِف لنا المشكلة وحدّد الوقت المناسب للاتصال بك.",
+			"primaryLabel": "طلب عرض سعر",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "اتصل بنا",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"image": {
+				"assetId": "@media:harbour-kitchen",
+				"alt": "A mixer tap under a window, with a small plant on the sill"
+			},
+			"frameTitle": "المطبخ",
+			"caption": "صنبور ماء فوق الحوض."
+		},
+		"variants": {
+			"tone": "brand"
+		}
+	},
+	"compact": {
+		"props": {
+			"primaryLabel": "Request an estimate for a kitchen or bathroom",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/request-a-quote"
+			},
+			"secondaryLabel": "Discuss the work on (555) 010-0142",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"eyebrow": "Household plumbing in Harbour Bay and the surrounding suburbs",
+			"heading": "New plumbing for an older kitchen or bathroom",
+			"lead": "A new sink can mean moving the drain or changing where the pipes enter the cupboard. Tell us what’s moving, what’s staying and when the other trades are due on site.",
+			"headingLevel": "h2",
+			"headingEntrance": "words",
+			"image": {
+				"assetId": "@media:harbour-hero",
+				"alt": "A plumber tightening the trap under a sink, with a red bucket below it"
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		},
+		"overrides": {
+			"heading": {
+				"base": {
+					"var:scale": 75
+				}
+			}
+		}
+	},
+	"large": {
+		"props": {
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/request-a-quote"
+			},
+			"secondaryLabel": "Call (555) 010-0142",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"heading": "ResidentialPlumbingRepairs",
+			"image": {
+				"assetId": "@media:harbour-kitchen",
+				"alt": "A mixer tap under a window, with a small plant on the sill"
+			}
+		},
+		"variants": {
+			"layout": "centered"
+		},
+		"overrides": {
+			"heading": {
+				"base": {
+					"var:scale": 110
 				}
 			}
 		}

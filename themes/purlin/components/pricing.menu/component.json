@@ -1,8 +1,8 @@
 {
 	"componentId": "pricing.menu",
 	"contractVersion": 1,
-	"name": "Menu / price list",
-	"description": "An itemized menu or list of services, grouped by course or category: each item with its price, a short description and badges such as GF, Vegan or 45 min.",
+	"name": "Service price list",
+	"description": "A ruled list of jobs and prices, with optional links, short labels and categories. Show groups together, in columns or behind opening headings.",
 	"category": "conversion",
 	"tags": [
 		"menu",
@@ -25,12 +25,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "Plumbing",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Prices"
+			"default": "Common jobs",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -62,12 +64,12 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+			"description": "Choose Heading 1 for the page title. It uses the larger title style. Other levels keep the section style and set the order for screen readers."
 		},
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence on how prices are set and what they include.",
+			"default": "These starting prices cover the visit and labour. We quote for parts before fitting them.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -78,14 +80,14 @@
 			"fields": {
 				"category": {
 					"type": "string",
-					"label": "Course or category",
+					"label": "Category",
 					"default": "",
 					"description": "Items with the same one are listed together under it as a heading, in the order each is first used. Items without one come first."
 				},
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Item name",
+					"default": "Service visit",
 					"required": true,
 					"sampleDefault": true
 				},
@@ -105,57 +107,90 @@
 					"type": "string",
 					"label": "Badges",
 					"default": "",
-					"description": "Short labels such as GF, Vegan or 45 min, separated by commas."
+					"description": "Short labels such as Labour only, Weekend or 45 min, separated by commas."
+				},
+				"link": {
+					"type": "link",
+					"label": "Service page",
+					"description": "Choose a destination to make the service name a link.",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			},
 			"default": [
 				{
-					"id": "item-1",
-					"category": "First group",
-					"name": "First item",
-					"price": "$10",
-					"description": "A sentence or two about the first item.",
-					"tags": "45 min"
+					"id": "job-0",
+					"category": "Taps and sinks",
+					"name": "Replace a washer",
+					"price": "From $45",
+					"description": "Stop a drip on a single tap.",
+					"tags": "One tap",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
-					"id": "item-2",
-					"category": "First group",
-					"name": "Second item",
-					"price": "$20",
-					"description": "A sentence or two about the second item.",
-					"tags": "Online"
+					"id": "job-1",
+					"category": "Taps and sinks",
+					"name": "Fit a mixer",
+					"price": "From $95",
+					"description": "Remove the old tap and connect the new one.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
-					"id": "item-3",
-					"category": "First group",
-					"name": "Third item",
-					"price": "$30",
-					"description": "A sentence or two about the third item.",
-					"tags": ""
+					"id": "job-2",
+					"category": "Taps and sinks",
+					"name": "Change a trap",
+					"price": "From $70",
+					"description": "Remove a damaged trap and check the waste pipe.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
-					"id": "item-4",
-					"category": "Second group",
-					"name": "Fourth item",
-					"price": "$40",
-					"description": "A sentence or two about the fourth item.",
-					"tags": ""
+					"id": "job-3",
+					"category": "Drains",
+					"name": "Clear a basin",
+					"price": "From $75",
+					"description": "Clear a blockage at the basin and test the flow.",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
-					"id": "item-5",
-					"category": "Second group",
-					"name": "Fifth item",
-					"price": "$50",
-					"description": "A sentence or two about the fifth item.",
-					"tags": ""
-				},
-				{
-					"id": "item-6",
-					"category": "Second group",
-					"name": "Sixth item",
+					"id": "job-4",
+					"category": "Drains",
+					"name": "Outside drain",
 					"price": "By quote",
-					"description": "A sentence or two about the sixth item.",
-					"tags": ""
+					"description": "We need to see where we can reach the drain first.",
+					"tags": "Site visit",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "job-5",
+					"category": "Hot water",
+					"name": "Fault visit",
+					"price": "From $90",
+					"description": "Check where the hot water supply stops.",
+					"tags": "Inspection",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			],
 			"max": 100,
@@ -168,6 +203,35 @@
 			"default": "",
 			"multiline": true,
 			"description": "A short line under the items, such as what the badges mean or how to ask about allergies."
+		},
+		"openFirst": {
+			"type": "boolean",
+			"label": "Open the first category",
+			"default": true,
+			"group": "Display",
+			"description": "Every category can be opened separately. Work without a category stays visible.",
+			"rules": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					},
+					"effect": "hide"
+				},
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "columns"
+					},
+					"effect": "hide"
+				}
+			]
+		},
+		"leaders": {
+			"type": "boolean",
+			"label": "Dots between job and price",
+			"default": true,
+			"group": "Display"
 		}
 	},
 	"copyFields": [
@@ -263,7 +327,33 @@
 			"styleControls": [
 				"paddingBlock",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"rowSpace": {
+					"css": "--menu-space",
+					"kind": "number",
+					"label": "Room between jobs",
+					"description": "Vertical padding as a percentage of the regular spacing.",
+					"min": 50,
+					"max": 150,
+					"step": 10,
+					"default": 100,
+					"presets": [
+						{
+							"label": "Tight",
+							"value": 50
+						},
+						{
+							"label": "Regular",
+							"value": 100
+						},
+						{
+							"label": "Loose",
+							"value": 150
+						}
+					]
+				}
+			}
 		},
 		"name": {
 			"nodeId": "name",
@@ -297,6 +387,16 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"badge": {
+			"nodeId": "badge",
+			"label": "Service labels",
+			"styleControls": [
+				"color",
+				"border",
+				"radius",
+				"background"
+			]
 		}
 	},
 	"variantAxes": {
@@ -326,6 +426,9 @@
 				},
 				"columns": {
 					"label": "Two columns"
+				},
+				"groups": {
+					"label": "Collapsible categories"
 				}
 			}
 		}

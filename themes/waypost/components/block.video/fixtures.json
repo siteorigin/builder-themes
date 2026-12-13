@@ -7,8 +7,15 @@
 	},
 	"long-caption": {
 		"props": {
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
 			"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"caption": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+			"caption": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"poster": {
+				"assetId": "@media:alder-garden",
+				"alt": "The garden at Alder House"
+			}
 		}
 	},
 	"with-video": {
@@ -42,6 +49,186 @@
 					"minHeight": "48rem"
 				}
 			}
+		}
+	},
+	"file": {
+		"props": {
+			"url": {
+				"url": "https://example.com/garden.mp4"
+			},
+			"title": "The garden from the terrace",
+			"caption": "The garden path at dawn.",
+			"poster": {
+				"assetId": null,
+				"alt": ""
+			}
+		}
+	},
+	"loop": {
+		"props": {
+			"url": {
+				"url": "https://example.com/garden.webm"
+			},
+			"title": "The garden from the terrace",
+			"caption": "The garden path at dawn.",
+			"poster": {
+				"assetId": "@media:alder-garden",
+				"alt": "The garden at Alder House"
+			},
+			"playback": "loop"
+		}
+	},
+	"vimeo": {
+		"props": {
+			"url": {
+				"url": "https://vimeo.com/123456789"
+			},
+			"title": "The garden from the terrace",
+			"caption": "The garden path at dawn.",
+			"poster": {
+				"assetId": "@media:alder-garden",
+				"alt": "The garden at Alder House"
+			}
+		}
+	},
+	"no-poster": {
+		"props": {
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"title": "The garden from the terrace",
+			"caption": "The garden path at dawn.",
+			"poster": {
+				"assetId": null,
+				"alt": ""
+			}
+		}
+	},
+	"unsupported": {
+		"props": {
+			"url": {
+				"url": "https://example.com/tide.pdf"
+			},
+			"title": "The garden from the terrace",
+			"caption": "The garden path at dawn.",
+			"poster": {
+				"assetId": "@media:alder-garden",
+				"alt": "The garden at Alder House"
+			}
+		}
+	},
+	"transcript": {
+		"props": {
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"title": "The garden from the terrace",
+			"caption": "The garden path at dawn.",
+			"poster": {
+				"assetId": "@media:alder-garden",
+				"alt": "The garden at Alder House"
+			},
+			"transcriptLabel": "Read the commentary",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "At first light, the gate opens onto a terrace. We follow the path through the herbs and turn left for the orchard. A blackbird sings from the top of the wall."
+						}
+					]
+				}
+			]
+		}
+	},
+	"open": {
+		"props": {
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"title": "The garden from the terrace",
+			"caption": "The garden path at dawn.",
+			"poster": {
+				"assetId": "@media:alder-garden",
+				"alt": "The garden at Alder House"
+			},
+			"transcriptLabel": "",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "At first light, the gate opens onto a terrace. We follow the path through the herbs and turn left for the orchard. A blackbird sings from the top of the wall."
+						}
+					]
+				}
+			],
+			"openTranscript": true
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"empty": {
+		"props": {}
+	},
+	"long-words": {
+		"props": {
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"title": "FieldNotesFromTheNorthernEndOfThePathAtLowTideAndDuskFieldNotesFromTheNorthernEndOfThePathAtLowTideAndDuskFieldNotesFromTheNorthernEndOfThePathAtLowTideAndDusk",
+			"caption": "The garden path at dawn.",
+			"poster": {
+				"assetId": "@media:alder-garden",
+				"alt": "The garden at Alder House"
+			}
+		}
+	},
+	"rtl": {
+		"props": {
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"title": "دليل الزيارة قبل الوصول",
+			"caption": "الطريق إلى المرفأ يبدأ عند نهاية الشارع.",
+			"poster": {
+				"assetId": "@media:alder-garden",
+				"alt": "The garden at Alder House"
+			}
+		},
+		"lang": "ar"
+	},
+	"on-card": {
+		"props": {
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"title": "The garden from the terrace",
+			"caption": "The garden path at dawn.",
+			"poster": {
+				"assetId": "@media:alder-garden",
+				"alt": "The garden at Alder House"
+			}
+		},
+		"variants": {
+			"tone": "card"
+		}
+	},
+	"on-inverse": {
+		"props": {
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"title": "The garden from the terrace",
+			"caption": "The garden path at dawn.",
+			"poster": {
+				"assetId": "@media:alder-garden",
+				"alt": "The garden at Alder House"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
 		}
 	}
 }

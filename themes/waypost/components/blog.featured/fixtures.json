@@ -28,16 +28,16 @@
 					"id": "e1",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/1"
 					},
-					"title": "Roof structure complete on Block A",
+					"title": "Cladding begins on the lower floors",
 					"date": "2026-11-24",
 					"dateLabel": "24 Nov 2026",
 					"byline": "Site team",
-					"excerpt": "The last of the roof trusses went on this month, and the building is now weathertight ahead of the winter. Work moves indoors next, starting with the first-fix on the ground floor.",
+					"excerpt": "Limestone panels are going up on the lower floors. The timber details follow.",
 					"image": {
-						"assetId": "@media:sr-progress-1",
-						"alt": "The site with the groundworks complete"
+						"assetId": "@media:sr-progress-3",
+						"alt": "Stone cladding being fitted behind scaffolding"
 					},
 					"category": "Progress"
 				}
@@ -54,16 +54,16 @@
 					"id": "e1",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/1"
 					},
-					"title": "Roof structure complete on Block A",
+					"title": "Cladding begins on the lower floors",
 					"date": "2026-11-24",
 					"dateLabel": "24 Nov 2026",
 					"byline": "Site team",
-					"excerpt": "The last of the roof trusses went on this month, and the building is now weathertight ahead of the winter. Work moves indoors next, starting with the first-fix on the ground floor.",
+					"excerpt": "Limestone panels are going up on the lower floors. The timber details follow.",
 					"image": {
-						"assetId": "@media:sr-progress-1",
-						"alt": "The site with the groundworks complete"
+						"assetId": "@media:sr-progress-3",
+						"alt": "Stone cladding being fitted behind scaffolding"
 					},
 					"category": "Progress"
 				}
@@ -79,7 +79,7 @@
 					"id": "e1",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/1"
 					},
 					"title": "Roof structure complete on Block A",
 					"date": "2026-11-24",
@@ -105,16 +105,16 @@
 					"id": "e1",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/1"
 					},
-					"title": "Roof structure complete on Block A",
+					"title": "Cladding begins on the lower floors",
 					"date": "2026-11-24",
 					"dateLabel": "24 Nov 2026",
 					"byline": "Site team",
-					"excerpt": "The last of the roof trusses went on this month, and the building is now weathertight ahead of the winter. Work moves indoors next, starting with the first-fix on the ground floor.",
+					"excerpt": "Limestone panels are going up on the lower floors. The timber details follow.",
 					"image": {
-						"assetId": "@media:sr-progress-1",
-						"alt": "The site with the groundworks complete"
+						"assetId": "@media:sr-progress-3",
+						"alt": "Stone cladding being fitted behind scaffolding"
 					},
 					"category": "Progress"
 				}
@@ -130,7 +130,7 @@
 					"id": "e1",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/1"
 					},
 					"title": "A much longer entry title that runs over two or three lines to show how the words hold beside the picture",
 					"date": "2026-11-24",
@@ -138,8 +138,8 @@
 					"byline": "A contributor with a rather long name",
 					"excerpt": "A longer excerpt that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones all wrap as they should.",
 					"image": {
-						"assetId": "@media:sr-progress-1",
-						"alt": "The site with the groundworks complete"
+						"assetId": "@media:sr-progress-3",
+						"alt": "Stone cladding being fitted behind scaffolding"
 					},
 					"category": "Progress"
 				}
@@ -153,7 +153,7 @@
 					"id": "m",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/1"
 					},
 					"title": "Only a title",
 					"date": "",
@@ -177,7 +177,7 @@
 					"id": "e1",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/1"
 					},
 					"title": "اكتمل هيكل السقف في المبنى أ",
 					"date": "2026-11-24",
@@ -203,16 +203,16 @@
 					"id": "e1",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/1"
 					},
-					"title": "Roof structure complete on Block A",
+					"title": "Cladding begins on the lower floors",
 					"date": "2026-11-24",
 					"dateLabel": "24 Nov 2026",
 					"byline": "Site team",
-					"excerpt": "The last of the roof trusses went on this month, and the building is now weathertight ahead of the winter. Work moves indoors next, starting with the first-fix on the ground floor.",
+					"excerpt": "Limestone panels are going up on the lower floors. The timber details follow.",
 					"image": {
-						"assetId": "@media:sr-progress-1",
-						"alt": "The site with the groundworks complete"
+						"assetId": "@media:sr-progress-3",
+						"alt": "Stone cladding being fitted behind scaffolding"
 					},
 					"category": "Progress"
 				}
@@ -230,6 +230,235 @@
 			"cardText": {
 				"base": {
 					"maxWidth": "15em"
+				}
+			}
+		}
+	},
+	"entry-end": {
+		"props": {
+			"items": [
+				{
+					"id": "e1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update/1"
+					},
+					"title": "Cladding begins on the lower floors",
+					"date": "2026-11-24",
+					"dateLabel": "24 Nov 2026",
+					"byline": "Site team",
+					"excerpt": "Limestone panels are going up on the lower floors. The timber details follow.",
+					"image": {
+						"assetId": "@media:sr-progress-3",
+						"alt": "Stone cladding being fitted behind scaffolding"
+					},
+					"category": "Progress"
+				}
+			],
+			"showReadMore": true
+		},
+		"variants": {
+			"layout": "image-right",
+			"tone": "muted"
+		}
+	},
+	"entry-text": {
+		"props": {
+			"items": [
+				{
+					"id": "e1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update/1"
+					},
+					"title": "Cladding begins on the lower floors",
+					"date": "2026-11-24",
+					"dateLabel": "24 Nov 2026",
+					"byline": "Site team",
+					"excerpt": "Limestone panels are going up on the lower floors. The timber details follow.",
+					"image": {
+						"assetId": "@media:sr-progress-3",
+						"alt": "Stone cladding being fitted behind scaffolding"
+					},
+					"category": "Progress"
+				}
+			],
+			"showDate": false,
+			"showCategories": false,
+			"showReadMore": true,
+			"readMoreLabel": "Read about work on the quay"
+		},
+		"variants": {
+			"layout": "text",
+			"tone": "inverse"
+		}
+	},
+	"entry-title": {
+		"props": {
+			"items": [
+				{
+					"id": "e1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update/1"
+					},
+					"title": "Cladding begins on the lower floors",
+					"date": "2026-11-24",
+					"dateLabel": "24 Nov 2026",
+					"byline": "Site team",
+					"excerpt": "Limestone panels are going up on the lower floors. The timber details follow.",
+					"image": {
+						"assetId": "@media:sr-progress-3",
+						"alt": "Stone cladding being fitted behind scaffolding"
+					},
+					"category": "Progress"
+				}
+			],
+			"showAuthor": false,
+			"showDate": false,
+			"showExcerpt": false,
+			"showCategories": false
+		},
+		"variants": {
+			"layout": "image-left",
+			"tone": "default"
+		}
+	},
+	"fit": {
+		"props": {
+			"items": [
+				{
+					"id": "e1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update/1"
+					},
+					"title": "Cladding begins on the lower floors",
+					"date": "2026-11-24",
+					"dateLabel": "24 Nov 2026",
+					"byline": "Site team",
+					"excerpt": "Limestone panels are going up on the lower floors. The timber details follow.",
+					"image": {
+						"assetId": "@media:sr-progress-3",
+						"alt": "Stone cladding being fitted behind scaffolding"
+					},
+					"category": "Progress"
+				}
+			],
+			"fitPictures": true
+		},
+		"variants": {
+			"layout": "standard",
+			"tone": "default"
+		}
+	},
+	"empty-list": {
+		"props": {
+			"items": []
+		}
+	},
+	"title-missing": {
+		"props": {
+			"items": [
+				{
+					"id": "e1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update/1"
+					},
+					"title": "",
+					"date": "2026-11-24",
+					"dateLabel": "24 Nov 2026",
+					"byline": "Site team",
+					"excerpt": "Limestone panels are going up on the lower floors. The timber details follow.",
+					"image": {
+						"assetId": "@media:sr-progress-3",
+						"alt": "Stone cladding being fitted behind scaffolding"
+					},
+					"category": "Progress"
+				}
+			]
+		}
+	},
+	"missing-link": {
+		"props": {
+			"items": [
+				{
+					"id": "e1",
+					"pageLink": {
+						"type": "none",
+						"target": ""
+					},
+					"title": "Cladding begins on the lower floors",
+					"date": "2026-11-24",
+					"dateLabel": "24 Nov 2026",
+					"byline": "Site team",
+					"excerpt": "Limestone panels are going up on the lower floors. The timber details follow.",
+					"image": {
+						"assetId": "@media:sr-progress-3",
+						"alt": "Stone cladding being fitted behind scaffolding"
+					},
+					"category": "Progress"
+				}
+			]
+		}
+	},
+	"share-4": {
+		"props": {
+			"items": [
+				{
+					"id": "e1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update/1"
+					},
+					"title": "Cladding begins on the lower floors",
+					"date": "2026-11-24",
+					"dateLabel": "24 Nov 2026",
+					"byline": "Site team",
+					"excerpt": "Limestone panels are going up on the lower floors. The timber details follow.",
+					"image": {
+						"assetId": "@media:sr-progress-3",
+						"alt": "Stone cladding being fitted behind scaffolding"
+					},
+					"category": "Progress"
+				}
+			]
+		},
+		"overrides": {
+			"card": {
+				"base": {
+					"var:pictureShare": 4
+				}
+			}
+		}
+	},
+	"share-8": {
+		"props": {
+			"items": [
+				{
+					"id": "e1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update/1"
+					},
+					"title": "Cladding begins on the lower floors",
+					"date": "2026-11-24",
+					"dateLabel": "24 Nov 2026",
+					"byline": "Site team",
+					"excerpt": "Limestone panels are going up on the lower floors. The timber details follow.",
+					"image": {
+						"assetId": "@media:sr-progress-3",
+						"alt": "Stone cladding being fitted behind scaffolding"
+					},
+					"category": "Progress"
+				}
+			]
+		},
+		"overrides": {
+			"card": {
+				"base": {
+					"var:pictureShare": 8
 				}
 			}
 		}

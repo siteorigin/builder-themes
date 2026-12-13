@@ -15,7 +15,8 @@
           "link": {
             "type": "none",
             "target": ""
-          }
+          },
+          "action": "image"
         },
         {
           "id": "item-2",
@@ -27,7 +28,8 @@
           "link": {
             "type": "url",
             "target": "https://example.com/1"
-          }
+          },
+          "action": "link"
         },
         {
           "id": "item-3",
@@ -39,7 +41,8 @@
           "link": {
             "type": "none",
             "target": ""
-          }
+          },
+          "action": "image"
         },
         {
           "id": "item-4",
@@ -51,7 +54,8 @@
           "link": {
             "type": "none",
             "target": ""
-          }
+          },
+          "action": "image"
         },
         {
           "id": "item-5",
@@ -63,7 +67,8 @@
           "link": {
             "type": "none",
             "target": ""
-          }
+          },
+          "action": "image"
         },
         {
           "id": "item-6",
@@ -75,7 +80,8 @@
           "link": {
             "type": "none",
             "target": ""
-          }
+          },
+          "action": "image"
         }
       ]
     }
@@ -99,7 +105,8 @@
           "link": {
             "type": "none",
             "target": ""
-          }
+          },
+          "action": "image"
         },
         {
           "id": "item-2",
@@ -111,7 +118,8 @@
           "link": {
             "type": "url",
             "target": "https://example.com/1"
-          }
+          },
+          "action": "link"
         },
         {
           "id": "item-3",
@@ -123,7 +131,8 @@
           "link": {
             "type": "none",
             "target": ""
-          }
+          },
+          "action": "image"
         },
         {
           "id": "item-4",
@@ -135,7 +144,8 @@
           "link": {
             "type": "none",
             "target": ""
-          }
+          },
+          "action": "image"
         },
         {
           "id": "item-5",
@@ -147,7 +157,8 @@
           "link": {
             "type": "none",
             "target": ""
-          }
+          },
+          "action": "image"
         },
         {
           "id": "item-6",
@@ -159,7 +170,8 @@
           "link": {
             "type": "none",
             "target": ""
-          }
+          },
+          "action": "image"
         }
       ]
     }
@@ -183,7 +195,8 @@
           "link": {
             "type": "none",
             "target": ""
-          }
+          },
+          "action": "image"
         },
         {
           "id": "item-2",
@@ -195,7 +208,8 @@
           "link": {
             "type": "url",
             "target": "https://example.com/1"
-          }
+          },
+          "action": "link"
         },
         {
           "id": "item-3",
@@ -207,7 +221,8 @@
           "link": {
             "type": "none",
             "target": ""
-          }
+          },
+          "action": "image"
         },
         {
           "id": "item-4",
@@ -219,7 +234,8 @@
           "link": {
             "type": "none",
             "target": ""
-          }
+          },
+          "action": "image"
         },
         {
           "id": "item-5",
@@ -231,7 +247,8 @@
           "link": {
             "type": "none",
             "target": ""
-          }
+          },
+          "action": "image"
         },
         {
           "id": "item-6",
@@ -243,7 +260,8 @@
           "link": {
             "type": "none",
             "target": ""
-          }
+          },
+          "action": "image"
         }
       ]
     }
@@ -267,7 +285,8 @@
           "link": {
             "type": "none",
             "target": ""
-          }
+          },
+          "action": "image"
         },
         {
           "id": "item-2",
@@ -279,7 +298,8 @@
           "link": {
             "type": "url",
             "target": "https://example.com/1"
-          }
+          },
+          "action": "link"
         },
         {
           "id": "item-3",
@@ -291,7 +311,8 @@
           "link": {
             "type": "none",
             "target": ""
-          }
+          },
+          "action": "image"
         },
         {
           "id": "item-4",
@@ -303,7 +324,8 @@
           "link": {
             "type": "none",
             "target": ""
-          }
+          },
+          "action": "image"
         },
         {
           "id": "item-5",
@@ -315,7 +337,8 @@
           "link": {
             "type": "none",
             "target": ""
-          }
+          },
+          "action": "image"
         },
         {
           "id": "item-6",
@@ -327,7 +350,8 @@
           "link": {
             "type": "none",
             "target": ""
-          }
+          },
+          "action": "image"
         }
       ]
     }
@@ -351,7 +375,8 @@
           "link": {
             "type": "none",
             "target": ""
-          }
+          },
+          "action": "image"
         },
         {
           "id": "item-2",
@@ -363,7 +388,8 @@
           "link": {
             "type": "url",
             "target": "https://example.com/1"
-          }
+          },
+          "action": "link"
         },
         {
           "id": "item-3",
@@ -375,7 +401,8 @@
           "link": {
             "type": "none",
             "target": ""
-          }
+          },
+          "action": "image"
         },
         {
           "id": "item-4",
@@ -387,7 +414,8 @@
           "link": {
             "type": "none",
             "target": ""
-          }
+          },
+          "action": "image"
         },
         {
           "id": "item-5",
@@ -399,7 +427,8 @@
           "link": {
             "type": "none",
             "target": ""
-          }
+          },
+          "action": "image"
         },
         {
           "id": "item-6",
@@ -411,7 +440,8 @@
           "link": {
             "type": "none",
             "target": ""
-          }
+          },
+          "action": "image"
         }
       ]
     }
@@ -432,7 +462,8 @@
           "link": {
             "type": "none",
             "target": ""
-          }
+          },
+          "action": "image"
         },
         {
           "id": "item-2",
@@ -444,7 +475,8 @@
           "link": {
             "type": "url",
             "target": "https://example.com/1"
-          }
+          },
+          "action": "link"
         },
         {
           "id": "item-3",
@@ -456,7 +488,8 @@
           "link": {
             "type": "none",
             "target": ""
-          }
+          },
+          "action": "image"
         },
         {
           "id": "item-4",
@@ -468,7 +501,8 @@
           "link": {
             "type": "none",
             "target": ""
-          }
+          },
+          "action": "image"
         },
         {
           "id": "item-5",
@@ -480,7 +514,8 @@
           "link": {
             "type": "none",
             "target": ""
-          }
+          },
+          "action": "image"
         },
         {
           "id": "item-6",
@@ -492,7 +527,8 @@
           "link": {
             "type": "none",
             "target": ""
-          }
+          },
+          "action": "image"
         },
         {
           "id": "item-7",
@@ -504,7 +540,8 @@
           "link": {
             "type": "none",
             "target": ""
-          }
+          },
+          "action": "image"
         },
         {
           "id": "item-8",
@@ -516,7 +553,8 @@
           "link": {
             "type": "none",
             "target": ""
-          }
+          },
+          "action": "image"
         }
       ]
     }
@@ -537,7 +575,8 @@
           "link": {
             "type": "none",
             "target": ""
-          }
+          },
+          "action": "image"
         }
       ]
     }
@@ -555,7 +594,8 @@
           "link": {
             "type": "none",
             "target": ""
-          }
+          },
+          "action": "image"
         },
         {
           "id": "item-2",
@@ -567,7 +607,8 @@
           "link": {
             "type": "url",
             "target": "https://example.com/1"
-          }
+          },
+          "action": "link"
         },
         {
           "id": "item-3",
@@ -579,7 +620,8 @@
           "link": {
             "type": "none",
             "target": ""
-          }
+          },
+          "action": "image"
         },
         {
           "id": "item-4",
@@ -591,16 +633,1218 @@
           "link": {
             "type": "none",
             "target": ""
-          }
+          },
+          "action": "image"
         }
       ]
     }
   },
-  "empty": {
+  "intro-only": {
     "props": {
       "heading": "A heading for this section",
       "lead": "A sentence or two that introduces this section.",
       "slides": []
+    }
+  },
+  "empty": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "slides": []
+    }
+  },
+  "square": {
+    "props": {
+      "slides": [
+        {
+          "id": "item-1",
+          "image": {
+            "assetId": "@media:bus-shelter",
+            "alt": "A red-framed bus shelter at dusk"
+          },
+          "caption": "The stop on Mill Road at dusk.",
+          "link": {
+            "type": "none",
+            "target": ""
+          },
+          "action": "image"
+        },
+        {
+          "id": "item-2",
+          "image": {
+            "assetId": "@media:door-handles",
+            "alt": "Brass door handles and keys"
+          },
+          "caption": "Handles and keys from the shop beside it.",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/1"
+          },
+          "action": "link"
+        },
+        {
+          "id": "item-3",
+          "image": {
+            "assetId": "@media:map-desk",
+            "alt": "A paper map on a desk"
+          },
+          "caption": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          },
+          "action": "image"
+        },
+        {
+          "id": "item-4",
+          "image": {
+            "assetId": "@media:market-morning",
+            "alt": "An empty market square at dawn"
+          },
+          "caption": "The market square before the stalls arrive, with a caption long enough to run onto a second line in a narrow column.",
+          "link": {
+            "type": "none",
+            "target": ""
+          },
+          "action": "image"
+        },
+        {
+          "id": "item-5",
+          "image": {
+            "assetId": "@media:bus-shelter",
+            "alt": "A red-framed bus shelter at dusk"
+          },
+          "caption": "The stop again, a week later.",
+          "link": {
+            "type": "none",
+            "target": ""
+          },
+          "action": "image"
+        },
+        {
+          "id": "item-6",
+          "image": {
+            "assetId": "@media:door-handles",
+            "alt": "Brass door handles and keys"
+          },
+          "caption": "The door handles once more, in the morning light.",
+          "link": {
+            "type": "none",
+            "target": ""
+          },
+          "action": "image"
+        }
+      ],
+      "imageShape": "square",
+      "showNumbers": true
+    },
+    "variants": {
+      "layout": "default",
+      "tone": "default"
+    }
+  },
+  "wide": {
+    "props": {
+      "slides": [
+        {
+          "id": "item-1",
+          "image": {
+            "assetId": "@media:bus-shelter",
+            "alt": "A red-framed bus shelter at dusk"
+          },
+          "caption": "The stop on Mill Road at dusk.",
+          "link": {
+            "type": "none",
+            "target": ""
+          },
+          "action": "image"
+        },
+        {
+          "id": "item-2",
+          "image": {
+            "assetId": "@media:door-handles",
+            "alt": "Brass door handles and keys"
+          },
+          "caption": "Handles and keys from the shop beside it.",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/1"
+          },
+          "action": "link"
+        }
+      ],
+      "imageShape": "wide"
+    },
+    "variants": {
+      "layout": "default",
+      "tone": "inverse"
+    }
+  },
+  "uncropped": {
+    "props": {
+      "slides": [
+        {
+          "id": "item-1",
+          "image": {
+            "assetId": "@media:bus-shelter",
+            "alt": "A red-framed bus shelter at dusk"
+          },
+          "caption": "The stop on Mill Road at dusk.",
+          "link": {
+            "type": "none",
+            "target": ""
+          },
+          "action": "image"
+        },
+        {
+          "id": "item-2",
+          "image": {
+            "assetId": "@media:door-handles",
+            "alt": "Brass door handles and keys"
+          },
+          "caption": "Handles and keys from the shop beside it.",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/1"
+          },
+          "action": "link"
+        },
+        {
+          "id": "item-3",
+          "image": {
+            "assetId": "@media:map-desk",
+            "alt": "A paper map on a desk"
+          },
+          "caption": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          },
+          "action": "image"
+        },
+        {
+          "id": "item-4",
+          "image": {
+            "assetId": "@media:market-morning",
+            "alt": "An empty market square at dawn"
+          },
+          "caption": "The market square before the stalls arrive, with a caption long enough to run onto a second line in a narrow column.",
+          "link": {
+            "type": "none",
+            "target": ""
+          },
+          "action": "image"
+        },
+        {
+          "id": "item-5",
+          "image": {
+            "assetId": "@media:bus-shelter",
+            "alt": "A red-framed bus shelter at dusk"
+          },
+          "caption": "The stop again, a week later.",
+          "link": {
+            "type": "none",
+            "target": ""
+          },
+          "action": "image"
+        },
+        {
+          "id": "item-6",
+          "image": {
+            "assetId": "@media:door-handles",
+            "alt": "Brass door handles and keys"
+          },
+          "caption": "The door handles once more, in the morning light.",
+          "link": {
+            "type": "none",
+            "target": ""
+          },
+          "action": "image"
+        }
+      ],
+      "imageShape": "original"
+    },
+    "variants": {
+      "layout": "default",
+      "tone": "muted"
+    }
+  },
+  "tall": {
+    "props": {
+      "slides": [
+        {
+          "id": "item-1",
+          "image": {
+            "assetId": "@media:bus-shelter",
+            "alt": "A red-framed bus shelter at dusk"
+          },
+          "caption": "The stop on Mill Road at dusk.",
+          "link": {
+            "type": "none",
+            "target": ""
+          },
+          "action": "image"
+        },
+        {
+          "id": "item-2",
+          "image": {
+            "assetId": "@media:door-handles",
+            "alt": "Brass door handles and keys"
+          },
+          "caption": "Handles and keys from the shop beside it.",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/1"
+          },
+          "action": "link"
+        },
+        {
+          "id": "item-3",
+          "image": {
+            "assetId": "@media:map-desk",
+            "alt": "A paper map on a desk"
+          },
+          "caption": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          },
+          "action": "image"
+        }
+      ],
+      "imageShape": "portrait"
+    },
+    "variants": {
+      "layout": "default",
+      "tone": "default"
+    }
+  },
+  "jackets": {
+    "props": {
+      "slides": [
+        {
+          "id": "item-1",
+          "image": {
+            "assetId": "@media:book-salt-ledger",
+            "alt": "Cover of The Salt Ledger"
+          },
+          "caption": "The Salt Ledger",
+          "link": {
+            "type": "none",
+            "target": ""
+          },
+          "action": "image"
+        },
+        {
+          "id": "item-2",
+          "image": {
+            "assetId": "@media:cover-night-window",
+            "alt": "Cover of A Lamp in the Next Room"
+          },
+          "caption": "A Lamp in the Next Room",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/1"
+          },
+          "action": "link"
+        },
+        {
+          "id": "item-3",
+          "image": {
+            "assetId": "@media:cover-small-weather",
+            "alt": "Cover of Small Weather"
+          },
+          "caption": "Small Weather",
+          "link": {
+            "type": "none",
+            "target": ""
+          },
+          "action": "image"
+        }
+      ],
+      "imageShape": "book",
+      "showWholeImage": true
+    },
+    "variants": {
+      "layout": "default",
+      "tone": "default"
+    }
+  },
+  "max-pictures": {
+    "props": {
+      "slides": [
+        {
+          "id": "frame-0",
+          "image": {
+            "assetId": "@media:bus-shelter",
+            "alt": "A red-framed bus shelter at dusk"
+          },
+          "caption": "The stop on Mill Road at dusk.",
+          "link": {
+            "type": "none",
+            "target": ""
+          },
+          "action": "image"
+        },
+        {
+          "id": "frame-1",
+          "image": {
+            "assetId": "@media:door-handles",
+            "alt": "Brass door handles and keys"
+          },
+          "caption": "Handles and keys from the shop beside it.",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/1"
+          },
+          "action": "link"
+        },
+        {
+          "id": "frame-2",
+          "image": {
+            "assetId": "@media:map-desk",
+            "alt": "A paper map on a desk"
+          },
+          "caption": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          },
+          "action": "image"
+        },
+        {
+          "id": "frame-3",
+          "image": {
+            "assetId": "@media:market-morning",
+            "alt": "An empty market square at dawn"
+          },
+          "caption": "The market square before the stalls arrive, with a caption long enough to run onto a second line in a narrow column.",
+          "link": {
+            "type": "none",
+            "target": ""
+          },
+          "action": "image"
+        },
+        {
+          "id": "frame-4",
+          "image": {
+            "assetId": "@media:bus-shelter",
+            "alt": "A red-framed bus shelter at dusk"
+          },
+          "caption": "The stop again, a week later.",
+          "link": {
+            "type": "none",
+            "target": ""
+          },
+          "action": "image"
+        },
+        {
+          "id": "frame-5",
+          "image": {
+            "assetId": "@media:door-handles",
+            "alt": "Brass door handles and keys"
+          },
+          "caption": "The door handles once more, in the morning light.",
+          "link": {
+            "type": "none",
+            "target": ""
+          },
+          "action": "image"
+        },
+        {
+          "id": "frame-6",
+          "image": {
+            "assetId": "@media:bus-shelter",
+            "alt": "A red-framed bus shelter at dusk"
+          },
+          "caption": "The stop on Mill Road at dusk.",
+          "link": {
+            "type": "none",
+            "target": ""
+          },
+          "action": "image"
+        },
+        {
+          "id": "frame-7",
+          "image": {
+            "assetId": "@media:door-handles",
+            "alt": "Brass door handles and keys"
+          },
+          "caption": "Handles and keys from the shop beside it.",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/1"
+          },
+          "action": "link"
+        },
+        {
+          "id": "frame-8",
+          "image": {
+            "assetId": "@media:map-desk",
+            "alt": "A paper map on a desk"
+          },
+          "caption": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          },
+          "action": "image"
+        },
+        {
+          "id": "frame-9",
+          "image": {
+            "assetId": "@media:market-morning",
+            "alt": "An empty market square at dawn"
+          },
+          "caption": "The market square before the stalls arrive, with a caption long enough to run onto a second line in a narrow column.",
+          "link": {
+            "type": "none",
+            "target": ""
+          },
+          "action": "image"
+        },
+        {
+          "id": "frame-10",
+          "image": {
+            "assetId": "@media:bus-shelter",
+            "alt": "A red-framed bus shelter at dusk"
+          },
+          "caption": "The stop again, a week later.",
+          "link": {
+            "type": "none",
+            "target": ""
+          },
+          "action": "image"
+        },
+        {
+          "id": "frame-11",
+          "image": {
+            "assetId": "@media:door-handles",
+            "alt": "Brass door handles and keys"
+          },
+          "caption": "The door handles once more, in the morning light.",
+          "link": {
+            "type": "none",
+            "target": ""
+          },
+          "action": "image"
+        },
+        {
+          "id": "frame-12",
+          "image": {
+            "assetId": "@media:bus-shelter",
+            "alt": "A red-framed bus shelter at dusk"
+          },
+          "caption": "The stop on Mill Road at dusk.",
+          "link": {
+            "type": "none",
+            "target": ""
+          },
+          "action": "image"
+        },
+        {
+          "id": "frame-13",
+          "image": {
+            "assetId": "@media:door-handles",
+            "alt": "Brass door handles and keys"
+          },
+          "caption": "Handles and keys from the shop beside it.",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/1"
+          },
+          "action": "link"
+        },
+        {
+          "id": "frame-14",
+          "image": {
+            "assetId": "@media:map-desk",
+            "alt": "A paper map on a desk"
+          },
+          "caption": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          },
+          "action": "image"
+        },
+        {
+          "id": "frame-15",
+          "image": {
+            "assetId": "@media:market-morning",
+            "alt": "An empty market square at dawn"
+          },
+          "caption": "The market square before the stalls arrive, with a caption long enough to run onto a second line in a narrow column.",
+          "link": {
+            "type": "none",
+            "target": ""
+          },
+          "action": "image"
+        },
+        {
+          "id": "frame-16",
+          "image": {
+            "assetId": "@media:bus-shelter",
+            "alt": "A red-framed bus shelter at dusk"
+          },
+          "caption": "The stop again, a week later.",
+          "link": {
+            "type": "none",
+            "target": ""
+          },
+          "action": "image"
+        },
+        {
+          "id": "frame-17",
+          "image": {
+            "assetId": "@media:door-handles",
+            "alt": "Brass door handles and keys"
+          },
+          "caption": "The door handles once more, in the morning light.",
+          "link": {
+            "type": "none",
+            "target": ""
+          },
+          "action": "image"
+        },
+        {
+          "id": "frame-18",
+          "image": {
+            "assetId": "@media:bus-shelter",
+            "alt": "A red-framed bus shelter at dusk"
+          },
+          "caption": "The stop on Mill Road at dusk.",
+          "link": {
+            "type": "none",
+            "target": ""
+          },
+          "action": "image"
+        },
+        {
+          "id": "frame-19",
+          "image": {
+            "assetId": "@media:door-handles",
+            "alt": "Brass door handles and keys"
+          },
+          "caption": "Handles and keys from the shop beside it.",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/1"
+          },
+          "action": "link"
+        },
+        {
+          "id": "frame-20",
+          "image": {
+            "assetId": "@media:map-desk",
+            "alt": "A paper map on a desk"
+          },
+          "caption": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          },
+          "action": "image"
+        },
+        {
+          "id": "frame-21",
+          "image": {
+            "assetId": "@media:market-morning",
+            "alt": "An empty market square at dawn"
+          },
+          "caption": "The market square before the stalls arrive, with a caption long enough to run onto a second line in a narrow column.",
+          "link": {
+            "type": "none",
+            "target": ""
+          },
+          "action": "image"
+        },
+        {
+          "id": "frame-22",
+          "image": {
+            "assetId": "@media:bus-shelter",
+            "alt": "A red-framed bus shelter at dusk"
+          },
+          "caption": "The stop again, a week later.",
+          "link": {
+            "type": "none",
+            "target": ""
+          },
+          "action": "image"
+        },
+        {
+          "id": "frame-23",
+          "image": {
+            "assetId": "@media:door-handles",
+            "alt": "Brass door handles and keys"
+          },
+          "caption": "The door handles once more, in the morning light.",
+          "link": {
+            "type": "none",
+            "target": ""
+          },
+          "action": "image"
+        }
+      ],
+      "showNumbers": true
+    },
+    "variants": {
+      "layout": "default",
+      "tone": "default"
+    }
+  },
+  "blank": {
+    "props": {
+      "slides": [
+        {
+          "id": "item-1",
+          "image": {
+            "assetId": null,
+            "alt": ""
+          },
+          "caption": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          },
+          "action": "image"
+        },
+        {
+          "id": "item-2",
+          "image": {
+            "assetId": "@media:door-handles",
+            "alt": "Brass door handles and keys"
+          },
+          "caption": "Handles and keys from the shop beside it.",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/1"
+          },
+          "action": "link"
+        },
+        {
+          "id": "item-3",
+          "image": {
+            "assetId": "@media:map-desk",
+            "alt": "A paper map on a desk"
+          },
+          "caption": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          },
+          "action": "image"
+        }
+      ]
+    },
+    "variants": {
+      "layout": "default",
+      "tone": "default"
+    }
+  },
+  "missing-art": {
+    "props": {
+      "slides": [
+        {
+          "id": "item-1",
+          "image": {
+            "assetId": "@media:bus-shelter",
+            "alt": "A red-framed bus shelter at dusk"
+          },
+          "caption": "The stop on Mill Road at dusk.",
+          "link": {
+            "type": "none",
+            "target": ""
+          },
+          "action": "image"
+        },
+        {
+          "id": "item-2",
+          "image": {
+            "assetId": null,
+            "alt": ""
+          },
+          "caption": "Handles and keys from the shop beside it.",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/1"
+          },
+          "action": "link"
+        },
+        {
+          "id": "item-3",
+          "image": {
+            "assetId": "@media:map-desk",
+            "alt": "A paper map on a desk"
+          },
+          "caption": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          },
+          "action": "image"
+        }
+      ]
+    },
+    "variants": {
+      "layout": "default",
+      "tone": "default"
+    }
+  },
+  "no-action": {
+    "props": {
+      "slides": [
+        {
+          "id": "item-1",
+          "image": {
+            "assetId": "@media:bus-shelter",
+            "alt": "A red-framed bus shelter at dusk"
+          },
+          "caption": "The stop on Mill Road at dusk.",
+          "link": {
+            "type": "none",
+            "target": ""
+          },
+          "action": "none"
+        },
+        {
+          "id": "item-2",
+          "image": {
+            "assetId": "@media:door-handles",
+            "alt": "Brass door handles and keys"
+          },
+          "caption": "Handles and keys from the shop beside it.",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/1"
+          },
+          "action": "none"
+        }
+      ]
+    },
+    "variants": {
+      "layout": "default",
+      "tone": "default"
+    }
+  },
+  "missing-link": {
+    "props": {
+      "slides": [
+        {
+          "id": "item-1",
+          "image": {
+            "assetId": "@media:bus-shelter",
+            "alt": "A red-framed bus shelter at dusk"
+          },
+          "caption": "The stop on Mill Road at dusk.",
+          "link": {
+            "type": "none",
+            "target": ""
+          },
+          "action": "link"
+        }
+      ]
+    },
+    "variants": {
+      "layout": "default",
+      "tone": "default"
+    }
+  },
+  "missing-label": {
+    "props": {
+      "slides": [
+        {
+          "id": "item-1",
+          "image": {
+            "assetId": "@media:bus-shelter",
+            "alt": "",
+            "decorative": true
+          },
+          "caption": "",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/door"
+          },
+          "action": "link"
+        }
+      ]
+    },
+    "variants": {
+      "layout": "default",
+      "tone": "default"
+    }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "slides": [
+        {
+          "id": "item-1",
+          "image": {
+            "assetId": "@media:bus-shelter",
+            "alt": "A red-framed bus shelter at dusk"
+          },
+          "caption": "المحطة",
+          "link": {
+            "type": "none",
+            "target": ""
+          },
+          "action": "image"
+        },
+        {
+          "id": "item-2",
+          "image": {
+            "assetId": "@media:door-handles",
+            "alt": "Brass door handles and keys"
+          },
+          "caption": "مقابض الأبواب",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/1"
+          },
+          "action": "image"
+        },
+        {
+          "id": "item-3",
+          "image": {
+            "assetId": "@media:map-desk",
+            "alt": "A paper map on a desk"
+          },
+          "caption": "الخريطة",
+          "link": {
+            "type": "none",
+            "target": ""
+          },
+          "action": "image"
+        },
+        {
+          "id": "item-4",
+          "image": {
+            "assetId": "@media:market-morning",
+            "alt": "An empty market square at dawn"
+          },
+          "caption": "السوق",
+          "link": {
+            "type": "none",
+            "target": ""
+          },
+          "action": "image"
+        }
+      ],
+      "heading": "من الحي",
+      "lead": "",
+      "eyebrow": "",
+      "showNumbers": true
+    },
+    "variants": {
+      "layout": "default",
+      "tone": "default"
+    }
+  },
+  "single": {
+    "props": {
+      "slides": [
+        {
+          "id": "item-1",
+          "image": {
+            "assetId": "@media:bus-shelter",
+            "alt": "A red-framed bus shelter at dusk"
+          },
+          "caption": "The stop on Mill Road at dusk.",
+          "link": {
+            "type": "none",
+            "target": ""
+          },
+          "action": "image"
+        }
+      ],
+      "eyebrow": "",
+      "heading": "",
+      "lead": ""
+    },
+    "variants": {
+      "layout": "default",
+      "tone": "default"
+    }
+  },
+  "no-peek": {
+    "props": {
+      "slides": [
+        {
+          "id": "item-1",
+          "image": {
+            "assetId": "@media:bus-shelter",
+            "alt": "A red-framed bus shelter at dusk"
+          },
+          "caption": "The stop on Mill Road at dusk.",
+          "link": {
+            "type": "none",
+            "target": ""
+          },
+          "action": "image"
+        },
+        {
+          "id": "item-2",
+          "image": {
+            "assetId": "@media:door-handles",
+            "alt": "Brass door handles and keys"
+          },
+          "caption": "Handles and keys from the shop beside it.",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/1"
+          },
+          "action": "link"
+        },
+        {
+          "id": "item-3",
+          "image": {
+            "assetId": "@media:map-desk",
+            "alt": "A paper map on a desk"
+          },
+          "caption": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          },
+          "action": "image"
+        },
+        {
+          "id": "item-4",
+          "image": {
+            "assetId": "@media:market-morning",
+            "alt": "An empty market square at dawn"
+          },
+          "caption": "The market square before the stalls arrive, with a caption long enough to run onto a second line in a narrow column.",
+          "link": {
+            "type": "none",
+            "target": ""
+          },
+          "action": "image"
+        },
+        {
+          "id": "item-5",
+          "image": {
+            "assetId": "@media:bus-shelter",
+            "alt": "A red-framed bus shelter at dusk"
+          },
+          "caption": "The stop again, a week later.",
+          "link": {
+            "type": "none",
+            "target": ""
+          },
+          "action": "image"
+        },
+        {
+          "id": "item-6",
+          "image": {
+            "assetId": "@media:door-handles",
+            "alt": "Brass door handles and keys"
+          },
+          "caption": "The door handles once more, in the morning light.",
+          "link": {
+            "type": "none",
+            "target": ""
+          },
+          "action": "image"
+        }
+      ],
+      "peek": false
+    },
+    "variants": {
+      "layout": "default",
+      "tone": "default"
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:slideGap": 0
+        }
+      }
+    }
+  },
+  "wide-gutter": {
+    "props": {
+      "slides": [
+        {
+          "id": "item-1",
+          "image": {
+            "assetId": "@media:bus-shelter",
+            "alt": "A red-framed bus shelter at dusk"
+          },
+          "caption": "The stop on Mill Road at dusk.",
+          "link": {
+            "type": "none",
+            "target": ""
+          },
+          "action": "image"
+        },
+        {
+          "id": "item-2",
+          "image": {
+            "assetId": "@media:door-handles",
+            "alt": "Brass door handles and keys"
+          },
+          "caption": "Handles and keys from the shop beside it.",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/1"
+          },
+          "action": "link"
+        },
+        {
+          "id": "item-3",
+          "image": {
+            "assetId": "@media:map-desk",
+            "alt": "A paper map on a desk"
+          },
+          "caption": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          },
+          "action": "image"
+        },
+        {
+          "id": "item-4",
+          "image": {
+            "assetId": "@media:market-morning",
+            "alt": "An empty market square at dawn"
+          },
+          "caption": "The market square before the stalls arrive, with a caption long enough to run onto a second line in a narrow column.",
+          "link": {
+            "type": "none",
+            "target": ""
+          },
+          "action": "image"
+        },
+        {
+          "id": "item-5",
+          "image": {
+            "assetId": "@media:bus-shelter",
+            "alt": "A red-framed bus shelter at dusk"
+          },
+          "caption": "The stop again, a week later.",
+          "link": {
+            "type": "none",
+            "target": ""
+          },
+          "action": "image"
+        },
+        {
+          "id": "item-6",
+          "image": {
+            "assetId": "@media:door-handles",
+            "alt": "Brass door handles and keys"
+          },
+          "caption": "The door handles once more, in the morning light.",
+          "link": {
+            "type": "none",
+            "target": ""
+          },
+          "action": "image"
+        }
+      ]
+    },
+    "variants": {
+      "layout": "two-columns",
+      "tone": "default"
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:slideGap": 2
+        }
+      }
+    }
+  },
+  "long-slides": {
+    "props": {
+      "slides": [
+        {
+          "id": "item-1",
+          "image": {
+            "assetId": "@media:bus-shelter",
+            "alt": "A red-framed bus shelter at dusk"
+          },
+          "caption": "A particularly long caption for the stop with a bench and a roof on Mill Road. The stop on Mill Road at dusk.",
+          "link": {
+            "type": "none",
+            "target": ""
+          },
+          "action": "image"
+        },
+        {
+          "id": "item-2",
+          "image": {
+            "assetId": "@media:door-handles",
+            "alt": "Brass door handles and keys"
+          },
+          "caption": "A particularly long caption for the stop with a bench and a roof on Mill Road. Handles and keys from the shop beside it.",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/1"
+          },
+          "action": "link"
+        },
+        {
+          "id": "item-3",
+          "image": {
+            "assetId": "@media:map-desk",
+            "alt": "A paper map on a desk"
+          },
+          "caption": "A particularly long caption for the stop with a bench and a roof on Mill Road. ",
+          "link": {
+            "type": "none",
+            "target": ""
+          },
+          "action": "image"
+        },
+        {
+          "id": "item-4",
+          "image": {
+            "assetId": "@media:market-morning",
+            "alt": "An empty market square at dawn"
+          },
+          "caption": "A particularly long caption for the stop with a bench and a roof on Mill Road. The market square before the stalls arrive, with a caption long enough to run onto a second line in a narrow column.",
+          "link": {
+            "type": "none",
+            "target": ""
+          },
+          "action": "image"
+        },
+        {
+          "id": "item-5",
+          "image": {
+            "assetId": "@media:bus-shelter",
+            "alt": "A red-framed bus shelter at dusk"
+          },
+          "caption": "A particularly long caption for the stop with a bench and a roof on Mill Road. The stop again, a week later.",
+          "link": {
+            "type": "none",
+            "target": ""
+          },
+          "action": "image"
+        },
+        {
+          "id": "item-6",
+          "image": {
+            "assetId": "@media:door-handles",
+            "alt": "Brass door handles and keys"
+          },
+          "caption": "A particularly long caption for the stop with a bench and a roof on Mill Road. The door handles once more, in the morning light.",
+          "link": {
+            "type": "none",
+            "target": ""
+          },
+          "action": "image"
+        }
+      ]
+    },
+    "variants": {
+      "layout": "one-column",
+      "tone": "default"
     }
   }
 }

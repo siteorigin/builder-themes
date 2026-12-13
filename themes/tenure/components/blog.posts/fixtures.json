@@ -1,19 +1,171 @@
 {
 	"text-only": {
 		"props": {
-			"eyebrow": "From the office",
-			"heading": "Recent notes",
+			"handpicked": true,
+			"selection": [
+				{
+					"id": "item-1",
+					"category": "The first conversation",
+					"title": "What should you ask a planner?",
+					"excerpt": "A list of questions to take with you, from who will look after the work to how you will pay for it.",
+					"image": {
+						"assetId": "@media:two-chairs",
+						"alt": "A burgundy armchair and a tan leather one turned towards each other at a small round table with an open notebook and two cups of tea, in morning light from tall windows"
+					},
+					"byline": "Mira Desai",
+					"dateLabel": "16 May",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-1"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Several pensions, one retirement date",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-2"
+					},
+					"byline": "Samuel Lane"
+				},
+				{
+					"id": "item-3",
+					"category": "Business",
+					"title": "Before you sell the company",
+					"excerpt": "Three conversations to have with the people who run the business with you.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"byline": "Eleanor Harrow",
+					"dateLabel": "",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-3"
+					}
+				}
+			],
+			"eyebrow": "Insights",
+			"heading": "Questions from the meeting room",
 			"lead": "",
-			"count": 6
+			"archiveLabel": "All insights",
+			"archiveLink": {
+				"type": "url",
+				"target": "https://example.com/insights"
+			},
+			"showReadMore": true
 		},
 		"variants": {
-			"layout": "text"
+			"layout": "text",
+			"tone": "default"
 		}
 	},
 	"grid": {
 		"props": {
-			"count": 6,
-			"showReadMore": true
+			"handpicked": true,
+			"selection": [
+				{
+					"id": "item-1",
+					"category": "The first conversation",
+					"title": "What should you ask a planner?",
+					"excerpt": "A list of questions to take with you, from who will look after the work to how you will pay for it.",
+					"image": {
+						"assetId": "@media:two-chairs",
+						"alt": "A burgundy armchair and a tan leather one turned towards each other at a small round table with an open notebook and two cups of tea, in morning light from tall windows"
+					},
+					"byline": "Mira Desai",
+					"dateLabel": "16 May",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-1"
+					}
+				},
+				{
+					"id": "item-2",
+					"category": "Retirement",
+					"title": "Several pensions, one retirement date",
+					"excerpt": "Start with a list of previous employers. Then find out where each pension is held.",
+					"image": {
+						"assetId": "@media:coastal-path",
+						"alt": "A wooden boardwalk winding through golden dune grasses towards the sea at dusk"
+					},
+					"byline": "Samuel Lane",
+					"dateLabel": "29 April",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-2"
+					}
+				},
+				{
+					"id": "item-3",
+					"category": "Business",
+					"title": "Before you sell the company",
+					"excerpt": "Three conversations to have with the people who run the business with you.",
+					"image": {
+						"assetId": "@media:joinery-workshop",
+						"alt": "A family joinery workshop with stacked timber, a workbench and a half-finished chair"
+					},
+					"byline": "Eleanor Harrow",
+					"dateLabel": "12 April",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-3"
+					}
+				},
+				{
+					"id": "item-4",
+					"category": "Families",
+					"title": "A home for your papers",
+					"excerpt": "How one family keeps track of its records and who to call when a document goes missing.",
+					"image": {
+						"assetId": "@media:records-room",
+						"alt": "Archive boxes on oak shelves with a brass lamp and a ribbon-tied bundle of papers"
+					},
+					"byline": "Mira Desai",
+					"dateLabel": "5 March",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-4"
+					}
+				},
+				{
+					"id": "item-5",
+					"category": "Family office",
+					"title": "What is missing from the report?",
+					"excerpt": "Look for changes in the family’s plans alongside the changes in each holding.",
+					"image": {
+						"assetId": "@media:quarterly-letter",
+						"alt": "An open bound report, a letter, glasses and a pen in the light of a brass lamp on a dark stone table"
+					},
+					"byline": "Fiona Calder",
+					"dateLabel": "18 February",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-5"
+					}
+				},
+				{
+					"id": "item-6",
+					"category": "Investing",
+					"title": "How we write our quarterly letter",
+					"excerpt": "A note on the questions we bring to the investment meeting.",
+					"image": {
+						"assetId": "@media:reading-corner",
+						"alt": "A leather wing chair beside a lit standard lamp and a window at dusk"
+					},
+					"byline": "Fiona Calder",
+					"dateLabel": "30 January",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-6"
+					}
+				}
+			],
+			"eyebrow": "Insights",
+			"heading": "Questions from the meeting room",
+			"lead": "",
+			"columns": "3",
+			"imageShape": "3/2"
 		},
 		"variants": {
 			"layout": "grid",
@@ -22,13 +174,152 @@
 	},
 	"long-copy": {
 		"props": {
-			"eyebrow": "Short label",
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+			"handpicked": true,
+			"selection": [
+				{
+					"id": "item-1",
+					"category": "Preparing to hand the business over to the next generation",
+					"title": "Which of your family’s decisions can wait until after the sale of the business, and which ones belong in the room today?",
+					"excerpt": "A conversation about a family business can start with something as small as who keeps a set of keys. Before opening the order book, we ask each person to write down what will be different after the sale.",
+					"image": {
+						"assetId": "@media:two-chairs",
+						"alt": "A burgundy armchair and a tan leather one turned towards each other at a small round table with an open notebook and two cups of tea, in morning light from tall windows"
+					},
+					"byline": "Eleanor Harrow, Samuel Lane and the private client team in Ambridge",
+					"dateLabel": "16 May",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-1"
+					}
+				},
+				{
+					"id": "item-2",
+					"category": "Retirement",
+					"title": "Several pensions, one retirement date",
+					"excerpt": "Start with a list of previous employers. Then find out where each pension is held.",
+					"image": {
+						"assetId": "@media:coastal-path",
+						"alt": "A wooden boardwalk winding through golden dune grasses towards the sea at dusk"
+					},
+					"byline": "Samuel Lane",
+					"dateLabel": "29 April",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-2"
+					}
+				},
+				{
+					"id": "item-3",
+					"category": "Business",
+					"title": "IntergenerationalPartnershipAgreementIntergenerationalPartnershipAgreementIntergenerationalPartnershipAgreementIntergenerationalPartnershipAgreement",
+					"excerpt": "Three conversations to have with the people who run the business with you.",
+					"image": {
+						"assetId": "@media:joinery-workshop",
+						"alt": "A family joinery workshop with stacked timber, a workbench and a half-finished chair"
+					},
+					"byline": "Eleanor Harrow",
+					"dateLabel": "12 April",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-3"
+					}
+				}
+			],
+			"eyebrow": "Insights",
+			"heading": "Questions from the meeting room",
+			"lead": "",
+			"archiveLabel": "All insights",
+			"archiveLink": {
+				"type": "url",
+				"target": "https://example.com/insights"
+			},
+			"showReadMore": true,
+			"readMoreLabel": "Read the article"
+		},
+		"variants": {
+			"layout": "featured",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:featuredPictureShare": 8
+				}
+			}
 		}
 	},
 	"options": {
 		"props": {
+			"handpicked": true,
+			"selection": [
+				{
+					"id": "item-1",
+					"category": "The first conversation",
+					"title": "What should you ask a planner?",
+					"excerpt": "A list of questions to take with you, from who will look after the work to how you will pay for it.",
+					"image": {
+						"assetId": "@media:two-chairs",
+						"alt": "A burgundy armchair and a tan leather one turned towards each other at a small round table with an open notebook and two cups of tea, in morning light from tall windows"
+					},
+					"byline": "Mira Desai",
+					"dateLabel": "16 May",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-1"
+					}
+				},
+				{
+					"id": "item-2",
+					"category": "Retirement",
+					"title": "Several pensions, one retirement date",
+					"excerpt": "Start with a list of previous employers. Then find out where each pension is held.",
+					"image": {
+						"assetId": "@media:coastal-path",
+						"alt": "A wooden boardwalk winding through golden dune grasses towards the sea at dusk"
+					},
+					"byline": "Samuel Lane",
+					"dateLabel": "29 April",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-2"
+					}
+				},
+				{
+					"id": "item-3",
+					"category": "Business",
+					"title": "Before you sell the company",
+					"excerpt": "Three conversations to have with the people who run the business with you.",
+					"image": {
+						"assetId": "@media:joinery-workshop",
+						"alt": "A family joinery workshop with stacked timber, a workbench and a half-finished chair"
+					},
+					"byline": "Eleanor Harrow",
+					"dateLabel": "12 April",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-3"
+					}
+				},
+				{
+					"id": "item-4",
+					"category": "Families",
+					"title": "A home for your papers",
+					"excerpt": "How one family keeps track of its records and who to call when a document goes missing.",
+					"image": {
+						"assetId": "@media:records-room",
+						"alt": "Archive boxes on oak shelves with a brass lamp and a ribbon-tied bundle of papers"
+					},
+					"byline": "Mira Desai",
+					"dateLabel": "5 March",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-4"
+					}
+				}
+			],
+			"eyebrow": "Insights",
+			"heading": "Questions from the meeting room",
+			"lead": "",
 			"count": 6,
 			"columns": "2",
 			"imageShape": "1/1",
@@ -38,17 +329,157 @@
 			"showCategories": false,
 			"showReadMore": true,
 			"readMoreLabel": "Continue reading"
+		},
+		"variants": {
+			"layout": "grid",
+			"tone": "default"
 		}
 	},
 	"four-columns": {
 		"props": {
+			"handpicked": true,
+			"selection": [
+				{
+					"id": "item-1",
+					"category": "The first conversation",
+					"title": "What should you ask a planner?",
+					"excerpt": "A list of questions to take with you, from who will look after the work to how you will pay for it.",
+					"image": {
+						"assetId": "@media:two-chairs",
+						"alt": "A burgundy armchair and a tan leather one turned towards each other at a small round table with an open notebook and two cups of tea, in morning light from tall windows"
+					},
+					"byline": "Mira Desai",
+					"dateLabel": "16 May",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-1"
+					}
+				},
+				{
+					"id": "item-2",
+					"category": "Retirement",
+					"title": "Several pensions, one retirement date",
+					"excerpt": "Start with a list of previous employers. Then find out where each pension is held.",
+					"image": {
+						"assetId": "@media:coastal-path",
+						"alt": "A wooden boardwalk winding through golden dune grasses towards the sea at dusk"
+					},
+					"byline": "Samuel Lane",
+					"dateLabel": "29 April",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-2"
+					}
+				},
+				{
+					"id": "item-3",
+					"category": "Business",
+					"title": "Before you sell the company",
+					"excerpt": "Three conversations to have with the people who run the business with you.",
+					"image": {
+						"assetId": "@media:joinery-workshop",
+						"alt": "A family joinery workshop with stacked timber, a workbench and a half-finished chair"
+					},
+					"byline": "Eleanor Harrow",
+					"dateLabel": "12 April",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-3"
+					}
+				},
+				{
+					"id": "item-4",
+					"category": "Families",
+					"title": "A home for your papers",
+					"excerpt": "How one family keeps track of its records and who to call when a document goes missing.",
+					"image": {
+						"assetId": "@media:records-room",
+						"alt": "Archive boxes on oak shelves with a brass lamp and a ribbon-tied bundle of papers"
+					},
+					"byline": "Mira Desai",
+					"dateLabel": "5 March",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-4"
+					}
+				},
+				{
+					"id": "item-5",
+					"category": "Family office",
+					"title": "What is missing from the report?",
+					"excerpt": "Look for changes in the family’s plans alongside the changes in each holding.",
+					"image": {
+						"assetId": "@media:quarterly-letter",
+						"alt": "An open bound report, a letter, glasses and a pen in the light of a brass lamp on a dark stone table"
+					},
+					"byline": "Fiona Calder",
+					"dateLabel": "18 February",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-5"
+					}
+				},
+				{
+					"id": "item-6",
+					"category": "Investing",
+					"title": "How we write our quarterly letter",
+					"excerpt": "A note on the questions we bring to the investment meeting.",
+					"image": {
+						"assetId": "@media:reading-corner",
+						"alt": "A leather wing chair beside a lit standard lamp and a window at dusk"
+					},
+					"byline": "Fiona Calder",
+					"dateLabel": "30 January",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-6"
+					}
+				},
+				{
+					"id": "item-7",
+					"category": "Estate planning",
+					"title": "How a photograph can help",
+					"excerpt": "When the words in the inventory could describe either of two identical chairs.",
+					"image": {
+						"assetId": "@media:family-photographs",
+						"alt": "A mother and her grown-up daughter looking through a box of family photographs at an oak table"
+					},
+					"byline": "Catherine Ashby",
+					"dateLabel": "10 January",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-7"
+					}
+				},
+				{
+					"id": "item-8",
+					"category": "Family office",
+					"title": "A letter from a principal",
+					"excerpt": "What the next generation wants to ask, and where we begin.",
+					"image": {
+						"assetId": "@media:p-fiona-calder",
+						"alt": "Portrait of Fiona Calder"
+					},
+					"byline": "Fiona Calder",
+					"dateLabel": "15 December",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-8"
+					}
+				}
+			],
+			"eyebrow": "Insights",
+			"heading": "Questions from the meeting room",
+			"lead": "",
 			"count": 8,
 			"columns": "4",
 			"imageShape": "3/4",
-			"showReadMore": true
+			"showReadMore": true,
+			"showCategories": false
 		},
 		"variants": {
-			"layout": "grid"
+			"layout": "grid",
+			"tone": "inverse"
 		}
 	},
 	"filtered": {
@@ -56,14 +487,1065 @@
 			"collection": "posts",
 			"category": "a-category",
 			"tag": "a-tag",
-			"count": 1
+			"count": 1,
+			"emptyText": "There are no entries under this topic yet."
 		}
 	},
 	"empty": {
 		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": ""
+		}
+	},
+	"featured-first": {
+		"props": {
+			"handpicked": true,
+			"selection": [
+				{
+					"id": "item-1",
+					"category": "The first conversation",
+					"title": "What should you ask a planner?",
+					"excerpt": "A list of questions to take with you, from who will look after the work to how you will pay for it.",
+					"image": {
+						"assetId": "@media:two-chairs",
+						"alt": "A burgundy armchair and a tan leather one turned towards each other at a small round table with an open notebook and two cups of tea, in morning light from tall windows"
+					},
+					"byline": "Mira Desai",
+					"dateLabel": "16 May",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-1"
+					}
+				},
+				{
+					"id": "item-2",
+					"category": "Retirement",
+					"title": "Several pensions, one retirement date",
+					"excerpt": "Start with a list of previous employers. Then find out where each pension is held.",
+					"image": {
+						"assetId": "@media:coastal-path",
+						"alt": "A wooden boardwalk winding through golden dune grasses towards the sea at dusk"
+					},
+					"byline": "Samuel Lane",
+					"dateLabel": "29 April",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-2"
+					}
+				},
+				{
+					"id": "item-3",
+					"category": "Business",
+					"title": "Before you sell the company",
+					"excerpt": "Three conversations to have with the people who run the business with you.",
+					"image": {
+						"assetId": "@media:joinery-workshop",
+						"alt": "A family joinery workshop with stacked timber, a workbench and a half-finished chair"
+					},
+					"byline": "Eleanor Harrow",
+					"dateLabel": "12 April",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-3"
+					}
+				},
+				{
+					"id": "item-4",
+					"category": "Families",
+					"title": "A home for your papers",
+					"excerpt": "How one family keeps track of its records and who to call when a document goes missing.",
+					"image": {
+						"assetId": "@media:records-room",
+						"alt": "Archive boxes on oak shelves with a brass lamp and a ribbon-tied bundle of papers"
+					},
+					"byline": "Mira Desai",
+					"dateLabel": "5 March",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-4"
+					}
+				}
+			],
+			"eyebrow": "Insights",
+			"heading": "Questions from the meeting room",
+			"lead": "",
+			"archiveLabel": "All insights",
+			"archiveLink": {
+				"type": "url",
+				"target": "https://example.com/insights"
+			},
+			"imageShape": "auto"
+		},
+		"variants": {
+			"layout": "featured",
+			"tone": "default"
+		}
+	},
+	"one-entry": {
+		"props": {
+			"handpicked": true,
+			"selection": [
+				{
+					"id": "item-1",
+					"category": "The first conversation",
+					"title": "What should you ask a planner?",
+					"excerpt": "A list of questions to take with you, from who will look after the work to how you will pay for it.",
+					"image": {
+						"assetId": "@media:two-chairs",
+						"alt": "A burgundy armchair and a tan leather one turned towards each other at a small round table with an open notebook and two cups of tea, in morning light from tall windows"
+					},
+					"byline": "Mira Desai",
+					"dateLabel": "16 May",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-1"
+					}
+				}
+			],
+			"eyebrow": "Insights",
+			"heading": "Questions from the meeting room",
+			"lead": "",
+			"columns": "4",
+			"imageShape": "16/9"
+		},
+		"variants": {
+			"layout": "grid",
+			"tone": "muted"
+		}
+	},
+	"two-entries": {
+		"props": {
+			"handpicked": true,
+			"selection": [
+				{
+					"id": "item-1",
+					"category": "The first conversation",
+					"title": "What should you ask a planner?",
+					"excerpt": "A list of questions to take with you, from who will look after the work to how you will pay for it.",
+					"image": {
+						"assetId": "@media:two-chairs",
+						"alt": "A burgundy armchair and a tan leather one turned towards each other at a small round table with an open notebook and two cups of tea, in morning light from tall windows"
+					},
+					"byline": "Mira Desai",
+					"dateLabel": "16 May",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-1"
+					}
+				},
+				{
+					"id": "item-2",
+					"category": "Retirement",
+					"title": "Several pensions, one retirement date",
+					"excerpt": "Start with a list of previous employers. Then find out where each pension is held.",
+					"image": {
+						"assetId": "@media:coastal-path",
+						"alt": "A wooden boardwalk winding through golden dune grasses towards the sea at dusk"
+					},
+					"byline": "Samuel Lane",
+					"dateLabel": "29 April",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-2"
+					}
+				}
+			],
+			"eyebrow": "Insights",
+			"heading": "Questions from the meeting room",
+			"lead": "",
+			"columns": "4",
+			"imageShape": "4/3"
+		},
+		"variants": {
+			"layout": "masonry",
+			"tone": "default"
+		}
+	},
+	"no-pictures": {
+		"props": {
+			"handpicked": true,
+			"selection": [
+				{
+					"id": "item-1",
+					"category": "The first conversation",
+					"title": "What should you ask a planner?",
+					"excerpt": "A list of questions to take with you, from who will look after the work to how you will pay for it.",
+					"image": {
+						"assetId": "@media:two-chairs",
+						"alt": "A burgundy armchair and a tan leather one turned towards each other at a small round table with an open notebook and two cups of tea, in morning light from tall windows"
+					},
+					"byline": "Mira Desai",
+					"dateLabel": "16 May",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-1"
+					}
+				},
+				{
+					"id": "item-2",
+					"category": "Retirement",
+					"title": "Several pensions, one retirement date",
+					"excerpt": "Start with a list of previous employers. Then find out where each pension is held.",
+					"image": {
+						"assetId": "@media:coastal-path",
+						"alt": "A wooden boardwalk winding through golden dune grasses towards the sea at dusk"
+					},
+					"byline": "Samuel Lane",
+					"dateLabel": "29 April",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-2"
+					}
+				},
+				{
+					"id": "item-3",
+					"category": "Business",
+					"title": "Before you sell the company",
+					"excerpt": "Three conversations to have with the people who run the business with you.",
+					"image": {
+						"assetId": "@media:joinery-workshop",
+						"alt": "A family joinery workshop with stacked timber, a workbench and a half-finished chair"
+					},
+					"byline": "Eleanor Harrow",
+					"dateLabel": "12 April",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-3"
+					}
+				}
+			],
+			"eyebrow": "Insights",
+			"heading": "Questions from the meeting room",
+			"lead": "",
+			"showPictures": false,
+			"showReadMore": true
+		},
+		"variants": {
+			"layout": "featured",
+			"tone": "muted"
+		}
+	},
+	"no-metadata": {
+		"props": {
+			"handpicked": true,
+			"selection": [
+				{
+					"id": "item-1",
+					"category": "The first conversation",
+					"title": "What should you ask a planner?",
+					"excerpt": "A list of questions to take with you, from who will look after the work to how you will pay for it.",
+					"image": {
+						"assetId": "@media:two-chairs",
+						"alt": "A burgundy armchair and a tan leather one turned towards each other at a small round table with an open notebook and two cups of tea, in morning light from tall windows"
+					},
+					"byline": "Mira Desai",
+					"dateLabel": "16 May",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-1"
+					}
+				},
+				{
+					"id": "item-2",
+					"category": "Retirement",
+					"title": "Several pensions, one retirement date",
+					"excerpt": "Start with a list of previous employers. Then find out where each pension is held.",
+					"image": {
+						"assetId": "@media:coastal-path",
+						"alt": "A wooden boardwalk winding through golden dune grasses towards the sea at dusk"
+					},
+					"byline": "Samuel Lane",
+					"dateLabel": "29 April",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-2"
+					}
+				},
+				{
+					"id": "item-3",
+					"category": "Business",
+					"title": "Before you sell the company",
+					"excerpt": "Three conversations to have with the people who run the business with you.",
+					"image": {
+						"assetId": "@media:joinery-workshop",
+						"alt": "A family joinery workshop with stacked timber, a workbench and a half-finished chair"
+					},
+					"byline": "Eleanor Harrow",
+					"dateLabel": "12 April",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-3"
+					}
+				}
+			],
+			"eyebrow": "Insights",
+			"heading": "",
+			"lead": "",
+			"showCategories": false,
+			"showAuthor": false,
+			"showDate": false,
+			"showReadMore": true
+		},
+		"variants": {
+			"layout": "text",
+			"tone": "inverse"
+		}
+	},
+	"no-introduction": {
+		"props": {
+			"handpicked": true,
+			"selection": [
+				{
+					"id": "item-1",
+					"category": "The first conversation",
+					"title": "What should you ask a planner?",
+					"excerpt": "A list of questions to take with you, from who will look after the work to how you will pay for it.",
+					"image": {
+						"assetId": "@media:two-chairs",
+						"alt": "A burgundy armchair and a tan leather one turned towards each other at a small round table with an open notebook and two cups of tea, in morning light from tall windows"
+					},
+					"byline": "Mira Desai",
+					"dateLabel": "16 May",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-1"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Several pensions, one retirement date",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-2"
+					},
+					"byline": "Samuel Lane"
+				},
+				{
+					"id": "item-3",
+					"category": "Business",
+					"title": "Before you sell the company",
+					"excerpt": "Three conversations to have with the people who run the business with you.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"byline": "Eleanor Harrow",
+					"dateLabel": "",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-3"
+					}
+				}
+			],
 			"eyebrow": "",
 			"heading": "",
-			"lead": ""
+			"lead": "",
+			"imageShape": "16/9"
+		},
+		"variants": {
+			"layout": "standard",
+			"tone": "default"
+		}
+	},
+	"end-picture": {
+		"props": {
+			"handpicked": true,
+			"selection": [
+				{
+					"id": "item-1",
+					"category": "The first conversation",
+					"title": "What should you ask a planner?",
+					"excerpt": "A list of questions to take with you, from who will look after the work to how you will pay for it.",
+					"image": {
+						"assetId": "@media:two-chairs",
+						"alt": "A burgundy armchair and a tan leather one turned towards each other at a small round table with an open notebook and two cups of tea, in morning light from tall windows"
+					},
+					"byline": "Mira Desai",
+					"dateLabel": "16 May",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-1"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Several pensions, one retirement date",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-2"
+					},
+					"byline": "Samuel Lane"
+				},
+				{
+					"id": "item-3",
+					"category": "Business",
+					"title": "Before you sell the company",
+					"excerpt": "Three conversations to have with the people who run the business with you.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"byline": "Eleanor Harrow",
+					"dateLabel": "",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-3"
+					}
+				}
+			],
+			"eyebrow": "Insights",
+			"heading": "Questions from the meeting room",
+			"lead": "",
+			"imageShape": "4/3",
+			"showReadMore": true
+		},
+		"variants": {
+			"layout": "image-right",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:pictureShare": 7
+				}
+			}
+		}
+	},
+	"start-picture": {
+		"props": {
+			"handpicked": true,
+			"selection": [
+				{
+					"id": "item-1",
+					"category": "The first conversation",
+					"title": "What should you ask a planner?",
+					"excerpt": "A list of questions to take with you, from who will look after the work to how you will pay for it.",
+					"image": {
+						"assetId": "@media:two-chairs",
+						"alt": "A burgundy armchair and a tan leather one turned towards each other at a small round table with an open notebook and two cups of tea, in morning light from tall windows"
+					},
+					"byline": "Mira Desai",
+					"dateLabel": "16 May",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-1"
+					}
+				},
+				{
+					"id": "item-2",
+					"category": "Retirement",
+					"title": "Several pensions, one retirement date",
+					"excerpt": "Start with a list of previous employers. Then find out where each pension is held.",
+					"image": {
+						"assetId": "@media:coastal-path",
+						"alt": "A wooden boardwalk winding through golden dune grasses towards the sea at dusk"
+					},
+					"byline": "Samuel Lane",
+					"dateLabel": "29 April",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-2"
+					}
+				},
+				{
+					"id": "item-3",
+					"category": "Business",
+					"title": "Before you sell the company",
+					"excerpt": "Three conversations to have with the people who run the business with you.",
+					"image": {
+						"assetId": "@media:joinery-workshop",
+						"alt": "A family joinery workshop with stacked timber, a workbench and a half-finished chair"
+					},
+					"byline": "Eleanor Harrow",
+					"dateLabel": "12 April",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-3"
+					}
+				}
+			],
+			"eyebrow": "Insights",
+			"heading": "Questions from the meeting room",
+			"lead": "",
+			"imageShape": "1/1"
+		},
+		"variants": {
+			"layout": "image-left",
+			"tone": "default"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:pictureShare": 3
+				}
+			}
+		}
+	},
+	"alternating": {
+		"props": {
+			"handpicked": true,
+			"selection": [
+				{
+					"id": "item-2",
+					"category": "Retirement",
+					"title": "Several pensions, one retirement date",
+					"excerpt": "Start with a list of previous employers. Then find out where each pension is held.",
+					"image": {
+						"assetId": "@media:coastal-path",
+						"alt": "A wooden boardwalk winding through golden dune grasses towards the sea at dusk"
+					},
+					"byline": "Samuel Lane",
+					"dateLabel": "29 April",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-2"
+					}
+				},
+				{
+					"id": "item-3",
+					"category": "Business",
+					"title": "Before you sell the company",
+					"excerpt": "Three conversations to have with the people who run the business with you.",
+					"image": {
+						"assetId": "@media:joinery-workshop",
+						"alt": "A family joinery workshop with stacked timber, a workbench and a half-finished chair"
+					},
+					"byline": "Eleanor Harrow",
+					"dateLabel": "12 April",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-3"
+					}
+				},
+				{
+					"id": "item-4",
+					"category": "Families",
+					"title": "A home for your papers",
+					"excerpt": "How one family keeps track of its records and who to call when a document goes missing.",
+					"image": {
+						"assetId": "@media:records-room",
+						"alt": "Archive boxes on oak shelves with a brass lamp and a ribbon-tied bundle of papers"
+					},
+					"byline": "Mira Desai",
+					"dateLabel": "5 March",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-4"
+					}
+				}
+			],
+			"eyebrow": "Insights",
+			"heading": "Questions from the meeting room",
+			"lead": "",
+			"showAuthor": false
+		},
+		"variants": {
+			"layout": "alternating",
+			"tone": "muted"
+		}
+	},
+	"masonry": {
+		"props": {
+			"handpicked": true,
+			"selection": [
+				{
+					"id": "item-1",
+					"category": "The first conversation",
+					"title": "What should you ask a planner?",
+					"excerpt": "A list of questions to take with you, from who will look after the work to how you will pay for it.",
+					"image": {
+						"assetId": "@media:two-chairs",
+						"alt": "A burgundy armchair and a tan leather one turned towards each other at a small round table with an open notebook and two cups of tea, in morning light from tall windows"
+					},
+					"byline": "Mira Desai",
+					"dateLabel": "16 May",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-1"
+					}
+				},
+				{
+					"id": "item-2",
+					"category": "Retirement",
+					"title": "Several pensions, one retirement date",
+					"excerpt": "Start with a list of previous employers. Then find out where each pension is held.",
+					"image": {
+						"assetId": "@media:coastal-path",
+						"alt": "A wooden boardwalk winding through golden dune grasses towards the sea at dusk"
+					},
+					"byline": "Samuel Lane",
+					"dateLabel": "29 April",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-2"
+					}
+				},
+				{
+					"id": "item-3",
+					"category": "Business",
+					"title": "Before you sell the company",
+					"excerpt": "Three conversations to have with the people who run the business with you.",
+					"image": {
+						"assetId": "@media:joinery-workshop",
+						"alt": "A family joinery workshop with stacked timber, a workbench and a half-finished chair"
+					},
+					"byline": "Eleanor Harrow",
+					"dateLabel": "12 April",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-3"
+					}
+				},
+				{
+					"id": "item-4",
+					"category": "Families",
+					"title": "A home for your papers",
+					"excerpt": "How one family keeps track of its records and who to call when a document goes missing.",
+					"image": {
+						"assetId": "@media:records-room",
+						"alt": "Archive boxes on oak shelves with a brass lamp and a ribbon-tied bundle of papers"
+					},
+					"byline": "Mira Desai",
+					"dateLabel": "5 March",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-4"
+					}
+				},
+				{
+					"id": "item-7",
+					"category": "Estate planning",
+					"title": "How a photograph can help",
+					"excerpt": "When the words in the inventory could describe either of two identical chairs.",
+					"image": {
+						"assetId": "@media:family-photographs",
+						"alt": "A mother and her grown-up daughter looking through a box of family photographs at an oak table"
+					},
+					"byline": "Catherine Ashby",
+					"dateLabel": "10 January",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-7"
+					}
+				},
+				{
+					"id": "item-8",
+					"category": "Family office",
+					"title": "A letter from a principal",
+					"excerpt": "What the next generation wants to ask, and where we begin.",
+					"image": {
+						"assetId": "@media:p-fiona-calder",
+						"alt": "Portrait of Fiona Calder"
+					},
+					"byline": "Fiona Calder",
+					"dateLabel": "15 December",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-8"
+					}
+				}
+			],
+			"eyebrow": "Insights",
+			"heading": "Questions from the meeting room",
+			"lead": "",
+			"imageShape": "auto",
+			"columns": "3",
+			"showReadMore": true
+		},
+		"variants": {
+			"layout": "masonry",
+			"tone": "default"
+		}
+	},
+	"twenty-four": {
+		"props": {
+			"handpicked": true,
+			"selection": [
+				{
+					"id": "item-1",
+					"title": "What should you ask a planner?",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-1"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Several pensions, one retirement date",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-2"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Before you sell the company",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-3"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "A home for your papers",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-4"
+					}
+				},
+				{
+					"id": "item-5",
+					"title": "What is missing from the report?",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-5"
+					}
+				},
+				{
+					"id": "item-6",
+					"title": "How we write our quarterly letter",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-6"
+					}
+				},
+				{
+					"id": "item-7",
+					"title": "How a photograph can help",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-7"
+					}
+				},
+				{
+					"id": "item-8",
+					"title": "A letter from a principal",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-8"
+					}
+				},
+				{
+					"id": "article-9",
+					"title": "When a child joins the firm",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/article-9"
+					}
+				},
+				{
+					"id": "article-10",
+					"title": "The last day in the office",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/article-10"
+					}
+				},
+				{
+					"id": "article-11",
+					"title": "Who needs a copy?",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/article-11"
+					}
+				},
+				{
+					"id": "article-12",
+					"title": "Writing down your wishes",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/article-12"
+					}
+				},
+				{
+					"id": "article-13",
+					"title": "Keeping track of costs",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/article-13"
+					}
+				},
+				{
+					"id": "article-14",
+					"title": "A list of former employers",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/article-14"
+					}
+				},
+				{
+					"id": "article-15",
+					"title": "When you move house",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/article-15"
+					}
+				},
+				{
+					"id": "article-16",
+					"title": "Finding a lost record",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/article-16"
+					}
+				},
+				{
+					"id": "article-17",
+					"title": "Bringing your family along",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/article-17"
+					}
+				},
+				{
+					"id": "article-18",
+					"title": "Taking a break from work",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/article-18"
+					}
+				},
+				{
+					"id": "article-19",
+					"title": "Our annual letter",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/article-19"
+					}
+				},
+				{
+					"id": "article-20",
+					"title": "One family, two countries",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/article-20"
+					}
+				},
+				{
+					"id": "article-21",
+					"title": "Letting the next generation ask questions",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/article-21"
+					}
+				},
+				{
+					"id": "article-22",
+					"title": "Where we meet",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/article-22"
+					}
+				},
+				{
+					"id": "article-23",
+					"title": "The review meeting",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/article-23"
+					}
+				},
+				{
+					"id": "article-24",
+					"title": "Following up after a change",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/article-24"
+					}
+				}
+			],
+			"eyebrow": "Insights",
+			"heading": "Questions from the meeting room",
+			"lead": "",
+			"showExcerpt": false,
+			"archiveLabel": "All insights",
+			"archiveLink": {
+				"type": "url",
+				"target": "https://example.com/insights"
+			}
+		},
+		"variants": {
+			"layout": "text",
+			"tone": "default"
+		}
+	},
+	"unfinished": {
+		"props": {
+			"handpicked": true,
+			"selection": [
+				{
+					"id": "item-1",
+					"category": "The first conversation",
+					"title": " ",
+					"excerpt": "A list of questions to take with you, from who will look after the work to how you will pay for it.",
+					"image": {
+						"assetId": "@media:two-chairs",
+						"alt": "A burgundy armchair and a tan leather one turned towards each other at a small round table with an open notebook and two cups of tea, in morning light from tall windows"
+					},
+					"byline": "Mira Desai",
+					"dateLabel": "16 May",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-1"
+					}
+				},
+				{
+					"id": "item-2",
+					"category": "Retirement",
+					"title": "Several pensions, one retirement date",
+					"excerpt": "Start with a list of previous employers. Then find out where each pension is held.",
+					"image": {
+						"assetId": "@media:coastal-path",
+						"alt": "A wooden boardwalk winding through golden dune grasses towards the sea at dusk"
+					},
+					"byline": "Samuel Lane",
+					"dateLabel": "29 April",
+					"pageLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Before you sell the company",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/insights/note-3"
+					}
+				}
+			],
+			"eyebrow": "Insights",
+			"heading": "Questions from the meeting room",
+			"lead": "",
+			"showReadMore": true,
+			"readMoreLabel": "",
+			"archiveLabel": "Older entries",
+			"archiveLink": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"layout": "featured",
+			"tone": "default"
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"props": {
+			"handpicked": true,
+			"selection": [
+				{
+					"id": "item-1",
+					"title": "ماذا نسأل في اللقاء الأول؟",
+					"excerpt": "نبدأ بالحديث عن الأسرة. أحضر قائمة بالموضوعات التي تود أن نناقشها.",
+					"category": "لقاؤنا الأول",
+					"dateLabel": "١٦ مايو",
+					"byline": "مريم حسن",
+					"image": {
+						"assetId": "@media:two-chairs",
+						"alt": "كرسيان في غرفة الاجتماعات"
+					},
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/meeting"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "كيف نرتب أوراق الأسرة؟",
+					"excerpt": "دوّن مكان كل وثيقة ومن يمكنه الوصول إليها.",
+					"byline": "سليم كريم",
+					"image": {
+						"assetId": "@media:records-room",
+						"alt": "ملفات في المكتبة"
+					},
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/records"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "رسالة من المكتب",
+					"excerpt": "نستقبل الزوار من الأحد إلى الخميس ٩:٠٠–١٦:٠٠.",
+					"dateLabel": "٤ أبريل",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/letter"
+					}
+				}
+			],
+			"eyebrow": "المكتبة",
+			"heading": "رسائل من المكتب",
+			"lead": "إجابات عن أسئلة تتكرر في لقاءاتنا.",
+			"showReadMore": true,
+			"readMoreLabel": "تابع القراءة",
+			"archiveLabel": "جميع الرسائل",
+			"archiveLink": {
+				"type": "url",
+				"target": "https://example.com/insights"
+			}
+		},
+		"variants": {
+			"layout": "alternating",
+			"tone": "default"
+		}
+	},
+	"arabic-ledger": {
+		"lang": "ar",
+		"props": {
+			"handpicked": true,
+			"selection": [
+				{
+					"id": "item-1",
+					"title": "ماذا نسأل في اللقاء الأول؟",
+					"excerpt": "نبدأ بالحديث عن الأسرة. أحضر قائمة بالموضوعات التي تود أن نناقشها.",
+					"category": "لقاؤنا الأول",
+					"dateLabel": "١٦ مايو",
+					"byline": "مريم حسن",
+					"image": {
+						"assetId": "@media:two-chairs",
+						"alt": "كرسيان في غرفة الاجتماعات"
+					},
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/meeting"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "كيف نرتب أوراق الأسرة؟",
+					"excerpt": "دوّن مكان كل وثيقة ومن يمكنه الوصول إليها.",
+					"byline": "سليم كريم",
+					"image": {
+						"assetId": "@media:records-room",
+						"alt": "ملفات في المكتبة"
+					},
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/records"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "رسالة من المكتب",
+					"excerpt": "نستقبل الزوار من الأحد إلى الخميس ٩:٠٠–١٦:٠٠.",
+					"dateLabel": "٤ أبريل",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/letter"
+					}
+				}
+			],
+			"eyebrow": "المكتبة",
+			"heading": "رسائل من المكتب",
+			"lead": "إجابات عن أسئلة تتكرر في لقاءاتنا."
+		},
+		"variants": {
+			"layout": "text",
+			"tone": "inverse"
 		}
 	}
 }

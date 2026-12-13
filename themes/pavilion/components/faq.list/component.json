@@ -2,7 +2,7 @@
 	"componentId": "faq.list",
 	"contractVersion": 1,
 	"name": "FAQ",
-	"description": "Expandable rows, each a heading that opens to formatted text: frequently asked questions, a syllabus, an itinerary or specifications.",
+	"description": "Questions that open to formatted answers, with the title beside them or above a reading column. Use the question pencil for a school or tutor. A list can also hold a syllabus or itinerary.",
 	"category": "conversion",
 	"tags": [
 		"faq",
@@ -14,19 +14,21 @@
 		"syllabus",
 		"curriculum",
 		"itinerary",
-		"specifications"
+		"specifications",
+		"first visit"
 	],
 	"icon": "circle-question-mark",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "Your first Wednesday",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -64,31 +66,31 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "We eat together at Millbrook Community Hall every week. Here’s what to expect at the shared table.",
 			"multiline": true,
 			"sampleDefault": true
 		},
 		"items": {
 			"type": "list",
-			"label": "Items",
-			"itemLabel": "Item",
+			"label": "Questions and answers",
+			"itemLabel": "Question",
 			"fields": {
 				"question": {
 					"type": "string",
-					"label": "Heading",
-					"default": "Question?",
+					"label": "Question or title",
+					"default": "What should I bring?",
 					"required": true,
 					"sampleDefault": true
 				},
 				"answer": {
 					"type": "richtext",
-					"label": "Content",
+					"label": "Answer or details",
 					"default": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "Answer."
+									"text": "Just yourself. We have plates, cutlery and cups at the hall."
 								}
 							]
 						}
@@ -101,13 +103,13 @@
 			"default": [
 				{
 					"id": "item-1",
-					"question": "First question?",
+					"question": "Do I need to book?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two that answers the first question."
+									"text": "Please email or call first so we can cook enough. Lunch runs from noon to two every Wednesday."
 								}
 							]
 						}
@@ -115,13 +117,13 @@
 				},
 				{
 					"id": "item-2",
-					"question": "Second question?",
+					"question": "Where do we meet?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two that answers the second question."
+									"text": "Millbrook Community Hall is at 12 Cedar Lane. Come through the front door and look for the long table."
 								}
 							]
 						}
@@ -129,13 +131,13 @@
 				},
 				{
 					"id": "item-3",
-					"question": "Third question?",
+					"question": "When can I arrive?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two that answers the third question."
+									"text": "Doors open at 11:30 for lunch. If you’d like to cook with us, meet by the kitchen at 10:00."
 								}
 							]
 						}
@@ -143,13 +145,13 @@
 				},
 				{
 					"id": "item-4",
-					"question": "Fourth question?",
+					"question": "May I bring a friend?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two that answers the fourth question."
+									"text": "Yes. Let the host know how many places you need together."
 								}
 							]
 						}
@@ -157,13 +159,13 @@
 				},
 				{
 					"id": "item-5",
-					"question": "Fifth question?",
+					"question": "Can I help with lunch?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two that answers the fifth question."
+									"text": "Come a little early to lay the table, or stay after lunch to help with the washing up."
 								}
 							]
 						}
@@ -178,18 +180,30 @@
 			"type": "boolean",
 			"label": "Include in FAQ structured data",
 			"default": true,
-			"description": "Tells search engines the items are questions and answers. Turn it off when they hold something else, such as a syllabus, an itinerary or specifications."
+			"description": "Tells search engines the items are questions and answers. Turn it off when they hold something else, such as a syllabus, an itinerary or specifications.",
+			"group": "Answers"
 		},
 		"openFirst": {
 			"type": "boolean",
 			"label": "First answer open",
 			"default": false,
-			"description": "Shows the first answer when the page opens, so people see how the list works."
+			"description": "Shows the first answer when the page opens, so people see how the list works.",
+			"group": "Answers"
+		},
+		"oneAtATime": {
+			"type": "boolean",
+			"label": "One answer at a time",
+			"default": false,
+			"description": "Opening a question closes the previous answer in browsers that support grouped questions. Leave off to let readers compare answers.",
+			"group": "Answers"
 		},
 		"actionLabel": {
 			"type": "string",
 			"label": "Button label",
-			"default": ""
+			"default": "",
+			"description": "Add a label and a destination to show the button.",
+			"group": "Action",
+			"maxLength": 72
 		},
 		"actionLink": {
 			"type": "link",
@@ -197,7 +211,8 @@
 			"default": {
 				"type": "none",
 				"target": ""
-			}
+			},
+			"group": "Action"
 		}
 	},
 	"copyFields": [
@@ -208,6 +223,47 @@
 		"items.answer",
 		"actionLabel"
 	],
+	"shownWhen": {
+		"actionLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"intro",
+					"action"
+				]
+			]
+		},
+		"items.question": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"list",
+					"item",
+					"summary",
+					"question"
+				]
+			],
+			"has": [
+				"items.answer"
+			]
+		},
+		"items.answer": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"list",
+					"item",
+					"answer"
+				]
+			],
+			"has": [
+				"items.question"
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -254,12 +310,12 @@
 					},
 					"appearance": "primary",
 					"when": {
-						"$prop": "actionLabel"
+						"$prop": "actionLink"
 					}
 				},
 				{
 					"kind": "element",
-					"id": "md-list",
+					"id": "list",
 					"tag": "div",
 					"children": [
 						{
@@ -274,7 +330,7 @@
 									"children": [
 										{
 											"kind": "element",
-											"id": "md-summary",
+											"id": "summary",
 											"tag": "summary",
 											"children": [
 												{
@@ -294,7 +350,10 @@
 												"$item": "answer"
 											}
 										}
-									]
+									],
+									"when": {
+										"$item": "question"
+									}
 								}
 							]
 						}
@@ -325,7 +384,7 @@
 					"css": "--faq-split",
 					"kind": "number",
 					"label": "Heading width",
-					"description": "How many of twelve columns the heading takes beside the questions, from desktop up; the questions take the rest.",
+					"description": "Columns out of twelve for the heading in the side-by-side layout.",
 					"min": 3,
 					"max": 6,
 					"step": 1,
@@ -342,6 +401,10 @@
 						{
 							"value": 5,
 							"label": "Questions a little wider"
+						},
+						{
+							"value": 6,
+							"label": "Equal columns"
 						}
 					]
 				}
@@ -352,6 +415,14 @@
 			"label": "Intro",
 			"styleControls": [
 				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		},
 		"heading": {
@@ -453,7 +524,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -463,6 +534,19 @@
 				},
 				"opening": {
 					"label": "Page opening"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "beside",
+			"options": {
+				"beside": {
+					"label": "Heading beside"
+				},
+				"stacked": {
+					"label": "Heading above"
 				}
 			}
 		},
@@ -479,5 +563,62 @@
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "A visitor guide with the first answer in view",
+			"props": {
+				"eyebrow": "Open Hands",
+				"openFirst": true,
+				"actionLabel": "Email the hosts",
+				"actionLink": {
+					"type": "email",
+					"target": "hello@openhands.example"
+				}
+			}
+		},
+		{
+			"description": "An itinerary with one stop open at a time",
+			"variants": {
+				"layout": "stacked"
+			},
+			"props": {
+				"heading": "The garden tour",
+				"lead": "Meet at the side gate on Saturday.",
+				"oneAtATime": true,
+				"openFirst": true,
+				"structuredData": false,
+				"items": [
+					{
+						"id": "item-1",
+						"question": "10 am · Greenhouse",
+						"answer": [
+							{
+								"type": "p",
+								"spans": [
+									{
+										"text": "Collect a tray of seedlings."
+									}
+								]
+							}
+						]
+					},
+					{
+						"id": "item-2",
+						"question": "10.30 am · Kitchen garden",
+						"answer": [
+							{
+								"type": "p",
+								"spans": [
+									{
+										"text": "Plant out the seedlings before we break for tea."
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		}
+	]
 }

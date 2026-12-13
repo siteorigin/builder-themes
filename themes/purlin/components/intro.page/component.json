@@ -23,7 +23,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A title for this page",
+			"default": "Plumbing repairs",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -61,7 +61,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Description",
-			"default": "A sentence on what this page covers and who it is for.",
+			"default": "From a dripping tap to a blocked drain, here’s what we can put right on a visit.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -72,13 +72,23 @@
 				"assetId": null,
 				"alt": ""
 			},
-			"description": "A photograph of the work. The layout says where it stands. Leave it out on a form, questions or a plain list."
+			"description": "Choose a photo of the work. For Painted on the picture, leave room for text on the starting side. For a van or a garden cutaway, use a photo with the subject in the centre.",
+			"rules": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "panels"
+					},
+					"effect": "hide"
+				}
+			]
 		},
 		"actionLabel": {
 			"type": "string",
 			"label": "Button label",
 			"default": "",
-			"group": "Action"
+			"group": "Action",
+			"description": "Pair a short action with a phone number, page or address. The button needs a destination to appear on the site."
 		},
 		"actionLink": {
 			"type": "link",
@@ -93,8 +103,7 @@
 			"type": "list",
 			"label": "Choices or details",
 			"itemLabel": "Choice",
-			"description": "A short row that closes the title: the parts of this page or the pages under it, or practical details such as a phone number and hours. Give one a link and the whole of it leads there.",
-			"maxItems": 6,
+			"description": "Add links to related pages or details such as opening hours. Keep illustrated signs to six choices or fewer. Longer lists use a plain row under the title.",
 			"group": "Choices",
 			"fields": {
 				"label": {
@@ -106,7 +115,8 @@
 				"note": {
 					"type": "string",
 					"label": "Detail",
-					"default": ""
+					"default": "",
+					"description": "Add a second line, or the opening times on a painted sign."
 				},
 				"link": {
 					"type": "link",
@@ -117,13 +127,14 @@
 					}
 				}
 			},
-			"default": []
+			"default": [],
+			"titleField": "label"
 		},
 		"showBreadcrumbs": {
 			"type": "boolean",
 			"label": "Show breadcrumb",
 			"default": false,
-			"description": "Links back up to Home above the eyebrow (Home / Systems / Flight control), from the pages this one sits under. Nothing shows on Home."
+			"description": "Show the route from Home to this page above its title. A phone shows the links to parent pages. The home page has no trail."
 		}
 	},
 	"copyFields": [
@@ -142,84 +153,98 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
-					"kind": "link",
-					"id": "action",
-					"link": {
-						"$prop": "actionLink"
-					},
-					"label": {
-						"$prop": "actionLabel"
-					},
-					"appearance": "primary",
-					"when": {
-						"$prop": "actionLabel"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "choices",
-					"tag": "ul",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-choices",
-							"list": "choices",
+							"kind": "element",
+							"id": "content",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "element",
-									"id": "md-choice",
-									"tag": "li",
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								},
+								{
+									"kind": "link",
+									"id": "action",
+									"link": {
+										"$prop": "actionLink"
+									},
+									"label": {
+										"$prop": "actionLabel"
+									},
+									"appearance": "primary",
+									"when": {
+										"$prop": "actionLabel"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "choices",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-choices",
+									"list": "choices",
 									"children": [
 										{
-											"kind": "link",
-											"id": "choiceName",
-											"link": {
-												"$item": "link"
-											},
-											"label": {
-												"$item": "label"
-											},
-											"appearance": "plain",
-											"when": {
-												"$item": "label"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "choiceNote",
-											"tag": "span",
-											"text": {
-												"$item": "note"
-											}
+											"kind": "element",
+											"id": "choice",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "link",
+													"id": "choiceName",
+													"link": {
+														"$item": "link"
+													},
+													"label": {
+														"$item": "label"
+													},
+													"appearance": "plain",
+													"when": {
+														"$item": "label"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "choiceNote",
+													"tag": "span",
+													"text": {
+														"$item": "note"
+													}
+												}
+											]
 										}
 									]
 								}
@@ -248,7 +273,21 @@
 					"min": 36,
 					"max": 48,
 					"step": 2,
-					"default": 40
+					"default": 40,
+					"presets": [
+						{
+							"value": 36,
+							"label": "Narrow load space"
+						},
+						{
+							"value": 40,
+							"label": "Standard"
+						},
+						{
+							"value": 48,
+							"label": "Wide load space"
+						}
+					]
 				},
 				"groundWidth": {
 					"css": "--intro-ground",
@@ -258,7 +297,21 @@
 					"min": 80,
 					"max": 100,
 					"step": 5,
-					"default": 100
+					"default": 100,
+					"presets": [
+						{
+							"value": 80,
+							"label": "Inset"
+						},
+						{
+							"value": 90,
+							"label": "Broad"
+						},
+						{
+							"value": 100,
+							"label": "Full width"
+						}
+					]
 				}
 			}
 		},
@@ -397,7 +450,21 @@
 					"min": 80,
 					"max": 140,
 					"step": 5,
-					"default": 100
+					"default": 100,
+					"presets": [
+						{
+							"value": 80,
+							"label": "Low"
+						},
+						{
+							"value": 100,
+							"label": "Standard"
+						},
+						{
+							"value": 140,
+							"label": "Tall"
+						}
+					]
 				},
 				"ceilingTilt": {
 					"css": "--intro-tilt",
@@ -407,7 +474,21 @@
 					"min": 0,
 					"max": 20,
 					"step": 2,
-					"default": 14
+					"default": 14,
+					"presets": [
+						{
+							"value": 0,
+							"label": "Flat"
+						},
+						{
+							"value": 14,
+							"label": "Standard"
+						},
+						{
+							"value": 20,
+							"label": "Steep"
+						}
+					]
 				},
 				"paintedWidth": {
 					"css": "--intro-paint",
@@ -417,7 +498,21 @@
 					"min": 42,
 					"max": 62,
 					"step": 2,
-					"default": 52
+					"default": 52,
+					"presets": [
+						{
+							"value": 42,
+							"label": "More photo"
+						},
+						{
+							"value": 52,
+							"label": "Balanced"
+						},
+						{
+							"value": 62,
+							"label": "More text"
+						}
+					]
 				}
 			}
 		},

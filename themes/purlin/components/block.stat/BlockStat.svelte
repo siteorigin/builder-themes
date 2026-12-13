@@ -1,17 +1,12 @@
 <script>
-	/**
-	 * Stat, plain: a description list whose term says what is counted and whose description is the figure with its
-	 * unit, then a footnote on where the figure comes from. Its tone is a modifier class for the theme to design, and it
-	 * has nothing around it for the column, slot or design it is placed in. It keeps the contract and carries no design:
-	 * redesign it in the theme's own language.
-	 */
+	/** A job sheet figure with a ruled top edge. A caption names the figure before the value is read. */
 	import { has } from '../runtime/util.js';
 
 	let {
-		value = '0',
+		value = '4',
 		unit = '',
-		label = 'What this figure measures',
-		footnote = 'Where the figure comes from, or when it was measured.',
+		label = 'Towns served',
+		footnote = 'Harbour Bay, Millbrook, Eastside and North Quay.',
 		variant_tone = 'default',
 		so_text,
 		so_o = undefined,
@@ -20,24 +15,23 @@
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
+	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
+	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
 </script>
 
+{#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
+
 <div class={['stat', `stat--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<!-- A figure with a label is a term and its description; without one, the figure stands alone. The value and unit
-	     are written out in each (not a snippet), so the assistant finds their text from a selected part. -->
-	{#if has(label)}
-		<dl class={['stat__figure', so_o?.figure]}>
-			<dt data-so-text={so_text?.('label')} class={['stat__label', so_o?.label]}>{label}</dt>
-			<dd class="stat__reading">
-				<span data-so-text={so_text?.('value')} class={['stat__value', so_o?.value]}>{value}</span>
+	{#if has(value)}
+		<span class="stat__mark" aria-hidden="true"></span>
+		<figure class={['stat__figure', so_o?.figure]}>
+			{#if has(label)}<figcaption data-so-text={so_text?.('label')} class={['stat__label', so_o?.label]}>{label}</figcaption>{/if}
+			<p class="stat__reading">
+				<span data-so-text={so_text?.('value')} dir="auto" class={['stat__value', so_o?.value]}>{@render prose(value)}</span>
 				{#if has(unit)}<span data-so-text={so_text?.('unit')} class={['stat__unit', so_o?.unit]}>{unit}</span>{/if}
-			</dd>
-		</dl>
-	{:else}
-		<p class={['stat__figure', 'stat__reading', so_o?.figure]}>
-			<span data-so-text={so_text?.('value')} class={['stat__value', so_o?.value]}>{value}</span>
-			{#if has(unit)}<span data-so-text={so_text?.('unit')} class={['stat__unit', so_o?.unit]}>{unit}</span>{/if}
-		</p>
+			</p>
+		</figure>
 	{/if}
 	{#if has(footnote)}<p data-so-text={so_text?.('footnote')} class={['stat__footnote', so_o?.footnote]}>{footnote}</p>{/if}
 </div>
@@ -47,9 +41,9 @@
 	 * Purlin's figure: a hairline across the top with a short brand tab at its start, the label small above, then one
 	 * large Archivo figure with its unit beside it and a footnote under. Static: no counting up.
 	 */
-	:where(.stat--tone-default) { background-color: var(--so-color-background); color: var(--so-color-text); }
-	:where(.stat--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
-	:where(.stat--tone-inverse) {
+	.stat { position: relative; background-color: var(--so-color-background); color: var(--so-color-text); }
+	.stat:where(.stat--tone-muted) { background-color: var(--so-color-surface-alt); }
+	.stat:where(.stat--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 		--so-surface-ink: var(--so-color-on-inverse);
@@ -60,18 +54,15 @@
 	}
 
 	.stat {
-		position: relative;
 		display: grid;
 		align-content: start;
 		gap: var(--so-space-xs);
 		min-width: 0;
-		padding-block: var(--so-space-md);
+		padding: var(--so-space-md);
 		border-block-start: 1px solid var(--stat-rule, var(--so-color-border));
 	}
-	.stat:where(.stat--tone-muted, .stat--tone-inverse) { padding-inline: var(--so-space-md); }
 	.stat:where(.stat--tone-inverse) { --stat-rule: color-mix(in srgb, currentColor 24%, transparent); --stat-tab: var(--so-color-accent); }
-	.stat::before {
-		content: '';
+	.stat__mark {
 		position: absolute;
 		inset-block-start: -1px;
 		inset-inline-start: 0;
@@ -90,7 +81,7 @@
 		text-transform: var(--so-text-eyebrow-transform);
 		color: var(--so-color-muted);
 	}
-	:where(.stat--tone-inverse) .stat__label { color: color-mix(in srgb, currentColor 80%, transparent); }
+	:where(.stat--tone-inverse) .stat__label { color: var(--so-color-on-inverse); }
 	.stat__reading { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--so-space-xs); margin: 0; }
 	.stat__value {
 		font-family: var(--so-text-stat-family);
@@ -104,13 +95,13 @@
 		overflow-wrap: anywhere;
 	}
 	.stat__unit {
-		font-family: var(--so-text-h3-family);
+		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
-		font-weight: var(--so-text-h3-weight);
+		font-weight: var(--so-text-lead-weight);
 		line-height: var(--so-text-lead-line-height);
 		color: var(--so-color-muted);
 	}
-	:where(.stat--tone-inverse) .stat__unit { color: color-mix(in srgb, currentColor 80%, transparent); }
-	.stat__footnote { max-width: 30em; margin: 0; font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); color: var(--so-color-muted); text-wrap: pretty; }
-	:where(.stat--tone-inverse) .stat__footnote { color: color-mix(in srgb, currentColor 72%, transparent); }
+	:where(.stat--tone-inverse) .stat__unit { color: var(--so-color-on-inverse); }
+	.stat__footnote { max-width: 30em; margin: 0; font-size: var(--so-text-small-size); font-weight: var(--so-text-small-weight); line-height: var(--so-text-small-line-height); color: var(--so-color-muted); text-wrap: pretty; }
+	:where(.stat--tone-inverse) .stat__footnote { color: var(--so-color-on-inverse); }
 </style>

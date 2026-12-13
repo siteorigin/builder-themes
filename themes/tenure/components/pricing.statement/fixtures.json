@@ -1,0 +1,844 @@
+{
+	"with-link": {
+		"props": {
+			"linkLabel": "See all fees",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/fees"
+			},
+			"reference": "Planning and advice"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "beside"
+		}
+	},
+	"groups": {
+		"props": {
+			"eyebrow": "An illustration",
+			"heading": "The bill for two meetings",
+			"lead": "An initial conversation followed by a longer meeting and a written note.",
+			"reference": "Two meetings",
+			"linkLabel": "See all fees",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/fees"
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"group": "To the practice",
+					"label": "First conversation",
+					"amount": "No charge"
+				},
+				{
+					"id": "item-2",
+					"label": "Meeting and note",
+					"amount": "£450",
+					"detail": "For one question."
+				},
+				{
+					"id": "item-3",
+					"label": "Practice fees",
+					"amount": "£450",
+					"subtotal": true
+				},
+				{
+					"id": "item-4",
+					"group": "To others",
+					"label": "Copies",
+					"amount": "£20",
+					"detail": "Four copies at £5 each."
+				}
+			],
+			"totalLabel": "In all",
+			"total": "£470",
+			"note": "These amounts illustrate the layout."
+		},
+		"variants": {
+			"tone": "sheet",
+			"layout": "wide"
+		}
+	},
+	"receipt": {
+		"props": {
+			"eyebrow": "An illustration",
+			"heading": "The bill for two meetings",
+			"lead": "An initial conversation followed by a longer meeting and a written note.",
+			"reference": "Two meetings",
+			"linkLabel": "See all fees",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/fees"
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"group": "To the practice",
+					"label": "First conversation",
+					"amount": "No charge"
+				},
+				{
+					"id": "item-2",
+					"label": "Meeting and note",
+					"amount": "£450",
+					"detail": "For one question."
+				},
+				{
+					"id": "item-3",
+					"label": "Practice fees",
+					"amount": "£450",
+					"subtotal": true
+				},
+				{
+					"id": "item-4",
+					"group": "To others",
+					"label": "Copies",
+					"amount": "£20",
+					"detail": "Four copies at £5 each."
+				}
+			],
+			"totalLabel": "In all",
+			"total": "£470",
+			"note": "These amounts illustrate the layout."
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "column"
+		}
+	},
+	"no-ruling": {
+		"props": {
+			"eyebrow": "An illustration",
+			"heading": "The bill for two meetings",
+			"lead": "An initial conversation followed by a longer meeting and a written note.",
+			"reference": "Two meetings",
+			"linkLabel": "See all fees",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/fees"
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"group": "To the practice",
+					"label": "First conversation",
+					"amount": "No charge"
+				},
+				{
+					"id": "item-2",
+					"label": "Meeting and note",
+					"amount": "£450",
+					"detail": "For one question."
+				},
+				{
+					"id": "item-3",
+					"label": "Practice fees",
+					"amount": "£450",
+					"subtotal": true
+				},
+				{
+					"id": "item-4",
+					"group": "To others",
+					"label": "Copies",
+					"amount": "£20",
+					"detail": "Four copies at £5 each."
+				}
+			],
+			"totalLabel": "In all",
+			"total": "£470",
+			"note": "These amounts illustrate the layout.",
+			"ruled": false
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "beside"
+		}
+	},
+	"ink": {
+		"props": {
+			"linkLabel": "See all fees",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/fees"
+			},
+			"ruled": true,
+			"ink": {
+				"token": "color.brand"
+			}
+		},
+		"variants": {
+			"layout": "column"
+		}
+	},
+	"quarter": {
+		"props": {
+			"eyebrow": "An illustration",
+			"heading": "The bill for two meetings",
+			"lead": "An initial conversation followed by a longer meeting and a written note.",
+			"reference": "Two meetings",
+			"linkLabel": "See all fees",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/fees"
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"group": "To the practice",
+					"label": "First conversation",
+					"amount": "No charge"
+				},
+				{
+					"id": "item-2",
+					"label": "Meeting and note",
+					"amount": "£450",
+					"detail": "For one question."
+				},
+				{
+					"id": "item-3",
+					"label": "Practice fees",
+					"amount": "£450",
+					"subtotal": true
+				},
+				{
+					"id": "item-4",
+					"group": "To others",
+					"label": "Copies",
+					"amount": "£20",
+					"detail": "Four copies at £5 each."
+				}
+			],
+			"totalLabel": "In all",
+			"total": "£470",
+			"note": "These amounts illustrate the layout."
+		},
+		"overrides": {
+			"lines": {
+				"base": {
+					"var:amountWidth": 25
+				}
+			}
+		}
+	},
+	"half": {
+		"props": {
+			"eyebrow": "An illustration",
+			"heading": "The bill for two meetings",
+			"lead": "An initial conversation followed by a longer meeting and a written note.",
+			"reference": "Two meetings",
+			"linkLabel": "See all fees",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/fees"
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"group": "To the practice",
+					"label": "First conversation",
+					"amount": "No charge"
+				},
+				{
+					"id": "item-2",
+					"label": "Meeting and note",
+					"amount": "£450",
+					"detail": "For one question."
+				},
+				{
+					"id": "item-3",
+					"label": "Practice fees",
+					"amount": "£450",
+					"subtotal": true
+				},
+				{
+					"id": "item-4",
+					"group": "To others",
+					"label": "Copies",
+					"amount": "£20",
+					"detail": "Four copies at £5 each."
+				}
+			],
+			"totalLabel": "In all",
+			"total": "£470",
+			"note": "These amounts illustrate the layout."
+		},
+		"overrides": {
+			"lines": {
+				"base": {
+					"var:amountWidth": 50
+				}
+			}
+		}
+	},
+	"wide-copy": {
+		"props": {
+			"eyebrow": "An illustration",
+			"heading": "The bill for two meetings",
+			"lead": "An initial conversation followed by a longer meeting and a written note.",
+			"reference": "Two meetings",
+			"linkLabel": "See all fees",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/fees"
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"group": "To the practice",
+					"label": "First conversation",
+					"amount": "No charge"
+				},
+				{
+					"id": "item-2",
+					"label": "Meeting and note",
+					"amount": "£450",
+					"detail": "For one question."
+				},
+				{
+					"id": "item-3",
+					"label": "Practice fees",
+					"amount": "£450",
+					"subtotal": true
+				},
+				{
+					"id": "item-4",
+					"group": "To others",
+					"label": "Copies",
+					"amount": "£20",
+					"detail": "Four copies at £5 each."
+				}
+			],
+			"totalLabel": "In all",
+			"total": "£470",
+			"note": "These amounts illustrate the layout."
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 8
+				}
+			}
+		}
+	},
+	"wide-account": {
+		"props": {
+			"eyebrow": "An illustration",
+			"heading": "The bill for two meetings",
+			"lead": "An initial conversation followed by a longer meeting and a written note.",
+			"reference": "Two meetings",
+			"linkLabel": "See all fees",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/fees"
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"group": "To the practice",
+					"label": "First conversation",
+					"amount": "No charge"
+				},
+				{
+					"id": "item-2",
+					"label": "Meeting and note",
+					"amount": "£450",
+					"detail": "For one question."
+				},
+				{
+					"id": "item-3",
+					"label": "Practice fees",
+					"amount": "£450",
+					"subtotal": true
+				},
+				{
+					"id": "item-4",
+					"group": "To others",
+					"label": "Copies",
+					"amount": "£20",
+					"detail": "Four copies at £5 each."
+				}
+			],
+			"totalLabel": "In all",
+			"total": "£470",
+			"note": "These amounts illustrate the layout."
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 4
+				}
+			}
+		}
+	},
+	"one-item": {
+		"props": {
+			"eyebrow": "Estimate",
+			"heading": "An hour with a planner",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Meeting",
+					"amount": "£100"
+				}
+			],
+			"totalLabel": "",
+			"total": "",
+			"note": ""
+		}
+	},
+	"one-figure": {
+		"props": {
+			"items": [],
+			"totalLabel": "Introductory meeting",
+			"total": "No charge",
+			"note": "",
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
+	},
+	"no-figures": {
+		"props": {
+			"items": [],
+			"totalLabel": "",
+			"total": "",
+			"note": "",
+			"linkLabel": "See all fees",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/fees"
+			}
+		}
+	},
+	"only-lines": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"only-note": {
+		"props": {
+			"items": [],
+			"totalLabel": "",
+			"total": "",
+			"note": "Ask for the quote in writing.",
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
+	},
+	"empty": {
+		"props": {
+			"items": [],
+			"totalLabel": "",
+			"total": "",
+			"note": "",
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
+	},
+	"unfinished": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Half a line",
+					"amount": ""
+				},
+				{
+					"id": "item-2",
+					"label": "",
+					"amount": "£10"
+				},
+				{
+					"id": "item-3",
+					"label": "Printed copy",
+					"amount": "£2"
+				}
+			],
+			"totalLabel": "",
+			"total": "£12",
+			"note": "",
+			"linkLabel": "Ask for a quote"
+		}
+	},
+	"maximum": {
+		"props": {
+			"eyebrow": "An illustration",
+			"heading": "An account of our meetings",
+			"lead": "The fee for each meeting in order.",
+			"reference": "Meetings",
+			"linkLabel": "See all fees",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/fees"
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Meeting 1",
+					"amount": "£100",
+					"detail": "One hour, including the note.",
+					"group": "Series 1"
+				},
+				{
+					"id": "item-2",
+					"label": "Meeting 2",
+					"amount": "£100",
+					"detail": "One hour, including the note."
+				},
+				{
+					"id": "item-3",
+					"label": "Meeting 3",
+					"amount": "£100",
+					"detail": "One hour, including the note."
+				},
+				{
+					"id": "item-4",
+					"label": "Meeting 4",
+					"amount": "£100",
+					"detail": "One hour, including the note."
+				},
+				{
+					"id": "item-5",
+					"label": "Meeting 5",
+					"amount": "£100",
+					"detail": "One hour, including the note."
+				},
+				{
+					"id": "item-6",
+					"label": "Meeting 6",
+					"amount": "£100",
+					"detail": "One hour, including the note.",
+					"group": "Series 2"
+				},
+				{
+					"id": "item-7",
+					"label": "Meeting 7",
+					"amount": "£100",
+					"detail": "One hour, including the note."
+				},
+				{
+					"id": "item-8",
+					"label": "Meeting 8",
+					"amount": "£100",
+					"detail": "One hour, including the note."
+				},
+				{
+					"id": "item-9",
+					"label": "Meeting 9",
+					"amount": "£100",
+					"detail": "One hour, including the note."
+				},
+				{
+					"id": "item-10",
+					"label": "Meeting 10",
+					"amount": "£100",
+					"detail": "One hour, including the note."
+				},
+				{
+					"id": "item-11",
+					"label": "Meeting 11",
+					"amount": "£100",
+					"detail": "One hour, including the note.",
+					"group": "Series 3"
+				},
+				{
+					"id": "item-12",
+					"label": "Meeting 12",
+					"amount": "£100",
+					"detail": "One hour, including the note."
+				},
+				{
+					"id": "item-13",
+					"label": "Meeting 13",
+					"amount": "£100",
+					"detail": "One hour, including the note."
+				},
+				{
+					"id": "item-14",
+					"label": "Meeting 14",
+					"amount": "£100",
+					"detail": "One hour, including the note."
+				},
+				{
+					"id": "item-15",
+					"label": "Meeting 15",
+					"amount": "£100",
+					"detail": "One hour, including the note."
+				},
+				{
+					"id": "item-16",
+					"label": "Meeting 16",
+					"amount": "£100",
+					"detail": "One hour, including the note.",
+					"group": "Series 4"
+				},
+				{
+					"id": "item-17",
+					"label": "Meeting 17",
+					"amount": "£100",
+					"detail": "One hour, including the note."
+				},
+				{
+					"id": "item-18",
+					"label": "Meeting 18",
+					"amount": "£100",
+					"detail": "One hour, including the note."
+				},
+				{
+					"id": "item-19",
+					"label": "Meeting 19",
+					"amount": "£100",
+					"detail": "One hour, including the note."
+				},
+				{
+					"id": "item-20",
+					"label": "Meeting 20",
+					"amount": "£100",
+					"detail": "One hour, including the note."
+				}
+			],
+			"totalLabel": "In all",
+			"total": "£2,000",
+			"note": "These amounts illustrate the layout."
+		},
+		"variants": {
+			"layout": "column"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "An illustration",
+			"heading": "The bill for the year in which we organise the papers for three generations of one family",
+			"lead": "An initial conversation followed by a longer meeting and a written note.",
+			"reference": "A family with a business to transfer and a home to look after",
+			"linkLabel": "See all fees",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/fees"
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"group": "Initial meetings with each member of your family",
+					"label": "A conversation with each household and a written record for you to share",
+					"amount": "Included in the first fee",
+					"detail": "If someone wants a separate record in addition to the main letter, tell us before the meeting."
+				},
+				{
+					"id": "item-2",
+					"label": "Family meeting",
+					"amount": "£450"
+				},
+				{
+					"id": "item-3",
+					"label": "Copies of the final letter",
+					"amount": "£20"
+				}
+			],
+			"totalLabel": "In all",
+			"total": "£470",
+			"note": "These amounts illustrate the layout."
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"long-words": {
+		"props": {
+			"eyebrow": "An illustration",
+			"heading": "TheFirstYearTheFirstYearTheFirstYearTheFirstYearTheFirstYearTheFirstYearTheFirstYearTheFirstYearTheFirstYearTheFirstYearTheFirstYearTheFirstYearTheFirstYearTheFirstYear",
+			"lead": "An initial conversation followed by a longer meeting and a written note.",
+			"reference": "Two meetings",
+			"linkLabel": "See all fees",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/fees"
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"label": "RecommendationRecommendationRecommendationRecommendationRecommendationRecommendationRecommendationRecommendationRecommendationRecommendation",
+					"amount": "PriceOnRequestPriceOnRequestPriceOnRequestPriceOnRequestPriceOnRequest",
+					"detail": "ThirdPartyChargesThirdPartyChargesThirdPartyChargesThirdPartyChargesThirdPartyChargesThirdPartyChargesThirdPartyChargesThirdPartyChargesThirdPartyChargesThirdPartyChargesThirdPartyChargesThirdPartyChargesThirdPartyChargesThirdPartyChargesThirdPartyChargesThirdPartyChargesThirdPartyChargesThirdPartyCharges"
+				}
+			],
+			"totalLabel": "TotalAmountTotalAmountTotalAmountTotalAmountTotalAmountTotalAmountTotalAmountTotalAmountTotalAmountTotalAmountTotalAmountTotalAmount",
+			"total": "£123456789£123456789£123456789£123456789£123456789£123456789£123456789",
+			"note": "These amounts illustrate the layout."
+		}
+	},
+	"foreign-currency": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"label": "First meeting",
+					"amount": "€1.500,00"
+				},
+				{
+					"id": "item-2",
+					"label": "Valuation",
+					"amount": "CHF 1’500.00"
+				}
+			],
+			"totalLabel": "",
+			"total": "",
+			"note": "",
+			"eyebrow": "",
+			"heading": "Costs in two countries",
+			"lead": ""
+		},
+		"variants": {
+			"layout": "column"
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "مثال على الأتعاب",
+			"heading": "ماذا تتضمن الفاتورة؟",
+			"lead": "مثال لاجتماعين ورسالة تلخّص ما اتفقنا عليه.",
+			"linkLabel": "اطّلع على الأتعاب",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/fees"
+			},
+			"reference": "خطة العائلة",
+			"items": [
+				{
+					"id": "item-1",
+					"group": "أتعاب المكتب",
+					"label": "اللقاء الأول",
+					"amount": "بلا مقابل"
+				},
+				{
+					"id": "item-2",
+					"label": "وضع الخطة",
+					"amount": "١٬٢٠٠ د.إ.",
+					"detail": "تشمل الأتعاب اجتماعاً ثانياً."
+				},
+				{
+					"id": "item-3",
+					"label": "رسالة خطية",
+					"amount": "٣٠٠ د.إ."
+				},
+				{
+					"id": "item-4",
+					"group": "مصاريف إضافية",
+					"label": "نسخ مطبوعة",
+					"amount": "١٠٠ د.إ."
+				}
+			],
+			"totalLabel": "المجموع",
+			"total": "١٬٦٠٠ د.إ.",
+			"note": "الأرقام الواردة هنا للتوضيح فقط.",
+			"printLabel": "اطبع المثال"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"arabic-sheet": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "مثال على الأتعاب",
+			"heading": "ماذا تتضمن الفاتورة؟",
+			"lead": "مثال لاجتماعين ورسالة تلخّص ما اتفقنا عليه.",
+			"linkLabel": "اطّلع على الأتعاب",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/fees"
+			},
+			"reference": "خطة العائلة",
+			"items": [
+				{
+					"id": "item-1",
+					"group": "أتعاب المكتب",
+					"label": "اللقاء الأول",
+					"amount": "بلا مقابل"
+				},
+				{
+					"id": "item-2",
+					"label": "وضع الخطة",
+					"amount": "١٬٢٠٠ د.إ.",
+					"detail": "تشمل الأتعاب اجتماعاً ثانياً."
+				},
+				{
+					"id": "item-3",
+					"label": "رسالة خطية",
+					"amount": "٣٠٠ د.إ."
+				},
+				{
+					"id": "item-4",
+					"group": "مصاريف إضافية",
+					"label": "نسخ مطبوعة",
+					"amount": "١٠٠ د.إ."
+				}
+			],
+			"totalLabel": "المجموع",
+			"total": "AED 1,600.00",
+			"note": "الأرقام الواردة هنا للتوضيح فقط."
+		},
+		"variants": {
+			"tone": "sheet",
+			"layout": "wide"
+		}
+	},
+	"printable": {
+		"props": {
+			"eyebrow": "An illustration",
+			"heading": "The bill for two meetings",
+			"lead": "An initial conversation followed by a longer meeting and a written note.",
+			"reference": "Two meetings",
+			"linkLabel": "See all fees",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/fees"
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"group": "To the practice",
+					"label": "First conversation",
+					"amount": "No charge"
+				},
+				{
+					"id": "item-2",
+					"label": "Meeting and note",
+					"amount": "£450",
+					"detail": "For one question."
+				},
+				{
+					"id": "item-3",
+					"label": "Practice fees",
+					"amount": "£450",
+					"subtotal": true
+				},
+				{
+					"id": "item-4",
+					"group": "To others",
+					"label": "Copies",
+					"amount": "£20",
+					"detail": "Four copies at £5 each."
+				}
+			],
+			"totalLabel": "In all",
+			"total": "£470",
+			"note": "These amounts illustrate the layout.",
+			"printLabel": "Print this example"
+		},
+		"variants": {
+			"tone": "sheet",
+			"layout": "wide"
+		}
+	}
+}

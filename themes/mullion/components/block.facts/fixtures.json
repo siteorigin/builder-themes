@@ -508,5 +508,281 @@
 				}
 			}
 		}
+	},
+	"technical-sheet": {
+		"variants": {
+			"tone": "muted",
+			"layout": "grid"
+		},
+		"props": {
+			"heading": "Drawing register",
+			"items": [
+				{
+					"label": "Client",
+					"value": "Private",
+					"link": {
+						"type": "none"
+					}
+				},
+				{
+					"label": "Site",
+					"value": "Ayr",
+					"link": {
+						"type": "none"
+					}
+				},
+				{
+					"label": "Use",
+					"value": "Residential",
+					"link": {
+						"type": "none"
+					}
+				},
+				{
+					"label": "New floor area",
+					"value": "36 m²",
+					"link": {
+						"type": "none"
+					}
+				},
+				{
+					"label": "Timber",
+					"value": "Scottish larch",
+					"link": {
+						"type": "none"
+					}
+				},
+				{
+					"label": "Flooring",
+					"value": "Red quarry tile",
+					"link": {
+						"type": "none"
+					}
+				},
+				{
+					"label": "Roof",
+					"value": "Standing seam zinc",
+					"link": {
+						"type": "none"
+					}
+				},
+				{
+					"label": "Windows",
+					"value": "Douglas fir",
+					"link": {
+						"type": "none"
+					}
+				},
+				{
+					"label": "Wall thickness",
+					"value": "450 mm",
+					"link": {
+						"type": "none"
+					}
+				},
+				{
+					"label": "Stove",
+					"value": "Cast iron",
+					"link": {
+						"type": "none"
+					}
+				},
+				{
+					"label": "Heating",
+					"value": "Air source heat pump",
+					"link": {
+						"type": "none"
+					}
+				},
+				{
+					"label": "Drawing",
+					"value": "Plan and section",
+					"link": {
+						"type": "none"
+					}
+				},
+				{
+					"label": "Scale",
+					"value": "1 in 50",
+					"link": {
+						"type": "none"
+					}
+				},
+				{
+					"label": "Number",
+					"value": "AD-108-L-04",
+					"link": {
+						"type": "none"
+					}
+				},
+				{
+					"label": "Revision",
+					"value": "C",
+					"link": {
+						"type": "none"
+					}
+				},
+				{
+					"label": "Issued",
+					"value": "August 2025",
+					"link": {
+						"type": "none"
+					}
+				}
+			]
+		}
+	},
+	"credits": {
+		"variants": {
+			"layout": "compact"
+		},
+		"props": {
+			"heading": "Credits",
+			"items": [
+				{
+					"label": "Exhibition design",
+					"value": "Assembly Office",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/design"
+					}
+				},
+				{
+					"label": "Prints",
+					"value": "Green Street",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/print"
+					}
+				},
+				{
+					"label": "Framing",
+					"value": "Studio Twelve",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/frames"
+					}
+				},
+				{
+					"label": "Lettering",
+					"value": "Hannah Fuller",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/type"
+					}
+				}
+			]
+		}
+	},
+	"wide-values": {
+		"variants": {
+			"layout": "compact",
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "",
+			"items": [
+				{
+					"label": "Year",
+					"value": "",
+					"link": {
+						"type": "none"
+					}
+				},
+				{
+					"label": "Title",
+					"value": "Sketches for a house on the riverbank",
+					"link": {
+						"type": "none"
+					}
+				},
+				{
+					"label": "",
+					"value": "Graphite and pastel on laid paper",
+					"link": {
+						"type": "none"
+					}
+				},
+				{
+					"label": "Inventory",
+					"value": "A.2026.8b",
+					"link": {
+						"type": "none"
+					}
+				}
+			]
+		}
+	},
+	"narrow-compact": {
+		"variants": {
+			"layout": "compact"
+		},
+		"props": {
+			"heading": "Cataloguing",
+			"items": [
+				{
+					"label": "Documentation",
+					"value": "UC-3702/19B–BOURKE-PHOTOGRAPHS-1986",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"maxWidth": "13rem"
+				}
+			}
+		}
+	},
+	"cleared": {
+		"props": {
+			"items": [
+				{
+					"label": "Photographer",
+					"value": "",
+					"link": {
+						"type": "none"
+					}
+				},
+				{
+					"label": "Location",
+					"value": "",
+					"link": {
+						"type": "none"
+					}
+				}
+			]
+		}
+	},
+	"rtl-compact": {
+		"lang": "ar",
+		"variants": {
+			"layout": "compact",
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "الزيارات",
+			"items": [
+				{
+					"label": "يوم السبت",
+					"value": "09:00–16:30",
+					"link": {
+						"type": "none"
+					}
+				},
+				{
+					"label": "الحجز",
+					"value": "تواصل معنا",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/contact"
+					}
+				}
+			]
+		}
 	}
 }

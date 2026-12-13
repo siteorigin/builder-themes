@@ -113,9 +113,7 @@
       "frameTitle": "Sample design pack · Living room",
       "caption": "Pages from a sample pack. The project shown is illustrative."
     },
-    "overrides": {
-      "figure": { "base": { "columnSpan": "10", "aspectRatio": "2/1" } }
-    }
+    "overrides": { "figure": { "base": { "columnSpan": "10" } }, "media": { "base": { "aspectRatio": "2/1" } } }
   },
   "split-least": {
     "props": {
@@ -130,9 +128,7 @@
       "frameTitle": "Sample design pack · Living room",
       "caption": "Pages from a sample pack. The project shown is illustrative."
     },
-    "overrides": {
-      "content": { "base": { "var:headingShare": 4 } }
-    }
+    "overrides": { "content": { "base": { "var:headingShare": 4 } } }
   },
   "split-most": {
     "props": {
@@ -147,9 +143,7 @@
       "frameTitle": "Sample design pack · Living room",
       "caption": "Pages from a sample pack. The project shown is illustrative."
     },
-    "overrides": {
-      "content": { "base": { "var:headingShare": 8 } }
-    }
+    "overrides": { "content": { "base": { "var:headingShare": 8 } } }
   },
   "split-preset-equal": {
     "props": {
@@ -164,9 +158,7 @@
       "frameTitle": "Sample design pack · Living room",
       "caption": "Pages from a sample pack. The project shown is illustrative."
     },
-    "overrides": {
-      "content": { "base": { "var:headingShare": 6 } }
-    }
+    "overrides": { "content": { "base": { "var:headingShare": 6 } } }
   },
   "every-handle": {
     "props": {
@@ -174,106 +166,728 @@
       "heading": "Every room drawn, specified and priced before work begins",
       "lead": "One pack gives you and your builder the floor plans, elevations, a finishes schedule and a priced shopping list, so everyone agrees before work starts.",
       "primaryLabel": "Book a consultation",
-      "primaryLink": {
-        "type": "url",
-        "target": "https://example.com/contact"
-      },
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
       "secondaryLabel": "See a sample pack",
-      "secondaryLink": {
-        "type": "url",
-        "target": "https://example.com/sample"
-      },
-      "image": {
-        "assetId": "@media:studio",
-        "alt": "A floor plan laid out with fabric, timber and stone samples for one room"
-      },
+      "secondaryLink": { "type": "url", "target": "https://example.com/sample" },
+      "image": { "assetId": "@media:studio", "alt": "A floor plan laid out with fabric, timber and stone samples for one room" },
       "frameTitle": "Sample design pack · Living room",
       "caption": "Pages from a sample pack. The project shown is illustrative."
     },
     "overrides": {
-      "root": {
-        "base": {
-          "paddingBlock": "4rem",
-          "minHeight": "34rem"
-        }
-      },
-      "container": {
-        "base": {
-          "maxWidth": "62rem",
-          "rowGap": "1.75rem"
-        }
-      },
-      "content": {
-        "base": {
-          "maxWidth": "56rem",
-          "rowGap": "1.75rem",
-          "paddingBlock": "1.25rem",
-          "paddingInline": "1.25rem"
-        }
-      },
-      "title": {
-        "base": {
-          "gap": "1.75rem"
-        }
-      },
-      "copy": {
-        "base": {
-          "gap": "1.75rem"
-        }
-      },
-      "heading": {
-        "base": {
-          "maxWidth": "36rem"
-        }
-      },
-      "lead": {
-        "base": {
-          "maxWidth": "26rem"
-        }
-      },
-      "actions": {
-        "base": {
-          "gap": "1.75rem"
-        }
-      },
-      "action": {
-        "base": {
-          "paddingBlock": "1.25rem",
-          "paddingInline": "1.25rem",
-          "minHeight": "3.5rem"
-        }
-      },
-      "secondaryAction": {
-        "base": {
-          "paddingBlock": "1.25rem",
-          "paddingInline": "1.25rem",
-          "minHeight": "3.5rem"
-        }
-      },
-      "figure": {
-        "base": {
-          "width": "20rem",
-          "maxWidth": "26rem",
-          "aspectRatio": "4/3",
-          "rowGap": "1.75rem"
-        }
-      },
-      "chrome": {
-        "base": {
-          "paddingInline": "1.25rem",
-          "minHeight": "3.5rem"
-        }
-      },
-      "media": {
-        "base": {
-          "aspectRatio": "4/3"
-        }
-      },
-      "caption": {
-        "base": {
-          "maxWidth": "26rem"
-        }
-      }
+      "root": { "base": { "paddingBlock": "4rem", "minHeight": "34rem" } },
+      "container": { "base": { "maxWidth": "62rem", "rowGap": "1.75rem" } },
+      "content": { "base": { "maxWidth": "56rem", "rowGap": "1.75rem", "paddingBlock": "1.25rem", "paddingInline": "1.25rem" } },
+      "title": { "base": { "gap": "1.75rem" } },
+      "copy": { "base": { "gap": "1.75rem" } },
+      "heading": { "base": { "maxWidth": "36rem" } },
+      "lead": { "base": { "maxWidth": "26rem" } },
+      "actions": { "base": { "gap": "1.75rem" } },
+      "action": { "base": { "paddingBlock": "1.25rem", "paddingInline": "1.25rem", "minHeight": "3.5rem" } },
+      "secondaryAction": { "base": { "paddingBlock": "1.25rem", "paddingInline": "1.25rem", "minHeight": "3.5rem" } },
+      "figure": { "base": { "width": "20rem", "maxWidth": "26rem", "rowGap": "1.75rem" } },
+      "chrome": { "base": { "paddingInline": "1.25rem", "minHeight": "3.5rem" } },
+      "media": { "base": { "aspectRatio": "4/3" } },
+      "caption": { "base": { "maxWidth": "26rem" } }
     }
+  },
+  "empty": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "primaryLabel": "",
+      "secondaryLabel": "",
+      "image": { "assetId": null, "alt": "" },
+      "caption": "",
+      "frameTitle": ""
+    }
+  },
+  "unlinked": {
+    "props": {
+      "eyebrow": "",
+      "heading": "An afternoon in the studio",
+      "lead": "",
+      "primaryLabel": "Arrange a visit",
+      "secondaryLabel": "Find the studio",
+      "image": { "assetId": null, "alt": "" },
+      "caption": "",
+      "frameTitle": "",
+      "primaryLink": { "type": "none", "target": "" },
+      "secondaryLink": { "type": "none", "target": "" }
+    }
+  },
+  "unlinked-first": {
+    "props": {
+      "primaryLabel": "Book online",
+      "primaryLink": { "type": "none", "target": "" },
+      "secondaryLabel": "Ask for an appointment",
+      "secondaryLink": { "type": "url", "target": "https://example.com/visit" }
+    },
+    "variants": { "tone": "inverse" }
+  },
+  "second-action-only": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "primaryLabel": "",
+      "secondaryLabel": "View the room plans",
+      "image": { "assetId": null, "alt": "" },
+      "caption": "",
+      "frameTitle": "",
+      "secondaryLink": { "type": "url", "target": "https://example.com/plans" }
+    },
+    "variants": { "tone": "muted" }
+  },
+  "actions-only": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "primaryLabel": "Visit us",
+      "secondaryLabel": "Explore the gallery",
+      "image": { "assetId": null, "alt": "" },
+      "caption": "",
+      "frameTitle": "",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLink": { "type": "url", "target": "https://example.com/work" }
+    }
+  },
+  "words-only": {
+    "props": {
+      "eyebrow": "",
+      "heading": "The October workshop",
+      "lead": "Bring a drawing or a photograph. We’ll work through the plan together and send you home with a sketch.",
+      "primaryLabel": "",
+      "secondaryLabel": "",
+      "image": { "assetId": null, "alt": "" },
+      "caption": "",
+      "frameTitle": ""
+    },
+    "variants": { "tone": "muted" }
+  },
+  "long-labels": {
+    "props": {
+      "heading": "Book a first visit",
+      "primaryLabel": "Choose a time for a first conversation in the studio",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "See what happens after we’ve measured the room",
+      "secondaryLink": { "type": "url", "target": "https://example.com/steps" }
+    },
+    "variants": { "tone": "inverse" }
+  },
+  "quiet": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "Come to the workshop on Thursday for an open evening.",
+      "primaryLabel": "",
+      "secondaryLabel": "",
+      "image": { "assetId": null, "alt": "" },
+      "caption": "",
+      "frameTitle": ""
+    },
+    "variants": { "tone": "default" }
+  },
+  "image-only": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "primaryLabel": "",
+      "secondaryLabel": "",
+      "image": {
+        "assetId": "@media:hours",
+        "alt": "One green dining room in four strips: at dawn, at noon, in late sun and after dark under a lamp"
+      },
+      "caption": "",
+      "frameTitle": ""
+    },
+    "variants": { "tone": "default" }
+  },
+  "portrait": {
+    "props": {
+      "image": { "assetId": "@media:staircase", "alt": "A curved plaster staircase with pale oak treads beside an arched window" },
+      "primaryLabel": "Tell us about the room",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" }
+    },
+    "variants": { "tone": "muted" }
+  },
+  "no-image": {
+    "props": {
+      "primaryLabel": "Tell us about the room",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "Visit the studio",
+      "secondaryLink": { "type": "url", "target": "https://example.com/visit" },
+      "image": { "assetId": null, "alt": "" }
+    },
+    "variants": { "tone": "default" }
+  },
+  "muted-actions": {
+    "props": {
+      "image": { "assetId": "@media:kitchen", "alt": "A calm kitchen with timber cabinets and a stone worktop" },
+      "primaryLabel": "Tell us about the room",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "Visit the studio",
+      "secondaryLink": { "type": "url", "target": "https://example.com/visit" }
+    },
+    "variants": { "tone": "muted" }
+  },
+  "rtl-muted": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "ملف التصميم",
+      "heading": "كل غرفة مرسومة ومحددة ومسعّرة قبل بدء العمل",
+      "lead": "مخططات الأرضيات والواجهات وجدول التشطيبات وقائمة مشتريات بأسعارها، في مكان واحد لتتفق أنت والمقاول والميزانية منذ البداية.",
+      "primaryLabel": "احجز استشارة",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "شاهد ملفاً نموذجياً",
+      "secondaryLink": { "type": "url", "target": "https://example.com/sample" },
+      "image": { "assetId": "@media:reading", "alt": "A reading corner with an armchair and shelves of books" },
+      "frameTitle": "ملف تصميم نموذجي · غرفة المعيشة",
+      "caption": "صفحات من ملف نموذجي. المشروع المعروض للتوضيح فقط."
+    },
+    "variants": { "tone": "muted" }
+  },
+  "heading-entrance": {
+    "props": {
+      "heading": "Colour, cloth and a quiet corner",
+      "headingEntrance": "words",
+      "image": { "assetId": "@media:cobalt-chair", "alt": "A round cobalt blue armchair with an open book on its arm, in late sun" }
+    }
+  },
+  "long-title": {
+    "props": {
+      "image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+      "frameTitle": "Kitchen and dining room · Working drawings with revisions from the site visit on the first Monday in September",
+      "caption": "The joinery runs under both windows. The small panel at the end conceals the meter."
+    },
+    "variants": { "tone": "inverse", "layout": "centered" }
+  },
+  "empty-frame-title": {
+    "props": { "frameTitle": "", "image": { "assetId": "@media:dining", "alt": "A dining table set beside a tall window" } },
+    "variants": { "tone": "muted" }
+  },
+  "plain-centered": {
+    "props": {
+      "image": {
+        "assetId": "@media:hours",
+        "alt": "One green dining room in four strips: at dawn, at noon, in late sun and after dark under a lamp"
+      },
+      "caption": "The dining room at dawn, midday, late afternoon and dusk."
+    },
+    "variants": { "tone": "inverse", "layout": "centered", "frame": "plain" }
+  },
+  "caption-no-image": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "primaryLabel": "",
+      "secondaryLabel": "",
+      "image": { "assetId": null, "alt": "" },
+      "caption": "A room at dawn",
+      "frameTitle": "North bedroom"
+    }
+  },
+  "unbroken-title": {
+    "props": {
+      "image": { "assetId": "@media:desk", "alt": "An open notebook and a blue pen on a white desk by a window" },
+      "frameTitle": "WorkspaceAtHomeRemodellingChecklistAndBudgetVersionNovember2026",
+      "caption": "The revised list after our second visit."
+    },
+    "variants": { "tone": "muted" }
+  },
+  "plain-rtl": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "ملف التصميم",
+      "heading": "كل غرفة مرسومة ومحددة ومسعّرة قبل بدء العمل",
+      "lead": "مخططات الأرضيات والواجهات وجدول التشطيبات وقائمة مشتريات بأسعارها، في مكان واحد لتتفق أنت والمقاول والميزانية منذ البداية.",
+      "primaryLabel": "احجز استشارة",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "شاهد ملفاً نموذجياً",
+      "secondaryLink": { "type": "url", "target": "https://example.com/sample" },
+      "image": { "assetId": "@media:studio", "alt": "مخطط أرضية مع عينات من القماش والخشب والحجر لغرفة واحدة" },
+      "frameTitle": "ملف تصميم نموذجي · غرفة المعيشة",
+      "caption": "صفحات من ملف نموذجي. المشروع المعروض للتوضيح فقط."
+    },
+    "variants": { "frame": "plain", "layout": "centered", "tone": "muted" }
+  },
+  "long-title-cropped": {
+    "props": {
+      "frameTitle": "Ground floor · Floor plan and finishes after the second round of revisions",
+      "caption": "Two ways to bring daylight into a kitchen at the back of a narrow house. The skylight stays in the same place in both drawings.",
+      "image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" }
+    },
+    "overrides": { "figure": { "base": { "width": "28rem" } }, "media": { "base": { "aspectRatio": "2/1" } } },
+    "after": [
+      {
+        "component": "intro.page",
+        "props": { "eyebrow": "Next section", "heading": "Where we work", "lead": "" },
+        "variants": { "tone": "default" }
+      }
+    ]
+  },
+  "plain-cropped": {
+    "props": {
+      "caption": "The new kitchen has work space on both sides of the stove and a low window so a child can see into the yard.",
+      "image": { "assetId": "@media:kitchen", "alt": "A calm kitchen with timber cabinets and a stone worktop" }
+    },
+    "variants": { "frame": "plain" },
+    "overrides": { "figure": { "base": { "width": "18rem" } }, "media": { "base": { "aspectRatio": "2/1" } } },
+    "after": [
+      {
+        "component": "intro.page",
+        "props": { "eyebrow": "Next section", "heading": "Where we work", "lead": "" },
+        "variants": { "tone": "default" }
+      }
+    ]
+  },
+  "plain-no-caption": {
+    "props": { "caption": "", "image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" } },
+    "variants": { "frame": "plain" },
+    "overrides": { "media": { "base": { "aspectRatio": "16/9" } } },
+    "after": [
+      {
+        "component": "intro.page",
+        "props": { "eyebrow": "Next section", "heading": "Where we work", "lead": "" },
+        "variants": { "tone": "default" }
+      }
+    ]
+  },
+  "edge": {
+    "props": {
+      "image": {
+        "assetId": "@media:plan-floor",
+        "alt": "A large drawing of a room unrolled on bare floorboards in the sun, a sofa circled in blue and moved nearer the window"
+      },
+      "eyebrow": "Ground floor",
+      "heading": "A route around the table",
+      "lead": "Draw a line from the stove to the back door. Where does it cross a chair?",
+      "caption": "A plan at full scale, marked in blue pencil."
+    },
+    "variants": { "frame": "edge" }
+  },
+  "edge-words": {
+    "props": {
+      "image": {
+        "assetId": "@media:plan-floor",
+        "alt": "A large drawing of a room unrolled on bare floorboards in the sun, a sofa circled in blue and moved nearer the window"
+      },
+      "eyebrow": "Ground floor",
+      "heading": "A route around the table",
+      "lead": "Draw a line from the stove to the back door. Where does it cross a chair?",
+      "caption": "",
+      "headingEntrance": "words",
+      "primaryLabel": "Tell us about the room",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" }
+    },
+    "variants": { "frame": "edge", "tone": "muted" }
+  },
+  "edge-first": {
+    "props": {
+      "image": {
+        "assetId": "@media:plan-floor",
+        "alt": "A large drawing of a room unrolled on bare floorboards in the sun, a sofa circled in blue and moved nearer the window"
+      },
+      "eyebrow": "Ground floor",
+      "heading": "A route around the table",
+      "lead": "Draw a line from the stove to the back door. Where does it cross a chair?",
+      "caption": "A plan at full scale, marked in blue pencil.",
+      "captionPosition": "above"
+    },
+    "variants": { "frame": "edge", "layout": "below", "tone": "inverse" }
+  },
+  "edge-first-no-caption": {
+    "props": {
+      "image": {
+        "assetId": "@media:plan-floor",
+        "alt": "A large drawing of a room unrolled on bare floorboards in the sun, a sofa circled in blue and moved nearer the window"
+      },
+      "eyebrow": "",
+      "heading": "A route around the table",
+      "lead": "Draw a line from the stove to the back door. Where does it cross a chair?",
+      "caption": ""
+    },
+    "variants": { "frame": "edge", "layout": "below" }
+  },
+  "edge-center": {
+    "props": {
+      "image": {
+        "assetId": "@media:plan-floor",
+        "alt": "A large drawing of a room unrolled on bare floorboards in the sun, a sofa circled in blue and moved nearer the window"
+      },
+      "eyebrow": "Ground floor",
+      "heading": "A route around the table",
+      "lead": "Draw a line from the stove to the back door. Where does it cross a chair?",
+      "caption": "A plan at full scale, marked in blue pencil.",
+      "imageCrop": "panorama",
+      "captionPosition": "below"
+    },
+    "variants": { "frame": "edge", "layout": "centered" }
+  },
+  "edge-stack": {
+    "props": {
+      "image": {
+        "assetId": "@media:plan-floor",
+        "alt": "A large drawing of a room unrolled on bare floorboards in the sun, a sofa circled in blue and moved nearer the window"
+      },
+      "eyebrow": "Ground floor",
+      "heading": "A route around the table",
+      "lead": "Draw a line from the stove to the back door. Where does it cross a chair?",
+      "caption": "A plan at full scale, marked in blue pencil.",
+      "imageCrop": "landscape"
+    },
+    "variants": { "frame": "edge", "layout": "stacked" }
+  },
+  "edge-rtl": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "ملف التصميم",
+      "heading": "كل غرفة مرسومة ومحددة ومسعّرة قبل بدء العمل",
+      "lead": "مخططات الأرضيات والواجهات وجدول التشطيبات وقائمة مشتريات بأسعارها، في مكان واحد لتتفق أنت والمقاول والميزانية منذ البداية.",
+      "primaryLabel": "احجز استشارة",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "شاهد ملفاً نموذجياً",
+      "secondaryLink": { "type": "url", "target": "https://example.com/sample" },
+      "image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+      "frameTitle": "ملف تصميم نموذجي · غرفة المعيشة",
+      "caption": "صفحات من ملف نموذجي. المشروع المعروض للتوضيح فقط."
+    },
+    "variants": { "frame": "edge", "tone": "inverse" }
+  },
+  "stacked": {
+    "props": {
+      "eyebrow": "The design pack",
+      "heading": "Every room drawn, specified and priced before work begins",
+      "lead": "One pack gives you and your builder the floor plans, elevations, a finishes schedule and a priced shopping list, so everyone agrees before work starts.",
+      "primaryLabel": "Book a consultation",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "See a sample pack",
+      "secondaryLink": { "type": "url", "target": "https://example.com/sample" },
+      "image": { "assetId": "@media:studio", "alt": "A floor plan laid out with fabric, timber and stone samples for one room" },
+      "frameTitle": "Sample design pack · Living room",
+      "caption": "Pages from a sample pack. The project shown is illustrative."
+    },
+    "variants": { "layout": "stacked" }
+  },
+  "plain-first": {
+    "props": {
+      "image": {
+        "assetId": "@media:plan-floor",
+        "alt": "A large drawing of a room unrolled on bare floorboards in the sun, a sofa circled in blue and moved nearer the window"
+      },
+      "eyebrow": "Ground floor",
+      "heading": "A route around the table",
+      "lead": "Draw a line from the stove to the back door. Where does it cross a chair?",
+      "caption": "A plan at full scale, marked in blue pencil.",
+      "captionPosition": "below"
+    },
+    "variants": { "frame": "plain", "layout": "below", "tone": "muted" }
+  },
+  "window-first": {
+    "props": {
+      "eyebrow": "The design pack",
+      "heading": "Every room drawn, specified and priced before work begins",
+      "lead": "One pack gives you and your builder the floor plans, elevations, a finishes schedule and a priced shopping list, so everyone agrees before work starts.",
+      "primaryLabel": "Book a consultation",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "See a sample pack",
+      "secondaryLink": { "type": "url", "target": "https://example.com/sample" },
+      "image": { "assetId": "@media:studio", "alt": "A floor plan laid out with fabric, timber and stone samples for one room" },
+      "frameTitle": "Sample design pack · Living room",
+      "caption": "Pages from a sample pack. The project shown is illustrative."
+    },
+    "variants": { "layout": "below", "tone": "inverse" }
+  },
+  "no-picture-first": {
+    "props": { "image": { "assetId": null, "alt": "" } },
+    "variants": { "layout": "below", "frame": "edge" }
+  },
+  "edge-only": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "primaryLabel": "",
+      "secondaryLabel": "",
+      "image": {
+        "assetId": "@media:hours",
+        "alt": "One green dining room in four strips: at dawn, at noon, in late sun and after dark under a lamp"
+      },
+      "caption": "",
+      "frameTitle": ""
+    },
+    "variants": { "frame": "edge" }
+  },
+  "no-content": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "primaryLabel": "",
+      "secondaryLabel": "",
+      "image": { "assetId": null, "alt": "" },
+      "caption": "",
+      "frameTitle": ""
+    },
+    "variants": { "frame": "edge", "layout": "below" }
+  },
+  "above": {
+    "props": {
+      "image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+      "captionPosition": "above"
+    }
+  },
+  "portrait-square": {
+    "props": {
+      "image": {
+        "assetId": "@media:corner-morning",
+        "alt": "A round table and a green chair by a window in early sun, with half a slice of toast left on a plate"
+      },
+      "heading": "The window seat",
+      "lead": "",
+      "caption": "The first patch of sun.",
+      "imageCrop": "square"
+    },
+    "variants": { "layout": "stacked", "frame": "plain" },
+    "overrides": { "figure": { "base": { "maxWidth": "28rem" } } }
+  },
+  "original": {
+    "props": {
+      "image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+      "imageCrop": "natural",
+      "captionPosition": "below"
+    }
+  },
+  "tall-original": {
+    "props": {
+      "image": {
+        "assetId": "@media:corner-morning",
+        "alt": "A round table and a green chair by a window in early sun, with half a slice of toast left on a plate"
+      },
+      "eyebrow": "Ground floor",
+      "heading": "A window for breakfast",
+      "lead": "",
+      "caption": "",
+      "imageCrop": "natural"
+    },
+    "variants": { "frame": "plain" },
+    "overrides": { "figure": { "base": { "maxWidth": "35rem" } } }
+  },
+  "landscape": {
+    "props": {
+      "image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+      "imageCrop": "landscape"
+    },
+    "variants": { "tone": "muted" }
+  },
+  "panorama": {
+    "props": {
+      "image": {
+        "assetId": "@media:hours",
+        "alt": "One green dining room in four strips: at dawn, at noon, in late sun and after dark under a lamp"
+      },
+      "eyebrow": "Ground floor",
+      "heading": "A room through the day",
+      "lead": "",
+      "caption": "Four hours at the same window.",
+      "imageCrop": "panorama"
+    },
+    "variants": { "frame": "plain" }
+  },
+  "panorama-cjk": {
+    "lang": "ja",
+    "props": {
+      "eyebrow": "デザインパック",
+      "heading": "工事の前に、すべての部屋を図面と仕様と見積りで",
+      "lead": "平面図、展開図、仕上げ表、価格付きの購入リストを一か所で共有。施主様、施工会社、ご予算が最初から同じ前提に立てます。",
+      "primaryLabel": "相談を予約する",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "サンプルを見る",
+      "secondaryLink": { "type": "url", "target": "https://example.com/sample" },
+      "image": {
+        "assetId": "@media:hours",
+        "alt": "One green dining room in four strips: at dawn, at noon, in late sun and after dark under a lamp"
+      },
+      "frameTitle": "サンプルデザインパック・リビング",
+      "caption": "サンプルパックの一部です。掲載のプロジェクトは説明用です。",
+      "imageCrop": "panorama"
+    },
+    "variants": { "frame": "edge", "layout": "centered" }
+  },
+  "narrow-window": {
+    "props": {
+      "image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+      "frameTitle": "Printed set of drawings, dimensions, finishes, fixtures, views from every side and notes for the workshop — Millbrook",
+      "caption": "The owner’s set of drawings goes on the same table as the builder’s copy. We mark both sets at once so they always agree."
+    },
+    "overrides": { "figure": { "base": { "width": "17rem" } }, "media": { "base": { "aspectRatio": "3/1" } } },
+    "after": [
+      {
+        "component": "intro.page",
+        "props": { "eyebrow": "Next section", "heading": "Where we work", "lead": "" },
+        "variants": { "tone": "default" }
+      }
+    ]
+  },
+  "narrow-window-first": {
+    "props": {
+      "image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+      "frameTitle": "Printed set of drawings, dimensions, finishes, fixtures, views from every side and notes for the workshop — Millbrook",
+      "caption": "The owner’s set of drawings goes on the same table as the builder’s copy. We mark both sets at once so they always agree.",
+      "captionPosition": "above"
+    },
+    "variants": { "layout": "below" },
+    "overrides": { "figure": { "base": { "width": "18rem" } }, "media": { "base": { "aspectRatio": "2/1" } } },
+    "after": [
+      {
+        "component": "intro.page",
+        "props": { "eyebrow": "Next section", "heading": "Where we work", "lead": "" },
+        "variants": { "tone": "default" }
+      }
+    ]
+  },
+  "narrow-chrome": {
+    "props": {
+      "image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+      "frameTitle": "Printed set of drawings, dimensions, finishes, fixtures, views from every side and notes for the workshop — Millbrook",
+      "caption": "",
+      "imageCrop": "panorama"
+    },
+    "overrides": { "figure": { "base": { "width": "15rem" } }, "media": { "base": { "aspectRatio": "16/9" } } },
+    "after": [
+      {
+        "component": "intro.page",
+        "props": { "eyebrow": "Next section", "heading": "Where we work", "lead": "" },
+        "variants": { "tone": "default" }
+      }
+    ]
+  },
+  "narrow-label": {
+    "props": {
+      "image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+      "frameTitle": "Printed set of drawings, dimensions, finishes, fixtures, views from every side and notes for the workshop — Millbrook",
+      "caption": "The owner’s set of drawings goes on the same table as the builder’s copy. We mark both sets at once so they always agree."
+    },
+    "overrides": {
+      "content": { "base": { "maxWidth": "24rem" } },
+      "figure": { "base": { "width": "21rem" } },
+      "media": { "base": { "aspectRatio": "2/1" } }
+    },
+    "after": [
+      {
+        "component": "intro.page",
+        "props": { "eyebrow": "Next section", "heading": "Where we work", "lead": "" },
+        "variants": { "tone": "default" }
+      }
+    ]
+  },
+  "narrow-title": {
+    "props": {
+      "eyebrow": "Secondhand bookshop and reading room, open late on Thursdays and every Sunday afternoon",
+      "heading": "Search thirty thousand secondhand books from your sofa, then come and read the first chapter in ours",
+      "lead": "Our whole stock is catalogued online with photographs of every spine, the condition of each copy and which floor it lives on. Reserve up to five books at once and we’ll hold them at the counter for a week, or ask us to post them anywhere in the country for a flat fee.",
+      "primaryLabel": "Search the catalogue online",
+      "primaryLink": { "type": "url", "target": "https://example.com/catalogue" },
+      "secondaryLabel": "How reservations and postage work",
+      "secondaryLink": { "type": "url", "target": "https://example.com/reservations" },
+      "image": { "assetId": "@media:reading", "alt": "A reading corner with an armchair and shelves of books" },
+      "frameTitle": "Catalogue · Poetry, first floor, shelves twelve to nineteen",
+      "caption": "The reading room on the first floor, where reserved books wait for you beside the armchair by the window."
+    },
+    "variants": { "layout": "default", "frame": "edge" },
+    "overrides": { "content": { "base": { "maxWidth": "28rem" } } }
+  },
+  "max-heading": {
+    "props": {
+      "eyebrow": "The design pack",
+      "heading": "Every room drawn, specified and priced before work begins",
+      "lead": "One pack gives you and your builder the floor plans, elevations, a finishes schedule and a priced shopping list, so everyone agrees before work starts.",
+      "primaryLabel": "Book a consultation",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "See a sample pack",
+      "secondaryLink": { "type": "url", "target": "https://example.com/sample" },
+      "image": { "assetId": "@media:studio", "alt": "A floor plan laid out with fabric, timber and stone samples for one room" },
+      "frameTitle": "Sample design pack · Living room",
+      "caption": "Pages from a sample pack. The project shown is illustrative."
+    },
+    "overrides": { "content": { "base": { "var:headingShare": 8 } } }
+  },
+  "wide-heading": {
+    "props": {
+      "eyebrow": "The design pack",
+      "heading": "Every room drawn, specified and priced before work begins",
+      "lead": "One pack gives you and your builder the floor plans, elevations, a finishes schedule and a priced shopping list, so everyone agrees before work starts.",
+      "primaryLabel": "Book a consultation",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "See a sample pack",
+      "secondaryLink": { "type": "url", "target": "https://example.com/sample" },
+      "image": { "assetId": "@media:studio", "alt": "A floor plan laid out with fabric, timber and stone samples for one room" },
+      "frameTitle": "Sample design pack · Living room",
+      "caption": "Pages from a sample pack. The project shown is illustrative."
+    },
+    "overrides": { "content": { "base": { "var:headingShare": 7 } } }
+  },
+  "wide-copy": {
+    "props": {
+      "eyebrow": "The design pack",
+      "heading": "Every room drawn, specified and priced before work begins",
+      "lead": "One pack gives you and your builder the floor plans, elevations, a finishes schedule and a priced shopping list, so everyone agrees before work starts.",
+      "primaryLabel": "Book a consultation",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "See a sample pack",
+      "secondaryLink": { "type": "url", "target": "https://example.com/sample" },
+      "image": { "assetId": "@media:studio", "alt": "A floor plan laid out with fabric, timber and stone samples for one room" },
+      "frameTitle": "Sample design pack · Living room",
+      "caption": "Pages from a sample pack. The project shown is illustrative."
+    },
+    "overrides": { "content": { "base": { "var:headingShare": 5 } } }
+  },
+  "custom-edge": {
+    "props": {
+      "eyebrow": "The design pack",
+      "heading": "Every room drawn, specified and priced before work begins",
+      "lead": "One pack gives you and your builder the floor plans, elevations, a finishes schedule and a priced shopping list, so everyone agrees before work starts.",
+      "primaryLabel": "Book a consultation",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "See a sample pack",
+      "secondaryLink": { "type": "url", "target": "https://example.com/sample" },
+      "image": { "assetId": "@media:studio", "alt": "A floor plan laid out with fabric, timber and stone samples for one room" },
+      "frameTitle": "Sample design pack · Living room",
+      "caption": "Pages from a sample pack. The project shown is illustrative."
+    },
+    "variants": { "frame": "edge", "layout": "below" },
+    "overrides": {
+      "root": { "base": { "paddingBlock": "4rem", "minHeight": "34rem" } },
+      "container": { "base": { "maxWidth": "62rem", "rowGap": "1.75rem" } },
+      "content": { "base": { "maxWidth": "56rem", "rowGap": "1.75rem", "paddingBlock": "1.25rem", "paddingInline": "1.25rem" } },
+      "title": { "base": { "gap": "1.75rem" } },
+      "copy": { "base": { "gap": "1.75rem" } },
+      "heading": { "base": { "maxWidth": "36rem" } },
+      "lead": { "base": { "maxWidth": "26rem" } },
+      "actions": { "base": { "gap": "1.75rem" } },
+      "action": { "base": { "paddingBlock": "1.25rem", "paddingInline": "1.25rem", "minHeight": "3.5rem" } },
+      "secondaryAction": { "base": { "paddingBlock": "1.25rem", "paddingInline": "1.25rem", "minHeight": "3.5rem" } },
+      "figure": { "base": { "width": "20rem", "maxWidth": "26rem", "rowGap": "1.75rem" } },
+      "chrome": { "base": { "paddingInline": "1.25rem", "minHeight": "3.5rem" } },
+      "media": { "base": { "aspectRatio": "4/3" } },
+      "caption": { "base": { "maxWidth": "26rem" } }
+    }
+  },
+  "no-caption-centered": {
+    "props": {
+      "image": {
+        "assetId": "@media:four-lights",
+        "alt": "One green window seat in four strips: at dawn, at midday, in late sun and after dark under a lamp"
+      },
+      "eyebrow": "",
+      "heading": "The same seat at four hours",
+      "lead": "",
+      "caption": "",
+      "imageCrop": "natural"
+    },
+    "variants": { "frame": "edge", "layout": "centered", "tone": "inverse" }
   }
 }

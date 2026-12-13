@@ -1320,5 +1320,1158 @@
 				}
 			}
 		}
+	},
+	"full-grid": {
+		"variants": {
+			"layout": "four-columns",
+			"tone": "inverse"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "clipboard-list",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Plans that stay current",
+					"description": "Break a project into tasks with owners and dates. When a task moves, the plan moves with it.",
+					"linkLabel": "See plans",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/plans"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "user-check",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "One owner per task",
+					"description": "Every task has one owner and a due date, so a glance shows who has what.",
+					"linkLabel": "How owners work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/owners"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "clipboard-check",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Reviews inside the task",
+					"description": "Ask for a review, comment in place and approve without leaving the task.",
+					"linkLabel": "About reviews",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/reviews"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "calendar-days",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "A timeline from the same tasks",
+					"description": "See the plan as a board, a list or a timeline. All three read from the same data.",
+					"linkLabel": "See the timeline",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/timeline"
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "inbox",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "One inbox for what needs you",
+					"description": "Mentions, reviews and due dates land in a single list, newest first.",
+					"linkLabel": "Inbox settings",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/inbox"
+					}
+				},
+				{
+					"id": "item-6",
+					"icon": "history",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "A history you can export",
+					"description": "Every change is recorded on the task. Export it as a CSV when someone asks what happened.",
+					"linkLabel": "Export a history",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/history"
+					}
+				},
+				{
+					"id": "extra-0",
+					"icon": "clipboard-list",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Share a read-only view",
+					"description": "Break a project into tasks with owners and dates. When a task moves, the plan moves with it.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-1",
+					"icon": "user-check",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Check progress on Friday",
+					"description": "Every task has one owner and a due date, so a glance shows who has what.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-2",
+					"icon": "clipboard-check",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Use templates for repeat work",
+					"description": "Ask for a review, comment in place and approve without leaving the task.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-3",
+					"icon": "calendar-days",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Compare two versions",
+					"description": "See the plan as a board, a list or a timeline. All three read from the same data.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-4",
+					"icon": "inbox",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Keep project files nearby",
+					"description": "Mentions, reviews and due dates land in a single list, newest first.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-5",
+					"icon": "history",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Choose your reminders",
+					"description": "Every change is recorded on the task. Export it as a CSV when someone asks what happened.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"full-pinned": {
+		"variants": {
+			"layout": "sticky-split"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "clipboard-list",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Plans that stay current",
+					"description": "Break a project into tasks with owners and dates. When a task moves, the plan moves with it.",
+					"linkLabel": "See plans",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/plans"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "user-check",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "One owner per task",
+					"description": "Every task has one owner and a due date, so a glance shows who has what.",
+					"linkLabel": "How owners work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/owners"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "clipboard-check",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Reviews inside the task",
+					"description": "Ask for a review, comment in place and approve without leaving the task.",
+					"linkLabel": "About reviews",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/reviews"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "calendar-days",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "A timeline from the same tasks",
+					"description": "See the plan as a board, a list or a timeline. All three read from the same data.",
+					"linkLabel": "See the timeline",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/timeline"
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "inbox",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "One inbox for what needs you",
+					"description": "Mentions, reviews and due dates land in a single list, newest first.",
+					"linkLabel": "Inbox settings",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/inbox"
+					}
+				},
+				{
+					"id": "item-6",
+					"icon": "history",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "A history you can export",
+					"description": "Every change is recorded on the task. Export it as a CSV when someone asks what happened.",
+					"linkLabel": "Export a history",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/history"
+					}
+				},
+				{
+					"id": "extra-0",
+					"icon": "clipboard-list",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Share a read-only view",
+					"description": "Break a project into tasks with owners and dates. When a task moves, the plan moves with it.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-1",
+					"icon": "user-check",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Check progress on Friday",
+					"description": "Every task has one owner and a due date, so a glance shows who has what.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-2",
+					"icon": "clipboard-check",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Use templates for repeat work",
+					"description": "Ask for a review, comment in place and approve without leaving the task.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-3",
+					"icon": "calendar-days",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Compare two versions",
+					"description": "See the plan as a board, a list or a timeline. All three read from the same data.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-4",
+					"icon": "inbox",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Keep project files nearby",
+					"description": "Mentions, reviews and due dates land in a single list, newest first.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"four-plus-two": {
+		"variants": {
+			"layout": "four-columns"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "clipboard-list",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Plans that stay current",
+					"description": "Break a project into tasks with owners and dates. When a task moves, the plan moves with it.",
+					"linkLabel": "See plans",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/plans"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "user-check",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "One owner per task",
+					"description": "Every task has one owner and a due date, so a glance shows who has what.",
+					"linkLabel": "How owners work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/owners"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "clipboard-check",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Reviews inside the task",
+					"description": "Ask for a review, comment in place and approve without leaving the task.",
+					"linkLabel": "About reviews",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/reviews"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "calendar-days",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "A timeline from the same tasks",
+					"description": "See the plan as a board, a list or a timeline. All three read from the same data.",
+					"linkLabel": "See the timeline",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/timeline"
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "inbox",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "One inbox for what needs you",
+					"description": "Mentions, reviews and due dates land in a single list, newest first.",
+					"linkLabel": "Inbox settings",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/inbox"
+					}
+				},
+				{
+					"id": "item-6",
+					"icon": "history",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "A history you can export",
+					"description": "Every change is recorded on the task. Export it as a CSV when someone asks what happened.",
+					"linkLabel": "Export a history",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/history"
+					}
+				}
+			]
+		}
+	},
+	"four-plus-three": {
+		"variants": {
+			"layout": "four-columns"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "clipboard-list",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Plans that stay current",
+					"description": "Break a project into tasks with owners and dates. When a task moves, the plan moves with it.",
+					"linkLabel": "See plans",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/plans"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "user-check",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "One owner per task",
+					"description": "Every task has one owner and a due date, so a glance shows who has what.",
+					"linkLabel": "How owners work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/owners"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "clipboard-check",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Reviews inside the task",
+					"description": "Ask for a review, comment in place and approve without leaving the task.",
+					"linkLabel": "About reviews",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/reviews"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "calendar-days",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "A timeline from the same tasks",
+					"description": "See the plan as a board, a list or a timeline. All three read from the same data.",
+					"linkLabel": "See the timeline",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/timeline"
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "inbox",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "One inbox for what needs you",
+					"description": "Mentions, reviews and due dates land in a single list, newest first.",
+					"linkLabel": "Inbox settings",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/inbox"
+					}
+				},
+				{
+					"id": "item-6",
+					"icon": "history",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "A history you can export",
+					"description": "Every change is recorded on the task. Export it as a CSV when someone asks what happened.",
+					"linkLabel": "Export a history",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/history"
+					}
+				},
+				{
+					"id": "extra-0",
+					"icon": "clipboard-list",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Share a read-only view",
+					"description": "Break a project into tasks with owners and dates. When a task moves, the plan moves with it.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"no-numbers": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"numbered": false,
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "clipboard-list",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Plans that stay current",
+					"description": "Break a project into tasks with owners and dates. When a task moves, the plan moves with it.",
+					"linkLabel": "See plans",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/plans"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "user-check",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "One owner per task",
+					"description": "Every task has one owner and a due date, so a glance shows who has what.",
+					"linkLabel": "How owners work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/owners"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "clipboard-check",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Reviews inside the task",
+					"description": "Ask for a review, comment in place and approve without leaving the task.",
+					"linkLabel": "About reviews",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/reviews"
+					}
+				}
+			]
+		}
+	},
+	"text-only": {
+		"props": {
+			"numbered": false,
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Plans that stay current",
+					"description": "Break a project into tasks with owners and dates. When a task moves, the plan moves with it.",
+					"linkLabel": "See plans",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/plans"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "One owner per task",
+					"description": "Every task has one owner and a due date, so a glance shows who has what.",
+					"linkLabel": "How owners work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/owners"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Reviews inside the task",
+					"description": "Ask for a review, comment in place and approve without leaving the task.",
+					"linkLabel": "About reviews",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/reviews"
+					}
+				}
+			]
+		}
+	},
+	"pictured": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "clipboard-list",
+					"image": {
+						"assetId": "@media:taskline-board-tab",
+						"alt": "Website relaunch tasks grouped by status."
+					},
+					"title": "Plans that stay current",
+					"description": "Break a project into tasks with owners and dates. When a task moves, the plan moves with it.",
+					"linkLabel": "See plans",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/plans"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "user-check",
+					"image": {
+						"assetId": "@media:taskline-weekly-tab",
+						"alt": "The weekly summary with one blocked task."
+					},
+					"title": "One owner per task",
+					"description": "Every task has one owner and a due date, so a glance shows who has what.",
+					"linkLabel": "How owners work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/owners"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "clipboard-check",
+					"image": {
+						"assetId": "@media:taskline-review-tab",
+						"alt": "A design waiting for approval in the review queue."
+					},
+					"title": "Reviews inside the task",
+					"description": "Ask for a review, comment in place and approve without leaving the task.",
+					"linkLabel": "About reviews",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/reviews"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "calendar-days",
+					"image": {
+						"assetId": "@media:taskline-timeline-tab",
+						"alt": "A date change moves the pricing task with it."
+					},
+					"title": "A timeline from the same tasks",
+					"description": "See the plan as a board, a list or a timeline. All three read from the same data.",
+					"linkLabel": "See the timeline",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/timeline"
+					}
+				}
+			],
+			"pictureFit": "contain"
+		}
+	},
+	"wide-pictures": {
+		"variants": {
+			"layout": "two-columns"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "clipboard-list",
+					"image": {
+						"assetId": "@media:taskline-board-tab",
+						"alt": "Website relaunch tasks grouped by status."
+					},
+					"title": "Plans that stay current",
+					"description": "Break a project into tasks with owners and dates. When a task moves, the plan moves with it.",
+					"linkLabel": "See plans",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/plans"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "user-check",
+					"image": {
+						"assetId": "@media:taskline-weekly-tab",
+						"alt": "The weekly summary with one blocked task."
+					},
+					"title": "One owner per task",
+					"description": "Every task has one owner and a due date, so a glance shows who has what.",
+					"linkLabel": "How owners work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/owners"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "clipboard-check",
+					"image": {
+						"assetId": "@media:taskline-review-tab",
+						"alt": "A design waiting for approval in the review queue."
+					},
+					"title": "Reviews inside the task",
+					"description": "Ask for a review, comment in place and approve without leaving the task.",
+					"linkLabel": "About reviews",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/reviews"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "calendar-days",
+					"image": {
+						"assetId": "@media:taskline-timeline-tab",
+						"alt": "A date change moves the pricing task with it."
+					},
+					"title": "A timeline from the same tasks",
+					"description": "See the plan as a board, a list or a timeline. All three read from the same data.",
+					"linkLabel": "See the timeline",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/timeline"
+					}
+				}
+			],
+			"pictureFit": "cover"
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:pictureRatio": 2
+				}
+			}
+		}
+	},
+	"mixed-pictures": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "clipboard-list",
+					"image": {
+						"assetId": "@media:taskline-board-tab",
+						"alt": "Website relaunch tasks grouped by status."
+					},
+					"title": "Plans that stay current",
+					"description": "Break a project into tasks with owners and dates. When a task moves, the plan moves with it.",
+					"linkLabel": "See plans",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/plans"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "user-check",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "One owner per task",
+					"description": "Every task has one owner and a due date, so a glance shows who has what.",
+					"linkLabel": "How owners work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/owners"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "clipboard-check",
+					"image": {
+						"assetId": "@media:taskline-review-tab",
+						"alt": "A design waiting for approval in the review queue."
+					},
+					"title": "Reviews inside the task",
+					"description": "Ask for a review, comment in place and approve without leaving the task.",
+					"linkLabel": "About reviews",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/reviews"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "calendar-days",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "A timeline from the same tasks",
+					"description": "See the plan as a board, a list or a timeline. All three read from the same data.",
+					"linkLabel": "See the timeline",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/timeline"
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "inbox",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "One inbox for what needs you",
+					"description": "Mentions, reviews and due dates land in a single list, newest first.",
+					"linkLabel": "Inbox settings",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/inbox"
+					}
+				}
+			],
+			"pictureFit": "contain"
+		}
+	},
+	"odd-picture": {
+		"variants": {
+			"layout": "sticky-split",
+			"tone": "inverse"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "clipboard-list",
+					"image": {
+						"assetId": "@media:taskline-board-phone",
+						"alt": "The two-column project board on a phone."
+					},
+					"title": "Plans that stay current",
+					"description": "Break a project into tasks with owners and dates. When a task moves, the plan moves with it.",
+					"linkLabel": "See plans",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/plans"
+					}
+				}
+			],
+			"pictureFit": "contain"
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:pictureRatio": 1
+				}
+			}
+		}
+	},
+	"solo-picture": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "clipboard-list",
+					"image": {
+						"assetId": "@media:taskline-board-tab",
+						"alt": "Website relaunch tasks grouped by status."
+					},
+					"title": "Plans that stay current",
+					"description": "Break a project into tasks with owners and dates. When a task moves, the plan moves with it.",
+					"linkLabel": "See plans",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/plans"
+					}
+				}
+			]
+		}
+	},
+	"no-heading": {
+		"props": {
+			"heading": "",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "clipboard-list",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Plans that stay current",
+					"description": "Break a project into tasks with owners and dates. When a task moves, the plan moves with it.",
+					"linkLabel": "See plans",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/plans"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "user-check",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "One owner per task",
+					"description": "Every task has one owner and a due date, so a glance shows who has what.",
+					"linkLabel": "How owners work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/owners"
+					}
+				}
+			]
+		}
+	},
+	"bare-pinned": {
+		"variants": {
+			"layout": "sticky-split"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "clipboard-list",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Plans that stay current",
+					"description": "Break a project into tasks with owners and dates. When a task moves, the plan moves with it.",
+					"linkLabel": "See plans",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/plans"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "user-check",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "One owner per task",
+					"description": "Every task has one owner and a due date, so a glance shows who has what.",
+					"linkLabel": "How owners work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/owners"
+					}
+				}
+			]
+		}
+	},
+	"no-destinations": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "clipboard-list",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Plans that stay current",
+					"description": "Break a project into tasks with owners and dates. When a task moves, the plan moves with it.",
+					"linkLabel": "See plans",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "user-check",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "One owner per task",
+					"description": "Every task has one owner and a due date, so a glance shows who has what.",
+					"linkLabel": "How owners work",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "spare",
+					"title": "",
+					"description": "",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read more",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "",
+					"description": "Ask for a review, comment in place and approve without leaving the task.",
+					"linkLabel": "About reviews",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/reviews"
+					}
+				}
+			]
+		}
+	},
+	"two-pictures-rtl": {
+		"lang": "ar",
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "الميزات",
+			"heading": "خطط العمل وكلف به وتابع تقدمه",
+			"lead": "يجمع تاسكلاين خطط الفريق والمسؤولين والمراجعات في مكان واحد.",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "clipboard-list",
+					"image": {
+						"assetId": "@media:taskline-board-tab",
+						"alt": "Website relaunch tasks grouped by status."
+					},
+					"title": "خطط محدثة",
+					"description": "وصف قصير لهذه الميزة ولمن تناسبها في جملة أو جملتين.",
+					"linkLabel": "اقرأ المزيد",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/plans"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "user-check",
+					"image": {
+						"assetId": "@media:taskline-weekly-tab",
+						"alt": "The weekly summary with one blocked task."
+					},
+					"title": "مسؤول واحد لكل مهمة",
+					"description": "وصف قصير لهذه الميزة ولمن تناسبها في جملة أو جملتين.",
+					"linkLabel": "اقرأ المزيد",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/owners"
+					}
+				}
+			],
+			"pictureFit": "contain"
+		}
 	}
 }

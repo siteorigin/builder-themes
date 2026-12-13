@@ -7,6 +7,10 @@
 			"label": "Search for",
 			"placeholder": "Try “payroll” or “year-end”",
 			"buttonLabel": "Search"
+		},
+		"variants": {
+			"layout": "rail",
+			"tone": "default"
 		}
 	},
 	"own-words": {
@@ -40,6 +44,10 @@
 			"heading": "Search",
 			"headingLevel": "h1",
 			"lead": ""
+		},
+		"variants": {
+			"layout": "stacked",
+			"tone": "default"
 		}
 	},
 	"box-only": {
@@ -128,6 +136,289 @@
 					"var:introShare": 6
 				}
 			}
+		}
+	},
+	"one-link": {
+		"variants": {
+			"layout": "stacked",
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "Search our guides",
+			"label": "What do you need help with?",
+			"lead": "",
+			"shortcutLabel": "Or go straight to",
+			"shortcuts": [
+				{
+					"id": "welcome",
+					"label": "Preparing for your first visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			]
+		}
+	},
+	"shortcuts": {
+		"variants": {
+			"layout": "rail",
+			"tone": "default"
+		},
+		"props": {
+			"eyebrow": "Search",
+			"heading": "Find a service, a guide or a person",
+			"lead": "Every service page and published note on this site, searchable by the words in it.",
+			"label": "Search for",
+			"placeholder": "Try “payroll” or “year-end”",
+			"buttonLabel": "Search",
+			"shortcutLabel": "Frequent searches",
+			"shortcuts": [
+				{
+					"id": "q0",
+					"label": "Contact",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "q1",
+					"label": "Service",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "q2",
+					"label": "Practice",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "link",
+					"label": "Office directions",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			],
+			"resultLimit": 3
+		}
+	},
+	"compact": {
+		"variants": {
+			"layout": "stacked",
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "Find an adviser",
+			"lead": "",
+			"shortcutLabel": "Try",
+			"shortcuts": [
+				{
+					"id": "q0",
+					"label": "Contact",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "q1",
+					"label": "Advisory",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "q2",
+					"label": "Office",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"showExcerpts": false,
+			"resultLimit": 5
+		}
+	},
+	"full-list": {
+		"variants": {
+			"layout": "rail",
+			"tone": "inverse"
+		},
+		"props": {
+			"shortcutLabel": "Explore our guides",
+			"shortcuts": [
+				{
+					"id": "q0",
+					"label": "Contact",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "q1",
+					"label": "Practice",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "q2",
+					"label": "Appointment",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "q3",
+					"label": "Meeting",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "q4",
+					"label": "Service",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "q5",
+					"label": "How to prepare for a review with one of our advisers",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "q6",
+					"label": "Office",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "q7",
+					"label": "Documents",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"showExcerpts": true,
+			"resultLimit": 1
+		}
+	},
+	"busy": {
+		"variants": {
+			"layout": "rail",
+			"tone": "muted"
+		},
+		"props": {
+			"eyebrow": "A longer label that runs on past a few words",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"label": "A longer label for the search box that names what the visitor can type into it",
+			"placeholder": "A longer placeholder that may not fit the box on a phone",
+			"buttonLabel": "Search for these words across all our services and published articles",
+			"clearLabel": "Remove the current query and all results",
+			"shortcutLabel": "Or go straight to one of these pages",
+			"shortcuts": [
+				{
+					"id": "l",
+					"label": "Find out how long a consultation takes and what you should bring with you",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 6
+				}
+			}
+		}
+	},
+	"blank": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"label": "  ",
+			"buttonLabel": "  ",
+			"emptyMessage": "  ",
+			"noResultsMessage": "  ",
+			"shortcuts": [
+				{
+					"id": "blank",
+					"label": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			]
+		}
+	},
+	"rtl-shortcuts": {
+		"lang": "ar",
+		"variants": {
+			"layout": "stacked",
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "بحث",
+			"heading": "ابحث عن خدمة أو دليل أو شخص",
+			"lead": "كل صفحات الخدمات والمقالات المنشورة على هذا الموقع، قابلة للبحث بكلماتها.",
+			"label": "ابحث عن",
+			"placeholder": "جرب «الرواتب»",
+			"buttonLabel": "بحث",
+			"shortcutLabel": "بحث شائع",
+			"shortcuts": [
+				{
+					"id": "q0",
+					"label": "ساعات العمل",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "q1",
+					"label": "المكتب",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "q2",
+					"label": "التواصل",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
 		}
 	}
 }

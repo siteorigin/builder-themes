@@ -2,7 +2,7 @@
 	"componentId": "content.text",
 	"contractVersion": 1,
 	"name": "Text section",
-	"description": "A heading in a start rail and rich text hung from one rule at a comfortable reading width: paragraphs, subheadings, lists, quotes and links. Its sections can flow, hang their headings beside the text, stand as ruled rows, run in two columns, be numbered as stages or open on a large heading each. For longer copy, policies, stories and the text of a record.",
+	"description": "A column of rich text with an optional heading and byline. Set the text in ruled rows, numbered stages or short columns, or hang each section from its own heading.",
 	"category": "content",
 	"tags": [
 		"text",
@@ -25,7 +25,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A first conversation, then a plan you can use",
+			"default": "What comes out of the first meeting",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -60,6 +60,13 @@
 			],
 			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
 		},
+		"note": {
+			"type": "string",
+			"label": "Byline or note",
+			"default": "",
+			"maxLength": 240,
+			"description": "A name, review date or reference beneath the heading."
+		},
 		"body": {
 			"type": "richtext",
 			"label": "Text",
@@ -68,7 +75,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "Northline Advisory works with the owners of independent businesses who have outgrown improvising. We start with one conversation about where the business is and what is getting in its way, then agree a scope before any work begins."
+							"text": "We start with a job you have just finished. Who took the call, who put a price on it and how did the work reach the person who sent the invoice?"
 						}
 					]
 				},
@@ -76,18 +83,42 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "Each engagement has a named lead, a stated scope and a written summary at the end, so you know what was done and what to do next."
+							"text": "Together we draw that route on a sheet of paper. You keep the drawing and a short note on where to look next, even if the work ends there."
 						}
 					]
 				}
 			],
 			"codeForm": "blocks",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"description": "Use Heading 2 to start a section. The section layout sets the headings and the text that follows them."
+		},
+		"openingLead": {
+			"type": "boolean",
+			"label": "Larger opening paragraph",
+			"default": true,
+			"group": "Reading"
+		},
+		"pinHeading": {
+			"type": "boolean",
+			"label": "Keep heading in view",
+			"description": "On larger screens the heading stays beside the text as you scroll.",
+			"default": false,
+			"group": "Reading",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
+		"note",
 		"body"
 	],
 	"outline": {
@@ -112,6 +143,9 @@
 									"tag": "p",
 									"text": {
 										"$prop": "eyebrow"
+									},
+									"when": {
+										"$prop": "eyebrow"
 									}
 								},
 								{
@@ -125,6 +159,17 @@
 									},
 									"when": {
 										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "note",
+									"tag": "p",
+									"text": {
+										"$prop": "note"
+									},
+									"when": {
+										"$prop": "note"
 									}
 								}
 							]
@@ -189,8 +234,8 @@
 							"label": "Wide text"
 						},
 						{
-							"value": 5,
-							"label": "Text a little wider"
+							"value": 6,
+							"label": "Equal"
 						}
 					]
 				}
@@ -203,9 +248,26 @@
 				"gap"
 			]
 		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Byline or note",
 			"styleControls": [
 				"textStyle",
 				"color",
@@ -264,6 +326,30 @@
 						},
 						{
 							"value": 125,
+							"label": "Wide"
+						}
+					]
+				},
+				"measure": {
+					"css": "--text-measure",
+					"kind": "number",
+					"label": "Reading width",
+					"description": "The maximum width of a paragraph, in multiples of the text size.",
+					"min": 24,
+					"max": 40,
+					"step": 1,
+					"default": 30,
+					"presets": [
+						{
+							"value": 26,
+							"label": "Narrow"
+						},
+						{
+							"value": 30,
+							"label": "Standard"
+						},
+						{
+							"value": 36,
 							"label": "Wide"
 						}
 					]
@@ -367,5 +453,143 @@
 				"body": "Send the drawing, the material, the quantity and the date you need parts by. We reply with a price and a lead time, or tell you what is missing."
 			}
 		}
-	]
+	],
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"text",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"text__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"text__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"text__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"text__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"text__note"
+								],
+								"part": "note",
+								"rules": {
+									"base": {
+										"textStyle": "text.small",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "note"
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"text__content"
+						],
+						"part": "content",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"text__body"
+								],
+								"part": "body",
+								"rules": {
+									"base": {
+										"textStyle": "text.body"
+									}
+								},
+								"text": {
+									"prop": "body",
+									"rich": true
+								}
+							}
+						]
+					}
+				]
+			}
+		]
+	}
 }

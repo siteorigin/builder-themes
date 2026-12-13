@@ -2,7 +2,7 @@
 	"componentId": "block.embed",
 	"contractVersion": 1,
 	"name": "Compact embed",
-	"description": "Content from another site in a sandboxed frame with an optional caption, sized to its column: a booking calendar, an audio player or a newsletter form. Paste its HTTPS address or embed code. It loads only when a visitor presses Show, unless the placement loads it at once.",
+	"description": "Put a fitting calendar or audio player in a column. Pair it with a caption and another way to book or listen. By default the frame waits for the visitor to press Show.",
 	"category": "media",
 	"tags": [
 		"embed",
@@ -66,7 +66,7 @@
 					"label": "Fixed height"
 				}
 			],
-			"description": "The frame is as wide as its column. A booking calendar or form usually needs a fixed height."
+			"description": "Use fixed height for a compact player or a calendar. Check the fit on a phone."
 		},
 		"height": {
 			"type": "number",
@@ -75,7 +75,7 @@
 			"min": 100,
 			"max": 1600,
 			"step": 10,
-			"description": "Used with Fixed height. Booking calendars usually need 600 to 700, audio players 150 to 380."
+			"description": "Only for a fixed height. Allow space for the service’s controls on a phone."
 		},
 		"clickToLoad": {
 			"type": "boolean",
@@ -88,10 +88,35 @@
 			"label": "Caption",
 			"default": "",
 			"maxLength": 300
+		},
+		"label": {
+			"type": "string",
+			"label": "Label",
+			"default": "",
+			"maxLength": 76
+		},
+		"linkLabel": {
+			"type": "string",
+			"label": "Alternative link label",
+			"default": "",
+			"maxLength": 72,
+			"group": "Link"
+		},
+		"link": {
+			"type": "link",
+			"label": "Alternative link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Link",
+			"description": "Give visitors another way to book or listen, such as an email address or a link to the recording."
 		}
 	},
 	"copyFields": [
-		"caption"
+		"caption",
+		"label",
+		"linkLabel"
 	],
 	"parts": {
 		"root": {
@@ -120,6 +145,24 @@
 			"label": "Caption",
 			"styleControls": [
 				"textStyle",
+				"maxWidth",
+				"color"
+			]
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"link": {
+			"nodeId": "link",
+			"label": "Text link",
+			"styleControls": [
+				"textStyle",
+				"color",
 				"maxWidth"
 			]
 		}
@@ -138,6 +181,25 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"campaign": {
+					"label": "Campaign panel"
+				}
+			}
+		},
+		"layout": {
+			"label": "Caption position",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Below"
+				},
+				"above": {
+					"label": "Above"
+				},
+				"beside": {
+					"label": "Beside on wide screens"
 				}
 			}
 		}

@@ -181,6 +181,7 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
     siteTypes: ['business', 'personal'],
     tags: ['wedding', 'wedding planner', 'event planner', 'events', 'elopement', 'celebrations', 'packages', 'wedding packages', 'venue guide', 'checklist', 'journal'],
     variation: 'warm',
+    sampleSiteName: 'Gathered Days',
     siteDescription:
       '{siteName} plans and designs weddings, suppers and elopements, from the first call to the last dance.',
     pages: [

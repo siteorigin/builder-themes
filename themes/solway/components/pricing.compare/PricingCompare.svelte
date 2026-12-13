@@ -18,7 +18,7 @@
 		eyebrow = '',
 		heading = 'Compare your options',
 		headingLevel = 'h2',
-		lead = 'The same classes and the same teachers; what changes is how you pay and how far ahead you can book.',
+		lead = 'Choose how often you pay and how far ahead you can book. The classes and teachers are the same.',
 		planOne = { name: 'Drop-in', price: '$18', period: 'per class', actionLabel: '', actionLink: null },
 		planTwo = { name: 'Ten-class pass', price: '$150', period: 'for ten classes', actionLabel: '', actionLink: null },
 		planThree = { name: 'Monthly membership', price: '$89', period: 'per month', actionLabel: '', actionLink: null },
@@ -27,10 +27,12 @@
 		features,
 		includedLabel = 'Included',
 		excludedLabel = 'Not included',
-		note = 'Passes are not refundable. Memberships can be paused or cancelled with 14 days’ notice.',
+		note = 'If you’re unsure which pass to choose, tell us how often you’d like to come.',
+		scrollHint = 'Scroll sideways to compare the plans.',
 		variant_tone = 'default',
 		variant_highlight = 'none',
 		so_text,
+		so_editing,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -39,19 +41,30 @@
 		class: className = ''
 	} = $props();
 
+	const acts = (plan) => has(plan?.actionLabel) && has(plan?.actionLink);
+	const filled = (plan) => has(plan?.name) || has(plan?.price) || has(plan?.period) || acts(plan);
+
 	/** The plans compared, each with the key its features' values go by (`one`, and `oneNote` for its note). */
 	const plans = $derived(
 		[
-			{ ...planOne, key: 'one' },
-			{ ...planTwo, key: 'two' },
+			filled(planOne) && { ...planOne, key: 'one' },
+			filled(planTwo) && { ...planTwo, key: 'two' },
 			has(planThree?.name) && { ...planThree, key: 'three' },
 			has(planFour?.name) && { ...planFour, key: 'four' }
 		].filter(Boolean)
 	);
-	const actions = $derived(plans.some((plan) => has(plan.actionLabel)));
+	const actions = $derived(plans.some(acts));
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	const subject = $derived(has(heading) ? heading : plans.map((p) => p.name || p.price || p.period || p.actionLabel).join(', '));
+
+	// A keyboard can pan the comparison while it overflows. A table that fits needs no extra stop.
+	const uid = $props.id();
+	let viewportWidth = $state(0);
+	let tableWidth = $state(0);
+	const scrolls = $derived(tableWidth > viewportWidth);
 </script>
 
+{#if hasIntro || plans.length || has(note) || so_editing}
 <section
 	class={['compare', 'so-section', `compare--tone-${variant_tone}`, `compare--highlight-${variant_highlight}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -66,64 +79,84 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['compare__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<div class="compare__scroll" role="region" aria-label={has(heading) ? heading : undefined} tabindex="0">
-		<table class="compare__table">
-			<thead>
-				<tr class={['compare__plans', so_o?.plans]}>
-					<td></td>
-					{#each plans as plan (plan.key)}
-						<th scope="col" class={['compare__plan', plan.key === variant_highlight && 'compare__plan--marked', so_o?.plan]}>
-							{#if plan.key === variant_highlight && has(highlightLabel)}<p data-so-text={so_text?.('highlightLabel')} class="compare__flag">{highlightLabel}</p>{/if}
-							{#if has(plan.name)}<p class="compare__plan-name">{plan.name}</p>{/if}
-							{#if has(plan.price)}<p class={['compare__price', so_o?.price]}><bdi>{plan.price}</bdi></p>{/if}
-							{#if has(plan.period)}<p class="compare__period">{plan.period}</p>{/if}
-						</th>
-					{/each}
-				</tr>
-			</thead>
-			{#if has(features)}
-				<tbody>
-					{#each features as row (row.id)}
-						<tr class="compare__row">
-							<th scope="row" class="compare__feature">
-								<p data-so-text={so_text?.('features.feature', row.id)} class={['compare__feature-name', so_o?.feature, so_oi?.[row.id]?.feature]}>{row.feature}</p>
-								{#if has(row.detail)}<p data-so-text={so_text?.('features.detail', row.id)} class="compare__detail">{row.detail}</p>{/if}
-							</th>
+		{#if plans.length}
+			{#if scrolls && has(scrollHint)}
+				<p class="compare__hint" id={uid} data-so-text={so_text?.('scrollHint')}>{scrollHint}</p>
+			{/if}
+			<!-- svelte-ignore a11y_no_noninteractive_tabindex (Arrow keys pan the comparison while it overflows.) -->
+			<div
+				class={['compare__scroll', has(features) && 'compare__scroll--features']}
+				role="region"
+				aria-label={subject}
+				aria-describedby={scrolls && has(scrollHint) ? uid : undefined}
+				tabindex={!viewportWidth || scrolls ? 0 : undefined}
+				bind:clientWidth={viewportWidth}
+				style:--compare-plans={plans.length}
+			>
+				<table class="compare__table" bind:offsetWidth={tableWidth}>
+					<thead>
+						<tr class={['compare__plans', so_o?.plans]}>
+							{#if has(features)}<td class="compare__key"></td>{/if}
 							{#each plans as plan (plan.key)}
-								{@const value = row[plan.key]}
-								{@const valueNote = row[`${plan.key}Note`]}
-								<td class={['compare__cell', plan.key === variant_highlight && 'compare__cell--marked', so_o?.cell]}>
-									{#if value === 'included'}
-										<SoIcon name="check" label={has(includedLabel) ? includedLabel : 'Included'} class="compare__yes" />
-									{:else if value === 'excluded'}
-										<SoIcon name="minus" label={has(excludedLabel) ? excludedLabel : 'Not included'} class="compare__no" />
-									{/if}
-									{#if has(valueNote)}<span class="compare__value-note">{valueNote}</span>{/if}
-								</td>
+								<th scope="col" class={['compare__plan', plan.key === variant_highlight && 'compare__plan--marked', so_o?.plan]}>
+									{#if plan.key === variant_highlight && has(highlightLabel)}<p data-so-text={so_text?.('highlightLabel')} class="compare__flag">{highlightLabel}</p>{/if}
+									{#if has(plan.name)}<p class="compare__plan-name">{plan.name}</p>{/if}
+									{#if has(plan.price)}<p class={['compare__price', so_o?.price]}><bdi>{plan.price}</bdi></p>{/if}
+									{#if has(plan.period)}<p class="compare__period">{plan.period}</p>{/if}
+								</th>
 							{/each}
 						</tr>
-					{/each}
-				</tbody>
-			{/if}
-			{#if actions}
-				<tfoot>
-					<tr class="compare__actions">
-						<td></td>
-						{#each plans as plan (plan.key)}
-							<td class={['compare__action-cell', plan.key === variant_highlight && 'compare__cell--marked']}>
-								{#if has(plan.actionLabel)}
-									<SoLink link={plan.actionLink} appearance={plan.key === variant_highlight ? 'primary' : 'secondary'} class={['compare__action', so_o?.action]}>{plan.actionLabel}</SoLink>
-								{/if}
-							</td>
-						{/each}
-					</tr>
-				</tfoot>
-			{/if}
-		</table>
-		</div>
+					</thead>
+					{#if has(features)}
+						<tbody>
+							{#each features as row (row.id)}
+								<tr class="compare__row">
+									<th scope="row" class="compare__feature">
+										<p data-so-text={so_text?.('features.feature', row.id)} class={['compare__feature-name', so_o?.feature, so_oi?.[row.id]?.feature]}>{row.feature}</p>
+										{#if has(row.detail)}<p data-so-text={so_text?.('features.detail', row.id)} class="compare__detail">{row.detail}</p>{/if}
+									</th>
+									{#each plans as plan (plan.key)}
+										{@const value = row[plan.key]}
+										{@const valueNote = row[`${plan.key}Note`]}
+										<td class={['compare__cell', plan.key === variant_highlight && 'compare__cell--marked', so_o?.cell]}>
+											{#if value === 'included'}
+												<SoIcon name="check" label={has(includedLabel) ? includedLabel : 'Included'} class="compare__yes" />
+											{:else if value === 'excluded'}
+												<SoIcon name="minus" label={has(excludedLabel) ? excludedLabel : 'Not included'} class="compare__no" />
+											{/if}
+											{#if has(valueNote)}<span class="compare__value-note">{valueNote}</span>{/if}
+										</td>
+									{/each}
+								</tr>
+							{/each}
+						</tbody>
+					{/if}
+					{#if actions}
+						<tfoot>
+							<tr class="compare__actions">
+								{#if has(features)}<td class="compare__key"></td>{/if}
+								{#each plans as plan (plan.key)}
+									<td class={['compare__action-cell', plan.key === variant_highlight && 'compare__cell--marked']}>
+										{#if acts(plan)}
+											<SoLink
+												link={plan.actionLink}
+												aria-label={has(plan.name) && !plan.actionLabel.includes(plan.name) ? [plan.actionLabel, plan.name].join(' · ') : undefined}
+												appearance={plan.key === variant_highlight ? 'primary' : 'secondary'}
+												class={['compare__action', so_o?.action]}>{plan.actionLabel}
+											</SoLink>
+										{/if}
+									</td>
+								{/each}
+							</tr>
+						</tfoot>
+					{/if}
+				</table>
+			</div>
+		{/if}
 		{#if has(note)}<p data-so-text={so_text?.('note')} class={['compare__note', so_o?.note]}>{note}</p>{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	:where(.compare) {
@@ -177,7 +210,7 @@
 		text-transform: var(--so-text-h2-transform);
 	}
 	.compare__lead {
-		max-width: 34em;
+		max-width: 27em;
 		color: var(--sx-quiet);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
@@ -186,21 +219,33 @@
 		letter-spacing: var(--so-text-lead-tracking);
 	}
 	/* The table sits in a scrolling region that a keyboard can focus; the first column stays while the others pan. */
+	.compare__hint {
+		margin-block-end: var(--so-space-xs);
+		color: var(--sx-quiet);
+		font-size: var(--so-text-small-size);
+	}
 	.compare__scroll {
+		--compare-stub: 0px;
 		overflow-x: auto;
+		scroll-padding-inline-start: var(--compare-stub);
 		border: 1px solid var(--sx-rule);
 		border-radius: var(--so-radius-lg);
 		background-color: var(--sx-panel);
 	}
+	/* Leave enough of a narrow screen for a whole plan alongside the pinned feature. */
+	.compare__scroll:where(.compare__scroll--features) {
+		--compare-stub: clamp(min(9rem, 40cqi), calc(var(--compare-feature-width) * 1cqi), 40cqi);
+	}
 	.compare__table {
 		width: 100%;
-		min-width: 38rem;
+		--compare-plan-width: clamp(8rem, 100cqi - var(--compare-stub) - 2px, 11rem);
+		min-width: calc(var(--compare-stub) + var(--compare-plans) * var(--compare-plan-width));
+		table-layout: fixed;
 		border-collapse: separate;
 		border-spacing: 0;
 		font-variant-numeric: tabular-nums;
 	}
 	.compare__plan {
-		min-width: 8rem;
 		padding: var(--so-space-lg) var(--so-space-md) var(--so-space-md);
 		border-block-end: 1px solid var(--sx-rule);
 		text-align: start;
@@ -214,8 +259,8 @@
 		font-weight: var(--so-text-eyebrow-weight);
 	}
 	.compare__plan-name {
-		/* A long name widens its column, and the table scrolls, rather than breaking inside a word. */
-		overflow-wrap: normal;
+		overflow-wrap: anywhere;
+		hyphens: auto;
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
@@ -235,19 +280,23 @@
 	}
 	.compare__inner {
 		--compare-feature-width: 30;
+		container-type: inline-size;
 	}
+	.compare__key,
 	.compare__feature {
 		position: sticky;
 		inset-inline-start: 0;
 		z-index: 1;
-		width: calc(var(--compare-feature-width) * 1%);
-		min-width: 8rem;
+		width: var(--compare-stub);
+		background-color: var(--so-color-surface);
+	}
+	.compare__feature {
 		padding: var(--so-space-md);
 		border-block-end: 1px solid var(--sx-rule);
-		background-color: var(--so-color-surface);
 		text-align: start;
 		font-weight: inherit;
 	}
+	:where(.compare--tone-inverse) .compare__key,
 	:where(.compare--tone-inverse) .compare__feature {
 		background-color: var(--so-color-inverse);
 	}
@@ -286,13 +335,29 @@
 		width: 100%;
 	}
 	.compare__note {
-		max-width: 40rem;
+		max-width: 27em;
 		margin-block-start: var(--so-space-lg);
 		color: var(--sx-quiet);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 	}
+	@container (max-width: 48rem) {
+		.compare__feature,
+		.compare__cell,
+		.compare__action-cell,
+		.compare__plan {
+			padding-inline: var(--so-space-xs);
+		}
+		.compare__plan-name {
+			font-size: var(--so-text-lead-size);
+			line-height: var(--so-text-lead-line-height);
+		}
+		:where(.compare__action-cell) :global(.compare__action) {
+			padding-inline: var(--so-space-xs);
+		}
+	}
 	.compare__scroll:where(:focus-visible) {
-		outline-offset: 0;
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
+		outline-offset: 3px;
 	}
 </style>

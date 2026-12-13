@@ -37,7 +37,7 @@
 	"long-caption": {
 		"props": {
 			"url": "https://example.com/embed",
-			"title": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"title": "Product and engineering office hours for small teams who want to map their first project, import their milestones, link a repository and bring their whole team into a shared workspace",
 			"caption": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
 		}
 	},
@@ -45,6 +45,93 @@
 		"props": {
 			"title": "A short title for the embedded content",
 			"caption": "A caption that says what the embedded content is."
+		}
+	},
+	"standard": {
+		"props": {
+			"url": "https://example.com/embed",
+			"title": "The booking calendar",
+			"caption": "Pick a time that suits you.",
+			"size": "4:3"
+		}
+	},
+	"square": {
+		"props": {
+			"url": "https://example.com/embed",
+			"title": "The booking calendar",
+			"caption": "Pick a time that suits you.",
+			"size": "1:1"
+		}
+	},
+	"short": {
+		"props": {
+			"url": "https://example.com/embed",
+			"title": "Introducing the latest changes to Taskline’s review queue and how to use them on a busy release day",
+			"caption": "Pick a time that suits you.",
+			"size": "fixed",
+			"height": 100
+		},
+		"variants": {
+			"tone": "card"
+		}
+	},
+	"tall": {
+		"props": {
+			"url": "https://example.com/embed",
+			"title": "The booking calendar",
+			"caption": "Pick a time that suits you.",
+			"size": "fixed",
+			"height": 1600
+		}
+	},
+	"calendar": {
+		"props": {
+			"url": "https://example.com/embed",
+			"title": "The booking calendar",
+			"caption": "Pick a time that suits you.",
+			"size": "fixed"
+		}
+	},
+	"on-load": {
+		"props": {
+			"url": "https://example.com/embed",
+			"title": "",
+			"caption": "Pick a time that suits you.",
+			"clickToLoad": false,
+			"size": "fixed",
+			"height": 340
+		}
+	},
+	"no-title": {
+		"props": {
+			"url": "https://example.com/embed",
+			"title": "",
+			"caption": "Pick a time that suits you."
+		}
+	},
+	"narrow": {
+		"props": {
+			"url": "https://example.com/embed",
+			"title": "FirstProjectPlanningAndReviewSessionFirstProjectPlanningAndReviewSessionFirstProjectPlanningAndReviewSessionFirstProjectPlanningAndReviewSessionFirstProjectPlanningAndReviewSession",
+			"caption": "Pick a time that suits you."
+		},
+		"overrides": {
+			"frame": {
+				"base": {
+					"maxWidth": "15rem"
+				}
+			}
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"url": "https://example.com/embed",
+			"title": "اختر موعداً للمكالمة",
+			"caption": "من الاثنين إلى الجمعة"
+		},
+		"variants": {
+			"tone": "inverse"
 		}
 	}
 }

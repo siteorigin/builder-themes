@@ -54,5 +54,57 @@
 			"label": "",
 			"footnote": ""
 		}
+	},
+	"value-cleared": {
+		"props": {
+			"value": ""
+		}
+	},
+	"standalone": {
+		"props": {
+			"value": "8.30am",
+			"label": "",
+			"unit": "",
+			"footnote": ""
+		}
+	},
+	"wrap-unit": {
+		"props": {
+			"value": "45–60",
+			"unit": "minutes for an introductory appointment"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"rtl-range": {
+		"props": {
+			"label": "الموعد الأول",
+			"value": "٤٥–٦٠",
+			"unit": "دقيقة",
+			"footnote": "يشمل وقتاً للأسئلة."
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"lang": "ar"
+	},
+	"fee": {
+		"props": {
+			"label": "Six visits",
+			"unit": "total",
+			"value": "£1,250.50",
+			"footnote": "Includes the first appointment."
+		},
+		"variants": {
+			"tone": "muted"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"maxWidth": "18rem"
+				}
+			}
+		}
 	}
 }

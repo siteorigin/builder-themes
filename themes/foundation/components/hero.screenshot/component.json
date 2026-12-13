@@ -1,8 +1,8 @@
 {
 	"componentId": "hero.screenshot",
 	"contractVersion": 1,
-	"name": "Screenshot hero",
-	"description": "Heading, supporting copy and actions above a large framed picture of the product: a screenshot, a sample page or a photograph of the work, in a window frame or a plain one.",
+	"name": "Showcase hero",
+	"description": "Introduce a product, room or project with a browser window, a plain picture or a photograph from edge to edge.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -15,7 +15,10 @@
 		"preview",
 		"demo",
 		"intro",
-		"landing"
+		"landing",
+		"photo",
+		"showcase",
+		"project"
 	],
 	"icon": "app-window",
 	"properties": {
@@ -24,14 +27,16 @@
 			"label": "Eyebrow",
 			"default": "The design pack",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
 			"default": "Every room drawn, specified and priced before work begins",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 180
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -86,16 +91,18 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "One pack gives you and your builder the floor plans, elevations, a finishes schedule and a priced shopping list, so everyone agrees before work starts.",
+			"default": "Take one set of plans to your builder. It includes elevations, a list of finishes and a price for each fitting.",
 			"multiline": true,
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 520
 		},
 		"primaryLabel": {
 			"type": "string",
 			"label": "Primary button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"maxLength": 64
 		},
 		"primaryLink": {
 			"type": "link",
@@ -104,13 +111,15 @@
 				"type": "none",
 				"target": ""
 			},
-			"group": "Actions"
+			"group": "Actions",
+			"description": "Choose where the button goes. It appears on the site once it has both a label and a destination."
 		},
 		"secondaryLabel": {
 			"type": "string",
 			"label": "Secondary button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"maxLength": 64
 		},
 		"secondaryLink": {
 			"type": "link",
@@ -119,7 +128,8 @@
 				"type": "none",
 				"target": ""
 			},
-			"group": "Actions"
+			"group": "Actions",
+			"description": "Choose a destination for the second action. If you leave out the first action, this becomes the main button."
 		},
 		"image": {
 			"type": "image",
@@ -128,24 +138,85 @@
 				"assetId": null,
 				"alt": "A floor plan laid out with fabric, timber and stone samples for one room"
 			},
-			"description": "A wide picture, about 16:10: a screenshot of the product, a sample page, or a photograph of the work. On a phone a taller part of it shows, around its Image focus.",
+			"description": "Use a wide screenshot, sample page or photograph. Set the image focus where the detail matters most for a narrower phone crop.",
 			"group": "Picture"
 		},
 		"frameTitle": {
 			"type": "string",
 			"label": "Window title",
-			"default": "Sample project",
+			"default": "Living room · Materials",
 			"description": "Shown in the window frame’s title bar, such as the page or project name. Leave it empty for a bar with only its dots.",
 			"group": "Picture",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 128,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "frame",
+						"equals": "window"
+					}
+				}
+			]
+		},
+		"imageCrop": {
+			"type": "enum",
+			"label": "Picture shape",
+			"default": "adaptive",
+			"options": [
+				{
+					"value": "adaptive",
+					"label": "Adapt to the screen"
+				},
+				{
+					"value": "natural",
+					"label": "Original proportions"
+				},
+				{
+					"value": "panorama",
+					"label": "Panorama"
+				},
+				{
+					"value": "landscape",
+					"label": "Landscape"
+				},
+				{
+					"value": "square",
+					"label": "Square"
+				}
+			],
+			"group": "Picture",
+			"description": "Original proportions keeps diagrams and screenshots whole. Set the focal point for crops."
 		},
 		"caption": {
 			"type": "string",
 			"label": "Caption",
-			"default": "A sample picture. Show your own work here, and say what it is.",
-			"description": "A short line under the picture, such as saying the names and figures in it are samples.",
+			"default": "Oak, linen and stone laid out beside the floor plan to see how the colours work together.",
+			"description": "Name the work, credit the photographer or point out a detail. Leave empty to omit the caption.",
 			"group": "Picture",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 320
+		},
+		"captionPosition": {
+			"type": "enum",
+			"label": "Caption location",
+			"default": "auto",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Follow the frame"
+				},
+				{
+					"value": "above",
+					"label": "Above the picture"
+				},
+				{
+					"value": "below",
+					"label": "Below the picture"
+				}
+			],
+			"group": "Picture",
+			"description": "Follow the frame puts a plain picture’s caption above it on wide screens. Other captions go underneath."
 		}
 	},
 	"copyFields": [
@@ -331,6 +402,10 @@
 						{
 							"value": 7,
 							"label": "Wide heading"
+						},
+						{
+							"value": 8,
+							"label": "Widest heading"
 						}
 					]
 				}
@@ -424,11 +499,10 @@
 		},
 		"figure": {
 			"nodeId": "figure",
-			"label": "Screenshot",
+			"label": "Picture and caption",
 			"styleControls": [
 				"width",
 				"maxWidth",
-				"aspectRatio",
 				"columnSpan",
 				"rowGap"
 			]
@@ -453,7 +527,7 @@
 		},
 		"media": {
 			"nodeId": "media",
-			"label": "Picture",
+			"label": "Picture crop",
 			"styleControls": [
 				"aspectRatio",
 				"objectPosition"
@@ -509,7 +583,13 @@
 					"label": "Split introduction"
 				},
 				"centered": {
-					"label": "Centered introduction"
+					"label": "Centred introduction"
+				},
+				"stacked": {
+					"label": "Stacked introduction"
+				},
+				"below": {
+					"label": "Picture first"
 				}
 			}
 		},
@@ -522,7 +602,10 @@
 					"label": "Window"
 				},
 				"plain": {
-					"label": "Plain"
+					"label": "Plain picture"
+				},
+				"edge": {
+					"label": "Edge to edge"
 				}
 			}
 		}
@@ -540,5 +623,223 @@
 				"caption": "A sample result for a shaded, north-facing border."
 			}
 		}
-	]
+	],
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"hero",
+			"so-section"
+		],
+		"part": "root",
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"hero__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"hero__intro"
+						],
+						"part": "content",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"hero__title"
+								],
+								"part": "title",
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"hero__eyebrow"
+										],
+										"part": "eyebrow",
+										"text": {
+											"prop": "eyebrow"
+										},
+										"rules": {
+											"base": {
+												"textStyle": "text.eyebrow",
+												"color": {
+													"token": "color.brand"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.accent"
+												}
+											}
+										}
+									},
+									{
+										"tag": "h1",
+										"classes": [
+											"hero__heading"
+										],
+										"part": "heading",
+										"text": {
+											"prop": "heading",
+											"tagProp": "headingLevel"
+										},
+										"rules": {
+											"base": {
+												"textStyle": "text.display"
+											}
+										}
+									}
+								]
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"hero__copy"
+								],
+								"part": "copy",
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"hero__lead"
+										],
+										"part": "lead",
+										"text": {
+											"prop": "lead"
+										},
+										"rules": {
+											"base": {
+												"textStyle": "text.lead",
+												"color": {
+													"token": "color.muted"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												},
+												"opacity": 0.78
+											}
+										}
+									}
+								]
+							}
+						]
+					},
+					{
+						"tag": "figure",
+						"classes": [
+							"hero__figure"
+						],
+						"part": "figure",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"hero__frame"
+								],
+								"part": "frame",
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"hero__chrome"
+										],
+										"part": "chrome",
+										"children": [
+											{
+												"tag": "span",
+												"classes": [
+													"hero__frame-title"
+												],
+												"text": {
+													"prop": "frameTitle"
+												},
+												"rules": {
+													"base": {
+														"textStyle": "text.small",
+														"color": {
+															"token": "color.muted"
+														}
+													}
+												}
+											}
+										],
+										"rules": {
+											"base": {
+												"background": "color-mix(in srgb, currentColor 3%, transparent)"
+											}
+										}
+									}
+								],
+								"rules": {
+									"base": {
+										"background": {
+											"token": "color.surface"
+										},
+										"color": {
+											"token": "color.text"
+										}
+									}
+								}
+							},
+							{
+								"tag": "figcaption",
+								"classes": [
+									"hero__caption"
+								],
+								"part": "caption",
+								"text": {
+									"prop": "caption"
+								},
+								"rules": {
+									"base": {
+										"textStyle": "text.small",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"frame-plain": {
+										"textStyle": "text.body"
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.78
+									}
+								}
+							}
+						]
+					}
+				]
+			}
+		],
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		}
+	}
 }

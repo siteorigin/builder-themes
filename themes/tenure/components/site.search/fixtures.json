@@ -45,5 +45,309 @@
 		"variants": {
 			"tone": "inverse"
 		}
+	},
+	"library": {
+		"props": {
+			"eyebrow": "Index",
+			"heading": "Find a page",
+			"lead": "Look for a service, a person or an article in our library.",
+			"label": "What are you looking for?",
+			"placeholder": "A name or subject",
+			"suggestionsLabel": "Try",
+			"suggestions": [
+				{
+					"id": "item-1",
+					"words": "Pensions"
+				},
+				{
+					"id": "item-2",
+					"words": "Fees"
+				},
+				{
+					"id": "item-3",
+					"words": "People"
+				}
+			],
+			"helpLabel": "Ask the office",
+			"helpLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"includeCurrent": true
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default",
+			"results": "excerpts"
+		},
+		"after": [
+			{
+				"component": "content.text",
+				"props": {
+					"heading": "Pensions and annuities",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A conversation about what retirement means to three generations of one family, and how they describe the change."
+								}
+							]
+						}
+					]
+				}
+			}
+		]
+	},
+	"side-index": {
+		"props": {
+			"eyebrow": "Index",
+			"heading": "Find a page",
+			"lead": "Look for a service, a person or an article in our library.",
+			"label": "What are you looking for?",
+			"placeholder": "A name or subject",
+			"suggestionsLabel": "Try",
+			"suggestions": [
+				{
+					"id": "item-1",
+					"words": "Pensions"
+				},
+				{
+					"id": "item-2",
+					"words": "Fees"
+				},
+				{
+					"id": "item-3",
+					"words": "People"
+				}
+			],
+			"helpLabel": "Ask the office",
+			"helpLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"numbered": true,
+			"limit": 2
+		},
+		"variants": {
+			"tone": "sheet",
+			"layout": "beside",
+			"results": "titles"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 5
+				}
+			}
+		}
+	},
+	"one-item": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"suggestions": [
+				{
+					"id": "item-1",
+					"words": "Pensions"
+				}
+			],
+			"numbered": true,
+			"limit": 1
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"suggestions": [],
+			"suggestionsLabel": "Try one of these",
+			"helpLabel": "Ask us"
+		}
+	},
+	"blank-labels": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"suggestions": [
+				{
+					"id": "item-1",
+					"words": "   "
+				},
+				{
+					"id": "item-2",
+					"words": "..."
+				}
+			],
+			"buttonLabel": "   ",
+			"clearLabel": "   ",
+			"noResultsMessage": "   ",
+			"label": "   "
+		}
+	},
+	"maximum": {
+		"props": {
+			"eyebrow": "Index",
+			"heading": "Find a page",
+			"lead": "Look for a service, a person or an article in our library.",
+			"label": "What are you looking for?",
+			"placeholder": "A name or subject",
+			"suggestionsLabel": "Try",
+			"suggestions": [
+				{
+					"id": "item-1",
+					"words": "Office hours"
+				},
+				{
+					"id": "item-2",
+					"words": "Family businesses"
+				},
+				{
+					"id": "item-3",
+					"words": "Planning fees"
+				},
+				{
+					"id": "item-4",
+					"words": "Pensions and annuities"
+				},
+				{
+					"id": "item-5",
+					"words": "Income protection"
+				},
+				{
+					"id": "item-6",
+					"words": "Parents and children"
+				}
+			],
+			"helpLabel": "Ask the office",
+			"helpLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"numbered": true,
+			"buttonLabel": "Find the pages",
+			"clearLabel": "Clear these words",
+			"limit": 20
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "beside"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 6
+				}
+			}
+		}
+	},
+	"unbroken": {
+		"props": {
+			"heading": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+			"lead": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+			"eyebrow": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+			"label": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+			"buttonLabel": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+			"clearLabel": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+			"suggestionsLabel": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+			"suggestions": [
+				{
+					"id": "item-1",
+					"words": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+				}
+			],
+			"emptyMessage": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+			"noResultsMessage": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+			"helpLabel": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+			"helpLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "beside"
+		}
+	},
+	"arabic": {
+		"props": {
+			"eyebrow": "الدليل",
+			"heading": "البحث في صفحات المكتب",
+			"lead": "يمكنك البحث باسم شخص أو بكلمات تتذكرها من الصفحة.",
+			"label": "كلمات البحث",
+			"buttonLabel": "بحث",
+			"clearLabel": "مسح",
+			"emptyMessage": "اكتب كلمة للبحث عنها.",
+			"noResultsMessage": "جرّب اسماً آخر أو كلمة أقصر.",
+			"placeholder": "موضوع أو اسم",
+			"suggestionsLabel": "مثلاً",
+			"suggestions": [
+				{
+					"id": "item-1",
+					"words": "المواعيد"
+				},
+				{
+					"id": "item-2",
+					"words": "المعاشات"
+				},
+				{
+					"id": "item-3",
+					"words": "الرسوم"
+				}
+			],
+			"numbered": true,
+			"helpLabel": "التواصل مع المكتب",
+			"helpLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "beside"
+		},
+		"lang": "ar"
+	},
+	"translated-controls": {
+		"props": {
+			"eyebrow": "Index",
+			"heading": "Find a page",
+			"lead": "Look for a service, a person or an article in our library.",
+			"label": "What are you looking for?",
+			"placeholder": "A name or subject",
+			"suggestionsLabel": "Try",
+			"suggestions": [
+				{
+					"id": "item-1",
+					"words": "Pensions"
+				},
+				{
+					"id": "item-2",
+					"words": "Fees"
+				},
+				{
+					"id": "item-3",
+					"words": "People"
+				}
+			],
+			"helpLabel": "Ask the office",
+			"helpLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"buttonLabel": "Search among all pages of this site",
+			"clearLabel": "Clear the words in this field",
+			"noResultsMessage": "Try a shorter phrase, or ask the office to help you find a document.",
+			"emptyMessage": "Enter a person’s name or a topic first."
+		},
+		"variants": {
+			"tone": "sheet"
+		}
 	}
 }

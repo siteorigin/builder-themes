@@ -11,7 +11,7 @@ const muted = { variant: { tone: 'muted' } };
 export const WAYPOST_PATTERNS: Pattern[] = [
   pattern({ id: 'panorama-with-facts', name: 'Panorama with facts', description: 'A wide picture of the place with its title panel, and the facts band pulled up under it.', category: 'hero', tags: ['hero', 'panorama', 'facts', 'opening'] }, (b) => [
     b.place('hero.panorama', { image: HOUSE, primaryLabel: 'Make an enquiry', primaryLink: pageLink('contact') }),
-    b.place('facts.band', {}, { variant: { layout: 'overlap' } })
+    b.place('facts.band', {}, { variant: { layout: 'overlap', tone: 'panel' } })
   ]),
   pattern({ id: 'index-with-ask', name: 'Index and a way to ask', description: 'Cards for rooms, tours or properties with their facts, then the way to ask about one.', category: 'content', tags: ['listing', 'rooms', 'properties', 'tours'] }, (b) => [
     b.place('listing.cards', { items: ROOMS }),

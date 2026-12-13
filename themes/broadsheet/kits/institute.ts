@@ -3,7 +3,7 @@
  * (Harbour Policy Lab in the theme's brief). Home is a front page: a statement hero with no kicker over the
  * rent figures it speaks of, then the recent reports as an index (each entry no larger than the section's heading, its
  * subject in its meta line), how the work is done on the soft ground, and a sign-up (REVIEW.md D11, D12). Reports is a
- * collection whose entries carry their tables in the text; People is a ruled directory over the figures of who decides and who pays; Data sets the tables behind the
+ * collection whose entries carry their tables in the text; People shows the staff, who pays for their work and their seminars. Data sets the tables behind the
  * reports with their sources in the margin; Contact sets its addresses as large as headlines over a form,
  * and Search starts from a word or from a figure.
  */
@@ -13,7 +13,7 @@ import { tok } from '@catalogue/dsl';
 import { collectionLink, kitPage, pageLink, sampleRef, siteKit } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import { defaultItems } from '../defaults';
-import { signupSection } from '../layouts';
+import { seminarNote, signupSection } from '../layouts';
 
 const REPORTS = '@collection:reports';
 /** The questions the reports tagged with a word answer, beside the word: one word, and the different things it leads to. */
@@ -263,10 +263,11 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
   {
     id: 'institute',
     name: 'Institute',
-    description: 'For a small research group, think tank or policy institute: Home opens on a city’s rents drawn as rings and the question behind each report, then reports with their tables, the staff, a data page with sources and method, contact and search, with an email sign-up for new reports.',
-    tags: ['research', 'think tank', 'policy', 'institute', 'research lab', 'reports', 'data', 'nonprofit', 'academic'],
+    description: 'For a research group or policy institute. Open with a city’s rents mapped in rings. Publish reports, show the tables and sources behind them, introduce the staff and their seminars, and take corrections and email subscriptions.',
+    tags: ['research', 'think tank', 'policy', 'institute', 'research lab', 'reports', 'data', 'seminars', 'nonprofit', 'academic'],
     variation: 'late-edition',
     siteTypes: ['publication', 'other'],
+    sampleSiteName: 'Harbor Policy Lab',
     siteDescription: '{siteName} is a five-person research group studying housing, transport and work in Harbor City, and publishing its data tables with their sources.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
@@ -286,6 +287,7 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
             headingLevel: 'h2',
             lead: 'About six a year, each with the summary and a link to the data. Nothing else.',
             submitLabel: 'Sign up',
+            privacyNotice: [{ type: 'p', spans: [{ text: 'We use your address for report alerts. Each email includes an unsubscribe link.' }] }],
             alternativeLabel: 'Or write to lab@example.com',
             alternativeLink: { type: 'email', target: 'lab@example.com' },
             align: 'spread'
@@ -293,7 +295,7 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
           { anchor: 'signup', width: 'default' }
         )
       ]),
-      kitPage({ key: 'people', title: 'People', route: '/people/', description: 'The people who research and write for {siteName}.' }, (b) => [
+      kitPage({ key: 'people', title: 'People', route: '/people/', description: 'The people who research and write for {siteName} and the dates of their open seminars.' }, (b) => [
         // The staff by what hangs on each one's hook: five pictures along one rail, each over a sentence.
         b.place('team.grid', {
           eyebrow: '',
@@ -311,7 +313,12 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
         // Then one of them by the question they last answered.
         researcherSection(b),
         // Who pays and who decides: the Institute's independence as a bill.
-        billSection(b)
+        billSection(b),
+        b.place('content.schedule', {
+          note: seminarNote,
+          actionLabel: 'Request a seat by email',
+          actionLink: { type: 'email', target: 'lab@example.com' }
+        }, { anchor: 'seminars' })
       ]),
       kitPage({ key: 'data', title: 'Data', route: '/data/', description: 'The tables behind the reports of {siteName}, with their sources.' }, (b) => [
         // The first table drawn: ten years turned the order of its rows upside down.
@@ -332,14 +339,26 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
           table: table(RIDERS_HEAD, RIDERS),
           rowHeaders: true
         }, { variant: { layout: 'margin', stress: 'first' } }),
-        b.place('content.text', {
-          eyebrow: '',
+        b.place('content.sources', {
           heading: 'How the figures were counted',
-          body: [
-            'Each table carries its source. Where we collected the figures ourselves, the report that first used them describes how, and the full files are available by writing to the data editor.',
-            'We correct mistakes in the open: a corrected table says so in its source line, with the date and what changed.'
+          lead: 'The data editor can send you the files. When we correct a table we put the date and the change in its source line.',
+          items: [
+            {
+              title: 'Rental listings near the terminal',
+              credit: 'Lena Ortiz and Sam Adeyemi, checked by Ruth Kimani',
+              note: 'We grouped the streets by distance from the gate. For each group we took the middle asking rent, so a single expensive listing makes little difference.',
+              linkText: 'Request the rent figures',
+              link: { type: 'email', target: 'data@example.com' }
+            },
+            {
+              title: 'The night bus survey',
+              credit: 'Ruth Kimani, checked by Sam Adeyemi',
+              note: 'We counted replies on each route separately. Of every hundred people who answered on the N9, 69 were on their way to work or coming home.',
+              linkText: 'Request the rider counts',
+              link: { type: 'email', target: 'data@example.com' }
+            }
           ]
-        }, { variant: { layout: 'default', tone: 'muted' }, anchor: 'method' })
+        }, { variant: { tone: 'muted' }, anchor: 'method' })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact {siteName}.' }, (b) => [
         // What people write to a research group about: a correction, as a sentence to finish. Not connected to any form
@@ -358,25 +377,42 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
             { label: 'Answer me at', name: 'email', type: 'email', required: true, placeholder: 'your email' },
             { label: 'What it should say, and how I know:', name: 'message', type: 'textarea', required: true, placeholder: 'the right figure, and where you found it' }
           ],
-          submitLabel: 'Send the correction'
+          submitLabel: 'Send the correction',
+          privacyNotice: [
+            {
+              type: 'p',
+              spans: [
+                { text: 'We use your details to check the correction and reply. We leave your name off the public record. You can also email ' },
+                { text: 'lab@example.com', link: { type: 'email', target: 'lab@example.com' } },
+                { text: '.' }
+              ]
+            }
+          ]
         }, { variant: { layout: 'sentence' }, overrides: { root: { base: { paddingBlockStart: tok('space.2xl') } }, form: { base: { 'var:sentenceScale': 120 }, phone: { 'var:sentenceScale': 100 } } } }),
         // For everything else, its desks.
         b.place('contact.details', {
           eyebrow: '',
           heading: 'For anything else, ask a desk',
           headingLevel: 'h2',
-          lead: 'Four desks, each with its own address. If you are not sure which, write to General.',
+          lead: 'If you are unsure who to ask, write to General. We’ll pass your message to the right person.',
           items: [
-            { icon: 'mail', label: 'General', value: 'lab@example.com', link: { type: 'email', target: 'lab@example.com' } },
-            { icon: 'file-text', label: 'Data', value: 'data@example.com', link: { type: 'email', target: 'data@example.com' } },
-            { icon: 'megaphone', label: 'Press', value: 'press@example.com', link: { type: 'email', target: 'press@example.com' } },
-            { icon: 'map', label: 'Office', value: 'Third floor, 40 Quay Street, Harbor City', link: NO_LINK }
+            { icon: 'mail', label: 'General', note: 'For seminar bookings, visits and speaking invitations.', value: 'lab@example.com', link: { type: 'email', target: 'lab@example.com' } },
+            { icon: 'file-text', label: 'Data', note: 'Include the table number and the year of the figures.', value: 'data@example.com', link: { type: 'email', target: 'data@example.com' } },
+            { icon: 'megaphone', label: 'Press', note: 'Tell us your deadline and time zone.', value: 'press@example.com', link: { type: 'email', target: 'press@example.com' } },
+            { icon: 'map', label: 'Office', note: 'Please arrange a visit before you travel.', value: 'Third floor, 40 Quay Street, Harbor City', link: NO_LINK }
           ]
         }, { variant: { layout: 'lines' } })
       ]),
       // The search page the masthead's start side links to (REVIEW.md D13); it is not in the menu.
       kitPage({ key: 'search', title: 'Search', route: '/search/', description: 'Search {siteName}.' }, (b) => [
-        b.place('site.search', { eyebrow: '', heading: 'Search the reports', headingLevel: 'h1', lead: 'Every report, data note and method {siteName} has published. Search by a word, a place or a figure you remember.', placeholder: 'A title, a place or a figure' }),
+        b.place('site.search', {
+          eyebrow: '',
+          heading: 'Search the reports',
+          headingLevel: 'h1',
+          lead: 'Every report, data note and method {siteName} has published. Search by a word, a place or a figure you remember.',
+          placeholder: 'A title, a place or a figure',
+          suggestions: [{ term: 'Rents' }, { term: 'Shift work' }, { term: 'Ferry fares' }]
+        }),
         // What a search is for, shown before one is made: the same word, and the two reports it can mean.
         b.el('words', 'section', { name: 'One word, two reports', styles: { base: { paddingInline: tok('container.gutter'), paddingBlockEnd: tok('space.section') } } }, [
           b.el('words-column', 'div', { name: 'Column', styles: { base: { layout: 'stack', gap: tok('space.3xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' }, phone: { gap: tok('space.2xl') } } }, [
@@ -533,6 +569,7 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
           { label: 'Reports', link: collectionLink('reports'), column: '1' },
           { label: 'Data', link: pageLink('data'), column: '1' },
           { label: 'People', link: pageLink('people'), column: '1' },
+          { label: 'Seminars', link: { ...pageLink('people'), anchor: 'seminars' }, column: '1' },
           { label: 'Contact', link: pageLink('contact'), column: '1' }
         ],
         contact: [

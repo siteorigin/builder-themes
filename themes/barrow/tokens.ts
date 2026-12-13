@@ -96,6 +96,8 @@ export const BARROW_TOKENS: TokenDef[] = [
   { id: 'text.body', label: 'Body', group: 'text', value: { family: body, size: '1rem', lineHeight: '1.55', weight: 450, tracking: '-0.005em' } },
   { id: 'text.small', label: 'Small', group: 'text', value: { family: body, size: '0.875rem', lineHeight: '1.45', weight: 450, tracking: '0em' } },
   { id: 'text.eyebrow', label: 'Label', group: 'text', value: { family: body, size: '0.875rem', lineHeight: '1.35', weight: 650, tracking: '0em', transform: 'none' } },
+  { id: 'text.shop-name', label: 'Shop name', group: 'text', value: { family: display, size: 'clamp(1.5rem, 6.5vw, 1.625rem)', lineHeight: '1.2', weight: 650, tracking: '-0.032em' } },
+  { id: 'text.navigation', label: 'Navigation', group: 'text', value: { family: body, size: '0.9375rem', lineHeight: '1.35', weight: 650, tracking: '-0.005em' } },
   { id: 'text.stat', label: 'Statistic', group: 'text', value: { family: display, size: 'clamp(2.5rem, 1.9rem + 2vw, 3.5rem)', lineHeight: '1', weight: 650, tracking: '-0.045em' } },
   {
     id: 'text.button',
@@ -225,6 +227,13 @@ export const BARROW_TOKENS: TokenDef[] = [
     description: 'How far campaign pictures and panels stand in from the screen’s edges. At 0 they run edge to edge.'
   },
   {
+    id: 'space.lost-shirts',
+    label: 'Wrong address: shirts',
+    group: 'space',
+    value: 'clamp(12rem, 24vw, 22rem)',
+    description: 'How tall the rail with a missing shirt stands under “Page not found”. At 0 there is no drawing.'
+  },
+  {
     id: 'space.lost-furniture',
     label: 'Wrong address: furniture',
     group: 'space',
@@ -237,6 +246,20 @@ export const BARROW_TOKENS: TokenDef[] = [
     group: 'space',
     value: '0px',
     description: 'How tall a drawing of clear drops with one gone stands under “Page not found”. At 0 there is none.'
+  },
+  {
+    id: 'space.lost-cups',
+    label: 'Wrong address: coffee cups',
+    group: 'space',
+    value: '0px',
+    description: 'How tall the counter with a missing cup stands under “Page not found”. At 0 there is no drawing.'
+  },
+  {
+    id: 'space.lost-tapes',
+    label: 'Wrong address: cassettes',
+    group: 'space',
+    value: '0px',
+    description: 'How tall the row with a missing tape stands under “Page not found”. At 0 there is no drawing.'
   },
   {
     id: 'space.empty-rail',
@@ -265,6 +288,13 @@ export const BARROW_TOKENS: TokenDef[] = [
     group: 'space',
     value: '0px',
     description: 'How tall a drawing of an empty coffee bag stands in an empty cart. At 0 there is none.'
+  },
+  {
+    id: 'space.empty-box',
+    label: 'Empty cart: shipping carton',
+    group: 'space',
+    value: '0px',
+    description: 'How tall the open carton stands in an empty cart. At 0 there is no drawing.'
   },
   {
     id: 'space.button-secondary-edge',

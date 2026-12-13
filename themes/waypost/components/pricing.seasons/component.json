@@ -1,0 +1,1054 @@
+{
+	"componentId": "pricing.seasons",
+	"contractVersion": 1,
+	"name": "Seasonal rates",
+	"description": "Compare stays by date. Pair two rates with their units, give arrival days and mark the minimum nights against a week. Put the seasons in a ledger, a compact list or pairs.",
+	"category": "conversion",
+	"tags": [
+		"season",
+		"tariff",
+		"pricing",
+		"rate sheet",
+		"prices",
+		"holiday cottage",
+		"changeover",
+		"stays",
+		"nightly",
+		"weekly",
+		"room rates",
+		"minimum stay",
+		"arrival days"
+	],
+	"icon": "calendar-clock",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "",
+			"maxLength": 100,
+			"group": "Text"
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Seasonal rates",
+			"group": "Text"
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Illustrative rates for the whole cottage, including linen and the end-of-stay clean.",
+			"multiline": true,
+			"sampleDefault": true,
+			"group": "Text"
+		},
+		"items": {
+			"type": "list",
+			"label": "Periods",
+			"itemLabel": "Period",
+			"titleField": "name",
+			"fields": {
+				"name": {
+					"type": "string",
+					"label": "Period",
+					"default": "Spring",
+					"maxLength": 120,
+					"sampleDefault": true,
+					"required": true
+				},
+				"dates": {
+					"type": "string",
+					"label": "Dates",
+					"default": "",
+					"maxLength": 108
+				},
+				"terms": {
+					"type": "string",
+					"label": "Conditions or exceptions",
+					"default": "",
+					"multiline": true
+				},
+				"minimum": {
+					"type": "string",
+					"label": "Minimum nights",
+					"default": "",
+					"maxLength": 48,
+					"description": "Use a number from 1 to 14 to draw the stay. Longer stays and exceptions appear as written."
+				},
+				"arrival": {
+					"type": "string",
+					"label": "Arrival days",
+					"default": "",
+					"maxLength": 96
+				},
+				"rate": {
+					"type": "string",
+					"label": "First rate",
+					"default": "",
+					"maxLength": 70,
+					"description": "Include the currency. Set the basis under Column labels."
+				},
+				"second": {
+					"type": "string",
+					"label": "Second rate",
+					"default": "",
+					"maxLength": 70,
+					"description": "Optional. Leave blank if you offer one rate for this period."
+				}
+			},
+			"max": 24,
+			"sampleDefault": true,
+			"default": [
+				{
+					"id": "item-1",
+					"name": "Early spring",
+					"dates": "1 March – 30 April",
+					"terms": "Easter dates by arrangement.",
+					"minimum": "3",
+					"arrival": "Mon or Fri",
+					"rate": "£120",
+					"second": "£780"
+				},
+				{
+					"id": "item-2",
+					"name": "May and June",
+					"dates": "1 May – 30 June",
+					"terms": "",
+					"minimum": "4",
+					"arrival": "Monday",
+					"rate": "£145",
+					"second": "£930"
+				},
+				{
+					"id": "item-3",
+					"name": "Summer holidays",
+					"dates": "1 July – 31 August",
+					"terms": "Whole weeks only.",
+					"minimum": "7",
+					"arrival": "Friday",
+					"rate": "",
+					"second": "£1,120"
+				},
+				{
+					"id": "item-4",
+					"name": "Autumn",
+					"dates": "1 September – 31 October",
+					"terms": "",
+					"minimum": "2",
+					"arrival": "Any day",
+					"rate": "£125",
+					"second": "£820"
+				}
+			]
+		},
+		"note": {
+			"type": "string",
+			"label": "Note",
+			"default": "Ask about dates that cross two periods. We’ll confirm the total before you decide.",
+			"multiline": true,
+			"sampleDefault": true,
+			"group": "Text"
+		},
+		"minimumLabel": {
+			"type": "string",
+			"label": "Minimum stay",
+			"default": "Minimum nights",
+			"maxLength": 56,
+			"group": "Column labels",
+			"description": "Leave blank to hide this column throughout the sheet."
+		},
+		"arrivalLabel": {
+			"type": "string",
+			"label": "Arrival days",
+			"default": "Arrive on",
+			"maxLength": 56,
+			"group": "Column labels",
+			"description": "Leave blank to hide this column throughout the sheet."
+		},
+		"rateLabel": {
+			"type": "string",
+			"label": "First rate basis",
+			"default": "Per night",
+			"maxLength": 56,
+			"group": "Column labels",
+			"description": "Leave blank to hide this column throughout the sheet."
+		},
+		"secondLabel": {
+			"type": "string",
+			"label": "Second rate basis",
+			"default": "Per week",
+			"maxLength": 56,
+			"group": "Column labels",
+			"description": "Leave blank to hide this column throughout the sheet."
+		},
+		"countNights": {
+			"type": "boolean",
+			"label": "Draw minimum nights",
+			"default": true,
+			"group": "Layout",
+			"description": "One square per night against a week or a fortnight, alongside the written number.",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "compact"
+					},
+					"value": false
+				}
+			]
+		},
+		"ruleBetween": {
+			"type": "boolean",
+			"label": "Divide terms from rates",
+			"default": false,
+			"group": "Layout",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "pairs"
+					},
+					"value": true
+				}
+			]
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"items.name",
+		"items.dates",
+		"items.terms",
+		"items.arrival",
+		"items.rate",
+		"items.second",
+		"minimumLabel",
+		"arrivalLabel",
+		"rateLabel",
+		"secondLabel",
+		"note"
+	],
+	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "ledger",
+			"options": {
+				"ledger": {
+					"label": "Ruled sheet"
+				},
+				"pairs": {
+					"label": "Seasons in pairs"
+				},
+				"compact": {
+					"label": "Compact list"
+				}
+			}
+		},
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Page background"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	},
+	"slots": {
+		"notes": {
+			"label": "After the rates",
+			"description": "Link to an enquiry form or add a copy of the terms.",
+			"primitives": [
+				"text",
+				"link",
+				"image",
+				"icon",
+				"divider"
+			],
+			"componentIds": [
+				"block.download",
+				"block.facts",
+				"block.callout"
+			],
+			"max": 5
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction",
+			"styleControls": [
+				"rowGap",
+				"maxWidth"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Rate sheet",
+			"styleControls": [
+				"maxWidth"
+			],
+			"variables": {
+				"periodShare": {
+					"css": "--seasons-share",
+					"kind": "number",
+					"label": "Period width",
+					"description": "The share of twelve columns for the period, dates and conditions beside the rates on a wide list.",
+					"min": 3,
+					"max": 5,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"label": "Narrow",
+							"value": 3
+						},
+						{
+							"label": "Third",
+							"value": 4
+						},
+						{
+							"label": "Wide",
+							"value": 5
+						}
+					]
+				}
+			}
+		},
+		"item": {
+			"nodeId": "item",
+			"label": "Row",
+			"styleControls": [
+				"paddingBlock",
+				"gap"
+			],
+			"list": "items"
+		},
+		"period": {
+			"nodeId": "period",
+			"label": "Period",
+			"styleControls": [
+				"gap"
+			],
+			"list": "items"
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"dates": {
+			"nodeId": "dates",
+			"label": "Dates",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"terms": {
+			"nodeId": "terms",
+			"label": "Conditions",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"facts": {
+			"nodeId": "facts",
+			"label": "Stay and rates",
+			"styleControls": [
+				"columnGap"
+			],
+			"list": "items"
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Column labels",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"minimum": {
+			"nodeId": "minimum",
+			"label": "Minimum nights",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"arrival": {
+			"nodeId": "arrival",
+			"label": "Arrival days",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"rate": {
+			"nodeId": "rate",
+			"label": "First rate",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"second": {
+			"nodeId": "second",
+			"label": "Second rate",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"notes": {
+			"nodeId": "notes",
+			"label": "After the rates",
+			"styleControls": [
+				"gap"
+			]
+		}
+	},
+	"shownWhen": {
+		"items.dates": {
+			"has": [
+				"items.name"
+			]
+		},
+		"items.terms": {
+			"has": [
+				"items.name"
+			]
+		},
+		"items.minimum": {
+			"has": [
+				"items.name",
+				"minimumLabel"
+			]
+		},
+		"items.arrival": {
+			"has": [
+				"items.name",
+				"arrivalLabel"
+			]
+		},
+		"items.rate": {
+			"has": [
+				"items.name",
+				"rateLabel"
+			]
+		},
+		"items.second": {
+			"has": [
+				"items.name",
+				"secondLabel"
+			]
+		}
+	},
+	"examples": [
+		{
+			"description": "An example tariff for a holiday cottage",
+			"props": {
+				"heading": "The cottage through the year",
+				"lead": "Illustrative prices for the whole house.",
+				"items": [
+					{
+						"name": "Early spring",
+						"dates": "1 March – 30 April",
+						"minimum": "3",
+						"arrival": "Mon or Fri",
+						"rate": "£120",
+						"second": "£780",
+						"terms": "Easter dates by arrangement."
+					},
+					{
+						"name": "May and June",
+						"dates": "1 May – 30 June",
+						"minimum": "4",
+						"arrival": "Monday",
+						"rate": "£145",
+						"second": "£930"
+					},
+					{
+						"name": "Summer holidays",
+						"dates": "1 July – 31 August",
+						"minimum": "7",
+						"arrival": "Friday",
+						"second": "£1,120",
+						"terms": "Whole weeks only."
+					},
+					{
+						"name": "Autumn",
+						"dates": "1 September – 31 October",
+						"minimum": "2",
+						"arrival": "Any day",
+						"rate": "£125",
+						"second": "£820"
+					}
+				]
+			}
+		},
+		{
+			"description": "Changeover days with prices on request",
+			"props": {
+				"heading": "Arrival days",
+				"lead": "Ask us to quote for your dates.",
+				"items": [
+					{
+						"name": "School holidays",
+						"minimum": "7",
+						"arrival": "Saturday"
+					},
+					{
+						"name": "Rest of the year",
+						"minimum": "3",
+						"arrival": "Any day"
+					}
+				],
+				"note": ""
+			}
+		}
+	],
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"seasons",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"seasons__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"seasons__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"seasons__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"color": {
+											"token": "color.brand"
+										},
+										"textStyle": "text.eyebrow"
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"seasons__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"seasons__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"color": {
+											"token": "color.muted"
+										},
+										"textStyle": "text.lead"
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "ul",
+						"classes": [
+							"seasons__list"
+						],
+						"part": "list",
+						"children": [
+							{
+								"tag": "li",
+								"classes": [
+									"seasons__item"
+								],
+								"part": "item",
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"seasons__period"
+										],
+										"part": "period",
+										"children": [
+											{
+												"tag": "h3",
+												"classes": [
+													"seasons__name"
+												],
+												"part": "name",
+												"rules": {
+													"base": {
+														"textStyle": "text.h3"
+													}
+												},
+												"text": {
+													"field": "name",
+													"itemHeading": true
+												}
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"seasons__dates"
+												],
+												"part": "dates",
+												"rules": {
+													"base": {
+														"textStyle": "text.body"
+													}
+												},
+												"text": {
+													"field": "dates"
+												}
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"seasons__terms"
+												],
+												"part": "terms",
+												"rules": {
+													"base": {
+														"color": {
+															"token": "color.muted"
+														},
+														"textStyle": "text.small"
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.on-inverse"
+														}
+													}
+												},
+												"text": {
+													"field": "terms"
+												}
+											}
+										]
+									},
+									{
+										"tag": "dl",
+										"classes": [
+											"seasons__facts"
+										],
+										"part": "facts",
+										"children": [
+											{
+												"tag": "div",
+												"classes": [
+													"seasons__cell"
+												],
+												"children": [
+													{
+														"tag": "dt",
+														"classes": [
+															"seasons__label"
+														],
+														"part": "label",
+														"rules": {
+															"base": {
+																"color": {
+																	"token": "color.muted"
+																},
+																"textStyle": "text.small"
+															},
+															"tone-inverse": {
+																"color": {
+																	"token": "color.on-inverse"
+																}
+															}
+														},
+														"text": {
+															"prop": "minimumLabel"
+														}
+													},
+													{
+														"tag": "dd",
+														"classes": [
+															"seasons__value"
+														],
+														"part": "minimum",
+														"rules": {
+															"base": {
+																"textStyle": "text.body"
+															}
+														},
+														"text": {
+															"field": "minimum"
+														}
+													}
+												]
+											},
+											{
+												"tag": "div",
+												"classes": [
+													"seasons__cell"
+												],
+												"children": [
+													{
+														"tag": "dt",
+														"classes": [
+															"seasons__label"
+														],
+														"part": "label",
+														"rules": {
+															"base": {
+																"color": {
+																	"token": "color.muted"
+																},
+																"textStyle": "text.small"
+															},
+															"tone-inverse": {
+																"color": {
+																	"token": "color.on-inverse"
+																}
+															}
+														},
+														"text": {
+															"prop": "arrivalLabel"
+														}
+													},
+													{
+														"tag": "dd",
+														"classes": [
+															"seasons__value"
+														],
+														"part": "arrival",
+														"rules": {
+															"base": {
+																"textStyle": "text.body"
+															}
+														},
+														"text": {
+															"field": "arrival"
+														}
+													}
+												]
+											},
+											{
+												"tag": "div",
+												"classes": [
+													"seasons__cell",
+													"seasons__cell--rate"
+												],
+												"children": [
+													{
+														"tag": "dt",
+														"classes": [
+															"seasons__label"
+														],
+														"part": "label",
+														"rules": {
+															"base": {
+																"color": {
+																	"token": "color.muted"
+																},
+																"textStyle": "text.small"
+															},
+															"tone-inverse": {
+																"color": {
+																	"token": "color.on-inverse"
+																}
+															}
+														},
+														"text": {
+															"prop": "rateLabel"
+														}
+													},
+													{
+														"tag": "dd",
+														"classes": [
+															"seasons__price"
+														],
+														"part": "rate",
+														"rules": {
+															"base": {
+																"color": {
+																	"token": "color.brand"
+																},
+																"textStyle": "text.h3"
+															},
+															"tone-inverse": {
+																"color": {
+																	"token": "color.accent"
+																}
+															}
+														},
+														"text": {
+															"field": "rate"
+														}
+													}
+												]
+											},
+											{
+												"tag": "div",
+												"classes": [
+													"seasons__cell",
+													"seasons__cell--rate"
+												],
+												"children": [
+													{
+														"tag": "dt",
+														"classes": [
+															"seasons__label"
+														],
+														"part": "label",
+														"rules": {
+															"base": {
+																"color": {
+																	"token": "color.muted"
+																},
+																"textStyle": "text.small"
+															},
+															"tone-inverse": {
+																"color": {
+																	"token": "color.on-inverse"
+																}
+															}
+														},
+														"text": {
+															"prop": "secondLabel"
+														}
+													},
+													{
+														"tag": "dd",
+														"classes": [
+															"seasons__price"
+														],
+														"part": "second",
+														"rules": {
+															"base": {
+																"color": {
+																	"token": "color.brand"
+																},
+																"textStyle": "text.h3"
+															},
+															"tone-inverse": {
+																"color": {
+																	"token": "color.accent"
+																}
+															}
+														},
+														"text": {
+															"field": "second"
+														}
+													}
+												]
+											}
+										]
+									}
+								],
+								"each": "items"
+							}
+						]
+					},
+					{
+						"tag": "p",
+						"classes": [
+							"seasons__note"
+						],
+						"part": "note",
+						"rules": {
+							"base": {
+								"color": {
+									"token": "color.muted"
+								},
+								"textStyle": "text.small"
+							},
+							"tone-inverse": {
+								"color": {
+									"token": "color.on-inverse"
+								}
+							}
+						},
+						"text": {
+							"prop": "note"
+						}
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"seasons__notes"
+						],
+						"part": "notes",
+						"slot": "notes"
+					}
+				]
+			}
+		]
+	}
+}

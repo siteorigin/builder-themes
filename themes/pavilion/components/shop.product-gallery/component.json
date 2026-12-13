@@ -18,6 +18,22 @@
 			"type": "boolean",
 			"label": "Show thumbnails",
 			"default": true
+		},
+		"fit": {
+			"type": "enum",
+			"label": "Picture fit",
+			"default": "contain",
+			"options": [
+				{
+					"value": "contain",
+					"label": "Show the whole picture"
+				},
+				{
+					"value": "cover",
+					"label": "Fill the frame"
+				}
+			],
+			"description": "Fill the frame trims the edges to fit."
 		}
 	},
 	"parts": {
@@ -78,6 +94,22 @@
 				},
 				"beside": {
 					"label": "Beside"
+				}
+			}
+		},
+		"frame": {
+			"label": "Picture shape",
+			"prop": "variant_frame",
+			"default": "square",
+			"options": {
+				"square": {
+					"label": "Square"
+				},
+				"portrait": {
+					"label": "Portrait"
+				},
+				"wide": {
+					"label": "Landscape"
 				}
 			}
 		}

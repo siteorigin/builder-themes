@@ -18,10 +18,11 @@
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
-		note = 'Now taking enquiries for projects starting next year.',
+		note = 'Tell us about your site and the rooms you have in mind.',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_px = undefined,
 		so_id = undefined,
@@ -35,7 +36,7 @@
 </script>
 
 <section
-	class={['hero', 'so-section', `hero--tone-${variant_tone}`, `hero--layout-${variant_layout}`, so_px?.root && 'so-px', so_o?.root, className]}
+	class={['hero', 'so-section', `hero--tone-${variant_tone}`, `hero--layout-${variant_layout}`, (so_editing || so_o?.root) && 'hero--reserved', so_px?.root && 'so-px', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	{#if so_px?.root}<span class="so-px-layer" aria-hidden="true"></span>{/if}
@@ -128,6 +129,7 @@
 		color: var(--hero-muted);
 	}
 	.hero__heading {
+		text-wrap: balance;
 		max-width: 18em;
 		font-family: var(--so-text-display-family);
 		font-size: var(--so-text-display-size);
@@ -148,6 +150,8 @@
 		color: var(--hero-muted);
 	}
 	.hero__actions {
+		min-width: 0;
+		max-width: 100%;
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
@@ -183,5 +187,12 @@
 		.hero__lead:where(.hero--layout-default *) {
 			margin-block-start: var(--so-space-xl);
 		}
+	}
+	/* SoLink omits an action without a destination. Leave no gap for its empty group. */
+	.hero__actions:where(:not(:has(:global(.hero__action)))) {
+		display: none;
+	}
+	.hero:where(:not(.hero--reserved):not(:has(.hero__eyebrow, .hero__heading, .hero__lead, .hero__note, :global(.hero__action), .so-px-layer))) {
+		display: none;
 	}
 </style>

@@ -1,0 +1,674 @@
+{
+	"componentId": "shop.lineup",
+	"contractVersion": 1,
+	"name": "Compare sizes",
+	"description": "Stand product cutouts together at one scale. Enter their actual widths, pick out one piece and let people read the measurements or follow a link to each product.",
+	"category": "commerce",
+	"tags": [
+		"scale",
+		"size",
+		"comparison",
+		"merchandising",
+		"lineup",
+		"measurements",
+		"dimensions",
+		"furniture",
+		"specifications",
+		"product",
+		"catalogue"
+	],
+	"icon": "shopping-bag",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "",
+			"group": "Text",
+			"maxLength": 60
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Side by side",
+			"maxLength": 158,
+			"sampleDefault": true,
+			"group": "Text"
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Introduction",
+			"default": "",
+			"maxLength": 440,
+			"multiline": true,
+			"group": "Text"
+		},
+		"items": {
+			"type": "list",
+			"label": "Pieces",
+			"itemLabel": "Piece",
+			"titleField": "name",
+			"fields": {
+				"name": {
+					"type": "string",
+					"label": "Piece",
+					"default": "Oak stool",
+					"maxLength": 120,
+					"sampleDefault": true,
+					"required": true
+				},
+				"image": {
+					"type": "image",
+					"label": "Cutout",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					},
+					"description": "A straight-on picture trimmed to the edges of the piece. Use the same angle for every piece."
+				},
+				"width": {
+					"type": "number",
+					"label": "Actual width",
+					"min": 0.01,
+					"max": 10000,
+					"default": 35,
+					"description": "Enter the width across the picture. Measure all the pieces in the same unit."
+				},
+				"size": {
+					"type": "string",
+					"label": "Measurement to display",
+					"default": "",
+					"maxLength": 134,
+					"description": "For instance, “46 cm high”. Leave blank to use the width and its unit."
+				},
+				"link": {
+					"type": "link",
+					"label": "Product page",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				"highlight": {
+					"type": "boolean",
+					"label": "Pick out this piece",
+					"default": false,
+					"description": "Other pieces fade. Choose more than one to compare them."
+				}
+			},
+			"min": 0,
+			"max": 12,
+			"default": [
+				{
+					"id": "piece-0",
+					"name": "Oak coffee table",
+					"width": 120,
+					"size": "32 cm high",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"highlight": false
+				},
+				{
+					"id": "piece-1",
+					"name": "Tall shelving",
+					"width": 40,
+					"size": "190 cm high",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"highlight": false
+				},
+				{
+					"id": "piece-2",
+					"name": "Oak stool",
+					"width": 35,
+					"size": "46 cm high",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"highlight": false
+				},
+				{
+					"id": "piece-3",
+					"name": "Floor lamp",
+					"width": 38,
+					"size": "155 cm high",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"highlight": false
+				}
+			],
+			"sampleDefault": true
+		},
+		"unit": {
+			"type": "string",
+			"label": "Unit of width",
+			"default": "cm",
+			"maxLength": 14,
+			"description": "Printed after the width unless a piece has its own measurement."
+		},
+		"listLabel": {
+			"type": "string",
+			"label": "Measurements label",
+			"default": "All measurements",
+			"maxLength": 88,
+			"description": "Leave blank to show the list open.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "key",
+						"equals": "drawer"
+					}
+				}
+			]
+		},
+		"linkLabel": {
+			"type": "string",
+			"label": "Closing link label",
+			"default": "",
+			"maxLength": 80
+		},
+		"link": {
+			"type": "link",
+			"label": "Closing link",
+			"default": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"minHeight",
+				"paddingBlock",
+				"background",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Introduction text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"stage": {
+			"nodeId": "stage",
+			"label": "Display",
+			"styleControls": [
+				"background",
+				"paddingBlock",
+				"paddingInline"
+			],
+			"variables": {
+				"height": {
+					"css": "--lineup-height",
+					"kind": "number",
+					"label": "Tallest picture",
+					"min": 12,
+					"max": 44,
+					"step": 1,
+					"default": 30,
+					"presets": [
+						{
+							"value": 16,
+							"label": "Small"
+						},
+						{
+							"value": 30,
+							"label": "Display"
+						},
+						{
+							"value": 40,
+							"label": "Tall"
+						}
+					],
+					"description": "Maximum height in rem. The whole group scales to fit."
+				},
+				"fill": {
+					"css": "--lineup-fill",
+					"kind": "number",
+					"label": "Picture size",
+					"min": 60,
+					"max": 96,
+					"step": 1,
+					"default": 87,
+					"presets": [
+						{
+							"value": 65,
+							"label": "Airy"
+						},
+						{
+							"value": 87,
+							"label": "Standard"
+						},
+						{
+							"value": 94,
+							"label": "Close"
+						}
+					],
+					"description": "Percentage of the available width the pieces occupy."
+				}
+			}
+		},
+		"picture": {
+			"nodeId": "picture",
+			"label": "Product cutout",
+			"styleControls": [
+				"opacity"
+			],
+			"list": "items"
+		},
+		"foot": {
+			"nodeId": "foot",
+			"label": "Measurements and link",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"key": {
+			"nodeId": "key",
+			"label": "Measurements",
+			"styleControls": [
+				"color",
+				"background",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"toggle": {
+			"nodeId": "toggle",
+			"label": "Show measurements",
+			"styleControls": [
+				"color",
+				"textStyle"
+			]
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Piece",
+			"styleControls": [
+				"color",
+				"textStyle"
+			],
+			"list": "items"
+		},
+		"size": {
+			"nodeId": "size",
+			"label": "Measurement",
+			"styleControls": [
+				"color",
+				"textStyle"
+			],
+			"list": "items"
+		},
+		"next": {
+			"nodeId": "next",
+			"label": "Closing link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Ground",
+			"prop": "variant_layout",
+			"default": "floor",
+			"options": {
+				"floor": {
+					"label": "Stand on a line"
+				},
+				"clear": {
+					"label": "Side by side"
+				}
+			}
+		},
+		"key": {
+			"label": "Measurements",
+			"prop": "variant_key",
+			"default": "drawer",
+			"options": {
+				"drawer": {
+					"label": "Open on request"
+				},
+				"shown": {
+					"label": "Always visible"
+				},
+				"none": {
+					"label": "Pictures only"
+				}
+			}
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"items.name",
+		"items.image",
+		"items.size",
+		"unit",
+		"listLabel",
+		"linkLabel"
+	],
+	"shownWhen": {
+		"linkLabel": {
+			"has": [
+				"link"
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"lineup",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"color": {
+					"token": "color.text"
+				},
+				"background": {
+					"token": "color.background"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"color": {
+					"token": "color.on-inverse"
+				},
+				"background": {
+					"token": "color.inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"lineup__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"lineup__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"lineup__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"lineup__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"lineup__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.84
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"lineup__foot"
+						],
+						"part": "foot",
+						"children": [
+							{
+								"tag": "details",
+								"classes": [
+									"lineup__key"
+								],
+								"part": "key",
+								"children": [
+									{
+										"tag": "summary",
+										"classes": [
+											"lineup__toggle"
+										],
+										"part": "toggle",
+										"rules": {
+											"base": {
+												"textStyle": "text.body"
+											}
+										},
+										"children": [
+											{
+												"tag": "span",
+												"classes": [
+													"lineup__toggle-text"
+												],
+												"text": {
+													"prop": "listLabel"
+												}
+											}
+										]
+									},
+									{
+										"tag": "dl",
+										"classes": [
+											"lineup__list"
+										],
+										"children": [
+											{
+												"tag": "div",
+												"classes": [
+													"lineup__entry"
+												],
+												"children": [
+													{
+														"tag": "dt",
+														"classes": [
+															"lineup__name"
+														],
+														"part": "name",
+														"rules": {
+															"base": {
+																"textStyle": "text.body"
+															}
+														},
+														"text": {
+															"field": "name"
+														}
+													},
+													{
+														"tag": "dd",
+														"classes": [
+															"lineup__size"
+														],
+														"part": "size",
+														"rules": {
+															"base": {
+																"textStyle": "text.body"
+															}
+														},
+														"text": {
+															"field": "size"
+														}
+													}
+												]
+											}
+										],
+										"each": "items"
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
+	}
+}

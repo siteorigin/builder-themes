@@ -69,5 +69,317 @@
 			"layout": "sentence",
 			"ink": "second"
 		}
+	},
+	"suggestions": {
+		"props": {
+			"suggestions": [
+				{
+					"id": "term-0",
+					"term": "shelter"
+				},
+				{
+					"id": "term-1",
+					"term": "map"
+				},
+				{
+					"id": "term-2",
+					"term": "bench"
+				}
+			],
+			"showNumbers": true,
+			"limit": 4
+		}
+	},
+	"sentence-ink": {
+		"props": {
+			"heading": "Something about",
+			"headingLevel": "h1",
+			"lead": "",
+			"label": "What it is about",
+			"placeholder": "a word or two",
+			"suggestions": [
+				{
+					"id": "term-0",
+					"term": "shelter"
+				},
+				{
+					"id": "term-1",
+					"term": "map"
+				},
+				{
+					"id": "term-2",
+					"term": "bench"
+				}
+			],
+			"showNumbers": true,
+			"limit": 4
+		},
+		"variants": {
+			"layout": "sentence",
+			"ink": "third"
+		}
+	},
+	"max-suggestions": {
+		"props": {
+			"heading": "Something about",
+			"headingLevel": "h1",
+			"lead": "",
+			"label": "What it is about",
+			"placeholder": "a word or two",
+			"suggestions": [
+				{
+					"id": "term-0",
+					"term": "shelter"
+				},
+				{
+					"id": "term-1",
+					"term": "map"
+				},
+				{
+					"id": "term-2",
+					"term": "bench"
+				},
+				{
+					"id": "term-3",
+					"term": "chalk"
+				},
+				{
+					"id": "term-4",
+					"term": "street"
+				},
+				{
+					"id": "term-5",
+					"term": "pencil"
+				},
+				{
+					"id": "term-6",
+					"term": "timetable"
+				},
+				{
+					"id": "term-7",
+					"term": "garden"
+				}
+			]
+		},
+		"variants": {
+			"layout": "box",
+			"tone": "inverse"
+		}
+	},
+	"one-term": {
+		"props": {
+			"suggestions": [
+				{
+					"id": "term-0",
+					"term": "shelter"
+				}
+			],
+			"showExcerpts": false,
+			"limit": 1
+		}
+	},
+	"bad-terms": {
+		"props": {
+			"suggestions": [
+				{
+					"id": "none",
+					"term": "  "
+				},
+				{
+					"id": "punctuation",
+					"term": "?!!!"
+				}
+			]
+		}
+	},
+	"compact": {
+		"props": {
+			"heading": "Something about",
+			"headingLevel": "h1",
+			"lead": "",
+			"label": "What it is about",
+			"placeholder": "a word or two",
+			"suggestions": [
+				{
+					"id": "term-0",
+					"term": "shelter"
+				},
+				{
+					"id": "term-1",
+					"term": "map"
+				},
+				{
+					"id": "term-2",
+					"term": "bench"
+				}
+			],
+			"showNumbers": true,
+			"limit": 4,
+			"showExcerpts": false
+		},
+		"variants": {
+			"layout": "sentence",
+			"ink": "second"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:sentenceScale": 50
+				}
+			}
+		}
+	},
+	"large": {
+		"props": {
+			"heading": "Something about",
+			"headingLevel": "h1",
+			"lead": "",
+			"label": "What it is about",
+			"placeholder": "a word or two",
+			"suggestions": [
+				{
+					"id": "term-0",
+					"term": "shelter"
+				},
+				{
+					"id": "term-1",
+					"term": "map"
+				},
+				{
+					"id": "term-2",
+					"term": "bench"
+				}
+			],
+			"showNumbers": true,
+			"limit": 4
+		},
+		"variants": {
+			"layout": "sentence"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:sentenceScale": 120
+				}
+			},
+			"results": {
+				"base": {
+					"var:resultScale": 140
+				}
+			}
+		}
+	},
+	"titles-only": {
+		"props": {
+			"suggestions": [
+				{
+					"id": "term-0",
+					"term": "shelter"
+				},
+				{
+					"id": "term-1",
+					"term": "map"
+				},
+				{
+					"id": "term-2",
+					"term": "bench"
+				}
+			],
+			"showNumbers": true,
+			"limit": 4,
+			"showExcerpts": false
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "البحث في الأرشيف",
+			"label": "كلمات البحث",
+			"buttonLabel": "ابحث",
+			"clearLabel": "امسح",
+			"lead": "",
+			"placeholder": "مقعد",
+			"suggestions": [
+				{
+					"id": "one",
+					"term": "المحطة"
+				},
+				{
+					"id": "two",
+					"term": "shelter"
+				}
+			],
+			"showNumbers": true
+		},
+		"variants": {
+			"layout": "sentence",
+			"ink": "second"
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"label": "",
+			"placeholder": "",
+			"buttonLabel": "",
+			"clearLabel": "",
+			"emptyMessage": "",
+			"noResultsMessage": "",
+			"suggestions": []
+		}
+	},
+	"very-long": {
+		"props": {
+			"buttonLabel": "Find everything written about this street",
+			"clearLabel": "Remove this text and start over from the beginning",
+			"placeholder": "Type a few words from the story here",
+			"label": "Search the whole archive by topic, date or name",
+			"suggestions": [
+				{
+					"id": "term-0",
+					"term": "shelter"
+				},
+				{
+					"id": "huge",
+					"term": "TheVeryLongUnbrokenNameOfThePublicationFromOurNeighbourhood"
+				}
+			]
+		}
+	},
+	"long-sentence": {
+		"props": {
+			"heading": "Something about",
+			"headingLevel": "h1",
+			"lead": "",
+			"label": "Search the whole archive by topic, date or name",
+			"placeholder": "Type a few words from the story here",
+			"buttonLabel": "Find everything written about this street",
+			"clearLabel": "Remove this text and start over from the beginning",
+			"suggestions": [
+				{
+					"id": "term-0",
+					"term": "shelter"
+				},
+				{
+					"id": "huge",
+					"term": "TheVeryLongUnbrokenNameOfThePublicationFromOurNeighbourhood"
+				}
+			]
+		},
+		"variants": {
+			"layout": "sentence",
+			"ink": "first"
+		}
+	},
+	"spaces": {
+		"props": {
+			"label": "   ",
+			"buttonLabel": "   ",
+			"clearLabel": "   ",
+			"emptyMessage": "   ",
+			"noResultsMessage": "   "
+		}
 	}
 }

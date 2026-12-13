@@ -2,7 +2,7 @@
 	"componentId": "content.pages",
 	"contractVersion": 1,
 	"name": "Page index",
-	"description": "An index of this site's pages as 3:2 pictures over a ruled caption, or as ruled numbered rows: each entry's title is the link and the whole entry is the target. Pages without a picture show quiet contour lines, and an index with no pictures at all becomes ruled text. Use it for an area guide, a list of rooms or tours, a directory of services or a set of guides.",
+	"description": "Link to pages by picture and title or in numbered rows. Leave a title, description or picture empty to take it from the linked page. Add categories to filter a long index. When no page has a picture the entries become ruled text.",
 	"category": "content",
 	"tags": [
 		"area guide",
@@ -122,6 +122,47 @@
 				"description": "description",
 				"image": "image"
 			}
+		},
+		"showPictures": {
+			"type": "boolean",
+			"label": "Show page pictures",
+			"default": true,
+			"group": "Index"
+		},
+		"fitPictures": {
+			"type": "boolean",
+			"label": "Show each picture in full",
+			"default": false,
+			"rules": [
+				{
+					"when": {
+						"prop": "showPictures",
+						"equals": true
+					},
+					"effect": "show"
+				}
+			],
+			"description": "Keep every edge visible, useful for plans and drawings.",
+			"group": "Index"
+		},
+		"showDescriptions": {
+			"type": "boolean",
+			"label": "Show descriptions",
+			"default": true,
+			"group": "Index"
+		},
+		"filterByCategory": {
+			"type": "boolean",
+			"label": "Filter by category",
+			"default": true,
+			"description": "Offer filters when the pages name at least two categories.",
+			"group": "Index"
+		},
+		"showCategory": {
+			"type": "boolean",
+			"label": "Show category above title",
+			"default": false,
+			"group": "Index"
 		}
 	},
 	"copyFields": [
@@ -246,6 +287,14 @@
 				"gap"
 			]
 		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -286,14 +335,15 @@
 				"shadow",
 				"paddingBlock",
 				"paddingInline",
-				"gap",
+				"rowGap",
 				"translateX",
 				"translateY",
 				"scale",
 				"transition",
 				"transitionDuration",
 				"transitionEasing"
-			]
+			],
+			"list": "items"
 		},
 		"cardImage": {
 			"nodeId": "cardImage",
@@ -308,6 +358,15 @@
 			],
 			"list": "items"
 		},
+		"category": {
+			"nodeId": "category",
+			"label": "Category",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
 		"cardTitle": {
 			"nodeId": "cardTitle",
 			"label": "Card title",
@@ -316,7 +375,8 @@
 				"color",
 				"paddingBlock",
 				"minHeight"
-			]
+			],
+			"list": "items"
 		},
 		"cardText": {
 			"nodeId": "cardText",
@@ -324,7 +384,8 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "items"
 		},
 		"main": {
 			"nodeId": "main",
@@ -341,7 +402,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -357,10 +418,10 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Pictures, three across"
+					"label": "Up to three across"
 				},
 				"two-columns": {
-					"label": "Pictures, two across"
+					"label": "Up to two across"
 				},
 				"rows": {
 					"label": "Ruled rows"
@@ -404,5 +465,8 @@
 				]
 			}
 		}
+	],
+	"clippedPictures": [
+		"cardImage"
 	]
 }

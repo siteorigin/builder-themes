@@ -2,7 +2,7 @@
 	"componentId": "media.work",
 	"contractVersion": 1,
 	"name": "Work at its own size",
-	"description": "One picture whose width is a share of the wall it hangs on, so several in a row keep their true size beside each other, with its name, its size and where it stands under it. For prints, paintings, textiles or furniture shown together.",
+	"description": "Hang a work at its own scale or put its label and price beside it in a ruled list. The picture stays whole at either size.",
 	"category": "media",
 	"tags": [
 		"art",
@@ -13,7 +13,9 @@
 		"scale",
 		"wall",
 		"index",
-		"picture"
+		"picture",
+		"catalogue",
+		"price"
 	],
 	"icon": "image",
 	"properties": {
@@ -43,13 +45,15 @@
 		"unit": {
 			"type": "string",
 			"label": "Unit",
+			"maxLength": 18,
 			"default": "cm",
-			"description": "What the width and height are measured in, as the label says it."
+			"description": "Unit shown on the label. Use the same unit for the work and the wall width."
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "The name of the work",
+			"maxLength": 144,
+			"default": "Wading Birds, Low Tide",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -87,7 +91,15 @@
 		"series": {
 			"type": "string",
 			"label": "Series",
+			"maxLength": 144,
 			"default": ""
+		},
+		"price": {
+			"type": "string",
+			"label": "Price or buying note",
+			"description": "Include the currency, or a short note such as Price on request.",
+			"default": "",
+			"maxLength": 96
 		},
 		"link": {
 			"type": "link",
@@ -95,7 +107,8 @@
 			"default": {
 				"type": "none",
 				"target": ""
-			}
+			},
+			"description": "The title links the picture and its label. Leave the link empty for a label only."
 		}
 	},
 	"parts": {
@@ -103,6 +116,8 @@
 			"nodeId": "root",
 			"label": "Work",
 			"styleControls": [
+				"background",
+				"color",
 				"rowGap"
 			],
 			"variables": {
@@ -110,7 +125,7 @@
 					"css": "--work-wall-wide",
 					"kind": "number",
 					"label": "Width of the wall",
-					"description": "How many centimetres of wall a full row shows from tablet up. Fewer makes every work larger.",
+					"description": "Width of a full row, in the same units as the works. A narrower wall makes each print larger.",
 					"min": 100,
 					"max": 320,
 					"step": 10,
@@ -134,7 +149,7 @@
 					"css": "--work-wall",
 					"kind": "number",
 					"label": "Width of the wall on a phone",
-					"description": "How many centimetres of wall a full row shows on a phone.",
+					"description": "Width of the wall on a phone, in the same units as the works.",
 					"min": 40,
 					"max": 160,
 					"step": 10,
@@ -151,6 +166,34 @@
 						{
 							"value": 130,
 							"label": "Small works"
+						}
+					]
+				},
+				"pictureShare": {
+					"css": "--work-share",
+					"kind": "number",
+					"label": "Picture columns in a row",
+					"description": "Out of twelve columns. A small screen keeps room for the label.",
+					"min": 1,
+					"max": 4,
+					"step": 1,
+					"default": 2,
+					"presets": [
+						{
+							"value": 1,
+							"label": "Narrow"
+						},
+						{
+							"value": 2,
+							"label": "Original"
+						},
+						{
+							"value": 3,
+							"label": "Quarter"
+						},
+						{
+							"value": 4,
+							"label": "Third"
 						}
 					]
 				}
@@ -196,6 +239,15 @@
 				"textStyle",
 				"color"
 			]
+		},
+		"price": {
+			"nodeId": "price",
+			"label": "Price",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
 		}
 	},
 	"slots": {
@@ -204,8 +256,53 @@
 			"description": "Anything else the label says, a line each: whether it is for sale, its year, its edition."
 		}
 	},
+	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Label below"
+				},
+				"row": {
+					"label": "Ruled catalogue row"
+				}
+			}
+		},
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Surrounding background"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"size": {
+			"label": "Picture size",
+			"prop": "variant_size",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "At wall scale"
+				},
+				"fit": {
+					"label": "Fit the space"
+				}
+			}
+		}
+	},
 	"copyFields": [
 		"heading",
-		"series"
+		"series",
+		"price"
 	]
 }

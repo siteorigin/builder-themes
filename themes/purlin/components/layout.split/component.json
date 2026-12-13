@@ -2,7 +2,7 @@
 	"componentId": "layout.split",
 	"contractVersion": 1,
 	"name": "Split layout",
-	"description": "A section with two side-by-side areas, Primary and Secondary, optionally parted by a hairline. Add headings, text, images, buttons and components to each, such as an article beside a newsletter sign-up or callout. Primary takes a share of twelve columns on wider screens (half by default, from a quarter to three quarters; drag the divider between the two or set Primary width) and Secondary the rest, whichever side Primary takes: the first column, or the second. Secondary can stay in view while a longer Primary scrolls. Phones always show Primary above Secondary, so alternating rows of picture and text read the same way on a phone.",
+	"description": "Place a form beside a phone number, or a job report beside its photos. Drag the split, add a rule or pin either column. Primary stacks first on phones. A lone column gets the full width.",
 	"category": "layout",
 	"tags": [
 		"split",
@@ -39,7 +39,7 @@
 					"css": "--split-share",
 					"kind": "number",
 					"label": "Primary width",
-					"description": "How many of twelve columns Primary takes beside Secondary, from tablet up; Secondary takes the rest.",
+					"description": "How many of twelve columns to give the primary content on wide screens.",
 					"min": 3,
 					"max": 9,
 					"step": 1,
@@ -159,7 +159,7 @@
 			"default": "flow",
 			"options": {
 				"flow": {
-					"label": "Neither: both scroll"
+					"label": "Scroll together"
 				},
 				"pin-secondary": {
 					"label": "Secondary (sticky)"
@@ -179,6 +179,22 @@
 				},
 				"end": {
 					"label": "Second on wide screens"
+				}
+			}
+		},
+		"spacing": {
+			"label": "Spacing",
+			"prop": "variant_spacing",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Standard"
+				},
+				"compact": {
+					"label": "Compact"
+				},
+				"none": {
+					"label": "No top or bottom space"
 				}
 			}
 		}

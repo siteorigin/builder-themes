@@ -1,6 +1,6 @@
 /**
  * "The Open Notebook" sample collections: a fictional interview podcast about how people keep their notes. Six
- * episodes, three guests and two original sample transcripts. No listener numbers, reviews or sponsors are claimed.
+ * episodes, three guests and selected excerpts. No listener numbers, reviews or sponsors are claimed.
  */
 import type { KitCollection } from '@catalogue/content';
 import { sampleImage, sampleRef } from '@catalogue/content-dsl';
@@ -10,12 +10,19 @@ const md = (...blocks: string[]) => blocks.join('\n\n');
 
 /** The newest episode's own ID, so Home can open it. */
 export const GREEN_COVER_EPISODE = 'en_octavogreencover';
-/** The other episodes the Listen page quotes, each with an ID of its own. */
+/** Targets for the show notes and selected transcripts. */
 export const EPISODES = {
   labels: 'en_octavolabels',
+  drawer: 'en_octavodrawerofnotes',
   dull: 'en_octavodulldays',
   cards: 'en_octavocards',
   first: 'en_octavofirst'
+} as const;
+
+export const GUESTS = {
+  ada: 'en_octavoadarenner',
+  joaquim: 'en_octavojoaquim',
+  suri: 'en_octavosuri'
 } as const;
 
 export const PODCAST_COLLECTIONS: KitCollection[] = [
@@ -76,11 +83,13 @@ export const PODCAST_COLLECTIONS: KitCollection[] = [
           '## In this episode',
           'Joaquim argues that a boring system beats a clever one, and shows what that looks like in a spare room.',
           '## Notes',
-          '- Three labels that do the work of thirty.',
-          '- When to throw a list away.'
+          '- Three labels do the work of thirty.',
+          '- When to throw a list away.',
+          '## The labels',
+          '“Today” lives on the desk. “Waiting” sits by the telephone. “Keep” is the box you have to get a chair to reach. If “Keep” comes down twice in a week, something in it needs a new home.'
         )
       }),
-      {
+      entry(EPISODES.drawer, {
         title: '4. What a drawer of old notes can tell you',
         terms: { categories: ['archives'], tags: ['suri-hale'] },
         publishedAt: '2026-11-05',
@@ -98,7 +107,7 @@ export const PODCAST_COLLECTIONS: KitCollection[] = [
           '**Ellis**\\\nDoes that bother you?',
           '**Suri**\\\nNo. It is the only proof that I lived there.'
         )
-      },
+      }),
       entry(EPISODES.dull, {
         title: '3. Writing things down when nothing is happening',
         terms: { categories: ['habits'], tags: ['ada-renner'] },
@@ -116,10 +125,20 @@ export const PODCAST_COLLECTIONS: KitCollection[] = [
         publishedAt: '2026-10-08',
         draft: false,
         authors: [{ credit: 'Ellis Marlow' }, { credit: 'Joaquim Bell' }],
-        excerpt: 'Why a stack of cards is still a good way to think.',
+        excerpt: 'Joaquim Bell tips a box of index cards onto the floor and starts looking for pairs.',
         featuredImage: sampleRef('episode-art-cards'),
         values: { length: '31 minutes', number: 'Episode 2' },
-        body: md('## In this episode', 'Joaquim shuffles a deck of index cards and explains why. A card holds one thought, can be moved, and shows at a glance when there is too much of it.', '## Notes', '- One idea to a card, and nothing on the back.', '- Sorting by hand, on the floor, once a month.', '- What goes in the box and what goes in the bin.')
+        body: md(
+          '## In this episode',
+          'Joaquim shuffles a deck of index cards and explains why. A card holds one thought, can be moved, and shows at a glance when there is too much of it.',
+          '## Notes',
+          '- One idea to a card, and nothing on the back.',
+          '- Sorting by hand, on the floor, once a month.',
+          '- What goes in the box and what goes in the bin.',
+          '## Transcript (excerpt)',
+          '**Ellis**\\\nWhy leave the other side blank?',
+          '**Joaquim**\\\nI want to see the whole thing on the floor. If I have to turn a card over, half the idea disappears.'
+        )
       }),
       entry(EPISODES.first, {
         title: '1. Why keep notes at all',
@@ -127,7 +146,7 @@ export const PODCAST_COLLECTIONS: KitCollection[] = [
         publishedAt: '2026-09-24',
         draft: false,
         authors: [{ credit: 'Ellis Marlow' }, { credit: 'Suri Hale' }],
-        excerpt: 'The first episode: what this show is for and who is on it. With part of the transcript.',
+        excerpt: 'Ellis puts the first question to Suri Hale. With part of the transcript.',
         featuredImage: sampleRef('episode-art-first'),
         values: { length: '28 minutes', number: 'Episode 1' },
         body: md('## In this episode', 'Ellis explains the premise of the show: one guest, one notebook, opened on the table. Then Suri is asked the question every guest will get.', '## Transcript (excerpt)', '**Ellis**\\\nWhat is the first thing you write in a new notebook?', '**Suri**\\\nNothing, for about a week. Then something I am sure I will not need.', '**Ellis**\\\nAnd do you?', '**Suri**\\\nAlways.')
@@ -149,7 +168,7 @@ export const PODCAST_COLLECTIONS: KitCollection[] = [
     entryLayout: 'guest',
     inMenu: true,
     entries: [
-      {
+      entry(GUESTS.ada, {
         title: 'Ada Renner',
         publishedAt: '2026-10-22',
         draft: false,
@@ -157,8 +176,8 @@ export const PODCAST_COLLECTIONS: KitCollection[] = [
         featuredImage: sampleRef('guest-ada'),
         values: { role: 'keeps one paper notebook' },
         body: md('Ellis asks every guest the same first question: what is the first thing you write in a new notebook?', '> The date, and a sentence about why I started it. Not a plan, just a sentence.')
-      },
-      {
+      }),
+      entry(GUESTS.joaquim, {
         title: 'Joaquim Bell',
         publishedAt: '2026-10-08',
         draft: false,
@@ -166,8 +185,8 @@ export const PODCAST_COLLECTIONS: KitCollection[] = [
         featuredImage: sampleRef('guest-joaquim'),
         values: { role: 'keeps a box of index cards' },
         body: md('Ellis asks every guest the same first question: what is the first thing you write in a new notebook?', '> There isn’t one. A card has no first page, so there is nothing to be nervous about.')
-      },
-      {
+      }),
+      entry(GUESTS.suri, {
         title: 'Suri Hale',
         publishedAt: '2026-09-24',
         draft: false,
@@ -175,7 +194,7 @@ export const PODCAST_COLLECTIONS: KitCollection[] = [
         featuredImage: sampleRef('guest-suri'),
         values: { role: 'keeps ten years of old notes' },
         body: md('Ellis asks every guest the same first question: what is the first thing you write in a new notebook?', '> Nothing, for about a week. Then something I am sure I will not need.')
-      }
+      })
     ]
   }
 ];

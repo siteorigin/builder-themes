@@ -24,6 +24,127 @@
 		"props": {
 			"struck": "",
 			"lead": ""
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"light-sheet": {
+		"variants": {
+			"tone": "sheet"
+		},
+		"props": {
+			"showBreadcrumbs": false,
+			"primaryLabel": "Meet the practice",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		}
+	},
+	"different-pen": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"struck": "Periodic portfolio assessment",
+			"heading": "How are things going?",
+			"lead": "A review is a conversation about what has changed at home.",
+			"customInk": true,
+			"ink": {
+				"token": "color.on-inverse"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:indent": 0
+				}
+			}
+		}
+	},
+	"low-contrast-pen": {
+		"variants": {
+			"tone": "default"
+		},
+		"props": {
+			"customInk": true,
+			"ink": {
+				"token": "color.background"
+			},
+			"struck": "Remuneration",
+			"heading": "What we charge.",
+			"lead": "",
+			"primaryLabel": "Read our fees",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:indent": 4
+				}
+			}
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"variants": {
+			"tone": "sheet"
+		},
+		"props": {
+			"struck": "نقل الثروة بين الأجيال",
+			"heading": "ما الذي سنتركه لأبنائنا؟",
+			"lead": "نستخدم كلمات يفهمها جميع أفراد الأسرة.",
+			"primaryLabel": "تعرّف على طريقتنا",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/approach"
+			},
+			"customInk": true,
+			"ink": {
+				"token": "color.inverse"
+			}
+		}
+	},
+	"one-word": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"struck": "Decumulation",
+			"heading": "Drawing on your savings.",
+			"lead": "",
+			"showBreadcrumbs": false,
+			"primaryLabel": "Read the guide",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:indent": 2
+				}
+			}
+		}
+	},
+	"words-only": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"struck": "In the absence of explicit written instructions"
+		}
+	},
+	"empty": {
+		"props": {
+			"struck": "",
+			"heading": "",
+			"lead": "",
+			"showBreadcrumbs": false
 		}
 	}
 }

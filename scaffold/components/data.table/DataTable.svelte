@@ -18,6 +18,11 @@
 		caption = 'What the table lists',
 		table,
 		rowHeaders = false,
+		shortLabels = false,
+		density = 'default',
+		tableStyle = 'default',
+		highlightLast = false,
+		variant_layout = 'default',
 		variant_tone = 'default',
 		so_text,
 		so_o = undefined,
@@ -31,8 +36,20 @@
 </script>
 
 <section
-	class={['data-table', 'so-section', `data-table--tone-${variant_tone}`, so_o?.root, className]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	class={[
+		'data-table', 'so-section',
+		`data-table--tone-${variant_tone}`,
+		`data-table--layout-${variant_layout}`,
+		`data-table--style-${tableStyle}`,
+		`data-table--density-${density}`,
+		shortLabels && rowHeaders && table?.columns?.length > 1 && 'data-table--short',
+		highlightLast && 'data-table--total',
+		so_o?.root,
+		className
+	]}
+	id={so_id}
+	data-appear={so_appear}
+	data-appear-stagger={so_stagger}
 >
 	<div class={['data-table__inner', so_o?.container]}>
 		{#if hasIntro}
@@ -44,7 +61,17 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['data-table__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<SoTable {table} {caption} label={has(heading) ? heading.trim() : ''} {rowHeaders} columnHeadClass={so_o?.columnHead} rowHeadClass={so_o?.rowHead} cellClass={so_o?.cell} />
+		<div class={['data-table__body', so_o?.body]}>
+			<SoTable
+				{table} {caption} {rowHeaders}
+				label={String(heading ?? '').trim()}
+				tableClass={so_o?.table}
+				columnHeadClass={so_o?.columnHead}
+				rowHeadClass={so_o?.rowHead}
+				groupHeadClass={so_o?.groupHead}
+				cellClass={so_o?.cell}
+			/>
+		</div>
 	</div>
 </section>
 
@@ -66,5 +93,22 @@
 	:where(.data-table--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+
+	:where(.data-table__inner) {
+		--table-split: 4;
+	}
+	@media (min-width: 768px) {
+		:where(.data-table--layout-split .data-table__inner) {
+			display: flex;
+		}
+		:where(.data-table__inner > .data-table__intro) {
+			flex: var(--table-split) 1 0;
+			min-width: 0;
+		}
+		:where(.data-table__inner > .data-table__body) {
+			flex: calc(12 - var(--table-split)) 1 0;
+			min-width: 0;
+		}
 	}
 </style>

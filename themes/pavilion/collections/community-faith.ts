@@ -185,7 +185,7 @@ export const GATHERING_LAYOUT = collectionLayout(
     ]),
     b.place('cta.banner', {
       eyebrow: 'Coming alone?', heading: 'Someone can meet you at the door', lead: 'Tell us which gathering you are coming to, and a welcomer will look out for you.',
-      primaryLabel: 'Tell us you are coming', primaryLink: pageLink('contact'), secondaryLabel: '', secondaryLink: { type: 'none', target: '' }
+      primaryLabel: 'Tell us you are coming', primaryLink: pageLink('contact'), secondaryLabel: 'Find the entrance', secondaryLink: pageLink('visit')
     }, { variant: { layout: 'band' } })
   ]
 );

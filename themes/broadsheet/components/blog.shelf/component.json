@@ -1,0 +1,497 @@
+{
+	"componentId": "blog.shelf",
+	"contractVersion": 1,
+	"name": "Issue shelf",
+	"description": "Line up issues or books with a place for the next one. A title, issue number and note stand in for any missing cover. Link volumes to a story, shop or download.",
+	"category": "content",
+	"tags": [
+		"shelf",
+		"books",
+		"magazines",
+		"cover art",
+		"series",
+		"issues",
+		"upcoming",
+		"preorder",
+		"editions",
+		"catalogue"
+	],
+	"icon": "book-open",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "",
+			"group": "Text",
+			"maxLength": 100
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "A year of the quarterly",
+			"group": "Text",
+			"sampleDefault": true,
+			"maxLength": 200
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Use Heading 1 once, for the page title. The level sets the page outline.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Description",
+			"default": "",
+			"group": "Text",
+			"multiline": true,
+			"maxLength": 500
+		},
+		"columns": {
+			"type": "number",
+			"label": "Most books per row",
+			"min": 2,
+			"max": 6,
+			"step": 1,
+			"default": 4,
+			"description": "The shelf fits fewer on a small screen or in a narrow section."
+		},
+		"items": {
+			"type": "list",
+			"label": "Books or issues",
+			"itemLabel": "Volume",
+			"fields": {
+				"cover": {
+					"type": "image",
+					"label": "Cover",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					},
+					"description": "Shown whole. Add a title and number too, so the issue reads even without pictures."
+				},
+				"number": {
+					"type": "string",
+					"label": "Issue or series",
+					"default": "",
+					"maxLength": 72
+				},
+				"title": {
+					"type": "string",
+					"label": "Title",
+					"default": "Next issue",
+					"maxLength": 200,
+					"sampleDefault": true
+				},
+				"note": {
+					"type": "string",
+					"label": "Date or note",
+					"default": "",
+					"maxLength": 200,
+					"multiline": true
+				},
+				"link": {
+					"type": "link",
+					"label": "Volume link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"number": "No. 12",
+					"title": "Common ground",
+					"note": "Summer 2026",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "issue-1"
+				},
+				{
+					"number": "No. 13",
+					"title": "Departures",
+					"note": "Autumn 2026",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "issue-2"
+				},
+				{
+					"number": "No. 14",
+					"title": "Crossings",
+					"note": "Winter 2026",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "issue-3"
+				},
+				{
+					"number": "No. 15, Spring",
+					"title": "Yours in March",
+					"note": "Order by 20 February",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "issue-4"
+				}
+			],
+			"titleField": "title",
+			"max": 24,
+			"min": 0,
+			"sampleDefault": true
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"items.number",
+		"items.title",
+		"items.note"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"tag": "section",
+			"id": "root",
+			"children": [
+				{
+					"kind": "element",
+					"tag": "div",
+					"id": "intro",
+					"children": [
+						{
+							"kind": "text",
+							"id": "eyebrow",
+							"tag": "p",
+							"text": {
+								"$prop": "eyebrow"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "lead",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							}
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"id": "list",
+					"tag": "ul",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "books",
+							"list": "items",
+							"children": [
+								{
+									"kind": "element",
+									"tag": "li",
+									"id": "volume",
+									"children": [
+										{
+											"kind": "text",
+											"id": "number",
+											"tag": "p",
+											"text": {
+												"$item": "number"
+											}
+										},
+										{
+											"kind": "link",
+											"id": "title",
+											"link": {
+												"$item": "link"
+											},
+											"label": {
+												"$item": "title"
+											},
+											"appearance": "plain",
+											"when": {
+												"$item": "link"
+											}
+										},
+										{
+											"kind": "text",
+											"tag": "p",
+											"id": "printTitle",
+											"text": {
+												"$item": "title"
+											},
+											"unless": {
+												"$item": "link"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "note",
+											"tag": "p",
+											"text": {
+												"$item": "note"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"measure": {
+			"nodeId": "measure",
+			"label": "Overall width",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Opening",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Shelf",
+			"styleControls": [
+				"rowGap"
+			],
+			"variables": {
+				"spacing": {
+					"css": "--shelf-spacing",
+					"kind": "number",
+					"label": "Space between volumes",
+					"description": "Widen or narrow the space between covers without changing their proportions.",
+					"min": 50,
+					"max": 200,
+					"step": 25,
+					"default": 100,
+					"presets": [
+						{
+							"value": 50,
+							"label": "Close"
+						},
+						{
+							"value": 100,
+							"label": "Standard"
+						},
+						{
+							"value": 150,
+							"label": "Open"
+						},
+						{
+							"value": 200,
+							"label": "Wide"
+						}
+					]
+				}
+			}
+		},
+		"volume": {
+			"nodeId": "volume",
+			"label": "Volume",
+			"styleControls": [
+				"color"
+			],
+			"list": "items"
+		},
+		"cover": {
+			"nodeId": "cover",
+			"label": "Cover art",
+			"styleControls": [
+				"radius"
+			],
+			"list": "items"
+		},
+		"words": {
+			"nodeId": "words",
+			"label": "Cover text",
+			"styleControls": [
+				"background",
+				"paddingBlock",
+				"paddingInline",
+				"border"
+			],
+			"list": "items"
+		},
+		"number": {
+			"nodeId": "number",
+			"label": "Number or series",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Title",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Date or note",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "covers",
+			"options": {
+				"covers": {
+					"label": "Covers alone"
+				},
+				"catalogue": {
+					"label": "Captions under covers"
+				}
+			}
+		},
+		"format": {
+			"label": "Proportions",
+			"prop": "variant_format",
+			"default": "issue",
+			"options": {
+				"issue": {
+					"label": "Quarterly · 4:5"
+				},
+				"book": {
+					"label": "Paperback · 2:3"
+				},
+				"square": {
+					"label": "Square"
+				}
+			}
+		}
+	}
+}

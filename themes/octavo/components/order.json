@@ -29,6 +29,7 @@
 	"blog.posts",
 	"media.gallery",
 	"media.carousel",
+	"media.compare",
 	"media.video",
 	"media.audio",
 	"media.map",
@@ -63,5 +64,10 @@
 	"shop.purchase",
 	"nav.topics",
 	"book.feature",
-	"edition.preview"
+	"book.shelf",
+	"book.excerpt",
+	"edition.preview",
+	"issue.contents",
+	"episode.transcript",
+	"block.byline"
 ]

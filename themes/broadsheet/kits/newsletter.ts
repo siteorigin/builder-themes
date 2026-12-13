@@ -53,12 +53,16 @@ const WRITER = 'Ada Whitlock';
 /** A sun print is square, on every screen. */
 const PRINT = { media: { base: { aspectRatio: '1/1' } } };
 /** What works until a mailing service is connected. */
-const BY_EMAIL = { alternativeLabel: 'Or write to letters@example.com', alternativeLink: { type: 'email', target: 'letters@example.com' } };
+const BY_EMAIL = {
+  alternativeLabel: 'Or write to letters@example.com',
+  alternativeLink: { type: 'email', target: 'letters@example.com' },
+  privacyNotice: [{ type: 'p', spans: [{ text: 'I use your email for this letter. Unsubscribe any Friday.' }] }]
+};
 /**
  * The sign-up on the other pages: a section of its own that opens with one line, its heading at the level of the
  * page's other sections, beside the note and its field, as on Home.
  */
-const SIGNUP_COPY = { ...BY_EMAIL, heading: 'Get the letter on Friday', headingLevel: 'h2', lead: 'One email a week and nothing else. Every letter ends with a link to stop them, and it works the first time.', submitLabel: 'Sign up', align: 'spread' };
+const SIGNUP_COPY = { ...BY_EMAIL, heading: 'Get the letter on Friday', headingLevel: 'h2', lead: 'Five minutes on what grew, what failed and what to try in your garden this weekend.', submitLabel: 'Sign up', align: 'spread' };
 
 /** The letter About is: its first sentence, which is the whole garden, as large as a headline; then the rest, signed. */
 function gardenSection(b: ContentBuilder): string {
@@ -140,37 +144,6 @@ function jobsSection(b: ContentBuilder): string {
   ]);
 }
 
-/**
- * What a sponsor buys, drawn as the days themselves: one Friday is the word once, a month is the word four times and a
- * fifth, fainter, for the months that have one. The price stands at the end of the same line.
- */
-function fridaysSection(b: ContentBuilder): string {
-  const day = 'font-weight: 400; font-style: italic; line-height: 1.1; white-space: nowrap';
-  const rate = (id: string, name: string, days: string[], price: string, text: string, maybe = '') =>
-    b.el(id, 'li', { name, styles: { base: { layout: 'stack', gap: tok('space.sm') } } }, [
-      b.el(`${id}-line`, 'div', { name: 'Days and price', styles: { base: { layout: 'row', align: 'baseline', justify: 'space-between', columnGap: tok('space.xl') }, phone: { columnGap: tok('space.md') } } }, [
-        b.el(`${id}-days`, 'p', { name: 'Days', styles: { base: { layout: 'row', wrap: true, align: 'baseline', columnGap: tok('space.lg'), minWidth: '0', color: tok('color.brand') }, phone: { columnGap: tok('space.sm') } } }, [
-          ...days.map((word, i) => b.text(`${id}-day-${i + 1}`, 'span', word, { name: 'Day', styles: { base: { textStyle: tok('text.display'), customCss: day }, tablet: { textStyle: tok('text.h1'), customCss: day }, phone: { textStyle: tok('text.h1'), customCss: day } } })),
-          ...(maybe ? [b.text(`${id}-maybe`, 'span', maybe, { name: 'The fifth', styles: { base: { textStyle: tok('text.lead'), customCss: 'font-style: italic' } } })] : [])
-        ]),
-        b.text(`${id}-price`, 'p', price, { name: 'Price', styles: { base: { textStyle: tok('text.display'), customCss: 'flex: none; line-height: 1.1; font-variant-numeric: lining-nums' }, tablet: { textStyle: tok('text.h1'), customCss: 'flex: none; line-height: 1.1; font-variant-numeric: lining-nums' }, phone: { textStyle: tok('text.h1'), customCss: 'flex: none; line-height: 1.1; font-variant-numeric: lining-nums' } } })
-      ]),
-      b.text(`${id}-name`, 'h3', name, { name: 'Name', styles: { textStyle: tok('text.h3') } }),
-      b.text(`${id}-text`, 'p', text, { name: 'What it is', styles: { base: { textStyle: tok('text.body'), maxWidth: '36rem', customCss: 'text-wrap: pretty' } } })
-    ]);
-  return b.el('fridays', 'section', { name: 'What a Friday costs', styles: { base: { paddingInline: tok('container.gutter'), paddingBlock: tok('space.section') } } }, [
-    b.el('fridays-column', 'div', { name: 'Column', styles: { base: { layout: 'stack', gap: tok('space.2xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, [
-      b.text('fridays-heading', 'h2', 'What a Friday costs', { name: 'Heading', styles: { textStyle: tok('text.h3') } }),
-      b.el('fridays-rates', 'ul', { name: 'Rates', styles: { base: { layout: 'stack', gap: tok('space.2xl'), customCss: 'list-style: none; margin: 0; padding: 0' } } }, [
-        rate('rate-one', 'One letter', ['Friday'], '$250', 'Your name at the top and a paragraph of up to 80 words near the end, with one link.'),
-        rate('rate-month', 'A month of letters', ['Friday', 'Friday', 'Friday', 'Friday'], '$900', 'One each Friday, four or five in a row, with a different paragraph each week if you like. Book at least four weeks ahead.', 'and a fifth, if there is one'),
-        rate('rate-archive', 'The archive page', ['All month'], '$150', 'A line with your name and link at the top of the archive, for one calendar month.')
-      ]),
-      b.text('fridays-note', 'p', 'Prices are in US dollars. I take sponsors whose work has to do with gardens, weather or the outdoors, and turn down the rest. A sponsor’s products are never reviewed in the letter.', { name: 'Note', styles: { base: { textStyle: tok('text.lead'), maxWidth: '44rem', customCss: 'font-style: italic; text-wrap: pretty' } } })
-    ])
-  ]);
-}
-
 /** The invitation to sponsors, exactly as long as the paragraph they buy: eighty words, on the dark ground their paragraph has in the letter. */
 function eightyWords(b: ContentBuilder): string {
   return b.el('eighty', 'section', { name: 'An invitation in eighty words', styles: { base: { paddingInline: tok('container.gutter'), paddingBlockEnd: tok('space.section') } } }, [
@@ -178,7 +151,7 @@ function eightyWords(b: ContentBuilder): string {
       b.text('eighty-heading', 'h2', 'Eighty words', { name: 'Heading', styles: { base: { textStyle: tok('text.lead'), color: tok('color.accent'), customCss: 'font-style: italic' } } }),
       b.text('eighty-words', 'p', 'This paragraph is as long as yours can be. Write it yourself and I will mark it as yours. There is one sponsor in a letter, never more, and a letter goes out every Friday morning, fifty-two a year. I need four weeks to book a date. Tell me which Fridays you have in mind, or which month, and a line about what you do. I reply within a week. That makes eighty words, so choose yours like good seeds.', { name: 'Invitation', styles: { base: { textStyle: tok('text.h1'), maxWidth: '62rem', customCss: 'font-weight: 400; line-height: 1.22; text-wrap: pretty' }, tablet: { textStyle: tok('text.h2'), customCss: 'font-weight: 400; line-height: 1.3; text-wrap: pretty' }, phone: { textStyle: tok('text.h3'), customCss: 'font-weight: 400; line-height: 1.4; text-wrap: pretty' } } }),
       b.el('eighty-address', 'div', { name: 'Address', styles: { base: { textStyle: tok('text.h3'), color: tok('color.accent') } } }, [
-        b.link('eighty-link', { type: 'email', target: 'sponsor@example.com' }, 'sponsor@example.com', 'plain', { name: 'Email', styles: { customCss: 'display: inline-block; padding-block: 0.5rem; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em' } })
+        b.link('eighty-link', { type: 'email', target: 'sponsor@example.com' }, 'sponsor@example.com', 'plain', { name: 'Email', styles: { customCss: 'display: inline-block; min-height: 44px; padding-block: max(0px, calc((44px - 1lh) / 2)); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em' } })
       ])
     ])
   ]);
@@ -192,6 +165,7 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
     tags: ['newsletter', 'email newsletter', 'weekly', 'writer', 'blog', 'personal blog', 'sponsorship', 'gardening'],
     variation: 'newsprint',
     siteTypes: ['publication', 'personal'],
+    sampleSiteName: 'Fennel & Frost',
     siteDescription: '{siteName} is a weekly letter about gardening and the weather, written from one garden and sent every Friday morning.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
@@ -268,7 +242,15 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
             ]
           }
         }),
-        fridaysSection(b),
+        b.place('pricing.series', {
+          heading: 'What a Friday costs',
+          items: [
+            { name: 'One letter', unit: 'Friday', count: 1, price: '$250', description: 'Your name at the top and a paragraph of up to 80 words near the end, with one link.' },
+            { name: 'A month of letters', unit: 'Friday', count: 4, qualifier: 'and a fifth, if there is one', price: '$900', description: 'One each Friday, four or five in a row, with a different paragraph each week if you like. Book at least four weeks ahead.' },
+            { name: 'The archive page', unit: 'All month', count: 1, price: '$150', description: 'A line with your name and link at the top of the archive, for one calendar month.' }
+          ],
+          note: 'Prices are in US dollars. I take sponsors whose work has to do with gardens, weather or the outdoors. A sponsor’s products are never reviewed in the letter.'
+        }),
         eightyWords(b)
       ]),
       kitPage({ key: 'faq', title: 'Questions', route: '/questions/', description: 'Questions readers ask about {siteName}.' }, (b) => [
@@ -296,7 +278,14 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
       ]),
       // The search page the masthead's start side links to (REVIEW.md D13); it is not in the menu.
       kitPage({ key: 'search', title: 'Search', route: '/search/', description: 'Search {siteName}.' }, (b) => [
-        b.place('site.search', { eyebrow: '', heading: 'Search the letters', headingLevel: 'h1', lead: 'Every letter in the archive. Search by a plant, a month or a line you remember.', placeholder: 'A plant, a month or a line' }),
+        b.place('site.search', {
+          eyebrow: '',
+          heading: 'Search the letters',
+          headingLevel: 'h1',
+          lead: 'Every letter in the archive. Search by a plant, a month or a line you remember.',
+          placeholder: 'A plant, a month or a line',
+          suggestions: [{ term: 'Frost' }, { term: 'Garlic' }, { term: 'November' }]
+        }),
         weatherSection(b)
       ])
     ],

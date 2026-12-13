@@ -4,15 +4,16 @@
 	 * only when they outgrow the page) are centred from tablet width and share the start edge on a phone. The chosen name
 	 * is in full ink over the theme's red bar, its one mark, as the masthead marks its current link; the others are muted
 	 * (REVIEW.md D33). The panel is a picture beside text: the panel's heading, copy and action in the start column, and
-	 * the picture at 3:2 in the wide one, with no caption, since the tab names it. Published with no picture, its frame
+	 * by default the picture at 3:2 in the wide one. Its name comes from the tab. Published with no picture, its frame
 	 * closes and the panel becomes two columns of type, the heading in a start rail and the copy beside it, parted by a
 	 * column rule; the editor keeps the empty frame so a picture can be added.
 	 *
-	 * The tabs follow the WAI-ARIA tabs pattern: the first is open until the visitor chooses another, the arrow keys,
+	 * The tabs follow the WAI-ARIA tabs pattern: the opening panel is the author's choice, the arrow keys,
 	 * Home and End move between them, and a closed panel takes so-state-off rather than leaving the page, so it still
 	 * prints and still shows without scripts.
 	 */
 	import { activeItem, has, itemKey, tabKey } from '../runtime/util.js';
+	import { fill, visitorText } from '../runtime/visitor-text.js';
 	import SoIcon from '../runtime/Icon.svelte';
 	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
@@ -24,6 +25,9 @@
 		headingLevel = 'h2',
 		lead = 'Every issue is built the same way. Choose a department to see what it holds.',
 		tabIcons = false,
+		firstTab = 1,
+		fit = 'crop',
+		variant_layout = 'default',
 		tabs,
 		variant_tone = 'default',
 		so_text,
@@ -42,23 +46,29 @@
 	/** Each panel's heading sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 
-	/** The tab the visitor chose; until then (or once it is removed) the first is open. */
+	const text = visitorText();
+	const action = (tab) => has(tab.actionLabel) && (so_editing || has(tab.actionLink));
+	const words = (tab) => has(tab.heading) || has(tab.copy) || action(tab);
+	const pictured = (tab) => so_editing || has(tab.image);
+	const populated = (tab) => pictured(tab) || words(tab);
+	const visible = $derived((tabs ?? []).filter(populated));
+	const many = $derived(visible.length > 1);
 	let chosen = $state(null);
-	const open = $derived(activeItem(tabs, chosen, 0));
+	const open = $derived(activeItem(visible, chosen, Math.max(0, Math.floor(firstTab) - 1)));
 
 	const tabId = (tab) => `${uid}-tab-${itemKey(tab.id)}`;
 	const panelId = (tab) => `${uid}-panel-${itemKey(tab.id)}`;
-	const label = (tab, i) => (has(tab.label) ? tab.label : `Tab ${i + 1}`);
-	/** A panel with a heading and something to set beside it takes the heading rail when it has no picture. */
-	const railed = (tab) => has(tab.heading) && (has(tab.copy) || has(tab.actionLabel));
-
+	const label = (tab, index) => has(tab.label) ? tab.label : has(tab.heading) ? tab.heading : fill(text().imageCount, { index: index + 1, count: visible.length });
+	const names = $derived(visible.map(label));
+	const listName = $derived(has(heading) ? heading : has(eyebrow) ? eyebrow : names.join(', '));
+	const railed = (tab) => !pictured(tab) && has(tab.heading) && (has(tab.copy) || action(tab));
 </script>
 
 <section
-	class={['tabs', 'so-section', `tabs--tone-${variant_tone}`, so_editing && 'tabs--editing', so_o?.root, className]}
+	class={['tabs', 'so-section', `tabs--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class={['tabs__inner', so_o?.container]}>
+	<div data-layout={variant_layout} class={['tabs__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class="tabs__intro">
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['tabs__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
@@ -68,53 +78,67 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['tabs__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<!-- With no tabs there is no tab list to name, only the section's own words. -->
-		{#if has(tabs)}
-			<div class={['tabs__showcase', so_o?.showcase]}>
-				<div class={['tabs__list', 'so-tablist', so_o?.list]} role="tablist" aria-label={has(heading) ? heading : 'Tabs'}>
-					{#each tabs as tab, i (tab.id)}
-						<SoLink
-							appearance="plain"
-							so_control
-							class={['tabs__tab', so_o?.tab, so_oi?.[tab.id]?.tab]}
-							role="tab"
-							id={tabId(tab)}
-							aria-selected={open === tab.id}
-							aria-controls={panelId(tab)}
-							tabindex={open === tab.id ? 0 : -1}
-							onclick={() => (chosen = tab.id)}
-							onkeydown={tabKey}
-						>
-							{#if tabIcons && has(tab.icon)}<SoIcon name={tab.icon} class="so-link__icon so-link__icon--start" />{/if}<span data-so-text={so_text?.('tabs.label', tab.id)} class="tabs__label">{label(tab, i)}</span>
-						</SoLink>
+		<div hidden={!visible.length} class={['tabs__showcase', so_o?.showcase]}>
+			{#if many}
+				<div class={['tabs__list', 'so-tablist', so_o?.list]} role="tablist" aria-label={listName} data-long={names.some((name) => name.length > 18)}>
+					{#each tabs as tab (tab.id)}
+						{#if populated(tab)}
+							<SoLink
+								appearance="plain"
+								so_control
+								class={['tabs__tab', so_o?.tab, so_oi?.[tab.id]?.tab]}
+								role="tab"
+								id={tabId(tab)}
+								aria-selected={open === tab.id}
+								aria-controls={panelId(tab)}
+								tabindex={open === tab.id ? 0 : -1}
+								onclick={() => (chosen = tab.id)}
+								onkeydown={tabKey}
+							>
+								{#if tabIcons && has(tab.icon)}<SoIcon name={tab.icon} class="so-link__icon so-link__icon--start" />{/if}<span data-so-text={so_text?.('tabs.label', tab.id)} class="tabs__label">{label(tab, visible.indexOf(tab))}</span>
+							</SoLink>
+						{/if}
 					{/each}
 				</div>
-				<div class={['tabs__panels', so_o?.panels]}>
-					{#each tabs as tab, i (tab.id)}
-						<!-- data-tab-label names the panel where every panel shows at once (in print). -->
-						<div
-							class={['tabs__panel', railed(tab) && 'tabs__panel--rail', open !== tab.id && 'so-state-off', so_o?.panel, so_oi?.[tab.id]?.panel]}
-							id={panelId(tab)}
-							role="tabpanel"
-							aria-labelledby={tabId(tab)}
-							tabindex="0"
-							data-tab-label={label(tab, i)}
-						>
-							<div class="tabs__content">
-								{#if has(tab.heading)}<svelte:element this={itemHeading} data-so-text={so_text?.('tabs.heading', tab.id)} class={['tabs__title', so_o?.title, so_oi?.[tab.id]?.title]}>{tab.heading}</svelte:element>{/if}
-								{#if has(tab.copy)}<SoRichText data-so-text={so_text?.('tabs.copy', tab.id)} value={tab.copy} class={['tabs__copy', so_o?.copy]} />{/if}
-								{#if has(tab.actionLabel)}
-									<SoLink data-so-text={so_text?.('tabs.actionLabel', tab.id)} link={tab.actionLink} appearance="text" class={['tabs__action', so_o?.action, so_oi?.[tab.id]?.action]}>{tab.actionLabel}</SoLink>
-								{/if}
-							</div>
-							<div class="tabs__figure">
-								<SoImage image={tab.image} eager={so_eager} sizes="auto, (min-width: 1280px) 720px, (min-width: 768px) 58vw, 100vw" class={['tabs__image', so_o?.image, so_oi?.[tab.id]?.image]} />
-							</div>
+			{/if}
+			<div class={['tabs__panels', so_o?.panels]}>
+				{#each tabs as tab (tab.id)}
+					{@const active = open === tab.id}
+					<!-- The tab's label prints above its panel. A lone panel needs no controls. -->
+					<div
+						hidden={!populated(tab)}
+						class={['tabs__panel', railed(tab) && 'tabs__panel--rail', !active && 'so-state-off', so_o?.panel, so_oi?.[tab.id]?.panel]}
+						id={panelId(tab)}
+						role={many && populated(tab) ? 'tabpanel' : undefined}
+						aria-labelledby={many && populated(tab) ? tabId(tab) : undefined}
+						tabindex={many && populated(tab) ? 0 : undefined}
+						data-tab-label={many && has(tab.label) ? tab.label : undefined}
+					>
+						{#if !many && has(tab.label) && tab.label !== tab.heading}
+							<p data-so-text={so_text?.('tabs.label', tab.id)} class="tabs__single">{tab.label}</p>
+						{/if}
+						<div hidden={!words(tab)} class="tabs__content">
+							{#if has(tab.heading)}
+								<svelte:element this={itemHeading} data-so-text={so_text?.('tabs.heading', tab.id)} class={['tabs__title', so_o?.title, so_oi?.[tab.id]?.title]}>{tab.heading}</svelte:element>
+							{/if}
+							{#if has(tab.copy)}
+								<div class={['tabs__copy', so_o?.copy, so_oi?.[tab.id]?.copy]}>
+									<SoRichText data-so-text={so_text?.('tabs.copy', tab.id)} value={tab.copy} />
+								</div>
+							{/if}
+							{#if has(tab.actionLabel)}
+								<SoLink data-so-text={so_text?.('tabs.actionLabel', tab.id)} link={tab.actionLink} appearance="text" class={['tabs__action', so_o?.action, so_oi?.[tab.id]?.action]}>{tab.actionLabel}</SoLink>
+							{/if}
 						</div>
-					{/each}
-				</div>
+						{#if pictured(tab)}
+							<div data-fit={has(tab.image) ? fit : 'crop'} class={['tabs__figure', so_o?.frame, so_oi?.[tab.id]?.frame]}>
+								<SoImage image={tab.image} eager={so_eager && active} sizes="auto, (min-width: 768px) 58vw, 100vw" class={['tabs__image', so_o?.image, so_oi?.[tab.id]?.image]} />
+							</div>
+						{/if}
+					</div>
+				{/each}
 			</div>
-		{/if}
+		</div>
 	</div>
 </section>
 
@@ -123,6 +147,7 @@
 		padding-block: var(--so-space-section);
 		/* A taller minimum height, set by the owner, centres the content; at its own height it changes nothing. */
 		align-content: center;
+		overflow-wrap: anywhere;
 		padding-inline: var(--so-container-gutter);
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -148,8 +173,10 @@
 
 	/* The opening's label `space.lg` over its heading and the heading `space.md` over its standfirst, so the gaps open
 	   up going down and the label reads at a glance, not stuck to the heading (REVIEW.md D19). */
-	.tabs__eyebrow {
+	.tabs__eyebrow:where(:not(:last-child)) {
 		margin-block-end: var(--so-space-lg);
+	}
+	.tabs__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -172,9 +199,11 @@
 		text-wrap: balance;
 	}
 	/* The standfirst in the ground's own ink, not the small print's grey (REVIEW.md D8). */
+	.tabs__lead:where(.tabs__heading + *) {
+		margin-block-start: var(--so-space-md);
+	}
 	.tabs__lead {
 		max-width: var(--so-container-reading);
-		margin-block-start: var(--so-space-md);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -185,7 +214,7 @@
 		text-wrap: pretty;
 	}
 
-	.tabs__showcase {
+	.tabs__showcase:where(:not([hidden])) {
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xl);
@@ -199,13 +228,17 @@
 		align-items: stretch;
 		gap: var(--so-space-2xs);
 		/* Out by a tab's own padding, so the first name starts on the opening's edge. */
-		margin-inline: calc(var(--so-space-xs) * -1);
+		margin-inline-start: calc(var(--so-space-xs) * -1);
 	}
-	/* On a phone, four tabs or more sit in two equal columns, so none is left alone on a row. */
+	/* Short names pair on a phone. Give long labels or enlarged type room for a line of their own. */
 	@media (max-width: 599.98px) {
 		.tabs__list:where(:has(> :global(:nth-child(4)))) {
 			display: grid;
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, max(34%, 8rem)), 1fr));
+		}
+		.tabs__list:where([data-long='true']) {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr);
 		}
 	}
 
@@ -216,6 +249,7 @@
 		justify-content: flex-start;
 		flex-shrink: 0;
 		min-height: 44px;
+		min-width: min(44px, 100%);
 		padding-block: var(--so-space-xs);
 		padding-inline: var(--so-space-xs);
 		font-family: var(--so-text-eyebrow-family);
@@ -253,6 +287,20 @@
 		}
 	}
 
+	.tabs__single {
+		grid-column: 1 / -1;
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-muted);
+	}
+	:where(.tabs--tone-inverse) .tabs__single {
+		color: var(--so-color-on-inverse);
+	}
+
 	/* The panels' split: how many of twelve columns each panel's copy takes beside its figure from tablet, of what the
 	   gap leaves; the figure takes the rest. */
 	.tabs__panels {
@@ -260,21 +308,23 @@
 	}
 
 	/* The panel: the copy, then its figure, one under the other on a phone. */
-	.tabs__panel {
+	.tabs__panel:where(:not([hidden])) {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		align-items: start;
 		gap: var(--so-space-xl);
 	}
-	.tabs__content {
+	.tabs__content:where(:not([hidden])) {
 		display: flex;
 		flex-direction: column;
 		align-items: start;
 		min-width: 0;
 	}
+	.tabs__title:where(:not(:last-child)) {
+		margin-block-end: var(--so-space-md);
+	}
 	.tabs__title {
 		max-width: 20em;
-		margin-block-end: var(--so-space-md);
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
@@ -283,7 +333,7 @@
 		text-transform: var(--so-text-h3-transform, none);
 		text-wrap: balance;
 	}
-	:where(.tabs__content) :global(.tabs__copy) {
+	.tabs__copy {
 		max-width: var(--so-container-reading);
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
@@ -292,36 +342,40 @@
 		letter-spacing: var(--so-text-body-tracking);
 		text-transform: var(--so-text-body-transform, none);
 	}
-	/* A text link stands alone here: at least 24 px tall, and 44 px on a touch screen, on any host. */
 	:where(.tabs__content) :global(.tabs__action) {
-		min-block-size: 24px;
+		min-block-size: 44px;
+		min-width: min(44px, 100%);
+		max-width: 100%;
+	}
+	:where(.tabs__copy) + :global(.tabs__action) {
 		margin-block-start: var(--so-space-md);
 	}
-	@media (pointer: coarse) {
-		:where(.tabs__content) :global(.tabs__action) {
-			min-block-size: 44px;
-		}
-	}
 
-	/* The figure: the picture square-cornered at 3:2, so switching tabs never moves the page. */
 	.tabs__figure {
+		overflow: hidden;
+		width: 100%;
 		min-width: 0;
+		aspect-ratio: 3 / 2;
+		border-radius: var(--so-radius-md);
 	}
 	:where(.tabs__figure) :global(.tabs__image) {
 		width: 100%;
-		min-height: 0;
-		aspect-ratio: 3 / 2;
+		height: 100%;
 		object-fit: cover;
-		border-radius: var(--so-radius-md);
+	}
+	:where(.tabs__figure[data-fit='whole']) :global(.tabs__image) {
+		object-fit: contain;
+	}
+	.tabs__figure:where([data-fit='original']) {
+		aspect-ratio: auto;
+	}
+	:where(.tabs__figure[data-fit='original']) :global(.tabs__image) {
+		display: block;
+		height: auto;
+		max-height: 36rem;
+		object-fit: contain;
 	}
 
-	/* Published with no picture the figure closes; the editor keeps its frame so one can be added. */
-	.tabs__figure:where(:not(.tabs--editing *)):where(:has(:global(.so-img--placeholder))) {
-		display: none;
-	}
-
-	/* From tablet the copy takes the start column and the figure the wide one, the copy's first line level with the
-	 * picture's top. With no picture, the heading holds a start rail and the copy runs beside it past a column rule. */
 	@media (min-width: 768px) {
 		/* The opening and its tabs stand on the masthead's axis, as every section's opening does (REVIEW.md D11). */
 		.tabs__intro {
@@ -340,45 +394,48 @@
 		:where(.tabs__list) :global(.tabs__tab) {
 			padding-inline: var(--so-space-md);
 		}
-		.tabs__panel {
-			grid-template-columns: minmax(0, calc((100% - var(--so-space-2xl)) * var(--tabs-split) / 12)) minmax(0, 1fr);
-			column-gap: var(--so-space-2xl);
+		/* Only split a panel with copy and a picture. Keep the printed label above both columns. */
+		:where(.tabs__inner:not([data-layout='stacked'])) .tabs__panel:where(:has(.tabs__content:not([hidden]) + .tabs__figure)) {
+			grid-template-columns: minmax(0, calc((100% - var(--so-grid-gutter)) * var(--tabs-split) / 12)) minmax(0, 1fr);
+			column-gap: var(--so-grid-gutter);
 		}
-		.tabs__panel:where(:not(.tabs--editing *)):where(:has(.tabs__figure :global(.so-img--placeholder))) {
-			grid-template-columns: minmax(0, 1fr);
+		:where(.tabs__inner[data-layout='media-first']) .tabs__panel:where(:has(.tabs__content:not([hidden]) + .tabs__figure)) {
+			grid-template-columns: minmax(0, 1fr) minmax(0, calc((100% - var(--so-grid-gutter)) * var(--tabs-split) / 12));
 		}
-		.tabs__content:where(:not(.tabs--editing *)):where(.tabs__panel--rail:has(.tabs__figure :global(.so-img--placeholder)) *) {
+		:where(.tabs__inner[data-layout='media-first']) .tabs__content {
+			order: 1;
+		}
+
+		/* With no picture, the title faces the copy across a column rule. */
+		:where(.tabs__panel--rail) .tabs__content:where(:not([hidden])) {
 			display: grid;
 			grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
 			grid-template-rows: auto auto 1fr;
-			align-items: start;
+			justify-items: start;
+			column-gap: var(--so-grid-gutter);
+			position: relative;
 		}
-		.tabs__content:where(:not(.tabs--editing *)):where(.tabs__panel--rail:has(.tabs__figure :global(.so-img--placeholder)) *)::after {
+		:where(.tabs__panel--rail) .tabs__content::after {
 			content: '';
 			grid-column: 2;
 			grid-row: 1 / -1;
 			align-self: stretch;
-			/* A little nearer the text before it (REVIEW.md D44). */
-			margin-inline-start: calc(var(--so-grid-gutter) / -7);
+			margin-inline-start: calc(var(--so-grid-gutter) / -2 - var(--so-grid-gutter) / 7);
 			border-inline-start: var(--so-border-column, 1px solid color-mix(in srgb, currentColor 20%, transparent));
 			pointer-events: none;
 		}
-		.tabs__title:where(:not(.tabs--editing *)):where(.tabs__panel--rail:has(.tabs__figure :global(.so-img--placeholder)) *) {
+		:where(.tabs__panel--rail) .tabs__title {
 			grid-column: 1;
 			grid-row: 1 / -1;
 			margin-block-end: 0;
-			padding-inline-end: calc(var(--so-grid-gutter) / 2);
 		}
-		/* Each placed on its own row beside the rail, so the column rule's box does not push them below it. */
-		:where(.tabs__panel--rail:not(.tabs--editing *):has(.tabs__figure :global(.so-img--placeholder)) .tabs__content) :global(.tabs__copy) {
+		:where(.tabs__panel--rail) .tabs__copy {
 			grid-column: 2;
 			grid-row: 1;
-			margin-inline-start: calc(var(--so-grid-gutter) / 2);
 		}
-		:where(.tabs__panel--rail:not(.tabs--editing *):has(.tabs__figure :global(.so-img--placeholder)) .tabs__content) :global(.tabs__action) {
+		:where(.tabs__panel--rail .tabs__content) :global(.tabs__action) {
 			grid-column: 2;
 			grid-row: 2;
-			margin-inline-start: calc(var(--so-grid-gutter) / 2);
 		}
 	}
 </style>

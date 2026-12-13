@@ -83,5 +83,19 @@
 			},
 			"caption": "河口、干潮の六分間、2024年。"
 		}
+	},
+	"loop": {
+		"props": {
+			"title": "Water running into the harbour",
+			"url": {
+				"url": "https://example.org/harbour.webm"
+			},
+			"poster": {
+				"assetId": "@media:ph-estuary-1",
+				"alt": "A pale sky reflected in mud at low water"
+			},
+			"playback": "loop",
+			"caption": "Low Water, a study for the exhibition, 2025."
+		}
 	}
 }

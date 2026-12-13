@@ -1,4 +1,40 @@
 {
+	"shared-table": {
+		"props": {
+			"eyebrow": "Wednesdays",
+			"heading": "A morning at the shared table",
+			"lead": "You can join at any point. Come early to cook or just in time for lunch.",
+			"steps": [
+				{
+					"id": "arrive",
+					"title": "Come to the hall",
+					"description": "We open the garden door at ten on Wednesday mornings.",
+					"image": {
+						"assetId": "@media:charity-hall",
+						"alt": "A community hall set up for a session, with tables, chairs and a tea urn"
+					}
+				},
+				{
+					"id": "cook",
+					"title": "Help in the kitchen",
+					"description": "Peel a carrot, lay the table or show us how you make your favourite soup.",
+					"image": {
+						"assetId": "@media:charity-hands",
+						"alt": "Two volunteers passing a crate of vegetables across a table"
+					}
+				},
+				{
+					"id": "eat",
+					"title": "Take a seat",
+					"description": "Lunch is ready at noon. Arrive then if you’d prefer to join us just for the meal.",
+					"image": {
+						"assetId": "@media:charity-meal",
+						"alt": "Neighbours passing bread and ladling out soup at a long table"
+					}
+				}
+			]
+		}
+	},
 	"long-copy": {
 		"props": {
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
@@ -84,14 +120,17 @@
 			"steps": [
 				{
 					"id": "item-1",
-					"title": "First step",
-					"description": "A sentence or two about the first step.",
+					"title": "Come to the garden door",
+					"description": "Ring the bell if the door is shut. A volunteer will come out to meet you.",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					}
 				}
-			]
+			],
+			"eyebrow": "Arrival",
+			"heading": "Try a first session",
+			"lead": "We’ll meet you just outside the hall."
 		}
 	},
 	"empty": {
@@ -361,6 +400,532 @@
 					"var:stepsShare": 8
 				}
 			}
+		}
+	},
+	"open-middle": {
+		"props": {
+			"steps": [
+				{
+					"id": "arrive",
+					"title": "Come to the hall",
+					"description": "We open the garden door at ten on Wednesday mornings.",
+					"image": {
+						"assetId": "@media:charity-hall",
+						"alt": "A community hall set up for a session, with tables, chairs and a tea urn"
+					}
+				},
+				{
+					"id": "cook",
+					"title": "Help in the kitchen",
+					"description": "Peel a carrot, lay the table or show us how you make your favourite soup.",
+					"image": {
+						"assetId": "@media:charity-hands",
+						"alt": "Two volunteers passing a crate of vegetables across a table"
+					}
+				},
+				{
+					"id": "eat",
+					"title": "Take a seat",
+					"description": "Lunch is ready at noon. Arrive then if you’d prefer to join us just for the meal.",
+					"image": {
+						"assetId": "@media:charity-meal",
+						"alt": "Neighbours passing bread and ladling out soup at a long table"
+					}
+				}
+			],
+			"startStep": 2
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"open-all": {
+		"props": {
+			"steps": [
+				{
+					"id": "arrive",
+					"title": "Come to the hall",
+					"description": "We open the garden door at ten on Wednesday mornings.",
+					"image": {
+						"assetId": "@media:charity-hall",
+						"alt": "A community hall set up for a session, with tables, chairs and a tea urn"
+					}
+				},
+				{
+					"id": "cook",
+					"title": "Help in the kitchen",
+					"description": "Peel a carrot, lay the table or show us how you make your favourite soup.",
+					"image": {
+						"assetId": "@media:charity-hands",
+						"alt": "Two volunteers passing a crate of vegetables across a table"
+					}
+				},
+				{
+					"id": "eat",
+					"title": "Take a seat",
+					"description": "Lunch is ready at noon. Arrive then if you’d prefer to join us just for the meal.",
+					"image": {
+						"assetId": "@media:charity-meal",
+						"alt": "Neighbours passing bread and ladling out soup at a long table"
+					}
+				}
+			]
+		},
+		"variants": {
+			"display": "all",
+			"layout": "media-first"
+		}
+	},
+	"open-all-no-images": {
+		"props": {
+			"steps": [
+				{
+					"id": "arrive",
+					"title": "Come to the hall",
+					"description": "We open the garden door at ten on Wednesday mornings.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "cook",
+					"title": "Help in the kitchen",
+					"description": "Peel a carrot, lay the table or show us how you make your favourite soup.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "eat",
+					"title": "Take a seat",
+					"description": "Lunch is ready at noon. Arrive then if you’d prefer to join us just for the meal.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"display": "all",
+			"tone": "inverse"
+		}
+	},
+	"shortened": {
+		"props": {
+			"steps": [
+				{
+					"id": "arrive",
+					"title": "Come to the hall",
+					"description": "We open the garden door at ten on Wednesday mornings.",
+					"image": {
+						"assetId": "@media:charity-hall",
+						"alt": "A community hall set up for a session, with tables, chairs and a tea urn"
+					}
+				},
+				{
+					"id": "cook",
+					"title": "Help in the kitchen",
+					"description": "Peel a carrot, lay the table or show us how you make your favourite soup.",
+					"image": {
+						"assetId": "@media:charity-hands",
+						"alt": "Two volunteers passing a crate of vegetables across a table"
+					}
+				}
+			],
+			"startStep": 8
+		}
+	},
+	"mixed": {
+		"props": {
+			"steps": [
+				{
+					"id": "arrive",
+					"title": "Come to the hall",
+					"description": "We open the garden door at ten on Wednesday mornings.",
+					"image": {
+						"assetId": "@media:charity-hall",
+						"alt": "A community hall set up for a session, with tables, chairs and a tea urn"
+					}
+				},
+				{
+					"id": "cook",
+					"title": "Help in the kitchen",
+					"description": "Peel a carrot, lay the table or show us how you make your favourite soup.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "eat",
+					"title": "Take a seat",
+					"description": "Lunch is ready at noon. Arrive then if you’d prefer to join us just for the meal.",
+					"image": {
+						"assetId": "@media:charity-meal",
+						"alt": "Neighbours passing bread and ladling out soup at a long table"
+					}
+				}
+			],
+			"startStep": 2
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"all-mixed": {
+		"props": {
+			"steps": [
+				{
+					"id": "arrive",
+					"title": "Come to the hall",
+					"description": "We open the garden door at ten on Wednesday mornings.",
+					"image": {
+						"assetId": "@media:charity-hall",
+						"alt": "A community hall set up for a session, with tables, chairs and a tea urn"
+					}
+				},
+				{
+					"id": "cook",
+					"title": "Help in the kitchen",
+					"description": "Peel a carrot, lay the table or show us how you make your favourite soup.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "eat",
+					"title": "Take a seat",
+					"description": "Lunch is ready at noon. Arrive then if you’d prefer to join us just for the meal.",
+					"image": {
+						"assetId": "@media:charity-meal",
+						"alt": "Neighbours passing bread and ladling out soup at a long table"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"display": "all"
+		}
+	},
+	"one-picture": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"steps": [
+				{
+					"id": "arrive",
+					"title": "Come to the hall",
+					"description": "We open the garden door at ten on Wednesday mornings.",
+					"image": {
+						"assetId": "@media:charity-hall",
+						"alt": "A community hall set up for a session, with tables, chairs and a tea urn"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "media-first"
+		}
+	},
+	"blank-first": {
+		"props": {
+			"steps": [
+				{
+					"id": "nothing",
+					"title": "",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "arrive",
+					"title": "Come to the hall",
+					"description": "We open the garden door at ten on Wednesday mornings.",
+					"image": {
+						"assetId": "@media:charity-hall",
+						"alt": "A community hall set up for a session, with tables, chairs and a tea urn"
+					}
+				},
+				{
+					"id": "cook",
+					"title": "Help in the kitchen",
+					"description": "Peel a carrot, lay the table or show us how you make your favourite soup.",
+					"image": {
+						"assetId": "@media:charity-hands",
+						"alt": "Two volunteers passing a crate of vegetables across a table"
+					}
+				},
+				{
+					"id": "eat",
+					"title": "Take a seat",
+					"description": "Lunch is ready at noon. Arrive then if you’d prefer to join us just for the meal.",
+					"image": {
+						"assetId": "@media:charity-meal",
+						"alt": "Neighbours passing bread and ladling out soup at a long table"
+					}
+				}
+			],
+			"startStep": 2
+		}
+	},
+	"cleared": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"steps": [
+				{
+					"id": "nothing",
+					"title": "",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"headings-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"steps": [
+				{
+					"id": "arrive",
+					"title": "Come to the hall",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "cook",
+					"title": "Help in the kitchen",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "eat",
+					"title": "Take a seat",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"no-titles": {
+		"props": {
+			"steps": [
+				{
+					"id": "1",
+					"title": "",
+					"description": "The door opens at ten.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "2",
+					"title": "",
+					"description": "",
+					"image": {
+						"assetId": "@media:charity-hall",
+						"alt": "A community hall set up for a session, with tables, chairs and a tea urn"
+					}
+				},
+				{
+					"id": "3",
+					"title": "Come for lunch",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"picture-zoom": {
+		"props": {
+			"steps": [
+				{
+					"id": "arrive",
+					"title": "Come to the hall",
+					"description": "We open the garden door at ten on Wednesday mornings.",
+					"image": {
+						"assetId": "@media:charity-hall",
+						"alt": "A community hall set up for a session, with tables, chairs and a tea urn"
+					}
+				},
+				{
+					"id": "cook",
+					"title": "Help in the kitchen",
+					"description": "Peel a carrot, lay the table or show us how you make your favourite soup.",
+					"image": {
+						"assetId": "@media:charity-hands",
+						"alt": "Two volunteers passing a crate of vegetables across a table"
+					}
+				},
+				{
+					"id": "eat",
+					"title": "Take a seat",
+					"description": "Lunch is ready at noon. Arrive then if you’d prefer to join us just for the meal.",
+					"image": {
+						"assetId": "@media:charity-meal",
+						"alt": "Neighbours passing bread and ladling out soup at a long table"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"picture": {
+				"base": {
+					"scale": 1.18,
+					"objectPosition": "30% 50%"
+				}
+			}
+		}
+	},
+	"rtl-steps": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "يوم الأربعاء",
+			"heading": "صباح في القاعة",
+			"lead": "يمكنك الانضمام إلينا في أي وقت.",
+			"stepLabel": "خطوة",
+			"steps": [
+				{
+					"id": "a",
+					"title": "الوصول",
+					"description": "نفتح الأبواب في العاشرة.",
+					"image": {
+						"assetId": "@media:charity-hall",
+						"alt": "قاعة فيها طاولات وكراسٍ"
+					}
+				},
+				{
+					"id": "b",
+					"title": "الطبخ",
+					"description": "نجتمع في المطبخ من 10:00–12:00.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "c",
+					"title": "الغداء",
+					"description": "نتناول الغداء معاً.",
+					"image": {
+						"assetId": "@media:charity-meal",
+						"alt": "جيران يتقاسمون الخبز على المائدة"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "media-first",
+			"tone": "inverse"
+		}
+	},
+	"eight-pictures": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-0",
+					"title": "Unlock the hall",
+					"description": "Take the key from the caretaker and switch on the lights.",
+					"image": {
+						"assetId": "@media:charity-hall",
+						"alt": "A community hall set up for a session, with tables, chairs and a tea urn"
+					}
+				},
+				{
+					"id": "item-1",
+					"title": "Sort the harvest",
+					"description": "Set aside the vegetables for the soup and put the rest on the sharing table.",
+					"image": {
+						"assetId": "@media:charity-hands",
+						"alt": "Two volunteers passing a crate of vegetables across a table"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Set the table",
+					"description": "Put out bowls and spoons, leaving space between tables.",
+					"image": {
+						"assetId": "@media:charity-meal",
+						"alt": "Neighbours passing bread and ladling out soup at a long table"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Check the list",
+					"description": "Check which ingredients are going into the pot with the cook.",
+					"image": {
+						"assetId": "@media:charity-hall",
+						"alt": "A community hall set up for a session, with tables, chairs and a tea urn"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Make the soup",
+					"description": "Chop the vegetables with a partner and take turns stirring the pot.",
+					"image": {
+						"assetId": "@media:charity-hands",
+						"alt": "Two volunteers passing a crate of vegetables across a table"
+					}
+				},
+				{
+					"id": "item-5",
+					"title": "Serve lunch",
+					"description": "Bring the bowls through and pass the bread round.",
+					"image": {
+						"assetId": "@media:charity-meal",
+						"alt": "Neighbours passing bread and ladling out soup at a long table"
+					}
+				},
+				{
+					"id": "item-6",
+					"title": "Wash up",
+					"description": "Take a turn at the sink or help dry the bowls.",
+					"image": {
+						"assetId": "@media:charity-hall",
+						"alt": "A community hall set up for a session, with tables, chairs and a tea urn"
+					}
+				},
+				{
+					"id": "item-7",
+					"title": "Pack up",
+					"description": "Pass the spare vegetables to the next shift and return the key.",
+					"image": {
+						"assetId": "@media:charity-hands",
+						"alt": "Two volunteers passing a crate of vegetables across a table"
+					}
+				}
+			],
+			"startStep": 8,
+			"eyebrow": "Volunteer rota",
+			"heading": "The lunch shift",
+			"lead": "From turning the key at ten to putting the last chair away."
 		}
 	}
 }

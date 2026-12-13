@@ -2,7 +2,7 @@
 	"componentId": "hero.ground",
 	"contractVersion": 1,
 	"name": "Title on the picture’s ground",
-	"description": "A dark opening whose picture has no visible edge: the title stands on the same ground as what is shown. For a plan chalked on a pavement, a table seen from above, or anything photographed on a plain dark surface.",
+	"description": "A title on the same ground as its picture. Fade the empty edge of a wide photograph, such as a plan chalked on paving, or keep the whole picture beside the words.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -101,7 +101,46 @@
 				"assetId": null,
 				"alt": ""
 			},
-			"description": "About 3 to 2, on a plain dark surface that is empty along its left third, where the title stands."
+			"description": "For the faded edge, choose a 3:2 picture with its left third empty. Choose the whole picture for photographs or drawings that need all their edges."
+		},
+		"imageFit": {
+			"type": "enum",
+			"label": "Picture edges",
+			"default": "fade",
+			"options": [
+				{
+					"value": "fade",
+					"label": "Fade the empty edge"
+				},
+				{
+					"value": "whole",
+					"label": "Keep the whole picture"
+				}
+			],
+			"description": "The fade suits an object photographed against a plain ground. Portraits, very wide pictures and pictures without text are always shown whole.",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "tone",
+						"equals": "brand"
+					},
+					"value": "whole"
+				},
+				{
+					"when": {
+						"axis": "tone",
+						"equals": "default"
+					},
+					"value": "whole"
+				},
+				{
+					"when": {
+						"axis": "tone",
+						"equals": "muted"
+					},
+					"value": "whole"
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -292,5 +331,25 @@
 		}
 	},
 	"handles": [],
-	"variantAxes": {}
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "inverse",
+			"options": {
+				"inverse": {
+					"label": "Dark"
+				},
+				"brand": {
+					"label": "Brand colour"
+				},
+				"default": {
+					"label": "Page background"
+				},
+				"muted": {
+					"label": "Soft background"
+				}
+			}
+		}
+	}
 }

@@ -29,6 +29,7 @@
 		variant_layout = 'default',
 		variant_frame = 'plain',
 		variant_width = 'content',
+		variant_fit = 'cover',
 		so_text,
 		so_editing,
 		so_o = undefined,
@@ -63,6 +64,7 @@
 		`hero--layout-${variant_layout}`,
 		`hero--frame-${variant_frame}`,
 		`hero--width-${variant_width}`,
+		`hero--fit-${variant_fit}`,
 		so_o?.root,
 		className
 	]}
@@ -102,20 +104,20 @@
 			</div>
 		{/if}
 		{#if hasFigure}
-		<figure class={['hero__figure', so_o?.figure]}>
-			{#if variant_frame === 'window' && has(frameTitle)}
-				<p data-so-text={so_text?.('frameTitle')} class={['hero__frame-title', so_o?.frameTitle]}>{frameTitle}</p>
-			{/if}
-			<div class={['hero__frame', so_o?.frame]}>
-				<SoImage {image} eager={so_eager} sizes={sizes} class={['hero__media', so_o?.media]} />
-			</div>
-			{#if has(captionTitle) || has(caption)}
-				<figcaption class={['hero__caption', so_o?.label]}>
-					{#if has(captionTitle)}<SoLink data-so-text={so_text?.('captionTitle')} link={captionLink} appearance="plain" class={['hero__work', so_o?.captionTitle]}>{captionTitle}</SoLink>{/if}
-					{#if has(caption)}<span data-so-text={so_text?.('caption')} class={['hero__note', so_o?.caption]}>{caption}</span>{/if}
-				</figcaption>
-			{/if}
-		</figure>
+			<figure class={['hero__figure', so_o?.figure]}>
+				{#if variant_frame === 'window' && has(image) && has(frameTitle)}
+					<p data-so-text={so_text?.('frameTitle')} class={['hero__frame-title', so_o?.frameTitle]}>{frameTitle}</p>
+				{/if}
+				<div class={['hero__frame', so_o?.frame]}>
+					<SoImage {image} eager={so_eager} sizes={sizes} class={['hero__media', so_o?.media]} />
+				</div>
+				{#if has(image) && (has(captionTitle) || has(caption))}
+					<figcaption class={['hero__caption', so_o?.label]}>
+						{#if has(captionTitle)}<SoLink data-so-text={so_text?.('captionTitle')} link={captionLink} appearance="plain" class={['hero__work', so_o?.captionTitle]}>{captionTitle}</SoLink>{/if}
+						{#if has(caption)}<span data-so-text={so_text?.('caption')} class={['hero__note', so_o?.caption]}>{caption}</span>{/if}
+					</figcaption>
+				{/if}
+			</figure>
 		{/if}
 	</div>
 </section>
@@ -183,6 +185,7 @@
 		color: var(--hero-muted);
 	}
 	.hero__heading {
+		text-wrap: balance;
 		max-width: 20em;
 		font-family: var(--so-text-display-family);
 		font-size: var(--so-text-display-size);
@@ -201,6 +204,8 @@
 		color: var(--hero-muted);
 	}
 	.hero__actions {
+		min-width: 0;
+		max-width: 100%;
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
@@ -222,9 +227,7 @@
 		font-weight: var(--so-text-small-weight);
 		letter-spacing: var(--so-text-small-tracking);
 		color: var(--hero-muted);
-	}
-	.hero__frame-title {
-		margin-block-end: var(--so-space-sm);
+		margin-block-end: var(--so-space-xs);
 	}
 	/* The label: the work's name in the page's ink, a link when it leads somewhere, then what it is in the quiet one. */
 	.hero__caption {
@@ -232,7 +235,7 @@
 		flex-wrap: wrap;
 		align-items: baseline;
 		gap: 0 var(--so-space-md);
-		margin-block-start: var(--so-space-sm);
+		margin-block-start: var(--so-space-xs);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -248,15 +251,19 @@
 	:where(.hero--tone-inverse .hero__caption) :global(.hero__work) {
 		color: var(--so-color-on-inverse);
 	}
-	/* A link's target is 44px tall without moving the line it stands on. */
+	/* The arrow stays with the work's name even if the name wraps. */
 	:where(.hero__caption) :global(.hero__work:where(a)) {
-		padding-block: 0.75rem;
-		margin-block: -0.75rem;
+		display: inline-flex;
+		align-items: center;
+		gap: var(--so-space-xs);
+		min-width: min(100%, 44px);
+		min-height: 44px;
+		max-width: 100%;
 	}
 	:where(.hero__caption) :global(.hero__work:where(a))::after {
 		content: '→';
 		content: '→' / '';
-		margin-inline-start: 0.4em;
+		flex: none;
 	}
 	:where(.hero__caption) :global(.hero__work:where(a:dir(rtl)))::after {
 		content: '←';
@@ -269,15 +276,23 @@
 			text-underline-offset: 0.25em;
 		}
 	}
+	.hero__caption:where(:has(:global(a.hero__work))) {
+		margin-block-start: 0;
+	}
 	.hero__note {
 		max-width: 40em;
 	}
 	/* The Frame part is the slot the picture fills: 3:2 on a phone, 2:1 from tablet up, so nothing shifts as it loads. */
 	.hero__frame {
+		overflow: clip;
 		aspect-ratio: 3 / 2;
 		object-fit: cover;
 		background: var(--so-color-surface-alt);
 		border-radius: var(--so-radius-picture, var(--so-radius-sm));
+	}
+	.hero__frame:where(.hero--fit-contain *) {
+		object-fit: contain;
+		background: var(--so-color-mat, var(--so-color-surface-alt));
 	}
 	:where(.hero__frame) :global(.hero__media) {
 		display: block;
@@ -368,20 +383,27 @@
 		:where(.hero__intro:not(:has(.hero__title))) .hero__copy {
 			grid-column: 1 / -1;
 		}
+		:where(.hero__intro:not(:has(.hero__lead, :global(.hero__action)))) .hero__title {
+			grid-column: 1 / -1;
+		}
 		/* Beside the heading, the statement and its actions share the line the heading ends on. */
 		@media (min-width: 1024px) {
 			:where(.hero:not(.hero--layout-centered)) .hero__copy {
 				flex-direction: row;
+				flex-wrap: wrap;
 				align-items: end;
 				justify-content: space-between;
-				gap: var(--so-space-xl);
+				gap: var(--so-space-md) var(--so-space-xl);
+			}
+			/* Keep a readable measure. Actions that need more space follow on their own line. */
+			:where(.hero:not(.hero--layout-centered)) .hero__lead {
+				flex: 1 1 14em;
+				min-width: 0;
+				text-box: trim-end cap alphabetic;
 			}
 			:where(.hero:not(.hero--layout-centered)) .hero__actions {
-				flex: none;
-				row-gap: 0;
-			}
-			:where(.hero:not(.hero--layout-centered)) .hero__lead {
-				margin-block-end: -0.3em;
+				flex: 0 1 auto;
+				row-gap: var(--so-space-xs);
 			}
 		}
 		/* A line of type alone over a picture from edge to edge: larger, its action at the far end of the same line. */
@@ -396,6 +418,25 @@
 		/* The stacked layout keeps everything in one column, the statement under the heading. */
 		:where(.hero--layout-centered) .hero__copy {
 			max-width: var(--so-container-reading);
+		}
+	}
+	/* SoLink omits an action without a destination. Leave no gap for its empty group. */
+	.hero__actions:where(:not(:has(:global(.hero__action)))) {
+		display: none;
+	}
+	.hero__copy:where(:not(:has(.hero__lead, :global(.hero__action)))),
+	.hero__intro:where(:not(:has(.hero__title, .hero__lead, :global(.hero__action)))),
+	.hero:where(:not(:has(.hero__title, .hero__lead, .hero__figure, :global(.hero__action)))) {
+		display: none;
+	}
+	@media print {
+		/* The introduction can be last on paper. Keep it with its picture
+		   without pulling the following section onto the sheet. */
+		.hero__container {
+			break-inside: avoid;
+		}
+		.hero__intro {
+			break-after: auto;
 		}
 	}
 </style>

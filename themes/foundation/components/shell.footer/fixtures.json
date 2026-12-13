@@ -3591,5 +3591,785 @@
         }
       }
     }
+  },
+  "empty": {
+    "props": { "tagline": "", "siteName": "", "copyright": "", "links": [], "contact": [], "legal": [], "social": [] }
+  },
+  "brand-only": {
+    "props": { "tagline": "", "siteName": "Studio", "copyright": "", "links": [], "contact": [], "legal": [], "social": [] }
+  },
+  "one-item": {
+    "props": {
+      "tagline": "",
+      "siteName": "",
+      "copyright": "",
+      "links": [ { "id": "l1", "label": "Rooms", "link": { "type": "url", "target": "https://example.com/rooms" } } ],
+      "contact": [],
+      "legal": [],
+      "social": []
+    }
+  },
+  "contact-only": {
+    "props": {
+      "tagline": "",
+      "siteName": "",
+      "copyright": "",
+      "links": [],
+      "contact": [
+        { "id": "l1", "label": "studio@example.com", "link": { "type": "email", "target": "studio@example.com" } },
+        { "id": "l2", "label": "+1 555 0134", "link": { "type": "tel", "target": "+15550134" } },
+        { "id": "l3", "label": "16 Birch Grove", "link": { "type": "none", "target": "" } }
+      ],
+      "legal": [],
+      "social": []
+    },
+    "variants": { "tone": "light" }
+  },
+  "legal-only": {
+    "props": {
+      "tagline": "",
+      "siteName": "",
+      "copyright": "",
+      "links": [],
+      "contact": [],
+      "legal": [
+        { "id": "l1", "label": "Privacy", "link": { "type": "url", "target": "https://example.com/privacy" } },
+        { "id": "l2", "label": "Terms", "link": { "type": "url", "target": "https://example.com/terms" } },
+        { "id": "l3", "label": "Accessibility", "link": { "type": "url", "target": "https://example.com/accessibility" } },
+        { "id": "l4", "label": "Delivery", "link": { "type": "url", "target": "https://example.com/delivery" } },
+        { "id": "l5", "label": "Returns", "link": { "type": "url", "target": "https://example.com/returns" } },
+        { "id": "l6", "label": "Cookies", "link": { "type": "url", "target": "https://example.com/cookies" } }
+      ],
+      "social": []
+    }
+  },
+  "newsletter-only": {
+    "props": { "tagline": "", "siteName": "", "copyright": "", "links": [], "contact": [], "legal": [], "social": [] },
+    "slots": {
+      "newsletter": [
+        {
+          "component": "block.signup",
+          "props": {
+            "heading": "An occasional letter from the workshop",
+            "lead": "",
+            "privacyNotice": [ "We use your email only to send the letter. You can unsubscribe at any time." ]
+          },
+          "variants": { "tone": "default" }
+        }
+      ]
+    }
+  },
+  "minimal-empty": {
+    "props": {
+      "tagline": "",
+      "siteName": "",
+      "copyright": "",
+      "links": [],
+      "contact": [
+        { "id": "l1", "label": "studio@example.com", "link": { "type": "email", "target": "studio@example.com" } },
+        { "id": "l2", "label": "+1 555 0134", "link": { "type": "tel", "target": "+15550134" } },
+        { "id": "l3", "label": "16 Birch Grove", "link": { "type": "none", "target": "" } }
+      ],
+      "legal": [],
+      "social": []
+    },
+    "variants": { "layout": "minimal" }
+  },
+  "sparse-brand": {
+    "props": {
+      "tagline": "Rooms for living and working in.",
+      "siteName": "",
+      "copyright": "",
+      "links": [
+        { "id": "l1", "label": "Rooms", "link": { "type": "url", "target": "https://example.com/rooms" } },
+        { "id": "l2", "label": "Visits", "link": { "type": "url", "target": "https://example.com/visits" } },
+        { "id": "l3", "label": "Journal", "link": { "type": "url", "target": "https://example.com/journal" } }
+      ],
+      "contact": [
+        { "id": "l1", "label": "studio@example.com", "link": { "type": "email", "target": "studio@example.com" } },
+        { "id": "l2", "label": "+1 555 0134", "link": { "type": "tel", "target": "+15550134" } },
+        { "id": "l3", "label": "16 Birch Grove", "link": { "type": "none", "target": "" } }
+      ],
+      "legal": [],
+      "social": []
+    }
+  },
+  "no-brand": {
+    "props": {
+      "tagline": "",
+      "siteName": "",
+      "copyright": "",
+      "links": [
+        { "id": "l1", "label": "Rooms", "link": { "type": "url", "target": "https://example.com/rooms" } },
+        { "id": "l2", "label": "Visits", "link": { "type": "url", "target": "https://example.com/visits" } },
+        { "id": "l3", "label": "Journal", "link": { "type": "url", "target": "https://example.com/journal" } }
+      ],
+      "contact": [
+        { "id": "l1", "label": "studio@example.com", "link": { "type": "email", "target": "studio@example.com" } },
+        { "id": "l2", "label": "+1 555 0134", "link": { "type": "tel", "target": "+15550134" } },
+        { "id": "l3", "label": "16 Birch Grove", "link": { "type": "none", "target": "" } }
+      ],
+      "legal": [
+        { "id": "l1", "label": "Privacy", "link": { "type": "url", "target": "https://example.com/privacy" } },
+        { "id": "l2", "label": "Terms", "link": { "type": "url", "target": "https://example.com/terms" } },
+        { "id": "l3", "label": "Accessibility", "link": { "type": "url", "target": "https://example.com/accessibility" } },
+        { "id": "l4", "label": "Delivery", "link": { "type": "url", "target": "https://example.com/delivery" } },
+        { "id": "l5", "label": "Returns", "link": { "type": "url", "target": "https://example.com/returns" } },
+        { "id": "l6", "label": "Cookies", "link": { "type": "url", "target": "https://example.com/cookies" } }
+      ],
+      "social": []
+    }
+  },
+  "light": {
+    "props": {
+      "links": [
+        { "id": "l1", "label": "Rooms", "link": { "type": "url", "target": "https://example.com/rooms" } },
+        { "id": "l2", "label": "Visits", "link": { "type": "url", "target": "https://example.com/visits" } },
+        { "id": "l3", "label": "Journal", "link": { "type": "url", "target": "https://example.com/journal" } }
+      ],
+      "social": [
+        {
+          "id": "s1",
+          "icon": "instagram",
+          "label": "Studio on Instagram",
+          "link": { "type": "url", "target": "https://example.com/instagram" }
+        },
+        {
+          "id": "s2",
+          "icon": "facebook",
+          "label": "Studio on Facebook",
+          "link": { "type": "url", "target": "https://example.com/facebook" }
+        },
+        {
+          "id": "s3",
+          "icon": "youtube",
+          "label": "Studio on YouTube",
+          "link": { "type": "url", "target": "https://example.com/youtube" }
+        }
+      ],
+      "legal": [
+        { "id": "l1", "label": "Privacy", "link": { "type": "url", "target": "https://example.com/privacy" } },
+        { "id": "l2", "label": "Terms", "link": { "type": "url", "target": "https://example.com/terms" } },
+        { "id": "l3", "label": "Accessibility", "link": { "type": "url", "target": "https://example.com/accessibility" } }
+      ]
+    },
+    "variants": { "tone": "light" }
+  },
+  "full": {
+    "props": {
+      "links": [
+        { "id": "l1", "label": "Rooms", "link": { "type": "url", "target": "https://example.com/rooms" } },
+        { "id": "l2", "label": "Visits", "link": { "type": "url", "target": "https://example.com/visits" } },
+        { "id": "l3", "label": "Journal", "link": { "type": "url", "target": "https://example.com/journal" } }
+      ],
+      "contact": [
+        { "id": "l1", "label": "studio@example.com", "link": { "type": "email", "target": "studio@example.com" } },
+        { "id": "l2", "label": "+1 555 0134", "link": { "type": "tel", "target": "+15550134" } },
+        { "id": "l3", "label": "16 Birch Grove", "link": { "type": "none", "target": "" } }
+      ],
+      "social": [
+        {
+          "id": "s1",
+          "icon": "instagram",
+          "label": "Studio on Instagram",
+          "link": { "type": "url", "target": "https://example.com/instagram" }
+        },
+        {
+          "id": "s2",
+          "icon": "facebook",
+          "label": "Studio on Facebook",
+          "link": { "type": "url", "target": "https://example.com/facebook" }
+        },
+        {
+          "id": "s3",
+          "icon": "youtube",
+          "label": "Studio on YouTube",
+          "link": { "type": "url", "target": "https://example.com/youtube" }
+        },
+        {
+          "id": "s4",
+          "icon": "tiktok",
+          "label": "Studio on TikTok",
+          "link": { "type": "url", "target": "https://example.com/tiktok" }
+        }
+      ],
+      "legal": [
+        { "id": "l1", "label": "Privacy", "link": { "type": "url", "target": "https://example.com/privacy" } },
+        { "id": "l2", "label": "Terms", "link": { "type": "url", "target": "https://example.com/terms" } }
+      ]
+    },
+    "slots": {
+      "newsletter": [
+        {
+          "component": "block.signup",
+          "props": {
+            "heading": "An occasional letter from the workshop",
+            "lead": "",
+            "privacyNotice": [ "We use your email only to send the letter. You can unsubscribe at any time." ]
+          },
+          "variants": { "tone": "default" }
+        }
+      ]
+    }
+  },
+  "max-items": {
+    "props": {
+      "links": [
+        { "id": "l1", "label": "Studio", "link": { "type": "url", "target": "https://example.com/studio" }, "column": "1" },
+        { "id": "l2", "label": "Our people", "link": { "type": "url", "target": "https://example.com/our-people" }, "column": "1" },
+        { "id": "l3", "label": "Jobs", "link": { "type": "url", "target": "https://example.com/jobs" }, "column": "1" },
+        { "id": "l4", "label": "Materials", "link": { "type": "url", "target": "https://example.com/materials" }, "column": "1" },
+        { "id": "l5", "label": "Sourcing", "link": { "type": "url", "target": "https://example.com/sourcing" }, "column": "1" },
+        { "id": "l6", "label": "Press", "link": { "type": "url", "target": "https://example.com/press" }, "column": "1" },
+        { "id": "l7", "label": "Events", "link": { "type": "url", "target": "https://example.com/events" }, "column": "1" },
+        { "id": "l8", "label": "Contact", "link": { "type": "url", "target": "https://example.com/contact" }, "column": "1" },
+        { "id": "l9", "label": "Kitchens", "link": { "type": "url", "target": "https://example.com/kitchens" }, "column": "2" },
+        { "id": "l10", "label": "Bedrooms", "link": { "type": "url", "target": "https://example.com/bedrooms" }, "column": "2" },
+        { "id": "l11", "label": "Workspaces", "link": { "type": "url", "target": "https://example.com/workspaces" }, "column": "2" },
+        { "id": "l12", "label": "Libraries", "link": { "type": "url", "target": "https://example.com/libraries" }, "column": "2" },
+        {
+          "id": "l13",
+          "label": "Dressing rooms",
+          "link": { "type": "url", "target": "https://example.com/dressing-rooms" },
+          "column": "2"
+        },
+        { "id": "l14", "label": "Bathrooms", "link": { "type": "url", "target": "https://example.com/bathrooms" }, "column": "2" },
+        { "id": "l15", "label": "Gardens", "link": { "type": "url", "target": "https://example.com/gardens" }, "column": "2" },
+        { "id": "l16", "label": "Whole homes", "link": { "type": "url", "target": "https://example.com/whole-homes" }, "column": "2" },
+        { "id": "l17", "label": "First visit", "link": { "type": "url", "target": "https://example.com/first-visit" }, "column": "3" },
+        { "id": "l18", "label": "How we work", "link": { "type": "url", "target": "https://example.com/how-we-work" }, "column": "3" },
+        { "id": "l19", "label": "Planning", "link": { "type": "url", "target": "https://example.com/planning" }, "column": "3" },
+        {
+          "id": "l20",
+          "label": "Installation",
+          "link": { "type": "url", "target": "https://example.com/installation" },
+          "column": "3"
+        },
+        { "id": "l21", "label": "Site visits", "link": { "type": "url", "target": "https://example.com/site-visits" }, "column": "3" },
+        { "id": "l22", "label": "Trade", "link": { "type": "url", "target": "https://example.com/trade" }, "column": "3" },
+        { "id": "l23", "label": "Questions", "link": { "type": "url", "target": "https://example.com/questions" }, "column": "3" },
+        { "id": "l24", "label": "Pricing", "link": { "type": "url", "target": "https://example.com/pricing" }, "column": "3" },
+        { "id": "l25", "label": "News", "link": { "type": "url", "target": "https://example.com/news" }, "column": "4" },
+        {
+          "id": "l26",
+          "label": "Latest issue",
+          "link": { "type": "url", "target": "https://example.com/latest-issue" },
+          "column": "4"
+        },
+        {
+          "id": "l27",
+          "label": "About the journal",
+          "link": { "type": "url", "target": "https://example.com/about-the-journal" },
+          "column": "4"
+        },
+        { "id": "l28", "label": "Subscribe", "link": { "type": "url", "target": "https://example.com/subscribe" }, "column": "4" },
+        { "id": "l29", "label": "Contribute", "link": { "type": "url", "target": "https://example.com/contribute" }, "column": "4" },
+        { "id": "l30", "label": "Corrections", "link": { "type": "url", "target": "https://example.com/corrections" }, "column": "4" },
+        { "id": "l31", "label": "Past issues", "link": { "type": "url", "target": "https://example.com/past-issues" }, "column": "4" },
+        { "id": "l32", "label": "Topics", "link": { "type": "url", "target": "https://example.com/topics" }, "column": "4" }
+      ],
+      "linksHeading": "About",
+      "links2Heading": "Projects",
+      "links3Heading": "Services",
+      "links4Heading": "Journal",
+      "contact": [
+        { "id": "l1", "label": "studio@example.com", "link": { "type": "email", "target": "studio@example.com" } },
+        { "id": "l2", "label": "+1 555 0134", "link": { "type": "tel", "target": "+15550134" } },
+        { "id": "l3", "label": "16 Birch Grove", "link": { "type": "none", "target": "" } },
+        { "id": "l4", "label": "Millbrook", "link": { "type": "none", "target": "" } },
+        { "id": "l5", "label": "Monday to Friday", "link": { "type": "none", "target": "" } },
+        { "id": "l6", "label": "9 am to 5 pm", "link": { "type": "none", "target": "" } },
+        { "id": "l7", "label": "Step-free entrance", "link": { "type": "url", "target": "https://example.com/access" } },
+        { "id": "l8", "label": "Directions", "link": { "type": "url", "target": "https://example.com/visit" } }
+      ],
+      "social": [
+        {
+          "id": "s1",
+          "icon": "instagram",
+          "label": "Studio on Instagram",
+          "link": { "type": "url", "target": "https://example.com/instagram" }
+        },
+        {
+          "id": "s2",
+          "icon": "facebook",
+          "label": "Studio on Facebook",
+          "link": { "type": "url", "target": "https://example.com/facebook" }
+        },
+        {
+          "id": "s3",
+          "icon": "youtube",
+          "label": "Studio on YouTube",
+          "link": { "type": "url", "target": "https://example.com/youtube" }
+        },
+        {
+          "id": "s4",
+          "icon": "tiktok",
+          "label": "Studio on TikTok",
+          "link": { "type": "url", "target": "https://example.com/tiktok" }
+        },
+        {
+          "id": "s5",
+          "icon": "bluesky",
+          "label": "Studio on Bluesky",
+          "link": { "type": "url", "target": "https://example.com/bluesky" }
+        },
+        {
+          "id": "s6",
+          "icon": "threads",
+          "label": "Studio on Threads",
+          "link": { "type": "url", "target": "https://example.com/threads" }
+        },
+        {
+          "id": "s7",
+          "icon": "mastodon",
+          "label": "Studio on Mastodon",
+          "link": { "type": "url", "target": "https://example.com/mastodon" }
+        },
+        {
+          "id": "s8",
+          "icon": "discord",
+          "label": "Studio on Discord",
+          "link": { "type": "url", "target": "https://example.com/discord" }
+        },
+        {
+          "id": "s9",
+          "icon": "whatsapp",
+          "label": "Studio on WhatsApp",
+          "link": { "type": "url", "target": "https://example.com/whatsapp" }
+        },
+        {
+          "id": "s10",
+          "icon": "pinterest",
+          "label": "Studio on Pinterest",
+          "link": { "type": "url", "target": "https://example.com/pinterest" }
+        },
+        {
+          "id": "s11",
+          "icon": "spotify",
+          "label": "Studio on Spotify",
+          "link": { "type": "url", "target": "https://example.com/spotify" }
+        },
+        { "id": "s12", "icon": "rss", "label": "Studio on RSS", "link": { "type": "url", "target": "https://example.com/rss" } }
+      ],
+      "legal": [
+        { "id": "l1", "label": "Privacy", "link": { "type": "url", "target": "https://example.com/privacy" } },
+        { "id": "l2", "label": "Terms", "link": { "type": "url", "target": "https://example.com/terms" } },
+        { "id": "l3", "label": "Accessibility", "link": { "type": "url", "target": "https://example.com/accessibility" } },
+        { "id": "l4", "label": "Delivery", "link": { "type": "url", "target": "https://example.com/delivery" } },
+        { "id": "l5", "label": "Returns", "link": { "type": "url", "target": "https://example.com/returns" } },
+        { "id": "l6", "label": "Cookies", "link": { "type": "url", "target": "https://example.com/cookies" } }
+      ]
+    }
+  },
+  "max-single-column": {
+    "props": {
+      "links": [
+        { "id": "l1", "label": "Studio", "link": { "type": "url", "target": "https://example.com/studio" } },
+        { "id": "l2", "label": "Our people", "link": { "type": "url", "target": "https://example.com/our-people" } },
+        { "id": "l3", "label": "Jobs", "link": { "type": "url", "target": "https://example.com/jobs" } },
+        { "id": "l4", "label": "Materials", "link": { "type": "url", "target": "https://example.com/materials" } },
+        { "id": "l5", "label": "Sourcing", "link": { "type": "url", "target": "https://example.com/sourcing" } },
+        { "id": "l6", "label": "Press", "link": { "type": "url", "target": "https://example.com/press" } },
+        { "id": "l7", "label": "Events", "link": { "type": "url", "target": "https://example.com/events" } },
+        { "id": "l8", "label": "Contact", "link": { "type": "url", "target": "https://example.com/contact" } },
+        { "id": "l9", "label": "Kitchens", "link": { "type": "url", "target": "https://example.com/kitchens" } },
+        { "id": "l10", "label": "Bedrooms", "link": { "type": "url", "target": "https://example.com/bedrooms" } },
+        { "id": "l11", "label": "Workspaces", "link": { "type": "url", "target": "https://example.com/workspaces" } },
+        { "id": "l12", "label": "Libraries", "link": { "type": "url", "target": "https://example.com/libraries" } },
+        { "id": "l13", "label": "Dressing rooms", "link": { "type": "url", "target": "https://example.com/dressing-rooms" } },
+        { "id": "l14", "label": "Bathrooms", "link": { "type": "url", "target": "https://example.com/bathrooms" } },
+        { "id": "l15", "label": "Gardens", "link": { "type": "url", "target": "https://example.com/gardens" } },
+        { "id": "l16", "label": "Whole homes", "link": { "type": "url", "target": "https://example.com/whole-homes" } },
+        { "id": "l17", "label": "First visit", "link": { "type": "url", "target": "https://example.com/first-visit" } },
+        { "id": "l18", "label": "How we work", "link": { "type": "url", "target": "https://example.com/how-we-work" } },
+        { "id": "l19", "label": "Planning", "link": { "type": "url", "target": "https://example.com/planning" } },
+        { "id": "l20", "label": "Installation", "link": { "type": "url", "target": "https://example.com/installation" } },
+        { "id": "l21", "label": "Site visits", "link": { "type": "url", "target": "https://example.com/site-visits" } },
+        { "id": "l22", "label": "Trade", "link": { "type": "url", "target": "https://example.com/trade" } },
+        { "id": "l23", "label": "Questions", "link": { "type": "url", "target": "https://example.com/questions" } },
+        { "id": "l24", "label": "Pricing", "link": { "type": "url", "target": "https://example.com/pricing" } },
+        { "id": "l25", "label": "News", "link": { "type": "url", "target": "https://example.com/news" } },
+        { "id": "l26", "label": "Latest issue", "link": { "type": "url", "target": "https://example.com/latest-issue" } },
+        { "id": "l27", "label": "About the journal", "link": { "type": "url", "target": "https://example.com/about-the-journal" } },
+        { "id": "l28", "label": "Subscribe", "link": { "type": "url", "target": "https://example.com/subscribe" } },
+        { "id": "l29", "label": "Contribute", "link": { "type": "url", "target": "https://example.com/contribute" } },
+        { "id": "l30", "label": "Corrections", "link": { "type": "url", "target": "https://example.com/corrections" } },
+        { "id": "l31", "label": "Past issues", "link": { "type": "url", "target": "https://example.com/past-issues" } },
+        { "id": "l32", "label": "Topics", "link": { "type": "url", "target": "https://example.com/topics" } }
+      ],
+      "contact": []
+    },
+    "variants": { "tone": "light" }
+  },
+  "minimal-all": {
+    "props": {
+      "links": [
+        { "id": "l1", "label": "Rooms", "link": { "type": "url", "target": "https://example.com/rooms" } },
+        { "id": "l2", "label": "Visits", "link": { "type": "url", "target": "https://example.com/visits" } },
+        { "id": "l3", "label": "Journal", "link": { "type": "url", "target": "https://example.com/journal" } }
+      ],
+      "contact": [
+        { "id": "l1", "label": "studio@example.com", "link": { "type": "email", "target": "studio@example.com" } },
+        { "id": "l2", "label": "+1 555 0134", "link": { "type": "tel", "target": "+15550134" } },
+        { "id": "l3", "label": "16 Birch Grove", "link": { "type": "none", "target": "" } }
+      ],
+      "social": [
+        {
+          "id": "s1",
+          "icon": "instagram",
+          "label": "Studio on Instagram",
+          "link": { "type": "url", "target": "https://example.com/instagram" }
+        },
+        {
+          "id": "s2",
+          "icon": "facebook",
+          "label": "Studio on Facebook",
+          "link": { "type": "url", "target": "https://example.com/facebook" }
+        },
+        {
+          "id": "s3",
+          "icon": "youtube",
+          "label": "Studio on YouTube",
+          "link": { "type": "url", "target": "https://example.com/youtube" }
+        },
+        {
+          "id": "s4",
+          "icon": "tiktok",
+          "label": "Studio on TikTok",
+          "link": { "type": "url", "target": "https://example.com/tiktok" }
+        }
+      ],
+      "legal": [
+        { "id": "l1", "label": "Privacy", "link": { "type": "url", "target": "https://example.com/privacy" } },
+        { "id": "l2", "label": "Terms", "link": { "type": "url", "target": "https://example.com/terms" } },
+        { "id": "l3", "label": "Accessibility", "link": { "type": "url", "target": "https://example.com/accessibility" } },
+        { "id": "l4", "label": "Delivery", "link": { "type": "url", "target": "https://example.com/delivery" } },
+        { "id": "l5", "label": "Returns", "link": { "type": "url", "target": "https://example.com/returns" } },
+        { "id": "l6", "label": "Cookies", "link": { "type": "url", "target": "https://example.com/cookies" } }
+      ],
+      "tagline": "A room and a garden at a time."
+    },
+    "variants": { "layout": "minimal", "tone": "light" }
+  },
+  "logo-unnamed": {
+    "props": {
+      "tagline": "",
+      "siteName": "",
+      "copyright": "",
+      "links": [
+        { "id": "l1", "label": "Rooms", "link": { "type": "url", "target": "https://example.com/rooms" } },
+        { "id": "l2", "label": "Visits", "link": { "type": "url", "target": "https://example.com/visits" } },
+        { "id": "l3", "label": "Journal", "link": { "type": "url", "target": "https://example.com/journal" } }
+      ],
+      "contact": [],
+      "legal": [],
+      "social": [],
+      "showLogo": true,
+      "logo": { "assetId": "@media:studio", "alt": "Mill House" },
+      "showSiteName": false
+    }
+  },
+  "logo-missing": {
+    "props": {
+      "showLogo": true,
+      "logo": { "assetId": null, "alt": "" },
+      "showSiteName": false,
+      "links": [
+        { "id": "l1", "label": "Rooms", "link": { "type": "url", "target": "https://example.com/rooms" } },
+        { "id": "l2", "label": "Visits", "link": { "type": "url", "target": "https://example.com/visits" } },
+        { "id": "l3", "label": "Journal", "link": { "type": "url", "target": "https://example.com/journal" } }
+      ]
+    }
+  },
+  "unlinked": {
+    "props": {
+      "social": [ { "id": "l1", "label": "Studio on Instagram", "link": { "type": "none", "target": "" }, "icon": "instagram" } ],
+      "links": [
+        { "id": "l1", "label": "Visits", "link": { "type": "none", "target": "" } },
+        { "id": "l2", "label": "Projects", "link": { "type": "none", "target": "" } }
+      ],
+      "legal": [
+        { "id": "l1", "label": "Terms", "link": { "type": "none", "target": "" } },
+        { "id": "l2", "label": "Privacy", "link": { "type": "none", "target": "" } }
+      ]
+    }
+  },
+  "blank-labels": {
+    "props": {
+      "links": [
+        { "id": "l1", "label": "", "link": { "type": "url", "target": "https://example.com/" } },
+        { "id": "l2", "label": "  ", "link": { "type": "url", "target": "https://example.com/--" } },
+        { "id": "l3", "label": "Work", "link": { "type": "url", "target": "https://example.com/work" } }
+      ],
+      "contact": [
+        { "id": "l1", "label": "", "link": { "type": "tel", "target": "+15550134" } },
+        { "id": "l2", "label": " ", "link": { "type": "none", "target": "" } }
+      ],
+      "legal": [ { "id": "l1", "label": "", "link": { "type": "url", "target": "https://example.com/" } } ]
+    }
+  },
+  "columns-compact": {
+    "props": {
+      "links": [
+        { "id": "l1", "label": "One", "link": { "type": "url", "target": "https://example.com/one" }, "column": "2" },
+        { "id": "l2", "label": "Two", "link": { "type": "url", "target": "https://example.com/two" }, "column": "4" }
+      ],
+      "links2Heading": "Places",
+      "links4Heading": "Work",
+      "contact": []
+    }
+  },
+  "unbroken": {
+    "props": {
+      "siteName": "WorkroomDesignAndArchitectureCollective",
+      "tagline": "WorkroomDesignAndArchitectureCollective",
+      "links": [
+        {
+          "id": "l1",
+          "label": "WorkroomDesignAndArchitectureCollective",
+          "link": { "type": "url", "target": "https://example.com/workroomdesignandarchitecturecollective" }
+        },
+        { "id": "l2", "label": "Prices", "link": { "type": "url", "target": "https://example.com/prices" }, "column": "2" },
+        { "id": "l3", "label": "Gallery", "link": { "type": "url", "target": "https://example.com/gallery" }, "column": "3" },
+        { "id": "l4", "label": "Contact", "link": { "type": "url", "target": "https://example.com/contact" }, "column": "4" }
+      ],
+      "contact": [
+        {
+          "id": "l1",
+          "label": "visit.the.studio.by.appointment.only@example.com",
+          "link": { "type": "email", "target": "visit.the.studio.by.appointment.only@example.com" }
+        }
+      ],
+      "legal": [
+        {
+          "id": "l1",
+          "label": "WorkroomDesignAndArchitectureCollective",
+          "link": { "type": "url", "target": "https://example.com/workroomdesignandarchitecturecollective" }
+        }
+      ],
+      "copyright": "© {year} WorkroomDesignAndArchitectureCollective"
+    }
+  },
+  "long-legal": {
+    "props": {
+      "copyright": "© {year} The Millbrook Architecture and Interior Design Partnership, registered in Millbrook. All rights reserved.",
+      "legal": [
+        { "id": "l1", "label": "Privacy", "link": { "type": "url", "target": "https://example.com/privacy" } },
+        { "id": "l2", "label": "Terms", "link": { "type": "url", "target": "https://example.com/terms" } },
+        { "id": "l3", "label": "Accessibility", "link": { "type": "url", "target": "https://example.com/accessibility" } },
+        { "id": "l4", "label": "Delivery", "link": { "type": "url", "target": "https://example.com/delivery" } },
+        { "id": "l5", "label": "Returns", "link": { "type": "url", "target": "https://example.com/returns" } },
+        { "id": "l6", "label": "Cookies", "link": { "type": "url", "target": "https://example.com/cookies" } }
+      ]
+    }
+  },
+  "rtl-columns": {
+    "lang": "ar",
+    "props": {
+      "siteName": "غرف ومنازل",
+      "tagline": "تصميم للمنازل ومساحات العمل الصغيرة",
+      "linksHeading": "المشاريع",
+      "links2Heading": "الخدمات",
+      "links3Heading": "عن الاستوديو",
+      "links": [
+        { "id": "l1", "label": "غرف المعيشة", "link": { "type": "url", "target": "https://example.com/غرف-المعيشة" } },
+        { "id": "l2", "label": "المطابخ", "link": { "type": "url", "target": "https://example.com/المطابخ" } },
+        { "id": "l3", "label": "استشارة", "link": { "type": "url", "target": "https://example.com/استشارة" }, "column": "2" },
+        { "id": "l4", "label": "التصميم", "link": { "type": "url", "target": "https://example.com/التصميم" }, "column": "2" },
+        { "id": "l5", "label": "فريقنا", "link": { "type": "url", "target": "https://example.com/فريقنا" }, "column": "3" }
+      ],
+      "contactHeading": "تواصل معنا",
+      "contact": [
+        { "id": "l1", "label": "studio@example.com", "link": { "type": "email", "target": "studio@example.com" } },
+        { "id": "l2", "label": "+1 555 0134", "link": { "type": "tel", "target": "+15550134" } }
+      ],
+      "legal": [
+        { "id": "l1", "label": "الخصوصية", "link": { "type": "url", "target": "https://example.com/الخصوصية" } },
+        { "id": "l2", "label": "الشروط", "link": { "type": "url", "target": "https://example.com/الشروط" } }
+      ],
+      "copyright": "© {year} غرف ومنازل",
+      "social": [
+        {
+          "id": "s1",
+          "icon": "instagram",
+          "label": "Studio on Instagram",
+          "link": { "type": "url", "target": "https://example.com/instagram" }
+        },
+        {
+          "id": "s2",
+          "icon": "facebook",
+          "label": "Studio on Facebook",
+          "link": { "type": "url", "target": "https://example.com/facebook" }
+        }
+      ]
+    },
+    "variants": { "tone": "light" }
+  },
+  "current-page": {
+    "props": {
+      "links": [
+        { "id": "l1", "label": "Rooms", "link": { "type": "url", "target": "https://example.com/rooms" } },
+        { "id": "l2", "label": "Visit", "link": { "type": "page", "target": "pg_capture52" } },
+        { "id": "l3", "label": "Contact", "link": { "type": "url", "target": "https://example.com/contact" } }
+      ],
+      "legal": [
+        { "id": "l1", "label": "Privacy", "link": { "type": "url", "target": "https://example.com/privacy" } },
+        { "id": "l2", "label": "Terms", "link": { "type": "url", "target": "https://example.com/terms" } }
+      ]
+    }
+  },
+  "minimal-current": {
+    "props": {
+      "links": [
+        { "id": "l1", "label": "Rooms", "link": { "type": "url", "target": "https://example.com/rooms" } },
+        { "id": "l2", "label": "Visit", "link": { "type": "page", "target": "pg_capture53" } },
+        { "id": "l3", "label": "Contact", "link": { "type": "url", "target": "https://example.com/contact" } }
+      ],
+      "legal": [
+        { "id": "l1", "label": "Privacy", "link": { "type": "url", "target": "https://example.com/privacy" } },
+        { "id": "l2", "label": "Terms", "link": { "type": "url", "target": "https://example.com/terms" } }
+      ]
+    },
+    "variants": { "tone": "light", "layout": "minimal" }
+  },
+  "current-policy": {
+    "props": {
+      "links": [
+        { "id": "l1", "label": "Rooms", "link": { "type": "url", "target": "https://example.com/rooms" } },
+        { "id": "l2", "label": "Visits", "link": { "type": "url", "target": "https://example.com/visits" } },
+        { "id": "l3", "label": "Journal", "link": { "type": "url", "target": "https://example.com/journal" } }
+      ],
+      "legal": [
+        { "id": "l1", "label": "Privacy", "link": { "type": "page", "target": "pg_capture54" } },
+        { "id": "l2", "label": "Cookies", "link": { "type": "url", "target": "https://example.com/cookies" } }
+      ]
+    }
+  },
+  "narrow-columns": {
+    "lang": "ar",
+    "props": {
+      "siteName": "غرف ومنازل",
+      "tagline": "تصميم للمنازل ومساحات العمل الصغيرة",
+      "linksHeading": "المشاريع",
+      "links2Heading": "الخدمات",
+      "links3Heading": "عن الاستوديو",
+      "links": [
+        { "id": "l1", "label": "غرف المعيشة", "link": { "type": "url", "target": "https://example.com/غرف-المعيشة" } },
+        { "id": "l2", "label": "المطابخ", "link": { "type": "url", "target": "https://example.com/المطابخ" } },
+        { "id": "l3", "label": "استشارة", "link": { "type": "url", "target": "https://example.com/استشارة" }, "column": "2" },
+        { "id": "l4", "label": "التصميم", "link": { "type": "url", "target": "https://example.com/التصميم" }, "column": "2" },
+        { "id": "l5", "label": "فريقنا", "link": { "type": "url", "target": "https://example.com/فريقنا" }, "column": "3" }
+      ],
+      "contactHeading": "تواصل معنا",
+      "contact": [
+        { "id": "l1", "label": "studio@example.com", "link": { "type": "email", "target": "studio@example.com" } },
+        { "id": "l2", "label": "+1 555 0134", "link": { "type": "tel", "target": "+15550134" } }
+      ],
+      "legal": [
+        { "id": "l1", "label": "الخصوصية", "link": { "type": "url", "target": "https://example.com/الخصوصية" } },
+        { "id": "l2", "label": "الشروط", "link": { "type": "url", "target": "https://example.com/الشروط" } }
+      ],
+      "copyright": "© {year} غرف ومنازل",
+      "social": [
+        {
+          "id": "s1",
+          "icon": "instagram",
+          "label": "Studio on Instagram",
+          "link": { "type": "url", "target": "https://example.com/instagram" }
+        },
+        {
+          "id": "s2",
+          "icon": "facebook",
+          "label": "Studio on Facebook",
+          "link": { "type": "url", "target": "https://example.com/facebook" }
+        }
+      ]
+    },
+    "overrides": { "container": { "base": { "maxWidth": "23rem" } } }
+  },
+  "narrow-menu": {
+    "props": {
+      "links": [
+        { "id": "l1", "label": "Rooms", "link": { "type": "url", "target": "https://example.com/rooms" } },
+        { "id": "l2", "label": "Visits", "link": { "type": "url", "target": "https://example.com/visits" } },
+        { "id": "l3", "label": "Journal", "link": { "type": "url", "target": "https://example.com/journal" } }
+      ],
+      "contact": [
+        { "id": "l1", "label": "studio@example.com", "link": { "type": "email", "target": "studio@example.com" } },
+        { "id": "l2", "label": "+1 555 0134", "link": { "type": "tel", "target": "+15550134" } },
+        { "id": "l3", "label": "16 Birch Grove", "link": { "type": "none", "target": "" } }
+      ],
+      "social": [
+        {
+          "id": "s1",
+          "icon": "instagram",
+          "label": "Studio on Instagram",
+          "link": { "type": "url", "target": "https://example.com/instagram" }
+        },
+        {
+          "id": "s2",
+          "icon": "facebook",
+          "label": "Studio on Facebook",
+          "link": { "type": "url", "target": "https://example.com/facebook" }
+        },
+        {
+          "id": "s3",
+          "icon": "youtube",
+          "label": "Studio on YouTube",
+          "link": { "type": "url", "target": "https://example.com/youtube" }
+        },
+        {
+          "id": "s4",
+          "icon": "tiktok",
+          "label": "Studio on TikTok",
+          "link": { "type": "url", "target": "https://example.com/tiktok" }
+        }
+      ],
+      "legal": [
+        { "id": "l1", "label": "Privacy", "link": { "type": "url", "target": "https://example.com/privacy" } },
+        { "id": "l2", "label": "Terms", "link": { "type": "url", "target": "https://example.com/terms" } }
+      ]
+    },
+    "overrides": { "container": { "base": { "maxWidth": "23rem" } } }
+  },
+  "empty-rows": {
+    "props": {
+      "tagline": "",
+      "siteName": "",
+      "copyright": "",
+      "links": [],
+      "contact": [ { "id": "c1", "label": " ", "link": { "type": "none", "target": "" } } ],
+      "legal": [ { "id": "l1", "label": "Privacy", "link": { "type": "none", "target": "" } } ],
+      "social": []
+    }
+  },
+  "blank-contact": {
+    "props": {
+      "tagline": "",
+      "siteName": "",
+      "copyright": "© {year} Studio",
+      "links": [],
+      "contact": [ { "id": "c1", "label": " ", "link": { "type": "none", "target": "" } } ],
+      "legal": [ { "id": "l1", "label": "Privacy", "link": { "type": "none", "target": "" } } ],
+      "social": []
+    }
+  },
+  "centered-email": {
+    "props": {
+      "contact": [
+        {
+          "id": "address",
+          "label": "questions-about-the-weekend-preview@example.com",
+          "link": { "type": "email", "target": "questions-about-the-weekend-preview@example.com" }
+        }
+      ],
+      "siteName": "An open notebook",
+      "contactHeading": "",
+      "linksHeading": "",
+      "tagline": "",
+      "copyright": ""
+    },
+    "variants": { "tone": "light" },
+    "overrides": { "linkGroup": { "base": { "align": "center" } }, "root": { "base": { "textAlign": "center" } } }
   }
 }

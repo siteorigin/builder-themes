@@ -22,12 +22,13 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "From the first group to the last",
+			"default": "How children move through our rooms",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -71,6 +72,13 @@
 			"group": "Text",
 			"multiline": true
 		},
+		"showPictures": {
+			"type": "boolean",
+			"label": "Show pictures",
+			"default": true,
+			"description": "Keep the drawings and words but set the photographs aside.",
+			"group": "Groups"
+		},
 		"items": {
 			"type": "list",
 			"label": "Groups",
@@ -89,7 +97,7 @@
 				"title": {
 					"type": "string",
 					"label": "Name",
-					"default": "Next group",
+					"default": "Saplings",
 					"sampleDefault": true
 				},
 				"description": {
@@ -109,7 +117,9 @@
 				"linkLabel": {
 					"type": "string",
 					"label": "Link text",
-					"default": ""
+					"default": "",
+					"description": "An optional invitation such as Visit the Acorns room. When you link the group, the whole area can be pressed.",
+					"maxLength": 72
 				},
 				"link": {
 					"type": "link",
@@ -123,50 +133,51 @@
 			"default": [
 				{
 					"id": "item-1",
-					"label": "First",
 					"title": "Acorns",
-					"description": "Where the youngest start.",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"linkLabel": "",
+					"label": "About 6 to 18 months",
+					"description": "We read on the floor and explore baskets of familiar objects.",
 					"link": {
 						"type": "none",
 						"target": ""
+					},
+					"linkLabel": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
 					}
 				},
 				{
 					"id": "item-2",
-					"label": "Next",
 					"title": "Saplings",
-					"description": "Up on their feet and into everything.",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"linkLabel": "",
+					"label": "About 18 months to 3 years",
+					"description": "Toddlers dig in the mud kitchen and try new words at story time.",
 					"link": {
 						"type": "none",
 						"target": ""
+					},
+					"linkLabel": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
 					}
 				},
 				{
 					"id": "item-3",
-					"label": "Last",
 					"title": "Oaks",
-					"description": "Ready for what comes after.",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"linkLabel": "",
+					"label": "About 3 to 5 years",
+					"description": "We make up games together and practise taking turns.",
 					"link": {
 						"type": "none",
 						"target": ""
+					},
+					"linkLabel": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
 					}
 				}
-			]
+			],
+			"description": "The tree grows across the groups in list order. With one group it is fully grown. A group needs a name, description or link with a label."
 		}
 	},
 	"copyFields": [
@@ -179,6 +190,23 @@
 		"items.image",
 		"items.linkLabel"
 	],
+	"shownWhen": {
+		"items.linkLabel": {
+			"has": [
+				"items.link"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"list",
+					"group",
+					"text",
+					"cue"
+				]
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -445,11 +473,24 @@
 		},
 		"picture": {
 			"nodeId": "picture",
-			"label": "Picture",
+			"label": "Picture frame",
 			"styleControls": [
 				"aspectRatio",
 				"minHeight",
 				"radius"
+			],
+			"list": "items"
+		},
+		"media": {
+			"nodeId": "media",
+			"label": "Picture",
+			"styleControls": [
+				"objectFit",
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			],
 			"list": "items"
 		},
@@ -514,6 +555,81 @@
 			"sizing": "space"
 		}
 	],
-	"variantAxes": {},
-	"examples": []
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "opening",
+			"options": {
+				"opening": {
+					"label": "Page opening"
+				},
+				"page": {
+					"label": "Page"
+				},
+				"muted": {
+					"label": "Soft background"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "Three rooms with an age range and an activity in each",
+			"props": {
+				"heading": "Find your child’s room",
+				"lead": "We start with a visit together before each move.",
+				"items": [
+					{
+						"id": "item-1",
+						"title": "Acorns",
+						"label": "About 6 to 18 months",
+						"description": "We read on the floor and explore baskets of familiar objects.",
+						"link": {
+							"type": "none",
+							"target": ""
+						},
+						"linkLabel": "",
+						"image": {
+							"assetId": null,
+							"alt": ""
+						}
+					},
+					{
+						"id": "item-2",
+						"title": "Saplings",
+						"label": "About 18 months to 3 years",
+						"description": "Toddlers dig in the mud kitchen and try new words at story time.",
+						"link": {
+							"type": "none",
+							"target": ""
+						},
+						"linkLabel": "",
+						"image": {
+							"assetId": null,
+							"alt": ""
+						}
+					},
+					{
+						"id": "item-3",
+						"title": "Oaks",
+						"label": "About 3 to 5 years",
+						"description": "We make up games together and practise taking turns.",
+						"link": {
+							"type": "none",
+							"target": ""
+						},
+						"linkLabel": "",
+						"image": {
+							"assetId": null,
+							"alt": ""
+						}
+					}
+				]
+			}
+		}
+	],
+	"clippedPictures": [
+		"media"
+	]
 }

@@ -2,7 +2,7 @@
 	"componentId": "content.media",
 	"contractVersion": 1,
 	"name": "Content with image",
-	"description": "A picture in a hairline frame with a caption line, beside a heading, text, an optional list of ruled points and up to two actions, the picture placed first or last.",
+	"description": "Set a photograph or document beside a ruled column of text and up to six points. A visitor can open the full image or follow its link. Remove the picture to give the heading its own column.",
 	"category": "content",
 	"tags": [
 		"image",
@@ -27,7 +27,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Work that starts from the business you actually run",
+			"default": "How we get to know your business",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -72,7 +72,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "Before we recommend anything, we spend time in the business: the books, the people and the way decisions get made. Most of what we find is already known inside the firm, but has never been written down in one place."
+							"text": "We follow a recent job from the first enquiry to the invoice. The people who handled it show us where they had to wait, what they needed and who could move it on."
 						}
 					]
 				}
@@ -90,7 +90,8 @@
 					"type": "string",
 					"label": "Point",
 					"default": "A short, specific point",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 500
 				}
 			},
 			"default": [
@@ -112,6 +113,26 @@
 			"group": "Text",
 			"sampleDefault": true
 		},
+		"pointStyle": {
+			"type": "enum",
+			"label": "Point markers",
+			"default": "check",
+			"options": [
+				{
+					"value": "check",
+					"label": "Ticks"
+				},
+				{
+					"value": "number",
+					"label": "Numbers"
+				},
+				{
+					"value": "plain",
+					"label": "Rules only"
+				}
+			],
+			"group": "Text"
+		},
 		"image": {
 			"type": "image",
 			"label": "Image",
@@ -119,20 +140,89 @@
 				"assetId": null,
 				"alt": ""
 			},
-			"group": "Media"
+			"group": "Picture"
 		},
 		"caption": {
 			"type": "string",
 			"label": "Caption",
 			"default": "",
 			"description": "A short line under the picture, such as where it was taken or who is in it. Leave it empty to show none.",
-			"group": "Media"
+			"group": "Picture",
+			"maxLength": 500
+		},
+		"smallScreen": {
+			"type": "enum",
+			"label": "When stacked",
+			"group": "Picture",
+			"default": "auto",
+			"description": "Choose the reading order on phones and tablets.",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Follow the layout"
+				},
+				{
+					"value": "copy",
+					"label": "Text first"
+				},
+				{
+					"value": "image",
+					"label": "Picture first"
+				}
+			]
+		},
+		"pictureAction": {
+			"type": "enum",
+			"label": "When the picture is clicked",
+			"default": "none",
+			"options": [
+				{
+					"value": "none",
+					"label": "Nothing"
+				},
+				{
+					"value": "image",
+					"label": "Show full image"
+				},
+				{
+					"value": "link",
+					"label": "Follow link"
+				}
+			],
+			"group": "Picture"
+		},
+		"pictureLink": {
+			"type": "link",
+			"label": "Picture link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"description": "Give the picture a caption or alternative text to name the link.",
+			"group": "Picture",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "pictureAction",
+						"equals": "link"
+					}
+				},
+				{
+					"effect": "required",
+					"when": {
+						"prop": "pictureAction",
+						"equals": "link"
+					}
+				}
+			]
 		},
 		"actionLabel": {
 			"type": "string",
 			"label": "Button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"maxLength": 110
 		},
 		"actionLink": {
 			"type": "link",
@@ -147,7 +237,8 @@
 			"type": "string",
 			"label": "Text link label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"maxLength": 150
 		},
 		"link": {
 			"type": "link",
@@ -225,12 +316,12 @@
 											"children": [
 												{
 													"kind": "element",
-													"id": "md-point",
+													"id": "point",
 													"tag": "li",
 													"children": [
 														{
 															"kind": "text",
-															"id": "md-point-text",
+															"id": "pointText",
 															"tag": "span",
 															"text": {
 																"$item": "text"
@@ -292,7 +383,16 @@
 										"$prop": "caption"
 									}
 								}
-							]
+							],
+							"when": {
+								"$prop": "image"
+							},
+							"action": {
+								"$prop": "pictureAction"
+							},
+							"link": {
+								"$prop": "pictureLink"
+							}
 						}
 					]
 				}
@@ -305,6 +405,7 @@
 			"label": "Section",
 			"styleControls": [
 				"paddingBlock",
+				"paddingInline",
 				"background",
 				"minHeight"
 			]
@@ -380,6 +481,14 @@
 				}
 			}
 		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"headingColumn": {
 			"nodeId": "headingColumn",
 			"label": "Heading column",
@@ -418,9 +527,27 @@
 				"maxWidth"
 			]
 		},
+		"point": {
+			"nodeId": "point",
+			"label": "Point row",
+			"styleControls": [
+				"paddingBlock",
+				"columnGap"
+			],
+			"list": "points"
+		},
+		"pointText": {
+			"nodeId": "pointText",
+			"label": "Point text",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "points"
+		},
 		"mark": {
 			"nodeId": "mark",
-			"label": "Check mark",
+			"label": "Point marker",
 			"styleControls": [
 				"color"
 			],
@@ -450,7 +577,11 @@
 			"label": "Image",
 			"styleControls": [
 				"aspectRatio",
-				"radius"
+				"radius",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			]
 		},
 		"action": {
@@ -562,6 +693,12 @@
 				},
 				"portrait": {
 					"label": "Portrait 4:5"
+				},
+				"square": {
+					"label": "Square"
+				},
+				"original": {
+					"label": "Whole picture"
 				}
 			}
 		}
@@ -594,5 +731,197 @@
 				"linkLabel": "Meet the team"
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		},
+		"linkLabel": {
+			"has": [
+				"link"
+			]
+		},
+		"caption": {
+			"has": [
+				"image"
+			]
+		}
+	},
+	"clippedPictures": [
+		"media"
+	],
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"media",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"media__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"media__content"
+						],
+						"part": "content",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"media__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"media__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"media__body"
+								],
+								"part": "body",
+								"rules": {
+									"base": {
+										"textStyle": "text.body"
+									}
+								},
+								"text": {
+									"prop": "body",
+									"rich": true
+								}
+							},
+							{
+								"tag": "ul",
+								"classes": [
+									"media__points"
+								],
+								"part": "points",
+								"children": [
+									{
+										"tag": "li",
+										"classes": [
+											"media__point"
+										],
+										"part": "point",
+										"children": [
+											{
+												"tag": "span",
+												"classes": [
+													"media__point-text"
+												],
+												"part": "pointText",
+												"rules": {
+													"base": {
+														"textStyle": "text.body"
+													}
+												},
+												"text": {
+													"field": "text"
+												}
+											}
+										],
+										"each": "points"
+									}
+								]
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"media__frame"
+						],
+						"part": "frame",
+						"children": [
+							{
+								"tag": "figcaption",
+								"classes": [
+									"media__caption"
+								],
+								"part": "caption",
+								"rules": {
+									"base": {
+										"textStyle": "text.small",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "caption"
+								}
+							}
+						]
+					}
+				]
+			}
+		]
+	}
 }

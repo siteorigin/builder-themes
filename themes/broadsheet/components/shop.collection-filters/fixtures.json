@@ -47,5 +47,40 @@
 				}
 			}
 		}
+	},
+	"compact": {
+		"props": {
+			"compactSort": true
+		}
+	},
+	"quiet": {
+		"props": {
+			"showCounts": false
+		}
+	},
+	"availability": {
+		"props": {
+			"showSort": false,
+			"showPriceRange": false
+		}
+	},
+	"bare": {
+		"props": {
+			"showSort": false,
+			"showFilters": false
+		}
+	},
+	"arabic": {
+		"props": {
+			"compactSort": true,
+			"showCounts": false
+		},
+		"lang": "ar"
+	},
+	"compact-sort-only": {
+		"props": {
+			"showFilters": false,
+			"compactSort": true
+		}
 	}
 }

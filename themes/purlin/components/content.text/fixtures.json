@@ -54,5 +54,473 @@
 			"eyebrow": "",
 			"heading": ""
 		}
+	},
+	"job-record": {
+		"props": {
+			"eyebrow": "Plumbing repairs",
+			"heading": "A leak under the bath",
+			"body": [
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "The problem"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A damp patch on the kitchen ceiling appeared whenever the upstairs bath emptied."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "What we found"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The seal under the waste fitting had split. We could reach it through the bath panel."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "The repair"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We replaced the seal, filled the bath and watched the joint as the water drained."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "Before we left"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The joint stayed dry. We put the panel back and showed the owner how to reach the fitting."
+						}
+					]
+				}
+			],
+			"actionLabel": "Ask about a similar repair",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"layout": "record",
+			"tone": "muted"
+		}
+	},
+	"job-record-short-labels": {
+		"props": {
+			"eyebrow": "Plumbing repairs",
+			"heading": "A leak under the bath",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Harbour Bay, in a flat above the harbour road."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "The problem"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A damp patch on the kitchen ceiling appeared whenever the upstairs bath emptied."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "What we found"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The seal under the waste fitting had split. We could reach it through the bath panel."
+						}
+					]
+				}
+			],
+			"actionLabel": "Ask about a similar repair",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"layout": "record",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 3
+				}
+			}
+		}
+	},
+	"job-record-long-labels": {
+		"props": {
+			"heading": "Planning the work",
+			"body": [
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "What to expect on the day of your appointment"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We start with the work you asked for."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "If there is a choice of repairs, we explain what each one involves."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "A change of plan"
+						}
+					]
+				},
+				{
+					"type": "ol",
+					"items": [
+						[
+							{
+								"text": "Check the price before we start."
+							}
+						],
+						[
+							{
+								"text": "Tell us who can approve any extra work."
+							}
+						]
+					]
+				},
+				{
+					"type": "blockquote",
+					"spans": [
+						{
+							"text": "We will leave a note of the work we did."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"layout": "record",
+			"tone": "brand"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
+		}
+	},
+	"page-title": {
+		"props": {
+			"headingLevel": "h1",
+			"heading": "A visit to your home",
+			"actionLabel": "Ask about a similar repair",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"layout": "stacked",
+			"tone": "brand"
+		}
+	},
+	"imported-copy": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A note from the workshop."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "Replacement parts"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Tell us the model number so we can check the right fittings."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Call us on "
+						},
+						{
+							"text": "(555) 010-0142",
+							"link": {
+								"type": "tel",
+								"target": "+15550100142"
+							}
+						},
+						{
+							"text": " to talk through the work."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "muted"
+		}
+	},
+	"heading-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Where we work",
+			"body": []
+		}
+	},
+	"reading-narrow": {
+		"props": {
+			"heading": "A note on access",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "If a gate code or parking permit is needed, tell us when we agree the visit."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Please keep access codes out of the enquiry form."
+						}
+					]
+				}
+			],
+			"actionLabel": "Ask about a similar repair",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"layout": "reading",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:measure": 65
+				}
+			}
+		}
+	},
+	"reading-wide": {
+		"props": {
+			"heading": "Before we start",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "These details help us plan a visit."
+						}
+					]
+				},
+				{
+					"type": "ol",
+					"items": [
+						[
+							{
+								"text": "The location of the problem."
+							}
+						],
+						[
+							{
+								"text": "A number to reach you on."
+							}
+						],
+						[
+							{
+								"text": "Days when you can let us in."
+							}
+						]
+					]
+				}
+			]
+		},
+		"variants": {
+			"layout": "reading",
+			"tone": "default"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:measure": 125
+				}
+			}
+		}
+	},
+	"rtl-record": {
+		"lang": "ar",
+		"props": {
+			"heading": "استبدال الصنبور",
+			"eyebrow": "زيارة منزلية",
+			"body": [
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "المشكلة"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "يتسرب الماء من صنبور المطبخ."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "الإصلاح"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "ركّبنا صنبوراً جديداً وتأكدنا من عدم وجود تسرب."
+						}
+					]
+				}
+			],
+			"actionLabel": "اتصل بنا",
+			"actionLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			}
+		},
+		"variants": {
+			"layout": "record",
+			"tone": "inverse"
+		}
+	},
+	"label-no-link": {
+		"props": {
+			"eyebrow": "Plumbing repairs",
+			"heading": "A leak under the bath",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The fitting was leaking under the bath."
+						}
+					]
+				}
+			],
+			"actionLabel": "Ask about a similar repair",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"layout": "default"
+		}
+	},
+	"absolute-minimum": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"body": [],
+			"actionLabel": "Request a quote",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			}
+		},
+		"variants": {
+			"layout": "stacked"
+		}
 	}
 }

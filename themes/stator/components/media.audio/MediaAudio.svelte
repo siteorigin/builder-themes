@@ -22,8 +22,11 @@
 		audio = null,
 		transcript = [],
 		transcriptLabel = 'Transcript',
+		transcriptOpen = false,
 		showDownload = false,
 		downloadLabel = 'Download',
+		introPosition = 'top',
+		variant_layout = 'default',
 		variant_tone = 'default',
 		so_text,
 		so_editing,
@@ -42,9 +45,13 @@
 </script>
 
 <!-- With nothing to play or read the section leaves a published page, unless its heading is the page’s title. -->
-{#if so_editing || headingLevel === 'h1' || src || has(transcript)}
+{#if so_editing || (headingLevel === 'h1' && has(heading)) || src || has(transcript)}
 <section
-	class={['audio', 'so-section', `audio--tone-${variant_tone}`, so_o?.root, className]}
+	class={[
+		'audio', 'so-section', `audio--tone-${variant_tone}`,
+		`audio--layout-${variant_layout}`, `audio--intro-${introPosition}`,
+		so_o?.root, className
+	]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['audio__inner', so_o?.container]}>
@@ -57,7 +64,7 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['audio__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#if has(title) || has(artist) || src || has(transcript) || download}
+		{#if so_editing || src || has(transcript)}
 			<figure class={['audio__recording', so_o?.card]}>
 				{#if has(title) || has(artist)}
 					<figcaption class={['audio__caption', so_o?.captionGroup]}>
@@ -66,10 +73,10 @@
 					</figcaption>
 				{/if}
 				{#if src}
-					<audio class={['audio__player', so_o?.player]} controls preload="metadata" {src} aria-label={has(title) ? title : undefined}></audio>
+					<audio class={['audio__player', so_o?.player]} controls preload="metadata" {src} aria-label={has(title) ? title : has(heading) ? heading : undefined}></audio>
 				{/if}
 				{#if has(transcript)}
-					<details class="audio__transcript">
+					<details class="audio__transcript" open={transcriptOpen}>
 						<summary data-so-text={so_text?.('transcriptLabel')} class={['audio__summary', so_o?.transcriptLabel]}>{has(transcriptLabel) ? transcriptLabel : 'Transcript'}</summary>
 						<SoRichText data-so-text={so_text?.('transcript')} value={transcript} class={['audio__transcript-text', so_o?.transcript]} />
 					</details>
@@ -103,6 +110,8 @@
 	.audio__inner {
 		--audio-split: 4;
 		display: grid;
+		container-type: inline-size;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-2xl);
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
 		margin-inline: auto;
@@ -110,6 +119,7 @@
 	}
 	.audio__intro {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		align-content: start;
 		justify-items: start;
 		gap: var(--so-space-sm);
@@ -148,17 +158,20 @@
 		color: color-mix(in srgb, var(--so-color-on-inverse) 74%, var(--so-color-inverse));
 	}
 	:where(.audio) {
-		--audio-muted: var(--so-color-muted);
 		--audio-rule: color-mix(in srgb, currentColor 14%, transparent);
-		--audio-edge: color-mix(in srgb, var(--so-color-text) 14%, transparent);
-	}
-	:where(.audio--tone-inverse) {
-		--audio-muted: color-mix(in srgb, var(--so-color-on-inverse) 74%, var(--so-color-inverse));
-		--audio-edge: color-mix(in srgb, var(--so-color-on-inverse) 20%, transparent);
 	}
 	/* The recording is one framed object: title and artist, the player, its transcript and the download. */
 	.audio__recording {
+		/* Even in a dark section the recording has a light ground of its own. */
+		--so-surface-ink: var(--so-color-brand);
+		--so-surface-ink-text: var(--so-color-on-brand);
+		--so-surface-ink-hover: var(--so-color-brand-strong);
+		--so-surface-link: var(--so-color-brand);
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: currentColor;
+		min-width: 0;
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-md);
 		margin: 0;
 		padding: var(--so-space-lg);
@@ -174,7 +187,8 @@
 	}
 	.audio__caption {
 		display: grid;
-		gap: var(--so-space-2xs);
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-xs);
 	}
 	.audio__title {
 		font-family: var(--so-text-h3-family);
@@ -202,7 +216,8 @@
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		min-height: 2.75rem;
+		gap: var(--so-space-sm);
+		min-height: max(44px, 2.75rem);
 		cursor: pointer;
 		list-style: none;
 		font-family: var(--so-text-eyebrow-family);
@@ -224,7 +239,7 @@
 		content: '–' / '';
 	}
 	:where(.audio__recording) :global(.audio__transcript-text) {
-		padding-block-end: var(--so-space-sm);
+		padding-block: var(--so-space-sm);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -234,26 +249,63 @@
 		display: inline-flex;
 		align-items: center;
 		justify-self: start;
-		min-height: 2.75rem;
+		min-width: 0;
+		max-width: 100%;
+		min-height: max(44px, 2.75rem);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: uppercase;
 	}
+	:where(.audio--layout-above) .audio__inner {
+		max-width: calc(var(--so-container-reading) + 2 * var(--so-container-gutter));
+	}
+	:where(.audio--layout-above) .audio__intro {
+		justify-items: center;
+		text-align: center;
+	}
+	.audio__intro,
+	.audio__recording {
+		grid-column: 1 / -1;
+		min-width: 0;
+	}
+	/* A placement can be much narrower than the site. The two sides share
+	   one row only when the container has room and both have content. */
 	@media (min-width: 1024px) {
-		.audio__inner:where(:has(> .audio__intro)) {
+		:where(.audio--layout-default, .audio--layout-media-start) .audio__inner:where(:has(> .audio__intro):has(> .audio__recording)) {
 			--audio-columns: max(2, var(--so-grid-columns));
 			--audio-rail: round(max(1, min(var(--audio-columns) - 1, var(--audio-columns) * var(--audio-split) / 12)), 1);
 			grid-template-columns: repeat(var(--audio-columns), minmax(0, 1fr));
-			column-gap: var(--so-grid-gutter);
+			column-gap: min(var(--so-grid-gutter), 3%);
 			align-items: start;
 		}
-		.audio__intro {
-			grid-column: 1 / span var(--audio-rail);
+		@container (min-width: 46rem) {
+			:where(.audio--layout-default) .audio__intro:where(:not(:only-child)) {
+				grid-column: 1 / span var(--audio-rail);
+			}
+			:where(.audio--layout-default) .audio__recording:where(:not(:only-child)) {
+				grid-column: calc(var(--audio-rail) + 1) / -1;
+			}
+			:where(.audio--layout-media-start) .audio__intro:where(:not(:only-child)) {
+				grid-column: calc(var(--audio-columns) - var(--audio-rail) + 1) / -1;
+				grid-row: 1;
+			}
+			:where(.audio--layout-media-start) .audio__recording:where(:not(:only-child)) {
+				grid-column: 1 / span calc(var(--audio-columns) - var(--audio-rail));
+				grid-row: 1;
+			}
+			:where(.audio--intro-center:not(.audio--layout-above)) .audio__intro {
+				align-self: center;
+			}
 		}
-		:where(.audio__inner:has(> .audio__intro)) .audio__recording {
-			grid-column: calc(var(--audio-rail) + 1) / -1;
+	}
+	@media screen and (min-width: 1024px) and (min-height: 480px) {
+		@container (min-width: 46rem) {
+			:where(.audio--intro-sticky:not(.audio--layout-above)) .audio__intro:where(:not(:only-child)) {
+				position: sticky;
+				top: calc(var(--so-header-offset, 0px) + var(--so-space-lg));
+			}
 		}
 	}
 </style>

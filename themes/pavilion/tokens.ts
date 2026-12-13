@@ -37,7 +37,7 @@ export const PAVILION_TOKENS: TokenDef[] = [
   { id: 'color.strip', label: 'Board details', group: 'color', value: '#175576', description: 'The cells that hold when, where and who for.' },
   { id: 'color.on-strip', label: 'Text on board details', group: 'color', value: '#ffffff' },
   { id: 'color.on-strip-muted', label: 'Labels on board details', group: 'color', value: '#cfe2ea' },
-  { id: 'color.strip-rule', label: 'Rules in board details', group: 'color', value: '#4a7c96' },
+  { id: 'color.strip-rule', label: 'Rules in board details', group: 'color', value: '#4a7c96', description: 'A decorative seam between the details. Links and their focus rings use the detail text colour.' },
   // The closing band of a page (cta.banner's Closing band).
   { id: 'color.closing', label: 'Closing band ground', group: 'color', value: '#175576' },
   { id: 'color.on-closing', label: 'Text on the closing band', group: 'color', value: '#ffffff' },
@@ -50,7 +50,7 @@ export const PAVILION_TOKENS: TokenDef[] = [
   { id: 'color.header-mark', label: 'Current page mark on the header', group: 'color', value: '#175576' },
   { id: 'color.header-action', label: 'Button on the header', group: 'color', value: '#175576' },
   { id: 'color.on-header-action', label: 'Button label on the header', group: 'color', value: '#ffffff' },
-  { id: 'color.header-rule', label: 'Rule under the header', group: 'color', value: '#c6d6d2' },
+  { id: 'color.header-rule', label: 'Rule under the header', group: 'color', value: '#c6d6d2', description: 'A decorative line below the menu and between links. The current page has its own mark.' },
   // The secondary (outlined) button: its text follows the text around it, and its edge is a softer shade of that text,
   // until a site gives them colours of their own. On dark and brand grounds it always follows the text there.
   {
@@ -76,7 +76,7 @@ export const PAVILION_TOKENS: TokenDef[] = [
   { id: 'text.display', label: 'Display', group: 'text', value: { family: display, size: 'clamp(2.25rem, 1.45rem + 3vw, 4rem)', lineHeight: '1.06', weight: 760, tracking: '-0.028em' } },
   { id: 'text.h1', label: 'Heading 1', group: 'text', value: { family: display, size: 'clamp(2.125rem, 1.5rem + 2.5vw, 3.5rem)', lineHeight: '1.08', weight: 760, tracking: '-0.026em' } },
   { id: 'text.h2', label: 'Heading 2', group: 'text', value: { family: display, size: 'clamp(1.75rem, 1.25rem + 1.75vw, 2.75rem)', lineHeight: '1.12', weight: 760, tracking: '-0.022em' } },
-  { id: 'text.h3', label: 'Heading 3', group: 'text', value: { family: display, size: 'clamp(1.25rem, 1.12rem + 0.5vw, 1.5rem)', lineHeight: '1.25', weight: 720, tracking: '-0.012em' } },
+  { id: 'text.h3', label: 'Heading 3', group: 'text', value: { family: display, size: 'clamp(1.25rem, 1.12rem + 0.5vw, 1.5rem)', lineHeight: '1.25', weight: 760, tracking: '-0.012em' } },
   // A subheading inside text (posts, text blocks): a step above the text around it, so its size is in em, and its
   // font, leading, spacing and case are the surrounding text's until a site sets its own.
   {

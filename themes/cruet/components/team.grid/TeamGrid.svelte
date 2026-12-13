@@ -13,8 +13,10 @@
 		eyebrow = '',
 		heading = 'The people behind the counter',
 		headingLevel = 'h2',
-		lead = 'Sample copy: introduce the people guests meet, in a sentence or two.',
+		lead = 'Meet the people who bake the bread, cook lunch and find you a table.',
 		people,
+		pictures = 'initials',
+		variant_layout = 'default',
 		variant_tone = 'default',
 		so_text,
 		so_oi,
@@ -26,16 +28,16 @@
 		class: className = ''
 	} = $props();
 
-	/** Each person's name sits one level below the section's heading (Heading 6 at most), or at its level when the heading is cleared, so the outline skips none. */
-	/** Up to two initials from a name, for the monogram that stands in for a missing portrait. */
+	// Keep an accented initial or a joined character together in the monogram.
+	const letters = typeof Intl.Segmenter === 'function' ? new Intl.Segmenter(undefined, { granularity: 'grapheme' }) : null;
+	const first = (word) => letters?.segment(word).containing(0)?.segment ?? [...word][0] ?? '';
 	const initialsOf = (name) => {
-		const words = String(name ?? '').split(/\s+/).filter(Boolean);
-		if (words.length === 0) return '';
-		const first = [...words[0]][0];
-		return (words.length > 1 ? first + [...words[words.length - 1]][0] : first).toUpperCase();
+		const words = String(name ?? '').trim().split(/\s+/);
+		return (first(words[0]) + (words.length > 1 ? first(words.at(-1)) : '')).toUpperCase();
 	};
 	/** A visitor sees the people with a name; the editor keeps every row to fill in. */
 	const shown = $derived((Array.isArray(people) ? people : []).filter((person) => so_editing || has(person?.name)));
+	const portraitFor = (person) => pictures !== 'none' && (pictures !== 'photos' || has(person.portrait));
 	const itemHeading = $derived.by(() => {
 		const level = Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2);
 		return `h${has(heading) ? Math.min(level + 1, 6) : level}`;
@@ -44,11 +46,11 @@
 
 <!-- With no one named, a visitor sees no band at all; the editor keeps it to fill in. -->
 {#if shown.length || so_editing}
-<section class={['team', 'so-section', `team--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['team', 'so-section', `team--tone-${variant_tone}`, `team--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['team__inner', so_o?.container]}>
 		{#if has(eyebrow) || has(heading) || has(lead)}
 			<div class={['team__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="team__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['team__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['team__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
@@ -56,26 +58,28 @@
 			</div>
 		{/if}
 		{#if shown.length}
-			<ul class={['team__grid', so_o?.grid]}>
+			<ul class={['team__grid', shown.length === 1 && 'team__grid--solo', shown.length === 4 && 'team__grid--four', so_o?.grid]} role="list">
 				{#each people ?? [] as person (person.id)}
 					{#if shown.includes(person)}
-						<li class={['team__member', so_o?.card, so_oi?.[person.id]?.card]}>
-							<div class="team__figure">
-								{#if has(person.portrait)}
-									<SoImage image={person.portrait} sizes="auto, 6rem" class={['team__portrait', so_o?.portrait, so_oi?.[person.id]?.portrait]} />
-								{:else}
-									<span class={['team__portrait', 'team__monogram', so_o?.portrait, so_oi?.[person.id]?.portrait]} aria-hidden="true">{initialsOf(person.name)}</span>
-								{/if}
-							</div>
+						<li class={['team__member', portraitFor(person) && 'team__member--pictured', so_o?.card, so_oi?.[person.id]?.card]}>
+							{#if portraitFor(person)}
+								<div class="team__figure">
+									{#if has(person.portrait)}
+										<SoImage image={person.portrait} sizes="auto, 16rem" class={['team__portrait', so_o?.portrait, so_oi?.[person.id]?.portrait]} />
+									{:else}
+										<span class={['team__portrait', 'team__monogram', so_o?.portrait, so_oi?.[person.id]?.portrait]} aria-hidden="true">{initialsOf(person.name)}</span>
+									{/if}
+								</div>
+							{/if}
 							<svelte:element this={itemHeading} class={['team__name', so_o?.name, so_oi?.[person.id]?.name]}>
-								{#if has(person.link)}
-									<SoLink data-so-text={so_text?.('people.name', person.id)} link={person.link} appearance="plain" class="team__link">{person.name}</SoLink>
-								{:else}
-									<span data-so-text={so_text?.('people.name', person.id)}>{person.name}</span>
-								{/if}
+								<SoLink data-so-text={so_text?.('people.name', person.id)} link={person.link} appearance="plain" class="team__link">{person.name}</SoLink>
 							</svelte:element>
-							{#if has(person.role)}<p data-so-text={so_text?.('people.role', person.id)} class="team__role">{person.role}</p>{/if}
-							{#if has(person.bio)}<p data-so-text={so_text?.('people.bio', person.id)} class="team__bio">{person.bio}</p>{/if}
+							{#if has(person.role)}
+								<p data-so-text={so_text?.('people.role', person.id)} class={['team__role', so_o?.role, so_oi?.[person.id]?.role]}>{person.role}</p>
+							{/if}
+							{#if has(person.bio)}
+								<p data-so-text={so_text?.('people.bio', person.id)} class={['team__bio', so_o?.bio, so_oi?.[person.id]?.bio]}>{person.bio}</p>
+							{/if}
 						</li>
 					{/if}
 				{/each}
@@ -105,6 +109,8 @@
 		padding-block: var(--so-space-section);
 	}
 	.team__inner {
+		container-type: inline-size;
+		min-inline-size: 0;
 		width: 100%;
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
 		margin-inline: auto;
@@ -119,6 +125,7 @@
 		margin-block-end: var(--so-space-2xl);
 	}
 	.team__eyebrow {
+		margin: 0;
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -128,6 +135,9 @@
 		color: var(--so-surface-ink, var(--so-color-brand));
 	}
 	.team__heading {
+		margin: 0;
+		max-inline-size: 22em;
+		text-wrap: balance;
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);
@@ -135,6 +145,7 @@
 		letter-spacing: var(--so-text-h2-tracking);
 	}
 	.team__lead {
+		margin: 0;
 		max-inline-size: 34em;
 		color: var(--so-color-muted);
 		text-wrap: balance;
@@ -146,13 +157,27 @@
 	/* The roll: each person is an entry under a dotted rule, the picture or monogram at its start. */
 	.team__grid {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+		margin: 0;
+		padding: 0;
+		list-style: none;
 		column-gap: var(--so-space-2xl);
 	}
+	.team__grid--solo,
+	:where(.team--layout-rows) .team__grid {
+		max-inline-size: var(--so-container-reading);
+		grid-template-columns: minmax(0, 1fr);
+	}
+	@container (min-width: 41rem) {
+		:where(.team--layout-pairs) .team__grid:where(:not(.team__grid--solo)),
+		:where(.team--layout-default) .team__grid--four {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
 	.team__member {
 		display: grid;
-		grid-template-columns: auto minmax(0, 1fr);
-		grid-template-rows: auto auto 1fr;
+		grid-template-columns: minmax(0, 1fr);
 		column-gap: var(--so-space-md);
 		align-content: start;
 		min-width: 0;
@@ -160,17 +185,28 @@
 		border-block-start: 1px dotted color-mix(in srgb, currentColor 40%, transparent);
 	}
 
-	/* The portrait's own width sets the column it stands in. */
+	/* Keep a measure for the words even if a portrait has been made very wide. */
+	:where(.team:not(.team--layout-portraits)) .team__member--pictured {
+		--text-column: 2;
+		grid-template-columns: fit-content(38%) minmax(0, 1fr);
+		grid-template-rows: auto auto 1fr;
+	}
 	.team__figure {
 		grid-column: 1;
 		grid-row: 1 / span 3;
 		align-self: start;
+		justify-self: start;
+		min-inline-size: 0;
+		max-inline-size: 100%;
+		overflow: hidden;
+		border-radius: var(--so-radius-sm);
 	}
 	/* The portrait sits on a paper mat; the monogram is the same mat with the initials in the display face. */
 	:where(.team) :global(.team__portrait),
 	.team__monogram {
 		display: block;
 		inline-size: 6rem;
+		max-inline-size: 100%;
 		aspect-ratio: 4 / 5;
 		padding: var(--so-space-xs);
 		background: var(--so-color-surface);
@@ -195,10 +231,12 @@
 	}
 	:where(.team--tone-inverse) .team__monogram {
 		color: var(--so-color-accent);
+		background: color-mix(in srgb, var(--so-color-on-inverse) 8%, var(--so-color-inverse));
 	}
 
 	.team__name {
-		grid-column: 2;
+		grid-column: var(--text-column, 1);
+		margin: 0;
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
@@ -206,7 +244,8 @@
 		letter-spacing: var(--so-text-h3-tracking);
 	}
 	.team__role {
-		grid-column: 2;
+		grid-column: var(--text-column, 1);
+		margin: 0;
 		margin-block-start: var(--so-space-2xs);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -216,14 +255,43 @@
 		color: color-mix(in srgb, currentColor 78%, transparent);
 	}
 	.team__bio {
-		grid-column: 2;
+		max-inline-size: 36em;
+		grid-column: var(--text-column, 1);
+		margin: 0;
 		margin-block-start: var(--so-space-sm);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-body-line-height);
 	}
-	:where(.team) :global(.team__link) {
+	:where(.team) :global(a.team__link) {
 		display: inline-block;
-		min-block-size: 2.75rem;
+		min-block-size: 44px;
+		min-inline-size: 44px;
+		max-inline-size: 100%;
 		align-content: center;
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.18em;
+	}
+	@media (hover: hover) {
+		:where(.team) :global(a.team__link:where(:hover)) {
+			text-decoration-thickness: 2px;
+		}
+	}
+
+	/* For a team with its own pictures, give each portrait the head of its column. */
+	:where(.team--layout-portraits) .team__figure {
+		grid-row: auto;
+		margin-block-end: var(--so-space-md);
+	}
+	:where(.team--layout-portraits) :global(.team__portrait),
+	:where(.team--layout-portraits) .team__monogram {
+		inline-size: 13rem;
+		aspect-ratio: 4 / 3;
+	}
+	:where(.team--layout-portraits) .team__monogram {
+		font-size: var(--so-text-h2-size);
+	}
+	:where(.team--tone-inverse) .team__eyebrow {
+		color: var(--so-color-accent);
 	}
 </style>

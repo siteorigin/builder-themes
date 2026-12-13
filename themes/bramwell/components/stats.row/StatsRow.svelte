@@ -15,6 +15,7 @@
 		note = 'Terms for new engagements. Each is confirmed in the written scope before work begins.',
 		variant_tone = 'default',
 		variant_layout = 'default',
+		so_editing = false,
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -25,11 +26,15 @@
 	} = $props();
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	const shown = $derived(Array.isArray(items) ? items.filter((item) => has(item.value) || has(item.label) || has(item.context)) : []);
 	/** Columns across the panel: as many as there are figures, up to the layout's most. A phone sets them as label and value rows. */
-	const across = $derived(Math.max(1, Math.min(items?.length ?? 0, variant_layout === 'three-columns' ? 3 : variant_layout === 'split' ? 2 : 4)));
-	const acrossTablet = $derived(Math.min(across, variant_layout === 'three-columns' ? 3 : 2));
+	const limit = $derived(variant_layout === 'ledger' ? 1 : variant_layout === 'split' ? 2 : variant_layout === 'three-columns' ? 3 : 4);
+	// Three and three uses the same measure on both lines. Avoid a single figure in a row of four.
+	const across = $derived(Math.max(1, Math.min(shown.length, limit, [5, 6].includes(shown.length) ? 3 : 4)));
+	const acrossTablet = $derived(Math.min(across, across === 3 ? 3 : 2));
 </script>
 
+{#if hasIntro || has(shown) || has(note) || so_editing}
 <section
 	class={['stats', 'so-section', `stats--tone-${variant_tone}`, `stats--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -44,19 +49,25 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['stats__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#if has(items) || has(note)}
+		{#if has(shown) || has(note)}
 			<div class={['stats__body', so_o?.body]}>
-				{#if has(items)}
+				{#if has(shown)}
 					<dl class={['stats__grid', so_o?.grid]} style:--stats-cols={across} style:--stats-cols-md={acrossTablet}>
 						{#each items as item (item.id)}
-							<div class={['stats__figure', so_o?.figure, so_oi?.[item.id]?.figure]}>
-								<dt data-so-text={so_text?.('items.label', item.id)} class={['stats__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>
-								<dd class="stats__value-row">
-									<span data-so-text={so_text?.('items.value', item.id)} class={['stats__value', so_o?.value, so_oi?.[item.id]?.value]}>{item.value}</span>
-									{#if has(item.unit)}<span data-so-text={so_text?.('items.unit', item.id)} class="stats__unit">{item.unit}</span>{/if}
-								</dd>
-								{#if has(item.context)}<dd data-so-text={so_text?.('items.context', item.id)} class="stats__context">{item.context}</dd>{/if}
-							</div>
+							{#if shown.includes(item)}
+								<div class={['stats__figure', so_o?.figure, so_oi?.[item.id]?.figure]}>
+									<dt data-so-text={so_text?.('items.label', item.id)} class={['stats__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>
+									<dd class="stats__value-row">
+										{#if has(item.value)}
+											<span data-so-text={so_text?.('items.value', item.id)} class={['stats__value', so_o?.value, so_oi?.[item.id]?.value]}><bdi>{item.value}</bdi></span>
+											{#if has(item.unit)}<span data-so-text={so_text?.('items.unit', item.id)} class={['stats__unit', so_o?.unit, so_oi?.[item.id]?.unit]}>{item.unit}</span>{/if}
+										{:else}
+											<span>—</span>
+										{/if}
+									</dd>
+									{#if has(item.context)}<dd data-so-text={so_text?.('items.context', item.id)} class={['stats__context', so_o?.context, so_oi?.[item.id]?.context]}>{item.context}</dd>{/if}
+								</div>
+							{/if}
 						{/each}
 					</dl>
 				{/if}
@@ -65,6 +76,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	/* Each tone option paints its ground, from the core tokens and at no specificity, so a placement's own colours win. */
@@ -91,9 +103,9 @@
 		align-content: center;
 	}
 	.stats:where(.stats--tone-inverse) {
-		--stats-quiet: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
+		--stats-quiet: color-mix(in srgb, var(--so-color-on-inverse) 86%, var(--stats-panel));
 		--stats-hairline: color-mix(in srgb, currentColor 24%, transparent);
-		--stats-panel: color-mix(in srgb, var(--so-color-on-inverse) 6%, var(--so-color-inverse));
+		--stats-panel: color-mix(in srgb, var(--so-color-on-inverse) 7%, var(--so-color-inverse));
 	}
 
 	/* The Container part. Its split is how many of twelve columns the heading rail takes beside the panel in the split
@@ -156,6 +168,7 @@
 	}
 
 	.stats__body {
+		container: figures / inline-size;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-md);
@@ -174,14 +187,16 @@
 		font-variant-numeric: tabular-nums;
 	}
 	/* A single figure is a callout, not a panel stretched across the page: it keeps a card's width. */
-	.stats__grid:where(:has(> :only-child)) {
+	.stats__grid:where(:has(> :only-child):not(.stats--layout-ledger .stats__grid)) {
 		max-width: 24rem;
 	}
+	/* A short pair shares a line. Give the label a readable measure before trying to fit the
+	   figure beside it. A long figure or unit then starts on a fresh line at the same edge. */
 	.stats__figure {
+		container: figure / inline-size;
 		position: relative;
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) auto;
-		grid-template-areas: 'label value' 'context context';
+		display: flex;
+		flex-wrap: wrap;
 		align-items: baseline;
 		column-gap: var(--so-space-md);
 		row-gap: var(--so-space-xs);
@@ -199,6 +214,8 @@
 	}
 	.stats__label {
 		grid-area: label;
+		flex: 1 1 8rem;
+		min-width: 0;
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
@@ -210,12 +227,14 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-items: baseline;
-		justify-content: flex-end;
+		max-width: 100%;
+		min-width: 0;
 		column-gap: var(--so-space-xs);
 	}
 	.stats__value {
 		font-family: var(--so-text-h2-family);
-		font-size: var(--so-text-h2-size);
+		/* Keep a full amount in view between the two heading sizes, even in a four-column panel. */
+		font-size: clamp(var(--so-text-h3-size), 17cqi, var(--so-text-h2-size));
 		line-height: var(--so-text-h2-line-height);
 		font-weight: var(--so-text-h2-weight);
 		letter-spacing: var(--so-text-h2-tracking);
@@ -229,6 +248,7 @@
 	}
 	.stats__context {
 		grid-area: context;
+		flex-basis: 100%;
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -246,27 +266,39 @@
 		color: var(--stats-quiet);
 	}
 
-	/* From tablet the cells stand as columns: the figure over its label and context. */
-	@media (min-width: 768px) {
+	/* With enough room, each figure stands over its own label. A single figure stays compact. */
+	@container figures (min-width: 42rem) {
 		.stats__grid {
 			grid-template-columns: repeat(var(--stats-cols-md), minmax(0, 1fr));
 		}
 		.stats__figure {
+			display: grid;
 			grid-template-columns: minmax(0, 1fr);
 			grid-template-areas: 'value' 'label' 'context';
 			align-items: start;
-			row-gap: var(--so-space-xs);
+			align-content: start;
 			padding: var(--so-space-lg);
 		}
-		.stats__value-row {
-			justify-content: flex-start;
+		:where(.stats--layout-ledger) .stats__figure {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.5fr);
+			grid-template-areas: 'label value context';
+			align-items: baseline;
+			padding-block: var(--so-space-md);
+		}
+		:where(.stats--layout-ledger) .stats__value {
+			font-size: var(--so-text-h3-size);
+		}
+		:where(.stats--layout-ledger) .stats__value-row:where(:last-child) {
+			grid-column-end: -1;
+		}
+	}
+	@container figures (min-width: 58rem) {
+		.stats__grid {
+			grid-template-columns: repeat(var(--stats-cols), minmax(0, 1fr));
 		}
 	}
 
 	@media (min-width: 1024px) {
-		.stats__grid {
-			grid-template-columns: repeat(var(--stats-cols), minmax(0, 1fr));
-		}
 		/* Heading beside the panel: its share of twelve for the heading rail, the panel in the rest. */
 		:where(.stats--layout-split) .stats__inner {
 			flex-direction: row;

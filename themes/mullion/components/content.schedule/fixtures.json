@@ -1088,5 +1088,99 @@
 				}
 			}
 		}
+	},
+	"days-above": {
+		"variants": {
+			"layout": "stacked",
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "Two days at the press",
+			"items": [
+				{
+					"id": "item-1",
+					"day": "Saturday",
+					"time": "10:00",
+					"title": "Doors open",
+					"details": "Prints, proofs and work in progress on every wall.",
+					"place": "Main studio"
+				},
+				{
+					"id": "item-2",
+					"day": "Saturday",
+					"time": "11:30–12:15",
+					"title": "Talk: reading a contact sheet",
+					"details": "How a set of pictures becomes a series.",
+					"place": "Gallery room"
+				},
+				{
+					"id": "item-3",
+					"day": "Saturday",
+					"time": "14:00",
+					"title": "Portfolio reviews",
+					"details": "Bring a few prints; fifteen minutes each.",
+					"place": "Back room"
+				},
+				{
+					"id": "item-4",
+					"day": "Sunday",
+					"time": "11:00–16:00",
+					"title": "Studio open",
+					"details": "Drop in at any time; the print table is open to look at.",
+					"place": "Main studio"
+				},
+				{
+					"id": "item-5",
+					"day": "Sunday",
+					"time": "15:00",
+					"title": "Closing conversation",
+					"details": "",
+					"place": "Gallery room"
+				}
+			],
+			"actionLabel": "Ask about a portfolio review",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.org/reviews"
+			}
+		}
+	},
+	"no-places": {
+		"props": {
+			"heading": "Saturday in the gallery",
+			"eyebrow": "Talks",
+			"lead": "",
+			"items": [
+				{
+					"id": "a",
+					"day": "Morning",
+					"time": "10:30–11:30",
+					"title": "The first pull from a block",
+					"details": "A demonstration with a two-colour linocut."
+				},
+				{
+					"id": "b",
+					"day": "Morning",
+					"time": "11:45–12:30",
+					"title": "Hanging a series of prints together on the long wall"
+				}
+			],
+			"actionLabel": "Book",
+			"actionLink": {
+				"type": "none"
+			}
+		}
+	},
+	"cleared": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"items": [],
+			"actionLabel": "Reserve a seat",
+			"actionLink": {
+				"type": "none"
+			}
+		}
 	}
 }

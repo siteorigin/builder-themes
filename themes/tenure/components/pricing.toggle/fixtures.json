@@ -301,6 +301,7 @@
 	"empty": {
 		"props": {
 			"eyebrow": "",
+			"heading": "",
 			"lead": "",
 			"plans": []
 		}
@@ -315,6 +316,1092 @@
 		"props": {},
 		"variants": {
 			"tone": "inverse"
+		}
+	},
+	"heading-only": {
+		"props": {
+			"eyebrow": "",
+			"lead": "",
+			"plans": []
+		}
+	},
+	"just-a-note": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"plans": [],
+			"note": "A quotation is available from the office.",
+			"noteLabel": "Before work begins"
+		}
+	},
+	"two-fees": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Annual review",
+					"description": "One full review a year, with your plan brought up to date.",
+					"badge": "",
+					"monthlyPrice": "£50",
+					"monthlyNote": "a month",
+					"annualPrice": "£600",
+					"annualNote": "a year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A yearly review meeting"
+									}
+								],
+								[
+									{
+										"text": "An updated written plan"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Talk to us",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/meeting-0"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Ongoing advice",
+					"description": "A full review every year, a check-in at six months, and a planner you can call in between.",
+					"badge": "Two meetings a year",
+					"monthlyPrice": "£100",
+					"monthlyNote": "a month",
+					"annualPrice": "£1,200",
+					"annualNote": "a year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in the annual review"
+									}
+								],
+								[
+									{
+										"text": "A check-in at six months"
+									}
+								],
+								[
+									{
+										"text": "Help whenever something changes"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "See a sample plan",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/meeting-1"
+					}
+				}
+			],
+			"quiet": true,
+			"compact": false
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "default"
+		}
+	},
+	"across": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Annual review",
+					"description": "One full review a year, with your plan brought up to date.",
+					"badge": "",
+					"monthlyPrice": "£50",
+					"monthlyNote": "a month",
+					"annualPrice": "£600",
+					"annualNote": "a year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A yearly review meeting"
+									}
+								],
+								[
+									{
+										"text": "An updated written plan"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Talk to us",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/meeting-0"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Ongoing advice",
+					"description": "A full review every year, a check-in at six months, and a planner you can call in between.",
+					"badge": "Two meetings a year",
+					"monthlyPrice": "£100",
+					"monthlyNote": "a month",
+					"annualPrice": "£1,200",
+					"annualNote": "a year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in the annual review"
+									}
+								],
+								[
+									{
+										"text": "A check-in at six months"
+									}
+								],
+								[
+									{
+										"text": "Help whenever something changes"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "See a sample plan",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/meeting-1"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Private office",
+					"description": "A plan that brings household finances, a business and family trusts together.",
+					"badge": "",
+					"monthlyPrice": "From £400",
+					"monthlyNote": "a month",
+					"annualPrice": "From £4,800",
+					"annualNote": "a year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A named planner and an assistant"
+									}
+								],
+								[
+									{
+										"text": "Meetings with your accountant and solicitor"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Meet the team",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/meeting-2"
+					}
+				}
+			],
+			"noteLabel": "Not included",
+			"note": "The office will quote separately for any travel."
+		},
+		"variants": {
+			"tone": "sheet",
+			"layout": "across"
+		}
+	},
+	"deep-fees": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Annual review",
+					"description": "One full review a year, with your plan brought up to date.",
+					"badge": "",
+					"monthlyPrice": "£50",
+					"monthlyNote": "a month",
+					"annualPrice": "£600",
+					"annualNote": "a year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A yearly review meeting"
+									}
+								],
+								[
+									{
+										"text": "An updated written plan"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Talk to us",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/meeting-0"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Ongoing advice",
+					"description": "A full review every year, a check-in at six months, and a planner you can call in between.",
+					"badge": "Two meetings a year",
+					"monthlyPrice": "£100",
+					"monthlyNote": "a month",
+					"annualPrice": "£1,200",
+					"annualNote": "a year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in the annual review"
+									}
+								],
+								[
+									{
+										"text": "A check-in at six months"
+									}
+								],
+								[
+									{
+										"text": "Help whenever something changes"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "See a sample plan",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/meeting-1"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Private office",
+					"description": "A plan that brings household finances, a business and family trusts together.",
+					"badge": "",
+					"monthlyPrice": "From £400",
+					"monthlyNote": "a month",
+					"annualPrice": "From £4,800",
+					"annualNote": "a year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A named planner and an assistant"
+									}
+								],
+								[
+									{
+										"text": "Meetings with your accountant and solicitor"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Meet the team",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/meeting-2"
+					}
+				}
+			],
+			"compact": false
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"six-across": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"badge": "",
+					"monthlyPrice": "$10",
+					"monthlyNote": "per month",
+					"annualPrice": "$100",
+					"annualNote": "per year, paid in one payment at the start of the year",
+					"features": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+								}
+							]
+						},
+						{
+							"type": "h3",
+							"spans": [
+								{
+									"text": "A subheading inside the text"
+								}
+							]
+						},
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "A first point in a list"
+									}
+								],
+								[
+									{
+										"text": "A second point, a little longer than the first"
+									}
+								],
+								[
+									{
+										"text": "A third point with "
+									},
+									{
+										"text": "a link",
+										"link": {
+											"type": "url",
+											"target": "https://example.com/"
+										}
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this plan",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Second plan",
+					"description": "A sentence or two about the second plan.",
+					"badge": "Recommended",
+					"monthlyPrice": "$20",
+					"monthlyNote": "per month",
+					"annualPrice": "$200",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "First feature"
+									}
+								],
+								[
+									{
+										"text": "Second feature"
+									}
+								],
+								[
+									{
+										"text": "Third feature"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this plan",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Third plan",
+					"description": "A sentence or two about the third plan.",
+					"badge": "",
+					"monthlyPrice": "By quote",
+					"monthlyNote": "",
+					"annualPrice": "By quote",
+					"annualNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "First feature"
+									}
+								],
+								[
+									{
+										"text": "Second feature"
+									}
+								],
+								[
+									{
+										"text": "Third feature"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this plan",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Fourth plan",
+					"description": "A sentence or two about the fourth plan.",
+					"badge": "",
+					"monthlyPrice": "$40",
+					"monthlyNote": "per month",
+					"annualPrice": "$400",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "First feature"
+									}
+								],
+								[
+									{
+										"text": "Second feature"
+									}
+								],
+								[
+									{
+										"text": "Third feature"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this plan",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Fifth plan",
+					"description": "A sentence or two about the fifth plan.",
+					"badge": "",
+					"monthlyPrice": "$50",
+					"monthlyNote": "per month",
+					"annualPrice": "$500",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "First feature"
+									}
+								],
+								[
+									{
+										"text": "Second feature"
+									}
+								],
+								[
+									{
+										"text": "Third feature"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this plan",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "Sixth plan",
+					"description": "A sentence or two about the sixth plan.",
+					"badge": "",
+					"monthlyPrice": "$60",
+					"monthlyNote": "per month",
+					"annualPrice": "$600",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "First feature"
+									}
+								],
+								[
+									{
+										"text": "Second feature"
+									}
+								],
+								[
+									{
+										"text": "Third feature"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this plan",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			],
+			"quiet": true
+		},
+		"variants": {
+			"layout": "across",
+			"tone": "muted"
+		}
+	},
+	"long-periods": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Business owners and their families",
+					"description": "A meeting with your accountant and the people who will take over the business.",
+					"annualPrice": "From £17,000 to £21,750 including expenses",
+					"annualNote": "Charged at the beginning of each new year",
+					"monthlyPrice": "Quoted after the first meeting",
+					"monthlyNote": "Payable on the first Monday of each calendar month",
+					"actionLabel": "Set a time to speak with the practice",
+					"actionLink": {
+						"type": "email",
+						"target": "office@example.com"
+					}
+				},
+				{
+					"id": "item-1",
+					"name": "Annual review",
+					"description": "One full review a year, with your plan brought up to date.",
+					"badge": "",
+					"monthlyPrice": "£50",
+					"monthlyNote": "a month",
+					"annualPrice": "£600",
+					"annualNote": "a year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A yearly review meeting"
+									}
+								],
+								[
+									{
+										"text": "An updated written plan"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Ongoing advice",
+					"description": "A full review every year, a check-in at six months, and a planner you can call in between.",
+					"badge": "Two meetings a year",
+					"monthlyPrice": "£100",
+					"monthlyNote": "a month",
+					"annualPrice": "£1,200",
+					"annualNote": "a year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in the annual review"
+									}
+								],
+								[
+									{
+										"text": "A check-in at six months"
+									}
+								],
+								[
+									{
+										"text": "Help whenever something changes"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Private office",
+					"description": "A plan that brings household finances, a business and family trusts together.",
+					"badge": "",
+					"monthlyPrice": "From £400",
+					"monthlyNote": "a month",
+					"annualPrice": "From £4,800",
+					"annualNote": "a year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A named planner and an assistant"
+									}
+								],
+								[
+									{
+										"text": "Meetings with your accountant and solicitor"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"one-long-word": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "FinancialplanningforbusinessownersFinancialplanningforbusinessownersFinancialplanningforbusinessownersFinancialplanningforbusinessowners",
+					"description": "ABusinessOnAnotherContinentABusinessOnAnotherContinentABusinessOnAnotherContinentABusinessOnAnotherContinentABusinessOnAnotherContinent",
+					"actionLabel": "ArrangeAConversationArrangeAConversationArrangeAConversationArrangeAConversation",
+					"actionLink": {
+						"type": "email",
+						"target": "office@example.com"
+					},
+					"monthlyPrice": "MonthlyfeeMonthlyfeeMonthlyfeeMonthlyfeeMonthlyfeeMonthlyfeeMonthlyfeeMonthlyfeeMonthlyfee",
+					"annualPrice": "AgreedwhenthefirstdraftiswrittenAgreedwhenthefirstdraftiswrittenAgreedwhenthefirstdraftiswritten"
+				}
+			]
+		}
+	},
+	"incomplete": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "By arrangement",
+					"actionLabel": "Not linked",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"annualNote": "No figure supplied",
+					"monthlyNote": "No price"
+				},
+				{
+					"id": "item-2",
+					"name": "A second copy",
+					"description": "We can post it to a second address.",
+					"monthlyPrice": "£160",
+					"annualPrice": "£1,920"
+				},
+				{
+					"id": "item-3",
+					"badge": "No name",
+					"actionLabel": "Not linked"
+				},
+				{
+					"id": "item-4"
+				}
+			],
+			"noteLabel": "Unused"
+		}
+	},
+	"no-fees": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "How to begin",
+					"features": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Call the office or write to us."
+								}
+							]
+						}
+					],
+					"actionLabel": "Choose a time",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Your first review",
+					"description": "Bring the agreement from our first meeting."
+				}
+			]
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"props": {
+			"monthlyLabel": "كل شهر",
+			"annualLabel": "كل سنة",
+			"switchLabel": "فترة السداد",
+			"eyebrow": "الأتعاب",
+			"heading": "كيف نحسب الأتعاب؟",
+			"lead": "ستعرف ما تدفعه قبل بدء العمل.",
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "الجلسة الأولى",
+					"description": "مكالمة قصيرة لنتعرف على أسئلتك.",
+					"monthlyPrice": "دون رسوم"
+				},
+				{
+					"id": "item-2",
+					"name": "الخطة المالية",
+					"badge": "جلسة واحدة",
+					"description": "نكتب الخطة ونراجعها معك في المكتب.",
+					"monthlyPrice": "١٢٥ £",
+					"monthlyNote": "شهرياً",
+					"annualPrice": "١٬٥٠٠ £",
+					"annualNote": "سنوياً",
+					"features": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "تتضمن الجلسة نسخة مكتوبة من الخطة."
+								}
+							]
+						}
+					],
+					"actionLabel": "تواصل معنا",
+					"actionLink": {
+						"type": "email",
+						"target": "office@example.com"
+					}
+				}
+			],
+			"noteLabel": "ما الذي تشمله الأتعاب؟",
+			"note": "الأسعار أمثلة توضيحية ويمكنك طلب عرض مكتوب."
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"arabic-across": {
+		"lang": "ar",
+		"props": {
+			"monthlyLabel": "كل شهر",
+			"annualLabel": "كل سنة",
+			"switchLabel": "فترة السداد",
+			"eyebrow": "الأتعاب",
+			"heading": "كيف نحسب الأتعاب؟",
+			"lead": "ستعرف ما تدفعه قبل بدء العمل.",
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "الجلسة الأولى",
+					"description": "مكالمة قصيرة لنتعرف على أسئلتك.",
+					"monthlyPrice": "دون رسوم"
+				},
+				{
+					"id": "item-2",
+					"name": "الخطة المالية",
+					"badge": "جلسة واحدة",
+					"description": "نكتب الخطة ونراجعها معك في المكتب.",
+					"monthlyPrice": "١٢٥ £",
+					"monthlyNote": "شهرياً",
+					"annualPrice": "١٬٥٠٠ £",
+					"annualNote": "سنوياً",
+					"features": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "تتضمن الجلسة نسخة مكتوبة من الخطة."
+								}
+							]
+						}
+					],
+					"actionLabel": "تواصل معنا",
+					"actionLink": {
+						"type": "email",
+						"target": "office@example.com"
+					}
+				}
+			],
+			"noteLabel": "ما الذي تشمله الأتعاب؟",
+			"note": "الأسعار أمثلة توضيحية ويمكنك طلب عرض مكتوب."
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "across"
+		}
+	},
+	"one-period": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Review only",
+					"annualPrice": "£400",
+					"annualNote": "Quoted every spring"
+				}
+			]
+		}
+	},
+	"mixed-periods": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Annual review",
+					"description": "One full review a year, with your plan brought up to date.",
+					"badge": "",
+					"monthlyPrice": "£50",
+					"monthlyNote": "a month",
+					"annualPrice": "£600",
+					"annualNote": "a year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A yearly review meeting"
+									}
+								],
+								[
+									{
+										"text": "An updated written plan"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Review only",
+					"annualPrice": "£400",
+					"annualNote": "Quoted every spring"
+				},
+				{
+					"id": "item-3",
+					"name": "Family support",
+					"monthlyPrice": "£75"
+				}
+			],
+			"startWith": "annual"
+		},
+		"variants": {
+			"tone": "sheet"
+		}
+	},
+	"both-prices": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Annual review",
+					"description": "One full review a year, with your plan brought up to date.",
+					"badge": "",
+					"monthlyPrice": "£50",
+					"monthlyNote": "",
+					"annualPrice": "£600",
+					"annualNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A yearly review meeting"
+									}
+								],
+								[
+									{
+										"text": "An updated written plan"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Talk to us",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/meeting-0"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Ongoing advice",
+					"description": "A full review every year, a check-in at six months, and a planner you can call in between.",
+					"badge": "Two meetings a year",
+					"monthlyPrice": "£100",
+					"monthlyNote": "",
+					"annualPrice": "£1,200",
+					"annualNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in the annual review"
+									}
+								],
+								[
+									{
+										"text": "A check-in at six months"
+									}
+								],
+								[
+									{
+										"text": "Help whenever something changes"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "See a sample plan",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/meeting-1"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Private office",
+					"description": "A plan that brings household finances, a business and family trusts together.",
+					"badge": "",
+					"monthlyPrice": "From £400",
+					"monthlyNote": "",
+					"annualPrice": "From £4,800",
+					"annualNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A named planner and an assistant"
+									}
+								],
+								[
+									{
+										"text": "Meetings with your accountant and solicitor"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Meet the team",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/meeting-2"
+					}
+				}
+			],
+			"showBoth": true
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "across"
+		}
+	},
+	"switch-words": {
+		"props": {
+			"monthlyLabel": "Pay once at the beginning of each calendar month",
+			"annualLabel": "Pay in advance for a full year of advice",
+			"switchLabel": "Choose your payment option",
+			"startWith": "annual"
+		}
+	},
+	"without-labels": {
+		"props": {
+			"monthlyLabel": "",
+			"annualLabel": "",
+			"switchLabel": ""
+		}
+	},
+	"same-labels": {
+		"props": {
+			"monthlyLabel": "Pay up front",
+			"annualLabel": "Pay up front"
 		}
 	}
 }

@@ -21,6 +21,7 @@
 		variant_size = 'default',
 		variant_tone = 'default',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -30,6 +31,7 @@
 	} = $props();
 </script>
 
+{#if has(quote) || so_editing}
 <figure
 	class={['testimonial', `testimonial--size-${variant_size}`, `testimonial--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -40,21 +42,26 @@
 		</blockquote>
 	{/if}
 	{#if has(portrait) || has(initials) || has(name) || has(role) || has(sourceLabel) || has(disclosure)}
-		<figcaption class={['testimonial__attribution', so_o?.attribution]}>
+		<figcaption class={['testimonial__attribution', !has(portrait) && !has(initials) && 'testimonial__attribution--plain', so_o?.attribution]}>
 			{#if has(portrait)}
-				<SoImage image={portrait} eager={so_eager} sizes="auto, 100vw" class={['testimonial__portrait', so_o?.portrait]} />
+				<div class={['testimonial__frame', so_o?.frame]}>
+					<SoImage image={portrait} eager={so_eager} sizes="3rem" class={['testimonial__portrait', so_o?.portrait]} />
+				</div>
 			{:else if has(initials)}
 				<span data-so-text={so_text?.('initials')} class="testimonial__initials">{initials}</span>
 			{/if}
-			{#if has(name)}<p data-so-text={so_text?.('name')} class="testimonial__name">{name}</p>{/if}
-			{#if has(role)}<p data-so-text={so_text?.('role')} class="testimonial__role">{role}</p>{/if}
-			{#if has(sourceLabel)}
+			{#if has(name)}<p data-so-text={so_text?.('name')} class={['testimonial__name', so_o?.name]}>{name}</p>{/if}
+			{#if has(role)}<p data-so-text={so_text?.('role')} class={['testimonial__role', so_o?.role]}>{role}</p>{/if}
+			{#if has(sourceLabel) && has(sourceLink)}
 				<SoLink data-so-text={so_text?.('sourceLabel')} link={sourceLink} appearance="text" class={['testimonial__source', so_o?.source]}>{sourceLabel}</SoLink>
+			{:else if has(sourceLabel)}
+				<span data-so-text={so_text?.('sourceLabel')} class={['testimonial__credit', so_o?.source]}>{sourceLabel}</span>
 			{/if}
-			{#if has(disclosure)}<p data-so-text={so_text?.('disclosure')} class="testimonial__disclosure">{disclosure}</p>{/if}
+			{#if has(disclosure)}<p data-so-text={so_text?.('disclosure')} class={['testimonial__disclosure', so_o?.disclosure]}>{disclosure}</p>{/if}
 		</figcaption>
 	{/if}
 </figure>
+{/if}
 
 <style>
 	/* The card: white on the page with a hairline and no shadow (the appointment panel is the one lifted surface), soft as a
@@ -72,7 +79,7 @@
 	}
 	.testimonial:where(.testimonial--tone-muted) {
 		border-color: transparent;
-		background: color-mix(in srgb, var(--so-color-brand) 7%, var(--so-color-surface-alt));
+		background: color-mix(in srgb, var(--so-color-brand) 6%, var(--so-color-surface));
 	}
 	.testimonial:where(.testimonial--tone-inverse) {
 		border-color: transparent;
@@ -84,6 +91,7 @@
 		min-width: 0;
 	}
 	.testimonial__quote {
+		max-inline-size: 27em;
 		font-family: var(--so-font-display);
 		font-size: calc(var(--so-text-h3-size) * 0.9);
 		line-height: 1.45;
@@ -93,27 +101,39 @@
 	/* Who said it: the portrait or initials in a circle, the name and role beside them. */
 	.testimonial__attribution {
 		display: grid;
-		grid-template-columns: auto minmax(0, 1fr);
+		grid-template-columns: fit-content(40%) minmax(0, 1fr);
 		column-gap: var(--so-space-sm);
 		align-items: center;
 		margin-block-start: auto;
 	}
-	:where(.testimonial__attribution) > :global(*:not(picture, .testimonial__portrait, .testimonial__initials, .testimonial__name, .testimonial__role)) {
+	.testimonial__attribution:where(.testimonial__attribution--plain) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	:where(.testimonial__attribution) > :global(*:not(.testimonial__frame, .testimonial__initials, .testimonial__name, .testimonial__role)) {
 		grid-column: 1 / -1;
 	}
-	:where(.testimonial__attribution) :global(.testimonial__portrait) {
+	.testimonial__frame {
 		grid-row: span 2;
 		inline-size: 3rem;
-		block-size: 3rem;
+		max-inline-size: 100%;
+		aspect-ratio: 1;
+		overflow: hidden;
 		border-radius: var(--so-radius-pill);
+	}
+	:where(.testimonial__frame) :global(.testimonial__portrait) {
+		width: 100%;
+		height: 100%;
 		object-fit: cover;
 	}
 	.testimonial__initials {
 		display: grid;
 		grid-row: span 2;
 		place-items: center;
-		inline-size: 3rem;
-		block-size: 3rem;
+		min-inline-size: 3rem;
+		min-block-size: 3rem;
+		padding: var(--so-space-xs);
+		overflow-wrap: anywhere;
+		text-align: center;
 		border-radius: var(--so-radius-pill);
 		background: color-mix(in srgb, var(--so-color-brand) 12%, transparent);
 		color: var(--so-color-brand-strong);
@@ -124,18 +144,22 @@
 		background: color-mix(in srgb, var(--so-color-on-inverse) 14%, transparent);
 		color: var(--so-color-on-inverse);
 	}
+	:is(.testimonial__name, .testimonial__role, .testimonial__credit, .testimonial__disclosure) {
+		max-inline-size: 27em;
+		text-wrap: pretty;
+	}
 	.testimonial__name {
 		font-weight: var(--so-text-button-weight);
 		line-height: 1.3;
+	}
+	.testimonial__credit {
+		margin-block-start: var(--so-space-sm);
+		font-size: var(--so-text-small-size);
 	}
 	.testimonial__role {
 		color: var(--so-color-muted);
 		font-size: var(--so-text-small-size);
 		line-height: 1.3;
-	}
-	:where(.testimonial--tone-inverse) .testimonial__role,
-	:where(.testimonial--tone-inverse) .testimonial__disclosure {
-		color: color-mix(in srgb, currentColor 82%, transparent);
 	}
 	:where(.testimonial__attribution) > :global(.testimonial__source) {
 		display: inline-flex;
@@ -148,6 +172,10 @@
 		color: var(--so-color-muted);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
+	}
+	:where(.testimonial--tone-inverse) .testimonial__role,
+	:where(.testimonial--tone-inverse) .testimonial__disclosure {
+		color: color-mix(in srgb, currentColor 82%, transparent);
 	}
 
 	/* Featured: one larger quote on the page with no card, a hairline above it. */
@@ -168,12 +196,29 @@
 		padding: var(--so-space-xl);
 		border: 0;
 		border-radius: var(--so-radius-lg);
-		background: color-mix(in srgb, var(--so-color-brand) 7%, var(--so-color-surface-alt));
+		background: color-mix(in srgb, var(--so-color-brand) 6%, var(--so-color-surface));
 	}
 	.testimonial:where(.testimonial--size-featured.testimonial--tone-inverse) {
 		padding: var(--so-space-xl);
 		border: 0;
 		border-radius: var(--so-radius-lg);
 		background: var(--so-color-inverse);
+	}
+
+	/* The open version sits directly on the containing band's ground, even on a dark or brand band. */
+	.testimonial:where(.testimonial--size-featured.testimonial--tone-default) {
+		color: inherit;
+		--so-surface-ink: currentColor;
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+	}
+	:where(.testimonial--size-featured.testimonial--tone-default) .testimonial__role,
+	:where(.testimonial--size-featured.testimonial--tone-default) .testimonial__disclosure {
+		color: inherit;
+	}
+	:where(.testimonial--size-featured.testimonial--tone-default) .testimonial__initials {
+		background: transparent;
+		border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+		color: inherit;
 	}
 </style>

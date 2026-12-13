@@ -74,7 +74,7 @@
 			"address": "1 Example Street, A Much Longer Town Name, Example County, AB1 2CD",
 			"latitude": "0",
 			"longitude": "0",
-			"title": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+			"title": "Product and engineering office hours for small teams who want to map their first project, import their milestones, link a repository and bring their whole team into a shared workspace"
 		}
 	},
 	"no-place": {
@@ -115,6 +115,195 @@
 			"container": {
 				"base": {
 					"var:introShare": 6
+				}
+			}
+		}
+	},
+	"no-coordinates": {
+		"props": {
+			"eyebrow": "Visit",
+			"heading": "Find the team",
+			"lead": "Come by on weekdays and say hello.",
+			"address": "1 Example Street, Example Town",
+			"title": "The Taskline office",
+			"latitude": "",
+			"longitude": "",
+			"provider": "openstreetmap"
+		}
+	},
+	"google-coordinates": {
+		"props": {
+			"eyebrow": "Visit",
+			"heading": "Find the team",
+			"lead": "Come by on weekdays and say hello.",
+			"address": "",
+			"title": "The Taskline office",
+			"latitude": "51.5007",
+			"longitude": "-0.1246",
+			"provider": "google"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"google-address": {
+		"props": {
+			"eyebrow": "Visit",
+			"heading": "Find the team",
+			"lead": "Come by on weekdays and say hello.",
+			"address": "12 Harvest Way, New Town",
+			"title": "The Taskline office",
+			"latitude": "",
+			"longitude": "",
+			"provider": "google"
+		}
+	},
+	"title-alone": {
+		"props": {
+			"headingLevel": "h1",
+			"heading": "Visit Taskline",
+			"address": "",
+			"latitude": "",
+			"longitude": ""
+		}
+	},
+	"narrow": {
+		"props": {
+			"eyebrow": "Visit",
+			"heading": "Find the team",
+			"lead": "Come by on weekdays and say hello.",
+			"address": "1 Example Street, Example Town",
+			"title": "FirstProjectPlanningAndReviewSessionFirstProjectPlanningAndReviewSessionFirstProjectPlanningAndReviewSessionFirstProjectPlanningAndReviewSessionFirstProjectPlanningAndReviewSession",
+			"latitude": "51.5007",
+			"longitude": "-0.1246"
+		},
+		"overrides": {
+			"frame": {
+				"base": {
+					"maxWidth": "15rem"
+				}
+			}
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "التواصل",
+			"heading": "موقع المكتب",
+			"lead": "اختر الوقت المناسب للتحدث مع فريقنا.",
+			"address": "مكتب لندن",
+			"title": "موقع المكتب",
+			"latitude": "51.5007",
+			"longitude": "-0.1246"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "media-start"
+		}
+	},
+	"rail": {
+		"props": {
+			"eyebrow": "Visit",
+			"heading": "Find the team",
+			"lead": "Come by on weekdays and say hello.",
+			"address": "1 Example Street, Example Town",
+			"title": "The Taskline office",
+			"latitude": "51.5007",
+			"longitude": "-0.1246"
+		},
+		"variants": {
+			"layout": "default"
+		}
+	},
+	"reversed": {
+		"props": {
+			"eyebrow": "Visit",
+			"heading": "Find the team",
+			"lead": "Come by on weekdays and say hello.",
+			"address": "1 Example Street, Example Town",
+			"title": "The Taskline office",
+			"latitude": "51.5007",
+			"longitude": "-0.1246",
+			"introPosition": "center"
+		},
+		"variants": {
+			"layout": "media-start",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 5
+				}
+			}
+		}
+	},
+	"above": {
+		"props": {
+			"eyebrow": "Visit",
+			"heading": "Find the team",
+			"lead": "Come by on weekdays and say hello.",
+			"address": "1 Example Street, Example Town",
+			"title": "The Taskline office",
+			"latitude": "51.5007",
+			"longitude": "-0.1246",
+			"introPosition": "sticky"
+		},
+		"variants": {
+			"layout": "above",
+			"tone": "muted"
+		}
+	},
+	"pinned": {
+		"props": {
+			"eyebrow": "Visit",
+			"heading": "Find the team",
+			"lead": "Come by on weekdays and say hello.",
+			"address": "1 Example Street, Example Town",
+			"title": "The Taskline office",
+			"latitude": "51.5007",
+			"longitude": "-0.1246",
+			"introPosition": "sticky"
+		},
+		"variants": {
+			"layout": "default"
+		}
+	},
+	"empty-intro": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"address": "1 Example Street, Example Town",
+			"title": "The Taskline office",
+			"latitude": "51.5007",
+			"longitude": "-0.1246",
+			"introPosition": "sticky"
+		},
+		"variants": {
+			"layout": "media-start",
+			"tone": "muted"
+		}
+	},
+	"narrow-placement": {
+		"props": {
+			"eyebrow": "Visit",
+			"heading": "Find the team",
+			"lead": "Come by on weekdays and say hello.",
+			"address": "1 Example Street, Example Town",
+			"title": "The Taskline office",
+			"latitude": "51.5007",
+			"longitude": "-0.1246",
+			"introPosition": "sticky"
+		},
+		"variants": {
+			"layout": "media-start"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "26rem",
+					"var:introShare": 3
 				}
 			}
 		}

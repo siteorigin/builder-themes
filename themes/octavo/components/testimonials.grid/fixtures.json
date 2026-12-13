@@ -274,12 +274,6 @@
 			"tone": "inverse"
 		}
 	},
-	"empty": {
-		"props": {
-			"lead": "",
-			"items": []
-		}
-	},
 	"rtl": {
 		"lang": "ar",
 		"props": {
@@ -368,6 +362,879 @@
 					"featured": false
 				}
 			]
+		},
+		"variants": {
+			"layout": "answers",
+			"tone": "default"
+		}
+	},
+	"intro-only": {
+		"props": {
+			"lead": "",
+			"items": []
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": []
+		}
+	},
+	"word": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "The first words, and then the rest of what this person said in answer.",
+					"name": "First person",
+					"role": "Role",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-2",
+					"quote": "Nothing. Then a sentence that explains it.",
+					"name": "Second person",
+					"role": "Role",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "An answer with no mark to stop at until the very end of the line",
+					"name": "Third person",
+					"role": "Role",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			],
+			"opening": "word",
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"layout": "answers"
+		}
+	},
+	"two-words": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "The first words, and then the rest of what this person said in answer.",
+					"name": "First person",
+					"role": "Role",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-2",
+					"quote": "Nothing. Then a sentence that explains it.",
+					"name": "Second person",
+					"role": "Role",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "An answer with no mark to stop at until the very end of the line",
+					"name": "Third person",
+					"role": "Role",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			],
+			"opening": "two",
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"layout": "answers"
+		}
+	},
+	"three-words": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "The first words, and then the rest of what this person said in answer.",
+					"name": "First person",
+					"role": "Role",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-2",
+					"quote": "Nothing. Then a sentence that explains it.",
+					"name": "Second person",
+					"role": "Role",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "An answer with no mark to stop at until the very end of the line",
+					"name": "Third person",
+					"role": "Role",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			],
+			"opening": "three",
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"layout": "answers"
+		}
+	},
+	"source-link": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "A shelter is the only building on most roads that anyone may use, for as long as they like, without being asked why.",
+					"name": "Nell Okafor",
+					"source": "What the bus shelter taught the town",
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/story"
+					},
+					"role": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				},
+				{
+					"id": "item-2",
+					"quote": "A bench is the cheapest invitation a street can make.",
+					"name": "Tomas Reyes",
+					"source": "The quiet argument for benches",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"role": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"linked-answers": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "The first words, and then the rest of what this person said in answer.",
+					"name": "First person",
+					"role": "Role",
+					"source": "Read the issue",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/issue"
+					}
+				},
+				{
+					"id": "item-2",
+					"quote": "Nothing. Then a sentence that explains it.",
+					"name": "Second person",
+					"role": "Role",
+					"source": "Read the issue",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/issue"
+					}
+				},
+				{
+					"id": "item-3",
+					"quote": "An answer with no mark to stop at until the very end of the line",
+					"name": "Third person",
+					"role": "Role",
+					"source": "Read the issue",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/issue"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "answers",
+			"tone": "muted"
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:openingScale": 70
+				}
+			}
+		}
+	},
+	"no-marks": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "A shelter is the only building on most roads that anyone may use, for as long as they like, without being asked why.",
+					"name": "Nell Okafor",
+					"source": "What the bus shelter taught the town",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"role": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				},
+				{
+					"id": "item-2",
+					"quote": "A bench is the cheapest invitation a street can make.",
+					"name": "Tomas Reyes",
+					"source": "The quiet argument for benches",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"role": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "A paper map shows you where everything else is, and that is a different kind of help.",
+					"name": "Dara Quill",
+					"source": "A map you are allowed to write on",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"role": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			],
+			"marks": false
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"no-credit": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "A shelter is the only building on most roads that anyone may use, for as long as they like, without being asked why.",
+					"name": "",
+					"source": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"role": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	},
+	"empty-item": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "",
+					"name": "Nell Okafor",
+					"source": "What the bus shelter taught the town",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"role": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				},
+				{
+					"id": "item-2",
+					"quote": "",
+					"name": "Tomas Reyes",
+					"source": "The quiet argument for benches",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"role": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "",
+					"name": "Dara Quill",
+					"source": "A map you are allowed to write on",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"role": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-4",
+					"quote": "",
+					"name": "Nell Okafor",
+					"source": "How a street decides it is evening",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"role": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-5",
+					"quote": "",
+					"name": "Dara Quill",
+					"source": "The pencil on the desk",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"role": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	},
+	"multiple-large": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "A shelter is the only building on most roads that anyone may use, for as long as they like, without being asked why.",
+					"name": "Nell Okafor",
+					"source": "What the bus shelter taught the town",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"role": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-2",
+					"quote": "A bench is the cheapest invitation a street can make.",
+					"name": "Tomas Reyes",
+					"source": "The quiet argument for benches",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"role": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "A paper map shows you where everything else is, and that is a different kind of help.",
+					"name": "Dara Quill",
+					"source": "A map you are allowed to write on",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"role": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				},
+				{
+					"id": "item-4",
+					"quote": "By the time the lamps catch up, the street has already made up its mind.",
+					"name": "Nell Okafor",
+					"source": "How a street decides it is evening",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"role": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				},
+				{
+					"id": "item-5",
+					"quote": "What it offers is permission to be wrong.",
+					"name": "Dara Quill",
+					"source": "The pencil on the desk",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"role": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	},
+	"max-quotes": {
+		"props": {
+			"items": [
+				{
+					"id": "quote-0",
+					"quote": "A shelter is the only building on most roads that anyone may use, for as long as they like, without being asked why.",
+					"name": "Nell Okafor",
+					"source": "What the bus shelter taught the town",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"role": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "quote-1",
+					"quote": "A bench is the cheapest invitation a street can make.",
+					"name": "Tomas Reyes",
+					"source": "The quiet argument for benches",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"role": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				},
+				{
+					"id": "quote-2",
+					"quote": "A paper map shows you where everything else is, and that is a different kind of help.",
+					"name": "Dara Quill",
+					"source": "A map you are allowed to write on",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"role": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "quote-3",
+					"quote": "By the time the lamps catch up, the street has already made up its mind.",
+					"name": "Nell Okafor",
+					"source": "How a street decides it is evening",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"role": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "quote-4",
+					"quote": "What it offers is permission to be wrong.",
+					"name": "Dara Quill",
+					"source": "The pencil on the desk",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"role": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				},
+				{
+					"id": "quote-5",
+					"quote": "A shelter is the only building on most roads that anyone may use, for as long as they like, without being asked why.",
+					"name": "Nell Okafor",
+					"source": "What the bus shelter taught the town",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"role": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "quote-6",
+					"quote": "A bench is the cheapest invitation a street can make.",
+					"name": "Tomas Reyes",
+					"source": "The quiet argument for benches",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"role": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "quote-7",
+					"quote": "A paper map shows you where everything else is, and that is a different kind of help.",
+					"name": "Dara Quill",
+					"source": "A map you are allowed to write on",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"role": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "quote-8",
+					"quote": "By the time the lamps catch up, the street has already made up its mind.",
+					"name": "Nell Okafor",
+					"source": "How a street decides it is evening",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"role": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				},
+				{
+					"id": "quote-9",
+					"quote": "What it offers is permission to be wrong.",
+					"name": "Dara Quill",
+					"source": "The pencil on the desk",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"role": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "quote-10",
+					"quote": "A shelter is the only building on most roads that anyone may use, for as long as they like, without being asked why.",
+					"name": "Nell Okafor",
+					"source": "What the bus shelter taught the town",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"role": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "quote-11",
+					"quote": "A bench is the cheapest invitation a street can make.",
+					"name": "Tomas Reyes",
+					"source": "The quiet argument for benches",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"role": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	},
+	"rtl-answers": {
+		"lang": "ar",
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "التاريخ، ثم أدوّن سبب اختياري لهذا الدفتر.",
+					"name": "ليلى",
+					"source": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"role": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			],
+			"opening": "phrase",
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"layout": "answers"
+		}
+	},
+	"japanese": {
+		"lang": "ja",
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "日付、それから最初の一文を書きます。",
+					"name": "アダ",
+					"source": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"role": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			],
+			"opening": "phrase",
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"layout": "answers"
+		}
+	},
+	"unbroken": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "Anunusuallylongcompound, to test separation of words at the smallest widths.",
+					"name": "Nell Okafor",
+					"source": "What the bus shelter taught the town",
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/essay"
+					},
+					"role": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				}
+			]
+		},
+		"variants": {
+			"layout": "answers"
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:openingScale": 130
+				}
+			}
+		}
+	},
+	"interviews": {
+		"props": {
+			"items": [
+				{
+					"id": "ada",
+					"name": "Ada Renner",
+					"quote": "The date, and a sentence about why I started it. Not a plan, just a sentence.",
+					"role": "One paper notebook",
+					"portrait": {
+						"assetId": "@media:guest-ada",
+						"alt": "Portrait of Ada Renner"
+					},
+					"source": "Meet Ada",
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/ada"
+					},
+					"featured": false
+				},
+				{
+					"id": "joaquim",
+					"name": "Joaquim Bell",
+					"quote": "There isn’t one. A card has no first page, so there is nothing to be nervous about.",
+					"role": "A box of index cards",
+					"portrait": {
+						"assetId": "@media:guest-joaquim",
+						"alt": "Portrait of Joaquim Bell"
+					},
+					"source": "Meet Joaquim",
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/joaquim"
+					},
+					"featured": false
+				},
+				{
+					"id": "suri",
+					"name": "Suri Hale",
+					"quote": "Nothing, for about a week. Then something I am sure I will not need.",
+					"role": "Ten years of old notes",
+					"portrait": {
+						"assetId": "@media:guest-suri",
+						"alt": "Portrait of Suri Hale"
+					},
+					"source": "Meet Suri",
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/suri"
+					},
+					"featured": false
+				}
+			],
+			"heading": "What is the first thing you write in a new notebook?",
+			"eyebrow": "Ellis asks every guest",
+			"lead": ""
 		},
 		"variants": {
 			"layout": "answers",

@@ -214,7 +214,7 @@
 				"alt": "Cover of The Salt Ledger"
 			},
 			"eyebrow": "A novel in four seasons, with a long kicker",
-			"heading": "The Salt Ledger and the Long Account of Everything the Maren Family Kept",
+			"heading": "The Salt Ledger and the Long Account of Everything the Aldous Family Kept",
 			"subtitle": "A quiet novel about a family that keeps tide tables, and about the generations who inherit the habit before they inherit the house.",
 			"retailers": [
 				{
@@ -590,6 +590,908 @@
 		},
 		"variants": {
 			"layout": "landscape"
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"subtitle": "",
+			"coverTitle": "",
+			"coverAuthor": "",
+			"retailerHeading": "",
+			"actionLabel": "",
+			"facts": [],
+			"retailers": [],
+			"body": [],
+			"cover": {
+				"assetId": null,
+				"alt": ""
+			}
+		}
+	},
+	"cover-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"subtitle": "",
+			"coverTitle": "",
+			"coverAuthor": "",
+			"retailerHeading": "",
+			"actionLabel": "",
+			"facts": [],
+			"retailers": [],
+			"body": [],
+			"cover": {
+				"assetId": "@media:cover-salt-ledger",
+				"alt": "Cover of The Salt Ledger"
+			}
+		}
+	},
+	"jacket-picture-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"subtitle": "",
+			"coverTitle": "",
+			"coverAuthor": "",
+			"retailerHeading": "",
+			"actionLabel": "",
+			"facts": [],
+			"retailers": [],
+			"body": [],
+			"cover": {
+				"assetId": "@media:cover-salt-ledger",
+				"alt": "Cover of The Salt Ledger"
+			}
+		},
+		"variants": {
+			"layout": "jacket",
+			"ink": "third"
+		}
+	},
+	"jacket-title-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Out to sea",
+			"subtitle": "",
+			"coverTitle": "",
+			"coverAuthor": "",
+			"retailerHeading": "",
+			"actionLabel": "",
+			"facts": [],
+			"retailers": [],
+			"body": [],
+			"cover": {
+				"assetId": null,
+				"alt": ""
+			}
+		},
+		"variants": {
+			"layout": "jacket"
+		}
+	},
+	"jacket-long-words": {
+		"props": {
+			"cover": {
+				"assetId": "@media:cover-salt-ledger",
+				"alt": "Cover of The Salt Ledger"
+			},
+			"coverTitle": "The Long Account of Every Storm and Every Ship That Returned to this Harbour",
+			"coverAuthor": "Mara Linden, with illustrations by the cartographer of the harbour",
+			"body": [],
+			"retailers": [],
+			"heading": "The Long Account of Every Storm and Every Ship That Returned to this Harbour",
+			"actionLabel": "Read the first chapter",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/read"
+			}
+		},
+		"variants": {
+			"layout": "jacket",
+			"ink": "first"
+		}
+	},
+	"jacket-one-word": {
+		"props": {
+			"cover": {
+				"assetId": "@media:cover-salt-ledger",
+				"alt": "Cover of The Salt Ledger"
+			},
+			"coverTitle": "AnInconvenientlyLongUnbrokenBookTitle",
+			"coverAuthor": "Mara Linden",
+			"body": [],
+			"retailers": [],
+			"heading": "AnInconvenientlyLongUnbrokenBookTitle"
+		},
+		"variants": {
+			"layout": "jacket",
+			"tone": "inverse",
+			"ink": "third"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:jacketCoverShare": 6
+				}
+			}
+		}
+	},
+	"jacket-rtl": {
+		"lang": "ar",
+		"props": {
+			"cover": {
+				"assetId": "@media:cover-salt-ledger",
+				"alt": "Cover of The Salt Ledger"
+			},
+			"eyebrow": "رواية",
+			"heading": "دفتر الملح",
+			"subtitle": "رواية هادئة عن عائلة تحتفظ بجداول المد والجزر.",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "منذ أربعة أجيال تحتفظ عائلة مارين بجداول المد والجزر لميناء صغير."
+						}
+					]
+				}
+			],
+			"facts": [
+				{
+					"id": "fact-1",
+					"label": "الشكل",
+					"value": "غلاف مقوى"
+				},
+				{
+					"id": "fact-2",
+					"label": "الصفحات",
+					"value": "312"
+				}
+			],
+			"retailerHeading": "أين تشتريه",
+			"retailers": [
+				{
+					"id": "r-1",
+					"label": "Bookshop",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/buy/1"
+					}
+				},
+				{
+					"id": "r-2",
+					"label": "Independent sellers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/buy/2"
+					}
+				}
+			],
+			"actionLabel": "اقرأ مقتطفًا",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/excerpt"
+			},
+			"coverTitle": "دفتر الملح",
+			"coverAuthor": "مارا ليندن"
+		},
+		"variants": {
+			"layout": "jacket",
+			"ink": "third"
+		}
+	},
+	"catalogue-full": {
+		"props": {
+			"cover": {
+				"assetId": "@media:cover-salt-ledger",
+				"alt": "Cover of The Salt Ledger"
+			},
+			"retailers": [
+				{
+					"id": "shop0",
+					"label": "Local bookshops",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/0"
+					}
+				},
+				{
+					"id": "shop1",
+					"label": "Independent booksellers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/1"
+					}
+				},
+				{
+					"id": "shop2",
+					"label": "Quay Row Press",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/2"
+					}
+				},
+				{
+					"id": "shop3",
+					"label": "Library catalogue",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/3"
+					}
+				},
+				{
+					"id": "shop4",
+					"label": "Paperback edition",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/4"
+					}
+				},
+				{
+					"id": "shop5",
+					"label": "Large print",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/5"
+					}
+				},
+				{
+					"id": "shop6",
+					"label": "Digital edition",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/6"
+					}
+				},
+				{
+					"id": "shop7",
+					"label": "International delivery and stockists",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/7"
+					}
+				}
+			],
+			"actionLabel": "Read an excerpt",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/excerpt"
+			},
+			"coverTitle": "The Salt Ledger",
+			"coverAuthor": "Mara Linden",
+			"facts": [
+				{
+					"id": "f0",
+					"label": "Format",
+					"value": "Sewn hardback with illustrated endpapers"
+				},
+				{
+					"id": "f1",
+					"label": "Extent",
+					"value": "288 pages"
+				},
+				{
+					"id": "f2",
+					"label": "Imprint",
+					"value": "Quay Row Press"
+				},
+				{
+					"id": "f3",
+					"label": "Published",
+					"value": "12 March 2026"
+				},
+				{
+					"id": "f4",
+					"label": "Edition",
+					"value": "First"
+				},
+				{
+					"id": "f5",
+					"label": "Language",
+					"value": "English"
+				},
+				{
+					"id": "f6",
+					"label": "Illustrations",
+					"value": "A fold-out map and eight drawings"
+				},
+				{
+					"id": "f7",
+					"label": "Dimensions",
+					"value": "218 × 145 mm"
+				}
+			]
+		},
+		"variants": {
+			"layout": "cover-end",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:coverShare": 6
+				}
+			}
+		}
+	},
+	"catalogue-one": {
+		"props": {
+			"cover": {
+				"assetId": "@media:cover-salt-ledger",
+				"alt": "Cover of The Salt Ledger"
+			},
+			"retailers": [
+				{
+					"id": "shop0",
+					"label": "Local bookshops",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/0"
+					}
+				}
+			],
+			"actionLabel": "Read an excerpt",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/excerpt"
+			},
+			"coverTitle": "The Salt Ledger",
+			"coverAuthor": "Mara Linden",
+			"facts": [
+				{
+					"id": "f0",
+					"label": "Format",
+					"value": "Sewn hardback with illustrated endpapers"
+				}
+			],
+			"body": []
+		}
+	},
+	"sparse-rows": {
+		"props": {
+			"cover": {
+				"assetId": "@media:cover-salt-ledger",
+				"alt": "Cover of The Salt Ledger"
+			},
+			"retailers": [
+				{
+					"id": "a",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"label": "Unlinked"
+				},
+				{
+					"id": "b",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/book"
+					},
+					"label": ""
+				}
+			],
+			"actionLabel": "Browse",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"coverTitle": "The Salt Ledger",
+			"coverAuthor": "Mara Linden",
+			"facts": [
+				{
+					"id": "empty",
+					"label": "",
+					"value": ""
+				},
+				{
+					"id": "pages",
+					"label": "Pages",
+					"value": "288"
+				},
+				{
+					"id": "lost",
+					"label": "ISBN",
+					"value": ""
+				}
+			]
+		}
+	},
+	"long-retailer": {
+		"props": {
+			"cover": {
+				"assetId": "@media:cover-salt-ledger",
+				"alt": "Cover of The Salt Ledger"
+			},
+			"retailers": [
+				{
+					"id": "shop",
+					"label": "TheIndependentBooksellersOfTheLowerHarbour",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books"
+					}
+				}
+			],
+			"actionLabel": "Read an excerpt",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/excerpt"
+			},
+			"coverTitle": "The Salt Ledger",
+			"coverAuthor": "Mara Linden"
+		},
+		"variants": {
+			"layout": "jacket",
+			"ink": "third"
+		}
+	},
+	"jacket-wide-art": {
+		"props": {
+			"cover": {
+				"assetId": "@media:salt-ledger-wide",
+				"alt": "A tidal river winding through a salt marsh, with a small red boat"
+			},
+			"retailers": [
+				{
+					"id": "r-1",
+					"label": "Bookshop",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/buy/1"
+					}
+				},
+				{
+					"id": "r-2",
+					"label": "Independent sellers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/buy/2"
+					}
+				},
+				{
+					"id": "r-3",
+					"label": "Publisher",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/buy/3"
+					}
+				}
+			],
+			"actionLabel": "Read an excerpt",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/excerpt"
+			},
+			"coverTitle": "The Salt Ledger",
+			"coverAuthor": "Mara Linden"
+		},
+		"variants": {
+			"layout": "jacket",
+			"tone": "muted"
+		}
+	},
+	"landscape-long": {
+		"props": {
+			"cover": {
+				"assetId": "@media:salt-ledger-wide",
+				"alt": "A tidal river winding through a salt marsh, with a small red boat"
+			},
+			"coverTitle": "The Salt Ledger",
+			"coverAuthor": "Mara Linden",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The ledger outlived its keepers. It found its way to the museum in a box of old charts."
+						}
+					]
+				}
+			],
+			"retailers": [
+				{
+					"id": "shop0",
+					"label": "Local bookshops",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/0"
+					}
+				},
+				{
+					"id": "shop1",
+					"label": "Independent booksellers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/1"
+					}
+				},
+				{
+					"id": "shop2",
+					"label": "Quay Row Press",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/2"
+					}
+				},
+				{
+					"id": "shop3",
+					"label": "Library catalogue",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/3"
+					}
+				},
+				{
+					"id": "shop4",
+					"label": "Paperback edition",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/4"
+					}
+				},
+				{
+					"id": "shop5",
+					"label": "Large print",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/5"
+					}
+				},
+				{
+					"id": "shop6",
+					"label": "Digital edition",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/6"
+					}
+				},
+				{
+					"id": "shop7",
+					"label": "International delivery and stockists",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/books/7"
+					}
+				}
+			],
+			"heading": "The Long Account of Every Storm and Every Ship That Returned to this Harbour",
+			"facts": [
+				{
+					"id": "f0",
+					"label": "Format",
+					"value": "Sewn hardback with illustrated endpapers"
+				},
+				{
+					"id": "f1",
+					"label": "Extent",
+					"value": "288 pages"
+				},
+				{
+					"id": "f2",
+					"label": "Imprint",
+					"value": "Quay Row Press"
+				},
+				{
+					"id": "f3",
+					"label": "Published",
+					"value": "12 March 2026"
+				},
+				{
+					"id": "f4",
+					"label": "Edition",
+					"value": "First"
+				},
+				{
+					"id": "f5",
+					"label": "Language",
+					"value": "English"
+				},
+				{
+					"id": "f6",
+					"label": "Illustrations",
+					"value": "A fold-out map and eight drawings"
+				},
+				{
+					"id": "f7",
+					"label": "Dimensions",
+					"value": "218 × 145 mm"
+				}
+			],
+			"actionLabel": "Read chapter one",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/sample"
+			}
+		},
+		"variants": {
+			"layout": "landscape",
+			"tone": "inverse"
+		}
+	},
+	"landscape-medium": {
+		"props": {
+			"cover": {
+				"assetId": "@media:salt-ledger-wide",
+				"alt": "A tidal river winding through a salt marsh, with a small red boat"
+			},
+			"coverTitle": "The Salt Ledger",
+			"coverAuthor": "Mara Linden",
+			"body": [],
+			"retailers": [],
+			"heading": "What We Keep in Winter"
+		},
+		"variants": {
+			"layout": "landscape"
+		}
+	},
+	"landscape-wide-letters": {
+		"props": {
+			"cover": {
+				"assetId": "@media:salt-ledger-wide",
+				"alt": "A tidal river winding through a salt marsh, with a small red boat"
+			},
+			"coverTitle": "The Salt Ledger",
+			"coverAuthor": "Mara Linden",
+			"body": [],
+			"retailers": [],
+			"heading": "WAITING FOR MONDAY"
+		},
+		"variants": {
+			"layout": "landscape",
+			"tone": "muted"
+		}
+	},
+	"landscape-no-cover": {
+		"props": {
+			"cover": {
+				"assetId": null,
+				"alt": ""
+			},
+			"retailers": [
+				{
+					"id": "r-1",
+					"label": "Bookshop",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/buy/1"
+					}
+				},
+				{
+					"id": "r-2",
+					"label": "Independent sellers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/buy/2"
+					}
+				},
+				{
+					"id": "r-3",
+					"label": "Publisher",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/buy/3"
+					}
+				}
+			],
+			"actionLabel": "Read an excerpt",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"layout": "landscape"
+		}
+	},
+	"landscape-rtl": {
+		"lang": "ar",
+		"props": {
+			"cover": {
+				"assetId": "@media:salt-ledger-wide",
+				"alt": "A tidal river winding through a salt marsh, with a small red boat"
+			},
+			"eyebrow": "رواية",
+			"heading": "حكايات الميناء في دفتر الملح",
+			"subtitle": "رواية هادئة عن عائلة تحتفظ بجداول المد والجزر.",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "منذ أربعة أجيال تحتفظ عائلة مارين بجداول المد والجزر لميناء صغير."
+						}
+					]
+				}
+			],
+			"facts": [
+				{
+					"id": "fact-1",
+					"label": "الشكل",
+					"value": "غلاف مقوى"
+				},
+				{
+					"id": "fact-2",
+					"label": "الصفحات",
+					"value": "312"
+				}
+			],
+			"retailerHeading": "أين تشتريه",
+			"retailers": [
+				{
+					"id": "r-1",
+					"label": "Bookshop",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/buy/1"
+					}
+				},
+				{
+					"id": "r-2",
+					"label": "Independent sellers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/buy/2"
+					}
+				}
+			],
+			"actionLabel": "اقرأ مقتطفًا",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/excerpt"
+			}
+		},
+		"variants": {
+			"layout": "landscape"
+		}
+	},
+	"missing-action": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"subtitle": "",
+			"coverTitle": "",
+			"coverAuthor": "",
+			"retailerHeading": "",
+			"actionLabel": "Read an excerpt",
+			"facts": [],
+			"retailers": [],
+			"body": [],
+			"cover": {
+				"assetId": null,
+				"alt": ""
+			},
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"jacket-panel": {
+		"props": {
+			"cover": {
+				"assetId": "@media:eleven-floors",
+				"alt": "An apartment building at night with one lit window on each floor"
+			},
+			"coverTitle": "Night Window",
+			"coverAuthor": "Mara Linden",
+			"body": [],
+			"retailers": [],
+			"titlePanel": true,
+			"heading": "Night Window",
+			"subtitle": "Eleven stories set under one roof.",
+			"facts": []
+		},
+		"variants": {
+			"layout": "jacket",
+			"ink": "first"
+		}
+	},
+	"landscape-panel": {
+		"props": {
+			"cover": {
+				"assetId": "@media:salt-ledger-wide",
+				"alt": "A tidal river winding through a salt marsh, with a small red boat"
+			},
+			"coverTitle": "The Salt Ledger",
+			"coverAuthor": "Mara Linden",
+			"body": [],
+			"retailers": [],
+			"titlePanel": true
+		},
+		"variants": {
+			"layout": "landscape",
+			"tone": "muted"
+		}
+	},
+	"landscape-portrait": {
+		"props": {
+			"cover": {
+				"assetId": "@media:cover-salt-ledger",
+				"alt": "Cover of The Salt Ledger"
+			},
+			"coverTitle": "The Salt Ledger",
+			"coverAuthor": "Mara Linden",
+			"body": [],
+			"retailers": [],
+			"heading": "Open water"
+		},
+		"variants": {
+			"layout": "landscape"
+		}
+	},
+	"landscape-buy": {
+		"props": {
+			"cover": {
+				"assetId": "@media:salt-ledger-wide",
+				"alt": "A tidal river winding through a salt marsh, with a small red boat"
+			},
+			"coverTitle": "The Salt Ledger",
+			"coverAuthor": "Mara Linden",
+			"body": [],
+			"retailers": [],
+			"actionLabel": "TheIndependentBooksellersOfTheLowerHarbour",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/read"
+			}
+		},
+		"variants": {
+			"layout": "landscape",
+			"tone": "inverse"
+		}
+	},
+	"landscape-capitals": {
+		"props": {
+			"cover": {
+				"assetId": "@media:salt-ledger-wide",
+				"alt": "A tidal river winding through a salt marsh, with a small red boat"
+			},
+			"coverTitle": "The Salt Ledger",
+			"coverAuthor": "Mara Linden",
+			"body": [],
+			"retailers": [],
+			"heading": "SUMMER WIND"
+		},
+		"variants": {
+			"layout": "landscape"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "For four generations the Aldous family has kept the tide tables for a harbour too small to appear on most maps. Every autumn Ines copies the figures into a ledger bound in salt-stained cloth."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "This October she writes the hour of high water, puts the cap back on her pen and turns the book round for her brother to see. The second column is blank."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "On the other side of the glass a boy in a green pullover is scraping the paint off his boat. All afternoon he has been working on the last two letters of the name."
+						}
+					]
+				}
+			],
+			"heading": "The Salt Ledger and Other Stories from the Last Harbour on the Coast",
+			"subtitle": "A book about families, the names they give to things and the things they choose to leave behind."
+		},
+		"variants": {
+			"layout": "jacket"
 		}
 	}
 }

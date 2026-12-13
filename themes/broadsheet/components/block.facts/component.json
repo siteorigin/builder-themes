@@ -2,7 +2,7 @@
 	"componentId": "block.facts",
 	"contractVersion": 1,
 	"name": "Key facts",
-	"description": "Labels and their values as a list, such as opening hours, a course’s details or what a service includes, each value optionally a link. Set with the labels beside the values, above them, or as a grid of pairs. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "Put opening hours, contacts or publication details in a sidebar. Stack each pair, set labels beside values or arrange the facts in a grid.",
 	"category": "content",
 	"tags": [
 		"facts",
@@ -73,7 +73,8 @@
 					"label": "Value",
 					"default": "Value",
 					"multiline": true,
-					"sampleDefault": true
+					"sampleDefault": true,
+					"description": "Put each time or address on its own line. An empty value shows a dash."
 				},
 				"link": {
 					"type": "link",
@@ -82,7 +83,7 @@
 						"type": "none",
 						"target": ""
 					},
-					"description": "Makes the value a link, such as a telephone number or a map."
+					"description": "Makes the value a link. Add a destination such as a phone number or a map."
 				}
 			},
 			"default": [
@@ -308,7 +309,33 @@
 			"label": "Facts",
 			"styleControls": [
 				"rowGap"
-			]
+			],
+			"variables": {
+				"labelMeasure": {
+					"css": "--facts-label-measure",
+					"kind": "number",
+					"label": "Label width",
+					"description": "Maximum label width in characters when labels sit beside values. The rest of the line is reserved for the value.",
+					"min": 10,
+					"max": 22,
+					"step": 2,
+					"default": 16,
+					"presets": [
+						{
+							"value": 10,
+							"label": "Short"
+						},
+						{
+							"value": 16,
+							"label": "Standard"
+						},
+						{
+							"value": 22,
+							"label": "Long"
+						}
+					]
+				}
+			}
 		}
 	},
 	"variantAxes": {
@@ -345,5 +372,19 @@
 			}
 		}
 	},
-	"insertAs": "element"
+	"insertAs": "element",
+	"shownWhen": {
+		"items.value": [
+			{
+				"has": [
+					"items.link"
+				]
+			},
+			{
+				"lacks": [
+					"items.link"
+				]
+			}
+		]
+	}
 }

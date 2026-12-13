@@ -11,6 +11,11 @@
 		heading = 'An introductory conversation',
 		headingLevel = 'h3',
 		items,
+		showEmpty = true,
+		emptyLabel = '—',
+		columns = '3',
+		note = '',
+		so_editing = false,
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
@@ -21,33 +26,48 @@
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+	const shown = $derived((items ?? []).filter(item => so_editing || has(item.value) || (has(item.label) && showEmpty && has(emptyLabel))));
+	const paired = $derived(shown.every(item => has(item.label)));
+	const across = $derived(Math.min(columns === '4' ? 4 : columns === '2' ? 2 : 3, Math.max(1, shown.length)));
 </script>
 
-<div class={['facts', `facts--tone-${variant_tone}`, `facts--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+{#if shown.length || so_editing}
+<div
+	class={['facts', `facts--tone-${variant_tone}`, `facts--layout-${variant_layout}`, so_o?.root, className]}
+	style:--facts-columns={across}
+	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+>
 	{#if has(heading)}
 		<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['facts__heading', so_o?.heading]}>{heading}</svelte:element>
 	{/if}
-	{#if has(items)}
-		<dl class={['facts__list', variant_layout === 'grid' && so_o?.list]}>
+	{#if shown.length}
+		<!-- A missing label leaves the remaining value intact and makes this a set of plain pairs. -->
+		<svelte:element this={paired ? 'dl' : 'div'} class={['facts__list', so_o?.list]}>
 			{#each items as item (item.id)}
-				<div class={['facts__row', so_o?.row, so_oi?.[item.id]?.row]}>
-					<dt data-so-text={so_text?.('items.label', item.id)} class={['facts__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>
-					<!-- A value runs the way its own words do (dir="auto"): on a right-to-left page "09:00–17:00" or a phone number
-					     reads as written, while an Arabic date still reads right to left. -->
-					<dd class={['facts__value', so_o?.value, so_oi?.[item.id]?.value]}>
-						{#if !has(item.value)}
-							<span class="facts__empty">—</span>
-						{:else if has(item.link)}
-							<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="link" dir="auto" class="facts__link">{item.value}</SoLink>
-						{:else}
-							<span data-so-text={so_text?.('items.value', item.id)} dir="auto">{item.value}</span>
+				{#if shown.includes(item)}
+					<div class={['facts__row', so_o?.row, so_oi?.[item.id]?.row]}>
+						{#if has(item.label)}
+							<svelte:element this={paired ? 'dt' : 'p'} data-so-text={so_text?.('items.label', item.id)} class={['facts__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</svelte:element>
 						{/if}
-					</dd>
-				</div>
+						<svelte:element this={paired ? 'dd' : 'p'} class={['facts__value', so_o?.value, so_oi?.[item.id]?.value]}>
+							{#if !has(item.value)}
+								<span class="facts__empty">{emptyLabel}</span>
+							{:else if has(item.link)}
+								<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="link" class="facts__link"><bdi>{item.value}</bdi></SoLink>
+							{:else}
+								<bdi data-so-text={so_text?.('items.value', item.id)}>{item.value}</bdi>
+							{/if}
+						</svelte:element>
+					</div>
+				{/if}
 			{/each}
-		</dl>
+		</svelte:element>
+	{/if}
+	{#if has(note)}
+		<p data-so-text={so_text?.('note')} class={['facts__note', so_o?.note]}>{note}</p>
 	{/if}
 </div>
+{/if}
 
 <style>
 	.facts {
@@ -55,9 +75,11 @@
 		flex-direction: column;
 		flex-grow: 1;
 		gap: var(--so-space-sm);
-		container-type: inline-size;
+		container: facts / inline-size;
+		overflow-wrap: anywhere;
+		min-width: 0;
 		width: 100%;
-		padding: var(--so-space-lg) var(--so-space-lg) var(--so-space-xs);
+		padding: var(--so-space-md) min(8%, var(--so-space-lg)) var(--so-space-xs);
 		border: var(--so-border-default);
 		border-radius: var(--so-radius-md);
 		background: var(--so-color-surface);
@@ -83,6 +105,7 @@
 		text-transform: var(--so-text-h3-transform, none);
 	}
 	.facts__list {
+		--facts-share: 30;
 		display: flex;
 		flex-direction: column;
 		border-block-start: 1px solid color-mix(in srgb, currentColor 80%, transparent);
@@ -107,11 +130,11 @@
 	@container (min-width: 480px) {
 		:where(.facts--layout-default) .facts__row {
 			display: grid;
-			grid-template-columns: minmax(7rem, 10rem) minmax(0, 1fr);
+			grid-template-columns: min(16rem, calc(var(--facts-share) * 1%)) minmax(0, 1fr);
 			gap: 0 var(--so-space-lg);
 		}
 		:where(.facts--layout-grid) .facts__list {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-template-columns: repeat(min(2, var(--facts-columns)), minmax(0, 1fr));
 		}
 		:where(.facts--layout-grid) .facts__row {
 			display: grid;
@@ -123,8 +146,27 @@
 	}
 	@container (min-width: 720px) {
 		:where(.facts--layout-grid) .facts__list {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
+			grid-template-columns: repeat(min(3, var(--facts-columns)), minmax(0, 1fr));
 		}
+	}
+
+	@container facts (min-width: 60rem) {
+		:where(.facts--layout-grid) .facts__list {
+			grid-template-columns: repeat(var(--facts-columns), minmax(0, 1fr));
+		}
+	}
+	.facts__value:where(:only-child) {
+		grid-column: 1 / -1;
+	}
+	:where(.facts--layout-grid) .facts__value:where(:only-child) {
+		grid-row: 1 / -1;
+	}
+	.facts__note {
+		max-width: 60ch;
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: var(--so-color-muted);
+		margin-block-end: var(--so-space-sm);
 	}
 
 	.facts__label {
@@ -138,8 +180,9 @@
 		text-transform: var(--so-text-small-transform, none);
 	}
 	:where(.facts--tone-inverse) .facts__label,
+	:where(.facts--tone-inverse) .facts__note,
 	:where(.facts--tone-inverse) .facts__empty {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
 	/* The cell keeps the page's direction so every value starts on one edge; each value's own words run as written (dir="auto"). */
 	.facts__value {
@@ -155,11 +198,18 @@
 	.facts__empty {
 		color: var(--so-color-muted);
 	}
+	/* At stacked widths leave the label outside its following value’s touch target. */
+	.facts__row:where(:has(:global(.facts__link))) {
+		row-gap: var(--so-space-sm);
+	}
 	:where(.facts__value) :global(.facts__link) {
-		display: inline-flex;
-		align-items: center;
+		display: block;
+		width: fit-content;
+		max-width: 100%;
+		min-width: min(44px, 100%);
 		min-height: 44px;
-		margin-block: calc((1lh - 44px) / 2);
+		margin-block: min(0px, (1lh - 44px) / 2);
+		padding-block: max(0px, (44px - 1lh) / 2);
 		text-align: start;
 	}
 </style>

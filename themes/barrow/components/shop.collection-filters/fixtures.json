@@ -24,5 +24,12 @@
 				}
 			}
 		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"props": {
+			"showSort": true,
+			"toggleLabel": "تصفية المنتجات حسب اللون والمقاس"
+		}
 	}
 }

@@ -1,8 +1,8 @@
 {
 	"componentId": "features.bento",
 	"contractVersion": 1,
-	"name": "Feature bento",
-	"description": "One reason large with its picture, the rest in a ledger beside it: rows hung from an ink rule, each a serif title and a sentence, with a small picture when it has one. Use for why choose us, principles or what is included.",
+	"name": "Lead feature and list",
+	"description": "One subject in depth with a list of related points. Put the list alongside or below the feature. Both parts also work on their own, with or without pictures.",
 	"category": "content",
 	"tags": [
 		"bento",
@@ -13,23 +13,28 @@
 		"highlights",
 		"what we offer",
 		"facilities",
-		"asymmetric"
+		"asymmetric",
+		"ledger",
+		"list",
+		"lead feature"
 	],
 	"icon": "layout-grid",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Why independent",
+			"default": "Working together",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 96
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Advice that answers to you, and nobody else",
+			"default": "What to expect from your planner",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 220
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -67,82 +72,74 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "What it means, in practice, to work with a firm that is not owned by a bank or an insurer.",
+			"default": "Before choosing a firm, ask who will work with you, what you will receive and how much it will cost.",
 			"multiline": true,
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 720
 		},
-		"featured": {
-			"type": "object",
-			"label": "Featured card",
-			"fields": {
-				"title": {
-					"type": "string",
-					"label": "Title",
-					"default": "Free to recommend anything on the market",
-					"sampleDefault": true
-				},
-				"description": {
-					"type": "string",
-					"label": "Description",
-					"default": "We can suggest any pension, investment or policy that suits you, and we are paid by you rather than by the companies whose products we recommend.",
-					"multiline": true,
-					"sampleDefault": true
-				},
-				"image": {
-					"type": "image",
-					"label": "Picture",
-					"default": {
-						"assetId": null,
-						"alt": ""
-					}
-				},
-				"linkLabel": {
-					"type": "string",
-					"label": "Link label",
-					"default": ""
-				},
-				"link": {
-					"type": "link",
-					"label": "Link",
-					"default": {
-						"type": "none",
-						"target": ""
-					}
-				}
-			},
+		"featuredTitle": {
+			"type": "string",
+			"label": "Title",
+			"default": "Start with your own question",
+			"sampleDefault": true,
+			"group": "Lead feature",
+			"maxLength": 220
+		},
+		"featuredText": {
+			"type": "string",
+			"label": "Description",
+			"default": "Bring the decision you are weighing up. We will work through it together and write down which facts you still need before you decide.",
+			"multiline": true,
+			"sampleDefault": true,
+			"group": "Lead feature",
+			"maxLength": 900
+		},
+		"featuredImage": {
+			"type": "image",
+			"label": "Picture",
 			"default": {
-				"title": "Free to recommend anything on the market",
-				"description": "We can suggest any pension, investment or policy that suits you, and we are paid by you rather than by the companies whose products we recommend.",
-				"image": {
-					"assetId": null,
-					"alt": ""
-				},
-				"linkLabel": "",
-				"link": {
-					"type": "none",
-					"target": ""
-				}
+				"assetId": null,
+				"alt": ""
 			},
-			"description": "The card the section leads with, before the others, with its picture."
+			"group": "Lead feature"
+		},
+		"featuredLink": {
+			"type": "link",
+			"label": "Link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Lead feature",
+			"description": "Add a label and a destination together. The whole feature will lead there."
+		},
+		"featuredLinkLabel": {
+			"type": "string",
+			"label": "Link label",
+			"default": "",
+			"group": "Lead feature",
+			"maxLength": 96,
+			"description": "Add a label and a destination together. The whole feature will lead there."
 		},
 		"items": {
 			"type": "list",
-			"label": "Cards",
-			"itemLabel": "Card",
+			"label": "Related points",
+			"itemLabel": "Point",
 			"fields": {
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "Feature",
-					"sampleDefault": true
+					"default": "A related point",
+					"sampleDefault": true,
+					"maxLength": 200
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
-					"default": "Say what this is and who it is for, in a sentence or two.",
+					"default": "",
 					"multiline": true,
-					"sampleDefault": true
+					"maxLength": 670
 				},
 				"image": {
 					"type": "image",
@@ -155,7 +152,8 @@
 				"linkLabel": {
 					"type": "string",
 					"label": "Link label",
-					"default": ""
+					"default": "",
+					"maxLength": 96
 				},
 				"link": {
 					"type": "link",
@@ -169,8 +167,8 @@
 			"default": [
 				{
 					"id": "item-1",
-					"title": "One planner, for the long run",
-					"description": "The partner you meet first writes your plan and reviews it with you every year after.",
+					"title": "Who you will meet",
+					"description": "We introduce the planner who will take your case and the people who will help them.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -183,8 +181,8 @@
 				},
 				{
 					"id": "item-2",
-					"title": "Fees agreed in writing",
-					"description": "You know what you will pay, and what it covers, before any work begins.",
+					"title": "What it will cost",
+					"description": "Before work begins we set out the fee in writing, including what it covers.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -197,8 +195,8 @@
 				},
 				{
 					"id": "item-3",
-					"title": "A plan you can read",
-					"description": "Where a term matters we explain it in a sentence, and the rest is plain English.",
+					"title": "What you take away",
+					"description": "A plan in plain English and a list of the next steps, with a name beside each one.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -214,12 +212,30 @@
 			"titleField": "title",
 			"min": 2,
 			"sampleDefault": true
+		},
+		"showPictures": {
+			"label": "Show small pictures",
+			"group": "Related points",
+			"type": "boolean",
+			"default": true,
+			"description": "Keep or omit the small pictures in the list. The main picture is independent."
+		},
+		"showNumbers": {
+			"label": "Number the points",
+			"group": "Related points",
+			"type": "boolean",
+			"default": false,
+			"description": "Give the list a reading order in two-digit figures."
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
 		"lead",
+		"featuredTitle",
+		"featuredText",
+		"featuredImage",
+		"featuredLinkLabel",
 		"items.title",
 		"items.description",
 		"items.image",
@@ -263,91 +279,99 @@
 				{
 					"kind": "element",
 					"id": "grid",
-					"tag": "ul",
+					"tag": "div",
 					"children": [
 						{
 							"kind": "element",
 							"id": "featured",
-							"tag": "li",
+							"tag": "div",
 							"children": [
 								{
 									"kind": "text",
-									"id": "md-featured-title",
+									"id": "featuredTitle",
 									"tag": "h3",
 									"text": {
-										"$prop": "featured",
-										"field": "title"
+										"$prop": "featuredTitle"
 									},
-									"itemHeading": true
+									"itemHeading": true,
+									"when": {
+										"$prop": "featuredTitle"
+									}
 								},
 								{
 									"kind": "text",
-									"id": "md-featured-description",
+									"id": "featuredText",
 									"tag": "p",
 									"text": {
-										"$prop": "featured",
-										"field": "description"
+										"$prop": "featuredText"
+									},
+									"when": {
+										"$prop": "featuredText"
 									}
 								},
 								{
 									"kind": "link",
-									"id": "md-featured-link",
+									"id": "featuredLink",
 									"link": {
-										"$prop": "featured",
-										"field": "link"
+										"$prop": "featuredLink"
 									},
 									"label": {
-										"$prop": "featured",
-										"field": "linkLabel"
+										"$prop": "featuredLinkLabel"
 									},
 									"appearance": "text",
 									"when": {
-										"$prop": "featured",
-										"field": "linkLabel"
+										"$prop": "featuredLink"
 									}
 								}
 							]
 						},
 						{
-							"kind": "repeat",
-							"id": "md-items",
-							"list": "items",
+							"kind": "element",
+							"tag": "ul",
+							"id": "list",
 							"children": [
 								{
-									"kind": "element",
-									"id": "card",
-									"tag": "li",
+									"kind": "repeat",
+									"id": "md-items",
+									"list": "items",
 									"children": [
 										{
-											"kind": "text",
-											"id": "cardTitle",
-											"tag": "h3",
-											"text": {
-												"$item": "title"
-											},
-											"itemHeading": true
-										},
-										{
-											"kind": "text",
-											"id": "md-description",
-											"tag": "p",
-											"text": {
-												"$item": "description"
-											}
-										},
-										{
-											"kind": "link",
-											"id": "md-link",
-											"link": {
-												"$item": "link"
-											},
-											"label": {
-												"$item": "linkLabel"
-											},
-											"appearance": "text",
-											"when": {
-												"$item": "linkLabel"
-											}
+											"kind": "element",
+											"id": "card",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "text",
+													"id": "cardTitle",
+													"tag": "h3",
+													"text": {
+														"$item": "title"
+													},
+													"itemHeading": true
+												},
+												{
+													"kind": "text",
+													"id": "cardText",
+													"tag": "p",
+													"text": {
+														"$item": "description"
+													}
+												},
+												{
+													"kind": "link",
+													"id": "cardLink",
+													"link": {
+														"$item": "link"
+													},
+													"label": {
+														"$item": "linkLabel"
+													},
+													"appearance": "text",
+													"when": {
+														"$item": "linkLabel"
+													}
+												}
+											]
 										}
 									]
 								}
@@ -403,10 +427,8 @@
 		},
 		"grid": {
 			"nodeId": "grid",
-			"label": "Card grid",
+			"label": "Feature and list",
 			"styleControls": [
-				"columns",
-				"gridAutoFlow",
 				"rowGap"
 			],
 			"variables": {
@@ -414,12 +436,16 @@
 					"css": "--bento-featured-share",
 					"kind": "number",
 					"label": "Featured width",
-					"description": "How many of twelve columns the featured item takes beside the others, from desktop up; they take the rest.",
+					"description": "How many of twelve columns the feature takes when the list sits beside it.",
 					"min": 5,
 					"max": 8,
 					"step": 1,
 					"default": 7,
 					"presets": [
+						{
+							"value": 5,
+							"label": "More space for the list"
+						},
 						{
 							"value": 6,
 							"label": "Equal"
@@ -474,6 +500,8 @@
 			"nodeId": "featuredTitle",
 			"label": "Featured title",
 			"styleControls": [
+				"textStyle",
+				"color",
 				"maxWidth"
 			]
 		},
@@ -481,6 +509,8 @@
 			"nodeId": "featuredText",
 			"label": "Featured text",
 			"styleControls": [
+				"textStyle",
+				"color",
 				"maxWidth"
 			]
 		},
@@ -488,7 +518,6 @@
 			"nodeId": "card",
 			"label": "Row",
 			"styleControls": [
-				"rowSpan",
 				"background",
 				"border",
 				"radius",
@@ -533,10 +562,59 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing",
-				"width"
+				"transitionEasing"
 			],
 			"list": "items"
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "List",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"cardText": {
+			"nodeId": "cardText",
+			"label": "Row description",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"cardLink": {
+			"nodeId": "cardLink",
+			"label": "Row link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"number": {
+			"nodeId": "number",
+			"label": "Point numbers",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"featuredLink": {
+			"nodeId": "featuredLink",
+			"label": "Feature link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"variantAxes": {
@@ -562,12 +640,270 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Featured item first"
+					"label": "Feature at the start"
 				},
 				"featured-end": {
-					"label": "Featured item on the end side"
+					"label": "Feature at the end"
+				},
+				"spread": {
+					"label": "Feature above the list"
 				}
 			}
 		}
+	},
+	"shownWhen": {
+		"featuredLinkLabel": {
+			"has": [
+				"featuredLink"
+			]
+		},
+		"items.linkLabel": {
+			"has": [
+				"items.link"
+			]
+		}
+	},
+	"clippedPictures": [
+		"featuredImage",
+		"cardImage"
+	],
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Feature and list",
+			"part": "grid",
+			"variable": "featuredShare",
+			"between": [
+				"featured",
+				"list"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"bento",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"tone-default": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"bento__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"bento__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"bento__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"bento__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"bento__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead"
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"bento__grid"
+						],
+						"part": "grid",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"bento__featured"
+								],
+								"part": "featured",
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"bento__body"
+										],
+										"part": "featuredBody",
+										"children": [
+											{
+												"tag": "h3",
+												"classes": [
+													"bento__title"
+												],
+												"part": "featuredTitle",
+												"rules": {
+													"base": {
+														"textStyle": "text.h2"
+													}
+												},
+												"text": {
+													"prop": "featuredTitle",
+													"itemHeading": true
+												}
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"bento__text"
+												],
+												"part": "featuredText",
+												"rules": {
+													"base": {
+														"textStyle": "text.body"
+													}
+												},
+												"text": {
+													"prop": "featuredText"
+												}
+											}
+										]
+									}
+								]
+							},
+							{
+								"tag": "ul",
+								"classes": [
+									"bento__list"
+								],
+								"part": "list",
+								"children": [
+									{
+										"tag": "li",
+										"classes": [
+											"bento__card"
+										],
+										"part": "card",
+										"each": "items",
+										"children": [
+											{
+												"tag": "div",
+												"classes": [
+													"bento__body"
+												],
+												"part": "cardBody",
+												"children": [
+													{
+														"tag": "h3",
+														"classes": [
+															"bento__title"
+														],
+														"part": "cardTitle",
+														"rules": {
+															"base": {
+																"textStyle": "text.h3"
+															}
+														},
+														"text": {
+															"field": "title",
+															"itemHeading": true
+														}
+													},
+													{
+														"tag": "p",
+														"classes": [
+															"bento__text"
+														],
+														"part": "cardText",
+														"rules": {
+															"base": {
+																"textStyle": "text.body"
+															}
+														},
+														"text": {
+															"field": "description"
+														}
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }

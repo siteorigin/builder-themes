@@ -25,7 +25,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Show the work, then say who does it",
+			"default": "How much off?",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -64,7 +64,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Say what you do and where, in a sentence.",
+			"default": "Cuts, colour and styling on Quay Street. Bring a picture or talk it through in the chair.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -424,7 +424,7 @@
 			"default": "opening",
 			"options": {
 				"opening": {
-					"label": "Opening"
+					"label": "Opening ground"
 				},
 				"default": {
 					"label": "Page background"

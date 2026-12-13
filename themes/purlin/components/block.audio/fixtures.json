@@ -86,5 +86,115 @@
 		"variants": {
 			"tone": "inverse"
 		}
+	},
+	"no-title": {
+		"props": {
+			"title": "",
+			"artist": "The workshop team",
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Please have the model number ready when you call. If the plate is hard to reach, a photo of the front will do."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "card"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"title": "الورشة",
+			"artist": "فريق الصيانة",
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "يرجى الاتصال بنا لتحديد الموعد."
+						}
+					]
+				}
+			],
+			"transcriptLabel": "النص المكتوب"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"open": {
+		"props": {
+			"title": "How we plan the visit",
+			"artist": "The workshop team",
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Please have the model number ready when you call. If the plate is hard to reach, a photo of the front will do."
+						}
+					]
+				}
+			],
+			"openTranscript": true,
+			"showDownload": true
+		},
+		"variants": {
+			"tone": "card"
+		}
+	},
+	"transcript-only": {
+		"props": {
+			"title": "First visit",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Please have the model number ready when you call. If the plate is hard to reach, a photo of the front will do."
+						}
+					]
+				}
+			],
+			"transcriptLabel": "How to prepare"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"no-details": {
+		"props": {
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"title": "",
+			"artist": ""
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"no-audio": {
+		"props": {
+			"title": "A title on its own",
+			"artist": "Workshop crew"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
 	}
 }

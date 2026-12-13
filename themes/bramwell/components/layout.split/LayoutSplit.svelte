@@ -1,15 +1,15 @@
 <script>
 	/**
-	 * Split layout: the ruled rail as a layout. Two areas side by side from tablet up on the site grid, Primary across
-	 * the share of twelve columns the owner drags (half by default), first or, with the end side, last, parted when
-	 * asked by one hairline in the gutter. Secondary can stay in view while a longer Primary scrolls. Phones stack
-	 * them, Primary first whichever side it takes on wider screens.
+	 * Two columns on the site grid. A single marked rule can hold them together, or a hairline part them.
+	 * Either can stay in view beside a longer column. On a phone Primary always reads first.
 	 */
 	let {
 		variant_tone = 'default',
 		variant_divider = 'none',
 		variant_sticky = 'flow',
 		variant_side = 'start',
+		expandSingle = false,
+		markColor = 'var(--so-color-accent)',
 		slot_primary = undefined,
 		slot_secondary = undefined,
 		so_o = undefined,
@@ -28,12 +28,13 @@
 		`split--divider-${variant_divider}`,
 		`split--sticky-${variant_sticky}`,
 		`split--side-${variant_side}`,
+		expandSingle && 'split--expand',
 		so_o?.root,
 		className
 	]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class={['split__inner', so_o?.container]}>
+	<div class={['split__inner', so_o?.container]} style:--split-mark={markColor}>
 		<div class={['split__primary', so_o?.primary]}>
 			{@render slot_primary?.()}
 		</div>
@@ -65,10 +66,11 @@
 	   drags it between the two. */
 	.split__inner {
 		--split-share: 6;
+		position: relative;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		align-items: start;
-		gap: var(--so-space-xl) var(--so-space-2xl);
+		row-gap: var(--so-space-xl);
 		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
@@ -82,8 +84,26 @@
 		min-width: 0;
 	}
 
-	/* Stacked on a phone, a column left empty takes no gap. From tablet up it keeps its place, so what is in the other
-	   column keeps its side. (The editor's own copy puts a drop target in an empty column.) */
+	/* The same short accent that starts the footer rule. The text on either side keeps its own colour. */
+	:where(.split--divider-ruled) > .split__inner {
+		padding-block-start: var(--so-space-lg);
+		border-block-start: 1px solid currentColor;
+	}
+	:where(.split--divider-ruled) > .split__inner::before {
+		content: '';
+		position: absolute;
+		inset-block-start: -2px;
+		inset-inline-start: 0;
+		width: 3.5rem;
+		height: 3px;
+		background: var(--split-mark);
+	}
+
+	/* When a column is empty, only reserve its place on wider screens if asked. An empty column in
+	   the editor contains a drop target, so both sides are still available to fill. */
+	:where(.split--expand) > .split__inner > :where(:empty) {
+		display: none;
+	}
 	@media (max-width: 767.98px) {
 		.split__primary:where(:empty),
 		.split__secondary:where(:empty) {
@@ -92,7 +112,7 @@
 		:where(.split--divider-line) > .split__inner {
 			row-gap: var(--so-space-lg);
 		}
-		:where(.split--divider-line > .split__inner) > .split__primary {
+		:where(.split--divider-line > .split__inner:not(:has(> :empty))) > .split__primary {
 			padding-block-end: var(--so-space-lg);
 			border-block-end: 1px solid color-mix(in srgb, currentColor 14%, transparent);
 		}
@@ -120,15 +140,17 @@
 			grid-column: var(--split-line) / -1;
 		}
 
-		/* A hairline the full height of the taller column, down the middle of the gutter between the two: Primary
-		   reaches half a gutter into it and draws the line on that edge, so both columns' content keeps to its grid
-		   lines. */
+		/* The hairline hangs from the grid line itself, halfway across the gutter. Neither column has to
+		   carry it, so a pinned column or one with its own padding still has a full-height divider. */
 		:where(.split--divider-line) > .split__inner {
 			align-items: stretch;
 		}
-		:where(.split--divider-line:not(.split--side-end) > .split__inner) > .split__primary {
-			margin-inline-end: calc(var(--so-grid-gutter) / -2);
-			padding-inline-end: calc(var(--so-grid-gutter) / 2 - 1px);
+		:where(.split--divider-line) > .split__inner:where(:not(:has(> :empty)))::after {
+			content: '';
+			position: absolute;
+			grid-column: 1 / var(--split-line);
+			inset-block: 0;
+			inset-inline-end: calc(var(--so-grid-gutter) / -2);
 			border-inline-end: 1px solid color-mix(in srgb, currentColor 14%, transparent);
 		}
 
@@ -142,21 +164,22 @@
 		:where(.split--side-end > .split__inner) > .split__secondary {
 			grid-column: 1 / var(--split-line);
 		}
-		:where(.split--divider-line.split--side-end > .split__inner) > .split__primary {
-			margin-inline-start: calc(var(--so-grid-gutter) / -2);
-			padding-inline-start: calc(var(--so-grid-gutter) / 2 - 1px);
-			border-inline-start: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+		:where(.split--expand > .split__inner:has(> :empty)) > .split__primary,
+		:where(.split--expand > .split__inner:has(> :empty)) > .split__secondary {
+			grid-column: 1 / -1;
 		}
 
+		:where(.split--sticky-pin-primary > .split__inner) > .split__primary,
 		:where(.split--sticky-pin-secondary > .split__inner) > .split__secondary {
 			position: sticky;
-			inset-block-start: calc(var(--so-header-offset, 4.5rem) + 1.5rem);
+			inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg));
 			align-self: start;
 		}
 	}
 
-	/* Printed, the pinned column takes its place after the other. */
+	/* Printed, both columns flow with the page. */
 	@media print {
+		:where(.split--sticky-pin-primary > .split__inner) > .split__primary,
 		:where(.split--sticky-pin-secondary > .split__inner) > .split__secondary {
 			position: static;
 		}

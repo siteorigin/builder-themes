@@ -49,6 +49,7 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
     variation: 'proof',
     siteTypes: ['portfolio', 'personal', 'business'],
     tags: ['freelance', 'graphic designer', 'designer portfolio', 'portfolio', 'identity', 'editorial design', 'packaging', 'case studies', 'print design', 'journal'],
+    sampleSiteName: 'Alex Rowan',
     siteDescription: '{siteName} is an independent designer working on identity, editorial and product design for independent publishers, food and drink brands and community projects.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: identity, editorial and product design for independent publishers, food and drink brands and community projects.' }, (b) => [

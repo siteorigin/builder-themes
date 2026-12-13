@@ -129,5 +129,11 @@ export const WAYPOST_MEDIA: PackMediaSource[] = [
   picture('sr-home-d', 'sr-home-d.png', 'Roof Four drawn from above', 'Roof Four from above, its three bedrooms in a row, the bathroom, and a wide living and kitchen space that opens onto a timber roof terrace'),
   picture('hh-plan-p2-g', 'hh-plan-p2-g.png', 'Hillside Villa, ground floor', 'Floorplan of the ground floor of Hillside Villa, not to scale: the hall leads to the kitchen and diner, the sitting room, a study, a utility room and a WC'),
   picture('hh-plan-p2-f', 'hh-plan-p2-f.png', 'Hillside Villa, first floor', 'Floorplan of the first floor of Hillside Villa, not to scale: the main bedroom with a bay window and an en-suite, three more bedrooms, the bathroom and a linen store off the landing'),
-  picture('sr-masterplan', 'sr-masterplan.png', 'Stonewater masterplan', 'Illustrative masterplan, not to scale: Blocks A and B face the water either side of a courtyard garden that opens onto the waterside promenade; Block C runs along the access road behind, with the residents’ cycle store and parking at its east end')
+  picture('sr-masterplan', 'sr-masterplan.png', 'Stonewater masterplan', 'Illustrative masterplan, not to scale: Blocks A and B face the water either side of a courtyard garden that opens onto the waterside promenade; Block C runs along the access road behind, with the residents’ cycle store and parking at its east end'),
+  picture('tq-quay', 'tq-quay.jpg', 'Sketching at low tide', 'An open sketchbook on the quay shows the scene beyond it in watercolour, from the red boat on the sand to the green doors of the boathouse'),
+  picture('tq-studio', 'tq-studio.jpg', 'The sail loft', 'A long worktable beside two windows overlooking the harbour, with small watercolours pinned to the limewashed wall'),
+  picture('tq-room', 'tq-room.jpg', 'Room on the quay', 'A made bed and a writing desk with a blue chair on either side of a window over the harbour'),
+  picture('tq-lesson', 'tq-lesson.jpg', 'A wash of blue', 'The tutor in a paint-spattered indigo jacket shows two students how to take a wash from deep to pale blue'),
+  picture('tq-path', 'tq-path.jpg', 'Above the harbour at high tide', 'Two walkers carrying drawing materials follow the grassy path above the harbour, with the red boat afloat again'),
+  picture('tq-materials', 'tq-materials.jpg', 'At the worktable', 'An open tin of watercolours, two brushes and a pencil beside a sketch of the red dinghy')
 ];

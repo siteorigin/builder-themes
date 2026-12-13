@@ -1,0 +1,1085 @@
+{
+	"sheet": {
+		"props": {
+			"heading": "Seasonal rates",
+			"lead": "Illustrative rates for the whole cottage, including linen and the end-of-stay clean.",
+			"items": [
+				{
+					"id": "item-1",
+					"name": "Early spring",
+					"dates": "1 March – 30 April",
+					"terms": "Easter dates by arrangement.",
+					"minimum": "3",
+					"arrival": "Mon or Fri",
+					"rate": "£120",
+					"second": "£780"
+				},
+				{
+					"id": "item-2",
+					"name": "May and June",
+					"dates": "1 May – 30 June",
+					"terms": "",
+					"minimum": "4",
+					"arrival": "Monday",
+					"rate": "£145",
+					"second": "£930"
+				},
+				{
+					"id": "item-3",
+					"name": "Summer holidays",
+					"dates": "1 July – 31 August",
+					"terms": "Whole weeks only.",
+					"minimum": "7",
+					"arrival": "Friday",
+					"rate": "",
+					"second": "£1,120"
+				},
+				{
+					"id": "item-4",
+					"name": "Autumn",
+					"dates": "1 September – 31 October",
+					"terms": "",
+					"minimum": "2",
+					"arrival": "Any day",
+					"rate": "£125",
+					"second": "£820"
+				}
+			],
+			"note": "Ask about dates that cross two periods. We’ll confirm the total before you decide."
+		}
+	},
+	"pairs": {
+		"props": {
+			"heading": "Seasonal rates",
+			"lead": "Illustrative rates for the whole cottage, including linen and the end-of-stay clean.",
+			"items": [
+				{
+					"id": "item-1",
+					"name": "Early spring",
+					"dates": "1 March – 30 April",
+					"terms": "Easter dates by arrangement.",
+					"minimum": "3",
+					"arrival": "Mon or Fri",
+					"rate": "£120",
+					"second": "£780"
+				},
+				{
+					"id": "item-2",
+					"name": "May and June",
+					"dates": "1 May – 30 June",
+					"terms": "",
+					"minimum": "4",
+					"arrival": "Monday",
+					"rate": "£145",
+					"second": "£930"
+				},
+				{
+					"id": "item-3",
+					"name": "Summer holidays",
+					"dates": "1 July – 31 August",
+					"terms": "Whole weeks only.",
+					"minimum": "7",
+					"arrival": "Friday",
+					"rate": "",
+					"second": "£1,120"
+				},
+				{
+					"id": "item-4",
+					"name": "Autumn",
+					"dates": "1 September – 31 October",
+					"terms": "",
+					"minimum": "2",
+					"arrival": "Any day",
+					"rate": "£125",
+					"second": "£820"
+				}
+			],
+			"note": "Ask about dates that cross two periods. We’ll confirm the total before you decide."
+		},
+		"variants": {
+			"layout": "pairs",
+			"tone": "muted"
+		}
+	},
+	"compact": {
+		"props": {
+			"heading": "Seasonal rates",
+			"lead": "Illustrative rates for the whole cottage, including linen and the end-of-stay clean.",
+			"items": [
+				{
+					"id": "item-1",
+					"name": "Early spring",
+					"dates": "1 March – 30 April",
+					"terms": "Easter dates by arrangement.",
+					"minimum": "3",
+					"arrival": "Mon or Fri",
+					"rate": "£120",
+					"second": "£780"
+				},
+				{
+					"id": "item-2",
+					"name": "May and June",
+					"dates": "1 May – 30 June",
+					"terms": "",
+					"minimum": "4",
+					"arrival": "Monday",
+					"rate": "£145",
+					"second": "£930"
+				},
+				{
+					"id": "item-3",
+					"name": "Summer holidays",
+					"dates": "1 July – 31 August",
+					"terms": "Whole weeks only.",
+					"minimum": "7",
+					"arrival": "Friday",
+					"rate": "",
+					"second": "£1,120"
+				},
+				{
+					"id": "item-4",
+					"name": "Autumn",
+					"dates": "1 September – 31 October",
+					"terms": "",
+					"minimum": "2",
+					"arrival": "Any day",
+					"rate": "£125",
+					"second": "£820"
+				}
+			],
+			"note": "Ask about dates that cross two periods. We’ll confirm the total before you decide."
+		},
+		"variants": {
+			"layout": "compact"
+		}
+	},
+	"single": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"name": "Early spring",
+					"dates": "1 March – 30 April",
+					"terms": "Easter dates by arrangement.",
+					"minimum": "3",
+					"arrival": "Mon or Fri",
+					"rate": "£120",
+					"second": "£780"
+				}
+			],
+			"note": ""
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [],
+			"note": ""
+		}
+	},
+	"rtl": {
+		"props": {
+			"eyebrow": "الإقامة",
+			"heading": "أسعار الموسم",
+			"lead": "أسعار توضيحية للبيت بأكمله.",
+			"items": [
+				{
+					"id": "early",
+					"name": "الربيع",
+					"dates": "مارس وأبريل",
+					"minimum": "٣",
+					"arrival": "الاثنين",
+					"rate": "١٢٠ جنيه",
+					"second": "٧٨٠ جنيه"
+				},
+				{
+					"id": "late",
+					"name": "الصيف",
+					"dates": "يوليو وأغسطس",
+					"minimum": "٧",
+					"arrival": "الجمعة",
+					"second": "١١٢٠ جنيه",
+					"terms": "أسبوع كامل فقط."
+				}
+			],
+			"minimumLabel": "الحد الأدنى لليالي",
+			"arrivalLabel": "الوصول",
+			"rateLabel": "لليلة",
+			"secondLabel": "للأسبوع",
+			"note": ""
+		},
+		"lang": "ar"
+	},
+	"maximum": {
+		"props": {
+			"heading": "Seasonal rates",
+			"lead": "Illustrative rates for the whole cottage, including linen and the end-of-stay clean.",
+			"items": [
+				{
+					"id": "item-1",
+					"name": "Early spring",
+					"dates": "1 March – 30 April",
+					"terms": "Easter dates by arrangement.",
+					"minimum": "3",
+					"arrival": "Mon or Fri",
+					"rate": "£120",
+					"second": "£780"
+				},
+				{
+					"id": "item-2",
+					"name": "May and June",
+					"dates": "1 May – 30 June",
+					"terms": "",
+					"minimum": "4",
+					"arrival": "Monday",
+					"rate": "£145",
+					"second": "£930"
+				},
+				{
+					"id": "item-3",
+					"name": "Summer holidays",
+					"dates": "1 July – 31 August",
+					"terms": "Whole weeks only.",
+					"minimum": "7",
+					"arrival": "Friday",
+					"rate": "",
+					"second": "£1,120"
+				},
+				{
+					"id": "item-4",
+					"name": "Autumn",
+					"dates": "1 September – 31 October",
+					"terms": "",
+					"minimum": "2",
+					"arrival": "Any day",
+					"rate": "£125",
+					"second": "£820"
+				},
+				{
+					"id": "item-5",
+					"name": "Early spring",
+					"dates": "1 March – 30 April",
+					"terms": "Easter dates by arrangement.",
+					"minimum": "3",
+					"arrival": "Mon or Fri",
+					"rate": "£120",
+					"second": "£780"
+				},
+				{
+					"id": "item-6",
+					"name": "May and June",
+					"dates": "1 May – 30 June",
+					"terms": "",
+					"minimum": "4",
+					"arrival": "Monday",
+					"rate": "£145",
+					"second": "£930"
+				},
+				{
+					"id": "item-7",
+					"name": "Summer holidays",
+					"dates": "1 July – 31 August",
+					"terms": "Whole weeks only.",
+					"minimum": "7",
+					"arrival": "Friday",
+					"rate": "",
+					"second": "£1,120"
+				},
+				{
+					"id": "item-8",
+					"name": "Autumn",
+					"dates": "1 September – 31 October",
+					"terms": "",
+					"minimum": "2",
+					"arrival": "Any day",
+					"rate": "£125",
+					"second": "£820"
+				},
+				{
+					"id": "item-9",
+					"name": "Early spring",
+					"dates": "1 March – 30 April",
+					"terms": "Easter dates by arrangement.",
+					"minimum": "3",
+					"arrival": "Mon or Fri",
+					"rate": "£120",
+					"second": "£780"
+				},
+				{
+					"id": "item-10",
+					"name": "May and June",
+					"dates": "1 May – 30 June",
+					"terms": "",
+					"minimum": "4",
+					"arrival": "Monday",
+					"rate": "£145",
+					"second": "£930"
+				},
+				{
+					"id": "item-11",
+					"name": "Summer holidays",
+					"dates": "1 July – 31 August",
+					"terms": "Whole weeks only.",
+					"minimum": "7",
+					"arrival": "Friday",
+					"rate": "",
+					"second": "£1,120"
+				},
+				{
+					"id": "item-12",
+					"name": "Autumn",
+					"dates": "1 September – 31 October",
+					"terms": "",
+					"minimum": "2",
+					"arrival": "Any day",
+					"rate": "£125",
+					"second": "£820"
+				},
+				{
+					"id": "item-13",
+					"name": "Early spring",
+					"dates": "1 March – 30 April",
+					"terms": "Easter dates by arrangement.",
+					"minimum": "3",
+					"arrival": "Mon or Fri",
+					"rate": "£120",
+					"second": "£780"
+				},
+				{
+					"id": "item-14",
+					"name": "May and June",
+					"dates": "1 May – 30 June",
+					"terms": "",
+					"minimum": "4",
+					"arrival": "Monday",
+					"rate": "£145",
+					"second": "£930"
+				},
+				{
+					"id": "item-15",
+					"name": "Summer holidays",
+					"dates": "1 July – 31 August",
+					"terms": "Whole weeks only.",
+					"minimum": "7",
+					"arrival": "Friday",
+					"rate": "",
+					"second": "£1,120"
+				},
+				{
+					"id": "item-16",
+					"name": "Autumn",
+					"dates": "1 September – 31 October",
+					"terms": "",
+					"minimum": "2",
+					"arrival": "Any day",
+					"rate": "£125",
+					"second": "£820"
+				},
+				{
+					"id": "item-17",
+					"name": "Early spring",
+					"dates": "1 March – 30 April",
+					"terms": "Easter dates by arrangement.",
+					"minimum": "3",
+					"arrival": "Mon or Fri",
+					"rate": "£120",
+					"second": "£780"
+				},
+				{
+					"id": "item-18",
+					"name": "May and June",
+					"dates": "1 May – 30 June",
+					"terms": "",
+					"minimum": "4",
+					"arrival": "Monday",
+					"rate": "£145",
+					"second": "£930"
+				},
+				{
+					"id": "item-19",
+					"name": "Summer holidays",
+					"dates": "1 July – 31 August",
+					"terms": "Whole weeks only.",
+					"minimum": "7",
+					"arrival": "Friday",
+					"rate": "",
+					"second": "£1,120"
+				},
+				{
+					"id": "item-20",
+					"name": "Autumn",
+					"dates": "1 September – 31 October",
+					"terms": "",
+					"minimum": "2",
+					"arrival": "Any day",
+					"rate": "£125",
+					"second": "£820"
+				},
+				{
+					"id": "item-21",
+					"name": "Early spring",
+					"dates": "1 March – 30 April",
+					"terms": "Easter dates by arrangement.",
+					"minimum": "3",
+					"arrival": "Mon or Fri",
+					"rate": "£120",
+					"second": "£780"
+				},
+				{
+					"id": "item-22",
+					"name": "May and June",
+					"dates": "1 May – 30 June",
+					"terms": "",
+					"minimum": "4",
+					"arrival": "Monday",
+					"rate": "£145",
+					"second": "£930"
+				},
+				{
+					"id": "item-23",
+					"name": "Summer holidays",
+					"dates": "1 July – 31 August",
+					"terms": "Whole weeks only.",
+					"minimum": "7",
+					"arrival": "Friday",
+					"rate": "",
+					"second": "£1,120"
+				},
+				{
+					"id": "item-24",
+					"name": "Autumn",
+					"dates": "1 September – 31 October",
+					"terms": "",
+					"minimum": "2",
+					"arrival": "Any day",
+					"rate": "£125",
+					"second": "£820"
+				}
+			],
+			"note": "Ask about dates that cross two periods. We’ll confirm the total before you decide."
+		}
+	},
+	"on-muted": {
+		"props": {
+			"heading": "Seasonal rates",
+			"lead": "Illustrative rates for the whole cottage, including linen and the end-of-stay clean.",
+			"items": [
+				{
+					"id": "item-1",
+					"name": "Early spring",
+					"dates": "1 March – 30 April",
+					"terms": "Easter dates by arrangement.",
+					"minimum": "3",
+					"arrival": "Mon or Fri",
+					"rate": "£120",
+					"second": "£780"
+				},
+				{
+					"id": "item-2",
+					"name": "May and June",
+					"dates": "1 May – 30 June",
+					"terms": "",
+					"minimum": "4",
+					"arrival": "Monday",
+					"rate": "£145",
+					"second": "£930"
+				},
+				{
+					"id": "item-3",
+					"name": "Summer holidays",
+					"dates": "1 July – 31 August",
+					"terms": "Whole weeks only.",
+					"minimum": "7",
+					"arrival": "Friday",
+					"rate": "",
+					"second": "£1,120"
+				},
+				{
+					"id": "item-4",
+					"name": "Autumn",
+					"dates": "1 September – 31 October",
+					"terms": "",
+					"minimum": "2",
+					"arrival": "Any day",
+					"rate": "£125",
+					"second": "£820"
+				}
+			],
+			"note": "Ask about dates that cross two periods. We’ll confirm the total before you decide."
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"on-inverse": {
+		"props": {
+			"heading": "Seasonal rates",
+			"lead": "Illustrative rates for the whole cottage, including linen and the end-of-stay clean.",
+			"items": [
+				{
+					"id": "item-1",
+					"name": "Early spring",
+					"dates": "1 March – 30 April",
+					"terms": "Easter dates by arrangement.",
+					"minimum": "3",
+					"arrival": "Mon or Fri",
+					"rate": "£120",
+					"second": "£780"
+				},
+				{
+					"id": "item-2",
+					"name": "May and June",
+					"dates": "1 May – 30 June",
+					"terms": "",
+					"minimum": "4",
+					"arrival": "Monday",
+					"rate": "£145",
+					"second": "£930"
+				},
+				{
+					"id": "item-3",
+					"name": "Summer holidays",
+					"dates": "1 July – 31 August",
+					"terms": "Whole weeks only.",
+					"minimum": "7",
+					"arrival": "Friday",
+					"rate": "",
+					"second": "£1,120"
+				},
+				{
+					"id": "item-4",
+					"name": "Autumn",
+					"dates": "1 September – 31 October",
+					"terms": "",
+					"minimum": "2",
+					"arrival": "Any day",
+					"rate": "£125",
+					"second": "£820"
+				}
+			],
+			"note": "Ask about dates that cross two periods. We’ll confirm the total before you decide."
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"missing-rates": {
+		"props": {
+			"heading": "Arrival days",
+			"eyebrow": "Planning a stay",
+			"lead": "The owner replies with a quote for your dates.",
+			"items": [
+				{
+					"name": "School holidays",
+					"minimum": "7",
+					"arrival": "Saturday",
+					"id": "item-1"
+				},
+				{
+					"name": "Rest of the year",
+					"minimum": "3",
+					"arrival": "Any day",
+					"id": "item-2"
+				}
+			],
+			"note": ""
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "Seasonal rates",
+			"lead": "Illustrative rates for the whole cottage, including linen and the end-of-stay clean.",
+			"items": [
+				{
+					"id": "item-1",
+					"name": "A long weekend at the very start of spring, before the clocks change",
+					"dates": "1 March – 30 April",
+					"terms": "AnUnbrokenExceptionToTheOrdinaryChangeoverDaysAnUnbrokenExceptionToTheOrdinaryChangeoverDays",
+					"minimum": "By arrangement",
+					"arrival": "Mon or Fri",
+					"rate": "From £1,475 including taxes",
+					"second": "£780"
+				},
+				{
+					"id": "item-2",
+					"name": "May and June",
+					"dates": "1 May – 30 June",
+					"terms": "",
+					"minimum": "14",
+					"arrival": "Monday morning through to Thursday afternoon by prior arrangement",
+					"rate": "£145",
+					"second": "£930"
+				},
+				{
+					"id": "item-3",
+					"name": "Summer holidays",
+					"dates": "1 July – 31 August",
+					"terms": "Whole weeks only.",
+					"minimum": "21",
+					"arrival": "Any day",
+					"rate": "",
+					"second": "1.234.567,00 €"
+				},
+				{
+					"id": "item-4",
+					"name": "Autumn",
+					"dates": "1 September – 31 October",
+					"terms": "",
+					"minimum": "9",
+					"arrival": "Any day",
+					"rate": "£125",
+					"second": "£820"
+				}
+			],
+			"note": "Ask about dates that cross two periods. We’ll confirm the total before you decide.",
+			"minimumLabel": "Minimum number of nights per stay",
+			"secondLabel": "Seven nights for two guests with a dog",
+			"rateLabel": "Single night with breakfast for two guests"
+		}
+	},
+	"long-pairs": {
+		"props": {
+			"heading": "Seasonal rates",
+			"lead": "Illustrative rates for the whole cottage, including linen and the end-of-stay clean.",
+			"items": [
+				{
+					"id": "item-1",
+					"name": "A long weekend at the very start of spring, before the clocks change",
+					"dates": "1 March – 30 April",
+					"terms": "AnUnbrokenExceptionToTheOrdinaryChangeoverDaysAnUnbrokenExceptionToTheOrdinaryChangeoverDays",
+					"minimum": "By arrangement",
+					"arrival": "Mon or Fri",
+					"rate": "From £1,475 including taxes",
+					"second": "£780"
+				},
+				{
+					"id": "item-2",
+					"name": "May and June",
+					"dates": "1 May – 30 June",
+					"terms": "",
+					"minimum": "14",
+					"arrival": "Monday morning through to Thursday afternoon by prior arrangement",
+					"rate": "£145",
+					"second": "£930"
+				},
+				{
+					"id": "item-3",
+					"name": "Summer holidays",
+					"dates": "1 July – 31 August",
+					"terms": "Whole weeks only.",
+					"minimum": "21",
+					"arrival": "Any day",
+					"rate": "",
+					"second": "1.234.567,00 €"
+				},
+				{
+					"id": "item-4",
+					"name": "Autumn",
+					"dates": "1 September – 31 October",
+					"terms": "",
+					"minimum": "9",
+					"arrival": "Any day",
+					"rate": "£125",
+					"second": "£820"
+				}
+			],
+			"note": "Ask about dates that cross two periods. We’ll confirm the total before you decide.",
+			"minimumLabel": "Minimum number of nights per stay",
+			"secondLabel": "Seven nights for two guests with a dog",
+			"rateLabel": "Single night with breakfast for two guests"
+		},
+		"variants": {
+			"layout": "pairs"
+		}
+	},
+	"unnamed": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"name": " ",
+					"dates": "1 March – 30 April",
+					"terms": "Easter dates by arrangement.",
+					"minimum": "3",
+					"arrival": "Mon or Fri",
+					"rate": "£120",
+					"second": "£780"
+				}
+			],
+			"note": ""
+		}
+	},
+	"one-rate": {
+		"props": {
+			"heading": "Seasonal rates",
+			"lead": "Illustrative rates for the whole cottage, including linen and the end-of-stay clean.",
+			"items": [
+				{
+					"id": "item-1",
+					"name": "Early spring",
+					"dates": "1 March – 30 April",
+					"terms": "Easter dates by arrangement.",
+					"minimum": "3",
+					"arrival": "Mon or Fri",
+					"rate": "£120",
+					"second": "£780"
+				},
+				{
+					"id": "item-2",
+					"name": "May and June",
+					"dates": "1 May – 30 June",
+					"terms": "",
+					"minimum": "4",
+					"arrival": "Monday",
+					"rate": "£145",
+					"second": "£930"
+				},
+				{
+					"id": "item-3",
+					"name": "Summer holidays",
+					"dates": "1 July – 31 August",
+					"terms": "Whole weeks only.",
+					"minimum": "7",
+					"arrival": "Friday",
+					"rate": "",
+					"second": "£1,120"
+				},
+				{
+					"id": "item-4",
+					"name": "Autumn",
+					"dates": "1 September – 31 October",
+					"terms": "",
+					"minimum": "2",
+					"arrival": "Any day",
+					"rate": "£125",
+					"second": "£820"
+				}
+			],
+			"note": "Ask about dates that cross two periods. We’ll confirm the total before you decide.",
+			"minimumLabel": "",
+			"arrivalLabel": "",
+			"rateLabel": "",
+			"secondLabel": "Whole week"
+		}
+	},
+	"labels-cleared": {
+		"props": {
+			"heading": "Seasonal rates",
+			"lead": "Illustrative rates for the whole cottage, including linen and the end-of-stay clean.",
+			"items": [
+				{
+					"id": "item-1",
+					"name": "Early spring",
+					"dates": "1 March – 30 April",
+					"terms": "Easter dates by arrangement.",
+					"minimum": "3",
+					"arrival": "Mon or Fri",
+					"rate": "£120",
+					"second": "£780"
+				},
+				{
+					"id": "item-2",
+					"name": "May and June",
+					"dates": "1 May – 30 June",
+					"terms": "",
+					"minimum": "4",
+					"arrival": "Monday",
+					"rate": "£145",
+					"second": "£930"
+				},
+				{
+					"id": "item-3",
+					"name": "Summer holidays",
+					"dates": "1 July – 31 August",
+					"terms": "Whole weeks only.",
+					"minimum": "7",
+					"arrival": "Friday",
+					"rate": "",
+					"second": "£1,120"
+				},
+				{
+					"id": "item-4",
+					"name": "Autumn",
+					"dates": "1 September – 31 October",
+					"terms": "",
+					"minimum": "2",
+					"arrival": "Any day",
+					"rate": "£125",
+					"second": "£820"
+				}
+			],
+			"note": "Ask about dates that cross two periods. We’ll confirm the total before you decide.",
+			"minimumLabel": "",
+			"arrivalLabel": "",
+			"rateLabel": "",
+			"secondLabel": ""
+		}
+	},
+	"incomplete": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "a",
+					"name": "Winter",
+					"second": "£1,000"
+				},
+				{
+					"id": "b",
+					"name": "Spring",
+					"rate": "£140"
+				},
+				{
+					"id": "c",
+					"name": "Summer",
+					"terms": "Closed"
+				},
+				{
+					"id": "d",
+					"name": "Autumn",
+					"arrival": "Tuesdays",
+					"minimum": "8"
+				}
+			],
+			"note": ""
+		}
+	},
+	"odd-pairs": {
+		"props": {
+			"heading": "Seasonal rates",
+			"lead": "Illustrative rates for the whole cottage, including linen and the end-of-stay clean.",
+			"items": [
+				{
+					"id": "item-1",
+					"name": "Early spring",
+					"dates": "1 March – 30 April",
+					"terms": "Easter dates by arrangement.",
+					"minimum": "3",
+					"arrival": "Mon or Fri",
+					"rate": "£120",
+					"second": "£780"
+				},
+				{
+					"id": "item-2",
+					"name": "May and June",
+					"dates": "1 May – 30 June",
+					"terms": "",
+					"minimum": "4",
+					"arrival": "Monday",
+					"rate": "£145",
+					"second": "£930"
+				},
+				{
+					"id": "item-3",
+					"name": "Summer holidays",
+					"dates": "1 July – 31 August",
+					"terms": "Whole weeks only.",
+					"minimum": "7",
+					"arrival": "Friday",
+					"rate": "",
+					"second": "£1,120"
+				}
+			],
+			"note": "Ask about dates that cross two periods. We’ll confirm the total before you decide."
+		},
+		"variants": {
+			"layout": "pairs",
+			"tone": "inverse"
+		}
+	},
+	"wide-period": {
+		"props": {
+			"heading": "Seasonal rates",
+			"lead": "Illustrative rates for the whole cottage, including linen and the end-of-stay clean.",
+			"items": [
+				{
+					"id": "item-1",
+					"name": "Early spring",
+					"dates": "1 March – 30 April",
+					"terms": "Easter dates by arrangement.",
+					"minimum": "3",
+					"arrival": "Mon or Fri",
+					"rate": "£120",
+					"second": "£780"
+				},
+				{
+					"id": "item-2",
+					"name": "May and June",
+					"dates": "1 May – 30 June",
+					"terms": "",
+					"minimum": "4",
+					"arrival": "Monday",
+					"rate": "£145",
+					"second": "£930"
+				},
+				{
+					"id": "item-3",
+					"name": "Summer holidays",
+					"dates": "1 July – 31 August",
+					"terms": "Whole weeks only.",
+					"minimum": "7",
+					"arrival": "Friday",
+					"rate": "",
+					"second": "£1,120"
+				},
+				{
+					"id": "item-4",
+					"name": "Autumn",
+					"dates": "1 September – 31 October",
+					"terms": "",
+					"minimum": "2",
+					"arrival": "Any day",
+					"rate": "£125",
+					"second": "£820"
+				}
+			],
+			"note": "Ask about dates that cross two periods. We’ll confirm the total before you decide.",
+			"ruleBetween": true
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:periodShare": 5
+				}
+			}
+		}
+	},
+	"narrow-period": {
+		"props": {
+			"heading": "Seasonal rates",
+			"lead": "Illustrative rates for the whole cottage, including linen and the end-of-stay clean.",
+			"items": [
+				{
+					"id": "item-1",
+					"name": "Early spring",
+					"dates": "1 March – 30 April",
+					"terms": "Easter dates by arrangement.",
+					"minimum": "3",
+					"arrival": "Mon or Fri",
+					"rate": "£120",
+					"second": "£780"
+				},
+				{
+					"id": "item-2",
+					"name": "May and June",
+					"dates": "1 May – 30 June",
+					"terms": "",
+					"minimum": "4",
+					"arrival": "Monday",
+					"rate": "£145",
+					"second": "£930"
+				},
+				{
+					"id": "item-3",
+					"name": "Summer holidays",
+					"dates": "1 July – 31 August",
+					"terms": "Whole weeks only.",
+					"minimum": "7",
+					"arrival": "Friday",
+					"rate": "",
+					"second": "£1,120"
+				},
+				{
+					"id": "item-4",
+					"name": "Autumn",
+					"dates": "1 September – 31 October",
+					"terms": "",
+					"minimum": "2",
+					"arrival": "Any day",
+					"rate": "£125",
+					"second": "£820"
+				}
+			],
+			"note": "Ask about dates that cross two periods. We’ll confirm the total before you decide.",
+			"countNights": false
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:periodShare": 3
+				}
+			}
+		}
+	},
+	"terms": {
+		"props": {
+			"heading": "Seasonal rates",
+			"lead": "Illustrative rates for the whole cottage, including linen and the end-of-stay clean.",
+			"items": [
+				{
+					"id": "item-1",
+					"name": "Early spring",
+					"dates": "1 March – 30 April",
+					"terms": "Easter dates by arrangement.",
+					"minimum": "3",
+					"arrival": "Mon or Fri",
+					"rate": "£120",
+					"second": "£780"
+				},
+				{
+					"id": "item-2",
+					"name": "May and June",
+					"dates": "1 May – 30 June",
+					"terms": "",
+					"minimum": "4",
+					"arrival": "Monday",
+					"rate": "£145",
+					"second": "£930"
+				},
+				{
+					"id": "item-3",
+					"name": "Summer holidays",
+					"dates": "1 July – 31 August",
+					"terms": "Whole weeks only.",
+					"minimum": "7",
+					"arrival": "Friday",
+					"rate": "",
+					"second": "£1,120"
+				},
+				{
+					"id": "item-4",
+					"name": "Autumn",
+					"dates": "1 September – 31 October",
+					"terms": "",
+					"minimum": "2",
+					"arrival": "Any day",
+					"rate": "£125",
+					"second": "£820"
+				}
+			],
+			"note": "Ask about dates that cross two periods. We’ll confirm the total before you decide."
+		},
+		"slots": {
+			"notes": [
+				{
+					"kind": "link",
+					"label": "Ask about a stay",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					},
+					"appearance": "primary"
+				},
+				{
+					"kind": "link",
+					"label": "Read the terms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/terms"
+					},
+					"appearance": "text"
+				}
+			]
+		}
+	}
+}

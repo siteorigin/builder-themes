@@ -49,5 +49,79 @@
 				}
 			}
 		}
+	},
+	"rtl": {
+		"props": {
+			"heading": "سأستمع إليك.",
+			"title": "جلسات فردية للبالغين",
+			"lead": "نتحدث في الغرفة أو عبر الإنترنت.",
+			"primaryLabel": "طلب موعد",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"lang": "ar"
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"title": "",
+			"lead": "",
+			"primaryLabel": "",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"page-with-no-link": {
+		"props": {
+			"heading": "Start here.",
+			"title": "",
+			"lead": "The room is on the ground floor.",
+			"primaryLabel": "Ask about a first call"
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"speaking-rtl": {
+		"props": {
+			"heading": "لنتحدث معًا.",
+			"title": "الموعد الأول",
+			"lead": "ابدأ من حيث تريد."
+		},
+		"variants": {
+			"face": "speaking"
+		},
+		"lang": "ar"
+	},
+	"no-headline": {
+		"props": {
+			"heading": "",
+			"title": "Private counselling",
+			"lead": "In person on Thursdays, or online by appointment.",
+			"primaryLabel": "Contact me",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		}
+	},
+	"long-word": {
+		"props": {
+			"heading": "Gesprächspsychotherapie",
+			"title": "In der Praxis oder online",
+			"primaryLabel": "Erstgespräch vereinbaren",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"face": "speaking"
+		},
+		"lang": "de"
 	}
 }

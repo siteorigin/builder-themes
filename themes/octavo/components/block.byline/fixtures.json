@@ -1,0 +1,887 @@
+{
+	"one-item": {
+		"props": {
+			"people": [
+				{
+					"id": "writer",
+					"name": "Nell Okafor",
+					"role": "Words",
+					"portrait": {
+						"assetId": "@media:portrait-nell",
+						"alt": "Portrait of Nell Okafor"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/nell"
+					}
+				}
+			],
+			"published": "2026-11-20",
+			"edition": "No. 8 · Streets"
+		},
+		"variants": {
+			"layout": "line",
+			"tone": "default"
+		}
+	},
+	"no-role": {
+		"props": {
+			"people": [
+				{
+					"id": "writer",
+					"name": "Nell Okafor",
+					"role": "",
+					"portrait": {
+						"assetId": "@media:portrait-nell",
+						"alt": "Portrait of Nell Okafor"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/nell"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "line",
+			"tone": "default"
+		}
+	},
+	"two-credits": {
+		"props": {
+			"people": [
+				{
+					"id": "writer",
+					"name": "Nell Okafor",
+					"role": "Words",
+					"portrait": {
+						"assetId": "@media:portrait-nell",
+						"alt": "Portrait of Nell Okafor"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/nell"
+					}
+				},
+				{
+					"id": "art",
+					"name": "Dara Quill",
+					"role": "Drawing",
+					"portrait": {
+						"assetId": "@media:portrait-dara",
+						"alt": "Portrait of Dara Quill"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/dara"
+					}
+				}
+			],
+			"published": "2026-11-20",
+			"edition": "No. 8 · Streets"
+		},
+		"variants": {
+			"layout": "line",
+			"tone": "default"
+		}
+	},
+	"mixed": {
+		"props": {
+			"people": [
+				{
+					"id": "writer",
+					"name": "Nell Okafor",
+					"role": "Words",
+					"portrait": {
+						"assetId": "@media:portrait-nell",
+						"alt": "Portrait of Nell Okafor"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/nell"
+					}
+				},
+				{
+					"id": "art",
+					"name": "Dara Quill",
+					"role": "Drawing",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/dara"
+					}
+				},
+				{
+					"id": "ed",
+					"name": "Tomas Reyes",
+					"role": "Editing",
+					"portrait": {
+						"assetId": "@media:portrait-tomas",
+						"alt": "Portrait of Tomas Reyes"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"published": "2026-11-20",
+			"edition": "No. 8 · Streets"
+		},
+		"variants": {
+			"layout": "column",
+			"tone": "muted"
+		},
+		"overrides": {
+			"people": {
+				"base": {
+					"var:portraitSize": 32
+				}
+			}
+		}
+	},
+	"masthead": {
+		"props": {
+			"people": [
+				{
+					"id": "writer",
+					"name": "Nell Okafor",
+					"role": "Words",
+					"portrait": {
+						"assetId": "@media:portrait-nell",
+						"alt": "Portrait of Nell Okafor"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/nell"
+					}
+				},
+				{
+					"id": "art",
+					"name": "Dara Quill",
+					"role": "Drawing",
+					"portrait": {
+						"assetId": "@media:portrait-dara",
+						"alt": "Portrait of Dara Quill"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/dara"
+					}
+				},
+				{
+					"id": "ed",
+					"name": "Tomas Reyes",
+					"role": "Editing",
+					"portrait": {
+						"assetId": "@media:portrait-tomas",
+						"alt": "Portrait of Tomas Reyes"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"note": "Drawn on the stop’s last day with a wooden bench. In December the council replaced it with a metal one.",
+			"published": "2026-11-20",
+			"edition": "No. 8 · Streets"
+		},
+		"variants": {
+			"layout": "masthead",
+			"tone": "default"
+		},
+		"overrides": {
+			"people": {
+				"base": {
+					"var:portraitSize": 72
+				}
+			}
+		}
+	},
+	"stacked": {
+		"props": {
+			"people": [
+				{
+					"id": "writer",
+					"name": "Nell Okafor",
+					"role": "Words",
+					"portrait": {
+						"assetId": "@media:portrait-nell",
+						"alt": "Portrait of Nell Okafor"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/nell"
+					}
+				},
+				{
+					"id": "art",
+					"name": "Dara Quill",
+					"role": "Drawing",
+					"portrait": {
+						"assetId": "@media:portrait-dara",
+						"alt": "Portrait of Dara Quill"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/dara"
+					}
+				},
+				{
+					"id": "ed",
+					"name": "Tomas Reyes",
+					"role": "Editing",
+					"portrait": {
+						"assetId": "@media:portrait-tomas",
+						"alt": "Portrait of Tomas Reyes"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"note": "Drawn on the stop’s last day with a wooden bench. In December the council replaced it with a metal one.",
+			"published": "2026-11-20",
+			"edition": "No. 8 · Streets"
+		},
+		"variants": {
+			"layout": "column",
+			"tone": "inverse"
+		}
+	},
+	"portraits-off": {
+		"props": {
+			"people": [
+				{
+					"id": "writer",
+					"name": "Nell Okafor",
+					"role": "Words",
+					"portrait": {
+						"assetId": "@media:portrait-nell",
+						"alt": "Portrait of Nell Okafor"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/nell"
+					}
+				},
+				{
+					"id": "art",
+					"name": "Dara Quill",
+					"role": "Drawing",
+					"portrait": {
+						"assetId": "@media:portrait-dara",
+						"alt": "Portrait of Dara Quill"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/dara"
+					}
+				},
+				{
+					"id": "ed",
+					"name": "Tomas Reyes",
+					"role": "Editing",
+					"portrait": {
+						"assetId": "@media:portrait-tomas",
+						"alt": "Portrait of Tomas Reyes"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"showPortraits": false,
+			"published": "2026-11-20",
+			"edition": "No. 8 · Streets"
+		},
+		"variants": {
+			"layout": "line",
+			"tone": "default"
+		}
+	},
+	"no-rule": {
+		"props": {
+			"people": [
+				{
+					"id": "writer",
+					"name": "Nell Okafor",
+					"role": "Words",
+					"portrait": {
+						"assetId": "@media:portrait-nell",
+						"alt": "Portrait of Nell Okafor"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/nell"
+					}
+				}
+			],
+			"showRule": false
+		},
+		"variants": {
+			"layout": "line",
+			"tone": "default"
+		}
+	},
+	"large-portraits": {
+		"props": {
+			"people": [
+				{
+					"id": "writer",
+					"name": "Nell Okafor",
+					"role": "Words",
+					"portrait": {
+						"assetId": "@media:portrait-nell",
+						"alt": "Portrait of Nell Okafor"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/nell"
+					}
+				},
+				{
+					"id": "art",
+					"name": "Dara Quill",
+					"role": "Drawing",
+					"portrait": {
+						"assetId": "@media:portrait-dara",
+						"alt": "Portrait of Dara Quill"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/dara"
+					}
+				},
+				{
+					"id": "ed",
+					"name": "Tomas Reyes",
+					"role": "Editing",
+					"portrait": {
+						"assetId": "@media:portrait-tomas",
+						"alt": "Portrait of Tomas Reyes"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "masthead",
+			"tone": "default"
+		},
+		"overrides": {
+			"people": {
+				"base": {
+					"var:portraitSize": 88
+				}
+			}
+		}
+	},
+	"compact": {
+		"props": {
+			"people": [
+				{
+					"id": "writer",
+					"name": "Nell Okafor",
+					"role": "Words",
+					"portrait": {
+						"assetId": "@media:portrait-nell",
+						"alt": "Portrait of Nell Okafor"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/nell"
+					}
+				},
+				{
+					"id": "art",
+					"name": "Dara Quill",
+					"role": "Drawing",
+					"portrait": {
+						"assetId": "@media:portrait-dara",
+						"alt": "Portrait of Dara Quill"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/dara"
+					}
+				},
+				{
+					"id": "ed",
+					"name": "Tomas Reyes",
+					"role": "Editing",
+					"portrait": {
+						"assetId": "@media:portrait-tomas",
+						"alt": "Portrait of Tomas Reyes"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "line",
+			"tone": "default"
+		},
+		"overrides": {
+			"people": {
+				"base": {
+					"var:portraitSize": 32
+				}
+			}
+		}
+	},
+	"words": {
+		"props": {
+			"people": [
+				{
+					"id": "writer",
+					"name": "Nell Okafor",
+					"role": "Words",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/nell"
+					}
+				},
+				{
+					"id": "art",
+					"name": "Dara Quill",
+					"role": "Drawing",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/dara"
+					}
+				},
+				{
+					"id": "ed",
+					"name": "Tomas Reyes",
+					"role": "Editing",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"note": "Drawn on the stop’s last day with a wooden bench. In December the council replaced it with a metal one.",
+			"published": "2026-11-20",
+			"edition": "No. 8 · Streets"
+		},
+		"variants": {
+			"layout": "line",
+			"tone": "default"
+		}
+	},
+	"date-only": {
+		"props": {
+			"people": [],
+			"published": "2028-02-29"
+		},
+		"variants": {
+			"layout": "line",
+			"tone": "default"
+		}
+	},
+	"edition-only": {
+		"props": {
+			"people": [],
+			"edition": "The Friday letter"
+		},
+		"variants": {
+			"layout": "line",
+			"tone": "default"
+		}
+	},
+	"note-only": {
+		"props": {
+			"people": [],
+			"note": "Drawn on the stop’s last day with a wooden bench. In December the council replaced it with a metal one."
+		},
+		"variants": {
+			"layout": "line",
+			"tone": "default"
+		}
+	},
+	"max-people": {
+		"props": {
+			"people": [
+				{
+					"id": "person-0",
+					"name": "Nell Okafor",
+					"role": "Words",
+					"portrait": {
+						"assetId": "@media:portrait-nell",
+						"alt": "Portrait of Nell Okafor"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/nell"
+					}
+				},
+				{
+					"id": "person-1",
+					"name": "Dara Quill",
+					"role": "Drawing",
+					"portrait": {
+						"assetId": "@media:portrait-dara",
+						"alt": "Portrait of Dara Quill"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/dara"
+					}
+				},
+				{
+					"id": "person-2",
+					"name": "Tomas Reyes",
+					"role": "Editing",
+					"portrait": {
+						"assetId": "@media:portrait-tomas",
+						"alt": "Portrait of Tomas Reyes"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "person-3",
+					"name": "Nell Okafor",
+					"role": "Words",
+					"portrait": {
+						"assetId": "@media:portrait-nell",
+						"alt": "Portrait of Nell Okafor"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/nell"
+					}
+				},
+				{
+					"id": "person-4",
+					"name": "Dara Quill",
+					"role": "Drawing",
+					"portrait": {
+						"assetId": "@media:portrait-dara",
+						"alt": "Portrait of Dara Quill"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/dara"
+					}
+				},
+				{
+					"id": "person-5",
+					"name": "Tomas Reyes",
+					"role": "Editing",
+					"portrait": {
+						"assetId": "@media:portrait-tomas",
+						"alt": "Portrait of Tomas Reyes"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "person-6",
+					"name": "Nell Okafor",
+					"role": "Words",
+					"portrait": {
+						"assetId": "@media:portrait-nell",
+						"alt": "Portrait of Nell Okafor"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/nell"
+					}
+				},
+				{
+					"id": "person-7",
+					"name": "Dara Quill",
+					"role": "Drawing",
+					"portrait": {
+						"assetId": "@media:portrait-dara",
+						"alt": "Portrait of Dara Quill"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/dara"
+					}
+				},
+				{
+					"id": "person-8",
+					"name": "Tomas Reyes",
+					"role": "Editing",
+					"portrait": {
+						"assetId": "@media:portrait-tomas",
+						"alt": "Portrait of Tomas Reyes"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "person-9",
+					"name": "Nell Okafor",
+					"role": "Words",
+					"portrait": {
+						"assetId": "@media:portrait-nell",
+						"alt": "Portrait of Nell Okafor"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/nell"
+					}
+				},
+				{
+					"id": "person-10",
+					"name": "Dara Quill",
+					"role": "Drawing",
+					"portrait": {
+						"assetId": "@media:portrait-dara",
+						"alt": "Portrait of Dara Quill"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/dara"
+					}
+				},
+				{
+					"id": "person-11",
+					"name": "Tomas Reyes",
+					"role": "Editing",
+					"portrait": {
+						"assetId": "@media:portrait-tomas",
+						"alt": "Portrait of Tomas Reyes"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"note": "Drawn on the stop’s last day with a wooden bench. In December the council replaced it with a metal one.",
+			"published": "2026-11-20",
+			"edition": "No. 8 · Streets"
+		},
+		"variants": {
+			"layout": "masthead",
+			"tone": "muted"
+		}
+	},
+	"missing-name": {
+		"props": {
+			"people": [
+				{
+					"id": "writer",
+					"name": "",
+					"role": "Words",
+					"portrait": {
+						"assetId": "@media:portrait-nell",
+						"alt": "Portrait of Nell Okafor"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/nell"
+					}
+				},
+				{
+					"id": "art",
+					"name": "Dara Quill",
+					"role": "Drawing",
+					"portrait": {
+						"assetId": "@media:portrait-dara",
+						"alt": "Portrait of Dara Quill"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/dara"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "line",
+			"tone": "default"
+		}
+	},
+	"empty": {
+		"props": {
+			"people": []
+		},
+		"variants": {
+			"layout": "line",
+			"tone": "default"
+		}
+	},
+	"all-blank": {
+		"props": {
+			"people": [
+				{
+					"id": "writer",
+					"name": "",
+					"role": "Words",
+					"portrait": {
+						"assetId": "@media:portrait-nell",
+						"alt": "Portrait of Nell Okafor"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/nell"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "line",
+			"tone": "default"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"people": [
+				{
+					"id": "writer",
+					"name": "Dominique de la Torre y Hernández-Laurent",
+					"role": "Interviews, production, sound recording and editing",
+					"portrait": {
+						"assetId": "@media:portrait-nell",
+						"alt": "Portrait of Nell Okafor"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/nell"
+					}
+				},
+				{
+					"id": "art",
+					"name": "AlexandriaTheodoraAndTheVolunteersFromTheArchive",
+					"role": "Fieldwork",
+					"portrait": {
+						"assetId": "@media:portrait-dara",
+						"alt": "Portrait of Dara Quill"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/dara"
+					}
+				}
+			],
+			"edition": "The regional walking edition of a quarterly journal of streets, squares and shared places",
+			"note": "Drawn on the stop’s last day with a wooden bench. In December the council replaced it with a metal one."
+		},
+		"variants": {
+			"layout": "line",
+			"tone": "default"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"people": [
+				{
+					"id": "writer",
+					"name": "نيل أوكافور",
+					"role": "كتابة",
+					"portrait": {
+						"assetId": "@media:portrait-nell",
+						"alt": "Portrait of Nell Okafor"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/nell"
+					}
+				},
+				{
+					"id": "art",
+					"name": "دارا كويل",
+					"role": "رسم",
+					"portrait": {
+						"assetId": "@media:portrait-dara",
+						"alt": "Portrait of Dara Quill"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/dara"
+					}
+				}
+			],
+			"published": "2026-11-20",
+			"edition": "شوارع الحي",
+			"note": "ملاحظات من دفتر الحي."
+		},
+		"variants": {
+			"layout": "line",
+			"tone": "inverse"
+		}
+	},
+	"cjk": {
+		"lang": "ja",
+		"props": {
+			"people": [
+				{
+					"id": "writer",
+					"name": "ネル・オカフォー",
+					"role": "執筆",
+					"portrait": {
+						"assetId": "@media:portrait-nell",
+						"alt": "Portrait of Nell Okafor"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/nell"
+					}
+				}
+			],
+			"published": "2027-02-18",
+			"edition": "第八号"
+		},
+		"variants": {
+			"layout": "line",
+			"tone": "default"
+		}
+	},
+	"short-name": {
+		"props": {
+			"people": [
+				{
+					"id": "writer",
+					"name": "A",
+					"role": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/nell"
+					}
+				}
+			]
+		}
+	}
+}

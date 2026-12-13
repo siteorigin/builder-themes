@@ -1,10 +1,7 @@
 <script>
-	/**
-	 * Section, plain: an empty band with one content area for an author's own headings, text, pictures and components.
-	 * Its options (tone, spacing, width, height and where the content sits) are modifier classes on the section for
-	 * the theme to design. It keeps the contract and carries no design: redesign it in the theme's own language.
-	 */
 	let {
+		placement = 'center',
+		edges = 'none',
 		variant_tone = 'default',
 		variant_spacing = 'default',
 		variant_width = 'default',
@@ -36,7 +33,13 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	{#if so_px?.root}<span class="so-px-layer" aria-hidden="true"></span>{/if}
-	<div class={['section__container', so_o?.container]}>
+	<div class={[
+		'section__container',
+		`section__container--${placement}`,
+		(edges === 'top' || edges === 'both') && 'section__container--top',
+		(edges === 'bottom' || edges === 'both') && 'section__container--bottom',
+		so_o?.container
+	]}>
 		{@render slot_content?.()}
 	</div>
 </section>
@@ -47,6 +50,7 @@
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-background);
 		color: var(--so-color-text);
+		overflow-wrap: anywhere;
 	}
 	.section:where(.section--tone-muted) {
 		background: var(--so-color-surface-alt);
@@ -114,6 +118,20 @@
 		max-width: var(--so-container-content);
 		margin-inline: auto;
 	}
+	.section__container:where(.section__container--start) {
+		margin-inline-start: 0;
+	}
+	.section__container:where(.section__container--end) {
+		margin-inline-end: 0;
+	}
+	.section__container:where(.section__container--top) {
+		padding-block-start: var(--so-space-lg);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 32%, transparent);
+	}
+	.section__container:where(.section__container--bottom) {
+		padding-block-end: var(--so-space-lg);
+		border-block-end: 1px solid color-mix(in srgb, currentColor 32%, transparent);
+	}
 	:where(.section--width-reading) > .section__container {
 		max-width: var(--so-container-reading);
 	}
@@ -122,20 +140,20 @@
 	}
 
 	/* What an author places in the band reads in the theme's own type: titles in the display face, and a quiet measure. */
-	:where(.section__container) :global(h1) {
+	:where(.section__container) > :global(h1) {
 		font: var(--so-text-h1-weight) var(--so-text-h1-size) / var(--so-text-h1-line-height) var(--so-text-h1-family);
 		letter-spacing: var(--so-text-h1-tracking);
 	}
-	:where(.section__container) :global(h2) {
+	:where(.section__container) > :global(h2) {
 		font: var(--so-text-h2-weight) var(--so-text-h2-size) / var(--so-text-h2-line-height) var(--so-text-h2-family);
 		letter-spacing: var(--so-text-h2-tracking);
 	}
-	:where(.section__container) :global(h3) {
+	:where(.section__container) > :global(h3) {
 		font: var(--so-text-h3-weight) var(--so-text-h3-size) / var(--so-text-h3-line-height) var(--so-text-h3-family);
 		letter-spacing: var(--so-text-h3-tracking);
 	}
-	:where(.section--width-default .section__container) :global(h1),
-	:where(.section--width-default .section__container) :global(h2) {
+	:where(.section--width-default .section__container) > :global(h1),
+	:where(.section--width-default .section__container) > :global(h2) {
 		max-width: 22ch;
 	}
 

@@ -44,21 +44,21 @@ export const FOUNDATION_TOKENS: TokenDef[] = [
     label: 'Picture surround',
     group: 'color',
     value: '#dfc59d',
-    description: 'The colored surround of featured pictures, featured posts and the closing invitation.'
+    description: 'Frames featured pictures and invitations. Also fills the featured post, the soft opening with an image and the form in the picture surround.'
   },
   {
     id: 'color.mat-soft',
-    label: 'Picture surround on a soft section',
+    label: 'Soft picture surround',
     group: 'color',
     value: '#dfc59d',
-    description: 'The surround of a featured picture where the section behind it takes the soft surface color.'
+    description: 'Frames pictures on the alternate background. In Business it also colors the card strips, the invitation and the details on the worktop.'
   },
   {
     id: 'color.mat-strong',
-    label: 'Picture surround on soft sections',
+    label: 'Drawing ink',
     group: 'color',
     value: { token: 'color.brand' },
-    description: 'The surround of a hero picture on a soft background, where the section itself takes the Picture surround color. Follows Brand until it is given a color of its own.'
+    description: 'The strong color in drawings, including the worktop on the Business contact page. Keep it distinct from the soft picture surround. It follows Brand until you choose a color.'
   },
 
   // The notebook page a featured post is written on: the rules under its words and the margin they start from, which the
@@ -68,7 +68,7 @@ export const FOUNDATION_TOKENS: TokenDef[] = [
     label: 'Notebook rules',
     group: 'color',
     value: 'transparent',
-    description: 'The ruled lines and the margin line of a featured post that opens a page. None show until they are given a color.'
+    description: 'The lines and margin of the notebook in a featured post. Use a quiet tint behind the writing, or leave transparent for plain paper.'
   },
 
   // Font families

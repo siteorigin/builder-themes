@@ -8,8 +8,8 @@
 				{
 					"id": "item-1",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:studio-hero",
+						"alt": "A small group in a low lunge on mats"
 					},
 					"caption": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
 					"link": {
@@ -20,8 +20,8 @@
 				{
 					"id": "item-2",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:studio-reformer",
+						"alt": "Three people on wooden reformers"
 					},
 					"caption": "A caption for the second slide",
 					"link": {
@@ -32,8 +32,8 @@
 				{
 					"id": "item-3",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:studio-mat",
+						"alt": "A teacher adjusting a seated twist"
 					},
 					"caption": "",
 					"link": {
@@ -44,8 +44,8 @@
 				{
 					"id": "item-4",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:studio-space",
+						"alt": "An empty sunlit studio"
 					},
 					"caption": "A caption for the fourth slide",
 					"link": {
@@ -56,8 +56,8 @@
 				{
 					"id": "item-5",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:studio-detail",
+						"alt": "Cork blocks, a strap and a blanket"
 					},
 					"caption": "A caption for the fifth slide",
 					"link": {
@@ -68,8 +68,8 @@
 				{
 					"id": "item-6",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:studio-hero",
+						"alt": "A small group in a low lunge on mats"
 					},
 					"caption": "A caption for the sixth slide",
 					"link": {
@@ -80,8 +80,8 @@
 				{
 					"id": "item-7",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:studio-reformer",
+						"alt": "Three people on wooden reformers"
 					},
 					"caption": "A caption for the seventh slide",
 					"link": {
@@ -92,8 +92,8 @@
 				{
 					"id": "item-8",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:studio-mat",
+						"alt": "A teacher adjusting a seated twist"
 					},
 					"caption": "A caption for the eighth slide",
 					"link": {
@@ -106,16 +106,16 @@
 	},
 	"one-item": {
 		"props": {
-			"heading": "A heading for this section",
-			"lead": "A sentence or two that introduces this section.",
+			"heading": "The mat room",
+			"lead": "Morning light comes in through the big windows.",
 			"slides": [
 				{
-					"id": "item-1",
+					"id": "s0",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:studio-hero",
+						"alt": "A small group in a low lunge on mats"
 					},
-					"caption": "A caption for the first slide",
+					"caption": "A morning class",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -134,7 +134,7 @@
 	"studio-three": {
 		"props": {
 			"heading": "Around the studio",
-			"lead": "Swipe or use the arrows to look around.",
+			"lead": "The mat room, reformers and the props you can borrow for a class.",
 			"slides": [
 				{
 					"id": "s0",
@@ -426,8 +426,8 @@
 				{
 					"id": "item-1",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:studio-hero",
+						"alt": "A small group in a low lunge on mats"
 					},
 					"caption": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
 					"link": {
@@ -438,8 +438,8 @@
 				{
 					"id": "item-2",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:studio-reformer",
+						"alt": "Three people on wooden reformers"
 					},
 					"caption": "A caption for the second slide",
 					"link": {
@@ -450,8 +450,8 @@
 				{
 					"id": "item-3",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:studio-mat",
+						"alt": "A teacher adjusting a seated twist"
 					},
 					"caption": "",
 					"link": {
@@ -462,8 +462,8 @@
 				{
 					"id": "item-4",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:studio-space",
+						"alt": "An empty sunlit studio"
 					},
 					"caption": "A caption for the fourth slide",
 					"link": {
@@ -474,8 +474,8 @@
 				{
 					"id": "item-5",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:studio-detail",
+						"alt": "Cork blocks, a strap and a blanket"
 					},
 					"caption": "A caption for the fifth slide",
 					"link": {
@@ -486,8 +486,8 @@
 				{
 					"id": "item-6",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:studio-hero",
+						"alt": "A small group in a low lunge on mats"
 					},
 					"caption": "A caption for the sixth slide",
 					"link": {
@@ -498,8 +498,8 @@
 				{
 					"id": "item-7",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:studio-reformer",
+						"alt": "Three people on wooden reformers"
 					},
 					"caption": "A caption for the seventh slide",
 					"link": {
@@ -510,8 +510,8 @@
 				{
 					"id": "item-8",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:studio-mat",
+						"alt": "A teacher adjusting a seated twist"
 					},
 					"caption": "A caption for the eighth slide",
 					"link": {
@@ -527,6 +527,833 @@
 					"rowGap": "28px"
 				}
 			}
+		}
+	},
+	"rtl": {
+		"props": {
+			"heading": "جولة في الاستوديو",
+			"slides": [
+				{
+					"id": "s0",
+					"image": {
+						"assetId": "@media:studio-hero",
+						"alt": "A small group in a low lunge on mats"
+					},
+					"caption": "جلسة الصباح",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s1",
+					"image": {
+						"assetId": "@media:studio-reformer",
+						"alt": "Three people on wooden reformers"
+					},
+					"caption": "الأجهزة",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s2",
+					"image": {
+						"assetId": "@media:studio-mat",
+						"alt": "A teacher adjusting a seated twist"
+					},
+					"caption": "درس على الحصائر",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s3",
+					"image": {
+						"assetId": "@media:studio-space",
+						"alt": "An empty sunlit studio"
+					},
+					"caption": "الاستوديو",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s4",
+					"image": {
+						"assetId": "@media:studio-detail",
+						"alt": "Cork blocks, a strap and a blanket"
+					},
+					"caption": "التفاصيل",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"openImages": true
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"lang": "ar"
+	},
+	"no-pictures": {
+		"props": {
+			"slides": [
+				{
+					"id": "s1",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "The reformer room",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"empty-page": {
+		"props": {
+			"slides": [],
+			"heading": "Our rooms",
+			"headingLevel": "h1"
+		}
+	},
+	"mixed": {
+		"props": {
+			"eyebrow": "The studio",
+			"heading": "Look around",
+			"slides": [
+				{
+					"id": "s0",
+					"image": {
+						"assetId": "@media:studio-hero",
+						"alt": "A small group in a low lunge on mats"
+					},
+					"caption": "A morning class",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/timetable"
+					}
+				},
+				{
+					"id": "s1",
+					"image": {
+						"assetId": "@media:studio-reformer",
+						"alt": "Three people on wooden reformers"
+					},
+					"caption": "The reformer room",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s2",
+					"image": {
+						"assetId": "@media:studio-mat",
+						"alt": "A teacher adjusting a seated twist"
+					},
+					"caption": "A beginners’ mat class",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s3",
+					"image": {
+						"assetId": "@media:studio-space",
+						"alt": "An empty sunlit studio"
+					},
+					"caption": "The studio",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s4",
+					"image": {
+						"assetId": "@media:studio-detail",
+						"alt": "Cork blocks, a strap and a blanket"
+					},
+					"caption": "Props",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"openImages": true,
+			"framing": "square"
+		},
+		"variants": {
+			"tone": "opening"
+		}
+	},
+	"portraits": {
+		"props": {
+			"heading": "Recent cuts",
+			"slides": [
+				{
+					"id": "s0",
+					"image": {
+						"assetId": "@media:salon-work-1",
+						"alt": "A shoulder-length bob with soft layers"
+					},
+					"caption": "Soft-layered bob",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s1",
+					"image": {
+						"assetId": "@media:salon-work-2",
+						"alt": "Long layered hair with soft caramel tones, seen from behind"
+					},
+					"caption": "Long layers",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s2",
+					"image": {
+						"assetId": "@media:salon-work-3",
+						"alt": "A short textured crop with a clean neckline"
+					},
+					"caption": "Short crop",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s3",
+					"image": {
+						"assetId": "@media:salon-work-4",
+						"alt": "Defined natural curls and coils with plenty of volume"
+					},
+					"caption": "Natural curls",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s4",
+					"image": {
+						"assetId": "@media:salon-work-5",
+						"alt": "A long French braid in auburn hair"
+					},
+					"caption": "Braided style",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s5",
+					"image": {
+						"assetId": "@media:salon-work-6",
+						"alt": "Mid-length wavy hair with a soft balayage from brown roots to honey ends"
+					},
+					"caption": "Wavy balayage",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s6",
+					"image": {
+						"assetId": "@media:salon-work-7",
+						"alt": "A polished silver-grey cut just below the chin"
+					},
+					"caption": "Silver-grey cut",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s7",
+					"image": {
+						"assetId": "@media:salon-work-8",
+						"alt": "A tidy short men’s cut with a soft taper at the sides"
+					},
+					"caption": "Tidy short cut",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"openImages": true,
+			"framing": "portrait"
+		},
+		"variants": {
+			"layout": "two-columns"
+		}
+	},
+	"maximum": {
+		"props": {
+			"slides": [
+				{
+					"id": "slide0",
+					"image": {
+						"assetId": "@media:salon-work-1",
+						"alt": "A shoulder-length bob with soft layers"
+					},
+					"caption": "Soft-layered bob",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "slide1",
+					"image": {
+						"assetId": "@media:salon-work-2",
+						"alt": "Long layered hair with soft caramel tones, seen from behind"
+					},
+					"caption": "Long layers",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "slide2",
+					"image": {
+						"assetId": "@media:salon-work-3",
+						"alt": "A short textured crop with a clean neckline"
+					},
+					"caption": "Short crop",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "slide3",
+					"image": {
+						"assetId": "@media:salon-work-4",
+						"alt": "Defined natural curls and coils with plenty of volume"
+					},
+					"caption": "Natural curls",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "slide4",
+					"image": {
+						"assetId": "@media:salon-work-5",
+						"alt": "A long French braid in auburn hair"
+					},
+					"caption": "Braided style",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "slide5",
+					"image": {
+						"assetId": "@media:salon-work-6",
+						"alt": "Mid-length wavy hair with a soft balayage from brown roots to honey ends"
+					},
+					"caption": "Wavy balayage",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "slide6",
+					"image": {
+						"assetId": "@media:salon-work-7",
+						"alt": "A polished silver-grey cut just below the chin"
+					},
+					"caption": "Silver-grey cut",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "slide7",
+					"image": {
+						"assetId": "@media:salon-work-8",
+						"alt": "A tidy short men’s cut with a soft taper at the sides"
+					},
+					"caption": "Tidy short cut",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "slide8",
+					"image": {
+						"assetId": "@media:salon-work-1",
+						"alt": "A shoulder-length bob with soft layers"
+					},
+					"caption": "Soft-layered bob",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "slide9",
+					"image": {
+						"assetId": "@media:salon-work-2",
+						"alt": "Long layered hair with soft caramel tones, seen from behind"
+					},
+					"caption": "Long layers",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "slide10",
+					"image": {
+						"assetId": "@media:salon-work-3",
+						"alt": "A short textured crop with a clean neckline"
+					},
+					"caption": "Short crop",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "slide11",
+					"image": {
+						"assetId": "@media:salon-work-4",
+						"alt": "Defined natural curls and coils with plenty of volume"
+					},
+					"caption": "Natural curls",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "slide12",
+					"image": {
+						"assetId": "@media:salon-work-5",
+						"alt": "A long French braid in auburn hair"
+					},
+					"caption": "Braided style",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "slide13",
+					"image": {
+						"assetId": "@media:salon-work-6",
+						"alt": "Mid-length wavy hair with a soft balayage from brown roots to honey ends"
+					},
+					"caption": "Wavy balayage",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "slide14",
+					"image": {
+						"assetId": "@media:salon-work-7",
+						"alt": "A polished silver-grey cut just below the chin"
+					},
+					"caption": "Silver-grey cut",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "slide15",
+					"image": {
+						"assetId": "@media:salon-work-8",
+						"alt": "A tidy short men’s cut with a soft taper at the sides"
+					},
+					"caption": "Tidy short cut",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "slide16",
+					"image": {
+						"assetId": "@media:salon-work-1",
+						"alt": "A shoulder-length bob with soft layers"
+					},
+					"caption": "Soft-layered bob",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "slide17",
+					"image": {
+						"assetId": "@media:salon-work-2",
+						"alt": "Long layered hair with soft caramel tones, seen from behind"
+					},
+					"caption": "Long layers",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "slide18",
+					"image": {
+						"assetId": "@media:salon-work-3",
+						"alt": "A short textured crop with a clean neckline"
+					},
+					"caption": "Short crop",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "slide19",
+					"image": {
+						"assetId": "@media:salon-work-4",
+						"alt": "Defined natural curls and coils with plenty of volume"
+					},
+					"caption": "Natural curls",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "slide20",
+					"image": {
+						"assetId": "@media:salon-work-5",
+						"alt": "A long French braid in auburn hair"
+					},
+					"caption": "Braided style",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "slide21",
+					"image": {
+						"assetId": "@media:salon-work-6",
+						"alt": "Mid-length wavy hair with a soft balayage from brown roots to honey ends"
+					},
+					"caption": "Wavy balayage",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "slide22",
+					"image": {
+						"assetId": "@media:salon-work-7",
+						"alt": "A polished silver-grey cut just below the chin"
+					},
+					"caption": "Silver-grey cut",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "slide23",
+					"image": {
+						"assetId": "@media:salon-work-8",
+						"alt": "A tidy short men’s cut with a soft taper at the sides"
+					},
+					"caption": "Tidy short cut",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"showCaptions": false,
+			"openImages": true
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"pair": {
+		"props": {
+			"slides": [
+				{
+					"id": "s0",
+					"image": {
+						"assetId": "@media:salon-work-1",
+						"alt": "A shoulder-length bob with soft layers"
+					},
+					"caption": "Soft-layered bob",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s1",
+					"image": {
+						"assetId": "@media:salon-work-2",
+						"alt": "Long layered hair with soft caramel tones, seen from behind"
+					},
+					"caption": "Long layers",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"framing": "whole",
+			"openImages": true
+		}
+	},
+	"narrow": {
+		"props": {
+			"slides": [
+				{
+					"id": "s0",
+					"image": {
+						"assetId": "@media:studio-hero",
+						"alt": "A small group in a low lunge on mats"
+					},
+					"caption": "A morning class",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s1",
+					"image": {
+						"assetId": "@media:studio-reformer",
+						"alt": "Three people on wooden reformers"
+					},
+					"caption": "The reformer room",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s2",
+					"image": {
+						"assetId": "@media:studio-mat",
+						"alt": "A teacher adjusting a seated twist"
+					},
+					"caption": "A beginners’ mat class",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"framing": "landscape"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "20rem"
+				}
+			}
+		}
+	},
+	"large-preview": {
+		"props": {
+			"slides": [
+				{
+					"id": "s0",
+					"image": {
+						"assetId": "@media:studio-hero",
+						"alt": "A small group in a low lunge on mats"
+					},
+					"caption": "A morning class",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s1",
+					"image": {
+						"assetId": "@media:studio-reformer",
+						"alt": "Three people on wooden reformers"
+					},
+					"caption": "The reformer room",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s2",
+					"image": {
+						"assetId": "@media:studio-mat",
+						"alt": "A teacher adjusting a seated twist"
+					},
+					"caption": "A beginners’ mat class",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s3",
+					"image": {
+						"assetId": "@media:studio-space",
+						"alt": "An empty sunlit studio"
+					},
+					"caption": "The studio",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s4",
+					"image": {
+						"assetId": "@media:studio-detail",
+						"alt": "Cork blocks, a strap and a blanket"
+					},
+					"caption": "Props",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "opening"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:preview": 30
+				}
+			}
+		}
+	},
+	"no-preview": {
+		"props": {
+			"slides": [
+				{
+					"id": "s0",
+					"image": {
+						"assetId": "@media:studio-hero",
+						"alt": "A small group in a low lunge on mats"
+					},
+					"caption": "A morning class",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s1",
+					"image": {
+						"assetId": "@media:studio-reformer",
+						"alt": "Three people on wooden reformers"
+					},
+					"caption": "The reformer room",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s2",
+					"image": {
+						"assetId": "@media:studio-mat",
+						"alt": "A teacher adjusting a seated twist"
+					},
+					"caption": "A beginners’ mat class",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s3",
+					"image": {
+						"assetId": "@media:studio-space",
+						"alt": "An empty sunlit studio"
+					},
+					"caption": "The studio",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s4",
+					"image": {
+						"assetId": "@media:studio-detail",
+						"alt": "Cork blocks, a strap and a blanket"
+					},
+					"caption": "Props",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:preview": 0
+				}
+			}
+		}
+	},
+	"unnamed": {
+		"props": {
+			"slides": [
+				{
+					"id": "s0",
+					"image": {
+						"assetId": "@media:studio-hero",
+						"alt": "",
+						"decorative": true
+					},
+					"caption": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			]
 		}
 	}
 }

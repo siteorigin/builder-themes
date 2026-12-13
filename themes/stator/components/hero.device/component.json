@@ -2,7 +2,7 @@
 	"componentId": "hero.device",
 	"contractVersion": 1,
 	"name": "Device hero",
-	"description": "An opening for a mobile app: a heading, supporting copy and store buttons beside one or two portrait screens set in a plain, neutral phone on a quiet stage. Only stores that have a link are shown, so one store gives a balanced hero and none leaves the copy and the phone alone. The buttons are drawn by the theme and are not vendor badges: a site that needs a store’s official badge artwork supplies it under that store’s guidelines.",
+	"description": "A mobile app introduction with one or two screens and up to four store links. The product stage crops the phones at the bottom. Add a caption to show the full screens.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -179,7 +179,7 @@
 			"label": "Caption",
 			"default": "",
 			"group": "Screens",
-			"description": "A short line under the phone, such as saying the names and tasks shown are samples."
+			"description": "Shown below the phones. On the product stage a caption also brings the bottom of each phone into view."
 		}
 	},
 	"copyFields": [
@@ -459,6 +459,7 @@
 			"styleControls": [
 				"width",
 				"background",
+				"radius",
 				"shadow"
 			]
 		},
@@ -467,7 +468,11 @@
 			"label": "Screen",
 			"styleControls": [
 				"aspectRatio",
-				"objectPosition"
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			]
 		},
 		"phoneSecondary": {
@@ -476,6 +481,7 @@
 			"styleControls": [
 				"width",
 				"background",
+				"radius",
 				"shadow",
 				"marginBlockStart"
 			]
@@ -485,7 +491,11 @@
 			"label": "Second screen",
 			"styleControls": [
 				"aspectRatio",
-				"objectPosition"
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			]
 		},
 		"caption": {
@@ -512,6 +522,29 @@
 			"sizing": "tracks"
 		}
 	],
+	"clippedPictures": [
+		"screen",
+		"screenSecondary"
+	],
+	"shownWhen": {
+		"stores.label": {
+			"has": [
+				"stores.link"
+			]
+		},
+		"caption": [
+			{
+				"has": [
+					"image"
+				]
+			},
+			{
+				"has": [
+					"imageSecondary"
+				]
+			}
+		]
+	},
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",
@@ -629,7 +662,7 @@
 										"part": "heading",
 										"rules": {
 											"base": {
-												"textStyle": "text.h1"
+												"textStyle": "text.display"
 											}
 										},
 										"text": {

@@ -12,16 +12,20 @@
 		eyebrow = 'Pricing',
 		heading = 'Pay monthly, or once a year for less',
 		headingLevel = 'h2',
-		lead = 'Every plan includes projects, tasks and shared timelines. The switch changes the amounts below to the billing period you choose.',
+		lead = 'Every plan includes projects, tasks and a shared timeline. Compare the monthly rate for each billing period.',
 		monthlyLabel = 'Monthly',
 		annualLabel = 'Annual',
 		switchLabel = 'Billing period',
 		switchNote = '',
+		initialPeriod = 'monthly',
 		initialMembers = 0,
+		annualUnit = 'month',
+		memberLabels = undefined,
 		plans,
 		variant_tone = 'default',
 		so_text,
 		so_oi,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -29,13 +33,19 @@
 		class: className = ''
 	} = $props();
 
-	/** The billing period whose prices show: 'monthly' or 'annual'. */
-	let billing = $state('monthly');
+	const linked = (plan) => has(plan.actionLabel) && (so_editing || has(plan.actionLink));
+	const shown = (plan) => so_editing || has(plan.name) || has(plan.description) || has(plan.monthlyPrice)
+		|| has(plan.annualPrice) || has(plan.features) || linked(plan);
+	const visible = $derived((plans ?? []).filter(shown));
+	/** Keep the starting period editable until the visitor chooses another one. */
+	let selected = $state();
+	const billing = $derived(differs ? selected ?? initialPeriod : 'monthly');
 	/** What the status line says after the switch is used: empty until then, so nothing is announced on load. */
 	let announced = $state('');
 
-	// Member pricing is opt-in. Both prices are monthly unit rates, even for the yearly invoice.
-	const byMember = $derived(initialMembers > 0 && has(plans));
+	// Member pricing is opt-in. Existing calculators use two monthly rates.
+	const byMember = $derived(initialMembers > 0 && visible.length > 0);
+	const annualInvoice = $derived(byMember && annualUnit === 'year');
 	const uid = $props.id();
 	const maxMembers = 9999;
 	let entered = $state();
@@ -44,34 +54,48 @@
 	// The slider covers small teams in single steps. Typing a larger count extends its range.
 	let rangeEnd = $state(30);
 	const upper = $derived(Math.max(rangeEnd, initialMembers, members));
-	const people = (n) => n === 1 ? 'member' : 'members';
+	const words = (key, fallback) => has(memberLabels?.[key]) ? memberLabels[key] : fallback;
+	const people = (n) => n === 1 ? words('member', 'member') : words('members', 'members');
 	const over = (plan) => byMember && plan.memberLimit > 0 && members > plan.memberLimit;
+	const limit = (plan) => `${words('over', 'Limit exceeded')} · ${plan.memberLimit} ${people(plan.memberLimit)}`;
 
-	// Parse only unambiguous prices. Copy such as “Custom” stays intact. Multiply in cents.
-	function rate(amount) {
-		const match = /^(\p{Sc}?)(\d+|\d{1,3}(?:,\d{3})+)(?:\.(\d{1,2}))?$/u.exec(amount?.trim());
+	// Parse only unambiguous prices. Copy such as “Custom” stays intact. Carry a full year's amount in
+	// cents. A rounded monthly equivalent must never be multiplied back to work out the invoice.
+	function rate(amount, yearly = false) {
+		if (typeof amount !== 'string') return null;
+		const match = /^(\p{Sc}?)(\d+|\d{1,3}(?:,\d{3})+)(?:\.(\d{1,2}))?$/u.exec(amount.trim());
 		if (!match) return null;
 		const cents = Number(match[2].replaceAll(',', '')) * 100 + Number((match[3] ?? '').padEnd(2, '0'));
-		if (!Number.isSafeInteger(cents * maxMembers * 12)) return null;
-		return { cents, currency: match[1] };
+		const yearCents = yearly ? cents : cents * 12;
+		if (!Number.isSafeInteger(yearCents * maxMembers)) return null;
+		return { yearCents, currency: match[1] };
 	}
-	function total(unit, n) {
-		const cents = unit.cents * n;
-		return unit.currency + (cents / 100).toLocaleString('en-US', { minimumFractionDigits: cents % 100 ? 2 : 0 });
+	function total(unit, n, yearly = false) {
+		const invoice = unit.yearCents * n;
+		const cents = yearly ? invoice : Math.round(invoice / 12);
+		const estimate = !yearly && invoice % 12 ? '≈' : '';
+		return estimate + unit.currency + (cents / 100).toLocaleString('en-US', { minimumFractionDigits: cents % 100 ? 2 : 0 });
 	}
-	const prices = $derived(byMember ? plans.map((plan) => ({
-		monthly: rate(has(plan.monthlyPrice) ? plan.monthlyPrice : plan.annualPrice),
-		annual: rate(has(plan.annualPrice) ? plan.annualPrice : plan.monthlyPrice)
-	})) : []);
-	const peak = (period) => Math.max(0, ...prices.map((pair) => pair[period]?.cents ?? 0));
+	const prices = $derived(byMember ? plans.map((plan) => {
+		const monthly = rate(plan.monthlyPrice);
+		const annual = rate(plan.annualPrice, annualInvoice);
+		return {
+			monthly: has(plan.monthlyPrice) ? monthly : annual,
+			annual: has(plan.annualPrice) ? annual : monthly
+		};
+	}) : []);
+	const peak = (period) => Math.max(0, ...prices.map((pair) => pair[period]?.yearCents ?? 0));
 	const peaks = $derived({ monthly: peak('monthly'), annual: peak('annual') });
 	function announce() {
 		const period = billing === 'annual' ? annual : monthly;
 		announced = byMember ? [period, `${members} ${people(members)}`, ...plans.map((plan, i) => {
-			if (over(plan)) return `${plan.name} is limited to ${plan.memberLimit} ${people(plan.memberLimit)}`;
+			if (!shown(plan)) return '';
+			if (over(plan)) return `${plan.name} · ${limit(plan)}`;
 			const unit = prices[i][billing];
-			return unit ? `${plan.name} ${total(unit, members)} a month` : plan.name;
-		})].join('. ') : period;
+			if (!unit) return plan.name;
+			const yearly = has(plan.annualPrice) && (billing === 'annual' || !has(plan.monthlyPrice));
+			return `${plan.name} ${total(unit, members, yearly)} ${yearly ? words('yearly', 'billed yearly') : words('monthly', '/ mo')}`;
+		})].filter(Boolean).join('. ') : period;
 	}
 	function changeMembers(value) {
 		entered = clampCount(value);
@@ -91,11 +115,12 @@
 	/** A plan has two rates when it has an amount for each period; only then does the switch swap its price. */
 	const twoRates = (plan) => has(plan.monthlyPrice) && has(plan.annualPrice);
 	/** A switch is only offered when choosing a period changes an amount a visitor pays. */
-	const differs = $derived(Array.isArray(plans) && plans.some((plan) => twoRates(plan) && plan.annualPrice !== plan.monthlyPrice));
+	const changes = (plan) => twoRates(plan) && (plan.annualPrice !== plan.monthlyPrice || (annualInvoice && rate(plan.annualPrice)?.yearCents > 0));
+	const differs = $derived(visible.some(changes));
 	const monthly = $derived(has(monthlyLabel) ? monthlyLabel : 'Monthly');
 	const annual = $derived(has(annualLabel) ? annualLabel : 'Annual');
 	function choose(period) {
-		billing = period;
+		selected = period;
 		announce();
 	}
 
@@ -106,7 +131,7 @@
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	/** The first plan with a label is the one recommendation: lifted, with the filled action. Any other label stays a label. */
-	const featuredId = $derived(Array.isArray(plans) ? plans.find((plan) => has(plan.badge))?.id : undefined);
+	const featuredId = $derived(visible.find((plan) => has(plan.badge))?.id);
 </script>
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
@@ -180,36 +205,37 @@
 			{#if byMember}
 				<span class="billing__unit">
 					{#if !alone}<span class="billing__interval">{period === 'annual' ? annual : monthly} </span>{/if}
-					{#if unit?.cents !== 0 || !plan.memberLimit || over(plan)}
-						<span data-so-text={so_text?.(`plans.${period}Price`, plan.id)}>{amount}</span>
+					{#if unit?.yearCents !== 0 || !plan.memberLimit || over(plan)}
+						<span data-so-text={so_text?.(`plans.${period}Price`, plan.id)} dir="auto">{amount}</span>
 						{#if has(note)}<span data-so-text={so_text?.(`plans.${period}Note`, plan.id)}>{note}</span>{/if}
-						{#if period === 'annual' && unit?.cents > 0}
-							<span class="billing__invoice">{total(unit, 12)} each per year</span>
+						{#if period === 'annual' && unit?.yearCents > 0 && !annualInvoice}
+							<span class="billing__invoice"><bdi>{total(unit, 1, true)}</bdi> {words('eachYear', 'each per year')}</span>
 						{/if}
 					{/if}
 					{#if plan.memberLimit > 0 && !over(plan)}
-						{unit?.cents ? ' · ' : ''}Up to {plan.memberLimit} {people(plan.memberLimit)}
+						{unit?.yearCents ? ' · ' : ''}{words('upTo', 'Up to')} {plan.memberLimit} {people(plan.memberLimit)}
 					{/if}
 				</span>
 				{#if over(plan)}
-					<span class="billing__limit">Over the {plan.memberLimit}-member limit</span>
+					<span class="billing__limit">{limit(plan)}</span>
 				{:else if unit}
 					<span class="billing__track" aria-hidden="true">
-						<span class={['billing__bar', unit.cents === peaks[period] && 'billing__bar--full']}
-							style:inline-size={`${100 * unit.cents / (peaks[period] || 1)}%`}
+						<span class={['billing__bar', unit.yearCents === peaks[period] && 'billing__bar--full']}
+							style:inline-size={`${100 * unit.yearCents / (peaks[period] || 1)}%`}
 							style:--divisions={members <= 30 ? members : 1}></span>
 					</span>
 					{@const cost = total(unit, members)}
-					<span class={['billing__total', cost.length > 4 && 'billing__total--long']}>
-						<bdi class="billing__figure">{cost}</bdi> / mo
-						{#if period === 'annual' && unit.cents > 0}
-							<span class="billing__invoice">{total(unit, members * 12)} billed yearly</span>
+					<span class={['billing__total', cost.length > 4 && 'billing__total--long']} style:--billing-digits={cost.length}>
+						<bdi class={['billing__figure', so_o?.total]}>{cost}</bdi> <span class="billing__suffix">{words('monthly', '/ mo')}</span>
+						{#if period === 'annual' && unit.yearCents > 0}
+							<span class="billing__invoice"><bdi>{total(unit, members, true)}</bdi> {words('yearly', 'billed yearly')}</span>
 						{/if}
 					</span>
 				{/if}
 			{:else}
-				{#if has(amount)}<span data-so-text={so_text?.(`plans.${period}Price`, plan.id)} class={['billing__price', !/\p{N}/u.test(amount) && 'billing__price--word']}>{amount}</span>{/if}
-				{#if has(note)}<span data-so-text={so_text?.(`plans.${period}Note`, plan.id)} class="billing__price-note">{note}</span>{/if}
+				{#if !alone}<span class="billing__interval">{period === 'annual' ? annual : monthly}</span>{/if}
+				{#if has(amount)}<span data-so-text={so_text?.(`plans.${period}Price`, plan.id)} dir="auto" class={['billing__price', so_o?.price, !/\p{N}/u.test(amount) && 'billing__price--word']}>{amount}</span>{/if}
+				{#if has(note)}<span data-so-text={so_text?.(`plans.${period}Note`, plan.id)} class={['billing__price-note', so_o?.priceNote]}>{note}</span>{/if}
 			{/if}
 		</p>
 	{/if}
@@ -222,7 +248,7 @@
 	<div class={['billing__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['billing__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="billing__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['billing__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['billing__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
@@ -251,12 +277,12 @@
 					{/each}
 				</div>
 				<input type="range" class="billing__slider" min="1" max={upper} step="1" value={members}
-					aria-label="Team size" aria-valuetext={`${members} ${people(members)}`}
+					aria-label={words('size', 'Team size')} aria-valuetext={`${members} ${people(members)}`}
 					style:--progress={`${100 * (members - 1) / (upper - 1)}%`}
 					oninput={(event) => changeMembers(event.currentTarget.valueAsNumber)} />
 			</div>
 		{/if}
-		<div class={['billing__period', so_o?.period]} hidden={!has(plans) || !differs}>
+		<div class={['billing__period', so_o?.period]} hidden={!differs}>
 			<div class={['billing__switch', 'so-choice-group', so_o?.switch]} role="group" aria-label={has(switchLabel) ? switchLabel : 'Billing period'}>
 				<SoLink
 					data-so-text={so_text?.('monthlyLabel')}
@@ -277,30 +303,36 @@
 					class={['billing__option', so_o?.option]}>{annual}</SoLink
 				>
 			</div>
-			{#if has(switchNote)}<p data-so-text={so_text?.('switchNote')} class="billing__switch-note">{switchNote}</p>{/if}
+			{#if has(switchNote)}<p data-so-text={so_text?.('switchNote')} class={['billing__switch-note', so_o?.switchNote]}>{switchNote}</p>{/if}
 		</div>
 		<p class="so-visually-hidden" role="status">{announced}</p>
-		{#if has(plans)}
-			<ul class={['billing__list', byMember && 'billing__board', byMember && 'so-surface', !byMember && 'billing__plans', !byMember && `billing__plans--count-${Math.min(plans.length, 6)}`, so_o?.grid, byMember && so_o?.boardRows]}>
+		{#if visible.length}
+			<ul class={['billing__list', byMember && 'billing__board', byMember && 'so-surface', !byMember && 'billing__plans', !byMember && `billing__plans--count-${Math.min(visible.length, 6)}`, so_o?.grid, byMember && so_o?.boardRows]}>
 				{#each plans as plan, i (plan.id)}
-					{@const featured = plan.id === featuredId}
-					<li class={['billing__offer', byMember && 'billing__row', !byMember && 'billing__plan', !byMember && featured && 'billing__plan--featured', !byMember && !has(plan.features) && 'billing__plan--lean', so_o?.plan, so_oi?.[plan.id]?.plan]}>
-						<svelte:element this={itemHeading} data-so-text={so_text?.('plans.name', plan.id)} class="billing__name">{plan.name}</svelte:element>
-						{#if has(plan.badge)}<p data-so-text={so_text?.('plans.badge', plan.id)} class="billing__badge">{plan.badge}</p>{/if}
-						{#if has(plan.description)}<div class="billing__description-cell"><p data-so-text={so_text?.('plans.description', plan.id)} class={['billing__description', so_o?.description, so_oi?.[plan.id]?.description]}>{@render prose(plan.description)}</p></div>{/if}
-						{#if differs && twoRates(plan) && (!byMember || plan.monthlyPrice !== plan.annualPrice || plan.monthlyNote !== plan.annualNote)}
-							{@render price(plan, i, 'monthly', plan.monthlyPrice, plan.monthlyNote)}
-							{@render price(plan, i, 'annual', plan.annualPrice, plan.annualNote)}
-						{:else if has(plan.annualPrice) && !has(plan.monthlyPrice)}
-							{@render price(plan, i, 'annual', plan.annualPrice, plan.annualNote, true)}
-						{:else}
-							{@render price(plan, i, 'monthly', plan.monthlyPrice, plan.monthlyNote, true)}
-						{/if}
-						{#if has(plan.features)}<SoRichText data-so-text={so_text?.('plans.features', plan.id)} value={plan.features} class="billing__features" />{/if}
-						{#if has(plan.actionLabel) && !over(plan)}
-							<SoLink data-so-text={so_text?.('plans.actionLabel', plan.id)} link={plan.actionLink} appearance={featured ? 'primary' : byMember ? 'text' : 'secondary'} class={['billing__action', so_o?.action, so_oi?.[plan.id]?.action]}>{plan.actionLabel}</SoLink>
-						{/if}
-					</li>
+					{#if shown(plan)}
+						{@const featured = plan.id === featuredId}
+						<li class={['billing__offer', byMember && 'billing__row', !byMember && 'billing__plan', !byMember && featured && 'billing__plan--featured', !byMember && !has(plan.features) && 'billing__plan--lean', so_o?.plan, so_oi?.[plan.id]?.plan]}>
+							{#if has(plan.name)}<svelte:element this={itemHeading} data-so-text={so_text?.('plans.name', plan.id)} class={['billing__name', so_o?.name, so_oi?.[plan.id]?.name]}>{plan.name}</svelte:element>{/if}
+							{#if has(plan.badge)}<p data-so-text={so_text?.('plans.badge', plan.id)} class={['billing__badge', so_o?.badge, so_oi?.[plan.id]?.badge]}>{plan.badge}</p>{/if}
+							{#if has(plan.description)}<div class="billing__description-cell"><p data-so-text={so_text?.('plans.description', plan.id)} class={['billing__description', so_o?.description, so_oi?.[plan.id]?.description]}>{@render prose(plan.description)}</p></div>{/if}
+							{#if differs && twoRates(plan) && (!byMember || changes(plan) || plan.monthlyNote !== plan.annualNote)}
+								{@render price(plan, i, 'monthly', plan.monthlyPrice, plan.monthlyNote)}
+								{@render price(plan, i, 'annual', plan.annualPrice, plan.annualNote)}
+							{:else if has(plan.annualPrice) && !has(plan.monthlyPrice)}
+								{@render price(plan, i, 'annual', plan.annualPrice, plan.annualNote, true)}
+							{:else}
+								{@render price(plan, i, 'monthly', plan.monthlyPrice, plan.monthlyNote, true)}
+							{/if}
+							{#if has(plan.features)}
+								<div class={['billing__features', so_o?.features, so_oi?.[plan.id]?.features]}>
+									<SoRichText data-so-text={so_text?.('plans.features', plan.id)} value={plan.features} />
+								</div>
+							{/if}
+							{#if linked(plan) && !over(plan)}
+								<SoLink data-so-text={so_text?.('plans.actionLabel', plan.id)} link={plan.actionLink} appearance={featured ? 'primary' : byMember ? 'text' : 'secondary'} class={['billing__action', so_o?.action, so_oi?.[plan.id]?.action]}>{plan.actionLabel}</SoLink>
+							{/if}
+						</li>
+					{/if}
 				{/each}
 			</ul>
 		{/if}
@@ -417,6 +449,7 @@
 		--so-text-button-size: var(--so-text-small-size);
 		display: flex;
 		width: fit-content;
+		max-inline-size: 100%;
 		gap: var(--so-space-2xs);
 		padding: var(--so-space-2xs);
 		/* The track is the control's one outline, so it takes a control's edge (3:1 on every ground), not a hairline. */
@@ -425,8 +458,9 @@
 		background: var(--billing-track);
 	}
 	:where(.billing__switch) :global(.billing__option) {
+		min-width: 0;
 		min-height: 2.75rem;
-		padding-inline: var(--so-space-lg);
+		padding-inline: clamp(var(--so-space-xs), 4vw, var(--so-space-lg));
 	}
 	/* Without scripts the buttons do nothing and every price shows; nor does a printed page need the switch. */
 	:where(:root:not(.so-js)) .billing__switch { display: none; }
@@ -497,6 +531,8 @@
 	/* Both prices showing (no scripts): the second sits close under the first, not a section away. */
 	:where(:root:not(.so-js)) .billing__price-row--annual:where(:not(.billing__price-row--alone)) { margin-block-start: var(--so-space-xs); }
 	.billing__price {
+		max-width: 100%;
+		overflow-wrap: anywhere;
 		font-family: var(--so-text-stat-family);
 		font-size: var(--so-text-stat-size);
 		line-height: var(--so-text-stat-line-height);
@@ -508,6 +544,19 @@
 		line-height: var(--so-text-h2-line-height);
 		letter-spacing: var(--so-text-h2-tracking);
 	}
+	/* In a narrow card, leave enough room for a rate with cents. On tablets the price itself sizes the column. */
+	@media (max-width: 479.98px) {
+		.billing__plan { container-type: inline-size; }
+		.billing__price:where(:not(.billing__price--word)) {
+			font-size: clamp(var(--so-text-lead-size), 11.5cqi, var(--so-text-stat-size));
+		}
+	}
+	@media (min-width: 1024px) {
+		:where(.billing__plan) .billing__price-row { container-type: inline-size; }
+		.billing__price:where(:not(.billing__price--word)) {
+			font-size: clamp(var(--so-text-lead-size), 21cqi, var(--so-text-stat-size));
+		}
+	}
 	/* Beside the amount where it fits (a phone's narrow plan), under it where the plan is a column of its own. */
 	.billing__price-note {
 		flex: 1 1 9em;
@@ -516,7 +565,7 @@
 		color: var(--billing-muted);
 	}
 
-	:where(.billing__plan) :global(.billing__features) {
+	:where(.billing__plan) .billing__features {
 		/* The checks are marks, not actions: the plan's ink, not the brand colour (with the secondary button's pair, as
 		   every ground that sets its own ink does). */
 		--so-surface-ink: currentColor;
@@ -569,7 +618,7 @@
 		:where(:root:not(.so-js)) .billing__price-row--annual:where(:not(.billing__price-row--alone)) { grid-row: 3; margin-block-start: var(--so-space-xs); }
 		.billing__price-note { flex-basis: 100%; }
 		.billing__description-cell { grid-row: 4; }
-		:where(.billing__plan) :global(:is(.billing__features, .billing__action)) { grid-column: 1 / -1; }
+		:where(.billing__plan) .billing__features, :where(.billing__plan) :global(.billing__action) { grid-column: 1 / -1; }
 	}
 
 	/*
@@ -585,9 +634,9 @@
 		}
 		.billing__price-note { flex-basis: 100%; }
 		.billing__badge, .billing__name, .billing__description-cell, .billing__price-row { grid-column: 1; }
-		:where(.billing__plan) :global(.billing__features) { grid-column: 2; grid-row: 1 / span 6; margin-block-start: 0; align-self: start; }
+		:where(.billing__plan) .billing__features { grid-column: 2; grid-row: 1 / span 6; margin-block-start: 0; align-self: start; }
 		:where(.billing__plan) :global(.billing__action) { grid-column: 1; grid-row: 6; align-self: start; justify-self: start; margin-block-start: var(--so-space-lg); }
-		.billing__plan:where(.billing__plan--lean) { grid-template-columns: minmax(0, 1fr) auto; }
+		.billing__plan:where(.billing__plan--lean) { grid-template-columns: minmax(0, 1fr) fit-content(55%); }
 		.billing__price-row:where(.billing__plan--lean *) { grid-column: 2; grid-row: 1 / span 3; margin-block-start: 0; justify-content: end; text-align: end; }
 		:where(:root:not(.so-js)) .billing__price-row--annual:where(.billing__plan--lean :not(.billing__price-row--alone)) { grid-row: 4; }
 		:where(.billing__plan--lean) :global(.billing__action) { grid-column: 2; grid-row: 5; justify-self: end; }
@@ -612,7 +661,7 @@
 		}
 		.billing__plan:where(:not(.billing__plans--count-6) > :first-child, .billing__plans--count-6 > :nth-child(3n + 1)) { border-inline-start: 0; }
 		.billing__plan:where(.billing__plans--count-6 > :nth-child(n + 4)) { border-block-start: 1px solid var(--billing-line); }
-		:where(.billing__plan) :global(.billing__features) { grid-column: 1; grid-row: 6; margin-block-start: var(--so-space-lg); }
+		:where(.billing__plan) .billing__features { grid-column: 1; grid-row: 6; margin-block-start: var(--so-space-lg); }
 		:where(.billing__plan) :global(.billing__action) { grid-column: 1; grid-row: 7; align-self: end; justify-self: stretch; margin-block-start: var(--so-space-xl); }
 		.billing__price-row:where(.billing__plan--lean *) { grid-column: 1; grid-row: 4; justify-content: start; text-align: start; margin-block-start: var(--so-space-lg); }
 		:where(:root:not(.so-js)) .billing__price-row--annual:where(.billing__plan--lean :not(.billing__price-row--alone)) { grid-row: 5; }
@@ -671,6 +720,7 @@
 	/* Over the stage the recommended plan takes its soft shade: the full colour would run into the ground behind. */
 	.billing__plan--featured:where(.billing--tone-stage *) {
 		--billing-muted: color-mix(in srgb, var(--so-color-text) 80%, var(--so-color-stage-soft, var(--so-color-surface-alt)));
+		--so-surface-link: initial;
 		--so-surface-ink: initial;
 		--so-surface-ink-text: initial;
 		--so-surface-ink-hover: initial;
@@ -873,8 +923,15 @@
 		margin: 0;
 	}
 	:where(:root:not(.so-js) .billing__row) .billing__price-row--annual:where(:not(.billing__price-row--alone)) { grid-row: 5; }
-	.billing__interval { display: none; }
+	.billing__interval {
+		display: none;
+		flex-basis: 100%;
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-button-weight);
+	}
 	:where(:root:not(.so-js)) .billing__interval { display: block; }
+	@media print { .billing__interval { display: block; } }
 	.billing__unit {
 		grid-row: 2;
 		color: var(--billing-muted);
@@ -899,6 +956,8 @@
 	}
 	.billing__bar--full { background-color: var(--so-color-inverse); }
 	.billing__total, .billing__limit {
+		min-width: 0;
+		container-type: inline-size;
 		grid-row: 1;
 		text-align: end;
 		font-size: var(--so-text-small-size);
@@ -911,7 +970,7 @@
 		font-weight: var(--so-text-stat-weight);
 		letter-spacing: var(--so-text-stat-tracking);
 	}
-	:where(.billing__total--long) .billing__figure { font-size: var(--so-text-h2-size); }
+	.billing__suffix { display: inline-block; }
 	.billing__invoice { display: block; color: var(--billing-muted); }
 	:where(.billing__row) :global(.billing__action) {
 		grid-column: 1;
@@ -921,7 +980,16 @@
 		max-inline-size: 100%;
 	}
 	:where(.billing__row) .billing__description-cell { grid-column: 1 / -1; grid-row: 6; }
-	:where(.billing__row) :global(.billing__features) { grid-column: 1 / -1; grid-row: 7; }
+	:where(.billing__row) .billing__features {
+		grid-column: 1 / -1;
+		grid-row: 7;
+		margin-block-start: var(--so-space-lg);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+	:where(:root:not(.so-js) .billing__row) .billing__price-row--annual:where(:not(.billing__price-row--alone)) {
+		margin-block-start: var(--so-space-lg);
+	}
 	@media (max-width: 767.98px) {
 		:where(.billing__row) .billing__name { align-self: end; }
 		:where(.billing__row) :global(.billing__action) { align-self: start; font-size: var(--so-text-small-size); }
@@ -974,5 +1042,8 @@
 		.billing__label { font-size: var(--so-text-lead-size); }
 		.billing__figure { font-size: var(--so-text-h2-size); }
 		.billing__row { column-gap: var(--so-space-xs); }
+	}
+	:where(.billing__total--long) .billing__figure {
+		font-size: clamp(var(--so-text-small-size), 100cqi / (var(--billing-digits, 5) * 0.68), var(--so-text-h2-size));
 	}
 </style>

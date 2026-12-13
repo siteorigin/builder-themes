@@ -20,8 +20,15 @@
 	"empty": {
 		"props": {
 			"eyebrow": "",
+			"heading": "",
 			"lead": "",
+			"primaryLabel": "",
+			"secondaryLabel": "",
+			"frameTitle": "",
 			"caption": ""
+		},
+		"variants": {
+			"tone": "inverse"
 		}
 	},
 	"with-picture": {
@@ -82,6 +89,151 @@
 				"type": "url",
 				"target": "https://example.com/issue"
 			}
+		}
+	},
+	"unfinished-actions": {
+		"props": {
+			"primaryLabel": "Read the story",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLabel": "More from this issue",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"layout": "default"
+		}
+	},
+	"long-actions": {
+		"props": {
+			"primaryLabel": "Request a large-print copy of the complete winter issue by post",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/story"
+			},
+			"secondaryLabel": "ReadTheCompleteIssueWithOurEditorialNotesAndContributorsIndex",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/issue"
+			}
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "inverse"
+		}
+	},
+	"action-alone": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"primaryLabel": "",
+			"secondaryLabel": "Browse the archive",
+			"frameTitle": "",
+			"caption": "",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/archive"
+			}
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "muted"
+		}
+	},
+	"deck-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "We took a folding chair to each stop and stayed until dusk.",
+			"primaryLabel": "",
+			"secondaryLabel": "",
+			"frameTitle": "",
+			"caption": ""
+		},
+		"variants": {
+			"layout": "default"
+		}
+	},
+	"headline-alone": {
+		"props": {
+			"eyebrow": "",
+			"lead": "",
+			"caption": ""
+		}
+	},
+	"plate-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"primaryLabel": "",
+			"secondaryLabel": "",
+			"frameTitle": "Plate 04 · Marsh Road",
+			"caption": "The bench was added in pencil.",
+			"image": {
+				"assetId": "@media:shelter-plan",
+				"alt": "A line drawing of the shelter with its bench marked in dashes"
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"portrait-uncropped": {
+		"props": {
+			"image": {
+				"assetId": "@media:book-salt-ledger",
+				"alt": "The lettered cover of The Salt Ledger by Mara Linden"
+			},
+			"frameTitle": "Cover study · final lettering",
+			"caption": ""
+		},
+		"variants": {
+			"layout": "centered"
+		},
+		"overrides": {
+			"media": {
+				"base": {
+					"aspectRatio": "2 / 3"
+				}
+			},
+			"figure": {
+				"base": {
+					"maxWidth": "400px"
+				}
+			}
+		}
+	},
+	"empty-bar": {
+		"props": {
+			"frameTitle": "",
+			"image": {
+				"assetId": "@media:bus-shelter",
+				"alt": "An illuminated bus shelter, a lone passenger and a bicycle reflected in the rain"
+			},
+			"caption": "A shelter at dusk."
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"long-bar": {
+		"props": {
+			"frameTitle": "Winter issue · field notes from Llanfairpwllgwyngyllgogerychwyrndrobwllllantysiliogogogoch and the shelter just outside the station",
+			"image": {
+				"assetId": "@media:bus-shelter",
+				"alt": "An illuminated bus shelter, a lone passenger and a bicycle reflected in the rain"
+			},
+			"caption": "An illustration of the shelter on a wet evening in January.",
+			"headingEntrance": "words"
+		},
+		"variants": {
+			"tone": "muted"
 		}
 	}
 }

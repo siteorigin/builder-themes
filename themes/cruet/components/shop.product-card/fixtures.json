@@ -4,7 +4,7 @@
 			"showVendor": true,
 			"showBadge": true,
 			"quickAdd": true,
-			"quickAddLabel": "A quick add label"
+			"quickAddLabel": "Add to basket"
 		}
 	},
 	"featured-in-full": {
@@ -12,7 +12,7 @@
 			"showVendor": true,
 			"showBadge": true,
 			"quickAdd": true,
-			"quickAddLabel": "A quick add label",
+			"quickAddLabel": "Add to basket",
 			"headingLevel": "h2"
 		},
 		"variants": {
@@ -30,6 +30,97 @@
 			"emptyMessage": "A message for when nothing is found",
 			"errorMessage": "A message for when the store cannot be reached",
 			"retryLabel": "Try once more"
+		}
+	},
+	"offline-note": {
+		"props": {
+			"unavailableMessage": "We take orders at the counter from 7 am. Please order by Thursday for Saturday collection."
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"offline-rtl": {
+		"lang": "ar",
+		"props": {
+			"unavailableMessage": "نستقبل الطلبات في المخبز من السابعة صباحاً."
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"ruled-print": {
+		"props": {
+			"showVendor": true,
+			"quickAdd": true,
+			"quickAddLabel": "Add to basket",
+			"pictureShape": "square"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "featured-end"
+		}
+	},
+	"tall-print": {
+		"props": {
+			"showVendor": true,
+			"quickAdd": true,
+			"quickAddLabel": "Add to basket",
+			"pictureShape": "portrait"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"wide-print": {
+		"props": {
+			"showVendor": true,
+			"quickAdd": true,
+			"quickAddLabel": "Add to basket",
+			"pictureShape": "wide"
+		},
+		"variants": {
+			"layout": "featured"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "550px"
+				}
+			}
+		}
+	},
+	"text-only": {
+		"props": {
+			"showVendor": true,
+			"quickAdd": true,
+			"quickAddLabel": "Add to basket",
+			"pictureShape": "none"
+		},
+		"variants": {
+			"layout": "featured-end",
+			"tone": "inverse"
+		}
+	},
+	"order-rtl": {
+		"lang": "ar",
+		"props": {
+			"quickAdd": true,
+			"quickAddLabel": "أضف إلى السلة"
+		},
+		"variants": {
+			"layout": "featured-end",
+			"tone": "inverse"
+		}
+	},
+	"long-button": {
+		"props": {
+			"quickAdd": true,
+			"quickAddLabel": "Add the full weekend box to my order for Saturday morning collection",
+			"showVendor": true
+		},
+		"variants": {
+			"tone": "muted"
 		}
 	}
 }

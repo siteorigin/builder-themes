@@ -494,5 +494,90 @@
 				}
 			}
 		}
+	},
+	"rows": {
+		"variants": {
+			"tone": "muted",
+			"layout": "default"
+		},
+		"props": {
+			"heading": "From first visit to handover",
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "A visit",
+					"description": "We walk through the rooms and talk about what has to stay."
+				},
+				{
+					"id": "item-2",
+					"title": "A written proposal",
+					"description": "We set out the work, the fee and the time we need for each room."
+				},
+				{
+					"id": "item-3",
+					"title": "Drawings and samples",
+					"description": "We bring plans, paint and fabric to the house and look at them in the light of each room."
+				},
+				{
+					"id": "item-4",
+					"title": "The last walk through",
+					"description": "We check the rooms together and leave a note on caring for each finish."
+				}
+			],
+			"actionLabel": "Start a project",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.org/start"
+			}
+		}
+	},
+	"steps-alone": {
+		"variants": {
+			"layout": "split"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"steps": [
+				{
+					"id": "one",
+					"title": "",
+					"description": "Bring a plan with the walls and windows marked."
+				},
+				{
+					"id": "two",
+					"title": "",
+					"description": ""
+				},
+				{
+					"id": "three",
+					"title": "Decide what to keep",
+					"description": ""
+				}
+			],
+			"actionLabel": "Start",
+			"actionLink": {
+				"type": "none"
+			}
+		}
+	},
+	"cleared": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"steps": [
+				{
+					"id": "one",
+					"title": "",
+					"description": ""
+				}
+			],
+			"actionLabel": "Ask",
+			"actionLink": {
+				"type": "none"
+			}
+		}
 	}
 }

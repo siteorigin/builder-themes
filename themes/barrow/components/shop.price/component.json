@@ -2,7 +2,7 @@
 	"componentId": "shop.price",
 	"contractVersion": 1,
 	"name": "Product price",
-	"description": "The price of the options chosen in the Product details section around it, with the regular price struck through on sale.",
+	"description": "The price of the selected option in Product details. Put a short unit beside the amount or lead with the price in larger type. The regular price appears only on sale.",
 	"category": "commerce",
 	"tags": [
 		"shop",
@@ -18,6 +18,13 @@
 			"type": "boolean",
 			"label": "Show the regular price on sale",
 			"default": true
+		},
+		"unit": {
+			"type": "string",
+			"label": "Unit or pack size",
+			"default": "",
+			"maxLength": 80,
+			"description": "Optional, for example “per metre”. Leave blank when the pack size changes with the selected option."
 		}
 	},
 	"parts": {
@@ -36,6 +43,32 @@
 				"textStyle",
 				"color"
 			]
+		},
+		"unit": {
+			"nodeId": "unit",
+			"label": "Unit or pack size",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
-	}
+	},
+	"variantAxes": {
+		"size": {
+			"label": "Price size",
+			"prop": "variant_size",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Shop price"
+				},
+				"large": {
+					"label": "Large"
+				}
+			}
+		}
+	},
+	"copyFields": [
+		"unit"
+	]
 }

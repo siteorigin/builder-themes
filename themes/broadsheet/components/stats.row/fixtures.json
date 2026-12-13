@@ -352,5 +352,1091 @@
 				}
 			}
 		}
+	},
+	"maximum": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "840",
+					"unit": "copies",
+					"label": "Sold directly through independent bookstores",
+					"context": "Up from 713 last year.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/copies"
+					}
+				},
+				{
+					"id": "item-2",
+					"value": "6,204",
+					"unit": "postal subscribers",
+					"label": "Received an issue at home",
+					"context": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/subscriptions"
+					}
+				},
+				{
+					"id": "item-3",
+					"value": "73",
+					"unit": "%",
+					"label": "Renewed for another year",
+					"context": "Measured in June.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"value": "43",
+					"unit": "libraries",
+					"label": "Keep a copy at the reading desk",
+					"context": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"value": "14",
+					"unit": "months",
+					"label": "From first draft to publication",
+					"context": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"value": "36",
+					"unit": "",
+					"label": "Contributors sent their first piece",
+					"context": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"value": "52",
+					"unit": "%",
+					"label": "Of the budget went to writers and illustrators",
+					"context": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-8",
+					"value": "4,200",
+					"unit": "miles",
+					"label": "The farthest an issue travelled",
+					"context": "From the printer to a reader in Patagonia.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shipping"
+					}
+				}
+			],
+			"heading": "The year in print",
+			"note": "The figures cover the four issues published in 2026."
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "default"
+		}
+	},
+	"maximum-three": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "840",
+					"unit": "copies",
+					"label": "Sold directly through independent bookstores",
+					"context": "Up from 713 last year.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/copies"
+					}
+				},
+				{
+					"id": "item-2",
+					"value": "6,204",
+					"unit": "postal subscribers",
+					"label": "Received an issue at home",
+					"context": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/subscriptions"
+					}
+				},
+				{
+					"id": "item-3",
+					"value": "73",
+					"unit": "%",
+					"label": "Renewed for another year",
+					"context": "Measured in June.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"value": "43",
+					"unit": "libraries",
+					"label": "Keep a copy at the reading desk",
+					"context": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"value": "14",
+					"unit": "months",
+					"label": "From first draft to publication",
+					"context": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"value": "36",
+					"unit": "",
+					"label": "Contributors sent their first piece",
+					"context": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"value": "52",
+					"unit": "%",
+					"label": "Of the budget went to writers and illustrators",
+					"context": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-8",
+					"value": "4,200",
+					"unit": "miles",
+					"label": "The farthest an issue travelled",
+					"context": "From the printer to a reader in Patagonia.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shipping"
+					}
+				}
+			],
+			"heading": "The year in print",
+			"note": ""
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "three-columns"
+		}
+	},
+	"only-value": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "0",
+					"unit": "",
+					"label": "",
+					"context": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"heading": "No issues missed",
+			"note": ""
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"partial": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "0",
+					"unit": "",
+					"label": "",
+					"context": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/zero"
+					}
+				},
+				{
+					"id": "item-2",
+					"value": "7",
+					"unit": "hours",
+					"label": "",
+					"context": "Across four journeys",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/first"
+					}
+				},
+				{
+					"id": "item-3",
+					"value": "",
+					"unit": "%",
+					"label": "Share still to be confirmed",
+					"context": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"value": "",
+					"unit": "",
+					"label": "Readers",
+					"context": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"heading": "While we count",
+			"note": ""
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"blank": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "",
+					"unit": "",
+					"label": "",
+					"context": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"heading": "",
+			"note": ""
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"one-linked": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "840",
+					"unit": "copies",
+					"label": "Sold directly through independent bookstores",
+					"context": "Up from 713 last year.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/copies"
+					}
+				}
+			],
+			"heading": "The year in print",
+			"note": "Our annual statement."
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "default"
+		}
+	},
+	"unit-wrap": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "105,234",
+					"unit": "visits to the free reading room",
+					"label": "A quarter were first visits",
+					"context": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visits"
+					}
+				},
+				{
+					"id": "item-2",
+					"value": "0",
+					"unit": "days",
+					"label": "Closed in the summer",
+					"context": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"value": "98",
+					"unit": "%",
+					"label": "Readers who took a book home",
+					"context": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"value": "365",
+					"unit": "days",
+					"label": "Open for at least an hour",
+					"context": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"heading": "The library in numbers",
+			"note": ""
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"letters-and-signs": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "4.9",
+					"unit": "%",
+					"label": "Rise in the cover price",
+					"context": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"value": "6",
+					"unit": "°C",
+					"label": "Coldest morning at the station",
+					"context": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"value": "3",
+					"unit": "×",
+					"label": "As many copies as last time",
+					"context": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"heading": "The year in print",
+			"note": ""
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "three-columns"
+		}
+	},
+	"linked": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "840",
+					"unit": "copies",
+					"label": "Sold directly through independent bookstores",
+					"context": "Up from 713 last year.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/copies"
+					}
+				},
+				{
+					"id": "item-2",
+					"value": "6,204",
+					"unit": "postal subscribers",
+					"label": "Received an issue at home",
+					"context": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/subscriptions"
+					}
+				},
+				{
+					"id": "item-3",
+					"value": "73",
+					"unit": "%",
+					"label": "Renewed for another year",
+					"context": "Measured in June.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"heading": "A wider readership",
+			"note": ""
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "index"
+		}
+	},
+	"long-numbers": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "1,279,500,900",
+					"unit": "readers",
+					"label": "Reached in our first decade",
+					"context": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"value": "£970,000",
+					"unit": "paid",
+					"label": "Contributions to printing costs",
+					"context": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"value": "14.93",
+					"unit": "%",
+					"label": "The share set aside for reporting costs",
+					"context": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"heading": "The year in print",
+			"note": ""
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "index"
+		}
+	},
+	"indexed-long": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "123456789012345678901234567890",
+					"unit": "subscribersXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+					"label": "Dispatchxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+					"context": "Subscriptionlllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllll",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/annual"
+					}
+				},
+				{
+					"id": "item-2",
+					"value": "12",
+					"unit": "weeks",
+					"label": "Editing and proofing",
+					"context": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"heading": "The year in print",
+			"note": "Reportxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "index"
+		}
+	},
+	"ledger-long": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "123456789012345678901234567890",
+					"unit": "subscribersXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+					"label": "Dispatchxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+					"context": "Subscriptionlllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllll",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/annual"
+					}
+				},
+				{
+					"id": "item-2",
+					"value": "12",
+					"unit": "weeks",
+					"label": "Editing and proofing",
+					"context": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"heading": "By the numbers",
+			"note": ""
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "split"
+		}
+	},
+	"no-intro": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "6,204",
+					"unit": "postal subscribers",
+					"label": "Received an issue at home",
+					"context": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/subscriptions"
+					}
+				},
+				{
+					"id": "item-2",
+					"value": "73",
+					"unit": "%",
+					"label": "Renewed for another year",
+					"context": "Measured in June.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"value": "43",
+					"unit": "libraries",
+					"label": "Keep a copy at the reading desk",
+					"context": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"heading": "",
+			"note": ""
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "split"
+		}
+	},
+	"rtl": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "٤٢",
+					"unit": "٪",
+					"label": "من النسخ وصلت إلى المكتبات العامة",
+					"context": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/copies"
+					}
+				},
+				{
+					"id": "item-2",
+					"value": "١٬٢٥٠–٢٬٠٠٠",
+					"unit": "نسخة",
+					"label": "عدد النسخ في كل طبعة",
+					"context": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"value": "٢٠٢٤–٢٠٢٦",
+					"unit": "",
+					"label": "السنوات المشمولة",
+					"context": "من تقرير المكتبات في المدينة",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"heading": "تقرير المكتبات",
+			"note": "الأعداد من سجلات المكتبات العامة."
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "default"
+		},
+		"lang": "ar"
+	},
+	"rtl-index": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "٤٢",
+					"unit": "٪",
+					"label": "من النسخ وصلت إلى المكتبات العامة",
+					"context": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/copies"
+					}
+				},
+				{
+					"id": "item-2",
+					"value": "١٬٢٥٠–٢٬٠٠٠",
+					"unit": "نسخة",
+					"label": "عدد النسخ في كل طبعة",
+					"context": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"value": "٢٠٢٤–٢٠٢٦",
+					"unit": "",
+					"label": "السنوات المشمولة",
+					"context": "من تقرير المكتبات في المدينة",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"heading": "تقرير المكتبات",
+			"note": ""
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "index"
+		},
+		"lang": "ar"
+	},
+	"rtl-split": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "٤٢",
+					"unit": "٪",
+					"label": "من النسخ وصلت إلى المكتبات العامة",
+					"context": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/copies"
+					}
+				},
+				{
+					"id": "item-2",
+					"value": "١٬٢٥٠–٢٬٠٠٠",
+					"unit": "نسخة",
+					"label": "عدد النسخ في كل طبعة",
+					"context": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"value": "٢٠٢٤–٢٠٢٦",
+					"unit": "",
+					"label": "السنوات المشمولة",
+					"context": "من تقرير المكتبات في المدينة",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"heading": "تقرير المكتبات",
+			"note": ""
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "split"
+		},
+		"lang": "ar"
+	},
+	"japanese": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "37",
+					"unit": "軒",
+					"label": "市内の取扱書店",
+					"context": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shops"
+					}
+				},
+				{
+					"id": "item-2",
+					"value": "12,900",
+					"unit": "部",
+					"label": "最新号の発行部数",
+					"context": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"heading": "今月の雑誌",
+			"note": ""
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		},
+		"lang": "ja"
+	},
+	"resized-one": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "840",
+					"unit": "copies",
+					"label": "Sold directly through independent bookstores",
+					"context": "Up from 713 last year.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/copies"
+					}
+				},
+				{
+					"id": "item-2",
+					"value": "6,204",
+					"unit": "postal subscribers",
+					"label": "Received an issue at home",
+					"context": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/subscriptions"
+					}
+				},
+				{
+					"id": "item-3",
+					"value": "73",
+					"unit": "%",
+					"label": "Renewed for another year",
+					"context": "Measured in June.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"heading": "The year in print",
+			"note": ""
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		},
+		"overrides": {
+			"value": {
+				"base": {
+					"textStyle": {
+						"token": "text.display"
+					}
+				}
+			}
+		}
+	},
+	"two-across": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "840",
+					"unit": "copies",
+					"label": "Sold directly through independent bookstores",
+					"context": "Up from 713 last year.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/copies"
+					}
+				},
+				{
+					"id": "item-2",
+					"value": "6,204",
+					"unit": "postal subscribers",
+					"label": "Received an issue at home",
+					"context": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/subscriptions"
+					}
+				},
+				{
+					"id": "item-3",
+					"value": "73",
+					"unit": "%",
+					"label": "Renewed for another year",
+					"context": "Measured in June.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"value": "43",
+					"unit": "libraries",
+					"label": "Keep a copy at the reading desk",
+					"context": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"value": "14",
+					"unit": "months",
+					"label": "From first draft to publication",
+					"context": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"value": "36",
+					"unit": "",
+					"label": "Contributors sent their first piece",
+					"context": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"value": "52",
+					"unit": "%",
+					"label": "Of the budget went to writers and illustrators",
+					"context": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-8",
+					"value": "4,200",
+					"unit": "miles",
+					"label": "The farthest an issue travelled",
+					"context": "From the printer to a reader in Patagonia.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shipping"
+					}
+				}
+			],
+			"heading": "The year in print",
+			"note": "The figures cover the four issues published in 2026."
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "two-columns"
+		}
+	},
+	"two-long": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "105,234",
+					"unit": "visits to the free reading room",
+					"label": "A quarter were first visits",
+					"context": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visits"
+					}
+				},
+				{
+					"id": "item-2",
+					"value": "0",
+					"unit": "days",
+					"label": "Closed in the summer",
+					"context": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"value": "98",
+					"unit": "%",
+					"label": "Readers who took a book home",
+					"context": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"value": "365",
+					"unit": "days",
+					"label": "Open for at least an hour",
+					"context": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"heading": "The library in numbers",
+			"note": ""
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "two-columns"
+		}
+	},
+	"two-rtl": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "٤٢",
+					"unit": "٪",
+					"label": "من النسخ وصلت إلى المكتبات العامة",
+					"context": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/copies"
+					}
+				},
+				{
+					"id": "item-2",
+					"value": "١٬٢٥٠–٢٬٠٠٠",
+					"unit": "نسخة",
+					"label": "عدد النسخ في كل طبعة",
+					"context": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"value": "٢٠٢٤–٢٠٢٦",
+					"unit": "",
+					"label": "السنوات المشمولة",
+					"context": "من تقرير المكتبات في المدينة",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"heading": "تقرير المكتبات",
+			"note": "الأعداد من سجلات المكتبات العامة."
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "two-columns"
+		},
+		"lang": "ar"
+	},
+	"spacing-tight": {
+		"props": {},
+		"variants": {
+			"tone": "default",
+			"layout": "two-columns"
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:rowSpace": 50
+				}
+			}
+		}
+	},
+	"spacing-generous": {
+		"props": {},
+		"variants": {
+			"tone": "default",
+			"layout": "two-columns"
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:rowSpace": 150
+				}
+			}
+		}
 	}
 }

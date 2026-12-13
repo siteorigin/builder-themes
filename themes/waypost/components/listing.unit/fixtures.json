@@ -1233,5 +1233,2033 @@
 				}
 			}
 		}
+	},
+	"availability-auto": {
+		"props": {
+			"status": "Available on request",
+			"statusKind": "auto"
+		}
+	},
+	"availability-open-rtl": {
+		"props": {
+			"status": "متاح",
+			"statusKind": "open"
+		},
+		"lang": "ar"
+	},
+	"availability-pending": {
+		"props": {
+			"status": "Réservé",
+			"statusKind": "pending"
+		}
+	},
+	"availability-closed": {
+		"props": {
+			"status": "Sold",
+			"statusKind": "closed"
+		}
+	},
+	"availability-stage": {
+		"props": {
+			"status": "Available",
+			"statusKind": "stage"
+		}
+	},
+	"page-and-gallery": {
+		"props": {
+			"heading": "Quay Two",
+			"kind": "Two-bedroom apartment",
+			"area": "76 m²",
+			"plans": [
+				{
+					"id": "p1",
+					"label": "Quay Two, one floor",
+					"image": {
+						"assetId": "@media:sr-plan-b",
+						"alt": "Plan of Quay Two, one floor"
+					},
+					"caption": "The second bedroom, a store and the shared bathroom all open off the passage."
+				}
+			],
+			"details": [
+				{
+					"id": "d1",
+					"plan": 1,
+					"x": 59,
+					"y": 30,
+					"width": 37.5,
+					"height": 26.5,
+					"title": "En-suite and wardrobe",
+					"text": "One leads to the en-suite shower room. The other opens into the walk-in wardrobe."
+				},
+				{
+					"id": "d2",
+					"plan": 1,
+					"x": 12,
+					"y": 74,
+					"width": 38,
+					"height": 26,
+					"title": "Balcony",
+					"text": "The balcony opens off the living and dining area."
+				}
+			],
+			"status": "Available",
+			"price": "Price on request",
+			"actionLabel": "Enquire about this home",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire/"
+			},
+			"note": "An enquiry is not a reservation.",
+			"images": [
+				{
+					"id": "miss",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Illustrative rendering: the living and dining space"
+				},
+				{
+					"id": "p1",
+					"image": {
+						"assetId": "@media:sr-unit-b",
+						"alt": ""
+					},
+					"caption": "Illustrative rendering: the living and dining space"
+				},
+				{
+					"id": "terrace",
+					"image": {
+						"assetId": "@media:sr-unit-d",
+						"alt": "Roof terrace with a view of the water"
+					},
+					"caption": "Illustration of the terrace"
+				}
+			],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The hall opens into the living, kitchen and dining room, with the balcony beyond. A short passage separates the two bedrooms from the living space."
+						}
+					]
+				}
+			],
+			"facts": [
+				{
+					"id": "r5",
+					"label": "Type",
+					"value": "Apartment"
+				},
+				{
+					"id": "r6",
+					"label": "Bedrooms",
+					"value": "2"
+				},
+				{
+					"id": "r7",
+					"label": "Floor area",
+					"value": "76 m²"
+				},
+				{
+					"id": "r8",
+					"label": "Outdoor space",
+					"value": "Balcony"
+				}
+			],
+			"openPhotos": false,
+			"fitPhotos": true,
+			"secondaryLabel": "Directions",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/directions"
+			}
+		},
+		"variants": {
+			"layout": "sheet"
+		}
+	},
+	"muted": {
+		"props": {
+			"heading": "Quay Two",
+			"kind": "Two-bedroom apartment",
+			"area": "76 m²",
+			"plans": [
+				{
+					"id": "p1",
+					"label": "Quay Two, one floor",
+					"image": {
+						"assetId": "@media:sr-plan-b",
+						"alt": "Plan of Quay Two, one floor"
+					},
+					"caption": "The second bedroom, a store and the shared bathroom all open off the passage."
+				}
+			],
+			"details": [
+				{
+					"id": "d1",
+					"plan": 1,
+					"x": 59,
+					"y": 30,
+					"width": 37.5,
+					"height": 26.5,
+					"title": "En-suite and wardrobe",
+					"text": "One leads to the en-suite shower room. The other opens into the walk-in wardrobe."
+				},
+				{
+					"id": "d2",
+					"plan": 1,
+					"x": 12,
+					"y": 74,
+					"width": 38,
+					"height": 26,
+					"title": "Balcony",
+					"text": "The balcony opens off the living and dining area."
+				}
+			],
+			"status": "Under offer",
+			"price": "Price on request",
+			"actionLabel": "Enquire about this home",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire/"
+			},
+			"note": "An enquiry is not a reservation.",
+			"images": [
+				{
+					"id": "p1",
+					"image": {
+						"assetId": "@media:sr-unit-b",
+						"alt": ""
+					},
+					"caption": "Illustrative rendering: the living and dining space"
+				}
+			],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The hall opens into the living, kitchen and dining room, with the balcony beyond. A short passage separates the two bedrooms from the living space."
+						}
+					]
+				}
+			],
+			"facts": [
+				{
+					"id": "r5",
+					"label": "Type",
+					"value": "Apartment"
+				},
+				{
+					"id": "r6",
+					"label": "Bedrooms",
+					"value": "2"
+				},
+				{
+					"id": "r7",
+					"label": "Floor area",
+					"value": "76 m²"
+				},
+				{
+					"id": "r8",
+					"label": "Outdoor space",
+					"value": "Balcony"
+				}
+			],
+			"secondaryLabel": "Directions",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/directions"
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"dark": {
+		"props": {
+			"heading": "Quay Two",
+			"kind": "Two-bedroom apartment",
+			"area": "76 m²",
+			"plans": [
+				{
+					"id": "p1",
+					"label": "Quay Two, one floor",
+					"image": {
+						"assetId": "@media:sr-plan-b",
+						"alt": "Plan of Quay Two, one floor"
+					},
+					"caption": "The second bedroom, a store and the shared bathroom all open off the passage."
+				}
+			],
+			"details": [
+				{
+					"id": "d1",
+					"plan": 1,
+					"x": 59,
+					"y": 30,
+					"width": 37.5,
+					"height": 26.5,
+					"title": "En-suite and wardrobe",
+					"text": "One leads to the en-suite shower room. The other opens into the walk-in wardrobe."
+				},
+				{
+					"id": "d2",
+					"plan": 1,
+					"x": 12,
+					"y": 74,
+					"width": 38,
+					"height": 26,
+					"title": "Balcony",
+					"text": "The balcony opens off the living and dining area."
+				}
+			],
+			"status": "Fully booked",
+			"price": "Price on request",
+			"actionLabel": "Enquire about this home",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire/"
+			},
+			"note": "An enquiry is not a reservation.",
+			"images": [
+				{
+					"id": "p1",
+					"image": {
+						"assetId": "@media:sr-unit-b",
+						"alt": ""
+					},
+					"caption": "Illustrative rendering: the living and dining space"
+				}
+			],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The hall opens into the living, kitchen and dining room, with the balcony beyond. A short passage separates the two bedrooms from the living space."
+						}
+					]
+				}
+			],
+			"facts": [
+				{
+					"id": "r5",
+					"label": "Type",
+					"value": "Apartment"
+				},
+				{
+					"id": "r6",
+					"label": "Bedrooms",
+					"value": "2"
+				},
+				{
+					"id": "r7",
+					"label": "Floor area",
+					"value": "76 m²"
+				},
+				{
+					"id": "r8",
+					"label": "Outdoor space",
+					"value": "Balcony"
+				}
+			],
+			"secondaryLabel": "Directions",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/directions"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"unlinked": {
+		"props": {
+			"actionLabel": "Request a viewing",
+			"note": "By appointment",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLabel": "Directions"
+		}
+	},
+	"secondary-only": {
+		"props": {
+			"facts": [
+				{
+					"id": "r5",
+					"label": "Type",
+					"value": "Apartment"
+				}
+			],
+			"price": "",
+			"priceNote": "From",
+			"actionLabel": "Call",
+			"note": "By appointment",
+			"secondaryLabel": "Directions",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/directions"
+			},
+			"items": [
+				{
+					"title": "Timber floors",
+					"description": "Oak boards throughout"
+				}
+			]
+		}
+	},
+	"price-only": {
+		"props": {
+			"heading": "",
+			"location": "",
+			"lead": "",
+			"price": "£275,000",
+			"priceNote": "Guide price",
+			"status": "Available"
+		}
+	},
+	"long-words": {
+		"props": {
+			"heading": "TheWindowOverTheOrchardAndKitchenGarden",
+			"kind": "Two-bedroom apartment",
+			"area": "76 m²",
+			"plans": [
+				{
+					"id": "p1",
+					"label": "Quay Two, one floor",
+					"image": {
+						"assetId": "@media:sr-plan-b",
+						"alt": "Plan of Quay Two, one floor"
+					},
+					"caption": "The second bedroom, a store and the shared bathroom all open off the passage."
+				}
+			],
+			"details": [
+				{
+					"id": "d1",
+					"plan": 1,
+					"x": 59,
+					"y": 30,
+					"width": 37.5,
+					"height": 26.5,
+					"title": "En-suite and wardrobe",
+					"text": "One leads to the en-suite shower room. The other opens into the walk-in wardrobe."
+				},
+				{
+					"id": "d2",
+					"plan": 1,
+					"x": 12,
+					"y": 74,
+					"width": 38,
+					"height": 26,
+					"title": "Balcony",
+					"text": "The balcony opens off the living and dining area."
+				}
+			],
+			"status": "Under construction",
+			"price": "£1,475,500–£1,950,000",
+			"actionLabel": "RequestAViewingOnASundayOrBankHoliday",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire/"
+			},
+			"note": "Please allow a day for us to reply.",
+			"images": [
+				{
+					"id": "p1",
+					"image": {
+						"assetId": "@media:sr-unit-b",
+						"alt": ""
+					},
+					"caption": "Illustrative rendering: the living and dining space"
+				}
+			],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The hall opens into the living, kitchen and dining room, with the balcony beyond. A short passage separates the two bedrooms from the living space."
+						}
+					]
+				}
+			],
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Setting",
+					"value": "WatersideAtTheWatermillByTheRiverside"
+				},
+				{
+					"id": "f2",
+					"label": "Nearest railway station",
+					"value": "Chester-le-Street"
+				},
+				{
+					"id": "f3",
+					"label": "Access at the entrance",
+					"value": "Six steps from the car park up to the front door"
+				}
+			],
+			"secondaryLabel": "Directions to the house and car park",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/directions"
+			}
+		}
+	},
+	"full-list": {
+		"props": {
+			"heading": "Quay Two",
+			"kind": "Two-bedroom apartment",
+			"area": "76 m²",
+			"plans": [
+				{
+					"id": "p1",
+					"label": "Quay Two, one floor",
+					"image": {
+						"assetId": "@media:sr-plan-b",
+						"alt": "Plan of Quay Two, one floor"
+					},
+					"caption": "The second bedroom, a store and the shared bathroom all open off the passage."
+				}
+			],
+			"details": [
+				{
+					"id": "d1",
+					"plan": 1,
+					"x": 59,
+					"y": 30,
+					"width": 37.5,
+					"height": 26.5,
+					"title": "En-suite and wardrobe",
+					"text": "One leads to the en-suite shower room. The other opens into the walk-in wardrobe."
+				},
+				{
+					"id": "d2",
+					"plan": 1,
+					"x": 12,
+					"y": 74,
+					"width": 38,
+					"height": 26,
+					"title": "Balcony",
+					"text": "The balcony opens off the living and dining area."
+				}
+			],
+			"status": "Under construction",
+			"price": "Price on request",
+			"actionLabel": "Enquire about this home",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire/"
+			},
+			"note": "An enquiry is not a reservation.",
+			"images": [
+				{
+					"id": "p1",
+					"image": {
+						"assetId": "@media:sr-unit-b",
+						"alt": ""
+					},
+					"caption": "View 1"
+				},
+				{
+					"id": "p2",
+					"image": {
+						"assetId": "@media:sr-unit-b",
+						"alt": ""
+					},
+					"caption": "View 2"
+				},
+				{
+					"id": "p3",
+					"image": {
+						"assetId": "@media:sr-unit-b",
+						"alt": ""
+					},
+					"caption": "View 3"
+				},
+				{
+					"id": "p4",
+					"image": {
+						"assetId": "@media:sr-unit-b",
+						"alt": ""
+					},
+					"caption": "View 4"
+				},
+				{
+					"id": "p5",
+					"image": {
+						"assetId": "@media:sr-unit-b",
+						"alt": ""
+					},
+					"caption": "View 5"
+				},
+				{
+					"id": "p6",
+					"image": {
+						"assetId": "@media:sr-unit-b",
+						"alt": ""
+					},
+					"caption": "View 6"
+				},
+				{
+					"id": "p7",
+					"image": {
+						"assetId": "@media:sr-unit-b",
+						"alt": ""
+					},
+					"caption": "View 7"
+				},
+				{
+					"id": "p8",
+					"image": {
+						"assetId": "@media:sr-unit-b",
+						"alt": ""
+					},
+					"caption": "View 8"
+				},
+				{
+					"id": "p9",
+					"image": {
+						"assetId": "@media:sr-unit-b",
+						"alt": ""
+					},
+					"caption": "View 9"
+				},
+				{
+					"id": "p10",
+					"image": {
+						"assetId": "@media:sr-unit-b",
+						"alt": ""
+					},
+					"caption": "View 10"
+				},
+				{
+					"id": "p11",
+					"image": {
+						"assetId": "@media:sr-unit-b",
+						"alt": ""
+					},
+					"caption": "View 11"
+				},
+				{
+					"id": "p12",
+					"image": {
+						"assetId": "@media:sr-unit-b",
+						"alt": ""
+					},
+					"caption": "View 12"
+				},
+				{
+					"id": "p13",
+					"image": {
+						"assetId": "@media:sr-unit-b",
+						"alt": ""
+					},
+					"caption": "View 13"
+				},
+				{
+					"id": "p14",
+					"image": {
+						"assetId": "@media:sr-unit-b",
+						"alt": ""
+					},
+					"caption": "View 14"
+				},
+				{
+					"id": "p15",
+					"image": {
+						"assetId": "@media:sr-unit-b",
+						"alt": ""
+					},
+					"caption": "View 15"
+				},
+				{
+					"id": "p16",
+					"image": {
+						"assetId": "@media:sr-unit-b",
+						"alt": ""
+					},
+					"caption": "View 16"
+				},
+				{
+					"id": "p17",
+					"image": {
+						"assetId": "@media:sr-unit-b",
+						"alt": ""
+					},
+					"caption": "View 17"
+				},
+				{
+					"id": "p18",
+					"image": {
+						"assetId": "@media:sr-unit-b",
+						"alt": ""
+					},
+					"caption": "View 18"
+				},
+				{
+					"id": "p19",
+					"image": {
+						"assetId": "@media:sr-unit-b",
+						"alt": ""
+					},
+					"caption": "View 19"
+				},
+				{
+					"id": "p20",
+					"image": {
+						"assetId": "@media:sr-unit-b",
+						"alt": ""
+					},
+					"caption": "View 20"
+				},
+				{
+					"id": "p21",
+					"image": {
+						"assetId": "@media:sr-unit-b",
+						"alt": ""
+					},
+					"caption": "View 21"
+				},
+				{
+					"id": "p22",
+					"image": {
+						"assetId": "@media:sr-unit-b",
+						"alt": ""
+					},
+					"caption": "View 22"
+				},
+				{
+					"id": "p23",
+					"image": {
+						"assetId": "@media:sr-unit-b",
+						"alt": ""
+					},
+					"caption": "View 23"
+				},
+				{
+					"id": "p24",
+					"image": {
+						"assetId": "@media:sr-unit-b",
+						"alt": ""
+					},
+					"caption": "View 24"
+				}
+			],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The hall opens into the living, kitchen and dining room, with the balcony beyond. A short passage separates the two bedrooms from the living space."
+						}
+					]
+				}
+			],
+			"facts": [
+				{
+					"id": "r5",
+					"label": "Type",
+					"value": "Apartment"
+				},
+				{
+					"id": "r6",
+					"label": "Bedrooms",
+					"value": "2"
+				},
+				{
+					"id": "r7",
+					"label": "Floor area",
+					"value": "76 m²"
+				},
+				{
+					"id": "r8",
+					"label": "Outdoor space",
+					"value": "Balcony"
+				},
+				{
+					"id": "f-a",
+					"label": "Floor",
+					"value": "First"
+				},
+				{
+					"id": "f-b",
+					"label": "Steps",
+					"value": "12"
+				}
+			],
+			"items": [
+				{
+					"title": "Detail 1",
+					"description": "Oak boards throughout",
+					"id": "i1",
+					"group": "Bedrooms"
+				},
+				{
+					"title": "Detail 2",
+					"description": "Oak boards throughout",
+					"id": "i2",
+					"group": "Bedrooms"
+				},
+				{
+					"title": "Detail 3",
+					"description": "Oak boards throughout",
+					"id": "i3",
+					"group": "Bedrooms"
+				},
+				{
+					"title": "Detail 4",
+					"description": "Oak boards throughout",
+					"id": "i4",
+					"group": "Bedrooms"
+				},
+				{
+					"title": "Detail 5",
+					"description": "Oak boards throughout",
+					"id": "i5",
+					"group": "Bedrooms"
+				},
+				{
+					"title": "Detail 6",
+					"description": "Oak boards throughout",
+					"id": "i6",
+					"group": "Bedrooms"
+				},
+				{
+					"title": "Detail 7",
+					"description": "Oak boards throughout",
+					"id": "i7",
+					"group": "Bathrooms"
+				},
+				{
+					"title": "Detail 8",
+					"description": "Oak boards throughout",
+					"id": "i8",
+					"group": "Bathrooms"
+				},
+				{
+					"title": "Detail 9",
+					"description": "Oak boards throughout",
+					"id": "i9",
+					"group": "Bathrooms"
+				},
+				{
+					"title": "Detail 10",
+					"description": "Oak boards throughout",
+					"id": "i10",
+					"group": "Bathrooms"
+				},
+				{
+					"title": "Detail 11",
+					"description": "Oak boards throughout",
+					"id": "i11",
+					"group": "Bathrooms"
+				},
+				{
+					"title": "Detail 12",
+					"description": "Oak boards throughout",
+					"id": "i12",
+					"group": "Bathrooms"
+				},
+				{
+					"title": "Detail 13",
+					"description": "Oak boards throughout",
+					"id": "i13",
+					"group": "Outside"
+				},
+				{
+					"title": "Detail 14",
+					"description": "Oak boards throughout",
+					"id": "i14",
+					"group": "Outside"
+				},
+				{
+					"title": "Detail 15",
+					"description": "Oak boards throughout",
+					"id": "i15",
+					"group": "Outside"
+				},
+				{
+					"title": "Detail 16",
+					"description": "Oak boards throughout",
+					"id": "i16",
+					"group": "Outside"
+				},
+				{
+					"title": "Detail 17",
+					"description": "Oak boards throughout",
+					"id": "i17",
+					"group": "Outside"
+				},
+				{
+					"title": "Detail 18",
+					"description": "Oak boards throughout",
+					"id": "i18",
+					"group": "Outside"
+				},
+				{
+					"title": "Detail 19",
+					"description": "Oak boards throughout",
+					"id": "i19",
+					"group": "In the kitchen"
+				},
+				{
+					"title": "Detail 20",
+					"description": "Oak boards throughout",
+					"id": "i20",
+					"group": "In the kitchen"
+				},
+				{
+					"title": "Detail 21",
+					"description": "Oak boards throughout",
+					"id": "i21",
+					"group": "In the kitchen"
+				},
+				{
+					"title": "Detail 22",
+					"description": "Oak boards throughout",
+					"id": "i22",
+					"group": "In the kitchen"
+				},
+				{
+					"title": "Detail 23",
+					"description": "Oak boards throughout",
+					"id": "i23",
+					"group": "In the kitchen"
+				},
+				{
+					"title": "Detail 24",
+					"description": "Oak boards throughout",
+					"id": "i24",
+					"group": "In the kitchen"
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"kind": "",
+			"area": "",
+			"plans": [],
+			"planLabel": "",
+			"details": [],
+			"planNote": "",
+			"downloadLabel": "",
+			"status": "",
+			"price": "",
+			"priceNote": "",
+			"actionLabel": "",
+			"secondaryLabel": "",
+			"note": "",
+			"images": [],
+			"facts": [],
+			"items": []
+		}
+	},
+	"detailHeight-min": {
+		"props": {
+			"plans": [
+				{
+					"id": "p1",
+					"label": "Quay Two, one floor",
+					"image": {
+						"assetId": "@media:sr-plan-b",
+						"alt": "Plan of Quay Two, one floor"
+					},
+					"caption": "The second bedroom, a store and the shared bathroom all open off the passage."
+				}
+			],
+			"details": [
+				{
+					"id": "d1",
+					"plan": 1,
+					"x": 59,
+					"y": 30,
+					"width": 37.5,
+					"height": 26.5,
+					"title": "En-suite and wardrobe",
+					"text": "One leads to the en-suite shower room. The other opens into the walk-in wardrobe."
+				},
+				{
+					"id": "d2",
+					"plan": 1,
+					"x": 12,
+					"y": 74,
+					"width": 38,
+					"height": 26,
+					"title": "Balcony",
+					"text": "The balcony opens off the living and dining area."
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:detailHeight": 12
+				}
+			}
+		}
+	},
+	"detailHeight-max": {
+		"props": {
+			"plans": [
+				{
+					"id": "p1",
+					"label": "Quay Two, one floor",
+					"image": {
+						"assetId": "@media:sr-plan-b",
+						"alt": "Plan of Quay Two, one floor"
+					},
+					"caption": "The second bedroom, a store and the shared bathroom all open off the passage."
+				}
+			],
+			"details": [
+				{
+					"id": "d1",
+					"plan": 1,
+					"x": 59,
+					"y": 30,
+					"width": 37.5,
+					"height": 26.5,
+					"title": "En-suite and wardrobe",
+					"text": "One leads to the en-suite shower room. The other opens into the walk-in wardrobe."
+				},
+				{
+					"id": "d2",
+					"plan": 1,
+					"x": 12,
+					"y": 74,
+					"width": 38,
+					"height": 26,
+					"title": "Balcony",
+					"text": "The balcony opens off the living and dining area."
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:detailHeight": 36
+				}
+			}
+		}
+	},
+	"pictureShare-min": {
+		"props": {
+			"images": [
+				{
+					"id": "p1",
+					"image": {
+						"assetId": "@media:sr-unit-b",
+						"alt": ""
+					},
+					"caption": "Illustrative rendering: the living and dining space"
+				}
+			],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The hall opens into the living, kitchen and dining room, with the balcony beyond. A short passage separates the two bedrooms from the living space."
+						}
+					]
+				}
+			],
+			"facts": [
+				{
+					"id": "r5",
+					"label": "Type",
+					"value": "Apartment"
+				},
+				{
+					"id": "r6",
+					"label": "Bedrooms",
+					"value": "2"
+				},
+				{
+					"id": "r7",
+					"label": "Floor area",
+					"value": "76 m²"
+				},
+				{
+					"id": "r8",
+					"label": "Outdoor space",
+					"value": "Balcony"
+				}
+			]
+		},
+		"overrides": {
+			"account": {
+				"base": {
+					"var:pictureShare": 6
+				}
+			}
+		}
+	},
+	"pictureShare-max": {
+		"props": {
+			"images": [
+				{
+					"id": "p1",
+					"image": {
+						"assetId": "@media:sr-unit-b",
+						"alt": ""
+					},
+					"caption": "Illustrative rendering: the living and dining space"
+				}
+			],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The hall opens into the living, kitchen and dining room, with the balcony beyond. A short passage separates the two bedrooms from the living space."
+						}
+					]
+				}
+			],
+			"facts": [
+				{
+					"id": "r5",
+					"label": "Type",
+					"value": "Apartment"
+				},
+				{
+					"id": "r6",
+					"label": "Bedrooms",
+					"value": "2"
+				},
+				{
+					"id": "r7",
+					"label": "Floor area",
+					"value": "76 m²"
+				},
+				{
+					"id": "r8",
+					"label": "Outdoor space",
+					"value": "Balcony"
+				}
+			]
+		},
+		"overrides": {
+			"account": {
+				"base": {
+					"var:pictureShare": 9
+				}
+			}
+		}
+	},
+	"plan-only": {
+		"props": {
+			"showBreadcrumbs": false,
+			"openPlans": false,
+			"showDownloads": false,
+			"plans": [
+				{
+					"id": "p1",
+					"label": "Quay Two, one floor",
+					"image": {
+						"assetId": "@media:sr-plan-b",
+						"alt": "Plan of Quay Two, one floor"
+					},
+					"caption": "The second bedroom, a store and the shared bathroom all open off the passage."
+				}
+			],
+			"details": [],
+			"status": "",
+			"price": "",
+			"heading": "",
+			"area": "",
+			"kind": ""
+		}
+	},
+	"incomplete": {
+		"props": {
+			"plans": [
+				{
+					"id": "missing",
+					"label": "Omitted",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "p1",
+					"label": "",
+					"image": {
+						"assetId": "@media:sr-plan-b",
+						"alt": "Plan of Quay Two, one floor"
+					},
+					"caption": "The second bedroom, a store and the shared bathroom all open off the passage."
+				},
+				{
+					"id": "other",
+					"label": "",
+					"image": {
+						"assetId": "@media:sr-plan-a",
+						"alt": "Living areas and bedroom"
+					}
+				}
+			],
+			"planLabel": "Drawing",
+			"details": [
+				{
+					"id": "d1",
+					"plan": 1,
+					"x": 59,
+					"y": 30,
+					"width": 37.5,
+					"height": 26.5,
+					"title": "En-suite and wardrobe",
+					"text": "One leads to the en-suite shower room. The other opens into the walk-in wardrobe."
+				},
+				{
+					"id": "d2",
+					"plan": 2,
+					"x": 12,
+					"y": 74,
+					"width": 38,
+					"height": 26,
+					"title": "Balcony",
+					"text": "The balcony opens off the living and dining area."
+				},
+				{
+					"id": "outside",
+					"plan": 3,
+					"x": 59,
+					"y": 30,
+					"width": 85,
+					"height": 26.5,
+					"title": "En-suite and wardrobe",
+					"text": "One leads to the en-suite shower room. The other opens into the walk-in wardrobe."
+				}
+			]
+		}
+	},
+	"narrow-window": {
+		"props": {
+			"plans": [
+				{
+					"id": "p1",
+					"label": "Quay Two, one floor",
+					"image": {
+						"assetId": "@media:sr-plan-b",
+						"alt": "Plan of Quay Two, one floor"
+					},
+					"caption": "The second bedroom, a store and the shared bathroom all open off the passage."
+				}
+			],
+			"details": [
+				{
+					"id": "d1",
+					"plan": 1,
+					"x": 59,
+					"y": 30,
+					"width": 1,
+					"height": 70,
+					"title": "Window beside the door",
+					"text": "One leads to the en-suite shower room. The other opens into the walk-in wardrobe."
+				},
+				{
+					"id": "d2",
+					"plan": 1,
+					"x": 12,
+					"y": 74,
+					"width": 70,
+					"height": 1,
+					"title": "A low shelf",
+					"text": "The balcony opens off the living and dining area."
+				}
+			]
+		},
+		"variants": {
+			"layout": "sheet"
+		}
+	},
+	"all-details-rtl": {
+		"props": {
+			"heading": "شقة على الميناء",
+			"kind": "غرفتا نوم",
+			"price": "حسب الطلب",
+			"area": "٧٦ م²",
+			"plans": [
+				{
+					"id": "p1",
+					"label": "الطابق الأرضي",
+					"image": {
+						"assetId": "@media:sr-plan-b",
+						"alt": "Plan of Quay Two, one floor"
+					},
+					"caption": ""
+				}
+			],
+			"details": [
+				{
+					"id": "d1",
+					"plan": 1,
+					"x": 59,
+					"y": 30,
+					"width": 37.5,
+					"height": 26.5,
+					"title": "حمام وغرفة ملابس",
+					"text": ""
+				},
+				{
+					"id": "d2",
+					"plan": 1,
+					"x": 12,
+					"y": 74,
+					"width": 38,
+					"height": 26,
+					"title": "الشرفة",
+					"text": ""
+				}
+			],
+			"status": "قيد الإنشاء",
+			"planNote": "مخطط توضيحي",
+			"downloadLabel": "تنزيل المخطط"
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"lang": "ar"
+	},
+	"all-plans": {
+		"props": {
+			"plans": [
+				{
+					"id": "plan-1",
+					"label": "Floor 1",
+					"image": {
+						"assetId": "@media:sr-plan-b",
+						"alt": "Plan of Quay Two, one floor"
+					},
+					"caption": ""
+				},
+				{
+					"id": "plan-2",
+					"label": "Floor 2",
+					"image": {
+						"assetId": "@media:sr-plan-b",
+						"alt": "Plan of Quay Two, one floor"
+					},
+					"caption": ""
+				},
+				{
+					"id": "plan-3",
+					"label": "Floor 3",
+					"image": {
+						"assetId": "@media:sr-plan-b",
+						"alt": "Plan of Quay Two, one floor"
+					},
+					"caption": ""
+				},
+				{
+					"id": "plan-4",
+					"label": "Floor 4",
+					"image": {
+						"assetId": "@media:sr-plan-b",
+						"alt": "Plan of Quay Two, one floor"
+					},
+					"caption": ""
+				},
+				{
+					"id": "plan-5",
+					"label": "Floor 5",
+					"image": {
+						"assetId": "@media:sr-plan-b",
+						"alt": "Plan of Quay Two, one floor"
+					},
+					"caption": ""
+				},
+				{
+					"id": "plan-6",
+					"label": "Floor 6",
+					"image": {
+						"assetId": "@media:sr-plan-b",
+						"alt": "Plan of Quay Two, one floor"
+					},
+					"caption": ""
+				},
+				{
+					"id": "plan-7",
+					"label": "Floor 7",
+					"image": {
+						"assetId": "@media:sr-plan-b",
+						"alt": "Plan of Quay Two, one floor"
+					},
+					"caption": ""
+				},
+				{
+					"id": "plan-8",
+					"label": "Floor 8",
+					"image": {
+						"assetId": "@media:sr-plan-b",
+						"alt": "Plan of Quay Two, one floor"
+					},
+					"caption": ""
+				},
+				{
+					"id": "plan-9",
+					"label": "Floor 9",
+					"image": {
+						"assetId": "@media:sr-plan-b",
+						"alt": "Plan of Quay Two, one floor"
+					},
+					"caption": ""
+				},
+				{
+					"id": "plan-10",
+					"label": "Floor 10",
+					"image": {
+						"assetId": "@media:sr-plan-b",
+						"alt": "Plan of Quay Two, one floor"
+					},
+					"caption": ""
+				},
+				{
+					"id": "plan-11",
+					"label": "Floor 11",
+					"image": {
+						"assetId": "@media:sr-plan-b",
+						"alt": "Plan of Quay Two, one floor"
+					},
+					"caption": ""
+				},
+				{
+					"id": "plan-12",
+					"label": "Floor 12",
+					"image": {
+						"assetId": "@media:sr-plan-b",
+						"alt": "Plan of Quay Two, one floor"
+					},
+					"caption": ""
+				},
+				{
+					"id": "plan-13",
+					"label": "Floor 13",
+					"image": {
+						"assetId": "@media:sr-plan-b",
+						"alt": "Plan of Quay Two, one floor"
+					},
+					"caption": ""
+				},
+				{
+					"id": "plan-14",
+					"label": "Floor 14",
+					"image": {
+						"assetId": "@media:sr-plan-b",
+						"alt": "Plan of Quay Two, one floor"
+					},
+					"caption": ""
+				},
+				{
+					"id": "plan-15",
+					"label": "Floor 15",
+					"image": {
+						"assetId": "@media:sr-plan-b",
+						"alt": "Plan of Quay Two, one floor"
+					},
+					"caption": ""
+				},
+				{
+					"id": "plan-16",
+					"label": "Floor 16",
+					"image": {
+						"assetId": "@media:sr-plan-b",
+						"alt": "Plan of Quay Two, one floor"
+					},
+					"caption": ""
+				},
+				{
+					"id": "plan-17",
+					"label": "Floor 17",
+					"image": {
+						"assetId": "@media:sr-plan-b",
+						"alt": "Plan of Quay Two, one floor"
+					},
+					"caption": ""
+				},
+				{
+					"id": "plan-18",
+					"label": "Floor 18",
+					"image": {
+						"assetId": "@media:sr-plan-b",
+						"alt": "Plan of Quay Two, one floor"
+					},
+					"caption": ""
+				},
+				{
+					"id": "plan-19",
+					"label": "Floor 19",
+					"image": {
+						"assetId": "@media:sr-plan-b",
+						"alt": "Plan of Quay Two, one floor"
+					},
+					"caption": ""
+				},
+				{
+					"id": "plan-20",
+					"label": "Floor 20",
+					"image": {
+						"assetId": "@media:sr-plan-b",
+						"alt": "Plan of Quay Two, one floor"
+					},
+					"caption": ""
+				},
+				{
+					"id": "plan-21",
+					"label": "Floor 21",
+					"image": {
+						"assetId": "@media:sr-plan-b",
+						"alt": "Plan of Quay Two, one floor"
+					},
+					"caption": ""
+				},
+				{
+					"id": "plan-22",
+					"label": "Floor 22",
+					"image": {
+						"assetId": "@media:sr-plan-b",
+						"alt": "Plan of Quay Two, one floor"
+					},
+					"caption": ""
+				},
+				{
+					"id": "plan-23",
+					"label": "Floor 23",
+					"image": {
+						"assetId": "@media:sr-plan-b",
+						"alt": "Plan of Quay Two, one floor"
+					},
+					"caption": ""
+				},
+				{
+					"id": "plan-24",
+					"label": "Floor 24",
+					"image": {
+						"assetId": "@media:sr-plan-b",
+						"alt": "Plan of Quay Two, one floor"
+					},
+					"caption": ""
+				}
+			],
+			"details": [
+				{
+					"id": "area-1",
+					"plan": 1,
+					"x": 59,
+					"y": 30,
+					"width": 37.5,
+					"height": 26.5,
+					"title": "En-suite and wardrobe",
+					"text": "One leads to the en-suite shower room. The other opens into the walk-in wardrobe."
+				},
+				{
+					"id": "area-2",
+					"plan": 2,
+					"x": 12,
+					"y": 74,
+					"width": 38,
+					"height": 26,
+					"title": "Balcony",
+					"text": "The balcony opens off the living and dining area."
+				},
+				{
+					"id": "area-3",
+					"plan": 3,
+					"x": 59,
+					"y": 30,
+					"width": 37.5,
+					"height": 26.5,
+					"title": "En-suite and wardrobe",
+					"text": "One leads to the en-suite shower room. The other opens into the walk-in wardrobe."
+				},
+				{
+					"id": "area-4",
+					"plan": 4,
+					"x": 12,
+					"y": 74,
+					"width": 38,
+					"height": 26,
+					"title": "Balcony",
+					"text": "The balcony opens off the living and dining area."
+				},
+				{
+					"id": "area-5",
+					"plan": 5,
+					"x": 59,
+					"y": 30,
+					"width": 37.5,
+					"height": 26.5,
+					"title": "En-suite and wardrobe",
+					"text": "One leads to the en-suite shower room. The other opens into the walk-in wardrobe."
+				},
+				{
+					"id": "area-6",
+					"plan": 6,
+					"x": 12,
+					"y": 74,
+					"width": 38,
+					"height": 26,
+					"title": "Balcony",
+					"text": "The balcony opens off the living and dining area."
+				},
+				{
+					"id": "area-7",
+					"plan": 7,
+					"x": 59,
+					"y": 30,
+					"width": 37.5,
+					"height": 26.5,
+					"title": "En-suite and wardrobe",
+					"text": "One leads to the en-suite shower room. The other opens into the walk-in wardrobe."
+				},
+				{
+					"id": "area-8",
+					"plan": 8,
+					"x": 12,
+					"y": 74,
+					"width": 38,
+					"height": 26,
+					"title": "Balcony",
+					"text": "The balcony opens off the living and dining area."
+				},
+				{
+					"id": "area-9",
+					"plan": 9,
+					"x": 59,
+					"y": 30,
+					"width": 37.5,
+					"height": 26.5,
+					"title": "En-suite and wardrobe",
+					"text": "One leads to the en-suite shower room. The other opens into the walk-in wardrobe."
+				},
+				{
+					"id": "area-10",
+					"plan": 10,
+					"x": 12,
+					"y": 74,
+					"width": 38,
+					"height": 26,
+					"title": "Balcony",
+					"text": "The balcony opens off the living and dining area."
+				},
+				{
+					"id": "area-11",
+					"plan": 11,
+					"x": 59,
+					"y": 30,
+					"width": 37.5,
+					"height": 26.5,
+					"title": "En-suite and wardrobe",
+					"text": "One leads to the en-suite shower room. The other opens into the walk-in wardrobe."
+				},
+				{
+					"id": "area-12",
+					"plan": 12,
+					"x": 12,
+					"y": 74,
+					"width": 38,
+					"height": 26,
+					"title": "Balcony",
+					"text": "The balcony opens off the living and dining area."
+				},
+				{
+					"id": "area-13",
+					"plan": 13,
+					"x": 59,
+					"y": 30,
+					"width": 37.5,
+					"height": 26.5,
+					"title": "En-suite and wardrobe",
+					"text": "One leads to the en-suite shower room. The other opens into the walk-in wardrobe."
+				},
+				{
+					"id": "area-14",
+					"plan": 14,
+					"x": 12,
+					"y": 74,
+					"width": 38,
+					"height": 26,
+					"title": "Balcony",
+					"text": "The balcony opens off the living and dining area."
+				},
+				{
+					"id": "area-15",
+					"plan": 15,
+					"x": 59,
+					"y": 30,
+					"width": 37.5,
+					"height": 26.5,
+					"title": "En-suite and wardrobe",
+					"text": "One leads to the en-suite shower room. The other opens into the walk-in wardrobe."
+				},
+				{
+					"id": "area-16",
+					"plan": 16,
+					"x": 12,
+					"y": 74,
+					"width": 38,
+					"height": 26,
+					"title": "Balcony",
+					"text": "The balcony opens off the living and dining area."
+				},
+				{
+					"id": "area-17",
+					"plan": 17,
+					"x": 59,
+					"y": 30,
+					"width": 37.5,
+					"height": 26.5,
+					"title": "En-suite and wardrobe",
+					"text": "One leads to the en-suite shower room. The other opens into the walk-in wardrobe."
+				},
+				{
+					"id": "area-18",
+					"plan": 18,
+					"x": 12,
+					"y": 74,
+					"width": 38,
+					"height": 26,
+					"title": "Balcony",
+					"text": "The balcony opens off the living and dining area."
+				},
+				{
+					"id": "area-19",
+					"plan": 19,
+					"x": 59,
+					"y": 30,
+					"width": 37.5,
+					"height": 26.5,
+					"title": "En-suite and wardrobe",
+					"text": "One leads to the en-suite shower room. The other opens into the walk-in wardrobe."
+				},
+				{
+					"id": "area-20",
+					"plan": 20,
+					"x": 12,
+					"y": 74,
+					"width": 38,
+					"height": 26,
+					"title": "Balcony",
+					"text": "The balcony opens off the living and dining area."
+				},
+				{
+					"id": "area-21",
+					"plan": 21,
+					"x": 59,
+					"y": 30,
+					"width": 37.5,
+					"height": 26.5,
+					"title": "En-suite and wardrobe",
+					"text": "One leads to the en-suite shower room. The other opens into the walk-in wardrobe."
+				},
+				{
+					"id": "area-22",
+					"plan": 22,
+					"x": 12,
+					"y": 74,
+					"width": 38,
+					"height": 26,
+					"title": "Balcony",
+					"text": "The balcony opens off the living and dining area."
+				},
+				{
+					"id": "area-23",
+					"plan": 23,
+					"x": 59,
+					"y": 30,
+					"width": 37.5,
+					"height": 26.5,
+					"title": "En-suite and wardrobe",
+					"text": "One leads to the en-suite shower room. The other opens into the walk-in wardrobe."
+				},
+				{
+					"id": "area-24",
+					"plan": 24,
+					"x": 12,
+					"y": 74,
+					"width": 38,
+					"height": 26,
+					"title": "Balcony",
+					"text": "The balcony opens off the living and dining area."
+				}
+			],
+			"items": [],
+			"price": "",
+			"status": "",
+			"planNote": ""
+		}
+	},
+	"many-tabs": {
+		"props": {
+			"plans": [
+				{
+					"id": "p1",
+					"label": "Quay Two, one floor",
+					"image": {
+						"assetId": "@media:sr-plan-b",
+						"alt": "Plan of Quay Two, one floor"
+					},
+					"caption": "The second bedroom, a store and the shared bathroom all open off the passage."
+				}
+			],
+			"details": [
+				{
+					"id": "d1",
+					"plan": 1,
+					"x": 59,
+					"y": 30,
+					"width": 37.5,
+					"height": 26.5,
+					"title": "Room 1",
+					"text": "One leads to the en-suite shower room. The other opens into the walk-in wardrobe."
+				},
+				{
+					"id": "d2",
+					"plan": 1,
+					"x": 12,
+					"y": 74,
+					"width": 38,
+					"height": 26,
+					"title": "Room 2",
+					"text": "The balcony opens off the living and dining area."
+				},
+				{
+					"id": "d3",
+					"plan": 1,
+					"x": 59,
+					"y": 30,
+					"width": 37.5,
+					"height": 26.5,
+					"title": "Room 3",
+					"text": "One leads to the en-suite shower room. The other opens into the walk-in wardrobe."
+				},
+				{
+					"id": "d4",
+					"plan": 1,
+					"x": 12,
+					"y": 74,
+					"width": 38,
+					"height": 26,
+					"title": "Room 4",
+					"text": "The balcony opens off the living and dining area."
+				},
+				{
+					"id": "d5",
+					"plan": 1,
+					"x": 59,
+					"y": 30,
+					"width": 37.5,
+					"height": 26.5,
+					"title": "Room 5",
+					"text": "One leads to the en-suite shower room. The other opens into the walk-in wardrobe."
+				},
+				{
+					"id": "d6",
+					"plan": 1,
+					"x": 12,
+					"y": 74,
+					"width": 38,
+					"height": 26,
+					"title": "Room 6",
+					"text": "The balcony opens off the living and dining area."
+				},
+				{
+					"id": "d7",
+					"plan": 1,
+					"x": 59,
+					"y": 30,
+					"width": 37.5,
+					"height": 26.5,
+					"title": "Room 7",
+					"text": "One leads to the en-suite shower room. The other opens into the walk-in wardrobe."
+				},
+				{
+					"id": "d8",
+					"plan": 1,
+					"x": 12,
+					"y": 74,
+					"width": 38,
+					"height": 26,
+					"title": "Room 8",
+					"text": "The balcony opens off the living and dining area."
+				},
+				{
+					"id": "d9",
+					"plan": 1,
+					"x": 59,
+					"y": 30,
+					"width": 37.5,
+					"height": 26.5,
+					"title": "Room 9",
+					"text": "One leads to the en-suite shower room. The other opens into the walk-in wardrobe."
+				},
+				{
+					"id": "d10",
+					"plan": 1,
+					"x": 12,
+					"y": 74,
+					"width": 38,
+					"height": 26,
+					"title": "Room 10",
+					"text": "The balcony opens off the living and dining area."
+				},
+				{
+					"id": "d11",
+					"plan": 1,
+					"x": 59,
+					"y": 30,
+					"width": 37.5,
+					"height": 26.5,
+					"title": "Room 11",
+					"text": "One leads to the en-suite shower room. The other opens into the walk-in wardrobe."
+				},
+				{
+					"id": "d12",
+					"plan": 1,
+					"x": 12,
+					"y": 74,
+					"width": 38,
+					"height": 26,
+					"title": "Room 12",
+					"text": "The balcony opens off the living and dining area."
+				},
+				{
+					"id": "d13",
+					"plan": 1,
+					"x": 59,
+					"y": 30,
+					"width": 37.5,
+					"height": 26.5,
+					"title": "Room 13",
+					"text": "One leads to the en-suite shower room. The other opens into the walk-in wardrobe."
+				},
+				{
+					"id": "d14",
+					"plan": 1,
+					"x": 12,
+					"y": 74,
+					"width": 38,
+					"height": 26,
+					"title": "Room 14",
+					"text": "The balcony opens off the living and dining area."
+				},
+				{
+					"id": "d15",
+					"plan": 1,
+					"x": 59,
+					"y": 30,
+					"width": 37.5,
+					"height": 26.5,
+					"title": "Room 15",
+					"text": "One leads to the en-suite shower room. The other opens into the walk-in wardrobe."
+				},
+				{
+					"id": "d16",
+					"plan": 1,
+					"x": 12,
+					"y": 74,
+					"width": 38,
+					"height": 26,
+					"title": "Room 16",
+					"text": "The balcony opens off the living and dining area."
+				},
+				{
+					"id": "d17",
+					"plan": 1,
+					"x": 59,
+					"y": 30,
+					"width": 37.5,
+					"height": 26.5,
+					"title": "Room 17",
+					"text": "One leads to the en-suite shower room. The other opens into the walk-in wardrobe."
+				},
+				{
+					"id": "d18",
+					"plan": 1,
+					"x": 12,
+					"y": 74,
+					"width": 38,
+					"height": 26,
+					"title": "Room 18",
+					"text": "The balcony opens off the living and dining area."
+				},
+				{
+					"id": "d19",
+					"plan": 1,
+					"x": 59,
+					"y": 30,
+					"width": 37.5,
+					"height": 26.5,
+					"title": "Room 19",
+					"text": "One leads to the en-suite shower room. The other opens into the walk-in wardrobe."
+				},
+				{
+					"id": "d20",
+					"plan": 1,
+					"x": 12,
+					"y": 74,
+					"width": 38,
+					"height": 26,
+					"title": "Room 20",
+					"text": "The balcony opens off the living and dining area."
+				},
+				{
+					"id": "d21",
+					"plan": 1,
+					"x": 59,
+					"y": 30,
+					"width": 37.5,
+					"height": 26.5,
+					"title": "Room 21",
+					"text": "One leads to the en-suite shower room. The other opens into the walk-in wardrobe."
+				},
+				{
+					"id": "d22",
+					"plan": 1,
+					"x": 12,
+					"y": 74,
+					"width": 38,
+					"height": 26,
+					"title": "Room 22",
+					"text": "The balcony opens off the living and dining area."
+				},
+				{
+					"id": "d23",
+					"plan": 1,
+					"x": 59,
+					"y": 30,
+					"width": 37.5,
+					"height": 26.5,
+					"title": "Room 23",
+					"text": "One leads to the en-suite shower room. The other opens into the walk-in wardrobe."
+				},
+				{
+					"id": "d24",
+					"plan": 1,
+					"x": 12,
+					"y": 74,
+					"width": 38,
+					"height": 26,
+					"title": "Room 24",
+					"text": "The balcony opens off the living and dining area."
+				}
+			],
+			"images": [],
+			"facts": []
+		}
 	}
 }

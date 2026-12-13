@@ -11,7 +11,11 @@
 					"name": "A much longer item name that runs over two or three lines on a phone, to show how it wraps",
 					"price": "From $1,250.00",
 					"description": "A longer passage that runs to three or four sentences, to show how an item holds more text than its defaults give. Long words and short ones all wrap as they should.",
-					"tags": "Print, Digital, A longer badge label, Another"
+					"tags": "Print, Digital, A longer badge label, Another",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-2",
@@ -19,7 +23,11 @@
 					"name": "Item 2",
 					"price": "$20",
 					"description": "A short description.",
-					"tags": ""
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-3",
@@ -27,7 +35,11 @@
 					"name": "Item 3",
 					"price": "$30",
 					"description": "A short description.",
-					"tags": ""
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-4",
@@ -35,7 +47,11 @@
 					"name": "Item 4",
 					"price": "$40",
 					"description": "A short description.",
-					"tags": ""
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-5",
@@ -43,7 +59,11 @@
 					"name": "Item 5",
 					"price": "$50",
 					"description": "A short description.",
-					"tags": ""
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-6",
@@ -51,7 +71,11 @@
 					"name": "Item 6",
 					"price": "$60",
 					"description": "A short description.",
-					"tags": ""
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-7",
@@ -59,7 +83,11 @@
 					"name": "Item 7",
 					"price": "$70",
 					"description": "A short description.",
-					"tags": ""
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			]
 		}
@@ -79,7 +107,11 @@
 					"name": "First",
 					"price": "$10",
 					"description": "Short.",
-					"tags": "Print"
+					"tags": "Print",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-2",
@@ -87,7 +119,11 @@
 					"name": "Second",
 					"price": "$20",
 					"description": "",
-					"tags": ""
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-3",
@@ -95,7 +131,11 @@
 					"name": "Third",
 					"price": "$30",
 					"description": "Short.",
-					"tags": ""
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-4",
@@ -103,7 +143,11 @@
 					"name": "Fourth",
 					"price": "By quote",
 					"description": "Short.",
-					"tags": "Online"
+					"tags": "Online",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			]
 		},
@@ -120,7 +164,11 @@
 					"name": "First item",
 					"price": "$10",
 					"description": "A sentence about it.",
-					"tags": "Print"
+					"tags": "Print",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-2",
@@ -128,7 +176,11 @@
 					"name": "Second item",
 					"price": "$20",
 					"description": "A sentence about it.",
-					"tags": ""
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-3",
@@ -136,7 +188,11 @@
 					"name": "Third item",
 					"price": "$30",
 					"description": "",
-					"tags": ""
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			]
 		}
@@ -150,7 +206,11 @@
 					"name": "First item",
 					"price": "",
 					"description": "A sentence about it.",
-					"tags": ""
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-2",
@@ -158,7 +218,11 @@
 					"name": "Second item",
 					"price": "",
 					"description": "A sentence about it.",
-					"tags": ""
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			]
 		}
@@ -172,7 +236,11 @@
 					"name": "Single issue, print",
 					"price": "$14",
 					"description": "Posted within a week.",
-					"tags": "Print"
+					"tags": "Print",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			]
 		}
@@ -181,13 +249,6 @@
 		"props": {},
 		"variants": {
 			"tone": "inverse"
-		}
-	},
-	"empty": {
-		"props": {
-			"lead": "",
-			"items": [],
-			"note": ""
 		}
 	},
 	"rtl": {
@@ -203,7 +264,11 @@
 					"name": "سنة واحدة رقمية",
 					"price": "٢٤ $",
 					"description": "أربعة أعداد.",
-					"tags": "رقمي"
+					"tags": "رقمي",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-2",
@@ -211,7 +276,11 @@
 					"name": "سنة مطبوعة ورقمية",
 					"price": "٤٨ $",
 					"description": "أربعة أعداد مطبوعة.",
-					"tags": "مطبوع، رقمي"
+					"tags": "مطبوع، رقمي",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-3",
@@ -219,9 +288,1621 @@
 					"name": "عدد واحد مطبوع",
 					"price": "١٤ $",
 					"description": "",
-					"tags": ""
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			]
+		}
+	},
+	"intro-only": {
+		"props": {
+			"lead": "",
+			"items": [],
+			"note": ""
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [],
+			"note": ""
+		}
+	},
+	"order-links": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"category": "Subscriptions",
+					"name": "One year, digital",
+					"price": "$24",
+					"description": "Four issues and the Friday letter, as web pages and a download.",
+					"tags": "Digital",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/order-1"
+					}
+				},
+				{
+					"id": "item-2",
+					"category": "Subscriptions",
+					"name": "One year, print and digital",
+					"price": "$48",
+					"description": "Four printed issues posted to you, with everything in the digital year.",
+					"tags": "Print, Digital",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/order-2"
+					}
+				},
+				{
+					"id": "item-3",
+					"category": "Subscriptions",
+					"name": "Two years, print and digital",
+					"price": "$88",
+					"description": "Eight printed issues, and two years of the Friday letter.",
+					"tags": "Print, Digital",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/order-3"
+					}
+				},
+				{
+					"id": "item-4",
+					"category": "Back issues",
+					"name": "Single issue, print",
+					"price": "$14",
+					"description": "Posted within a week, while stocks last.",
+					"tags": "Print",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/order-4"
+					}
+				},
+				{
+					"id": "item-5",
+					"category": "Back issues",
+					"name": "Single issue, digital",
+					"price": "$6",
+					"description": "A download link by email, in a few minutes.",
+					"tags": "Digital",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/order-5"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "default",
+			"prices": "edge",
+			"tone": "inverse"
+		}
+	},
+	"long-prices": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"category": "Subscriptions",
+					"name": "One year, digital",
+					"price": "CHF 123,456.00, plus delivery outside Switzerland",
+					"description": "Four issues and the Friday letter, as web pages and a download.",
+					"tags": "Digital",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"category": "Subscriptions",
+					"name": "One year, print and digital",
+					"price": "EUR12345678998765432109876543210",
+					"description": "Four printed issues posted to you, with everything in the digital year.",
+					"tags": "Print, Digital",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"category": "Subscriptions",
+					"name": "Two years, print and digital",
+					"price": "Write to us for the school and library rate",
+					"description": "Eight printed issues, and two years of the Friday letter.",
+					"tags": "Print, Digital",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "columns",
+			"prices": "edge",
+			"tone": "default"
+		}
+	},
+	"price-below": {
+		"props": {
+			"items": [
+				{
+					"id": "item-3",
+					"category": "Subscriptions",
+					"name": "Two years, print and digital",
+					"price": "Ask for the rate for schools and libraries",
+					"description": "Eight printed issues, and two years of the Friday letter.",
+					"tags": "Print, Digital",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/libraries"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "default",
+			"prices": "below",
+			"tone": "muted"
+		}
+	},
+	"group-order": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"category": "Subscriptions",
+					"name": "One year, digital",
+					"price": "$24",
+					"description": "Four issues and the Friday letter, as web pages and a download.",
+					"tags": "Digital",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"category": "Back issues",
+					"name": "One year, print and digital",
+					"price": "$48",
+					"description": "Four printed issues posted to you, with everything in the digital year.",
+					"tags": "Print, Digital",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"category": "",
+					"name": "Two years, print and digital",
+					"price": "$88",
+					"description": "Eight printed issues, and two years of the Friday letter.",
+					"tags": "Print, Digital",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"category": " subscriptions ",
+					"name": "Single issue, print",
+					"price": "$14",
+					"description": "Posted within a week, while stocks last.",
+					"tags": "Print",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"category": "BACK ISSUES",
+					"name": "Single issue, digital",
+					"price": "$6",
+					"description": "A download link by email, in a few minutes.",
+					"tags": "Digital",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"heading": ""
+		},
+		"variants": {
+			"layout": "columns",
+			"prices": "edge",
+			"tone": "default"
+		}
+	},
+	"blank-names": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"category": "Subscriptions",
+					"name": " ",
+					"price": "$24",
+					"description": "Four issues and the Friday letter, as web pages and a download.",
+					"tags": "Digital",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"category": "Subscriptions",
+					"name": "One year, print and digital",
+					"price": "$48",
+					"description": "Four printed issues posted to you, with everything in the digital year.",
+					"tags": "Print, Digital",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"category": "Subscriptions",
+					"name": " ",
+					"price": "$88",
+					"description": "Eight printed issues, and two years of the Friday letter.",
+					"tags": "Print, Digital",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"category": "Back issues",
+					"name": " ",
+					"price": "$14",
+					"description": "Posted within a week, while stocks last.",
+					"tags": "Print",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"category": "Back issues",
+					"name": " ",
+					"price": "$6",
+					"description": "A download link by email, in a few minutes.",
+					"tags": "Digital",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "default",
+			"prices": "edge",
+			"tone": "default"
+		}
+	},
+	"blank-rows": {
+		"props": {
+			"items": [
+				{
+					"id": "item-2",
+					"category": "Subscriptions",
+					"name": " ",
+					"price": "$48",
+					"description": "Four printed issues posted to you, with everything in the digital year.",
+					"tags": "Print, Digital",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"note": ""
+		},
+		"variants": {
+			"layout": "default",
+			"prices": "edge",
+			"tone": "default"
+		}
+	},
+	"max-items": {
+		"props": {
+			"items": [
+				{
+					"id": "no-0",
+					"category": "Volume 1",
+					"name": "Issue 1",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-1",
+					"category": "Volume 1",
+					"name": "Issue 2",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-2",
+					"category": "Volume 1",
+					"name": "Issue 3",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-3",
+					"category": "Volume 1",
+					"name": "Issue 4",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-4",
+					"category": "Volume 1",
+					"name": "Issue 5",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-5",
+					"category": "Volume 1",
+					"name": "Issue 6",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-6",
+					"category": "Volume 1",
+					"name": "Issue 7",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-7",
+					"category": "Volume 1",
+					"name": "Issue 8",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-8",
+					"category": "Volume 1",
+					"name": "Issue 9",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-9",
+					"category": "Volume 1",
+					"name": "Issue 10",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-10",
+					"category": "Volume 2",
+					"name": "Issue 11",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-11",
+					"category": "Volume 2",
+					"name": "Issue 12",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-12",
+					"category": "Volume 2",
+					"name": "Issue 13",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-13",
+					"category": "Volume 2",
+					"name": "Issue 14",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-14",
+					"category": "Volume 2",
+					"name": "Issue 15",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-15",
+					"category": "Volume 2",
+					"name": "Issue 16",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-16",
+					"category": "Volume 2",
+					"name": "Issue 17",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-17",
+					"category": "Volume 2",
+					"name": "Issue 18",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-18",
+					"category": "Volume 2",
+					"name": "Issue 19",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-19",
+					"category": "Volume 2",
+					"name": "Issue 20",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-20",
+					"category": "Volume 3",
+					"name": "Issue 21",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-21",
+					"category": "Volume 3",
+					"name": "Issue 22",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-22",
+					"category": "Volume 3",
+					"name": "Issue 23",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-23",
+					"category": "Volume 3",
+					"name": "Issue 24",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-24",
+					"category": "Volume 3",
+					"name": "Issue 25",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-25",
+					"category": "Volume 3",
+					"name": "Issue 26",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-26",
+					"category": "Volume 3",
+					"name": "Issue 27",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-27",
+					"category": "Volume 3",
+					"name": "Issue 28",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-28",
+					"category": "Volume 3",
+					"name": "Issue 29",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-29",
+					"category": "Volume 3",
+					"name": "Issue 30",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-30",
+					"category": "Volume 4",
+					"name": "Issue 31",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-31",
+					"category": "Volume 4",
+					"name": "Issue 32",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-32",
+					"category": "Volume 4",
+					"name": "Issue 33",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-33",
+					"category": "Volume 4",
+					"name": "Issue 34",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-34",
+					"category": "Volume 4",
+					"name": "Issue 35",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-35",
+					"category": "Volume 4",
+					"name": "Issue 36",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-36",
+					"category": "Volume 4",
+					"name": "Issue 37",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-37",
+					"category": "Volume 4",
+					"name": "Issue 38",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-38",
+					"category": "Volume 4",
+					"name": "Issue 39",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-39",
+					"category": "Volume 4",
+					"name": "Issue 40",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-40",
+					"category": "Volume 5",
+					"name": "Issue 41",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-41",
+					"category": "Volume 5",
+					"name": "Issue 42",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-42",
+					"category": "Volume 5",
+					"name": "Issue 43",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-43",
+					"category": "Volume 5",
+					"name": "Issue 44",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-44",
+					"category": "Volume 5",
+					"name": "Issue 45",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-45",
+					"category": "Volume 5",
+					"name": "Issue 46",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-46",
+					"category": "Volume 5",
+					"name": "Issue 47",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-47",
+					"category": "Volume 5",
+					"name": "Issue 48",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-48",
+					"category": "Volume 5",
+					"name": "Issue 49",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-49",
+					"category": "Volume 5",
+					"name": "Issue 50",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-50",
+					"category": "Volume 6",
+					"name": "Issue 51",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-51",
+					"category": "Volume 6",
+					"name": "Issue 52",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-52",
+					"category": "Volume 6",
+					"name": "Issue 53",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-53",
+					"category": "Volume 6",
+					"name": "Issue 54",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-54",
+					"category": "Volume 6",
+					"name": "Issue 55",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-55",
+					"category": "Volume 6",
+					"name": "Issue 56",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-56",
+					"category": "Volume 6",
+					"name": "Issue 57",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-57",
+					"category": "Volume 6",
+					"name": "Issue 58",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-58",
+					"category": "Volume 6",
+					"name": "Issue 59",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-59",
+					"category": "Volume 6",
+					"name": "Issue 60",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-60",
+					"category": "Volume 7",
+					"name": "Issue 61",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-61",
+					"category": "Volume 7",
+					"name": "Issue 62",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-62",
+					"category": "Volume 7",
+					"name": "Issue 63",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-63",
+					"category": "Volume 7",
+					"name": "Issue 64",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-64",
+					"category": "Volume 7",
+					"name": "Issue 65",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-65",
+					"category": "Volume 7",
+					"name": "Issue 66",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-66",
+					"category": "Volume 7",
+					"name": "Issue 67",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-67",
+					"category": "Volume 7",
+					"name": "Issue 68",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-68",
+					"category": "Volume 7",
+					"name": "Issue 69",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-69",
+					"category": "Volume 7",
+					"name": "Issue 70",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-70",
+					"category": "Volume 8",
+					"name": "Issue 71",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-71",
+					"category": "Volume 8",
+					"name": "Issue 72",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-72",
+					"category": "Volume 8",
+					"name": "Issue 73",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-73",
+					"category": "Volume 8",
+					"name": "Issue 74",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-74",
+					"category": "Volume 8",
+					"name": "Issue 75",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-75",
+					"category": "Volume 8",
+					"name": "Issue 76",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-76",
+					"category": "Volume 8",
+					"name": "Issue 77",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-77",
+					"category": "Volume 8",
+					"name": "Issue 78",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-78",
+					"category": "Volume 8",
+					"name": "Issue 79",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-79",
+					"category": "Volume 8",
+					"name": "Issue 80",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-80",
+					"category": "Volume 9",
+					"name": "Issue 81",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-81",
+					"category": "Volume 9",
+					"name": "Issue 82",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-82",
+					"category": "Volume 9",
+					"name": "Issue 83",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-83",
+					"category": "Volume 9",
+					"name": "Issue 84",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-84",
+					"category": "Volume 9",
+					"name": "Issue 85",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-85",
+					"category": "Volume 9",
+					"name": "Issue 86",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-86",
+					"category": "Volume 9",
+					"name": "Issue 87",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-87",
+					"category": "Volume 9",
+					"name": "Issue 88",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-88",
+					"category": "Volume 9",
+					"name": "Issue 89",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-89",
+					"category": "Volume 9",
+					"name": "Issue 90",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-90",
+					"category": "Volume 10",
+					"name": "Issue 91",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-91",
+					"category": "Volume 10",
+					"name": "Issue 92",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-92",
+					"category": "Volume 10",
+					"name": "Issue 93",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-93",
+					"category": "Volume 10",
+					"name": "Issue 94",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-94",
+					"category": "Volume 10",
+					"name": "Issue 95",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-95",
+					"category": "Volume 10",
+					"name": "Issue 96",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-96",
+					"category": "Volume 10",
+					"name": "Issue 97",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-97",
+					"category": "Volume 10",
+					"name": "Issue 98",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-98",
+					"category": "Volume 10",
+					"name": "Issue 99",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "no-99",
+					"category": "Volume 10",
+					"name": "Issue 100",
+					"price": "$12",
+					"description": "",
+					"tags": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "columns",
+			"prices": "edge",
+			"tone": "default"
+		}
+	},
+	"word-breaks": {
+		"props": {
+			"items": [
+				{
+					"id": "item-3",
+					"category": "Wochenendausgabenjahresabonnement",
+					"name": "Wochenendausgabenjahresabonnement",
+					"price": "$88",
+					"description": "Eight printed issues, and two years of the Friday letter.",
+					"tags": "Wochenendausgabenjahresabonnement, Printed",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/example"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "default",
+			"prices": "edge",
+			"tone": "default"
+		}
+	},
+	"category-3": {
+		"props": {},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:categoryShare": 3
+				}
+			}
+		}
+	},
+	"category-6": {
+		"props": {},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:categoryShare": 6
+				}
+			}
+		}
+	},
+	"chinese": {
+		"lang": "zh",
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"note": "",
+			"items": [
+				{
+					"id": "item-3",
+					"category": "纸质版",
+					"name": "年度订阅",
+					"price": "人民币四百元",
+					"description": "包括四期和邮费。",
+					"tags": "印刷、邮寄，电子版",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/paper"
+					}
+				}
+			]
+		},
+		"variants": {
+			"prices": "below",
+			"tone": "inverse"
 		}
 	}
 }

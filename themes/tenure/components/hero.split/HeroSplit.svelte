@@ -12,12 +12,12 @@
 	 * content lies along the photograph's foot, the heading at its start and the rest beside it, so the picture shows whole. On phones the photograph is a band
 	 * and the panel stands forward of its foot; with no photograph the panel's words stand alone on its own ground.
 	 *
-	 * Up to two more photographs can crossfade slowly behind the panel (one every ten seconds, over two). They wait
+	 * Up to two more photographs can crossfade slowly behind the panel (over two seconds, ten or fifteen seconds apart). They wait
 	 * until the first has loaded, stand still in the editor, for visitors who ask for less motion and without scripts,
 	 * and a visible button pauses them (WCAG 2.2.2). Keyboard focus moving into the panel, the button included, stops
 	 * them too; only the button starts them again, and its name says what it will do (Pause or Play).
 	 *
-	 * The tone is the plaque's own material: deep (the theme's dark ground), linen or ivory. The panel carries the tone
+	 * The tone is the plaque's own material: deep (the theme's dark ground), linen or paper. The panel carries the tone
 	 * class itself, so its links and buttons take that ground's colours from the theme.
 	 */
 	import { onMount } from 'svelte';
@@ -37,6 +37,7 @@
 		secondaryLink = null,
 		image = { src: null, alt: '' },
 		routes = [],
+		photographs = 'ten',
 		moreImages = [],
 		pauseLabel = 'Pause the photographs',
 		playLabel = 'Play the photographs',
@@ -54,17 +55,27 @@
 		class: className = ''
 	} = $props();
 
-	const INTERVAL = 10000;
+	const interval = $derived(photographs === 'fifteen' ? 15000 : 10000);
 	/** How long a photograph takes to fade in (the transition below). */
 	const FADE = 2000;
 	const tone = $derived(['inverse', 'muted', 'default'].includes(variant_tone) ? variant_tone : 'inverse');
-	const stance = $derived(['standing', 'column', 'band', 'statement', 'doors', 'laid'].includes(variant_stance) ? variant_stance : 'standing');
-	/** The heading crosses the page above the stage rather than standing in the panel. */
-	const headed = $derived(stance === 'statement' || stance === 'doors' || stance === 'laid');
 	const ways = $derived((Array.isArray(routes) ? routes : []).filter((route) => has(route?.label)));
 	const hasPhoto = $derived(has(image));
-	/** The photographs that take turns: the first, then the others that have a picture. */
-	const slides = $derived(hasPhoto ? [image, ...moreImages.filter((item) => has(item?.image)).map((item) => item.image)] : []);
+	// Without doors to open or a picture to stand a band on, use the ordinary plaque.
+	const stance = $derived.by(() => {
+		if (variant_stance === 'doors' && !ways.length) return 'standing';
+		if (variant_stance === 'band' && !hasPhoto) return 'standing';
+		return ['standing', 'column', 'band', 'statement', 'doors', 'laid'].includes(variant_stance) ? variant_stance : 'standing';
+	});
+	const headed = $derived(stance === 'statement' || stance === 'doors' || stance === 'laid');
+	const hasActions = $derived((has(primaryLabel) && (so_editing || has(primaryLink))) || (has(secondaryLabel) && (so_editing || has(secondaryLink))));
+	const hasPanel = $derived((!headed && (has(eyebrow) || has(heading))) || has(lead) || hasActions || ways.length > 0);
+	// A cleared main picture leaves the page type-led. The other pictures stay available in the editor.
+	const slides = $derived.by(() => {
+		if (!hasPhoto) return [];
+		if (photographs === 'still' || !Array.isArray(moreImages)) return [image];
+		return [image, ...moreImages.filter((item) => has(item?.image)).map((item) => item.image)];
+	});
 
 	let reduced = $state(true);
 	let started = $state(false);
@@ -75,6 +86,9 @@
 	const rotates = $derived(slides.length > 1 && !reduced && !so_editing);
 	/** Photographs that may take turns once the page runs: the control's row is kept from the first paint, so nothing moves. */
 	const gallery = $derived(slides.length > 1 && !so_editing);
+	const controlLabel = $derived(playing ? (has(pauseLabel) ? pauseLabel : 'Pause the photographs') : (has(playLabel) ? playLabel : 'Play the photographs'));
+	// On a column the visible part of the image runs only as far as the plaque. Crop to that space.
+	const columnPicture = $derived(stance === 'column' && hasPhoto && (hasPanel || gallery));
 	// The clock starts with the page, so the first change comes after one interval; the other photographs load at 3s.
 	const moving = $derived(rotates && playing);
 
@@ -104,7 +118,7 @@
 			// fades too, the way back to the first included.
 			window.clearTimeout(release);
 			release = window.setTimeout(() => (previous = current), FADE + 100);
-		}, INTERVAL);
+		}, interval);
 		return () => {
 			window.clearInterval(timer);
 			window.clearTimeout(release);
@@ -112,7 +126,7 @@
 	});
 
 	$effect(() => {
-		if (so_editing) current = previous = 0;
+		if (so_editing || current >= slides.length) current = previous = 0;
 	});
 
 	function onFocusIn(event) {
@@ -136,55 +150,79 @@
 	{/if}
 {/snippet}
 
+{#snippet slidesInFrame()}
+	{#each slides as slide, index (index)}
+		{#if index === 0 || (rotates && started)}
+			<SoImage
+				image={slide}
+				aria-hidden={index > 0 ? 'true' : undefined}
+				eager={index === 0 && so_eager}
+				sizes={columnPicture ? '(min-width: 768px) 66vw, 100vw' : '100vw'}
+				frame={index === 0 ? so_px?.media : undefined}
+				class={[
+					'hero__media',
+					slide.width > 0 && slide.height > slide.width && 'hero__media--portrait',
+					index === current && 'hero__media--current',
+					index === previous && index !== current && 'hero__media--previous',
+					so_o?.media
+				]}
+			/>
+		{/if}
+	{/each}
+{/snippet}
+
 {#snippet box()}
 	<div class={['hero__container', so_o?.container]}>
-	<div class={['hero__panel', `hero__panel--tone-${tone}`, so_o?.content]}>
-		{#if (!headed && has(eyebrow)) || gallery}
-			<div class={['hero__top', gallery && 'hero__top--gallery', rotates && 'hero__top--control']}>
-				{#if !headed}{@render words()}{/if}
-				{#if rotates}
-					<button
-						type="button"
-						class="hero__control"
-						data-hero-control
-						aria-label={playing ? pauseLabel : playLabel}
-						onclick={() => (playing = !playing)}
-					>
-						{#if playing}
-							<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 3.5v9M11 3.5v9" /></svg>
-						{:else}
-							<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5.5 3.5l7 4.5-7 4.5z" /></svg>
-						{/if}
-					</button>
-				{/if}
-			</div>
+		{#if columnPicture}
+			<figure class="hero__figure">{@render slidesInFrame()}</figure>
 		{/if}
-		{#if !headed}{@render title()}{/if}
-		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
-		{#if ways.length}
-			<ul role="list" class={['hero__routes', so_o?.routes]}>
-				{#each routes as route (route.id)}
-					{#if has(route.label)}
-						<li class={['hero__route', so_o?.route]}>
-							<SoLink link={route.link} appearance="plain" class="hero__route-link"><span data-so-text={so_text?.('routes.label', route.id)}>{route.label}</span></SoLink>
-							{#if has(route.text)}<p data-so-text={so_text?.('routes.text', route.id)} class="hero__route-text">{route.text}</p>{/if}
-						</li>
+		<div class={['hero__panel', `hero__panel--tone-${tone}`, so_o?.content]}>
+			{#if (!headed && has(eyebrow)) || gallery}
+				<div class={['hero__top', gallery && 'hero__top--gallery', rotates && 'hero__top--control']}>
+					{#if !headed}{@render words()}{/if}
+					{#if rotates}
+						<button
+							type="button"
+							class="hero__control"
+							data-hero-control
+							aria-label={controlLabel}
+							onclick={() => (playing = !playing)}
+						>
+							{#if playing}
+								<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 3.5v9M11 3.5v9" /></svg>
+							{:else}
+								<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5.5 3.5l7 4.5-7 4.5z" /></svg>
+							{/if}
+						</button>
 					{/if}
-				{/each}
-			</ul>
-		{/if}
-		{#if has(primaryLabel) || has(secondaryLabel)}
-			<div class={['hero__actions', so_o?.actions]}>
-				{#if has(primaryLabel)}
-					<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
-				{/if}
-				{#if has(secondaryLabel)}
-					<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="text" class={['hero__action', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
-				{/if}
-			</div>
-		{/if}
+				</div>
+			{/if}
+			{#if !headed}{@render title()}{/if}
+			{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
+			{#if ways.length}
+				<ul role="list" class={['hero__routes', so_o?.routes]}>
+					{#each routes as route (route.id)}
+						{#if has(route.label)}
+							<li class={['hero__route', so_o?.route]}>
+								<SoLink link={route.link} appearance="plain" class="hero__route-link"><span data-so-text={so_text?.('routes.label', route.id)}>{route.label}</span></SoLink>
+								{#if has(route.text)}<p data-so-text={so_text?.('routes.text', route.id)} class="hero__route-text">{route.text}</p>{/if}
+							</li>
+						{/if}
+					{/each}
+				</ul>
+			{/if}
+			{#if hasActions}
+				<div class={['hero__actions', so_o?.actions]}>
+					{#if has(primaryLabel)}
+						<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
+					{/if}
+					{#if has(secondaryLabel)}
+						<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="text" class={['hero__action', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
+					{/if}
+				</div>
+			{/if}
+		</div>
 	</div>
-</div>
 {/snippet}
 
 <section
@@ -210,27 +248,18 @@
 		</div>
 	{/if}
 	<div class={['hero__stage', so_o?.stage]}>
-		{#if hasPhoto}
-			<figure class={['hero__figure', so_o?.figure, stance === 'laid' && so_o?.laidPicture]} aria-hidden={slides.length > 1 ? 'true' : undefined}>
-				{#each slides as slide, index (index)}
-					{#if index === 0 || (rotates && started)}
-						<SoImage
-							image={slide}
-							eager={index === 0 && so_eager}
-							sizes="100vw"
-							frame={index === 0 ? so_px?.media : undefined}
-							class={[
-								'hero__media',
-								index === current && 'hero__media--current',
-								index === previous && index !== current && 'hero__media--previous',
-								so_o?.media
-							]}
-						/>
-					{/if}
-				{/each}
+		{#if hasPhoto && !columnPicture}
+			<figure class={['hero__figure', so_o?.figure, stance === 'laid' && so_o?.laidPicture]}>
+				{@render slidesInFrame()}
 			</figure>
 		{/if}
-		{#if stance === 'doors' && hasPhoto}<div class={['hero__doors', so_o?.doorsColumn]}>{@render box()}</div>{:else}{@render box()}{/if}
+		{#if hasPanel || gallery}
+			{#if stance === 'doors' && hasPhoto}
+				<div class={['hero__doors', so_o?.doorsColumn]}>{@render box()}</div>
+			{:else}
+				{@render box()}
+			{/if}
+		{/if}
 	</div>
 </section>
 
@@ -272,6 +301,7 @@
 		position: relative;
 		margin: 0;
 		aspect-ratio: 4 / 3;
+		isolation: isolate;
 		overflow: hidden;
 	}
 	:where(.hero__figure) :global(.hero__media) {
@@ -284,7 +314,7 @@
 		object-position: 85% 55%;
 		opacity: 0;
 	}
-	:where(.hero--layout-plaque-end .hero__figure) :global(.hero__media) {
+	:where(.hero--layout-plaque-end:dir(ltr) .hero__figure, .hero--layout-default:dir(rtl) .hero__figure) :global(.hero__media) {
 		object-position: 15% 45%;
 	}
 	:where(.hero__figure) :global(.hero__media:where(.hero__media--current, .hero__media--previous)) {
@@ -429,6 +459,9 @@
 		line-height: var(--so-text-lead-line-height);
 		letter-spacing: var(--so-text-lead-tracking);
 	}
+	:where(.hero__panel) > :is(.hero__lead, .hero__actions):where(:first-child) {
+		margin-block-start: 0;
+	}
 	/* The routes: a ledger inside the plaque, each a serif line that leads somewhere, the whole row its target. */
 	.hero__routes {
 		display: grid;
@@ -449,6 +482,10 @@
 		border-block-end: 1px solid color-mix(in srgb, currentColor 24%, transparent);
 	}
 	:where(.hero__route) :global(.hero__route-link) {
+		--hero-inset: max(0px, (2.75rem - 1lh) / 2);
+		min-height: 2.75rem;
+		margin-block: calc(-1 * var(--hero-inset));
+		padding-block: var(--hero-inset);
 		display: flex;
 		align-items: baseline;
 		justify-content: space-between;
@@ -456,19 +493,19 @@
 		color: inherit;
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
-		font-weight: var(--so-text-h3-weight);
+		font-weight: var(--so-text-display-weight);
 		line-height: var(--so-text-h3-line-height);
 		letter-spacing: var(--so-text-h3-tracking);
 		text-decoration: none;
 		text-decoration-thickness: 1px;
 		text-underline-offset: 0.18em;
 	}
-	:where(.hero__route) :global(.hero__route-link::before) {
+	:where(.hero__route) :global(a.hero__route-link::before) {
 		content: '';
 		position: absolute;
 		inset: 0;
 	}
-	:where(.hero__route) :global(.hero__route-link::after) {
+	:where(.hero__route) :global(a.hero__route-link::after) {
 		content: '\2192';
 		content: '\2192' / '';
 		flex: none;
@@ -476,7 +513,7 @@
 		font-family: var(--so-font-body);
 		font-size: 0.8em;
 	}
-	:where(.hero__route:dir(rtl)) :global(.hero__route-link::after) {
+	:where(.hero__route:dir(rtl)) :global(a.hero__route-link::after) {
 		content: '\2190';
 		content: '\2190' / '';
 	}
@@ -489,12 +526,11 @@
 		border-radius: var(--so-radius-sm);
 	}
 	@media (hover: hover) {
-		/* design-lint-allow selector-weight: the theme's plain link underlines itself whole on hover, the arrow at the row's end with it */
-		.hero__route :global(.hero__route-link:hover) {
+		:where(.hero__route) :global(a.hero__route-link:where(:hover)) {
 			text-decoration: none;
 		}
 		/* Under the words alone, never the arrow at the row's end. */
-		:where(.hero__route:hover) :global(.hero__route-link > span) {
+		:where(.hero__route:hover) :global(a.hero__route-link > span) {
 			text-decoration-line: underline;
 			text-decoration-thickness: 1px;
 			text-underline-offset: 0.18em;
@@ -542,7 +578,7 @@
 			padding-inline: 0;
 		}
 		/* With no photograph the panel is the whole opening: the section's own air above and below, and no engraved line. */
-		.hero__panel:where(.hero:not(.hero--photo, .hero--stance-statement, .hero--stance-doors) .hero__panel) {
+		.hero__panel:where(.hero:not(.hero--photo, .hero--stance-statement, .hero--stance-doors, .hero--stance-laid) .hero__panel) {
 			padding: var(--so-space-3xl) var(--so-container-gutter);
 			outline: 0;
 		}
@@ -564,14 +600,6 @@
 		/* Standing, the panel covers the picture's foot: a little more height shows what the people are doing. */
 		.hero__figure:where(.hero--photo.hero--stance-standing .hero__figure) {
 			aspect-ratio: 3 / 2;
-		}
-		/* A column's photograph has its people on the far side: drawn closer, so they fill a phone's band. */
-		:where(.hero--stance-column .hero__figure) :global(.hero__media) {
-			transform: scale(1.3);
-			transform-origin: 100% 35%;
-		}
-		:where(.hero--stance-column.hero--layout-plaque-end .hero__figure) :global(.hero__media) {
-			transform-origin: 0% 35%;
 		}
 		.hero__statement {
 			padding-block: var(--so-space-xl) var(--so-space-lg);
@@ -601,7 +629,7 @@
 			grid-column: 1 / span 7;
 			align-self: end;
 		}
-		:where(.hero--layout-plaque-end) .hero__panel {
+		:where(.hero--layout-plaque-end:not(.hero--stance-band)) .hero__panel {
 			grid-column: 6 / -1;
 		}
 		/* The stage ends on a laptop's first screen under the theme's header, and grows with a taller one; a long heading
@@ -753,7 +781,10 @@
 		/* Beside a tall column the picture keeps half the page, clear of the faces in it. */
 		.hero__panel:where(.hero--photo.hero--stance-column .hero__panel) {
 			--so-space-plaque: var(--so-space-lg);
-			grid-column-end: span 6;
+			grid-column: 1 / span 6;
+		}
+		.hero__panel:where(.hero--photo.hero--stance-column.hero--layout-plaque-end .hero__panel) {
+			grid-column: 7 / -1;
 		}
 		.hero__stage:where(.hero--photo.hero--stance-column .hero__stage) {
 			min-height: 35rem;
@@ -787,18 +818,57 @@
 		.hero__heading:where(.hero--stance-band .hero__heading) {
 			font-size: calc(var(--so-text-display-size) * 1.14);
 		}
-		:where(.hero--layout-plaque-end) .hero__panel {
+		:where(.hero--layout-plaque-end:not(.hero--stance-band)) .hero__panel {
 			grid-column: calc(13 - var(--hero-split)) / -1;
+		}
+	}
+
+	/* Full-height column. The photograph starts at the plaque edge and bleeds to the other edge of
+	   the viewport. A narrow portrait keeps its face in the open column even as the plaque is resized. */
+	:where(.hero--stance-column .hero__figure) :global(.hero__media) {
+		object-position: 50% 42%;
+	}
+	:where(.hero__figure) :global(.hero__media--portrait) {
+		object-position: 50% 27%;
+	}
+	@media (max-width: 767.98px) {
+		.hero__figure:where(.hero__container > .hero__figure) {
+			margin-inline: calc(-1 * var(--so-space-sm));
+		}
+		.hero__panel:where(.hero__figure + .hero__panel) {
+			position: relative;
+		}
+	}
+	@media (min-width: 768px) {
+		.hero__container:where(.hero--stance-column .hero__container) {
+			container-type: inline-size;
+		}
+		.hero__figure:where(.hero__container > .hero__figure) {
+			--hero-bleed: calc((100cqi - 100vw) / 2);
+			grid-column: calc(var(--hero-split) + 1) / -1;
+			inset-inline: calc(-1 * var(--so-grid-gutter)) var(--hero-bleed);
+		}
+		.hero__figure:where(.hero--layout-plaque-end .hero__container > .hero__figure) {
+			grid-column: 1 / calc(13 - var(--hero-split));
+			inset-inline: var(--hero-bleed) calc(-1 * var(--so-grid-gutter));
+		}
+	}
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		.hero__figure:where(.hero__container > .hero__figure) {
+			grid-column: 7 / -1;
+		}
+		.hero__figure:where(.hero--layout-plaque-end .hero__container > .hero__figure) {
+			grid-column: 1 / 7;
 		}
 	}
 
 	/* Nothing stands beside the words now, so they start at the page's edge whichever side the plaque was on, and any
 	   routes take the other half. */
 	@media (min-width: 768px) {
-		.hero__panel:where(.hero:not(.hero--photo, .hero--stance-statement, .hero--stance-doors) .hero__panel) {
+		.hero__panel:where(.hero:not(.hero--photo, .hero--stance-statement, .hero--stance-doors, .hero--stance-laid) .hero__panel) {
 			grid-column: 1 / span 7;
 		}
-		.hero__panel:where(.hero:not(.hero--photo, .hero--stance-statement, .hero--stance-doors) .hero__panel:has(.hero__routes)) {
+		.hero__panel:where(.hero:not(.hero--photo, .hero--stance-statement, .hero--stance-doors, .hero--stance-laid) .hero__panel:has(.hero__routes)) {
 			grid-column: 1 / -1;
 			display: grid;
 			grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -806,7 +876,7 @@
 			/* The last row takes what the routes need beyond the words, so the words keep their own spacing. */
 			grid-template-rows: repeat(4, auto) 1fr;
 		}
-		.hero__routes:where(.hero:not(.hero--photo, .hero--stance-statement, .hero--stance-doors) .hero__routes) {
+		.hero__routes:where(.hero:not(.hero--photo, .hero--stance-statement, .hero--stance-doors, .hero--stance-laid) .hero__routes) {
 			grid-column: 2;
 			grid-row: 1 / span 5;
 			align-self: start;
@@ -817,7 +887,7 @@
 
 	/* Doors: the theme's deep ground, the heading across it, and each route a panel of its own: the choice is the page. */
 	.hero:where(.hero--stance-doors) {
-		padding-block-end: var(--so-space-2xl);
+		padding-block: 0 var(--so-space-2xl);
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
@@ -847,6 +917,9 @@
 		margin-block-start: 0;
 		border-block-start: 0;
 	}
+	.hero__routes:where(.hero--stance-doors .hero__lead + .hero__routes) {
+		margin-block-start: var(--so-space-lg);
+	}
 	.hero__route:where(.hero--stance-doors .hero__route) {
 		--so-surface-ink: var(--so-color-text);
 		--so-surface-ink-secondary: initial;
@@ -865,7 +938,7 @@
 	:where(.hero--stance-doors .hero__route) :global(.hero__route-link) {
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
-		font-weight: var(--so-text-h2-weight);
+		font-weight: var(--so-text-display-weight);
 		line-height: var(--so-text-h2-line-height);
 		letter-spacing: var(--so-text-h2-tracking);
 		text-wrap: balance;
@@ -885,7 +958,7 @@
 		margin: var(--so-space-sm) var(--so-container-gutter) 0;
 	}
 	@media (hover: hover) {
-		.hero__route:where(.hero--stance-doors .hero__route:hover) {
+		.hero__route:where(.hero--stance-doors .hero__route:hover:has(:global(a))) {
 			background-color: var(--so-color-surface);
 		}
 	}
@@ -904,12 +977,15 @@
 			grid-column: 1 / -1;
 			align-self: stretch;
 		}
+		/* Five doors need more than a fifth of a tablet apiece. The last row shares its space too. */
 		.hero__routes:where(.hero--stance-doors .hero__routes) {
-			grid-auto-flow: column;
-			grid-auto-columns: minmax(0, 1fr);
+			display: flex;
+			flex-wrap: wrap;
 			column-gap: var(--so-grid-gutter);
 		}
 		.hero__route:where(.hero--stance-doors .hero__route) {
+			flex: 1 1 max(18rem, 30%);
+			min-width: 0;
 			min-height: clamp(16rem, 37svh, 21rem);
 			padding: var(--so-space-xl);
 		}
@@ -948,7 +1024,7 @@
 		}
 		/* Beside the photograph the doors stand one over the other, each read in one sweep to its arrow. */
 		.hero__routes:where(.hero--photo.hero--stance-doors .hero__routes) {
-			grid-auto-flow: row;
+			display: grid;
 			gap: var(--so-space-md);
 		}
 		.hero__route:where(.hero--photo.hero--stance-doors .hero__route) {
@@ -1011,6 +1087,7 @@
 
 	/* Laid: the heading, the photograph from edge to edge, and the routes sharing its foot, each half the page. */
 	.hero:where(.hero--stance-laid) {
+		padding-block: 0;
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
@@ -1098,7 +1175,7 @@
 	:where(.hero--stance-laid .hero__route) :global(.hero__route-link) {
 		font-family: var(--so-text-h2-family);
 		font-size: calc(var(--so-text-h3-size) * 1.25);
-		font-weight: var(--so-text-h2-weight);
+		font-weight: var(--so-text-display-weight);
 		line-height: var(--so-text-h2-line-height);
 		letter-spacing: var(--so-text-h2-tracking);
 		text-wrap: balance;
@@ -1113,7 +1190,7 @@
 		line-height: var(--so-text-body-line-height);
 	}
 	@media (hover: hover) {
-		.hero__route:where(.hero--stance-laid .hero__route:hover) {
+		.hero__route:where(.hero--stance-laid .hero__route:hover:has(:global(a))) {
 			background-color: var(--so-color-surface);
 		}
 	}
@@ -1127,12 +1204,16 @@
 			min-height: 14rem;
 		}
 		.hero__routes:where(.hero--stance-laid .hero__routes) {
-			grid-auto-columns: minmax(0, 1fr);
-			grid-auto-flow: column;
-			grid-template-columns: none;
+			display: flex;
+			flex-wrap: wrap;
 		}
 		.hero__route:where(.hero--stance-laid .hero__route) {
+			flex: 1 1 max(19rem, 30%);
+			min-width: 0;
 			padding-block: var(--so-space-lg);
+		}
+		.hero__route:where(.hero__routes:has(> :nth-child(4):last-child) .hero__route) {
+			flex-basis: 40%;
 		}
 		/* Two routes are wide enough to give way to the content's edges; three or more keep their own. */
 		.hero__route:where(.hero--stance-laid .hero__route:first-child:nth-last-child(-n + 2)) {

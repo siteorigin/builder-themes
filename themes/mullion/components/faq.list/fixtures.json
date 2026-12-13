@@ -852,5 +852,879 @@
 				}
 			}
 		}
+	},
+	"columns": {
+		"variants": {
+			"layout": "columns",
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "Visiting the print room",
+			"lead": "",
+			"items": [
+				{
+					"id": "q-1",
+					"question": "When can I visit?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The studio opens by appointment on Thursdays and Saturdays."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "q-2",
+					"question": "How do I find you?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Follow the canal to the last red door before the bridge. The workshop is at the back of the yard."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "q-3",
+					"question": "Can I bring a friend?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Please tell us how many people to expect."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"visiting": {
+		"variants": {
+			"layout": "default",
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "Before a studio visit",
+			"lead": "The workshop is in the old dye house.",
+			"items": [
+				{
+					"id": "q-1",
+					"question": "When can I visit?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The studio opens by appointment on Thursdays and Saturdays."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "q-2",
+					"question": "How do I find you?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Follow the canal to the last red door before the bridge. The workshop is at the back of the yard."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "q-3",
+					"question": "Can I bring a friend?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Please tell us how many people to expect."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "q-4",
+					"question": "Is the studio step free?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Use the side door into the yard. There is one low threshold at the entrance to the workshop."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "q-5",
+					"question": "How long is a visit?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Allow an hour for the studio and the print room."
+								}
+							]
+						}
+					]
+				}
+			],
+			"openFirst": true,
+			"singleOpen": true
+		}
+	},
+	"thirty-answers": {
+		"variants": {
+			"layout": "columns"
+		},
+		"props": {
+			"heading": "In the studio and at the press",
+			"lead": "",
+			"items": [
+				{
+					"id": "q-1",
+					"question": "When can I visit?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The studio opens by appointment on Thursdays and Saturdays."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "q-2",
+					"question": "How do I find you?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Follow the canal to the last red door before the bridge. The workshop is at the back of the yard."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "q-3",
+					"question": "Can I bring a friend?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Please tell us how many people to expect."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "q-4",
+					"question": "Is the studio step free?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Use the side door into the yard. There is one low threshold at the entrance to the workshop."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "q-5",
+					"question": "How long is a visit?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Allow an hour for the studio and the print room."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "q-6",
+					"question": "Where can I leave a bicycle?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The racks are under the window by the yard gate."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "q-7",
+					"question": "May I take photographs?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Ask first. A few pieces are still under wraps for an exhibition."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "q-8",
+					"question": "Do you run workshops?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A small group meets at the press on the first Saturday of each month."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "q-9",
+					"question": "What should I bring?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Bring a pencil, a sketchbook and a folder for the print you take home."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "q-10",
+					"question": "Do I need experience?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The first session begins with a demonstration of the press."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "q-11",
+					"question": "What will we print?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A small landscape in two colours, using the view from the studio window."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "q-12",
+					"question": "Is there a lunch break?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We stop at one. There is a table in the yard and a café over the bridge."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "q-13",
+					"question": "Can I see a particular print?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Send its title before your visit so we can take it out of the drawer."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "q-14",
+					"question": "Can we compare two sizes?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. We can put a sheet of each size on the same wall."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "q-15",
+					"question": "Do the stated sizes include the border?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We give both the printed area and the full sheet size."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "q-16",
+					"question": "What paper do you use?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Most of the work is printed on an uncoated cotton sheet."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "q-17",
+					"question": "Will the colour match my screen?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A screen gives off light. The paper reflects it. Ask to see a proof if the colour matters in a particular room."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "q-18",
+					"question": "How are the prints signed?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "In pencil below the image, with the date on the back."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "q-19",
+					"question": "What is a proof?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A print taken while we are adjusting the plates and inks."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "q-20",
+					"question": "Do the prints come framed?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We send the sheet flat, ready for a framer."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "q-21",
+					"question": "Can I collect an order?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Agree a time with us before travelling."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "q-22",
+					"question": "How do you pack the work?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Each sheet sits between two boards with a layer of tissue against the image."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "q-23",
+					"question": "Can a print go straight to a framer?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Send the workshop address and the name on the job."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "q-24",
+					"question": "Can you include a note?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Send the words you would like handwritten on a card."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "q-25",
+					"question": "Do you lend pieces for exhibitions?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Write with the venue, proposed dates and a list of works."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "q-26",
+					"question": "Do you take commissions?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We consider a few each year. Begin with the subject and where the work will hang."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "q-27",
+					"question": "Can you work from photographs?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. A few views from different positions are useful."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "q-28",
+					"question": "Will I see a drawing first?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We begin with pencil studies at a small scale and choose one together."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "q-29",
+					"question": "Do you work with publishers?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Include the format, print run and dates with the proposed brief."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "q-30",
+					"question": "Where can I see work in progress?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The last room in the studio holds recent proofs and colour trials."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"whole-picture": {
+		"variants": {
+			"layout": "picture",
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "Looking at a print",
+			"lead": "",
+			"items": [
+				{
+					"id": "q-13",
+					"question": "Can I see a particular print?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Send its title before your visit so we can take it out of the drawer."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "q-14",
+					"question": "Can we compare two sizes?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. We can put a sheet of each size on the same wall."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "q-15",
+					"question": "Do the stated sizes include the border?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We give both the printed area and the full sheet size."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "q-16",
+					"question": "What paper do you use?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Most of the work is printed on an uncoated cotton sheet."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "q-17",
+					"question": "Will the colour match my screen?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A screen gives off light. The paper reflects it. Ask to see a proof if the colour matters in a particular room."
+								}
+							]
+						}
+					]
+				}
+			],
+			"image": {
+				"assetId": "@media:ac-tide-2",
+				"alt": "White gulls above a steep chalk cliff"
+			},
+			"caption": "Chalk coast, linocut on paper.",
+			"imageFit": "contain",
+			"openFirst": true
+		}
+	},
+	"missing-picture": {
+		"variants": {
+			"layout": "picture"
+		},
+		"props": {
+			"heading": "Your first workshop",
+			"lead": "",
+			"items": [
+				{
+					"id": "q-8",
+					"question": "Do you run workshops?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A small group meets at the press on the first Saturday of each month."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "q-9",
+					"question": "What should I bring?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Bring a pencil, a sketchbook and a folder for the print you take home."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "q-10",
+					"question": "Do I need experience?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The first session begins with a demonstration of the press."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "q-11",
+					"question": "What will we print?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A small landscape in two colours, using the view from the studio window."
+								}
+							]
+						}
+					]
+				}
+			],
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"caption": "The old caption should leave with the picture."
+		}
+	},
+	"uneven-answers": {
+		"variants": {
+			"layout": "labels"
+		},
+		"props": {
+			"heading": "Seeing a proof",
+			"lead": "",
+			"items": [
+				{
+					"id": "q-17",
+					"question": "Will the colour match my screen?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A screen gives off light. The paper reflects it. Ask to see a proof if the colour matters in a particular room."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "q-19",
+					"question": "What is a proof?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A print taken while we are adjusting the plates and inks."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "q-20",
+					"question": "Do the prints come framed?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We send the sheet flat, ready for a framer."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "q-16",
+					"question": "What paper do you use?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Most of the work is printed on an uncoated cotton sheet."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "q-15",
+					"question": "Do the stated sizes include the border?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We give both the printed area and the full sheet size."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "q-14",
+					"question": "Can we compare two sizes?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. We can put a sheet of each size on the same wall."
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:labelStep": 150
+				}
+			}
+		}
+	},
+	"one-label": {
+		"variants": {
+			"layout": "labels",
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "Exhibitions",
+			"lead": "",
+			"items": [
+				{
+					"id": "q-25",
+					"question": "Do you lend pieces for exhibitions?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Write with the venue, proposed dates and a list of works."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"cleared": {
+		"variants": {
+			"layout": "picture"
+		},
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"items": [],
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"caption": "A picture once hung here."
+		}
 	}
 }

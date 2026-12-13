@@ -1,0 +1,1017 @@
+{
+	"living-room": {
+		"props": {
+			"image": {
+				"assetId": "@media:form-room",
+				"alt": "A living room corner with the wide, low oak coffee table, a linen sofa, a stoneware vase and the oak floor lamp with a linen shade"
+			},
+			"eyebrow": "The sitting room",
+			"heading": "Start low",
+			"lead": "One broad table, one reading light and a vase with room for a branch.",
+			"products": [
+				{
+					"name": "Oak coffee table",
+					"note": "120 cm across",
+					"x": 35,
+					"y": 78,
+					"product": null,
+					"image": {
+						"assetId": "@media:form-table",
+						"alt": "A wide, low oak coffee table with chunky square legs seen from a three-quarter angle"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/oak-coffee-table"
+					},
+					"sampleHandle": "oak-coffee-table"
+				},
+				{
+					"name": "Floor lamp",
+					"note": "155 cm high",
+					"x": 75,
+					"y": 13,
+					"product": null,
+					"image": {
+						"assetId": "@media:form-lamp",
+						"alt": "A tall slim oak floor lamp with a natural linen shade on a neutral backdrop"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/floor-lamp"
+					},
+					"sampleHandle": "floor-lamp"
+				},
+				{
+					"name": "Stoneware vase",
+					"note": "34 cm high",
+					"x": 51,
+					"y": 53,
+					"product": null,
+					"image": {
+						"assetId": "@media:form-vase",
+						"alt": "A tall matt stoneware vase with a pale speckled glaze on a neutral backdrop"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stoneware-vase"
+					},
+					"sampleHandle": "stoneware-vase"
+				}
+			]
+		},
+		"variants": {
+			"layout": "beside",
+			"tone": "default"
+		}
+	},
+	"all-the-way-across": {
+		"props": {
+			"image": {
+				"assetId": "@media:form-room",
+				"alt": "A living room corner with the wide, low oak coffee table, a linen sofa, a stoneware vase and the oak floor lamp with a linen shade"
+			},
+			"eyebrow": "The sitting room",
+			"heading": "Start low",
+			"lead": "One broad table, one reading light and a vase with room for a branch.",
+			"products": [
+				{
+					"name": "Oak coffee table",
+					"note": "120 cm across",
+					"x": 35,
+					"y": 78,
+					"product": null,
+					"image": {
+						"assetId": "@media:form-table",
+						"alt": "A wide, low oak coffee table with chunky square legs seen from a three-quarter angle"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/oak-coffee-table"
+					},
+					"sampleHandle": "oak-coffee-table"
+				},
+				{
+					"name": "Floor lamp",
+					"note": "155 cm high",
+					"x": 75,
+					"y": 13,
+					"product": null,
+					"image": {
+						"assetId": "@media:form-lamp",
+						"alt": "A tall slim oak floor lamp with a natural linen shade on a neutral backdrop"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/floor-lamp"
+					},
+					"sampleHandle": "floor-lamp"
+				},
+				{
+					"name": "Stoneware vase",
+					"note": "34 cm high",
+					"x": 51,
+					"y": 53,
+					"product": null,
+					"image": {
+						"assetId": "@media:form-vase",
+						"alt": "A tall matt stoneware vase with a pale speckled glaze on a neutral backdrop"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stoneware-vase"
+					},
+					"sampleHandle": "stoneware-vase"
+				}
+			],
+			"caption": "Natural oak in the light of a west-facing window."
+		},
+		"variants": {
+			"layout": "wide",
+			"tone": "muted"
+		}
+	},
+	"opposite": {
+		"props": {
+			"image": {
+				"assetId": "@media:form-hallway",
+				"alt": "A hallway with a round oak mirror over a turned oak stool and a tall stoneware vase, a coat hanging at one side"
+			},
+			"heading": "In the hall",
+			"products": [
+				{
+					"name": "Oak stool",
+					"image": {
+						"assetId": "@media:form-stool",
+						"alt": "A round oak stool with turned legs on a neutral backdrop"
+					},
+					"x": 45,
+					"y": 68,
+					"note": "46 cm high",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stool"
+					}
+				},
+				{
+					"name": "Round mirror",
+					"x": 48,
+					"y": 28,
+					"note": "60 cm across",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/mirror"
+					}
+				},
+				{
+					"name": "Tall vase",
+					"x": 62,
+					"y": 74,
+					"note": "Pale glaze"
+				}
+			]
+		},
+		"variants": {
+			"layout": "end",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:share": 5
+				}
+			}
+		}
+	},
+	"one-piece": {
+		"props": {
+			"image": {
+				"assetId": "@media:form-hallway",
+				"alt": "A hallway with a round oak mirror over a turned oak stool and a tall stoneware vase, a coat hanging at one side"
+			},
+			"heading": "In the hall",
+			"products": [
+				{
+					"name": "Oak stool",
+					"image": {
+						"assetId": "@media:form-stool",
+						"alt": "A round oak stool with turned legs on a neutral backdrop"
+					},
+					"x": 45,
+					"y": 68,
+					"note": "46 cm high",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stool"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "beside",
+			"tone": "default"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:share": 8
+				}
+			}
+		}
+	},
+	"six-numbers": {
+		"props": {
+			"image": {
+				"assetId": "@media:form-room",
+				"alt": "A living room corner with the wide, low oak coffee table, a linen sofa, a stoneware vase and the oak floor lamp with a linen shade"
+			},
+			"eyebrow": "The sitting room",
+			"heading": "Start low",
+			"lead": "One broad table, one reading light and a vase with room for a branch.",
+			"products": [
+				{
+					"name": "Oak coffee table",
+					"note": "120 cm across",
+					"x": 35,
+					"y": 78,
+					"product": null,
+					"image": {
+						"assetId": "@media:form-table",
+						"alt": "A wide, low oak coffee table with chunky square legs seen from a three-quarter angle"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/oak-coffee-table"
+					},
+					"sampleHandle": "oak-coffee-table"
+				},
+				{
+					"name": "Floor lamp",
+					"note": "155 cm high",
+					"x": 75,
+					"y": 13,
+					"product": null,
+					"image": {
+						"assetId": "@media:form-lamp",
+						"alt": "A tall slim oak floor lamp with a natural linen shade on a neutral backdrop"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/floor-lamp"
+					},
+					"sampleHandle": "floor-lamp"
+				},
+				{
+					"name": "Stoneware vase",
+					"note": "34 cm high",
+					"x": 51,
+					"y": 53,
+					"product": null,
+					"image": {
+						"assetId": "@media:form-vase",
+						"alt": "A tall matt stoneware vase with a pale speckled glaze on a neutral backdrop"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stoneware-vase"
+					},
+					"sampleHandle": "stoneware-vase"
+				},
+				{
+					"name": "Linen sofa",
+					"x": 22,
+					"y": 45
+				},
+				{
+					"name": "Cushion",
+					"x": 5,
+					"y": 69
+				},
+				{
+					"name": "Rug",
+					"x": 83,
+					"y": 86
+				}
+			],
+			"showPictures": false
+		},
+		"variants": {
+			"layout": "wide",
+			"tone": "default"
+		}
+	},
+	"close-together": {
+		"props": {
+			"image": {
+				"assetId": "@media:form-room",
+				"alt": "A living room corner with the wide, low oak coffee table, a linen sofa, a stoneware vase and the oak floor lamp with a linen shade"
+			},
+			"eyebrow": "The sitting room",
+			"heading": "Start low",
+			"lead": "One broad table, one reading light and a vase with room for a branch.",
+			"products": [
+				{
+					"name": "Oak coffee table",
+					"note": "120 cm across",
+					"x": 50,
+					"y": 50,
+					"product": null,
+					"image": {
+						"assetId": "@media:form-table",
+						"alt": "A wide, low oak coffee table with chunky square legs seen from a three-quarter angle"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/oak-coffee-table"
+					},
+					"sampleHandle": "oak-coffee-table"
+				},
+				{
+					"name": "Floor lamp",
+					"note": "155 cm high",
+					"x": 50,
+					"y": 50,
+					"product": null,
+					"image": {
+						"assetId": "@media:form-lamp",
+						"alt": "A tall slim oak floor lamp with a natural linen shade on a neutral backdrop"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/floor-lamp"
+					},
+					"sampleHandle": "floor-lamp"
+				},
+				{
+					"name": "Stoneware vase",
+					"note": "34 cm high",
+					"x": 50,
+					"y": 50,
+					"product": null,
+					"image": {
+						"assetId": "@media:form-vase",
+						"alt": "A tall matt stoneware vase with a pale speckled glaze on a neutral backdrop"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stoneware-vase"
+					},
+					"sampleHandle": "stoneware-vase"
+				}
+			]
+		},
+		"variants": {
+			"layout": "beside",
+			"tone": "default"
+		}
+	},
+	"edges": {
+		"props": {
+			"image": {
+				"assetId": "@media:form-hallway",
+				"alt": "A hallway with a round oak mirror over a turned oak stool and a tall stoneware vase, a coat hanging at one side"
+			},
+			"heading": "In the hall",
+			"products": [
+				{
+					"name": "Oak stool",
+					"image": {
+						"assetId": "@media:form-stool",
+						"alt": "A round oak stool with turned legs on a neutral backdrop"
+					},
+					"x": 0,
+					"y": 100,
+					"note": "46 cm high",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stool"
+					}
+				},
+				{
+					"name": "Round mirror",
+					"x": 100,
+					"y": 0,
+					"note": "60 cm across",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/mirror"
+					}
+				},
+				{
+					"name": "Tall vase",
+					"x": 100,
+					"y": 100,
+					"note": "Pale glaze"
+				}
+			]
+		},
+		"variants": {
+			"layout": "end",
+			"tone": "default"
+		}
+	},
+	"no-numbers": {
+		"props": {
+			"image": {
+				"assetId": "@media:form-room",
+				"alt": "A living room corner with the wide, low oak coffee table, a linen sofa, a stoneware vase and the oak floor lamp with a linen shade"
+			},
+			"eyebrow": "The sitting room",
+			"heading": "Start low",
+			"lead": "One broad table, one reading light and a vase with room for a branch.",
+			"products": [
+				{
+					"name": "Oak coffee table",
+					"note": "120 cm across",
+					"x": 35,
+					"y": 78,
+					"product": null,
+					"image": {
+						"assetId": "@media:form-table",
+						"alt": "A wide, low oak coffee table with chunky square legs seen from a three-quarter angle"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/oak-coffee-table"
+					},
+					"sampleHandle": "oak-coffee-table"
+				},
+				{
+					"name": "Floor lamp",
+					"note": "155 cm high",
+					"x": 75,
+					"y": 13,
+					"product": null,
+					"image": {
+						"assetId": "@media:form-lamp",
+						"alt": "A tall slim oak floor lamp with a natural linen shade on a neutral backdrop"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/floor-lamp"
+					},
+					"sampleHandle": "floor-lamp"
+				},
+				{
+					"name": "Stoneware vase",
+					"note": "34 cm high",
+					"x": 51,
+					"y": 53,
+					"product": null,
+					"image": {
+						"assetId": "@media:form-vase",
+						"alt": "A tall matt stoneware vase with a pale speckled glaze on a neutral backdrop"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stoneware-vase"
+					},
+					"sampleHandle": "stoneware-vase"
+				}
+			],
+			"showPins": false,
+			"showPrices": false
+		},
+		"variants": {
+			"layout": "beside",
+			"tone": "inverse"
+		}
+	},
+	"no-picture": {
+		"props": {
+			"heading": "In the sitting room",
+			"products": [
+				{
+					"name": "Oak coffee table",
+					"note": "120 cm across",
+					"x": 35,
+					"y": 78,
+					"product": null,
+					"image": {
+						"assetId": "@media:form-table",
+						"alt": "A wide, low oak coffee table with chunky square legs seen from a three-quarter angle"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/oak-coffee-table"
+					},
+					"sampleHandle": "oak-coffee-table"
+				},
+				{
+					"name": "Floor lamp",
+					"note": "155 cm high",
+					"x": 75,
+					"y": 13,
+					"product": null,
+					"image": {
+						"assetId": "@media:form-lamp",
+						"alt": "A tall slim oak floor lamp with a natural linen shade on a neutral backdrop"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/floor-lamp"
+					},
+					"sampleHandle": "floor-lamp"
+				},
+				{
+					"name": "Stoneware vase",
+					"note": "34 cm high",
+					"x": 51,
+					"y": 53,
+					"product": null,
+					"image": {
+						"assetId": "@media:form-vase",
+						"alt": "A tall matt stoneware vase with a pale speckled glaze on a neutral backdrop"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stoneware-vase"
+					},
+					"sampleHandle": "stoneware-vase"
+				}
+			],
+			"caption": "Window light"
+		},
+		"variants": {
+			"layout": "beside",
+			"tone": "default"
+		}
+	},
+	"no-pieces": {
+		"props": {
+			"image": {
+				"assetId": "@media:form-hallway",
+				"alt": "A hallway with a round oak mirror over a turned oak stool and a tall stoneware vase, a coat hanging at one side"
+			},
+			"heading": "In the hall",
+			"products": []
+		},
+		"variants": {
+			"layout": "end",
+			"tone": "default"
+		}
+	},
+	"picture-only": {
+		"props": {
+			"image": {
+				"assetId": "@media:form-room",
+				"alt": "A living room corner with the wide, low oak coffee table, a linen sofa, a stoneware vase and the oak floor lamp with a linen shade"
+			},
+			"heading": "",
+			"products": []
+		},
+		"variants": {
+			"layout": "beside",
+			"tone": "default"
+		}
+	},
+	"one-blank": {
+		"props": {
+			"image": {
+				"assetId": "@media:form-hallway",
+				"alt": "A hallway with a round oak mirror over a turned oak stool and a tall stoneware vase, a coat hanging at one side"
+			},
+			"heading": "In the hall",
+			"products": [
+				{
+					"name": "  ",
+					"x": 20,
+					"y": 30,
+					"note": "No name",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/missing"
+					}
+				},
+				{
+					"name": "Oak stool",
+					"image": {
+						"assetId": "@media:form-stool",
+						"alt": "A round oak stool with turned legs on a neutral backdrop"
+					},
+					"x": 45,
+					"y": 68,
+					"note": "46 cm high",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stool"
+					}
+				},
+				{
+					"name": "Round mirror",
+					"x": 48,
+					"y": 28,
+					"note": "60 cm across",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/mirror"
+					}
+				},
+				{
+					"name": "Tall vase",
+					"x": 62,
+					"y": 74,
+					"note": "Pale glaze"
+				}
+			]
+		},
+		"variants": {
+			"layout": "beside",
+			"tone": "default"
+		}
+	},
+	"blank": {
+		"props": {
+			"heading": " ",
+			"products": []
+		},
+		"variants": {
+			"layout": "beside",
+			"tone": "default"
+		}
+	},
+	"no-title": {
+		"props": {
+			"heading": "",
+			"image": {
+				"assetId": "@media:form-room",
+				"alt": "A living room corner with the wide, low oak coffee table, a linen sofa, a stoneware vase and the oak floor lamp with a linen shade"
+			},
+			"products": [
+				{
+					"name": "Oak coffee table",
+					"note": "120 cm across",
+					"x": 35,
+					"y": 78,
+					"product": null,
+					"image": {
+						"assetId": "@media:form-table",
+						"alt": "A wide, low oak coffee table with chunky square legs seen from a three-quarter angle"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/oak-coffee-table"
+					},
+					"sampleHandle": "oak-coffee-table"
+				},
+				{
+					"name": "Floor lamp",
+					"note": "155 cm high",
+					"x": 75,
+					"y": 13,
+					"product": null,
+					"image": {
+						"assetId": "@media:form-lamp",
+						"alt": "A tall slim oak floor lamp with a natural linen shade on a neutral backdrop"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/floor-lamp"
+					},
+					"sampleHandle": "floor-lamp"
+				},
+				{
+					"name": "Stoneware vase",
+					"note": "34 cm high",
+					"x": 51,
+					"y": 53,
+					"product": null,
+					"image": {
+						"assetId": "@media:form-vase",
+						"alt": "A tall matt stoneware vase with a pale speckled glaze on a neutral backdrop"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stoneware-vase"
+					},
+					"sampleHandle": "stoneware-vase"
+				}
+			]
+		},
+		"variants": {
+			"layout": "beside",
+			"tone": "default"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"image": {
+				"assetId": "@media:form-room",
+				"alt": "A living room corner with the wide, low oak coffee table, a linen sofa, a stoneware vase and the oak floor lamp with a linen shade"
+			},
+			"eyebrow": "The sitting room",
+			"heading": "Which pieces belong together in the smallest room of the house?",
+			"lead": "One broad table, one reading light and a vase with room for a branch.",
+			"products": [
+				{
+					"name": "Broad oak coffee table with a shelf for books and drawers for magazines and small things",
+					"note": "Made to fit along a low wall under the windowsill, with the lamp tucked behind the sofa.",
+					"x": 35,
+					"y": 78,
+					"product": null,
+					"image": {
+						"assetId": "@media:form-table",
+						"alt": "A wide, low oak coffee table with chunky square legs seen from a three-quarter angle"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/oak-coffee-table"
+					},
+					"sampleHandle": "oak-coffee-table"
+				},
+				{
+					"name": "Broad oak coffee table with a shelf for books and drawers for magazines and small things",
+					"note": "Made to fit along a low wall under the windowsill, with the lamp tucked behind the sofa.",
+					"x": 75,
+					"y": 13,
+					"product": null,
+					"image": {
+						"assetId": "@media:form-lamp",
+						"alt": "A tall slim oak floor lamp with a natural linen shade on a neutral backdrop"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/floor-lamp"
+					},
+					"sampleHandle": "floor-lamp"
+				},
+				{
+					"name": "StonewareVaseWithTwoCarvedHandlesAndAnOatmealGlaze",
+					"note": "Made to fit along a low wall under the windowsill, with the lamp tucked behind the sofa.",
+					"x": 51,
+					"y": 53,
+					"product": null,
+					"image": {
+						"assetId": "@media:form-vase",
+						"alt": "A tall matt stoneware vase with a pale speckled glaze on a neutral backdrop"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stoneware-vase"
+					},
+					"sampleHandle": "stoneware-vase"
+				}
+			]
+		},
+		"variants": {
+			"layout": "end",
+			"tone": "muted"
+		}
+	},
+	"right-to-left": {
+		"props": {
+			"image": {
+				"assetId": "@media:form-room",
+				"alt": "A living room corner with the wide, low oak coffee table, a linen sofa, a stoneware vase and the oak floor lamp with a linen shade"
+			},
+			"heading": "غرفة الجلوس",
+			"lead": "كل ما نحتاجه حول طاولة القهوة.",
+			"products": [
+				{
+					"name": "طاولة القهوة",
+					"note": "من خشب البلوط",
+					"x": 35,
+					"y": 78,
+					"product": null,
+					"image": {
+						"assetId": "@media:form-table",
+						"alt": "A wide, low oak coffee table with chunky square legs seen from a three-quarter angle"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/oak-coffee-table"
+					},
+					"sampleHandle": ""
+				},
+				{
+					"name": "مصباح أرضي",
+					"note": "غطاء من الكتان",
+					"x": 75,
+					"y": 13,
+					"product": null,
+					"image": {
+						"assetId": "@media:form-lamp",
+						"alt": "A tall slim oak floor lamp with a natural linen shade on a neutral backdrop"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/floor-lamp"
+					},
+					"sampleHandle": ""
+				},
+				{
+					"name": "مزهرية حجرية",
+					"note": "مصنوعة يدوياً",
+					"x": 51,
+					"y": 53,
+					"product": null,
+					"image": {
+						"assetId": "@media:form-vase",
+						"alt": "A tall matt stoneware vase with a pale speckled glaze on a neutral backdrop"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stoneware-vase"
+					},
+					"sampleHandle": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "beside",
+			"tone": "default"
+		},
+		"lang": "ar"
+	},
+	"shop-window": {
+		"props": {
+			"image": {
+				"assetId": "@media:form-room",
+				"alt": "A living room corner with the wide, low oak coffee table, a linen sofa, a stoneware vase and the oak floor lamp with a linen shade"
+			},
+			"eyebrow": "The sitting room",
+			"heading": "Start low",
+			"lead": "One broad table, one reading light and a vase with room for a branch.",
+			"products": [
+				{
+					"name": "Oak coffee table",
+					"note": "120 cm across",
+					"x": 35,
+					"y": 78,
+					"product": null,
+					"image": {
+						"assetId": "@media:form-table",
+						"alt": "A wide, low oak coffee table with chunky square legs seen from a three-quarter angle"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/oak-coffee-table"
+					},
+					"sampleHandle": "oak-coffee-table"
+				},
+				{
+					"name": "Floor lamp",
+					"note": "155 cm high",
+					"x": 75,
+					"y": 13,
+					"product": null,
+					"image": {
+						"assetId": "@media:form-lamp",
+						"alt": "A tall slim oak floor lamp with a natural linen shade on a neutral backdrop"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/floor-lamp"
+					},
+					"sampleHandle": "floor-lamp"
+				},
+				{
+					"name": "Stoneware vase",
+					"note": "34 cm high",
+					"x": 51,
+					"y": 53,
+					"product": null,
+					"image": {
+						"assetId": "@media:form-vase",
+						"alt": "A tall matt stoneware vase with a pale speckled glaze on a neutral backdrop"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stoneware-vase"
+					},
+					"sampleHandle": "stoneware-vase"
+				}
+			],
+			"caption": "Natural oak in the light of a west-facing window."
+		},
+		"variants": {
+			"layout": "window",
+			"tone": "default"
+		}
+	},
+	"window-inverse": {
+		"props": {
+			"image": {
+				"assetId": "@media:form-hallway",
+				"alt": "A hallway with a round oak mirror over a turned oak stool and a tall stoneware vase, a coat hanging at one side"
+			},
+			"heading": "In the hall",
+			"products": [
+				{
+					"name": "Oak stool",
+					"image": {
+						"assetId": "@media:form-stool",
+						"alt": "A round oak stool with turned legs on a neutral backdrop"
+					},
+					"x": 45,
+					"y": 68,
+					"note": "46 cm high",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stool"
+					}
+				},
+				{
+					"name": "Round mirror",
+					"x": 48,
+					"y": 28,
+					"note": "60 cm across",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/mirror"
+					}
+				},
+				{
+					"name": "Tall vase",
+					"x": 62,
+					"y": 74,
+					"note": "Pale glaze"
+				}
+			]
+		},
+		"variants": {
+			"layout": "window",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:share": 5
+				}
+			}
+		}
+	},
+	"window-no-title": {
+		"props": {
+			"image": {
+				"assetId": "@media:form-room",
+				"alt": "A living room corner with the wide, low oak coffee table, a linen sofa, a stoneware vase and the oak floor lamp with a linen shade"
+			},
+			"heading": "",
+			"products": []
+		},
+		"variants": {
+			"layout": "window",
+			"tone": "muted"
+		}
+	},
+	"window-list-only": {
+		"props": {
+			"heading": "In the sitting room",
+			"products": [
+				{
+					"name": "Oak coffee table",
+					"note": "120 cm across",
+					"x": 35,
+					"y": 78,
+					"product": null,
+					"image": {
+						"assetId": "@media:form-table",
+						"alt": "A wide, low oak coffee table with chunky square legs seen from a three-quarter angle"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/oak-coffee-table"
+					},
+					"sampleHandle": "oak-coffee-table"
+				},
+				{
+					"name": "Floor lamp",
+					"note": "155 cm high",
+					"x": 75,
+					"y": 13,
+					"product": null,
+					"image": {
+						"assetId": "@media:form-lamp",
+						"alt": "A tall slim oak floor lamp with a natural linen shade on a neutral backdrop"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/floor-lamp"
+					},
+					"sampleHandle": "floor-lamp"
+				},
+				{
+					"name": "Stoneware vase",
+					"note": "34 cm high",
+					"x": 51,
+					"y": 53,
+					"product": null,
+					"image": {
+						"assetId": "@media:form-vase",
+						"alt": "A tall matt stoneware vase with a pale speckled glaze on a neutral backdrop"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stoneware-vase"
+					},
+					"sampleHandle": "stoneware-vase"
+				}
+			],
+			"caption": "Window light"
+		},
+		"variants": {
+			"layout": "window",
+			"tone": "default"
+		}
+	}
+}

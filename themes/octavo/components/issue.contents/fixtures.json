@@ -1,0 +1,1975 @@
+{
+	"illustrated": {
+		"props": {
+			"items": [
+				{
+					"id": "story-1",
+					"title": "The quiet argument for benches",
+					"department": "Essay",
+					"credit": "Tomas Reyes",
+					"folio": "04",
+					"summary": "What a seat on the way home tells us about who can use a street.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-1"
+					}
+				},
+				{
+					"id": "story-2",
+					"title": "A map you are allowed to write on",
+					"department": "Field notes",
+					"credit": "Dara Quill",
+					"folio": "12",
+					"summary": "A pencil on a string changes the way a household plans the weekend.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-2"
+					}
+				},
+				{
+					"id": "story-3",
+					"title": "How a street decides it is evening",
+					"department": "Photo essay",
+					"credit": "Nell Okafor",
+					"folio": "18",
+					"summary": "A walk at dusk, from the rattle of a shutter to the first light in a kitchen.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-3"
+					}
+				},
+				{
+					"id": "story-4",
+					"title": "Where the keys go when you come home",
+					"department": "Objects",
+					"credit": "Dara Quill",
+					"folio": "26",
+					"summary": "A shallow dish, a hook by the door and the pockets of yesterday’s coat.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-4"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:evening-street",
+				"alt": "A bicycle beneath a tree silhouetted against the red sky"
+			},
+			"heading": "The way home",
+			"date": "Winter 2026"
+		}
+	},
+	"print-only": {
+		"props": {
+			"image": {
+				"assetId": "@media:evening-street",
+				"alt": "A bicycle beneath a tree silhouetted against the red sky"
+			}
+		},
+		"variants": {
+			"layout": "rail",
+			"marker": "pages"
+		}
+	},
+	"stories-and-print": {
+		"props": {
+			"items": [
+				{
+					"id": "story-1",
+					"title": "The quiet argument for benches",
+					"department": "Essay",
+					"credit": "Tomas Reyes",
+					"folio": "04",
+					"summary": "What a seat on the way home tells us about who can use a street.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-1"
+					}
+				},
+				{
+					"id": "story-2",
+					"title": "A map you are allowed to write on",
+					"department": "Field notes",
+					"credit": "Dara Quill",
+					"folio": "12",
+					"summary": "A pencil on a string changes the way a household plans the weekend.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "story-3",
+					"title": "How a street decides it is evening",
+					"department": "",
+					"credit": "",
+					"folio": "18",
+					"summary": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-3"
+					}
+				},
+				{
+					"id": "story-4",
+					"title": "Where the keys go when you come home",
+					"department": "Objects",
+					"credit": "Dara Quill",
+					"folio": "26",
+					"summary": "A shallow dish, a hook by the door and the pockets of yesterday’s coat.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-4"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:evening-street",
+				"alt": "A bicycle beneath a tree silhouetted against the red sky"
+			},
+			"heading": "The way home",
+			"date": "Winter 2026"
+		},
+		"variants": {
+			"layout": "spread",
+			"ink": "first"
+		}
+	},
+	"editor-note": {
+		"props": {
+			"items": [
+				{
+					"id": "story-1",
+					"title": "The quiet argument for benches",
+					"department": "Essay",
+					"credit": "Tomas Reyes",
+					"folio": "04",
+					"summary": "What a seat on the way home tells us about who can use a street.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-1"
+					}
+				},
+				{
+					"id": "story-2",
+					"title": "A map you are allowed to write on",
+					"department": "Field notes",
+					"credit": "Dara Quill",
+					"folio": "12",
+					"summary": "A pencil on a string changes the way a household plans the weekend.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-2"
+					}
+				},
+				{
+					"id": "story-3",
+					"title": "How a street decides it is evening",
+					"department": "Photo essay",
+					"credit": "Nell Okafor",
+					"folio": "18",
+					"summary": "A walk at dusk, from the rattle of a shutter to the first light in a kitchen.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-3"
+					}
+				},
+				{
+					"id": "story-4",
+					"title": "Where the keys go when you come home",
+					"department": "Objects",
+					"credit": "Dara Quill",
+					"folio": "26",
+					"summary": "A shallow dish, a hook by the door and the pockets of yesterday’s coat.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-4"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:evening-street",
+				"alt": "A bicycle beneath a tree silhouetted against the red sky"
+			},
+			"heading": "The way home",
+			"date": "Winter 2026"
+		},
+		"variants": {
+			"layout": "rail",
+			"tone": "muted",
+			"marker": "numbers"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:sideShare": 4
+				}
+			}
+		},
+		"slots": {
+			"note": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "From the editor",
+					"styles": {
+						"base": {
+							"textStyle": "text.h3"
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "I put the map before the walk. Open it out and follow the street numbers along the fold."
+				}
+			]
+		}
+	},
+	"signup": {
+		"props": {
+			"items": [
+				{
+					"id": "story-1",
+					"title": "The quiet argument for benches",
+					"department": "Essay",
+					"credit": "Tomas Reyes",
+					"folio": "04",
+					"summary": "What a seat on the way home tells us about who can use a street.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-1"
+					}
+				},
+				{
+					"id": "story-2",
+					"title": "A map you are allowed to write on",
+					"department": "Field notes",
+					"credit": "Dara Quill",
+					"folio": "12",
+					"summary": "A pencil on a string changes the way a household plans the weekend.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-2"
+					}
+				},
+				{
+					"id": "story-3",
+					"title": "How a street decides it is evening",
+					"department": "Photo essay",
+					"credit": "Nell Okafor",
+					"folio": "18",
+					"summary": "A walk at dusk, from the rattle of a shutter to the first light in a kitchen.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-3"
+					}
+				},
+				{
+					"id": "story-4",
+					"title": "Where the keys go when you come home",
+					"department": "Objects",
+					"credit": "Dara Quill",
+					"folio": "26",
+					"summary": "A shallow dish, a hook by the door and the pockets of yesterday’s coat.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-4"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:evening-street",
+				"alt": "A bicycle beneath a tree silhouetted against the red sky"
+			},
+			"heading": "The way home",
+			"date": "Winter 2026"
+		},
+		"variants": {
+			"layout": "spread",
+			"ink": "third"
+		},
+		"slots": {
+			"note": [
+				{
+					"component": "block.signup",
+					"props": {
+						"eyebrow": "",
+						"heading": "Receive the next issue",
+						"lead": "One email every three months."
+					},
+					"variants": {
+						"frame": "panel"
+					}
+				}
+			]
+		}
+	},
+	"slot-only": {
+		"props": {
+			"eyebrow": "",
+			"date": "",
+			"heading": "",
+			"lead": "",
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"items": []
+		},
+		"slots": {
+			"note": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "From the editor",
+					"styles": {
+						"base": {
+							"textStyle": "text.h3"
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "I put the map before the walk. Open it out and follow the street numbers along the fold."
+				}
+			]
+		}
+	},
+	"annotations": {
+		"props": {
+			"items": [
+				{
+					"id": "story-1",
+					"title": "The quiet argument for benches",
+					"department": "Essay",
+					"credit": "Tomas Reyes",
+					"folio": "04",
+					"summary": "What a seat on the way home tells us about who can use a street.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-1"
+					}
+				},
+				{
+					"id": "story-2",
+					"title": "A map you are allowed to write on",
+					"department": "Field notes",
+					"credit": "Dara Quill",
+					"folio": "12",
+					"summary": "A pencil on a string changes the way a household plans the weekend.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-2"
+					}
+				},
+				{
+					"id": "story-3",
+					"title": "How a street decides it is evening",
+					"department": "Photo essay",
+					"credit": "Nell Okafor",
+					"folio": "18",
+					"summary": "A walk at dusk, from the rattle of a shutter to the first light in a kitchen.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-3"
+					}
+				},
+				{
+					"id": "story-4",
+					"title": "Where the keys go when you come home",
+					"department": "Objects",
+					"credit": "Dara Quill",
+					"folio": "26",
+					"summary": "A shallow dish, a hook by the door and the pockets of yesterday’s coat.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-4"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:evening-street",
+				"alt": "A bicycle beneath a tree silhouetted against the red sky"
+			},
+			"heading": "The way home",
+			"date": "Winter 2026",
+			"showSummaries": true,
+			"ruleColor": {
+				"token": "color.accent"
+			}
+		},
+		"variants": {
+			"layout": "columns",
+			"tone": "inverse",
+			"marker": "numbers"
+		}
+	},
+	"columns": {
+		"props": {
+			"items": [
+				{
+					"id": "story-1",
+					"title": "The quiet argument for benches",
+					"department": "Essay",
+					"credit": "Tomas Reyes",
+					"folio": "04",
+					"summary": "What a seat on the way home tells us about who can use a street.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-1"
+					}
+				},
+				{
+					"id": "story-2",
+					"title": "A map you are allowed to write on",
+					"department": "Field notes",
+					"credit": "Dara Quill",
+					"folio": "12",
+					"summary": "A pencil on a string changes the way a household plans the weekend.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-2"
+					}
+				},
+				{
+					"id": "story-3",
+					"title": "How a street decides it is evening",
+					"department": "Photo essay",
+					"credit": "Nell Okafor",
+					"folio": "18",
+					"summary": "A walk at dusk, from the rattle of a shutter to the first light in a kitchen.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-3"
+					}
+				},
+				{
+					"id": "story-4",
+					"title": "Where the keys go when you come home",
+					"department": "Objects",
+					"credit": "Dara Quill",
+					"folio": "26",
+					"summary": "A shallow dish, a hook by the door and the pockets of yesterday’s coat.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-4"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:evening-street",
+				"alt": "A bicycle beneath a tree silhouetted against the red sky"
+			},
+			"heading": "The way home",
+			"date": "Winter 2026"
+		},
+		"variants": {
+			"layout": "columns",
+			"marker": "none"
+		}
+	},
+	"columns-odd": {
+		"props": {
+			"items": [
+				{
+					"id": "story-1",
+					"title": "The quiet argument for benches",
+					"department": "Essay",
+					"credit": "Tomas Reyes",
+					"folio": "04",
+					"summary": "What a seat on the way home tells us about who can use a street.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-1"
+					}
+				},
+				{
+					"id": "story-2",
+					"title": "A map you are allowed to write on",
+					"department": "Field notes",
+					"credit": "Dara Quill",
+					"folio": "12",
+					"summary": "A pencil on a string changes the way a household plans the weekend.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-2"
+					}
+				},
+				{
+					"id": "story-3",
+					"title": "How a street decides it is evening",
+					"department": "Photo essay",
+					"credit": "Nell Okafor",
+					"folio": "18",
+					"summary": "A walk at dusk, from the rattle of a shutter to the first light in a kitchen.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-3"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:evening-street",
+				"alt": "A bicycle beneath a tree silhouetted against the red sky"
+			},
+			"heading": "The way home",
+			"date": "Winter 2026"
+		},
+		"variants": {
+			"layout": "columns",
+			"marker": "numbers",
+			"tone": "muted"
+		}
+	},
+	"single": {
+		"props": {
+			"items": [
+				{
+					"id": "story-1",
+					"title": "The quiet argument for benches",
+					"department": "Essay",
+					"credit": "Tomas Reyes",
+					"folio": "04",
+					"summary": "What a seat on the way home tells us about who can use a street.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-1"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:evening-street",
+				"alt": "A bicycle beneath a tree silhouetted against the red sky"
+			},
+			"heading": "The way home",
+			"date": "Winter 2026"
+		},
+		"variants": {
+			"layout": "rail",
+			"marker": "none"
+		}
+	},
+	"all-entries": {
+		"props": {
+			"items": [
+				{
+					"id": "story-1",
+					"title": "The quiet argument for benches",
+					"department": "Essay",
+					"credit": "Tomas Reyes",
+					"folio": "04",
+					"summary": "What a seat on the way home tells us about who can use a street.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-1"
+					}
+				},
+				{
+					"id": "story-2",
+					"title": "A map you are allowed to write on",
+					"department": "Field notes",
+					"credit": "Dara Quill",
+					"folio": "12",
+					"summary": "A pencil on a string changes the way a household plans the weekend.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-2"
+					}
+				},
+				{
+					"id": "story-3",
+					"title": "How a street decides it is evening",
+					"department": "Photo essay",
+					"credit": "Nell Okafor",
+					"folio": "18",
+					"summary": "A walk at dusk, from the rattle of a shutter to the first light in a kitchen.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-3"
+					}
+				},
+				{
+					"id": "story-4",
+					"title": "Where the keys go when you come home",
+					"department": "Objects",
+					"credit": "Dara Quill",
+					"folio": "26",
+					"summary": "A shallow dish, a hook by the door and the pockets of yesterday’s coat.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-4"
+					}
+				},
+				{
+					"id": "story-5",
+					"title": "What the bus shelter taught the town",
+					"department": "Essay",
+					"credit": "Nell Okafor",
+					"folio": "30",
+					"summary": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/more/0"
+					}
+				},
+				{
+					"id": "story-6",
+					"title": "Measuring the height of a window",
+					"department": "Interview",
+					"credit": "Tomas Reyes",
+					"folio": "35",
+					"summary": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/more/1"
+					}
+				},
+				{
+					"id": "story-7",
+					"title": "A street like the one we left",
+					"department": "Notes",
+					"credit": "Dara Quill",
+					"folio": "40",
+					"summary": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/more/2"
+					}
+				},
+				{
+					"id": "story-8",
+					"title": "The kettle and the last train",
+					"department": "Essay",
+					"credit": "Nell Okafor",
+					"folio": "45",
+					"summary": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/more/3"
+					}
+				},
+				{
+					"id": "story-9",
+					"title": "At the foot of the stairs",
+					"department": "Interview",
+					"credit": "Tomas Reyes",
+					"folio": "50",
+					"summary": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/more/4"
+					}
+				},
+				{
+					"id": "story-10",
+					"title": "Damp clothes on the school radiator",
+					"department": "Notes",
+					"credit": "Dara Quill",
+					"folio": "55",
+					"summary": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/more/5"
+					}
+				},
+				{
+					"id": "story-11",
+					"title": "First light on the market stalls",
+					"department": "Essay",
+					"credit": "Nell Okafor",
+					"folio": "60",
+					"summary": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/more/6"
+					}
+				},
+				{
+					"id": "story-12",
+					"title": "A shelf for one particular book",
+					"department": "Interview",
+					"credit": "Tomas Reyes",
+					"folio": "65",
+					"summary": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/more/7"
+					}
+				},
+				{
+					"id": "story-13",
+					"title": "The pencil on the desk",
+					"department": "Notes",
+					"credit": "Dara Quill",
+					"folio": "70",
+					"summary": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/more/8"
+					}
+				},
+				{
+					"id": "story-14",
+					"title": "Keeping a diary of the tide",
+					"department": "Essay",
+					"credit": "Nell Okafor",
+					"folio": "75",
+					"summary": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/more/9"
+					}
+				},
+				{
+					"id": "story-15",
+					"title": "What became of the Sunday bus?",
+					"department": "Interview",
+					"credit": "Tomas Reyes",
+					"folio": "80",
+					"summary": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/more/10"
+					}
+				},
+				{
+					"id": "story-16",
+					"title": "The gate that would not shut",
+					"department": "Notes",
+					"credit": "Dara Quill",
+					"folio": "85",
+					"summary": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/more/11"
+					}
+				},
+				{
+					"id": "story-17",
+					"title": "Six kinds of rain",
+					"department": "Essay",
+					"credit": "Nell Okafor",
+					"folio": "90",
+					"summary": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/more/12"
+					}
+				},
+				{
+					"id": "story-18",
+					"title": "The little bird above the station clock",
+					"department": "Interview",
+					"credit": "Tomas Reyes",
+					"folio": "95",
+					"summary": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/more/13"
+					}
+				},
+				{
+					"id": "story-19",
+					"title": "A letter from the other end of the road",
+					"department": "Notes",
+					"credit": "Dara Quill",
+					"folio": "100",
+					"summary": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/more/14"
+					}
+				},
+				{
+					"id": "story-20",
+					"title": "The missing corner of the postcard",
+					"department": "Essay",
+					"credit": "Nell Okafor",
+					"folio": "105",
+					"summary": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/more/15"
+					}
+				},
+				{
+					"id": "story-21",
+					"title": "Which key opens the blue door?",
+					"department": "Interview",
+					"credit": "Tomas Reyes",
+					"folio": "110",
+					"summary": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/more/16"
+					}
+				},
+				{
+					"id": "story-22",
+					"title": "An address in my mother’s handwriting",
+					"department": "Notes",
+					"credit": "Dara Quill",
+					"folio": "115",
+					"summary": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/more/17"
+					}
+				},
+				{
+					"id": "story-23",
+					"title": "Last house on the headland",
+					"department": "Essay",
+					"credit": "Nell Okafor",
+					"folio": "120",
+					"summary": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/more/18"
+					}
+				},
+				{
+					"id": "story-24",
+					"title": "The sound of a page turning",
+					"department": "Interview",
+					"credit": "Tomas Reyes",
+					"folio": "125",
+					"summary": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/more/19"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:evening-street",
+				"alt": "A bicycle beneath a tree silhouetted against the red sky"
+			},
+			"heading": "The way home",
+			"date": "Winter 2026",
+			"showCredits": false
+		},
+		"variants": {
+			"layout": "spread",
+			"ink": "first",
+			"marker": "numbers"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:sideShare": 6
+				}
+			}
+		}
+	},
+	"untitled": {
+		"props": {
+			"eyebrow": "",
+			"date": "",
+			"heading": "",
+			"lead": "",
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"items": [
+				{
+					"id": "story-1",
+					"title": "The quiet argument for benches",
+					"department": "Essay",
+					"credit": "Tomas Reyes",
+					"folio": "04",
+					"summary": "What a seat on the way home tells us about who can use a street.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-1"
+					}
+				},
+				{
+					"id": "story-2",
+					"title": "A map you are allowed to write on",
+					"department": "Field notes",
+					"credit": "Dara Quill",
+					"folio": "12",
+					"summary": "A pencil on a string changes the way a household plans the weekend.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-2"
+					}
+				},
+				{
+					"id": "story-3",
+					"title": "How a street decides it is evening",
+					"department": "Photo essay",
+					"credit": "Nell Okafor",
+					"folio": "18",
+					"summary": "A walk at dusk, from the rattle of a shutter to the first light in a kitchen.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-3"
+					}
+				},
+				{
+					"id": "story-4",
+					"title": "Where the keys go when you come home",
+					"department": "Objects",
+					"credit": "Dara Quill",
+					"folio": "26",
+					"summary": "A shallow dish, a hook by the door and the pockets of yesterday’s coat.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-4"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "columns",
+			"marker": "numbers"
+		}
+	},
+	"mixed-folios": {
+		"props": {
+			"items": [
+				{
+					"id": "story-1",
+					"title": "The quiet argument for benches",
+					"department": "Essay",
+					"credit": "Tomas Reyes",
+					"folio": "04",
+					"summary": "What a seat on the way home tells us about who can use a street.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-1"
+					}
+				},
+				{
+					"id": "story-2",
+					"title": "A map you are allowed to write on",
+					"department": "Field notes",
+					"credit": "Dara Quill",
+					"folio": "",
+					"summary": "A pencil on a string changes the way a household plans the weekend.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-2"
+					}
+				},
+				{
+					"id": "story-3",
+					"title": "How a street decides it is evening",
+					"department": "Photo essay",
+					"credit": "Nell Okafor",
+					"folio": "33–37",
+					"summary": "A walk at dusk, from the rattle of a shutter to the first light in a kitchen.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-3"
+					}
+				},
+				{
+					"id": "story-4",
+					"title": "Where the keys go when you come home",
+					"department": "Objects",
+					"credit": "Dara Quill",
+					"folio": "XI",
+					"summary": "A shallow dish, a hook by the door and the pockets of yesterday’s coat.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-4"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:evening-street",
+				"alt": "A bicycle beneath a tree silhouetted against the red sky"
+			},
+			"heading": "The way home",
+			"date": "Winter 2026"
+		},
+		"variants": {
+			"layout": "spread",
+			"ink": "third",
+			"tone": "inverse"
+		}
+	},
+	"no-folios": {
+		"props": {
+			"items": [
+				{
+					"id": "story-1",
+					"title": "The quiet argument for benches",
+					"department": "Essay",
+					"credit": "Tomas Reyes",
+					"folio": "",
+					"summary": "What a seat on the way home tells us about who can use a street.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-1"
+					}
+				},
+				{
+					"id": "story-2",
+					"title": "A map you are allowed to write on",
+					"department": "Field notes",
+					"credit": "Dara Quill",
+					"folio": "",
+					"summary": "A pencil on a string changes the way a household plans the weekend.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-2"
+					}
+				},
+				{
+					"id": "story-3",
+					"title": "How a street decides it is evening",
+					"department": "Photo essay",
+					"credit": "Nell Okafor",
+					"folio": "",
+					"summary": "A walk at dusk, from the rattle of a shutter to the first light in a kitchen.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-3"
+					}
+				},
+				{
+					"id": "story-4",
+					"title": "Where the keys go when you come home",
+					"department": "Objects",
+					"credit": "Dara Quill",
+					"folio": "",
+					"summary": "A shallow dish, a hook by the door and the pockets of yesterday’s coat.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-4"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:evening-street",
+				"alt": "A bicycle beneath a tree silhouetted against the red sky"
+			},
+			"heading": "The way home",
+			"date": "Winter 2026"
+		},
+		"variants": {
+			"layout": "rail",
+			"tone": "muted"
+		}
+	},
+	"narrow-opening": {
+		"props": {
+			"items": [
+				{
+					"id": "story-1",
+					"title": "The quiet argument for benches",
+					"department": "Essay",
+					"credit": "Tomas Reyes",
+					"folio": "04",
+					"summary": "What a seat on the way home tells us about who can use a street.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-1"
+					}
+				},
+				{
+					"id": "story-2",
+					"title": "A map you are allowed to write on",
+					"department": "Field notes",
+					"credit": "Dara Quill",
+					"folio": "12",
+					"summary": "A pencil on a string changes the way a household plans the weekend.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-2"
+					}
+				},
+				{
+					"id": "story-3",
+					"title": "How a street decides it is evening",
+					"department": "Photo essay",
+					"credit": "Nell Okafor",
+					"folio": "18",
+					"summary": "A walk at dusk, from the rattle of a shutter to the first light in a kitchen.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-3"
+					}
+				},
+				{
+					"id": "story-4",
+					"title": "Where the keys go when you come home",
+					"department": "Objects",
+					"credit": "Dara Quill",
+					"folio": "26",
+					"summary": "A shallow dish, a hook by the door and the pockets of yesterday’s coat.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-4"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:book-salt-ledger",
+				"alt": "The Salt Ledger by Mara Linden"
+			},
+			"heading": "The way home",
+			"date": "Winter 2026",
+			"showSummaries": false,
+			"showCredits": false
+		},
+		"variants": {
+			"layout": "rail",
+			"marker": "none"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:sideShare": 3
+				}
+			}
+		}
+	},
+	"cropped": {
+		"props": {
+			"items": [
+				{
+					"id": "story-1",
+					"title": "The quiet argument for benches",
+					"department": "Essay",
+					"credit": "Tomas Reyes",
+					"folio": "04",
+					"summary": "What a seat on the way home tells us about who can use a street.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-1"
+					}
+				},
+				{
+					"id": "story-2",
+					"title": "A map you are allowed to write on",
+					"department": "Field notes",
+					"credit": "Dara Quill",
+					"folio": "12",
+					"summary": "A pencil on a string changes the way a household plans the weekend.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-2"
+					}
+				},
+				{
+					"id": "story-3",
+					"title": "How a street decides it is evening",
+					"department": "Photo essay",
+					"credit": "Nell Okafor",
+					"folio": "18",
+					"summary": "A walk at dusk, from the rattle of a shutter to the first light in a kitchen.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-3"
+					}
+				},
+				{
+					"id": "story-4",
+					"title": "Where the keys go when you come home",
+					"department": "Objects",
+					"credit": "Dara Quill",
+					"folio": "26",
+					"summary": "A shallow dish, a hook by the door and the pockets of yesterday’s coat.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-4"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:salt-ledger-wide",
+				"alt": "A tidal river and a red boat"
+			},
+			"heading": "The way home",
+			"date": "Winter 2026",
+			"showWholeImage": false
+		},
+		"variants": {
+			"layout": "spread",
+			"tone": "muted",
+			"ink": "first"
+		}
+	},
+	"missing-titles": {
+		"props": {
+			"items": [
+				{
+					"id": "story-2",
+					"title": "",
+					"department": "Field notes",
+					"credit": "Dara Quill",
+					"folio": "12",
+					"summary": "A pencil on a string changes the way a household plans the weekend.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-2"
+					}
+				},
+				{
+					"id": "story-3",
+					"title": "How a street decides it is evening",
+					"department": "Photo essay",
+					"credit": "Nell Okafor",
+					"folio": "18",
+					"summary": "A walk at dusk, from the rattle of a shutter to the first light in a kitchen.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-3"
+					}
+				},
+				{
+					"id": "story-4",
+					"title": "Where the keys go when you come home",
+					"department": "Objects",
+					"credit": "Dara Quill",
+					"folio": "26",
+					"summary": "A shallow dish, a hook by the door and the pockets of yesterday’s coat.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-4"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:evening-street",
+				"alt": "A bicycle beneath a tree silhouetted against the red sky"
+			},
+			"heading": "The way home",
+			"date": "Winter 2026"
+		},
+		"variants": {
+			"layout": "spread",
+			"marker": "numbers"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"items": [
+				{
+					"id": "story-1",
+					"title": "EveryStreetLeadingFromTheMarketToTheGateOnTheOtherSideOfTown",
+					"department": "TheWeeklyDispatchFromTheStudioAndTheStreet",
+					"credit": "Alexandria-MontgomeryJohnson & Francisco de las Casas",
+					"folio": "S.128–S.156",
+					"summary": "There is a long way home and a slightly longer one. This is an account of how the latter came to be my usual route and why it takes a whole hour longer.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-1"
+					}
+				},
+				{
+					"id": "story-2",
+					"title": "A map you are allowed to write on",
+					"department": "Field notes",
+					"credit": "Dara Quill",
+					"folio": "12",
+					"summary": "A pencil on a string changes the way a household plans the weekend.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-2"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:evening-street",
+				"alt": "A bicycle beneath a tree silhouetted against the red sky"
+			},
+			"heading": "A guide to getting home on the last bus out of the city on a wet winter evening",
+			"date": "TheLastWeekInNovemberBeforeTheClocksGoBack",
+			"eyebrow": "TheSundaysBetweenWinterAndTheBeginningOfTheSummerTimetable",
+			"lead": "What the folded railway map left out, and why the woman by the ticket machine had carried a pencil in her pocket for twenty years."
+		},
+		"variants": {
+			"layout": "spread",
+			"ink": "third"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:sideShare": 3
+				}
+			}
+		}
+	},
+	"long-columns": {
+		"props": {
+			"items": [
+				{
+					"id": "story-1",
+					"title": "EveryStreetLeadingFromTheMarketToTheGateOnTheOtherSideOfTown",
+					"department": "TheWeeklyDispatchFromTheStudioAndTheStreet",
+					"credit": "Alexandria-MontgomeryJohnson & Francisco de las Casas",
+					"folio": "S.128–S.156",
+					"summary": "There is a long way home and a slightly longer one. This is an account of how the latter came to be my usual route and why it takes a whole hour longer.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-1"
+					}
+				},
+				{
+					"id": "story-2",
+					"title": "A map you are allowed to write on",
+					"department": "Field notes",
+					"credit": "Dara Quill",
+					"folio": "12",
+					"summary": "A pencil on a string changes the way a household plans the weekend.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-2"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:evening-street",
+				"alt": "A bicycle beneath a tree silhouetted against the red sky"
+			},
+			"heading": "A guide to getting home on the last bus out of the city on a wet winter evening",
+			"date": "TheLastWeekInNovemberBeforeTheClocksGoBack",
+			"eyebrow": "TheSundaysBetweenWinterAndTheBeginningOfTheSummerTimetable",
+			"lead": "What the folded railway map left out, and why the woman by the ticket machine had carried a pencil in her pocket for twenty years.",
+			"showSummaries": true
+		},
+		"variants": {
+			"layout": "columns",
+			"tone": "inverse"
+		}
+	},
+	"right-to-left": {
+		"lang": "ar",
+		"props": {
+			"items": [
+				{
+					"id": "story-1",
+					"title": "المقاعد في الحديقة",
+					"department": "مقال",
+					"credit": "درة خليل",
+					"folio": "4",
+					"summary": "ملاحظات من الشارع في آخر النهار.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rtl/1"
+					}
+				},
+				{
+					"id": "story-2",
+					"title": "خريطة نكتب عليها",
+					"department": "مقال",
+					"credit": "درة خليل",
+					"folio": "8",
+					"summary": "ملاحظات من الشارع في آخر النهار.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rtl/2"
+					}
+				},
+				{
+					"id": "story-3",
+					"title": "حين يحل المساء",
+					"department": "مقال",
+					"credit": "درة خليل",
+					"folio": "12",
+					"summary": "ملاحظات من الشارع في آخر النهار.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rtl/3"
+					}
+				},
+				{
+					"id": "story-4",
+					"title": "أين نضع مفاتيح البيت؟",
+					"department": "مقال",
+					"credit": "درة خليل",
+					"folio": "16",
+					"summary": "ملاحظات من الشارع في آخر النهار.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rtl/4"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:evening-street",
+				"alt": "A bicycle beneath a tree silhouetted against the red sky"
+			},
+			"heading": "الطريق إلى البيت",
+			"date": "شتاء ٢٠٢٦",
+			"eyebrow": "العدد الثاني عشر",
+			"lead": "أربع حكايات عن العودة إلى المنزل.",
+			"folioLabel": "الصفحة"
+		},
+		"variants": {
+			"layout": "spread",
+			"ink": "third"
+		}
+	},
+	"rtl-columns": {
+		"lang": "ar",
+		"props": {
+			"items": [
+				{
+					"id": "story-1",
+					"title": "المقاعد في الحديقة",
+					"department": "مقال",
+					"credit": "درة خليل",
+					"folio": "4",
+					"summary": "ملاحظات من الشارع في آخر النهار.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rtl/1"
+					}
+				},
+				{
+					"id": "story-2",
+					"title": "خريطة نكتب عليها",
+					"department": "مقال",
+					"credit": "درة خليل",
+					"folio": "8",
+					"summary": "ملاحظات من الشارع في آخر النهار.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rtl/2"
+					}
+				},
+				{
+					"id": "story-3",
+					"title": "حين يحل المساء",
+					"department": "مقال",
+					"credit": "درة خليل",
+					"folio": "12",
+					"summary": "ملاحظات من الشارع في آخر النهار.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rtl/3"
+					}
+				},
+				{
+					"id": "story-4",
+					"title": "أين نضع مفاتيح البيت؟",
+					"department": "مقال",
+					"credit": "درة خليل",
+					"folio": "16",
+					"summary": "ملاحظات من الشارع في آخر النهار.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rtl/4"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:evening-street",
+				"alt": "A bicycle beneath a tree silhouetted against the red sky"
+			},
+			"heading": "الطريق إلى البيت",
+			"date": "شتاء ٢٠٢٦",
+			"eyebrow": "العدد الثاني عشر",
+			"lead": "أربع حكايات عن العودة إلى المنزل.",
+			"folioLabel": "الصفحة"
+		},
+		"variants": {
+			"layout": "columns",
+			"marker": "numbers",
+			"tone": "inverse"
+		}
+	},
+	"still-cover": {
+		"props": {
+			"items": [
+				{
+					"id": "story-1",
+					"title": "The quiet argument for benches",
+					"department": "Essay",
+					"credit": "Tomas Reyes",
+					"folio": "04",
+					"summary": "What a seat on the way home tells us about who can use a street.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-1"
+					}
+				},
+				{
+					"id": "story-2",
+					"title": "A map you are allowed to write on",
+					"department": "Field notes",
+					"credit": "Dara Quill",
+					"folio": "12",
+					"summary": "A pencil on a string changes the way a household plans the weekend.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-2"
+					}
+				},
+				{
+					"id": "story-3",
+					"title": "How a street decides it is evening",
+					"department": "Photo essay",
+					"credit": "Nell Okafor",
+					"folio": "18",
+					"summary": "A walk at dusk, from the rattle of a shutter to the first light in a kitchen.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-3"
+					}
+				},
+				{
+					"id": "story-4",
+					"title": "Where the keys go when you come home",
+					"department": "Objects",
+					"credit": "Dara Quill",
+					"folio": "26",
+					"summary": "A shallow dish, a hook by the door and the pockets of yesterday’s coat.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-4"
+					}
+				},
+				{
+					"id": "story-5",
+					"title": "What the bus shelter taught the town",
+					"department": "Essay",
+					"credit": "Nell Okafor",
+					"folio": "30",
+					"summary": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/more/0"
+					}
+				},
+				{
+					"id": "story-6",
+					"title": "Measuring the height of a window",
+					"department": "Interview",
+					"credit": "Tomas Reyes",
+					"folio": "35",
+					"summary": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/more/1"
+					}
+				},
+				{
+					"id": "story-7",
+					"title": "A street like the one we left",
+					"department": "Notes",
+					"credit": "Dara Quill",
+					"folio": "40",
+					"summary": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/more/2"
+					}
+				},
+				{
+					"id": "story-8",
+					"title": "The kettle and the last train",
+					"department": "Essay",
+					"credit": "Nell Okafor",
+					"folio": "45",
+					"summary": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/more/3"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:evening-street",
+				"alt": "A bicycle beneath a tree silhouetted against the red sky"
+			},
+			"heading": "The way home",
+			"date": "Winter 2026",
+			"pinCover": false,
+			"ruleColor": {
+				"token": "color.text"
+			}
+		},
+		"variants": {
+			"layout": "spread",
+			"marker": "none"
+		}
+	},
+	"low-ink-rule": {
+		"props": {
+			"items": [
+				{
+					"id": "story-1",
+					"title": "The quiet argument for benches",
+					"department": "Essay",
+					"credit": "Tomas Reyes",
+					"folio": "04",
+					"summary": "What a seat on the way home tells us about who can use a street.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-1"
+					}
+				},
+				{
+					"id": "story-2",
+					"title": "A map you are allowed to write on",
+					"department": "Field notes",
+					"credit": "Dara Quill",
+					"folio": "12",
+					"summary": "A pencil on a string changes the way a household plans the weekend.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-2"
+					}
+				},
+				{
+					"id": "story-3",
+					"title": "How a street decides it is evening",
+					"department": "Photo essay",
+					"credit": "Nell Okafor",
+					"folio": "18",
+					"summary": "A walk at dusk, from the rattle of a shutter to the first light in a kitchen.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-3"
+					}
+				},
+				{
+					"id": "story-4",
+					"title": "Where the keys go when you come home",
+					"department": "Objects",
+					"credit": "Dara Quill",
+					"folio": "26",
+					"summary": "A shallow dish, a hook by the door and the pockets of yesterday’s coat.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-4"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:evening-street",
+				"alt": "A bicycle beneath a tree silhouetted against the red sky"
+			},
+			"heading": "The way home",
+			"date": "Winter 2026",
+			"ruleColor": {
+				"token": "color.background"
+			}
+		},
+		"variants": {
+			"layout": "rail",
+			"tone": "default"
+		}
+	},
+	"intro-only": {
+		"props": {
+			"items": []
+		},
+		"variants": {
+			"layout": "spread",
+			"ink": "third"
+		}
+	},
+	"picture-only": {
+		"props": {
+			"eyebrow": "",
+			"date": "",
+			"heading": "",
+			"lead": "",
+			"image": {
+				"assetId": "@media:evening-street",
+				"alt": "A bicycle beneath a tree silhouetted against the red sky"
+			},
+			"items": []
+		},
+		"variants": {
+			"layout": "columns"
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"date": "",
+			"heading": "",
+			"lead": "",
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"items": []
+		}
+	},
+	"just-entries": {
+		"props": {
+			"eyebrow": "",
+			"date": "",
+			"heading": "",
+			"lead": "",
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"items": [
+				{
+					"id": "story-1",
+					"title": "The quiet argument for benches",
+					"department": "Essay",
+					"credit": "Tomas Reyes",
+					"folio": "04",
+					"summary": "What a seat on the way home tells us about who can use a street.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-1"
+					}
+				},
+				{
+					"id": "story-2",
+					"title": "A map you are allowed to write on",
+					"department": "Field notes",
+					"credit": "Dara Quill",
+					"folio": "12",
+					"summary": "A pencil on a string changes the way a household plans the weekend.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-2"
+					}
+				},
+				{
+					"id": "story-3",
+					"title": "How a street decides it is evening",
+					"department": "Photo essay",
+					"credit": "Nell Okafor",
+					"folio": "18",
+					"summary": "A walk at dusk, from the rattle of a shutter to the first light in a kitchen.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-3"
+					}
+				},
+				{
+					"id": "story-4",
+					"title": "Where the keys go when you come home",
+					"department": "Objects",
+					"credit": "Dara Quill",
+					"folio": "26",
+					"summary": "A shallow dish, a hook by the door and the pockets of yesterday’s coat.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-4"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "spread",
+			"tone": "muted"
+		}
+	},
+	"title-alone": {
+		"props": {
+			"eyebrow": "",
+			"date": "",
+			"heading": "",
+			"lead": "",
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"items": [
+				{
+					"id": "story-short",
+					"title": "A short walk home",
+					"department": "",
+					"credit": "",
+					"folio": "",
+					"summary": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"unlinked-mixed": {
+		"props": {
+			"eyebrow": "",
+			"date": "",
+			"heading": "",
+			"lead": "",
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"items": [
+				{
+					"id": "story-1",
+					"title": "The quiet argument for benches",
+					"department": "Essay",
+					"credit": "Tomas Reyes",
+					"folio": "04",
+					"summary": "What a seat on the way home tells us about who can use a street.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-1"
+					}
+				},
+				{
+					"id": "story-2",
+					"title": "A map you are allowed to write on",
+					"department": "Field notes",
+					"credit": "Dara Quill",
+					"folio": "12",
+					"summary": "A pencil on a string changes the way a household plans the weekend.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "story-3",
+					"title": "How a street decides it is evening",
+					"department": "",
+					"credit": "",
+					"folio": "18",
+					"summary": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-3"
+					}
+				},
+				{
+					"id": "story-4",
+					"title": "Where the keys go when you come home",
+					"department": "Objects",
+					"credit": "Dara Quill",
+					"folio": "26",
+					"summary": "A shallow dish, a hook by the door and the pockets of yesterday’s coat.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-4"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "rail",
+			"tone": "inverse"
+		}
+	},
+	"editor-credits": {
+		"props": {
+			"items": [
+				{
+					"id": "story-1",
+					"title": "The quiet argument for benches",
+					"department": "Essay",
+					"credit": "Tomas Reyes",
+					"folio": "04",
+					"summary": "What a seat on the way home tells us about who can use a street.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-1"
+					}
+				},
+				{
+					"id": "story-2",
+					"title": "A map you are allowed to write on",
+					"department": "Field notes",
+					"credit": "Dara Quill",
+					"folio": "12",
+					"summary": "A pencil on a string changes the way a household plans the weekend.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-2"
+					}
+				},
+				{
+					"id": "story-3",
+					"title": "How a street decides it is evening",
+					"department": "Photo essay",
+					"credit": "Nell Okafor",
+					"folio": "18",
+					"summary": "A walk at dusk, from the rattle of a shutter to the first light in a kitchen.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-3"
+					}
+				},
+				{
+					"id": "story-4",
+					"title": "Where the keys go when you come home",
+					"department": "Objects",
+					"credit": "Dara Quill",
+					"folio": "26",
+					"summary": "A shallow dish, a hook by the door and the pockets of yesterday’s coat.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-4"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:evening-street",
+				"alt": "A bicycle beneath a tree silhouetted against the red sky"
+			},
+			"heading": "The way home",
+			"date": "Winter 2026"
+		},
+		"variants": {
+			"layout": "rail",
+			"tone": "muted",
+			"marker": "numbers"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:sideShare": 4
+				}
+			}
+		},
+		"slots": {
+			"note": [
+				{
+					"component": "block.byline",
+					"props": {
+						"people": [
+							{
+								"id": "writer",
+								"name": "Nell Okafor",
+								"role": "Words",
+								"portrait": {
+									"assetId": "@media:portrait-nell",
+									"alt": "Portrait of Nell Okafor"
+								},
+								"link": {
+									"type": "url",
+									"target": "https://example.com/nell"
+								}
+							},
+							{
+								"id": "art",
+								"name": "Dara Quill",
+								"role": "Drawing",
+								"portrait": {
+									"assetId": "@media:portrait-dara",
+									"alt": "Portrait of Dara Quill"
+								},
+								"link": {
+									"type": "url",
+									"target": "https://example.com/dara"
+								}
+							}
+						],
+						"published": "2026-11-20",
+						"edition": "No. 8 · Streets"
+					},
+					"variants": {
+						"layout": "column"
+					}
+				}
+			]
+		}
+	}
+}

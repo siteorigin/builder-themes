@@ -6,6 +6,10 @@
 			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
 			"url": "https://example.com/embed",
 			"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it"
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "default"
 		}
 	},
 	"fixed-height": {
@@ -25,6 +29,10 @@
 			"url": "https://example.com/embed",
 			"title": "A title for the content",
 			"size": "1:1"
+		},
+		"variants": {
+			"layout": "reading",
+			"tone": "muted"
 		}
 	},
 	"no-address": {
@@ -32,6 +40,123 @@
 			"heading": "A heading for this section",
 			"lead": "A sentence or two that introduces this section.",
 			"url": ""
+		}
+	},
+	"beside": {
+		"variants": {
+			"layout": "beside",
+			"tone": "inverse"
+		},
+		"props": {
+			"url": "https://example.com/booking",
+			"title": "Choose a fitting time",
+			"size": "4:3",
+			"clickToLoad": true,
+			"linkLabel": "Arrange a fitting by email",
+			"link": {
+				"type": "email",
+				"target": "fittings@example.com"
+			},
+			"heading": "Book a fitting",
+			"lead": "Bring the shoes you’ll wear with the trousers so we can mark the hem.",
+			"eyebrow": "The fitting room"
+		},
+		"slots": {
+			"info": [
+				{
+					"component": "block.facts",
+					"props": {
+						"heading": "At the studio",
+						"items": [
+							{
+								"id": "day",
+								"label": "Session",
+								"value": "One fitting"
+							},
+							{
+								"id": "end",
+								"label": "Entrance",
+								"value": "Ground floor"
+							}
+						]
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 4
+				}
+			}
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"variants": {
+			"layout": "beside",
+			"tone": "muted"
+		},
+		"props": {
+			"url": "https://example.com/appointments",
+			"title": "اختيار موعد للقياس",
+			"size": "1:1",
+			"linkLabel": "احجز بالبريد الإلكتروني",
+			"link": {
+				"type": "email",
+				"target": "fittings@example.com"
+			},
+			"heading": "احجز موعدًا",
+			"lead": "أحضر الحذاء الذي سترتديه مع البنطال."
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 7
+				}
+			}
+		}
+	},
+	"no-note": {
+		"variants": {
+			"layout": "beside",
+			"tone": "muted"
+		},
+		"props": {
+			"url": "https://example.com/booking",
+			"title": "Choose a fitting time",
+			"size": "fixed",
+			"clickToLoad": true,
+			"height": 160,
+			"heading": "",
+			"lead": "",
+			"linkLabel": "Ask a question"
+		}
+	},
+	"alternative": {
+		"variants": {
+			"layout": "beside",
+			"tone": "inverse"
+		},
+		"props": {
+			"linkLabel": "Arrange a fitting by email",
+			"link": {
+				"type": "email",
+				"target": "fittings@example.com"
+			},
+			"heading": "Book a fitting",
+			"lead": "Bring the shoes you’ll wear with the trousers so we can mark the hem."
+		}
+	},
+	"landscape": {
+		"variants": {
+			"layout": "reading"
+		},
+		"props": {
+			"heading": "At the cutting table",
+			"url": "https://example.com/film",
+			"title": "How the shirt is cut",
+			"size": "16:9"
 		}
 	}
 }

@@ -4,9 +4,9 @@
 	 * the chosen one marked by a rust bar), over a panel of copy beside a 4:3 picture on a paper mat. The move: the tab
 	 * row as a menu's section index.
 	 *
-	 * The tabs follow the WAI-ARIA tabs pattern: the first is open until the visitor chooses another, the arrow keys,
+	 * The tabs follow the WAI-ARIA tabs pattern. The owner chooses which panel opens first. The arrow keys,
 	 * Home and End move between them, and a closed panel takes so-state-off rather than leaving the page, so it still
-	 * prints and still shows without scripts.
+	 * prints and still shows without scripts. The list option sets every panel out in order, as does a single entry.
 	 */
 	import { activeItem, has, itemKey, tabKey } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -16,10 +16,16 @@
 
 	let {
 		eyebrow = 'How to eat with us',
-		heading = 'Three ways to share a table',
+		heading = 'Where would you like to eat?',
 		headingLevel = 'h2',
-		lead = 'Sitting down tonight, taking something home or planning for a crowd: choose the one that fits.',
+		lead = 'Join us in the dining room, pick up supper or plan a meal for a crowd.',
 		tabIcons = true,
+		tabListLabel = '',
+		firstTab = 1,
+		variant_layout = 'default',
+		variant_presentation = 'tabs',
+		so_editing = false,
+		so_oi,
 		tabs,
 		variant_tone = 'default',
 		so_text,
@@ -38,79 +44,106 @@
 		return `h${has(heading) ? Math.min(level + 1, 6) : level}`;
 	});
 
-	/** The tab the visitor chose; until then (or once it is removed) the first is open. */
+	/** A blank card has no stop in the index. Keep it in the editor so it can still be filled in. */
+	const hasAction = (tab) => has(tab.actionLabel) && has(tab.actionLink);
+	const hasWords = (tab) => has(tab.heading) || has(tab.copy) || hasAction(tab);
+	const shown = $derived((tabs ?? []).filter((tab) => so_editing || hasWords(tab) || has(tab.image)));
+	const interactive = $derived(variant_presentation === 'tabs' && shown.length > 1);
 	let chosen = $state(null);
-	const open = $derived(activeItem(tabs, chosen, 0));
+	const open = $derived(activeItem(shown, chosen, Math.max(0, Math.floor(firstTab || 1) - 1)));
 
 	const tabId = (tab) => `${uid}-tab-${itemKey(tab.id)}`;
 	const panelId = (tab) => `${uid}-panel-${itemKey(tab.id)}`;
-	const label = (tab, i) => (has(tab.label) ? tab.label : `Tab ${i + 1}`);
+	const label = (tab, i) => (has(tab.label) ? tab.label : has(tab.heading) ? tab.heading : `Tab ${i + 1}`);
 </script>
 
-<section class={['tabs', 'so-section', `tabs--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+{#if shown.length || so_editing}
+<section class={['tabs', 'so-section', `tabs--layout-${variant_layout}`, `tabs--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['tabs__inner', 'so-container', so_o?.container]}>
 		{#if has(eyebrow) || has(heading) || has(lead)}
 			<div class={['tabs__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="tabs__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['tabs__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['tabs__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['tabs__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<!-- With no tabs there is no tab list to name, only the section's own words. -->
-		{#if has(tabs)}
-			<div class={['tabs__list', 'so-tablist', so_o?.list]} role="tablist" aria-label={has(heading) ? heading : 'Tabs'}>
-				{#each tabs as tab, i (tab.id)}
-					<SoLink
-						appearance="plain"
-						so_control
-						class="tabs__tab"
-						role="tab"
-						id={tabId(tab)}
-						aria-selected={open === tab.id}
-						aria-controls={panelId(tab)}
-						tabindex={open === tab.id ? 0 : -1}
-						onclick={() => (chosen = tab.id)}
-						onkeydown={tabKey}
-					>
-						{#if tabIcons && has(tab.icon)}<SoIcon name={tab.icon} class="so-link__icon so-link__icon--start" />{/if}{label(tab, i)}
-					</SoLink>
+		{#if interactive}
+			<div class={['tabs__list', 'so-tablist', so_o?.list]} role="tablist" aria-label={has(tabListLabel) ? tabListLabel : has(heading) ? heading : 'Tabs'}>
+				{#each tabs ?? [] as tab, i (tab.id)}
+					{#if shown.includes(tab)}
+						<SoLink
+							appearance="plain"
+							so_control
+							class={['tabs__tab', so_o?.tab, so_oi?.[tab.id]?.tab]}
+							role="tab"
+							id={tabId(tab)}
+							aria-selected={open === tab.id}
+							aria-controls={panelId(tab)}
+							tabindex={open === tab.id ? 0 : -1}
+							onclick={() => (chosen = tab.id)}
+							onkeydown={tabKey}
+						>
+							{#if tabIcons && has(tab.icon)}<SoIcon name={tab.icon} class="so-link__icon so-link__icon--start" />{/if}
+							<span data-so-text={so_text?.('tabs.label', tab.id)} class="tabs__label">{label(tab, i)}</span>
+						</SoLink>
+					{/if}
 				{/each}
 			</div>
-			<div class={['tabs__panels', so_o?.panels]}>
-				{#each tabs as tab, i (tab.id)}
-					<!-- data-tab-label names the panel where every panel shows at once (in print). -->
-					<div
-						class={['tabs__panel', !has(tab.image) && 'tabs__panel--plain', open !== tab.id && 'so-state-off', so_o?.panel]}
-						id={panelId(tab)}
-						role="tabpanel"
-						aria-labelledby={tabId(tab)}
-						tabindex="0"
-						data-tab-label={label(tab, i)}
-					>
-						<div class="tabs__content">
-							{#if has(tab.heading)}<svelte:element this={itemHeading} data-so-text={so_text?.('tabs.heading', tab.id)} class="tabs__title">{tab.heading}</svelte:element>{/if}
-							{#if has(tab.copy)}
-								<div class="tabs__words">
-									<SoRichText data-so-text={so_text?.('tabs.copy', tab.id)} value={tab.copy} class={['tabs__copy', so_o?.panelCopy]} />
+		{/if}
+		{#if shown.length}
+			<div class={['tabs__panels', !interactive && 'tabs__panels--all', so_o?.panels]}>
+				{#each tabs ?? [] as tab, i (tab.id)}
+					{#if shown.includes(tab)}
+						<!-- The base stylesheet repeats the tab name for print and for a page running without scripts. -->
+						<div
+							class={[
+								'tabs__panel',
+								!has(tab.image) && 'tabs__panel--plain',
+								interactive && open !== tab.id && 'so-state-off',
+								so_o?.panel,
+								so_oi?.[tab.id]?.panel
+							]}
+							id={panelId(tab)}
+							role={interactive ? 'tabpanel' : undefined}
+							aria-labelledby={interactive ? tabId(tab) : undefined}
+							tabindex={interactive ? 0 : undefined}
+							data-tab-label={interactive && tab.label !== tab.heading ? tab.label : undefined}
+						>
+							{#if !interactive && has(tab.label) && tab.label !== tab.heading}
+								<p data-so-text={so_text?.('tabs.label', tab.id)} class={['tabs__index', so_o?.tab, so_oi?.[tab.id]?.tab]}>{tab.label}</p>
+							{/if}
+							{#if hasWords(tab) || so_editing}
+								<div class={['tabs__content', so_o?.content, so_oi?.[tab.id]?.content]}>
+									{#if has(tab.heading)}
+										<svelte:element this={itemHeading} data-so-text={so_text?.('tabs.heading', tab.id)} class={['tabs__title', so_o?.title, so_oi?.[tab.id]?.title]}>{tab.heading}</svelte:element>
+									{/if}
+									{#if has(tab.copy)}
+										<div class={['tabs__words', so_o?.panelCopy, so_oi?.[tab.id]?.panelCopy]}>
+											<SoRichText data-so-text={so_text?.('tabs.copy', tab.id)} value={tab.copy} class="tabs__copy" />
+										</div>
+									{/if}
+									{#if has(tab.actionLabel) && has(tab.actionLink)}
+										<SoLink data-so-text={so_text?.('tabs.actionLabel', tab.id)} link={tab.actionLink} appearance="text" class={['tabs__action', so_o?.panelAction, so_oi?.[tab.id]?.panelAction]}>{tab.actionLabel}</SoLink>
+									{/if}
 								</div>
 							{/if}
-							{#if has(tab.actionLabel)}
-								<SoLink data-so-text={so_text?.('tabs.actionLabel', tab.id)} link={tab.actionLink} appearance="text" class={['tabs__action', so_o?.panelAction]}>{tab.actionLabel}</SoLink>
+							{#if has(tab.image)}
+								<figure class={['tabs__frame', so_o?.frame, so_oi?.[tab.id]?.frame]}>
+									<div class="tabs__crop">
+										<SoImage image={tab.image} eager={so_eager && (interactive ? open === tab.id : i === 0)} sizes="auto, (min-width: 768px) 66vw, 100vw" class={['tabs__image', so_o?.image, so_oi?.[tab.id]?.image]} />
+									</div>
+								</figure>
 							{/if}
 						</div>
-						{#if has(tab.image)}
-							<figure class={['tabs__frame', so_o?.frame]}>
-								<SoImage image={tab.image} eager={so_eager} sizes="100vw" class={['tabs__image', so_o?.image]} />
-							</figure>
-						{/if}
-					</div>
+					{/if}
 				{/each}
 			</div>
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	:where(.tabs--tone-default) {
@@ -151,6 +184,7 @@
 	.tabs__heading {
 		margin: 0;
 		max-inline-size: 22em;
+		text-wrap: balance;
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);
@@ -183,7 +217,11 @@
 	:where(.tabs__list) :global(.tabs__tab) {
 		display: inline-flex;
 		align-items: center;
-		min-block-size: 3rem;
+		min-block-size: max(44px, 3rem);
+		min-inline-size: min(44px, 100%);
+		max-inline-size: 100%;
+		text-align: start;
+		white-space: normal;
 		padding-block: var(--so-space-sm);
 		gap: var(--so-space-xs);
 		font-family: var(--so-text-menu-item-family, var(--so-text-h3-family));
@@ -193,6 +231,10 @@
 		letter-spacing: var(--so-text-menu-item-tracking, var(--so-text-h3-tracking));
 		color: var(--so-color-muted);
 		cursor: pointer;
+	}
+	.tabs__label {
+		min-inline-size: 0;
+		overflow-wrap: anywhere;
 	}
 	:where(.tabs--tone-inverse .tabs__list) :global(.tabs__tab) {
 		color: color-mix(in srgb, currentColor 72%, transparent);
@@ -215,19 +257,39 @@
 	 */
 	.tabs__panels {
 		--tabs-split: 5;
+		container-type: inline-size;
 		padding-block-start: var(--so-space-xl);
 		border-block-start: 1px dotted color-mix(in srgb, currentColor 45%, transparent);
 	}
 	.tabs__panel {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-xl);
+		align-items: start;
 	}
 	.tabs__content {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-md);
 		align-content: start;
 		justify-items: start;
 		min-width: 0;
+	}
+	.tabs__index {
+		grid-column: 1 / -1;
+		margin: 0;
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--so-surface-ink, var(--so-color-brand));
+	}
+	:where(.tabs__panels--all .tabs__panel) + .tabs__panel {
+		margin-block-start: var(--so-space-xl);
+		padding-block-start: var(--so-space-xl);
+		border-block-start: 1px dotted color-mix(in srgb, currentColor 45%, transparent);
 	}
 	.tabs__title {
 		margin: 0;
@@ -240,48 +302,51 @@
 	/* The copy fills its side, and keeps its own measure inside it. */
 	.tabs__words {
 		justify-self: stretch;
-	}
-	:where(.tabs__content) :global(.tabs__copy) {
+		min-inline-size: 0;
 		max-inline-size: 34em;
 		color: var(--so-color-muted);
 	}
-	:where(.tabs--tone-inverse .tabs__content) :global(.tabs__copy) {
+	:where(.tabs--tone-inverse) .tabs__words {
 		color: color-mix(in srgb, currentColor 82%, transparent);
 	}
 	:where(.tabs__content) :global(.tabs__action) {
 		padding-inline: 0;
 		display: inline-flex;
 		align-items: center;
-		min-block-size: 2.75rem;
+		min-block-size: 44px;
+		min-inline-size: min(44px, 100%);
+		max-inline-size: 100%;
 	}
-	@media (min-width: 768px) {
-		.tabs__panel {
-			display: flex;
-			align-items: flex-start;
-			gap: var(--so-space-2xl);
-		}
-		.tabs__panel > :where(.tabs__content) {
-			flex: var(--tabs-split) 1 0;
-		}
-		.tabs__panel > :where(.tabs__frame) {
-			flex: calc(12 - var(--tabs-split)) 1 0;
-			min-width: 0;
-		}
+	/* Give a panel its actual share of the room after the gutter. A label for print or for the full list
+	   takes its own row, above both columns. With no heading the words start at the page edge. */
+	.tabs__panels {
+		--tabs-copy: calc((100% - var(--so-space-2xl)) * var(--tabs-split) / 12);
 	}
-
-	/* No picture: the heading in a rail beside the copy, as a menu section sets its title beside its dishes. */
-	@media (min-width: 768px) {
-		:where(.tabs__panel--plain) .tabs__content {
-			grid-template-columns: minmax(0, calc(var(--tabs-split) * 1fr)) minmax(0, calc((12 - var(--tabs-split)) * 1fr));
+	@container (min-width: 42rem) {
+		:where(.tabs--layout-default) .tabs__panel:where(:has(> .tabs__frame):has(> .tabs__content)) {
+			grid-template-columns: minmax(0, var(--tabs-copy)) minmax(0, 1fr);
 			column-gap: var(--so-space-2xl);
 		}
-		:where(.tabs__panel--plain .tabs__content) > :where(.tabs__title) {
-			grid-column: 1;
-			grid-row: 1 / span 3;
+		:where(.tabs--layout-start) .tabs__panel:where(:has(> .tabs__frame):has(> .tabs__content)) {
+			grid-template-columns: minmax(0, 1fr) minmax(0, var(--tabs-copy));
+			column-gap: var(--so-space-2xl);
 		}
-		:where(.tabs__panel--plain .tabs__content) > :global(*:not(.tabs__title)) {
-			grid-column: 2;
+		:where(.tabs--layout-start .tabs__panel:has(> .tabs__frame)) .tabs__content {
+			order: 1;
 		}
+		:where(.tabs:not(.tabs--layout-stack) .tabs__panel--plain) .tabs__content:where(:has(> .tabs__title:not(:only-child))) {
+			grid-template-columns: minmax(0, var(--tabs-copy)) minmax(0, 1fr);
+			column-gap: var(--so-space-2xl);
+		}
+		:where(.tabs:not(.tabs--layout-stack) .tabs__panel--plain) .tabs__title {
+			grid-row: 1 / span 2;
+		}
+	}
+	:where(.tabs--layout-stack) .tabs__panel {
+		max-inline-size: var(--so-container-reading);
+	}
+	.tabs__crop {
+		overflow: hidden;
 	}
 
 	/* The picture: 4:3 on a thin paper mat. */
@@ -298,7 +363,9 @@
 		border-color: color-mix(in srgb, currentColor 22%, transparent);
 	}
 	:where(.tabs__frame) :global(.tabs__image) {
+		display: block;
 		inline-size: 100%;
+		block-size: auto;
 		aspect-ratio: 4 / 3;
 		object-fit: cover;
 		border-radius: 0;

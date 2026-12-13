@@ -1,0 +1,1006 @@
+{
+	"workshop": {
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		},
+		"props": {
+			"note": "Workshop notes · Operations team",
+			"indexLabel": "Preparing for the workshop"
+		}
+	},
+	"above": {
+		"variants": {
+			"tone": "muted",
+			"layout": "above"
+		},
+		"props": {
+			"note": "Workshop notes · Operations team",
+			"numbered": false,
+			"indexLabel": "In this guide",
+			"backLabel": "Return to the guide"
+		}
+	},
+	"no-index": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "reading"
+		},
+		"props": {
+			"numbered": false,
+			"note": "Workshop notes · Operations team"
+		}
+	},
+	"no-numbers": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"numbered": false,
+			"indexLabel": "",
+			"pinIndex": false,
+			"backLabel": ""
+		}
+	},
+	"narrow-index": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"sections": [
+				{
+					"id": "section-1",
+					"title": "How to follow a job that passes between several organisations and comes back to the original team for approval",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Bring a recent example of work that went from one team to another. Pick a job you remember well enough to describe without opening a file."
+								}
+							]
+						},
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "A recent enquiry"
+									}
+								],
+								[
+									{
+										"text": "An example of an order"
+									}
+								]
+							]
+						}
+					]
+				},
+				{
+					"id": "section-2",
+					"title": "What we need from the team before we start",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Our "
+								},
+								{
+									"text": "preparation sheet",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/prepare"
+									}
+								},
+								{
+									"text": " has room for one job."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "section-3",
+					"title": "The drawing",
+					"body": [
+						{
+							"type": "blockquote",
+							"spans": [
+								{
+									"text": "Where did the job go next?"
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We write down each handover as it happens."
+								}
+							]
+						}
+					]
+				}
+			],
+			"note": "Workshop notes · Operations team",
+			"headingLevel": "h3"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:share": 3
+				}
+			}
+		}
+	},
+	"wide-index": {
+		"props": {
+			"sections": [
+				{
+					"id": "section-1",
+					"title": "How to follow a job that passes between several organisations and comes back to the original team for approval",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Bring a recent example of work that went from one team to another. Pick a job you remember well enough to describe without opening a file."
+								}
+							]
+						},
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "A recent enquiry"
+									}
+								],
+								[
+									{
+										"text": "An example of an order"
+									}
+								]
+							]
+						}
+					]
+				},
+				{
+					"id": "section-2",
+					"title": "What we need from the team before we start",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Our "
+								},
+								{
+									"text": "preparation sheet",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/prepare"
+									}
+								},
+								{
+									"text": " has room for one job."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "section-3",
+					"title": "The drawing",
+					"body": [
+						{
+							"type": "blockquote",
+							"spans": [
+								{
+									"text": "Where did the job go next?"
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We write down each handover as it happens."
+								}
+							]
+						}
+					]
+				}
+			],
+			"note": "Workshop notes · Operations team",
+			"headingLevel": "h4"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:share": 6
+				}
+			}
+		}
+	},
+	"one": {
+		"props": {
+			"sections": [
+				{
+					"id": "section-1",
+					"title": "Choosing a job to follow",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Bring a recent example of work that went from one team to another. Pick a job you remember well enough to describe without opening a file."
+								}
+							]
+						}
+					]
+				}
+			],
+			"note": "Workshop notes · Operations team"
+		}
+	},
+	"two": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"sections": [
+				{
+					"id": "section-1",
+					"title": "Choosing a job to follow",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Bring a recent example of work that went from one team to another. Pick a job you remember well enough to describe without opening a file."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "section-2",
+					"title": "Who to bring",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Invite the person who first spoke to the customer and the person who finished the work. If someone else handed the job over, bring them too."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"handbook": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"sections": [
+				{
+					"id": "section-1",
+					"title": "Planning the day",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Who takes the lead here? Decide what information they need, what they will pass on and when to come back for a second look."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "section-2",
+					"title": "Choosing a job",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Who takes the lead here? Decide what information they need, what they will pass on and when to come back for a second look."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "section-3",
+					"title": "Deciding who to invite",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Who takes the lead here? Decide what information they need, what they will pass on and when to come back for a second look."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "section-4",
+					"title": "Before we start",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Who takes the lead here? Decide what information they need, what they will pass on and when to come back for a second look."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "section-5",
+					"title": "A first conversation",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Who takes the lead here? Decide what information they need, what they will pass on and when to come back for a second look."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "section-6",
+					"title": "Writing the brief",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Who takes the lead here? Decide what information they need, what they will pass on and when to come back for a second look."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "section-7",
+					"title": "The walkthrough",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Who takes the lead here? Decide what information they need, what they will pass on and when to come back for a second look."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "section-8",
+					"title": "Interviews",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Who takes the lead here? Decide what information they need, what they will pass on and when to come back for a second look."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "section-9",
+					"title": "On the shop floor",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Who takes the lead here? Decide what information they need, what they will pass on and when to come back for a second look."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "section-10",
+					"title": "At the desk",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Who takes the lead here? Decide what information they need, what they will pass on and when to come back for a second look."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "section-11",
+					"title": "With the customer",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Who takes the lead here? Decide what information they need, what they will pass on and when to come back for a second look."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "section-12",
+					"title": "Meeting notes",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Who takes the lead here? Decide what information they need, what they will pass on and when to come back for a second look."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "section-13",
+					"title": "The diagram",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Who takes the lead here? Decide what information they need, what they will pass on and when to come back for a second look."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "section-14",
+					"title": "Agreeing the changes",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Who takes the lead here? Decide what information they need, what they will pass on and when to come back for a second look."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "section-15",
+					"title": "Roles",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Who takes the lead here? Decide what information they need, what they will pass on and when to come back for a second look."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "section-16",
+					"title": "Timescales",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Who takes the lead here? Decide what information they need, what they will pass on and when to come back for a second look."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "section-17",
+					"title": "Records",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Who takes the lead here? Decide what information they need, what they will pass on and when to come back for a second look."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "section-18",
+					"title": "What to keep",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Who takes the lead here? Decide what information they need, what they will pass on and when to come back for a second look."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "section-19",
+					"title": "What to return",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Who takes the lead here? Decide what information they need, what they will pass on and when to come back for a second look."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "section-20",
+					"title": "Questions",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Who takes the lead here? Decide what information they need, what they will pass on and when to come back for a second look."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "section-21",
+					"title": "The first week",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Who takes the lead here? Decide what information they need, what they will pass on and when to come back for a second look."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "section-22",
+					"title": "Monitoring",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Who takes the lead here? Decide what information they need, what they will pass on and when to come back for a second look."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "section-23",
+					"title": "Reporting",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Who takes the lead here? Decide what information they need, what they will pass on and when to come back for a second look."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "section-24",
+					"title": "Our next visit",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Who takes the lead here? Decide what information they need, what they will pass on and when to come back for a second look."
+								}
+							]
+						}
+					]
+				}
+			],
+			"indexLabel": "The handbook"
+		}
+	},
+	"gaps": {
+		"props": {
+			"sections": [
+				{
+					"id": "section-1",
+					"title": "",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "One recent example is enough to start the conversation."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "section-2",
+					"title": "",
+					"body": []
+				},
+				{
+					"id": "section-3",
+					"title": "The team",
+					"body": []
+				},
+				{
+					"id": "section-4",
+					"title": "",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Invite the people who handled the job."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "section-5",
+					"title": "After the meeting",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Take the drawing with you."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"sections": [],
+			"note": "Workshop notes · Operations team"
+		}
+	},
+	"no-titles": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"sections": [
+				{
+					"id": "section-1",
+					"title": "",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Choose a recent example."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "section-2",
+					"title": "",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Ask the team to walk through the job."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"variants": {
+			"layout": "above"
+		},
+		"props": {
+			"sections": [
+				{
+					"id": "section-1",
+					"title": "How to follow a job that passes between several organisations and comes back to the original team for approval",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Bring a recent example of work that went from one team to another. Pick a job you remember well enough to describe without opening a file."
+								}
+							]
+						},
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "A recent enquiry"
+									}
+								],
+								[
+									{
+										"text": "An example of an order"
+									}
+								]
+							]
+						}
+					]
+				},
+				{
+					"id": "section-2",
+					"title": "What we need from the team before we start",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Our "
+								},
+								{
+									"text": "preparation sheet",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/prepare"
+									}
+								},
+								{
+									"text": " has room for one job."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "section-3",
+					"title": "The drawing",
+					"body": [
+						{
+							"type": "blockquote",
+							"spans": [
+								{
+									"text": "Where did the job go next?"
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We write down each handover as it happens."
+								}
+							]
+						}
+					]
+				}
+			],
+			"note": "How to follow a job that passes between several organisations and comes back to the original team for approval",
+			"indexLabel": "Preparing your team for a workshop with another organisation",
+			"backLabel": "Return to the beginning of the workshop guide"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"sections": [
+				{
+					"id": "section-1",
+					"title": "الاستعداد للاجتماع",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "أحضر مثالاً حديثاً عن العمل الذي قام به فريقك."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "section-2",
+					"title": "من يحضر الاجتماع؟",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "ادعُ كل من شارك في تسليم العمل."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "section-3",
+					"title": "بعد الورشة",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "نرسل لك نسخة من الملاحظات والخطوات التالية."
+								}
+							]
+						}
+					]
+				}
+			],
+			"indexLabel": "محتويات الدليل",
+			"note": "دليل ورشة العمل",
+			"backLabel": "العودة إلى المحتويات"
+		}
+	},
+	"japanese": {
+		"lang": "ja",
+		"variants": {
+			"tone": "muted",
+			"layout": "above"
+		},
+		"props": {
+			"sections": [
+				{
+					"id": "section-1",
+					"title": "打ち合わせの前に",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "最近の仕事を一つ選んでください。"
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "section-2",
+					"title": "当日の流れ",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "担当者に最初の連絡から納品までの流れを伺います。"
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "section-3",
+					"title": "終了後",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "作成した図をお渡しします。"
+								}
+							]
+						}
+					]
+				}
+			],
+			"indexLabel": "目次",
+			"backLabel": "目次に戻る"
+		}
+	},
+	"two-guides": {
+		"props": {
+			"sections": [
+				{
+					"id": "section-1",
+					"title": "Choosing a job to follow",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Bring a recent example of work that went from one team to another. Pick a job you remember well enough to describe without opening a file."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "section-2",
+					"title": "Who to bring",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Invite the person who first spoke to the customer and the person who finished the work. If someone else handed the job over, bring them too."
+								}
+							]
+						}
+					]
+				}
+			],
+			"indexLabel": "Before the visit"
+		},
+		"after": [
+			{
+				"component": "content.guide",
+				"props": {
+					"sections": [
+						{
+							"id": "section-3",
+							"title": "What to leave out",
+							"body": [
+								{
+									"type": "p",
+									"spans": [
+										{
+											"text": "Keep names, addresses and account details out of your notes. We can follow the work just as well with a job number."
+										}
+									]
+								}
+							]
+						},
+						{
+							"id": "section-4",
+							"title": "What you take home",
+							"body": [
+								{
+									"type": "p",
+									"spans": [
+										{
+											"text": "We put the handovers on one sheet and mark any steps the team wants to try differently. You take a copy away before you leave."
+										}
+									]
+								}
+							]
+						}
+					],
+					"indexLabel": "On the day"
+				},
+				"variants": {
+					"tone": "muted"
+				}
+			}
+		]
+	}
+}

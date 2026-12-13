@@ -11,14 +11,20 @@
 	 * the placement's choice, which the Builder reads from it: the markup is the same either way.
 	 */
 	import { has } from '../runtime/util.js';
+	import SoLink from '../runtime/Link.svelte';
 	import SoRichText from '../runtime/RichText.svelte';
 
 	let {
-		eyebrow = 'Before you arrive',
-		heading = 'Practical questions, answered plainly',
+		eyebrow = 'Questions',
+		heading = 'Before your stay',
 		headingLevel = 'h2',
-		lead = 'Arrival, rooms, meals and the small things guests ask us before a stay.',
+		lead = 'When to arrive, what to bring and how to ask about a room.',
+		actionLabel = '',
+		actionLink = null,
 		items,
+		stickyIntro = true,
+		openFirst = false,
+		singleOpen = false,
 		structuredData = true,
 		variant_tone = 'default',
 		variant_layout = 'rows',
@@ -32,8 +38,11 @@
 		class: className = ''
 	} = $props();
 
-	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	const hasItems = $derived(has(items));
+	const uid = $props.id();
+	const action = $derived(has(actionLabel) && (has(actionLink) || so_editing));
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead) || action);
+	const hasItems = $derived(items?.some((item) => has(item.question) || has(item.answer)));
+	const first = $derived(openFirst && items?.find((item) => has(item.question) && has(item.answer)));
 	/** Pairs and Beside show every answer, so nothing is opened or closed and each question heads its own answer. */
 	const open = $derived(variant_layout !== 'rows');
 	/** One level below the section's heading (Heading 6 at most), or its own level when none is shown, never above Heading 2. */
@@ -47,34 +56,43 @@
 	>
 		<div class={['faq__inner', so_o?.container]}>
 			{#if hasIntro}
-				<div class={['faq__intro', variant_layout !== 'beside' && so_o?.intro]}>
-					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="faq__eyebrow">{eyebrow}</p>{/if}
+				<div class={['faq__intro', stickyIntro && hasItems && variant_layout !== 'beside' && 'faq__intro--sticky', so_o?.intro]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['faq__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 					{#if has(heading)}
 						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['faq__heading', so_o?.heading]}>{heading}</svelte:element>
 					{/if}
 					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['faq__lead', so_o?.lead]}>{lead}</p>{/if}
+					{#if action}
+						<SoLink link={actionLink} appearance="text" class={['faq__action', so_o?.action]} data-so-text={so_text?.('actionLabel')}>{actionLabel}</SoLink>
+					{/if}
 				</div>
 			{/if}
 			{#if hasItems}
 				<div class={['faq__list', so_o?.list]}>
 					{#each items as item (item.id)}
-						{#if open}
-							<div class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]}>
-								<svelte:element this={questionHeading} data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</svelte:element>
-								<div class={['faq__answer', so_o?.answer, so_oi?.[item.id]?.answer]}>
-									<SoRichText data-so-text={so_text?.('items.answer', item.id)} value={item.answer} />
+						{#if has(item.question) || has(item.answer)}
+							{#if open || !has(item.question) || !has(item.answer)}
+								<div class={['faq__item', !open && 'faq__item--plain', so_o?.item, so_oi?.[item.id]?.item]}>
+									{#if has(item.question)}
+										<svelte:element this={questionHeading} data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</svelte:element>
+									{/if}
+									{#if has(item.answer)}
+										<div class={['faq__answer', so_o?.answer, so_oi?.[item.id]?.answer]}>
+											<SoRichText data-so-text={so_text?.('items.answer', item.id)} value={item.answer} />
+										</div>
+									{/if}
 								</div>
-							</div>
-						{:else}
-						<details class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]}>
-							<summary class={['faq__summary', so_o?.summary, so_oi?.[item.id]?.summary]}>
-								<span data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</span>
-								<span class="faq__mark" aria-hidden="true"></span>
-							</summary>
-							<div class={['faq__answer', so_o?.answer, so_oi?.[item.id]?.answer]}>
-								<SoRichText data-so-text={so_text?.('items.answer', item.id)} value={item.answer} />
-							</div>
-						</details>
+							{:else}
+								<details name={singleOpen ? 'faq-' + uid : undefined} open={first?.id === item.id} class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]}>
+									<summary class={['faq__summary', so_o?.summary, so_oi?.[item.id]?.summary]}>
+										<span data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</span>
+										<span class="faq__mark" aria-hidden="true"></span>
+									</summary>
+									<div class={['faq__answer', so_o?.answer, so_oi?.[item.id]?.answer]}>
+										<SoRichText data-so-text={so_text?.('items.answer', item.id)} value={item.answer} />
+									</div>
+								</details>
+							{/if}
 						{/if}
 					{/each}
 				</div>
@@ -84,6 +102,8 @@
 			{/if}
 		</div>
 	</section>
+{:else if so_id}
+	<span id={so_id}></span>
 {/if}
 
 <style>
@@ -146,6 +166,16 @@
 	:where(.faq--tone-inverse) .faq__intro {
 		border-block-start-color: var(--so-color-on-inverse);
 	}
+	:where(.faq__intro) :global(.faq__action) {
+		display: inline-flex;
+		align-items: center;
+		align-self: flex-start;
+		min-block-size: 44px;
+		min-inline-size: min(100%, 44px);
+		margin-block-start: var(--so-space-xs);
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
 	.faq__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
@@ -190,6 +220,10 @@
 	}
 	.faq__item {
 		border-block-end: 1px solid var(--faq-rule);
+	}
+	/* A question without an answer, or a standalone note, has no disclosure control. */
+	.faq__item:where(.faq__item--plain) {
+		padding-block: var(--so-space-md);
 	}
 	.faq__summary {
 		display: flex;
@@ -286,10 +320,11 @@
 			align-items: flex-start;
 			gap: var(--so-space-3xl);
 		}
-		/* The rail stays beside the answers as a long list is read. */
-		.faq__intro {
+		.faq__intro:where(.faq__intro--sticky) {
 			position: sticky;
 			inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg));
+		}
+		.faq__intro {
 			flex: var(--faq-split) 1 0;
 			min-width: 0;
 		}
@@ -338,20 +373,31 @@
 		letter-spacing: var(--so-text-h3-tracking);
 		text-wrap: balance;
 	}
-	.faq__answer:where(.faq--open *) {
+	.faq__answer:where(.faq--open *, .faq__item--plain *) {
 		max-inline-size: 34em;
 		padding: 0;
 		padding-block-start: var(--so-space-xs);
+	}
+	.faq__answer:where(:only-child) {
+		padding-block-start: 0;
+	}
+	@media print {
+		.faq__mark {
+			display: none;
+		}
+		.faq__intro:where(.faq__intro--sticky) {
+			position: static;
+		}
 	}
 	.faq__question:where(.faq--layout-beside *) {
 		font-size: calc(var(--so-text-h2-size) * 0.85);
 		line-height: var(--so-text-h2-line-height);
 	}
 	@media (min-width: 768px) {
-		.faq__list:where(.faq--layout-pairs *) {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+		.faq__list:where(.faq--layout-pairs *):where(:has(> :nth-child(2))) {
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, max(15rem, (100% - var(--so-space-xl)) / 2)), 1fr));
 		}
-		.faq__item:where(.faq--layout-beside *) {
+		.faq__item:where(.faq--layout-beside *):where(:has(> :nth-child(2))) {
 			display: grid;
 			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
 			column-gap: var(--so-space-xl);

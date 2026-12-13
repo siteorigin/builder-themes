@@ -18,11 +18,14 @@
 		eyebrow = '',
 		heading = 'The people who look after the house',
 		headingLevel = 'h2',
-		lead = 'A few words about the people you will meet when you arrive.',
+		lead = 'Meet the people who welcome guests, cook breakfast and know the paths off the lane.',
 		people,
+		showPortraits = true,
+		showWhole = false,
 		variant_tone = 'default',
 		variant_layout = 'roster',
 		so_text,
+		so_editing,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -37,9 +40,16 @@
 	 */
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) ? 1 : 0), 6)}`);
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	const count = $derived((people ?? []).length);
-	/** Nobody has a portrait: the roster is drawn in words, not as a row of empty plates. */
-	const wordsOnly = $derived(!(people ?? []).some((person) => has(person.portrait)));
+	const members = $derived((people ?? []).filter((person) => has(person.name)));
+	const count = $derived(members.length);
+	const wordsOnly = $derived(!showPortraits || !members.some((person) => has(person.portrait)));
+	const ask = $derived(variant_layout === 'ask');
+	const directory = $derived(variant_layout === 'directory');
+	const rail = $derived(hasIntro && count && !ask);
+	const direct = (person) => has(person.contactLabel) && (has(person.contact) || so_editing);
+	const long = $derived(ask && members.some((person) =>
+		(person.line ?? '').length > 60 || person.name.length > 24 || (person.bio ?? '').length > 190
+	));
 	const crowd = $derived(count > 4 ? 'many' : count > 2 ? 'few' : 'pair');
 </script>
 
@@ -57,48 +67,70 @@
 	</svg>
 {/snippet}
 
-<section class={['team', 'so-section', `team--tone-${variant_tone}`, `team--${crowd}`, variant_layout === 'ask' && 'team--ask', hasIntro && variant_layout !== 'ask' && 'team--rail', wordsOnly && 'team--words', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<div class={['team__inner', so_o?.container]}>
-		{#if hasIntro}
-			<div class={['team__intro-column', variant_layout !== 'ask' && so_o?.introColumn]}>
-				<div class={['team__intro', so_o?.intro]}>
-					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="team__eyebrow">{eyebrow}</p>{/if}
-					{#if has(heading)}
-						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['team__heading', so_o?.heading]}>{heading}</svelte:element>
-					{/if}
-					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['team__lead', so_o?.lead]}>{lead}</p>{/if}
-				</div>
-			</div>
-		{/if}
-		{#if has(people)}
-			<ul class={['team__grid', so_o?.grid]}>
-				{#each people as person (person.id)}
-					<li class={['team__member', so_o?.card, so_oi?.[person.id]?.card]}>
-						{#if !wordsOnly}
-							<div class="team__portrait-cell">
-								{#if has(person.portrait)}
-									<SoImage image={person.portrait} sizes="auto, 100vw" class={['team__portrait', so_o?.portrait, so_oi?.[person.id]?.portrait]} />
-								{:else}
-									<div class={['team__portrait', 'team__portrait--empty', so_o?.portrait, so_oi?.[person.id]?.portrait]}>{@render contour()}</div>
-								{/if}
-							</div>
-						{/if}
-						{#if variant_layout === 'ask' && has(person.line)}<p data-so-text={so_text?.('people.line', person.id)} class={['team__line', so_o?.line, so_oi?.[person.id]?.line]}>{person.line}</p>{/if}
-						<svelte:element this={itemHeading} class={['team__name', so_o?.name, so_oi?.[person.id]?.name]}>
-							{#if has(person.link)}
-								<SoLink data-so-text={so_text?.('people.name', person.id)} link={person.link} appearance="plain" class="team__link">{person.name}</SoLink>
-							{:else}
-								<span data-so-text={so_text?.('people.name', person.id)}>{person.name}</span>
+{#if hasIntro || count || so_editing}
+	<section
+		class={[
+			'team', 'so-section', `team--tone-${variant_tone}`, `team--${crowd}`, ask && 'team--ask', variant_layout === 'roster' && 'team--roster',
+			long && 'team--long', directory && 'team--directory', rail && 'team--rail',
+			wordsOnly && 'team--words', showWhole && 'team--whole', so_o?.root, className
+		]}
+		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	>
+		<div class={['team__wrap', so_o?.wrap]}>
+			<div class={['team__inner', so_o?.container]}>
+				{#if hasIntro}
+					<div class={['team__intro-column', rail && so_o?.introColumn]}>
+						<div class={['team__intro', so_o?.intro]}>
+							{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['team__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+							{#if has(heading)}
+								<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['team__heading', so_o?.heading]}>{heading}</svelte:element>
 							{/if}
-						</svelte:element>
-						{#if has(person.role)}<p data-so-text={so_text?.('people.role', person.id)} class="team__role">{person.role}</p>{/if}
-						{#if has(person.bio)}<div class="team__bio-cell"><p data-so-text={so_text?.('people.bio', person.id)} class={['team__bio', so_o?.bio, so_oi?.[person.id]?.bio]}>{person.bio}</p></div>{/if}
-					</li>
-				{/each}
-			</ul>
-		{/if}
-	</div>
-</section>
+							{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['team__lead', so_o?.lead]}>{lead}</p>{/if}
+						</div>
+					</div>
+				{/if}
+				{#if count}
+					<ul class={['team__grid', so_o?.grid]} role="list">
+						{#each people as person (person.id)}
+							{#if has(person.name)}
+								<li class={['team__member', so_o?.card, so_oi?.[person.id]?.card]}>
+									{#if !wordsOnly}
+										<div class={['team__portrait-cell', so_o?.portraitFrame, so_oi?.[person.id]?.portraitFrame]}>
+											{#if has(person.portrait)}
+												<SoImage image={person.portrait} sizes="auto, 100vw" class={['team__portrait', so_o?.portrait, so_oi?.[person.id]?.portrait]} />
+											{:else}
+												<div class="team__portrait team__portrait--empty">{@render contour()}</div>
+											{/if}
+										</div>
+									{/if}
+									{#if ask && has(person.line)}<p data-so-text={so_text?.('people.line', person.id)} class={['team__line', so_o?.line, so_oi?.[person.id]?.line]}>{person.line}</p>{/if}
+									<svelte:element this={itemHeading} class={['team__name', so_o?.name, so_oi?.[person.id]?.name]}>
+										{#if has(person.link)}
+											<SoLink data-so-text={so_text?.('people.name', person.id)} link={person.link} appearance="plain" class="team__link">{person.name}</SoLink>
+										{:else}
+											<span data-so-text={so_text?.('people.name', person.id)}>{person.name}</span>
+										{/if}
+									</svelte:element>
+									{#if has(person.role)}<p data-so-text={so_text?.('people.role', person.id)} class={['team__role', so_o?.role, so_oi?.[person.id]?.role]}>{person.role}</p>{/if}
+									{#if has(person.bio) || direct(person)}
+										<div class="team__bio-cell">
+											{#if has(person.bio)}<p data-so-text={so_text?.('people.bio', person.id)} class={['team__bio', so_o?.bio, so_oi?.[person.id]?.bio]}>{person.bio}</p>{/if}
+											{#if direct(person)}
+												<SoLink link={person.contact} appearance="text" data-so-text={so_text?.('people.contactLabel', person.id)} class={['team__contact', so_o?.contact, so_oi?.[person.id]?.contact]}>{person.contactLabel}</SoLink>
+											{/if}
+										</div>
+									{/if}
+								</li>
+							{/if}
+						{/each}
+					</ul>
+				{/if}
+			</div>
+		</div>
+	</section>
+{:else if so_id}
+	<span id={so_id}></span>
+{/if}
 
 <style>
 	.team {
@@ -109,6 +141,7 @@
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 		align-content: center;
+		overflow-wrap: anywhere;
 	}
 	.team:where(.team--tone-muted) {
 		background-color: var(--so-color-surface-alt);
@@ -119,13 +152,16 @@
 		color: var(--so-color-on-inverse);
 	}
 
+	.team__wrap {
+		container: waypost-team / inline-size;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
 	.team__inner {
 		--team-split: 4;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xl);
-		max-width: var(--so-container-content);
-		margin-inline: auto;
 	}
 
 	.team__intro-column {
@@ -134,7 +170,7 @@
 	.team__intro {
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-sm);
+		gap: var(--so-space-xs);
 		max-width: 44rem;
 	}
 	.team__eyebrow {
@@ -180,7 +216,7 @@
 	}
 	.team__member {
 		display: grid;
-		grid-template-columns: minmax(6rem, calc(40% * var(--team-portrait-width) / 100)) minmax(0, 1fr);
+		grid-template-columns: minmax(0, calc(40% * var(--team-portrait-width) / 100)) minmax(0, 1fr);
 		grid-template-rows: auto auto auto 1fr;
 		column-gap: var(--so-space-md);
 		align-content: start;
@@ -192,13 +228,17 @@
 		align-self: start;
 		inline-size: 100%;
 		min-inline-size: 0;
+		overflow: clip;
+		border-radius: var(--so-radius-sm);
 	}
 	:where(.team__member) :global(.team__portrait) {
 		display: block;
 		width: 100%;
 		aspect-ratio: 4 / 5;
 		object-fit: cover;
-		border-radius: var(--so-radius-sm);
+	}
+	:where(.team--whole) :global(.team__portrait) {
+		object-fit: contain;
 	}
 	/* A person with no portrait: the plate keeps the shape, with faint contour lines in the text's own ink. */
 	.team__portrait:where(.team__portrait--empty) {
@@ -227,16 +267,19 @@
 	/* The link's own box is a fingertip tall; the margin takes the padding back so the name sits where it would. */
 	:where(.team__name) :global(.team__link) {
 		display: inline-block;
-		padding-block: var(--so-space-sm);
-		margin-block: calc(-1 * var(--so-space-sm));
+		min-block-size: 44px;
+		max-inline-size: 100%;
+		align-content: center;
+		margin-block: calc(-1 * var(--so-space-2xs));
 		color: inherit;
-		text-decoration: none;
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
+		text-underline-offset: 0.2em;
 	}
 	@media (hover: hover) {
 		:where(.team__name) :global(.team__link):where(:hover) {
-			text-decoration: underline;
-			text-decoration-thickness: 1px;
-			text-underline-offset: 0.2em;
+			text-decoration-color: currentColor;
 		}
 	}
 	.team__role {
@@ -258,6 +301,9 @@
 		margin-block-start: var(--so-space-xs);
 		min-inline-size: 0;
 	}
+	:where(.team__bio-cell) :global(.team__contact) {
+		min-block-size: 44px;
+	}
 	.team__bio {
 		max-width: 42ch;
 		font-family: var(--so-text-small-family);
@@ -277,7 +323,7 @@
 		grid-column: 1;
 	}
 	.team__name:where(.team--words *) {
-		padding-block-start: var(--so-space-sm);
+		padding-block-start: var(--so-space-xs);
 	}
 	.team__bio:where(.team--words *) {
 		font-size: var(--so-text-body-size);
@@ -285,14 +331,14 @@
 	}
 
 	/* From tablet the portrait stands over the words, and the people share columns. */
-	@media (min-width: 640px) {
-		.team {
+	@container waypost-team (min-width: 36rem) {
+		.team__grid {
 			--team-columns: 2;
 		}
-		.team:where(.team--many, .team--few) {
+		.team__grid:where(.team--many *, .team--few *) {
 			--team-columns: 3;
 		}
-		.team:where(.team--few:has(.team__member:nth-child(4))) {
+		.team__grid:where(.team--few *):where(:has(.team__member:nth-child(4))) {
 			--team-columns: 2;
 		}
 		.team__member {
@@ -300,11 +346,11 @@
 			flex-direction: column;
 		}
 		.team__name:where(:not(.team--words *)) {
-			margin-block-start: var(--so-space-sm);
+			margin-block-start: var(--so-space-xs);
 		}
 	}
 	/* From desktop the intro takes the start rail, and the people the wide column beside it. */
-	@media (min-width: 1024px) {
+	@container waypost-team (min-width: 56rem) {
 		.team__inner:where(.team--rail *) {
 			display: grid;
 			grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -318,22 +364,11 @@
 			grid-column: calc(var(--team-split) + 1) / -1;
 		}
 		/*
-		 * Two people share the width in two large portraits, squared so neither outgrows a screen. One person alone stands as
-		 * a row, the portrait beside their words.
+		 * Two people share the width in two large portraits, squared so neither outgrows a screen. A lone portrait stands beside its text.
 		 */
 		:where(.team--pair:not(.team--rail) .team__member:not(:only-child)) :global(.team__portrait) {
 			aspect-ratio: 6 / 5;
 			object-position: 50% 22%;
-		}
-		.team__member:where(.team__member:only-child):where(:not(.team--words *)) {
-			display: grid;
-			grid-template-columns: minmax(0, calc((100% - var(--so-space-md)) * 5 / 12 * var(--team-portrait-width) / 100)) minmax(0, 1fr);
-		}
-		.team__name:where(.team__member:only-child *) {
-			margin-block-start: 0;
-		}
-		.team__member:where(.team--rail .team__member:only-child) {
-			grid-column: 1 / -1;
 		}
 	}
 
@@ -342,7 +377,7 @@
 		padding-inline: 0;
 		padding-block: var(--so-space-xl) 0;
 	}
-	.team__inner:where(.team--ask *) {
+	.team__wrap:where(.team--ask *) {
 		max-width: none;
 	}
 	.team__intro-column:where(.team--ask *) {
@@ -367,7 +402,7 @@
 		max-inline-size: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
 		margin-inline: auto;
 	}
-	.team__member:where(.team--ask *):where(:nth-child(n)) {
+	.team__member:where(.team--ask *) {
 		--team-face: minmax(0, calc(50% * var(--team-portrait-width) / 100));
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) var(--team-face);
@@ -379,11 +414,11 @@
 		grid-column: 2;
 		grid-row: 1 / -1;
 		align-self: stretch;
+		border-radius: 0;
 	}
-	:where(.team--ask .team__member:nth-child(n)) :global(.team__portrait:where(:nth-child(n))) {
+	:where(.team--ask .team__member) :global(.team__portrait) {
 		aspect-ratio: auto;
 		block-size: 100%;
-		border-radius: 0;
 		object-position: 50% 20%;
 	}
 	:is(.team__line, .team__name, .team__role, .team__bio-cell):where(.team--ask *) {
@@ -409,14 +444,25 @@
 		letter-spacing: var(--so-text-h2-tracking);
 		text-wrap: balance;
 		hyphens: auto;
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 	}
-	.team__name:where(.team--ask *):where(:nth-child(n)) {
+	/* Keep a name and its contacts together if the question or the role is left out. */
+	.team__name:where(.team--ask *) {
+		grid-row: 2;
 		margin-block-start: 0;
 		padding-block-start: 0;
 		border-block-start: 0;
 	}
+	.team__role:where(.team--ask *) {
+		grid-row: 3;
+	}
 	.team__bio-cell:where(.team--ask *) {
+		grid-row: 4;
+	}
+	.team__member:where(.team--ask *):where(:not(:has(.team__line))) {
+		grid-template-rows: minmax(var(--so-space-lg), 1fr) auto auto auto;
+	}
+	:is(.team__name, .team__role, .team__bio-cell):where(.team--ask *):where(:last-child) {
 		padding-block-end: var(--so-space-lg);
 	}
 	.team__member:where(.team--ask.team--words *) {
@@ -427,15 +473,86 @@
 		grid-column: 1;
 		margin-inline: var(--so-container-gutter);
 	}
-	@media (min-width: 900px) {
+	/* Directory rows keep the enquiry link and the relevant person together. */
+	:where(.team--directory) .team__grid {
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-lg);
+	}
+	:where(.team--directory:not(.team--words)) .team__member {
+		display: grid;
+		grid-template-columns: minmax(0, min(32%, calc(8rem * var(--team-portrait-width) / 100))) minmax(0, 1fr);
+	}
+	:where(.team--directory) .team__name {
+		margin-block-start: 0;
+	}
+	:where(.team--directory) :global(.team__portrait) {
+		aspect-ratio: 1;
+		object-position: 50% 22%;
+	}
+	:where(.team--directory) .team__bio {
+		max-width: 60ch;
+	}
+	@container waypost-team (min-width: 36rem) {
+		.team__member:where(:only-child) {
+			grid-column: 1 / -1;
+		}
+		:where(.team--roster:not(.team--words)) .team__member:where(:only-child) {
+			display: grid;
+			grid-template-columns: minmax(0, calc((100% - var(--so-space-md)) * 5 / 12 * var(--team-portrait-width) / 100)) minmax(0, 1fr);
+		}
+		:where(.team--roster .team__member:only-child) .team__name {
+			margin-block-start: 0;
+		}
+		/* A longer question or biography gets a complete row. */
+		:where(.team--long) .team__member {
+			--team-face: minmax(0, calc(42% * var(--team-portrait-width) / 100));
+		}
+	}
+	@container waypost-team (min-width: 60rem) {
 		.team__line {
 			font-size: var(--so-text-h2-size);
 		}
-		.team__grid:where(.team--ask *):where(:has(> :nth-child(2))) {
+		.team__grid:where(.team--ask:not(.team--long) *):where(:has(> :nth-child(2))) {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 		.team__member:where(.team--ask:not(.team--words) *) {
 			min-block-size: 33rem;
+		}
+		/* A last person without a partner takes the full row. */
+		:where(.team--ask) .team__member:where(:last-child:nth-child(odd)) {
+			grid-column: 1 / -1;
+		}
+	}
+	@container waypost-team (width < 36rem) {
+		:where(.team--long:not(.team--words)) .team__member {
+			display: flex;
+			flex-direction: column;
+			min-block-size: 0;
+		}
+		:where(.team--long) .team__portrait-cell {
+			aspect-ratio: 6 / 5;
+		}
+		:where(.team--long) :is(.team__line, .team__name, .team__role, .team__bio-cell) {
+			margin-inline: var(--so-container-gutter);
+		}
+	}
+	/* In a narrow column, preserve enough space to read a full name and biography. */
+	@container waypost-team (width < 19rem) {
+		.team__member {
+			display: flex;
+			flex-direction: column;
+			min-block-size: 0;
+		}
+		.team__portrait-cell {
+			max-inline-size: 9rem;
+			margin-block-end: var(--so-space-xs);
+		}
+		:where(.team--ask) .team__portrait-cell {
+			max-inline-size: none;
+			aspect-ratio: 6 / 5;
+		}
+		:where(.team--ask) :is(.team__line, .team__name, .team__role, .team__bio-cell) {
+			margin-inline: var(--so-container-gutter);
 		}
 	}
 </style>

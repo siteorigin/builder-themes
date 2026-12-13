@@ -2,7 +2,7 @@
 	"componentId": "shop.variant-selector",
 	"contractVersion": 1,
 	"name": "Variant selector",
-	"description": "The options of the product in the Product details section around it, as buttons, dropdowns or swatches. Sold-out and unavailable choices say so.",
+	"description": "Let visitors choose a size, finish or colour. Use labelled buttons, dropdowns, or swatches where the store supplies them.",
 	"category": "commerce",
 	"tags": [
 		"shop",
@@ -27,7 +27,9 @@
 				"radius",
 				"shadow",
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"maxWidth",
+				"color"
 			]
 		},
 		"options": {

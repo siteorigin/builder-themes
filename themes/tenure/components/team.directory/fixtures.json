@@ -151,7 +151,7 @@
 	},
 	"long-copy": {
 		"props": {
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"heading": "Meet the advisers and colleagues who will work with your family for years to come",
 			"people": [
 				{
 					"id": "item-1",
@@ -396,7 +396,7 @@
 	},
 	"at-a-table-long": {
 		"props": {
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"heading": "Meet the people who take care of your family’s affairs, at your table or ours",
 			"people": [
 				{
 					"id": "item-1",
@@ -428,10 +428,1424 @@
 						"target": ""
 					}
 				}
-			]
+			],
+			"lead": "Come with a question. We will set aside an hour to talk it through."
 		},
 		"variants": {
 			"layout": "table"
+		}
+	},
+	"office-of-one": {
+		"variants": {
+			"layout": "default",
+			"tone": "default"
+		},
+		"props": {
+			"heading": "Meet Eleanor",
+			"lead": "Eleanor is the first person you will meet when you visit the office.",
+			"people": [
+				{
+					"id": "item-1",
+					"name": "Eleanor Harrow",
+					"role": "Founding principal",
+					"focus": "Retirement income and later-life planning",
+					"areas": "Retirement, Later life",
+					"portrait": {
+						"assetId": "@media:p-eleanor-harrow",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/eleanor-harrow"
+					}
+				}
+			],
+			"areaFilter": "auto"
+		}
+	},
+	"large-practice": {
+		"variants": {
+			"layout": "default",
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "Who can I speak to?",
+			"lead": "Choose a subject to find someone to talk it through with.",
+			"people": [
+				{
+					"id": "item-1",
+					"name": "Louise Barnes",
+					"role": "Planner",
+					"areas": "Business owners, Pensions",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/louise-barnes"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Priya Barnes",
+					"role": "Adviser",
+					"areas": "Families, Leaving work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/priya-barnes"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Johan Barnes",
+					"role": "Associate",
+					"areas": "Settling an estate, First plans",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/johan-barnes"
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Aisha Barnes",
+					"role": "Planner",
+					"areas": "Pensions, Education",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/aisha-barnes"
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Harriet Barnes",
+					"role": "Adviser",
+					"areas": "Leaving work, Moving abroad",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/harriet-barnes"
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "Jin Barnes",
+					"role": "Associate",
+					"areas": "First plans, Family businesses",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/jin-barnes"
+					}
+				},
+				{
+					"id": "item-7",
+					"name": "Kwesi Barnes",
+					"role": "Planner",
+					"areas": "Education, Farm succession",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/kwesi-barnes"
+					}
+				},
+				{
+					"id": "item-8",
+					"name": "Rory Barnes",
+					"role": "Adviser",
+					"areas": "Moving abroad, Retirement income",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/rory-barnes"
+					}
+				},
+				{
+					"id": "item-9",
+					"name": "Helena Barnes",
+					"role": "Associate",
+					"areas": "Family businesses, Later life",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/helena-barnes"
+					}
+				},
+				{
+					"id": "item-10",
+					"name": "Esme Barnes",
+					"role": "Planner",
+					"areas": "Farm succession, Business owners",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/esme-barnes"
+					}
+				},
+				{
+					"id": "item-11",
+					"name": "Louise Patel",
+					"role": "Planner",
+					"areas": "Families, Leaving work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/louise-patel"
+					}
+				},
+				{
+					"id": "item-12",
+					"name": "Priya Patel",
+					"role": "Adviser",
+					"areas": "Settling an estate, First plans",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/priya-patel"
+					}
+				},
+				{
+					"id": "item-13",
+					"name": "Johan Patel",
+					"role": "Associate",
+					"areas": "Pensions, Education",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/johan-patel"
+					}
+				},
+				{
+					"id": "item-14",
+					"name": "Aisha Patel",
+					"role": "Planner",
+					"areas": "Leaving work, Moving abroad",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/aisha-patel"
+					}
+				},
+				{
+					"id": "item-15",
+					"name": "Harriet Patel",
+					"role": "Adviser",
+					"areas": "First plans, Family businesses",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/harriet-patel"
+					}
+				},
+				{
+					"id": "item-16",
+					"name": "Jin Patel",
+					"role": "Associate",
+					"areas": "Education, Farm succession",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/jin-patel"
+					}
+				},
+				{
+					"id": "item-17",
+					"name": "Kwesi Patel",
+					"role": "Planner",
+					"areas": "Moving abroad, Retirement income",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/kwesi-patel"
+					}
+				},
+				{
+					"id": "item-18",
+					"name": "Rory Patel",
+					"role": "Adviser",
+					"areas": "Family businesses, Later life",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/rory-patel"
+					}
+				},
+				{
+					"id": "item-19",
+					"name": "Helena Patel",
+					"role": "Associate",
+					"areas": "Farm succession, Business owners",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/helena-patel"
+					}
+				},
+				{
+					"id": "item-20",
+					"name": "Esme Patel",
+					"role": "Planner",
+					"areas": "Retirement income, Families",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/esme-patel"
+					}
+				},
+				{
+					"id": "item-21",
+					"name": "Louise Adler",
+					"role": "Planner",
+					"areas": "Settling an estate, First plans",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/louise-adler"
+					}
+				},
+				{
+					"id": "item-22",
+					"name": "Priya Adler",
+					"role": "Adviser",
+					"areas": "Pensions, Education",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/priya-adler"
+					}
+				},
+				{
+					"id": "item-23",
+					"name": "Johan Adler",
+					"role": "Associate",
+					"areas": "Leaving work, Moving abroad",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/johan-adler"
+					}
+				},
+				{
+					"id": "item-24",
+					"name": "Aisha Adler",
+					"role": "Planner",
+					"areas": "First plans, Family businesses",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/aisha-adler"
+					}
+				},
+				{
+					"id": "item-25",
+					"name": "Harriet Adler",
+					"role": "Adviser",
+					"areas": "Education, Farm succession",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/harriet-adler"
+					}
+				},
+				{
+					"id": "item-26",
+					"name": "Jin Adler",
+					"role": "Associate",
+					"areas": "Moving abroad, Retirement income",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/jin-adler"
+					}
+				},
+				{
+					"id": "item-27",
+					"name": "Kwesi Adler",
+					"role": "Planner",
+					"areas": "Family businesses, Later life",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/kwesi-adler"
+					}
+				},
+				{
+					"id": "item-28",
+					"name": "Rory Adler",
+					"role": "Adviser",
+					"areas": "Farm succession, Business owners",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/rory-adler"
+					}
+				},
+				{
+					"id": "item-29",
+					"name": "Helena Adler",
+					"role": "Associate",
+					"areas": "Retirement income, Families",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/helena-adler"
+					}
+				},
+				{
+					"id": "item-30",
+					"name": "Esme Adler",
+					"role": "Planner",
+					"areas": "Later life, Settling an estate",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/esme-adler"
+					}
+				},
+				{
+					"id": "item-31",
+					"name": "Louise Owens",
+					"role": "Planner",
+					"areas": "Pensions, Education",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/louise-owens"
+					}
+				},
+				{
+					"id": "item-32",
+					"name": "Priya Owens",
+					"role": "Adviser",
+					"areas": "Leaving work, Moving abroad",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/priya-owens"
+					}
+				},
+				{
+					"id": "item-33",
+					"name": "Johan Owens",
+					"role": "Associate",
+					"areas": "First plans, Family businesses",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/johan-owens"
+					}
+				},
+				{
+					"id": "item-34",
+					"name": "Aisha Owens",
+					"role": "Planner",
+					"areas": "Education, Farm succession",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/aisha-owens"
+					}
+				},
+				{
+					"id": "item-35",
+					"name": "Harriet Owens",
+					"role": "Adviser",
+					"areas": "Moving abroad, Retirement income",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/harriet-owens"
+					}
+				},
+				{
+					"id": "item-36",
+					"name": "Jin Owens",
+					"role": "Associate",
+					"areas": "Family businesses, Later life",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/jin-owens"
+					}
+				},
+				{
+					"id": "item-37",
+					"name": "Kwesi Owens",
+					"role": "Planner",
+					"areas": "Farm succession, Business owners",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/kwesi-owens"
+					}
+				},
+				{
+					"id": "item-38",
+					"name": "Rory Owens",
+					"role": "Adviser",
+					"areas": "Retirement income, Families",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/rory-owens"
+					}
+				},
+				{
+					"id": "item-39",
+					"name": "Helena Owens",
+					"role": "Associate",
+					"areas": "Later life, Settling an estate",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/helena-owens"
+					}
+				},
+				{
+					"id": "item-40",
+					"name": "Esme Owens",
+					"role": "Planner",
+					"areas": "Business owners, Pensions",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/esme-owens"
+					}
+				},
+				{
+					"id": "item-41",
+					"name": "Louise Stewart",
+					"role": "Planner",
+					"areas": "Leaving work, Moving abroad",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/louise-stewart"
+					}
+				},
+				{
+					"id": "item-42",
+					"name": "Priya Stewart",
+					"role": "Adviser",
+					"areas": "First plans, Family businesses",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/priya-stewart"
+					}
+				},
+				{
+					"id": "item-43",
+					"name": "Johan Stewart",
+					"role": "Associate",
+					"areas": "Education, Farm succession",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/johan-stewart"
+					}
+				},
+				{
+					"id": "item-44",
+					"name": "Aisha Stewart",
+					"role": "Planner",
+					"areas": "Moving abroad, Retirement income",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/aisha-stewart"
+					}
+				},
+				{
+					"id": "item-45",
+					"name": "Harriet Stewart",
+					"role": "Adviser",
+					"areas": "Family businesses, Later life",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/harriet-stewart"
+					}
+				},
+				{
+					"id": "item-46",
+					"name": "Jin Stewart",
+					"role": "Associate",
+					"areas": "Farm succession, Business owners",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/jin-stewart"
+					}
+				},
+				{
+					"id": "item-47",
+					"name": "Kwesi Stewart",
+					"role": "Planner",
+					"areas": "Retirement income, Families",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/kwesi-stewart"
+					}
+				},
+				{
+					"id": "item-48",
+					"name": "Rory Stewart",
+					"role": "Adviser",
+					"areas": "Later life, Settling an estate",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/rory-stewart"
+					}
+				},
+				{
+					"id": "item-49",
+					"name": "Helena Stewart",
+					"role": "Associate",
+					"areas": "Business owners, Pensions",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/helena-stewart"
+					}
+				},
+				{
+					"id": "item-50",
+					"name": "Esme Stewart",
+					"role": "Planner",
+					"areas": "Families, Leaving work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/esme-stewart"
+					}
+				},
+				{
+					"id": "item-51",
+					"name": "Louise King",
+					"role": "Planner",
+					"areas": "First plans, Family businesses",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/louise-king"
+					}
+				},
+				{
+					"id": "item-52",
+					"name": "Priya King",
+					"role": "Adviser",
+					"areas": "Education, Farm succession",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/priya-king"
+					}
+				},
+				{
+					"id": "item-53",
+					"name": "Johan King",
+					"role": "Associate",
+					"areas": "Moving abroad, Retirement income",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/johan-king"
+					}
+				},
+				{
+					"id": "item-54",
+					"name": "Aisha King",
+					"role": "Planner",
+					"areas": "Family businesses, Later life",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/aisha-king"
+					}
+				},
+				{
+					"id": "item-55",
+					"name": "Harriet King",
+					"role": "Adviser",
+					"areas": "Farm succession, Business owners",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/harriet-king"
+					}
+				},
+				{
+					"id": "item-56",
+					"name": "Jin King",
+					"role": "Associate",
+					"areas": "Retirement income, Families",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/jin-king"
+					}
+				},
+				{
+					"id": "item-57",
+					"name": "Kwesi King",
+					"role": "Planner",
+					"areas": "Later life, Settling an estate",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/kwesi-king"
+					}
+				},
+				{
+					"id": "item-58",
+					"name": "Rory King",
+					"role": "Adviser",
+					"areas": "Business owners, Pensions",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/rory-king"
+					}
+				},
+				{
+					"id": "item-59",
+					"name": "Helena King",
+					"role": "Associate",
+					"areas": "Families, Leaving work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/helena-king"
+					}
+				},
+				{
+					"id": "item-60",
+					"name": "Esme King",
+					"role": "Planner",
+					"areas": "Settling an estate, First plans",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/esme-king"
+					}
+				}
+			],
+			"areaFilter": "menu",
+			"showAreas": true
+		}
+	},
+	"four-at-work": {
+		"variants": {
+			"layout": "default",
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "The partners",
+			"lead": "",
+			"areaFilter": "none",
+			"showAreas": false,
+			"people": [
+				{
+					"id": "item-1",
+					"name": "Eleanor Harrow",
+					"role": "Planner",
+					"areas": "Retirement, Business owners",
+					"focus": "Planning a retirement date",
+					"portrait": {
+						"assetId": "@media:p-eleanor-harrow",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/eleanor-harrow"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Samuel Lane",
+					"role": "Client support",
+					"areas": "Later life",
+					"focus": "Helping clients keep in touch",
+					"portrait": {
+						"assetId": "@media:p-samuel-lane",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/samuel-lane"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Mira Desai",
+					"role": "Partner",
+					"areas": "Business owners, Families",
+					"focus": "Work and the family business",
+					"portrait": {
+						"assetId": "@media:p-mira-desai",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/mira-desai"
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Owen Price",
+					"role": "Financial planner",
+					"areas": "Families, Retirement",
+					"focus": "Pensions and long-term plans",
+					"portrait": {
+						"assetId": "@media:p-owen-price",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/owen-price"
+					}
+				}
+			]
+		}
+	},
+	"eight-at-a-table": {
+		"variants": {
+			"layout": "table",
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "A place at the table",
+			"lead": "Come and meet us at the office.",
+			"people": [
+				{
+					"id": "item-1",
+					"name": "Eleanor Harrow",
+					"role": "Planner",
+					"areas": "Retirement, Business owners",
+					"focus": "Planning a retirement date",
+					"portrait": {
+						"assetId": "@media:p-eleanor-harrow",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/eleanor-harrow"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Samuel Lane",
+					"role": "Client support",
+					"areas": "Later life",
+					"focus": "Helping clients keep in touch",
+					"portrait": {
+						"assetId": "@media:p-samuel-lane",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/samuel-lane"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Mira Desai",
+					"role": "Partner",
+					"areas": "Business owners, Families",
+					"focus": "Work and the family business",
+					"portrait": {
+						"assetId": "@media:p-mira-desai",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/mira-desai"
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Owen Price",
+					"role": "Financial planner",
+					"areas": "Families, Retirement",
+					"focus": "Pensions and long-term plans",
+					"portrait": {
+						"assetId": "@media:p-owen-price",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/owen-price"
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Grace Adeyemi",
+					"role": "Planner",
+					"areas": "Retirement, Business owners",
+					"focus": "Planning a retirement date",
+					"portrait": {
+						"assetId": "@media:p-grace-adeyemi",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/grace-adeyemi"
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "Tomasz Nowak",
+					"role": "Client support",
+					"areas": "Later life",
+					"focus": "Helping clients keep in touch",
+					"portrait": {
+						"assetId": "@media:p-tomasz-nowak",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/tomasz-nowak"
+					}
+				},
+				{
+					"id": "item-7",
+					"name": "Fiona Calder",
+					"role": "Partner",
+					"areas": "Business owners, Families",
+					"focus": "Work and the family business",
+					"portrait": {
+						"assetId": "@media:p-fiona-calder",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/fiona-calder"
+					}
+				},
+				{
+					"id": "item-8",
+					"name": "Hugo Ferreira",
+					"role": "Financial planner",
+					"areas": "Families, Retirement",
+					"focus": "Pensions and long-term plans",
+					"portrait": {
+						"assetId": "@media:p-hugo-ferreira",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/hugo-ferreira"
+					}
+				}
+			]
+		}
+	},
+	"outgrown-the-table": {
+		"variants": {
+			"layout": "table"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "The whole office",
+			"lead": "",
+			"people": [
+				{
+					"id": "item-1",
+					"name": "Eleanor Harrow",
+					"role": "Planner",
+					"areas": "Retirement, Business owners",
+					"focus": "Planning a retirement date",
+					"portrait": {
+						"assetId": "@media:p-eleanor-harrow",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/eleanor-harrow"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Samuel Lane",
+					"role": "Client support",
+					"areas": "Later life",
+					"focus": "Helping clients keep in touch",
+					"portrait": {
+						"assetId": "@media:p-samuel-lane",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/samuel-lane"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Mira Desai",
+					"role": "Partner",
+					"areas": "Business owners, Families",
+					"focus": "Work and the family business",
+					"portrait": {
+						"assetId": "@media:p-mira-desai",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/mira-desai"
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Owen Price",
+					"role": "Financial planner",
+					"areas": "Families, Retirement",
+					"focus": "Pensions and long-term plans",
+					"portrait": {
+						"assetId": "@media:p-owen-price",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/owen-price"
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Grace Adeyemi",
+					"role": "Planner",
+					"areas": "Retirement, Business owners",
+					"focus": "Planning a retirement date",
+					"portrait": {
+						"assetId": "@media:p-grace-adeyemi",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/grace-adeyemi"
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "Tomasz Nowak",
+					"role": "Client support",
+					"areas": "Later life",
+					"focus": "Helping clients keep in touch",
+					"portrait": {
+						"assetId": "@media:p-tomasz-nowak",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/tomasz-nowak"
+					}
+				},
+				{
+					"id": "item-7",
+					"name": "Fiona Calder",
+					"role": "Partner",
+					"areas": "Business owners, Families",
+					"focus": "Work and the family business",
+					"portrait": {
+						"assetId": "@media:p-fiona-calder",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/fiona-calder"
+					}
+				},
+				{
+					"id": "item-8",
+					"name": "Hugo Ferreira",
+					"role": "Financial planner",
+					"areas": "Families, Retirement",
+					"focus": "Pensions and long-term plans",
+					"portrait": {
+						"assetId": "@media:p-hugo-ferreira",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/hugo-ferreira"
+					}
+				},
+				{
+					"id": "item-9",
+					"name": "Ines Moreau",
+					"role": "Planner",
+					"areas": "Retirement, Business owners",
+					"focus": "Planning a retirement date",
+					"portrait": {
+						"assetId": "@media:p-ines-moreau",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/ines-moreau"
+					}
+				}
+			]
+		}
+	},
+	"together-with-areas": {
+		"variants": {
+			"layout": "together",
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "Who does what",
+			"people": [
+				{
+					"id": "item-1",
+					"name": "Eleanor Harrow",
+					"role": "Planner",
+					"areas": "Retirement, Business owners",
+					"focus": "Planning a retirement date",
+					"portrait": {
+						"assetId": "@media:p-eleanor-harrow",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/eleanor-harrow"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Samuel Lane",
+					"role": "Client support",
+					"areas": "Later life",
+					"focus": "Helping clients keep in touch",
+					"portrait": {
+						"assetId": "@media:p-samuel-lane",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/samuel-lane"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Mira Desai",
+					"role": "Partner",
+					"areas": "Business owners, Families",
+					"focus": "Work and the family business",
+					"portrait": {
+						"assetId": "@media:p-mira-desai",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/mira-desai"
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Owen Price",
+					"role": "Financial planner",
+					"areas": "Families, Retirement",
+					"focus": "Pensions and long-term plans",
+					"portrait": {
+						"assetId": "@media:p-owen-price",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/owen-price"
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Grace Adeyemi",
+					"role": "Planner",
+					"areas": "Retirement, Business owners",
+					"focus": "Planning a retirement date",
+					"portrait": {
+						"assetId": "@media:p-grace-adeyemi",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/grace-adeyemi"
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "Tomasz Nowak",
+					"role": "Client support",
+					"areas": "Later life",
+					"focus": "Helping clients keep in touch",
+					"portrait": {
+						"assetId": "@media:p-tomasz-nowak",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/tomasz-nowak"
+					}
+				}
+			],
+			"showAreas": true,
+			"filterLabel": "",
+			"allLabel": "",
+			"countLabel": ""
+		}
+	},
+	"waiting-for-pictures": {
+		"variants": {
+			"layout": "together"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "In the office",
+			"people": [
+				{
+					"id": "item-1",
+					"name": "Eleanor Harrow",
+					"role": "Founding principal",
+					"focus": "Retirement income and later-life planning",
+					"areas": "Retirement, Later life",
+					"portrait": {
+						"assetId": "@media:p-eleanor-harrow",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/eleanor-harrow"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Samuel Lane",
+					"role": "Principal",
+					"focus": "Business owners, succession and exit",
+					"areas": "Business owners, Retirement",
+					"portrait": {
+						"assetId": "@media:p-samuel-lane",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/samuel-lane"
+					}
+				},
+				{
+					"id": "new",
+					"name": "Émilie de Klerk",
+					"role": "Colleague",
+					"areas": "Pensions, retirement, Retirement",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "another",
+					"name": "",
+					"role": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"areas": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			]
+		}
+	},
+	"area-and-office": {
+		"variants": {
+			"layout": "areas",
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "Your questions",
+			"lead": "",
+			"people": [
+				{
+					"id": "item-1",
+					"name": "Eleanor Harrow",
+					"role": "Planner",
+					"areas": "Retirement, retirement, —",
+					"focus": "Planning a retirement date",
+					"portrait": {
+						"assetId": "@media:p-eleanor-harrow",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/eleanor-harrow"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Samuel Lane",
+					"role": "Client support",
+					"areas": "Business owners，Retirement",
+					"focus": "Helping clients keep in touch",
+					"portrait": {
+						"assetId": "@media:p-samuel-lane",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/samuel-lane"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Mira Desai",
+					"role": "Partner",
+					"areas": "",
+					"focus": "Work and the family business",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/mira-desai"
+					}
+				}
+			]
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"variants": {
+			"layout": "default",
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "مكتبنا",
+			"heading": "تعرّف على فريق العمل",
+			"lead": "اختر موضوعاً للاطّلاع على أسماء المستشارين المختصين به.",
+			"filterLabel": "موضوع الاستشارة",
+			"allLabel": "الجميع",
+			"countLabel": "عرض {count} من {total}",
+			"people": [
+				{
+					"id": "item-1",
+					"name": "سلمى عبد الرحمن",
+					"role": "شريكة",
+					"areas": "التقاعد، العائلة",
+					"focus": "التخطيط بعد التقاعد",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/1"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "عمر مصطفى",
+					"role": "مستشار",
+					"areas": "العائلة، الأعمال",
+					"focus": "العمل مع العائلات",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/2"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "مريم عادل",
+					"role": "شريكة",
+					"areas": "الأعمال، التقاعد",
+					"focus": "تسليم العمل للجيل التالي",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/3"
+					}
+				}
+			]
+		}
+	},
+	"arabic-table": {
+		"lang": "ar",
+		"variants": {
+			"layout": "table"
+		},
+		"props": {
+			"eyebrow": "مكتبنا",
+			"heading": "تعرّف على فريق العمل",
+			"lead": "يمكنك الاتصال بأي شخص في المكتب.",
+			"filterLabel": "موضوع الاستشارة",
+			"allLabel": "الجميع",
+			"countLabel": "عرض {count} من {total}",
+			"people": [
+				{
+					"id": "item-1",
+					"name": "سلمى عبد الرحمن",
+					"role": "شريكة",
+					"areas": "التقاعد، العائلة",
+					"focus": "التخطيط بعد التقاعد",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/1"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "عمر مصطفى",
+					"role": "مستشار",
+					"areas": "العائلة، الأعمال",
+					"focus": "العمل مع العائلات",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/2"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "مريم عادل",
+					"role": "شريكة",
+					"areas": "الأعمال، التقاعد",
+					"focus": "تسليم العمل للجيل التالي",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/3"
+					}
+				}
+			]
+		}
+	},
+	"arabic-by-area": {
+		"lang": "ar",
+		"variants": {
+			"layout": "areas",
+			"tone": "muted"
+		},
+		"props": {
+			"eyebrow": "مكتبنا",
+			"heading": "تعرّف على فريق العمل",
+			"lead": "",
+			"filterLabel": "موضوع الاستشارة",
+			"allLabel": "الجميع",
+			"countLabel": "عرض {count} من {total}",
+			"people": [
+				{
+					"id": "item-1",
+					"name": "سلمى عبد الرحمن",
+					"role": "شريكة",
+					"areas": "التقاعد، العائلة",
+					"focus": "التخطيط بعد التقاعد",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/1"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "عمر مصطفى",
+					"role": "مستشار",
+					"areas": "العائلة، الأعمال",
+					"focus": "العمل مع العائلات",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/2"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "مريم عادل",
+					"role": "شريكة",
+					"areas": "الأعمال، التقاعد",
+					"focus": "تسليم العمل للجيل التالي",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/3"
+					}
+				}
+			]
 		}
 	}
 }

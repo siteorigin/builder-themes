@@ -354,8 +354,10 @@
 			"allLink": {
 				"type": "url",
 				"target": "https://example.com/stories"
-			}
-		}
+			},
+			"showMobileLabel": true
+		},
+		"lang": "ar"
 	},
 	"soft": {
 		"variants": {
@@ -452,6 +454,266 @@
 	"empty": {
 		"props": {
 			"links": []
+		}
+	},
+	"full-index": {
+		"props": {
+			"label": "Explore the complete index of places, people and objects covered in the quarterly",
+			"links": [
+				{
+					"id": "topic-0",
+					"label": "Architecture",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/architecture"
+					}
+				},
+				{
+					"id": "topic-1",
+					"label": "Interiors",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/interiors"
+					}
+				},
+				{
+					"id": "topic-2",
+					"label": "Objects",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/objects"
+					}
+				},
+				{
+					"id": "topic-3",
+					"label": "Streets",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/streets"
+					}
+				},
+				{
+					"id": "topic-4",
+					"label": "Gardens",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/gardens"
+					}
+				},
+				{
+					"id": "topic-5",
+					"label": "Housing",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/housing"
+					}
+				},
+				{
+					"id": "topic-6",
+					"label": "Transit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/transit"
+					}
+				},
+				{
+					"id": "topic-7",
+					"label": "Books",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/books"
+					}
+				},
+				{
+					"id": "topic-8",
+					"label": "Food",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/food"
+					}
+				},
+				{
+					"id": "topic-9",
+					"label": "Music",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/music"
+					}
+				},
+				{
+					"id": "topic-10",
+					"label": "Language",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/language"
+					}
+				},
+				{
+					"id": "topic-11",
+					"label": "Letters",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/letters"
+					}
+				},
+				{
+					"id": "topic-12",
+					"label": "Weather",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/weather"
+					}
+				},
+				{
+					"id": "topic-13",
+					"label": "Radio",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/radio"
+					}
+				},
+				{
+					"id": "topic-14",
+					"label": "Libraries",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/libraries"
+					}
+				},
+				{
+					"id": "topic-15",
+					"label": "Interviews",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/interviews"
+					}
+				},
+				{
+					"id": "topic-16",
+					"label": "Maps",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/maps"
+					}
+				},
+				{
+					"id": "topic-17",
+					"label": "Kitchens",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/kitchens"
+					}
+				},
+				{
+					"id": "topic-18",
+					"label": "Exhibition",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/exhibition"
+					}
+				},
+				{
+					"id": "topic-19",
+					"label": "History",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/history"
+					}
+				},
+				{
+					"id": "topic-20",
+					"label": "Materials",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/materials"
+					}
+				},
+				{
+					"id": "topic-21",
+					"label": "Essays",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/essays"
+					}
+				},
+				{
+					"id": "topic-22",
+					"label": "Type",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/type"
+					}
+				},
+				{
+					"id": "topic-23",
+					"label": "Photography",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/photography"
+					}
+				}
+			],
+			"showMobileLabel": true,
+			"allLabel": "Archive",
+			"allLink": {
+				"type": "url",
+				"target": "https://example.com/archive"
+			}
+		}
+	},
+	"unbroken": {
+		"props": {
+			"label": "AllTheTopicsInTheJournalFromAToZInOnePlace",
+			"links": [
+				{
+					"id": "1",
+					"label": "OnTheSmallThingsThatChangeALittleEveryYear",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/small-things"
+					}
+				}
+			],
+			"showMobileLabel": true
+		}
+	},
+	"archive-only": {
+		"props": {
+			"label": "",
+			"links": [],
+			"allLabel": "Browse the full archive",
+			"allLink": {
+				"type": "url",
+				"target": "https://example.com/archive"
+			}
+		}
+	},
+	"unlinked-archive": {
+		"props": {
+			"label": "Contents",
+			"links": [
+				{
+					"id": "1",
+					"label": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/essay"
+					}
+				},
+				{
+					"id": "topic-0",
+					"label": "Architecture",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/architecture"
+					}
+				}
+			],
+			"allLabel": "All stories",
+			"allLink": {
+				"type": "none",
+				"target": ""
+			}
 		}
 	}
 }

@@ -8,6 +8,10 @@
 			"latitude": "0",
 			"longitude": "0",
 			"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it"
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "default"
 		}
 	},
 	"google-maps": {
@@ -17,6 +21,10 @@
 			"provider": "google",
 			"address": "1 Example Street, Example Town",
 			"title": "A title for the map"
+		},
+		"variants": {
+			"layout": "reading",
+			"tone": "muted"
 		}
 	},
 	"no-place": {
@@ -26,6 +34,121 @@
 			"address": "",
 			"latitude": "",
 			"longitude": ""
+		}
+	},
+	"beside": {
+		"variants": {
+			"layout": "beside",
+			"tone": "inverse"
+		},
+		"props": {
+			"provider": "openstreetmap",
+			"address": "Market Hall, Victoria Street",
+			"latitude": "51.4545",
+			"longitude": "-2.5879",
+			"title": "Collection counter at Market Hall",
+			"linkLabel": "Ask about collection",
+			"link": {
+				"type": "email",
+				"target": "orders@example.com"
+			},
+			"heading": "Collect an order",
+			"lead": "Bring the order number to the side entrance by the flower stall.",
+			"eyebrow": "Market Hall"
+		},
+		"slots": {
+			"info": [
+				{
+					"component": "block.facts",
+					"props": {
+						"heading": "Collection hours",
+						"items": [
+							{
+								"id": "day",
+								"label": "Tuesday to Friday",
+								"value": "10 am – 6 pm"
+							},
+							{
+								"id": "end",
+								"label": "Saturday",
+								"value": "10 am – 3 pm"
+							}
+						]
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 4
+				}
+			}
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"variants": {
+			"layout": "beside",
+			"tone": "muted"
+		},
+		"props": {
+			"provider": "google",
+			"title": "مدخل المتجر",
+			"address": "السوق، المدخل الرئيسي",
+			"linkLabel": "اسأل عن الطلب",
+			"link": {
+				"type": "email",
+				"target": "orders@example.com"
+			},
+			"heading": "استلام طلبك",
+			"lead": "ادخل من الباب المجاور لمحل الزهور."
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 7
+				}
+			}
+		}
+	},
+	"no-note": {
+		"variants": {
+			"layout": "beside",
+			"tone": "muted"
+		},
+		"props": {
+			"provider": "google",
+			"title": "Market Hall",
+			"address": "Market Hall, Victoria Street",
+			"heading": "",
+			"lead": "",
+			"linkLabel": "Ask a question"
+		}
+	},
+	"alternative": {
+		"variants": {
+			"layout": "beside",
+			"tone": "inverse"
+		},
+		"props": {
+			"linkLabel": "Ask about collection",
+			"link": {
+				"type": "email",
+				"target": "orders@example.com"
+			},
+			"heading": "Collect an order",
+			"lead": "Bring the order number to the side entrance by the flower stall."
+		}
+	},
+	"street-only": {
+		"variants": {
+			"layout": "beside"
+		},
+		"props": {
+			"address": "Third floor, Market Hall, Victoria Street",
+			"heading": "At the counter",
+			"lead": "Use the lift beside the entrance on Victoria Street."
 		}
 	}
 }

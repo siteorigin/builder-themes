@@ -2,16 +2,16 @@
 	"two-days": {
 		"props": {
 			"eyebrow": "Register",
-			"lead": "Ticket options and prices will appear here when booking opens, through an external ticketing provider.",
+			"lead": "See which day your session runs on. We’ll post prices and the booking link here when registration opens.",
 			"primaryLabel": "Contact the organisers",
 			"primaryLink": {
-				"type": "url",
-				"target": "https://example.com/"
+				"type": "email",
+				"target": "forum@example.org"
 			},
 			"secondaryLabel": "View the programme",
 			"secondaryLink": {
 				"type": "url",
-				"target": "https://example.com/"
+				"target": "https://example.org/programme"
 			}
 		}
 	},
@@ -27,7 +27,7 @@
 			"secondaryLabel": "View the programme",
 			"secondaryLink": {
 				"type": "url",
-				"target": "https://example.com/"
+				"target": "https://example.org/programme"
 			},
 			"passes": [
 				{
@@ -52,29 +52,29 @@
 			"secondaryLabel": "View the programme",
 			"secondaryLink": {
 				"type": "url",
-				"target": "https://example.com/"
+				"target": "https://example.org/programme"
 			},
 			"heading": "Registration for members and neighbourhood organisations",
 			"passes": [
 				{
 					"id": "item-1",
-					"day": "Wednesday",
+					"day": "Tuesday",
 					"date": "28",
 					"month": "September 2027",
 					"time": "Registration from 8:30, sessions 9:30 to 15:00"
 				},
 				{
 					"id": "item-2",
-					"day": "Thursday",
+					"day": "Wednesday",
 					"date": "29",
 					"month": "September 2027",
 					"time": "9:45 to 15:30"
 				},
 				{
 					"id": "item-3",
-					"day": "Workshops",
+					"day": "Thursday",
 					"date": "30",
-					"month": "March 2027",
+					"month": "September 2027",
 					"time": "By arrangement"
 				}
 			]
@@ -99,7 +99,7 @@
 			"secondaryLabel": "View the programme",
 			"secondaryLink": {
 				"type": "url",
-				"target": "https://example.com/"
+				"target": "https://example.org/programme"
 			},
 			"heading": "Registration for members and neighbourhood organisations",
 			"passes": [
@@ -146,7 +146,7 @@
 			"secondaryLabel": "View the programme",
 			"secondaryLink": {
 				"type": "url",
-				"target": "https://example.com/"
+				"target": "https://example.org/programme"
 			},
 			"heading": "Registration for members and neighbourhood organisations",
 			"passes": [
@@ -193,7 +193,7 @@
 			"secondaryLabel": "View the programme",
 			"secondaryLink": {
 				"type": "url",
-				"target": "https://example.com/"
+				"target": "https://example.org/programme"
 			}
 		},
 		"overrides": {
@@ -216,7 +216,7 @@
 			"secondaryLabel": "View the programme",
 			"secondaryLink": {
 				"type": "url",
-				"target": "https://example.com/"
+				"target": "https://example.org/programme"
 			}
 		},
 		"overrides": {
@@ -239,7 +239,7 @@
 			"secondaryLabel": "View the programme",
 			"secondaryLink": {
 				"type": "url",
-				"target": "https://example.com/"
+				"target": "https://example.org/programme"
 			}
 		},
 		"overrides": {
@@ -302,6 +302,219 @@
 				"base": {
 					"marginBlockStart": "96px"
 				}
+			}
+		}
+	},
+	"three-days": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"eyebrow": "Register",
+			"lead": "See which day your session runs on. We’ll post prices and the booking link here when registration opens.",
+			"primaryLabel": "Contact the organisers",
+			"primaryLink": {
+				"type": "email",
+				"target": "forum@example.org"
+			},
+			"secondaryLabel": "View the programme",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.org/programme"
+			},
+			"passes": [
+				{
+					"id": "wed",
+					"day": "Wednesday",
+					"date": "17",
+					"month": "March 2027",
+					"time": "18:00 to 20:00"
+				},
+				{
+					"id": "item-1",
+					"day": "Thursday",
+					"date": "18",
+					"month": "March 2027",
+					"time": "9:30 to 15:00"
+				},
+				{
+					"id": "item-2",
+					"day": "Friday",
+					"date": "19",
+					"month": "March 2027",
+					"time": "9:45 to 15:30"
+				}
+			]
+		}
+	},
+	"date-only": {
+		"variants": {
+			"tone": "brand"
+		},
+		"props": {
+			"eyebrow": "Register",
+			"lead": "See which day your session runs on. We’ll post prices and the booking link here when registration opens.",
+			"primaryLabel": "Contact the organisers",
+			"primaryLink": {
+				"type": "email",
+				"target": "forum@example.org"
+			},
+			"secondaryLabel": "View the programme",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.org/programme"
+			},
+			"nameLabel": "",
+			"passes": [
+				{
+					"id": "a",
+					"date": "18",
+					"day": "",
+					"month": "March",
+					"time": ""
+				},
+				{
+					"id": "b",
+					"date": "19",
+					"month": "March",
+					"day": "",
+					"time": ""
+				}
+			]
+		}
+	},
+	"no-passes": {
+		"variants": {
+			"tone": "page"
+		},
+		"props": {
+			"eyebrow": "Register",
+			"lead": "See which day your session runs on. We’ll post prices and the booking link here when registration opens.",
+			"primaryLabel": "Contact the organisers",
+			"primaryLink": {
+				"type": "email",
+				"target": "forum@example.org"
+			},
+			"secondaryLabel": "View the programme",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.org/programme"
+			},
+			"showPasses": false
+		}
+	},
+	"rtl-passes": {
+		"lang": "ar",
+		"variants": {
+			"tone": "brand"
+		},
+		"props": {
+			"heading": "التسجيل قريباً",
+			"eyebrow": "مؤتمر الحي",
+			"lead": "راجع البرنامج لمعرفة موعد الجلسة.",
+			"primaryLabel": "تواصل مع المنظمين",
+			"primaryLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			},
+			"secondaryLabel": "البرنامج",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.org/programme"
+			},
+			"passes": [
+				{
+					"id": "a",
+					"day": "الخميس",
+					"date": "١٨",
+					"month": "مارس ٢٠٢٧",
+					"time": "من التاسعة إلى الثالثة"
+				},
+				{
+					"id": "b",
+					"day": "الجمعة",
+					"date": "١٩",
+					"month": "مارس ٢٠٢٧",
+					"time": "من العاشرة إلى الثالثة"
+				}
+			],
+			"nameLabel": "اسمك"
+		}
+	},
+	"long-name-line": {
+		"props": {
+			"eyebrow": "Register",
+			"lead": "See which day your session runs on. We’ll post prices and the booking link here when registration opens.",
+			"primaryLabel": "Contact the organisers",
+			"primaryLink": {
+				"type": "email",
+				"target": "forum@example.org"
+			},
+			"secondaryLabel": "View the programme",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.org/programme"
+			},
+			"nameLabel": "FirstNameAndFamilyNameAsShownOnYourRegistration",
+			"passes": [
+				{
+					"id": "date-only",
+					"date": "18–19",
+					"day": "Thursday and Friday",
+					"time": "9:30 to 15:00",
+					"month": "March 2027"
+				},
+				{
+					"id": "item-2",
+					"day": "Friday",
+					"date": "19",
+					"month": "March 2027",
+					"time": "9:45 to 15:30"
+				}
+			]
+		}
+	},
+	"partial": {
+		"props": {
+			"eyebrow": "Register",
+			"lead": "See which day your session runs on. We’ll post prices and the booking link here when registration opens.",
+			"primaryLabel": "Contact the organisers",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLabel": "View the programme",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.org/programme"
+			},
+			"passes": [
+				{
+					"id": "empty",
+					"date": "",
+					"day": "",
+					"month": "March",
+					"time": "10 am"
+				},
+				{
+					"id": "item-1",
+					"day": "Thursday",
+					"date": "18",
+					"month": "March 2027",
+					"time": "9:30 to 15:00"
+				}
+			]
+		}
+	},
+	"cleared": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"passes": [],
+			"primaryLabel": "Register",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
 			}
 		}
 	}

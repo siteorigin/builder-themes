@@ -18,5 +18,60 @@
 			"label": "",
 			"footnote": ""
 		}
+	},
+	"hours": {
+		"props": {
+			"value": "7:30–17:00",
+			"unit": "",
+			"label": "Phone hours",
+			"footnote": "Monday to Friday."
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"no-unit": {
+		"props": {
+			"value": "4",
+			"label": "Service areas",
+			"footnote": ""
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"no-label": {
+		"props": {
+			"value": "5",
+			"unit": "days",
+			"label": "",
+			"footnote": "Monday to Friday."
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"no-value": {
+		"props": {
+			"value": "",
+			"unit": "days",
+			"label": "Available",
+			"footnote": "Call for the next available day."
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"value": "٧:٣٠–١٧:٠٠",
+			"unit": "",
+			"label": "ساعات العمل",
+			"footnote": "من الاثنين إلى الجمعة."
+		},
+		"variants": {
+			"tone": "inverse"
+		}
 	}
 }

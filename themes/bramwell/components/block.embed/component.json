@@ -2,7 +2,7 @@
 	"componentId": "block.embed",
 	"contractVersion": 1,
 	"name": "Compact embed",
-	"description": "Content from another site, such as a form, a booking page or a document viewer, in a hairline frame with an optional caption. It loads only when a visitor presses Show, unless click to load is switched off. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "A compact frame for a calendar, form or document. By default it loads after a visitor chooses to view it. Add a linked caption underneath.",
 	"category": "media",
 	"tags": [
 		"embed",
@@ -75,7 +75,16 @@
 			"min": 100,
 			"max": 1600,
 			"step": 10,
-			"description": "Used with Fixed height. Booking calendars usually need 600 to 700, audio players 150 to 380."
+			"description": "Used with Fixed height. Booking calendars usually need 600 to 700, audio players 150 to 380.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "size",
+						"equals": "fixed"
+					}
+				}
+			]
 		},
 		"clickToLoad": {
 			"type": "boolean",
@@ -88,6 +97,15 @@
 			"label": "Caption",
 			"default": "",
 			"maxLength": 300
+		},
+		"captionLink": {
+			"type": "link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"label": "Caption link",
+			"description": "Optionally link the caption to a related page or file."
 		}
 	},
 	"copyFields": [
@@ -131,10 +149,13 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Plain"
+					"label": "Inherit"
 				},
 				"card": {
 					"label": "Card"
+				},
+				"muted": {
+					"label": "Soft background"
 				},
 				"inverse": {
 					"label": "Dark"
@@ -151,5 +172,85 @@
 				"caption": "Pick a time that suits you; the page is hosted by our scheduling provider."
 			}
 		}
-	]
+	],
+	"paint": {
+		"tag": "figure",
+		"classes": [
+			"embed-block"
+		],
+		"part": "root",
+		"rules": {
+			"tone-card": {
+				"background": {
+					"token": "color.surface"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "figcaption",
+				"classes": [
+					"embed-block__caption"
+				],
+				"part": "caption",
+				"rules": {
+					"base": {
+						"textStyle": "text.small"
+					}
+				},
+				"text": {
+					"prop": "caption"
+				}
+			}
+		]
+	},
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "figure",
+			"children": [
+				{
+					"kind": "element",
+					"id": "caption",
+					"tag": "figcaption",
+					"children": [
+						{
+							"kind": "link",
+							"id": "md-caption",
+							"appearance": "link",
+							"label": {
+								"$prop": "caption"
+							},
+							"link": {
+								"$prop": "captionLink"
+							}
+						}
+					],
+					"when": {
+						"$prop": "caption"
+					}
+				}
+			]
+		}
+	}
 }

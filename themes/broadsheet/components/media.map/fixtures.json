@@ -118,5 +118,221 @@
 				}
 			}
 		}
+	},
+	"only-address": {
+		"props": {
+			"provider": "google",
+			"address": "14 Wren Street, Harbor City",
+			"title": ""
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"only-coordinates": {
+		"props": {
+			"address": "",
+			"latitude": "39.2904",
+			"longitude": "-76.6122",
+			"title": ""
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"compact-plan": {
+		"props": {
+			"address": "14 Wren Street, Harbor City",
+			"latitude": "39.2904",
+			"longitude": "-76.6122",
+			"title": "The reading room"
+		},
+		"variants": {
+			"tone": "default"
+		},
+		"overrides": {
+			"frame": {
+				"base": {
+					"var:heightLimit": 14
+				}
+			}
+		}
+	},
+	"tall-plan": {
+		"props": {
+			"address": "14 Wren Street, Harbor City",
+			"latitude": "39.2904",
+			"longitude": "-76.6122",
+			"title": "The reading room"
+		},
+		"variants": {
+			"tone": "muted"
+		},
+		"overrides": {
+			"frame": {
+				"base": {
+					"var:heightLimit": 52
+				}
+			}
+		}
+	},
+	"incomplete": {
+		"props": {
+			"address": "14 Wren Street, Harbor City",
+			"latitude": "39.2904",
+			"longitude": ""
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"long-address": {
+		"props": {
+			"address": "Ryyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+			"latitude": "39.2904",
+			"longitude": "-76.6122",
+			"title": "Wnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"tight-frame": {
+		"props": {
+			"address": "14 Wren Street, Harbor City",
+			"latitude": "39.2904",
+			"longitude": "-76.6122",
+			"title": "The reading room"
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"overrides": {
+			"frame": {
+				"base": {
+					"maxWidth": "12rem"
+				}
+			}
+		}
+	},
+	"blank": {
+		"props": {
+			"title": "",
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"arabic": {
+		"props": {
+			"address": "١٤ شارع المكتبة، الطابق الثالث",
+			"latitude": "39.2904",
+			"longitude": "-76.6122",
+			"title": "مكتب التحرير",
+			"eyebrow": "أرشيف",
+			"heading": "رسائل من المدينة",
+			"lead": "ثلاثة تقارير من العدد الأخير."
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"lang": "ar"
+	},
+	"practical-details": {
+		"props": {
+			"address": "14 Wren Street, Harbor City",
+			"latitude": "39.2904",
+			"longitude": "-76.6122",
+			"title": "The reading room",
+			"details": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The number 12 bus stops by the library."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "For step-free access, use the garden gate."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"details-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"details": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The number 12 bus stops by the library."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "For step-free access, use the garden gate."
+						}
+					]
+				}
+			],
+			"title": ""
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"broad-rail": {
+		"props": {
+			"address": "14 Wren Street, Harbor City",
+			"latitude": "39.2904",
+			"longitude": "-76.6122",
+			"title": "The reading room",
+			"details": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The number 12 bus stops by the library."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "For step-free access, use the garden gate."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 7
+				}
+			}
+		}
 	}
 }

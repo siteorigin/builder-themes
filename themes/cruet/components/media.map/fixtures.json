@@ -14,7 +14,9 @@
 		"props": {
 			"provider": "google",
 			"lead": "",
-			"address": "28 Orchard Row, Millbrook"
+			"address": "28 Orchard Row, Millbrook",
+			"latitude": "",
+			"longitude": ""
 		}
 	},
 	"coordinates-only": {
@@ -78,6 +80,136 @@
 					"maxWidth": "200px"
 				}
 			}
+		}
+	},
+	"wide-paper": {
+		"props": {
+			"provider": "google",
+			"address": "22 Market Lane, Old Town",
+			"latitude": "",
+			"longitude": "",
+			"title": "",
+			"plate": "paper"
+		},
+		"variants": {
+			"layout": "wide",
+			"tone": "muted"
+		},
+		"overrides": {
+			"media": {
+				"base": {
+					"var:mapHeight": 34
+				}
+			}
+		}
+	},
+	"wide-ink": {
+		"props": {
+			"plate": "inverse",
+			"address": "The Old Brewery, 14 Harbour Row"
+		},
+		"variants": {
+			"layout": "wide"
+		}
+	},
+	"page-title": {
+		"props": {
+			"heading": "Find the van",
+			"eyebrow": "",
+			"lead": "We’ll post the next stop on Friday.",
+			"headingLevel": "h1",
+			"address": "",
+			"latitude": "",
+			"longitude": ""
+		}
+	},
+	"row-address-above": {
+		"props": {
+			"provider": "google",
+			"address": "22 Market Lane, Old Town",
+			"latitude": "",
+			"longitude": "",
+			"title": "",
+			"repeatAddress": false,
+			"heading": "From the station",
+			"lead": "Cross the square and turn left.",
+			"eyebrow": ""
+		},
+		"variants": {
+			"layout": "row"
+		}
+	},
+	"row-slim": {
+		"props": {
+			"provider": "google",
+			"address": "22 Market Lane, Old Town",
+			"latitude": "",
+			"longitude": "",
+			"title": ""
+		},
+		"variants": {
+			"layout": "row",
+			"tone": "muted"
+		},
+		"overrides": {
+			"media": {
+				"base": {
+					"var:mapHeight": 14
+				}
+			}
+		}
+	},
+	"walk-rtl": {
+		"lang": "ar",
+		"props": {
+			"provider": "google",
+			"address": "السوق القديم، ٢٢ شارع الميناء",
+			"latitude": "",
+			"longitude": "",
+			"title": "خريطة السوق",
+			"eyebrow": "تعالوا لزيارتنا",
+			"heading": "كيف تجدنا",
+			"lead": "المدخل بجوار المخبز على يسار الساحة."
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "wide"
+		},
+		"overrides": {
+			"media": {
+				"base": {
+					"var:mapHeight": 40
+				}
+			}
+		}
+	},
+	"long-street": {
+		"props": {
+			"provider": "google",
+			"address": "HarbourMarketSquareHarbourMarketSquareHarbourMarketSquareHarbourMarketSquareHarbourMarketSquareHarbourMarketSquareHarbourMarketSquareHarbourMarketSquareHarbourMarketSquareHarbourMarketSquareHarbourMarketSquareHarbourMarketSquareHarbourMarketSquareHarbourMarketSquare",
+			"latitude": "",
+			"longitude": "",
+			"title": ""
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"half-coordinates": {
+		"props": {
+			"latitude": "",
+			"longitude": "-1.03"
+		}
+	},
+	"empty": {
+		"props": {
+			"address": "",
+			"title": "",
+			"latitude": "",
+			"longitude": "",
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
 		}
 	}
 }

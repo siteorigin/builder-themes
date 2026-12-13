@@ -1187,5 +1187,144 @@
 				}
 			}
 		}
+	},
+	"full-directory": {
+		"props": {
+			"links": [
+				{
+					"id": "nav1",
+					"label": "Practice",
+					"column": "1",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/practice"
+					}
+				},
+				{
+					"id": "nav2",
+					"label": "Appointments",
+					"column": "2",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/appointments"
+					}
+				},
+				{
+					"id": "nav3",
+					"label": "Fees",
+					"column": "3",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fees"
+					}
+				},
+				{
+					"id": "nav4",
+					"label": "Directions",
+					"column": "4",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					}
+				}
+			],
+			"links2Heading": "First visit",
+			"links3Heading": "Practicalities",
+			"links4Heading": "Where to go",
+			"contact": [
+				{
+					"id": "email",
+					"label": "appointments@redland-counselling.example",
+					"link": {
+						"type": "email",
+						"target": "appointments@redland-counselling.example"
+					}
+				}
+			],
+			"legal": [
+				{
+					"id": "terms",
+					"label": "Terms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/terms"
+					}
+				}
+			]
+		}
+	},
+	"no-identity": {
+		"props": {
+			"siteName": "",
+			"tagline": "",
+			"links": [
+				{
+					"id": "visit",
+					"label": "First visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				}
+			],
+			"social": [
+				{
+					"id": "s1",
+					"label": "Instagram",
+					"icon": "instagram",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"logo-in-one-row": {
+		"props": {
+			"showLogo": true,
+			"showSiteName": false,
+			"logo": {
+				"assetId": "@media:therapist-practitioner",
+				"alt": "Willow Counselling"
+			},
+			"links": [
+				{
+					"id": "visit",
+					"label": "First visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "minimal"
+		}
+	},
+	"soft-with-hours": {
+		"props": {
+			"siteName": "Willow Counselling",
+			"tagline": "",
+			"links": [],
+			"contact": [],
+			"hoursHeading": "When the office is open",
+			"hours": [
+				{
+					"id": "h1",
+					"days": "Monday to Friday",
+					"times": "9am to 5pm"
+				},
+				{
+					"id": "h2",
+					"days": "Saturday",
+					"times": "By appointment"
+				}
+			]
+		},
+		"variants": {
+			"tone": "default"
+		}
 	}
 }

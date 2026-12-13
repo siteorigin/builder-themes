@@ -365,7 +365,11 @@
 						"target": ""
 					}
 				}
-			]
+			],
+			"upcomingLabel": "قريباً",
+			"pastLabel": "سابقاً",
+			"soldOutLabel": "نفدت التذاكر",
+			"showWeekday": true
 		}
 	},
 	"narrow-intro": {
@@ -416,6 +420,1683 @@
 		},
 		"variants": {
 			"layout": "poster"
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [],
+			"actionLabel": "",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"all-events": {
+		"props": {
+			"items": [
+				{
+					"id": "0",
+					"day": "January",
+					"date": "2027-01-01",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "1",
+					"day": "January",
+					"date": "2027-01-02",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "2",
+					"day": "January",
+					"date": "2027-01-03",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "3",
+					"day": "January",
+					"date": "2027-01-04",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "4",
+					"day": "January",
+					"date": "2027-01-05",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "5",
+					"day": "January",
+					"date": "2027-01-06",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "6",
+					"day": "January",
+					"date": "2027-01-07",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "7",
+					"day": "January",
+					"date": "2027-01-08",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "8",
+					"day": "February",
+					"date": "2027-02-01",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "9",
+					"day": "February",
+					"date": "2027-02-02",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "10",
+					"day": "February",
+					"date": "2027-02-03",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "11",
+					"day": "February",
+					"date": "2027-02-04",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "12",
+					"day": "February",
+					"date": "2027-02-05",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "13",
+					"day": "February",
+					"date": "2027-02-06",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "14",
+					"day": "February",
+					"date": "2027-02-07",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "15",
+					"day": "February",
+					"date": "2027-02-08",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "16",
+					"day": "March",
+					"date": "2027-03-01",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "17",
+					"day": "March",
+					"date": "2027-03-02",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "18",
+					"day": "March",
+					"date": "2027-03-03",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "19",
+					"day": "March",
+					"date": "2027-03-04",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "20",
+					"day": "March",
+					"date": "2027-03-05",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "21",
+					"day": "March",
+					"date": "2027-03-06",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "22",
+					"day": "March",
+					"date": "2027-03-07",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "23",
+					"day": "March",
+					"date": "2027-03-08",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "24",
+					"day": "April",
+					"date": "2027-04-01",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "25",
+					"day": "April",
+					"date": "2027-04-02",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "26",
+					"day": "April",
+					"date": "2027-04-03",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "27",
+					"day": "April",
+					"date": "2027-04-04",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "28",
+					"day": "April",
+					"date": "2027-04-05",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "29",
+					"day": "April",
+					"date": "2027-04-06",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "30",
+					"day": "April",
+					"date": "2027-04-07",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "31",
+					"day": "April",
+					"date": "2027-04-08",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "32",
+					"day": "May",
+					"date": "2027-05-01",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "33",
+					"day": "May",
+					"date": "2027-05-02",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "34",
+					"day": "May",
+					"date": "2027-05-03",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "35",
+					"day": "May",
+					"date": "2027-05-04",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "36",
+					"day": "May",
+					"date": "2027-05-05",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "37",
+					"day": "May",
+					"date": "2027-05-06",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "38",
+					"day": "May",
+					"date": "2027-05-07",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "39",
+					"day": "May",
+					"date": "2027-05-08",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "40",
+					"day": "June",
+					"date": "2027-06-01",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "41",
+					"day": "June",
+					"date": "2027-06-02",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "42",
+					"day": "June",
+					"date": "2027-06-03",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "43",
+					"day": "June",
+					"date": "2027-06-04",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "44",
+					"day": "June",
+					"date": "2027-06-05",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "45",
+					"day": "June",
+					"date": "2027-06-06",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "46",
+					"day": "June",
+					"date": "2027-06-07",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "47",
+					"day": "June",
+					"date": "2027-06-08",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "48",
+					"day": "July",
+					"date": "2027-07-01",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "49",
+					"day": "July",
+					"date": "2027-07-02",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "50",
+					"day": "July",
+					"date": "2027-07-03",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "51",
+					"day": "July",
+					"date": "2027-07-04",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "52",
+					"day": "July",
+					"date": "2027-07-05",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "53",
+					"day": "July",
+					"date": "2027-07-06",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "54",
+					"day": "July",
+					"date": "2027-07-07",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "55",
+					"day": "July",
+					"date": "2027-07-08",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "56",
+					"day": "August",
+					"date": "2027-08-01",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "57",
+					"day": "August",
+					"date": "2027-08-02",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "58",
+					"day": "August",
+					"date": "2027-08-03",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "59",
+					"day": "August",
+					"date": "2027-08-04",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "60",
+					"day": "August",
+					"date": "2027-08-05",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "61",
+					"day": "August",
+					"date": "2027-08-06",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "62",
+					"day": "August",
+					"date": "2027-08-07",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "63",
+					"day": "August",
+					"date": "2027-08-08",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "64",
+					"day": "September",
+					"date": "2027-09-01",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "65",
+					"day": "September",
+					"date": "2027-09-02",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "66",
+					"day": "September",
+					"date": "2027-09-03",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "67",
+					"day": "September",
+					"date": "2027-09-04",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "68",
+					"day": "September",
+					"date": "2027-09-05",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "69",
+					"day": "September",
+					"date": "2027-09-06",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "70",
+					"day": "September",
+					"date": "2027-09-07",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "71",
+					"day": "September",
+					"date": "2027-09-08",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "72",
+					"day": "October",
+					"date": "2027-10-01",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "73",
+					"day": "October",
+					"date": "2027-10-02",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "74",
+					"day": "October",
+					"date": "2027-10-03",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "75",
+					"day": "October",
+					"date": "2027-10-04",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "76",
+					"day": "October",
+					"date": "2027-10-05",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "77",
+					"day": "October",
+					"date": "2027-10-06",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "78",
+					"day": "October",
+					"date": "2027-10-07",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "79",
+					"day": "October",
+					"date": "2027-10-08",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"showWeekday": true
+		}
+	},
+	"only-heading": {
+		"props": {
+			"items": [],
+			"heading": "Dates to come",
+			"lead": ""
+		}
+	},
+	"planning": {
+		"props": {
+			"items": [],
+			"emptyText": "New reading dates in September.",
+			"actionLabel": "Invite Mara to read",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"hide-past": {
+		"props": {
+			"hidePast": true,
+			"showWeekday": true,
+			"showYear": false
+		}
+	},
+	"all-past": {
+		"props": {
+			"hidePast": true,
+			"items": [
+				{
+					"id": "p1",
+					"day": "",
+					"date": "2026-01-03",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "past",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"emptyText": "The next tour starts in August."
+		}
+	},
+	"empty-row": {
+		"props": {
+			"items": [
+				{
+					"id": "p1",
+					"day": "",
+					"date": "",
+					"time": "",
+					"title": "",
+					"details": "",
+					"place": "",
+					"status": "upcoming",
+					"linkLabel": "Buy tickets",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/buy"
+					}
+				}
+			],
+			"emptyText": "No dates to show."
+		}
+	},
+	"unlinked": {
+		"props": {
+			"items": [
+				{
+					"id": "p1",
+					"day": "",
+					"date": "2027-09-30",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "Book a seat",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"actionLabel": "Read more",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"lots-of-words": {
+		"props": {
+			"items": [
+				{
+					"id": "p1",
+					"day": "",
+					"date": "2027-09-30",
+					"time": "6 pm for a 6.30 pm start",
+					"title": "TheLongestReadingOfTheSeasonWithNoSpacesInTheTitle",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "Book a seat for both this talk and the Friday evening reading at the museum",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tickets"
+					}
+				}
+			],
+			"upcomingLabel": "A few seats still available",
+			"actionLabel": "ReadAboutTheReadingAtTheLongPromenadeByTheNorthPierInSeptember",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/pier"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"short-month": {
+		"lang": "en",
+		"props": {
+			"eyebrow": "",
+			"heading": "One date to keep",
+			"lead": "",
+			"items": [
+				{
+					"id": "p1",
+					"day": "",
+					"date": "2027-05-01",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"actionLabel": "All appearances",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/events"
+			},
+			"showWeekday": true,
+			"showYear": true
+		},
+		"variants": {
+			"layout": "poster",
+			"tone": "muted"
+		},
+		"overrides": {
+			"date": {
+				"base": {
+					"var:dateScale": 125
+				}
+			}
+		}
+	},
+	"long-month": {
+		"lang": "en",
+		"props": {
+			"eyebrow": "",
+			"heading": "One date to keep",
+			"lead": "",
+			"items": [
+				{
+					"id": "p1",
+					"day": "",
+					"date": "2027-09-29",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"actionLabel": "All appearances",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/events"
+			},
+			"showWeekday": true,
+			"showYear": true
+		},
+		"variants": {
+			"layout": "poster",
+			"tone": "muted"
+		},
+		"overrides": {
+			"date": {
+				"base": {
+					"var:dateScale": 125
+				}
+			}
+		}
+	},
+	"poster-narrow": {
+		"lang": "en",
+		"props": {
+			"eyebrow": "",
+			"heading": "One date to keep",
+			"lead": "",
+			"items": [
+				{
+					"id": "p1",
+					"day": "",
+					"date": "2027-11-12",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"actionLabel": "All appearances",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/events"
+			},
+			"showWeekday": true,
+			"showYear": true
+		},
+		"variants": {
+			"layout": "poster",
+			"tone": "muted"
+		},
+		"overrides": {
+			"date": {
+				"base": {
+					"var:dateScale": 40
+				}
+			}
+		}
+	},
+	"no-year": {
+		"lang": "en",
+		"props": {
+			"eyebrow": "",
+			"heading": "One date to keep",
+			"lead": "",
+			"items": [
+				{
+					"id": "p1",
+					"day": "",
+					"date": "2027-03-11",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"actionLabel": "All appearances",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/events"
+			},
+			"showWeekday": true,
+			"showYear": false
+		},
+		"variants": {
+			"layout": "poster",
+			"tone": "muted"
+		},
+		"overrides": {
+			"date": {
+				"base": {
+					"var:dateScale": 100
+				}
+			}
+		}
+	},
+	"leap-day": {
+		"lang": "en",
+		"props": {
+			"eyebrow": "",
+			"heading": "One date to keep",
+			"lead": "",
+			"items": [
+				{
+					"id": "p1",
+					"day": "",
+					"date": "2028-02-29",
+					"time": "7:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"actionLabel": "All appearances",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/events"
+			},
+			"showWeekday": true,
+			"showYear": true
+		},
+		"variants": {
+			"layout": "poster",
+			"tone": "muted"
+		},
+		"overrides": {
+			"date": {
+				"base": {
+					"var:dateScale": 100
+				}
+			}
+		}
+	},
+	"poster-rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "المواعيد",
+			"lead": "قراءات ومحاضرات وتوقيعات، تُضاف حين تتأكد.",
+			"items": [
+				{
+					"id": "item-1",
+					"day": "",
+					"date": "2027-01-23",
+					"time": "7:00 م",
+					"title": "قراءة ونقاش",
+					"details": "",
+					"place": "قاعة القراءة، بورت مارلو",
+					"status": "upcoming",
+					"linkLabel": "التفاصيل",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/events/1"
+					}
+				},
+				{
+					"id": "item-2",
+					"day": "",
+					"date": "2026-11-14",
+					"time": "7:30 م",
+					"title": "أمسية قراءة",
+					"details": "",
+					"place": "مكتبة لاركمور",
+					"status": "past",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"upcomingLabel": "قريباً",
+			"pastLabel": "سابقاً",
+			"soldOutLabel": "نفدت التذاكر",
+			"showWeekday": true
+		},
+		"variants": {
+			"layout": "poster",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"date": {
+				"base": {
+					"var:dateScale": 125
+				}
+			}
+		}
+	},
+	"poster-no-date": {
+		"props": {
+			"items": [
+				{
+					"id": "p1",
+					"day": "",
+					"date": "",
+					"time": "6:00 pm",
+					"title": "An evening of readings",
+					"details": "Two chapters, then questions.",
+					"place": "The Reading Room",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "poster"
+		}
+	},
+	"poster-cjk": {
+		"lang": "ja",
+		"props": {
+			"heading": "新作朗読会",
+			"lead": "",
+			"showWeekday": true,
+			"items": [
+				{
+					"id": "p1",
+					"day": "",
+					"date": "2027-12-26",
+					"time": "午後七時",
+					"title": "第一章の朗読",
+					"details": "朗読の後に対談があります。",
+					"place": "図書館",
+					"status": "none",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "poster"
+		},
+		"overrides": {
+			"date": {
+				"base": {
+					"var:dateScale": 125
+				}
+			}
 		}
 	}
 }

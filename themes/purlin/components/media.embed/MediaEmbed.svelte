@@ -1,13 +1,6 @@
 <script>
-	/**
-	 * Embed, plain: an eyebrow, a heading and supporting copy, then content from another site (a booking calendar, an
-	 * audio player, a newsletter form) in the site's runtime frame. It keeps the contract and carries no design: redesign
-	 * it in the theme's own language.
-	 *
-	 * The frame is sandboxed and takes only the HTTPS address of the content, read from a pasted address or embed code.
-	 * Unless the placement turns it off (`clickToLoad`), it loads only when a visitor presses Show. An empty or unusable
-	 * address shows nothing.
-	 */
+	/** An outside frame measured against its own column. Only a supported address can make a frame on the page. */
+	import { parseEmbedUrl } from '../runtime/embed.js';
 	import { has } from '../runtime/util.js';
 	import EmbedFrame from '../runtime/EmbedFrame.svelte';
 
@@ -22,6 +15,8 @@
 		height = 480,
 		clickToLoad = true,
 		variant_tone = 'default',
+		variant_layout = 'stacked',
+		so_editing,
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -32,8 +27,9 @@
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 </script>
 
+{#if parseEmbedUrl(url) || so_editing}
 <section
-	class={['embed-section', 'so-section', `embed-section--tone-${variant_tone}`, so_o?.root, className]}
+	class={['embed-section', 'so-section', `embed-section--tone-${variant_tone}`, `embed-section--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['embed-section__inner', so_o?.container]}>
@@ -46,9 +42,10 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['embed-section__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<EmbedFrame {url} {title} {size} {height} {clickToLoad} class={['embed-section__frame', so_o?.frame]} />
+		<EmbedFrame {url} title={has(title) ? title : heading} {size} {height} {clickToLoad} class={['embed-section__frame', so_o?.frame]} />
 	</div>
 </section>
+{/if}
 
 <style>
 	/*
@@ -64,6 +61,7 @@
 	}
 	.embed-section {
 		align-content: center;
+		container-type: inline-size;
 		padding-block: var(--so-space-section);
 	}
 	:where(.embed-section--tone-inverse) {
@@ -72,6 +70,7 @@
 		--embed-section-field: color-mix(in srgb, currentColor 8%, transparent);
 	}
 	.embed-section__inner {
+		--embed-section-split: 4;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-xl);
@@ -104,9 +103,33 @@
 		font-stretch: var(--so-container-display-lettering, normal);
 		text-wrap: balance;
 	}
+	.embed-section__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		font-weight: var(--so-text-h1-weight);
+		line-height: var(--so-text-h1-line-height);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
+	}
 	.embed-section__lead { max-width: 34em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); letter-spacing: var(--so-text-lead-tracking); color: var(--embed-section-quiet); text-wrap: pretty; }
 
 	/* The runtime draws the frame, loading the host only when asked; here it only sits in the section. */
 	:where(.embed-section__inner) > :global(.embed-section__frame) { max-width: 64rem; }
 	@media (forced-colors: active) { .embed-section__eyebrow::before { background: Highlight; } }
+	@container (min-width: 56rem) {
+		:where(.embed-section--layout-split) .embed-section__inner:where(:has(.embed-section__intro)) {
+			--tracks: max(2, var(--so-grid-columns));
+			--rail: round(max(1, min(var(--tracks) - 1, var(--tracks) * var(--embed-section-split) / 12)), 1);
+			grid-template-columns: repeat(var(--tracks), minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+			align-items: start;
+		}
+		:where(.embed-section--layout-split) .embed-section__intro { grid-column: 1 / span var(--rail); }
+		:where(.embed-section--layout-split .embed-section__intro) + :global(*) { grid-column: calc(var(--rail) + 1) / -1; }
+	}
+	:where(.embed-section) :global(.so-embed__icon) { border-radius: var(--so-radius-sm); }
+	:where(.embed-section--tone-inverse) :global(.so-embed__icon) {
+		background: var(--so-color-accent);
+		color: var(--so-color-on-accent, var(--so-color-inverse));
+	}
 </style>

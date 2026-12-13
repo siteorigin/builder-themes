@@ -208,5 +208,146 @@
 				}
 			}
 		}
+	},
+	"across-the-page": {
+		"variants": {
+			"tone": "sheet",
+			"layout": "columns"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "phone",
+					"label": "Telephone",
+					"value": "+44 20 7946 0321",
+					"link": {
+						"type": "tel",
+						"target": "+442079460321"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "mail",
+					"label": "Email",
+					"value": "hello@harrowlane.example",
+					"link": {
+						"type": "email",
+						"target": "hello@harrowlane.example"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "map-pin",
+					"label": "Office",
+					"value": "Second floor, 14 Albion Street\nYour town and postcode",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "clock",
+					"label": "Hours",
+					"value": "Monday to Friday, 9am to 5.30pm\nEvenings by arrangement",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"actionLabel": "Arrange a meeting",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		},
+		"props": {
+			"eyebrow": "المكتب",
+			"heading": "طرق التواصل",
+			"lead": "يمكنك الكتابة إلينا أو الاتصال خلال ساعات العمل.",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "الهاتف",
+					"value": "+44 20 7946 0321",
+					"link": {
+						"type": "tel",
+						"target": "+442079460321"
+					},
+					"icon": "phone"
+				},
+				{
+					"id": "item-2",
+					"label": "البريد الإلكتروني",
+					"value": "office@example.com",
+					"link": {
+						"type": "email",
+						"target": "office@example.com"
+					},
+					"icon": "mail"
+				},
+				{
+					"id": "item-3",
+					"label": "الجلسات",
+					"value": "عن طريق الهاتف أو في مكتبنا",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"icon": "map-pin"
+				}
+			],
+			"actionLabel": "تواصل معنا",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		}
+	},
+	"unlinked": {
+		"variants": {
+			"layout": "default"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"actionLabel": "Arrange a meeting",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"columns-one": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "columns"
+		},
+		"props": {
+			"heading": "One number for the whole firm",
+			"lead": "Ask for your planner by name.",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "phone",
+					"label": "Telephone",
+					"value": "+44 20 7946 0321",
+					"link": {
+						"type": "tel",
+						"target": "+442079460321"
+					}
+				}
+			]
+		}
 	}
 }

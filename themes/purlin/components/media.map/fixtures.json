@@ -7,7 +7,8 @@
 			"address": "1 Example Street, A Much Longer Town Name, Example County, AB1 2CD",
 			"latitude": "0",
 			"longitude": "0",
-			"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it"
+			"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"headingLevel": "h1"
 		}
 	},
 	"google-maps": {
@@ -56,6 +57,103 @@
 					"var:introShare": 6
 				}
 			}
+		}
+	},
+	"with-intro": {
+		"props": {
+			"title": "The workshop",
+			"provider": "openstreetmap",
+			"address": "Wharf Road, Harbour Bay",
+			"latitude": "-33.9",
+			"longitude": "18.42",
+			"eyebrow": "Before the visit",
+			"heading": "Plan your visit",
+			"lead": "We’re just behind the timber yard. Look for the green door next to the loading bay."
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "split"
+		}
+	},
+	"stacked": {
+		"props": {
+			"title": "",
+			"provider": "openstreetmap",
+			"address": "Wharf Road, Harbour Bay",
+			"latitude": "-33.9",
+			"longitude": "18.42",
+			"heading": "The workshop",
+			"lead": ""
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "stacked"
+		}
+	},
+	"no-intro": {
+		"props": {
+			"title": "The workshop",
+			"provider": "openstreetmap",
+			"address": "Wharf Road, Harbour Bay",
+			"latitude": "-33.9",
+			"longitude": "18.42",
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "split"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"title": "الورشة",
+			"provider": "openstreetmap",
+			"address": "طريق الميناء",
+			"latitude": "-33.9",
+			"longitude": "18.42",
+			"heading": "زيارة الورشة",
+			"lead": "عند وصولك اتصل بنا لمقابلتك عند الباب الرئيسي.",
+			"eyebrow": "المدخل"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"missing-coordinate": {
+		"props": {
+			"title": "The workshop",
+			"provider": "openstreetmap",
+			"address": "Wharf Road, Harbour Bay",
+			"latitude": "-33.9",
+			"longitude": ""
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"address-only": {
+		"props": {
+			"provider": "google",
+			"address": "Unit 6, Harbour Works, 7 Wharf Road, Harbour Bay",
+			"title": "Customer collection point"
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"coordinates": {
+		"props": {
+			"title": "The workshop",
+			"provider": "openstreetmap",
+			"address": "",
+			"latitude": "-33.9",
+			"longitude": "18.42"
+		},
+		"variants": {
+			"tone": "inverse"
 		}
 	}
 }

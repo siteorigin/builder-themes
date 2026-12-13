@@ -24,7 +24,7 @@ export const OCTAVO_MEDIA: PackMediaSource[] = [
   picture('morning-talk', 'morning-talk.jpg', 'A draft cut short', 'An illustration of a tall stack of manuscript pages beside a thin one, scissors, paper strips falling to the floor and a gull watching from the windowsill'),
   picture('window-frames', 'window-frames.jpg', 'Window frames in four colours', 'An illustration of a terrace of houses with window frames in four colours, a painter on a ladder and a neighbour looking up with folded arms'),
   picture('spare-room', 'spare-room.jpg', 'Dining room under a sheet', 'An illustration of a dark dining room with a covered table, a bagged chandelier and a black and white cat asleep in a blade of light'),
-  picture('edition-lease', 'edition-lease.png', 'A lease and a key', 'An illustration of a folded lease with one paragraph ringed in red, a pencil and a brass key, cut out to lie on any colour'),
+  picture('edition-lease', 'edition-lease.png', 'A note and a key', 'An illustration of a folded sheet of paper with one paragraph ringed in red, a pencil and a brass key, cut out to lie on any colour'),
   picture('edition-budget', 'edition-budget.png', 'Three buckets of coins', 'An illustration of three buckets of coins, one full, one tipping and one small with a single coin, cut out to lie on any colour'),
   picture('edition-tools', 'edition-tools.png', 'Scissors, tape and sharpener', 'An illustration of red scissors, a yellow tape measure and a blue pencil sharpener, cut out to lie on any colour'),
   picture('edition-renewal', 'edition-renewal.png', 'Calendar with an alarm bell', 'An illustration of a tear-off calendar with a red bell ringing on top and its leaves flying away, cut out to lie on any colour'),

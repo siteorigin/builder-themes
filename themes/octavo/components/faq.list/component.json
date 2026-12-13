@@ -20,7 +20,7 @@
   "properties": {
     "eyebrow": {
       "type": "string",
-      "label": "Eyebrow",
+      "label": "Kicker",
       "default": "Good to know",
       "sampleDefault": true
     },
@@ -64,26 +64,26 @@
     },
     "lead": {
       "type": "string",
-      "label": "Supporting text",
+      "label": "Deck",
       "default": "Short answers about how the quarterly works. If yours is missing, write to the editor.",
       "multiline": true,
       "sampleDefault": true
     },
     "items": {
       "type": "list",
-      "label": "Items",
-      "itemLabel": "Item",
+      "label": "Questions and answers",
+      "itemLabel": "Question",
       "fields": {
         "question": {
           "type": "string",
-          "label": "Heading",
+          "label": "Question",
           "default": "Question?",
           "required": true,
           "sampleDefault": true
         },
         "answer": {
           "type": "richtext",
-          "label": "Content",
+          "label": "Answer",
           "default": [
             {
               "type": "p",
@@ -173,7 +173,54 @@
       ],
       "max": 30,
       "titleField": "question",
-      "sampleDefault": true
+      "sampleDefault": true,
+      "description": "Each row needs a question and an answer. In Answers large, keep the first paragraph short."
+    },
+    "openFirst": {
+      "type": "boolean",
+      "label": "Open the first answer",
+      "default": false,
+      "group": "Rows",
+      "rules": [
+        {
+          "effect": "show",
+          "when": {
+            "axis": "layout",
+            "equals": "rows"
+          }
+        }
+      ]
+    },
+    "oneAtATime": {
+      "type": "boolean",
+      "label": "Open one answer at a time",
+      "default": false,
+      "group": "Rows",
+      "description": "Opening another question folds the previous one away.",
+      "rules": [
+        {
+          "effect": "show",
+          "when": {
+            "axis": "layout",
+            "equals": "rows"
+          }
+        }
+      ]
+    },
+    "showNumbers": {
+      "type": "boolean",
+      "label": "Number the questions",
+      "default": false,
+      "group": "Rows",
+      "rules": [
+        {
+          "effect": "show",
+          "when": {
+            "axis": "layout",
+            "equals": "rows"
+          }
+        }
+      ]
     },
     "structuredData": {
       "type": "boolean",
@@ -188,7 +235,45 @@
         "assetId": null,
         "alt": ""
       },
-      "description": "Shown only with the answers shown: a drawing that stands beside the questions and reaches up over the band above. A picture cut out of its background looks best. Complete with no picture."
+      "description": "A drawing beside the answers. Transparent artwork works well across the edge of the preceding section.",
+      "rules": [
+        {
+          "effect": "show",
+          "when": {
+            "axis": "layout",
+            "equals": "open"
+          }
+        },
+        {
+          "effect": "show",
+          "when": {
+            "axis": "layout",
+            "equals": "answers"
+          }
+        }
+      ]
+    },
+    "overlapImage": {
+      "type": "boolean",
+      "label": "Lift the picture across the top edge",
+      "default": false,
+      "description": "Let the illustration reach into the section above. Allow a little clear space at the foot of that section.",
+      "rules": [
+        {
+          "effect": "show",
+          "when": {
+            "axis": "layout",
+            "equals": "open"
+          }
+        },
+        {
+          "effect": "show",
+          "when": {
+            "axis": "layout",
+            "equals": "answers"
+          }
+        }
+      ]
     }
   },
   "copyFields": [
@@ -363,6 +448,14 @@
         "gap"
       ]
     },
+    "eyebrow": {
+      "nodeId": "eyebrow",
+      "label": "Kicker",
+      "styleControls": [
+        "textStyle",
+        "color"
+      ]
+    },
     "heading": {
       "nodeId": "heading",
       "label": "Heading",
@@ -374,7 +467,7 @@
     },
     "lead": {
       "nodeId": "lead",
-      "label": "Supporting text",
+      "label": "Deck",
       "styleControls": [
         "textStyle",
         "color",
@@ -411,7 +504,7 @@
     },
     "question": {
       "nodeId": "question",
-      "label": "Item heading",
+      "label": "Question",
       "styleControls": [
         "textStyle",
         "color"
@@ -420,7 +513,7 @@
     },
     "answer": {
       "nodeId": "answer",
-      "label": "Item content",
+      "label": "Answer",
       "styleControls": [
         "textStyle",
         "color",
@@ -487,7 +580,7 @@
       "default": "rows",
       "options": {
         "rows": {
-          "label": "Questions that open"
+          "label": "Expandable rows"
         },
         "open": {
           "label": "Answers shown"
@@ -496,6 +589,194 @@
           "label": "Answers large"
         }
       }
+    }
+  },
+  "paint": {
+    "tag": "section",
+    "classes": [
+      "faq",
+      "so-section"
+    ],
+    "part": "root",
+    "rules": {
+      "base": {
+        "background": {
+          "token": "color.background"
+        },
+        "color": {
+          "token": "color.text"
+        }
+      },
+      "tone-muted": {
+        "background": {
+          "token": "color.surface-alt"
+        }
+      },
+      "tone-inverse": {
+        "background": {
+          "token": "color.inverse"
+        },
+        "color": {
+          "token": "color.on-inverse"
+        }
+      }
+    },
+    "children": [
+      {
+        "tag": "div",
+        "classes": [
+          "faq__inner"
+        ],
+        "part": "container",
+        "children": [
+          {
+            "tag": "div",
+            "classes": [
+              "faq__intro"
+            ],
+            "part": "intro",
+            "children": [
+              {
+                "tag": "p",
+                "classes": [
+                  "faq__eyebrow"
+                ],
+                "part": "eyebrow",
+                "rules": {
+                  "base": {
+                    "textStyle": "text.eyebrow",
+                    "color": {
+                      "token": "color.brand"
+                    }
+                  },
+                  "tone-inverse": {
+                    "color": {
+                      "token": "color.on-inverse"
+                    }
+                  }
+                },
+                "text": {
+                  "prop": "eyebrow"
+                }
+              },
+              {
+                "tag": "h2",
+                "classes": [
+                  "faq__heading"
+                ],
+                "part": "heading",
+                "rules": {
+                  "base": {
+                    "textStyle": "text.h2"
+                  },
+                  "layout-open": {
+                    "textStyle": "text.h1"
+                  },
+                  "layout-answers": {
+                    "textStyle": "text.h3"
+                  }
+                },
+                "text": {
+                  "prop": "heading",
+                  "tagProp": "headingLevel"
+                }
+              },
+              {
+                "tag": "p",
+                "classes": [
+                  "faq__lead"
+                ],
+                "part": "lead",
+                "rules": {
+                  "base": {
+                    "textStyle": "text.lead"
+                  }
+                },
+                "text": {
+                  "prop": "lead"
+                }
+              }
+            ]
+          },
+          {
+            "tag": "div",
+            "classes": [
+              "faq__list"
+            ],
+            "part": "list",
+            "children": [
+              {
+                "tag": "details",
+                "classes": [
+                  "faq__item"
+                ],
+                "part": "item",
+                "children": [
+                  {
+                    "tag": "summary",
+                    "classes": [
+                      "faq__summary"
+                    ],
+                    "part": "summary",
+                    "children": [
+                      {
+                        "tag": "span",
+                        "classes": [
+                          "faq__question"
+                        ],
+                        "part": "question",
+                        "rules": {
+                          "base": {
+                            "textStyle": "text.h3"
+                          },
+                          "layout-open": {
+                            "textStyle": "text.h2"
+                          },
+                          "layout-answers": {
+                            "textStyle": "text.small"
+                          }
+                        },
+                        "text": {
+                          "field": "question"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "div",
+                    "classes": [
+                      "faq__answer"
+                    ],
+                    "part": "answer",
+                    "rules": {
+                      "base": {
+                        "textStyle": "text.body"
+                      }
+                    },
+                    "text": {
+                      "field": "answer",
+                      "rich": true
+                    }
+                  }
+                ],
+                "each": "items"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "shownWhen": {
+    "items.question": {
+      "has": [
+        "items.answer"
+      ]
+    },
+    "items.answer": {
+      "has": [
+        "items.question"
+      ]
     }
   }
 }

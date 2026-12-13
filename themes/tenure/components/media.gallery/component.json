@@ -2,7 +2,7 @@
 	"componentId": "media.gallery",
 	"contractVersion": 1,
 	"name": "Gallery",
-	"description": "A responsive grid of images with optional captions. Each image can do nothing when clicked, open full size, or link to a page such as a case study, and the images can settle in as they scroll into view.",
+	"description": "Mounted prints with captions, credits and optional numbering. Hang them in pairs or open an album with one large plate beside two small ones.",
 	"category": "media",
 	"tags": [
 		"gallery",
@@ -17,12 +17,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 96
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": ""
+			"default": "",
+			"maxLength": 220
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -60,7 +62,8 @@
 			"type": "string",
 			"label": "Supporting text",
 			"default": "",
-			"multiline": true
+			"multiline": true,
+			"maxLength": 720
 		},
 		"images": {
 			"type": "list",
@@ -78,7 +81,16 @@
 				"caption": {
 					"type": "string",
 					"label": "Caption",
-					"default": ""
+					"default": "",
+					"multiline": true,
+					"maxLength": 520
+				},
+				"credit": {
+					"label": "Credit",
+					"type": "string",
+					"default": "",
+					"description": "A name, date or short source below the caption.",
+					"maxLength": 160
 				},
 				"action": {
 					"type": "enum",
@@ -105,12 +117,14 @@
 					"default": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"description": "Choose Follow link above and add a destination. The caption or image description names the link."
 				}
 			},
 			"default": [],
 			"max": 24,
-			"titleField": "caption"
+			"titleField": "caption",
+			"description": "Choose several pictures at once. Give each a description or caption, especially when linking to another page."
 		},
 		"imageEntrance": {
 			"type": "enum",
@@ -127,12 +141,21 @@
 				}
 			],
 			"description": "How the images come in the first time they scroll into view. Settle in brings each one in, one after another when several come into view together. Images already on screen when the page opens simply show."
+		},
+		"numbered": {
+			"label": "Number the prints",
+			"group": "Captions",
+			"type": "boolean",
+			"default": false,
+			"description": "Show a running plate number below each picture."
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead"
+		"lead",
+		"images.caption",
+		"images.credit"
 	],
 	"outline": {
 		"root": {
@@ -202,8 +225,22 @@
 													"text": {
 														"$item": "caption"
 													}
+												},
+												{
+													"kind": "text",
+													"id": "credit",
+													"tag": "span",
+													"text": {
+														"$item": "credit"
+													},
+													"when": {
+														"$item": "credit"
+													}
 												}
-											]
+											],
+											"when": {
+												"$item": "image"
+											}
 										}
 									]
 								}
@@ -230,7 +267,37 @@
 			"styleControls": [
 				"maxWidth",
 				"gap"
-			]
+			],
+			"variables": {
+				"mat": {
+					"css": "--gallery-mount",
+					"label": "Mat width (%)",
+					"kind": "number",
+					"description": "The border of paper around a mounted picture, as a percentage of the normal width.",
+					"min": 0,
+					"max": 200,
+					"default": 100,
+					"step": 10,
+					"presets": [
+						{
+							"value": 0,
+							"label": "None"
+						},
+						{
+							"value": 50,
+							"label": "Fine"
+						},
+						{
+							"value": 100,
+							"label": "Standard"
+						},
+						{
+							"value": 170,
+							"label": "Wide"
+						}
+					]
+				}
+			}
 		},
 		"intro": {
 			"nodeId": "intro",
@@ -262,12 +329,7 @@
 			"nodeId": "grid",
 			"label": "Grid",
 			"styleControls": [
-				"columns",
-				"gridTemplateRows",
-				"gridAutoFlow",
-				"gridAutoRows",
-				"gridAutoColumns",
-				"gap"
+				"rowGap"
 			]
 		},
 		"item": {
@@ -278,15 +340,9 @@
 				"border",
 				"radius",
 				"shadow",
-				"translateX",
-				"translateY",
-				"scale",
-				"transition",
-				"transitionDuration",
-				"transitionEasing",
-				"gap",
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"rowGap"
 			],
 			"list": "images"
 		},
@@ -296,6 +352,7 @@
 			"styleControls": [
 				"aspectRatio",
 				"radius",
+				"objectPosition",
 				"scale",
 				"transition",
 				"transitionDuration",
@@ -310,7 +367,27 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			],
+			"list": "images"
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
 			]
+		},
+		"credit": {
+			"nodeId": "credit",
+			"label": "Credit",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "images"
 		}
 	},
 	"variantAxes": {
@@ -320,15 +397,275 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Paper"
 				},
 				"muted": {
-					"label": "Soft background"
+					"label": "Linen"
 				},
 				"inverse": {
-					"label": "Dark"
+					"label": "Deep"
+				},
+				"sheet": {
+					"label": "Light sheet"
+				}
+			}
+		},
+		"crop": {
+			"label": "Picture shape",
+			"prop": "variant_crop",
+			"default": "landscape",
+			"options": {
+				"landscape": {
+					"label": "Landscape"
+				},
+				"portrait": {
+					"label": "Portrait"
+				},
+				"square": {
+					"label": "Square"
+				},
+				"whole": {
+					"label": "Whole picture"
+				}
+			}
+		},
+		"mount": {
+			"label": "Mount",
+			"prop": "variant_mount",
+			"default": "mat",
+			"options": {
+				"mat": {
+					"label": "With a mat"
+				},
+				"plain": {
+					"label": "Plain"
+				}
+			}
+		},
+		"layout": {
+			"label": "Arrangement",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Grid"
+				},
+				"pairs": {
+					"label": "Pairs"
+				},
+				"album": {
+					"label": "Album"
 				}
 			}
 		}
+	},
+	"clippedPictures": [
+		"image"
+	],
+	"shownWhen": {
+		"images.caption": {
+			"has": [
+				"images.image"
+			]
+		},
+		"images.credit": {
+			"has": [
+				"images.image"
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"gallery",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"tone-default": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			},
+			"tone-sheet": {
+				"background": {
+					"token": "color.on-inverse"
+				},
+				"color": {
+					"token": "color.inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"gallery__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"gallery__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"gallery__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									},
+									"tone-sheet": {
+										"color": {
+											"token": "color.inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"gallery__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"gallery__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead"
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "ul",
+						"classes": [
+							"gallery__grid"
+						],
+						"part": "grid",
+						"children": [
+							{
+								"tag": "li",
+								"classes": [
+									"gallery__item"
+								],
+								"each": "images",
+								"children": [
+									{
+										"tag": "figure",
+										"classes": [
+											"gallery__figure"
+										],
+										"part": "item",
+										"children": [
+											{
+												"tag": "figcaption",
+												"classes": [
+													"gallery__legend"
+												],
+												"rules": {
+													"base": {
+														"textStyle": "text.small",
+														"color": {
+															"token": "color.muted"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.on-inverse"
+														}
+													},
+													"tone-sheet": {
+														"color": {
+															"token": "color.inverse"
+														}
+													}
+												},
+												"children": [
+													{
+														"tag": "span",
+														"classes": [
+															"gallery__caption"
+														],
+														"part": "caption",
+														"text": {
+															"field": "caption"
+														}
+													},
+													{
+														"tag": "span",
+														"classes": [
+															"gallery__credit"
+														],
+														"part": "credit",
+														"text": {
+															"field": "credit"
+														}
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }

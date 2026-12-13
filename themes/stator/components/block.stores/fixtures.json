@@ -157,5 +157,279 @@
 		"variants": {
 			"tone": "stage"
 		}
+	},
+	"auto": {
+		"props": {
+			"stores": [
+				{
+					"id": "item-1",
+					"platform": "ios",
+					"label": "App Store",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/get-the-app/ios"
+					},
+					"hint": "iOS 16 or later"
+				},
+				{
+					"id": "item-2",
+					"platform": "android",
+					"label": "Google Play",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/get-the-app/android"
+					},
+					"hint": "Android 10 or later"
+				}
+			],
+			"note": ""
+		},
+		"variants": {
+			"tone": "auto",
+			"layout": "default"
+		}
+	},
+	"centered": {
+		"props": {
+			"stores": [
+				{
+					"id": "item-1",
+					"platform": "ios",
+					"label": "App Store",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/get-the-app/ios"
+					},
+					"hint": "iOS 16 or later"
+				},
+				{
+					"id": "item-2",
+					"platform": "android",
+					"label": "Google Play",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/get-the-app/android"
+					},
+					"hint": "Android 10 or later"
+				}
+			],
+			"showIcon": false,
+			"note": "Choose your platform."
+		},
+		"variants": {
+			"layout": "centered"
+		}
+	},
+	"stacked": {
+		"props": {
+			"stores": [
+				{
+					"id": "item-1",
+					"platform": "ios",
+					"label": "App Store",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/get-the-app/ios"
+					},
+					"hint": "iOS 16 or later"
+				},
+				{
+					"id": "item-2",
+					"platform": "android",
+					"label": "Google Play",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/get-the-app/android"
+					},
+					"hint": "Android 10 or later"
+				},
+				{
+					"id": "linux",
+					"platform": "other",
+					"label": "Linux",
+					"hint": "AppImage · 41 MB",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/linux"
+					}
+				},
+				{
+					"id": "mac",
+					"platform": "other",
+					"label": "Mac",
+					"hint": "Apple silicon · 31 MB",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/mac"
+					}
+				}
+			],
+			"showIcon": true,
+			"note": ""
+		},
+		"variants": {
+			"layout": "stacked",
+			"tone": "default"
+		}
+	},
+	"long-detail": {
+		"props": {
+			"stores": [
+				{
+					"id": "item-1",
+					"platform": "ios",
+					"label": "App Store",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/get-the-app/ios"
+					},
+					"hint": "Version3CompatibleWithThePreviousReleaseForTheSamePlatform"
+				},
+				{
+					"id": "item-2",
+					"platform": "android",
+					"label": "Google Play",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/get-the-app/android"
+					},
+					"hint": "Version3CompatibleWithThePreviousReleaseForTheSamePlatform"
+				},
+				{
+					"id": "linux",
+					"platform": "other",
+					"label": "Linux",
+					"hint": "Version3CompatibleWithThePreviousReleaseForTheSamePlatform",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/linux"
+					}
+				},
+				{
+					"id": "mac",
+					"platform": "other",
+					"label": "Mac",
+					"hint": "Version3CompatibleWithThePreviousReleaseForTheSamePlatform",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/mac"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "centered"
+		}
+	},
+	"rtl-stacked": {
+		"lang": "ar",
+		"props": {
+			"stores": [
+				{
+					"id": "s1",
+					"platform": "ios",
+					"label": "متجر التطبيقات",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/ios"
+					}
+				},
+				{
+					"id": "s2",
+					"platform": "android",
+					"label": "متجر جوجل بلاي",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/android"
+					}
+				}
+			],
+			"note": "يتطلب iOS 16 أو Android 10.",
+			"showIcon": false
+		},
+		"variants": {
+			"layout": "stacked"
+		}
+	},
+	"small-slot": {
+		"props": {
+			"stores": [
+				{
+					"id": "item-1",
+					"platform": "ios",
+					"label": "App Store",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/get-the-app/ios"
+					},
+					"hint": "iOS 16 or later"
+				},
+				{
+					"id": "item-2",
+					"platform": "android",
+					"label": "Google Play",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/get-the-app/android"
+					},
+					"hint": "Android 10 or later"
+				}
+			],
+			"note": "Choose your platform."
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"maxWidth": "13rem"
+				}
+			}
+		}
+	},
+	"unlinked-middle": {
+		"props": {
+			"stores": [
+				{
+					"id": "item-1",
+					"platform": "ios",
+					"label": "App Store",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/get-the-app/ios"
+					},
+					"hint": "iOS 16 or later"
+				},
+				{
+					"id": "item-2",
+					"platform": "android",
+					"label": "Google Play",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"hint": "Android 10 or later"
+				},
+				{
+					"id": "linux",
+					"platform": "other",
+					"label": "Linux",
+					"hint": "AppImage · 41 MB",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/linux"
+					}
+				},
+				{
+					"id": "mac",
+					"platform": "other",
+					"label": "Mac",
+					"hint": "Apple silicon · 31 MB",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"note": ""
+		}
 	}
 }

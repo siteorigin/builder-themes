@@ -17,6 +17,7 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
+			"maxLength": 80,
 			"default": "Architecture and interiors",
 			"group": "Text",
 			"sampleDefault": true
@@ -24,6 +25,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
+			"maxLength": 144,
 			"default": "Houses and extensions in brick and timber, drawn for the way you live",
 			"group": "Text",
 			"sampleDefault": true
@@ -81,6 +83,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
+			"maxLength": 440,
 			"default": "A small studio working with families on homes of one to three storeys, from the first conversation to the keys.",
 			"multiline": true,
 			"group": "Text",
@@ -89,8 +92,10 @@
 		"primaryLabel": {
 			"type": "string",
 			"label": "Primary button label",
+			"maxLength": 90,
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"description": "The button appears when it has both a label and a destination."
 		},
 		"primaryLink": {
 			"type": "link",
@@ -104,8 +109,10 @@
 		"secondaryLabel": {
 			"type": "string",
 			"label": "Secondary button label",
+			"maxLength": 90,
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"description": "The button appears when it has both a label and a destination."
 		},
 		"secondaryLink": {
 			"type": "link",
@@ -119,7 +126,8 @@
 		"note": {
 			"type": "string",
 			"label": "Note",
-			"default": "Now taking enquiries for projects starting next year.",
+			"maxLength": 240,
+			"default": "Tell us about your site and the rooms you have in mind.",
 			"description": "A short line under the buttons with the practical detail a visitor wants before they click: a fee, opening hours, who it is for. Leave it empty to hide it.",
 			"group": "Actions",
 			"sampleDefault": true
@@ -133,6 +141,30 @@
 		"secondaryLabel",
 		"note"
 	],
+	"shownWhen": {
+		"primaryLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"content",
+					"actions",
+					"action"
+				]
+			]
+		},
+		"secondaryLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"content",
+					"actions",
+					"secondaryAction"
+				]
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",

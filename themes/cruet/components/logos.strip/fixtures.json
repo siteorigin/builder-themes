@@ -166,6 +166,7 @@
 		}
 	},
 	"japanese": {
+		"lang": "ja",
 		"props": {
 			"heading": "お世話になっている生産者",
 			"logos": [
@@ -547,6 +548,485 @@
 					}
 				}
 			}
+		}
+	},
+	"full-list": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"logos": [
+				{"id": "s-0", "name": "Hollis Farm", "link": {"type": "url", "target": "https://example.com/0"}},
+				{"id": "s-1", "name": "Tern Bakery", "link": {"type": "url", "target": "https://example.com/1"}},
+				{"id": "s-2", "name": "North Fork Dairy", "link": {"type": "url", "target": "https://example.com/2"}},
+				{"id": "s-3", "name": "Harbor Mill", "link": {"type": "url", "target": "https://example.com/3"}},
+				{"id": "s-4", "name": "Quay Street Fish", "link": {"type": "url", "target": "https://example.com/4"}},
+				{"id": "s-5", "name": "Marlow Orchard", "link": {"type": "url", "target": "https://example.com/5"}},
+				{"id": "s-6", "name": "Peartree Farm", "link": {"type": "url", "target": "https://example.com/6"}},
+				{"id": "s-7", "name": "Maple Apiary", "link": {"type": "url", "target": "https://example.com/7"}},
+				{"id": "s-8", "name": "Baker Street Coffee", "link": {"type": "url", "target": "https://example.com/8"}},
+				{"id": "s-9", "name": "Hillside Pottery", "link": {"type": "url", "target": "https://example.com/9"}},
+				{"id": "s-10", "name": "Northside Press", "link": {"type": "url", "target": "https://example.com/10"}},
+				{"id": "s-11", "name": "West Hill Creamery", "link": {"type": "url", "target": "https://example.com/11"}}
+			]
+		}
+	},
+	"directory": {
+		"variants": {
+			"layout": "grid"
+		},
+		"props": {
+			"logos": [
+				{
+					"id": "s-0",
+					"name": "Hollis Farm",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/0"
+					},
+					"logo": {
+						"assetId": "@media:shelf-plates",
+						"alt": ""
+					}
+				},
+				{
+					"id": "s-1",
+					"name": "Tern Bakery",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/1"
+					},
+					"logo": {
+						"assetId": "@media:shelf-boxes",
+						"alt": ""
+					}
+				},
+				{
+					"id": "s-2",
+					"name": "North Fork Dairy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/2"
+					},
+					"logo": {
+						"assetId": "@media:shelf-tray",
+						"alt": ""
+					}
+				},
+				{
+					"id": "s-3",
+					"name": "Harbor Mill",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/3"
+					},
+					"logo": {
+						"assetId": "@media:shelf-platter",
+						"alt": ""
+					}
+				},
+				{
+					"id": "s-4",
+					"name": "Quay Street Fish",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/4"
+					},
+					"logo": {
+						"assetId": "@media:forkful",
+						"alt": ""
+					}
+				}
+			],
+			"showNames": true
+		}
+	},
+	"pictures-only": {
+		"variants": {
+			"layout": "centered",
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "",
+			"logos": [
+				{
+					"id": "s-0",
+					"name": "Hollis Farm",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/0"
+					},
+					"logo": {
+						"assetId": "@media:shelf-plates",
+						"alt": ""
+					}
+				},
+				{
+					"id": "s-1",
+					"name": "Tern Bakery",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/1"
+					},
+					"logo": {
+						"assetId": "@media:shelf-boxes",
+						"alt": ""
+					}
+				},
+				{
+					"id": "s-2",
+					"name": "North Fork Dairy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/2"
+					},
+					"logo": {
+						"assetId": "@media:shelf-tray",
+						"alt": ""
+					}
+				},
+				{
+					"id": "s-3",
+					"name": "Harbor Mill",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/3"
+					},
+					"logo": {
+						"assetId": "@media:shelf-platter",
+						"alt": ""
+					}
+				},
+				{
+					"id": "s-4",
+					"name": "Quay Street Fish",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/4"
+					},
+					"logo": {
+						"assetId": "@media:forkful",
+						"alt": ""
+					}
+				}
+			],
+			"showNames": false
+		}
+	},
+	"marks-and-names": {
+		"props": {
+			"logos": [
+				{
+					"id": "s-1",
+					"name": "Tern Bakery",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/1"
+					},
+					"logo": {
+						"assetId": "@media:shelf-boxes",
+						"alt": ""
+					}
+				},
+				{
+					"id": "s-2",
+					"name": "North Fork Dairy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/2"
+					},
+					"logo": {
+						"assetId": "@media:shelf-tray",
+						"alt": ""
+					}
+				},
+				{
+					"id": "s-3",
+					"name": "Harbor Mill",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/3"
+					}
+				},
+				{
+					"id": "s-4",
+					"name": "Quay Street Fish",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/4"
+					}
+				},
+				{
+					"id": "s-5",
+					"name": "Marlow Orchard",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/5"
+					}
+				},
+				{
+					"id": "blank",
+					"name": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com"
+					}
+				}
+			]
+		}
+	},
+	"blank-names": {
+		"props": {
+			"logos": [
+				{
+					"id": "a",
+					"name": ""
+				},
+				{
+					"id": "b",
+					"name": "  "
+				}
+			]
+		}
+	},
+	"long-directory": {
+		"variants": {
+			"layout": "grid",
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "Farms, bakers, fishmongers and the small producers whose work ends up on the plate at the long table every evening",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Hollis Farm and Orchard Cooperative of the Upper Valley",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "North Fork Dairy",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Tern Bakery",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Marlow Orchard",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Quay Street Fish & Shellfish Merchants",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "Pennywell Mill",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"name": "Ashby Beekeepers",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-8",
+					"name": "Lindqvist Smokehouse",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-9",
+					"name": "Greenacre Market Garden",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-10",
+					"name": "Cobb & Daughters Butchers",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-11",
+					"name": "Ferris Lane Cheese",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-12",
+					"name": "Saltmarsh Salt",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			],
+			"showNames": false
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "موردونا",
+			"logos": [
+				{
+					"id": "s-0",
+					"name": "مزرعة النخيل",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/0"
+					}
+				},
+				{
+					"id": "s-1",
+					"name": "مخبز الحي",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/1"
+					}
+				},
+				{
+					"id": "s-2",
+					"name": "السوق",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/2"
+					}
+				},
+				{
+					"id": "s-3",
+					"name": "خيرات الوادي",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/3"
+					}
+				},
+				{
+					"id": "s-4",
+					"name": "بستان البرتقال",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/4"
+					}
+				},
+				{
+					"id": "s-5",
+					"name": "قهوة",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/5"
+					}
+				}
+			]
+		}
+	},
+	"narrow-spacing": {
+		"props": {
+			"logos": [
+				{"id": "s-0", "name": "Hollis Farm", "link": {"type": "url", "target": "https://example.com/0"}},
+				{"id": "s-1", "name": "Tern Bakery", "link": {"type": "url", "target": "https://example.com/1"}},
+				{"id": "s-2", "name": "North Fork Dairy", "link": {"type": "url", "target": "https://example.com/2"}},
+				{"id": "s-3", "name": "Harbor Mill", "link": {"type": "url", "target": "https://example.com/3"}},
+				{"id": "s-4", "name": "Quay Street Fish", "link": {"type": "url", "target": "https://example.com/4"}},
+				{"id": "s-5", "name": "Marlow Orchard", "link": {"type": "url", "target": "https://example.com/5"}},
+				{"id": "s-6", "name": "Peartree Farm", "link": {"type": "url", "target": "https://example.com/6"}},
+				{"id": "s-7", "name": "Maple Apiary", "link": {"type": "url", "target": "https://example.com/7"}},
+				{"id": "s-8", "name": "Baker Street Coffee", "link": {"type": "url", "target": "https://example.com/8"}},
+				{"id": "s-9", "name": "Hillside Pottery", "link": {"type": "url", "target": "https://example.com/9"}},
+				{"id": "s-10", "name": "Northside Press", "link": {"type": "url", "target": "https://example.com/10"}},
+				{"id": "s-11", "name": "West Hill Creamery", "link": {"type": "url", "target": "https://example.com/11"}}
+			]
+		},
+		"overrides": {
+			"row": {
+				"base": {
+					"var:nameSpacing": 6
+				}
+			}
+		}
+	},
+	"wide-spacing": {
+		"variants": {
+			"layout": "centered"
+		},
+		"props": {
+			"logos": [
+				{"id": "s-0", "name": "Hollis Farm", "link": {"type": "url", "target": "https://example.com/0"}},
+				{"id": "s-1", "name": "Tern Bakery", "link": {"type": "url", "target": "https://example.com/1"}},
+				{"id": "s-2", "name": "North Fork Dairy", "link": {"type": "url", "target": "https://example.com/2"}},
+				{"id": "s-3", "name": "Harbor Mill", "link": {"type": "url", "target": "https://example.com/3"}}
+			]
+		},
+		"overrides": {
+			"row": {
+				"base": {
+					"var:nameSpacing": 14
+				}
+			}
+		}
+	},
+	"missing-names": {
+		"props": {
+			"logos": [
+				{
+					"id": "a",
+					"name": "",
+					"logo": {
+						"assetId": "@media:forkful",
+						"alt": "Fresh Pasta"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com"
+					}
+				},
+				{
+					"id": "b",
+					"name": "",
+					"logo": {
+						"assetId": "@media:shelf-boxes",
+						"alt": "",
+						"decorative": true
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com"
+					}
+				}
+			]
 		}
 	}
 }

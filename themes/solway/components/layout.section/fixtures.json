@@ -5,12 +5,26 @@
 				{
 					"kind": "text",
 					"tag": "h2",
-					"text": "A heading for the section"
+					"text": "A heading for the section",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
 				},
 				{
 					"kind": "text",
 					"tag": "p",
-					"text": "A paragraph of the page's own writing sits here, at a comfortable measure, on the calm page ground."
+					"text": "A paragraph of the page's own writing sits here, at a comfortable measure, on the calm page ground.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
 				},
 				{
 					"component": "block.callout"
@@ -27,12 +41,26 @@
 				{
 					"kind": "text",
 					"tag": "h2",
-					"text": "A heading on the soft ground"
+					"text": "A heading on the soft ground",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
 				},
 				{
 					"kind": "text",
 					"tag": "p",
-					"text": "The soft tone is a tinted band that sets a stretch of the page apart without a hard edge."
+					"text": "The soft tone is a tinted band that sets a stretch of the page apart without a hard edge.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
 				}
 			]
 		}
@@ -46,12 +74,26 @@
 				{
 					"kind": "text",
 					"tag": "h2",
-					"text": "A heading on the dark ground"
+					"text": "A heading on the dark ground",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
 				},
 				{
 					"kind": "text",
 					"tag": "p",
-					"text": "Light text on the site's dark ground, with the same spacing as the others."
+					"text": "Light text on the site's dark ground, with the same spacing as the others.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
 				}
 			]
 		}
@@ -65,12 +107,26 @@
 				{
 					"kind": "text",
 					"tag": "h2",
-					"text": "A heading on the brand ground"
+					"text": "A heading on the brand ground",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
 				},
 				{
 					"kind": "text",
 					"tag": "p",
-					"text": "Text on the brand colour keeps its contrast."
+					"text": "Text on the brand colour keeps its contrast.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
 				}
 			]
 		}
@@ -84,17 +140,38 @@
 				{
 					"kind": "text",
 					"tag": "h2",
-					"text": "A heading in a reading column"
+					"text": "A heading in a reading column",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
 				},
 				{
 					"kind": "text",
 					"tag": "p",
-					"text": "A longer paragraph in a narrower column, so lines stay a comfortable length when the writing runs on. The column is centred on the page and the band keeps its ground edge to edge."
+					"text": "The front entrance has two steps. For a level entrance, follow the path to the courtyard and ring the bell beside the green door.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
 				},
 				{
 					"kind": "text",
 					"tag": "p",
-					"text": "A second paragraph, to show the stack's gap."
+					"text": "If you need help finding the entrance, give reception a call.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
 				}
 			]
 		}
@@ -108,12 +185,26 @@
 				{
 					"kind": "text",
 					"tag": "h2",
-					"text": "A compact band"
+					"text": "A compact band",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
 				},
 				{
 					"kind": "text",
 					"tag": "p",
-					"text": "Less space above and below, for a short note between larger sections."
+					"text": "Less space above and below, for a short note between larger sections.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
 				}
 			]
 		}
@@ -127,12 +218,26 @@
 				{
 					"kind": "text",
 					"tag": "h2",
-					"text": "A spacious band"
+					"text": "A spacious band",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
 				},
 				{
 					"kind": "text",
 					"tag": "p",
-					"text": "More room above and below, for a single quiet statement."
+					"text": "More room above and below, for a single quiet statement.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
 				}
 			]
 		}
@@ -148,7 +253,14 @@
 				{
 					"kind": "text",
 					"tag": "h2",
-					"text": "Content in the middle of a tall band"
+					"text": "Content in the middle of a tall band",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
 				}
 			]
 		}
@@ -163,7 +275,14 @@
 				{
 					"kind": "text",
 					"tag": "p",
-					"text": "Full width: the content runs edge to edge with no side padding."
+					"text": "Full width: the content runs edge to edge with no side padding.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
 				}
 			]
 		}
@@ -175,17 +294,38 @@
 				{
 					"kind": "text",
 					"tag": "h2",
-					"text": "A heading that runs to a long line to show how the section holds more text than its defaults give and wraps it onto several lines"
+					"text": "A heading that runs to a long line to show how the section holds more text than its defaults give and wraps it onto several lines",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
 				},
 				{
 					"kind": "text",
 					"tag": "p",
-					"text": "A very long paragraph. A very long paragraph. A very long paragraph. A very long paragraph. A very long paragraph. A very long paragraph. A very long paragraph. A very long paragraph. A very long paragraph. A very long paragraph. A very long paragraph. A very long paragraph. A very long paragraph. A very long paragraph. "
+					"text": "A very long paragraph. A very long paragraph. A very long paragraph. A very long paragraph. A very long paragraph. A very long paragraph. A very long paragraph. A very long paragraph. A very long paragraph. A very long paragraph. A very long paragraph. A very long paragraph. A very long paragraph. A very long paragraph. ",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
 				},
 				{
 					"kind": "text",
 					"tag": "p",
-					"text": "Another paragraph. Another paragraph. Another paragraph. Another paragraph. Another paragraph. Another paragraph. Another paragraph. Another paragraph. Another paragraph. Another paragraph. "
+					"text": "Another paragraph. Another paragraph. Another paragraph. Another paragraph. Another paragraph. Another paragraph. Another paragraph. Another paragraph. Another paragraph. Another paragraph. ",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
 				}
 			]
 		}
@@ -197,12 +337,659 @@
 				{
 					"kind": "text",
 					"tag": "h2",
-					"text": "عنوان القسم"
+					"text": "عنوان القسم",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
 				},
 				{
 					"kind": "text",
 					"tag": "p",
-					"text": "فقرة من نص الصفحة تظهر هنا بمقياس مريح للقراءة."
+					"text": "فقرة من نص الصفحة تظهر هنا بمقياس مريح للقراءة.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				}
+			]
+		}
+	},
+	"medium-bottom": {
+		"variants": {
+			"tone": "opening",
+			"height": "medium",
+			"position": "end",
+			"width": "reading"
+		},
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "On your first visit",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Come to the blue door on Harbour Lane. The bell on the left rings at reception.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				}
+			]
+		}
+	},
+	"screen": {
+		"variants": {
+			"tone": "inverse",
+			"height": "screen",
+			"position": "center",
+			"width": "reading-center"
+		},
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "On your first visit",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Come to the blue door on Harbour Lane. The bell on the left rings at reception.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				}
+			]
+		}
+	},
+	"flush": {
+		"variants": {
+			"spacing": "none",
+			"width": "full"
+		},
+		"slots": {
+			"content": [
+				{
+					"component": "block.callout",
+					"props": {
+						"heading": "Arriving by bike",
+						"text": "There are racks just inside the courtyard."
+					}
+				}
+			]
+		}
+	},
+	"rtl-opening": {
+		"lang": "ar",
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "عنوان القسم",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "فقرة من نص الصفحة تظهر هنا بمقياس مريح للقراءة.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "opening",
+			"width": "reading",
+			"height": "medium",
+			"position": "center"
+		}
+	},
+	"opening-with-card": {
+		"variants": {
+			"tone": "opening",
+			"width": "reading-center"
+		},
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "On your first visit",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Come to the blue door on Harbour Lane. The bell on the left rings at reception.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				},
+				{
+					"component": "block.signup"
+				}
+			]
+		}
+	},
+	"on-dark": {
+		"variants": {
+			"tone": "inverse",
+			"width": "reading-center"
+		},
+		"slots": {
+			"content": [
+				{
+					"component": "block.stat"
+				},
+				{
+					"component": "block.facts",
+					"variants": {
+						"layout": "list"
+					}
+				},
+				{
+					"component": "block.download",
+					"props": {
+						"files": [
+							{
+								"id": "item-1",
+								"title": "New client form",
+								"format": "PDF",
+								"size": "180 KB",
+								"description": "Fill this in before your first visit.",
+								"file": {
+									"type": "url",
+									"target": "https://example.com/f.pdf"
+								},
+								"paperNote": ""
+							}
+						]
+					}
+				},
+				{
+					"component": "block.testimonial",
+					"variants": {
+						"size": "featured"
+					},
+					"props": {
+						"sourceLabel": "Read the full story",
+						"sourceLink": {
+							"type": "url",
+							"target": "https://example.com/story"
+						}
+					}
+				},
+				{
+					"component": "block.feature",
+					"props": {
+						"linkLabel": "Visit the practice",
+						"link": {
+							"type": "url",
+							"target": "https://example.com/contact"
+						}
+					}
+				},
+				{
+					"component": "block.callout",
+					"props": {
+						"actionLabel": "Get directions",
+						"actionLink": {
+							"type": "url",
+							"target": "https://example.com/contact"
+						}
+					}
+				}
+			]
+		}
+	},
+	"on-brand": {
+		"variants": {
+			"tone": "brand",
+			"width": "reading-center"
+		},
+		"slots": {
+			"content": [
+				{
+					"component": "block.stat"
+				},
+				{
+					"component": "block.facts",
+					"variants": {
+						"layout": "list"
+					}
+				},
+				{
+					"component": "block.download",
+					"props": {
+						"files": [
+							{
+								"id": "item-1",
+								"title": "New client form",
+								"format": "PDF",
+								"size": "180 KB",
+								"description": "Fill this in before your first visit.",
+								"file": {
+									"type": "url",
+									"target": "https://example.com/f.pdf"
+								},
+								"paperNote": ""
+							}
+						]
+					}
+				},
+				{
+					"component": "block.testimonial",
+					"variants": {
+						"size": "featured"
+					},
+					"props": {
+						"sourceLabel": "Read the full story",
+						"sourceLink": {
+							"type": "url",
+							"target": "https://example.com/story"
+						}
+					}
+				},
+				{
+					"component": "block.feature",
+					"props": {
+						"linkLabel": "Visit the practice",
+						"link": {
+							"type": "url",
+							"target": "https://example.com/contact"
+						}
+					}
+				},
+				{
+					"component": "block.callout",
+					"props": {
+						"actionLabel": "Get directions",
+						"actionLink": {
+							"type": "url",
+							"target": "https://example.com/contact"
+						}
+					}
+				}
+			]
+		}
+	},
+	"on-opening": {
+		"variants": {
+			"tone": "opening",
+			"width": "reading-center"
+		},
+		"slots": {
+			"content": [
+				{
+					"component": "block.stat"
+				},
+				{
+					"component": "block.facts",
+					"variants": {
+						"layout": "list"
+					}
+				},
+				{
+					"component": "block.download",
+					"props": {
+						"files": [
+							{
+								"id": "item-1",
+								"title": "New client form",
+								"format": "PDF",
+								"size": "180 KB",
+								"description": "Fill this in before your first visit.",
+								"file": {
+									"type": "url",
+									"target": "https://example.com/f.pdf"
+								},
+								"paperNote": ""
+							}
+						]
+					}
+				},
+				{
+					"component": "block.testimonial",
+					"variants": {
+						"size": "featured"
+					},
+					"props": {
+						"sourceLabel": "Read the full story",
+						"sourceLink": {
+							"type": "url",
+							"target": "https://example.com/story"
+						}
+					}
+				},
+				{
+					"component": "block.feature",
+					"props": {
+						"linkLabel": "Visit the practice",
+						"link": {
+							"type": "url",
+							"target": "https://example.com/contact"
+						}
+					}
+				},
+				{
+					"component": "block.callout",
+					"props": {
+						"actionLabel": "Get directions",
+						"actionLink": {
+							"type": "url",
+							"target": "https://example.com/contact"
+						}
+					}
+				}
+			]
+		}
+	},
+	"table-on-inverse": {
+		"variants": {
+			"tone": "inverse",
+			"width": "reading-center"
+		},
+		"slots": {
+			"content": [
+				{
+					"component": "block.table",
+					"props": {
+						"table": {
+							"columns": [
+								{
+									"id": "c0",
+									"label": "Appointment"
+								},
+								{
+									"id": "c1",
+									"label": "Length",
+									"align": "center"
+								},
+								{
+									"id": "c2",
+									"label": "Bookings",
+									"align": "end"
+								}
+							],
+							"rows": [
+								{
+									"id": "r0",
+									"cells": {
+										"c0": [
+											{
+												"text": "Open class"
+											}
+										],
+										"c1": [
+											{
+												"text": "60 min"
+											}
+										],
+										"c2": [
+											{
+												"text": "Book a place",
+												"link": {
+													"type": "url",
+													"target": "https://example.com/sessions"
+												}
+											}
+										]
+									}
+								},
+								{
+									"id": "r1",
+									"cells": {
+										"c0": [
+											{
+												"text": "Private session"
+											}
+										],
+										"c1": [
+											{
+												"text": "60 min"
+											}
+										],
+										"c2": [
+											{
+												"text": "Ask about a time",
+												"link": {
+													"type": "url",
+													"target": "https://example.com/sessions"
+												}
+											}
+										]
+									}
+								},
+								{
+									"id": "r2",
+									"cells": {
+										"c0": [
+											{
+												"text": "Morning group"
+											}
+										],
+										"c1": [
+											{
+												"text": "60 min"
+											}
+										],
+										"c2": [
+											{
+												"text": "Join the list",
+												"link": {
+													"type": "url",
+													"target": "https://example.com/sessions"
+												}
+											}
+										]
+									}
+								}
+							]
+						},
+						"caption": "Choose a session"
+					},
+					"variants": {
+						"rows": "banded",
+						"density": "compact"
+					}
+				}
+			]
+		}
+	},
+	"table-on-opening": {
+		"variants": {
+			"tone": "opening",
+			"width": "reading-center"
+		},
+		"slots": {
+			"content": [
+				{
+					"component": "block.table",
+					"props": {
+						"table": {
+							"columns": [
+								{
+									"id": "c0",
+									"label": "Appointment"
+								},
+								{
+									"id": "c1",
+									"label": "Length",
+									"align": "center"
+								},
+								{
+									"id": "c2",
+									"label": "Fee",
+									"align": "end"
+								}
+							],
+							"rows": [
+								{
+									"id": "r1",
+									"cells": {
+										"c0": [
+											{
+												"text": "At the studio"
+											}
+										],
+										"c1": [],
+										"c2": []
+									},
+									"groupColumnId": "c0"
+								},
+								{
+									"id": "r2",
+									"cells": {
+										"c0": [
+											{
+												"text": "First session"
+											}
+										],
+										"c1": [
+											{
+												"text": "60 min"
+											}
+										],
+										"c2": [
+											{
+												"text": "£65"
+											}
+										]
+									}
+								},
+								{
+									"id": "r3",
+									"cells": {
+										"c0": [
+											{
+												"text": "Follow-up"
+											}
+										],
+										"c1": [
+											{
+												"text": "45 min"
+											}
+										],
+										"c2": [
+											{
+												"text": "£50"
+											}
+										]
+									}
+								},
+								{
+									"id": "r4",
+									"cells": {
+										"c0": [
+											{
+												"text": "Online"
+											}
+										],
+										"c1": [],
+										"c2": []
+									},
+									"groupColumnId": "c0"
+								},
+								{
+									"id": "r5",
+									"cells": {
+										"c0": [
+											{
+												"text": "One-to-one"
+											}
+										],
+										"c1": [
+											{
+												"text": "45 min"
+											}
+										],
+										"c2": [
+											{
+												"text": "£45"
+											}
+										]
+									}
+								},
+								{
+									"id": "r6",
+									"cells": {
+										"c0": [
+											{
+												"text": "Check-in"
+											}
+										],
+										"c1": [
+											{
+												"text": "20 min"
+											}
+										],
+										"c2": [
+											{
+												"text": "£28"
+											}
+										]
+									}
+								}
+							]
+						},
+						"caption": "Individual sessions"
+					},
+					"variants": {
+						"rows": "banded"
+					}
 				}
 			]
 		}

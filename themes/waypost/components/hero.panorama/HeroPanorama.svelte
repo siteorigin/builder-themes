@@ -34,13 +34,14 @@
 		secondaryLabel = '',
 		secondaryLink = null,
 		note = '',
-		image = { src: null, alt: 'Alder House, a long stone house beside the river at dusk' },
+		image = { src: null, alt: '' },
 		image2 = { src: null, alt: '' },
 		caption = '',
 		factsLabel = '',
 		facts = [],
 		routesLabel = '',
 		routes = [],
+		clearMap = false,
 		variant_tone = 'panel',
 		variant_layout = 'panel-overlap',
 		variant_shape = 'panorama',
@@ -56,9 +57,9 @@
 	// A fact needs its label and its value; a route needs its label. Anything less is left out.
 	const factList = $derived((Array.isArray(facts) ? facts : []).filter((f) => has(f?.label) && has(f?.value)));
 	const routeList = $derived((Array.isArray(routes) ? routes : []).filter((r) => has(r?.label)));
-	// A button with no destination is not drawn, so an action counts only with its label and its link.
-	const primaryShown = $derived(has(primaryLabel) && has(primaryLink));
-	const secondaryShown = $derived(has(secondaryLabel) && has(secondaryLink));
+	// While the owner is choosing a destination, keep the button in Edit.
+	const primaryShown = $derived(has(primaryLabel) && (has(primaryLink) || so_editing));
+	const secondaryShown = $derived(has(secondaryLabel) && (has(secondaryLink) || so_editing));
 	const hasActions = $derived(primaryShown || secondaryShown);
 	// With no primary action the secondary one is the only one, so it takes the primary look.
 	const secondaryAppearance = $derived(primaryShown ? 'secondary' : 'primary');
@@ -73,14 +74,21 @@
 	/** The layout whose arrangement is used: Inside is Flush with another picture, and Map is Index with numbers. */
 	const arrangement = $derived(inside ? 'panel-flush' : map ? 'index' : variant_layout);
 	/** The picture that leads: Inside opens on the second one, and keeps the first for an entry that has no other. */
-	const opening = $derived(inside && has(image2) ? image2 : image);
-	const pair = $derived(variant_layout === 'sequence' && has(image2));
+	const sequence = $derived(variant_layout === 'sequence');
+	const opening = $derived((inside || (sequence && !has(image))) && has(image2) ? image2 : image);
+	const pair = $derived(sequence && has(image) && has(image2));
+	// A route map with a different shape from the prepared panorama may
+	// have a key or a path at its very edge. Keep the title below it.
+	const mapRatio = $derived(opening?.width && opening?.height ? opening.width / opening.height : 1.4);
+	const wholeMap = $derived(map && has(opening) && (clearMap || Math.abs(mapRatio - 1.4) > 0.1));
 	// The picture label says what the picture is (an illustrative rendering), so it shows only with a picture.
 	const captionShown = $derived(has(caption) && has(opening));
+	const credit = $derived(captionShown && (caption.length > 44 || wholeMap));
+	const uid = $props.id();
+	const creditId = `credit-${uid}`;
 	// With every field cleared there is nothing to show: the published page draws no empty plate, and Edit keeps a
 	// place to click.
 	const empty = $derived(!has(opening) && !pair && !hasPanel && routeList.length === 0);
-	const shaped = $derived(typeof so_o?.image === 'string' && so_o.image.split(/\s+/).some((name) => name && !name.startsWith('so-part--')));
 	const routedIndex = $derived(arrangement === 'index' && routeList.length > 0);
 	const homesSplit = $derived(variant_layout === 'homes' && !routeList.length && hasPanel);
 	const fullCrop = $derived(['panel-beside', 'homes', 'sheet'].includes(variant_layout));
@@ -102,8 +110,8 @@
 	const river = 'M-20 520C180 470 330 560 560 505S960 440 1220 520';
 </script>
 
-{#snippet art(extra)}
-	<div class={['hero__art', so_o?.image, extra]} aria-hidden="true">
+{#snippet art()}
+	<div class="hero__art" aria-hidden="true">
 		<svg class="hero__art-lines" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" focusable="false">
 			{#each contours as d}<path class="hero__contour" {d} />{/each}
 			<path class="hero__river" d={river} />
@@ -120,6 +128,7 @@
 			`hero--layout-${arrangement}`,
 			inside && 'hero--inside',
 			map && 'hero--map',
+			wholeMap && 'hero--whole-map',
 			`hero--shape-${variant_shape}`,
 			pair && 'hero--pair',
 			!has(opening) && 'hero--no-image',
@@ -131,9 +140,12 @@
 		]}
 		id={so_id}
 	>
+		{#if credit}
+			<p id={creditId} data-so-text={so_text?.('caption')} class={['hero__credit', so_o?.caption]}>{caption}</p>
+		{/if}
 		<div class={['hero__inner', so_o?.container]}>
 			<div class={['hero__picture-side', routedIndex && so_o?.indexPicture, pair && so_o?.firstPicture, homesSplit && so_o?.homesPicture]}>
-				<figure class={['hero__media', fullCrop && 'hero__media--fill', shaped && 'hero__media--shaped', so_o?.media]}>
+				<figure aria-describedby={credit ? creditId : undefined} class={['hero__media', fullCrop && 'hero__media--fill', so_o?.media]}>
 					<div class="hero__crop">
 						{#if has(opening)}
 							<!-- A phone's frame is far taller than a panorama, so the cropped picture is drawn wider than the screen. -->
@@ -142,7 +154,7 @@
 							{@render art()}
 						{/if}
 					</div>
-					{#if captionShown}<figcaption data-so-text={so_text?.('caption')} class={['hero__caption', so_o?.caption]}>{caption}</figcaption>{/if}
+					{#if captionShown && !credit}<figcaption data-so-text={so_text?.('caption')} class={['hero__caption', so_o?.caption]}>{caption}</figcaption>{/if}
 				</figure>
 			</div>
 			{#if pair}
@@ -204,11 +216,18 @@
 							<ul class="hero__route-list" role="list">
 								{#each routes ?? [] as route (route.id)}
 									{#if routeList.includes(route)}
+										{@const number = routeList.indexOf(route) + 1}
+										{@const routeId = `route-${uid}-${number}`}
 										<li class={['hero__route', so_o?.route, so_oi?.[route.id]?.route]}>
 											{#if has(route.image)}
-												<div class={['hero__route-media', so_o?.routeImage, so_oi?.[route.id]?.routeImage]}><SoImage image={route.image} eager={so_eager} sizes="(min-width: 768px) 30vw, 104px" class="hero__route-image" /></div>
+												<div class={['hero__route-media', so_o?.routeImage, so_oi?.[route.id]?.routeImage]}>
+													<SoImage image={route.image} eager={so_eager} sizes={arrangement === 'index' ? '104px' : '(min-width: 768px) 30vw, 104px'} class="hero__route-image" />
+													{#if map}<span class="hero__number">{number}</span>{/if}
+												</div>
+											{:else if map}
+												<span class="hero__number">{number}</span>
 											{/if}
-											<p class={['hero__route-label', so_o?.routeLabel, so_oi?.[route.id]?.routeLabel]}>
+											<p id={routeId} class={['hero__route-label', so_o?.routeLabel, so_oi?.[route.id]?.routeLabel]}>
 												{#if has(route.link) && !has(route.linkLabel)}
 													<SoLink data-so-text={so_text?.('routes.label', route.id)} link={route.link} appearance="plain" class="hero__route-name">{route.label}</SoLink>
 												{:else}
@@ -217,8 +236,8 @@
 											</p>
 											{#if has(route.text)}<p data-so-text={so_text?.('routes.text', route.id)} class={['hero__route-text', so_o?.routeText, so_oi?.[route.id]?.routeText]}>{route.text}</p>{/if}
 											{#if arrangement === 'index' && has(route.link) && !has(route.linkLabel)}<SoIcon name="arrow-right" class="hero__route-arrow" />{/if}
-											{#if has(route.linkLabel) && has(route.link)}
-												<SoLink data-so-text={so_text?.('routes.linkLabel', route.id)} link={route.link} appearance="text" class={['hero__route-link', so_o?.routeLink]}>{route.linkLabel}</SoLink>
+											{#if has(route.linkLabel) && (has(route.link) || so_editing)}
+												<SoLink data-so-text={so_text?.('routes.linkLabel', route.id)} link={route.link} appearance="text" id={`${routeId}-link`} aria-labelledby={`${routeId}-link ${routeId}`} class={['hero__route-link', so_o?.routeLink]}>{route.linkLabel}</SoLink>
 											{/if}
 										</li>
 									{/if}
@@ -319,14 +338,17 @@
 	/* The picture, in the panel's ground where the site mats it. */
 	.hero__media {
 		position: relative;
+		overflow: clip;
 		grid-column: 1 / -1;
 		min-width: 0;
 		margin: var(--hero-mat) var(--hero-mat) 0;
 	}
 	.hero__picture-side,
-	.hero__copy-side,
-	.hero__crop {
+	.hero__copy-side {
 		display: contents;
+	}
+	.hero__crop {
+		overflow: clip;
 	}
 	:where(.hero__media) :global(.hero__image),
 	.hero__art {
@@ -360,18 +382,24 @@
 	}
 
 	/* The picture's label: a small solid tab in the picture's top end corner, clear of the step at its foot. */
-	.hero__caption {
-		position: absolute;
-		inset-block-start: 0;
-		inset-inline-end: 0;
-		max-width: 80%;
-		padding: var(--so-space-2xs) var(--so-space-sm);
+	:is(.hero__caption, .hero__credit) {
+		padding: var(--so-space-xs) var(--so-space-md);
 		background: var(--hero-panel-ground);
 		color: var(--hero-panel-ink);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 		font-weight: var(--so-text-small-weight);
+	}
+
+	.hero__caption {
+		position: absolute;
+		inset-block-start: 0;
+		inset-inline-end: 0;
+		max-width: 80%;
+	}
+	.hero__credit {
+		padding-inline: var(--hero-edge);
 	}
 
 	/* In Edit only, an opening with nothing in it yet: a quiet line under the contour band, a place to click. */
@@ -410,7 +438,7 @@
 	.hero__title {
 		position: relative;
 		display: grid;
-		gap: var(--so-space-sm);
+		gap: var(--so-space-xs);
 		align-content: start;
 		min-width: 0;
 		margin-block-start: calc(-1 * var(--hero-lift));
@@ -490,7 +518,7 @@
 	.hero__actions {
 		display: flex;
 		flex-wrap: wrap;
-		gap: var(--so-space-sm);
+		gap: var(--so-space-xs);
 	}
 	.hero__note {
 		max-width: 34em;
@@ -511,9 +539,9 @@
 	.hero__fact {
 		display: grid;
 		align-content: start;
-		gap: var(--so-space-2xs);
+		gap: var(--so-space-xs);
 		min-width: 0;
-		padding-block: var(--so-space-sm);
+		padding-block: var(--so-space-md);
 		border-block-start: 1px solid var(--hero-line);
 	}
 	.hero__fact:where(:nth-child(odd)) {
@@ -542,7 +570,7 @@
 		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-h3-tracking);
 		font-variant-numeric: lining-nums tabular-nums;
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 		text-wrap: balance;
 	}
 
@@ -550,7 +578,7 @@
 	   one before. A route can carry a small picture; one with a link and no words for it is a link by its own name. */
 	.hero__routes {
 		display: grid;
-		gap: var(--so-space-sm);
+		gap: var(--so-space-xs);
 		min-width: 0;
 		padding: var(--so-space-lg) var(--hero-edge) var(--so-space-xl);
 		background: var(--hero-key-ground);
@@ -579,9 +607,10 @@
 		position: relative;
 		display: grid;
 		align-content: center;
-		gap: var(--so-space-2xs);
+		gap: var(--so-space-xs);
 		min-width: 0;
-		padding-block: var(--so-space-sm);
+		min-block-size: 44px;
+		padding-block: var(--so-space-xs);
 		border-block-start: 1px solid var(--hero-line);
 	}
 	.hero__route-label {
@@ -620,6 +649,7 @@
 		inset-inline-end: 0;
 		width: 1.2em;
 		height: 1.2em;
+		pointer-events: none;
 	}
 	:where(.hero__route) :global(.hero__route-arrow:where(:dir(rtl))) {
 		scale: -1 1;
@@ -640,46 +670,42 @@
 		outline-offset: -2px;
 	}
 	/* Map: the routes are numbered in their order, as the map numbers them. */
-	.hero__route-list:where(.hero--map *) {
-		counter-reset: hero-route;
-	}
 	.hero__route:where(.hero--map *):where(:not(:has(> .hero__route-media))) {
 		grid-template-columns: 2rem minmax(0, 1fr);
 		column-gap: var(--so-space-md);
 	}
-	.hero__route:where(.hero--map *):where(:not(:has(> .hero__route-media)))::before {
-		counter-increment: hero-route;
-		content: counter(hero-route);
+	.hero__number {
 		grid-row: 1 / span 3;
 		align-self: center;
 		display: grid;
 		place-content: center;
+		inline-size: 2rem;
 		block-size: 2rem;
-		border-radius: 50%;
+		border-radius: var(--so-radius-pill);
 		background: var(--hero-key-ink);
 		color: var(--hero-key-ground);
 		font-family: var(--so-text-button-family);
 		font-size: var(--so-text-body-size);
 		line-height: 1;
-		font-weight: 700;
+		font-weight: var(--so-text-button-weight);
 		font-variant-numeric: lining-nums;
+	}
+	.hero__number:where(.hero__route-media *) {
+		position: absolute;
+		inset-block-start: var(--so-space-xs);
+		inset-inline-start: var(--so-space-xs);
 	}
 	:is(.hero__route-label, .hero__route-text):where(.hero--map .hero__route:not(:has(> .hero__route-media)) > *) {
 		grid-column: 2;
-	}
-	/* The map is seen whole, so every route on it is. */
-	.hero:where(.hero--map) {
-		--hero-ratio: 7 / 5;
 	}
 	.hero__title:where(.hero--map *):where(:not(:has(.hero__eyebrow))) {
 		padding-block-start: var(--so-space-md);
 	}
 
-	/* On a phone a route's picture is a small one at its start. */
+	/* On a phone, and in a narrow index, the route picture leads the row. */
 	.hero__route:where(:has(> .hero__route-media)) {
-		grid-template-columns: 6.5rem minmax(0, 1fr);
+		grid-template-columns: min(31%, 6.5rem) minmax(0, 1fr);
 		column-gap: var(--so-space-md);
-		align-content: start;
 	}
 	.hero__route-media {
 		position: relative;
@@ -718,6 +744,10 @@
 	}
 	.hero:where(.hero--layout-panel-overlap.hero--working) {
 		padding-block-end: var(--so-space-xl);
+	}
+	/* Only the panorama knows how much space follows its panel. Release it when the facts continue it. */
+	.hero:where(.hero--layout-panel-overlap:has(+ :global(.facts--layout-overlap))) {
+		padding-block-end: 0;
 	}
 
 	.hero__title:where(.hero--layout-panel-overlap *) {
@@ -773,7 +803,7 @@
 	.hero__route:where(.hero--layout-homes *):where(:not(:first-child):not(:has(> .hero__route-media))) {
 		grid-template-columns: minmax(0, 1fr) auto;
 		align-items: baseline;
-		column-gap: var(--so-space-sm);
+		column-gap: var(--so-space-xs);
 	}
 	.hero__route-text:where(.hero--layout-homes .hero__route:not(:first-child) *) {
 		text-align: end;
@@ -867,8 +897,8 @@
 			margin-inline: var(--hero-edge);
 		}
 		.hero__route:where(.hero--layout-homes *):where(:first-child) {
-			margin-block-start: calc(-1 * var(--so-space-2xl));
-			margin-inline: 0 var(--so-space-2xl);
+			margin-block-start: calc(-1 * var(--so-space-xl));
+			margin-inline: 0 var(--so-space-xl);
 		}
 		.hero__route:where(.hero--layout-homes *):where(:nth-child(2)) {
 			border-block-start: 0;
@@ -953,7 +983,7 @@
 			grid-template-columns: none;
 			grid-auto-flow: column;
 			grid-auto-columns: minmax(0, 1fr);
-			border-block: var(--so-border-ledger, 1px solid var(--hero-line)) ;
+			border-block: var(--so-border-ledger, 1px solid var(--hero-line));
 			border-block-color: var(--hero-line);
 			border-block-end: 0;
 		}
@@ -1010,11 +1040,12 @@
 			padding-inline: var(--so-space-panel-inset, var(--so-space-xl));
 		}
 
-		/* With pictures, each route's stands over its name. */
-		.hero__route:where(:has(> .hero__route-media)) {
+		/* An index keeps the thumbnail beside the words so a picture
+		   never stretches the other rows of a map key. */
+		.hero__route:where(:not(.hero--layout-index *)):where(:has(> .hero__route-media)) {
 			grid-template-columns: minmax(0, 1fr);
 		}
-		.hero__route-media {
+		.hero__route-media:where(:not(.hero--layout-index *)) {
 			grid-row: auto;
 			margin-block-end: var(--so-space-xs);
 		}
@@ -1055,7 +1086,7 @@
 		/* The surface: the title's column, then the copy, the actions and their note beside it, then the facts across. */
 		.hero__panel:where(:has(.hero__title):has(.hero__lead, .hero__actions, .hero__note)) {
 			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-			column-gap: var(--so-space-2xl);
+			column-gap: var(--so-space-xl);
 			row-gap: var(--so-space-lg);
 		}
 		.hero__title:where(.hero__panel:where(:has(.hero__title):has(.hero__lead, .hero__actions, .hero__note)) > *) {
@@ -1083,7 +1114,7 @@
 		}
 		.hero__note:where(.hero__panel:where(:has(.hero__title)) *) {
 			grid-row: 3;
-			padding-block-start: var(--so-space-sm);
+			padding-block-start: var(--so-space-xs);
 		}
 		.hero__facts:where(.hero__panel:where(:has(.hero__title)) *) {
 			grid-column: 1 / -1;
@@ -1156,6 +1187,7 @@
 			grid-row: 1;
 		}
 		.hero__media--second {
+			contain: size;
 			grid-column: 1;
 			grid-row: 1;
 			margin-block: var(--hero-mat) 0;
@@ -1168,8 +1200,6 @@
 			height: 100%;
 			max-height: none;
 			aspect-ratio: auto;
-			position: absolute;
-			inset: 0;
 		}
 
 		/* Beside: the picture and the surface share the first screen, and the title steps over the picture's end edge. */
@@ -1181,14 +1211,6 @@
 			grid-row: 1;
 			margin-block: var(--hero-mat);
 			margin-inline: var(--hero-mat) 0;
-		}
-		:where(.hero--layout-panel-beside .hero__media) :global(.hero__image),
-		:where(.hero--layout-panel-beside) .hero__art {
-			position: absolute;
-			inset: 0;
-			height: 100%;
-			max-height: none;
-			aspect-ratio: auto;
 		}
 		/* The panel steps over the picture's end, so what the picture says of itself stands at its start. */
 		.hero__caption:where(.hero--layout-panel-beside *) {
@@ -1209,15 +1231,15 @@
 			flex-direction: column;
 			gap: var(--so-space-lg);
 			padding-block: 0 var(--so-space-xl);
-			padding-inline: var(--so-space-2xl) var(--hero-edge);
+			padding-inline: var(--so-space-xl) var(--hero-edge);
 		}
 		.hero__title:where(:where(.hero--layout-panel-beside) .hero__panel > *) {
 			margin-block-start: 0;
 			margin-inline: calc(-1 * var(--hero-step)) 0;
-			padding-block: var(--so-space-2xl) var(--so-space-lg);
+			padding-block: var(--so-space-xl) var(--so-space-lg);
 		}
 		:where(.hero--layout-panel-beside) .hero__title::before {
-			inset-inline: calc(-1 * var(--so-space-2xl) * var(--hero-panel-step) / 100) 0;
+			inset-inline: calc(-1 * var(--so-space-xl) * var(--hero-panel-step) / 100) 0;
 		}
 		:where(.hero--layout-panel-beside) .hero__eyebrow {
 			max-width: none;
@@ -1235,7 +1257,7 @@
 			padding: 0;
 		}
 		:where(.hero--layout-panel-beside) .hero__note {
-			margin-block-start: calc(-1 * var(--so-space-sm));
+			margin-block-start: calc(-1 * var(--so-space-md));
 		}
 		.hero__facts:where(:where(.hero--layout-panel-beside) .hero__panel *) {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1324,12 +1346,15 @@
 			grid-template-columns: minmax(0, 1fr);
 			grid-auto-rows: 1fr;
 		}
+		:where(.hero--layout-index.hero--has-routes) .hero__route-list:where(:has(.hero__route-media)) {
+			grid-auto-rows: auto;
+		}
 		/* The title shares its row with the copy, so it is sized to keep two words to a line in every look. */
 		:where(.hero--layout-index.hero--has-routes) .hero__heading:where(:not(.hero__heading--long)) {
 			font-size: min(var(--hero-display), 5.1cqi);
 		}
 		:where(.hero--layout-index.hero--has-routes) .hero__route-label {
-			overflow-wrap: break-word;
+			overflow-wrap: anywhere;
 			font-size: calc(var(--so-text-h3-size) * 1.2);
 		}
 
@@ -1358,6 +1383,10 @@
 		}
 		:where(.hero--map.hero--has-routes) .hero__route-label:where(:nth-child(n)) {
 			font-size: calc(var(--so-text-h3-size) * 1.08);
+		}
+
+		:where(.hero--layout-index) .hero__route-label:where(.hero__route:has(> .hero__route-media) > *) {
+			font-size: var(--so-text-h3-size);
 		}
 
 		/* Homes: an agent's window. The title, the copy and an index of the other homes stand in a narrow column; the home
@@ -1416,14 +1445,6 @@
 		}
 		.hero__media:where(.hero--layout-homes:not(.hero--has-routes) *) {
 			grid-column: 1;
-		}
-		:where(.hero--layout-homes .hero__media) :global(.hero__image),
-		:where(.hero--layout-homes) .hero__art {
-			position: absolute;
-			inset: 0;
-			height: 100%;
-			max-height: none;
-			aspect-ratio: auto;
 		}
 		.hero:where(.hero--layout-homes.hero--has-routes) {
 			--hero-home-column: calc(var(--hero-edge) + min(26.5rem, 34cqi));
@@ -1486,14 +1507,6 @@
 			grid-row: 1;
 			z-index: 2;
 		}
-		:where(.hero--layout-sheet .hero__media) :global(.hero__image),
-		:where(.hero--layout-sheet) .hero__art {
-			position: absolute;
-			inset: 0;
-			height: 100%;
-			max-height: none;
-			aspect-ratio: auto;
-		}
 		:where(.hero--layout-sheet) .hero__panel:where(:nth-child(n)) {
 			grid-column: 1 / -1;
 			grid-row: 1 / span 2;
@@ -1540,8 +1553,8 @@
 		:where(.hero--layout-sheet) .hero__fact:where(:nth-child(n)) {
 			grid-template-columns: 6.5rem minmax(0, 1fr);
 			align-items: baseline;
-			gap: var(--so-space-sm);
-			padding: var(--so-space-sm) 0;
+			gap: var(--so-space-xs);
+			padding: var(--so-space-md) 0;
 			border-inline-start: 0;
 			border-block-start: 1px solid var(--hero-line);
 		}
@@ -1550,53 +1563,33 @@
 			grid-row: 3;
 		}
 
-		@supports (aspect-ratio: calc(1px / 1px)) {
-			/* A full-height plate follows its row. The crop uses those dimensions as its starting shape. */
-			.hero__crop:where(.hero__media--fill > *) {
-				position: absolute;
-				inset: 0;
-				display: block;
-				container-type: size;
-			}
-			.hero__crop:where(.hero__media--fill.hero__media--shaped > *) {
-				position: relative;
-				container-type: normal;
-			}
-			:where(.hero__media--fill .hero__crop) :global(.hero__image),
-			.hero__art:where(.hero__media--fill .hero__crop > *) {
-				position: static;
-				block-size: auto;
-				aspect-ratio: calc(100cqi / max(1px, 100cqb));
-			}
+		/* Let a taller crop grow the row. A wider one still fills the
+		   height set by the words. Changing a focal point or adding a
+		   hover scale should never change the shape of the opening. */
+		.hero__media--fill {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.hero__crop:where(.hero__media--fill > *),
+		.hero__crop:where(.hero--layout-index.hero--has-routes:not(.hero--no-image) *) {
+			min-inline-size: 0;
+			container-type: inline-size;
+		}
+		:where(.hero__media--fill .hero__crop) :global(.hero__image),
+		.hero__art:where(.hero__media--fill .hero__crop > *) {
+			max-height: none;
+			block-size: auto;
+			aspect-ratio: 4 / 1;
+			min-block-size: 100%;
+		}
 
-			/* The Index photograph also contributes a natural height when the routes are short. */
-			.hero__media:where(.hero--layout-index.hero--has-routes:not(.hero--no-image) *):where(:not(.hero__media--shaped))::before {
-				content: '';
-				inline-size: 100%;
-				aspect-ratio: 13 / 6;
-			}
-			.hero__media:where(.hero--map.hero--has-routes:not(.hero--no-image) *):where(:not(.hero__media--shaped))::before {
-				aspect-ratio: 7 / 5;
-				max-block-size: 46rem;
-			}
-			.hero__crop:where(.hero--layout-index.hero--has-routes:not(.hero--no-image) *) {
-				display: block;
-				position: absolute;
-				inset: 0;
-				container-type: size;
-			}
-			.hero__crop:where(.hero--layout-index.hero--has-routes .hero__media--shaped > *) {
-				position: relative;
-				container-type: normal;
-			}
+		@supports (aspect-ratio: calc(1px / 1px)) {
 			:where(.hero--layout-index.hero--has-routes .hero__crop) :global(.hero__image) {
-				min-block-size: 0;
-				aspect-ratio: calc(100cqi / max(1px, 100cqb));
+				aspect-ratio: max(calc(var(--hero-ratio)), calc(100cqi / 46rem));
 			}
 
 			/* The wide crops keep their ceiling as part of their stock aspect ratio. */
 			.hero__crop:where(.hero__media:not(.hero__media--fill, .hero__media--second) > *):where(:not(.hero--layout-index.hero--has-routes *)) {
-				display: block;
 				container-type: inline-size;
 			}
 			:where(.hero__media:not(.hero__media--fill, .hero__media--second) .hero__crop):where(:not(.hero--layout-index.hero--has-routes *)) :global(.hero__image) {
@@ -1604,5 +1597,38 @@
 				aspect-ratio: max(calc(var(--hero-ratio)), calc(100cqi / 42rem));
 			}
 		}
+	}
+
+	/* A taller crop keeps the subject and its foreground together, including
+	   on a sheet whose text would otherwise call for a very low strip. */
+	@media (min-width: 600px) {
+		.hero:where(.hero--shape-landscape),
+		.hero__media:where(.hero--shape-landscape.hero--layout-index:not(.hero--map) *) {
+			--hero-ratio: 3 / 2;
+		}
+	}
+	@media (min-width: 1024px) {
+		:where(.hero--shape-landscape .hero__media--fill .hero__crop) :global(.hero__image) {
+			aspect-ratio: 3 / 2;
+		}
+		@supports (aspect-ratio: calc(1px / 1px)) {
+			:where(.hero--shape-landscape .hero__media--fill .hero__crop) :global(.hero__image) {
+				aspect-ratio: max(3 / 2, calc(100cqi / 40rem));
+			}
+		}
+	}
+
+	/* A map cannot take a tablet's panoramic crop. Leave all four edges clear
+	   when requested or when the map did not come with a corner for a title. */
+	.hero:where(.hero--map) {
+		--hero-ratio: 7 / 5;
+	}
+	.hero__panel:where(.hero--whole-map *) {
+		--hero-lift: 0px;
+	}
+	:where(.hero--whole-map .hero__media) :global(.hero__image) {
+		object-fit: contain;
+		object-position: center;
+		max-block-size: none;
 	}
 </style>

@@ -27,11 +27,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
+			"maxLength": 80,
 			"default": ""
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
+			"maxLength": 144,
 			"default": "Listen"
 		},
 		"headingLevel": {
@@ -69,6 +71,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
+			"maxLength": 440,
 			"default": "",
 			"multiline": true
 		},
@@ -117,7 +120,22 @@
 			"type": "string",
 			"label": "Download link",
 			"default": "Download",
-			"maxLength": 60
+			"maxLength": 60,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showDownload",
+						"equals": true
+					}
+				}
+			]
+		},
+		"transcriptOpen": {
+			"type": "boolean",
+			"label": "Open transcript on arrival",
+			"default": false,
+			"description": "Start with the transcript expanded. Readers can still close it."
 		}
 	},
 	"copyFields": [
@@ -127,6 +145,22 @@
 		"artist",
 		"transcript"
 	],
+	"shownWhen": {
+		"transcriptLabel": {
+			"has": [
+				"transcript"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"card",
+					"playback",
+					"transcriptLabel"
+				]
+			]
+		}
+	},
 	"parts": {
 		"root": {
 			"nodeId": "root",
@@ -301,7 +335,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"

@@ -1,0 +1,883 @@
+{
+	"componentId": "content.checklist",
+	"contractVersion": 1,
+	"name": "Preparation checklist",
+	"description": "Help visitors prepare for an appointment, a quote or a handover. Add an optional reference link to each line. Visitors can tick items and print the page. Ticks stay on this page and are never submitted.",
+	"category": "content",
+	"tags": [
+		"checklist",
+		"prepare",
+		"documents",
+		"print",
+		"handout",
+		"meeting",
+		"progress",
+		"tasks",
+		"worksheet"
+	],
+	"icon": "circle-check",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "Before we meet",
+			"maxLength": 100,
+			"sampleDefault": true,
+			"group": "Text"
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "What to bring to the workshop",
+			"maxLength": 240,
+			"sampleDefault": true,
+			"group": "Text"
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Pick one job the team finished recently. Bring enough to follow the work from the first call to the last invoice.",
+			"maxLength": 1100,
+			"sampleDefault": true,
+			"group": "Text",
+			"multiline": true
+		},
+		"items": {
+			"type": "list",
+			"label": "Checklist",
+			"itemLabel": "Item",
+			"titleField": "title",
+			"fields": {
+				"title": {
+					"type": "string",
+					"label": "Task",
+					"default": "A copy of the enquiry",
+					"maxLength": 200,
+					"sampleDefault": true,
+					"required": true
+				},
+				"detail": {
+					"type": "string",
+					"label": "Detail",
+					"default": "",
+					"maxLength": 800,
+					"multiline": true
+				},
+				"linkLabel": {
+					"type": "string",
+					"label": "Related link label",
+					"default": "",
+					"maxLength": 110,
+					"description": "Add a destination to show the link below this task."
+				},
+				"link": {
+					"type": "link",
+					"label": "Related link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "check-1",
+					"title": "The original enquiry",
+					"detail": "A short brief, a letter or a note of what the customer asked for.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-2",
+					"title": "The price you gave",
+					"detail": "Bring the first estimate and any changes you agreed.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-3",
+					"title": "A record of the handover",
+					"detail": "Which details went from the person who sold the job to the person who did it?",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "check-4",
+					"title": "The final invoice",
+					"detail": "A blank copy is fine if it shows which details went on the bill.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"max": 24,
+			"sampleDefault": true
+		},
+		"note": {
+			"type": "string",
+			"label": "Note at the foot",
+			"default": "Leave names and account details off any copies.",
+			"maxLength": 600,
+			"sampleDefault": true,
+			"group": "Text",
+			"multiline": true
+		},
+		"showProgress": {
+			"type": "boolean",
+			"label": "Show the running total",
+			"default": true,
+			"group": "On the page",
+			"description": "The total updates as a reader ticks each item."
+		},
+		"progressLabel": {
+			"type": "string",
+			"label": "Progress label",
+			"default": "Ready",
+			"maxLength": 100,
+			"group": "On the page",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showProgress",
+						"equals": true
+					}
+				}
+			]
+		},
+		"barColor": {
+			"type": "token",
+			"label": "Progress bar colour",
+			"tokenGroup": "color",
+			"default": {
+				"token": "color.accent"
+			},
+			"group": "On the page",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showProgress",
+						"equals": true
+					}
+				}
+			]
+		},
+		"printLabel": {
+			"type": "string",
+			"label": "Print button label",
+			"default": "Print this page",
+			"maxLength": 100,
+			"group": "On the page",
+			"description": "Prints the entire page with the current ticks. Clear this field to omit the button."
+		},
+		"resetLabel": {
+			"type": "string",
+			"label": "Reset button label",
+			"default": "Clear ticks",
+			"maxLength": 100,
+			"group": "On the page",
+			"description": "Clears this checklist only. Leave empty to hide the button."
+		},
+		"pinIntro": {
+			"type": "boolean",
+			"label": "Keep the heading in view",
+			"default": true,
+			"group": "On the page",
+			"description": "Keep a short introduction and controls in view on a large screen.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				}
+			]
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"items.title",
+		"items.detail",
+		"items.linkLabel",
+		"note",
+		"progressLabel",
+		"printLabel",
+		"resetLabel"
+	],
+	"shownWhen": {
+		"progressLabel": {
+			"has": [
+				"showProgress"
+			]
+		},
+		"items.linkLabel": {
+			"has": [
+				"items.link"
+			]
+		}
+	},
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									},
+									"when": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "body",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "md-list",
+									"tag": "ul",
+									"children": [
+										{
+											"kind": "repeat",
+											"id": "md-items",
+											"list": "items",
+											"children": [
+												{
+													"kind": "element",
+													"id": "row",
+													"tag": "li",
+													"children": [
+														{
+															"kind": "text",
+															"id": "title",
+															"tag": "span",
+															"text": {
+																"$item": "title"
+															},
+															"when": {
+																"$item": "title"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "detail",
+															"tag": "span",
+															"text": {
+																"$item": "detail"
+															},
+															"when": {
+																"$item": "detail"
+															}
+														},
+														{
+															"kind": "link",
+															"id": "link",
+															"appearance": "text",
+															"label": {
+																"$item": "linkLabel"
+															},
+															"link": {
+																"$item": "link"
+															},
+															"when": {
+																"$item": "linkLabel"
+															}
+														}
+													]
+												}
+											]
+										}
+									]
+								},
+								{
+									"kind": "text",
+									"id": "note",
+									"tag": "p",
+									"text": {
+										"$prop": "note"
+									},
+									"when": {
+										"$prop": "note"
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"background",
+				"color",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Columns",
+			"styleControls": [
+				"rowGap",
+				"maxWidth"
+			],
+			"variables": {
+				"share": {
+					"css": "--checklist-share",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "The introduction’s share of twelve columns when it sits beside the list.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Narrow"
+						},
+						{
+							"value": 4,
+							"label": "A third"
+						},
+						{
+							"value": 5,
+							"label": "Wide"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction",
+			"styleControls": [
+				"rowGap",
+				"color",
+				"background",
+				"paddingInline"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"tools": {
+			"nodeId": "tools",
+			"label": "Progress and actions",
+			"styleControls": [
+				"gap",
+				"paddingBlock"
+			]
+		},
+		"status": {
+			"nodeId": "status",
+			"label": "Progress",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"print": {
+			"nodeId": "print",
+			"label": "Print button",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"reset": {
+			"nodeId": "reset",
+			"label": "Reset button",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"body": {
+			"nodeId": "body",
+			"label": "Checklist",
+			"styleControls": [
+				"paddingInline",
+				"background",
+				"color"
+			],
+			"variables": {
+				"spacing": {
+					"kind": "number",
+					"css": "--checklist-spacing",
+					"label": "Row spacing",
+					"description": "Multiply the spacing above and below each task.",
+					"min": 0.5,
+					"max": 1.5,
+					"step": 0.25,
+					"default": 1,
+					"presets": [
+						{
+							"value": 0.5,
+							"label": "Compact"
+						},
+						{
+							"value": 1,
+							"label": "Standard"
+						},
+						{
+							"value": 1.5,
+							"label": "Roomy"
+						}
+					]
+				}
+			}
+		},
+		"row": {
+			"nodeId": "row",
+			"label": "Item",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"background",
+				"color"
+			],
+			"list": "items"
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Task",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"detail": {
+			"nodeId": "detail",
+			"label": "Detail",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"link": {
+			"nodeId": "link",
+			"label": "Related link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and list",
+			"part": "container",
+			"variable": "share",
+			"between": [
+				"intro",
+				"body"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Heading beside"
+				},
+				"sheet": {
+					"label": "Heading above"
+				}
+			}
+		},
+		"density": {
+			"label": "Spacing",
+			"prop": "variant_density",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Large tasks"
+				},
+				"compact": {
+					"label": "Compact"
+				}
+			}
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"checklist",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"checklist__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"checklist__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"checklist__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"checklist__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									},
+									"layout-sheet": {
+										"textStyle": "text.h1"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"checklist__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"checklist__body"
+						],
+						"part": "body",
+						"children": [
+							{
+								"tag": "li",
+								"classes": [
+									"checklist__row"
+								],
+								"part": "row",
+								"children": [
+									{
+										"tag": "span",
+										"classes": [
+											"checklist__title"
+										],
+										"part": "title",
+										"rules": {
+											"base": {
+												"textStyle": "text.h3"
+											},
+											"density-compact": {
+												"textStyle": "text.body"
+											}
+										},
+										"text": {
+											"field": "title"
+										}
+									},
+									{
+										"tag": "span",
+										"classes": [
+											"checklist__detail"
+										],
+										"part": "detail",
+										"rules": {
+											"base": {
+												"textStyle": "text.body"
+											}
+										},
+										"text": {
+											"field": "detail"
+										}
+									}
+								],
+								"each": "items"
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"checklist__note"
+								],
+								"part": "note",
+								"rules": {
+									"base": {
+										"textStyle": "text.small",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "note"
+								}
+							}
+						]
+					}
+				]
+			}
+		]
+	},
+	"examples": [
+		{
+			"description": "An engineering firm helps a buyer get a quote.",
+			"props": {
+				"eyebrow": "Request a quote",
+				"heading": "Before we price the job",
+				"lead": "Check these details against the latest drawing.",
+				"items": [
+					{
+						"title": "Part number",
+						"detail": "Include the revision."
+					},
+					{
+						"title": "Material and finish"
+					},
+					{
+						"title": "Quantity",
+						"detail": "Separate the first batch from repeat orders."
+					}
+				],
+				"note": "We will agree how to exchange files after the first call."
+			}
+		}
+	]
+}

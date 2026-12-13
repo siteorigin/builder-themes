@@ -18,7 +18,8 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 88
 		},
 		"heading": {
 			"type": "string",
@@ -61,63 +62,50 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "One main service, and the smaller things that sit around it.",
+			"default": "We start with a conversation and choose the next steps together.",
 			"multiline": true,
 			"sampleDefault": true
 		},
-		"featured": {
-			"type": "object",
-			"label": "Featured service",
-			"fields": {
-				"title": {
-					"type": "string",
-					"label": "Name",
-					"default": "A first appointment, unhurried",
-					"sampleDefault": true
-				},
-				"description": {
-					"type": "string",
-					"label": "What it is",
-					"default": "We give you time to explain what is going on, look at how you move, and agree what happens next.",
-					"multiline": true,
-					"sampleDefault": true
-				},
-				"image": {
-					"type": "image",
-					"label": "Picture",
-					"default": {
-						"assetId": null,
-						"alt": ""
-					},
-					"description": "A large photograph of the room or the session. Without one the panel is text only."
-				},
-				"linkLabel": {
-					"type": "string",
-					"label": "Link label",
-					"default": ""
-				},
-				"link": {
-					"type": "link",
-					"label": "Link",
-					"default": {
-						"type": "none",
-						"target": ""
-					}
-				}
-			},
+		"featuredTitle": {
+			"type": "string",
+			"label": "Name",
+			"default": "A first appointment, unhurried",
+			"sampleDefault": true,
+			"group": "Featured service"
+		},
+		"featuredDescription": {
+			"type": "string",
+			"label": "What it is",
+			"default": "We give you time to explain what is going on, look at how you move, and agree what happens next.",
+			"multiline": true,
+			"sampleDefault": true,
+			"group": "Featured service"
+		},
+		"featuredImage": {
+			"type": "image",
+			"label": "Picture",
 			"default": {
-				"title": "A first appointment, unhurried",
-				"description": "We give you time to explain what is going on, look at how you move, and agree what happens next.",
-				"image": {
-					"assetId": null,
-					"alt": ""
-				},
-				"linkLabel": "",
-				"link": {
-					"type": "none",
-					"target": ""
-				}
-			}
+				"assetId": null,
+				"alt": ""
+			},
+			"description": "A large photograph of the room or the session. Without one the panel is text only.",
+			"group": "Featured service"
+		},
+		"featuredLinkLabel": {
+			"type": "string",
+			"label": "Link label",
+			"default": "",
+			"group": "Featured service",
+			"maxLength": 96
+		},
+		"featuredLink": {
+			"type": "link",
+			"label": "Link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Featured service"
 		},
 		"items": {
 			"type": "list",
@@ -127,13 +115,13 @@
 				"title": {
 					"type": "string",
 					"label": "Name",
-					"default": "Service",
+					"default": "A first conversation",
 					"sampleDefault": true
 				},
 				"description": {
 					"type": "string",
 					"label": "What it is",
-					"default": "Say what this is and who it is for, in a sentence.",
+					"default": "Ask us what a visit involves and tell us when you could come in.",
 					"multiline": true,
 					"sampleDefault": true
 				},
@@ -149,7 +137,8 @@
 				"linkLabel": {
 					"type": "string",
 					"label": "Link label",
-					"default": ""
+					"default": "",
+					"maxLength": 96
 				},
 				"link": {
 					"type": "link",
@@ -219,15 +208,34 @@
 				}
 			],
 			"max": 8,
-			"min": 1,
+			"min": 0,
 			"titleField": "title",
 			"sampleDefault": true
+		},
+		"pinFeatured": {
+			"type": "boolean",
+			"label": "Keep the featured service in view",
+			"description": "On wide screens the panel follows a longer list as it scrolls, clearing a pinned header.",
+			"default": true,
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "above"
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
 		"lead",
+		"featuredTitle",
+		"featuredDescription",
+		"featuredImage",
+		"featuredLinkLabel",
 		"items.title",
 		"items.description",
 		"items.image",
@@ -286,46 +294,39 @@
 							"children": [
 								{
 									"kind": "text",
-									"id": "md-featured-title",
+									"id": "featuredTitle",
 									"tag": "h3",
 									"text": {
-										"$prop": "featured",
-										"field": "title"
+										"$prop": "featuredTitle"
 									},
 									"itemHeading": true,
 									"when": {
-										"$prop": "featured",
-										"field": "title"
+										"$prop": "featuredTitle"
 									}
 								},
 								{
 									"kind": "text",
-									"id": "md-featured-description",
+									"id": "featuredText",
 									"tag": "p",
 									"text": {
-										"$prop": "featured",
-										"field": "description"
+										"$prop": "featuredDescription"
 									},
 									"when": {
-										"$prop": "featured",
-										"field": "description"
+										"$prop": "featuredDescription"
 									}
 								},
 								{
 									"kind": "link",
 									"id": "md-featured-link",
 									"link": {
-										"$prop": "featured",
-										"field": "link"
+										"$prop": "featuredLink"
 									},
 									"label": {
-										"$prop": "featured",
-										"field": "linkLabel"
+										"$prop": "featuredLinkLabel"
 									},
 									"appearance": "text",
 									"when": {
-										"$prop": "featured",
-										"field": "linkLabel"
+										"$prop": "featuredLinkLabel"
 									}
 								}
 							]
@@ -355,7 +356,10 @@
 													"text": {
 														"$item": "title"
 													},
-													"itemHeading": true
+													"itemHeading": true,
+													"when": {
+														"$item": "title"
+													}
 												},
 												{
 													"kind": "text",
@@ -506,13 +510,41 @@
 			"label": "Featured picture",
 			"styleControls": [
 				"objectPosition",
-				"aspectRatio"
+				"aspectRatio",
+				"scale",
+				"transition"
 			]
 		},
 		"rows": {
 			"nodeId": "rows",
 			"label": "List",
-			"styleControls": []
+			"styleControls": [],
+			"variables": {
+				"thumbWidth": {
+					"kind": "number",
+					"css": "--bento-thumb",
+					"label": "Row picture size",
+					"description": "The width in rem of each small photograph. A narrow row reserves most of its space for words.",
+					"min": 3,
+					"max": 9,
+					"step": 0.5,
+					"default": 5.5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Small"
+						},
+						{
+							"value": 5.5,
+							"label": "Original"
+						},
+						{
+							"value": 8,
+							"label": "Large"
+						}
+					]
+				}
+			}
 		},
 		"card": {
 			"nodeId": "card",
@@ -552,11 +584,20 @@
 			"nodeId": "cardImage",
 			"label": "Row picture",
 			"styleControls": [
-				"width",
 				"aspectRatio",
-				"radius"
+				"radius",
+				"objectPosition"
 			],
 			"list": "items"
+		},
+		"featuredTitle": {
+			"label": "Featured name",
+			"nodeId": "featuredTitle",
+			"styleControls": [
+				"color",
+				"textStyle",
+				"maxWidth"
+			]
 		}
 	},
 	"handles": [
@@ -580,13 +621,16 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"opening": {
+					"label": "Opening ground"
 				}
 			}
 		},
@@ -600,6 +644,9 @@
 				},
 				"featured-end": {
 					"label": "Featured panel last"
+				},
+				"above": {
+					"label": "Feature above two columns"
 				}
 			}
 		}
@@ -609,15 +656,6 @@
 			"description": "A hair salon’s main service and its extras",
 			"props": {
 				"heading": "Colour at Kindred",
-				"featured": {
-					"title": "Consultation and colour",
-					"description": "We start with a conversation about what you want, then agree the plan and the time it will take before we mix anything.",
-					"linkLabel": "",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
 				"items": [
 					{
 						"title": "Toner and gloss",
@@ -627,8 +665,25 @@
 						"title": "Patch tests",
 						"description": "Offered before any colour service."
 					}
-				]
+				],
+				"featuredTitle": "Consultation and colour",
+				"featuredDescription": "We start with a conversation about what you want, then agree the plan and the time it will take before we mix anything.",
+				"featuredLinkLabel": "",
+				"featuredLink": {
+					"type": "none",
+					"target": ""
+				}
 			}
 		}
+	],
+	"shownWhen": {
+		"featuredLinkLabel": {
+			"has": [
+				"featuredLink"
+			]
+		}
+	},
+	"clippedPictures": [
+		"featuredImage"
 	]
 }

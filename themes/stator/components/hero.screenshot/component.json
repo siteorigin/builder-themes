@@ -143,7 +143,16 @@
 			"label": "Words before the link",
 			"default": "",
 			"description": "Shown before the second action when it is a link in a line of its own.",
-			"group": "Actions"
+			"group": "Actions",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "secondaryPlace",
+						"equals": "note"
+					}
+				}
+			]
 		},
 		"image": {
 			"type": "image",
@@ -162,7 +171,7 @@
 				"assetId": null,
 				"alt": ""
 			},
-			"description": "Optional. A picture drawn for a narrow screen, shown whole in place of the picture above on phones.",
+			"description": "A narrow version to show on phones. If it is the only picture, it also appears on larger screens.",
 			"group": "Picture"
 		},
 		"frameTitle": {
@@ -171,7 +180,16 @@
 			"default": "Launch plan / Board",
 			"description": "Shown with the picture when the frame is a window, such as the page or project name. Leave it empty for none.",
 			"group": "Picture",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "frame",
+						"equals": "window"
+					}
+				}
+			]
 		},
 		"caption": {
 			"type": "string",
@@ -491,6 +509,8 @@
 			"nodeId": "windowBar",
 			"label": "Title bar",
 			"styleControls": [
+				"color",
+				"fontSize",
 				"background",
 				"paddingBlock",
 				"paddingInline"
@@ -501,7 +521,11 @@
 			"label": "Picture",
 			"styleControls": [
 				"aspectRatio",
-				"objectPosition"
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			]
 		},
 		"caption": {
@@ -574,5 +598,60 @@
 				}
 			}
 		}
-	}
+	},
+	"shownWhen": {
+		"primaryLabel": {
+			"has": [
+				"primaryLink"
+			]
+		},
+		"secondaryLabel": {
+			"has": [
+				"secondaryLink"
+			]
+		},
+		"caption": [
+			{
+				"has": [
+					"image"
+				]
+			},
+			{
+				"has": [
+					"imagePhone"
+				]
+			}
+		],
+		"frameTitle": [
+			{
+				"has": [
+					"image"
+				],
+				"variant": {
+					"frame": [
+						"window"
+					]
+				}
+			},
+			{
+				"has": [
+					"imagePhone"
+				],
+				"variant": {
+					"frame": [
+						"window"
+					]
+				}
+			}
+		],
+		"secondaryNote": {
+			"has": [
+				"secondaryLabel",
+				"secondaryLink"
+			]
+		}
+	},
+	"clippedPictures": [
+		"media"
+	]
 }

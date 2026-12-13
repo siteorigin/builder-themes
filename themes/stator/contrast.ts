@@ -1,8 +1,7 @@
-/* Started from Foundation's contrast.ts: restyle it freely, within the theme contract (shared/core-contract.ts). */
 import type { ContrastPair } from '@shared/contrast';
 
 /**
- * The colours Foundation's stylesheet and components set against each other, checked against base.css.ts:
+ * The colours Stator’s stylesheet and components set against each other, checked against base.css.ts:
  * a primary button is Text on brand on Brand (Brand (strong) on hover); a light button, used on brand
  * panels, reverses them and hovers to a mix of the two; brand-coloured links and text buttons sit straight
  * on the page, cards and alternate sections; text sits on the same three; dark sections set Text on dark
@@ -13,7 +12,8 @@ import type { ContrastPair } from '@shared/contrast';
  * edges of the fields to put right, are drawn in Errors on the three light grounds and in Errors on dark sections
  * in dark ones; an edge needs 3:1, as a focus outline does.
  */
-/** The Callout box's tinted ground: a few percent of the brand colour in the card surface (components/block.callout). */
+/** The two tints behind callouts (components/block.callout). */
+const calloutDark = { mix: ['color.on-inverse', 7, 'color.inverse'] as [string, number, string] };
 const calloutTint = { mix: ['color.brand', 6, 'color.surface'] as [string, number, string] };
 
 const grounds: Array<[token: string, label: string]> = [
@@ -46,7 +46,18 @@ export const STATOR_CONTRAST_PAIRS: ContrastPair[] = [
   { id: 'dark-button', use: 'Button text in dark sections', fg: 'color.inverse', bg: 'color.on-inverse', state: 'rest', group: 'dark-button', fixable: false, varyingGround: true },
   { id: 'dark-button-hover', use: 'Button text in dark sections on hover', fg: 'color.inverse', bg: { mix: ['color.on-inverse', 88, 'color.inverse'] }, state: 'hover', group: 'dark-button', fixable: false, varyingGround: true },
   { id: 'dark-accent', use: 'Accent labels in dark sections', fg: 'color.accent', bg: 'color.inverse', state: 'rest', group: 'dark-accent', fixable: false },
-  // The product stage: its text and labels, its button at rest and on hover, and the pending state in a command's output.
+  // The ink around a control is also its focus ring. Stage actions have a fill of their own, which needs to
+  // stand out from the stage even on looks where the fill and the text are different colours.
+  { id: 'focus-dark', use: 'Keyboard focus outline in dark sections', fg: 'color.on-inverse', bg: 'color.inverse', state: 'rest', group: 'focus', fixable: false, min: 3 },
+  { id: 'focus-brand', use: 'Keyboard focus outline on brand panels', fg: 'color.on-brand', bg: 'color.brand', state: 'rest', group: 'focus', fixable: false, min: 3 },
+  { id: 'focus-stage', use: 'Keyboard focus outline on stage output', fg: 'color.on-stage', bg: 'color.stage', state: 'rest', group: 'focus', fixable: false, min: 3 },
+  { id: 'stage-action-edge', use: 'Button fill and focus outline on the product stage', fg: 'color.stage-action', bg: 'color.stage', state: 'rest', group: 'stage-action-edge', fixable: false, min: 3 },
+  { id: 'stage-action-edge-hover', use: 'Button fill on hover on the product stage', fg: 'color.stage-action', bg: 'color.stage', opacity: 0.88, state: 'hover', group: 'stage-action-edge', fixable: false, min: 3 },
+  { id: 'focus-stage-line', use: 'Keyboard focus outline across a stage ring', fg: 'color.stage-action', bg: 'color.stage-line', state: 'rest', group: 'focus', fixable: false, min: 3 },
+  { id: 'stage-text-line', use: 'Text across a stage ring', fg: 'color.on-stage', bg: 'color.stage-line', state: 'rest', group: 'stage', fixable: false },
+  { id: 'stage-text-soft-line', use: 'Supporting text across a stage ring', fg: 'color.stage-line', bg: { mix: ['color.on-stage', 84, 'color.stage'] }, state: 'rest', group: 'stage', fixable: false },
+  // The product stage, marked words, and pending states in a command's output.
+  { id: 'stage-soft-caption', use: 'Screen captions on the soft product stage', fg: 'color.text', bg: 'color.stage-soft', state: 'rest', group: 'text', fixable: false },
   { id: 'stage-text', use: 'Text on the product stage', fg: 'color.on-stage', bg: 'color.stage', state: 'rest', group: 'stage' },
   { id: 'stage-text-soft', use: 'Supporting text on the product stage', fg: 'color.stage', bg: { mix: ['color.on-stage', 84, 'color.stage'] }, state: 'rest', group: 'stage', fixable: false },
   { id: 'highlight-text', use: 'Words marked by the highlighter', fg: 'color.text', bg: 'color.highlight', state: 'rest', group: 'highlight', fixable: false },
@@ -55,6 +66,8 @@ export const STATOR_CONTRAST_PAIRS: ContrastPair[] = [
   { id: 'stage-button', use: 'Button text on the product stage', fg: 'color.on-stage-action', bg: 'color.stage-action', state: 'rest', group: 'stage-button', varyingGround: true },
   { id: 'stage-button-hover', use: 'Button text on the product stage on hover', fg: 'color.on-stage-action', bg: { mix: ['color.stage-action', 88, 'color.stage'] }, state: 'hover', group: 'stage-button', fixable: false, varyingGround: true },
   { id: 'dark-wait', use: 'Pending states in dark sections', fg: 'color.wait-on-inverse', bg: 'color.inverse', state: 'rest', group: 'dark-wait', fixable: false },
+  { id: 'callout-dark-text', use: 'Text in dark callouts', fg: 'color.on-inverse', bg: calloutDark, state: 'rest', group: 'dark-text', fixable: false },
+  { id: 'callout-dark-accent', use: 'Icons and eyebrows in dark callouts', fg: 'color.accent', bg: calloutDark, state: 'rest', group: 'dark-accent', fixable: false },
   { id: 'callout-text', use: 'Text in callout boxes', fg: 'color.text', bg: calloutTint, state: 'rest', group: 'text' },
   { id: 'callout-muted', use: 'Muted text in callout boxes', fg: 'color.muted', bg: calloutTint, state: 'rest', group: 'muted' },
   { id: 'callout-brand', use: 'Brand-colored icons and eyebrows in callout boxes', fg: 'color.brand', bg: calloutTint, state: 'rest', group: 'brand-text', fixable: false },

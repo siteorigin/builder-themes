@@ -304,5 +304,21 @@
 			"lead": "",
 			"items": []
 		}
+	},
+	"first-answer": {
+		"props": { "startOpen": "first" },
+		"variants": { "layout": "reading" }
+	},
+	"one-at-a-time": {
+		"props": { "oneAtATime": true, "marker": "chevron" },
+		"variants": { "layout": "centered", "tone": "inverse" }
+	},
+	"all-answers": {
+		"props": { "startOpen": "all", "density": "roomy" },
+		"variants": { "layout": "columns", "tone": "muted" }
+	},
+	"headline": {
+		"props": { "marker": "chevron" },
+		"variants": { "layout": "headlines" }
 	}
 }

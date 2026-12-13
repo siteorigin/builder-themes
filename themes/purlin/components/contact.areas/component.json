@@ -2,7 +2,7 @@
 	"componentId": "contact.areas",
 	"contractVersion": 1,
 	"name": "Service areas",
-	"description": "The places a local business works in, as a ruled list a visitor can check without a map: each area with a line on what is covered there, the base marked, the phone and hours beside them, and what to do if your place is not listed.",
+	"description": "A service area directory with a base, local notes, hours and a phone number. Show a compact list, a compass diagram or an illustrated board. Turn on the local finder to look up a town or an exact postcode.",
 	"category": "conversion",
 	"tags": [
 		"service areas",
@@ -12,7 +12,10 @@
 		"towns",
 		"suburbs",
 		"local",
-		"map"
+		"map",
+		"postcode",
+		"area finder",
+		"zip code"
 	],
 	"icon": "map-pin",
 	"properties": {
@@ -64,7 +67,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Find your town or suburb below. If you are close to one of them, ask.",
+			"default": "Choose your area or send us your postcode to check coverage.",
 			"group": "Text",
 			"multiline": true,
 			"sampleDefault": true
@@ -105,17 +108,17 @@
 					"id": "fact-1",
 					"icon": "phone",
 					"label": "Phone",
-					"value": "+1 555 0134",
+					"value": "(555) 010-0142",
 					"link": {
 						"type": "tel",
-						"target": "+15550134"
+						"target": "+15550100142"
 					}
 				},
 				{
 					"id": "fact-2",
 					"icon": "clock",
 					"label": "Hours",
-					"value": "Mon to Fri, 8:00 to 17:00",
+					"value": "Mon–Fri, 7:30–17:00",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -139,7 +142,8 @@
 				"type": "none",
 				"target": ""
 			},
-			"group": "Action"
+			"group": "Action",
+			"description": "Choose where the button leads. Without a destination the button stays off the published page."
 		},
 		"baseLabel": {
 			"type": "string",
@@ -214,7 +218,7 @@
 							"label": "North-west"
 						}
 					],
-					"description": "Which way the place lies from your base. The Wiring map layout draws it there; the other layouts do not show it."
+					"description": "Where to place this area on the map or chart. Each direction holds one place. Automatic and repeated directions take the next free position."
 				},
 				"link": {
 					"type": "link",
@@ -223,6 +227,14 @@
 						"type": "none",
 						"target": ""
 					}
+				},
+				"aliases": {
+					"type": "string",
+					"label": "Postcodes or local names",
+					"default": "",
+					"maxLength": 360,
+					"description": "Optional. Separate entries with commas or new lines. The finder only matches a whole entry, ignoring case, spaces and hyphens.",
+					"multiline": true
 				}
 			},
 			"default": [
@@ -234,7 +246,9 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"direction": "auto",
+					"aliases": ""
 				},
 				{
 					"id": "area-2",
@@ -244,7 +258,9 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"direction": "west",
+					"aliases": ""
 				},
 				{
 					"id": "area-3",
@@ -254,7 +270,9 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"direction": "east",
+					"aliases": ""
 				},
 				{
 					"id": "area-4",
@@ -264,12 +282,15 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"direction": "north",
+					"aliases": ""
 				}
 			],
 			"max": 12,
 			"titleField": "name",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"description": "Add up to twelve places. The map and chart show two to nine places, with the first base at the centre. Other counts use the area board."
 		},
 		"edgeHeading": {
 			"type": "string",
@@ -280,7 +301,7 @@
 		"edgeText": {
 			"type": "string",
 			"label": "Edge text",
-			"default": "Tell us where you are. If it is a short way from the areas above we will usually say yes, and if not we will say so.",
+			"default": "Let us know the nearest town and what you need done.",
 			"group": "Areas",
 			"multiline": true,
 			"sampleDefault": true
@@ -298,7 +319,79 @@
 				"type": "none",
 				"target": ""
 			},
-			"group": "Areas"
+			"group": "Areas",
+			"description": "Choose a contact page, phone number or email address for visitors outside the listed areas."
+		},
+		"showLookup": {
+			"type": "boolean",
+			"label": "Find an area",
+			"default": false,
+			"group": "Area finder",
+			"description": "Match part of an area name or a complete postcode or local name. Visitors see the matching places on the original map. Nothing is sent."
+		},
+		"lookupLabel": {
+			"type": "string",
+			"label": "Search field",
+			"default": "Find your area",
+			"group": "Area finder",
+			"maxLength": 120,
+			"rules": [
+				{
+					"when": {
+						"prop": "showLookup",
+						"equals": true
+					},
+					"effect": "show"
+				}
+			]
+		},
+		"matchLabel": {
+			"type": "string",
+			"label": "Results",
+			"default": "Matching places",
+			"group": "Area finder",
+			"maxLength": 120,
+			"rules": [
+				{
+					"when": {
+						"prop": "showLookup",
+						"equals": true
+					},
+					"effect": "show"
+				}
+			]
+		},
+		"noMatchLabel": {
+			"type": "string",
+			"label": "No match",
+			"default": "No match on the list. Ask us to check your area.",
+			"group": "Area finder",
+			"maxLength": 120,
+			"rules": [
+				{
+					"when": {
+						"prop": "showLookup",
+						"equals": true
+					},
+					"effect": "show"
+				}
+			]
+		},
+		"clearLabel": {
+			"type": "string",
+			"label": "Clear button",
+			"default": "",
+			"group": "Area finder",
+			"maxLength": 120,
+			"rules": [
+				{
+					"when": {
+						"prop": "showLookup",
+						"equals": true
+					},
+					"effect": "show"
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -323,232 +416,52 @@
 			"children": [
 				{
 					"kind": "element",
-					"id": "intro",
-					"tag": "div",
-					"children": [
-						{
-							"kind": "text",
-							"id": "eyebrow",
-							"tag": "p",
-							"text": {
-								"$prop": "eyebrow"
-							},
-							"when": {
-								"$prop": "eyebrow"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "heading",
-							"tag": {
-								"$prop": "headingLevel"
-							},
-							"text": {
-								"$prop": "heading"
-							},
-							"when": {
-								"$prop": "heading"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "lead",
-							"tag": "p",
-							"text": {
-								"$prop": "lead"
-							},
-							"when": {
-								"$prop": "lead"
-							}
-						}
-					]
-				},
-				{
-					"kind": "element",
-					"id": "index",
+					"id": "container",
 					"tag": "div",
 					"children": [
 						{
 							"kind": "element",
-							"id": "list",
-							"tag": "ul",
-							"when": {
-								"$prop": "areas"
-							},
-							"children": [
-								{
-									"kind": "repeat",
-									"id": "md-areas",
-									"list": "areas",
-									"children": [
-										{
-											"kind": "element",
-											"id": "area",
-											"tag": "li",
-											"children": [
-												{
-													"kind": "link",
-													"id": "md-area-link",
-													"link": {
-														"$item": "link"
-													},
-													"label": {
-														"$item": "name"
-													},
-													"appearance": "plain",
-													"itemHeading": true,
-													"when": {
-														"$item": "link"
-													}
-												},
-												{
-													"kind": "text",
-													"id": "md-area-name",
-													"tag": "h3",
-													"text": {
-														"$item": "name"
-													},
-													"itemHeading": true,
-													"unless": {
-														"$item": "link"
-													}
-												},
-												{
-													"kind": "text",
-													"id": "md-area-base",
-													"tag": "p",
-													"text": {
-														"$prop": "baseLabel"
-													},
-													"when": {
-														"$item": "base"
-													}
-												},
-												{
-													"kind": "text",
-													"id": "md-area-note",
-													"tag": "p",
-													"text": {
-														"$item": "note"
-													},
-													"when": {
-														"$item": "note"
-													}
-												}
-											],
-											"when": {
-												"$item": "name"
-											}
-										}
-									]
-								}
-							]
-						},
-						{
-							"kind": "element",
-							"id": "edge",
+							"id": "rail",
 							"tag": "div",
 							"children": [
 								{
-									"kind": "text",
-									"id": "md-edge-heading",
-									"tag": "h3",
-									"text": {
-										"$prop": "edgeHeading"
-									},
-									"itemHeading": true,
-									"when": {
-										"$prop": "edgeHeading"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "md-edge-text",
-									"tag": "p",
-									"text": {
-										"$prop": "edgeText"
-									},
-									"when": {
-										"$prop": "edgeText"
-									}
-								},
-								{
-									"kind": "link",
-									"id": "md-edge-link",
-									"link": {
-										"$prop": "edgeLink"
-									},
-									"label": {
-										"$prop": "edgeLinkLabel"
-									},
-									"appearance": "text",
-									"when": {
-										"$prop": "edgeLinkLabel"
-									}
-								}
-							]
-						}
-					]
-				},
-				{
-					"kind": "element",
-					"id": "contact",
-					"tag": "div",
-					"children": [
-						{
-							"kind": "element",
-							"id": "facts",
-							"tag": "ul",
-							"when": {
-								"$prop": "facts"
-							},
-							"children": [
-								{
-									"kind": "repeat",
-									"id": "md-facts",
-									"list": "facts",
+									"kind": "element",
+									"id": "intro",
+									"tag": "div",
 									"children": [
 										{
-											"kind": "element",
-											"id": "fact",
-											"tag": "li",
-											"children": [
-												{
-													"kind": "text",
-													"id": "md-fact-label",
-													"tag": "span",
-													"text": {
-														"$item": "label"
-													}
-												},
-												{
-													"kind": "link",
-													"id": "md-fact-value",
-													"link": {
-														"$item": "link"
-													},
-													"label": {
-														"$item": "value"
-													},
-													"appearance": "plain",
-													"when": {
-														"$item": "link"
-													}
-												},
-												{
-													"kind": "text",
-													"id": "md-fact-value-text",
-													"tag": "span",
-													"text": {
-														"$item": "value"
-													},
-													"unless": {
-														"$item": "link"
-													}
-												}
-											],
+											"kind": "text",
+											"id": "eyebrow",
+											"tag": "p",
+											"text": {
+												"$prop": "eyebrow"
+											},
 											"when": {
-												"$item": "value"
+												"$prop": "eyebrow"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "heading",
+											"tag": {
+												"$prop": "headingLevel"
+											},
+											"text": {
+												"$prop": "heading"
+											},
+											"when": {
+												"$prop": "heading"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "lead",
+											"tag": "p",
+											"text": {
+												"$prop": "lead"
+											},
+											"when": {
+												"$prop": "lead"
 											}
 										}
 									]
@@ -556,18 +469,233 @@
 							]
 						},
 						{
-							"kind": "link",
-							"id": "md-action",
-							"link": {
-								"$prop": "actionLink"
-							},
-							"label": {
-								"$prop": "actionLabel"
-							},
-							"appearance": "primary",
-							"when": {
-								"$prop": "actionLabel"
-							}
+							"kind": "element",
+							"id": "indexColumn",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "index",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "element",
+											"id": "map",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "element",
+													"id": "list",
+													"tag": "ul",
+													"when": {
+														"$prop": "areas"
+													},
+													"children": [
+														{
+															"kind": "repeat",
+															"id": "md-areas",
+															"list": "areas",
+															"children": [
+																{
+																	"kind": "element",
+																	"id": "area",
+																	"tag": "li",
+																	"children": [
+																		{
+																			"kind": "link",
+																			"id": "md-area-link",
+																			"link": {
+																				"$item": "link"
+																			},
+																			"label": {
+																				"$item": "name"
+																			},
+																			"appearance": "plain",
+																			"itemHeading": true,
+																			"when": {
+																				"$item": "link"
+																			}
+																		},
+																		{
+																			"kind": "text",
+																			"id": "md-area-name",
+																			"tag": "h3",
+																			"text": {
+																				"$item": "name"
+																			},
+																			"itemHeading": true,
+																			"unless": {
+																				"$item": "link"
+																			}
+																		},
+																		{
+																			"kind": "text",
+																			"id": "md-area-base",
+																			"tag": "p",
+																			"text": {
+																				"$prop": "baseLabel"
+																			},
+																			"when": {
+																				"$item": "base"
+																			}
+																		},
+																		{
+																			"kind": "text",
+																			"id": "md-area-note",
+																			"tag": "p",
+																			"text": {
+																				"$item": "note"
+																			},
+																			"when": {
+																				"$item": "note"
+																			}
+																		}
+																	],
+																	"when": {
+																		"$item": "name"
+																	}
+																}
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"kind": "element",
+											"id": "edge",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-edge-heading",
+													"tag": "h3",
+													"text": {
+														"$prop": "edgeHeading"
+													},
+													"itemHeading": true,
+													"when": {
+														"$prop": "edgeHeading"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "md-edge-text",
+													"tag": "p",
+													"text": {
+														"$prop": "edgeText"
+													},
+													"when": {
+														"$prop": "edgeText"
+													}
+												},
+												{
+													"kind": "link",
+													"id": "edgeLink",
+													"link": {
+														"$prop": "edgeLink"
+													},
+													"label": {
+														"$prop": "edgeLinkLabel"
+													},
+													"appearance": "text",
+													"when": {
+														"$prop": "edgeLinkLabel"
+													}
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "contactColumn",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "contact",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "element",
+											"id": "facts",
+											"tag": "ul",
+											"when": {
+												"$prop": "facts"
+											},
+											"children": [
+												{
+													"kind": "repeat",
+													"id": "md-facts",
+													"list": "facts",
+													"children": [
+														{
+															"kind": "element",
+															"id": "fact",
+															"tag": "li",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-fact-label",
+																	"tag": "span",
+																	"text": {
+																		"$item": "label"
+																	}
+																},
+																{
+																	"kind": "link",
+																	"id": "md-fact-value",
+																	"link": {
+																		"$item": "link"
+																	},
+																	"label": {
+																		"$item": "value"
+																	},
+																	"appearance": "plain",
+																	"when": {
+																		"$item": "link"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-fact-value-text",
+																	"tag": "span",
+																	"text": {
+																		"$item": "value"
+																	},
+																	"unless": {
+																		"$item": "link"
+																	}
+																}
+															],
+															"when": {
+																"$item": "value"
+															}
+														}
+													]
+												}
+											]
+										},
+										{
+											"kind": "link",
+											"id": "action",
+											"link": {
+												"$prop": "actionLink"
+											},
+											"label": {
+												"$prop": "actionLabel"
+											},
+											"appearance": "primary",
+											"when": {
+												"$prop": "actionLabel"
+											}
+										}
+									]
+								}
+							]
 						}
 					]
 				}
@@ -588,21 +716,49 @@
 					"css": "--areas-field",
 					"kind": "number",
 					"label": "Field height",
-					"description": "How tall each field is at least, in rem, from a tablet up; a phone's are a little lower. Only the layout with fields has it.",
+					"description": "Minimum height of each field in rem on larger screens. The fields grow with their text.",
 					"min": 10,
 					"max": 24,
 					"step": 1,
-					"default": 15
+					"default": 15,
+					"presets": [
+						{
+							"value": 10,
+							"label": "Low"
+						},
+						{
+							"value": 15,
+							"label": "Regular"
+						},
+						{
+							"value": 24,
+							"label": "Tall"
+						}
+					]
 				},
 				"wipeHeight": {
 					"css": "--areas-wipe",
 					"kind": "number",
 					"label": "Stroke height",
-					"description": "How tall each wiped stroke is at least, in rem, from a tablet up; a phone’s are a little lower. Only the layout wiped through soap has it.",
+					"description": "Minimum height of a squeegee stroke in rem on larger screens. Long place names get more room.",
 					"min": 6,
 					"max": 14,
 					"step": 1,
-					"default": 8
+					"default": 8,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Low"
+						},
+						{
+							"value": 8,
+							"label": "Regular"
+						},
+						{
+							"value": 14,
+							"label": "Tall"
+						}
+					]
 				}
 			}
 		},
@@ -790,6 +946,22 @@
 			"nodeId": "contactColumn",
 			"label": "Contact side",
 			"styleControls": []
+		},
+		"lookup": {
+			"nodeId": "lookup",
+			"label": "Area finder",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"result": {
+			"nodeId": "result",
+			"label": "Search result",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"handles": [

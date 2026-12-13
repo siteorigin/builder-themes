@@ -1,13 +1,55 @@
 {
 	"with-intro": {
 		"props": {
+			"manual": true,
+			"selection": [
+				{
+					"id": "article-1",
+					"title": "Putting a second name on the door",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/1"
+					},
+					"dateLabel": "17 June 2026",
+					"category": "Ownership",
+					"byline": "Nadia Okafor",
+					"excerpt": "When the founder asks a colleague to become a partner, who gets to decide what changes first?",
+					"image": {
+						"assetId": "@media:sign-half-painted",
+						"alt": "A sign painter has stopped halfway through a company name"
+					}
+				}
+			],
 			"eyebrow": "Insight",
 			"heading": "From the practice",
 			"lead": "One article we think is worth your time this month."
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "image-left"
 		}
 	},
 	"read-more": {
 		"props": {
+			"manual": true,
+			"selection": [
+				{
+					"id": "article-1",
+					"title": "Putting a second name on the door",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/1"
+					},
+					"dateLabel": "17 June 2026",
+					"category": "Ownership",
+					"byline": "Nadia Okafor",
+					"excerpt": "When the founder asks a colleague to become a partner, who gets to decide what changes first?",
+					"image": {
+						"assetId": "@media:sign-half-painted",
+						"alt": "A sign painter has stopped halfway through a company name"
+					}
+				}
+			],
 			"eyebrow": "Insight",
 			"heading": "From the practice",
 			"readMoreLabel": "Read the article"
@@ -18,6 +60,25 @@
 			"layout": "standard"
 		},
 		"props": {
+			"manual": true,
+			"selection": [
+				{
+					"id": "article-1",
+					"title": "Putting a second name on the door",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/1"
+					},
+					"dateLabel": "17 June 2026",
+					"category": "Ownership",
+					"byline": "Nadia Okafor",
+					"excerpt": "When the founder asks a colleague to become a partner, who gets to decide what changes first?",
+					"image": {
+						"assetId": "@media:sign-half-painted",
+						"alt": "A sign painter has stopped halfway through a company name"
+					}
+				}
+			],
 			"eyebrow": "Insight",
 			"heading": "From the practice",
 			"lead": "One article we think is worth your time this month.",
@@ -28,16 +89,75 @@
 		"variants": {
 			"layout": "standard"
 		},
-		"props": {}
+		"props": {
+			"manual": true,
+			"selection": [
+				{
+					"id": "article-1",
+					"title": "Putting a second name on the door",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/1"
+					},
+					"dateLabel": "17 June 2026",
+					"category": "Ownership",
+					"byline": "Nadia Okafor",
+					"excerpt": "When the founder asks a colleague to become a partner, who gets to decide what changes first?",
+					"image": {
+						"assetId": "@media:sign-half-painted",
+						"alt": "A sign painter has stopped halfway through a company name"
+					}
+				}
+			]
+		}
 	},
 	"no-intro": {
-		"props": {}
+		"props": {
+			"manual": true,
+			"selection": [
+				{
+					"id": "article-1",
+					"title": "Putting a second name on the door",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/1"
+					},
+					"dateLabel": "17 June 2026",
+					"category": "Ownership",
+					"byline": "Nadia Okafor",
+					"excerpt": "When the founder asks a colleague to become a partner, who gets to decide what changes first?",
+					"image": {
+						"assetId": "@media:sign-half-painted",
+						"alt": "A sign painter has stopped halfway through a company name"
+					}
+				}
+			]
+		}
 	},
 	"muted": {
 		"variants": {
 			"tone": "muted"
 		},
 		"props": {
+			"manual": true,
+			"selection": [
+				{
+					"id": "article-1",
+					"title": "Putting a second name on the door",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/1"
+					},
+					"dateLabel": "17 June 2026",
+					"category": "Ownership",
+					"byline": "Nadia Okafor",
+					"excerpt": "When the founder asks a colleague to become a partner, who gets to decide what changes first?",
+					"image": {
+						"assetId": "@media:sign-half-painted",
+						"alt": "A sign painter has stopped halfway through a company name"
+					}
+				}
+			],
 			"heading": "From the practice"
 		}
 	},
@@ -46,6 +166,25 @@
 			"tone": "inverse"
 		},
 		"props": {
+			"manual": true,
+			"selection": [
+				{
+					"id": "article-1",
+					"title": "Putting a second name on the door",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/1"
+					},
+					"dateLabel": "17 June 2026",
+					"category": "Ownership",
+					"byline": "Nadia Okafor",
+					"excerpt": "When the founder asks a colleague to become a partner, who gets to decide what changes first?",
+					"image": {
+						"assetId": "@media:sign-half-painted",
+						"alt": "A sign painter has stopped halfway through a company name"
+					}
+				}
+			],
 			"eyebrow": "Insight",
 			"heading": "From the practice",
 			"readMoreLabel": "Read the article"
@@ -57,12 +196,50 @@
 			"layout": "standard"
 		},
 		"props": {
+			"manual": true,
+			"selection": [
+				{
+					"id": "article-1",
+					"title": "Putting a second name on the door",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/1"
+					},
+					"dateLabel": "17 June 2026",
+					"category": "Ownership",
+					"byline": "Nadia Okafor",
+					"excerpt": "When the founder asks a colleague to become a partner, who gets to decide what changes first?",
+					"image": {
+						"assetId": "@media:sign-half-painted",
+						"alt": "A sign painter has stopped halfway through a company name"
+					}
+				}
+			],
 			"eyebrow": "Insight",
 			"heading": "From the practice"
 		}
 	},
 	"long-copy": {
 		"props": {
+			"manual": true,
+			"selection": [
+				{
+					"id": "article-1",
+					"title": "What happens to the day-to-day decisions of an organisation when two of its long-standing partners retire together?",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/1"
+					},
+					"dateLabel": "Spring and summer field notes, volume three",
+					"category": "Ownership, succession and the handover of responsibilities",
+					"byline": "Nadia Okafor and Tom Ashby with the operations team",
+					"excerpt": "Some decisions can wait until the next directors’ meeting. Others have to be made before the afternoon collection. Here is how to find out which decisions will be waiting for you on your first Monday.",
+					"image": {
+						"assetId": "@media:sign-half-painted",
+						"alt": "A sign painter has stopped halfway through a company name"
+					}
+				}
+			],
 			"eyebrow": "Short label",
 			"heading": "A much longer heading that runs over several lines on a phone to show how the section holds it",
 			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should."
@@ -78,19 +255,59 @@
 	},
 	"japanese": {
 		"props": {
+			"manual": true,
+			"selection": [
+				{
+					"id": "article-1",
+					"title": "共同経営を始める前に",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/1"
+					},
+					"dateLabel": "2026年6月17日",
+					"category": "経営",
+					"byline": "業務改善チーム",
+					"excerpt": "最近の仕事を一つ取り上げ、どこで誰に引き継ぐのかを一緒に見直します。",
+					"image": {
+						"assetId": "@media:sign-half-painted",
+						"alt": "A sign painter has stopped halfway through a company name"
+					}
+				}
+			],
 			"eyebrow": "コラム",
 			"heading": "注目の記事",
 			"lead": "今月お読みいただきたい一本です。",
 			"readMoreLabel": "記事を読む"
-		}
+		},
+		"lang": "ja"
 	},
 	"rtl": {
 		"props": {
+			"manual": true,
+			"selection": [
+				{
+					"id": "article-1",
+					"title": "الخطوات الأولى نحو الشراكة",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/1"
+					},
+					"dateLabel": "١٧ يونيو ٢٠٢٦",
+					"category": "الممارسة",
+					"byline": "فريق الاستشارات",
+					"excerpt": "نراجع آخر طلب وصل إلى المكتب ونحدد مع الفريق الخطوات المهمة في تسليم العمل.",
+					"image": {
+						"assetId": "@media:sign-half-painted",
+						"alt": "A sign painter has stopped halfway through a company name"
+					}
+				}
+			],
 			"eyebrow": "رؤى",
 			"heading": "من الممارسة",
 			"lead": "مقال نراه جديرًا بوقتك هذا الشهر.",
 			"readMoreLabel": "اقرأ المقال"
-		}
+		},
+		"lang": "ar"
 	},
 	"no-entry": {
 		"props": {
@@ -105,6 +322,294 @@
 			"heading": "",
 			"lead": "",
 			"collection": "a-collection-with-nothing-in-it"
+		}
+	},
+	"missing-title": {
+		"props": {
+			"manual": true,
+			"selection": [
+				{
+					"id": "article-1",
+					"title": "",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/1"
+					},
+					"dateLabel": "17 June 2026",
+					"category": "Ownership",
+					"byline": "Nadia Okafor",
+					"excerpt": "When the founder asks a colleague to become a partner, who gets to decide what changes first?",
+					"image": {
+						"assetId": "@media:sign-half-painted",
+						"alt": "A sign painter has stopped halfway through a company name"
+					}
+				}
+			],
+			"readMoreLabel": "Read the interview"
+		}
+	},
+	"unlinked": {
+		"props": {
+			"manual": true,
+			"selection": [
+				{
+					"id": "article-1",
+					"title": "Putting a second name on the door",
+					"pageLink": {
+						"type": "none",
+						"target": ""
+					},
+					"dateLabel": "17 June 2026",
+					"category": "Ownership",
+					"byline": "Nadia Okafor",
+					"excerpt": "When the founder asks a colleague to become a partner, who gets to decide what changes first?",
+					"image": {
+						"assetId": "@media:sign-half-painted",
+						"alt": "A sign painter has stopped halfway through a company name"
+					}
+				}
+			],
+			"readMoreLabel": "Read the interview"
+		}
+	},
+	"empty-selection": {
+		"props": {
+			"manual": true,
+			"selection": []
+		}
+	},
+	"headline": {
+		"props": {
+			"manual": true,
+			"selection": [
+				{
+					"title": "Putting a second name on the door",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/1"
+					},
+					"id": "article-1"
+				}
+			],
+			"heading": "",
+			"eyebrow": "",
+			"lead": ""
+		}
+	},
+	"no-picture": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"manual": true,
+			"selection": [
+				{
+					"id": "article-1",
+					"title": "What happens to the day-to-day decisions of an organisation when two of its long-standing partners retire together?",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/1"
+					},
+					"dateLabel": "Spring and summer field notes, volume three",
+					"category": "Ownership, succession and the handover of responsibilities",
+					"byline": "Nadia Okafor and Tom Ashby with the operations team",
+					"excerpt": "Some decisions can wait until the next directors’ meeting. Others have to be made before the afternoon collection. Here is how to find out which decisions will be waiting for you on your first Monday.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			],
+			"readMoreLabel": "Read the interview"
+		}
+	},
+	"square": {
+		"variants": {
+			"tone": "muted",
+			"layout": "image-right"
+		},
+		"props": {
+			"manual": true,
+			"selection": [
+				{
+					"id": "article-3",
+					"title": "One drawing for three different teams",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/3"
+					},
+					"dateLabel": "12 June 2026",
+					"category": "Operations",
+					"byline": "Nadia Okafor",
+					"excerpt": "What the office expected to happen, what the workshop did and how the two came together.",
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "A meeting table with notebooks and a printed chart"
+					}
+				}
+			],
+			"imageShape": "1/1",
+			"readMoreLabel": "Read the interview"
+		}
+	},
+	"portrait": {
+		"variants": {
+			"tone": "default",
+			"layout": "image-left"
+		},
+		"props": {
+			"manual": true,
+			"selection": [
+				{
+					"id": "article-5",
+					"title": "The first week after a handover",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/5"
+					},
+					"dateLabel": "5 June 2026",
+					"category": "Interview",
+					"byline": "Nadia Okafor",
+					"excerpt": "A conversation about which decisions stay with the founder.",
+					"image": {
+						"assetId": "@media:p-nadia-okafor",
+						"alt": "Nadia Okafor"
+					}
+				}
+			],
+			"imageShape": "3/4",
+			"readMoreLabel": "Read the interview"
+		}
+	},
+	"whole-cover": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "standard"
+		},
+		"props": {
+			"manual": true,
+			"selection": [
+				{
+					"id": "article-6",
+					"title": "Keeping a record of every check",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/6"
+					},
+					"dateLabel": "2 June 2026",
+					"category": "Quality",
+					"byline": "Tom Ashby",
+					"excerpt": "Where the measurements go and who needs them next.",
+					"image": {
+						"assetId": "@media:inspection-bench",
+						"alt": "A machine checking a part on an inspection bench"
+					}
+				}
+			],
+			"heading": "A note from the workshop",
+			"imageShape": "original"
+		}
+	},
+	"text-only": {
+		"variants": {
+			"tone": "muted",
+			"layout": "text"
+		},
+		"props": {
+			"manual": true,
+			"selection": [
+				{
+					"id": "article-2",
+					"title": "Who sends the invoice when the bookkeeper is away?",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/2"
+					},
+					"dateLabel": "14 June 2026",
+					"category": "Finance",
+					"byline": "Tom Ashby",
+					"excerpt": "Walk through a recent job and find out which decisions have only one owner.",
+					"image": {
+						"assetId": "@media:chair-finance",
+						"alt": "An empty chair and a desk piled with invoices"
+					}
+				}
+			],
+			"heading": "In brief",
+			"showExcerpt": false,
+			"showDate": false,
+			"showCategories": false,
+			"showAuthor": false
+		}
+	},
+	"broad-copy": {
+		"variants": {
+			"layout": "image-right"
+		},
+		"props": {
+			"manual": true,
+			"selection": [
+				{
+					"id": "article-1",
+					"title": "What happens to the day-to-day decisions of an organisation when two of its long-standing partners retire together?",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/1"
+					},
+					"dateLabel": "Spring and summer field notes, volume three",
+					"category": "Ownership, succession and the handover of responsibilities",
+					"byline": "Nadia Okafor and Tom Ashby with the operations team",
+					"excerpt": "Some decisions can wait until the next directors’ meeting. Others have to be made before the afternoon collection. Here is how to find out which decisions will be waiting for you on your first Monday.",
+					"image": {
+						"assetId": "@media:sign-half-painted",
+						"alt": "A sign painter has stopped halfway through a company name"
+					}
+				}
+			],
+			"readMoreLabel": "Read the interview",
+			"imageShape": "4/3"
+		},
+		"overrides": {
+			"card": {
+				"base": {
+					"var:pictureShare": 4
+				}
+			}
+		}
+	},
+	"broad-cover": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"manual": true,
+			"selection": [
+				{
+					"id": "article-1",
+					"title": "What happens to the day-to-day decisions of an organisation when two of its long-standing partners retire together?",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/1"
+					},
+					"dateLabel": "Spring and summer field notes, volume three",
+					"category": "Ownership, succession and the handover of responsibilities",
+					"byline": "Nadia Okafor and Tom Ashby with the operations team",
+					"excerpt": "Some decisions can wait until the next directors’ meeting. Others have to be made before the afternoon collection. Here is how to find out which decisions will be waiting for you on your first Monday.",
+					"image": {
+						"assetId": "@media:sign-half-painted",
+						"alt": "A sign painter has stopped halfway through a company name"
+					}
+				}
+			],
+			"readMoreLabel": "Read the interview",
+			"imageShape": "16/9"
+		},
+		"overrides": {
+			"card": {
+				"base": {
+					"var:pictureShare": 8
+				}
+			}
 		}
 	}
 }

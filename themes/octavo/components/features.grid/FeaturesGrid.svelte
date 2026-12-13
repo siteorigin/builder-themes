@@ -18,8 +18,13 @@
 		headingLevel = 'h2',
 		lead = 'A small magazine keeps to a small shape. Every issue has the same six parts, in the same order.',
 		items,
+		markers = 'numbers',
+		imageShape = 'landscape',
+		showWholeImage = false,
 		variant_tone = 'default',
 		variant_layout = 'default',
+		so_editing,
+		so_eager = false,
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -30,8 +35,12 @@
 	} = $props();
 
 	/** Each note's title sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
+	const linked = (item) => has(item.linkLabel) && (has(item.link) || so_editing);
+	const written = (item) => has(item.title) || has(item.description) || linked(item);
+	const visible = (item) => written(item) || has(item.image);
+	const shown = $derived(Array.isArray(items) ? items.filter(visible) : []);
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) ? 1 : 0), 6)}`);
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t  ]*[–—-][ \t  ]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
@@ -39,40 +48,53 @@
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
-<section
-	class={['features', 'so-section', `features--tone-${variant_tone}`, `features--layout-${variant_layout}`, so_o?.root, className]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
->
-	<div class={['features__inner', so_o?.container]}>
-		{#if hasIntro}
-			<div class={['features__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="features__eyebrow">{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['features__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['features__lead', so_o?.lead]}>{lead}</p>{/if}
-			</div>
-		{/if}
-		{#if has(items)}
-			<ul class={['features__grid', so_o?.grid]}>
-				{#each items as item (item.id)}
-					<li class={['features__card', has(item.icon) && !has(item.image) && 'features__card--icon', so_o?.card, so_oi?.[item.id]?.card]}>
-						{#if has(item.image)}
-							<SoImage image={item.image} sizes="auto, 100vw" class={['features__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
-						{:else if has(item.icon)}
-							<SoIcon name={item.icon} class={['features__icon', so_o?.cardIcon]} />
+{#if hasIntro || shown.length || so_editing}
+	<section
+		class={['features', 'so-section', `features--tone-${variant_tone}`, `features--layout-${variant_layout}`, `features--shape-${imageShape}`, markers === 'none' && 'features--plain', showWholeImage && 'features--whole', so_o?.root, className]}
+		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	>
+		<div class={['features__inner', so_o?.container]}>
+			{#if hasIntro}
+				<div class={['features__intro', so_o?.intro]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['features__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['features__heading', so_o?.heading]}>{heading}</svelte:element>
+					{/if}
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['features__lead', so_o?.lead]}>{lead}</p>{/if}
+				</div>
+			{/if}
+			{#if shown.length}
+				<ul role="list" class={['features__grid', so_o?.grid]}>
+					{#each items as item (item.id)}
+						{#if visible(item)}
+							{@const icon = markers === 'auto' && has(item.icon) && !has(item.image)}
+							<li class={['features__card', icon && 'features__card--icon', so_o?.card, so_oi?.[item.id]?.card]}>
+								{#if has(item.image)}
+									<div class="features__frame">
+										<SoImage image={item.image} eager={so_eager && shown[0] === item} sizes={shown.length === 1 ? '100vw' : '(min-width: 48rem) 50vw, 100vw'} class={['features__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+									</div>
+								{:else if icon}
+									<span class={['features__icon', so_o?.cardIcon, so_oi?.[item.id]?.cardIcon]}>
+										<SoIcon name={item.icon} />
+									</span>
+								{/if}
+								{#if has(item.title)}
+									<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['features__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>
+								{/if}
+								{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['features__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>{/if}
+								{#if linked(item)}
+									<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class={['features__link', so_o?.link, so_oi?.[item.id]?.link]}>{item.linkLabel}</SoLink>
+								{/if}
+							</li>
 						{/if}
-						<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['features__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>
-						{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['features__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>{/if}
-						{#if has(item.linkLabel)}
-							<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="features__link">{item.linkLabel}</SoLink>
-						{/if}
-					</li>
-				{/each}
-			</ul>
-		{/if}
-	</div>
-</section>
+					{/each}
+				</ul>
+			{/if}
+		</div>
+	</section>
+{:else if so_id}
+	<span id={so_id}></span>
+{/if}
 
 <style>
 	/* Each tone paints its ground and sets the rule, muted-text and kicker colours the rest of the block reads. */
@@ -100,6 +122,8 @@
 
 	.features {
 		align-content: center;
+		container-type: inline-size;
+		overflow-wrap: anywhere;
 		padding-block: var(--so-space-section);
 	}
 	.features__inner {
@@ -152,6 +176,9 @@
 	}
 	.features__grid {
 		counter-reset: features;
+		list-style: none;
+		margin: 0;
+		padding: 0;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		column-gap: var(--so-grid-gutter);
@@ -179,7 +206,7 @@
 		font-variant-numeric: tabular-nums;
 		color: var(--features-muted);
 	}
-	:where(.features__card--icon) .features__title::before {
+	:where(.features__card--icon, .features--plain) .features__title::before {
 		content: none;
 	}
 	.features__title {
@@ -198,15 +225,20 @@
 		letter-spacing: var(--so-text-body-tracking);
 		max-width: 30em;
 	}
+	.features__frame {
+		inline-size: 100%;
+		overflow: hidden;
+		border-radius: var(--so-radius-sm);
+		margin-block-end: var(--so-space-xs);
+	}
 	:where(.features__card) :global(.features__image) {
+		display: block;
 		width: 100%;
 		height: auto;
 		aspect-ratio: 3 / 2;
-		margin-block-end: var(--so-space-xs);
 		object-fit: cover;
-		border-radius: var(--so-radius-sm);
 	}
-	:where(.features__card) :global(.features__icon) {
+	.features__icon {
 		width: 1.5rem;
 		height: 1.5rem;
 		margin-block-end: var(--so-space-xs);
@@ -217,39 +249,76 @@
 		display: inline-flex;
 		align-items: center;
 		min-height: 2.75rem;
+		max-inline-size: 100%;
 	}
 
-	@media (min-width: 768px) {
-		:where(.features--layout-default, .features--layout-four-columns) .features__grid {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-		:where(.features--layout-two-columns, .features--layout-sticky-split) .features__grid {
+	@container (min-width: 48rem) {
+		.features__grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
-	@media (min-width: 1024px) {
+	@container (min-width: 64rem) {
 		:where(.features--layout-default) .features__grid {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
 		:where(.features--layout-four-columns) .features__grid {
 			grid-template-columns: repeat(4, minmax(0, 1fr));
 		}
-		:where(.features--layout-sticky-split) .features__inner {
+		:where(.features--layout-sticky-split) .features__inner:where(:has(.features__intro + .features__grid)) {
 			--features-columns: max(2, var(--so-grid-columns));
 			--features-span: round(max(1, min(var(--features-columns) - 1, var(--features-columns) * var(--features-split) / 12)), 1);
 			--features-line: calc(var(--features-span) + 1);
 			grid-template-columns: repeat(var(--features-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 		}
-		:where(.features--layout-sticky-split) .features__intro {
+		:where(.features--layout-sticky-split) .features__intro:where(:not(:only-child)) {
 			grid-column: 1 / var(--features-line);
 			max-width: none;
 			position: sticky;
 			inset-block-start: calc(var(--so-header-offset, 0px) + var(--so-space-lg));
 			align-self: start;
 		}
-		:where(.features--layout-sticky-split) .features__grid {
+		:where(.features--layout-sticky-split) .features__grid:where(:not(:only-child)) {
 			grid-column: var(--features-line) / -1;
 		}
+	}
+
+	:where(.features--shape-portrait) :global(.features__image) {
+		aspect-ratio: 4 / 5;
+	}
+	:where(.features--shape-square) :global(.features__image) {
+		aspect-ratio: 1;
+	}
+	:where(.features--shape-wide) :global(.features__image) {
+		aspect-ratio: 16 / 9;
+	}
+	:where(.features--shape-original) :global(.features__image) {
+		aspect-ratio: auto;
+	}
+	:where(.features--whole) :global(.features__image) {
+		object-fit: contain;
+	}
+	@container (min-width: 48rem) {
+		.features__grid:where(:has(> :only-child)) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.features__frame:where(:only-child),
+		:where(.features__card:only-child) .features__frame {
+			max-inline-size: 38rem;
+		}
+	}
+	@container (min-width: 64rem) {
+		/* Short lists use all the available tracks without losing a reading measure. */
+		.features__grid:where(:has(> :nth-child(2):last-child)) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		:where(.features--layout-four-columns) .features__grid:where(:has(> :nth-child(3):last-child)) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+
+	:where(.features__icon) :global(svg) {
+		width: 100%;
+		height: 100%;
 	}
 </style>

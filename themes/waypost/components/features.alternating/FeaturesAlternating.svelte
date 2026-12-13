@@ -7,18 +7,25 @@
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
+	import SoAction from '../runtime/Action.svelte';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
 		eyebrow = '',
 		heading = 'Rooms and spaces worth a closer look',
 		headingLevel = 'h2',
-		lead = 'A few of the places guests spend most of their time at Alder House.',
+		lead = 'Look out over the river from the window seat or take the gravel path through the garden.',
 		items,
+		sequence = 'manual',
+		showNumbers = true,
+		showWhole = false,
+		enlarge = false,
+		stackPictures = false,
 		variant_tone = 'default',
 		variant_shape = 'default',
 		variant_layout = 'rows',
 		so_text,
+		so_editing,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -27,11 +34,23 @@
 		class: className = ''
 	} = $props();
 
-	/** Each row's title sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
+	const uid = $props.id();
+	const daylight = $derived(variant_layout === 'daylight');
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
-	/** Side by side: up to four in one row, more in even rows of three or four. */
-	const columns = $derived(!has(items) || items.length <= 4 ? Math.max(1, items?.length ?? 1) : items.length % 3 === 0 ? 3 : 4);
+	const level = $derived(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2));
+	const itemHeading = $derived(`h${Math.min(has(heading) ? level + 1 : level, 6)}`);
+	const linked = (item) => has(item.linkLabel) && (has(item.link) || so_editing);
+	const copy = (item) => has(item.eyebrow) || has(item.title) || has(item.text) || linked(item);
+	const rows = $derived((items ?? []).filter((item) => has(item.image) || copy(item)));
+	const pictures = $derived(rows.filter((item) => has(item.image) && copy(item)));
+	// Count the illustrated rows only. Removing a picture should leave the next pair on opposite sides.
+	function starts(item) {
+		if (sequence === 'manual') return item.side === 'start';
+		return pictures.indexOf(item) % 2 === (sequence === 'start' ? 0 : 1);
+	}
+	// Five places share two shelves of three and two, six make two even shelves.
+	const columns = $derived(rows.length === 5 ? 6 : rows.length === 6 ? 3 : rows.length);
+
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
@@ -40,63 +59,87 @@
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
-<section
-	class={['alternating', 'so-section', `alternating--tone-${variant_tone}`, `alternating--shape-${variant_shape}`, `alternating--layout-${variant_layout}`, so_o?.root, className]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
->
-	<div class={['alternating__inner', so_o?.container]}>
-		{#if hasIntro}
-			<div class={['alternating__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="alternating__eyebrow">{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['alternating__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['alternating__lead', so_o?.lead]}>{lead}</p>{/if}
-			</div>
-		{/if}
-		{#if has(items)}
-			<ul class={['alternating__rows', so_o?.rows]} style:--alt-columns={variant_layout === 'daylight' ? columns : undefined}>
-				{#each items as item (item.id)}
-					{@const pictureFirst = item.side === 'start'}
-					<li class={['alternating__row', `alternating__row--side-${pictureFirst ? 'start' : 'end'}`, !has(item.image) && 'alternating__row--bare', so_o?.row, so_oi?.[item.id]?.row]}>
-						{#if pictureFirst && has(item.image)}
-							{#if variant_layout === 'daylight'}
-								<div class={['alternating__crop', so_o?.rowImage, so_oi?.[item.id]?.rowImage]}>
-									<SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class="alternating__crop-image" />
-								</div>
-							{:else}
-								<SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
-							{/if}
+{#if hasIntro || rows.length || so_editing}
+	<section
+		class={[
+			'alternating', 'so-section', `alternating--tone-${variant_tone}`, `alternating--shape-${variant_shape}`,
+			`alternating--layout-${variant_layout}`, daylight && stackPictures && 'alternating--stack',
+			!daylight && showWhole && 'alternating--whole', !showNumbers && 'alternating--plain', so_o?.root, className
+		]}
+		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	>
+		<div class={['alternating__inner', so_o?.container]}>
+			{#if hasIntro}
+				<div class={['alternating__intro', so_o?.intro]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['alternating__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['alternating__heading', so_o?.heading]}>{heading}</svelte:element>
+					{/if}
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['alternating__lead', so_o?.lead]}>{lead}</p>{/if}
+				</div>
+			{/if}
+			{#if rows.length}
+				<ul
+					class={[
+						'alternating__rows', daylight && rows.length === 5 && 'alternating__rows--five',
+						daylight && !rows.some((item) => has(item.image)) && 'alternating__rows--text', so_o?.rows
+					]}
+					role="list" style:--alt-columns={daylight ? columns : undefined}
+				>
+					{#each items as item (item.id)}
+						{@const words = copy(item)}
+						{@const picture = has(item.image)}
+						{#if words || picture}
+							<li class={[
+								'alternating__row', starts(item) && 'alternating__row--start',
+								!picture && 'alternating__row--bare', !words && 'alternating__row--picture',
+								!picture && has(item.title) && has(item.text) && 'alternating__row--spread',
+								so_o?.row, so_oi?.[item.id]?.row
+							]}>
+								{#if picture}
+									{#if daylight}
+										<div class={['alternating__crop', so_o?.daylightImage, so_oi?.[item.id]?.daylightImage]}>
+											<SoAction mode={enlarge ? 'image' : 'none'} image={item.image} group={[uid, 'places']}>
+												<SoImage image={item.image} sizes="auto, 100vw" class="alternating__crop-image" />
+											</SoAction>
+										</div>
+									{:else}
+										<div class="alternating__photo">
+											<SoAction mode={enlarge ? 'image' : 'none'} image={item.image} group={[uid, 'places']}>
+												<div class="alternating__frame">
+													<SoImage image={item.image} sizes="auto, 100vw" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
+												</div>
+											</SoAction>
+										</div>
+									{/if}
+								{/if}
+								{#if words}
+									<div class={['alternating__copy', so_o?.rowCopy, so_oi?.[item.id]?.rowCopy]}>
+										{#if has(item.eyebrow)}<p data-so-text={so_text?.('items.eyebrow', item.id)} class={['alternating__row-eyebrow', so_o?.rowEyebrow, so_oi?.[item.id]?.rowEyebrow]}>{item.eyebrow}</p>{/if}
+										{#if has(item.title)}<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['alternating__title', so_o?.rowTitle, so_oi?.[item.id]?.rowTitle]}>{item.title}</svelte:element>{/if}
+										{#if has(item.text)}<p data-so-text={so_text?.('items.text', item.id)} class={['alternating__text', so_o?.rowText, so_oi?.[item.id]?.rowText]}>{@render prose(item.text)}</p>{/if}
+										{#if linked(item)}
+											<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="alternating__link">{item.linkLabel}</SoLink>
+										{/if}
+									</div>
+								{/if}
+							</li>
 						{/if}
-						<div class={['alternating__copy', so_o?.rowCopy, so_oi?.[item.id]?.rowCopy]}>
-							{#if has(item.eyebrow)}<p data-so-text={so_text?.('items.eyebrow', item.id)} class="alternating__row-eyebrow">{item.eyebrow}</p>{/if}
-							<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['alternating__title', so_o?.rowTitle, so_oi?.[item.id]?.rowTitle]}>{item.title}</svelte:element>
-							{#if has(item.text)}<p data-so-text={so_text?.('items.text', item.id)} class={['alternating__text', so_o?.rowText, so_oi?.[item.id]?.rowText]}>{@render prose(item.text)}</p>{/if}
-							{#if has(item.linkLabel)}
-								<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="alternating__link">{item.linkLabel}</SoLink>
-							{/if}
-						</div>
-						{#if !pictureFirst && has(item.image)}
-							{#if variant_layout === 'daylight'}
-								<div class={['alternating__crop', so_o?.rowImage, so_oi?.[item.id]?.rowImage]}>
-									<SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class="alternating__crop-image" />
-								</div>
-							{:else}
-								<SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
-							{/if}
-						{/if}
-					</li>
-				{/each}
-			</ul>
-		{/if}
-	</div>
-</section>
+					{/each}
+				</ul>
+			{/if}
+		</div>
+	</section>
+{:else if so_id}
+	<span id={so_id}></span>
+{/if}
 
 <style>
 	.alternating {
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 		align-content: center;
+		overflow-wrap: anywhere;
 		background: var(--so-color-background);
 		color: var(--so-color-text);
 		--alt-rule: var(--so-color-border);
@@ -123,6 +166,7 @@
 	}
 
 	.alternating__inner {
+		container: waypost-alternating / inline-size;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-2xl);
@@ -172,7 +216,7 @@
 		--alternating-daylight-height: 100;
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-3xl);
+		gap: var(--so-space-2xl);
 		margin: 0;
 		padding: 0;
 		list-style: none;
@@ -185,14 +229,25 @@
 		gap: var(--so-space-lg);
 		counter-increment: row;
 	}
-	:where(.alternating__row) :global(.alternating__picture) {
-		order: -1;
+	.alternating__row--picture {
+		counter-increment: none;
+	}
+	.alternating__photo {
+		min-inline-size: 0;
+	}
+	.alternating__frame {
+		overflow: clip;
+	}
+	:where(.alternating__frame) :global(.alternating__picture) {
 		display: block;
 		width: 100%;
 		min-width: 0;
 		height: auto;
 		aspect-ratio: var(--alt-ratio);
 		object-fit: cover;
+	}
+	:where(.alternating--whole) :global(.alternating__picture) {
+		object-fit: contain;
 	}
 	.alternating__copy {
 		display: flex;
@@ -211,6 +266,9 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		font-variant-numeric: tabular-nums;
 		color: var(--alt-muted);
+	}
+	:where(.alternating--plain) .alternating__copy::before {
+		content: none;
 	}
 	.alternating__title {
 		max-width: 16em;
@@ -234,6 +292,7 @@
 		display: inline-flex;
 		align-items: center;
 		min-height: 44px;
+		max-inline-size: 100%;
 	}
 
 	/* Daylight: the parts of a day. The rows stand side by side, edge to edge, a tall picture over its words, and each
@@ -253,6 +312,14 @@
 		--day-1: color-mix(in srgb, var(--so-color-on-inverse) 14%, var(--so-color-inverse));
 		--day-2: color-mix(in srgb, var(--so-color-on-inverse) 9%, var(--so-color-inverse));
 		--day-3: color-mix(in srgb, var(--so-color-on-inverse) 5%, var(--so-color-inverse));
+	}
+	/* The ink must hold up on the first dark panel and the last panel of sand. */
+	:where(.alternating--layout-daylight) .alternating__row {
+		--alt-muted: color-mix(in srgb, var(--so-color-text) 84%, transparent);
+	}
+	:where(.alternating--layout-daylight.alternating--tone-inverse) .alternating__row {
+		--alt-muted: color-mix(in srgb, var(--so-color-on-inverse) 84%, transparent);
+		--alt-accent: var(--so-color-on-inverse);
 	}
 	.alternating__inner:where(.alternating--layout-daylight *) {
 		max-width: none;
@@ -283,7 +350,7 @@
 		display: grid;
 		grid-template-columns: calc(var(--alternating-daylight-width) * 1%) minmax(0, 1fr);
 		gap: 0;
-		min-height: 15rem;
+		min-block-size: 15rem;
 		background: var(--day-1);
 	}
 	.alternating__row:where(.alternating--layout-daylight *):where(:nth-child(2)) {
@@ -312,6 +379,11 @@
 		inline-size: 100%;
 		min-block-size: 0;
 		min-inline-size: 0;
+	}
+	:where(.alternating__crop) :global(.so-action--image) {
+		position: absolute;
+		inset: 0;
+		object-position: inherit;
 	}
 	:where(.alternating__crop) :global(.alternating__crop-image) {
 		position: absolute;
@@ -346,8 +418,40 @@
 		text-transform: none;
 	}
 
-	@media (min-width: 768px) {
-		.alternating__row {
+	:where(.alternating__row--picture) .alternating__crop {
+		grid-column: 1 / -1;
+	}
+	:where(.alternating--stack) .alternating__row {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	:where(.alternating--stack) .alternating__crop {
+		aspect-ratio: 3 / 2;
+	}
+	:where(.alternating--stack) .alternating__copy {
+		grid-column: 1;
+		grid-row: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+	.alternating__row--bare {
+		min-block-size: 0;
+	}
+	/* A short ribbon at large text sizes would leave a few letters per line. */
+	@container waypost-alternating (width < 19rem) {
+		:where(.alternating--layout-daylight) .alternating__row {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.alternating__crop {
+			aspect-ratio: 3 / 2;
+		}
+		:where(.alternating--layout-daylight) .alternating__copy {
+			grid-column: 1;
+			grid-row: auto;
+			padding-inline: var(--so-container-gutter);
+		}
+	}
+
+	@container waypost-alternating (min-width: 38rem) {
+		:where(.alternating--layout-rows) .alternating__row {
 			flex-direction: row;
 			align-items: flex-end;
 			gap: var(--so-space-2xl);
@@ -355,52 +459,38 @@
 		.alternating__copy {
 			flex: var(--alternating-split) 1 0;
 		}
-		:where(.alternating__row) :global(.alternating__picture) {
-			order: 0;
+		.alternating__photo {
+			order: 1;
 			flex: calc(12 - var(--alternating-split)) 1 0;
 		}
-		/* The picture first: it takes the start side and the copy follows. */
-		:where(.alternating__row--side-start) :global(.alternating__picture) {
+		:where(.alternating__row--start) .alternating__photo {
 			order: -1;
 		}
-		:where(.alternating__row--side-end) :global(.alternating__picture) {
-			order: 1;
-		}
-		/* No picture: a ruled text row, the title at the start and the text at the end. */
-		:where(.alternating__row--bare) .alternating__copy {
+		:where(.alternating--layout-rows .alternating__row--spread) .alternating__copy {
 			display: grid;
 			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-			grid-template-areas: 'num num' 'eyebrow eyebrow' 'title text';
 			column-gap: var(--so-space-2xl);
 			flex: 1 1 100%;
 		}
-		:where(.alternating__row--bare) .alternating__copy::before {
-			grid-area: num;
+		:where(.alternating__row--spread) .alternating__copy::before,
+		:where(.alternating__row--spread) .alternating__row-eyebrow {
+			grid-column: 1 / -1;
 		}
-		:where(.alternating__row--bare) .alternating__row-eyebrow {
-			grid-area: eyebrow;
-		}
-		:where(.alternating__row--bare) .alternating__title {
-			grid-area: title;
-		}
-		:where(.alternating__row--bare) .alternating__text {
-			grid-area: text;
+		:where(.alternating--layout-rows .alternating__row--spread) :global(.alternating__link) {
+			grid-column: 2;
+			justify-self: start;
 		}
 	}
 
-	@media (min-width: 768px) {
-		.alternating__row:where(.alternating--layout-daylight *) {
-			align-items: stretch;
-			gap: 0;
-		}
-	}
-	@media (min-width: 1024px) {
+	@container waypost-alternating (min-width: 64rem) {
 		.alternating__intro:where(.alternating--layout-daylight *) {
 			display: grid;
 			grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
 			align-items: end;
 			column-gap: var(--so-space-2xl);
 		}
+		:where(.alternating--layout-daylight .alternating__intro:not(:has(.alternating__lead))) .alternating__heading,
+		:where(.alternating--layout-daylight .alternating__intro:not(:has(.alternating__heading))) .alternating__lead,
 		.alternating__eyebrow:where(.alternating--layout-daylight *) {
 			grid-column: 1 / -1;
 		}
@@ -408,12 +498,24 @@
 			display: grid;
 			grid-template-columns: repeat(var(--alt-columns, 4), minmax(0, 1fr));
 		}
-		.alternating__row:where(.alternating--layout-daylight *):where(:nth-child(n)) {
+		:where(.alternating__rows--five) .alternating__row {
+			grid-column: span 2;
+		}
+		:where(.alternating__rows--five) .alternating__row:where(:nth-child(n + 4)) {
+			grid-column: span 3;
+		}
+		.alternating__row:where(.alternating--layout-daylight *) {
 			grid-template-columns: minmax(0, 1fr);
 			--daylight-photo-height: calc(clamp(24rem, 60svh, 38rem) * var(--alternating-daylight-height) / 100);
 			container-type: inline-size;
 			grid-template-rows: var(--daylight-photo-height) minmax(0, 1fr);
 			align-items: stretch;
+		}
+		:where(.alternating__rows--text) .alternating__row {
+			grid-template-rows: auto;
+		}
+		.alternating__crop {
+			aspect-ratio: auto;
 		}
 		@supports (aspect-ratio: calc(1px / 1px)) {
 			.alternating__row:where(.alternating--layout-daylight *):where(:not(.alternating__row--bare)) {
@@ -423,7 +525,11 @@
 				aspect-ratio: calc(100cqi / var(--daylight-photo-height));
 			}
 		}
-		.alternating__copy:where(.alternating--layout-daylight *):where(:nth-child(n)) {
+		:where(.alternating__row--picture) .alternating__crop {
+			align-self: stretch;
+			grid-row: 1 / -1;
+		}
+		.alternating__copy:where(.alternating--layout-daylight *) {
 			display: flex;
 			grid-column: 1;
 			grid-row: 2;
@@ -433,7 +539,7 @@
 			padding-inline-start: var(--so-container-gutter);
 		}
 		/* With no picture the words stand where it would be, at its foot. */
-		.alternating__copy:where(.alternating--layout-daylight .alternating__row--bare *):where(:nth-child(n)) {
+		.alternating__copy:where(.alternating--layout-daylight .alternating__row--bare *) {
 			grid-row: 1 / -1;
 			justify-content: center;
 		}

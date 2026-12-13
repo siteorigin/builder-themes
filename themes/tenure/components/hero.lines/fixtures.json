@@ -38,6 +38,10 @@
 				"type": "url",
 				"target": "https://example.com/"
 			}
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "inverse"
 		}
 	},
 	"settling": {
@@ -142,10 +146,331 @@
 					}
 				}
 			],
-			"note": ""
+			"note": "",
+			"heading": "When you need to make a claim"
 		},
 		"variants": {
 			"layout": "settling"
+		}
+	},
+	"six-lines": {
+		"variants": {
+			"layout": "settling",
+			"tone": "inverse"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"text": "We want to stay in our home.",
+					"name": "Later life",
+					"detail": "Who would you ask for help if your circumstances changed?",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/later-life"
+					}
+				},
+				{
+					"id": "item-2",
+					"text": "Keep the workshop open.",
+					"name": "The business",
+					"detail": "Decide who steps in while you are away.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/business"
+					}
+				},
+				{
+					"id": "item-3",
+					"text": "Share the family photographs.",
+					"name": "Personal wishes",
+					"detail": "Name someone who knows the stories behind each album."
+				},
+				{
+					"id": "item-4",
+					"text": "Remember our local theatre.",
+					"name": "Gifts",
+					"detail": "Bring its full name and address to the meeting."
+				},
+				{
+					"id": "item-5",
+					"text": "Give my sister the piano.",
+					"name": "Personal belongings",
+					"detail": "Write down the things that matter most."
+				},
+				{
+					"id": "item-6",
+					"text": "Call us once a year.",
+					"name": "Review",
+					"detail": "Keep a date in the diary to check your wishes.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/review"
+					}
+				}
+			],
+			"heading": "A family’s instructions in their own words",
+			"showBreadcrumbs": false,
+			"primaryLabel": "Arrange to meet us",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 9
+				}
+			},
+			"list": {
+				"base": {
+					"var:fall": 0.8
+				}
+			}
+		}
+	},
+	"annotations": {
+		"variants": {
+			"layout": "default",
+			"tone": "muted"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"text": "We want to stay in our home.",
+					"name": "Later life",
+					"detail": "Who would you ask for help if your circumstances changed?",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/later-life"
+					}
+				},
+				{
+					"id": "item-2",
+					"text": "Keep the workshop open.",
+					"name": "The business",
+					"detail": "Decide who steps in while you are away.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/business"
+					}
+				},
+				{
+					"id": "item-3",
+					"text": "Share the family photographs.",
+					"name": "Personal wishes",
+					"detail": "Name someone who knows the stories behind each album."
+				}
+			],
+			"heading": "In their own words",
+			"note": ""
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 6
+				}
+			},
+			"list": {
+				"base": {
+					"var:fall": 0.4
+				}
+			}
+		}
+	},
+	"without-details": {
+		"variants": {
+			"layout": "default",
+			"tone": "default"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-3",
+					"text": "Share the family photographs.",
+					"name": "Personal wishes",
+					"detail": "Name someone who knows the stories behind each album."
+				},
+				{
+					"id": "item-4",
+					"text": "Remember our local theatre.",
+					"name": "Gifts",
+					"detail": "Bring its full name and address to the meeting."
+				},
+				{
+					"id": "item-5",
+					"text": "Give my sister the piano.",
+					"name": "Personal belongings",
+					"detail": "Write down the things that matter most."
+				}
+			],
+			"showDetails": false,
+			"note": "",
+			"primaryLabel": "How to leave instructions",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/instructions"
+			}
+		}
+	},
+	"links-alone": {
+		"variants": {
+			"layout": "settling"
+		},
+		"props": {
+			"heading": "",
+			"note": "",
+			"items": [
+				{
+					"id": "item-1",
+					"text": "Speak to us.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				},
+				{
+					"id": "item-2",
+					"text": "Set a time and place to meet.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/office"
+					}
+				},
+				{
+					"id": "item-3",
+					"text": "Read about the first meeting.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/meeting"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 8
+				}
+			},
+			"list": {
+				"base": {
+					"var:fall": 0.3
+				}
+			}
+		}
+	},
+	"unfinished": {
+		"variants": {
+			"layout": "settling",
+			"tone": "default"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"text": " "
+				},
+				{
+					"id": "item-2",
+					"text": "First, call us.",
+					"detail": "The office can put you in touch with your adviser."
+				},
+				{
+					"id": "item-3",
+					"text": "",
+					"name": "Not a step",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				},
+				{
+					"id": "item-4",
+					"text": "We will call you back.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/office"
+					}
+				}
+			],
+			"heading": "Getting in touch",
+			"primaryLabel": "Arrange a meeting",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"note": ""
+		}
+	},
+	"one-long-line": {
+		"props": {
+			"heading": "",
+			"headingLevel": "h2",
+			"items": [
+				{
+					"id": "item-1",
+					"text": "Talk to everyone who will be affected before you decide what you want to happen.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			],
+			"note": "",
+			"showBreadcrumbs": false
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"variants": {
+			"tone": "inverse",
+			"layout": "settling"
+		},
+		"props": {
+			"heading": "من أين نبدأ؟",
+			"items": [
+				{
+					"id": "item-1",
+					"text": "نتحدّث أولاً عبر الهاتف.",
+					"name": "الاتصال الأول",
+					"detail": "نحدد معاً ما تريد مناقشته.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				},
+				{
+					"id": "item-2",
+					"text": "ثم نلتقي في المكتب.",
+					"name": "اللقاء التعريفي",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/office"
+					}
+				},
+				{
+					"id": "item-3",
+					"text": "نكتب ما اتفقنا عليه.",
+					"detail": "نرسل إليك ملخصاً لتراجعه."
+				}
+			],
+			"note": "يمكنك العودة إلينا في أي وقت.",
+			"primaryLabel": "اتصل بنا",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		}
+	},
+	"empty": {
+		"props": {
+			"items": [],
+			"heading": "",
+			"note": "",
+			"showBreadcrumbs": false
 		}
 	}
 }

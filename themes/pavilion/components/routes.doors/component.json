@@ -2,7 +2,7 @@
 	"componentId": "routes.doors",
 	"contractVersion": 1,
 	"name": "Open doors",
-	"description": "Two or three regular things to come to, each a doorway: a picture in a round arch standing on a step that says the day as large as a heading, the hours, what it is and one sentence. The list can be connected to a collection. For weekly gatherings, classes and opening sessions.",
+	"description": "One to four regular gatherings, each with a day, hours and a doorway. Link the whole door to its event. Morning and evening gives two gatherings a ground each and hangs a moon over the second.",
 	"category": "features",
 	"tags": [
 		"routes",
@@ -21,12 +21,13 @@
 			"type": "string",
 			"label": "Label above the heading",
 			"default": "",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Two ways in, every week",
+			"default": "This week at the hall",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -66,10 +67,31 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Come to either. Nobody needs to book.",
+			"default": "Tell us if you’re coming for lunch. For repairs, just bring your item.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
+		},
+		"showPictures": {
+			"type": "boolean",
+			"label": "Show pictures",
+			"default": true,
+			"description": "Fill the arches with pictures. Turn off to put the words on solid arches."
+		},
+		"showMoon": {
+			"type": "boolean",
+			"label": "Show the moon",
+			"default": true,
+			"description": "Draws a crescent over the second door in a pair.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "tone",
+						"equals": "hours"
+					}
+				}
+			]
 		},
 		"items": {
 			"type": "list",
@@ -83,20 +105,22 @@
 				"when": {
 					"type": "string",
 					"label": "When",
-					"default": "Every Sunday, 10:30 am to 11:45 am",
+					"default": "Wednesdays, 12:00–14:00",
 					"sampleDefault": true,
-					"description": "The day, a comma, then the hours. The day is set large."
+					"description": "A day and the hours, separated by a comma or a new line. Use a new line if the date itself has a comma.",
+					"multiline": true,
+					"maxLength": 100
 				},
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "Weekly gathering",
+					"default": "Shared table",
 					"sampleDefault": true
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
-					"default": "A shared time together, then tea and coffee.",
+					"default": "Meet at the long table for soup and bread. Come at 10:00 if you’d like to cook.",
 					"multiline": true,
 					"sampleDefault": true
 				},
@@ -122,9 +146,9 @@
 			"default": [
 				{
 					"id": "item-1",
-					"when": "Every Sunday, 10:30 am to 11:45 am",
-					"title": "Weekly gathering",
-					"description": "A shared time together, then tea and coffee.",
+					"when": "Wednesdays, 12:00–14:00",
+					"title": "Shared table",
+					"description": "Meet at the long table for soup and bread. Come at 10:00 if you’d like to cook.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -132,9 +156,9 @@
 				},
 				{
 					"id": "item-2",
-					"when": "Every Wednesday, 6:30 pm to 8:00 pm",
-					"title": "Midweek meal",
-					"description": "Supper at long tables, with time to talk.",
+					"when": "Thursdays, 18:00–20:30",
+					"title": "Repair workshop",
+					"description": "Bring one thing to fix and take a seat next to a volunteer at the bench.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -311,6 +335,14 @@
 				"maxWidth"
 			]
 		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -382,8 +414,11 @@
 			"nodeId": "picture",
 			"label": "Picture",
 			"styleControls": [
-				"objectFit",
-				"objectPosition"
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			],
 			"list": "items"
 		},
@@ -436,7 +471,7 @@
 			"default": "brand",
 			"options": {
 				"brand": {
-					"label": "Brand color"
+					"label": "Brand"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -447,5 +482,8 @@
 			}
 		}
 	},
-	"examples": []
+	"examples": [],
+	"clippedPictures": [
+		"picture"
+	]
 }

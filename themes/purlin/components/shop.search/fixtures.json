@@ -2,7 +2,8 @@
 	"long-copy": {
 		"props": {
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"headingLevel": "h1"
 		}
 	},
 	"own-labels": {
@@ -32,6 +33,65 @@
 		"props": {
 			"heading": "",
 			"lead": ""
+		}
+	},
+	"square": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"quickAdd": true,
+			"quickAddLabel": "Add to my order for workshop collection",
+			"shape": "square",
+			"showVendor": true,
+			"wholePicture": true
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "المنتجات",
+			"quickAdd": true,
+			"quickAddLabel": "أضف إلى السلة",
+			"shape": "wide",
+			"showBadge": true,
+			"label": "ابحث عن منتج"
+		}
+	},
+	"two-across": {
+		"props": {
+			"columns": "two-columns",
+			"shape": "wide",
+			"quickAdd": true
+		}
+	},
+	"four-across": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"columns": "four-columns",
+			"shape": "square",
+			"pageSize": 48
+		}
+	},
+	"suggestions": {
+		"variants": {
+			"tone": "muted",
+			"layout": "suggestions"
+		},
+		"props": {
+			"label": "Search by name or collection",
+			"placeholder": "Enter at least two letters"
+		}
+	},
+	"plain-results": {
+		"props": {
+			"showBadge": false,
+			"showVendor": true
 		}
 	}
 }

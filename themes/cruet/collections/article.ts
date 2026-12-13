@@ -7,9 +7,7 @@
  */
 import { tok } from '@catalogue/dsl';
 import { collectionLayout } from '@catalogue/content-dsl';
-
-/** A link that fills a 44px tap target (WCAG 2.5.5), its words centred in it, however short an author's link text makes it. */
-const TAP_TARGET = 'display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px';
+import { neighbours } from './parts';
 
 export const ARTICLE_LAYOUT = collectionLayout(
   {
@@ -21,12 +19,11 @@ export const ARTICLE_LAYOUT = collectionLayout(
     kind: 'editorial'
   },
   (b) => {
-    const column = (extra: Record<string, unknown> = {}) => ({ layout: 'stack', width: 'fill', maxWidth: tok('container.reading'), marginInline: 'auto', ...extra });
     // The title as every inner page of the theme has it, with the trail back to the collection's index.
     const intro = b.place('intro.page', { eyebrow: { $entry: 'categories' }, heading: { $entry: 'title' }, headingLevel: 'h1', lead: { $entry: 'excerpt' }, showBreadcrumbs: true, image: { $entry: 'featuredImage' } }, { variant: { tone: 'default', layout: 'centered' } });
-    const content = b.el('content', 'div', { name: 'Content', styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
-      b.el('column', 'div', { name: 'Reading column', styles: { base: column({ gap: tok('space.xl') }) } }, [
-        b.el('meta', 'p', { name: 'Date, author and reading time', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.md'), textStyle: tok('text.small'), color: tok('color.muted') } } }, [
+    const content = b.el('content', 'div', { name: 'Content', styles: { base: { paddingBlockEnd: tok('space.xl'), paddingInline: tok('container.gutter') } } }, [
+      b.el('column', 'div', { name: 'Reading column', styles: { base: { layout: 'stack', width: 'fill', maxWidth: tok('container.reading'), marginInline: 'auto', gap: tok('space.md') } } }, [
+        b.el('meta', 'p', { name: 'Date, author and reading time', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.md'), textStyle: tok('text.small'), color: tok('color.muted'), customCss: 'overflow-wrap: anywhere' } } }, [
           b.text('date', 'span', { $entry: 'publishedAt' }, { name: 'Date', datetime: { $entry: 'publishedAt' }, when: { $entry: 'publishedAt' } }),
           b.text('author', 'span', { $entry: 'author' }, { name: 'Author', when: { $entry: 'author' } }),
           // A short notice is not worth timing: the reading time shows from two minutes.
@@ -36,17 +33,6 @@ export const ARTICLE_LAYOUT = collectionLayout(
         b.rich('tags', { $entry: 'tags.links' }, { name: 'Tags', when: { $entry: 'tags.links' }, styles: { textStyle: tok('text.small'), color: tok('color.muted') } })
       ])
     ]);
-    const nav = b.el('more', 'nav', { name: 'Previous and next', ariaLabel: { $entry: 'entryNavLabel' }, collapseEmpty: true, styles: { base: { paddingBlock: tok('space.xl'), paddingInline: tok('container.gutter') } } }, [
-      b.el(
-        'more-row',
-        'div',
-        { name: 'Links', collapseEmpty: true, styles: { base: column({ layout: 'row', wrap: true, justify: 'space-between', gap: tok('space.lg'), paddingBlock: tok('space.lg'), borderBlockStart: tok('border.default') }) } },
-        [
-          b.link('prev', { $entry: 'prevEntry' }, { $entry: 'prevEntry.label' }, 'link', { name: 'Previous entry', when: { $entry: 'prevEntry' }, styles: { customCss: TAP_TARGET } }),
-          b.link('next', { $entry: 'nextEntry' }, { $entry: 'nextEntry.label' }, 'link', { name: 'Next entry', when: { $entry: 'nextEntry' }, styles: { customCss: TAP_TARGET } })
-        ]
-      )
-    ]);
-    return [b.el('article', 'article', { name: 'Article' }, [intro, content, nav])];
+    return [b.el('article', 'article', { name: 'Article' }, [intro, content, neighbours(b)])];
   }
 );

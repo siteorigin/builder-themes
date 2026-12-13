@@ -55,6 +55,24 @@ export const BRAMWELL_EXAMPLES: AiExample[] = [
     props: { eyebrow: 'Our approach', heading: 'How we work with you from the first call', lead: 'Four steps, the same for every matter, so you know what comes next.' }
   },
   {
+    id: 'brief-shortlist',
+    componentId: 'content.brief',
+    keywords: ['brief', 'prospectus', 'recruitment', 'shortlist', 'scope', 'facts', 'project', 'hiring'],
+    description: 'A hiring brief with a question for the employer and a short list of things to bring',
+    variants: { layout: 'band', tone: 'muted' },
+    props: {
+      eyebrow: 'Hiring brief',
+      reference: 'Role review',
+      heading: 'What will the new hire do in their first month?',
+      lead: 'Talk us through a week in the role. We use that account to draft the advert and agree what to look for in applications.',
+      facts: [
+        { label: 'Bring', value: 'The last job description, if there is one' },
+        { label: 'Invite', value: 'The person who will manage the role' },
+        { label: 'Decide', value: 'Which skills the team can teach on the job' }
+      ]
+    }
+  },
+  {
     id: 'features-service-index',
     componentId: 'features.grid',
     keywords: ['services', 'practice', 'areas', 'capabilities', 'offer', 'what', 'we', 'do', 'index', 'list', 'site', 'website'],
@@ -86,6 +104,27 @@ export const BRAMWELL_EXAMPLES: AiExample[] = [
         { title: 'A written plan', description: 'We set out what we recommend and why, and you decide what to take forward.', duration: '', outcome: 'A written plan with our reasons' },
         { title: 'Review', description: 'We meet at the intervals you choose and change the plan when your situation does.', duration: '', outcome: 'A plan kept up to date' }
       ]
+    }
+  },
+  {
+    id: 'fees-bookkeeping',
+    componentId: 'pricing.scope',
+    keywords: ['scope', 'included', 'exclusions', 'price', 'fees', 'extras', 'quote', 'accountant', 'bookkeeping'],
+    description: 'The work a monthly fee covers and the work that needs a separate quote',
+    variants: { layout: 'columns' },
+    props: {
+      eyebrow: 'Our fee',
+      heading: 'Monthly bookkeeping',
+      lead: 'We match the entries on your bank statement to the records in your books.',
+      fee: 'Agreed per month',
+      basis: 'We look at a typical month of transactions before we quote.',
+      included: [
+        { text: 'Matching receipts and payments' },
+        { text: 'A list of missing records' },
+        { text: 'A call to go through open questions' }
+      ],
+      extras: [{ text: 'Bringing earlier months up to date' }, { text: 'Moving to a new bookkeeping system' }],
+      note: 'If we find a gap in an earlier month, we ask before working on it.'
     }
   },
   {

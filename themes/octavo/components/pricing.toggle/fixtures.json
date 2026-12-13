@@ -55,7 +55,12 @@
 					"actionLabel": "A button with a longer label",
 					"actionLink": {
 						"type": "email",
-						"target": "hello@example.com"
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -82,7 +87,12 @@
 					"actionLabel": "Choose",
 					"actionLink": {
 						"type": "email",
-						"target": "hello@example.com"
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
 					}
 				}
 			]
@@ -115,7 +125,12 @@
 					"actionLabel": "Become a member",
 					"actionLink": {
 						"type": "email",
-						"target": "hello@example.com"
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
 					}
 				}
 			]
@@ -153,7 +168,12 @@
 					"actionLabel": "Choose",
 					"actionLink": {
 						"type": "email",
-						"target": "hello@example.com"
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -185,7 +205,12 @@
 					"actionLabel": "Choose",
 					"actionLink": {
 						"type": "email",
-						"target": "hello@example.com"
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -217,7 +242,12 @@
 					"actionLabel": "Choose",
 					"actionLink": {
 						"type": "email",
-						"target": "hello@example.com"
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -249,7 +279,12 @@
 					"actionLabel": "Choose",
 					"actionLink": {
 						"type": "email",
-						"target": "hello@example.com"
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -281,7 +316,12 @@
 					"actionLabel": "Choose",
 					"actionLink": {
 						"type": "email",
-						"target": "hello@example.com"
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -313,7 +353,12 @@
 					"actionLabel": "Choose",
 					"actionLink": {
 						"type": "email",
-						"target": "hello@example.com"
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
 					}
 				}
 			]
@@ -346,7 +391,12 @@
 					"actionLabel": "Start",
 					"actionLink": {
 						"type": "email",
-						"target": "hello@example.com"
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -373,7 +423,12 @@
 					"actionLabel": "Become a member",
 					"actionLink": {
 						"type": "email",
-						"target": "hello@example.com"
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
 					}
 				}
 			]
@@ -389,12 +444,6 @@
 		"props": {},
 		"variants": {
 			"tone": "muted"
-		}
-	},
-	"empty": {
-		"props": {
-			"lead": "",
-			"plans": []
 		}
 	},
 	"rtl": {
@@ -430,7 +479,12 @@
 					"actionLabel": "ابدأ",
 					"actionLink": {
 						"type": "email",
-						"target": "hello@example.com"
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -457,10 +511,3197 @@
 					"actionLabel": "كن عضواً",
 					"actionLink": {
 						"type": "email",
-						"target": "hello@example.com"
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
 					}
 				}
 			]
+		}
+	},
+	"intro-only": {
+		"props": {
+			"lead": "",
+			"plans": []
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"monthlyLabel": "",
+			"annualLabel": "",
+			"switchLabel": "",
+			"plans": []
+		}
+	},
+	"rows": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Reader",
+					"description": "Read everything online, and get the Friday letter if you want it.",
+					"badge": "",
+					"monthlyPrice": "Free",
+					"monthlyNote": "",
+					"annualPrice": "Free",
+					"annualNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Every article, free to read"
+									}
+								],
+								[
+									{
+										"text": "The full archive"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask for a reading list",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Member",
+					"description": "Print copies by post, and a say in what we cover next.",
+					"badge": "Recommended",
+					"monthlyPrice": "$6",
+					"monthlyNote": "per month",
+					"annualPrice": "$60",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Reader"
+									}
+								],
+								[
+									{
+										"text": "Four printed issues a year, posted to you"
+									}
+								],
+								[
+									{
+										"text": "A monthly letter from the editors"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Become a member",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Patron",
+					"description": "For readers who want to fund more of the reporting.",
+					"badge": "",
+					"monthlyPrice": "$18",
+					"monthlyNote": "per month",
+					"annualPrice": "$180",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Member"
+									}
+								],
+								[
+									{
+										"text": "Two extra copies of each issue to give away"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Become a patron",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "rows",
+			"ink": "second",
+			"tone": "default",
+			"billing": "monthly"
+		}
+	},
+	"row-only": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-2",
+					"name": "Member",
+					"description": "Print copies by post, and a say in what we cover next.",
+					"badge": "Recommended",
+					"monthlyPrice": "$6",
+					"monthlyNote": "per month",
+					"annualPrice": "$60",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Reader"
+									}
+								],
+								[
+									{
+										"text": "Four printed issues a year, posted to you"
+									}
+								],
+								[
+									{
+										"text": "A monthly letter from the editors"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Become a member",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "rows",
+			"ink": "first",
+			"tone": "default",
+			"billing": "monthly"
+		}
+	},
+	"pair": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Reader",
+					"description": "Read everything online, and get the Friday letter if you want it.",
+					"badge": "",
+					"monthlyPrice": "Free",
+					"monthlyNote": "",
+					"annualPrice": "Free",
+					"annualNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Every article, free to read"
+									}
+								],
+								[
+									{
+										"text": "The full archive"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask for a reading list",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Member",
+					"description": "Print copies by post, and a say in what we cover next.",
+					"badge": "Recommended",
+					"monthlyPrice": "$6",
+					"monthlyNote": "per month",
+					"annualPrice": "$60",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Reader"
+									}
+								],
+								[
+									{
+										"text": "Four printed issues a year, posted to you"
+									}
+								],
+								[
+									{
+										"text": "A monthly letter from the editors"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Become a member",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "columns",
+			"ink": "third",
+			"tone": "muted",
+			"billing": "monthly"
+		}
+	},
+	"one-item": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-2",
+					"name": "Member",
+					"description": "Print copies by post, and a say in what we cover next.",
+					"badge": "Recommended",
+					"monthlyPrice": "$6",
+					"monthlyNote": "per month",
+					"annualPrice": "$60",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Reader"
+									}
+								],
+								[
+									{
+										"text": "Four printed issues a year, posted to you"
+									}
+								],
+								[
+									{
+										"text": "A monthly letter from the editors"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Become a member",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "columns",
+			"ink": "third",
+			"tone": "default",
+			"billing": "monthly"
+		}
+	},
+	"four-columns": {
+		"props": {
+			"plans": [
+				{
+					"id": "level-0",
+					"name": "Reader",
+					"description": "Read everything online, and get the Friday letter if you want it.",
+					"badge": "",
+					"monthlyPrice": "Free",
+					"monthlyNote": "",
+					"annualPrice": "Free",
+					"annualNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Every article, free to read"
+									}
+								],
+								[
+									{
+										"text": "The full archive"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask for a reading list",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "level-1",
+					"name": "Member",
+					"description": "Print copies by post, and a say in what we cover next.",
+					"badge": "Print",
+					"monthlyPrice": "$6",
+					"monthlyNote": "per month",
+					"annualPrice": "$60",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Reader"
+									}
+								],
+								[
+									{
+										"text": "Four printed issues a year, posted to you"
+									}
+								],
+								[
+									{
+										"text": "A monthly letter from the editors"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Become a member",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "level-2",
+					"name": "Patron",
+					"description": "For readers who want to fund more of the reporting.",
+					"badge": "",
+					"monthlyPrice": "$18",
+					"monthlyNote": "per month",
+					"annualPrice": "$180",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Member"
+									}
+								],
+								[
+									{
+										"text": "Two extra copies of each issue to give away"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Become a patron",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "level-3",
+					"name": "Library",
+					"description": "Read everything online, and get the Friday letter if you want it.",
+					"badge": "",
+					"monthlyPrice": "Free",
+					"monthlyNote": "",
+					"annualPrice": "Free",
+					"annualNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Every article, free to read"
+									}
+								],
+								[
+									{
+										"text": "The full archive"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask for a reading list",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "columns",
+			"ink": "first",
+			"tone": "default",
+			"billing": "monthly"
+		}
+	},
+	"five-columns": {
+		"props": {
+			"plans": [
+				{
+					"id": "level-0",
+					"name": "Reader",
+					"description": "Read everything online, and get the Friday letter if you want it.",
+					"badge": "",
+					"monthlyPrice": "Free",
+					"monthlyNote": "",
+					"annualPrice": "Free",
+					"annualNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Every article, free to read"
+									}
+								],
+								[
+									{
+										"text": "The full archive"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask for a reading list",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "level-1",
+					"name": "Member",
+					"description": "Print copies by post, and a say in what we cover next.",
+					"badge": "Print",
+					"monthlyPrice": "$6",
+					"monthlyNote": "per month",
+					"annualPrice": "$60",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Reader"
+									}
+								],
+								[
+									{
+										"text": "Four printed issues a year, posted to you"
+									}
+								],
+								[
+									{
+										"text": "A monthly letter from the editors"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Become a member",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "level-2",
+					"name": "Patron",
+					"description": "For readers who want to fund more of the reporting.",
+					"badge": "",
+					"monthlyPrice": "$18",
+					"monthlyNote": "per month",
+					"annualPrice": "$180",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Member"
+									}
+								],
+								[
+									{
+										"text": "Two extra copies of each issue to give away"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Become a patron",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "level-3",
+					"name": "Library",
+					"description": "Read everything online, and get the Friday letter if you want it.",
+					"badge": "",
+					"monthlyPrice": "Free",
+					"monthlyNote": "",
+					"annualPrice": "Free",
+					"annualNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Every article, free to read"
+									}
+								],
+								[
+									{
+										"text": "The full archive"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask for a reading list",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "level-4",
+					"name": "Bookshop",
+					"description": "Print copies by post, and a say in what we cover next.",
+					"badge": "",
+					"monthlyPrice": "$6",
+					"monthlyNote": "per month",
+					"annualPrice": "$60",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Reader"
+									}
+								],
+								[
+									{
+										"text": "Four printed issues a year, posted to you"
+									}
+								],
+								[
+									{
+										"text": "A monthly letter from the editors"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Become a member",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "columns",
+			"ink": "first",
+			"tone": "default",
+			"billing": "monthly"
+		}
+	},
+	"six-rows": {
+		"props": {
+			"plans": [
+				{
+					"id": "level-0",
+					"name": "Reader",
+					"description": "Read everything online, and get the Friday letter if you want it.",
+					"badge": "",
+					"monthlyPrice": "Free",
+					"monthlyNote": "",
+					"annualPrice": "Free",
+					"annualNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Every article, free to read"
+									}
+								],
+								[
+									{
+										"text": "The full archive"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask for a reading list",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "level-1",
+					"name": "Member",
+					"description": "Print copies by post, and a say in what we cover next.",
+					"badge": "Print",
+					"monthlyPrice": "$6",
+					"monthlyNote": "per month",
+					"annualPrice": "$60",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Reader"
+									}
+								],
+								[
+									{
+										"text": "Four printed issues a year, posted to you"
+									}
+								],
+								[
+									{
+										"text": "A monthly letter from the editors"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Become a member",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "level-2",
+					"name": "Patron",
+					"description": "For readers who want to fund more of the reporting.",
+					"badge": "",
+					"monthlyPrice": "$18",
+					"monthlyNote": "per month",
+					"annualPrice": "$180",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Member"
+									}
+								],
+								[
+									{
+										"text": "Two extra copies of each issue to give away"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Become a patron",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "level-3",
+					"name": "Library",
+					"description": "Read everything online, and get the Friday letter if you want it.",
+					"badge": "",
+					"monthlyPrice": "Free",
+					"monthlyNote": "",
+					"annualPrice": "Free",
+					"annualNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Every article, free to read"
+									}
+								],
+								[
+									{
+										"text": "The full archive"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask for a reading list",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "level-4",
+					"name": "Bookshop",
+					"description": "Print copies by post, and a say in what we cover next.",
+					"badge": "",
+					"monthlyPrice": "$6",
+					"monthlyNote": "per month",
+					"annualPrice": "$60",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Reader"
+									}
+								],
+								[
+									{
+										"text": "Four printed issues a year, posted to you"
+									}
+								],
+								[
+									{
+										"text": "A monthly letter from the editors"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Become a member",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "level-5",
+					"name": "Classroom",
+					"description": "For readers who want to fund more of the reporting.",
+					"badge": "",
+					"monthlyPrice": "$18",
+					"monthlyNote": "per month",
+					"annualPrice": "$180",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Member"
+									}
+								],
+								[
+									{
+										"text": "Two extra copies of each issue to give away"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Become a patron",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "rows",
+			"ink": "third",
+			"tone": "inverse",
+			"billing": "monthly"
+		}
+	},
+	"no-heading": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Reader",
+					"description": "Read everything online, and get the Friday letter if you want it.",
+					"badge": "",
+					"monthlyPrice": "Free",
+					"monthlyNote": "",
+					"annualPrice": "Free",
+					"annualNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Every article, free to read"
+									}
+								],
+								[
+									{
+										"text": "The full archive"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask for a reading list",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Member",
+					"description": "Print copies by post, and a say in what we cover next.",
+					"badge": "Recommended",
+					"monthlyPrice": "$6",
+					"monthlyNote": "per month",
+					"annualPrice": "$60",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Reader"
+									}
+								],
+								[
+									{
+										"text": "Four printed issues a year, posted to you"
+									}
+								],
+								[
+									{
+										"text": "A monthly letter from the editors"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Become a member",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Patron",
+					"description": "For readers who want to fund more of the reporting.",
+					"badge": "",
+					"monthlyPrice": "$18",
+					"monthlyNote": "per month",
+					"annualPrice": "$180",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Member"
+									}
+								],
+								[
+									{
+										"text": "Two extra copies of each issue to give away"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Become a patron",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"layout": "columns",
+			"ink": "first",
+			"tone": "default",
+			"billing": "monthly"
+		}
+	},
+	"unlinked": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Reader",
+					"description": "Read everything online, and get the Friday letter if you want it.",
+					"badge": "",
+					"monthlyPrice": "Free",
+					"monthlyNote": "",
+					"annualPrice": "Free",
+					"annualNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Every article, free to read"
+									}
+								],
+								[
+									{
+										"text": "The full archive"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask for a reading list",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Member",
+					"description": "Print copies by post, and a say in what we cover next.",
+					"badge": "Recommended",
+					"monthlyPrice": "$6",
+					"monthlyNote": "per month",
+					"annualPrice": "$60",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Reader"
+									}
+								],
+								[
+									{
+										"text": "Four printed issues a year, posted to you"
+									}
+								],
+								[
+									{
+										"text": "A monthly letter from the editors"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Become a member",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Patron",
+					"description": "For readers who want to fund more of the reporting.",
+					"badge": "",
+					"monthlyPrice": "$18",
+					"monthlyNote": "per month",
+					"annualPrice": "$180",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Member"
+									}
+								],
+								[
+									{
+										"text": "Two extra copies of each issue to give away"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Become a patron",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "columns",
+			"ink": "first",
+			"tone": "default",
+			"billing": "monthly"
+		}
+	},
+	"blank-name": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Reader",
+					"description": "Read everything online, and get the Friday letter if you want it.",
+					"badge": "",
+					"monthlyPrice": "Free",
+					"monthlyNote": "",
+					"annualPrice": "Free",
+					"annualNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Every article, free to read"
+									}
+								],
+								[
+									{
+										"text": "The full archive"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask for a reading list",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "",
+					"description": "Print copies by post, and a say in what we cover next.",
+					"badge": "Recommended",
+					"monthlyPrice": "$6",
+					"monthlyNote": "per month",
+					"annualPrice": "$60",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Reader"
+									}
+								],
+								[
+									{
+										"text": "Four printed issues a year, posted to you"
+									}
+								],
+								[
+									{
+										"text": "A monthly letter from the editors"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Become a member",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Patron",
+					"description": "For readers who want to fund more of the reporting.",
+					"badge": "",
+					"monthlyPrice": "$18",
+					"monthlyNote": "per month",
+					"annualPrice": "$180",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Member"
+									}
+								],
+								[
+									{
+										"text": "Two extra copies of each issue to give away"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Become a patron",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "columns",
+			"ink": "first",
+			"tone": "default",
+			"billing": "monthly"
+		}
+	},
+	"blank-only": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-2",
+					"name": "",
+					"description": "Print copies by post, and a say in what we cover next.",
+					"badge": "Recommended",
+					"monthlyPrice": "$6",
+					"monthlyNote": "per month",
+					"annualPrice": "$60",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Reader"
+									}
+								],
+								[
+									{
+										"text": "Four printed issues a year, posted to you"
+									}
+								],
+								[
+									{
+										"text": "A monthly letter from the editors"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Become a member",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"layout": "columns",
+			"ink": "first",
+			"tone": "default",
+			"billing": "monthly"
+		}
+	},
+	"price-as-words": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-2",
+					"name": "Member",
+					"description": "Print copies by post, and a say in what we cover next.",
+					"badge": "Recommended",
+					"monthlyPrice": "$6",
+					"monthlyNote": "per month",
+					"annualPrice": "$60",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Reader"
+									}
+								],
+								[
+									{
+										"text": "Four printed issues a year, posted to you"
+									}
+								],
+								[
+									{
+										"text": "A monthly letter from the editors"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Become a member",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Patron",
+					"description": "For readers who want to fund more of the reporting.",
+					"badge": "",
+					"monthlyPrice": "Ask us",
+					"monthlyNote": "",
+					"annualPrice": "By arrangement",
+					"annualNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Member"
+									}
+								],
+								[
+									{
+										"text": "Two extra copies of each issue to give away"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Become a patron",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "columns",
+			"ink": "rule",
+			"tone": "inverse",
+			"billing": "monthly"
+		}
+	},
+	"multiple-labels": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Reader",
+					"description": "Read everything online, and get the Friday letter if you want it.",
+					"badge": "Overseas shipping included in the price",
+					"monthlyPrice": "Free",
+					"monthlyNote": "",
+					"annualPrice": "Free",
+					"annualNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Every article, free to read"
+									}
+								],
+								[
+									{
+										"text": "The full archive"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask for a reading list",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Member",
+					"description": "Print copies by post, and a say in what we cover next.",
+					"badge": "Overseas shipping included in the price",
+					"monthlyPrice": "$6",
+					"monthlyNote": "per month",
+					"annualPrice": "$60",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Reader"
+									}
+								],
+								[
+									{
+										"text": "Four printed issues a year, posted to you"
+									}
+								],
+								[
+									{
+										"text": "A monthly letter from the editors"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Become a member",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Patron",
+					"description": "For readers who want to fund more of the reporting.",
+					"badge": "Overseas shipping included in the price",
+					"monthlyPrice": "$18",
+					"monthlyNote": "per month",
+					"annualPrice": "$180",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Member"
+									}
+								],
+								[
+									{
+										"text": "Two extra copies of each issue to give away"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Become a patron",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "columns",
+			"ink": "second",
+			"tone": "default",
+			"billing": "monthly"
+		}
+	},
+	"notes-only": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-2",
+					"name": "Member",
+					"description": "Print copies by post, and a say in what we cover next.",
+					"badge": "Recommended",
+					"monthlyPrice": "",
+					"monthlyNote": "per month",
+					"annualPrice": "",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Reader"
+									}
+								],
+								[
+									{
+										"text": "Four printed issues a year, posted to you"
+									}
+								],
+								[
+									{
+										"text": "A monthly letter from the editors"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Become a member",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "columns",
+			"ink": "first",
+			"tone": "default",
+			"billing": "monthly"
+		}
+	},
+	"large": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Reader",
+					"description": "Read everything online, and get the Friday letter if you want it.",
+					"badge": "",
+					"monthlyPrice": "Free",
+					"monthlyNote": "",
+					"annualPrice": "Free",
+					"annualNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Every article, free to read"
+									}
+								],
+								[
+									{
+										"text": "The full archive"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask for a reading list",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Member",
+					"description": "Print copies by post, and a say in what we cover next.",
+					"badge": "Recommended",
+					"monthlyPrice": "$6",
+					"monthlyNote": "per month",
+					"annualPrice": "$60",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Reader"
+									}
+								],
+								[
+									{
+										"text": "Four printed issues a year, posted to you"
+									}
+								],
+								[
+									{
+										"text": "A monthly letter from the editors"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Become a member",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Patron",
+					"description": "For readers who want to fund more of the reporting.",
+					"badge": "",
+					"monthlyPrice": "$18",
+					"monthlyNote": "per month",
+					"annualPrice": "$180",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Member"
+									}
+								],
+								[
+									{
+										"text": "Two extra copies of each issue to give away"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Become a patron",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"actionStyle": "text"
+		},
+		"variants": {
+			"layout": "columns",
+			"ink": "first",
+			"tone": "default",
+			"billing": "monthly"
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:priceScale": 125
+				}
+			}
+		}
+	},
+	"compact": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Reader",
+					"description": "Read everything online, and get the Friday letter if you want it.",
+					"badge": "",
+					"monthlyPrice": "Free",
+					"monthlyNote": "",
+					"annualPrice": "Free",
+					"annualNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Every article, free to read"
+									}
+								],
+								[
+									{
+										"text": "The full archive"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask for a reading list",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Member",
+					"description": "Print copies by post, and a say in what we cover next.",
+					"badge": "Recommended",
+					"monthlyPrice": "$6",
+					"monthlyNote": "per month",
+					"annualPrice": "$60",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Reader"
+									}
+								],
+								[
+									{
+										"text": "Four printed issues a year, posted to you"
+									}
+								],
+								[
+									{
+										"text": "A monthly letter from the editors"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Become a member",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Patron",
+					"description": "For readers who want to fund more of the reporting.",
+					"badge": "",
+					"monthlyPrice": "$18",
+					"monthlyNote": "per month",
+					"annualPrice": "$180",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Member"
+									}
+								],
+								[
+									{
+										"text": "Two extra copies of each issue to give away"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Become a patron",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"actionStyle": "primary"
+		},
+		"variants": {
+			"layout": "rows",
+			"ink": "first",
+			"tone": "default",
+			"billing": "monthly"
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:priceScale": 65
+				}
+			}
+		}
+	},
+	"secondary": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Reader",
+					"description": "Read everything online, and get the Friday letter if you want it.",
+					"badge": "",
+					"monthlyPrice": "Free",
+					"monthlyNote": "",
+					"annualPrice": "Free",
+					"annualNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Every article, free to read"
+									}
+								],
+								[
+									{
+										"text": "The full archive"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask for a reading list",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Member",
+					"description": "Print copies by post, and a say in what we cover next.",
+					"badge": "Recommended",
+					"monthlyPrice": "$6",
+					"monthlyNote": "per month",
+					"annualPrice": "$60",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Reader"
+									}
+								],
+								[
+									{
+										"text": "Four printed issues a year, posted to you"
+									}
+								],
+								[
+									{
+										"text": "A monthly letter from the editors"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Become a member",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Patron",
+					"description": "For readers who want to fund more of the reporting.",
+					"badge": "",
+					"monthlyPrice": "$18",
+					"monthlyNote": "per month",
+					"annualPrice": "$180",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Member"
+									}
+								],
+								[
+									{
+										"text": "Two extra copies of each issue to give away"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Become a patron",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"actionStyle": "secondary"
+		},
+		"variants": {
+			"layout": "columns",
+			"ink": "first",
+			"tone": "muted",
+			"billing": "monthly"
+		}
+	},
+	"annual-first": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Reader",
+					"description": "Read everything online, and get the Friday letter if you want it.",
+					"badge": "",
+					"monthlyPrice": "Free",
+					"monthlyNote": "",
+					"annualPrice": "Free",
+					"annualNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Every article, free to read"
+									}
+								],
+								[
+									{
+										"text": "The full archive"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask for a reading list",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Member",
+					"description": "Print copies by post, and a say in what we cover next.",
+					"badge": "Recommended",
+					"monthlyPrice": "$6",
+					"monthlyNote": "per month",
+					"annualPrice": "$60",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Reader"
+									}
+								],
+								[
+									{
+										"text": "Four printed issues a year, posted to you"
+									}
+								],
+								[
+									{
+										"text": "A monthly letter from the editors"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join monthly",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join-monthly"
+					},
+					"annualActionLabel": "Join for a year",
+					"annualActionLink": {
+						"type": "url",
+						"target": "https://example.com/join-annual"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Patron",
+					"description": "For readers who want to fund more of the reporting.",
+					"badge": "",
+					"monthlyPrice": "",
+					"monthlyNote": "per month",
+					"annualPrice": "$180",
+					"annualNote": "Annual plan only",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Member"
+									}
+								],
+								[
+									{
+										"text": "Two extra copies of each issue to give away"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Become a patron",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "columns",
+			"ink": "second",
+			"tone": "default",
+			"billing": "annual"
+		}
+	},
+	"monthly-first": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Reader",
+					"description": "Read everything online, and get the Friday letter if you want it.",
+					"badge": "",
+					"monthlyPrice": "Free",
+					"monthlyNote": "",
+					"annualPrice": "Free",
+					"annualNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Every article, free to read"
+									}
+								],
+								[
+									{
+										"text": "The full archive"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask for a reading list",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Member",
+					"description": "Print copies by post, and a say in what we cover next.",
+					"badge": "Recommended",
+					"monthlyPrice": "$6",
+					"monthlyNote": "per month",
+					"annualPrice": "$60",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Reader"
+									}
+								],
+								[
+									{
+										"text": "Four printed issues a year, posted to you"
+									}
+								],
+								[
+									{
+										"text": "A monthly letter from the editors"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join monthly",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join-monthly"
+					},
+					"annualActionLabel": "Join for a year",
+					"annualActionLink": {
+						"type": "url",
+						"target": "https://example.com/join-annual"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Patron",
+					"description": "For readers who want to fund more of the reporting.",
+					"badge": "",
+					"monthlyPrice": "",
+					"monthlyNote": "per month",
+					"annualPrice": "$180",
+					"annualNote": "Annual plan only",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Member"
+									}
+								],
+								[
+									{
+										"text": "Two extra copies of each issue to give away"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Become a patron",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "columns",
+			"ink": "first",
+			"tone": "default",
+			"billing": "monthly"
+		}
+	},
+	"fixed": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Reader",
+					"description": "Read everything online, and get the Friday letter if you want it.",
+					"badge": "",
+					"monthlyPrice": "Free",
+					"monthlyNote": "",
+					"annualPrice": "Free",
+					"annualNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Every article, free to read"
+									}
+								],
+								[
+									{
+										"text": "The full archive"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask for a reading list",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "columns",
+			"ink": "first",
+			"tone": "default",
+			"billing": "monthly"
+		}
+	},
+	"two-offers": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Reader",
+					"description": "Read everything online, and get the Friday letter if you want it.",
+					"badge": "",
+					"monthlyPrice": "Free",
+					"monthlyNote": "",
+					"annualPrice": "Free",
+					"annualNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Every article, free to read"
+									}
+								],
+								[
+									{
+										"text": "The full archive"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask for a reading list",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Member",
+					"description": "Print copies by post, and a say in what we cover next.",
+					"badge": "Recommended",
+					"monthlyPrice": "$6",
+					"monthlyNote": "per month",
+					"annualPrice": "$60",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Reader"
+									}
+								],
+								[
+									{
+										"text": "Four printed issues a year, posted to you"
+									}
+								],
+								[
+									{
+										"text": "A monthly letter from the editors"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join monthly",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join-monthly"
+					},
+					"annualActionLabel": "Join for a year",
+					"annualActionLink": {
+						"type": "url",
+						"target": "https://example.com/join-annual"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Patron",
+					"description": "For readers who want to fund more of the reporting.",
+					"badge": "",
+					"monthlyPrice": "",
+					"monthlyNote": "per month",
+					"annualPrice": "$180",
+					"annualNote": "Annual plan only",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Member"
+									}
+								],
+								[
+									{
+										"text": "Two extra copies of each issue to give away"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Become a patron",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "columns",
+			"ink": "first",
+			"tone": "default",
+			"billing": "both"
+		}
+	},
+	"annual-only": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-3",
+					"name": "Patron",
+					"description": "For readers who want to fund more of the reporting.",
+					"badge": "",
+					"monthlyPrice": "",
+					"monthlyNote": "per month",
+					"annualPrice": "$180",
+					"annualNote": "Annual plan only",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Member"
+									}
+								],
+								[
+									{
+										"text": "Two extra copies of each issue to give away"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Become a patron",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "columns",
+			"ink": "first",
+			"tone": "default",
+			"billing": "monthly"
+		}
+	},
+	"monthly-only": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-2",
+					"name": "Member",
+					"description": "Print copies by post, and a say in what we cover next.",
+					"badge": "Recommended",
+					"monthlyPrice": "$6",
+					"monthlyNote": "Monthly plan only",
+					"annualPrice": "",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Reader"
+									}
+								],
+								[
+									{
+										"text": "Four printed issues a year, posted to you"
+									}
+								],
+								[
+									{
+										"text": "A monthly letter from the editors"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Become a member",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "columns",
+			"ink": "first",
+			"tone": "default",
+			"billing": "monthly"
+		}
+	},
+	"one-of-each": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-2",
+					"name": "Member",
+					"description": "Print copies by post, and a say in what we cover next.",
+					"badge": "Recommended",
+					"monthlyPrice": "$6",
+					"monthlyNote": "Monthly plan only",
+					"annualPrice": "",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Reader"
+									}
+								],
+								[
+									{
+										"text": "Four printed issues a year, posted to you"
+									}
+								],
+								[
+									{
+										"text": "A monthly letter from the editors"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Become a member",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Patron",
+					"description": "For readers who want to fund more of the reporting.",
+					"badge": "",
+					"monthlyPrice": "",
+					"monthlyNote": "per month",
+					"annualPrice": "$180",
+					"annualNote": "Annual plan only",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Member"
+									}
+								],
+								[
+									{
+										"text": "Two extra copies of each issue to give away"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Become a patron",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "columns",
+			"ink": "first",
+			"tone": "default",
+			"billing": "monthly"
+		}
+	},
+	"no-notes": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-2",
+					"name": "Member",
+					"description": "Print copies by post, and a say in what we cover next.",
+					"badge": "Recommended",
+					"monthlyPrice": "$6",
+					"monthlyNote": "",
+					"annualPrice": "$60",
+					"annualNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Reader"
+									}
+								],
+								[
+									{
+										"text": "Four printed issues a year, posted to you"
+									}
+								],
+								[
+									{
+										"text": "A monthly letter from the editors"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Become a member",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "columns",
+			"ink": "first",
+			"tone": "default",
+			"billing": "monthly"
+		}
+	},
+	"long-periods": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Reader",
+					"description": "Read everything online, and get the Friday letter if you want it.",
+					"badge": "",
+					"monthlyPrice": "Free",
+					"monthlyNote": "",
+					"annualPrice": "Free",
+					"annualNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Every article, free to read"
+									}
+								],
+								[
+									{
+										"text": "The full archive"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask for a reading list",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Member",
+					"description": "Print copies by post, and a say in what we cover next.",
+					"badge": "Recommended",
+					"monthlyPrice": "$6",
+					"monthlyNote": "per month",
+					"annualPrice": "$60",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Reader"
+									}
+								],
+								[
+									{
+										"text": "Four printed issues a year, posted to you"
+									}
+								],
+								[
+									{
+										"text": "A monthly letter from the editors"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Become a member",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Patron",
+					"description": "For readers who want to fund more of the reporting.",
+					"badge": "",
+					"monthlyPrice": "$18",
+					"monthlyNote": "per month",
+					"annualPrice": "$180",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Member"
+									}
+								],
+								[
+									{
+										"text": "Two extra copies of each issue to give away"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Become a patron",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"monthlyLabel": "Pay at the beginning of each calendar month",
+			"annualLabel": "Pay at the start of each membership year"
+		},
+		"variants": {
+			"layout": "columns",
+			"ink": "first",
+			"tone": "inverse",
+			"billing": "monthly"
+		}
+	},
+	"partial-action": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-2",
+					"name": "Member",
+					"description": "Print copies by post, and a say in what we cover next.",
+					"badge": "Recommended",
+					"monthlyPrice": "$6",
+					"monthlyNote": "per month",
+					"annualPrice": "$60",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Reader"
+									}
+								],
+								[
+									{
+										"text": "Four printed issues a year, posted to you"
+									}
+								],
+								[
+									{
+										"text": "A monthly letter from the editors"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join monthly",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join-monthly"
+					},
+					"annualActionLabel": "Join for a year",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "columns",
+			"ink": "first",
+			"tone": "default",
+			"billing": "monthly"
+		}
+	},
+	"missing-label": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-2",
+					"name": "Member",
+					"description": "Print copies by post, and a say in what we cover next.",
+					"badge": "Recommended",
+					"monthlyPrice": "$6",
+					"monthlyNote": "per month",
+					"annualPrice": "$60",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Reader"
+									}
+								],
+								[
+									{
+										"text": "Four printed issues a year, posted to you"
+									}
+								],
+								[
+									{
+										"text": "A monthly letter from the editors"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join monthly",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join-monthly"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "url",
+						"target": "https://example.com/join-annual"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "columns",
+			"ink": "first",
+			"tone": "default",
+			"billing": "monthly"
+		}
+	},
+	"no-action": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-2",
+					"name": "Member",
+					"description": "Print copies by post, and a say in what we cover next.",
+					"badge": "Recommended",
+					"monthlyPrice": "$6",
+					"monthlyNote": "per month",
+					"annualPrice": "$60",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Reader"
+									}
+								],
+								[
+									{
+										"text": "Four printed issues a year, posted to you"
+									}
+								],
+								[
+									{
+										"text": "A monthly letter from the editors"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join-monthly"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "url",
+						"target": "https://example.com/join-annual"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "columns",
+			"ink": "first",
+			"tone": "default",
+			"billing": "monthly"
+		}
+	},
+	"blank-switch": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Reader",
+					"description": "Read everything online, and get the Friday letter if you want it.",
+					"badge": "",
+					"monthlyPrice": "Free",
+					"monthlyNote": "",
+					"annualPrice": "Free",
+					"annualNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Every article, free to read"
+									}
+								],
+								[
+									{
+										"text": "The full archive"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask for a reading list",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Member",
+					"description": "Print copies by post, and a say in what we cover next.",
+					"badge": "Recommended",
+					"monthlyPrice": "$6",
+					"monthlyNote": "per month",
+					"annualPrice": "$60",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Reader"
+									}
+								],
+								[
+									{
+										"text": "Four printed issues a year, posted to you"
+									}
+								],
+								[
+									{
+										"text": "A monthly letter from the editors"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Become a member",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Patron",
+					"description": "For readers who want to fund more of the reporting.",
+					"badge": "",
+					"monthlyPrice": "$18",
+					"monthlyNote": "per month",
+					"annualPrice": "$180",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Member"
+									}
+								],
+								[
+									{
+										"text": "Two extra copies of each issue to give away"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Become a patron",
+					"actionLink": {
+						"type": "email",
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"monthlyLabel": "",
+			"annualLabel": "",
+			"switchLabel": ""
+		},
+		"variants": {
+			"layout": "columns",
+			"ink": "first",
+			"tone": "default",
+			"billing": "monthly"
 		}
 	}
 }

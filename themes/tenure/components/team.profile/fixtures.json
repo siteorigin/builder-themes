@@ -8,12 +8,12 @@
 			"primaryLabel": "Arrange a conversation with Eleanor",
 			"primaryLink": {
 				"type": "url",
-				"target": "#contact"
+				"target": "https://example.com/contact"
 			},
 			"secondaryLabel": "Retirement planning",
 			"secondaryLink": {
 				"type": "url",
-				"target": "#services"
+				"target": "https://example.com/services"
 			},
 			"body": [
 				{
@@ -36,8 +36,11 @@
 			"firmLabel": "The firm’s registration and complaints",
 			"firmLink": {
 				"type": "url",
-				"target": "#disclosures"
+				"target": "https://example.com/disclosures"
 			}
+		},
+		"variants": {
+			"tone": "default"
 		}
 	},
 	"no-portrait": {
@@ -49,12 +52,12 @@
 			"primaryLabel": "Arrange a conversation with Eleanor",
 			"primaryLink": {
 				"type": "url",
-				"target": "#contact"
+				"target": "https://example.com/contact"
 			},
 			"secondaryLabel": "Retirement planning",
 			"secondaryLink": {
 				"type": "url",
-				"target": "#services"
+				"target": "https://example.com/services"
 			},
 			"body": [
 				{
@@ -77,8 +80,11 @@
 			"firmLabel": "The firm’s registration and complaints",
 			"firmLink": {
 				"type": "url",
-				"target": "#disclosures"
+				"target": "https://example.com/disclosures"
 			}
+		},
+		"variants": {
+			"tone": "muted"
 		}
 	},
 	"sparse": {
@@ -115,12 +121,12 @@
 			"primaryLabel": "Arrange a conversation with Eleanor",
 			"primaryLink": {
 				"type": "url",
-				"target": "#contact"
+				"target": "https://example.com/contact"
 			},
 			"secondaryLabel": "Retirement planning",
 			"secondaryLink": {
 				"type": "url",
-				"target": "#services"
+				"target": "https://example.com/services"
 			},
 			"body": [
 				{
@@ -147,7 +153,7 @@
 			"firmLabel": "The firm’s registration and complaints",
 			"firmLink": {
 				"type": "url",
-				"target": "#disclosures"
+				"target": "https://example.com/disclosures"
 			},
 			"verifyLink": {
 				"type": "url",
@@ -155,6 +161,424 @@
 			},
 			"qualifications": "[Professional qualifications, a second qualification and a third, written out in full]",
 			"verifyLabel": "Check the public register"
+		}
+	},
+	"complete-ledger": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"portrait": {
+				"assetId": "@media:p-eleanor-harrow",
+				"alt": ""
+			},
+			"contacts": [
+				{
+					"id": "item-1",
+					"label": "Telephone",
+					"value": "+44 20 7946 0321",
+					"link": {
+						"type": "tel",
+						"target": "+442079460321"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Email",
+					"value": "office@example.com",
+					"link": {
+						"type": "email",
+						"target": "office@example.com"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Office",
+					"value": "12 High Street, London, by appointment"
+				},
+				{
+					"id": "item-4",
+					"label": "Enquiries about older plans",
+					"value": "pensions-and-retirement-planning@example.com",
+					"link": {
+						"type": "email",
+						"target": "pensions-and-retirement-planning@example.com"
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Working days",
+					"value": "Tuesday, Thursday and Friday"
+				},
+				{
+					"id": "item-6",
+					"label": "Call reception on",
+					"value": "+44 20 7946 0322",
+					"link": {
+						"type": "tel",
+						"target": "+442079460322"
+					}
+				}
+			],
+			"primaryLabel": "Meet Eleanor",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "What to bring",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/approach"
+			},
+			"firmLabel": "How the practice works",
+			"firmLink": {
+				"type": "url",
+				"target": "https://example.com/practice"
+			},
+			"verifyLabel": "Where to check the details",
+			"verifyLink": {
+				"type": "url",
+				"target": "https://example.com/disclosures"
+			},
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Eleanor meets families at home or in the office. She also runs our Friday meetings for new clients."
+						}
+					]
+				}
+			]
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:portraitRailScale": 125
+				}
+			}
+		}
+	},
+	"without-credentials": {
+		"props": {
+			"primaryLabel": "Arrange a conversation",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"portrait": {
+				"assetId": "@media:p-eleanor-harrow",
+				"alt": ""
+			},
+			"showCredentials": false,
+			"contacts": [
+				{
+					"id": "item-1",
+					"label": "Telephone",
+					"value": "+44 20 7946 0321",
+					"link": {
+						"type": "tel",
+						"target": "+442079460321"
+					}
+				}
+			],
+			"quote": "",
+			"showBreadcrumbs": false,
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Eleanor helps families choose a date to retire, with time to make other plans."
+						}
+					]
+				}
+			]
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:portraitRailScale": 70
+				}
+			}
+		}
+	},
+	"unlinked": {
+		"props": {
+			"showBreadcrumbs": false,
+			"eyebrow": "",
+			"lead": "",
+			"quote": "",
+			"contacts": [
+				{
+					"id": "item-1",
+					"label": "Office",
+					"value": "  ",
+					"link": {
+						"type": "tel",
+						"target": "+442079460321"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "",
+					"value": "Thursdays by appointment"
+				}
+			],
+			"body": [],
+			"qualifications": "",
+			"registration": "",
+			"primaryLabel": "Book a meeting",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLabel": "Our work",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"firmLabel": "About the practice",
+			"firmLink": {
+				"type": "none",
+				"target": ""
+			},
+			"verifyLabel": "Check details",
+			"verifyLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"name-alone": {
+		"props": {
+			"showBreadcrumbs": false,
+			"eyebrow": "",
+			"lead": "",
+			"quote": "",
+			"contacts": [],
+			"body": [],
+			"qualifications": "",
+			"registration": "",
+			"heading": "Ife"
+		}
+	},
+	"linked-button-alone": {
+		"props": {
+			"showBreadcrumbs": false,
+			"eyebrow": "",
+			"lead": "",
+			"quote": "",
+			"contacts": [],
+			"body": [],
+			"qualifications": "",
+			"registration": "",
+			"primaryLabel": "Arrange a conversation",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"portrait": {
+				"assetId": "@media:p-eleanor-harrow",
+				"alt": ""
+			}
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "سلمى عبد الرحمن",
+			"eyebrow": "شريكة في المكتب",
+			"lead": "التخطيط المالي للأسرة قبل التقاعد وبعده",
+			"quote": "أبدأ حديثنا دائماً بسؤال واحد. ما الذي يشغلك اليوم؟",
+			"contactLabel": "للتواصل",
+			"contacts": [
+				{
+					"id": "item-1",
+					"label": "الهاتف",
+					"value": "+44 20 7946 0321",
+					"link": {
+						"type": "tel",
+						"target": "+442079460321"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "البريد الإلكتروني",
+					"value": "office@example.com",
+					"link": {
+						"type": "email",
+						"target": "office@example.com"
+					}
+				}
+			],
+			"bodyLabel": "نبذة عن سلمى",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "تساعد سلمى أصحاب الأعمال على وضع خطة للتقاعد تناسب أسرتهم. تلتقي أولاً بكل فرد على حدة قبل أن تجمع الأسرة حول طاولة واحدة."
+						}
+					]
+				}
+			],
+			"registration": "",
+			"qualifications": "",
+			"primaryLabel": "اطلب موعداً مع سلمى",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "التخطيط للتقاعد",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			}
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:contactShare": 6
+				}
+			}
+		}
+	},
+	"wide-contact": {
+		"props": {
+			"showBreadcrumbs": false,
+			"eyebrow": "",
+			"lead": "",
+			"quote": "",
+			"contacts": [
+				{
+					"id": "item-1",
+					"label": "Telephone",
+					"value": "+44 20 7946 0321",
+					"link": {
+						"type": "tel",
+						"target": "+442079460321"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Email",
+					"value": "office@example.com",
+					"link": {
+						"type": "email",
+						"target": "office@example.com"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Office",
+					"value": "12 High Street, London, by appointment"
+				},
+				{
+					"id": "item-4",
+					"label": "Enquiries about older plans",
+					"value": "pensions-and-retirement-planning@example.com",
+					"link": {
+						"type": "email",
+						"target": "pensions-and-retirement-planning@example.com"
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Working days",
+					"value": "Tuesday, Thursday and Friday"
+				},
+				{
+					"id": "item-6",
+					"label": "Call reception on",
+					"value": "+44 20 7946 0322",
+					"link": {
+						"type": "tel",
+						"target": "+442079460322"
+					}
+				}
+			],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Alexandra works with families bringing the next generation into the business."
+						}
+					]
+				}
+			],
+			"qualifications": "",
+			"registration": "",
+			"heading": "Dr Alexandra Borthwick-Montgomery"
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:contactShare": 3
+				}
+			}
+		}
+	},
+	"no-name": {
+		"props": {
+			"showBreadcrumbs": false,
+			"eyebrow": "The planning team",
+			"lead": "",
+			"quote": "",
+			"contacts": [
+				{
+					"id": "item-2",
+					"label": "Email",
+					"value": "office@example.com",
+					"link": {
+						"type": "email",
+						"target": "office@example.com"
+					}
+				}
+			],
+			"body": [],
+			"qualifications": "",
+			"registration": "",
+			"heading": ""
+		}
+	},
+	"empty": {
+		"props": {
+			"showBreadcrumbs": false,
+			"eyebrow": "",
+			"lead": "",
+			"quote": "",
+			"contacts": [],
+			"body": [],
+			"qualifications": "",
+			"registration": "",
+			"heading": ""
+		}
+	},
+	"wide-portrait": {
+		"props": {
+			"portrait": {
+				"assetId": "@media:planner-welcome",
+				"alt": ""
+			},
+			"contacts": [],
+			"quote": "",
+			"heading": "Meet the practice",
+			"eyebrow": "Our office",
+			"lead": "We meet in the front room, on the ground floor.",
+			"qualifications": "",
+			"registration": ""
+		},
+		"overrides": {
+			"portrait": {
+				"base": {
+					"objectPosition": "70% 40%"
+				}
+			}
 		}
 	}
 }

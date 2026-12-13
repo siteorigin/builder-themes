@@ -5,19 +5,21 @@
 	 * The strong move: the figure is the headline of its own cell (the statistic style, tabular figures), with its unit
 	 * beside it and the label and context set small and muted beneath, the cells ruled by one hairline each. Four across
 	 * by default, three on request, or the heading beside two columns of figures. The reading order stays label, value,
-	 * context; the figure is shown first.
+	 * context. The figure is shown first unless the labels come above it.
 	 */
 	import { has } from '../runtime/util.js';
 
 	let {
 		eyebrow = 'The magazine in figures',
-		heading = 'A few facts about how we work',
+		heading = 'How we put an issue together',
 		headingLevel = 'h2',
 		lead = '',
 		items,
-		note = 'These are the magazine’s working numbers, not audience figures.',
+		labelsFirst = false,
+		note = 'From the production notes for the winter issue.',
 		variant_tone = 'default',
 		variant_layout = 'default',
+		so_editing,
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -26,43 +28,53 @@
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+	const figures = $derived(Array.isArray(items) && items.some((item) => has(item.value)));
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 </script>
 
-<section
-	class={['stats', 'so-section', `stats--tone-${variant_tone}`, `stats--layout-${variant_layout}`, so_o?.root, className]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
->
-	<div class={['stats__inner', so_o?.container]}>
-		{#if has(eyebrow) || has(heading) || has(lead)}
-			<div class={['stats__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="stats__eyebrow">{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['stats__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['stats__lead', so_o?.lead]}>{lead}</p>{/if}
-			</div>
-		{/if}
-		{#if has(items) || has(note)}
-			<div class={['stats__body', so_o?.body]}>
-				{#if has(items)}
-					<dl class={['stats__grid', so_o?.grid]}>
-						{#each items as item (item.id)}
-							<div class={['stats__figure', so_o?.figure, so_oi?.[item.id]?.figure]}>
-								<dt data-so-text={so_text?.('items.label', item.id)} class={['stats__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>
-								<dd class="stats__reading">
-									<span data-so-text={so_text?.('items.value', item.id)} class={['stats__value', so_o?.value, so_oi?.[item.id]?.value]}>{item.value}</span>
-									{#if has(item.unit)}<span data-so-text={so_text?.('items.unit', item.id)} class="stats__unit">{item.unit}</span>{/if}
-								</dd>
-								{#if has(item.context)}<dd data-so-text={so_text?.('items.context', item.id)} class={['stats__context', so_o?.context, so_oi?.[item.id]?.context]}>{item.context}</dd>{/if}
-							</div>
-						{/each}
-					</dl>
-				{/if}
-				{#if has(note)}<p data-so-text={so_text?.('note')} class={['stats__note', so_o?.note]}>{note}</p>{/if}
-			</div>
-		{/if}
-	</div>
-</section>
+{#if hasIntro || figures || has(note) || so_editing}
+	<section
+		class={['stats', 'so-section', `stats--tone-${variant_tone}`, `stats--layout-${variant_layout}`, labelsFirst && 'stats--labels-first', so_o?.root, className]}
+		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	>
+		<div class={['stats__inner', so_o?.container]}>
+			{#if hasIntro}
+				<div class={['stats__intro', so_o?.intro]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['stats__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['stats__heading', so_o?.heading]}>{heading}</svelte:element>
+					{/if}
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['stats__lead', so_o?.lead]}>{lead}</p>{/if}
+				</div>
+			{/if}
+			{#if figures || has(note)}
+				<div class={['stats__body', so_o?.body]}>
+					{#if figures}
+						<ul role="list" class={['stats__grid', so_o?.grid]}>
+							{#each items as item (item.id)}
+								{#if has(item.value)}
+									<li class={['stats__figure', `stats__figure--unit-${item.unitPosition ?? 'after'}`, so_o?.figure, so_oi?.[item.id]?.figure]}>
+										{#if has(item.label)}
+											<p data-so-text={so_text?.('items.label', item.id)} class={['stats__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</p>
+										{/if}
+										<p class="stats__reading">
+											<span data-so-text={so_text?.('items.value', item.id)} class={['stats__value', so_o?.value, so_oi?.[item.id]?.value]}><bdi>{item.value}</bdi></span>
+											{#if has(item.unit)}<span data-so-text={so_text?.('items.unit', item.id)} class={['stats__unit', so_o?.unit, so_oi?.[item.id]?.unit]}><bdi>{item.unit}</bdi></span>{/if}
+										</p>
+										{#if has(item.context)}<p data-so-text={so_text?.('items.context', item.id)} class={['stats__context', so_o?.context, so_oi?.[item.id]?.context]}>{item.context}</p>{/if}
+									</li>
+								{/if}
+							{/each}
+						</ul>
+					{/if}
+					{#if has(note)}<p data-so-text={so_text?.('note')} class={['stats__note', so_o?.note]}>{note}</p>{/if}
+				</div>
+			{/if}
+		</div>
+	</section>
+{:else if so_id}
+	<span id={so_id}></span>
+{/if}
 
 <style>
 	/* Each tone paints its ground and sets the rule, muted-text and kicker colours the rest of the block reads. */
@@ -89,6 +101,8 @@
 	}
 
 	.stats {
+		overflow-wrap: anywhere;
+		container-type: inline-size;
 		align-content: center;
 		padding-block: var(--so-space-section);
 	}
@@ -147,6 +161,9 @@
 	}
 	.stats__grid {
 		display: grid;
+		list-style: none;
+		margin: 0;
+		padding: 0;
 		grid-template-columns: minmax(0, 1fr);
 		column-gap: var(--so-grid-gutter);
 	}
@@ -165,7 +182,7 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-items: baseline;
-		column-gap: 0.2em;
+		column-gap: var(--so-space-xs);
 		margin: 0;
 	}
 	.stats__value {
@@ -215,12 +232,12 @@
 		color: var(--stats-muted);
 	}
 
-	@media (min-width: 768px) {
+	@container (min-width: 48rem) {
 		.stats__grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
-	@media (min-width: 1024px) {
+	@container (min-width: 64rem) {
 		:where(.stats--layout-default) .stats__grid {
 			grid-template-columns: repeat(4, minmax(0, 1fr));
 		}
@@ -239,6 +256,31 @@
 		}
 		:where(.stats--layout-split) .stats__body {
 			flex: calc(12 - var(--stats-split)) 1 0;
+		}
+	}
+
+	:where(.stats--labels-first) .stats__label {
+		order: 0;
+		margin-block: 0 var(--so-space-xs);
+	}
+	:where(.stats__figure--unit-before) .stats__unit {
+		order: -1;
+	}
+	:where(.stats__figure--unit-below) .stats__unit {
+		flex-basis: 100%;
+		margin-block-start: var(--so-space-2xs);
+	}
+	@container (min-width: 48rem) {
+		.stats__grid:where(:has(> :only-child)) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+	@container (min-width: 64rem) {
+		.stats__grid:where(:has(> :nth-child(2):last-child)) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		:where(.stats--layout-default) .stats__grid:where(:has(> :nth-child(3):last-child)) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
 	}
 </style>

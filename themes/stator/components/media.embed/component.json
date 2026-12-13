@@ -2,7 +2,7 @@
 	"componentId": "media.embed",
 	"contractVersion": 1,
 	"name": "Embed",
-	"description": "Content from another site in a sandboxed frame under an optional heading: a booking calendar (Cal.com, Calendly, Acuity, OpenTable), an audio player (Spotify, Bandcamp, Apple Podcasts) or a newsletter form. Paste its HTTPS address or embed code. Visitors see a Show button naming the content and its site; the content loads only when they press it, unless the placement loads it at once.",
+	"description": "Add a calendar, player or form from another site. Visitors can see who provides it before they choose to load it.",
 	"category": "media",
 	"tags": [
 		"embed",
@@ -77,12 +77,48 @@
 			"default": "",
 			"multiline": true
 		},
+		"introPosition": {
+			"type": "enum",
+			"label": "Introduction position",
+			"description": "On wide screens, align the introduction with the top or middle of the embed, or hold it below the site header while the section scrolls.",
+			"options": [
+				{
+					"value": "top",
+					"label": "At the top"
+				},
+				{
+					"value": "center",
+					"label": "In the middle"
+				},
+				{
+					"value": "sticky",
+					"label": "Keep in view"
+				}
+			],
+			"default": "top",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "media-start"
+					}
+				}
+			]
+		},
 		"url": {
 			"type": "string",
 			"label": "Embed address",
 			"default": "",
 			"maxLength": 4096,
-			"description": "The HTTPS address of the content, or the embed code its service gives you with one <iframe> in it: a Cal.com, Calendly or Acuity booking page, an OpenTable reservation, a Spotify, Bandcamp or Apple Podcasts player, a newsletter form. Only the address is used; no script from the code reaches your site."
+			"description": "Paste an HTTPS address or the single iframe supplied by your calendar, form or player. The frame uses only the address."
 		},
 		"title": {
 			"type": "string",
@@ -122,13 +158,31 @@
 			"min": 100,
 			"max": 1600,
 			"step": 10,
-			"description": "Used with Fixed height. Booking calendars usually need 600 to 700, audio players 150 to 380."
+			"description": "Try 600 to 700 for a booking calendar or 150 to 380 for a player. The prompt can grow to fit its title.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "size",
+						"equals": "fixed"
+					}
+				}
+			],
+			"conditionalDefaults": [
+				{
+					"when": {
+						"prop": "size",
+						"equals": "fixed"
+					},
+					"value": 640
+				}
+			]
 		},
 		"clickToLoad": {
 			"type": "boolean",
 			"label": "Load only when visitors press Show",
 			"default": true,
-			"description": "Visitors’ browsers load nothing from the content’s site until they press Show, so it learns nothing about visitors who don’t. Turn off to load it as the page opens."
+			"description": "Wait for the visitor to press Show before connecting to the other site. Turn this off to let the browser load the frame as the visitor reaches it."
 		}
 	},
 	"copyFields": [
@@ -184,7 +238,7 @@
 		},
 		"intro": {
 			"nodeId": "intro",
-			"label": "Intro",
+			"label": "Introduction",
 			"styleControls": [
 				"gap"
 			]
@@ -243,6 +297,22 @@
 		}
 	],
 	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Introduction first on wide screens"
+				},
+				"media-start": {
+					"label": "Embed first on wide screens"
+				},
+				"above": {
+					"label": "Introduction centred above"
+				}
+			}
+		},
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",
@@ -259,5 +329,119 @@
 				}
 			}
 		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"embed-section",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"embed-section__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"embed-section__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"embed-section__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"embed-section__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"embed-section__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.74
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }

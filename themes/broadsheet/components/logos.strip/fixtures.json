@@ -374,5 +374,2524 @@
 				}
 			}
 		}
+	},
+	"six": {
+		"props": {
+			"heading": "Stocked at",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Marginalia Books",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "The Lamplight Reading Room",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Halfpenny Lane Bookshop",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Ferryman & Daughters",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "The Long Table Reading Room",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "Market Books",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"speed": "standard",
+			"direction": "start"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "wrap"
+		}
+	},
+	"seven": {
+		"props": {
+			"heading": "Stocked at",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Marginalia Books",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "The Lamplight Reading Room",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Halfpenny Lane Bookshop",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Ferryman & Daughters",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "The Long Table Reading Room",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "Market Books",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"name": "East Quay Booksellers",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"speed": "standard",
+			"direction": "start"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "wrap"
+		}
+	},
+	"maximum": {
+		"props": {
+			"heading": "Stocked at",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Marginalia Books",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "The Lamplight Reading Room",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Halfpenny Lane Bookshop",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Ferryman & Daughters",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "The Long Table Reading Room",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "Market Books",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"name": "East Quay Booksellers",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-8",
+					"name": "Bookshop on the Hill",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-9",
+					"name": "Last Stop Books",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-10",
+					"name": "The Upper Gallery",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-11",
+					"name": "Blank Page",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-12",
+					"name": "Harrington Library",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"speed": "standard",
+			"direction": "start"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "wrap"
+		}
+	},
+	"maximum-narrow": {
+		"props": {
+			"heading": "Where to pick up a copy of the magazine and earlier issues",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "BooksQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "The Lamplight Reading Room",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Halfpenny Lane Bookshop",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Ferryman & Daughters",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "The Long Table Reading Room",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "Market Books",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"name": "East Quay Booksellers",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-8",
+					"name": "Bookshop on the Hill",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-9",
+					"name": "Last Stop Books",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-10",
+					"name": "The Upper Gallery",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-11",
+					"name": "Blank Page",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-12",
+					"name": "Harrington Library",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"speed": "standard",
+			"direction": "start"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "wrap"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "24rem"
+				}
+			}
+		}
+	},
+	"one-logo": {
+		"props": {
+			"heading": "The current issue",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Crossings",
+					"logo": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "Crossings"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"speed": "standard",
+			"direction": "start"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "ticker"
+		}
+	},
+	"two-logos": {
+		"props": {
+			"heading": "From the archive",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Departures",
+					"logo": {
+						"assetId": "@media:issue-13-cover",
+						"alt": "Departures"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Common ground",
+					"logo": {
+						"assetId": "@media:issue-12-cover",
+						"alt": "Common ground"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"speed": "standard",
+			"direction": "start"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "ticker"
+		}
+	},
+	"maximum-ticker": {
+		"props": {
+			"heading": "On the shelf",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Crossings",
+					"logo": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "Crossings"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Departures",
+					"logo": {
+						"assetId": "@media:issue-13-cover",
+						"alt": "Departures"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Common ground",
+					"logo": {
+						"assetId": "@media:issue-12-cover",
+						"alt": "Common ground"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "The winter number",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Letters from the printer",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "The waterfront issue",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"name": "Beyond the ring road",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-8",
+					"name": "The archive",
+					"logo": {
+						"assetId": "@media:review-shelf",
+						"alt": "The first fourteen issues on a shelf"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-9",
+					"name": "Marginalia Books",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-10",
+					"name": "The Lamplight Reading Room",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-11",
+					"name": "Halfpenny Lane Bookshop",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-12",
+					"name": "Ferryman & Daughters",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"speed": "standard",
+			"direction": "start"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "ticker"
+		}
+	},
+	"ticker-slow": {
+		"props": {
+			"heading": "On the shelf",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Crossings",
+					"logo": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "Crossings"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Departures",
+					"logo": {
+						"assetId": "@media:issue-13-cover",
+						"alt": "Departures"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Common ground",
+					"logo": {
+						"assetId": "@media:issue-12-cover",
+						"alt": "Common ground"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "The winter number",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Letters from the printer",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "The waterfront issue",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"name": "Beyond the ring road",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-8",
+					"name": "The archive",
+					"logo": {
+						"assetId": "@media:review-shelf",
+						"alt": "The first fourteen issues on a shelf"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-9",
+					"name": "Marginalia Books",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-10",
+					"name": "The Lamplight Reading Room",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-11",
+					"name": "Halfpenny Lane Bookshop",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-12",
+					"name": "Ferryman & Daughters",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"speed": "slow",
+			"direction": "end"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "ticker"
+		}
+	},
+	"ticker-reversed": {
+		"props": {
+			"heading": "On the shelf",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Crossings",
+					"logo": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "Crossings"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Departures",
+					"logo": {
+						"assetId": "@media:issue-13-cover",
+						"alt": "Departures"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Common ground",
+					"logo": {
+						"assetId": "@media:issue-12-cover",
+						"alt": "Common ground"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "The winter number",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Letters from the printer",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "The waterfront issue",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"name": "Beyond the ring road",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-8",
+					"name": "The archive",
+					"logo": {
+						"assetId": "@media:review-shelf",
+						"alt": "The first fourteen issues on a shelf"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-9",
+					"name": "Marginalia Books",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-10",
+					"name": "The Lamplight Reading Room",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-11",
+					"name": "Halfpenny Lane Bookshop",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-12",
+					"name": "Ferryman & Daughters",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"speed": "standard",
+			"direction": "end"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "ticker"
+		}
+	},
+	"rtl": {
+		"props": {
+			"heading": "متاح في المكتبات",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "المكتبة العامة",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "مكتبة المدينة",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "نادي القراءة باسم الميناء",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "مكتبة السوق",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "المكتبة الثقافية",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "نادي الكتب القديمة",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"name": "المكتبة الجامعية",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"speed": "standard",
+			"direction": "start"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "wrap"
+		},
+		"lang": "ar"
+	},
+	"rtl-ticker": {
+		"props": {
+			"heading": "المكتبات والأعداد",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "المكتبة العامة",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "مكتبة المدينة",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "جسور",
+					"logo": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "العدد الرابع عشر"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "نادي القراءة باسم الميناء",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "مكتبة السوق",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "المكتبة الثقافية",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"name": "نادي الكتب القديمة",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-8",
+					"name": "المكتبة الجامعية",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"speed": "standard",
+			"direction": "start"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "ticker"
+		},
+		"lang": "ar"
+	},
+	"rtl-end": {
+		"props": {
+			"heading": "المكتبات والأعداد",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "المكتبة العامة",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "مكتبة المدينة",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "جسور",
+					"logo": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "العدد الرابع عشر"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "نادي القراءة باسم الميناء",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "مكتبة السوق",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "المكتبة الثقافية",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"name": "نادي الكتب القديمة",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-8",
+					"name": "المكتبة الجامعية",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"speed": "slow",
+			"direction": "end"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "ticker"
+		},
+		"lang": "ar"
+	},
+	"no-label": {
+		"props": {
+			"heading": "",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Crossings",
+					"logo": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "Crossings"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Departures",
+					"logo": {
+						"assetId": "@media:issue-13-cover",
+						"alt": "Departures"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Common ground",
+					"logo": {
+						"assetId": "@media:issue-12-cover",
+						"alt": "Common ground"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "The winter number",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Letters from the printer",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "The waterfront issue",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"name": "Beyond the ring road",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-8",
+					"name": "The archive",
+					"logo": {
+						"assetId": "@media:review-shelf",
+						"alt": "The first fourteen issues on a shelf"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-9",
+					"name": "Marginalia Books",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-10",
+					"name": "The Lamplight Reading Room",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-11",
+					"name": "Halfpenny Lane Bookshop",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-12",
+					"name": "Ferryman & Daughters",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"speed": "standard",
+			"direction": "start"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "wrap"
+		}
+	},
+	"narrow-word": {
+		"props": {
+			"heading": "ShopsXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "BooksZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Crossings",
+					"logo": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "Crossings"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Departures",
+					"logo": {
+						"assetId": "@media:issue-13-cover",
+						"alt": "Departures"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Common ground",
+					"logo": {
+						"assetId": "@media:issue-12-cover",
+						"alt": "Common ground"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"speed": "standard",
+			"direction": "start"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "wrap"
+		}
+	},
+	"one-long": {
+		"props": {
+			"heading": "Stocked at",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "The very long and delightfully unabridged name of the only public reading room on the east side of the harbour",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"speed": "standard",
+			"direction": "start"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "wrap"
+		}
+	},
+	"blank-entries": {
+		"props": {
+			"heading": "Stocked at",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Market Books",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "  ",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Lamplight Reading Room",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"speed": "standard",
+			"direction": "start"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "wrap"
+		}
+	},
+	"no-entries": {
+		"props": {
+			"heading": "Stocked at",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "  ",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"speed": "standard",
+			"direction": "start"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "wrap"
+		}
+	},
+	"links": {
+		"props": {
+			"heading": "Stocked at",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Marginalia Books",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shops/1"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "The Lamplight Reading Room",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shops/2"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Halfpenny Lane Bookshop",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shops/3"
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Ferryman & Daughters",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shops/4"
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "The Long Table Reading Room",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shops/5"
+					}
+				}
+			],
+			"speed": "standard",
+			"direction": "start"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "wrap"
+		}
+	},
+	"linked-names": {
+		"props": {
+			"heading": "Stocked at",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Marginalia Books",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shops/1"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "The Lamplight Reading Room",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shops/2"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Halfpenny Lane Bookshop",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shops/3"
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Ferryman & Daughters",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shops/4"
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "The Long Table Reading Room",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shops/5"
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "Market Books",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shops/6"
+					}
+				},
+				{
+					"id": "item-7",
+					"name": "East Quay Booksellers",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shops/7"
+					}
+				},
+				{
+					"id": "item-8",
+					"name": "Bookshop on the Hill",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shops/8"
+					}
+				},
+				{
+					"id": "item-9",
+					"name": "Last Stop Books",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shops/9"
+					}
+				},
+				{
+					"id": "item-10",
+					"name": "The Upper Gallery",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shops/10"
+					}
+				},
+				{
+					"id": "item-11",
+					"name": "Blank Page",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shops/11"
+					}
+				},
+				{
+					"id": "item-12",
+					"name": "Harrington Library",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shops/12"
+					}
+				}
+			],
+			"speed": "standard",
+			"direction": "start"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "wrap"
+		}
+	},
+	"linked-pictures": {
+		"props": {
+			"heading": "Back issues",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Crossings",
+					"logo": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "Crossings"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/issue-14"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Departures",
+					"logo": {
+						"assetId": "@media:issue-13-cover",
+						"alt": "Departures"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/issue-13"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Common ground",
+					"logo": {
+						"assetId": "@media:issue-12-cover",
+						"alt": "Common ground"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/issue-12"
+					}
+				}
+			],
+			"speed": "standard",
+			"direction": "start"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "wrap"
+		},
+		"overrides": {
+			"row": {
+				"base": {
+					"var:height": 64
+				}
+			}
+		}
+	},
+	"linked-ticker": {
+		"props": {
+			"heading": "Books and bookshops",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Crossings",
+					"logo": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "Crossings"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/issue-14"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Departures",
+					"logo": {
+						"assetId": "@media:issue-13-cover",
+						"alt": "Departures"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/issue-13"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Common ground",
+					"logo": {
+						"assetId": "@media:issue-12-cover",
+						"alt": "Common ground"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/issue-12"
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Marginalia Books",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shops/1"
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "The Lamplight Reading Room",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shops/2"
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "Halfpenny Lane Bookshop",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shops/3"
+					}
+				},
+				{
+					"id": "item-7",
+					"name": "Ferryman & Daughters",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shops/4"
+					}
+				},
+				{
+					"id": "item-8",
+					"name": "The Long Table Reading Room",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shops/5"
+					}
+				},
+				{
+					"id": "item-9",
+					"name": "Market Books",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shops/6"
+					}
+				},
+				{
+					"id": "item-10",
+					"name": "East Quay Booksellers",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shops/7"
+					}
+				}
+			],
+			"speed": "standard",
+			"direction": "start"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "ticker"
+		}
+	},
+	"unnamed": {
+		"props": {
+			"heading": "Stocked at",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/no-name"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "",
+					"logo": {
+						"assetId": "@media:review-shelf",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/no-label"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "",
+					"logo": {
+						"assetId": "@media:issue-12-cover",
+						"alt": "Common ground"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/issue-12"
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Market Books",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/market"
+					}
+				}
+			],
+			"speed": "standard",
+			"direction": "start"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "wrap"
+		}
+	},
+	"linked-decorative": {
+		"props": {
+			"heading": "In print",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Crossings",
+					"logo": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "",
+						"decorative": true
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/issue-14"
+					}
+				}
+			],
+			"speed": "standard",
+			"direction": "start"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "wrap"
+		}
+	},
+	"tall-marks": {
+		"props": {
+			"heading": "From the archive",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Crossings",
+					"logo": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "Crossings"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Departures",
+					"logo": {
+						"assetId": "@media:issue-13-cover",
+						"alt": "Departures"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Common ground",
+					"logo": {
+						"assetId": "@media:issue-12-cover",
+						"alt": "Common ground"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"speed": "standard",
+			"direction": "start"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "wrap"
+		},
+		"overrides": {
+			"row": {
+				"base": {
+					"var:height": 64
+				}
+			}
+		}
+	},
+	"small-marks": {
+		"props": {
+			"heading": "On the shelf",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Crossings",
+					"logo": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "Crossings"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Departures",
+					"logo": {
+						"assetId": "@media:issue-13-cover",
+						"alt": "Departures"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Common ground",
+					"logo": {
+						"assetId": "@media:issue-12-cover",
+						"alt": "Common ground"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "The winter number",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Letters from the printer",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "The waterfront issue",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"name": "Beyond the ring road",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-8",
+					"name": "The archive",
+					"logo": {
+						"assetId": "@media:review-shelf",
+						"alt": "The first fourteen issues on a shelf"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-9",
+					"name": "Marginalia Books",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-10",
+					"name": "The Lamplight Reading Room",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-11",
+					"name": "Halfpenny Lane Bookshop",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-12",
+					"name": "Ferryman & Daughters",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"speed": "standard",
+			"direction": "start"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "ticker"
+		},
+		"overrides": {
+			"row": {
+				"base": {
+					"var:height": 20
+				}
+			}
+		}
+	},
+	"rtl-links": {
+		"props": {
+			"heading": "متاح في المكتبات",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "المكتبة العامة",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/library1"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "مكتبة المدينة",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/library2"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "نادي القراءة باسم الميناء",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/library3"
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "مكتبة السوق",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/library4"
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "المكتبة الثقافية",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/library5"
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "نادي الكتب القديمة",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/library6"
+					}
+				},
+				{
+					"id": "item-7",
+					"name": "المكتبة الجامعية",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/library7"
+					}
+				}
+			],
+			"speed": "standard",
+			"direction": "start"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "wrap"
+		},
+		"lang": "ar"
 	}
 }

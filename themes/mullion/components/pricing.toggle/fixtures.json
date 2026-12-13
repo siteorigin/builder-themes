@@ -466,5 +466,422 @@
 				}
 			}
 		}
+	},
+	"studio-days": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "Studio hire",
+			"lead": "A day includes an hour to set up and pack away.",
+			"monthlyLabel": "Half day",
+			"annualLabel": "Full day",
+			"switchLabel": "Time in the studio",
+			"initialPeriod": "annual",
+			"note": "Add the date you have in mind to your enquiry.",
+			"plans": [
+				{
+					"id": "north",
+					"name": "North window",
+					"description": "A high room on the first floor.",
+					"monthlyPrice": "£160",
+					"monthlyNote": "Up to four hours",
+					"annualPrice": "£280",
+					"annualNote": "Up to eight hours",
+					"features": [
+						"Window light",
+						"Painted grey floor"
+					],
+					"actionLabel": "Ask for dates",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/studio"
+					}
+				},
+				{
+					"id": "yard",
+					"name": "The yard",
+					"description": "Open to the sky.",
+					"monthlyPrice": "",
+					"monthlyNote": "Full days only",
+					"annualPrice": "£190",
+					"annualNote": "",
+					"features": [],
+					"actionLabel": "Ask about the yard",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/yard"
+					}
+				}
+			]
+		}
+	},
+	"together": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "together"
+		},
+		"props": {
+			"heading": "Studio hire",
+			"lead": "A day includes an hour to set up and pack away.",
+			"monthlyLabel": "Half day",
+			"annualLabel": "Full day",
+			"switchLabel": "Time in the studio",
+			"initialPeriod": "annual",
+			"note": "Add the date you have in mind to your enquiry.",
+			"plans": [
+				{
+					"id": "north",
+					"name": "North window",
+					"description": "A high room on the first floor.",
+					"monthlyPrice": "£160",
+					"monthlyNote": "Up to four hours",
+					"annualPrice": "£280",
+					"annualNote": "Up to eight hours",
+					"features": [
+						"Window light",
+						"Painted grey floor"
+					],
+					"actionLabel": "Ask for dates",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/studio"
+					}
+				},
+				{
+					"id": "yard",
+					"name": "The yard",
+					"description": "Open to the sky.",
+					"monthlyPrice": "",
+					"monthlyNote": "Full days only",
+					"annualPrice": "£190",
+					"annualNote": "",
+					"features": [],
+					"actionLabel": "Ask about the yard",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/yard"
+					}
+				}
+			]
+		}
+	},
+	"six-services": {
+		"props": {
+			"eyebrow": "Memberships",
+			"heading": "Train on your schedule",
+			"lead": "Pay month to month, or pay for the year and get two months free.",
+			"monthlyLabel": "Monthly",
+			"annualLabel": "Annual",
+			"switchLabel": "Billing period",
+			"plans": [
+				{
+					"name": "Off-peak",
+					"description": "Weekday daytime access for flexible schedules.",
+					"badge": "",
+					"monthlyPrice": "$29",
+					"monthlyNote": "per month",
+					"annualPrice": "$290",
+					"annualNote": "per year, billed once",
+					"features": [
+						"Gym floor 9am – 4pm",
+						"Two classes a week",
+						"Locker and towel"
+					],
+					"actionLabel": "Join off-peak",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/offpeak"
+					},
+					"id": "plan-1"
+				},
+				{
+					"name": "Anytime",
+					"description": "Every class and every hour we are open.",
+					"badge": "Recommended",
+					"monthlyPrice": "$49",
+					"monthlyNote": "per month",
+					"annualPrice": "$490",
+					"annualNote": "per year, billed once",
+					"features": [
+						"Open 5am – 11pm",
+						"Unlimited classes",
+						"One guest pass a month",
+						"Locker and towel"
+					],
+					"actionLabel": "Join anytime",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/anytime"
+					},
+					"id": "plan-2"
+				},
+				{
+					"name": "Coached",
+					"description": "Anytime access with a coach in your corner.",
+					"badge": "",
+					"monthlyPrice": "$119",
+					"monthlyNote": "per month",
+					"annualPrice": "$1,190",
+					"annualNote": "per year, billed once",
+					"features": [
+						"Everything in Anytime",
+						"Two personal sessions a month",
+						"A training plan reviewed monthly"
+					],
+					"actionLabel": "Meet a coach",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/coached"
+					},
+					"id": "plan-3"
+				},
+				{
+					"name": "Studio 1",
+					"description": "Weekday daytime access for flexible schedules.",
+					"badge": "",
+					"monthlyPrice": "$29",
+					"monthlyNote": "per month",
+					"annualPrice": "$290",
+					"annualNote": "per year, billed once",
+					"features": [
+						"Gym floor 9am – 4pm",
+						"Two classes a week",
+						"Locker and towel"
+					],
+					"actionLabel": "Join off-peak",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/offpeak"
+					},
+					"id": "plan-4"
+				},
+				{
+					"name": "Studio 2",
+					"description": "Every class and every hour we are open.",
+					"badge": "",
+					"monthlyPrice": "$49",
+					"monthlyNote": "per month",
+					"annualPrice": "$490",
+					"annualNote": "per year, billed once",
+					"features": [
+						"Open 5am – 11pm",
+						"Unlimited classes",
+						"One guest pass a month",
+						"Locker and towel"
+					],
+					"actionLabel": "Join anytime",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/anytime"
+					},
+					"id": "plan-5"
+				},
+				{
+					"name": "Studio 3",
+					"description": "Anytime access with a coach in your corner.",
+					"badge": "",
+					"monthlyPrice": "$119",
+					"monthlyNote": "per month",
+					"annualPrice": "$1,190",
+					"annualNote": "per year, billed once",
+					"features": [
+						"Everything in Anytime",
+						"Two personal sessions a month",
+						"A training plan reviewed monthly"
+					],
+					"actionLabel": "Meet a coach",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/coached"
+					},
+					"id": "plan-6"
+				}
+			]
+		}
+	},
+	"annual-alone": {
+		"props": {
+			"heading": "A year in pictures",
+			"lead": "",
+			"plans": [
+				{
+					"id": "seasons",
+					"name": "In four seasons",
+					"description": "A day on site in each season.",
+					"annualPrice": "£2,500",
+					"features": [],
+					"annualNote": "For the full year"
+				}
+			]
+		}
+	},
+	"cleared": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"plans": []
+		}
+	},
+	"one-service": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "Studio hire",
+			"lead": "A day includes an hour to set up and pack away.",
+			"monthlyLabel": "First half of the working day",
+			"annualLabel": "A full day with an assistant from the studio",
+			"switchLabel": "Time in the studio",
+			"initialPeriod": "annual",
+			"note": "Add the date you have in mind to your enquiry.",
+			"plans": [
+				{
+					"id": "north",
+					"name": "North window",
+					"description": "A high room on the first floor.",
+					"monthlyPrice": "£160",
+					"monthlyNote": "Up to four hours",
+					"annualPrice": "£280",
+					"annualNote": "Up to eight hours",
+					"features": [
+						"Window light",
+						"Painted grey floor"
+					],
+					"actionLabel": "Ask for dates",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/studio"
+					}
+				}
+			]
+		}
+	},
+	"no-rates": {
+		"props": {
+			"heading": "Day rates",
+			"lead": "",
+			"plans": [
+				{
+					"id": "one",
+					"name": "Location photography",
+					"monthlyPrice": "",
+					"annualPrice": "",
+					"features": [],
+					"actionLabel": "Discuss the brief",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/brief"
+					}
+				}
+			]
+		}
+	},
+	"blank-plan": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "Studio hire",
+			"lead": "A day includes an hour to set up and pack away.",
+			"monthlyLabel": "Half day",
+			"annualLabel": "Full day",
+			"switchLabel": "Time in the studio",
+			"initialPeriod": "annual",
+			"note": "Add the date you have in mind to your enquiry.",
+			"plans": [
+				{
+					"id": "north",
+					"name": "North window",
+					"description": "A high room on the first floor.",
+					"monthlyPrice": "£160",
+					"monthlyNote": "Up to four hours",
+					"annualPrice": "£280",
+					"annualNote": "Up to eight hours",
+					"features": [
+						"Window light",
+						"Painted grey floor"
+					],
+					"actionLabel": "Ask for dates",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/studio"
+					}
+				},
+				{
+					"id": "yard",
+					"name": "The yard",
+					"description": "Open to the sky.",
+					"monthlyPrice": "",
+					"monthlyNote": "",
+					"annualPrice": "£190",
+					"annualNote": "",
+					"features": [],
+					"actionLabel": "Ask about the yard",
+					"actionLink": {
+						"type": "none"
+					}
+				},
+				{
+					"id": "empty",
+					"name": "",
+					"features": []
+				}
+			]
+		}
+	},
+	"together-rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "العضويات",
+			"heading": "تدرّب في الوقت الذي يناسبك",
+			"lead": "ادفع شهريًا، أو ادفع للسنة واحصل على شهرين مجانًا.",
+			"monthlyLabel": "شهري",
+			"annualLabel": "سنوي",
+			"switchLabel": "فترة الدفع",
+			"plans": [
+				{
+					"name": "خارج الذروة",
+					"description": "دخول نهاري في أيام الأسبوع.",
+					"badge": "",
+					"monthlyPrice": "$29",
+					"monthlyNote": "شهريًا",
+					"annualPrice": "$290",
+					"annualNote": "سنويًا، دفعة واحدة",
+					"features": [
+						"صالة التمارين ٩ص – ٤م",
+						"حصتان أسبوعيًا"
+					],
+					"actionLabel": "اشترك",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/a"
+					}
+				},
+				{
+					"name": "في أي وقت",
+					"description": "كل الحصص وكل ساعات العمل.",
+					"badge": "نوصي بها",
+					"monthlyPrice": "$49",
+					"monthlyNote": "شهريًا",
+					"annualPrice": "$490",
+					"annualNote": "سنويًا، دفعة واحدة",
+					"features": [
+						"مفتوح ٥ص – ١١م",
+						"حصص غير محدودة",
+						"خزانة ومنشفة"
+					],
+					"actionLabel": "اشترك",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/b"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "together"
+		}
 	}
 }

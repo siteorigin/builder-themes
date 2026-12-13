@@ -442,7 +442,7 @@
 			},
 			"image": {
 				"assetId": "@media:flower-stall",
-				"alt": "A sample picture"
+				"alt": "Buckets of flowers on the pavement outside the green bakery doors"
 			}
 		},
 		"variants": {
@@ -481,6 +481,566 @@
 		},
 		"variants": {
 			"layout": "stall"
+		}
+	},
+	"street-rtl": {
+		"lang": "ar",
+		"variants": {
+			"layout": "stall",
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "بجانب بائع الزهور",
+			"addressHeading": "العنوان",
+			"address": "٩ شارع السوق\nالمدينة القديمة",
+			"addressLabel": "الاتجاهات والخريطة",
+			"addressNote": "المدخل بجوار المخبز.",
+			"addressLink": {
+				"type": "url",
+				"target": "https://example.com/map"
+			},
+			"hoursHeading": "ساعات العمل",
+			"hours": [
+				{
+					"id": "week",
+					"days": "من الثلاثاء إلى الأحد",
+					"time": "من الخامسة حتى العاشرة مساءً"
+				},
+				{
+					"id": "closed",
+					"days": "يوم الاثنين",
+					"time": "مغلق"
+				}
+			],
+			"hoursNote": "آخر طلب قبل الإغلاق بنصف ساعة.",
+			"contactHeading": "الحجز",
+			"contactText": "اتصل بنا لحجز طاولة.",
+			"phone": "+1 555 0142",
+			"phoneLink": {
+				"type": "tel",
+				"target": "+15550142"
+			},
+			"primaryLabel": "أرسل طلبك",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			},
+			"image": {
+				"assetId": "@media:flower-stall",
+				"alt": "مدخل المخبز بجوار بائع الزهور"
+			}
+		}
+	},
+	"street-photo": {
+		"variants": {
+			"layout": "stall"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "Beside the flower stall",
+			"addressHeading": "",
+			"address": "9 Cooper Street\nOld Market",
+			"addressNote": "The door is level with the pavement, and this end of the counter is lower.",
+			"addressLabel": "Get directions",
+			"addressLink": {
+				"type": "url",
+				"target": "https://example.com/map"
+			},
+			"hoursHeading": "",
+			"contactHeading": "",
+			"contactText": "Ring during opening hours.",
+			"phone": "+1 555 0177",
+			"phoneLink": {
+				"type": "tel",
+				"target": "+15550177"
+			},
+			"primaryLabel": "Order ahead",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/order"
+			},
+			"image": {
+				"assetId": "@media:upright-table",
+				"alt": "Guests sharing lunch at a green table"
+			},
+			"streetPhoto": true
+		}
+	},
+	"street-opaque": {
+		"variants": {
+			"layout": "stall"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"hours": [],
+			"address": "14 Juniper Lane",
+			"addressNote": "",
+			"primaryLabel": "",
+			"contactText": "",
+			"phone": "",
+			"addressLabel": "Get directions",
+			"addressLink": {
+				"type": "url",
+				"target": "https://example.com/map"
+			},
+			"image": {
+				"assetId": "@media:dish-pasta",
+				"alt": "Ribbons of pasta with tomato and fennel sauce"
+			}
+		}
+	},
+	"counter-rtl": {
+		"lang": "ar",
+		"variants": {
+			"layout": "counter"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "بجانب بائع الزهور",
+			"addressHeading": "العنوان",
+			"address": "٩ شارع السوق\nالمدينة القديمة",
+			"addressLabel": "الاتجاهات والخريطة",
+			"addressNote": "المدخل بجوار المخبز.",
+			"addressLink": {
+				"type": "url",
+				"target": "https://example.com/map"
+			},
+			"hoursHeading": "ساعات العمل",
+			"hours": [
+				{
+					"id": "week",
+					"days": "من الثلاثاء إلى الأحد",
+					"time": "من الخامسة حتى العاشرة مساءً"
+				},
+				{
+					"id": "closed",
+					"days": "يوم الاثنين",
+					"time": "مغلق"
+				}
+			],
+			"hoursNote": "آخر طلب قبل الإغلاق بنصف ساعة.",
+			"contactHeading": "الحجز",
+			"contactText": "اتصل بنا لحجز طاولة.",
+			"phone": "+1 555 0142",
+			"phoneLink": {
+				"type": "tel",
+				"target": "+15550142"
+			},
+			"primaryLabel": "أرسل طلبك",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			},
+			"image": {
+				"assetId": "@media:low-counter",
+				"alt": "منضدة مخبز عليها خبز وقهوة"
+			}
+		}
+	},
+	"phone-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"hours": [],
+			"address": "",
+			"addressNote": "",
+			"primaryLabel": "",
+			"contactText": "",
+			"phone": "+1 555 0142",
+			"phoneLink": {
+				"type": "none",
+				"target": ""
+			},
+			"contactHeading": "During service"
+		}
+	},
+	"no-destinations": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"hours": [],
+			"address": "14 Juniper Lane",
+			"addressNote": "",
+			"primaryLabel": "Request a table",
+			"contactText": "",
+			"phone": "",
+			"addressLabel": "Get directions",
+			"secondaryLabel": "Enquire about a room"
+		}
+	},
+	"secondary-only": {
+		"variants": {
+			"layout": "linen"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"hours": [],
+			"address": "",
+			"addressNote": "",
+			"primaryLabel": "",
+			"contactText": "",
+			"phone": "",
+			"contactHeading": "Private dining",
+			"secondaryLabel": "Ask about the room",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/room"
+			}
+		}
+	},
+	"no-details": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"hours": [],
+			"address": "",
+			"addressNote": "",
+			"primaryLabel": "",
+			"contactText": "",
+			"phone": ""
+		}
+	},
+	"full-week": {
+		"variants": {
+			"layout": "stop",
+			"tone": "inverse"
+		},
+		"props": {
+			"hours": [
+				{
+					"id": "day-0",
+					"days": "Monday",
+					"time": "Closed"
+				},
+				{
+					"id": "day-1",
+					"days": "Tuesday",
+					"time": "5 pm to 10 pm"
+				},
+				{
+					"id": "day-2",
+					"days": "Wednesday",
+					"time": "5 pm to 10 pm"
+				},
+				{
+					"id": "day-3",
+					"days": "Thursday",
+					"time": "5 pm to 10 pm"
+				},
+				{
+					"id": "day-4",
+					"days": "Friday",
+					"time": "5 pm to 11 pm"
+				},
+				{
+					"id": "day-5",
+					"days": "Saturday",
+					"time": "Noon to 11 pm"
+				},
+				{
+					"id": "day-6",
+					"days": "Sunday",
+					"time": "Noon to 8 pm"
+				},
+				{
+					"id": "day-7",
+					"days": "Market days",
+					"time": "From 10 am"
+				},
+				{
+					"id": "day-8",
+					"days": "Public holidays",
+					"time": "Call ahead"
+				},
+				{
+					"id": "day-9",
+					"days": "New Year’s Day",
+					"time": "Closed"
+				}
+			]
+		}
+	},
+	"one-day": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"hours": [
+				{
+					"id": "day-5",
+					"days": "Saturday",
+					"time": "Noon to 11 pm"
+				}
+			],
+			"address": "",
+			"addressNote": "",
+			"primaryLabel": "",
+			"contactText": "",
+			"phone": "",
+			"hoursHeading": "Next opening",
+			"hoursNote": "Last orders at ten."
+		}
+	},
+	"partly-cleared": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"hours": [
+				{
+					"id": "d1",
+					"days": "",
+					"time": ""
+				},
+				{
+					"id": "d2",
+					"days": "Weekends by appointment",
+					"time": ""
+				},
+				{
+					"id": "d3",
+					"days": "",
+					"time": "Phone before you set out."
+				}
+			],
+			"address": "",
+			"addressNote": "",
+			"primaryLabel": "",
+			"contactText": "",
+			"phone": "",
+			"hoursNote": ""
+		}
+	},
+	"bag-narrow": {
+		"variants": {
+			"layout": "bag"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "We can put a loaf by",
+			"contactHeading": "",
+			"contactText": "Two days’ notice for loaves and boxes, a week for a celebration cake. We reply to confirm.",
+			"phone": "+1 555 0177",
+			"phoneLink": {
+				"type": "tel",
+				"target": "+15550177"
+			},
+			"primaryLabel": "Order ahead",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/order"
+			},
+			"address": "9 Cooper Street\nOld Market",
+			"hoursHeading": "",
+			"image": {
+				"assetId": "@media:sourdough",
+				"alt": "A sourdough loaf cut open"
+			},
+			"hours": [
+				{
+					"id": "day-0",
+					"days": "Monday",
+					"time": "Closed"
+				},
+				{
+					"id": "day-1",
+					"days": "Tuesday",
+					"time": "5 pm to 10 pm"
+				},
+				{
+					"id": "day-2",
+					"days": "Wednesday",
+					"time": "5 pm to 10 pm"
+				},
+				{
+					"id": "day-3",
+					"days": "Thursday",
+					"time": "5 pm to 10 pm"
+				},
+				{
+					"id": "day-4",
+					"days": "Friday",
+					"time": "5 pm to 11 pm"
+				},
+				{
+					"id": "day-5",
+					"days": "Saturday",
+					"time": "Noon to 11 pm"
+				},
+				{
+					"id": "day-6",
+					"days": "Sunday",
+					"time": "Noon to 8 pm"
+				},
+				{
+					"id": "day-7",
+					"days": "Market days",
+					"time": "From 10 am"
+				},
+				{
+					"id": "day-8",
+					"days": "Public holidays",
+					"time": "Call ahead"
+				},
+				{
+					"id": "day-9",
+					"days": "New Year’s Day",
+					"time": "Closed"
+				}
+			]
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:bagWidth": 60
+				}
+			}
+		}
+	},
+	"bag-wide": {
+		"variants": {
+			"layout": "bag"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "We can put a loaf by",
+			"contactHeading": "",
+			"contactText": "Two days’ notice for loaves and boxes, a week for a celebration cake. We reply to confirm.",
+			"phone": "+1 555 0177",
+			"phoneLink": {
+				"type": "tel",
+				"target": "+15550177"
+			},
+			"primaryLabel": "Order ahead",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/order"
+			},
+			"address": "9 Cooper Street\nOld Market",
+			"hoursHeading": "",
+			"image": {
+				"assetId": "@media:sourdough",
+				"alt": "A sourdough loaf cut open"
+			},
+			"hours": [
+				{
+					"id": "day-0",
+					"days": "Monday",
+					"time": "Closed"
+				},
+				{
+					"id": "day-1",
+					"days": "Tuesday",
+					"time": "5 pm to 10 pm"
+				},
+				{
+					"id": "day-2",
+					"days": "Wednesday",
+					"time": "5 pm to 10 pm"
+				},
+				{
+					"id": "day-3",
+					"days": "Thursday",
+					"time": "5 pm to 10 pm"
+				},
+				{
+					"id": "day-4",
+					"days": "Friday",
+					"time": "5 pm to 11 pm"
+				},
+				{
+					"id": "day-5",
+					"days": "Saturday",
+					"time": "Noon to 11 pm"
+				},
+				{
+					"id": "day-6",
+					"days": "Sunday",
+					"time": "Noon to 8 pm"
+				},
+				{
+					"id": "day-7",
+					"days": "Market days",
+					"time": "From 10 am"
+				},
+				{
+					"id": "day-8",
+					"days": "Public holidays",
+					"time": "Call ahead"
+				},
+				{
+					"id": "day-9",
+					"days": "New Year’s Day",
+					"time": "Closed"
+				}
+			]
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:bagWidth": 140
+				}
+			}
+		}
+	},
+	"street-corner": {
+		"variants": {
+			"layout": "stall"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "On the corner",
+			"addressHeading": "",
+			"address": "14 Juniper Lane",
+			"addressNote": "The door is on the narrow side of the building, just past the bicycle hoops.",
+			"addressLabel": "Get directions",
+			"addressLink": {
+				"type": "url",
+				"target": "https://example.com/map"
+			},
+			"hoursHeading": "",
+			"contactHeading": "",
+			"contactText": "Ring during opening hours.",
+			"phone": "+1 555 0142",
+			"phoneLink": {
+				"type": "tel",
+				"target": "+15550142"
+			},
+			"primaryLabel": "Request a table",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/order"
+			},
+			"image": {
+				"assetId": "@media:street-corner",
+				"alt": "The open door on the narrow side of a red building, with two cycle stands around the corner"
+			},
+			"streetPhoto": true
+		}
+	},
+	"nested-facts": {
+		"props": {
+			"primaryLabel": "Reserve a table",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/reserve"
+			},
+			"phone": "+1 555 0142",
+			"phoneLink": {
+				"type": "tel",
+				"target": "+15550142"
+			},
+			"addressLabel": "Get directions",
+			"addressLink": {
+				"type": "url",
+				"target": "https://example.com/map"
+			},
+			"headingLevel": "h3",
+			"labelLevel": "h4"
 		}
 	}
 }

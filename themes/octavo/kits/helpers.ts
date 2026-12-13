@@ -1,4 +1,4 @@
-/** What Octavo's four kits share: links into a collection's term archives, and the masthead and colophon each kit hangs from. */
+/** What Octavo's kits share: links into a collection's term archives, and the masthead and colophon each kit hangs from. */
 import type { LinkValue } from '@shared/types';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import { collectionLink } from '@catalogue/content-dsl';

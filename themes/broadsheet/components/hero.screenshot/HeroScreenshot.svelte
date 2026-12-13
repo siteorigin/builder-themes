@@ -24,7 +24,8 @@
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
-		image = { src: null, alt: 'The archive page listing essays from the winter issue by department' },
+		image = { src: null, alt: '' },
+		fit,
 		frameTitle = 'The Lantern Review archive',
 		caption = 'Fig. 1. The archive, open at the winter issue (sample page).',
 		variant_tone = 'default',
@@ -39,6 +40,9 @@
 		so_eager = false,
 		class: className = ''
 	} = $props();
+
+	const pictureFit = $derived(fit ?? (variant_frame === 'window' ? 'whole' : 'crop'));
+	const hasCopy = $derived(has(heading) || has(eyebrow) || has(lead) || (has(primaryLabel) && has(primaryLink)) || (has(secondaryLabel) && has(secondaryLink)));
 </script>
 
 <section
@@ -48,7 +52,9 @@
 		`hero--tone-${variant_tone}`,
 		`hero--layout-${variant_layout}`,
 		`hero--frame-${variant_frame}`,
+		`hero--fit-${pictureFit}`,
 		so_editing && 'hero--editing',
+		!so_editing && !hasCopy && 'hero--picture-only',
 		so_o?.root,
 		className
 	]}
@@ -80,9 +86,11 @@
 		<figure class={['hero__figure', so_o?.figure]}>
 			<div class={['hero__frame', so_o?.frame]}>
 				{#if variant_frame === 'window' && has(frameTitle)}
-					<p data-so-text={so_text?.('frameTitle')} class="hero__frame-title">{frameTitle}</p>
+					<p data-so-text={so_text?.('frameTitle')} class={['hero__frame-title', so_o?.frameTitle]}>{frameTitle}</p>
 				{/if}
-				<SoImage {image} eager={so_eager} sizes="100vw" class={['hero__media', so_o?.media]} />
+				<div class="hero__shot">
+					<SoImage {image} eager={so_eager} sizes="100vw" class={['hero__media', so_o?.media]} />
+				</div>
 			</div>
 			{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['hero__caption', so_o?.caption]}>{caption}</figcaption>{/if}
 		</figure>
@@ -94,6 +102,7 @@
 	   the page has one section gap (REVIEW.md D1, D11). */
 	/* A taller minimum height (the Section's handle) centres the opening in it. */
 	.hero {
+		container: screenshot / inline-size;
 		align-content: center;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
@@ -112,6 +121,7 @@
 	 * of the width the copy takes beside the plate in the split introduction from desktop up, after the gap between
 	 * them: seven unless the owner drags it. */
 	.hero__container {
+		container: front-columns / inline-size;
 		--hero-split: 7;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
@@ -245,6 +255,10 @@
 	:where(.hero--tone-inverse) .hero__frame-title {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
+	/* Keep a zoomed picture out of the title strip. */
+	.hero__shot {
+		overflow: hidden;
+	}
 	/* A taller crop on a phone, around the picture's Image focus; 3:2 from 600 px. */
 	:where(.hero__frame) :global(.hero__media) {
 		width: 100%;
@@ -272,7 +286,7 @@
 		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
 
-	@media (min-width: 600px) {
+	@container screenshot (min-width: 34rem) {
 		.hero__actions {
 			flex-direction: row;
 			flex-wrap: wrap;
@@ -293,7 +307,7 @@
 	/* From desktop, the spread: seven parts of copy to five of plate by default, the copy's share taken of what the gap
 	 * leaves, and the plate's top level with the headline's. The copy lays its lines on the container's rows (a subgrid),
 	 * so the plate can start on the headline's row, below the kicker. */
-	@media (min-width: 1024px) {
+	@container screenshot (min-width: 58rem) {
 		.hero__container:where(:not(.hero--layout-centered *)) {
 			grid-template-columns: minmax(0, calc((100% - var(--so-space-3xl)) * var(--hero-split) / 12)) minmax(0, 1fr);
 			grid-template-rows: auto auto auto auto 1fr;
@@ -323,13 +337,17 @@
 	.hero__figure:where(:not(.hero--editing, .hero--editing *)):where(:has(:global(.so-img--placeholder))) {
 		display: none;
 	}
-	@media (min-width: 1024px) {
+	@container screenshot (min-width: 58rem) {
 		.hero__container:where(:not(.hero--editing, .hero--editing *)):where(:has(:global(.so-img--placeholder))) {
 			grid-template-columns: minmax(0, 1fr);
 		}
 	}
-	/* The window shows the whole page, letterboxed on the plate's tint; the plain frame keeps its focal crop. */
-	:where(.hero--frame-window .hero__frame) :global(.hero__media:where(:not(.so-img--placeholder))) {
+	/* A window starts with the whole page on the plate's tint. An owner can also show a tall page at its own ratio. */
+	:where(.hero--fit-whole) :global(.hero__media) {
+		object-fit: contain;
+	}
+	:where(.hero--fit-original) :global(.hero__media:where(:not(.so-img--placeholder))) {
+		aspect-ratio: auto;
 		object-fit: contain;
 	}
 	.hero__lead:where(.hero--layout-centered *) {
@@ -337,7 +355,7 @@
 	}
 	/* Centred on a phone, two actions share the row where both fit and stack at full width where they don't; one alone
 	 * keeps its own width (REVIEW.md D26). */
-	@media (max-width: 599.98px) {
+	@container screenshot (width < 34rem) {
 		.hero__lead {
 			text-wrap: balance;
 		}
@@ -353,5 +371,37 @@
 		:where(.hero--layout-centered .hero__actions) :global(.hero__action:where(:only-child)) {
 			flex: 0 1 auto;
 		}
+	}
+
+	/* The editor keeps a button with no destination selectable. A live page drops it and its gap. */
+	.hero__actions:where(:empty) {
+		display: none;
+	}
+	:where(.hero__content) > .hero__lead:where(:first-child),
+	:where(.hero__content) > .hero__actions:where(:first-child) {
+		margin-block-start: 0;
+	}
+
+	/* The inspector can make the column much narrower than the section on a large screen.
+	   Reunite the two sides before a headline or action is forced into a sliver. */
+	@container front-columns (width < 46rem) {
+		.hero__content {
+			display: flex;
+			grid-area: 1 / 1 / auto / -1;
+		}
+		.hero__figure {
+			grid-area: 2 / 1 / auto / -1;
+			margin-block-start: var(--so-space-2xl);
+		}
+	}
+	.hero__content:where(.hero--picture-only *) {
+		display: none;
+	}
+	.hero__figure:where(.hero--picture-only *) {
+		grid-area: 1 / 1 / auto / -1;
+		margin-block: 0;
+	}
+	.hero:where(.hero--picture-only):where(:has(:global(.so-img--placeholder))) {
+		display: none;
 	}
 </style>

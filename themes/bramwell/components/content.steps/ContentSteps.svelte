@@ -14,6 +14,7 @@
 		headingLevel = 'h2',
 		lead = 'Every engagement follows the same order, so you know what happens next and what you will have at each stage.',
 		steps,
+		timeWithoutOutcome = false,
 		durationLabel = 'Duration',
 		outcomeLabel = 'Outcome',
 		actionLabel = '',
@@ -34,8 +35,10 @@
 	/** Each step's title sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
-	/** A step with nothing to show (no title, description or outcome) takes no row, and no number. */
-	const shown = $derived(Array.isArray(steps) ? steps.filter((step) => has(step.title) || has(step.description) || has(step.outcome)) : []);
+	const hasAction = $derived(has(actionLabel) && (has(actionLink) || so_editing));
+	// By default the timing belongs to the outcome. Existing placements keep that pairing.
+	const hasDetails = (step) => has(step.outcome) || (timeWithoutOutcome && has(step.duration));
+	const shown = $derived(Array.isArray(steps) ? steps.filter((step) => has(step.title) || has(step.description) || hasDetails(step)) : []);
 	const pad = (n) => String(n).padStart(2, '0');
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
@@ -48,7 +51,7 @@
 {#snippet opening()}<p data-so-text={so_text?.('lead')} class={['steps__lead', so_o?.lead]}>{lead}</p>{/snippet}
 
 <!-- With nothing to list the section leaves the published page, heading and all; the editor keeps it to fill in. -->
-{#if shown.length > 0 || has(actionLabel) || so_editing}
+{#if shown.length > 0 || hasAction || so_editing}
 <section
 	class={['steps', 'so-section', `steps--tone-${variant_tone}`, `steps--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -56,7 +59,7 @@
 	<div class={['steps__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['steps__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="steps__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['steps__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if variant_layout === 'across' && has(heading) && has(lead)}
 					<!-- Side by side the heading and the lead each fill a share of the row, and keep their own measure inside it. -->
 					<div class={['steps__title-column', so_o?.titleColumn]}>{@render title()}</div>
@@ -73,7 +76,7 @@
 				{#each steps ?? [] as step (step.id)}
 					{#if shown.includes(step)}
 						{@const i = shown.indexOf(step)}
-						<li class={['steps__step', has(step.outcome) && 'steps__step--meta', so_o?.step, so_oi?.[step.id]?.step]} style:--step-at={variant_layout === 'stages' ? i : undefined}>
+						<li class={['steps__step', hasDetails(step) && 'steps__step--meta', so_o?.step, so_oi?.[step.id]?.step]} style:--step-at={variant_layout === 'stages' ? i : undefined}>
 							<span class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]} aria-hidden="true">{pad(i + 1)}</span>
 							{#if has(step.title)}
 								<svelte:element this={itemHeading} data-so-text={so_text?.('steps.title', step.id)} class={['steps__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</svelte:element>
@@ -81,16 +84,18 @@
 							{#if has(step.description)}
 								<p data-so-text={so_text?.('steps.description', step.id)} class={['steps__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{@render prose(step.description)}</p>
 							{/if}
-							{#if has(step.outcome)}
+							{#if hasDetails(step)}
 								<!-- A definition list while every shown value has its label. If an owner clears a label, the panel is plain
 								     rows instead, and each label still set stays beside its value. -->
 								{@const showDuration = has(step.duration)}
-								{@const labelled = has(outcomeLabel) && (!showDuration || has(durationLabel))}
+								{@const labelled = (!has(step.outcome) || has(outcomeLabel)) && (!showDuration || has(durationLabel))}
 								<svelte:element this={labelled ? 'dl' : 'div'} class={['steps__meta', so_o?.meta, so_oi?.[step.id]?.meta]}>
-									<div class="steps__meta-row">
-										{#if has(outcomeLabel)}<svelte:element this={labelled ? 'dt' : 'span'} data-so-text={so_text?.('outcomeLabel')} class="steps__meta-label">{outcomeLabel}</svelte:element>{/if}
-										<svelte:element this={labelled ? 'dd' : 'span'} data-so-text={so_text?.('steps.outcome', step.id)} class="steps__meta-value">{step.outcome}</svelte:element>
-									</div>
+									{#if has(step.outcome)}
+										<div class="steps__meta-row">
+											{#if has(outcomeLabel)}<svelte:element this={labelled ? 'dt' : 'span'} data-so-text={so_text?.('outcomeLabel')} class="steps__meta-label">{outcomeLabel}</svelte:element>{/if}
+											<svelte:element this={labelled ? 'dd' : 'span'} data-so-text={so_text?.('steps.outcome', step.id)} class="steps__meta-value">{step.outcome}</svelte:element>
+										</div>
+									{/if}
 									{#if showDuration}
 										<div class="steps__meta-row">
 											{#if has(durationLabel)}<svelte:element this={labelled ? 'dt' : 'span'} data-so-text={so_text?.('durationLabel')} class="steps__meta-label">{durationLabel}</svelte:element>{/if}
@@ -104,7 +109,7 @@
 				{/each}
 			</ol>
 		{/if}
-		{#if has(actionLabel)}
+		{#if hasAction}
 			<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance={actionStyle === 'secondary' ? 'secondary' : 'primary'} class={['steps__action', so_o?.action]}>{actionLabel}</SoLink>
 		{/if}
 	</div>
@@ -141,6 +146,7 @@
 	   desktop up. */
 	.steps__inner {
 		--steps-split: 4;
+		container-type: inline-size;
 		display: flex;
 		flex-direction: column;
 		row-gap: var(--so-space-xl);
@@ -196,6 +202,7 @@
 
 	/* ---- The ledger: one strong rule, then a ruled row per step ---- */
 	.steps__list {
+		container-type: inline-size;
 		display: flex;
 		flex-direction: column;
 		min-width: 0;
@@ -204,14 +211,15 @@
 	/* A phone row: the number in a slim gutter on the title's baseline, everything else on the text edge. */
 	.steps__step {
 		display: grid;
-		grid-template-columns: 1.5rem minmax(0, 1fr);
+		grid-template-columns: minmax(1.5rem, max-content) minmax(0, 1fr);
 		align-items: baseline;
-		column-gap: var(--so-space-sm);
+		column-gap: var(--so-space-md);
 		min-width: 0;
 		padding-block: var(--so-space-md);
 		border-block-end: 1px solid var(--steps-rule);
 	}
 	.steps__marker {
+		white-space: nowrap;
 		grid-column: 1;
 		grid-row: 1;
 		font-family: var(--so-text-numeral-family, var(--so-text-h3-family));
@@ -256,9 +264,10 @@
 		font-variant-numeric: tabular-nums;
 	}
 	.steps__meta-row {
-		display: grid;
-		grid-template-columns: 4.5rem minmax(0, 1fr);
-		column-gap: var(--so-space-sm);
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		column-gap: var(--so-space-md);
 		padding-block: var(--so-space-xs) 0;
 		border-block-start: 1px solid var(--steps-rule);
 	}
@@ -266,9 +275,14 @@
 	:where(.steps__meta-row) + .steps__meta-row {
 		margin-block-start: var(--so-space-xs);
 	}
-	/* Values alone (an owner cleared a label) take the whole row. */
-	.steps__meta-row:where(:not(:has(> .steps__meta-label))) {
-		grid-template-columns: minmax(0, 1fr);
+	/* A long translated label can take its own line without squeezing its value. */
+	@container (width < 38rem) {
+		:where(.steps--layout-default, .steps--layout-stacked, .steps--layout-across) .steps__meta-label {
+			min-width: min(4.5rem, 100%);
+		}
+		:where(.steps--layout-default, .steps--layout-stacked, .steps--layout-across) .steps__meta-value {
+			flex: 1 1 9rem;
+		}
 	}
 	.steps__meta-label {
 		color: var(--steps-quiet);
@@ -282,7 +296,7 @@
 	/* The action follows the steps it closes, on their text edge. */
 	:where(.steps__inner) :global(.steps__action) {
 		align-self: flex-start;
-		margin-block-start: calc(var(--so-space-sm) - var(--so-space-xl));
+		margin-block-start: calc(var(--so-space-md) - var(--so-space-xl));
 	}
 
 	/* ---- Tablet up: the panel takes its own column beside the step's words ---- */
@@ -290,6 +304,11 @@
 		.steps__inner {
 			row-gap: var(--so-space-2xl);
 		}
+		:where(.steps__inner) :global(.steps__action) {
+			margin-block-start: calc(var(--so-space-lg) - var(--so-space-2xl));
+		}
+	}
+	@container (min-width: 38rem) {
 		.steps__step {
 			grid-template-columns: 2.75rem minmax(0, 1fr);
 			column-gap: var(--so-space-lg);
@@ -312,29 +331,27 @@
 			border-inline-start: 1px solid var(--steps-rule);
 		}
 		:where(.steps__step--meta) .steps__meta-row {
+			display: grid;
 			grid-template-columns: minmax(0, 1fr);
-			row-gap: var(--so-space-2xs);
+			row-gap: var(--so-space-xs);
 			padding-block: 0;
 			border-block-start: 0;
 		}
 		/* A second entry (the duration) sits under its own hairline. */
 		:where(.steps__step--meta .steps__meta-row) + .steps__meta-row {
-			margin-block-start: var(--so-space-sm);
-			padding-block-start: var(--so-space-sm);
+			margin-block-start: var(--so-space-md);
+			padding-block-start: var(--so-space-md);
 			border-block-start: 1px solid var(--steps-rule);
-		}
-		:where(.steps__inner) :global(.steps__action) {
-			margin-block-start: calc(var(--so-space-lg) - var(--so-space-2xl));
 		}
 	}
 	/* Across the whole page the outcome stands at the middle, next to the step it belongs to, rather than at the far edge. */
-	@media (min-width: 1024px) {
+	@container (min-width: 57rem) {
 		.steps__step:where(.steps--layout-stacked .steps__step--meta) {
 			grid-template-columns: 2.75rem minmax(0, 7fr) minmax(0, 5fr);
 		}
 	}
 	/* Where no step has an outcome or a time, the title and its description stand side by side on the index's columns. */
-	@media (min-width: 1024px) {
+	@container (min-width: 38rem) {
 		:where(.steps__list:not(:has(.steps__step--meta))) > .steps__step {
 			grid-template-columns: 2.75rem minmax(0, 1fr) minmax(0, 1.35fr);
 		}
@@ -366,7 +383,8 @@
 		:where(.steps--layout-default) :global(.steps__action) {
 			grid-column: var(--steps-line) / -1;
 		}
-		:where(.steps--layout-default) .steps__list:where(:only-child) {
+		:where(.steps--layout-default) .steps__list:where(:first-child),
+		:where(.steps--layout-default .steps__inner:not(:has(.steps__intro))) :global(.steps__action) {
 			grid-column: 1 / -1;
 		}
 	}
@@ -388,9 +406,9 @@
 		letter-spacing: var(--so-text-display-tracking);
 		color: inherit;
 	}
-	@media (max-width: 767.98px) {
+	@container (width < 38rem) {
 		:where(.steps--layout-across) .steps__step {
-			grid-template-columns: 3.75rem minmax(0, 1fr);
+			grid-template-columns: minmax(3.75rem, max-content) minmax(0, 1fr);
 			align-items: start;
 		}
 		:where(.steps--layout-across) .steps__marker {
@@ -398,8 +416,8 @@
 			font-size: var(--so-text-h1-size);
 		}
 	}
-	@media (min-width: 768px) {
-		:where(.steps--layout-across) .steps__intro:where(:has(.steps__lead)) {
+	@container (min-width: 48rem) {
+		:where(.steps--layout-across) .steps__intro:where(:has(.steps__lead-column)) {
 			display: grid;
 			grid-template-columns: calc((100% - var(--so-grid-gutter)) * var(--steps-title-share) / 12) minmax(0, 1fr);
 			align-items: end;
@@ -408,14 +426,23 @@
 		:where(.steps--layout-across .steps__intro) .steps__eyebrow {
 			grid-column: 1 / -1;
 		}
+	}
+	@container (min-width: 38rem) {
 		:where(.steps--layout-across) .steps__list {
 			display: grid;
 			grid-template-columns: repeat(auto-fit, minmax(min(100%, max(11rem, 18%)), 1fr));
 			column-gap: var(--so-grid-gutter);
 			row-gap: var(--so-space-xl);
 		}
+		/* Group six in threes and leave a single step at a comfortable reading width. */
+		:where(.steps--layout-across) .steps__list:where(:has(> :only-child)) {
+			max-width: 38rem;
+		}
+		:where(.steps--layout-across) .steps__list:where(:has(> :nth-child(6):last-child)) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
 		/* Four on a tablet are two and two, never three and a last one alone. */
-		@media (max-width: 1023.98px) {
+		@container (width < 57rem) {
 			:where(.steps--layout-across) .steps__list:where(:has(> :nth-child(4):last-child)) {
 				grid-template-columns: repeat(2, minmax(0, 1fr));
 			}
@@ -430,7 +457,7 @@
 			grid-row: span 4;
 			align-items: start;
 			row-gap: 0;
-			padding-block: var(--so-space-sm) 0;
+			padding-block: var(--so-space-md) 0;
 		}
 		:where(.steps--layout-across) .steps__marker {
 			grid-row: 1;
@@ -445,7 +472,7 @@
 			grid-row: 3;
 			grid-column: 1;
 			margin-block-start: var(--so-space-xs);
-			padding-inline-end: var(--so-space-sm);
+			padding-inline-end: var(--so-space-md);
 		}
 		:where(.steps--layout-across) .steps__meta {
 			grid-row: 4;
@@ -453,7 +480,7 @@
 			margin-block-start: var(--so-space-lg);
 			margin-inline-start: 0;
 			padding-inline-start: 0;
-			padding-block-start: var(--so-space-sm);
+			padding-block-start: var(--so-space-md);
 			border-inline-start: 0;
 			border-block-start: 1px solid var(--steps-rule);
 		}
@@ -466,7 +493,7 @@
 	}
 	:where(.steps--layout-stages) .steps__step,
 	.steps__step:where(.steps--layout-stages .steps__step--meta) {
-		--steps-quiet: color-mix(in srgb, currentColor 84%, transparent);
+		--steps-quiet: color-mix(in srgb, currentColor 88%, transparent);
 		--steps-rule: color-mix(in srgb, currentColor 30%, transparent);
 		display: grid;
 		grid-template-columns: 2.5rem minmax(0, 1fr);
@@ -475,7 +502,7 @@
 		padding-block: var(--so-space-lg);
 		padding-inline: max(var(--so-container-gutter), calc((100vw - var(--so-container-content)) / 2));
 		border-block: 0;
-		background: color-mix(in srgb, var(--so-color-field, var(--so-color-inverse)) calc(100% - min(var(--step-at), 5) * 5%), var(--so-color-on-field, var(--so-color-on-inverse)));
+		background: color-mix(in srgb, var(--so-color-field, var(--so-color-inverse)) calc(100% - min(var(--step-at), 5) * 4%), var(--so-color-on-field, var(--so-color-on-inverse)));
 		color: var(--so-color-on-field, var(--so-color-on-inverse));
 	}
 	:where(.steps--layout-stages) .steps__marker {
@@ -507,7 +534,8 @@
 	.steps__meta-row:where(.steps--layout-stages .steps__meta-row) {
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-2xs);
+		align-items: stretch;
+		gap: var(--so-space-xs);
 	}
 	@media (min-width: 1024px) {
 		:where(.steps--layout-stages) .steps__step,
@@ -524,6 +552,14 @@
 			grid-row: 1 / span 2;
 			grid-column: 3;
 		}
+	}
+	/* A panel on its own starts beside the number, even when the ordinary text columns are empty. */
+	:where(.steps:not(.steps--layout-across) .steps__step:not(:has(.steps__title, .steps__text))) .steps__meta {
+		grid-column: 2 / -1;
+		grid-row: 1;
+		border-inline-start: 0;
+		margin: 0;
+		padding-inline-start: 0;
 	}
 	/* The last stage meets whatever follows it. */
 	/* With no heading of their own the stages follow straight on from the page's opening. */

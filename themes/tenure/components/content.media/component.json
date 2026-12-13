@@ -2,7 +2,7 @@
 	"componentId": "content.media",
 	"contractVersion": 1,
 	"name": "Content with image",
-	"description": "A standfirst beside its evidence: a picture mounted in a linen mat, and beside it a heading, text and a short ruled ledger of points, then the actions.",
+	"description": "A mounted photograph, a document or a picture with a plaque. Pair it with text and ruled points, add a source or file beside them and finish with up to two links. Without a picture the list takes its place.",
 	"category": "content",
 	"tags": [
 		"image",
@@ -20,16 +20,18 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "How we are paid",
+			"default": "Before you decide",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 96
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "One fee, agreed before we start, and nothing hidden in the products",
+			"default": "Ask for the fee in writing",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 220
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -72,15 +74,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "Before any work begins, we write down what we will do for you and what it will cost. If you go ahead, that is the fee you pay."
-						}
-					]
-				},
-				{
-					"type": "p",
-					"spans": [
-						{
-							"text": "After the plan is in place, an ongoing fee covers your yearly review and the questions in between. You can stop it at any time."
+							"text": "A written estimate should name the work, the people doing it and the cost. Ask what would happen if the work took longer than expected."
 						}
 					]
 				}
@@ -97,28 +91,48 @@
 				"text": {
 					"type": "string",
 					"label": "Point",
-					"default": "A short fact worth checking",
-					"sampleDefault": true
+					"default": "",
+					"maxLength": 360
 				}
 			},
 			"default": [
 				{
 					"id": "item-1",
-					"text": "A fixed fee for your plan, agreed in writing"
+					"text": "What the agreed fee covers"
 				},
 				{
 					"id": "item-2",
-					"text": "No commission from the providers we recommend"
+					"text": "Any costs paid to other firms"
 				},
 				{
 					"id": "item-3",
-					"text": "A yearly fee for reviews, which you can stop at any time"
+					"text": "When you would be asked to pay"
 				}
 			],
 			"max": 6,
 			"titleField": "text",
 			"group": "Text",
 			"sampleDefault": true
+		},
+		"markers": {
+			"label": "Point markers",
+			"group": "Text",
+			"type": "enum",
+			"default": "check",
+			"options": [
+				{
+					"value": "check",
+					"label": "Checks"
+				},
+				{
+					"value": "numbers",
+					"label": "Numbers"
+				},
+				{
+					"value": "plain",
+					"label": "Rules alone"
+				}
+			]
 		},
 		"image": {
 			"type": "image",
@@ -129,11 +143,120 @@
 			},
 			"group": "Media"
 		},
+		"caption": {
+			"label": "Caption",
+			"group": "Media",
+			"type": "string",
+			"default": "",
+			"description": "An optional credit or explanation below the picture.",
+			"maxLength": 320,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "media-end"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "spread"
+					}
+				}
+			]
+		},
+		"showWhole": {
+			"label": "Fit the whole picture",
+			"group": "Media",
+			"type": "boolean",
+			"default": false,
+			"description": "Keep the edges of a photograph or document within its frame.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "media-end"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "spread"
+					}
+				}
+			]
+		},
+		"showMat": {
+			"label": "Show picture mount",
+			"group": "Media",
+			"type": "boolean",
+			"default": true,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "media-end"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "spread"
+					}
+				}
+			],
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "spread"
+					},
+					"value": false
+				}
+			]
+		},
+		"supplement": {
+			"type": "richtext",
+			"label": "Supporting note",
+			"default": [],
+			"group": "Text",
+			"codeForm": "blocks",
+			"description": "An optional source, document link or disclosure after the points."
+		},
 		"actionLabel": {
 			"type": "string",
 			"label": "Button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"maxLength": 96,
+			"description": "Pair a label with a destination. This link stays off the public page until both are present."
 		},
 		"actionLink": {
 			"type": "link",
@@ -142,13 +265,16 @@
 				"type": "none",
 				"target": ""
 			},
-			"group": "Actions"
+			"group": "Actions",
+			"description": "Pair a label with a destination. This link stays off the public page until both are present."
 		},
 		"linkLabel": {
 			"type": "string",
 			"label": "Text link label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"maxLength": 96,
+			"description": "Pair a label with a destination. This link stays off the public page until both are present."
 		},
 		"link": {
 			"type": "link",
@@ -157,7 +283,8 @@
 				"type": "none",
 				"target": ""
 			},
-			"group": "Actions"
+			"group": "Actions",
+			"description": "Pair a label with a destination. This link stays off the public page until both are present."
 		}
 	},
 	"copyFields": [
@@ -165,7 +292,9 @@
 		"heading",
 		"body",
 		"image",
+		"caption",
 		"points.text",
+		"supplement",
 		"actionLabel",
 		"linkLabel"
 	],
@@ -238,6 +367,16 @@
 							]
 						},
 						{
+							"kind": "rich",
+							"id": "supplement",
+							"text": {
+								"$prop": "supplement"
+							},
+							"when": {
+								"$prop": "supplement"
+							}
+						},
+						{
 							"kind": "link",
 							"id": "action",
 							"link": {
@@ -266,6 +405,17 @@
 							}
 						}
 					]
+				},
+				{
+					"kind": "text",
+					"id": "caption",
+					"tag": "figcaption",
+					"text": {
+						"$prop": "caption"
+					},
+					"when": {
+						"$prop": "image"
+					}
 				}
 			]
 		}
@@ -384,11 +534,12 @@
 			"label": "Point",
 			"styleControls": [
 				"paddingBlock"
-			]
+			],
+			"list": "points"
 		},
 		"mark": {
 			"nodeId": "mark",
-			"label": "Check mark",
+			"label": "Marker",
 			"styleControls": [
 				"color"
 			],
@@ -418,7 +569,12 @@
 			"label": "Image",
 			"styleControls": [
 				"aspectRatio",
-				"radius"
+				"objectPosition",
+				"radius",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			]
 		},
 		"action": {
@@ -450,6 +606,43 @@
 				"letterSpacing",
 				"textTransform",
 				"color"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Caption",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"pointText": {
+			"nodeId": "md-point-text",
+			"label": "Point text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "points"
+		},
+		"supplement": {
+			"nodeId": "supplement",
+			"label": "Supporting note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
 			]
 		}
 	},
@@ -503,8 +696,234 @@
 				},
 				"plaque-end": {
 					"label": "Plaque on the image, at the end"
+				},
+				"spread": {
+					"label": "Picture above the ledger"
 				}
 			}
 		}
+	},
+	"shownWhen": {
+		"caption": {
+			"has": [
+				"image"
+			],
+			"variant": {
+				"layout": [
+					"default",
+					"media-end",
+					"spread"
+				]
+			}
+		},
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		},
+		"linkLabel": {
+			"has": [
+				"link"
+			]
+		}
+	},
+	"clippedPictures": [
+		"media"
+	],
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"media",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"tone-default": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			},
+			"tone-sheet": {
+				"background": {
+					"token": "color.on-inverse"
+				},
+				"color": {
+					"token": "color.inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"media__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "figure",
+						"classes": [
+							"media__frame"
+						],
+						"part": "frame",
+						"children": [
+							{
+								"tag": "figcaption",
+								"classes": [
+									"media__caption"
+								],
+								"part": "caption",
+								"rules": {
+									"base": {
+										"textStyle": "text.small"
+									}
+								},
+								"text": {
+									"prop": "caption"
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"media__content"
+						],
+						"part": "content",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"media__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									},
+									"tone-sheet": {
+										"color": {
+											"token": "color.inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"media__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"media__body"
+								],
+								"part": "body",
+								"rules": {
+									"base": {
+										"textStyle": "text.body"
+									}
+								},
+								"text": {
+									"prop": "body",
+									"rich": true
+								}
+							},
+							{
+								"tag": "ul",
+								"classes": [
+									"media__points"
+								],
+								"part": "points",
+								"children": [
+									{
+										"tag": "li",
+										"classes": [
+											"media__point"
+										],
+										"part": "point",
+										"each": "points",
+										"children": [
+											{
+												"tag": "span",
+												"classes": [
+													"media__point-text"
+												],
+												"part": "pointText",
+												"rules": {
+													"base": {
+														"textStyle": "text.body"
+													}
+												},
+												"text": {
+													"field": "text"
+												}
+											}
+										]
+									}
+								]
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"media__supplement"
+								],
+								"part": "supplement",
+								"rules": {
+									"base": {
+										"textStyle": "text.small"
+									}
+								},
+								"text": {
+									"prop": "supplement",
+									"rich": true
+								}
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }

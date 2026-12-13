@@ -72,7 +72,8 @@
 					"type": "string",
 					"label": "Label",
 					"default": "Page",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 100
 				},
 				"link": {
 					"type": "link",
@@ -94,11 +95,18 @@
 			"maxTopLevel": 10,
 			"titleField": "label"
 		},
+		"compactMenu": {
+			"type": "boolean",
+			"label": "Always use the menu button",
+			"default": false,
+			"description": "Keep the brand and enquiry action in a compact bar on wider screens too. Otherwise the links appear in the bar when they fit."
+		},
 		"ctaLabel": {
 			"type": "string",
 			"label": "Action label",
 			"default": "",
-			"group": "Action"
+			"group": "Action",
+			"maxLength": 48
 		},
 		"ctaLink": {
 			"type": "link",
@@ -170,15 +178,15 @@
 			"options": [
 				{
 					"value": "background",
-					"label": "Page background"
+					"label": "Header colour"
 				},
 				{
 					"value": "surface",
-					"label": "Cards and panels"
+					"label": "Card background"
 				},
 				{
 					"value": "subtle",
-					"label": "Alternate background"
+					"label": "Soft background"
 				},
 				{
 					"value": "inverse",

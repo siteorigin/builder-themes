@@ -20,7 +20,8 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
@@ -36,7 +37,7 @@
 			"default": "helping neighbours",
 			"group": "Text",
 			"sampleDefault": true,
-			"description": "Carries the heading on over the second ground. Read together as one heading."
+			"description": "Finish the same sentence across the join. Leave this blank to keep the title on one side."
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -92,7 +93,9 @@
 			"type": "string",
 			"label": "Button label",
 			"default": "",
-			"group": "Action"
+			"group": "Action",
+			"description": "Add a label and a destination to show this button.",
+			"maxLength": 72
 		},
 		"actionLink": {
 			"type": "link",
@@ -102,6 +105,13 @@
 				"target": ""
 			},
 			"group": "Action"
+		},
+		"showFacts": {
+			"type": "boolean",
+			"label": "Show facts",
+			"default": true,
+			"description": "Hide all the short details without clearing them.",
+			"group": "Facts"
 		},
 		"facts": {
 			"type": "list",
@@ -115,12 +125,13 @@
 				"label": {
 					"type": "string",
 					"label": "Label",
-					"default": ""
+					"default": "",
+					"maxLength": 64
 				},
 				"value": {
 					"type": "string",
 					"label": "Answer",
-					"default": "Answer",
+					"default": "Millbrook Community Hall",
 					"sampleDefault": true
 				}
 			},
@@ -135,7 +146,17 @@
 					"label": "Run by",
 					"value": "Volunteers"
 				}
-			]
+			],
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showFacts",
+						"equals": true
+					}
+				}
+			],
+			"description": "Up to four details for the far side of the picture. The label is optional. Leave a value blank to skip that detail."
 		}
 	},
 	"copyFields": [
@@ -148,6 +169,49 @@
 		"facts.label",
 		"facts.value"
 	],
+	"shownWhen": {
+		"actionLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"startColumn",
+					"action"
+				]
+			]
+		},
+		"facts.label": {
+			"has": [
+				"showFacts",
+				"facts.value"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"endColumn",
+					"facts",
+					"fact",
+					"factLabel"
+				]
+			]
+		},
+		"facts.value": {
+			"has": [
+				"showFacts"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"endColumn",
+					"facts",
+					"fact",
+					"factValue"
+				]
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -230,7 +294,7 @@
 									},
 									"appearance": "light",
 									"when": {
-										"$prop": "actionLabel"
+										"$prop": "actionLink"
 									}
 								}
 							]
@@ -277,13 +341,19 @@
 																"$item": "value"
 															}
 														}
-													]
+													],
+													"when": {
+														"$item": "value"
+													}
 												}
 											]
 										}
 									]
 								}
-							]
+							],
+							"when": {
+								"$prop": "showFacts"
+							}
 						}
 					]
 				}
@@ -361,6 +431,7 @@
 			"nodeId": "figure",
 			"label": "Picture frame",
 			"styleControls": [
+				"aspectRatio",
 				"minHeight",
 				"radius"
 			]
@@ -370,7 +441,11 @@
 			"label": "Picture",
 			"styleControls": [
 				"objectFit",
-				"objectPosition"
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			]
 		},
 		"startColumn": {
@@ -453,6 +528,52 @@
 			"sizing": "space"
 		}
 	],
-	"variantAxes": {},
-	"examples": []
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "brand",
+			"options": {
+				"brand": {
+					"label": "Brand and highlight"
+				},
+				"inverse": {
+					"label": "Dark and highlight"
+				},
+				"muted": {
+					"label": "Brand and soft background"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "A neighbourhood invitation with the time and place",
+			"props": {
+				"heading": "Bring a chair",
+				"headingEnd": "for a neighbour",
+				"lead": "Join us in the hall for a shared lunch. There will be a seat for you even if you come on your own.",
+				"facts": [
+					{
+						"id": "where",
+						"label": "Where",
+						"value": "Millbrook Community Hall"
+					},
+					{
+						"id": "when",
+						"label": "When",
+						"value": "Wednesdays, noon to 2 pm"
+					}
+				],
+				"actionLabel": "Ask about lunch",
+				"actionLink": {
+					"type": "email",
+					"target": "hello@openhands.example"
+				}
+			}
+		}
+	],
+	"clippedPictures": [
+		"media"
+	]
 }

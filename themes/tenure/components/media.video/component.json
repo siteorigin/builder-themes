@@ -2,7 +2,7 @@
 	"componentId": "media.video",
 	"contractVersion": 1,
 	"name": "Video",
-	"description": "One video in a widescreen frame that fits every screen, under an optional heading: a YouTube or Vimeo video, whose player loads only when a visitor presses Play, or an MP4 or WebM file from Assets or the web. Use for a studio tour, a product demo or a talk.",
+	"description": "A film from Assets, a video file, YouTube or Vimeo, with a caption and an optional transcript. Hosted players wait for Play.",
 	"category": "media",
 	"tags": [
 		"video",
@@ -19,19 +19,26 @@
 		"demo",
 		"media",
 		"mp4",
-		"webm"
+		"webm",
+		"transcript",
+		"interview",
+		"recording"
 	],
 	"icon": "video",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"group": "Introduction",
+			"maxLength": 96
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": ""
+			"default": "",
+			"group": "Introduction",
+			"maxLength": 220
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -63,20 +70,16 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Introduction"
 		},
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
 			"default": "",
-			"multiline": true
-		},
-		"title": {
-			"type": "string",
-			"label": "Video title",
-			"default": "",
-			"maxLength": 200,
-			"description": "What the video is, in a few words. Screen readers announce it, and the Play button shows it."
+			"multiline": true,
+			"group": "Introduction",
+			"maxLength": 720
 		},
 		"url": {
 			"type": "video",
@@ -84,7 +87,25 @@
 			"default": {
 				"url": ""
 			},
-			"description": "A video from Assets (an MP4 or WebM file), or the address of one YouTube or Vimeo video or of an MP4 or WebM file on the web, such as https://www.youtube.com/watch?v=… or https://media.example.com/tour.mp4. A YouTube or Vimeo player loads from that site only when a visitor presses Play."
+			"description": "A video from Assets (an MP4 or WebM file), or the address of one YouTube or Vimeo video or of an MP4 or WebM file on the web, such as https://www.youtube.com/watch?v=… or https://media.example.com/tour.mp4. A YouTube or Vimeo player loads from that site only when a visitor presses Play.",
+			"group": "Film"
+		},
+		"title": {
+			"type": "string",
+			"label": "Video title",
+			"default": "",
+			"maxLength": 200,
+			"description": "What the video is, in a few words. Screen readers announce it, and the Play button shows it.",
+			"group": "Film"
+		},
+		"caption": {
+			"label": "Caption",
+			"group": "Film",
+			"type": "string",
+			"default": "",
+			"description": "Shown below the picture. Without a playable film the caption stays off the page.",
+			"maxLength": 380,
+			"multiline": true
 		},
 		"poster": {
 			"type": "image",
@@ -94,7 +115,8 @@
 				"alt": "",
 				"decorative": true
 			},
-			"description": "An optional picture shown before the video plays: behind the Play button of a YouTube or Vimeo video, and in a video file’s frame until it starts. The video’s title names it for screen readers, so the poster needs no description of its own."
+			"description": "An optional picture shown before the video plays: behind the Play button of a YouTube or Vimeo video, and in a video file’s frame until it starts. The video’s title names it for screen readers, so the poster needs no description of its own.",
+			"group": "Film"
 		},
 		"playback": {
 			"type": "enum",
@@ -110,13 +132,49 @@
 					"label": "Muted loop"
 				}
 			],
-			"description": "How a video file plays. With controls, visitors start it and use the browser’s own controls. A muted loop plays silently on repeat by itself, for a short product or interface clip, with a button to pause it; it waits to be played for visitors who ask their device for reduced motion. A YouTube or Vimeo video always plays in its host’s player."
+			"description": "How a video file plays. With controls, visitors start it and use the browser’s own controls. A muted loop plays silently on repeat by itself, for a short product or interface clip, with a button to pause it; it waits to be played for visitors who ask their device for reduced motion. A YouTube or Vimeo video always plays in its host’s player.",
+			"group": "Film"
+		},
+		"transcript": {
+			"type": "richtext",
+			"label": "Transcript",
+			"default": [],
+			"codeForm": "blocks",
+			"description": "A written version for visitors who prefer to read. It stays visible without a player, even if you remove the file.",
+			"group": "Transcript"
+		},
+		"transcriptLabel": {
+			"type": "string",
+			"group": "Transcript",
+			"label": "Transcript label",
+			"default": "Transcript",
+			"maxLength": 80
+		},
+		"notesLabel": {
+			"label": "Reading link label",
+			"group": "Further reading",
+			"type": "string",
+			"default": "",
+			"maxLength": 96
+		},
+		"notesLink": {
+			"type": "link",
+			"label": "Reading link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Further reading",
+			"description": "Pair a label with a destination. This link stays off the public page until both are present."
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead"
+		"lead",
+		"caption",
+		"transcript",
+		"notesLabel"
 	],
 	"parts": {
 		"root": {
@@ -135,14 +193,43 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth",
-				"gap"
-			]
+				"rowGap"
+			],
+			"variables": {
+				"introShare": {
+					"css": "--video-split",
+					"label": "Introduction width",
+					"kind": "number",
+					"description": "The share of twelve columns that the introduction takes when it sits beside the video.",
+					"min": 3,
+					"max": 6,
+					"default": 4,
+					"step": 1,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Quarter"
+						},
+						{
+							"value": 4,
+							"label": "Third"
+						},
+						{
+							"value": 5,
+							"label": "Two fifths"
+						},
+						{
+							"value": 6,
+							"label": "Half"
+						}
+					]
+				}
+			}
 		},
 		"intro": {
 			"nodeId": "intro",
 			"label": "Intro",
 			"styleControls": [
-				"maxWidth",
 				"gap"
 			]
 		},
@@ -177,7 +264,51 @@
 			"label": "Player",
 			"styleControls": [
 				"maxWidth",
-				"height"
+				"radius",
+				"border"
+			]
+		},
+		"media": {
+			"nodeId": "media",
+			"label": "Video and notes",
+			"styleControls": [
+				"gap",
+				"paddingInline",
+				"paddingBlock"
+			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Caption",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"transcriptLabel": {
+			"nodeId": "transcriptLabel",
+			"label": "Transcript label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"transcript": {
+			"nodeId": "transcript",
+			"label": "Transcript",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"notes": {
+			"nodeId": "notes",
+			"label": "Reading link",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		}
 	},
@@ -188,15 +319,372 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Paper"
 				},
 				"muted": {
-					"label": "Soft background"
+					"label": "Linen"
 				},
 				"inverse": {
-					"label": "Dark"
+					"label": "Deep"
+				},
+				"sheet": {
+					"label": "Light sheet"
 				}
 			}
+		},
+		"layout": {
+			"label": "Arrangement",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Full width"
+				},
+				"beside": {
+					"label": "Beside the introduction"
+				},
+				"reading": {
+					"label": "Reading width"
+				}
+			}
+		},
+		"transcript": {
+			"label": "Transcript",
+			"prop": "variant_transcript",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Opens on request"
+				},
+				"open": {
+					"label": "Starts open"
+				},
+				"text": {
+					"label": "Always visible"
+				}
+			}
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Introduction and video",
+			"part": "container",
+			"variable": "introShare",
+			"between": [
+				"intro",
+				"media"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"video",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"tone-default": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			},
+			"tone-sheet": {
+				"background": {
+					"token": "color.on-inverse"
+				},
+				"color": {
+					"token": "color.inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"video__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"video__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"video__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									},
+									"tone-sheet": {
+										"color": {
+											"token": "color.inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"video__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"video__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead"
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"video__card"
+						],
+						"part": "media",
+						"children": [
+							{
+								"tag": "figure",
+								"classes": [
+									"video__film"
+								],
+								"children": [
+									{
+										"tag": "figcaption",
+										"classes": [
+											"video__caption"
+										],
+										"part": "caption",
+										"rules": {
+											"base": {
+												"textStyle": "text.small",
+												"color": {
+													"token": "color.muted"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												}
+											},
+											"tone-sheet": {
+												"color": {
+													"token": "color.inverse"
+												}
+											}
+										},
+										"text": {
+											"prop": "caption"
+										}
+									}
+								]
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"video__transcript"
+								],
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"video__label"
+										],
+										"part": "transcriptLabel",
+										"rules": {
+											"base": {
+												"textStyle": "text.button"
+											}
+										},
+										"text": {
+											"prop": "transcriptLabel"
+										}
+									},
+									{
+										"tag": "div",
+										"classes": [
+											"video__text"
+										],
+										"part": "transcript",
+										"rules": {
+											"base": {
+												"textStyle": "text.body"
+											}
+										},
+										"text": {
+											"prop": "transcript",
+											"rich": true
+										}
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
+	},
+	"shownWhen": {
+		"transcriptLabel": {
+			"has": [
+				"transcript"
+			]
+		},
+		"notesLabel": {
+			"has": [
+				"notesLink"
+			]
+		},
+		"caption": {
+			"has": [
+				"url"
+			]
+		}
+	},
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "intro",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "eyebrow",
+							"tag": "p",
+							"text": {
+								"$prop": "eyebrow"
+							},
+							"when": {
+								"$prop": "eyebrow"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "lead",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							},
+							"when": {
+								"$prop": "lead"
+							}
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"id": "caption",
+					"tag": "p",
+					"text": {
+						"$prop": "caption"
+					},
+					"when": {
+						"$prop": "url"
+					}
+				},
+				{
+					"kind": "rich",
+					"id": "transcript",
+					"text": {
+						"$prop": "transcript"
+					},
+					"when": {
+						"$prop": "transcript"
+					}
+				},
+				{
+					"kind": "link",
+					"id": "notes",
+					"label": {
+						"$prop": "notesLabel"
+					},
+					"link": {
+						"$prop": "notesLink"
+					},
+					"appearance": "text",
+					"when": {
+						"$prop": "notesLink"
+					}
+				}
+			]
 		}
 	}
 }

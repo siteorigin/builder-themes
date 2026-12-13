@@ -27,5 +27,13 @@
 			"latitude": "",
 			"longitude": ""
 		}
+	},
+	"split": {
+		"props": { "inset": true },
+		"variants": { "layout": "split" }
+	},
+	"media-first": {
+		"props": { "align": "end" },
+		"variants": { "layout": "media-first" }
 	}
 }

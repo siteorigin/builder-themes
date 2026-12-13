@@ -18,7 +18,231 @@
 	"empty": {
 		"props": {
 			"eyebrow": "",
-			"lead": ""
+			"lead": "",
+			"heading": ""
+		}
+	},
+	"counter": {
+		"props": {
+			"heading": "Between sizes?",
+			"eyebrow": "Fit advice",
+			"lead": "Send the width of a shirt that fits you. We’ll compare it with ours.",
+			"primaryLabel": "Ask for help",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See the size chart",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/sizing"
+			},
+			"image": {
+				"assetId": "@media:alder-measure",
+				"alt": "Two hands holding a cloth measuring tape straight across the chest of an olive overshirt laid flat"
+			}
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "start",
+			"width": "full"
+		}
+	},
+	"detail": {
+		"props": {
+			"heading": "Between sizes?",
+			"eyebrow": "Fit advice",
+			"lead": "Send the width of a shirt that fits you. We’ll compare it with ours.",
+			"primaryLabel": "Ask for help",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See the size chart",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/sizing"
+			},
+			"image": {
+				"assetId": "@media:alder-buttoned",
+				"alt": "The olive field overshirt buttoned to the collar over sand chinos, from the front"
+			},
+			"pictureSide": "start"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "line",
+			"width": "inset"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:share": 20
+				}
+			}
+		}
+	},
+	"materials": {
+		"props": {
+			"image": {
+				"assetId": "@media:form-material",
+				"alt": "Oak grain, a speckled stoneware tile and a linen weave swatch arranged together on a pale surface"
+			},
+			"eyebrow": "Materials",
+			"heading": "See the finishes at home",
+			"lead": "Choose a wood, a fabric and a glaze to compare in your own light.",
+			"primaryLabel": "Choose samples",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/swatches"
+			}
+		},
+		"variants": {
+			"layout": "default",
+			"width": "reading",
+			"tone": "inverse"
+		}
+	},
+	"coffee": {
+		"props": {
+			"image": {
+				"assetId": "@media:ember-roast-line",
+				"alt": "Fourteen coffee beans in a row, each roasted a little further than the one before, from raw green to very dark brown"
+			},
+			"wholePicture": true,
+			"mat": {
+				"token": "color.surface-alt"
+			},
+			"eyebrow": "Coffee",
+			"heading": "Find a roast",
+			"lead": "",
+			"primaryLabel": "Shop coffee",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/beans"
+			}
+		},
+		"variants": {
+			"layout": "line",
+			"tone": "inverse",
+			"width": "full"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:share": 50
+				}
+			}
+		}
+	},
+	"no-action": {
+		"props": {
+			"heading": "Between sizes?",
+			"eyebrow": "Fit advice",
+			"lead": "Send the width of a shirt that fits you. We’ll compare it with ours.",
+			"primaryLabel": "Ask for help",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLabel": "   ",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/sizing"
+			}
+		}
+	},
+	"secondary-only": {
+		"props": {
+			"heading": "Need a hand?",
+			"lead": "",
+			"eyebrow": "",
+			"secondaryLabel": "Ask",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/guide"
+			}
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "line"
+		}
+	},
+	"actions-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"primaryLabel": "Shop the collection",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/shop"
+			},
+			"secondaryLabel": "Fit and care",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/fit"
+			}
+		},
+		"variants": {
+			"layout": "line"
+		}
+	},
+	"word": {
+		"props": {
+			"heading": "Flachsfaserverarbeitungsverfahren",
+			"primaryLabel": "See the new arrivals for cooler days outdoors and evenings by the fire",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/collection"
+			},
+			"secondaryLabel": "Ask the team for help choosing the right size and fit for a gift",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/fit"
+			},
+			"image": {
+				"assetId": "@media:alder-measure",
+				"alt": "Two hands holding a cloth measuring tape straight across the chest of an olive overshirt laid flat"
+			}
+		},
+		"variants": {
+			"layout": "start"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:share": 50
+				}
+			}
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "من المتجر",
+			"heading": "طبقات للمساء",
+			"lead": "قميص من القطن يناسب الأيام الباردة والليالي الطويلة.",
+			"primaryLabel": "تسوّق المجموعة",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/shop"
+			},
+			"secondaryLabel": "دليل المقاسات",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/fit"
+			},
+			"image": {
+				"assetId": "@media:alder-open",
+				"alt": "قميص أخضر مفتوح فوق سترة صوفية"
+			},
+			"pictureSide": "end"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "line",
+			"width": "full"
 		}
 	}
 }

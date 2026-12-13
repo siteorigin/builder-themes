@@ -2,7 +2,7 @@
 	"componentId": "data.levels",
 	"contractVersion": 1,
 	"name": "Two pots",
-	"description": "What each of two to four choices leaves, drawn as a pair of pots filled to their level with the amount in words beneath, so a reader can see what differs. For an example about money: savings or a pension, now or later, who pays.",
+	"description": "A pair of open pots for each choice. Put the amounts below the drawing or use the fill percentages as captions. For comparing how much to keep in reserve, where money comes from or what each option leaves.",
 	"category": "content",
 	"tags": [
 		"example",
@@ -84,7 +84,7 @@
 			"type": "list",
 			"label": "Choices",
 			"itemLabel": "Choice",
-			"description": "Two to four choices, each with how full it leaves the two pots. Use one scale for both, so a pot twice as full holds twice as much.",
+			"description": "Up to four pairs. Give both pots the same scale so one twice as full holds twice as much.",
 			"fields": {
 				"title": {
 					"type": "string",
@@ -101,7 +101,8 @@
 				"firstText": {
 					"type": "string",
 					"label": "First pot, in words",
-					"default": "£20,000"
+					"default": "£20,000",
+					"description": "Leave blank to show the fill percentage."
 				},
 				"second": {
 					"type": "number",
@@ -113,7 +114,8 @@
 				"secondText": {
 					"type": "string",
 					"label": "Second pot, in words",
-					"default": "£20,000"
+					"default": "£20,000",
+					"description": "Leave blank to show the fill percentage."
 				}
 			},
 			"default": [
@@ -151,7 +153,7 @@
 			"type": "boolean",
 			"label": "Mark the starting level",
 			"default": false,
-			"description": "A dashed line in every later pot, at the level the first choice shows, so what has gone can be seen. Use it when the first choice is how things stand before.",
+			"description": "Mark the level in the first pair on every later pair, so readers can see a rise or a fall.",
 			"group": "Pots"
 		},
 		"note": {
@@ -162,6 +164,13 @@
 			"description": "What the example leaves out.",
 			"group": "Text",
 			"sampleDefault": true
+		},
+		"usePercentages": {
+			"type": "boolean",
+			"label": "Use percentages as captions",
+			"description": "Show the fill levels under the pots. Turn this off to use your own words or figures.",
+			"group": "Pots",
+			"default": false
 		}
 	},
 	"copyFields": [
@@ -480,5 +489,243 @@
 				}
 			}
 		}
+	},
+	"shownWhen": {
+		"items.firstText": {
+			"lacks": [
+				"usePercentages"
+			]
+		},
+		"items.secondText": {
+			"lacks": [
+				"usePercentages"
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"pots",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"tone-default": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"pots__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "h2",
+						"classes": [
+							"pots__heading"
+						],
+						"part": "heading",
+						"rules": {
+							"base": {
+								"textStyle": "text.h2"
+							}
+						},
+						"text": {
+							"prop": "heading",
+							"tagProp": "headingLevel"
+						}
+					},
+					{
+						"tag": "p",
+						"classes": [
+							"pots__lead"
+						],
+						"part": "lead",
+						"rules": {
+							"base": {
+								"textStyle": "text.lead"
+							}
+						},
+						"text": {
+							"prop": "lead"
+						}
+					},
+					{
+						"tag": "ul",
+						"classes": [
+							"pots__list"
+						],
+						"part": "list",
+						"children": [
+							{
+								"tag": "li",
+								"classes": [
+									"pots__item"
+								],
+								"part": "item",
+								"each": "items",
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"pots__title"
+										],
+										"part": "title",
+										"rules": {
+											"base": {
+												"textStyle": "text.h3"
+											}
+										},
+										"text": {
+											"field": "title"
+										}
+									},
+									{
+										"tag": "div",
+										"classes": [
+											"pots__pair"
+										],
+										"part": "pots",
+										"children": [
+											{
+												"tag": "div",
+												"classes": [
+													"pots__one"
+												],
+												"children": [
+													{
+														"tag": "p",
+														"classes": [
+															"pots__label"
+														],
+														"part": "label",
+														"rules": {
+															"base": {
+																"textStyle": "text.body",
+																"color": {
+																	"token": "color.muted"
+																}
+															},
+															"tone-inverse": {
+																"color": {
+																	"token": "color.on-inverse"
+																}
+															}
+														},
+														"text": {
+															"prop": "firstLabel"
+														}
+													},
+													{
+														"tag": "p",
+														"classes": [
+															"pots__amount"
+														],
+														"part": "amount",
+														"rules": {
+															"base": {
+																"textStyle": "text.h3"
+															}
+														},
+														"text": {
+															"field": "firstText"
+														}
+													}
+												]
+											},
+											{
+												"tag": "div",
+												"classes": [
+													"pots__one"
+												],
+												"children": [
+													{
+														"tag": "p",
+														"classes": [
+															"pots__label"
+														],
+														"part": "secondLabel",
+														"rules": {
+															"base": {
+																"textStyle": "text.body",
+																"color": {
+																	"token": "color.muted"
+																}
+															},
+															"tone-inverse": {
+																"color": {
+																	"token": "color.on-inverse"
+																}
+															}
+														},
+														"text": {
+															"prop": "secondLabel"
+														}
+													},
+													{
+														"tag": "p",
+														"classes": [
+															"pots__amount"
+														],
+														"part": "secondAmount",
+														"rules": {
+															"base": {
+																"textStyle": "text.h3"
+															}
+														},
+														"text": {
+															"field": "secondText"
+														}
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"tag": "p",
+						"classes": [
+							"pots__note"
+						],
+						"part": "note",
+						"rules": {
+							"base": {
+								"textStyle": "text.body"
+							}
+						},
+						"text": {
+							"prop": "note"
+						}
+					}
+				]
+			}
+		]
 	}
 }

@@ -11,5 +11,26 @@
 		"variants": {
 			"thumbnails": "beside"
 		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"shape": "portrait",
+			"wholePicture": false
+		},
+		"variants": {
+			"thumbnails": "beside"
+		}
+	},
+	"square": {
+		"props": {
+			"shape": "square"
+		}
+	},
+	"wide": {
+		"props": {
+			"shape": "wide",
+			"wholePicture": false
+		}
 	}
 }

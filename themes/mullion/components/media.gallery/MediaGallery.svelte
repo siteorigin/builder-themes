@@ -1,23 +1,8 @@
 <script>
 	/**
-	 * Gallery: the pictures of one body of work, each followed by its caption (never shown on hover alone).
-	 *
-	 * Layout is the way they are hung: a plain grid, a sequence, or staggered (large and small pictures placed
- * asymmetrically on twelve columns). A sequence hangs them like a book's spreads, never cropped: a landscape opener as a
- * plate across the row, then the rest in pairs set to one height, each picture as wide as its own proportions make it,
- * so no row ends with a hole; an upright opener pairs with the picture after it, and a picture with no partner, or one
- * too unlike its neighbour to share a height, becomes a plate. Fit is how a picture sits in the grid and staggered
- * layouts' fixed slots: cropped to the slot, or contained so artwork and plans show whole on a quiet ground; in a
- * sequence, an upright plate stands in the middle of its row, as a work hangs in its bay.
- * A story tells one session in order: the title comes first in the page, and the opener is drawn above it, across the
- * window, and every later caption is set large and read before the frame it belongs to; an upright frame stands to one
- * side with its words beside it, the next one to the other.
- * Every picture keeps its ratio, so nothing moves as files load.
- *
- * What a click does is the runtime Action's: open the picture in the page's image viewer (a native dialog with a
-	 * labelled Close button, arrow keys through the gallery, focus back on the picture that opened it), follow the
-	 * picture's link, or nothing. With the Settle in entrance each picture comes in the first time it scrolls into
-	 * view, the ones that arrive together one after another.
+	 * One body of work. Grid and Staggered have fixed slots. A sequence follows the proportions of the files, a story
+	 * puts the words before each picture after the opener, and a contact sheet lets the owner pick out one exposure.
+	 * The runtime viewer takes its caption from the figure, including when the sheet leaves it off the small frame.
 	 */
 	import { has, thumbnail } from '../runtime/util.js';
 	import SoAction from '../runtime/Action.svelte';
@@ -31,10 +16,12 @@
 		images = [],
 		imageEntrance = 'none',
 		pick = 0,
+		sheetCaptions = 'below',
 		variant_tone = 'default',
 		variant_layout = 'staggered',
 		variant_fit = 'crop',
 		so_text,
+		so_eager = false,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -55,7 +42,7 @@
 
 	const uid = $props.id();
 	// A picture not chosen yet holds its place while the page is edited; on the site it is left out (with its caption),
-	// so the rest pair among themselves and a gallery with none draws nothing.
+	// so the rest pair among themselves. Keep a page's title when it starts without sample pictures.
 	const shown = $derived((Array.isArray(images) ? images : []).filter((item) => so_editing === true || has(item?.image)));
 	const settle = $derived(imageEntrance === 'settle');
 	// Whether a picture is upright, from the dimensions the runtime gives it; unknown counts as not.
@@ -96,8 +83,14 @@
 	});
 	const sequence = $derived(variant_layout === 'sequence');
 	const story = $derived(variant_layout === 'story');
+	const sheet = $derived(variant_layout === 'contact');
+	const inViewer = (item) => sheet && sheetCaptions === 'viewer' && item.action === 'image';
+	const labelled = $derived(sheet && shown.some((item) => has(item.caption) && !inViewer(item)));
 	// The one picture of a contact sheet set three frames wide and three high, counted from 1; with 0 they are all alike.
-	const picked = $derived(variant_layout === 'contact' ? Math.round(Number(pick) || 0) - 1 : -1);
+	const picked = $derived(sheet ? Math.round(Number(pick) || 0) - 1 : -1);
+	// A contact sheet's chosen frame is its large picture. Give that one
+	// a head start when this gallery opens a page, the first otherwise.
+	const opening = $derived(so_eager && (shown[picked] ?? shown[0]));
 	// A story's uprights take turns at the two sides.
 	const uprights = $derived(shown.slice(1).filter((item) => tall(item.image)));
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
@@ -105,10 +98,15 @@
 	const split = $derived((has(eyebrow) || has(heading)) && has(lead));
 	// What the picture needs to know about the width it is drawn at, by layout.
 	const sizesOf = (image, index) => {
+		if (shown.length === 1) return variant_fit === 'contain' || sequence ? '100vw' : cropped(image, 3 / 2, '100vw');
 		if (story) return index ? (tall(image) ? '(min-width: 1320px) 728px, (min-width: 768px) 57vw, 100vw' : '(min-width: 1320px) 1256px, 100vw') : cropped(image, 2, '100vw');
 		// A sheet's frames are a fifth of the window, a quarter on a phone; an owner may set them larger.
 		// The picked one is three frames wide.
-		if (variant_layout === 'contact') return index === picked ? '(min-width: 768px) 45vw, 76vw' : '(min-width: 768px) 25vw, 34vw';
+		if (sheet) {
+			const width = index === picked ? '(min-width: 768px) 65vw, 100vw' : labelled ? '(min-width: 768px) 34vw, 55vw' : '(min-width: 768px) 25vw, 34vw';
+			return variant_fit === 'contain' ? width : cropped(image, 3 / 2, width);
+		}
+		if (variant_layout === 'grid' && shown.length === 2) return '(min-width: 768px) 50vw, 100vw';
 		if (variant_layout === 'sequence' || variant_fit === 'contain') return sizes;
 		// Staggered, every other picture is smaller and may be cut to an upright slot.
 		if (variant_layout === 'staggered' && index % 2) return cropped(image, 4 / 5, '(min-width: 768px) 50vw, 72vw');
@@ -130,8 +128,7 @@
 	);
 </script>
 
-<!-- Published with no pictures there is no gallery, and no heading over nothing. -->
-{#if has(shown) || so_editing === true}
+{#if has(shown) || so_editing === true || (headingLevel === 'h1' && has(heading))}
 <section
 	class={[
 		'gallery',
@@ -147,7 +144,7 @@
 	<div class={['gallery__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['gallery__intro', split && 'gallery__intro--split', has(eyebrow) && 'gallery__intro--eyebrow', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="gallery__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['gallery__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['gallery__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
@@ -155,9 +152,12 @@
 			</div>
 		{/if}
 		{#if has(shown)}
-			<ul class={['gallery__grid', variant_layout === 'contact' ? 'gallery__sheet' : 'gallery__columns', so_o?.grid, variant_layout === 'contact' && so_o?.sheetGrid]}>
+			<ul
+				class={['gallery__grid', sheet ? 'gallery__sheet' : 'gallery__columns', labelled && 'gallery__sheet--labelled', so_o?.grid, sheet && so_o?.sheetGrid]}
+				style:--gallery-count={sheet ? shown.length : undefined}
+			>
 				{#each images ?? [] as item (item.id)}
-					{#if shown.includes(item)}
+					{#if has(item.image) || so_editing === true}
 						{@const row = sequence ? rows.get(item.id) : undefined}
 						<!-- In a sequence each picture is a plate or one of a pair; a pair's share of the row and shown ratio ride along. -->
 						<li
@@ -170,12 +170,17 @@
 									<!-- A picture that opens full size shows a smaller copy here where it has one large enough, so the full one loads only when opened. -->
 									<SoImage
 										image={item.action === 'image' ? shownCopy(item.image) : item.image}
+										eager={item === opening}
 										sizes={sizesOf(item.image, shown.indexOf(item))}
 										class={['gallery__image', so_o?.image, so_oi?.[item.id]?.image]}
 										data-appear={settle ? 'settle' : undefined}
 										data-appear-stagger={settle ? `${uid} ${item.id}` : undefined}
 									/>
-									{#if has(item.caption)}<figcaption data-so-text={so_text?.('images.caption', item.id)} class={['gallery__caption', so_o?.caption]}>{item.caption}</figcaption>{/if}
+									{#if has(item.caption)}
+										<figcaption data-so-text={so_text?.('images.caption', item.id)} class={['gallery__caption', inViewer(item) && 'so-visually-hidden', so_o?.caption, so_oi?.[item.id]?.caption]}>{item.caption}</figcaption>
+									{:else if item.action === 'link' && has(item.link) && (item.image?.decorative || !has(item.image?.alt))}
+										<figcaption class="so-visually-hidden">{item.link.href}</figcaption>
+									{/if}
 								</figure>
 							</SoAction>
 						</li>
@@ -239,9 +244,11 @@
 		line-height: var(--so-text-eyebrow-line-height);
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--gallery-quiet, var(--so-color-muted));
 	}
 	.gallery__heading {
+		text-wrap: balance;
 		max-width: 22ch;
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
@@ -282,7 +289,7 @@
 	.gallery__figure {
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-sm);
+		gap: var(--so-space-xs);
 		min-width: 0;
 	}
 
@@ -358,8 +365,18 @@
 		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='square'%3E%3Cpath d='M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7'/%3E%3C/svg%3E") center / contain no-repeat;
 		opacity: 0.7;
 	}
-	:where(.gallery__item > :global(.so-action--image)) .gallery__caption {
-		padding-inline-end: 1.75rem;
+	:where(.gallery__item > :global(.so-action--image)) .gallery__caption:where(:not(.so-visually-hidden)) {
+		padding-inline-end: var(--so-space-lg);
+	}
+
+	/* A project link and a picture that opens full size have different marks. */
+	:where(.gallery__item > :global(a.so-action:not(.so-action--image))) .gallery__caption:where(:not(.so-visually-hidden))::after {
+		content: ' →';
+		content: ' →' / '';
+	}
+	:where(.gallery__item > :global(a.so-action:not(.so-action--image))) .gallery__caption:where(:not(.so-visually-hidden):dir(rtl))::after {
+		content: ' ←';
+		content: ' ←' / '';
 	}
 
 	/* Staggered on a phone: the pictures alternate in width, every other one set in from the start. */
@@ -497,13 +514,23 @@
 		}
 	}
 
-	/* A contact sheet: every picture small, close and uncropped by any rhythm, from one edge of the window to the other,
-	   with the words under it. The set is what is looked at, so it comes first. */
+	/* Two pictures share a grid row. */
+	@media (min-width: 768px) {
+		:where(.gallery--layout-grid) .gallery__item:where(:first-child:nth-last-child(2), :last-child:nth-child(2)) {
+			grid-column: span 6;
+		}
+	}
+
+	/* A contact sheet runs edge to edge. The set comes first and the heading goes under it. */
 	.gallery:where(.gallery--layout-contact) {
 		padding-block-start: 0;
 		padding-inline: 0;
 	}
+	.gallery:where(.gallery--layout-contact:not(:has(.gallery__grid))) {
+		padding-block-start: var(--nested-band, var(--so-space-2xl));
+	}
 	.gallery__inner:where(.gallery--layout-contact *) {
+		container-type: inline-size;
 		flex-direction: column-reverse;
 		gap: var(--so-space-lg);
 		max-width: none;
@@ -524,10 +551,10 @@
 		letter-spacing: var(--so-text-display-tracking);
 	}
 	.gallery__grid:where(.gallery--layout-contact *) {
-		grid-template-columns: repeat(var(--gallery-sheet-across-phone), minmax(0, 1fr));
+		grid-template-columns: repeat(min(var(--gallery-count), var(--gallery-sheet-across-phone)), minmax(0, 1fr));
 	}
 	.gallery__sheet {
-		gap: 2px;
+		gap: calc(var(--so-space-2xs) / 2);
 	}
 	/* One picked out of the sheet, as a photographer rings the frame to print: three frames wide and three high, the
 	   others closing up round it. */
@@ -535,16 +562,15 @@
 		grid-auto-flow: dense;
 	}
 	.gallery__item--picked {
-		grid-column: span min(3, var(--gallery-sheet-across-phone));
+		grid-column: span min(3, var(--gallery-count), var(--gallery-sheet-across-phone));
 		grid-row: span 3;
 	}
 	/* Every frame fills its cell, so the rows stay even round the large one whatever the gaps. */
-	:where(.gallery__sheet:has(> .gallery__item--picked)) :is(.gallery__figure, :global(.so-action)) {
+	:where(.gallery__sheet:not(.gallery__sheet--labelled):has(> .gallery__item--picked)) :is(.gallery__figure, :global(.so-action)) {
 		height: 100%;
 	}
-	:where(.gallery__sheet:has(> .gallery__item--picked) .gallery__figure) :global(.gallery__image) {
+	:where(.gallery__sheet:not(.gallery__sheet--labelled):has(> .gallery__item--picked) .gallery__figure) :global(.gallery__image) {
 		height: 100%;
-		object-fit: cover;
 	}
 	/* The frames are too small to carry a badge each: it would lie over the faces. */
 	:where(.gallery--layout-contact .gallery__item) > :global(.so-action--image)::after {
@@ -555,18 +581,68 @@
 	}
 	@media (min-width: 768px) {
 		.gallery__grid:where(.gallery--layout-contact *) {
-			grid-template-columns: repeat(var(--gallery-sheet-across), minmax(0, 1fr));
+			grid-template-columns: repeat(min(var(--gallery-count), var(--gallery-sheet-across)), minmax(0, 1fr));
 		}
 		.gallery__sheet {
-			gap: 4px;
+			gap: var(--so-space-2xs);
 		}
 		.gallery__item--picked {
-			grid-column: span min(3, var(--gallery-sheet-across));
+			grid-column: span min(3, var(--gallery-count), var(--gallery-sheet-across));
 		}
 		/* A shade shallower than the frames themselves, so twenty leave room for the title in a laptop's first screen. */
 		.gallery__item:where(.gallery--layout-contact *) {
 			--gallery-ratio: 8 / 5;
 		}
+	}
+
+	/* On a labelled sheet the words need more width than a proof. A picked frame spans at most two columns
+	   and its height follows its width, so a long caption next door cannot stretch it out of shape. */
+	.gallery__sheet:where(.gallery__sheet--labelled) {
+		--labelled-across: 1;
+		grid-template-columns: repeat(var(--labelled-across), minmax(0, 1fr));
+		row-gap: var(--so-space-lg);
+	}
+	:where(.gallery__sheet--labelled) .gallery__item--picked {
+		grid-column: span min(2, var(--labelled-across));
+		grid-row: auto;
+	}
+	:where(.gallery__sheet--labelled .gallery__figure) .gallery__caption:where(:not(.so-visually-hidden)) {
+		padding-inline: var(--so-space-xs);
+	}
+	@container (min-width: 18rem) {
+		.gallery__sheet:where(.gallery__sheet--labelled) {
+			--labelled-across: 2;
+		}
+	}
+	@container (min-width: 48rem) {
+		.gallery__sheet:where(.gallery__sheet--labelled) {
+			--labelled-across: min(4, var(--gallery-count), var(--gallery-sheet-across));
+		}
+		:where(.gallery__sheet--labelled) .gallery__item--picked {
+			grid-row: span 2;
+		}
+	}
+
+	/* A lone file stays substantial when the other pictures have been removed. */
+	:where(.gallery--layout-grid, .gallery--layout-contact, .gallery--layout-staggered) .gallery__item:where(:only-child) {
+		grid-column: 1 / -1;
+		grid-row: auto;
+		width: min(100%, 108svh);
+		justify-self: center;
+	}
+	/* Keep a visible two-colour ring inside the frame, even against a picture on the edge of the screen. */
+	:where(.gallery__item) > :global(.so-action:where(:focus-visible)) {
+		position: relative;
+		outline-offset: -4px;
+	}
+	:where(.gallery__item) > :global(.so-action:where(:focus-visible))::before {
+		content: '';
+		position: absolute;
+		inset: 2px;
+		z-index: 1;
+		border: 2px solid var(--so-color-text);
+		outline: 2px solid var(--so-color-background);
+		pointer-events: none;
 	}
 
 	/* A story. The opener runs to the window's edges, close under the header and no taller than the screen can hold with the
@@ -580,9 +656,10 @@
 	}
 	.gallery__intro:where(.gallery--layout-story *) {
 		padding-block-start: 0;
-		/* The story starts after a breath: the title is not the first caption's heading. */
-		margin-block-end: var(--so-space-3xl);
 		border-block-start: 0;
+	}
+	.gallery__intro:where(.gallery--layout-story *):where(:has(+ .gallery__grid .gallery__item:nth-child(2))) {
+		margin-block-end: var(--so-space-2xl);
 	}
 	.gallery__heading:where(.gallery--layout-story *) {
 		font-family: var(--so-text-display-family);
@@ -638,7 +715,7 @@
 		text-wrap: balance;
 		color: inherit;
 	}
-	/* The large words leave no room at their end for the mark that a picture opens, so it stands on the picture's corner. */
+	/* Keep the full-size mark off the story's large captions. */
 	:where(.gallery--layout-story .gallery__grid .gallery__item) > :global(.so-action--image:has(figcaption))::after {
 		content: none;
 	}

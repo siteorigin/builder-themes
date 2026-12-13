@@ -1,8 +1,8 @@
 {
 	"componentId": "content.pages",
 	"contractVersion": 1,
-	"name": "Page list",
-	"description": "Cards linking to pages of this site in the order you choose. Each card shows its page's title, description and sharing image unless you give it its own. Use for a portfolio, case studies, a project index or a directory of services.",
+	"name": "Page directory",
+	"description": "Link to ranges, shop services or guides with an image grid or a ruled index. Each page supplies its title, description and picture unless you choose your own. Group pages by category to offer a filter.",
 	"category": "content",
 	"tags": [
 		"portfolio",
@@ -15,19 +15,26 @@
 		"pages",
 		"work",
 		"teasers",
-		"listing"
+		"listing",
+		"index",
+		"ranges",
+		"guides",
+		"store",
+		"services"
 	],
 	"icon": "layout-list",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 60
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": ""
+			"default": "",
+			"maxLength": 158
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -65,7 +72,8 @@
 			"type": "string",
 			"label": "Supporting text",
 			"default": "",
-			"multiline": true
+			"multiline": true,
+			"maxLength": 440
 		},
 		"items": {
 			"type": "list",
@@ -83,13 +91,15 @@
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": ""
+					"default": "",
+					"maxLength": 176
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
 					"default": "",
-					"multiline": true
+					"multiline": true,
+					"maxLength": 420
 				},
 				"image": {
 					"type": "image",
@@ -102,7 +112,8 @@
 				"group": {
 					"type": "string",
 					"label": "Category",
-					"default": ""
+					"default": "",
+					"maxLength": 68
 				}
 			},
 			"default": [],
@@ -115,6 +126,63 @@
 				"description": "description",
 				"image": "image"
 			}
+		},
+		"showGroups": {
+			"type": "boolean",
+			"label": "Category above each title",
+			"default": false,
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "index"
+					},
+					"value": true
+				}
+			]
+		},
+		"filterable": {
+			"type": "boolean",
+			"label": "Filter by category",
+			"default": true,
+			"description": "Shown with two or more categories."
+		},
+		"descriptions": {
+			"type": "boolean",
+			"label": "Page descriptions",
+			"default": true
+		},
+		"allLabel": {
+			"type": "string",
+			"label": "All pages label",
+			"default": "",
+			"maxLength": 40,
+			"description": "Leave empty for the site language’s “All”.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "filterable",
+						"equals": true
+					}
+				}
+			]
+		},
+		"filterLabel": {
+			"type": "string",
+			"label": "Filter name for screen readers",
+			"default": "",
+			"maxLength": 80,
+			"description": "Leave empty for the site language’s filter name.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "filterable",
+						"equals": true
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -196,6 +264,17 @@
 													},
 													"children": [
 														{
+															"kind": "text",
+															"id": "group",
+															"tag": "p",
+															"text": {
+																"$item": "group"
+															},
+															"when": {
+																"$prop": "showGroups"
+															}
+														},
+														{
 															"kind": "link",
 															"id": "cardTitle",
 															"link": {
@@ -204,7 +283,8 @@
 															"label": {
 																"$item": "title"
 															},
-															"appearance": "plain"
+															"appearance": "plain",
+															"itemHeading": true
 														},
 														{
 															"kind": "text",
@@ -212,6 +292,9 @@
 															"tag": "p",
 															"text": {
 																"$item": "description"
+															},
+															"when": {
+																"$prop": "descriptions"
 															}
 														}
 													]
@@ -234,7 +317,9 @@
 			"styleControls": [
 				"paddingBlock",
 				"background",
-				"minHeight"
+				"minHeight",
+				"color",
+				"hidden"
 			]
 		},
 		"container": {
@@ -281,7 +366,33 @@
 				"gridAutoRows",
 				"gridAutoColumns",
 				"gap"
-			]
+			],
+			"variables": {
+				"thumb": {
+					"css": "--page-thumb",
+					"kind": "number",
+					"label": "Index picture",
+					"min": 64,
+					"max": 144,
+					"step": 8,
+					"default": 96,
+					"presets": [
+						{
+							"value": 64,
+							"label": "Small"
+						},
+						{
+							"value": 96,
+							"label": "Standard"
+						},
+						{
+							"value": 144,
+							"label": "Large"
+						}
+					],
+					"description": "Preferred thumbnail width in the ruled index, in pixels."
+				}
+			}
 		},
 		"card": {
 			"nodeId": "card",
@@ -300,7 +411,8 @@
 				"transition",
 				"transitionDuration",
 				"transitionEasing"
-			]
+			],
+			"list": "items"
 		},
 		"cardImage": {
 			"nodeId": "cardImage",
@@ -311,7 +423,9 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"objectFit",
+				"objectPosition"
 			],
 			"list": "items"
 		},
@@ -321,7 +435,8 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "items"
 		},
 		"cardText": {
 			"nodeId": "cardText",
@@ -329,6 +444,34 @@
 			"styleControls": [
 				"textStyle",
 				"color"
+			],
+			"list": "items"
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"group": {
+			"nodeId": "group",
+			"label": "Page category",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"copy": {
+			"nodeId": "copy",
+			"label": "Page details",
+			"styleControls": [
+				"gap",
+				"paddingInline"
 			]
 		}
 	},
@@ -359,8 +502,245 @@
 				},
 				"two-columns": {
 					"label": "Two columns"
+				},
+				"index": {
+					"label": "Ruled index"
+				}
+			}
+		},
+		"shape": {
+			"label": "Pictures",
+			"prop": "variant_shape",
+			"default": "wide",
+			"options": {
+				"wide": {
+					"label": "Landscape"
+				},
+				"portrait": {
+					"label": "Portrait"
+				},
+				"square": {
+					"label": "Square"
+				},
+				"none": {
+					"label": "No pictures"
 				}
 			}
 		}
+	},
+	"clippedPictures": [
+		"cardImage"
+	],
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"page-list",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"color": {
+					"token": "color.text"
+				},
+				"background": {
+					"token": "color.background"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"color": {
+					"token": "color.on-inverse"
+				},
+				"background": {
+					"token": "color.inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"page-list__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"page-list__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"page-list__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"page-list__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"page-list__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.84
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "ul",
+						"classes": [
+							"page-list__grid"
+						],
+						"part": "grid",
+						"children": [
+							{
+								"tag": "li",
+								"classes": [
+									"page-list__item"
+								],
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"page-list__card"
+										],
+										"part": "card",
+										"children": [
+											{
+												"tag": "div",
+												"classes": [
+													"page-list__copy"
+												],
+												"part": "copy",
+												"children": [
+													{
+														"tag": "p",
+														"classes": [
+															"page-list__group"
+														],
+														"part": "group",
+														"rules": {
+															"base": {
+																"textStyle": "text.eyebrow",
+																"color": {
+																	"token": "color.brand"
+																}
+															},
+															"tone-inverse": {
+																"color": {
+																	"token": "color.accent"
+																}
+															}
+														},
+														"text": {
+															"field": "group"
+														}
+													},
+													{
+														"tag": "h3",
+														"classes": [
+															"page-list__name"
+														],
+														"part": "cardTitle",
+														"rules": {
+															"base": {
+																"textStyle": "text.h3"
+															}
+														},
+														"text": {
+															"field": "title",
+															"itemHeading": true
+														}
+													},
+													{
+														"tag": "p",
+														"classes": [
+															"page-list__text"
+														],
+														"part": "cardText",
+														"rules": {
+															"base": {
+																"color": {
+																	"token": "color.muted"
+																}
+															},
+															"tone-inverse": {
+																"color": {
+																	"token": "color.on-inverse"
+																},
+																"opacity": 0.84
+															}
+														},
+														"text": {
+															"field": "description"
+														}
+													}
+												]
+											}
+										]
+									}
+								],
+								"each": "items"
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }

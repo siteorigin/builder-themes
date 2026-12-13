@@ -209,5 +209,232 @@
 			"heading": "A heading for this section",
 			"items": []
 		}
+	},
+	"large-first": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": { "type": "url", "target": "https://example.com/first-page" },
+					"title": "First page",
+					"description": "A sentence or two about the first page.",
+					"image": { "assetId": null, "alt": "" },
+					"group": "First category"
+				},
+				{
+					"id": "item-2",
+					"pageLink": { "type": "url", "target": "https://example.com/second-page" },
+					"title": "Second page",
+					"description": "A sentence or two about the second page.",
+					"image": { "assetId": null, "alt": "" },
+					"group": "Second category"
+				},
+				{
+					"id": "item-3",
+					"pageLink": { "type": "url", "target": "https://example.com/third-page" },
+					"title": "Third page",
+					"description": "A sentence or two about the third page.",
+					"image": { "assetId": null, "alt": "" },
+					"group": "A third, longer category"
+				},
+				{
+					"id": "item-4",
+					"pageLink": { "type": "url", "target": "https://example.com/fourth-page" },
+					"title": "Fourth page",
+					"description": "A sentence or two about the fourth page.",
+					"image": { "assetId": null, "alt": "" },
+					"group": "First category"
+				},
+				{
+					"id": "item-5",
+					"pageLink": { "type": "url", "target": "https://example.com/fifth-page" },
+					"title": "Fifth page",
+					"description": "A sentence or two about the fifth page.",
+					"image": { "assetId": null, "alt": "" },
+					"group": "Second category"
+				},
+				{
+					"id": "item-6",
+					"pageLink": { "type": "url", "target": "https://example.com/sixth-page" },
+					"title": "Sixth page",
+					"description": "A sentence or two about the sixth page.",
+					"image": { "assetId": null, "alt": "" },
+					"group": "A third, longer category"
+				}
+			],
+			"showCounts": true,
+			"showGroup": true,
+			"imageShape": "wide"
+		},
+		"variants": { "layout": "feature" }
+	},
+	"cards": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": { "type": "url", "target": "https://example.com/first-page" },
+					"title": "First page",
+					"description": "A sentence or two about the first page.",
+					"image": { "assetId": null, "alt": "" },
+					"group": "First category"
+				},
+				{
+					"id": "item-2",
+					"pageLink": { "type": "url", "target": "https://example.com/second-page" },
+					"title": "Second page",
+					"description": "A sentence or two about the second page.",
+					"image": { "assetId": null, "alt": "" },
+					"group": "Second category"
+				},
+				{
+					"id": "item-3",
+					"pageLink": { "type": "url", "target": "https://example.com/third-page" },
+					"title": "Third page",
+					"description": "A sentence or two about the third page.",
+					"image": { "assetId": null, "alt": "" },
+					"group": "A third, longer category"
+				},
+				{
+					"id": "item-4",
+					"pageLink": { "type": "url", "target": "https://example.com/fourth-page" },
+					"title": "Fourth page",
+					"description": "A sentence or two about the fourth page.",
+					"image": { "assetId": null, "alt": "" },
+					"group": "First category"
+				},
+				{
+					"id": "item-5",
+					"pageLink": { "type": "url", "target": "https://example.com/fifth-page" },
+					"title": "Fifth page",
+					"description": "A sentence or two about the fifth page.",
+					"image": { "assetId": null, "alt": "" },
+					"group": "Second category"
+				},
+				{
+					"id": "item-6",
+					"pageLink": { "type": "url", "target": "https://example.com/sixth-page" },
+					"title": "Sixth page",
+					"description": "A sentence or two about the sixth page.",
+					"image": { "assetId": null, "alt": "" },
+					"group": "A third, longer category"
+				}
+			],
+			"imageShape": "portrait"
+		},
+		"variants": { "layout": "four-columns", "tone": "muted" }
+	},
+	"links": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": { "type": "url", "target": "https://example.com/first-page" },
+					"title": "First page",
+					"description": "A sentence or two about the first page.",
+					"image": { "assetId": null, "alt": "" },
+					"group": "First category"
+				},
+				{
+					"id": "item-2",
+					"pageLink": { "type": "url", "target": "https://example.com/second-page" },
+					"title": "Second page",
+					"description": "A sentence or two about the second page.",
+					"image": { "assetId": null, "alt": "" },
+					"group": "Second category"
+				},
+				{
+					"id": "item-3",
+					"pageLink": { "type": "url", "target": "https://example.com/third-page" },
+					"title": "Third page",
+					"description": "A sentence or two about the third page.",
+					"image": { "assetId": null, "alt": "" },
+					"group": "A third, longer category"
+				},
+				{
+					"id": "item-4",
+					"pageLink": { "type": "url", "target": "https://example.com/fourth-page" },
+					"title": "Fourth page",
+					"description": "A sentence or two about the fourth page.",
+					"image": { "assetId": null, "alt": "" },
+					"group": "First category"
+				},
+				{
+					"id": "item-5",
+					"pageLink": { "type": "url", "target": "https://example.com/fifth-page" },
+					"title": "Fifth page",
+					"description": "A sentence or two about the fifth page.",
+					"image": { "assetId": null, "alt": "" },
+					"group": "Second category"
+				},
+				{
+					"id": "item-6",
+					"pageLink": { "type": "url", "target": "https://example.com/sixth-page" },
+					"title": "Sixth page",
+					"description": "A sentence or two about the sixth page.",
+					"image": { "assetId": null, "alt": "" },
+					"group": "A third, longer category"
+				}
+			],
+			"showImages": false,
+			"wholeCard": false
+		},
+		"variants": { "layout": "directory", "tone": "inverse" }
+	},
+	"list": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": { "type": "url", "target": "https://example.com/first-page" },
+					"title": "First page",
+					"description": "A sentence or two about the first page.",
+					"image": { "assetId": null, "alt": "" },
+					"group": "First category"
+				},
+				{
+					"id": "item-2",
+					"pageLink": { "type": "url", "target": "https://example.com/second-page" },
+					"title": "Second page",
+					"description": "A sentence or two about the second page.",
+					"image": { "assetId": null, "alt": "" },
+					"group": "Second category"
+				},
+				{
+					"id": "item-3",
+					"pageLink": { "type": "url", "target": "https://example.com/third-page" },
+					"title": "Third page",
+					"description": "A sentence or two about the third page.",
+					"image": { "assetId": null, "alt": "" },
+					"group": "A third, longer category"
+				},
+				{
+					"id": "item-4",
+					"pageLink": { "type": "url", "target": "https://example.com/fourth-page" },
+					"title": "Fourth page",
+					"description": "A sentence or two about the fourth page.",
+					"image": { "assetId": null, "alt": "" },
+					"group": "First category"
+				},
+				{
+					"id": "item-5",
+					"pageLink": { "type": "url", "target": "https://example.com/fifth-page" },
+					"title": "Fifth page",
+					"description": "A sentence or two about the fifth page.",
+					"image": { "assetId": null, "alt": "" },
+					"group": "Second category"
+				},
+				{
+					"id": "item-6",
+					"pageLink": { "type": "url", "target": "https://example.com/sixth-page" },
+					"title": "Sixth page",
+					"description": "A sentence or two about the sixth page.",
+					"image": { "assetId": null, "alt": "" },
+					"group": "A third, longer category"
+				}
+			],
+			"showFilters": false
+		},
+		"variants": { "layout": "rows" }
 	}
 }

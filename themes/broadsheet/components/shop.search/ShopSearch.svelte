@@ -34,6 +34,7 @@
 		pageSize = 12,
 		showVendor = false,
 		showBadge = true,
+		pictureFit = 'crop',
 		quickAdd = false,
 		quickAddLabel = '',
 		emptyMessage = '',
@@ -43,6 +44,7 @@
 		variant_tone = 'default',
 		variant_layout = 'results',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -70,6 +72,8 @@
 		asked = false;
 	});
 	const hinted = $derived(short || asked);
+	const example = $derived(has(placeholder) && placeholder.trim().length > 20);
+	const prompt = $derived(short ? text().searchShort : text().searchEmpty);
 	/** How many were found, in the site's words, once a search's results are ready. */
 	const counted = $derived(search.query.length >= 2 && found.status === 'ready' && total ? fill(total === 1 ? text().browseOne : text().browseMany, { count: total }) : '');
 
@@ -92,10 +96,11 @@
 	let panel = $state();
 	function keydown(event) {
 		// Escape while an input method is composing belongs to the input method.
-		if (event.isComposing || event.key !== 'Escape' || !search.typed) return;
+		if (event.isComposing || event.key !== 'Escape' || (!search.typed && !asked)) return;
 		if (event.target !== input && !event.target.closest?.('.shop-search__suggestions')) return;
 		event.preventDefault();
 		input?.focus();
+		asked = false;
 		search.clear();
 	}
 	$effect(() => {
@@ -154,7 +159,7 @@
 {/snippet}
 
 <section
-	class={['shop-search', 'so-section', `shop-search--tone-${variant_tone}`, `shop-search--layout-${variant_layout}`, so_o?.root, className]}
+	class={['shop-search', 'so-section', `shop-search--tone-${variant_tone}`, `shop-search--layout-${variant_layout}`, pictureFit === 'whole' && 'shop-search--whole', so_editing && 'shop-search--editing', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['shop-search__top', (has(heading) || has(lead)) && 'shop-search__top--railed']}>
@@ -168,24 +173,27 @@
 		{/if}
 		<div class="shop-search__panel" bind:this={panel}>
 			<form class={['shop-search__form', so_o?.form]} role="search" onsubmit={submit}>
-				<label class="shop-search__label" for="{uid}-q">{has(label) ? label : text().searchLabel}</label>
+				<label data-so-text={so_text?.('label')} class="shop-search__label" for="{uid}-q">{has(label) ? label : text().searchLabel}</label>
+				{#if example}<p id="{uid}-example" class="shop-search__hint" data-so-text={so_text?.('placeholder')}>{placeholder}</p>{/if}
 				<div class="shop-search__row">
 					<input
 						class={['shop-search__field', so_o?.field]}
 						id="{uid}-q"
 						type="search"
 						autocomplete="off"
-						{placeholder}
+						placeholder={example ? undefined : placeholder}
 						bind:this={input}
 						bind:value={search.typed}
 						aria-controls="{uid}-found"
-						aria-describedby={hinted ? `${uid}-hint` : undefined}
+						aria-describedby={[example && uid + '-example', hinted && uid + '-hint'].filter(Boolean).join(' ') || undefined}
+						enterkeyhint="search"
+						spellcheck="false"
 					/>
 					<button type="submit" class={['so-btn', 'so-btn--primary', 'shop-search__submit', so_o?.submit]}>{text().searchButton}</button>
 				</div>
-				{#if hinted}<p class="shop-search__hint" id="{uid}-hint">{text().searchEmpty}</p>{/if}
+				{#if hinted}<p class="shop-search__hint" id="{uid}-hint">{prompt}</p>{/if}
 				<!-- A search asked for with too few characters is announced; typing one is only shown. -->
-				<p class="so-visually-hidden" role="status">{asked ? text().searchEmpty : ''}</p>
+				<p class="so-visually-hidden" role="status">{asked ? prompt : ''}</p>
 			</form>
 			<!-- What the search says (reading, nothing found, how many) stays with the box, close under it. -->
 			<div class="shop-search__said">
@@ -549,11 +557,78 @@
 	:where(.shop-search--tone-inverse) :global(.shop-card__add:where(:disabled)) {
 		border-color: color-mix(in srgb, var(--so-color-on-inverse) 40%, var(--so-color-inverse));
 	}
-	@media (any-pointer: coarse) {
-		:where(.shop-search) :global(.shop-card__link) {
-			display: inline-block;
-			padding-block: var(--so-space-md);
-			margin-block: calc(var(--so-space-md) * -1);
+
+	/* One destination for the cover and title. The cart control keeps its own hit area and focus ring. */
+	:where(.shop-search) :global(.shop-card) {
+		position: relative;
+		isolation: isolate;
+		max-inline-size: 100%;
+	}
+	:where(.shop-search) :global(.shop-card__link) {
+		display: inline-block;
+		min-inline-size: 44px;
+		padding-block: max(0px, calc((44px - 1lh) / 2));
+		margin-block: min(0px, calc((1lh - 44px) / 2));
+		max-inline-size: 100%;
+	}
+	:where(.shop-search:not(.shop-search--editing)) :global(.shop-card__link)::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+	}
+	:where(.shop-search) :global(.shop-card__add) {
+		position: relative;
+		z-index: 2;
+		max-inline-size: 100%;
+		white-space: normal;
+		overflow-wrap: anywhere;
+	}
+	:where(.shop-search) :global(.shop-card:where(:has(.shop-card__link:focus-visible))) {
+		outline: 2px solid currentColor;
+		outline-offset: 3px;
+	}
+	:where(.shop-search) :global(.shop-card__link:where(:focus-visible)) {
+		outline: none;
+	}
+	:where(.shop-search--whole) :global(.shop-card__image) {
+		object-fit: contain !important;
+	}
+	/* The store sends a placeholder div when it has no image. Let that card start with its text. */
+	:where(.shop-search) :global(.shop-card__image:where(div)) {
+		display: none !important;
+	}
+	:where(.shop-search) :global(.shop-card:where(:not(:has(img)))) {
+		display: flex !important;
+	}
+	/* Without an image a badge has no plate to sit on. Keep it over the title, in the flow. */
+	:where(.shop-search) :global(.shop-card__frame:where(:not(:has(img, .shop-card__badge)))) {
+		display: none;
+	}
+	:where(.shop-search) :global(.shop-card__badge) {
+		max-inline-size: calc(100% - 2 * var(--so-space-xs));
+		overflow-wrap: anywhere;
+	}
+	:where(.shop-search) :global(:where(.shop-card__frame:not(:has(img))) .shop-card__badge) {
+		position: static !important;
+		display: inline-block;
+		max-inline-size: 100%;
+	}
+	:where(.shop-search) :global(.shop-card__vendor),
+	:where(.shop-search) :global(.shop-card__title),
+	:where(.shop-search) :global(.shop-price) {
+		min-inline-size: 0;
+		max-inline-size: 100%;
+		overflow-wrap: anywhere;
+	}
+
+	/* Narrow columns and larger reading sizes need room for a whole price and order button. */
+	.shop-search__grid {
+		container: books / inline-size;
+	}
+	@container books (width < 18rem) {
+		:where(.shop-search__grid) > li {
+			grid-column: 1 / -1;
 		}
 	}
 </style>

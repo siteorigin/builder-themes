@@ -11,12 +11,13 @@
 		heading = 'Conversation circle',
 		headingLevel = 'h1',
 		schedule = 'First and third Mondays, 7:30 pm to 9:00 pm',
-		place = 'The quiet room, Cedar Hall',
+		place = 'The quiet room at Millbrook Community Hall',
 		arrangement = 'circle',
 		actionLabel = '',
 		actionLink = null,
 		invitation = 'Come along any time. You’re welcome to listen first.',
 		image = { src: null, alt: '' },
+		variant_tone = 'page',
 		so_text,
 		so_editing,
 		so_eager = false,
@@ -229,7 +230,7 @@
 
 {#if back || meeting || ask || has(invitation) || pictured || so_editing}
 <section
-	class={['hero', 'circle', 'so-section', so_o?.root, className]}
+	class={['hero', 'circle', 'so-section', `circle--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['circle__inner', so_o?.container]}>
@@ -286,6 +287,13 @@
 		color: var(--so-color-text);
 		overflow-wrap: anywhere;
 	}
+	.circle:where(.circle--tone-muted, .circle--tone-surface) {
+		padding-block-end: var(--so-space-section);
+		background: var(--so-color-surface-alt);
+	}
+	.circle:where(.circle--tone-surface) {
+		background: var(--so-color-surface);
+	}
 	.circle__inner {
 		max-inline-size: var(--so-container-content);
 		margin-inline: auto;
@@ -295,6 +303,7 @@
 		align-items: center;
 		gap: var(--so-space-xs);
 		max-inline-size: 100%;
+		min-inline-size: min(100%, 44px);
 		min-block-size: 44px;
 		margin-block-end: var(--so-space-xs);
 		color: var(--so-color-brand);
@@ -434,7 +443,8 @@
 		line-height: var(--so-text-lead-line-height);
 	}
 	.circle__frame {
-		position: relative;
+		display: grid;
+		grid-template: minmax(0, 1fr) / minmax(0, 1fr);
 		max-inline-size: 860px;
 		aspect-ratio: 4 / 3;
 		margin-inline: auto;
@@ -443,8 +453,10 @@
 		overflow: hidden;
 	}
 	:where(.circle__frame) :global(.circle__photo) {
-		position: absolute;
-		inset: 0;
+		/* The frame controls the crop even if the original photograph is very tall. */
+		contain: size;
+		min-inline-size: 0;
+		min-block-size: 0;
 		inline-size: 100%;
 		block-size: 100%;
 		object-fit: cover;

@@ -1,8 +1,8 @@
 {
 	"componentId": "features.bento",
 	"contractVersion": 1,
-	"name": "Feature bento",
-	"description": "A grid of cards in two sizes: a featured card two columns wide and two rows tall with a large picture, and smaller cards around it, each with a title, description and optional picture and link. Two or five cards beside the featured one fill whole rows.",
+	"name": "Feature window",
+	"description": "Give the first item a large window and set smaller pictures alongside it. Move any entry to the top of the list to make it the lead.",
 	"category": "content",
 	"tags": [
 		"bento",
@@ -13,7 +13,11 @@
 		"highlights",
 		"what we offer",
 		"facilities",
-		"asymmetric"
+		"asymmetric",
+		"lead",
+		"shelf",
+		"merchandise",
+		"editorial"
 	],
 	"icon": "layout-grid",
 	"properties": {
@@ -21,14 +25,16 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 60
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "From the oak board",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 158
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -66,82 +72,31 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "One length of oak, two pieces for the house.",
 			"multiline": true,
 			"group": "Text",
-			"sampleDefault": true
-		},
-		"featured": {
-			"type": "object",
-			"label": "Featured card",
-			"fields": {
-				"title": {
-					"type": "string",
-					"label": "Title",
-					"default": "One designer, start to finish",
-					"sampleDefault": true
-				},
-				"description": {
-					"type": "string",
-					"label": "Description",
-					"default": "The designer who walks your rooms on the first visit draws the plans, chooses the finishes with you and is there on handover day.",
-					"multiline": true,
-					"sampleDefault": true
-				},
-				"image": {
-					"type": "image",
-					"label": "Picture",
-					"default": {
-						"assetId": null,
-						"alt": "A designer laying fabric and tile samples out on a table"
-					}
-				},
-				"linkLabel": {
-					"type": "string",
-					"label": "Link label",
-					"default": ""
-				},
-				"link": {
-					"type": "link",
-					"label": "Link",
-					"default": {
-						"type": "none",
-						"target": ""
-					}
-				}
-			},
-			"default": {
-				"title": "The featured item",
-				"description": "A few sentences about the item that leads the grid.",
-				"image": {
-					"assetId": null,
-					"alt": ""
-				},
-				"linkLabel": "",
-				"link": {
-					"type": "none",
-					"target": ""
-				}
-			},
-			"description": "Two columns wide and two rows tall, with its picture filling the foot of the card."
+			"sampleDefault": true,
+			"maxLength": 440
 		},
 		"items": {
 			"type": "list",
-			"label": "Cards",
+			"label": "Entries",
 			"itemLabel": "Card",
 			"fields": {
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "Feature",
-					"sampleDefault": true
+					"default": "At the table",
+					"sampleDefault": true,
+					"maxLength": 138
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
-					"default": "Say what this is and who it is for, in a sentence or two.",
+					"default": "Grain runs the length of the top.",
 					"multiline": true,
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 480
 				},
 				"image": {
 					"type": "image",
@@ -154,7 +109,8 @@
 				"linkLabel": {
 					"type": "string",
 					"label": "Link label",
-					"default": ""
+					"default": "",
+					"maxLength": 80
 				},
 				"link": {
 					"type": "link",
@@ -167,9 +123,8 @@
 			},
 			"default": [
 				{
-					"id": "item-1",
-					"title": "First card",
-					"description": "A sentence or two about the first card.",
+					"title": "From a single board",
+					"description": "The legs and the top are cut from the same length of oak.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -178,12 +133,12 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"id": "row-1"
 				},
 				{
-					"id": "item-2",
-					"title": "Second card",
-					"description": "A sentence or two about the second card.",
+					"title": "At the table",
+					"description": "Grain runs the length of the top.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -192,12 +147,12 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"id": "row-2"
 				},
 				{
-					"id": "item-3",
-					"title": "Third card",
-					"description": "A sentence or two about the third card.",
+					"title": "Beside the bed",
+					"description": "A stool doubles as a low bedside table.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -206,41 +161,20 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
-				},
-				{
-					"id": "item-4",
-					"title": "Fourth card",
-					"description": "A sentence or two about the fourth card.",
-					"image": {
-						"assetId": null,
-						"alt": ""
 					},
-					"linkLabel": "",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-5",
-					"title": "Fifth card",
-					"description": "A sentence or two about the fifth card.",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"linkLabel": "",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
+					"id": "row-3"
 				}
 			],
-			"max": 8,
+			"max": 9,
 			"titleField": "title",
-			"min": 2,
-			"sampleDefault": true
+			"min": 0,
+			"sampleDefault": true,
+			"description": "The first entry leads. Drag another into first place to feature it."
+		},
+		"wholeCard": {
+			"type": "boolean",
+			"label": "Make the whole entry a link",
+			"default": true
 		}
 	},
 	"copyFields": [
@@ -305,56 +239,6 @@
 							"tag": "ul",
 							"children": [
 								{
-									"kind": "element",
-									"id": "featured",
-									"tag": "li",
-									"children": [
-										{
-											"kind": "element",
-											"id": "featuredBody",
-											"tag": "div",
-											"children": [
-												{
-													"kind": "text",
-													"id": "md-featured-title",
-													"tag": "h3",
-													"text": {
-														"$prop": "featured",
-														"field": "title"
-													},
-													"itemHeading": true
-												},
-												{
-													"kind": "text",
-													"id": "md-featured-description",
-													"tag": "p",
-													"text": {
-														"$prop": "featured",
-														"field": "description"
-													}
-												},
-												{
-													"kind": "link",
-													"id": "md-featured-link",
-													"link": {
-														"$prop": "featured",
-														"field": "link"
-													},
-													"label": {
-														"$prop": "featured",
-														"field": "linkLabel"
-													},
-													"appearance": "text",
-													"when": {
-														"$prop": "featured",
-														"field": "linkLabel"
-													}
-												}
-											]
-										}
-									]
-								},
-								{
 									"kind": "repeat",
 									"id": "md-items",
 									"list": "items",
@@ -380,7 +264,7 @@
 														},
 														{
 															"kind": "text",
-															"id": "md-description",
+															"id": "cardText",
 															"tag": "p",
 															"text": {
 																"$item": "description"
@@ -388,7 +272,7 @@
 														},
 														{
 															"kind": "link",
-															"id": "md-link",
+															"id": "action",
 															"link": {
 																"$item": "link"
 															},
@@ -397,7 +281,7 @@
 															},
 															"appearance": "text",
 															"when": {
-																"$item": "linkLabel"
+																"$item": "link"
 															}
 														}
 													]
@@ -420,7 +304,9 @@
 			"styleControls": [
 				"paddingBlock",
 				"background",
-				"minHeight"
+				"minHeight",
+				"color",
+				"hidden"
 			]
 		},
 		"container": {
@@ -461,8 +347,6 @@
 			"nodeId": "grid",
 			"label": "Card grid",
 			"styleControls": [
-				"columns",
-				"gridAutoFlow",
 				"gap"
 			]
 		},
@@ -480,7 +364,8 @@
 				"transition",
 				"transitionDuration",
 				"transitionEasing"
-			]
+			],
+			"list": "items"
 		},
 		"featuredBody": {
 			"nodeId": "featuredBody",
@@ -489,25 +374,28 @@
 				"paddingBlock",
 				"paddingInline",
 				"rowGap"
-			]
+			],
+			"list": "items"
 		},
 		"featuredImage": {
 			"nodeId": "featuredImage",
-			"label": "Featured picture",
+			"label": "Lead picture",
 			"styleControls": [
-				"minHeight",
+				"aspectRatio",
 				"objectPosition",
+				"objectFit",
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
-			]
+				"transitionEasing",
+				"minHeight"
+			],
+			"list": "items"
 		},
 		"card": {
 			"nodeId": "card",
 			"label": "Card",
 			"styleControls": [
-				"rowSpan",
 				"background",
 				"border",
 				"radius",
@@ -542,14 +430,44 @@
 		},
 		"cardImage": {
 			"nodeId": "cardImage",
-			"label": "Card picture",
+			"label": "Small picture",
 			"styleControls": [
 				"aspectRatio",
 				"objectPosition",
+				"objectFit",
 				"scale",
 				"transition",
 				"transitionDuration",
 				"transitionEasing"
+			],
+			"list": "items"
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"cardText": {
+			"nodeId": "cardText",
+			"label": "Description",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Link",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
 			],
 			"list": "items"
 		}
@@ -587,45 +505,246 @@
 					"label": "Featured card on the end side"
 				}
 			}
+		},
+		"finish": {
+			"label": "Treatment",
+			"prop": "variant_finish",
+			"default": "shelf",
+			"options": {
+				"shelf": {
+					"label": "Open shelf"
+				},
+				"panel": {
+					"label": "Panels"
+				}
+			}
+		},
+		"shape": {
+			"label": "Small pictures",
+			"prop": "variant_shape",
+			"default": "wide",
+			"options": {
+				"wide": {
+					"label": "Landscape"
+				},
+				"square": {
+					"label": "Square"
+				},
+				"portrait": {
+					"label": "Tall (4:5)"
+				}
+			}
 		}
 	},
 	"examples": [
 		{
-			"description": "What a garden centre offers, its café leading",
+			"description": "Introduce the wood and the two pieces made from it.",
 			"props": {
-				"eyebrow": "Fernhill Garden Centre",
-				"heading": "More than plants, and open every day",
-				"featured": {
-					"title": "The glasshouse café",
-					"description": "Breakfast from 9, lunch until 3, and cakes baked in our own kitchen each morning.",
-					"image": {
-						"assetId": null,
-						"alt": "Tables among the plants in the glasshouse café"
-					}
-				},
+				"heading": "Oak for the house",
 				"items": [
 					{
-						"title": "Plant clinic",
-						"description": "Bring a sick plant to the help desk on Saturday mornings."
+						"title": "From a single board",
+						"description": "The legs and the top are cut from the same length of oak."
 					},
 					{
-						"title": "Free local delivery",
-						"description": "On orders over 50 within eight miles, most days of the week."
+						"title": "At the table",
+						"description": "Grain runs the length of the top."
 					},
 					{
-						"title": "Workshops",
-						"description": "Pruning, potting and seed sowing, two hours each, all tools provided."
-					},
-					{
-						"title": "Children’s corner",
-						"description": "A covered play area beside the café, in sight of the tables."
-					},
-					{
-						"title": "Parking",
-						"description": "Free, with spaces by the door for blue badge holders."
+						"title": "Beside the bed",
+						"description": "A stool doubles as a low bedside table."
 					}
 				]
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"items.linkLabel": {
+			"has": [
+				"items.link"
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"bento",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"color": {
+					"token": "color.text"
+				},
+				"background": {
+					"token": "color.background"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"color": {
+					"token": "color.on-inverse"
+				},
+				"background": {
+					"token": "color.inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"bento__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"bento__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"bento__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"bento__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"bento__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.84
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "ul",
+						"classes": [
+							"bento__grid"
+						],
+						"part": "grid",
+						"children": [
+							{
+								"tag": "li",
+								"classes": [
+									"bento__card"
+								],
+								"part": "card",
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"bento__body"
+										],
+										"part": "cardBody",
+										"children": [
+											{
+												"tag": "h3",
+												"classes": [
+													"bento__title"
+												],
+												"part": "cardTitle",
+												"rules": {
+													"base": {
+														"textStyle": "text.h3"
+													}
+												},
+												"text": {
+													"field": "title",
+													"itemHeading": true
+												}
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"bento__text"
+												],
+												"part": "cardText",
+												"rules": {
+													"base": {
+														"textStyle": "text.body",
+														"color": {
+															"token": "color.muted"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.on-inverse"
+														},
+														"opacity": 0.84
+													}
+												},
+												"text": {
+													"field": "description"
+												}
+											}
+										]
+									}
+								]
+							}
+						],
+						"each": "items"
+					}
+				]
+			}
+		]
+	}
 }

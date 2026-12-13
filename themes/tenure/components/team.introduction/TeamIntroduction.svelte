@@ -25,6 +25,8 @@
 
 	let {
 		showBreadcrumbs = true,
+		splitName = true,
+		dropCap = true,
 		portrait = { assetId: null, alt: '' },
 		eyebrow = 'Founding principal',
 		heading = 'Eleanor Harrow',
@@ -43,6 +45,7 @@
 		secondaryLink = null,
 		bodyLabel = 'Background',
 		body = [],
+		showCredentials = true,
 		registrationLabel = 'Qualifications and registration',
 		qualifications = 'Example: a diploma in financial planning, kept up to date every year',
 		registration = 'Example: registered with the firm’s regulator as a financial adviser, with an individual reference number.',
@@ -53,6 +56,7 @@
 		variant_layout = 'names',
 		so_text,
 		so_eager = false,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -71,8 +75,12 @@
 	const groupHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 1) + 1, 6)}`);
 	const pictured = $derived(has(portrait));
 	const office = $derived(variant_layout === 'office');
-	const reachable = $derived((Array.isArray(contacts) ? contacts : []).some((row) => has(row?.value)) || (has(primaryLabel) && has(primaryLink)));
-	const standing = $derived(has(qualifications) || has(registration) || (has(firmLabel) && has(firmLink)));
+	const rows = $derived((Array.isArray(contacts) ? contacts : []).filter((row) => has(row?.value)));
+	const action = $derived(has(primaryLabel) && (so_editing || has(primaryLink)));
+	const service = $derived(has(secondaryLabel) && (so_editing || has(secondaryLink)));
+	const practice = $derived(has(firmLabel) && (so_editing || has(firmLink)));
+	const standing = $derived(showCredentials && (has(qualifications) || has(registration) || practice));
+	const story = $derived(has(body) || has(quote));
 	/** Everyone else; in the office's own list the person whose page this is stays, marked. */
 	const others = $derived((Array.isArray(people) ? people : []).some((person) => has(person?.name) && (office || person.name !== heading)));
 
@@ -85,7 +93,7 @@
 	const given = $derived(parts.slice(0, -1).join(' '));
 	const family = $derived(parts.at(-1) ?? '');
 	/** Only two short halves can stand on either side of a portrait. */
-	const divided = $derived(variant_layout === 'names' && parts.length > 1 && [given, family].every((half) => Array.from(half).length <= 10));
+	const divided = $derived(splitName && variant_layout === 'names' && parts.length > 1 && [given, family].every((half) => Array.from(half).length <= 10));
 	const initials = $derived(
 		(parts.length > 1 ? [parts[0], family] : parts)
 			.map((word) => Array.from(word)[0] ?? '')
@@ -96,17 +104,30 @@
 	const opens = (row, kind) => row?.link?.type === kind || new RegExp(`^${kind === 'tel' ? 'tel' : 'mailto'}:`, 'i').test(String(row?.link?.href ?? ''));
 	const decorative = (image) => ({ ...image, alt: '' });
 
-	/** The person as a contact a phone can keep, made from what the page shows. */
+	/** Save the destination of each contact link. Its visible text may just say “Call the office”. */
+	function destination(kind) {
+		const link = rows.find((row) => opens(row, kind))?.link;
+		if (!link) return '';
+		const address = String(link.href ?? link.target ?? '').replace(/^(tel|mailto):/i, '').split('?')[0];
+		try {
+			return decodeURIComponent(address);
+		} catch {
+			return address;
+		}
+	}
+	const phone = $derived(destination('tel'));
+	const email = $derived(destination('email'));
+	const saves = $derived(variant_layout === 'number' && has(saveLabel) && has(heading) && (has(phone) || has(email)));
+	const reachable = $derived(rows.length > 0 || action);
+	const present = $derived(steps.length || pictured || has(heading) || has(eyebrow) || has(lead) || story || reachable || service || standing || others);
 	const card = $derived.by(() => {
-		const escape = (value) => String(value ?? '').replace(/([\\,;])/g, '\\$1').replace(/\s*\n\s*/g, ' ');
-		const found = (type) => (Array.isArray(contacts) ? contacts : []).find((row) => has(row?.value) && opens(row, type))?.value;
+		const escape = (value) => String(value ?? '').replace(/[\r\n]+/g, ' ').replace(/([\\,;])/g, '\\$1');
 		const lines = ['BEGIN:VCARD', 'VERSION:3.0', `N:${escape(family)};${escape(given)};;;`, `FN:${escape(heading)}`];
 		if (has(eyebrow)) lines.push(`TITLE:${escape(eyebrow)}`);
-		if (found('tel')) lines.push(`TEL;TYPE=WORK,VOICE:${escape(found('tel'))}`);
-		if (found('email')) lines.push(`EMAIL;TYPE=WORK:${escape(found('email'))}`);
+		if (phone) lines.push(`TEL;TYPE=WORK,VOICE:${escape(phone)}`);
+		if (email) lines.push(`EMAIL;TYPE=WORK:${escape(email)}`);
 		return `data:text/vcard;charset=utf-8,${encodeURIComponent([...lines, 'END:VCARD', ''].join('\r\n'))}`;
 	});
-	const saves = $derived(variant_layout === 'number' && has(saveLabel) && has(heading));
 </script>
 
 {#snippet crumbs()}
@@ -152,28 +173,30 @@
 
 {#snippet reach()}
 	{#if reachable}
-		<div class={['intro-person__reach', so_o?.contact]}>
+		<div class={['intro-person__reach', !office && 'intro-person__reach--tone-inverse', so_o?.contact]}>
 			{#if has(contactLabel)}<svelte:element this={groupHeading} data-so-text={so_text?.('contactLabel')} class="so-visually-hidden">{contactLabel}</svelte:element>{/if}
-			<dl class="intro-person__contacts">
-				{#each contacts as row (row.id)}
-					{#if has(row.value)}
-						<div class={['intro-person__contact', opens(row, 'tel') && 'intro-person__contact--number', so_o?.contactRow]}>
-							{#if has(row.label)}<dt data-so-text={so_text?.('contacts.label', row.id)} class={['intro-person__term', opens(row, 'email') && 'so-visually-hidden']}>{row.label}</dt>{/if}
-							<dd class="intro-person__value">
-								{#if has(row.link)}
-									<SoLink data-so-text={so_text?.('contacts.value', row.id)} link={row.link} appearance="plain" class="intro-person__value-link" dir="auto">{row.value}</SoLink>
-								{:else}
-									<span data-so-text={so_text?.('contacts.value', row.id)} dir="auto">{row.value}</span>
-								{/if}
-							</dd>
-						</div>
-					{/if}
-				{/each}
-			</dl>
+			{#if rows.length}
+				<dl class={['intro-person__contacts', rows.length > 2 && 'intro-person__contacts--many']}>
+					{#each contacts ?? [] as row (row.id)}
+						{#if rows.includes(row)}
+							<div class={['intro-person__contact', opens(row, 'tel') && 'intro-person__contact--number', so_o?.contactRow]}>
+								{#if has(row.label)}<dt data-so-text={so_text?.('contacts.label', row.id)} class={['intro-person__term', rows.length <= 2 && opens(row, 'email') && 'so-visually-hidden']}>{row.label}</dt>{:else}<dt class="so-visually-hidden">{contactLabel}</dt>{/if}
+								<dd class="intro-person__value">
+									{#if has(row.link)}
+										<SoLink data-so-text={so_text?.('contacts.value', row.id)} link={row.link} appearance="plain" class="intro-person__value-link" dir="auto">{row.value}</SoLink>
+									{:else}
+										<span data-so-text={so_text?.('contacts.value', row.id)} dir="auto">{row.value}</span>
+									{/if}
+								</dd>
+							</div>
+						{/if}
+					{/each}
+				</dl>
+			{/if}
 			{#if saves}
-				<a class={['so-btn', 'so-btn--light', 'intro-person__action', so_o?.action]} href={card} download={`${parts.join('-').toLowerCase()}.vcf`}><span data-so-text={so_text?.('saveLabel')}>{saveLabel}</span></a>
-			{:else if has(primaryLabel) && has(primaryLink)}
-				<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance={office ? 'primary' : 'light'} class={['intro-person__action', so_o?.action]}>{primaryLabel}</SoLink>
+				<a class={['so-btn', 'so-btn--primary', 'intro-person__action', so_o?.action]} href={card} download={`${parts.join('-').toLowerCase()}.vcf`}><span data-so-text={so_text?.('saveLabel')}>{saveLabel}</span></a>
+			{:else if action}
+				<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['intro-person__action', so_o?.action]}>{primaryLabel}</SoLink>
 			{/if}
 		</div>
 	{/if}
@@ -191,7 +214,7 @@
 {/snippet}
 
 {#snippet work()}
-	{#if has(secondaryLabel) && has(secondaryLink)}
+	{#if service}
 		<p class="intro-person__work"><SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="link" class={['intro-person__work-link', so_o?.link]}>{secondaryLabel}</SoLink></p>
 	{/if}
 {/snippet}
@@ -202,7 +225,7 @@
 			{#if has(registrationLabel)}<svelte:element this={groupHeading} data-so-text={so_text?.('registrationLabel')} class="intro-person__label">{registrationLabel}</svelte:element>{/if}
 			{#if has(qualifications)}<p data-so-text={so_text?.('qualifications')} class={so_o?.qualifications}>{qualifications}</p>{/if}
 			{#if has(registration)}<p data-so-text={so_text?.('registration')} class={so_o?.statement}>{registration}</p>{/if}
-			{#if has(firmLabel) && has(firmLink)}<p><SoLink data-so-text={so_text?.('firmLabel')} link={firmLink} appearance="link" class="intro-person__firm">{firmLabel}</SoLink></p>{/if}
+			{#if practice}<p><SoLink data-so-text={so_text?.('firmLabel')} link={firmLink} appearance="link" class="intro-person__firm">{firmLabel}</SoLink></p>{/if}
 		</div>
 	{/if}
 {/snippet}
@@ -230,77 +253,87 @@
 {/snippet}
 
 <section
-	class={['intro-person', 'so-section', `intro-person--layout-${variant_layout}`, divided && 'intro-person--divided', !pictured && 'intro-person--plate', so_o?.root, className]}
+	class={['intro-person', 'so-section', `intro-person--layout-${variant_layout}`, divided && 'intro-person--divided', dropCap && 'intro-person--initial', !pictured && 'intro-person--plate', so_o?.root, className]}
 	id={so_id}
 	data-appear={so_appear}
 	data-appear-stagger={so_stagger}
 >
-	{#if variant_layout === 'office'}
-		<div class="intro-person__office">
-			<div class="intro-person__sheet">
-				{@render crumbs()}
-				<div class="intro-person__who">
-					{@render picture(false)}
+	{#if present || so_editing}
+		{#if variant_layout === 'office'}
+			<div class="intro-person__office">
+				<div class="intro-person__sheet">
+					{@render crumbs()}
+					<div class="intro-person__who">
+						{@render picture(false)}
+						<div class="intro-person__title">{@render name()}{@render role()}</div>
+					</div>
+					{@render focus()}
+					{@render reach()}
+					{#if story || service}<div class="intro-person__reading">{@render account()}{@render work()}{@render words()}</div>{/if}
+					{@render record()}
+				</div>
+				{#if others}<div class="intro-person__list intro-person__list--tone-inverse">{@render colleagues()}</div>{/if}
+			</div>
+		{:else if variant_layout === 'number'}
+			<div class={['intro-person__band', 'intro-person__band--deep', 'intro-person__band--tone-inverse', so_o?.opening]}>
+				<div class={['intro-person__inner', so_o?.container]}>
+					{@render crumbs()}
+					<div class="intro-person__who">
+						{@render picture(true)}
+						<div class="intro-person__title">{@render name()}{@render role()}</div>
+					</div>
+					{@render reach()}
+				</div>
+			</div>
+			{#if story || service || has(lead)}
+				<div class="intro-person__band">
+					<div class="intro-person__inner intro-person__reading">{@render focus()}{@render account()}{@render words()}{@render work()}</div>
+				</div>
+			{/if}
+			{#if standing || others}<div class="intro-person__band intro-person__band--soft">
+				<div class="intro-person__inner intro-person__foot">{@render record()}{@render colleagues()}</div>
+			</div>{/if}
+		{:else if variant_layout === 'story'}
+			<div class="intro-person__band">
+				<div class={['intro-person__inner', so_o?.container]}>
+					{@render crumbs()}
 					<div class="intro-person__title">{@render name()}{@render role()}</div>
-				</div>
-				{@render focus()}
-				{@render reach()}
-				<div class="intro-person__reading">{@render account()}{@render work()}{@render words()}</div>
-				{@render record()}
-			</div>
-			<div class="intro-person__list">{@render colleagues()}</div>
-		</div>
-	{:else if variant_layout === 'number'}
-		<div class={['intro-person__band', 'intro-person__band--deep', so_o?.opening]}>
-			<div class={['intro-person__inner', so_o?.container]}>
-				{@render crumbs()}
-				<div class="intro-person__who">
-					{@render picture(true)}
-					<div class="intro-person__title">{@render name()}{@render role()}</div>
-				</div>
-				{@render reach()}
-			</div>
-		</div>
-		<div class="intro-person__band">
-			<div class="intro-person__inner intro-person__reading">{@render focus()}{@render account()}{@render words()}{@render work()}</div>
-		</div>
-		{#if standing || others}<div class="intro-person__band intro-person__band--soft">
-			<div class="intro-person__inner intro-person__foot">{@render record()}{@render colleagues()}</div>
-		</div>{/if}
-	{:else if variant_layout === 'story'}
-		<div class="intro-person__band">
-			<div class={['intro-person__inner', so_o?.container]}>
-				{@render crumbs()}
-				<div class="intro-person__title">{@render name()}{@render role()}</div>
-				<div class={['intro-person__columns', so_o?.columns]}>
-					{#if reachable}<div class={['intro-person__beside', so_o?.contactSide]}>{@render reach()}</div>{/if}
-					<div class={['intro-person__reading', so_o?.reading]}>{@render picture(false)}{@render account()}{@render words()}</div>
+					{#if reachable || pictured || story}
+						<div class={['intro-person__columns', so_o?.columns]}>
+							{#if reachable}<div class={['intro-person__beside', so_o?.contactSide]}>{@render reach()}</div>{/if}
+							{#if pictured || story}<div class={['intro-person__reading', so_o?.reading]}>{@render picture(false)}{@render account()}{@render words()}</div>{/if}
+						</div>
+					{/if}
 				</div>
 			</div>
-		</div>
-		<div class="intro-person__band intro-person__band--soft">
-			<div class="intro-person__inner intro-person__foot">
-				<div class="intro-person__practice">{@render focus()}{@render work()}</div>
-				{@render record()}{@render colleagues()}
+			{#if has(lead) || service || standing || others}
+				<div class="intro-person__band intro-person__band--soft">
+					<div class="intro-person__inner intro-person__foot">
+						{#if has(lead) || service}<div class="intro-person__practice">{@render focus()}{@render work()}</div>{/if}
+						{@render record()}{@render colleagues()}
+					</div>
+				</div>
+			{/if}
+		{:else}
+			<div class="intro-person__band">
+				<div class={['intro-person__inner', so_o?.container]}>
+					{@render crumbs()}
+					<div class="intro-person__pair">{@render picture(true)}{@render name()}</div>
+					{#if has(eyebrow) || has(lead)}<div class="intro-person__under">{@render role()}{@render focus()}</div>{/if}
+				</div>
 			</div>
-		</div>
-	{:else}
-		<div class="intro-person__band">
-			<div class={['intro-person__inner', so_o?.container]}>
-				{@render crumbs()}
-				<div class="intro-person__pair">{@render picture(true)}{@render name()}</div>
-				<div class="intro-person__under">{@render role()}{@render focus()}</div>
-			</div>
-		</div>
-		{#if reachable}<div class="intro-person__band intro-person__band--deep intro-person__band--reach">
-			<div class="intro-person__inner">{@render reach()}</div>
-		</div>{/if}
-		<div class="intro-person__band">
-			<div class="intro-person__inner intro-person__reading">{@render account()}{@render words()}{@render work()}</div>
-		</div>
-		{#if standing || others}<div class="intro-person__band intro-person__band--soft">
-			<div class="intro-person__inner intro-person__foot">{@render record()}{@render colleagues()}</div>
-		</div>{/if}
+			{#if reachable}<div class="intro-person__band intro-person__band--deep intro-person__band--reach">
+				<div class="intro-person__inner">{@render reach()}</div>
+			</div>{/if}
+			{#if story || service}
+				<div class="intro-person__band">
+					<div class="intro-person__inner intro-person__reading">{@render account()}{@render words()}{@render work()}</div>
+				</div>
+			{/if}
+			{#if standing || others}<div class="intro-person__band intro-person__band--soft">
+				<div class="intro-person__inner intro-person__foot">{@render record()}{@render colleagues()}</div>
+			</div>{/if}
+		{/if}
 	{/if}
 </section>
 
@@ -423,7 +456,9 @@
 	}
 	.intro-person__contacts {
 		display: grid;
-		gap: var(--so-space-sm);
+		min-width: 0;
+		max-width: 100%;
+		gap: var(--so-space-md);
 		margin: 0;
 	}
 	.intro-person__term {
@@ -442,19 +477,16 @@
 		font-variant-numeric: lining-nums;
 	}
 	:where(.intro-person) :global(.intro-person__value-link) {
-		position: relative;
-		display: inline-block;
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
+		margin-block: min(0px, calc((1lh - 2.75rem) / 2));
 		color: inherit;
 		text-decoration: underline;
 		text-decoration-thickness: 1px;
 		text-underline-offset: 0.2em;
 	}
-	:where(.intro-person) :global(.intro-person__value-link::before) {
-		content: '';
-		position: absolute;
-		inset-inline: 0;
-		inset-block: min(0px, calc((100% - 2.75rem) / 2));
-	}
+
 	:where(.intro-person) :global(:is(.intro-person__value-link, .intro-person__work-link, .intro-person__firm, .intro-person__colleague-link, .intro-person__action):where(:focus-visible)) {
 		outline: 2px solid var(--person-ring);
 		outline-offset: 3px;
@@ -619,11 +651,12 @@
 		margin-block: 0.5rem var(--so-space-sm);
 		margin-inline-start: var(--so-space-md);
 	}
-	:where(.intro-person--layout-story .intro-person__reading) :global(.intro-person__body > p:where(:first-child)::first-letter) {
+	:where(.intro-person--layout-story.intro-person--initial .intro-person__reading:dir(ltr)) :global(.intro-person__body > p:where(:first-child)::first-letter) {
 		float: inline-start;
 		padding-inline-end: 0.08em;
 		color: var(--person-mark);
-		font-size: 3.1em;
+		/* design-lint-allow literal-font-size: the initial spans two lines of its own paragraph, including ascenders */
+		font-size: calc(2lh / 0.87);
 		line-height: 0.82;
 	}
 	.intro-person__quote:where(.intro-person--layout-story .intro-person__quote) {
@@ -734,18 +767,27 @@
 			margin-block-start: var(--so-space-md);
 		}
 		.intro-person__reach:where(.intro-person--layout-names .intro-person__reach) {
-			grid-template-columns: minmax(0, 1fr) auto;
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: space-between;
 			align-items: center;
-			justify-items: start;
 			text-align: start;
 		}
 		.intro-person__value:where(.intro-person--layout-names .intro-person__contact--number .intro-person__value) {
 			font-size: var(--so-text-h2-size);
 		}
 		.intro-person__contacts:where(.intro-person--layout-names .intro-person__contacts) {
-			grid-auto-flow: column;
+			display: flex;
+			flex-wrap: wrap;
 			align-items: end;
 			column-gap: var(--so-space-2xl);
+		}
+		.intro-person__contacts:where(.intro-person--layout-names .intro-person__contacts--many) {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+			gap: var(--so-space-lg) var(--so-grid-gutter);
+			width: 100%;
+			align-items: start;
 		}
 		.intro-person__foot:where(.intro-person--layout-number .intro-person__foot, .intro-person--layout-story .intro-person__foot) {
 			grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
@@ -765,12 +807,12 @@
 		}
 	}
 	@media (min-width: 1024px) {
-		.intro-person__columns {
+		.intro-person__columns:where(:has(.intro-person__beside):has(.intro-person__reading)) {
 			grid-template-columns: calc((100% - 2 * var(--so-grid-gutter)) * var(--person-story-share) / 12) minmax(0, 1fr);
 			column-gap: calc(var(--so-grid-gutter) * 2);
 			margin-block-start: var(--so-space-xl);
 		}
-		.intro-person__beside {
+		.intro-person__beside:where(:not(:only-child)) {
 			grid-column: 2;
 			grid-row: 1;
 		}
@@ -781,7 +823,7 @@
 			font-size: calc(var(--so-text-h3-size) * 1.12);
 		}
 		/* The column's ground runs to the page's edge; its words start where every page's do. */
-		.intro-person__office {
+		.intro-person__office:where(:has(.intro-person__list)) {
 			--office-edge: max(var(--so-container-gutter), calc(50vw - var(--so-container-content) / 2));
 			display: grid;
 			grid-template-columns: calc(var(--office-edge) + 18rem) minmax(0, 1fr);
@@ -796,7 +838,10 @@
 			position: sticky;
 			inset-block-start: calc(var(--so-header-offset, 0px) + var(--so-space-xl));
 		}
-		.intro-person__sheet {
+		.intro-person__sheet:where(:only-child) {
+			padding-inline: max(var(--so-container-gutter), calc((100% - var(--so-container-reading)) / 2));
+		}
+		.intro-person__sheet:where(:not(:only-child)) {
 			grid-column: 2;
 			grid-row: 1;
 			padding-inline: var(--so-space-2xl) var(--office-edge);

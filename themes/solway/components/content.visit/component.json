@@ -22,7 +22,8 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 88
 		},
 		"heading": {
 			"type": "string",
@@ -80,19 +81,19 @@
 					"type": "string",
 					"label": "When",
 					"default": "",
-					"description": "Optional. A few words on when this happens. Round the mirror, the first stage with a different “when” goes in the glass. The unfinished sentence leaves it out."
+					"description": "Optional. A few words about when this happens. In the mirror layout, matching times group stages together."
 				},
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "Stage",
+					"default": "We talk first",
 					"sampleDefault": true,
 					"description": "For the unfinished sentence, an ending that reads on from the heading; read aloud, it is a whole sentence; in questions, a question."
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
-					"default": "Say what happens, in a sentence or two.",
+					"default": "We go through your questions together before we start.",
 					"multiline": true,
 					"sampleDefault": true
 				},
@@ -127,29 +128,84 @@
 				}
 			],
 			"max": 7,
-			"min": 2,
+			"min": 0,
 			"titleField": "title",
 			"sampleDefault": true
+		},
+		"showLabels": {
+			"type": "boolean",
+			"label": "Show timings and labels",
+			"default": true,
+			"group": "Text",
+			"description": "The unfinished sentence starts with timings and labels hidden so its endings read on from the heading.",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "phrase"
+					},
+					"value": false
+				}
+			]
+		},
+		"mirrorStage": {
+			"type": "number",
+			"label": "Stage in the mirror",
+			"default": 0,
+			"min": 0,
+			"max": 7,
+			"step": 1,
+			"description": "Enter a stage number, or leave at zero to frame the first change of time. Without a change, the middle stage goes in the glass.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "mirror"
+					}
+				}
+			]
 		},
 		"textLabel": {
 			"type": "string",
 			"label": "Label for the words",
 			"default": "",
 			"description": "Optional. A small label over each stage’s words, such as “What we do”.",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 64,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showLabels",
+						"equals": true
+					}
+				}
+			]
 		},
 		"noteLabel": {
 			"type": "string",
 			"label": "Label for notes",
 			"default": "",
 			"description": "Optional. A small label over each stage’s note, such as “What you can do”.",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 64,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showLabels",
+						"equals": true
+					}
+				}
+			]
 		},
 		"actionLabel": {
 			"type": "string",
 			"label": "Action label",
 			"default": "",
-			"group": "Action"
+			"group": "Action",
+			"maxLength": 96
 		},
 		"actionLink": {
 			"type": "link",
@@ -434,17 +490,39 @@
 			"nodeId": "mirrorPanel",
 			"label": "Mirror",
 			"styleControls": [
-				"paddingBlock",
-				"paddingInline",
 				"minHeight"
-			]
+			],
+			"variables": {
+				"bulbScale": {
+					"kind": "number",
+					"css": "--visit-bulb-scale",
+					"label": "Size of the lights",
+					"description": "Adjusts the frame and the lights together. On a phone they shrink to leave room for the words.",
+					"min": 0.65,
+					"max": 1.35,
+					"step": 0.05,
+					"default": 1,
+					"presets": [
+						{
+							"value": 0.75,
+							"label": "Small"
+						},
+						{
+							"value": 1,
+							"label": "Original"
+						},
+						{
+							"value": 1.25,
+							"label": "Large"
+						}
+					]
+				}
+			}
 		},
 		"mat": {
 			"nodeId": "mat",
 			"label": "Mat",
 			"styleControls": [
-				"paddingBlock",
-				"paddingInline",
 				"minHeight"
 			],
 			"variables": {
@@ -478,8 +556,6 @@
 			"nodeId": "stage",
 			"label": "Stage",
 			"styleControls": [
-				"paddingBlock",
-				"paddingInline",
 				"minHeight",
 				"rowGap"
 			],
@@ -564,13 +640,13 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
 				},
 				"opening": {
-					"label": "Opening colour"
+					"label": "Opening ground"
 				},
 				"inverse": {
 					"label": "Dark"
@@ -634,5 +710,12 @@
 				"layout": "phrase"
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		}
+	}
 }

@@ -5,15 +5,100 @@
 			"rowHeaders": true,
 			"table": {
 				"columns": [
-					{ "id": "col_service", "label": "Service" },
-					{ "id": "col_days", "label": "Days" },
-					{ "id": "col_cover", "label": "Cover" },
-					{ "id": "col_fee", "label": "Fee", "align": "end" }
+					{
+						"id": "col_service",
+						"label": "Service"
+					},
+					{
+						"id": "col_days",
+						"label": "Days"
+					},
+					{
+						"id": "col_cover",
+						"label": "Cover"
+					},
+					{
+						"id": "col_fee",
+						"label": "Fee",
+						"align": "end"
+					}
 				],
 				"rows": [
-					{ "id": "r1", "cells": { "col_service": [{ "text": "First service" }], "col_days": [{ "text": "Every day" }], "col_cover": [{ "text": "The whole area" }], "col_fee": [{ "text": "$0.00" }] } },
-					{ "id": "r2", "cells": { "col_service": [{ "text": "Second service" }], "col_days": [{ "text": "Weekdays" }], "col_cover": [{ "text": "Two towns" }], "col_fee": [{ "text": "$0.00" }] } },
-					{ "id": "r3", "cells": { "col_service": [{ "text": "Third service" }], "col_days": [{ "text": "Saturdays" }], "col_cover": [{ "text": "One town" }], "col_fee": [{ "text": "$0.00" }] } }
+					{
+						"id": "r1",
+						"cells": {
+							"col_service": [
+								{
+									"text": "First service"
+								}
+							],
+							"col_days": [
+								{
+									"text": "Every day"
+								}
+							],
+							"col_cover": [
+								{
+									"text": "The whole area"
+								}
+							],
+							"col_fee": [
+								{
+									"text": "$0.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "r2",
+						"cells": {
+							"col_service": [
+								{
+									"text": "Second service"
+								}
+							],
+							"col_days": [
+								{
+									"text": "Weekdays"
+								}
+							],
+							"col_cover": [
+								{
+									"text": "Two towns"
+								}
+							],
+							"col_fee": [
+								{
+									"text": "$0.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "r3",
+						"cells": {
+							"col_service": [
+								{
+									"text": "Third service"
+								}
+							],
+							"col_days": [
+								{
+									"text": "Saturdays"
+								}
+							],
+							"col_cover": [
+								{
+									"text": "One town"
+								}
+							],
+							"col_fee": [
+								{
+									"text": "$0.00"
+								}
+							]
+						}
+					}
 				]
 			}
 		}
@@ -23,15 +108,2425 @@
 			"rowHeaders": true,
 			"table": {
 				"columns": [
-					{ "id": "a", "label": "A longer column heading that wraps" },
-					{ "id": "b", "label": "Second" },
-					{ "id": "c", "label": "Third" },
-					{ "id": "d", "label": "Fourth" },
-					{ "id": "e", "label": "Fifth", "align": "end" }
+					{
+						"id": "a",
+						"label": "A longer column heading that wraps"
+					},
+					{
+						"id": "b",
+						"label": "Second"
+					},
+					{
+						"id": "c",
+						"label": "Third"
+					},
+					{
+						"id": "d",
+						"label": "Fourth"
+					},
+					{
+						"id": "e",
+						"label": "Fifth",
+						"align": "end"
+					}
 				],
 				"rows": [
-					{ "id": "r1", "cells": { "a": [{ "text": "A long row heading that runs over more than one line on a phone" }], "b": [{ "text": "A value" }], "c": [{ "text": "Another value that is longer than the rest" }], "d": [{ "text": "1,250" }], "e": [{ "text": "12.50" }] } },
-					{ "id": "r2", "cells": { "a": [{ "text": "Short" }], "b": [{ "text": "A value" }], "c": [{ "text": "A value" }], "d": [{ "text": "980" }], "e": [{ "text": "8.00" }] } }
+					{
+						"id": "r1",
+						"cells": {
+							"a": [
+								{
+									"text": "A long row heading that runs over more than one line on a phone"
+								}
+							],
+							"b": [
+								{
+									"text": "A value"
+								}
+							],
+							"c": [
+								{
+									"text": "Another value that is longer than the rest"
+								}
+							],
+							"d": [
+								{
+									"text": "1,250"
+								}
+							],
+							"e": [
+								{
+									"text": "12.50"
+								}
+							]
+						}
+					},
+					{
+						"id": "r2",
+						"cells": {
+							"a": [
+								{
+									"text": "Short"
+								}
+							],
+							"b": [
+								{
+									"text": "A value"
+								}
+							],
+							"c": [
+								{
+									"text": "A value"
+								}
+							],
+							"d": [
+								{
+									"text": "980"
+								}
+							],
+							"e": [
+								{
+									"text": "8.00"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"grouped": {
+		"props": {
+			"caption": "Example labour and parts by area",
+			"table": {
+				"columns": [
+					{
+						"id": "work",
+						"label": "Work"
+					},
+					{
+						"id": "slot",
+						"label": "Next slot"
+					},
+					{
+						"id": "labour",
+						"label": "Labour",
+						"align": "end"
+					},
+					{
+						"id": "parts",
+						"label": "Parts",
+						"align": "end"
+					},
+					{
+						"id": "total",
+						"label": "Total",
+						"align": "end"
+					},
+					{
+						"id": "contact",
+						"label": "Enquiries"
+					}
+				],
+				"rows": [
+					{
+						"id": "north",
+						"cells": {
+							"work": [
+								{
+									"text": "Harbour Bay"
+								}
+							]
+						},
+						"groupColumnId": "work"
+					},
+					{
+						"id": "basin",
+						"cells": {
+							"work": [
+								{
+									"text": "Basin trap"
+								}
+							],
+							"slot": [
+								{
+									"text": "Monday"
+								}
+							],
+							"labour": [
+								{
+									"text": "$55"
+								}
+							],
+							"parts": [
+								{
+									"text": "$10"
+								}
+							],
+							"total": [
+								{
+									"text": "$65",
+									"strong": true
+								}
+							],
+							"contact": [
+								{
+									"text": "Ask about traps",
+									"link": {
+										"type": "tel",
+										"target": "+15550100142"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "tap",
+						"cells": {
+							"work": [
+								{
+									"text": "Mixer tap"
+								}
+							],
+							"slot": [
+								{
+									"text": "Tuesday"
+								}
+							],
+							"labour": [
+								{
+									"text": "$90"
+								}
+							],
+							"parts": [
+								{
+									"text": "$48"
+								}
+							],
+							"total": [
+								{
+									"text": "$138"
+								}
+							],
+							"contact": [
+								{
+									"text": "Book a visit",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/ask"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "west",
+						"cells": {
+							"work": [
+								{
+									"text": "Millbrook"
+								}
+							]
+						},
+						"groupColumnId": "work"
+					},
+					{
+						"id": "valve",
+						"cells": {
+							"work": [
+								{
+									"text": "Outside tap"
+								}
+							],
+							"slot": [
+								{
+									"text": "By appointment"
+								}
+							],
+							"labour": [
+								{
+									"text": "$95"
+								}
+							],
+							"parts": [
+								{
+									"text": "$35"
+								}
+							],
+							"total": [
+								{
+									"text": "$130"
+								}
+							],
+							"contact": [
+								{
+									"text": "Check access",
+									"link": {
+										"type": "tel",
+										"target": "+15550100142"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "washer",
+						"cells": {
+							"work": [
+								{
+									"text": "Tap washer"
+								}
+							],
+							"slot": [
+								{
+									"text": "Friday"
+								}
+							],
+							"labour": [
+								{
+									"text": "$45"
+								}
+							],
+							"parts": [
+								{
+									"text": "$3"
+								}
+							],
+							"total": [
+								{
+									"text": "$48"
+								}
+							],
+							"contact": [
+								{
+									"text": "Ask about taps",
+									"link": {
+										"type": "tel",
+										"target": "+15550100142"
+									}
+								}
+							]
+						}
+					}
+				]
+			},
+			"rowHeaders": true
+		},
+		"variants": {
+			"density": "compact"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"caption": "الخدمات",
+			"table": {
+				"columns": [
+					{
+						"id": "work",
+						"label": "الخدمة"
+					},
+					{
+						"id": "slot",
+						"label": "الموعد"
+					},
+					{
+						"id": "labour",
+						"label": "الأجرة",
+						"align": "end"
+					},
+					{
+						"id": "contact",
+						"label": "الحجز"
+					}
+				],
+				"rows": [
+					{
+						"id": "slot_0",
+						"cells": {
+							"work": [
+								{
+									"text": "الصنبور"
+								}
+							],
+							"slot": [
+								{
+									"text": "الثلاثاء"
+								}
+							],
+							"labour": [
+								{
+									"text": "٤٥"
+								}
+							],
+							"contact": [
+								{
+									"text": "اتصل بنا",
+									"link": {
+										"type": "tel",
+										"target": "+15550100142"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "slot_1",
+						"cells": {
+							"work": [
+								{
+									"text": "الحوض"
+								}
+							],
+							"slot": [
+								{
+									"text": "الثلاثاء"
+								}
+							],
+							"labour": [
+								{
+									"text": "٤٥"
+								}
+							],
+							"contact": [
+								{
+									"text": "اتصل بنا",
+									"link": {
+										"type": "tel",
+										"target": "+15550100142"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "slot_2",
+						"cells": {
+							"work": [
+								{
+									"text": "المطبخ"
+								}
+							],
+							"slot": [
+								{
+									"text": "الثلاثاء"
+								}
+							],
+							"labour": [
+								{
+									"text": "٤٥"
+								}
+							],
+							"contact": [
+								{
+									"text": "اتصل بنا",
+									"link": {
+										"type": "tel",
+										"target": "+15550100142"
+									}
+								}
+							]
+						}
+					}
+				]
+			},
+			"rowHeaders": true
+		}
+	},
+	"wide-entries": {
+		"props": {
+			"caption": "Notes on access",
+			"rowHeaders": true,
+			"fitSmall": false
+		},
+		"variants": {
+			"density": "compact"
+		}
+	},
+	"maximum": {
+		"props": {
+			"caption": "Visits in February",
+			"table": {
+				"columns": [
+					{
+						"id": "area",
+						"label": "Route"
+					},
+					{
+						"id": "day_1",
+						"label": "1",
+						"align": "center"
+					},
+					{
+						"id": "day_2",
+						"label": "2",
+						"align": "center"
+					},
+					{
+						"id": "day_3",
+						"label": "3",
+						"align": "center"
+					},
+					{
+						"id": "day_4",
+						"label": "4",
+						"align": "center"
+					},
+					{
+						"id": "day_5",
+						"label": "5",
+						"align": "center"
+					},
+					{
+						"id": "day_6",
+						"label": "6",
+						"align": "center"
+					},
+					{
+						"id": "day_7",
+						"label": "7",
+						"align": "center"
+					},
+					{
+						"id": "day_8",
+						"label": "8",
+						"align": "center"
+					},
+					{
+						"id": "day_9",
+						"label": "9",
+						"align": "center"
+					},
+					{
+						"id": "day_10",
+						"label": "10",
+						"align": "center"
+					},
+					{
+						"id": "day_11",
+						"label": "11",
+						"align": "center"
+					},
+					{
+						"id": "day_12",
+						"label": "12",
+						"align": "center"
+					},
+					{
+						"id": "day_13",
+						"label": "13",
+						"align": "center"
+					},
+					{
+						"id": "day_14",
+						"label": "14",
+						"align": "center"
+					},
+					{
+						"id": "day_15",
+						"label": "15",
+						"align": "center"
+					},
+					{
+						"id": "day_16",
+						"label": "16",
+						"align": "center"
+					},
+					{
+						"id": "day_17",
+						"label": "17",
+						"align": "center"
+					},
+					{
+						"id": "day_18",
+						"label": "18",
+						"align": "center"
+					},
+					{
+						"id": "day_19",
+						"label": "19",
+						"align": "center"
+					},
+					{
+						"id": "day_20",
+						"label": "20",
+						"align": "center"
+					},
+					{
+						"id": "day_21",
+						"label": "21",
+						"align": "center"
+					},
+					{
+						"id": "day_22",
+						"label": "22",
+						"align": "center"
+					},
+					{
+						"id": "day_23",
+						"label": "23",
+						"align": "center"
+					},
+					{
+						"id": "day_24",
+						"label": "24",
+						"align": "center"
+					},
+					{
+						"id": "day_25",
+						"label": "25",
+						"align": "center"
+					},
+					{
+						"id": "day_26",
+						"label": "26",
+						"align": "center"
+					},
+					{
+						"id": "day_27",
+						"label": "27",
+						"align": "center"
+					},
+					{
+						"id": "day_28",
+						"label": "28",
+						"align": "center"
+					},
+					{
+						"id": "day_29",
+						"label": "29",
+						"align": "center"
+					}
+				],
+				"rows": [
+					{
+						"id": "route_0",
+						"cells": {
+							"area": [
+								{
+									"text": "Harbour Bay"
+								}
+							],
+							"day_1": [
+								{
+									"text": "Visit"
+								}
+							],
+							"day_2": [
+								{
+									"text": "–"
+								}
+							],
+							"day_3": [
+								{
+									"text": "–"
+								}
+							],
+							"day_4": [
+								{
+									"text": "–"
+								}
+							],
+							"day_5": [
+								{
+									"text": "Visit"
+								}
+							],
+							"day_6": [
+								{
+									"text": "–"
+								}
+							],
+							"day_7": [
+								{
+									"text": "–"
+								}
+							],
+							"day_8": [
+								{
+									"text": "–"
+								}
+							],
+							"day_9": [
+								{
+									"text": "Visit"
+								}
+							],
+							"day_10": [
+								{
+									"text": "–"
+								}
+							],
+							"day_11": [
+								{
+									"text": "–"
+								}
+							],
+							"day_12": [
+								{
+									"text": "–"
+								}
+							],
+							"day_13": [
+								{
+									"text": "Visit"
+								}
+							],
+							"day_14": [
+								{
+									"text": "–"
+								}
+							],
+							"day_15": [
+								{
+									"text": "–"
+								}
+							],
+							"day_16": [
+								{
+									"text": "–"
+								}
+							],
+							"day_17": [
+								{
+									"text": "Visit"
+								}
+							],
+							"day_18": [
+								{
+									"text": "–"
+								}
+							],
+							"day_19": [
+								{
+									"text": "–"
+								}
+							],
+							"day_20": [
+								{
+									"text": "–"
+								}
+							],
+							"day_21": [
+								{
+									"text": "Visit"
+								}
+							],
+							"day_22": [
+								{
+									"text": "–"
+								}
+							],
+							"day_23": [
+								{
+									"text": "–"
+								}
+							],
+							"day_24": [
+								{
+									"text": "–"
+								}
+							],
+							"day_25": [
+								{
+									"text": "Visit"
+								}
+							],
+							"day_26": [
+								{
+									"text": "–"
+								}
+							],
+							"day_27": [
+								{
+									"text": "–"
+								}
+							],
+							"day_28": [
+								{
+									"text": "–"
+								}
+							],
+							"day_29": [
+								{
+									"text": "Visit"
+								}
+							]
+						}
+					},
+					{
+						"id": "route_1",
+						"cells": {
+							"area": [
+								{
+									"text": "Millbrook"
+								}
+							],
+							"day_1": [
+								{
+									"text": "–"
+								}
+							],
+							"day_2": [
+								{
+									"text": "Visit"
+								}
+							],
+							"day_3": [
+								{
+									"text": "–"
+								}
+							],
+							"day_4": [
+								{
+									"text": "–"
+								}
+							],
+							"day_5": [
+								{
+									"text": "–"
+								}
+							],
+							"day_6": [
+								{
+									"text": "Visit"
+								}
+							],
+							"day_7": [
+								{
+									"text": "–"
+								}
+							],
+							"day_8": [
+								{
+									"text": "–"
+								}
+							],
+							"day_9": [
+								{
+									"text": "–"
+								}
+							],
+							"day_10": [
+								{
+									"text": "Visit"
+								}
+							],
+							"day_11": [
+								{
+									"text": "–"
+								}
+							],
+							"day_12": [
+								{
+									"text": "–"
+								}
+							],
+							"day_13": [
+								{
+									"text": "–"
+								}
+							],
+							"day_14": [
+								{
+									"text": "Visit"
+								}
+							],
+							"day_15": [
+								{
+									"text": "–"
+								}
+							],
+							"day_16": [
+								{
+									"text": "–"
+								}
+							],
+							"day_17": [
+								{
+									"text": "–"
+								}
+							],
+							"day_18": [
+								{
+									"text": "Visit"
+								}
+							],
+							"day_19": [
+								{
+									"text": "–"
+								}
+							],
+							"day_20": [
+								{
+									"text": "–"
+								}
+							],
+							"day_21": [
+								{
+									"text": "–"
+								}
+							],
+							"day_22": [
+								{
+									"text": "Visit"
+								}
+							],
+							"day_23": [
+								{
+									"text": "–"
+								}
+							],
+							"day_24": [
+								{
+									"text": "–"
+								}
+							],
+							"day_25": [
+								{
+									"text": "–"
+								}
+							],
+							"day_26": [
+								{
+									"text": "Visit"
+								}
+							],
+							"day_27": [
+								{
+									"text": "–"
+								}
+							],
+							"day_28": [
+								{
+									"text": "–"
+								}
+							],
+							"day_29": [
+								{
+									"text": "–"
+								}
+							]
+						}
+					},
+					{
+						"id": "route_2",
+						"cells": {
+							"area": [
+								{
+									"text": "Eastside"
+								}
+							],
+							"day_1": [
+								{
+									"text": "–"
+								}
+							],
+							"day_2": [
+								{
+									"text": "–"
+								}
+							],
+							"day_3": [
+								{
+									"text": "Visit"
+								}
+							],
+							"day_4": [
+								{
+									"text": "–"
+								}
+							],
+							"day_5": [
+								{
+									"text": "–"
+								}
+							],
+							"day_6": [
+								{
+									"text": "–"
+								}
+							],
+							"day_7": [
+								{
+									"text": "Visit"
+								}
+							],
+							"day_8": [
+								{
+									"text": "–"
+								}
+							],
+							"day_9": [
+								{
+									"text": "–"
+								}
+							],
+							"day_10": [
+								{
+									"text": "–"
+								}
+							],
+							"day_11": [
+								{
+									"text": "Visit"
+								}
+							],
+							"day_12": [
+								{
+									"text": "–"
+								}
+							],
+							"day_13": [
+								{
+									"text": "–"
+								}
+							],
+							"day_14": [
+								{
+									"text": "–"
+								}
+							],
+							"day_15": [
+								{
+									"text": "Visit"
+								}
+							],
+							"day_16": [
+								{
+									"text": "–"
+								}
+							],
+							"day_17": [
+								{
+									"text": "–"
+								}
+							],
+							"day_18": [
+								{
+									"text": "–"
+								}
+							],
+							"day_19": [
+								{
+									"text": "Visit"
+								}
+							],
+							"day_20": [
+								{
+									"text": "–"
+								}
+							],
+							"day_21": [
+								{
+									"text": "–"
+								}
+							],
+							"day_22": [
+								{
+									"text": "–"
+								}
+							],
+							"day_23": [
+								{
+									"text": "Visit"
+								}
+							],
+							"day_24": [
+								{
+									"text": "–"
+								}
+							],
+							"day_25": [
+								{
+									"text": "–"
+								}
+							],
+							"day_26": [
+								{
+									"text": "–"
+								}
+							],
+							"day_27": [
+								{
+									"text": "Visit"
+								}
+							],
+							"day_28": [
+								{
+									"text": "–"
+								}
+							],
+							"day_29": [
+								{
+									"text": "–"
+								}
+							]
+						}
+					},
+					{
+						"id": "route_3",
+						"cells": {
+							"area": [
+								{
+									"text": "North Quay"
+								}
+							],
+							"day_1": [
+								{
+									"text": "–"
+								}
+							],
+							"day_2": [
+								{
+									"text": "–"
+								}
+							],
+							"day_3": [
+								{
+									"text": "–"
+								}
+							],
+							"day_4": [
+								{
+									"text": "Visit"
+								}
+							],
+							"day_5": [
+								{
+									"text": "–"
+								}
+							],
+							"day_6": [
+								{
+									"text": "–"
+								}
+							],
+							"day_7": [
+								{
+									"text": "–"
+								}
+							],
+							"day_8": [
+								{
+									"text": "Visit"
+								}
+							],
+							"day_9": [
+								{
+									"text": "–"
+								}
+							],
+							"day_10": [
+								{
+									"text": "–"
+								}
+							],
+							"day_11": [
+								{
+									"text": "–"
+								}
+							],
+							"day_12": [
+								{
+									"text": "Visit"
+								}
+							],
+							"day_13": [
+								{
+									"text": "–"
+								}
+							],
+							"day_14": [
+								{
+									"text": "–"
+								}
+							],
+							"day_15": [
+								{
+									"text": "–"
+								}
+							],
+							"day_16": [
+								{
+									"text": "Visit"
+								}
+							],
+							"day_17": [
+								{
+									"text": "–"
+								}
+							],
+							"day_18": [
+								{
+									"text": "–"
+								}
+							],
+							"day_19": [
+								{
+									"text": "–"
+								}
+							],
+							"day_20": [
+								{
+									"text": "Visit"
+								}
+							],
+							"day_21": [
+								{
+									"text": "–"
+								}
+							],
+							"day_22": [
+								{
+									"text": "–"
+								}
+							],
+							"day_23": [
+								{
+									"text": "–"
+								}
+							],
+							"day_24": [
+								{
+									"text": "Visit"
+								}
+							],
+							"day_25": [
+								{
+									"text": "–"
+								}
+							],
+							"day_26": [
+								{
+									"text": "–"
+								}
+							],
+							"day_27": [
+								{
+									"text": "–"
+								}
+							],
+							"day_28": [
+								{
+									"text": "Visit"
+								}
+							],
+							"day_29": [
+								{
+									"text": "–"
+								}
+							]
+						}
+					}
+				]
+			},
+			"rowHeaders": true
+		},
+		"variants": {
+			"density": "compact"
+		}
+	},
+	"one-column": {
+		"props": {
+			"caption": "Ask us about",
+			"table": {
+				"columns": [
+					{
+						"id": "work",
+						"label": "Work"
+					}
+				],
+				"rows": [
+					{
+						"id": "item_0",
+						"cells": {
+							"work": [
+								{
+									"text": "A dripping tap"
+								}
+							]
+						}
+					},
+					{
+						"id": "item_1",
+						"cells": {
+							"work": [
+								{
+									"text": "A blocked drain"
+								}
+							]
+						}
+					},
+					{
+						"id": "item_2",
+						"cells": {
+							"work": [
+								{
+									"text": "WaterSupplyToTheGardenWorkshop"
+								}
+							]
+						}
+					}
+				]
+			},
+			"rowHeaders": false
+		}
+	},
+	"no-caption": {
+		"props": {
+			"caption": "",
+			"rowHeaders": false,
+			"table": {
+				"columns": [
+					{
+						"id": "work",
+						"label": "Work"
+					},
+					{
+						"id": "slot",
+						"label": "Next slot"
+					},
+					{
+						"id": "labour",
+						"label": "Labour",
+						"align": "end"
+					},
+					{
+						"id": "parts",
+						"label": "Parts",
+						"align": "end"
+					},
+					{
+						"id": "total",
+						"label": "Total",
+						"align": "end"
+					},
+					{
+						"id": "contact",
+						"label": "Enquiries"
+					}
+				],
+				"rows": [
+					{
+						"id": "basin",
+						"cells": {
+							"work": [
+								{
+									"text": "Basin trap"
+								}
+							],
+							"slot": [
+								{
+									"text": "Monday"
+								}
+							],
+							"labour": [
+								{
+									"text": "$55"
+								}
+							],
+							"parts": [
+								{
+									"text": "$10"
+								}
+							],
+							"total": [
+								{
+									"text": "$65",
+									"strong": true
+								}
+							],
+							"contact": [
+								{
+									"text": "Ask about traps",
+									"link": {
+										"type": "tel",
+										"target": "+15550100142"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "tap",
+						"cells": {
+							"work": [
+								{
+									"text": "Mixer tap"
+								}
+							],
+							"slot": [
+								{
+									"text": "Tuesday"
+								}
+							],
+							"labour": [
+								{
+									"text": "$90"
+								}
+							],
+							"parts": [
+								{
+									"text": "$48"
+								}
+							],
+							"total": [
+								{
+									"text": "$138"
+								}
+							],
+							"contact": [
+								{
+									"text": "Book a visit",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/ask"
+									}
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"no-rows": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "work",
+						"label": "Work"
+					},
+					{
+						"id": "slot",
+						"label": "Next slot"
+					},
+					{
+						"id": "labour",
+						"label": "Labour",
+						"align": "end"
+					},
+					{
+						"id": "parts",
+						"label": "Parts",
+						"align": "end"
+					},
+					{
+						"id": "total",
+						"label": "Total",
+						"align": "end"
+					},
+					{
+						"id": "contact",
+						"label": "Enquiries"
+					}
+				],
+				"rows": []
+			}
+		}
+	},
+	"paper-single": {
+		"props": {
+			"caption": "Visits in February",
+			"table": {
+				"columns": [
+					{
+						"id": "area",
+						"label": "Route"
+					},
+					{
+						"id": "day_1",
+						"label": "1",
+						"align": "center"
+					},
+					{
+						"id": "day_2",
+						"label": "2",
+						"align": "center"
+					},
+					{
+						"id": "day_3",
+						"label": "3",
+						"align": "center"
+					},
+					{
+						"id": "day_4",
+						"label": "4",
+						"align": "center"
+					},
+					{
+						"id": "day_5",
+						"label": "5",
+						"align": "center"
+					},
+					{
+						"id": "day_6",
+						"label": "6",
+						"align": "center"
+					},
+					{
+						"id": "day_7",
+						"label": "7",
+						"align": "center"
+					},
+					{
+						"id": "day_8",
+						"label": "8",
+						"align": "center"
+					},
+					{
+						"id": "day_9",
+						"label": "9",
+						"align": "center"
+					},
+					{
+						"id": "day_10",
+						"label": "10",
+						"align": "center"
+					},
+					{
+						"id": "day_11",
+						"label": "11",
+						"align": "center"
+					},
+					{
+						"id": "day_12",
+						"label": "12",
+						"align": "center"
+					},
+					{
+						"id": "day_13",
+						"label": "13",
+						"align": "center"
+					},
+					{
+						"id": "day_14",
+						"label": "14",
+						"align": "center"
+					},
+					{
+						"id": "day_15",
+						"label": "15",
+						"align": "center"
+					},
+					{
+						"id": "day_16",
+						"label": "16",
+						"align": "center"
+					},
+					{
+						"id": "day_17",
+						"label": "17",
+						"align": "center"
+					},
+					{
+						"id": "day_18",
+						"label": "18",
+						"align": "center"
+					},
+					{
+						"id": "day_19",
+						"label": "19",
+						"align": "center"
+					},
+					{
+						"id": "day_20",
+						"label": "20",
+						"align": "center"
+					},
+					{
+						"id": "day_21",
+						"label": "21",
+						"align": "center"
+					},
+					{
+						"id": "day_22",
+						"label": "22",
+						"align": "center"
+					},
+					{
+						"id": "day_23",
+						"label": "23",
+						"align": "center"
+					},
+					{
+						"id": "day_24",
+						"label": "24",
+						"align": "center"
+					},
+					{
+						"id": "day_25",
+						"label": "25",
+						"align": "center"
+					},
+					{
+						"id": "day_26",
+						"label": "26",
+						"align": "center"
+					},
+					{
+						"id": "day_27",
+						"label": "27",
+						"align": "center"
+					},
+					{
+						"id": "day_28",
+						"label": "28",
+						"align": "center"
+					},
+					{
+						"id": "day_29",
+						"label": "29",
+						"align": "center"
+					}
+				],
+				"rows": [
+					{
+						"id": "route_0",
+						"cells": {
+							"area": [
+								{
+									"text": "Harbour Bay"
+								}
+							],
+							"day_1": [
+								{
+									"text": "Visit"
+								}
+							],
+							"day_2": [
+								{
+									"text": "–"
+								}
+							],
+							"day_3": [
+								{
+									"text": "–"
+								}
+							],
+							"day_4": [
+								{
+									"text": "–"
+								}
+							],
+							"day_5": [
+								{
+									"text": "Visit"
+								}
+							],
+							"day_6": [
+								{
+									"text": "–"
+								}
+							],
+							"day_7": [
+								{
+									"text": "–"
+								}
+							],
+							"day_8": [
+								{
+									"text": "–"
+								}
+							],
+							"day_9": [
+								{
+									"text": "Visit"
+								}
+							],
+							"day_10": [
+								{
+									"text": "–"
+								}
+							],
+							"day_11": [
+								{
+									"text": "–"
+								}
+							],
+							"day_12": [
+								{
+									"text": "–"
+								}
+							],
+							"day_13": [
+								{
+									"text": "Visit"
+								}
+							],
+							"day_14": [
+								{
+									"text": "–"
+								}
+							],
+							"day_15": [
+								{
+									"text": "–"
+								}
+							],
+							"day_16": [
+								{
+									"text": "–"
+								}
+							],
+							"day_17": [
+								{
+									"text": "Visit"
+								}
+							],
+							"day_18": [
+								{
+									"text": "–"
+								}
+							],
+							"day_19": [
+								{
+									"text": "–"
+								}
+							],
+							"day_20": [
+								{
+									"text": "–"
+								}
+							],
+							"day_21": [
+								{
+									"text": "Visit"
+								}
+							],
+							"day_22": [
+								{
+									"text": "–"
+								}
+							],
+							"day_23": [
+								{
+									"text": "–"
+								}
+							],
+							"day_24": [
+								{
+									"text": "–"
+								}
+							],
+							"day_25": [
+								{
+									"text": "Visit"
+								}
+							],
+							"day_26": [
+								{
+									"text": "–"
+								}
+							],
+							"day_27": [
+								{
+									"text": "–"
+								}
+							],
+							"day_28": [
+								{
+									"text": "–"
+								}
+							],
+							"day_29": [
+								{
+									"text": "Visit"
+								}
+							]
+						}
+					},
+					{
+						"id": "route_1",
+						"cells": {
+							"area": [
+								{
+									"text": "Millbrook"
+								}
+							],
+							"day_1": [
+								{
+									"text": "–"
+								}
+							],
+							"day_2": [
+								{
+									"text": "Visit"
+								}
+							],
+							"day_3": [
+								{
+									"text": "–"
+								}
+							],
+							"day_4": [
+								{
+									"text": "–"
+								}
+							],
+							"day_5": [
+								{
+									"text": "–"
+								}
+							],
+							"day_6": [
+								{
+									"text": "Visit"
+								}
+							],
+							"day_7": [
+								{
+									"text": "–"
+								}
+							],
+							"day_8": [
+								{
+									"text": "–"
+								}
+							],
+							"day_9": [
+								{
+									"text": "–"
+								}
+							],
+							"day_10": [
+								{
+									"text": "Visit"
+								}
+							],
+							"day_11": [
+								{
+									"text": "–"
+								}
+							],
+							"day_12": [
+								{
+									"text": "–"
+								}
+							],
+							"day_13": [
+								{
+									"text": "–"
+								}
+							],
+							"day_14": [
+								{
+									"text": "Visit"
+								}
+							],
+							"day_15": [
+								{
+									"text": "–"
+								}
+							],
+							"day_16": [
+								{
+									"text": "–"
+								}
+							],
+							"day_17": [
+								{
+									"text": "–"
+								}
+							],
+							"day_18": [
+								{
+									"text": "Visit"
+								}
+							],
+							"day_19": [
+								{
+									"text": "–"
+								}
+							],
+							"day_20": [
+								{
+									"text": "–"
+								}
+							],
+							"day_21": [
+								{
+									"text": "–"
+								}
+							],
+							"day_22": [
+								{
+									"text": "Visit"
+								}
+							],
+							"day_23": [
+								{
+									"text": "–"
+								}
+							],
+							"day_24": [
+								{
+									"text": "–"
+								}
+							],
+							"day_25": [
+								{
+									"text": "–"
+								}
+							],
+							"day_26": [
+								{
+									"text": "Visit"
+								}
+							],
+							"day_27": [
+								{
+									"text": "–"
+								}
+							],
+							"day_28": [
+								{
+									"text": "–"
+								}
+							],
+							"day_29": [
+								{
+									"text": "–"
+								}
+							]
+						}
+					},
+					{
+						"id": "route_2",
+						"cells": {
+							"area": [
+								{
+									"text": "Eastside"
+								}
+							],
+							"day_1": [
+								{
+									"text": "–"
+								}
+							],
+							"day_2": [
+								{
+									"text": "–"
+								}
+							],
+							"day_3": [
+								{
+									"text": "Visit"
+								}
+							],
+							"day_4": [
+								{
+									"text": "–"
+								}
+							],
+							"day_5": [
+								{
+									"text": "–"
+								}
+							],
+							"day_6": [
+								{
+									"text": "–"
+								}
+							],
+							"day_7": [
+								{
+									"text": "Visit"
+								}
+							],
+							"day_8": [
+								{
+									"text": "–"
+								}
+							],
+							"day_9": [
+								{
+									"text": "–"
+								}
+							],
+							"day_10": [
+								{
+									"text": "–"
+								}
+							],
+							"day_11": [
+								{
+									"text": "Visit"
+								}
+							],
+							"day_12": [
+								{
+									"text": "–"
+								}
+							],
+							"day_13": [
+								{
+									"text": "–"
+								}
+							],
+							"day_14": [
+								{
+									"text": "–"
+								}
+							],
+							"day_15": [
+								{
+									"text": "Visit"
+								}
+							],
+							"day_16": [
+								{
+									"text": "–"
+								}
+							],
+							"day_17": [
+								{
+									"text": "–"
+								}
+							],
+							"day_18": [
+								{
+									"text": "–"
+								}
+							],
+							"day_19": [
+								{
+									"text": "Visit"
+								}
+							],
+							"day_20": [
+								{
+									"text": "–"
+								}
+							],
+							"day_21": [
+								{
+									"text": "–"
+								}
+							],
+							"day_22": [
+								{
+									"text": "–"
+								}
+							],
+							"day_23": [
+								{
+									"text": "Visit"
+								}
+							],
+							"day_24": [
+								{
+									"text": "–"
+								}
+							],
+							"day_25": [
+								{
+									"text": "–"
+								}
+							],
+							"day_26": [
+								{
+									"text": "–"
+								}
+							],
+							"day_27": [
+								{
+									"text": "Visit"
+								}
+							],
+							"day_28": [
+								{
+									"text": "–"
+								}
+							],
+							"day_29": [
+								{
+									"text": "–"
+								}
+							]
+						}
+					},
+					{
+						"id": "route_3",
+						"cells": {
+							"area": [
+								{
+									"text": "North Quay"
+								}
+							],
+							"day_1": [
+								{
+									"text": "–"
+								}
+							],
+							"day_2": [
+								{
+									"text": "–"
+								}
+							],
+							"day_3": [
+								{
+									"text": "–"
+								}
+							],
+							"day_4": [
+								{
+									"text": "Visit"
+								}
+							],
+							"day_5": [
+								{
+									"text": "–"
+								}
+							],
+							"day_6": [
+								{
+									"text": "–"
+								}
+							],
+							"day_7": [
+								{
+									"text": "–"
+								}
+							],
+							"day_8": [
+								{
+									"text": "Visit"
+								}
+							],
+							"day_9": [
+								{
+									"text": "–"
+								}
+							],
+							"day_10": [
+								{
+									"text": "–"
+								}
+							],
+							"day_11": [
+								{
+									"text": "–"
+								}
+							],
+							"day_12": [
+								{
+									"text": "Visit"
+								}
+							],
+							"day_13": [
+								{
+									"text": "–"
+								}
+							],
+							"day_14": [
+								{
+									"text": "–"
+								}
+							],
+							"day_15": [
+								{
+									"text": "–"
+								}
+							],
+							"day_16": [
+								{
+									"text": "Visit"
+								}
+							],
+							"day_17": [
+								{
+									"text": "–"
+								}
+							],
+							"day_18": [
+								{
+									"text": "–"
+								}
+							],
+							"day_19": [
+								{
+									"text": "–"
+								}
+							],
+							"day_20": [
+								{
+									"text": "Visit"
+								}
+							],
+							"day_21": [
+								{
+									"text": "–"
+								}
+							],
+							"day_22": [
+								{
+									"text": "–"
+								}
+							],
+							"day_23": [
+								{
+									"text": "–"
+								}
+							],
+							"day_24": [
+								{
+									"text": "Visit"
+								}
+							],
+							"day_25": [
+								{
+									"text": "–"
+								}
+							],
+							"day_26": [
+								{
+									"text": "–"
+								}
+							],
+							"day_27": [
+								{
+									"text": "–"
+								}
+							],
+							"day_28": [
+								{
+									"text": "Visit"
+								}
+							],
+							"day_29": [
+								{
+									"text": "–"
+								}
+							]
+						}
+					}
+				]
+			},
+			"rowHeaders": true,
+			"printGroups": false
+		}
+	},
+	"paper-unpinned": {
+		"props": {
+			"rowHeaders": false,
+			"caption": "Parts and labour",
+			"table": {
+				"columns": [
+					{
+						"id": "work",
+						"label": "Work"
+					},
+					{
+						"id": "slot",
+						"label": "Next slot"
+					},
+					{
+						"id": "labour",
+						"label": "Labour",
+						"align": "end"
+					},
+					{
+						"id": "parts",
+						"label": "Parts",
+						"align": "end"
+					},
+					{
+						"id": "total",
+						"label": "Total",
+						"align": "end"
+					},
+					{
+						"id": "contact",
+						"label": "Enquiries"
+					},
+					{
+						"id": "cost",
+						"label": "Travel"
+					}
+				],
+				"rows": [
+					{
+						"id": "north",
+						"cells": {
+							"work": [
+								{
+									"text": "Harbour Bay"
+								}
+							]
+						},
+						"groupColumnId": "work"
+					},
+					{
+						"id": "basin",
+						"cells": {
+							"work": [
+								{
+									"text": "Basin trap"
+								}
+							],
+							"slot": [
+								{
+									"text": "Monday"
+								}
+							],
+							"labour": [
+								{
+									"text": "$55"
+								}
+							],
+							"parts": [
+								{
+									"text": "$10"
+								}
+							],
+							"total": [
+								{
+									"text": "$65",
+									"strong": true
+								}
+							],
+							"contact": [
+								{
+									"text": "Ask about traps",
+									"link": {
+										"type": "tel",
+										"target": "+15550100142"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "tap",
+						"cells": {
+							"work": [
+								{
+									"text": "Mixer tap"
+								}
+							],
+							"slot": [
+								{
+									"text": "Tuesday"
+								}
+							],
+							"labour": [
+								{
+									"text": "$90"
+								}
+							],
+							"parts": [
+								{
+									"text": "$48"
+								}
+							],
+							"total": [
+								{
+									"text": "$138"
+								}
+							],
+							"contact": [
+								{
+									"text": "Book a visit",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/ask"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "west",
+						"cells": {
+							"work": [
+								{
+									"text": "Millbrook"
+								}
+							]
+						},
+						"groupColumnId": "work"
+					},
+					{
+						"id": "valve",
+						"cells": {
+							"work": [
+								{
+									"text": "Outside tap"
+								}
+							],
+							"slot": [
+								{
+									"text": "By appointment"
+								}
+							],
+							"labour": [
+								{
+									"text": "$95"
+								}
+							],
+							"parts": [
+								{
+									"text": "$35"
+								}
+							],
+							"total": [
+								{
+									"text": "$130"
+								}
+							],
+							"contact": [
+								{
+									"text": "Check access",
+									"link": {
+										"type": "tel",
+										"target": "+15550100142"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "washer",
+						"cells": {
+							"work": [
+								{
+									"text": "Tap washer"
+								}
+							],
+							"slot": [
+								{
+									"text": "Friday"
+								}
+							],
+							"labour": [
+								{
+									"text": "$45"
+								}
+							],
+							"parts": [
+								{
+									"text": "$3"
+								}
+							],
+							"total": [
+								{
+									"text": "$48"
+								}
+							],
+							"contact": [
+								{
+									"text": "Ask about taps",
+									"link": {
+										"type": "tel",
+										"target": "+15550100142"
+									}
+								}
+							]
+						}
+					}
 				]
 			}
 		}

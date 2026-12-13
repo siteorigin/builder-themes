@@ -5,14 +5,14 @@
  * manual items, which a section shows only if it is disconnected from the collection (yoga-pilates.ts, `connect`).
  * Everything here is fictional and illustrative: the studio, the people, the address, the numbers and the fees.
  */
+import { samplePhone } from './phone';
+
 export const NO_LINK = { type: 'none', target: '' };
 
-export const ADDRESS_LINES = ['Linton Yard, 8 Orchard Row'];
 export const ADDRESS_TEXT = 'Linton Yard, 8 Orchard Row';
-export const PHONE_TEXT = '01632 960 482';
-export const PHONE_LINK = { type: 'tel', target: '+441632960482' };
-export const EMAIL_TEXT = 'hello@example.com';
-export const EMAIL_LINK = { type: 'email', target: 'hello@example.com' };
+export const { text: PHONE_TEXT, link: PHONE_LINK, international: FORM_PHONE } = samplePhone('482');
+export const EMAIL_TEXT = 'hello@openform.example';
+export const EMAIL_LINK = { type: 'email', target: EMAIL_TEXT };
 
 export const HOURS = [
   { day: 'Monday to Friday', time: '7:00 am – 8:00 pm' },
@@ -331,52 +331,52 @@ export const PASS_LIST: Pass[] = [
     actionLabel: 'Ask about a trial class'
   },
   {
-    name: 'Ten-class pass',
+    name: 'Ten-credit pass',
     price: '£110',
-    period: 'for ten classes',
+    period: 'for ten credits',
     priceNote: 'Use within three months',
     description: 'For people who come when they can, without a monthly commitment.',
-    features: ['Any class on the timetable', 'A mat class counts as one, a reformer class as two', 'Share it with a friend by arrangement'],
-    actionLabel: 'Ask about the ten-class pass'
+    features: ['Any class on the timetable', 'One credit for a mat class, two for a reformer class', 'Share it with a friend by arrangement'],
+    actionLabel: 'Ask about the ten-credit pass'
   },
   {
     name: 'Monthly membership',
     price: '£68',
     period: 'per month',
-    priceNote: 'Up to eight mat classes a month',
+    priceNote: 'Eight credits a month',
     description: 'For a regular practice. It renews each month and can be stopped with a month’s notice.',
-    features: ['Up to eight mat classes each month', 'Reformer classes count as two', 'Change or pause it by letting us know'],
+    features: ['Up to eight mat classes each month', 'Reformer classes use two credits', 'Change or pause it by letting us know'],
     actionLabel: 'Ask about membership'
   }
 ];
 
 // ---------------------------------------------------------------------------------------------------------------------
-// Frequently asked questions (the Book page).
+// Questions before a first class.
 // ---------------------------------------------------------------------------------------------------------------------
 
 export const FAQ_ITEMS = [
   {
     question: 'I have never done yoga or Pilates. Where do I start?',
     answer: [
-      'Start with a foundations class: Foundations yoga, Pilates foundations or Reformer foundations. Each one teaches the basics in order and the teacher explains as they go. The timetable marks every class Beginner, All levels or Some experience, in words, so you can see which suit you.'
+      'Look for Beginner on the timetable. Foundations yoga, Pilates foundations and Reformer foundations all start from scratch. You can try one before deciding whether to come back.'
     ]
   },
   {
     question: 'What should I wear and bring?',
     answer: [
-      'Comfortable clothes that you can move in. We provide mats, blocks, straps, bolsters and, for the reformer, everything on the machine. Bring a water bottle. For the reformer, fitted clothes and grip socks work best; there is a changing room and a place to leave your things.'
+      'Wear something you can move in and bring water. We have mats, blocks, straps and bolsters. For the reformer, fitted clothes and grip socks work best. There’s space to change here.'
     ]
   },
   {
     question: 'How do I book a class?',
     answer: [
-      'Send us an enquiry on this page or call the studio, and we will suggest a class and confirm a place with you. The timetable on this site is for information: it does not show whether a class has space, so please do not rely on it as a booking.'
+      'Choose a day on the timetable and send an enquiry, or call the studio. We’ll check whether there’s space and confirm your place with you. The timetable shows our regular week.'
     ]
   },
   {
     question: 'Can I take a class if I have an injury or a health condition?',
     answer: [
-      'Many people do, and teachers offer different versions of most movements. Please tell the teacher before the class, and ask your own doctor or physiotherapist if you are unsure. We cannot give medical advice or promise that a class will suit a particular condition.'
+      'We can explain the class and the equipment. Ask your own doctor or physiotherapist if you’re unsure whether it’s right for you. Speak to the teacher privately before class and keep medical details out of the enquiry form.'
     ]
   },
   {

@@ -2,15 +2,39 @@
 	"connected": {
 		"props": {
 			"endpoint": "https://forms.example.com/f/sample"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
 		}
 	},
 	"name-and-email": {
 		"props": {
 			"endpoint": "https://forms.example.com/f/sample",
 			"fields": [
-				{ "id": "field-1", "label": "Name", "name": "name", "type": "text", "required": false, "placeholder": "" },
-				{ "id": "field-2", "label": "Email", "name": "email", "type": "email", "required": true, "placeholder": "name@example.com" },
-				{ "id": "field-3", "label": "A checkbox the visitor may tick", "name": "optional-checkbox", "type": "checkbox", "required": false }
+				{
+					"id": "field-1",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"id": "field-2",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "name@example.com"
+				},
+				{
+					"id": "field-3",
+					"label": "A checkbox the visitor may tick",
+					"name": "optional-checkbox",
+					"type": "checkbox",
+					"required": false
+				}
 			]
 		}
 	},
@@ -18,7 +42,14 @@
 		"props": {
 			"endpoint": "https://forms.example.com/f/sample",
 			"fields": [
-				{ "id": "field-1", "label": "Email", "name": "email", "type": "email", "required": true, "placeholder": "" },
+				{
+					"id": "field-1",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				},
 				{
 					"id": "field-2",
 					"label": "Any number of choices",
@@ -26,8 +57,16 @@
 					"type": "checkboxes",
 					"required": false,
 					"options": [
-						{ "id": "choice-1", "label": "The first choice", "value": "first" },
-						{ "id": "choice-2", "label": "The second choice", "value": "second" }
+						{
+							"id": "choice-1",
+							"label": "The first choice",
+							"value": "first"
+						},
+						{
+							"id": "choice-2",
+							"label": "The second choice",
+							"value": "second"
+						}
 					]
 				},
 				{
@@ -38,11 +77,25 @@
 					"required": true,
 					"placeholder": "",
 					"options": [
-						{ "id": "choice-1", "label": "The first choice", "value": "first" },
-						{ "id": "choice-2", "label": "The second choice", "value": "second" }
+						{
+							"id": "choice-1",
+							"label": "The first choice",
+							"value": "first"
+						},
+						{
+							"id": "choice-2",
+							"label": "The second choice",
+							"value": "second"
+						}
 					]
 				},
-				{ "id": "field-4", "label": "Page", "name": "page", "type": "hidden", "value": "" }
+				{
+					"id": "field-4",
+					"label": "Page",
+					"name": "page",
+					"type": "hidden",
+					"value": ""
+				}
 			]
 		}
 	},
@@ -53,13 +106,28 @@
 				{
 					"type": "p",
 					"spans": [
-						{ "text": "A line on how the address is used, with a link to the " },
-						{ "text": "privacy policy", "link": { "type": "url", "target": "https://example.com/privacy" } },
-						{ "text": "." }
+						{
+							"text": "We’ll send shop news to this address. Read the "
+						},
+						{
+							"text": "privacy policy",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/privacy"
+							}
+						},
+						{
+							"text": "."
+						}
 					]
 				}
 			],
-			"successMessage": "A sentence that says the signup went through and what happens next."
+			"successMessage": "You’re on the list. Look out for the next shop letter.",
+			"errorMessage": "We couldn’t add your email. Check the address and try again."
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "centred"
 		}
 	},
 	"long-copy": {
@@ -69,7 +137,14 @@
 			"lead": "A longer passage that runs to three or four sentences, to show how the block holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
 			"endpoint": "https://forms.example.com/f/sample",
 			"fields": [
-				{ "id": "field-1", "label": "The email address the updates should go to, written in full", "name": "email", "type": "email", "required": true, "placeholder": "A placeholder long enough to run past the end of the field" }
+				{
+					"id": "field-1",
+					"label": "The email address the updates should go to, written in full",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "A placeholder long enough to run past the end of the field"
+				}
 			],
 			"submitLabel": "A send button with a much longer label"
 		}
@@ -86,8 +161,22 @@
 		"props": {
 			"endpoint": "https://forms.example.com/f/sample",
 			"fields": [
-				{ "id": "field-1", "label": "Email", "name": "email", "type": "email", "required": true, "placeholder": "" },
-				{ "id": "field-2", "label": "A question with nothing to choose", "name": "question", "type": "choice", "required": false, "options": [] }
+				{
+					"id": "field-1",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "field-2",
+					"label": "A question with nothing to choose",
+					"name": "question",
+					"type": "choice",
+					"required": false,
+					"options": []
+				}
 			]
 		}
 	},
@@ -132,6 +221,547 @@
 					"var:formWidth": 34
 				}
 			}
+		}
+	},
+	"workshop": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"heading": "Join a mending workshop",
+			"lead": "Bring a shirt that needs a small repair. Tell us how many of you are coming and what you’d like to learn.",
+			"fields": [
+				{
+					"id": "q-email",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "",
+					"hint": "Where we can reach you."
+				},
+				{
+					"id": "q-name",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"id": "q-day",
+					"label": "Preferred day",
+					"name": "day",
+					"type": "date",
+					"required": false,
+					"placeholder": "",
+					"minDate": "today",
+					"hint": "Choose today or a future date."
+				},
+				{
+					"id": "q-guests",
+					"label": "How many places?",
+					"name": "guests",
+					"type": "number",
+					"required": true,
+					"placeholder": "",
+					"minNumber": "1",
+					"maxNumber": "4",
+					"hint": "For groups of five or more, email us."
+				},
+				{
+					"id": "q-time",
+					"label": "Which session?",
+					"name": "time",
+					"type": "choice",
+					"required": false,
+					"placeholder": "",
+					"hint": "Times are local to the workshop.",
+					"options": [
+						{
+							"id": "o0",
+							"value": "Morning",
+							"label": "Morning"
+						},
+						{
+							"id": "o1",
+							"value": "Afternoon",
+							"label": "Afternoon"
+						}
+					]
+				},
+				{
+					"id": "q-topics",
+					"label": "What would you like to try?",
+					"name": "topics",
+					"type": "checkboxes",
+					"required": true,
+					"placeholder": "",
+					"hint": "Choose one or more.",
+					"options": [
+						{
+							"id": "o0",
+							"value": "Checking a sleeve length",
+							"label": "Checking a sleeve length"
+						},
+						{
+							"id": "o1",
+							"value": "Replacing a button",
+							"label": "Replacing a button"
+						},
+						{
+							"id": "o2",
+							"value": "Mending a small tear",
+							"label": "Mending a small tear"
+						}
+					]
+				},
+				{
+					"id": "q-shop",
+					"label": "Nearest shop",
+					"name": "shop",
+					"type": "select",
+					"required": false,
+					"placeholder": "",
+					"hint": "For directions to your session.",
+					"options": [
+						{
+							"id": "o0",
+							"value": "Studio",
+							"label": "Studio"
+						},
+						{
+							"id": "o1",
+							"value": "Market Hall",
+							"label": "Market Hall"
+						}
+					]
+				},
+				{
+					"id": "q-phone",
+					"label": "Phone",
+					"name": "phone",
+					"type": "tel",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"id": "q-example",
+					"label": "A photo of the piece",
+					"name": "example",
+					"type": "file",
+					"required": false,
+					"placeholder": "",
+					"accept": "image/*",
+					"hint": "Choose an image of the area you want to mend."
+				},
+				{
+					"id": "q-message",
+					"label": "Anything else to bring?",
+					"name": "message",
+					"type": "textarea",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"id": "q-photos",
+					"label": "I am happy for the workshop to photograph my work.",
+					"name": "photos",
+					"type": "checkbox",
+					"required": false,
+					"placeholder": "",
+					"hint": "Optional. We will ask before publishing a photo."
+				},
+				{
+					"id": "q-page",
+					"label": "",
+					"name": "page",
+					"type": "hidden",
+					"required": false,
+					"placeholder": ""
+				}
+			],
+			"submitLabel": "Request a place",
+			"successMessage": "Thank you. We’ve received your request.",
+			"errorMessage": "We couldn’t send this. Check your connection and try again."
+		}
+	},
+	"consent-without-words": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"provider": "netlify",
+			"formName": "opening",
+			"fields": [
+				{
+					"id": "q-email",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "",
+					"hint": "Where we can reach you."
+				},
+				{
+					"id": "q-photos",
+					"label": " ",
+					"name": "photos",
+					"type": "checkbox",
+					"required": true,
+					"placeholder": "",
+					"hint": ""
+				}
+			]
+		}
+	},
+	"missing-labels": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"heading": " ",
+			"lead": "",
+			"eyebrow": "",
+			"submitLabel": " ",
+			"fields": [
+				{
+					"id": "q-email",
+					"label": "",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "",
+					"hint": "Where we can reach you."
+				},
+				{
+					"id": "q-name",
+					"label": "",
+					"name": "",
+					"type": "text",
+					"required": false,
+					"placeholder": "Your name"
+				},
+				{
+					"id": "q-shop",
+					"label": "",
+					"name": "shop",
+					"type": "select",
+					"required": false,
+					"placeholder": "",
+					"hint": "For directions to your session.",
+					"options": [
+						{
+							"id": "o0",
+							"value": "Studio",
+							"label": "Studio"
+						},
+						{
+							"id": "o1",
+							"value": "Market Hall",
+							"label": "Market Hall"
+						}
+					]
+				},
+				{
+					"id": "q-notes",
+					"label": " ",
+					"name": "",
+					"type": "text",
+					"required": false,
+					"placeholder": ""
+				}
+			]
+		}
+	},
+	"two-places": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"heading": "Book a place",
+			"lead": "Seats are limited to four per group.",
+			"fields": [
+				{
+					"id": "q-email",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "",
+					"hint": "Where we can reach you."
+				},
+				{
+					"id": "q-guests",
+					"label": "How many places?",
+					"name": "guests",
+					"type": "number",
+					"required": true,
+					"placeholder": "",
+					"minNumber": "1",
+					"maxNumber": "4",
+					"hint": "For groups of five or more, email us."
+				},
+				{
+					"id": "q-day",
+					"label": "Preferred day",
+					"name": "day",
+					"type": "date",
+					"required": false,
+					"placeholder": "",
+					"minDate": "today",
+					"hint": "Choose today or a future date."
+				},
+				{
+					"id": "q-time",
+					"label": "Which session?",
+					"name": "time",
+					"type": "choice",
+					"required": false,
+					"placeholder": "",
+					"hint": "Times are local to the workshop.",
+					"options": [
+						{
+							"id": "o0",
+							"value": "Morning",
+							"label": "Morning"
+						},
+						{
+							"id": "o1",
+							"value": "Afternoon",
+							"label": "Afternoon"
+						}
+					]
+				},
+				{
+					"id": "q-shop",
+					"label": "Nearest shop",
+					"name": "shop",
+					"type": "select",
+					"required": false,
+					"placeholder": "",
+					"hint": "For directions to your session.",
+					"options": [
+						{
+							"id": "o0",
+							"value": "Studio",
+							"label": "Studio"
+						},
+						{
+							"id": "o1",
+							"value": "Market Hall",
+							"label": "Market Hall"
+						}
+					]
+				},
+				{
+					"id": "q-topics",
+					"label": "What would you like to try?",
+					"name": "topics",
+					"type": "checkboxes",
+					"required": true,
+					"placeholder": "",
+					"hint": "Choose one or more.",
+					"options": [
+						{
+							"id": "o0",
+							"value": "Checking a sleeve length",
+							"label": "Checking a sleeve length"
+						},
+						{
+							"id": "o1",
+							"value": "Replacing a button",
+							"label": "Replacing a button"
+						},
+						{
+							"id": "o2",
+							"value": "Mending a small tear",
+							"label": "Mending a small tear"
+						}
+					]
+				},
+				{
+					"id": "q-photos",
+					"label": "I am happy for the workshop to photograph my work.",
+					"name": "photos",
+					"type": "checkbox",
+					"required": false,
+					"placeholder": "",
+					"hint": "Optional. We will ask before publishing a photo."
+				}
+			],
+			"submitLabel": "Request seats",
+			"successMessage": "We’ve received your request.",
+			"errorMessage": "Please try again."
+		}
+	},
+	"waiting-for-service": {
+		"props": {
+			"provider": "web3forms",
+			"accessKey": "",
+			"fields": [
+				{
+					"id": "q-email",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "",
+					"hint": "Where we can reach you."
+				}
+			]
+		}
+	},
+	"cleared": {
+		"props": {
+			"fields": []
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"heading": "أخبار المتجر",
+			"lead": "منتجات جديدة ونصائح للعناية بملابسك.",
+			"submitLabel": "اشترك",
+			"fields": [
+				{
+					"id": "q-email",
+					"label": "البريد الإلكتروني",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "",
+					"hint": "اكتب عنوان بريدك الإلكتروني هنا."
+				}
+			],
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "سنرسل لك أخبار المتجر. "
+						},
+						{
+							"text": "بيان الخصوصية",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/privacy"
+							}
+						}
+					]
+				}
+			]
+		}
+	},
+	"repeat-name": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{
+					"id": "q-email",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "",
+					"hint": "Where we can reach you."
+				},
+				{
+					"id": "q-name",
+					"label": "Name",
+					"name": "email",
+					"type": "text",
+					"required": false,
+					"placeholder": ""
+				}
+			]
+		}
+	},
+	"on-campaign": {
+		"variants": {
+			"tone": "campaign"
+		},
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"heading": "A note with each new roast",
+			"lead": "Brewing advice and a first look at new coffees."
+		}
+	},
+	"stacked": {
+		"variants": {
+			"tone": "muted",
+			"layout": "stacked"
+		},
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{
+					"id": "field-1",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"id": "field-2",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "name@example.com"
+				},
+				{
+					"id": "field-3",
+					"label": "Include details of workshops near me",
+					"name": "optional-checkbox",
+					"type": "checkbox",
+					"required": false
+				}
+			],
+			"pairFields": false,
+			"eyebrow": "From the studio",
+			"heading": "Notes from the cutting table",
+			"lead": "Sign up for new colours, small runs and our monthly repair clinic."
+		}
+	},
+	"paired": {
+		"variants": {
+			"tone": "default",
+			"layout": "centred"
+		},
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{
+					"id": "field-1",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"id": "field-2",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "name@example.com"
+				},
+				{
+					"id": "field-3",
+					"label": "Email me about other workshops, too",
+					"name": "optional-checkbox",
+					"type": "checkbox",
+					"required": false
+				}
+			],
+			"pairFields": true,
+			"submitLabel": "Join the waiting list",
+			"heading": "April repair clinic",
+			"lead": "Leave your email and we’ll let you know if a place opens up."
 		}
 	}
 }

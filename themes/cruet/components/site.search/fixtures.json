@@ -1,15 +1,18 @@
 {
 	"own-words": {
 		"props": {
-			"eyebrow": "Short label",
-			"heading": "A heading for this search",
-			"lead": "A sentence that says what this search finds.",
+			"eyebrow": "The index",
+			"heading": "Find a favourite",
+			"lead": "Try the name of a dish or a word from a recipe.",
 			"label": "Words to look for",
-			"placeholder": "A word or phrase",
+			"placeholder": "Peaches",
 			"buttonLabel": "Find",
 			"clearLabel": "Empty the box",
 			"emptyMessage": "Type something to search for first.",
-			"noResultsMessage": "Try another word, or a shorter one."
+			"noResultsMessage": "Try another word, or a shorter one.",
+			"quickLinks": [
+				{"id": "link-1", "linkLabel": "Our recipes", "link": {"type": "url", "target": "https://example.org/page-1"}}
+			]
 		}
 	},
 	"long-copy": {
@@ -19,7 +22,12 @@
 			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
 			"label": "A longer label for the search box that names what the visitor can type into it",
 			"placeholder": "A longer placeholder that may not fit the box on a phone",
-			"buttonLabel": "A longer button label"
+			"buttonLabel": "A longer button label",
+			"clearLabel": "Clear the box to begin another search",
+			"quickLinks": [
+				{"id": "link-1", "linkLabel": "Saturday opening hours, including the Easter holiday weekend", "link": {"type": "url", "target": "https://example.org/page-1"}},
+				{"id": "link-2", "linkLabel": "Private rooms and long table bookings for eighteen or more guests", "link": {"type": "url", "target": "https://example.org/page-2"}}
+			]
 		}
 	},
 	"page-title": {
@@ -37,10 +45,14 @@
 		}
 	},
 	"muted": {
-		"variants": { "tone": "muted" }
+		"variants": {
+			"tone": "muted"
+		}
 	},
 	"inverse": {
-		"variants": { "tone": "inverse" }
+		"variants": {
+			"tone": "inverse"
+		}
 	},
 	"roomy-form": {
 		"props": {},
@@ -56,6 +68,86 @@
 					"rowGap": "16px"
 				}
 			}
+		}
+	},
+	"split": {
+		"variants": {
+			"layout": "split"
+		},
+		"props": {
+			"heading": "Find a page",
+			"eyebrow": "The index",
+			"placeholder": "Try “sourdough”",
+			"quickLinks": [
+				{"id": "link-1", "linkLabel": "Bread list", "link": {"type": "url", "target": "https://example.org/page-1"}},
+				{"id": "link-2", "linkLabel": "Orders", "link": {"type": "url", "target": "https://example.org/page-2"}},
+				{"id": "link-3", "linkLabel": "Find the bakery", "link": {"type": "url", "target": "https://example.org/page-3"}}
+			]
+		}
+	},
+	"full-list": {
+		"variants": {
+			"layout": "split",
+			"tone": "inverse"
+		},
+		"props": {
+			"quickLinks": [
+				{"id": "link-1", "linkLabel": "Lunch", "link": {"type": "url", "target": "https://example.org/page-1"}},
+				{"id": "link-2", "linkLabel": "Dinner", "link": {"type": "url", "target": "https://example.org/page-2"}},
+				{"id": "link-3", "linkLabel": "Group bookings", "link": {"type": "url", "target": "https://example.org/page-3"}},
+				{"id": "link-4", "linkLabel": "Wine list", "link": {"type": "url", "target": "https://example.org/page-4"}},
+				{"id": "link-5", "linkLabel": "Family tables", "link": {"type": "url", "target": "https://example.org/page-5"}},
+				{"id": "link-6", "linkLabel": "Getting here", "link": {"type": "url", "target": "https://example.org/page-6"}}
+			]
+		}
+	},
+	"incomplete-links": {
+		"variants": {
+			"layout": "split",
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "",
+			"lead": "",
+			"quickLinks": [
+				{"id": "missing", "linkLabel": "Missing link", "link": {"type": "none", "target": ""}},
+				{"id": "link-1", "linkLabel": "", "link": {"type": "url", "target": "https://example.org/page-1"}},
+				{"id": "link-2", "linkLabel": "Opening hours", "link": {"type": "url", "target": "https://example.org/page-2"}}
+			]
+		}
+	},
+	"right-to-left": {
+		"lang": "ar",
+		"variants": {
+			"layout": "split",
+			"tone": "muted"
+		},
+		"props": {
+			"eyebrow": "في المطعم",
+			"heading": "ما الذي تبحث عنه؟",
+			"lead": "ابحث عن طبق أو أوقات العمل أو أخبار المطبخ.",
+			"label": "بحث",
+			"buttonLabel": "ابحث هنا",
+			"clearLabel": "مسح",
+			"placeholder": "مثلا الخبز",
+			"quickLinks": [
+				{"id": "link-1", "linkLabel": "قائمة الطعام", "link": {"type": "url", "target": "https://example.org/page-1"}},
+				{"id": "link-2", "linkLabel": "احجز طاولة", "link": {"type": "url", "target": "https://example.org/page-2"}},
+				{"id": "link-3", "linkLabel": "موقعنا", "link": {"type": "url", "target": "https://example.org/page-3"}}
+			]
+		}
+	},
+	"wide-labels": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"buttonLabel": "Look through our recipes and kitchen notes",
+			"clearLabel": "Clear the search field and the most recent results",
+			"label": "   ",
+			"quickLinks": []
+		},
+		"variants": {
+			"tone": "inverse"
 		}
 	}
 }

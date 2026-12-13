@@ -2,7 +2,7 @@
 	"componentId": "tabs.showcase",
 	"contractVersion": 1,
 	"name": "Tabbed showcase",
-	"description": "A ruled index of tabs over the open panel: a serif heading, text and a link beside a picture mounted in a linen mat. Use for audiences, stages or services a visitor chooses between.",
+	"description": "A short index of topics with pictures, text and links. Choose tabs above, a vertical index or a continuous guide. One topic stands alone. Every topic appears in print.",
 	"category": "content",
 	"tags": [
 		"tabs",
@@ -22,14 +22,16 @@
 			"label": "Eyebrow",
 			"default": "Who we help",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 96
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Advice shaped to where you are",
+			"default": "What would you like to plan for?",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 220
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -67,62 +69,71 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "The questions change with the stage of life you are in. Choose the one closest to yours.",
+			"default": "Three questions our planners hear at different points in a working life.",
 			"multiline": true,
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 720
 		},
 		"tabIcons": {
 			"type": "boolean",
 			"label": "Show tab icons",
 			"default": false,
-			"description": "Turn on to show each tab's mark before its label. Each tab keeps the icon it was given."
+			"description": "Turn on to show each tab's mark before its label. Each tab keeps the icon it was given.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "index"
+					}
+				}
+			],
+			"group": "Presentation"
 		},
 		"tabs": {
 			"type": "list",
-			"label": "Tabs",
-			"itemLabel": "Tab",
+			"label": "Topics",
+			"itemLabel": "Topic",
 			"titleField": "label",
-			"description": "Two to six. The first tab is open when the page loads.",
+			"description": "Up to six. Give each a short label and something to show. Without a label the heading or number names its tab.",
 			"fields": {
 				"label": {
 					"type": "string",
 					"label": "Tab label",
-					"default": "Tab",
-					"sampleDefault": true
+					"default": "",
+					"maxLength": 100
 				},
 				"icon": {
 					"type": "icon",
 					"label": "Tab icon",
-					"default": "sparkles",
-					"description": "Shown before the tab's label when Show tab icons is on."
+					"default": "",
+					"description": "Optional. Choose a symbol to use when icons are on."
 				},
 				"heading": {
 					"type": "string",
 					"label": "Heading",
-					"default": "What this tab covers",
-					"sampleDefault": true
+					"default": "",
+					"maxLength": 220
 				},
 				"copy": {
 					"type": "richtext",
 					"label": "Text",
-					"default": [
-						{
-							"type": "p",
-							"spans": [
-								{
-									"text": "Say what this involves and who it is for, in a sentence or two."
-								}
-							]
-						}
-					],
-					"codeForm": "blocks",
-					"sampleDefault": true
+					"default": [],
+					"codeForm": "blocks"
 				},
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": ""
+					"default": "",
+					"maxLength": 96
 				},
 				"actionLink": {
 					"type": "link",
@@ -146,13 +157,13 @@
 					"id": "item-1",
 					"label": "Building up",
 					"icon": "pen-tool",
-					"heading": "Saving with a purpose",
+					"heading": "What should we set aside first?",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "For people in the middle of their careers: pensions, savings and protection arranged around the life you want in twenty years, not the next product."
+									"text": "A family can be paying a mortgage, looking after parents and saving for later life at the same time. We set out those commitments on one page so you can see what is left each month."
 								}
 							]
 						}
@@ -170,14 +181,14 @@
 				{
 					"id": "item-2",
 					"label": "Nearing retirement",
-					"icon": "hammer",
-					"heading": "Deciding when, and how",
+					"icon": "calendar-days",
+					"heading": "Could we take Fridays off?",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "How much you need, which pots to draw on first, and what to do with a pension you have not looked at in years."
+									"text": "Bring a date and a figure for the change in your pay. We can put a four-day week beside a full one and look at the difference over the next five years."
 								}
 							]
 						}
@@ -196,13 +207,13 @@
 					"id": "item-3",
 					"label": "In retirement",
 					"icon": "shield-check",
-					"heading": "Making it last, and passing it on",
+					"heading": "Can we help with a deposit?",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A steady income, a plan for care if it is ever needed, and gifts made while you can see them used."
+									"text": "We can draw up two versions of the plan, one with the gift and one without. You will see where they differ, including the years when you might need help at home."
 								}
 							]
 						}
@@ -218,9 +229,70 @@
 					}
 				}
 			],
-			"min": 2,
 			"max": 6,
 			"sampleDefault": true
+		},
+		"startAt": {
+			"type": "number",
+			"label": "Open at topic",
+			"group": "Presentation",
+			"min": 1,
+			"max": 6,
+			"step": 1,
+			"default": 1,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "index"
+					}
+				}
+			],
+			"description": "Count topics from the start. A shorter list opens at its last available topic."
+		},
+		"showFrame": {
+			"label": "Mount pictures on a mat",
+			"group": "Presentation",
+			"type": "boolean",
+			"default": true
+		},
+		"pictureFirst": {
+			"label": "Picture first on wide screens",
+			"group": "Presentation",
+			"type": "boolean",
+			"default": false
+		},
+		"indexLabel": {
+			"label": "Name for screen readers",
+			"group": "Presentation",
+			"type": "string",
+			"default": "",
+			"description": "The tab list takes the section heading or eyebrow if left blank.",
+			"maxLength": 120,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "index"
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -280,7 +352,7 @@
 							"children": [
 								{
 									"kind": "element",
-									"id": "md-tab",
+									"id": "tab",
 									"tag": "dt",
 									"children": [
 										{
@@ -302,13 +374,13 @@
 							"children": [
 								{
 									"kind": "element",
-									"id": "md-panel",
+									"id": "tabCopy",
 									"tag": "div",
 									"shownWhenChosen": true,
 									"children": [
 										{
 											"kind": "text",
-											"id": "md-heading",
+											"id": "tabTitle",
 											"tag": "h3",
 											"text": {
 												"$item": "heading"
@@ -320,14 +392,14 @@
 										},
 										{
 											"kind": "rich",
-											"id": "md-copy",
+											"id": "tabText",
 											"text": {
 												"$item": "copy"
 											}
 										},
 										{
 											"kind": "link",
-											"id": "md-action",
+											"id": "action",
 											"link": {
 												"$item": "actionLink"
 											},
@@ -336,7 +408,7 @@
 											},
 											"appearance": "text",
 											"when": {
-												"$item": "actionLabel"
+												"$item": "actionLink"
 											}
 										}
 									]
@@ -363,8 +435,34 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth",
-				"gap"
-			]
+				"rowGap"
+			],
+			"variables": {
+				"indexShare": {
+					"css": "--tabs-index",
+					"label": "Index width",
+					"kind": "number",
+					"description": "The share of twelve columns for an index beside its topic.",
+					"min": 3,
+					"max": 5,
+					"default": 4,
+					"step": 1,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Narrow"
+						},
+						{
+							"value": 4,
+							"label": "One third"
+						},
+						{
+							"value": 5,
+							"label": "Wide"
+						}
+					]
+				}
+			}
 		},
 		"intro": {
 			"nodeId": "intro",
@@ -403,10 +501,13 @@
 			"nodeId": "tab",
 			"label": "Tab",
 			"styleControls": [
+				"textStyle",
+				"color",
 				"paddingBlock",
 				"paddingInline",
 				"minHeight"
-			]
+			],
+			"list": "tabs"
 		},
 		"panels": {
 			"nodeId": "panels",
@@ -422,7 +523,7 @@
 					"css": "--tabs-split",
 					"kind": "number",
 					"label": "Copy width",
-					"description": "How many of twelve columns each panel's copy takes beside its picture, from tablet up; the picture takes the rest.",
+					"description": "The share of twelve columns for the text where it sits beside a picture.",
 					"min": 4,
 					"max": 8,
 					"step": 1,
@@ -443,6 +544,10 @@
 						{
 							"value": 7,
 							"label": "Wide copy"
+						},
+						{
+							"label": "Widest text",
+							"value": 8
 						}
 					]
 				}
@@ -453,21 +558,28 @@
 			"label": "Tab words",
 			"styleControls": [
 				"rowGap"
-			]
+			],
+			"list": "tabs"
 		},
 		"tabTitle": {
 			"nodeId": "tabTitle",
 			"label": "Tab heading",
 			"styleControls": [
+				"textStyle",
+				"color",
 				"maxWidth"
-			]
+			],
+			"list": "tabs"
 		},
 		"tabText": {
 			"nodeId": "tabText",
 			"label": "Tab text",
 			"styleControls": [
+				"textStyle",
+				"color",
 				"maxWidth"
-			]
+			],
+			"list": "tabs"
 		},
 		"frame": {
 			"nodeId": "frame",
@@ -479,15 +591,44 @@
 				"shadow",
 				"paddingBlock",
 				"paddingInline"
-			]
+			],
+			"list": "tabs"
 		},
 		"image": {
 			"nodeId": "image",
-			"label": "Image",
+			"label": "Picture",
 			"styleControls": [
+				"objectPosition",
 				"aspectRatio",
-				"radius"
+				"radius",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "tabs"
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
 			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Topic link",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color"
+			],
+			"list": "tabs"
 		}
 	},
 	"variantAxes": {
@@ -504,9 +645,249 @@
 				},
 				"inverse": {
 					"label": "Deep"
+				},
+				"sheet": {
+					"label": "Light sheet"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Tabs above"
+				},
+				"index": {
+					"label": "Index beside"
+				},
+				"all": {
+					"label": "Show every topic"
 				}
 			}
 		}
 	},
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"handles": [
+		{
+			"kind": "split",
+			"part": "container",
+			"label": "Index and topic",
+			"variable": "indexShare",
+			"of": 12,
+			"sizing": "tracks",
+			"between": [
+				"list",
+				"panels"
+			]
+		}
+	],
+	"clippedPictures": [
+		"image"
+	],
+	"shownWhen": {
+		"tabs.actionLabel": {
+			"has": [
+				"tabs.actionLink"
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"tabs",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"tone-default": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			},
+			"tone-sheet": {
+				"background": {
+					"token": "color.on-inverse"
+				},
+				"color": {
+					"token": "color.inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"tabs__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"tabs__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"tabs__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									},
+									"tone-sheet": {
+										"color": {
+											"token": "color.inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"tabs__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"tabs__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead"
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"tabs__list"
+						],
+						"part": "list",
+						"children": [
+							{
+								"tag": "span",
+								"classes": [
+									"tabs__label"
+								],
+								"part": "tab",
+								"rules": {
+									"base": {
+										"textStyle": "text.body"
+									}
+								},
+								"text": {
+									"field": "label"
+								},
+								"each": "tabs"
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"tabs__panels"
+						],
+						"part": "panels",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"tabs__content"
+								],
+								"part": "tabCopy",
+								"each": "tabs",
+								"children": [
+									{
+										"tag": "h3",
+										"classes": [
+											"tabs__title"
+										],
+										"part": "tabTitle",
+										"rules": {
+											"base": {
+												"textStyle": "text.h2"
+											}
+										},
+										"text": {
+											"field": "heading",
+											"itemHeading": true
+										}
+									},
+									{
+										"tag": "div",
+										"classes": [
+											"tabs__copy"
+										],
+										"part": "tabText",
+										"rules": {
+											"base": {
+												"textStyle": "text.body"
+											}
+										},
+										"text": {
+											"field": "copy",
+											"rich": true
+										}
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
+	}
 }

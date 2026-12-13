@@ -59,7 +59,8 @@
   "empty": {
     "props": {
       "heading": "",
-      "files": []
+      "files": [],
+      "unavailableLabel": ""
     }
   },
   "many": {
@@ -151,6 +152,612 @@
           }
         }
       ]
+    }
+  },
+  "short": {
+    "props": {
+      "heading": "",
+      "files": []
+    }
+  },
+  "library-file": {
+    "props": {
+      "files": [
+        {
+          "id": "item-1",
+          "title": "Page counts by issue",
+          "format": "CSV",
+          "size": "41 bytes",
+          "description": "A spreadsheet of the issues on the back shelf.",
+          "file": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    },
+    "variants": {
+      "layout": "tiles",
+      "tone": "default"
+    }
+  },
+  "file-index": {
+    "props": {
+      "files": [
+        {
+          "id": "item-1",
+          "title": "Page counts by issue",
+          "format": "CSV",
+          "size": "41 bytes",
+          "description": "A spreadsheet of the issues on the back shelf.",
+          "file": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "item-2",
+          "title": "Guide for contributors",
+          "format": "PDF",
+          "size": "64 KB",
+          "description": "How to pitch us, what we pay and when to expect a reply.",
+          "file": {
+            "type": "url",
+            "target": "https://example.com/files/2.pdf"
+          }
+        },
+        {
+          "id": "item-3",
+          "title": "Style notes",
+          "format": "DOCX",
+          "size": "48 KB",
+          "description": "",
+          "file": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    },
+    "variants": {
+      "layout": "index",
+      "tone": "muted"
+    }
+  },
+  "linked": {
+    "props": {
+      "files": [
+        {
+          "id": "item-1",
+          "title": "Reading list, spring issue",
+          "format": "PDF",
+          "size": "180 KB",
+          "description": "Every book and essay mentioned in the issue, with a line on why.",
+          "file": {
+            "type": "url",
+            "target": "https://example.com/files/1.pdf"
+          }
+        },
+        {
+          "id": "item-2",
+          "title": "Guide for contributors",
+          "format": "PDF",
+          "size": "64 KB",
+          "description": "How to pitch us, what we pay and when to expect a reply.",
+          "file": {
+            "type": "url",
+            "target": "https://example.com/files/2.pdf"
+          }
+        },
+        {
+          "id": "item-3",
+          "title": "Style notes",
+          "format": "DOCX",
+          "size": "48 KB",
+          "description": "",
+          "file": {
+            "type": "url",
+            "target": "https://example.com/files/3.docx"
+          }
+        }
+      ]
+    },
+    "variants": {
+      "layout": "tiles",
+      "tone": "default"
+    }
+  },
+  "linked-tile": {
+    "props": {
+      "files": [
+        {
+          "id": "item-1",
+          "title": "Reading list, spring issue",
+          "format": "PDF",
+          "size": "180 KB",
+          "description": "Every book and essay mentioned in the issue, with a line on why.",
+          "file": {
+            "type": "url",
+            "target": "https://example.com/files/1.pdf"
+          }
+        },
+        {
+          "id": "item-2",
+          "title": "Guide for contributors",
+          "format": "PDF",
+          "size": "64 KB",
+          "description": "How to pitch us, what we pay and when to expect a reply.",
+          "file": {
+            "type": "url",
+            "target": "https://example.com/files/2.pdf"
+          }
+        },
+        {
+          "id": "item-3",
+          "title": "Style notes",
+          "format": "DOCX",
+          "size": "48 KB",
+          "description": "",
+          "file": {
+            "type": "url",
+            "target": "https://example.com/files/3.docx"
+          }
+        }
+      ],
+      "heading": ""
+    },
+    "variants": {
+      "layout": "tiles",
+      "tone": "inverse"
+    }
+  },
+  "compact-list": {
+    "props": {
+      "files": [
+        {
+          "id": "item-1",
+          "title": "Reading list, spring issue",
+          "format": "PDF",
+          "size": "180 KB",
+          "description": "Every book and essay mentioned in the issue, with a line on why.",
+          "file": {
+            "type": "url",
+            "target": "https://example.com/files/1.pdf"
+          }
+        },
+        {
+          "id": "item-2",
+          "title": "Guide for contributors",
+          "format": "PDF",
+          "size": "64 KB",
+          "description": "How to pitch us, what we pay and when to expect a reply.",
+          "file": {
+            "type": "url",
+            "target": "https://example.com/files/2.pdf"
+          }
+        },
+        {
+          "id": "item-3",
+          "title": "Style notes",
+          "format": "DOCX",
+          "size": "48 KB",
+          "description": "",
+          "file": {
+            "type": "url",
+            "target": "https://example.com/files/3.docx"
+          }
+        }
+      ]
+    },
+    "variants": {
+      "layout": "index",
+      "tone": "default"
+    }
+  },
+  "hidden-unavailable": {
+    "props": {
+      "files": [
+        {
+          "id": "item-1",
+          "title": "Reading list, spring issue",
+          "format": "PDF",
+          "size": "180 KB",
+          "description": "Every book and essay mentioned in the issue, with a line on why.",
+          "file": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "item-2",
+          "title": "Guide for contributors",
+          "format": "PDF",
+          "size": "64 KB",
+          "description": "How to pitch us, what we pay and when to expect a reply.",
+          "file": {
+            "type": "url",
+            "target": "https://example.com/files/2.pdf"
+          }
+        },
+        {
+          "id": "item-3",
+          "title": "Style notes",
+          "format": "DOCX",
+          "size": "48 KB",
+          "description": "",
+          "file": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ],
+      "unavailableLabel": ""
+    },
+    "variants": {
+      "layout": "tiles",
+      "tone": "default"
+    }
+  },
+  "all-hidden": {
+    "props": {
+      "files": [
+        {
+          "id": "item-1",
+          "title": "Reading list, spring issue",
+          "format": "PDF",
+          "size": "180 KB",
+          "description": "Every book and essay mentioned in the issue, with a line on why.",
+          "file": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "item-2",
+          "title": "Guide for contributors",
+          "format": "PDF",
+          "size": "64 KB",
+          "description": "How to pitch us, what we pay and when to expect a reply.",
+          "file": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "item-3",
+          "title": "Style notes",
+          "format": "DOCX",
+          "size": "48 KB",
+          "description": "",
+          "file": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ],
+      "unavailableLabel": "",
+      "heading": ""
+    },
+    "variants": {
+      "layout": "tiles",
+      "tone": "default"
+    }
+  },
+  "no-name": {
+    "props": {
+      "files": [
+        {
+          "id": "item-2",
+          "title": "",
+          "format": "PDF",
+          "size": "64 KB",
+          "description": "How to pitch us, what we pay and when to expect a reply.",
+          "file": {
+            "type": "url",
+            "target": "https://example.com/files/2.pdf"
+          }
+        },
+        {
+          "id": "item-3",
+          "title": "Style notes",
+          "format": "DOCX",
+          "size": "48 KB",
+          "description": "",
+          "file": {
+            "type": "url",
+            "target": "https://example.com/files/3.docx"
+          }
+        }
+      ],
+      "heading": ""
+    },
+    "variants": {
+      "layout": "tiles",
+      "tone": "default"
+    }
+  },
+  "no-details": {
+    "props": {
+      "files": [
+        {
+          "id": "item-2",
+          "title": "Guide for contributors",
+          "format": "",
+          "size": "",
+          "description": "",
+          "file": {
+            "type": "url",
+            "target": "https://example.com/files/2.pdf"
+          }
+        }
+      ]
+    },
+    "variants": {
+      "layout": "tiles",
+      "tone": "default"
+    }
+  },
+  "no-size": {
+    "props": {
+      "files": [
+        {
+          "id": "item-2",
+          "title": "Guide for contributors",
+          "format": "PDF",
+          "size": "",
+          "description": "How to pitch us, what we pay and when to expect a reply.",
+          "file": {
+            "type": "url",
+            "target": "https://example.com/files/2.pdf"
+          }
+        }
+      ]
+    },
+    "variants": {
+      "layout": "tiles",
+      "tone": "default"
+    }
+  },
+  "long-format": {
+    "props": {
+      "files": [
+        {
+          "id": "item-2",
+          "title": "Guide for contributors",
+          "format": "OpenDocument spreadsheet",
+          "size": "Compressed archive, 1.4 gigabytes",
+          "description": "How to pitch us, what we pay and when to expect a reply.",
+          "file": {
+            "type": "url",
+            "target": "https://example.com/files/2.pdf"
+          }
+        },
+        {
+          "id": "item-1",
+          "title": "Reading list, spring issue",
+          "format": "JPEG",
+          "size": "HundredThousandAndSeventyKilobytes",
+          "description": "Every book and essay mentioned in the issue, with a line on why.",
+          "file": {
+            "type": "url",
+            "target": "https://example.com/files/1.pdf"
+          }
+        }
+      ]
+    },
+    "variants": {
+      "layout": "tiles",
+      "tone": "inverse"
+    }
+  },
+  "long-status": {
+    "props": {
+      "files": [
+        {
+          "id": "item-2",
+          "title": "Guide for contributors",
+          "format": "PDF",
+          "size": "64 KB",
+          "description": "How to pitch us, what we pay and when to expect a reply.",
+          "file": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "item-3",
+          "title": "Style notes",
+          "format": "DOCX",
+          "size": "48 KB",
+          "description": "",
+          "file": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ],
+      "unavailableLabel": "The digital edition is out of print."
+    },
+    "variants": {
+      "layout": "tiles",
+      "tone": "default"
+    }
+  },
+  "max-files": {
+    "props": {
+      "files": [
+        {
+          "id": "issue-0",
+          "title": "No. 1 · Reading list",
+          "format": "PDF",
+          "size": "180 KB",
+          "description": "",
+          "file": {
+            "type": "url",
+            "target": "https://example.com/files/1.pdf"
+          }
+        },
+        {
+          "id": "issue-1",
+          "title": "No. 2 · Reading list",
+          "format": "EPUB",
+          "size": "64 KB",
+          "description": "",
+          "file": {
+            "type": "url",
+            "target": "https://example.com/files/2.pdf"
+          }
+        },
+        {
+          "id": "issue-2",
+          "title": "No. 3 · Reading list",
+          "format": "PDF",
+          "size": "48 KB",
+          "description": "",
+          "file": {
+            "type": "url",
+            "target": "https://example.com/files/3.docx"
+          }
+        },
+        {
+          "id": "issue-3",
+          "title": "No. 4 · Reading list",
+          "format": "EPUB",
+          "size": "180 KB",
+          "description": "",
+          "file": {
+            "type": "url",
+            "target": "https://example.com/files/1.pdf"
+          }
+        },
+        {
+          "id": "issue-4",
+          "title": "No. 5 · Reading list",
+          "format": "PDF",
+          "size": "64 KB",
+          "description": "",
+          "file": {
+            "type": "url",
+            "target": "https://example.com/files/2.pdf"
+          }
+        },
+        {
+          "id": "issue-5",
+          "title": "No. 6 · Reading list",
+          "format": "EPUB",
+          "size": "48 KB",
+          "description": "",
+          "file": {
+            "type": "url",
+            "target": "https://example.com/files/3.docx"
+          }
+        },
+        {
+          "id": "issue-6",
+          "title": "No. 7 · Reading list",
+          "format": "PDF",
+          "size": "180 KB",
+          "description": "",
+          "file": {
+            "type": "url",
+            "target": "https://example.com/files/1.pdf"
+          }
+        },
+        {
+          "id": "issue-7",
+          "title": "No. 8 · Reading list",
+          "format": "EPUB",
+          "size": "64 KB",
+          "description": "",
+          "file": {
+            "type": "url",
+            "target": "https://example.com/files/2.pdf"
+          }
+        },
+        {
+          "id": "issue-8",
+          "title": "No. 9 · Reading list",
+          "format": "PDF",
+          "size": "48 KB",
+          "description": "",
+          "file": {
+            "type": "url",
+            "target": "https://example.com/files/3.docx"
+          }
+        },
+        {
+          "id": "issue-9",
+          "title": "No. 10 · Reading list",
+          "format": "EPUB",
+          "size": "180 KB",
+          "description": "",
+          "file": {
+            "type": "url",
+            "target": "https://example.com/files/1.pdf"
+          }
+        },
+        {
+          "id": "issue-10",
+          "title": "No. 11 · Reading list",
+          "format": "PDF",
+          "size": "64 KB",
+          "description": "",
+          "file": {
+            "type": "url",
+            "target": "https://example.com/files/2.pdf"
+          }
+        },
+        {
+          "id": "issue-11",
+          "title": "No. 12 · Reading list",
+          "format": "EPUB",
+          "size": "48 KB",
+          "description": "",
+          "file": {
+            "type": "url",
+            "target": "https://example.com/files/3.docx"
+          }
+        }
+      ]
+    },
+    "variants": {
+      "layout": "tiles",
+      "tone": "default"
+    }
+  },
+  "rtl-linked": {
+    "lang": "ar",
+    "props": {
+      "heading": "المكتبة",
+      "files": [
+        {
+          "id": "item-1",
+          "title": "دليل القراءة",
+          "format": "PDF",
+          "size": "١٥ ميغابايت",
+          "description": "كتب العدد ومصادره",
+          "file": {
+            "type": "url",
+            "target": "https://example.com/files/1.pdf"
+          }
+        },
+        {
+          "id": "item-3",
+          "title": "رسائل القراء",
+          "format": "DOCX",
+          "size": "١٢ كيلوبايت",
+          "description": "",
+          "file": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ],
+      "unavailableLabel": "غير متوفر"
+    },
+    "variants": {
+      "layout": "index",
+      "tone": "inverse"
     }
   }
 }

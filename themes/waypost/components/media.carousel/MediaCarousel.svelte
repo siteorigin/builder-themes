@@ -1,7 +1,7 @@
 <script>
 	/**
-	 * Carousel, drawn as a numbered filmstrip: each slide is a picture of one fixed shape (3:2, or a 2:1 panorama when
-	 * one shows at a time) over a hairline and a numbered caption, so the strip keeps its height as slides change.
+	 * Carousel, drawn as a numbered filmstrip: each slide is a picture of one shape (usually 3:2, or a 2:1 panorama
+	 * when one shows at a time) over a hairline and a numbered caption, so the strip keeps its height as slides change.
 	 * A slide with no picture keeps its place as quiet contour artwork. The intro sets its heading at the start
 	 * and its supporting text at the end from desktop up.
 	 *
@@ -10,10 +10,10 @@
 	 * once) is set here: most of one on phones with the next peeking in, two on tablets, and the layout's three, two
 	 * or one from desktop.
 	 */
-	import { has } from '../runtime/util.js';
+	import { has, thumbnail } from '../runtime/util.js';
 	import SoCarousel from '../runtime/Carousel.svelte';
 	import SoImage from '../runtime/Image.svelte';
-	import SoLink from '../runtime/Link.svelte';
+	import SoAction from '../runtime/Action.svelte';
 
 	let {
 		eyebrow = '',
@@ -21,9 +21,15 @@
 		headingLevel = 'h2',
 		lead = '',
 		slides = [],
+		shape = 'auto',
+		openPhotos = false,
+		fitPictures = false,
+		showNumbers = true,
+		peek = true,
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
+		so_editing,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -32,9 +38,19 @@
 		class: className = ''
 	} = $props();
 
+	const uid = $props.id();
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	/** A slide with neither a picture nor a caption has nothing to show. */
 	const shown = $derived((slides ?? []).filter((item) => has(item.image) || has(item.caption)));
+	const layout = $derived(shown.length <= 1 || variant_layout === 'one-column' ? 'one-column'
+		: shown.length === 2 ? 'two-columns' : variant_layout);
+	const ratios = { wide: '2 / 1', landscape: '3 / 2', square: '1', portrait: '4 / 5' };
+
+	function action(item) {
+		const named = has(item.caption) || (!item.image?.decorative && has(item.image?.alt));
+		if (has(item.link)) return named ? 'link' : 'none';
+		return openPhotos && has(item.image) ? 'image' : 'none';
+	}
 </script>
 
 {#snippet contour()}
@@ -54,9 +70,12 @@
 	</svg>
 {/snippet}
 
-{#if has(shown) || hasIntro}
+{#if has(shown) || so_editing || (has(heading) && headingLevel === 'h1')}
 	<section
-		class={['carousel', 'so-section', `carousel--tone-${variant_tone}`, `carousel--layout-${variant_layout}`, so_o?.root, className]}
+		class={['carousel', 'so-section', `carousel--tone-${variant_tone}`,
+			`carousel--layout-${layout}`, peek && shown.length > 1 && 'carousel--peek',
+			showNumbers && 'carousel--numbered', fitPictures && 'carousel--fit', so_o?.root, className]}
+		style:--carousel-shape={ratios[shape]}
 		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 	>
 		<div class={['carousel__inner', so_o?.container]}>
@@ -64,7 +83,7 @@
 				<div class={['carousel__intro', has(heading) && has(lead) && 'carousel__intro--split', so_o?.intro]}>
 					{#if has(eyebrow) || has(heading)}
 						<div class={['carousel__heading-column', has(heading) && has(lead) && so_o?.titleColumn]}>
-							{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="carousel__eyebrow">{eyebrow}</p>{/if}
+							{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['carousel__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 							{#if has(heading)}
 								<div class="carousel__heading-cell">
 									<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['carousel__heading', so_o?.heading]}>{heading}</svelte:element>
@@ -83,24 +102,37 @@
 				<SoCarousel class="carousel__track" aria-label={has(heading) ? heading : undefined}>
 					{#each slides ?? [] as item (item.id)}
 						{#if shown.includes(item)}
-							<li class="carousel__slide">
-								<SoLink link={item.link} card="div" class={['carousel__card', so_o?.slide]}>
+							{@const mode = action(item)}
+							<li class={['carousel__slide', mode === 'link' && 'carousel__slide--linked', so_o?.slide, so_oi?.[item.id]?.slide]}>
+								<SoAction {mode} link={item.link} image={item.image} group={[uid, 'slides']}>
 									<figure class={['carousel__figure', so_o?.figure, so_oi?.[item.id]?.figure]}>
 										{#if has(item.image)}
-											<SoImage image={item.image} fallbackAlt="Slide" sizes="auto, 100vw" class={['carousel__image', so_o?.image, so_oi?.[item.id]?.image]} />
+											<div class="carousel__frame">
+												<SoImage
+													image={mode === 'image' ? thumbnail(item.image) : item.image}
+													sizes="auto, 100vw"
+													class={['carousel__image', so_o?.image, so_oi?.[item.id]?.image]}
+												/>
+											</div>
 										{:else}
-											<div class={['carousel__plate', so_o?.image, so_oi?.[item.id]?.image]}>{@render contour()}</div>
+											<div class="carousel__plate">{@render contour()}</div>
 										{/if}
-										{#if has(item.caption)}<figcaption data-so-text={so_text?.('slides.caption', item.id)} class={['carousel__caption', so_o?.caption]}>{item.caption}</figcaption>{/if}
+										{#if has(item.caption)}
+											<figcaption data-so-text={so_text?.('slides.caption', item.id)} class={['carousel__caption', so_o?.caption, so_oi?.[item.id]?.caption]}>{item.caption}</figcaption>
+										{/if}
 									</figure>
-								</SoLink>
+								</SoAction>
 							</li>
 						{/if}
 					{/each}
 				</SoCarousel>
+			{:else if so_editing}
+				<p class="carousel__empty">Add a picture or a caption to start the strip.</p>
 			{/if}
 		</div>
 	</section>
+{:else if so_id}
+	<span id={so_id}></span>
 {/if}
 
 <style>
@@ -117,12 +149,22 @@
 		background-color: var(--so-color-surface-alt);
 	}
 	.carousel:where(.carousel--tone-inverse) {
-		--carousel-muted: color-mix(in srgb, var(--so-color-on-inverse) 78%, transparent);
+		--carousel-muted: var(--so-color-on-inverse);
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
 
+	.carousel__empty {
+		padding: var(--so-space-md);
+		border: 1px dashed currentColor;
+		color: var(--carousel-muted);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		text-align: center;
+	}
 	.carousel__inner {
+		container-type: inline-size;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xl);
@@ -195,30 +237,42 @@
 		border-block-start: 1px solid color-mix(in srgb, currentColor 26%, transparent);
 	}
 	.carousel__slide {
-		width: 82%;
+		width: 100%;
+		counter-increment: slide;
 	}
-	:where(.carousel__slide) :global(.carousel__card) {
-		display: block;
+	@media screen and (scripting: enabled) {
+		@container (width < 42rem) {
+			:where(.carousel--peek) .carousel__slide {
+				width: 82%;
+			}
+		}
 	}
 	.carousel__figure {
 		display: flex;
 		flex-direction: column;
 		row-gap: var(--so-space-xs);
 		margin: 0;
-		counter-increment: slide;
+	}
+	.carousel__frame {
+		overflow: clip;
+		border-radius: var(--so-radius-sm);
 	}
 	:where(.carousel__figure) :global(.carousel__image),
 	.carousel__plate {
 		display: block;
 		width: 100%;
-		aspect-ratio: 3 / 2;
+		aspect-ratio: var(--carousel-shape, 3 / 2);
 		object-fit: cover;
-		border-radius: var(--so-radius-sm);
+	}
+	:where(.carousel--fit) :global(.carousel__image) {
+		object-fit: contain;
+		background: var(--so-color-surface);
 	}
 	/* A slide with no picture: the plate keeps the shape, with faint contour lines in the text's own ink. */
 	.carousel__plate {
 		position: relative;
-		overflow: hidden;
+		overflow: clip;
+		border-radius: var(--so-radius-sm);
 		background-color: color-mix(in srgb, currentColor 7%, transparent);
 		color: color-mix(in srgb, currentColor 24%, transparent);
 	}
@@ -241,7 +295,7 @@
 		color: var(--carousel-muted);
 	}
 	/* The slide's number, in tabular figures; it is a mark for the eye, so it is read as nothing. */
-	.carousel__caption::before {
+	:where(.carousel--numbered) .carousel__caption::before {
 		content: counter(slide, decimal-leading-zero) / '';
 		flex: none;
 		font-variant-numeric: tabular-nums;
@@ -252,7 +306,7 @@
 		color: var(--so-color-on-inverse);
 	}
 
-	@media (min-width: 768px) {
+	@container (min-width: 42rem) {
 		.carousel__slide {
 			width: calc((100% - var(--carousel-gap)) / 2);
 		}
@@ -261,11 +315,11 @@
 		}
 		:where(.carousel--layout-one-column) :global(.carousel__image),
 		:where(.carousel--layout-one-column) .carousel__plate {
-			aspect-ratio: 2 / 1;
+			aspect-ratio: var(--carousel-shape, 2 / 1);
 		}
 	}
-	@media (min-width: 1024px) {
-		.carousel {
+	@container (min-width: 58rem) {
+		:where(.carousel__inner) :global(.carousel__track) {
 			--carousel-gap: var(--so-grid-gutter);
 		}
 		.carousel__slide {
@@ -298,6 +352,16 @@
 		}
 		:where(.carousel__intro--split) .carousel__eyebrow {
 			margin-block-end: var(--so-space-sm);
+		}
+	}
+	:where(.carousel__slide--linked) .carousel__caption {
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+		text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+	}
+	@media (hover: hover) {
+		:where(.carousel__slide--linked:hover) .carousel__caption {
+			text-decoration-color: currentColor;
 		}
 	}
 </style>

@@ -2,7 +2,7 @@
 	"componentId": "content.pages",
 	"contractVersion": 1,
 	"name": "Page list",
-	"description": "Cards linking to pages of this site in the order you choose. Each card shows its page's title, description and sharing image unless you give it its own. Use for a portfolio, case studies, a project index or a directory of services.",
+	"description": "Link to selected pages in columns or ruled rows. Use each page’s own title, description and sharing picture, or write a separate label for this index. Visitors can filter the list by category.",
 	"category": "content",
 	"tags": [
 		"portfolio",
@@ -22,11 +22,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
+			"maxLength": 80,
 			"default": ""
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
+			"maxLength": 144,
 			"default": ""
 		},
 		"headingLevel": {
@@ -64,8 +66,50 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
+			"maxLength": 440,
 			"default": "",
 			"multiline": true
+		},
+		"showFilters": {
+			"type": "boolean",
+			"label": "Category filters",
+			"default": true,
+			"description": "Show a filter when the list has two or more different categories."
+		},
+		"showPictures": {
+			"type": "boolean",
+			"label": "Show pictures",
+			"default": true,
+			"description": "Turn off to make a text index without clearing the page pictures."
+		},
+		"imageFit": {
+			"type": "enum",
+			"label": "Picture fit",
+			"default": "cover",
+			"options": [
+				{
+					"value": "cover",
+					"label": "Fill the frame"
+				},
+				{
+					"value": "contain",
+					"label": "Whole picture"
+				}
+			],
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showPictures",
+						"equals": true
+					}
+				}
+			]
+		},
+		"showDescriptions": {
+			"type": "boolean",
+			"label": "Show descriptions",
+			"default": true
 		},
 		"items": {
 			"type": "list",
@@ -83,11 +127,13 @@
 				"title": {
 					"type": "string",
 					"label": "Title",
+					"maxLength": 144,
 					"default": ""
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
+					"maxLength": 540,
 					"default": "",
 					"multiline": true
 				},
@@ -102,7 +148,9 @@
 				"group": {
 					"type": "string",
 					"label": "Category",
-					"default": ""
+					"maxLength": 100,
+					"default": "",
+					"description": "Pages with the same category share a filter button."
 				}
 			},
 			"default": [],
@@ -239,6 +287,15 @@
 				"gap"
 			]
 		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -293,13 +350,15 @@
 				"transition",
 				"transitionDuration",
 				"transitionEasing"
-			]
+			],
+			"list": "items"
 		},
 		"cardImage": {
 			"nodeId": "cardImage",
 			"label": "Card image",
 			"styleControls": [
 				"aspectRatio",
+				"objectPosition",
 				"radius",
 				"scale",
 				"transition",
@@ -314,7 +373,8 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "items"
 		},
 		"cardText": {
 			"nodeId": "cardText",
@@ -323,7 +383,8 @@
 				"textStyle",
 				"color",
 				"maxWidth"
-			]
+			],
+			"list": "items"
 		}
 	},
 	"variantAxes": {
@@ -333,7 +394,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -353,8 +414,14 @@
 				},
 				"two-columns": {
 					"label": "Two columns"
+				},
+				"rows": {
+					"label": "Ruled rows"
 				}
 			}
 		}
-	}
+	},
+	"clippedPictures": [
+		"cardImage"
+	]
 }

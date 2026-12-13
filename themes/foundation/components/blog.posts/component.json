@@ -2,7 +2,7 @@
 	"componentId": "blog.posts",
 	"contractVersion": 1,
 	"name": "Posts",
-	"description": "The newest entries of a collection (the blog unless you choose another), filled in automatically, in the layout you choose: Standard, Image left, Image right, Alternating, Grid, Masonry, Featured first or Text only. Each entry shows its title (its link) and, as you choose, its featured image, categories, date, author, excerpt and a Read more cue. Choose a category or tag, and how many to show. Use for a “Latest articles” strip, a list of recent posts, a blog index or “Related posts”. Drafts are left out; on a post’s own page that post is left out, so it works as “Related posts”.",
+	"description": "Show recent posts, a dated index or a lead story and the next three titles. Choose a collection, category or tag. Entries fill in as you publish.",
 	"category": "content",
 	"tags": [
 		"blog",
@@ -37,12 +37,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Latest articles"
+			"default": "Latest articles",
+			"maxLength": 180
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -80,7 +82,8 @@
 			"type": "string",
 			"label": "Supporting text",
 			"default": "",
-			"multiline": true
+			"multiline": true,
+			"maxLength": 520
 		},
 		"collection": {
 			"type": "string",
@@ -131,7 +134,45 @@
 				}
 			],
 			"description": "How many columns on a wide screen, for Grid, Masonry and Featured first. Fewer where the section is narrow. With Featured first, they hold the entries after the first four.",
-			"group": "Layout options"
+			"group": "Layout options",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "grid"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "masonry"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "featured"
+					}
+				}
+			]
+		},
+		"thumbnails": {
+			"type": "boolean",
+			"label": "Thumbnails",
+			"default": true,
+			"group": "Layout options",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "index"
+					}
+				}
+			]
 		},
 		"imageShape": {
 			"type": "enum",
@@ -161,17 +202,46 @@
 				{
 					"value": "3/4",
 					"label": "Portrait (3:4)"
+				},
+				{
+					"value": "original",
+					"label": "Uncropped"
 				}
 			],
-			"description": "The shape every featured image is cropped to. Layout default: wide for Standard, landscape for the others. Masonry keeps each picture's own shape, and Text only shows none.",
-			"group": "Layout options"
+			"description": "By default, Standard uses a wide picture, Dated index a square thumbnail and other layouts a landscape. Masonry keeps the original proportions. The small thumbnails beside a featured post stay square.",
+			"group": "Layout options",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "text"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "masonry"
+					}
+				}
+			]
 		},
 		"showExcerpt": {
 			"type": "boolean",
 			"label": "Excerpt",
 			"default": true,
 			"description": "Featured first leaves it off the three entries listed beside the first.",
-			"group": "Each entry shows"
+			"group": "Each entry shows",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "index"
+					},
+					"value": false
+				}
+			]
 		},
 		"showDate": {
 			"type": "boolean",
@@ -202,7 +272,17 @@
 			"type": "string",
 			"label": "Read more wording",
 			"default": "Read more",
-			"group": "Each entry shows"
+			"group": "Each entry shows",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showReadMore",
+						"equals": true
+					}
+				}
+			],
+			"maxLength": 80
 		},
 		"items": {
 			"type": "list",
@@ -262,13 +342,47 @@
 			"titleField": "title",
 			"min": 0,
 			"feed": "entries"
+		},
+		"showEmpty": {
+			"type": "boolean",
+			"label": "Keep section when empty",
+			"default": false,
+			"group": "Entries shown",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"prop": "headingLevel",
+						"equals": "h1"
+					},
+					"value": true
+				}
+			],
+			"description": "Keep the introduction and an optional message until posts appear. On for page titles by default."
+		},
+		"emptyMessage": {
+			"type": "string",
+			"label": "Empty message",
+			"default": "There are no posts here yet.",
+			"group": "Entries shown",
+			"multiline": true,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showEmpty",
+						"equals": true
+					}
+				}
+			],
+			"maxLength": 300
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
 		"lead",
-		"readMoreLabel"
+		"readMoreLabel",
+		"emptyMessage"
 	],
 	"outline": {
 		"root": {
@@ -287,33 +401,104 @@
 							"tag": "div",
 							"children": [
 								{
-									"kind": "text",
+									"kind": "element",
 									"id": "eyebrow",
-									"tag": "p",
-									"text": {
-										"$prop": "eyebrow"
-									}
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "eyebrow-with-entries",
+											"tag": "p",
+											"text": {
+												"$prop": "eyebrow"
+											},
+											"when": {
+												"$prop": "items"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "eyebrow-empty",
+											"tag": "p",
+											"text": {
+												"$prop": "eyebrow"
+											},
+											"unless": {
+												"$prop": "items"
+											},
+											"when": {
+												"$prop": "showEmpty"
+											}
+										}
+									]
 								},
 								{
-									"kind": "text",
+									"kind": "element",
 									"id": "heading",
-									"tag": {
-										"$prop": "headingLevel"
-									},
-									"text": {
-										"$prop": "heading"
-									},
-									"when": {
-										"$prop": "heading"
-									}
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "heading-with-entries",
+											"tag": {
+												"$prop": "headingLevel"
+											},
+											"text": {
+												"$prop": "heading"
+											},
+											"when": {
+												"$prop": "items"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "heading-empty",
+											"tag": {
+												"$prop": "headingLevel"
+											},
+											"text": {
+												"$prop": "heading"
+											},
+											"when": {
+												"$prop": "showEmpty"
+											},
+											"unless": {
+												"$prop": "items"
+											}
+										}
+									]
 								},
 								{
-									"kind": "text",
+									"kind": "element",
 									"id": "lead",
-									"tag": "p",
-									"text": {
-										"$prop": "lead"
-									}
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "lead-with-entries",
+											"tag": "p",
+											"text": {
+												"$prop": "lead"
+											},
+											"when": {
+												"$prop": "items"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "lead-empty",
+											"tag": "p",
+											"text": {
+												"$prop": "lead"
+											},
+											"unless": {
+												"$prop": "items"
+											},
+											"when": {
+												"$prop": "showEmpty"
+											}
+										}
+									]
 								},
 								{
 									"kind": "element",
@@ -363,7 +548,8 @@
 																			"label": {
 																				"$item": "title"
 																			},
-																			"appearance": "plain"
+																			"appearance": "plain",
+																			"itemHeading": true
 																		},
 																		{
 																			"kind": "element",
@@ -414,6 +600,20 @@
 											]
 										}
 									]
+								},
+								{
+									"kind": "text",
+									"id": "notice",
+									"tag": "p",
+									"text": {
+										"$prop": "emptyMessage"
+									},
+									"when": {
+										"$prop": "showEmpty"
+									},
+									"unless": {
+										"$prop": "items"
+									}
 								}
 							]
 						}
@@ -609,6 +809,15 @@
 				"textStyle",
 				"color"
 			]
+		},
+		"notice": {
+			"nodeId": "notice",
+			"label": "Empty message",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
 		}
 	},
 	"handles": [
@@ -670,6 +879,9 @@
 				},
 				"text": {
 					"label": "Text only"
+				},
+				"index": {
+					"label": "Dated index"
 				}
 			}
 		}

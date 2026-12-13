@@ -1,0 +1,414 @@
+{
+	"componentId": "layout.counter",
+	"contractVersion": 1,
+	"name": "Counter cards",
+	"description": "Place hours, prices and ordering details on up to three cards. Each takes its own label, blocks, pictures or text. Empty cards close up for visitors. Set the first wider or stack all three.",
+	"category": "layout",
+	"tags": [
+		"counter",
+		"cards",
+		"hours",
+		"slots",
+		"columns",
+		"display",
+		"shelf",
+		"grid",
+		"three",
+		"notices"
+	],
+	"icon": "columns-3",
+	"properties": {
+		"firstLabel": {
+			"type": "string",
+			"label": "First label",
+			"default": "",
+			"maxLength": 76
+		},
+		"secondLabel": {
+			"type": "string",
+			"label": "Second label",
+			"default": "",
+			"maxLength": 76
+		},
+		"thirdLabel": {
+			"type": "string",
+			"label": "Third label",
+			"default": "",
+			"maxLength": 76
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"background",
+				"color",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Counter",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			],
+			"variables": {
+				"inset": {
+					"css": "--counter-inset",
+					"kind": "number",
+					"label": "Card inset",
+					"description": "Room inside the keyline, as a multiple of the theme’s large space.",
+					"min": 0.75,
+					"max": 2,
+					"step": 0.25,
+					"default": 1,
+					"presets": [
+						{
+							"label": "Close",
+							"value": 0.75
+						},
+						{
+							"label": "Regular",
+							"value": 1
+						},
+						{
+							"label": "Generous",
+							"value": 1.5
+						}
+					]
+				}
+			}
+		},
+		"first": {
+			"nodeId": "first",
+			"label": "First card",
+			"styleControls": [
+				"gap",
+				"background",
+				"color",
+				"border",
+				"radius",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"second": {
+			"nodeId": "second",
+			"label": "Second card",
+			"styleControls": [
+				"gap",
+				"background",
+				"color",
+				"border",
+				"radius",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"third": {
+			"nodeId": "third",
+			"label": "Third card",
+			"styleControls": [
+				"gap",
+				"background",
+				"color",
+				"border",
+				"radius",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"firstLabel": {
+			"nodeId": "firstLabel",
+			"label": "First label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"secondLabel": {
+			"nodeId": "secondLabel",
+			"label": "Second label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"thirdLabel": {
+			"nodeId": "thirdLabel",
+			"label": "Third label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		}
+	},
+	"copyFields": [
+		"firstLabel",
+		"secondLabel",
+		"thirdLabel"
+	],
+	"slots": {
+		"first": {
+			"label": "First card",
+			"description": "The first group of blocks, pictures or text on the counter."
+		},
+		"second": {
+			"label": "Second card",
+			"description": "The second group of blocks, pictures or text on the counter."
+		},
+		"third": {
+			"label": "Third card",
+			"description": "The third group of blocks, pictures or text on the counter."
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				},
+				"brand": {
+					"label": "Brand"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "cards",
+			"options": {
+				"cards": {
+					"label": "Printed cards"
+				},
+				"rail": {
+					"label": "On a shelf"
+				},
+				"bare": {
+					"label": "Unframed"
+				}
+			}
+		},
+		"arrangement": {
+			"label": "Arrangement",
+			"prop": "variant_arrangement",
+			"default": "across",
+			"options": {
+				"across": {
+					"label": "Side by side"
+				},
+				"feature": {
+					"label": "Wider first card"
+				},
+				"stack": {
+					"label": "Stack at reading width"
+				}
+			}
+		},
+		"align": {
+			"label": "Card bottoms",
+			"prop": "variant_align",
+			"default": "even",
+			"options": {
+				"even": {
+					"label": "Level"
+				},
+				"natural": {
+					"label": "Follow the content"
+				}
+			}
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"counter",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			},
+			"tone-brand": {
+				"background": {
+					"token": "color.brand"
+				},
+				"color": {
+					"token": "color.on-brand"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"counter__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"counter__first"
+						],
+						"part": "first",
+						"rules": {
+							"layout-cards+tone-default": {
+								"background": {
+									"token": "color.surface"
+								}
+							},
+							"layout-cards+tone-muted": {
+								"background": {
+									"token": "color.surface"
+								}
+							}
+						},
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"counter__first-label"
+								],
+								"part": "firstLabel",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow"
+									}
+								},
+								"text": {
+									"prop": "firstLabel"
+								}
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"counter__items"
+								],
+								"slot": "first"
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"counter__second"
+						],
+						"part": "second",
+						"rules": {
+							"layout-cards+tone-default": {
+								"background": {
+									"token": "color.surface"
+								}
+							},
+							"layout-cards+tone-muted": {
+								"background": {
+									"token": "color.surface"
+								}
+							}
+						},
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"counter__second-label"
+								],
+								"part": "secondLabel",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow"
+									}
+								},
+								"text": {
+									"prop": "secondLabel"
+								}
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"counter__items"
+								],
+								"slot": "second"
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"counter__third"
+						],
+						"part": "third",
+						"rules": {
+							"layout-cards+tone-default": {
+								"background": {
+									"token": "color.surface"
+								}
+							},
+							"layout-cards+tone-muted": {
+								"background": {
+									"token": "color.surface"
+								}
+							}
+						},
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"counter__third-label"
+								],
+								"part": "thirdLabel",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow"
+									}
+								},
+								"text": {
+									"prop": "thirdLabel"
+								}
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"counter__items"
+								],
+								"slot": "third"
+							}
+						]
+					}
+				]
+			}
+		]
+	}
+}

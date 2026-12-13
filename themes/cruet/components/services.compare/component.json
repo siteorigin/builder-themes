@@ -2,7 +2,7 @@
 	"componentId": "services.compare",
 	"contractVersion": 1,
 	"name": "Comparison list",
-	"description": "A few offers compared on the same few facts, like a printed price list: kinds of event, services or packages as rows, up to three facts (such as guests, service and notice) as aligned columns under one set of column heads, each name linking to its own page when it has one. A link to the page that lists them all sits beside the introduction, and the small print and an outlined button close it. On a phone each row becomes a short entry with its facts as labelled lines. Use it for three to six choices a visitor weighs side by side.",
+	"description": "Compare services, packages or events by up to three facts. Set them in columns or on a stack of plates. Each offer keeps its own labels on a phone.",
 	"category": "content",
 	"tags": [
 		"compare",
@@ -309,7 +309,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Four kinds of event, side by side",
+			"default": "How we can cater for you",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -349,7 +349,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "How many guests, how the food is served and how much notice we need. Each kind of event has its own page.",
+			"default": "Compare guest numbers, table service and how far ahead to book.",
 			"group": "Text",
 			"sampleDefault": true,
 			"multiline": true
@@ -359,7 +359,16 @@
 			"label": "First column heading",
 			"default": "Event",
 			"group": "Columns",
-			"description": "Heads the column of names on a wide screen, such as Event, Service or Package."
+			"description": "Heads the column of names on a wide screen, such as Event, Service or Package.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				}
+			]
 		},
 		"labelOne": {
 			"type": "string",
@@ -367,21 +376,23 @@
 			"default": "Usual size",
 			"group": "Columns",
 			"sampleDefault": true,
-			"description": "Each fact with a label is a column on a wide screen and a labelled line on a phone. Leave a label empty to drop that fact."
+			"description": "The first named fact is printed large on each plate. Clear the heading to leave this fact out of every row."
 		},
 		"labelTwo": {
 			"type": "string",
 			"label": "Second fact",
 			"default": "How it is served",
 			"group": "Columns",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"description": "Clear the heading to leave this fact out of every row."
 		},
 		"labelThree": {
 			"type": "string",
 			"label": "Third fact",
 			"default": "Notice we need",
 			"group": "Columns",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"description": "Clear the heading to leave this fact out of every row."
 		},
 		"items": {
 			"type": "list",
@@ -581,7 +592,33 @@
 			"label": "Comparison",
 			"styleControls": [
 				"border"
-			]
+			],
+			"variables": {
+				"nameWidth": {
+					"css": "--compare-name",
+					"kind": "number",
+					"label": "Name column width",
+					"description": "Relative width of the name beside the facts when the rows fit across.",
+					"min": 75,
+					"max": 150,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 75,
+							"label": "More room for facts"
+						},
+						{
+							"value": 100,
+							"label": "Original"
+						},
+						{
+							"value": 140,
+							"label": "Long names"
+						}
+					]
+				}
+			}
 		},
 		"row": {
 			"nodeId": "row",
@@ -656,6 +693,9 @@
 				},
 				"muted": {
 					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
 				}
 			}
 		},
@@ -673,5 +713,44 @@
 			}
 		}
 	},
-	"examples": []
+	"examples": [],
+	"shownWhen": {
+		"nameLabel": {
+			"has": [
+				"items"
+			],
+			"variant": {
+				"layout": [
+					"default"
+				]
+			},
+			"parts": [
+				[
+					"root",
+					"container",
+					"table"
+				]
+			]
+		},
+		"linkLabel": {
+			"has": [
+				"items"
+			],
+			"parts": [
+				[
+					"link"
+				]
+			]
+		},
+		"actionLabel": {
+			"has": [
+				"items"
+			],
+			"parts": [
+				[
+					"action"
+				]
+			]
+		}
+	}
 }

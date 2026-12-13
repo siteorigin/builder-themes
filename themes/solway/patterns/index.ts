@@ -27,8 +27,8 @@ export const SOLWAY_PATTERNS: Pattern[] = [
     b.place('content.steps', { actionLabel: 'Request an appointment', actionLink: pageLink('contact'), actionStyle: 'primary' }),
     b.place('layout.section', {}, { slots: { content: [b.place('block.facts', {}, { variant: { layout: 'grid', tone: 'muted' } })] }, variant: { spacing: 'compact' } })
   ]),
-  pattern({ id: 'class-timetable', name: 'Class timetable and passes', description: 'The week of classes as an informational timetable (a day-by-day list on a phone), then the passes.', category: 'content', tags: ['timetable', 'schedule', 'classes', 'passes', 'week'] }, (b) => [
-    b.place('content.schedule', { actionLabel: 'Ask about booking', actionLink: pageLink('contact'), actionStyle: 'primary' }),
+  pattern({ id: 'class-timetable', name: 'Class timetable and passes', description: 'A weekly timetable with a filter by level, followed by passes and prices.', category: 'content', tags: ['timetable', 'schedule', 'classes', 'passes', 'week'] }, (b) => [
+    b.place('content.schedule', { filterBy: 'level', allLabel: 'All classes', actionLabel: 'Ask about booking', actionLink: pageLink('contact'), actionStyle: 'primary' }),
     b.place('pricing.plans', { plans: defaultItems('pricing.plans', 'plans', () => ({ actionLabel: 'Ask about this pass', actionLink: pageLink('contact') })) }, muted)
   ]),
   pattern({ id: 'fees-menu', name: 'Fees menu', description: 'Each appointment with its length and fee kept together, then a plain note on what the fee covers and on cancelling.', category: 'content', tags: ['fees', 'prices', 'menu', 'cancellation', 'payment'] }, (b) => [
@@ -53,12 +53,12 @@ export const SOLWAY_PATTERNS: Pattern[] = [
     b.place('cta.banner', { ...enquiryLinks, secondaryLabel: '', eyebrow: '', heading: 'Have a question first?', lead: 'Send us a message and we will reply. There is no need to book to ask.', facts: [] }, { variant: { layout: 'centered', tone: 'muted' } })
   ]),
   pattern({ id: 'faq-rail', name: 'Questions and an appointment panel', description: 'The questions people ask before booking, in a heading rail beside a hairline list, then the way to ask the rest.', category: 'conversion', tags: ['faq', 'questions', 'answers', 'before you book'] }, (b) => [
-    b.place('faq.list', { eyebrow: '' }),
+    b.place('faq.list', { eyebrow: '', startingState: 'first' }),
     b.place('cta.banner', { ...enquiryLinks, secondaryLabel: '' }, muted)
   ]),
   pattern({ id: 'contact-and-facts', name: 'Enquiry form with practical facts', description: 'The practical facts (where, how long, how to reach us) first, then an enquiry form that asks no medical history.', category: 'conversion', tags: ['contact', 'enquiry', 'form', 'facts', 'location', 'opening hours'] }, (b) => [
     b.place('layout.section', {}, { slots: { content: [b.place('block.facts', { heading: 'Before you ask' }, { variant: { layout: 'grid', tone: 'muted' } })] }, variant: { spacing: 'compact' } }),
-    b.place('contact.form', { eyebrow: '', endpoint: '', accessKey: '', submitLabel: 'Send enquiry' })
+    b.place('contact.form', { eyebrow: '', endpoint: '', accessKey: '', privacyNotice: 'We use your details to reply to your enquiry.', submitLabel: 'Send enquiry' })
   ]),
 
   // The space.

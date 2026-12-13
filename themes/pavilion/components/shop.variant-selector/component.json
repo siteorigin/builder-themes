@@ -2,7 +2,7 @@
 	"componentId": "shop.variant-selector",
 	"contractVersion": 1,
 	"name": "Variant selector",
-	"description": "The options of the product in the Product details section around it, as buttons, dropdowns or swatches. Sold-out and unavailable choices say so.",
+	"description": "Let visitors choose a size, colour or finish inside Product details. Show buttons, swatches or dropdowns and add a short sizing note.",
 	"category": "commerce",
 	"tags": [
 		"shop",
@@ -16,7 +16,29 @@
 	],
 	"icon": "list-checks",
 	"insertAs": "element",
-	"properties": {},
+	"properties": {
+		"note": {
+			"type": "string",
+			"label": "Selection help",
+			"default": "",
+			"description": "For example, explain how to choose a size.",
+			"maxLength": 240,
+			"multiline": true
+		}
+	},
+	"copyFields": [
+		"note"
+	],
+	"shownWhen": {
+		"note": {
+			"parts": [
+				[
+					"root",
+					"note"
+				]
+			]
+		}
+	},
 	"parts": {
 		"root": {
 			"nodeId": "root",
@@ -75,6 +97,15 @@
 				"width",
 				"height"
 			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Selection help",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
 		}
 	},
 	"variantAxes": {
@@ -91,6 +122,19 @@
 				},
 				"swatches": {
 					"label": "Swatches"
+				}
+			}
+		},
+		"layout": {
+			"label": "Option groups",
+			"prop": "variant_layout",
+			"default": "stacked",
+			"options": {
+				"stacked": {
+					"label": "Stacked"
+				},
+				"columns": {
+					"label": "In columns"
 				}
 			}
 		}

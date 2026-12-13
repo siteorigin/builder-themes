@@ -2,7 +2,7 @@
 	"componentId": "stats.row",
 	"contractVersion": 1,
 	"name": "Statistics",
-	"description": "Large figures, each with what it measures and an optional line saying when or how, under an optional heading, with an optional note on where the figures come from.",
+	"description": "Numbers with a label, unit and source. Show coverage, opening times or the scale of a job. Use only figures you can verify.",
 	"category": "social-proof",
 	"tags": [
 		"stats",
@@ -23,7 +23,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "The business in a few facts",
+			"default": "Hours and coverage",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -56,7 +56,7 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+			"description": "Choose Heading 1 for the page title. It uses the larger title style. Other levels keep the section style and set the order for screen readers."
 		},
 		"lead": {
 			"type": "string",
@@ -72,8 +72,7 @@
 				"value": {
 					"type": "string",
 					"label": "Value",
-					"default": "100",
-					"sampleDefault": true
+					"default": ""
 				},
 				"unit": {
 					"type": "string",
@@ -83,8 +82,7 @@
 				"label": {
 					"type": "string",
 					"label": "Label",
-					"default": "What this figure counts",
-					"sampleDefault": true
+					"default": ""
 				},
 				"context": {
 					"type": "string",
@@ -95,43 +93,36 @@
 			"default": [
 				{
 					"id": "item-1",
-					"value": "6",
-					"unit": "days",
-					"label": "Open each week",
-					"context": "Monday to Saturday"
+					"value": "4",
+					"label": "Towns covered",
+					"context": "Harbour Bay, Millbrook, Eastside and North Quay.",
+					"unit": ""
 				},
 				{
 					"id": "item-2",
-					"value": "7:30",
-					"unit": "am",
-					"label": "Phones answered from",
-					"context": "On weekdays"
+					"value": "5",
+					"label": "Open each week",
+					"context": "Monday to Friday.",
+					"unit": "days"
 				},
 				{
 					"id": "item-3",
-					"value": "5",
-					"unit": "",
-					"label": "Core services",
-					"context": "Drains, leaks, hot water, bathrooms, heating"
-				},
-				{
-					"id": "item-4",
-					"value": "1",
-					"unit": "team",
-					"label": "Local and independent",
-					"context": "Based in Harbour Bay"
+					"value": "7:30",
+					"label": "Lines open",
+					"context": "Until 17:00 on weekdays.",
+					"unit": ""
 				}
 			],
 			"max": 8,
 			"titleField": "label",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"description": "Each figure needs a value. A unit, label and short explanation are optional."
 		},
 		"note": {
 			"type": "string",
 			"label": "Source note",
-			"default": "Hours and service area can change, so call to check before you travel.",
-			"multiline": true,
-			"sampleDefault": true
+			"default": "",
+			"multiline": true
 		}
 	},
 	"copyFields": [
@@ -151,108 +142,137 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "grid",
-					"tag": "dl",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-items",
-							"list": "items",
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "body",
+							"tag": "div",
 							"children": [
 								{
 									"kind": "element",
-									"id": "md-figure",
-									"tag": "div",
+									"id": "grid",
+									"tag": "ul",
 									"children": [
 										{
-											"kind": "element",
-											"id": "label",
-											"tag": "dt",
+											"kind": "repeat",
+											"id": "md-items",
+											"list": "items",
 											"children": [
 												{
-													"kind": "text",
-													"id": "md-label",
-													"tag": "span",
-													"text": {
-														"$item": "label"
-													}
-												}
-											]
-										},
-										{
-											"kind": "element",
-											"id": "md-value-row",
-											"tag": "dd",
-											"children": [
-												{
-													"kind": "text",
-													"id": "value",
-													"tag": "span",
-													"text": {
+													"kind": "element",
+													"id": "figure",
+													"tag": "li",
+													"when": {
 														"$item": "value"
-													}
-												},
-												{
-													"kind": "text",
-													"id": "md-unit",
-													"tag": "span",
-													"text": {
-														"$item": "unit"
-													}
+													},
+													"children": [
+														{
+															"kind": "element",
+															"id": "reading",
+															"tag": "p",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "value",
+																	"tag": "span",
+																	"text": {
+																		"$item": "value"
+																	},
+																	"when": {
+																		"$item": "value"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "unit",
+																	"tag": "span",
+																	"text": {
+																		"$item": "unit"
+																	},
+																	"when": {
+																		"$item": "unit"
+																	}
+																}
+															]
+														},
+														{
+															"kind": "text",
+															"id": "label",
+															"tag": "p",
+															"text": {
+																"$item": "label"
+															},
+															"when": {
+																"$item": "label"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "context",
+															"tag": "p",
+															"text": {
+																"$item": "context"
+															},
+															"when": {
+																"$item": "context"
+															}
+														}
+													]
 												}
 											]
-										},
-										{
-											"kind": "text",
-											"id": "md-context",
-											"tag": "dd",
-											"text": {
-												"$item": "context"
-											}
 										}
 									]
+								},
+								{
+									"kind": "text",
+									"id": "note",
+									"tag": "p",
+									"text": {
+										"$prop": "note"
+									}
 								}
 							]
 						}
 					]
-				},
-				{
-					"kind": "text",
-					"id": "md-note",
-					"tag": "p",
-					"text": {
-						"$prop": "note"
-					}
 				}
 			]
 		}
@@ -360,6 +380,8 @@
 			"label": "Value",
 			"styleControls": [
 				"textStyle",
+				"fontSize",
+				"fontWeight",
 				"color"
 			],
 			"list": "items"
@@ -381,6 +403,24 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"unit": {
+			"nodeId": "unit",
+			"label": "Unit",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"context": {
+			"nodeId": "context",
+			"label": "Context",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
 		}
 	},
 	"handles": [
@@ -411,6 +451,9 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"brand": {
+					"label": "Brand"
 				}
 			}
 		},
@@ -420,13 +463,16 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Four across"
+					"label": "Up to four across"
 				},
 				"three-columns": {
-					"label": "Three across"
+					"label": "Up to three across"
 				},
 				"split": {
 					"label": "Heading beside figures"
+				},
+				"rows": {
+					"label": "One figure per row"
 				}
 			}
 		}

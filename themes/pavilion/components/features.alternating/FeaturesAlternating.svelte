@@ -15,7 +15,7 @@
 		eyebrow = '',
 		heading = 'A week at the hall',
 		headingLevel = 'h2',
-		lead = 'Three regular things, what each is like and how to join in.',
+		lead = 'Call ahead for lunch or drop in for a repair or a morning in the garden.',
 		items,
 		variant_tone = 'default',
 		variant_shape = 'default',
@@ -33,12 +33,15 @@
 	 * Each row's title sits one level below the section's heading (Heading 6 at most), or at the heading's own level
 	 * when the section has no heading, so the outline skips none.
 	 */
+	// Count only published cells when sharing the last row. In Edit, empty items stay available to fill.
+	const visible = (item) => !!so_editing || has(item.eyebrow) || has(item.title) || has(item.text) || has(item.image) || (has(item.linkLabel) && has(item.link));
+	const cards = $derived((items ?? []).filter(visible));
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	const itemHeading = $derived(has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}` : headingLevel);
 	/** Whether a row shows a picture (or, in Edit, the frame one is dropped on). */
-	const pictured = (item) => !!item.image?.src || !!so_editing;
+	const pictured = (item) => has(item.image) || !!so_editing;
 	/** No row has a picture: the list is ruled rows throughout, one space between them. */
-	const textOnly = $derived(has(items) && !items.some(pictured));
+	const textOnly = $derived(cards.length > 0 && !cards.some(pictured));
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
@@ -46,6 +49,7 @@
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
+{#if hasIntro || cards.length || so_editing}
 <section
 	class={['alternating', 'so-section', `alternating--tone-${variant_tone}`, `alternating--shape-${variant_shape}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -53,39 +57,44 @@
 	<div class={['alternating__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['alternating__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="alternating__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['alternating__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['alternating__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['alternating__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#if has(items)}
-			<ul class={['alternating__rows', textOnly && 'alternating__rows--text', so_o?.rows]}>
+		{#if cards.length > 0}
+			<ul role="list" class={['alternating__rows', textOnly && 'alternating__rows--text', so_o?.rows]}>
 				{#each items as item (item.id)}
-					{@const pictureFirst = item.side === 'start'}
-					{@const withPicture = pictured(item)}
-					<li class={['alternating__row', `alternating__row--side-${pictureFirst ? 'start' : 'end'}`, !withPicture && 'alternating__row--text', so_o?.row, so_oi?.[item.id]?.row]}>
-						{#if withPicture && pictureFirst}
-							<SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
-						{/if}
-						<div class={['alternating__copy', so_o?.rowCopy, so_oi?.[item.id]?.rowCopy]}>
-							{#if has(item.eyebrow)}<p data-so-text={so_text?.('items.eyebrow', item.id)} class={['alternating__row-eyebrow', so_o?.rowEyebrow, so_oi?.[item.id]?.rowEyebrow]}>{item.eyebrow}</p>{/if}
-							<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['alternating__title', so_o?.rowTitle, so_oi?.[item.id]?.rowTitle]}>{item.title}</svelte:element>
-							{#if has(item.text)}<p data-so-text={so_text?.('items.text', item.id)} class={['alternating__text', so_o?.rowText, so_oi?.[item.id]?.rowText]}>{@render prose(item.text)}</p>{/if}
-							{#if has(item.linkLabel)}
-								<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class={['alternating__link', so_o?.rowLink, so_oi?.[item.id]?.rowLink]}>{item.linkLabel}</SoLink>
+					{#if visible(item)}
+						{@const pictureFirst = item.side === 'start'}
+						{@const withPicture = pictured(item)}
+						<li class={['alternating__row', `alternating__row--side-${pictureFirst ? 'start' : 'end'}`, !withPicture && 'alternating__row--text', so_o?.row, so_oi?.[item.id]?.row]}>
+							{#if withPicture && pictureFirst}
+								<SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
 							{/if}
-						</div>
-						{#if withPicture && !pictureFirst}
-							<SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
-						{/if}
-					</li>
+							{#if so_editing || has(item.eyebrow) || has(item.title) || has(item.text) || (has(item.linkLabel) && has(item.link))}
+								<div class={['alternating__copy', !has(item.eyebrow) && !has(item.title) && 'alternating__copy--body', so_o?.rowCopy, so_oi?.[item.id]?.rowCopy]}>
+									{#if has(item.eyebrow)}<p data-so-text={so_text?.('items.eyebrow', item.id)} class={['alternating__row-eyebrow', so_o?.rowEyebrow, so_oi?.[item.id]?.rowEyebrow]}>{@render prose(item.eyebrow)}</p>{/if}
+									{#if has(item.title)}<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['alternating__title', so_o?.rowTitle, so_oi?.[item.id]?.rowTitle]}>{item.title}</svelte:element>{/if}
+									{#if has(item.text)}<p data-so-text={so_text?.('items.text', item.id)} class={['alternating__text', so_o?.rowText, so_oi?.[item.id]?.rowText]}>{@render prose(item.text)}</p>{/if}
+									{#if has(item.linkLabel) && has(item.link)}
+										<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class={['alternating__link', so_o?.rowLink, so_oi?.[item.id]?.rowLink]}>{item.linkLabel}</SoLink>
+									{/if}
+								</div>
+							{/if}
+							{#if withPicture && !pictureFirst}
+								<SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
+							{/if}
+						</li>
+					{/if}
 				{/each}
 			</ul>
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	.alternating {
@@ -194,9 +203,9 @@
 		color: var(--so-color-on-inverse);
 	}
 	:where(.alternating__copy) :global(.alternating__link) {
-		margin-block-start: var(--so-space-xs);
-		padding-block: 0.8em;
-		margin-block: calc(var(--so-space-xs) - 0.6em) -0.6em;
+		min-height: 44px;
+		padding-block: var(--so-space-xs);
+		margin-block-end: calc(-1 * var(--so-space-xs));
 	}
 
 	/* The picture follows the text on a phone, whichever side its row names. */
@@ -289,6 +298,13 @@
 		/* No text: the link starts the second column. */
 		:where(.alternating__row--text .alternating__copy) :global(.alternating__link:where(.alternating__title + *)) {
 			grid-row: 1 / span 3;
+		}
+		/* A cleared title leaves no empty column beside the words. */
+		:where(.alternating__row--text) .alternating__copy:where(.alternating__copy--body) {
+			display: flex;
+		}
+		:where(.alternating__row) :global(.alternating__picture:where(:only-child)) {
+			max-width: var(--so-container-reading);
 		}
 		/* Ruled rows throughout: one space above and below each hairline, as on a phone. */
 		.alternating__rows:where(.alternating__rows--text) {

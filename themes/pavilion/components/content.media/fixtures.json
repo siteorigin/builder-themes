@@ -1,4 +1,26 @@
 {
+	"visit-the-hall": {
+		"props": {
+			"image": {
+				"assetId": "@media:charity-hall",
+				"alt": "A community hall with folding tables, chairs and a tea urn, set up for a session"
+			},
+			"caption": "We put the kettle on half an hour before each session.",
+			"actionLabel": "Ask about a visit",
+			"actionLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			},
+			"linkLabel": "Find the hall",
+			"link": {
+				"type": "url",
+				"target": "https://example.org/directions"
+			}
+		},
+		"variants": {
+			"layout": "media-end"
+		}
+	},
 	"long-copy": {
 		"props": {
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
@@ -564,6 +586,170 @@
 					"paddingInline": "72px"
 				}
 			}
+		}
+	},
+	"wide-picture": {
+		"props": {
+			"image": {
+				"assetId": "@media:charity-hall",
+				"alt": "A community hall with folding tables, chairs and a tea urn, set up for a session"
+			},
+			"caption": "We put the kettle on half an hour before each session.",
+			"pointIcon": "star",
+			"actionLabel": "Ask about a visit",
+			"actionLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			},
+			"linkLabel": "Find the hall",
+			"link": {
+				"type": "url",
+				"target": "https://example.org/directions"
+			}
+		},
+		"variants": {
+			"layout": "wide",
+			"tone": "muted"
+		}
+	},
+	"wide-alone": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"body": [],
+			"points": [],
+			"image": {
+				"assetId": "@media:charity-garden",
+				"alt": "Young lettuces and kale alongside a watering can and trowel in a raised bed"
+			},
+			"caption": "The lettuces were planted on a Saturday in March."
+		},
+		"variants": {
+			"layout": "wide",
+			"tone": "inverse"
+		}
+	},
+	"wide-without-image": {
+		"props": {
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"caption": "We put the kettle on half an hour before each session.",
+			"showMarks": false
+		},
+		"variants": {
+			"layout": "wide"
+		}
+	},
+	"unmarked-points": {
+		"props": {
+			"image": {
+				"assetId": "@media:charity-hall",
+				"alt": "A community hall with folding tables, chairs and a tea urn, set up for a session"
+			},
+			"showMarks": false,
+			"pinPicture": false,
+			"points": [
+				{
+					"id": "one",
+					"text": ""
+				},
+				{
+					"id": "two",
+					"text": "Meet at the garden door."
+				}
+			],
+			"linkLabel": "Get in touch",
+			"link": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"empty-rows": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"body": [],
+			"points": [
+				{
+					"id": "one",
+					"text": "  "
+				}
+			],
+			"caption": "We put the kettle on half an hour before each session."
+		}
+	},
+	"zoom-crop": {
+		"props": {
+			"image": {
+				"assetId": "@media:charity-hall",
+				"alt": "A community hall with folding tables, chairs and a tea urn, set up for a session"
+			},
+			"caption": "We put the kettle on half an hour before each session.",
+			"pinPicture": false
+		},
+		"overrides": {
+			"media": {
+				"base": {
+					"scale": 1.2,
+					"objectPosition": "20% 40%"
+				}
+			},
+			"caption": {
+				"base": {
+					"maxWidth": "22rem"
+				}
+			}
+		}
+	},
+	"rtl-image-last": {
+		"lang": "ar",
+		"props": {
+			"image": {
+				"assetId": "@media:charity-hall",
+				"alt": "قاعة فيها كراسٍ وطاولات"
+			},
+			"heading": "تعال للتعرّف إلى القاعة",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "اختر موعداً للزيارة وسنلتقي عند المدخل الرئيسي."
+						}
+					]
+				}
+			],
+			"caption": "قاعة الحي صباح الأربعاء",
+			"points": [
+				{
+					"id": "one",
+					"text": "مدخل من دون درجات"
+				},
+				{
+					"id": "two",
+					"text": "نتناول الشاي معاً"
+				}
+			],
+			"actionLabel": "اطلب موعداً",
+			"actionLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			},
+			"linkLabel": "الطريق إلى القاعة",
+			"link": {
+				"type": "url",
+				"target": "https://example.org/visit"
+			}
+		},
+		"variants": {
+			"layout": "media-end",
+			"tone": "inverse"
 		}
 	}
 }

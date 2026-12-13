@@ -397,15 +397,15 @@
 	"pictures": {
 		"props": {
 			"eyebrow": "Our rooms",
-			"heading": "Pictures in place of icons",
-			"lead": "A card can show its own picture: a wide one runs across the card, any other stands as a mark beside the cards that keep their icons.",
+			"heading": "One room at a time",
+			"lead": "Start with a visit to see how the space works now.",
 			"items": [
 				{
 					"id": "c1",
 					"icon": "compass",
 					"image": {
-						"assetId": "@media:ar-studio-1",
-						"alt": "Material samples on a studio table"
+						"assetId": "@media:in-materials",
+						"alt": "A piece of oak, blue paint, red cloth, stone and a brass offcut on plaster"
 					},
 					"title": "Design consultation",
 					"description": "A two-hour visit to your home, with a written list of priorities.",
@@ -759,8 +759,8 @@
 					"id": "c1",
 					"icon": "compass",
 					"image": {
-						"assetId": "@media:ar-studio-1",
-						"alt": "Material samples on a studio table"
+						"assetId": "@media:in-materials",
+						"alt": "A piece of oak, blue paint, red cloth, stone and a brass offcut on plaster"
 					},
 					"title": "Design consultation",
 					"description": "A two-hour visit to your home, with a written list of priorities.",
@@ -826,8 +826,8 @@
 					"id": "c1",
 					"icon": "compass",
 					"image": {
-						"assetId": "@media:ar-studio-1",
-						"alt": "Material samples on a studio table"
+						"assetId": "@media:in-materials",
+						"alt": "A piece of oak, blue paint, red cloth, stone and a brass offcut on plaster"
 					},
 					"title": "Design consultation",
 					"description": "A two-hour visit to your home, with a written list of priorities.",
@@ -871,6 +871,523 @@
 					"height": "120px"
 				}
 			}
+		}
+	},
+	"twelve-stages": {
+		"variants": {
+			"tone": "muted",
+			"layout": "line"
+		},
+		"props": {
+			"eyebrow": "Project stages",
+			"heading": "From the first sketch to the first winter",
+			"lead": "",
+			"showIcons": false,
+			"items": [
+				{
+					"id": "stage-0",
+					"icon": "ruler",
+					"title": "Brief",
+					"description": "Walk the site and make a list of rooms.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none"
+					}
+				},
+				{
+					"id": "stage-1",
+					"icon": "ruler",
+					"title": "Survey",
+					"description": "Measure the house, including the awkward corners.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none"
+					}
+				},
+				{
+					"id": "stage-2",
+					"icon": "ruler",
+					"title": "First drawings",
+					"description": "Set two plans side by side and mark what works.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none"
+					}
+				},
+				{
+					"id": "stage-3",
+					"icon": "ruler",
+					"title": "Model",
+					"description": "Check where the light falls through a day.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none"
+					}
+				},
+				{
+					"id": "stage-4",
+					"icon": "ruler",
+					"title": "Materials",
+					"description": "See the tile and timber samples in the room.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none"
+					}
+				},
+				{
+					"id": "stage-5",
+					"icon": "ruler",
+					"title": "Planning",
+					"description": "Prepare the drawings for the application.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none"
+					}
+				},
+				{
+					"id": "stage-6",
+					"icon": "ruler",
+					"title": "Details",
+					"description": "Draw the joints, thresholds and window reveals.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none"
+					}
+				},
+				{
+					"id": "stage-7",
+					"icon": "ruler",
+					"title": "Pricing",
+					"description": "Send one set of drawings to each builder.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none"
+					}
+				},
+				{
+					"id": "stage-8",
+					"icon": "ruler",
+					"title": "Site visits",
+					"description": "Keep a written record of decisions on site.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none"
+					}
+				},
+				{
+					"id": "stage-9",
+					"icon": "ruler",
+					"title": "Fitting out",
+					"description": "Set the shelves and hang the lights.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none"
+					}
+				},
+				{
+					"id": "stage-10",
+					"icon": "ruler",
+					"title": "Handover",
+					"description": "Walk through the finished rooms together.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none"
+					}
+				},
+				{
+					"id": "stage-11",
+					"icon": "ruler",
+					"title": "Return visit",
+					"description": "Come back after a winter in the house.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none"
+					}
+				}
+			]
+		}
+	},
+	"pictured-line": {
+		"variants": {
+			"layout": "line"
+		},
+		"props": {
+			"heading": "From a sketch to a room",
+			"eyebrow": "Studio",
+			"lead": "",
+			"items": [
+				{
+					"id": "stage-0",
+					"icon": "ruler",
+					"title": "Brief",
+					"description": "Walk the site and make a list of rooms.",
+					"image": {
+						"assetId": "@media:in-materials",
+						"alt": "A piece of oak, blue paint, red cloth, stone and a brass offcut on plaster"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none"
+					}
+				},
+				{
+					"id": "stage-3",
+					"icon": "ruler",
+					"title": "Model",
+					"description": "Check where the light falls through a day.",
+					"image": {
+						"assetId": "@media:ar-second-model",
+						"alt": "Two people looking into the model at eye level"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none"
+					}
+				},
+				{
+					"id": "stage-10",
+					"icon": "ruler",
+					"title": "Handover",
+					"description": "Walk through the finished rooms together.",
+					"image": {
+						"assetId": "@media:in-kitchen-1",
+						"alt": "A kitchen with floor, walls, ceiling, doors and table all in one pale oak, and a long low window over a stone worktop"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none"
+					}
+				}
+			]
+		}
+	},
+	"mixed-line": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "line"
+		},
+		"props": {
+			"heading": "Three ways to work together",
+			"eyebrow": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "c1",
+					"icon": "compass",
+					"image": {
+						"assetId": "@media:in-materials",
+						"alt": "A piece of oak, blue paint, red cloth, stone and a brass offcut on plaster"
+					},
+					"title": "Design consultation",
+					"description": "A two-hour visit to your home, with a written list of priorities.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c2",
+					"icon": "ruler",
+					"image": {
+						"assetId": "@media:in-kitchen-1",
+						"alt": "A kitchen with floor, walls, ceiling, doors and table all in one pale oak, and a long low window over a stone worktop"
+					},
+					"title": "Kitchens",
+					"description": "Joinery, tiling and fittings drawn to the millimetre.",
+					"linkLabel": "See kitchens",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/kitchens"
+					}
+				},
+				{
+					"id": "c3",
+					"icon": "pen-tool",
+					"title": "Interior design",
+					"description": "Materials, colour and lighting chosen with you over focused reviews.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"no-icons": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"showIcons": false,
+			"items": [
+				{
+					"id": "stage-0",
+					"icon": "ruler",
+					"title": "Brief",
+					"description": "Walk the site and make a list of rooms.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "See a sample brief",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/brief"
+					}
+				},
+				{
+					"id": "stage-4",
+					"icon": "ruler",
+					"title": "Materials",
+					"description": "See the tile and timber samples in the room.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none"
+					}
+				}
+			]
+		}
+	},
+	"long-action": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "c1",
+					"icon": "compass",
+					"image": {
+						"assetId": "@media:in-materials",
+						"alt": "A piece of oak, blue paint, red cloth, stone and a brass offcut on plaster"
+					},
+					"title": "Design consultation",
+					"description": "A two-hour visit to your home, with a written list of priorities.",
+					"linkLabel": "What to bring to the first meeting and what happens afterwards",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/meeting"
+					}
+				},
+				{
+					"id": "c2",
+					"icon": "ruler",
+					"image": {
+						"assetId": "@media:in-kitchen-1",
+						"alt": "A kitchen with floor, walls, ceiling, doors and table all in one pale oak, and a long low window over a stone worktop"
+					},
+					"title": "Kitchens",
+					"description": "Joinery, tiling and fittings drawn to the millimetre.",
+					"linkLabel": "Mehrfamilienhausrenovierungszeichnungen",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/house"
+					}
+				},
+				{
+					"id": "stage-2",
+					"icon": "ruler",
+					"title": "First drawings",
+					"description": "Set two plans side by side and mark what works.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none"
+					}
+				}
+			]
+		}
+	},
+	"one-picture": {
+		"variants": {
+			"layout": "four-columns",
+			"fit": "contain",
+			"tone": "muted"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "c1",
+					"icon": "compass",
+					"image": {
+						"assetId": "@media:in-materials",
+						"alt": "A piece of oak, blue paint, red cloth, stone and a brass offcut on plaster"
+					},
+					"title": "Design consultation",
+					"description": "A two-hour visit to your home, with a written list of priorities.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"mixed-unlinked": {
+		"variants": {
+			"layout": "two-columns"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "c1",
+					"icon": "compass",
+					"image": {
+						"assetId": "@media:in-materials",
+						"alt": "A piece of oak, blue paint, red cloth, stone and a brass offcut on plaster"
+					},
+					"title": "Design consultation",
+					"description": "A two-hour visit to your home, with a written list of priorities.",
+					"linkLabel": "The visit",
+					"link": {
+						"type": "none"
+					}
+				},
+				{
+					"id": "c2",
+					"icon": "ruler",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "",
+					"description": "Joinery, tiling and fittings drawn to the millimetre.",
+					"linkLabel": "See kitchens",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/kitchens"
+					}
+				}
+			]
+		}
+	},
+	"cleared": {
+		"variants": {
+			"layout": "sticky-split"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "stage-0",
+					"icon": "ruler",
+					"title": "",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Visit",
+					"link": {
+						"type": "none"
+					}
+				}
+			]
+		}
+	},
+	"two-rtl": {
+		"lang": "ar",
+		"variants": {
+			"layout": "line",
+			"tone": "muted"
+		},
+		"props": {
+			"eyebrow": "خدماتنا",
+			"heading": "خدمات مصممة حول مشروعك",
+			"lead": "خذ خدمة واحدة وحدها أو المشروع كله من الزيارة الأولى حتى التسليم. لكل مرحلة رسوم ثابتة نتفق عليها قبل بدء العمل.",
+			"items": [
+				{
+					"icon": "compass",
+					"title": "استشارة التصميم",
+					"description": "زيارة لمدة ساعتين إلى منزلك. نمر على كل غرفة معك ونترك لك قائمة مكتوبة بالأولويات.",
+					"linkLabel": "احجز استشارة",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/consult"
+					}
+				},
+				{
+					"icon": "ruler",
+					"title": "تخطيط المساحات",
+					"description": "رسومات بالمقاسات وتوزيع للأثاث، لترى كيف تعمل الغرفة قبل نقل أي شيء.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"icon": "pen-tool",
+					"title": "التصميم الداخلي",
+					"description": "المواد والألوان والإضاءة نختارها معك في مراجعات مركزة، ثم نجمعها في جدول واحد.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"showIcons": false
 		}
 	}
 }

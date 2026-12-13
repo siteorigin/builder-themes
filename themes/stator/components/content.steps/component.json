@@ -2,7 +2,7 @@
 	"componentId": "content.steps",
 	"contractVersion": 1,
 	"name": "Process steps",
-	"description": "A process in order: stations on one hairline rail, each with a mono number, an icon, a title and a short description, and an optional closing button. Every step is always in view; for a tour with a picture per step use Steps with pictures.",
+	"description": "A numbered rail, a timeline or a list beside a heading. Use day or milestone labels, link to the details of each step and finish with an optional action.",
 	"category": "content",
 	"tags": [
 		"steps",
@@ -10,7 +10,10 @@
 		"how it works",
 		"rail",
 		"onboarding",
-		"timeline"
+		"timeline",
+		"timeline",
+		"milestones",
+		"onboarding"
 	],
 	"icon": "list-ordered",
 	"properties": {
@@ -24,7 +27,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Start with a plan, then let the team take it from there",
+			"default": "From a first plan to a finished task",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -64,7 +67,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Here is how a team gets going with Taskline, from a first plan to a closed task.",
+			"default": "Start with the work you already know about. Add owners, dates and a reviewer as the plan takes shape.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -82,13 +85,13 @@
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "Step",
+					"default": "Send for review",
 					"sampleDefault": true
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
-					"default": "Say what happens at this step and what the reader gets from it.",
+					"default": "Choose a reviewer and leave a note about what needs checking.",
 					"multiline": true,
 					"sampleDefault": true
 				},
@@ -96,7 +99,22 @@
 					"type": "string",
 					"label": "Label",
 					"default": "",
-					"description": "Shown on the rail instead of the step’s number and icon, such as a day or a date."
+					"description": "A day, date or milestone shown in place of the step number.",
+					"maxLength": 80
+				},
+				"linkLabel": {
+					"type": "string",
+					"label": "Link label",
+					"default": "",
+					"maxLength": 100
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			},
 			"default": [
@@ -104,25 +122,49 @@
 					"id": "item-1",
 					"icon": "clipboard-list",
 					"title": "Create a plan",
-					"description": "Start from a template or a blank plan, and add the tasks you already know about."
+					"description": "Start from a template or a blank plan, and add the tasks you already know about.",
+					"label": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-2",
 					"icon": "user-plus",
 					"title": "Invite your team",
-					"description": "Add teammates by email and give every task one owner."
+					"description": "Add teammates by email and give every task one owner.",
+					"label": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-3",
 					"icon": "calendar-days",
 					"title": "Set the dates",
-					"description": "Put due dates on tasks and see them lined up on the timeline."
+					"description": "Put due dates on tasks and see them lined up on the timeline.",
+					"label": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-4",
 					"icon": "clipboard-check",
 					"title": "Review and close",
-					"description": "Request a review, approve it, and mark the task done."
+					"description": "Request a review, approve it, and mark the task done.",
+					"label": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			],
 			"max": 6,
@@ -134,7 +176,8 @@
 			"type": "string",
 			"label": "Action label",
 			"default": "",
-			"group": "Action"
+			"group": "Action",
+			"maxLength": 100
 		},
 		"actionLink": {
 			"type": "link",
@@ -144,14 +187,60 @@
 				"target": ""
 			},
 			"group": "Action"
+		},
+		"icons": {
+			"type": "enum",
+			"label": "Step icons",
+			"options": [
+				{
+					"value": "auto",
+					"label": "On numbered steps"
+				},
+				{
+					"value": "all",
+					"label": "On every step"
+				},
+				{
+					"value": "none",
+					"label": "Off"
+				}
+			],
+			"default": "auto",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "timeline"
+					},
+					"value": "none"
+				}
+			]
+		},
+		"pinHeading": {
+			"type": "boolean",
+			"label": "Keep heading in view",
+			"group": "Introduction",
+			"description": "Keep the heading beside the steps as the reader scrolls on taller desktops.",
+			"default": true,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "split"
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
 		"lead",
+		"steps.label",
 		"steps.title",
 		"steps.description",
+		"steps.linkLabel",
 		"actionLabel"
 	],
 	"outline": {
@@ -191,7 +280,7 @@
 				},
 				{
 					"kind": "element",
-					"id": "md-steps",
+					"id": "stepList",
 					"tag": "ol",
 					"children": [
 						{
@@ -201,9 +290,20 @@
 							"children": [
 								{
 									"kind": "element",
-									"id": "md-step-item",
+									"id": "step",
 									"tag": "li",
 									"children": [
+										{
+											"kind": "text",
+											"id": "stepLabel",
+											"tag": "span",
+											"text": {
+												"$item": "label"
+											},
+											"when": {
+												"$item": "label"
+											}
+										},
 										{
 											"kind": "text",
 											"id": "stepTitle",
@@ -219,6 +319,20 @@
 											"tag": "p",
 											"text": {
 												"$item": "description"
+											}
+										},
+										{
+											"kind": "link",
+											"id": "stepLink",
+											"link": {
+												"$item": "link"
+											},
+											"label": {
+												"$item": "linkLabel"
+											},
+											"appearance": "text",
+											"when": {
+												"$item": "linkLabel"
 											}
 										}
 									]
@@ -300,7 +414,7 @@
 					"css": "--steps-title-split",
 					"kind": "number",
 					"label": "Title width",
-					"description": "How many of twelve shares the title takes beside the lead in the default layout, from desktop up.",
+					"description": "How many twelfths the heading takes beside the lead in a row or timeline.",
 					"min": 5,
 					"max": 8,
 					"step": 1,
@@ -413,9 +527,68 @@
 		"stepList": {
 			"nodeId": "stepList",
 			"label": "Steps list",
+			"styleControls": [],
+			"variables": {
+				"spacing": {
+					"kind": "number",
+					"css": "--steps-spacing",
+					"label": "Row spacing",
+					"description": "Space above the next row as a percentage of the normal gap.",
+					"min": 50,
+					"max": 150,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 60,
+							"label": "Close"
+						},
+						{
+							"value": 100,
+							"label": "Standard"
+						},
+						{
+							"value": 140,
+							"label": "Open"
+						}
+					]
+				}
+			}
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
 			"styleControls": [
-				"rowGap"
+				"textStyle",
+				"color"
 			]
+		},
+		"step": {
+			"nodeId": "step",
+			"label": "Step",
+			"styleControls": [
+				"paddingInline",
+				"paddingBlock"
+			],
+			"list": "steps"
+		},
+		"stepLabel": {
+			"nodeId": "stepLabel",
+			"label": "Day or milestone",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "steps"
+		},
+		"stepLink": {
+			"nodeId": "stepLink",
+			"label": "Step link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "steps"
 		}
 	},
 	"variantAxes": {
@@ -445,6 +618,9 @@
 				},
 				"split": {
 					"label": "Heading beside steps"
+				},
+				"timeline": {
+					"label": "Timeline with one step per row"
 				}
 			}
 		}
@@ -474,5 +650,250 @@
 			"of": 12,
 			"sizing": "space"
 		}
-	]
+	],
+	"shownWhen": {
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		},
+		"steps.linkLabel": {
+			"has": [
+				"steps.link"
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"steps",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"steps__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"steps__heading-rail"
+						],
+						"part": "headingRail",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"steps__intro"
+								],
+								"part": "intro",
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"steps__eyebrow"
+										],
+										"part": "eyebrow",
+										"rules": {
+											"base": {
+												"textStyle": "text.eyebrow",
+												"color": {
+													"token": "color.muted"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												},
+												"opacity": 0.72
+											}
+										},
+										"text": {
+											"prop": "eyebrow"
+										}
+									},
+									{
+										"tag": "div",
+										"classes": [
+											"steps__title-column"
+										],
+										"part": "titleColumn",
+										"children": [
+											{
+												"tag": "h2",
+												"classes": [
+													"steps__heading"
+												],
+												"part": "heading",
+												"rules": {
+													"base": {
+														"textStyle": "text.h2"
+													}
+												},
+												"text": {
+													"prop": "heading",
+													"tagProp": "headingLevel"
+												}
+											}
+										]
+									},
+									{
+										"tag": "div",
+										"classes": [
+											"steps__lead-column"
+										],
+										"part": "leadColumn",
+										"children": [
+											{
+												"tag": "p",
+												"classes": [
+													"steps__lead"
+												],
+												"part": "lead",
+												"rules": {
+													"base": {
+														"textStyle": "text.lead",
+														"color": {
+															"token": "color.muted"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.on-inverse"
+														},
+														"opacity": 0.72
+													}
+												},
+												"text": {
+													"prop": "lead"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"steps__column"
+						],
+						"part": "stepColumn",
+						"children": [
+							{
+								"tag": "ol",
+								"classes": [
+									"steps__list"
+								],
+								"part": "stepList",
+								"children": [
+									{
+										"tag": "li",
+										"classes": [
+											"steps__step"
+										],
+										"part": "step",
+										"each": "steps",
+										"children": [
+											{
+												"tag": "span",
+												"classes": [
+													"steps__label"
+												],
+												"part": "stepLabel",
+												"rules": {
+													"base": {
+														"textStyle": "text.small"
+													}
+												},
+												"text": {
+													"field": "label"
+												}
+											},
+											{
+												"tag": "h3",
+												"classes": [
+													"steps__title"
+												],
+												"part": "stepTitle",
+												"rules": {
+													"base": {
+														"textStyle": "text.h3"
+													}
+												},
+												"text": {
+													"field": "title",
+													"itemHeading": true
+												}
+											},
+											{
+												"tag": "div",
+												"classes": [
+													"steps__text-cell"
+												],
+												"children": [
+													{
+														"tag": "p",
+														"classes": [
+															"steps__text"
+														],
+														"part": "stepText",
+														"rules": {
+															"base": {
+																"textStyle": "text.body",
+																"color": {
+																	"token": "color.muted"
+																}
+															},
+															"tone-inverse": {
+																"color": {
+																	"token": "color.on-inverse"
+																},
+																"opacity": 0.72
+															}
+														},
+														"text": {
+															"field": "description"
+														}
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
+	}
 }

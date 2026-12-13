@@ -106,5 +106,166 @@
 		"props": {
 			"eyebrow": "Featured story"
 		}
+	},
+	"titles-only": {
+		"props": {
+			"showExcerpt": false,
+			"showDate": false,
+			"showAuthor": false,
+			"showCategories": false,
+			"showImage": false,
+			"eyebrow": "From the archive"
+		}
+	},
+	"without-picture": {
+		"props": {
+			"showImage": false,
+			"heading": "Notes from the editor",
+			"readMoreLabel": "Read the letter"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"image-title": {
+		"props": {
+			"showExcerpt": false,
+			"showDate": false,
+			"showAuthor": false,
+			"showCategories": false
+		},
+		"variants": {
+			"layout": "image-right",
+			"tone": "inverse"
+		}
+	},
+	"right-caption": {
+		"props": {
+			"heading": "Editor’s choice",
+			"readMoreLabel": "Read the story"
+		},
+		"variants": {
+			"layout": "image-right"
+		},
+		"overrides": {
+			"card": {
+				"base": {
+					"var:pictureShare": 4
+				}
+			}
+		}
+	},
+	"book-jacket": {
+		"props": {
+			"eyebrow": "On the shelf",
+			"showDate": false,
+			"readMoreLabel": "Read an extract"
+		},
+		"variants": {
+			"layout": "image-left",
+			"picture": "portrait"
+		},
+		"overrides": {
+			"card": {
+				"base": {
+					"var:pictureShare": 3
+				}
+			}
+		}
+	},
+	"full-square": {
+		"props": {
+			"showWholeImage": true,
+			"showDate": false,
+			"showAuthor": false
+		},
+		"variants": {
+			"layout": "standard",
+			"picture": "square"
+		}
+	},
+	"cropped-jacket": {
+		"props": {
+			"showWholeImage": false,
+			"readMoreLabel": "Open the archive"
+		},
+		"variants": {
+			"layout": "image-right",
+			"picture": "portrait",
+			"tone": "muted"
+		},
+		"overrides": {
+			"card": {
+				"base": {
+					"var:pictureShare": 8
+				}
+			}
+		}
+	},
+	"wide-sleeve": {
+		"props": {
+			"showWholeImage": true,
+			"readMoreLabel": "Episode notes and further reading"
+		},
+		"variants": {
+			"layout": "image-right",
+			"picture": "square"
+		},
+		"overrides": {
+			"card": {
+				"base": {
+					"var:sleeveWidth": 8
+				}
+			}
+		}
+	},
+	"long-heading": {
+		"props": {
+			"eyebrow": "A special edition of our winter notebook",
+			"heading": "The stories we carried across the city on the last tram of the evening",
+			"lead": "A long read from our December issue on travel, work and the routes that connect them.",
+			"readMoreLabel": "Read the full feature and see the route on our map"
+		},
+		"variants": {
+			"layout": "image-right",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"card": {
+				"base": {
+					"var:pictureShare": 2
+				}
+			}
+		}
+	},
+	"feed-long-link": {
+		"props": {
+			"readMoreLabel": "FromTheReadingRoomAndThePeopleWhoKeepItOpen"
+		},
+		"variants": {
+			"layout": "image-left",
+			"picture": "square",
+			"tone": "muted"
+		}
+	},
+	"feed-hidden": {
+		"props": {
+			"category": "no-such-category",
+			"heading": "Read this next",
+			"hideWhenEmpty": true
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "من مدينتنا",
+			"heading": "حكايات من الشارع",
+			"readMoreLabel": "اقرأ المزيد"
+		},
+		"variants": {
+			"layout": "image-right",
+			"picture": "square",
+			"tone": "inverse"
+		}
 	}
 }

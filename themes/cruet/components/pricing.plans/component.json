@@ -2,7 +2,7 @@
 	"componentId": "pricing.plans",
 	"contractVersion": 1,
 	"name": "Set menus and packages",
-	"description": "Set menus and catering packages side by side, each hung from a rule with its price, what it includes and an action; the recommended one on a paper panel. There is no checkout.",
+	"description": "Set out the price, the dishes and an enquiry button for each menu. Use columns for a quick comparison or give each menu a row of its own.",
 	"category": "conversion",
 	"tags": [
 		"catering",
@@ -21,13 +21,15 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "Catering",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"group": "Text"
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
 			"default": "Set menus and packages",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"group": "Text"
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -59,19 +61,21 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
 		},
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Priced per guest. Tell us the date and the numbers and we will send a written quote within two working days.",
+			"default": "Tell us the date and how many people to expect. We’ll send a written quote within two working days.",
 			"multiline": true,
-			"sampleDefault": true
+			"sampleDefault": true,
+			"group": "Text"
 		},
 		"plans": {
 			"type": "list",
-			"label": "Plans",
-			"itemLabel": "Plan",
+			"label": "Packages",
+			"itemLabel": "Package",
 			"fields": {
 				"name": {
 					"type": "string",
@@ -88,20 +92,20 @@
 				"price": {
 					"type": "string",
 					"label": "Price",
-					"default": "$0",
-					"sampleDefault": true
+					"default": "",
+					"description": "Include the currency. You can also write “By quotation”."
 				},
 				"period": {
 					"type": "string",
-					"label": "Period",
+					"label": "Price unit",
 					"default": "",
-					"description": "What the price covers, such as per month or one visit."
+					"description": "What the price covers, such as “per guest” or “for a table of six”."
 				},
 				"priceNote": {
 					"type": "string",
 					"label": "Price note",
 					"default": "",
-					"description": "A short qualifier after the period, such as plus GST or billed yearly."
+					"description": "A minimum order, delivery cost or other qualification. Can stand alone without a price."
 				},
 				"description": {
 					"type": "string",
@@ -113,18 +117,18 @@
 					"type": "string",
 					"label": "Badge",
 					"default": "",
-					"description": "A short label such as Recommended. The plan with one is the recommended one, set on a paper panel with the primary button: give it to one plan."
+					"description": "A short recommendation such as “For larger parties”. Also gives this package the primary button."
 				},
 				"features": {
 					"type": "richtext",
-					"label": "Features",
+					"label": "What’s included",
 					"default": [
 						{
 							"type": "check",
 							"items": [
 								[
 									{
-										"text": "A feature"
+										"text": "Bread for the table"
 									}
 								]
 							]
@@ -136,16 +140,17 @@
 				},
 				"actionLabel": {
 					"type": "string",
-					"label": "Action label",
+					"label": "Button label",
 					"default": ""
 				},
 				"actionLink": {
 					"type": "link",
-					"label": "Action link",
+					"label": "Button link",
 					"default": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"description": "The button needs both a label and a destination."
 				}
 			},
 			"default": [
@@ -268,7 +273,25 @@
 			],
 			"max": 6,
 			"titleField": "name",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"group": "Packages",
+			"description": "A package shows once it has a name or a price. Give one a badge to highlight it on a paper panel."
+		},
+		"wideButtons": {
+			"type": "boolean",
+			"label": "Full-width buttons",
+			"default": false,
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "pairs"
+					},
+					"value": true
+				}
+			],
+			"group": "Packages",
+			"description": "Stretch the buttons to fill their columns. They always fill the space on small screens."
 		}
 	},
 	"copyFields": [
@@ -453,6 +476,14 @@
 				"gap"
 			]
 		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -473,7 +504,7 @@
 		},
 		"grid": {
 			"nodeId": "grid",
-			"label": "Grid",
+			"label": "Packages",
 			"styleControls": [
 				"columns",
 				"gridTemplateRows",
@@ -484,7 +515,7 @@
 		},
 		"plan": {
 			"nodeId": "plan",
-			"label": "Plan card",
+			"label": "Package",
 			"styleControls": [
 				"background",
 				"border",
@@ -502,6 +533,51 @@
 			],
 			"list": "plans"
 		},
+		"badge": {
+			"nodeId": "badge",
+			"label": "Badge",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Package name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
+		},
+		"description": {
+			"nodeId": "description",
+			"label": "Description",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
+		},
+		"priceNote": {
+			"nodeId": "priceNote",
+			"label": "Price note",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
+		},
+		"features": {
+			"nodeId": "features",
+			"label": "What’s included",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
+		},
 		"price": {
 			"nodeId": "price",
 			"label": "Price",
@@ -513,7 +589,7 @@
 		},
 		"action": {
 			"nodeId": "action",
-			"label": "Plan button",
+			"label": "Package button",
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline",
@@ -523,6 +599,22 @@
 		}
 	},
 	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Columns"
+				},
+				"pairs": {
+					"label": "Pairs"
+				},
+				"rows": {
+					"label": "Rows"
+				}
+			}
+		},
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",
@@ -538,6 +630,29 @@
 					"label": "Dark"
 				}
 			}
+		}
+	},
+	"shownWhen": {
+		"plans.actionLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"grid",
+					"plan",
+					"action"
+				]
+			]
+		},
+		"plans.pricePrefix": {
+			"has": [
+				"plans.price"
+			]
+		},
+		"plans.period": {
+			"has": [
+				"plans.price"
+			]
 		}
 	}
 }

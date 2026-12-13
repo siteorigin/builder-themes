@@ -2,7 +2,7 @@
 	"componentId": "features.grid",
 	"contractVersion": 1,
 	"name": "Services grid",
-	"description": "A heading followed by repeatable cards, each with an icon or its own picture (a full-colour logo, app icon or thumbnail), a title, description and optional link. Use for services, features, benefits or products.",
+	"description": "A ruled grid or list of services with optional icon keys, photographs and links. The wall unit sets the names and descriptions on a single appliance, without pictures.",
 	"category": "content",
 	"tags": [
 		"services",
@@ -57,12 +57,12 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+			"description": "Choose Heading 1 for the page title. It uses the larger title style. Other levels keep the section style and set the order for screen readers."
 		},
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Tell us what is wrong and we will book a time to look at it.",
+			"default": "Tell us what went wrong and when we can come and look.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -136,7 +136,7 @@
 						"alt": ""
 					},
 					"title": "Leak repair",
-					"description": "Taps, pipes and joints found and fixed.",
+					"description": "Trace a drip to a tap, a pipe or a joint and put it right.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -190,13 +190,13 @@
 				},
 				{
 					"id": "item-6",
-					"icon": "alarm-clock",
+					"icon": "settings",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "Urgent callouts",
-					"description": "When a pipe lets go, call and we will tell you when we can be there.",
+					"title": "Pipework",
+					"description": "Replace a worn run of pipe or move a supply for a new fitting.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -207,6 +207,22 @@
 			"max": 12,
 			"titleField": "title",
 			"sampleDefault": true
+		},
+		"icons": {
+			"type": "boolean",
+			"label": "Show icons",
+			"default": true,
+			"group": "Cards",
+			"description": "Cards with a picture use it in place of the icon.",
+			"rules": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "unit"
+					},
+					"effect": "hide"
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -225,79 +241,93 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "grid",
-					"tag": "ul",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-items",
-							"list": "items",
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "element",
-									"id": "card",
-									"tag": "li",
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "grid",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-items",
+									"list": "items",
 									"children": [
 										{
-											"kind": "text",
-											"id": "cardTitle",
-											"tag": "h3",
-											"text": {
-												"$item": "title"
-											},
-											"itemHeading": true
-										},
-										{
-											"kind": "text",
-											"id": "md-description",
-											"tag": "p",
-											"text": {
-												"$item": "description"
-											}
-										},
-										{
-											"kind": "link",
-											"id": "md-link",
-											"link": {
-												"$item": "link"
-											},
-											"label": {
-												"$item": "linkLabel"
-											},
-											"appearance": "text",
-											"when": {
-												"$item": "linkLabel"
-											}
+											"kind": "element",
+											"id": "card",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "text",
+													"id": "cardTitle",
+													"tag": "h3",
+													"text": {
+														"$item": "title"
+													},
+													"itemHeading": true
+												},
+												{
+													"kind": "text",
+													"id": "cardText",
+													"tag": "p",
+													"text": {
+														"$item": "description"
+													}
+												},
+												{
+													"kind": "link",
+													"id": "md-link",
+													"link": {
+														"$item": "link"
+													},
+													"label": {
+														"$item": "linkLabel"
+													},
+													"appearance": "text",
+													"when": {
+														"$item": "linkLabel"
+													}
+												}
+											]
 										}
 									]
 								}
@@ -456,8 +486,13 @@
 			"nodeId": "cardImage",
 			"label": "Card picture",
 			"styleControls": [
-				"height",
-				"maxWidth"
+				"maxWidth",
+				"aspectRatio",
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			],
 			"list": "items"
 		},
@@ -469,7 +504,8 @@
 				"background",
 				"width",
 				"height"
-			]
+			],
+			"list": "items"
 		}
 	},
 	"handles": [
@@ -529,5 +565,8 @@
 				}
 			}
 		}
-	}
+	},
+	"clippedPictures": [
+		"cardImage"
+	]
 }

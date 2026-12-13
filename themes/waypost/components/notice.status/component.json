@@ -2,7 +2,7 @@
 	"componentId": "notice.status",
 	"contractVersion": 1,
 	"name": "Status note",
-	"description": "A slim, honest note between hairlines about availability, prices or a change, with where the information comes from said in words: maintained by the owner, from the booking provider, or illustrative. Never an alert box. The updated line and the link show only when supplied. The Decision emphasis is the line a detail page decides on: the status with a mark that says what it means (can be had, pending, closed or a stage), the price with its basis, and the one action with its honest note.",
+	"description": "A ruled note with the source and date, a figure with its basis, or a status, price and action together. Say where guests can check rates or ask about availability.",
 	"category": "content",
 	"tags": [
 		"notice",
@@ -34,33 +34,143 @@
 					"label": "Illustrative"
 				}
 			],
-			"description": "Says in words where the information comes from. The mark beside it is solid, hollow or dashed to match."
+			"description": "Says in words where the information comes from. The mark beside it is solid, hollow or dashed to match.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "emphasis",
+						"equals": "decision"
+					}
+				}
+			]
+		},
+		"sourceLabel": {
+			"type": "string",
+			"label": "Source wording",
+			"default": "",
+			"maxLength": 96,
+			"description": "Name the provider or translate the source line. Leave empty for the standard wording.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "emphasis",
+						"equals": "statement"
+					}
+				}
+			]
 		},
 		"label": {
 			"type": "string",
-			"label": "Label",
+			"label": "Subject or status",
 			"default": "Availability",
-			"description": "What the note is about, such as Availability, Prices or Opening times.",
-			"sampleDefault": true
+			"description": "What the note is about, or a status such as Available or Under offer.",
+			"sampleDefault": true,
+			"maxLength": 120
+		},
+		"showPrice": {
+			"type": "boolean",
+			"label": "Use a price or figure",
+			"default": false,
+			"description": "Show a figure and its basis in place of the statement and its date. Switching back keeps both sets of words.",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "emphasis",
+						"equals": "figure"
+					},
+					"value": true
+				},
+				{
+					"when": {
+						"axis": "emphasis",
+						"equals": "decision"
+					},
+					"value": true
+				}
+			]
 		},
 		"text": {
 			"type": "string",
-			"label": "Note",
-			"default": "Rooms for the autumn are open for requests. We reply within one working day.",
+			"label": "Statement",
+			"default": "Ask us which dates are free and what your stay would cost.",
 			"multiline": true,
-			"sampleDefault": true
+			"sampleDefault": true,
+			"rules": [
+				{
+					"when": {
+						"prop": "showPrice",
+						"equals": false
+					},
+					"effect": "show"
+				}
+			]
 		},
 		"updated": {
 			"type": "string",
-			"label": "Updated line",
+			"label": "Last updated",
 			"default": "",
-			"description": "Shown only when you write one, such as: Updated 4 December. Leave it empty rather than guess."
+			"description": "Give a date if you know when this information was checked.",
+			"rules": [
+				{
+					"when": {
+						"prop": "showPrice",
+						"equals": false
+					},
+					"effect": "show"
+				}
+			],
+			"maxLength": 120
+		},
+		"price": {
+			"type": "string",
+			"label": "Price or figure",
+			"default": "On request",
+			"sampleDefault": true,
+			"maxLength": 96,
+			"rules": [
+				{
+					"when": {
+						"prop": "showPrice",
+						"equals": true
+					},
+					"effect": "show"
+				}
+			],
+			"description": "The price, date or figure to emphasise. Clear to show only the status and action."
+		},
+		"priceNote": {
+			"type": "string",
+			"label": "Basis of the figure",
+			"default": "",
+			"maxLength": 140,
+			"rules": [
+				{
+					"when": {
+						"prop": "showPrice",
+						"equals": true
+					},
+					"effect": "show"
+				}
+			],
+			"description": "For example, Per night for two people. Only shown with a figure."
 		},
 		"linkLabel": {
 			"type": "string",
 			"label": "Link label",
 			"default": "",
-			"description": "Shown only when it has a label."
+			"description": "Choose a destination too. A link without words is left out.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "emphasis",
+						"equals": "figure"
+					}
+				}
+			],
+			"maxLength": 90
 		},
 		"link": {
 			"type": "link",
@@ -68,47 +178,114 @@
 			"default": {
 				"type": "none",
 				"target": ""
-			}
+			},
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "emphasis",
+						"equals": "figure"
+					}
+				}
+			]
+		},
+		"linkStyle": {
+			"type": "enum",
+			"label": "Link style",
+			"default": "text",
+			"options": [
+				{
+					"value": "text",
+					"label": "Text link"
+				},
+				{
+					"value": "primary",
+					"label": "Primary button"
+				},
+				{
+					"value": "secondary",
+					"label": "Secondary button"
+				}
+			],
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "emphasis",
+						"equals": "decision"
+					},
+					"value": "primary"
+				}
+			],
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "emphasis",
+						"equals": "figure"
+					}
+				}
+			]
 		},
 		"note": {
 			"type": "string",
 			"label": "Note under the action",
 			"default": "",
-			"description": "Decision emphasis only. One honest line under the action, such as: A request is not a confirmed booking."
+			"description": "One line under the action about what happens next.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "emphasis",
+						"equals": "decision"
+					}
+				}
+			]
 		},
 		"statusKind": {
 			"type": "enum",
-			"label": "Status means",
+			"label": "Availability mark",
 			"default": "auto",
 			"options": [
 				{
 					"value": "auto",
-					"label": "Read it from the words (no mark unless they say)"
+					"label": "Automatic (English)"
 				},
 				{
 					"value": "open",
-					"label": "Can be had (a solid mark)"
+					"label": "Available (solid square)"
 				},
 				{
 					"value": "pending",
-					"label": "Pending, such as under offer (a half mark)"
+					"label": "Pending (half square)"
 				},
 				{
 					"value": "closed",
-					"label": "Closed, such as sold or let (an outline, the line muted)"
+					"label": "Closed (outline)"
 				},
 				{
 					"value": "stage",
-					"label": "A stage, such as under construction (no mark)"
+					"label": "No mark"
 				}
 			],
-			"description": "Decision emphasis only. What the status (the label) says about whether the place can be had, marked as Listing cards marks it. The words are always shown too."
+			"description": "Recognises common English phrases automatically. Only “Available”, “For sale” and “To let” get a solid mark. Choose a mark for other languages.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "emphasis",
+						"equals": "decision"
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
 		"label",
+		"sourceLabel",
 		"text",
 		"updated",
+		"price",
+		"priceNote",
 		"linkLabel",
 		"note"
 	],
@@ -136,6 +313,17 @@
 						},
 						{
 							"kind": "text",
+							"id": "source",
+							"tag": "p",
+							"text": {
+								"$prop": "sourceLabel"
+							},
+							"when": {
+								"$prop": "sourceLabel"
+							}
+						},
+						{
+							"kind": "text",
 							"id": "text",
 							"tag": "p",
 							"text": {
@@ -143,7 +331,42 @@
 							},
 							"when": {
 								"$prop": "text"
+							},
+							"unless": {
+								"$prop": "showPrice"
 							}
+						},
+						{
+							"kind": "element",
+							"tag": "div",
+							"id": "figure",
+							"when": {
+								"$prop": "showPrice"
+							},
+							"children": [
+								{
+									"kind": "text",
+									"id": "price",
+									"tag": "p",
+									"text": {
+										"$prop": "price"
+									},
+									"when": {
+										"$prop": "price"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "priceNote",
+									"tag": "p",
+									"text": {
+										"$prop": "priceNote"
+									},
+									"when": {
+										"$prop": "price"
+									}
+								}
+							]
 						},
 						{
 							"kind": "element",
@@ -159,6 +382,9 @@
 									},
 									"when": {
 										"$prop": "updated"
+									},
+									"unless": {
+										"$prop": "showPrice"
 									}
 								},
 								{
@@ -172,21 +398,31 @@
 									},
 									"appearance": "plain",
 									"when": {
-										"$prop": "linkLabel"
+										"$prop": "link"
 									}
 								}
 							]
 						},
 						{
-							"kind": "text",
-							"id": "note",
-							"tag": "p",
-							"text": {
-								"$prop": "note"
-							},
+							"kind": "element",
+							"id": "actionGroup",
+							"tag": "div",
 							"when": {
-								"$prop": "note"
-							}
+								"$prop": "link"
+							},
+							"children": [
+								{
+									"kind": "text",
+									"id": "note",
+									"tag": "p",
+									"text": {
+										"$prop": "note"
+									},
+									"when": {
+										"$prop": "linkLabel"
+									}
+								}
+							]
 						}
 					]
 				}
@@ -236,9 +472,17 @@
 				"color"
 			]
 		},
+		"source": {
+			"nodeId": "source",
+			"label": "Source wording",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"text": {
 			"nodeId": "text",
-			"label": "Note",
+			"label": "Statement or figure",
 			"styleControls": [
 				"textStyle",
 				"color",
@@ -247,7 +491,7 @@
 		},
 		"updated": {
 			"nodeId": "updated",
-			"label": "Updated line",
+			"label": "Update or basis",
 			"styleControls": [
 				"textStyle",
 				"color"
@@ -255,7 +499,7 @@
 		},
 		"link": {
 			"nodeId": "link",
-			"label": "Link",
+			"label": "Action",
 			"styleControls": [
 				"textStyle",
 				"fontWeight",
@@ -270,7 +514,8 @@
 			"label": "Note under the action",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"actionGroup": {
@@ -288,13 +533,16 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Stone"
+					"label": "Page background"
+				},
+				"muted": {
+					"label": "Soft background"
 				},
 				"sand": {
 					"label": "Sand"
 				},
-				"muted": {
-					"label": "Soft"
+				"inverse": {
+					"label": "Dark"
 				}
 			}
 		},
@@ -304,13 +552,13 @@
 			"default": "statement",
 			"options": {
 				"statement": {
-					"label": "Statement"
+					"label": "Statement with source"
 				},
 				"figure": {
-					"label": "Figure"
+					"label": "Figure or date"
 				},
 				"decision": {
-					"label": "Decision: status, price and the action"
+					"label": "Status, price and action"
 				}
 			}
 		}
@@ -342,5 +590,57 @@
 				"text": "The pictures of the homes are artists' impressions and may differ from the finished buildings."
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"sourceLabel": {
+			"variant": {
+				"emphasis": [
+					"statement"
+				]
+			}
+		},
+		"text": {
+			"lacks": [
+				"showPrice"
+			]
+		},
+		"updated": {
+			"lacks": [
+				"showPrice"
+			]
+		},
+		"price": {
+			"has": [
+				"showPrice"
+			]
+		},
+		"priceNote": {
+			"has": [
+				"showPrice",
+				"price"
+			]
+		},
+		"linkLabel": {
+			"variant": {
+				"emphasis": [
+					"statement",
+					"decision"
+				]
+			},
+			"has": [
+				"link"
+			]
+		},
+		"note": {
+			"variant": {
+				"emphasis": [
+					"decision"
+				]
+			},
+			"has": [
+				"link",
+				"linkLabel"
+			]
+		}
+	}
 }

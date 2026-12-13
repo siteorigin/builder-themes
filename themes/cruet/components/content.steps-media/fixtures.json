@@ -287,5 +287,120 @@
 				}
 			}
 		}
+	},
+	"full-guide": {
+		"variants": {
+			"layout": "guide",
+			"tone": "muted"
+		},
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Mixed the evening before",
+					"description": "The dough is mixed late in the day and left to rise slowly overnight, so the flavour has time to build before the oven is lit.",
+					"image": {
+						"assetId": "@media:dough-hands",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Shaped at first light",
+					"description": "Each loaf is shaped by hand while the oven comes up to heat. No two look exactly alike, which is how you can tell.",
+					"image": {
+						"assetId": "@media:buns",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Out of the oven by seven",
+					"description": "The first loaves reach the counter still warm. The rest follow through the morning until the shelves are bare.",
+					"image": {
+						"assetId": "@media:oven-loaves",
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"one-picture": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-3",
+					"title": "Out of the oven by seven",
+					"description": "The first loaves reach the counter still warm. The rest follow through the morning until the shelves are bare.",
+					"image": {
+						"assetId": "@media:oven-loaves",
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"title-only": {
+		"props": {
+			"steps": [
+				{"id": "item-1", "title": "Mixed the evening before", "description": "", "image": {"assetId": null, "alt": ""}},
+				{"id": "item-2", "title": "Shaped at first light", "description": "", "image": {"assetId": null, "alt": ""}},
+				{"id": "item-3", "title": "Out of the oven by seven", "description": "", "image": {"assetId": null, "alt": ""}}
+			]
+		}
+	},
+	"partial-pictures": {
+		"props": {
+			"steps": [
+				{"id": "item-1", "title": "Mixed the evening before", "description": "The dough is mixed late in the day and left to rise slowly overnight, so the flavour has time to build before the oven is lit.", "image": {"assetId": "@media:dough-hands", "alt": ""}},
+				{"id": "item-2", "title": "Shaped at first light", "description": "Each loaf is shaped by hand while the oven comes up to heat. No two look exactly alike, which is how you can tell.", "image": {"assetId": null, "alt": ""}},
+				{"id": "item-3", "title": "Out of the oven by seven", "description": "The first loaves reach the counter still warm. The rest follow through the morning until the shelves are bare.", "image": {"assetId": "@media:oven-loaves", "alt": ""}}
+			],
+			"firstStep": 2
+		}
+	},
+	"partial-titles": {
+		"props": {
+			"steps": [
+				{"id": "item-1", "title": "Mixed the evening before", "description": "", "image": {"assetId": null, "alt": ""}},
+				{"id": "item-2", "title": "", "description": "", "image": {"assetId": null, "alt": ""}},
+				{"id": "bun", "title": "", "description": "Each loaf is shaped by hand while the oven comes up to heat. No two look exactly alike, which is how you can tell.", "image": {"assetId": "@media:buns", "alt": ""}},
+				{"id": "item-3", "title": "", "description": "", "image": {"assetId": "@media:oven-loaves", "alt": ""}}
+			],
+			"firstStep": 8
+		}
+	},
+	"all-eight": {
+		"props": {
+			"firstStep": 8,
+			"steps": [
+				{"id": "s0", "title": "Mix the starter", "description": "Leave a little to feed for tomorrow.", "image": {"assetId": null, "alt": ""}},
+				{"id": "s1", "title": "Weigh the flour", "description": "Stoneground rye and bread flour, in equal parts.", "image": {"assetId": null, "alt": ""}},
+				{"id": "s2", "title": "Bring the dough together", "description": "Add lukewarm water, then salt.", "image": {"assetId": null, "alt": ""}},
+				{"id": "s3", "title": "Rest", "description": "Cover with a damp cloth.", "image": {"assetId": null, "alt": ""}},
+				{"id": "s4", "title": "Fold and turn", "description": "Once every half hour.", "image": {"assetId": null, "alt": ""}},
+				{"id": "s5", "title": "Shape the loaves", "description": "Roll each piece gently across the board.", "image": {"assetId": "@media:dough-hands", "alt": ""}},
+				{"id": "s6", "title": "Bake", "description": "The first batch goes in at six.", "image": {"assetId": null, "alt": ""}},
+				{"id": "s7", "title": "Cool on the rack", "description": "Give them an hour before cutting.", "image": {"assetId": "@media:oven-loaves", "alt": ""}}
+			]
+		}
+	},
+	"right-to-left": {
+		"lang": "ar",
+		"variants": {
+			"tone": "inverse",
+			"layout": "media-first"
+		},
+		"props": {
+			"eyebrow": "من مخبزنا",
+			"heading": "من العجين إلى المائدة",
+			"lead": "نخبز كل صباح",
+			"firstStep": 2,
+			"steps": [
+				{"id": "item-1", "title": "العجين", "description": "نشكل الأرغفة باليد.", "image": {"assetId": "@media:dough-hands", "alt": ""}},
+				{"id": "item-2", "title": "الكعك", "description": "نضيف القليل من الهيل.", "image": {"assetId": "@media:buns", "alt": ""}},
+				{"id": "item-3", "title": "الخبز", "description": "نخبز في الصباح ٦:٠٠–٧:٣٠", "image": {"assetId": "@media:oven-loaves", "alt": ""}}
+			]
+		}
 	}
 }

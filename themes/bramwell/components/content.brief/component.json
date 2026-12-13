@@ -1,0 +1,693 @@
+{
+	"componentId": "content.brief",
+	"contractVersion": 1,
+	"name": "Project brief",
+	"description": "Open a service page or introduce a project with a question, a short account of the work and a set of facts beside it or below. Give the brief a reference and add a note or document at the foot.",
+	"category": "content",
+	"tags": [
+		"project",
+		"brief",
+		"prospectus",
+		"engagement",
+		"case study",
+		"overview",
+		"scope",
+		"facts",
+		"service"
+	],
+	"icon": "file-text",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "Project brief",
+			"maxLength": 100,
+			"sampleDefault": true,
+			"group": "Text"
+		},
+		"reference": {
+			"type": "string",
+			"label": "Reference",
+			"default": "Operations / 01",
+			"maxLength": 100,
+			"sampleDefault": true,
+			"group": "Text",
+			"description": "A service name, edition or date at the other end of the rule. Leave empty to omit it."
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Where do quotes get held up?",
+			"maxLength": 240,
+			"sampleDefault": true,
+			"group": "Text"
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "We follow a recent enquiry from the first call to the price sent to the customer. At each handover we ask who has the quote and what they need to pass it on.",
+			"maxLength": 1400,
+			"sampleDefault": true,
+			"group": "Text",
+			"multiline": true
+		},
+		"facts": {
+			"type": "list",
+			"label": "Facts",
+			"itemLabel": "Fact",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "What to bring",
+					"maxLength": 100,
+					"sampleDefault": true,
+					"required": true
+				},
+				"value": {
+					"type": "string",
+					"label": "Value",
+					"default": "A recent example of the work",
+					"maxLength": 400,
+					"sampleDefault": true,
+					"multiline": true
+				}
+			},
+			"default": [
+				{
+					"id": "fact-1",
+					"label": "Start with",
+					"value": "A recent quote and the original enquiry"
+				},
+				{
+					"id": "fact-2",
+					"label": "Who joins",
+					"value": "The people who put the price together"
+				},
+				{
+					"id": "fact-3",
+					"label": "You leave with",
+					"value": "A handover map and a named owner for each step"
+				}
+			],
+			"max": 8,
+			"titleField": "label",
+			"group": "Facts",
+			"sampleDefault": true
+		},
+		"showNumbers": {
+			"type": "boolean",
+			"label": "Number the facts",
+			"default": false,
+			"group": "Facts",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "band"
+					},
+					"value": true
+				}
+			]
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Button label",
+			"default": "",
+			"maxLength": 100,
+			"group": "Action",
+			"description": "Give the button a destination to publish it."
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Action"
+		},
+		"showMark": {
+			"type": "boolean",
+			"label": "Accent on the rule",
+			"default": true,
+			"group": "Rule"
+		},
+		"markColor": {
+			"type": "token",
+			"tokenGroup": "color",
+			"label": "Rule accent colour",
+			"default": {
+				"token": "color.accent"
+			},
+			"description": "A site colour for the short mark at the start of the rule.",
+			"group": "Rule",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showMark",
+						"equals": true
+					}
+				}
+			]
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"reference",
+		"heading",
+		"lead",
+		"actionLabel",
+		"facts.label",
+		"facts.value"
+	],
+	"shownWhen": {
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"background",
+				"color",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"masthead": {
+			"nodeId": "masthead",
+			"label": "Subject and reference",
+			"styleControls": [
+				"rowGap",
+				"paddingBlock"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"reference": {
+			"nodeId": "reference",
+			"label": "Reference",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"sheet": {
+			"nodeId": "sheet",
+			"label": "Brief",
+			"styleControls": [
+				"rowGap"
+			],
+			"variables": {
+				"introShare": {
+					"css": "--brief-share",
+					"kind": "number",
+					"label": "Introduction width",
+					"description": "How many of twelve columns to give the introduction when the facts sit beside it on wider screens.",
+					"min": 5,
+					"max": 9,
+					"step": 1,
+					"default": 8,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wider facts"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 8,
+							"label": "Facts rail"
+						},
+						{
+							"value": 9,
+							"label": "Short facts"
+						}
+					]
+				}
+			}
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Action",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"facts": {
+			"nodeId": "facts",
+			"label": "Facts",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"fact": {
+			"nodeId": "fact",
+			"label": "Fact",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"background",
+				"color"
+			],
+			"list": "facts"
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "facts"
+		},
+		"value": {
+			"nodeId": "value",
+			"label": "Value",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "facts"
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"gap",
+				"maxWidth"
+			]
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Introduction and facts",
+			"part": "sheet",
+			"variable": "introShare",
+			"between": [
+				"intro",
+				"facts"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
+	"slots": {
+		"note": {
+			"label": "Note or document",
+			"description": "Add a note, related link or download below the brief.",
+			"primitives": [
+				"text",
+				"link"
+			],
+			"componentIds": [
+				"block.download",
+				"block.callout"
+			],
+			"max": 3
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Facts beside"
+				},
+				"band": {
+					"label": "Facts below"
+				}
+			}
+		},
+		"size": {
+			"label": "Title size",
+			"prop": "variant_size",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Section"
+				},
+				"large": {
+					"label": "Page opening"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "A brief for a drawing review at a machine shop",
+			"props": {
+				"eyebrow": "Drawing review",
+				"reference": "Before machining",
+				"heading": "Can this part be made as drawn?",
+				"lead": "We read the drawing with the person who will set up the first cut. We mark anything that needs another view or a dimension before we can quote.",
+				"facts": [
+					{
+						"label": "Supply",
+						"value": "A drawing with its revision number"
+					},
+					{
+						"label": "Add",
+						"value": "The material and quantity"
+					},
+					{
+						"label": "We return",
+						"value": "A marked copy and a list of questions"
+					}
+				]
+			}
+		}
+	],
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"brief",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"brief__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"brief__masthead"
+						],
+						"part": "masthead",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"brief__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"brief__reference"
+								],
+								"part": "reference",
+								"rules": {
+									"base": {
+										"textStyle": "text.small",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "reference"
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"brief__sheet"
+						],
+						"part": "sheet",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"brief__intro"
+								],
+								"part": "intro",
+								"children": [
+									{
+										"tag": "h2",
+										"classes": [
+											"brief__heading"
+										],
+										"part": "heading",
+										"rules": {
+											"base": {
+												"textStyle": "text.h2"
+											},
+											"size-large": {
+												"textStyle": "text.h1"
+											}
+										},
+										"text": {
+											"prop": "heading",
+											"tagProp": "headingLevel"
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"brief__lead"
+										],
+										"part": "lead",
+										"rules": {
+											"base": {
+												"textStyle": "text.lead",
+												"color": {
+													"token": "color.muted"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												}
+											}
+										},
+										"text": {
+											"prop": "lead"
+										}
+									}
+								]
+							},
+							{
+								"tag": "dl",
+								"classes": [
+									"brief__facts"
+								],
+								"part": "facts",
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"brief__fact"
+										],
+										"part": "fact",
+										"children": [
+											{
+												"tag": "dt",
+												"classes": [
+													"brief__label"
+												],
+												"part": "label",
+												"rules": {
+													"base": {
+														"textStyle": "text.small",
+														"color": {
+															"token": "color.muted"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.on-inverse"
+														}
+													}
+												},
+												"text": {
+													"field": "label"
+												}
+											},
+											{
+												"tag": "dd",
+												"classes": [
+													"brief__value"
+												],
+												"part": "value",
+												"rules": {
+													"base": {
+														"textStyle": "text.body"
+													}
+												},
+												"text": {
+													"field": "value"
+												}
+											}
+										],
+										"each": "facts"
+									}
+								]
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"brief__note"
+						],
+						"part": "note",
+						"slot": "note"
+					}
+				]
+			}
+		]
+	}
+}

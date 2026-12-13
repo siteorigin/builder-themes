@@ -18,6 +18,36 @@
 			"type": "boolean",
 			"label": "Show thumbnails",
 			"default": true
+		},
+		"shape": {
+			"type": "enum",
+			"label": "Main picture",
+			"default": "standard",
+			"options": [
+				{
+					"value": "standard",
+					"label": "Landscape"
+				},
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "wide",
+					"label": "Wide"
+				},
+				{
+					"value": "portrait",
+					"label": "Portrait"
+				}
+			],
+			"group": "Gallery"
+		},
+		"wholePicture": {
+			"type": "boolean",
+			"label": "Show the whole picture",
+			"default": true,
+			"group": "Gallery"
 		}
 	},
 	"parts": {

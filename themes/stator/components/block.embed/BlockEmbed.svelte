@@ -20,6 +20,7 @@
 		caption = '',
 		variant_tone = 'default',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -27,14 +28,23 @@
 		class: className = ''
 	} = $props();
 
-	// Settings with nothing to load show nothing to visitors, caption and tone's box included; Edit keeps the box and its note.
-	const empty = $derived(!parseEmbedUrl(url));
+	const source = $derived(parseEmbedUrl(url));
 </script>
 
-<figure class={['embed-block', `embed-block--tone-${variant_tone}`, empty && `embed-block--empty`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+{#if so_editing || source}
+<figure
+	class={[
+		'embed-block', `embed-block--tone-${variant_tone}`,
+		size === 'fixed' && 'embed-block--fixed',
+		size === 'fixed' && height <= 200 && 'embed-block--compact',
+		so_o?.root, className
+	]}
+	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+>
 	<EmbedFrame {url} {title} {size} {height} {clickToLoad} class={['embed-block__frame', so_o?.frame]} />
 	{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['embed-block__caption', so_o?.caption]}>{caption}</figcaption>{/if}
 </figure>
+{/if}
 
 <style>
 	:where(.embed-block--tone-default) {
@@ -58,8 +68,6 @@
 	}
 	:where(.embed-block) {
 		--embed-block-muted: var(--so-color-muted);
-		--embed-block-rule: color-mix(in srgb, currentColor 14%, transparent);
-		--embed-block-edge: color-mix(in srgb, var(--so-color-text) 14%, transparent);
 	}
 	:where(.embed-block--tone-inverse) {
 		--embed-block-muted: color-mix(in srgb, var(--so-color-on-inverse) 74%, var(--so-color-inverse));
@@ -87,16 +95,44 @@
 	:where(.embed-block) :global(.so-embed__label) {
 		text-transform: uppercase;
 	}
+
+	/* While the prompt is present its words set a minimum, even at the
+	   shortest player height. The runtime ships its own sizing rules after
+	   this stylesheet in thumbnails. Only override the prompt, never the
+	   loaded frame or the part an author can size. */
+	@media screen {
+		.embed-block :global(:where(.so-embed__frame:has(> .so-embed__show))) {
+			container-type: normal !important;
+			min-height: auto !important;
+			overflow: clip !important;
+		}
+		.embed-block--fixed :global(:where(.so-embed__frame:has(> .so-embed__show))) {
+			min-height: max-content !important;
+		}
+		.embed-block :global(:where(.so-embed__show)) {
+			position: static !important;
+			height: auto !important;
+			min-height: max-content;
+		}
+		/* Without scripting the host link is the way in. Keep it near the title. */
+		:where(:global(:root:not(.so-js))) .embed-block :global(:where(.so-embed__frame)) {
+			aspect-ratio: auto !important;
+			height: auto !important;
+			min-height: auto !important;
+		}
+		.embed-block--compact :global(:where(.so-embed__icon)) {
+			display: none;
+		}
+		.embed-block--compact :global(:where(.so-embed__show)) {
+			gap: var(--so-space-2xs);
+			padding: var(--so-space-sm);
+		}
+	}
 	.embed-block__caption {
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		color: var(--embed-block-muted);
-	}
-	/* Nothing to show: nothing at all outside Edit, where the box and its note stay for the author. Important, since a
-	   placement's own layout would otherwise bring the box back. */
-	:global(:where(html:not([data-so-editing]))) .embed-block--empty {
-		display: none !important;
 	}
 </style>

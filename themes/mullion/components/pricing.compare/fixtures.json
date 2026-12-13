@@ -13,8 +13,8 @@
 			},
 			"planTwo": {
 				"name": "Design",
-				"price": "$4,800",
-				"period": "From, per project",
+				"price": "From $4,800",
+				"period": "Per project",
 				"actionLabel": "Start a project",
 				"actionLink": {
 					"type": "url",
@@ -30,7 +30,47 @@
 					"type": "url",
 					"target": "https://example.com/contact"
 				}
-			}
+			},
+			"heading": "Inside each service",
+			"lead": "The first visit takes an hour. We walk through your rooms and agree on the work each one needs.",
+			"note": "Allow a separate budget for furniture and building work.",
+			"features": [
+				{
+					"id": "walk",
+					"feature": "Home visit",
+					"one": "included",
+					"two": "included",
+					"three": "included"
+				},
+				{
+					"id": "notes",
+					"feature": "Written recommendations",
+					"one": "included",
+					"two": "included",
+					"three": "included"
+				},
+				{
+					"id": "plans",
+					"feature": "Furniture plans",
+					"one": "excluded",
+					"two": "included",
+					"three": "included"
+				},
+				{
+					"id": "samples",
+					"feature": "Material samples",
+					"one": "excluded",
+					"two": "included",
+					"three": "included"
+				},
+				{
+					"id": "installation",
+					"feature": "Ordering and installation",
+					"one": "excluded",
+					"two": "excluded",
+					"three": "included"
+				}
+			]
 		}
 	},
 	"studio-dark": {
@@ -47,8 +87,8 @@
 			},
 			"planTwo": {
 				"name": "Design",
-				"price": "$4,800",
-				"period": "From, per project",
+				"price": "From $4,800",
+				"period": "Per project",
 				"actionLabel": "Start a project",
 				"actionLink": {
 					"type": "url",
@@ -64,7 +104,47 @@
 					"type": "url",
 					"target": "https://example.com/contact"
 				}
-			}
+			},
+			"heading": "Inside each service",
+			"lead": "The first visit takes an hour. We walk through your rooms and agree on the work each one needs.",
+			"note": "Allow a separate budget for furniture and building work.",
+			"features": [
+				{
+					"id": "walk",
+					"feature": "Home visit",
+					"one": "included",
+					"two": "included",
+					"three": "included"
+				},
+				{
+					"id": "notes",
+					"feature": "Written recommendations",
+					"one": "included",
+					"two": "included",
+					"three": "included"
+				},
+				{
+					"id": "plans",
+					"feature": "Furniture plans",
+					"one": "excluded",
+					"two": "included",
+					"three": "included"
+				},
+				{
+					"id": "samples",
+					"feature": "Material samples",
+					"one": "excluded",
+					"two": "included",
+					"three": "included"
+				},
+				{
+					"id": "installation",
+					"feature": "Ordering and installation",
+					"one": "excluded",
+					"two": "excluded",
+					"three": "included"
+				}
+			]
 		},
 		"variants": {
 			"tone": "inverse"
@@ -376,7 +456,9 @@
 					"threeNote": ""
 				}
 			],
-			"note": "لا تشمل الأتعاب الأثاث وأعمال البناء، ويُسعَّر كل منهما على حدة."
+			"note": "لا تشمل الأتعاب الأثاث وأعمال البناء، ويُسعَّر كل منهما على حدة.",
+			"showFilter": true,
+			"filterLabel": "الاختلافات فقط"
 		}
 	},
 	"cjk": {
@@ -460,7 +542,9 @@
 					"threeNote": ""
 				}
 			],
-			"note": "家具と工事費は含まれず、別途お見積りします。"
+			"note": "家具と工事費は含まれず、別途お見積りします。",
+			"showFilter": true,
+			"filterLabel": "違いのみを表示"
 		}
 	},
 	"coworking-four": {
@@ -726,6 +810,519 @@
 		"variants": {
 			"tone": "inverse",
 			"highlight": "one"
+		}
+	},
+	"differences": {
+		"variants": {
+			"highlight": "three",
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "Choosing a sitting",
+			"showFilter": true
+		}
+	},
+	"all-the-same": {
+		"props": {
+			"showFilter": true,
+			"features": [
+				{
+					"id": "common",
+					"feature": "A call before the shoot",
+					"one": "included",
+					"two": "included",
+					"three": "included"
+				}
+			]
+		}
+	},
+	"maximum": {
+		"props": {
+			"eyebrow": "Memberships",
+			"heading": "Find the desk that fits how you work",
+			"lead": "Every membership includes fast Wi-Fi, coffee and tea, and the kitchen. Prices include tax.",
+			"planOne": {
+				"name": "Day pass",
+				"price": "$25",
+				"period": "Per day",
+				"actionLabel": "Buy a day pass",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/day"
+				}
+			},
+			"planTwo": {
+				"name": "Hot desk",
+				"price": "$190",
+				"period": "Per month",
+				"actionLabel": "Join as a hot desk",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/hot"
+				}
+			},
+			"planThree": {
+				"name": "Dedicated desk",
+				"price": "$320",
+				"period": "Per month",
+				"actionLabel": "Reserve a desk",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/desk"
+				}
+			},
+			"planFour": {
+				"name": "Private office",
+				"price": "$1,150",
+				"period": "Per month, two people",
+				"actionLabel": "Book a tour",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/tour"
+				}
+			},
+			"highlightLabel": "Room for a team",
+			"features": [
+				{
+					"id": "c1",
+					"feature": "Opening hours",
+					"detail": "",
+					"one": "text",
+					"oneNote": "8am to 6pm",
+					"two": "text",
+					"twoNote": "8am to 8pm",
+					"three": "text",
+					"threeNote": "Any time",
+					"four": "text",
+					"fourNote": "Any time"
+				},
+				{
+					"id": "c2",
+					"feature": "Your own desk",
+					"detail": "Leave your screen and files out",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "included",
+					"fourNote": ""
+				},
+				{
+					"id": "c3",
+					"feature": "Meeting room hours",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "text",
+					"twoNote": "2 a month",
+					"three": "text",
+					"threeNote": "6 a month",
+					"four": "text",
+					"fourNote": "12 a month"
+				},
+				{
+					"id": "c4",
+					"feature": "Locker",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "excluded",
+					"fourNote": "Lockable office"
+				},
+				{
+					"id": "c5",
+					"feature": "Mail and packages",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "included",
+					"fourNote": ""
+				},
+				{
+					"id": "c6",
+					"feature": "Guest passes",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "text",
+					"twoNote": "1 a month",
+					"three": "text",
+					"threeNote": "2 a month",
+					"four": "text",
+					"fourNote": "Unlimited"
+				},
+				{
+					"id": "service-0",
+					"feature": "Weekend access",
+					"one": "included",
+					"two": "included",
+					"three": "included",
+					"four": "included"
+				},
+				{
+					"id": "service-1",
+					"feature": "Guest Wi-Fi",
+					"one": "excluded",
+					"two": "excluded",
+					"three": "included",
+					"four": "included"
+				},
+				{
+					"id": "service-2",
+					"feature": "Bicycle stands",
+					"one": "excluded",
+					"two": "included",
+					"three": "included",
+					"four": "included"
+				},
+				{
+					"id": "service-3",
+					"feature": "Parcel deliveries",
+					"one": "excluded",
+					"two": "excluded",
+					"three": "included",
+					"four": "included"
+				},
+				{
+					"id": "service-4",
+					"feature": "Day locker",
+					"one": "included",
+					"two": "included",
+					"three": "included",
+					"four": "included"
+				},
+				{
+					"id": "service-5",
+					"feature": "Document storage",
+					"one": "excluded",
+					"two": "excluded",
+					"three": "included",
+					"four": "included"
+				},
+				{
+					"id": "service-6",
+					"feature": "Shared kitchen",
+					"one": "excluded",
+					"two": "included",
+					"three": "included",
+					"four": "included"
+				},
+				{
+					"id": "service-7",
+					"feature": "Private calls",
+					"one": "excluded",
+					"two": "excluded",
+					"three": "included",
+					"four": "included"
+				},
+				{
+					"id": "service-8",
+					"feature": "Printing",
+					"one": "included",
+					"two": "included",
+					"three": "included",
+					"four": "included"
+				},
+				{
+					"id": "service-9",
+					"feature": "Changing room",
+					"one": "excluded",
+					"two": "excluded",
+					"three": "included",
+					"four": "included"
+				},
+				{
+					"id": "service-10",
+					"feature": "Reception",
+					"one": "excluded",
+					"two": "included",
+					"three": "included",
+					"four": "included"
+				},
+				{
+					"id": "service-11",
+					"feature": "Meeting room screen",
+					"one": "excluded",
+					"two": "excluded",
+					"three": "included",
+					"four": "included"
+				},
+				{
+					"id": "service-12",
+					"feature": "Printing paper",
+					"one": "included",
+					"two": "included",
+					"three": "included",
+					"four": "included"
+				},
+				{
+					"id": "service-13",
+					"feature": "Large format printer",
+					"one": "excluded",
+					"two": "excluded",
+					"three": "included",
+					"four": "included"
+				},
+				{
+					"id": "service-14",
+					"feature": "Outgoing mail",
+					"one": "excluded",
+					"two": "included",
+					"three": "included",
+					"four": "included"
+				},
+				{
+					"id": "service-15",
+					"feature": "Workshop space",
+					"one": "excluded",
+					"two": "excluded",
+					"three": "included",
+					"four": "included"
+				},
+				{
+					"id": "service-16",
+					"feature": "Window desk",
+					"one": "included",
+					"two": "included",
+					"three": "included",
+					"four": "included"
+				},
+				{
+					"id": "service-17",
+					"feature": "Quiet floor",
+					"one": "excluded",
+					"two": "excluded",
+					"three": "included",
+					"four": "included"
+				},
+				{
+					"id": "service-18",
+					"feature": "Bookable equipment",
+					"one": "excluded",
+					"two": "included",
+					"three": "included",
+					"four": "included"
+				},
+				{
+					"id": "service-19",
+					"feature": "Studio lights",
+					"one": "excluded",
+					"two": "excluded",
+					"three": "included",
+					"four": "included"
+				},
+				{
+					"id": "service-20",
+					"feature": "Folding backdrop",
+					"one": "included",
+					"two": "included",
+					"three": "included",
+					"four": "included"
+				},
+				{
+					"id": "service-21",
+					"feature": "Equipment storage",
+					"one": "excluded",
+					"two": "excluded",
+					"three": "included",
+					"four": "included"
+				},
+				{
+					"id": "service-22",
+					"feature": "Loading access",
+					"one": "excluded",
+					"two": "included",
+					"three": "included",
+					"four": "included"
+				},
+				{
+					"id": "service-23",
+					"feature": "Van parking",
+					"one": "excluded",
+					"two": "excluded",
+					"three": "included",
+					"four": "included"
+				}
+			],
+			"note": "Memberships run month to month. Give a month’s notice to leave.",
+			"showFilter": true
+		},
+		"variants": {
+			"highlight": "four"
+		}
+	},
+	"no-actions": {
+		"props": {
+			"planOne": {
+				"name": "Consultation",
+				"price": "$350",
+				"period": "One session",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none"
+				}
+			},
+			"planTwo": {
+				"name": "Design",
+				"price": "From $4,800",
+				"period": "Per project",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none"
+				}
+			},
+			"planThree": {
+				"name": "Full service",
+				"price": "Custom",
+				"period": "Quoted after the visit",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none"
+				}
+			},
+			"heading": "Inside each service",
+			"lead": "The first visit takes an hour. We walk through your rooms and agree on the work each one needs.",
+			"note": "Allow a separate budget for furniture and building work.",
+			"features": [
+				{
+					"id": "walk",
+					"feature": "Home visit",
+					"one": "included",
+					"two": "included",
+					"three": "included"
+				},
+				{
+					"id": "notes",
+					"feature": "Written recommendations",
+					"one": "included",
+					"two": "included",
+					"three": "included"
+				},
+				{
+					"id": "plans",
+					"feature": "Furniture plans",
+					"one": "excluded",
+					"two": "included",
+					"three": "included"
+				},
+				{
+					"id": "samples",
+					"feature": "Material samples",
+					"one": "excluded",
+					"two": "included",
+					"three": "included"
+				},
+				{
+					"id": "installation",
+					"feature": "Ordering and installation",
+					"one": "excluded",
+					"two": "excluded",
+					"three": "included"
+				}
+			]
+		}
+	},
+	"one-plan": {
+		"variants": {
+			"highlight": "three"
+		},
+		"props": {
+			"planOne": {
+				"name": ""
+			},
+			"planTwo": {
+				"name": ""
+			},
+			"planFour": {
+				"name": ""
+			},
+			"showFilter": true
+		}
+	},
+	"missing-middle": {
+		"variants": {
+			"highlight": "none"
+		},
+		"props": {
+			"planTwo": {
+				"name": ""
+			},
+			"showFilter": true,
+			"heading": "How the options differ",
+			"note": ""
+		}
+	},
+	"cleared": {
+		"props": {
+			"planOne": {
+				"name": ""
+			},
+			"planTwo": {
+				"name": ""
+			},
+			"planThree": {
+				"name": ""
+			},
+			"planFour": {
+				"name": ""
+			},
+			"heading": "",
+			"lead": "",
+			"note": "",
+			"features": []
+		}
+	},
+	"different-notes": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "An afternoon at the studio",
+			"showFilter": true,
+			"planOne": {
+				"name": "Portrait"
+			},
+			"planTwo": {
+				"name": "Editorial"
+			},
+			"planThree": {
+				"name": ""
+			},
+			"features": [
+				{
+					"id": "timing",
+					"feature": "Time in the studio",
+					"one": "included",
+					"oneNote": "One hour",
+					"two": "included",
+					"twoNote": "Three hours"
+				},
+				{
+					"id": "proofing",
+					"feature": "Contact sheet",
+					"one": "included",
+					"oneNote": "Digital",
+					"two": "included",
+					"twoNote": "Digital"
+				},
+				{
+					"id": "unlabelled",
+					"feature": "",
+					"detail": "A cleared row",
+					"one": "included",
+					"two": "excluded"
+				}
+			]
 		}
 	}
 }

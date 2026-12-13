@@ -9,5 +9,47 @@
 		"props": {
 			"showQuantity": false
 		}
+	},
+	"order-note": {
+		"props": {
+			"note": "Gift orders travel without a price slip.",
+			"buttonLabel": "Add a copy"
+		}
+	},
+	"hidden-quantity": {
+		"props": {
+			"note": "For one complete set.",
+			"showQuantity": false,
+			"quantityLabel": "Copies",
+			"buttonLabel": "Add a set"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"buttonLabel": "Add the three-volume illustrated edition with a slipcase to the basket",
+			"note": "To send the books as a present, put the name and address of the recipient in the delivery fields."
+		}
+	},
+	"long-word": {
+		"lang": "de",
+		"props": {
+			"buttonLabel": "Wochenendausgabenjahresabonnement",
+			"note": "Sammelbestellungsanfragen"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"quantityLabel": "عدد النسخ",
+			"buttonLabel": "أضف إلى السلة",
+			"note": "أدخل عنوان المستلم."
+		}
+	},
+	"empty": {
+		"props": {
+			"quantityLabel": "",
+			"buttonLabel": "",
+			"note": ""
+		}
 	}
 }

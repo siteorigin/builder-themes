@@ -16,7 +16,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				},
 				{
 					"id": "item-2",
@@ -29,7 +30,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				},
 				{
 					"id": "item-3",
@@ -42,7 +44,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				},
 				{
 					"id": "item-4",
@@ -55,7 +58,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				},
 				{
 					"id": "item-5",
@@ -68,7 +72,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				},
 				{
 					"id": "item-6",
@@ -81,7 +86,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				}
 			]
 		}
@@ -103,7 +109,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				},
 				{
 					"id": "item-2",
@@ -116,7 +123,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				},
 				{
 					"id": "item-3",
@@ -129,7 +137,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				}
 			]
 		}
@@ -151,7 +160,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				},
 				{
 					"id": "item-2",
@@ -164,7 +174,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				},
 				{
 					"id": "item-3",
@@ -177,7 +188,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				},
 				{
 					"id": "item-4",
@@ -190,7 +202,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				}
 			]
 		}
@@ -212,7 +225,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				},
 				{
 					"id": "item-2",
@@ -225,7 +239,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				},
 				{
 					"id": "item-3",
@@ -238,7 +253,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				},
 				{
 					"id": "item-4",
@@ -251,7 +267,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				},
 				{
 					"id": "item-5",
@@ -264,7 +281,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				},
 				{
 					"id": "item-6",
@@ -277,7 +295,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				},
 				{
 					"id": "item-7",
@@ -290,7 +309,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				},
 				{
 					"id": "item-8",
@@ -303,7 +323,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				},
 				{
 					"id": "item-9",
@@ -316,7 +337,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				}
 			]
 		}
@@ -338,7 +360,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				},
 				{
 					"id": "item-2",
@@ -351,7 +374,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				},
 				{
 					"id": "item-3",
@@ -364,7 +388,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				}
 			]
 		}
@@ -386,7 +411,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				},
 				{
 					"id": "item-2",
@@ -399,7 +425,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				},
 				{
 					"id": "item-3",
@@ -412,7 +439,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				},
 				{
 					"id": "item-4",
@@ -425,7 +453,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				},
 				{
 					"id": "item-5",
@@ -438,7 +467,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				},
 				{
 					"id": "item-6",
@@ -451,7 +481,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				},
 				{
 					"id": "item-7",
@@ -464,7 +495,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				},
 				{
 					"id": "item-8",
@@ -477,7 +509,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				},
 				{
 					"id": "item-9",
@@ -490,7 +523,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				}
 			]
 		}
@@ -509,7 +543,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				},
 				{
 					"id": "item-2",
@@ -522,7 +557,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				},
 				{
 					"id": "item-3",
@@ -535,7 +571,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				},
 				{
 					"id": "item-4",
@@ -548,7 +585,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				},
 				{
 					"id": "item-5",
@@ -561,7 +599,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				},
 				{
 					"id": "item-6",
@@ -574,7 +613,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				}
 			]
 		}
@@ -596,7 +636,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				},
 				{
 					"id": "item-2",
@@ -609,7 +650,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				}
 			]
 		}
@@ -631,7 +673,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				}
 			]
 		}
@@ -653,7 +696,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				},
 				{
 					"id": "item-2",
@@ -666,7 +710,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				},
 				{
 					"id": "item-3",
@@ -679,7 +724,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				},
 				{
 					"id": "item-4",
@@ -692,7 +738,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				},
 				{
 					"id": "item-5",
@@ -705,7 +752,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				}
 			]
 		}
@@ -727,7 +775,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				},
 				{
 					"id": "item-2",
@@ -740,7 +789,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				},
 				{
 					"id": "item-3",
@@ -753,7 +803,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				},
 				{
 					"id": "item-4",
@@ -766,7 +817,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				},
 				{
 					"id": "item-5",
@@ -779,7 +831,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				},
 				{
 					"id": "item-6",
@@ -792,7 +845,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				}
 			]
 		}
@@ -815,7 +869,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				},
 				{
 					"id": "item-2",
@@ -828,7 +883,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				},
 				{
 					"id": "item-3",
@@ -841,7 +897,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				},
 				{
 					"id": "item-4",
@@ -854,7 +911,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				}
 			]
 		}
@@ -879,7 +937,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				},
 				{
 					"id": "item-2",
@@ -892,7 +951,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				},
 				{
 					"id": "item-3",
@@ -905,7 +965,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				},
 				{
 					"id": "item-4",
@@ -918,7 +979,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				}
 			]
 		}
@@ -940,7 +1002,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				}
 			]
 		}
@@ -971,7 +1034,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				},
 				{
 					"id": "item-2",
@@ -984,7 +1048,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				},
 				{
 					"id": "item-3",
@@ -997,7 +1062,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				},
 				{
 					"id": "item-4",
@@ -1010,7 +1076,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				}
 			]
 		}
@@ -1046,7 +1113,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				},
 				{
 					"id": "item-2",
@@ -1059,7 +1127,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				},
 				{
 					"id": "item-3",
@@ -1072,7 +1141,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				},
 				{
 					"id": "item-4",
@@ -1085,7 +1155,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				},
 				{
 					"id": "item-5",
@@ -1098,7 +1169,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				},
 				{
 					"id": "item-6",
@@ -1111,7 +1183,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"category": ""
 				}
 			]
 		},
@@ -1136,6 +1209,1524 @@
 			"caption": {
 				"base": {
 					"maxWidth": "16ch"
+				}
+			}
+		}
+	},
+	"panel-one": {
+		"props": {
+			"eyebrow": "The house",
+			"heading": "Rooms, garden and the long table",
+			"lead": "A short sequence of the places guests spend their time. Select a picture to see it full size.",
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:alder-lounge",
+						"alt": "The lounge with a wood stove and tall windows"
+					},
+					"caption": "The lounge, with the wood stove lit from October",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "panel"
+		}
+	},
+	"panel-two": {
+		"props": {
+			"eyebrow": "The house",
+			"heading": "Rooms, garden and the long table",
+			"lead": "A short sequence of the places guests spend their time. Select a picture to see it full size.",
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:alder-lounge",
+						"alt": "The lounge with a wood stove and tall windows"
+					},
+					"caption": "The lounge, with the wood stove lit from October",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": ""
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:alder-dining",
+						"alt": "The breakfast room with a long oak table"
+					},
+					"caption": "Breakfast is served at the long oak table",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "panel"
+		}
+	},
+	"panel-three": {
+		"props": {
+			"eyebrow": "The house",
+			"heading": "Rooms, garden and the long table",
+			"lead": "A short sequence of the places guests spend their time. Select a picture to see it full size.",
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:alder-lounge",
+						"alt": "The lounge with a wood stove and tall windows"
+					},
+					"caption": "The lounge, with the wood stove lit from October",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": ""
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:alder-dining",
+						"alt": "The breakfast room with a long oak table"
+					},
+					"caption": "Breakfast is served at the long oak table",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": ""
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "The walled garden"
+					},
+					"caption": "The walled garden, behind the house",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "panel"
+		}
+	},
+	"panel-nine": {
+		"props": {
+			"eyebrow": "The house",
+			"heading": "Rooms, garden and the long table",
+			"lead": "A short sequence of the places guests spend their time. Select a picture to see it full size.",
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:alder-lounge",
+						"alt": "The lounge with a wood stove and tall windows"
+					},
+					"caption": "The lounge, with the wood stove lit from October",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": ""
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:alder-dining",
+						"alt": "The breakfast room with a long oak table"
+					},
+					"caption": "Breakfast is served at the long oak table",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": ""
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "The walled garden"
+					},
+					"caption": "The walled garden, behind the house",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": ""
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:alder-valley-1",
+						"alt": "The Valley Room bed"
+					},
+					"caption": "Valley Room",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": ""
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": "@media:alder-loft-1",
+						"alt": "The Loft Suite under exposed beams"
+					},
+					"caption": "Loft Suite",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": ""
+				},
+				{
+					"id": "item-6",
+					"image": {
+						"assetId": "@media:alder-garden-room-2",
+						"alt": "A small terrace outside the Garden Room"
+					},
+					"caption": "Garden Room terrace",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": ""
+				},
+				{
+					"id": "item-7",
+					"image": {
+						"assetId": "@media:alder-gatehouse-1",
+						"alt": "The Gatehouse Room"
+					},
+					"caption": "Gatehouse Room",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": ""
+				},
+				{
+					"id": "item-8",
+					"image": {
+						"assetId": "@media:alder-valley-3",
+						"alt": "The Valley Room bathroom"
+					},
+					"caption": "Valley Room bathroom",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": ""
+				},
+				{
+					"id": "item-9",
+					"image": {
+						"assetId": "@media:alder-loft-3",
+						"alt": "The Loft Suite bathroom"
+					},
+					"caption": "Loft Suite bathroom",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "panel"
+		}
+	},
+	"categories": {
+		"props": {
+			"eyebrow": "The house",
+			"heading": "Rooms, garden and the long table",
+			"lead": "A short sequence of the places guests spend their time. Select a picture to see it full size.",
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:alder-lounge",
+						"alt": "The lounge with a wood stove and tall windows"
+					},
+					"caption": "The lounge, with the wood stove lit from October",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": "Downstairs"
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:alder-dining",
+						"alt": "The breakfast room with a long oak table"
+					},
+					"caption": "Breakfast is served at the long oak table",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": "Downstairs"
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "The walled garden"
+					},
+					"caption": "The walled garden, behind the house",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": "Outside"
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:alder-valley-1",
+						"alt": "The Valley Room bed"
+					},
+					"caption": "Valley Room",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": "Bedrooms"
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": "@media:alder-loft-1",
+						"alt": "The Loft Suite under exposed beams"
+					},
+					"caption": "Loft Suite",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": "Bedrooms"
+				},
+				{
+					"id": "item-6",
+					"image": {
+						"assetId": "@media:alder-garden-room-2",
+						"alt": "A small terrace outside the Garden Room"
+					},
+					"caption": "Garden Room terrace",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": "Outside"
+				}
+			]
+		},
+		"variants": {
+			"layout": "grid",
+			"tone": "default"
+		}
+	},
+	"two-across": {
+		"props": {
+			"eyebrow": "The house",
+			"heading": "Rooms, garden and the long table",
+			"lead": "A short sequence of the places guests spend their time. Select a picture to see it full size.",
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:alder-lounge",
+						"alt": "The lounge with a wood stove and tall windows"
+					},
+					"caption": "The lounge, with the wood stove lit from October",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": "Downstairs"
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:alder-dining",
+						"alt": "The breakfast room with a long oak table"
+					},
+					"caption": "Breakfast is served at the long oak table",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": "Downstairs"
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "The walled garden"
+					},
+					"caption": "The walled garden, behind the house",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": "Outside"
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:alder-valley-1",
+						"alt": "The Valley Room bed"
+					},
+					"caption": "Valley Room",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": "Bedrooms"
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": "@media:alder-loft-1",
+						"alt": "The Loft Suite under exposed beams"
+					},
+					"caption": "Loft Suite",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": "Bedrooms"
+				},
+				{
+					"id": "item-6",
+					"image": {
+						"assetId": "@media:alder-garden-room-2",
+						"alt": "A small terrace outside the Garden Room"
+					},
+					"caption": "Garden Room terrace",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": "Outside"
+				}
+			],
+			"columns": "two",
+			"imageEntrance": "settle"
+		},
+		"variants": {
+			"layout": "grid",
+			"tone": "muted"
+		}
+	},
+	"unfiltered": {
+		"props": {
+			"eyebrow": "The house",
+			"heading": "Rooms, garden and the long table",
+			"lead": "A short sequence of the places guests spend their time. Select a picture to see it full size.",
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:alder-lounge",
+						"alt": "The lounge with a wood stove and tall windows"
+					},
+					"caption": "The lounge, with the wood stove lit from October",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": "Downstairs"
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:alder-dining",
+						"alt": "The breakfast room with a long oak table"
+					},
+					"caption": "Breakfast is served at the long oak table",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": "Downstairs"
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "The walled garden"
+					},
+					"caption": "The walled garden, behind the house",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": "Outside"
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:alder-valley-1",
+						"alt": "The Valley Room bed"
+					},
+					"caption": "Valley Room",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": "Bedrooms"
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": "@media:alder-loft-1",
+						"alt": "The Loft Suite under exposed beams"
+					},
+					"caption": "Loft Suite",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": "Bedrooms"
+				},
+				{
+					"id": "item-6",
+					"image": {
+						"assetId": "@media:alder-garden-room-2",
+						"alt": "A small terrace outside the Garden Room"
+					},
+					"caption": "Garden Room terrace",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": "Outside"
+				}
+			],
+			"columns": "four",
+			"filterByCategory": false
+		},
+		"variants": {
+			"layout": "grid",
+			"tone": "inverse"
+		}
+	},
+	"captions-in-viewer": {
+		"props": {
+			"eyebrow": "The house",
+			"heading": "Rooms, garden and the long table",
+			"lead": "A short sequence of the places guests spend their time. Select a picture to see it full size.",
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:alder-lounge",
+						"alt": "The lounge with a wood stove and tall windows"
+					},
+					"caption": "The lounge, with the wood stove lit from October",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": "Downstairs"
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:alder-dining",
+						"alt": "The breakfast room with a long oak table"
+					},
+					"caption": "Breakfast is served at the long oak table",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": "Downstairs"
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "The walled garden"
+					},
+					"caption": "The walled garden, behind the house",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": "Outside"
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:alder-valley-1",
+						"alt": "The Valley Room bed"
+					},
+					"caption": "Valley Room",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": "Bedrooms"
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": "@media:alder-loft-1",
+						"alt": "The Loft Suite under exposed beams"
+					},
+					"caption": "Loft Suite",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": "Bedrooms"
+				},
+				{
+					"id": "item-6",
+					"image": {
+						"assetId": "@media:alder-garden-room-2",
+						"alt": "A small terrace outside the Garden Room"
+					},
+					"caption": "Garden Room terrace",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": "Outside"
+				}
+			],
+			"showCaptions": false
+		},
+		"variants": {
+			"layout": "grid",
+			"tone": "inverse"
+		}
+	},
+	"plans": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Plans",
+			"lead": "",
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:sr-plan-a",
+						"alt": "Quay One floorplan, not to scale"
+					},
+					"caption": "Quay One",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": ""
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:sr-plan-b",
+						"alt": "Quay Two floorplan, not to scale"
+					},
+					"caption": "Quay Two",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": ""
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:sr-plan-c",
+						"alt": "Terrace Three floorplan, not to scale"
+					},
+					"caption": "Terrace Three",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": ""
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:sr-plan-d",
+						"alt": "Roof Four floorplan, not to scale"
+					},
+					"caption": "Roof Four",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": ""
+				}
+			],
+			"columns": "two",
+			"fitPictures": true
+		},
+		"variants": {
+			"layout": "grid",
+			"tone": "default"
+		}
+	},
+	"max-items": {
+		"props": {
+			"eyebrow": "The house",
+			"heading": "Rooms, garden and the long table",
+			"lead": "A short sequence of the places guests spend their time. Select a picture to see it full size.",
+			"images": [
+				{
+					"id": "g0",
+					"image": {
+						"assetId": "@media:alder-lounge",
+						"alt": "The lounge with a wood stove and tall windows"
+					},
+					"caption": "View 1",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": "Downstairs"
+				},
+				{
+					"id": "g1",
+					"image": {
+						"assetId": "@media:alder-dining",
+						"alt": "The breakfast room with a long oak table"
+					},
+					"caption": "View 2",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": "Downstairs"
+				},
+				{
+					"id": "g2",
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "The walled garden"
+					},
+					"caption": "View 3",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": "Outside"
+				},
+				{
+					"id": "g3",
+					"image": {
+						"assetId": "@media:alder-valley-1",
+						"alt": "The Valley Room bed"
+					},
+					"caption": "View 4",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": "Bedrooms"
+				},
+				{
+					"id": "g4",
+					"image": {
+						"assetId": "@media:alder-loft-1",
+						"alt": "The Loft Suite under exposed beams"
+					},
+					"caption": "View 5",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": "Bedrooms"
+				},
+				{
+					"id": "g5",
+					"image": {
+						"assetId": "@media:alder-garden-room-2",
+						"alt": "A small terrace outside the Garden Room"
+					},
+					"caption": "View 6",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": "Outside"
+				},
+				{
+					"id": "g6",
+					"image": {
+						"assetId": "@media:alder-lounge",
+						"alt": "The lounge with a wood stove and tall windows"
+					},
+					"caption": "View 7",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": "Downstairs"
+				},
+				{
+					"id": "g7",
+					"image": {
+						"assetId": "@media:alder-dining",
+						"alt": "The breakfast room with a long oak table"
+					},
+					"caption": "View 8",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": "Downstairs"
+				},
+				{
+					"id": "g8",
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "The walled garden"
+					},
+					"caption": "View 9",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": "Outside"
+				},
+				{
+					"id": "g9",
+					"image": {
+						"assetId": "@media:alder-valley-1",
+						"alt": "The Valley Room bed"
+					},
+					"caption": "View 10",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": "Bedrooms"
+				},
+				{
+					"id": "g10",
+					"image": {
+						"assetId": "@media:alder-loft-1",
+						"alt": "The Loft Suite under exposed beams"
+					},
+					"caption": "View 11",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": "Bedrooms"
+				},
+				{
+					"id": "g11",
+					"image": {
+						"assetId": "@media:alder-garden-room-2",
+						"alt": "A small terrace outside the Garden Room"
+					},
+					"caption": "View 12",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": "Outside"
+				},
+				{
+					"id": "g12",
+					"image": {
+						"assetId": "@media:alder-lounge",
+						"alt": "The lounge with a wood stove and tall windows"
+					},
+					"caption": "View 13",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": "Downstairs"
+				},
+				{
+					"id": "g13",
+					"image": {
+						"assetId": "@media:alder-dining",
+						"alt": "The breakfast room with a long oak table"
+					},
+					"caption": "View 14",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": "Downstairs"
+				},
+				{
+					"id": "g14",
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "The walled garden"
+					},
+					"caption": "View 15",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": "Outside"
+				},
+				{
+					"id": "g15",
+					"image": {
+						"assetId": "@media:alder-valley-1",
+						"alt": "The Valley Room bed"
+					},
+					"caption": "View 16",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": "Bedrooms"
+				},
+				{
+					"id": "g16",
+					"image": {
+						"assetId": "@media:alder-loft-1",
+						"alt": "The Loft Suite under exposed beams"
+					},
+					"caption": "View 17",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": "Bedrooms"
+				},
+				{
+					"id": "g17",
+					"image": {
+						"assetId": "@media:alder-garden-room-2",
+						"alt": "A small terrace outside the Garden Room"
+					},
+					"caption": "View 18",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": "Outside"
+				},
+				{
+					"id": "g18",
+					"image": {
+						"assetId": "@media:alder-lounge",
+						"alt": "The lounge with a wood stove and tall windows"
+					},
+					"caption": "View 19",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": "Downstairs"
+				},
+				{
+					"id": "g19",
+					"image": {
+						"assetId": "@media:alder-dining",
+						"alt": "The breakfast room with a long oak table"
+					},
+					"caption": "View 20",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": "Downstairs"
+				},
+				{
+					"id": "g20",
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "The walled garden"
+					},
+					"caption": "View 21",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": "Outside"
+				},
+				{
+					"id": "g21",
+					"image": {
+						"assetId": "@media:alder-valley-1",
+						"alt": "The Valley Room bed"
+					},
+					"caption": "View 22",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": "Bedrooms"
+				},
+				{
+					"id": "g22",
+					"image": {
+						"assetId": "@media:alder-loft-1",
+						"alt": "The Loft Suite under exposed beams"
+					},
+					"caption": "View 23",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": "Bedrooms"
+				},
+				{
+					"id": "g23",
+					"image": {
+						"assetId": "@media:alder-garden-room-2",
+						"alt": "A small terrace outside the Garden Room"
+					},
+					"caption": "View 24",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": "Outside"
+				}
+			],
+			"columns": "four"
+		},
+		"variants": {
+			"layout": "grid",
+			"tone": "default"
+		}
+	},
+	"mixed": {
+		"props": {
+			"eyebrow": "The house",
+			"heading": "Rooms, garden and the long table",
+			"lead": "",
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:alder-lounge",
+						"alt": "The lounge with a wood stove and tall windows"
+					},
+					"caption": "The lounge, with the wood stove lit from October",
+					"action": "link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					},
+					"category": "Downstairs"
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:alder-dining",
+						"alt": "The breakfast room with a long oak table"
+					},
+					"caption": "Breakfast is served at the long oak table",
+					"action": "none",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": "Downstairs"
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "The walled garden"
+					},
+					"caption": "The walled garden, behind the house",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": "Outside"
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:alder-valley-1",
+						"alt": "The Valley Room bed"
+					},
+					"caption": "Valley Room",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": "  outside "
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Loft Suite",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": "Bedrooms"
+				},
+				{
+					"id": "item-6",
+					"image": {
+						"assetId": "@media:alder-garden-room-2",
+						"alt": "",
+						"decorative": true
+					},
+					"caption": "",
+					"action": "link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					},
+					"category": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "grid",
+			"tone": "default"
+		}
+	},
+	"one-filter": {
+		"props": {
+			"eyebrow": "The house",
+			"heading": "Rooms, garden and the long table",
+			"lead": "A short sequence of the places guests spend their time. Select a picture to see it full size.",
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:alder-lounge",
+						"alt": "The lounge with a wood stove and tall windows"
+					},
+					"caption": "The lounge, with the wood stove lit from October",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": "TheOneBedroomAtTheEndOfTheHallwayWithTheLargeWindow"
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:alder-dining",
+						"alt": "The breakfast room with a long oak table"
+					},
+					"caption": "Breakfast is served at the long oak table",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": "Downstairs"
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "The walled garden"
+					},
+					"caption": "The walled garden, behind the house",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "grid",
+			"tone": "default"
+		}
+	},
+	"one-grid-picture": {
+		"props": {
+			"eyebrow": "The house",
+			"heading": "Rooms, garden and the long table",
+			"lead": "A short sequence of the places guests spend their time. Select a picture to see it full size.",
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:alder-lounge",
+						"alt": "The lounge with a wood stove and tall windows"
+					},
+					"caption": "The lounge, with the wood stove lit from October",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": "Downstairs"
+				}
+			]
+		},
+		"variants": {
+			"layout": "grid",
+			"tone": "default"
+		}
+	},
+	"empty-with-title": {
+		"props": {
+			"heading": "Photographs",
+			"headingLevel": "h1",
+			"images": []
+		},
+		"variants": {
+			"layout": "panel"
+		}
+	},
+	"grid-rtl": {
+		"props": {
+			"eyebrow": "",
+			"heading": "صور المنزل",
+			"lead": "",
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:alder-lounge",
+						"alt": "The lounge with a wood stove and tall windows"
+					},
+					"caption": "غرفة الجلوس",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": "الغرف"
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:alder-dining",
+						"alt": "The breakfast room with a long oak table"
+					},
+					"caption": "غرفة الإفطار",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": "الغرف"
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "The walled garden"
+					},
+					"caption": "الحديقة",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": "الحديقة"
+				}
+			]
+		},
+		"variants": {
+			"layout": "grid",
+			"tone": "default"
+		},
+		"lang": "ar"
+	},
+	"headingShare-min": {
+		"props": {
+			"eyebrow": "The house",
+			"heading": "Rooms, garden and the long table",
+			"lead": "A short sequence of the places guests spend their time. Select a picture to see it full size.",
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:alder-lounge",
+						"alt": "The lounge with a wood stove and tall windows"
+					},
+					"caption": "The lounge, with the wood stove lit from October",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": ""
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:alder-dining",
+						"alt": "The breakfast room with a long oak table"
+					},
+					"caption": "Breakfast is served at the long oak table",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": ""
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "The walled garden"
+					},
+					"caption": "The walled garden, behind the house",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": ""
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:alder-valley-1",
+						"alt": "The Valley Room bed"
+					},
+					"caption": "Valley Room",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": ""
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": "@media:alder-loft-1",
+						"alt": "The Loft Suite under exposed beams"
+					},
+					"caption": "Loft Suite",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": ""
+				},
+				{
+					"id": "item-6",
+					"image": {
+						"assetId": "@media:alder-garden-room-2",
+						"alt": "A small terrace outside the Garden Room"
+					},
+					"caption": "Garden Room terrace",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": ""
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 3
+				}
+			}
+		}
+	},
+	"headingShare-max": {
+		"props": {
+			"eyebrow": "The house",
+			"heading": "Rooms, garden and the long table",
+			"lead": "A short sequence of the places guests spend their time. Select a picture to see it full size.",
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:alder-lounge",
+						"alt": "The lounge with a wood stove and tall windows"
+					},
+					"caption": "The lounge, with the wood stove lit from October",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": ""
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:alder-dining",
+						"alt": "The breakfast room with a long oak table"
+					},
+					"caption": "Breakfast is served at the long oak table",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": ""
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "The walled garden"
+					},
+					"caption": "The walled garden, behind the house",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": ""
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:alder-valley-1",
+						"alt": "The Valley Room bed"
+					},
+					"caption": "Valley Room",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": ""
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": "@media:alder-loft-1",
+						"alt": "The Loft Suite under exposed beams"
+					},
+					"caption": "Loft Suite",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": ""
+				},
+				{
+					"id": "item-6",
+					"image": {
+						"assetId": "@media:alder-garden-room-2",
+						"alt": "A small terrace outside the Garden Room"
+					},
+					"caption": "Garden Room terrace",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"category": ""
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 6
 				}
 			}
 		}

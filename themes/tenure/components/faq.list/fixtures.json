@@ -283,25 +283,31 @@
 			"items": [
 				{
 					"id": "item-1",
-					"question": "First question?",
+					"question": "What are we agreeing to by meeting you?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two that answers the first question."
+									"text": "Only a conversation. We will set out what we could do, who would do it and what it would cost. You can decide in your own time."
 								}
 							]
 						}
 					]
 				}
-			]
+			],
+			"openFirst": true
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "default"
 		}
 	},
 	"empty": {
 		"props": {
-			"eyebrow": "",
+			"heading": "",
 			"lead": "",
+			"eyebrow": "",
 			"items": []
 		}
 	},
@@ -322,6 +328,940 @@
 		"props": {},
 		"variants": {
 			"layout": "open"
+		}
+	},
+	"heading-only": {
+		"props": {
+			"eyebrow": "",
+			"lead": "",
+			"items": []
+		}
+	},
+	"no-heading": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"numbered": true,
+			"openFirst": true,
+			"items": [
+				{
+					"id": "item-1",
+					"question": "What are we agreeing to by meeting you?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Only a conversation. We will set out what we could do, who would do it and what it would cost. You can decide in your own time."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "Can we bring someone along?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Tell us when you book so we can set a place for them or include them on the call."
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "sheet"
+		}
+	},
+	"partial-pairs": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"question": "A heading without an answer",
+					"answer": []
+				},
+				{
+					"id": "item-2",
+					"question": "",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Missing its heading."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3",
+					"question": "  ",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "No title."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3",
+					"question": "What papers do we need?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Bring the letter or statement that prompted your question, if you have it. We can ask for the rest later."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-5",
+					"question": "A blank answer",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "  "
+								}
+							]
+						}
+					]
+				}
+			],
+			"numbered": true,
+			"openFirst": true
+		}
+	},
+	"several-open": {
+		"props": {
+			"openFirst": true,
+			"pinHeading": false
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"one-at-a-time": {
+		"props": {
+			"openFirst": true,
+			"oneAtATime": true,
+			"numbered": true,
+			"items": [
+				{
+					"id": "item-1",
+					"question": "What are we agreeing to by meeting you?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Only a conversation. We will set out what we could do, who would do it and what it would cost. You can decide in your own time."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "Can we bring someone along?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Tell us when you book so we can set a place for them or include them on the call."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3",
+					"question": "What papers do we need?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Bring the letter or statement that prompted your question, if you have it. We can ask for the rest later."
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"linked-answer": {
+		"props": {
+			"openFirst": true,
+			"items": [
+				{
+					"id": "item-1",
+					"question": "How can we prepare?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Write a list of questions, or "
+								},
+								{
+									"text": "read the guide to a first meeting",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/guide"
+									}
+								},
+								{
+									"text": " together."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "Can we bring someone along?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Tell us when you book so we can set a place for them or include them on the call."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3",
+					"question": "What papers do we need?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Bring the letter or statement that prompted your question, if you have it. We can ask for the rest later."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"ledger": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"question": "What are we agreeing to by meeting you?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Only a conversation. We will set out what we could do, who would do it and what it would cost. You can decide in your own time."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "Can we bring someone along?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Tell us when you book so we can set a place for them or include them on the call."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3",
+					"question": "What papers do we need?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Bring the letter or statement that prompted your question, if you have it. We can ask for the rest later."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-4",
+					"question": "Who would write our plan?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The planner you meet first will write it. A colleague will check the figures before we go through the plan together."
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"layout": "ledger",
+			"tone": "sheet"
+		}
+	},
+	"short-ledger": {
+		"props": {
+			"items": [
+				{
+					"id": "item-2",
+					"question": "Can we bring someone along?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Tell us when you book so we can set a place for them or include them on the call."
+								}
+							]
+						}
+					]
+				}
+			],
+			"numbered": false
+		},
+		"variants": {
+			"layout": "ledger",
+			"tone": "muted"
+		}
+	},
+	"two-open": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"question": "What are we agreeing to by meeting you?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Only a conversation. We will set out what we could do, who would do it and what it would cost. You can decide in your own time."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "Can we bring someone along?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Tell us when you book so we can set a place for them or include them on the call."
+								}
+							]
+						}
+					]
+				}
+			],
+			"numbered": true
+		},
+		"variants": {
+			"layout": "open",
+			"tone": "inverse"
+		}
+	},
+	"one-long-word": {
+		"props": {
+			"lead": "",
+			"openFirst": true,
+			"items": [
+				{
+					"id": "item-1",
+					"question": "WhichdocumentswouldyoulikemetobringWhichdocumentswouldyoulikemetobringWhichdocumentswouldyoulikemetobringWhichdocumentswouldyoulikemetobringWhichdocumentswouldyoulikemetobring?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "recentstatementsandpensionsummariesrecentstatementsandpensionsummariesrecentstatementsandpensionsummariesrecentstatementsandpensionsummariesrecentstatementsandpensionsummariesrecentstatementsandpensionsummaries"
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"maximum": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"question": "Before you come. What are we agreeing to by meeting you?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Only a conversation. We will set out what we could do, who would do it and what it would cost. You can decide in your own time."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "Before you come. Can we bring someone along?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Tell us when you book so we can set a place for them or include them on the call."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3",
+					"question": "Before you come. What papers do we need?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Bring the letter or statement that prompted your question, if you have it. We can ask for the rest later."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-4",
+					"question": "Before you come. Who would write our plan?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The planner you meet first will write it. A colleague will check the figures before we go through the plan together."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-5",
+					"question": "Before you come. How do we pay?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We agree a fixed fee with you before we start. If you want us to review the plan every year, we will quote for that separately."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-6",
+					"question": "At the office. What are we agreeing to by meeting you?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Only a conversation. We will set out what we could do, who would do it and what it would cost. You can decide in your own time."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-7",
+					"question": "At the office. Can we bring someone along?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Tell us when you book so we can set a place for them or include them on the call."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-8",
+					"question": "At the office. What papers do we need?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Bring the letter or statement that prompted your question, if you have it. We can ask for the rest later."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-9",
+					"question": "At the office. Who would write our plan?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The planner you meet first will write it. A colleague will check the figures before we go through the plan together."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-10",
+					"question": "At the office. How do we pay?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We agree a fixed fee with you before we start. If you want us to review the plan every year, we will quote for that separately."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-11",
+					"question": "On the phone. What are we agreeing to by meeting you?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Only a conversation. We will set out what we could do, who would do it and what it would cost. You can decide in your own time."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-12",
+					"question": "On the phone. Can we bring someone along?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Tell us when you book so we can set a place for them or include them on the call."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-13",
+					"question": "On the phone. What papers do we need?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Bring the letter or statement that prompted your question, if you have it. We can ask for the rest later."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-14",
+					"question": "On the phone. Who would write our plan?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The planner you meet first will write it. A colleague will check the figures before we go through the plan together."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-15",
+					"question": "On the phone. How do we pay?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We agree a fixed fee with you before we start. If you want us to review the plan every year, we will quote for that separately."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-16",
+					"question": "Your papers. What are we agreeing to by meeting you?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Only a conversation. We will set out what we could do, who would do it and what it would cost. You can decide in your own time."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-17",
+					"question": "Your papers. Can we bring someone along?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Tell us when you book so we can set a place for them or include them on the call."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-18",
+					"question": "Your papers. What papers do we need?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Bring the letter or statement that prompted your question, if you have it. We can ask for the rest later."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-19",
+					"question": "Your papers. Who would write our plan?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The planner you meet first will write it. A colleague will check the figures before we go through the plan together."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-20",
+					"question": "Your papers. How do we pay?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We agree a fixed fee with you before we start. If you want us to review the plan every year, we will quote for that separately."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-21",
+					"question": "The plan. What are we agreeing to by meeting you?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Only a conversation. We will set out what we could do, who would do it and what it would cost. You can decide in your own time."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-22",
+					"question": "The plan. Can we bring someone along?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Tell us when you book so we can set a place for them or include them on the call."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-23",
+					"question": "The plan. What papers do we need?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Bring the letter or statement that prompted your question, if you have it. We can ask for the rest later."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-24",
+					"question": "The plan. Who would write our plan?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The planner you meet first will write it. A colleague will check the figures before we go through the plan together."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-25",
+					"question": "The plan. How do we pay?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We agree a fixed fee with you before we start. If you want us to review the plan every year, we will quote for that separately."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-26",
+					"question": "Our reviews. What are we agreeing to by meeting you?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Only a conversation. We will set out what we could do, who would do it and what it would cost. You can decide in your own time."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-27",
+					"question": "Our reviews. Can we bring someone along?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Tell us when you book so we can set a place for them or include them on the call."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-28",
+					"question": "Our reviews. What papers do we need?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Bring the letter or statement that prompted your question, if you have it. We can ask for the rest later."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-29",
+					"question": "Our reviews. Who would write our plan?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The planner you meet first will write it. A colleague will check the figures before we go through the plan together."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-30",
+					"question": "Our reviews. How do we pay?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We agree a fixed fee with you before we start. If you want us to review the plan every year, we will quote for that separately."
+								}
+							]
+						}
+					]
+				}
+			],
+			"numbered": true,
+			"oneAtATime": true
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "أسئلة شائعة",
+			"heading": "قبل الموعد الأول",
+			"lead": "إذا لم تجد جواباً، اتصل بنا وسنجيب عن أسئلتك.",
+			"items": [
+				{
+					"id": "item-1",
+					"question": "هل يمكنني إحضار أحد أفراد العائلة؟",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "نعم، أخبرنا مسبقاً لكي نعدّ مكاناً له في المكتب."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "ما هي الأوراق التي أحضرها معي؟",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "يكفي أن تحضر الرسالة التي دفعتك للاتصال بنا."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3",
+					"question": "كيف يتم تحديد الأتعاب؟",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "نتّفق معك على المبلغ كتابة قبل أن نبدأ."
+								}
+							]
+						}
+					]
+				}
+			],
+			"numbered": true,
+			"oneAtATime": true,
+			"openFirst": true
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"arabic-ledger": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "أسئلة شائعة",
+			"heading": "قبل الموعد الأول",
+			"lead": "إذا لم تجد جواباً، اتصل بنا وسنجيب عن أسئلتك.",
+			"items": [
+				{
+					"id": "item-1",
+					"question": "هل يمكنني إحضار أحد أفراد العائلة؟",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "نعم، أخبرنا مسبقاً لكي نعدّ مكاناً له في المكتب."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "ما هي الأوراق التي أحضرها معي؟",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "يكفي أن تحضر الرسالة التي دفعتك للاتصال بنا."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3",
+					"question": "كيف يتم تحديد الأتعاب؟",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "نتّفق معك على المبلغ كتابة قبل أن نبدأ."
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"layout": "ledger",
+			"tone": "default"
 		}
 	}
 }

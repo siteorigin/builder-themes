@@ -2,7 +2,7 @@
 	"componentId": "shop.collection-filters",
 	"contractVersion": 1,
 	"name": "Collection filters",
-	"description": "Sorting and Shopify’s own filters, with their counts, for the Product grid section it is in.",
+	"description": "Sort products and filter by availability, price and the groups supplied by Shopify. Place inside a Product grid that shows a collection.",
 	"category": "commerce",
 	"tags": [
 		"shop",
@@ -37,7 +37,9 @@
 				"radius",
 				"shadow",
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"color",
+				"maxWidth"
 			]
 		},
 		"filters": {
@@ -92,6 +94,21 @@
 				"paddingInline",
 				"minHeight"
 			]
+		}
+	},
+	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Along a line"
+				},
+				"stacked": {
+					"label": "Stacked groups"
+				}
+			}
 		}
 	}
 }

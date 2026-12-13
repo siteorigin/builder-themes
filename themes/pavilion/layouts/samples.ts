@@ -41,16 +41,12 @@ export const SPEAKERS = [
   { name: 'Priya Nair', role: 'Accessibility adviser', bio: 'Leads the workshop on welcoming everybody.' }
 ].map((person) => ({ portrait: { assetId: null, alt: '' }, link: NO_LINK, ...person }));
 
-/** What each way of paying covers, beside the component's own names for them. No amount is invented: each one asks. */
-const PLAN_WORDS = [
-  { description: 'For trying one session before you decide.', items: ['One session of your choice', 'Materials and refreshments', 'No commitment afterwards'] },
-  { description: 'For coming every week at the same time.', items: ['A place at every session', 'Materials and refreshments', 'A missed week can be moved', 'First choice of next term’s times'] },
-  { description: 'For schools, clubs and workplaces.', items: ['A session for your group alone', 'A time that suits you', 'Here or at your place'] }
-];
-export const planWords = (index: number) => {
-  const plan = PLAN_WORDS[index];
-  return plan ? { price: 'Ask us', period: '', description: plan.description, features: [{ type: 'check', items: plan.items.map((text) => [{ text }]) }] } : {};
-};
-
 export const faq = (...qa: Array<[string, string]>) => qa.map(([question, answer]) => ({ question, answer: [answer] }));
 
+
+/** The fees depend on the owner. The sample gives visitors enough to ask for a useful quote. */
+export const feeQuestions = () => faq(
+  ['What does the fee cover?', 'A place at the workbench, tools and materials for the session. If you have a particular project in mind, tell us what you want to make.'],
+  ['What do you need for a group quote?', 'Send the size of your group, the dates you can come and an idea of the project. We’ll work out what materials you need.'],
+  ['How do I pay?', 'Ask us for the current fee, how to pay and what happens if you need to change your dates before you book.']
+);

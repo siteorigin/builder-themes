@@ -2,7 +2,7 @@
   "componentId": "block.facts",
   "contractVersion": 1,
   "name": "Key facts",
-  "description": "Labels and their values as a list, such as opening hours, a course’s details or what a service includes, each value optionally a link. Set with the labels beside the values, above them, or as a grid of pairs. A block: it goes inside a column, a grid cell or a component’s slot.",
+  "description": "A ruled fact sheet for a book, event or episode. Keep labels next to their values, stack them, or arrange the pairs in a grid.",
   "category": "content",
   "tags": [
     "facts",
@@ -64,8 +64,9 @@
           "type": "string",
           "label": "Label",
           "default": "Label",
-          "required": true,
-          "sampleDefault": true
+          "sampleDefault": true,
+          "description": "A fact appears when you give it a label.",
+          "maxLength": 110
         },
         "value": {
           "type": "string",
@@ -124,14 +125,28 @@
       ],
       "max": 16,
       "titleField": "label",
-      "min": 1,
       "sampleDefault": true
+    },
+    "missingValue": {
+      "type": "string",
+      "label": "Missing value",
+      "default": "—",
+      "description": "Shown when a labelled row has no value, for example “To be confirmed”.",
+      "maxLength": 85
+    },
+    "note": {
+      "type": "string",
+      "label": "Note",
+      "default": "",
+      "multiline": true,
+      "maxLength": 300
     }
   },
   "copyFields": [
     "heading",
     "items.label",
-    "items.value"
+    "items.value",
+    "note"
   ],
   "outline": {
     "root": {
@@ -191,7 +206,9 @@
                           "kind": "text",
                           "id": "md-none",
                           "tag": "span",
-                          "text": "—",
+                          "text": {
+                            "$prop": "missingValue"
+                          },
                           "unless": {
                             "$item": "value"
                           }
@@ -233,11 +250,25 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "when": {
+                    "$item": "label"
+                  }
                 }
               ]
             }
           ]
+        },
+        {
+          "kind": "text",
+          "id": "note",
+          "tag": "p",
+          "text": {
+            "$prop": "note"
+          },
+          "when": {
+            "$prop": "note"
+          }
         }
       ]
     }
@@ -277,12 +308,16 @@
           "css": "--facts-label-share",
           "kind": "number",
           "label": "Label width",
-          "description": "How many fifths of each row its label takes, with the labels beside their values.",
+          "description": "Label width in fifths. In a narrow column the value moves under its label.",
           "min": 1,
-          "max": 4,
+          "max": 3,
           "step": 1,
           "default": 2,
           "presets": [
+            {
+              "value": 1,
+              "label": "Narrow"
+            },
             {
               "value": 2,
               "label": "Standard"
@@ -323,6 +358,15 @@
         "color"
       ],
       "list": "items"
+    },
+    "note": {
+      "nodeId": "note",
+      "label": "Note",
+      "styleControls": [
+        "textStyle",
+        "color",
+        "maxWidth"
+      ]
     }
   },
   "variantAxes": {
@@ -359,5 +403,133 @@
       }
     }
   },
-  "insertAs": "element"
+  "insertAs": "element",
+  "paint": {
+    "tag": "div",
+    "classes": [
+      "facts"
+    ],
+    "part": "root",
+    "rules": {
+      "base": {
+        "background": {
+          "token": "color.background"
+        },
+        "color": {
+          "token": "color.text"
+        }
+      },
+      "tone-muted": {
+        "background": {
+          "token": "color.surface-alt"
+        }
+      },
+      "tone-inverse": {
+        "background": {
+          "token": "color.inverse"
+        },
+        "color": {
+          "token": "color.on-inverse"
+        }
+      }
+    },
+    "children": [
+      {
+        "tag": "h3",
+        "classes": [
+          "facts__heading"
+        ],
+        "part": "heading",
+        "rules": {
+          "base": {
+            "textStyle": "text.h3"
+          }
+        },
+        "text": {
+          "prop": "heading",
+          "tagProp": "headingLevel"
+        }
+      },
+      {
+        "tag": "dl",
+        "classes": [
+          "facts__list"
+        ],
+        "part": "list",
+        "children": [
+          {
+            "tag": "div",
+            "classes": [
+              "facts__row"
+            ],
+            "part": "row",
+            "children": [
+              {
+                "tag": "dt",
+                "classes": [
+                  "facts__label"
+                ],
+                "part": "label",
+                "rules": {
+                  "base": {
+                    "textStyle": "text.small",
+                    "color": {
+                      "token": "color.muted"
+                    }
+                  },
+                  "tone-inverse": {
+                    "color": {
+                      "token": "color.on-inverse"
+                    }
+                  }
+                },
+                "text": {
+                  "field": "label"
+                }
+              },
+              {
+                "tag": "dd",
+                "classes": [
+                  "facts__value"
+                ],
+                "part": "value",
+                "rules": {
+                  "base": {
+                    "textStyle": "text.body"
+                  }
+                },
+                "text": {
+                  "field": "value"
+                }
+              }
+            ],
+            "each": "items"
+          }
+        ]
+      },
+      {
+        "tag": "p",
+        "classes": [
+          "facts__note"
+        ],
+        "part": "note",
+        "rules": {
+          "base": {
+            "textStyle": "text.small",
+            "color": {
+              "token": "color.muted"
+            }
+          },
+          "tone-inverse": {
+            "color": {
+              "token": "color.on-inverse"
+            }
+          }
+        },
+        "text": {
+          "prop": "note"
+        }
+      }
+    ]
+  }
 }

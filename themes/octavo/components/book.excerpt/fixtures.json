@@ -1,0 +1,1614 @@
+{
+	"one-page": {
+		"props": {
+			"pages": [
+				{
+					"id": "leaf-1",
+					"chapter": "One",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The tables came due in October, as they always had. Ines laid the ledger open on the kitchen table and ran her thumb down the margin, where her father had written the same three words for forty years: check it twice."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "She had checked it twice. She had checked it so many times that the numbers had stopped being numbers and become a kind of weather."
+								}
+							]
+						}
+					],
+					"note": ""
+				}
+			],
+			"actionLabel": "Find the book",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/books/the-salt-ledger"
+			}
+		},
+		"variants": {
+			"tone": "cover-3"
+		}
+	},
+	"many-pages": {
+		"props": {
+			"firstPage": 121,
+			"pages": [
+				{
+					"id": "leaf-0",
+					"chapter": "Chapter 1",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We waited for the boat. The man at the window sold us tickets with the day of the week stamped on the back."
+								}
+							]
+						}
+					],
+					"note": "From the harbour notebook, leaf 1."
+				},
+				{
+					"id": "leaf-1",
+					"chapter": "",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We waited for the boat. The man at the window sold us tickets with the day of the week stamped on the back."
+								}
+							]
+						}
+					],
+					"note": "From the harbour notebook, leaf 2."
+				},
+				{
+					"id": "leaf-2",
+					"chapter": "",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We waited for the boat. The man at the window sold us tickets with the day of the week stamped on the back."
+								}
+							]
+						}
+					],
+					"note": "From the harbour notebook, leaf 3."
+				},
+				{
+					"id": "leaf-3",
+					"chapter": "Chapter 2",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We waited for the boat. The man at the window sold us tickets with the day of the week stamped on the back."
+								}
+							]
+						}
+					],
+					"note": "From the harbour notebook, leaf 4."
+				},
+				{
+					"id": "leaf-4",
+					"chapter": "",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We waited for the boat. The man at the window sold us tickets with the day of the week stamped on the back."
+								}
+							]
+						}
+					],
+					"note": "From the harbour notebook, leaf 5."
+				},
+				{
+					"id": "leaf-5",
+					"chapter": "",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We waited for the boat. The man at the window sold us tickets with the day of the week stamped on the back."
+								}
+							]
+						}
+					],
+					"note": "From the harbour notebook, leaf 6."
+				},
+				{
+					"id": "leaf-6",
+					"chapter": "Chapter 3",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We waited for the boat. The man at the window sold us tickets with the day of the week stamped on the back."
+								}
+							]
+						}
+					],
+					"note": "From the harbour notebook, leaf 7."
+				},
+				{
+					"id": "leaf-7",
+					"chapter": "",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We waited for the boat. The man at the window sold us tickets with the day of the week stamped on the back."
+								}
+							]
+						}
+					],
+					"note": "From the harbour notebook, leaf 8."
+				},
+				{
+					"id": "leaf-8",
+					"chapter": "",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We waited for the boat. The man at the window sold us tickets with the day of the week stamped on the back."
+								}
+							]
+						}
+					],
+					"note": "From the harbour notebook, leaf 9."
+				},
+				{
+					"id": "leaf-9",
+					"chapter": "Chapter 4",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We waited for the boat. The man at the window sold us tickets with the day of the week stamped on the back."
+								}
+							]
+						}
+					],
+					"note": "From the harbour notebook, leaf 10."
+				},
+				{
+					"id": "leaf-10",
+					"chapter": "",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We waited for the boat. The man at the window sold us tickets with the day of the week stamped on the back."
+								}
+							]
+						}
+					],
+					"note": "From the harbour notebook, leaf 11."
+				},
+				{
+					"id": "leaf-11",
+					"chapter": "",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We waited for the boat. The man at the window sold us tickets with the day of the week stamped on the back."
+								}
+							]
+						}
+					],
+					"note": "From the harbour notebook, leaf 12."
+				},
+				{
+					"id": "leaf-12",
+					"chapter": "Chapter 5",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We waited for the boat. The man at the window sold us tickets with the day of the week stamped on the back."
+								}
+							]
+						}
+					],
+					"note": "From the harbour notebook, leaf 13."
+				},
+				{
+					"id": "leaf-13",
+					"chapter": "",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We waited for the boat. The man at the window sold us tickets with the day of the week stamped on the back."
+								}
+							]
+						}
+					],
+					"note": "From the harbour notebook, leaf 14."
+				},
+				{
+					"id": "leaf-14",
+					"chapter": "",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We waited for the boat. The man at the window sold us tickets with the day of the week stamped on the back."
+								}
+							]
+						}
+					],
+					"note": "From the harbour notebook, leaf 15."
+				},
+				{
+					"id": "leaf-15",
+					"chapter": "Chapter 6",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We waited for the boat. The man at the window sold us tickets with the day of the week stamped on the back."
+								}
+							]
+						}
+					],
+					"note": "From the harbour notebook, leaf 16."
+				},
+				{
+					"id": "leaf-16",
+					"chapter": "",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We waited for the boat. The man at the window sold us tickets with the day of the week stamped on the back."
+								}
+							]
+						}
+					],
+					"note": "From the harbour notebook, leaf 17."
+				},
+				{
+					"id": "leaf-17",
+					"chapter": "",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We waited for the boat. The man at the window sold us tickets with the day of the week stamped on the back."
+								}
+							]
+						}
+					],
+					"note": "From the harbour notebook, leaf 18."
+				},
+				{
+					"id": "leaf-18",
+					"chapter": "Chapter 7",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We waited for the boat. The man at the window sold us tickets with the day of the week stamped on the back."
+								}
+							]
+						}
+					],
+					"note": "From the harbour notebook, leaf 19."
+				},
+				{
+					"id": "leaf-19",
+					"chapter": "",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We waited for the boat. The man at the window sold us tickets with the day of the week stamped on the back."
+								}
+							]
+						}
+					],
+					"note": "From the harbour notebook, leaf 20."
+				},
+				{
+					"id": "leaf-20",
+					"chapter": "",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We waited for the boat. The man at the window sold us tickets with the day of the week stamped on the back."
+								}
+							]
+						}
+					],
+					"note": "From the harbour notebook, leaf 21."
+				},
+				{
+					"id": "leaf-21",
+					"chapter": "Chapter 8",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We waited for the boat. The man at the window sold us tickets with the day of the week stamped on the back."
+								}
+							]
+						}
+					],
+					"note": "From the harbour notebook, leaf 22."
+				},
+				{
+					"id": "leaf-22",
+					"chapter": "",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We waited for the boat. The man at the window sold us tickets with the day of the week stamped on the back."
+								}
+							]
+						}
+					],
+					"note": "From the harbour notebook, leaf 23."
+				},
+				{
+					"id": "leaf-23",
+					"chapter": "",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We waited for the boat. The man at the window sold us tickets with the day of the week stamped on the back."
+								}
+							]
+						}
+					],
+					"note": "From the harbour notebook, leaf 24."
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"chapter-and-note": {
+		"props": {
+			"firstPage": 37,
+			"pages": [
+				{
+					"id": "leaf-1",
+					"chapter": "One",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The tables came due in October, as they always had. Ines laid the ledger open on the kitchen table and ran her thumb down the margin, where her father had written the same three words for forty years: check it twice."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "She had checked it twice. She had checked it so many times that the numbers had stopped being numbers and become a kind of weather."
+								}
+							]
+						}
+					],
+					"note": "Ines was the fourth keeper of the ledger in her family."
+				},
+				{
+					"id": "leaf-2",
+					"chapter": "",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "“You’ve stopped,” her brother said. He had coal on his hands and did not come in past the door."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "“I’m thinking.”"
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "“You never used to think. You used to copy.”"
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Outside, the boats had begun to lean, the way they did before the mud took them, one after another, as though someone were walking along the harbour and telling them the news."
+								}
+							]
+						}
+					],
+					"note": ""
+				}
+			],
+			"actionLabel": "Find the book",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/books/the-salt-ledger"
+			}
+		},
+		"variants": {
+			"tone": "cover-2"
+		}
+	},
+	"folio-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"runningHead": "",
+			"pages": [
+				{
+					"id": "leaf-1",
+					"chapter": "One",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The tables came due in October, as they always had. Ines laid the ledger open on the kitchen table and ran her thumb down the margin, where her father had written the same three words for forty years: check it twice."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "She had checked it twice. She had checked it so many times that the numbers had stopped being numbers and become a kind of weather."
+								}
+							]
+						}
+					],
+					"note": ""
+				},
+				{
+					"id": "leaf-2",
+					"chapter": "",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "“You’ve stopped,” her brother said. He had coal on his hands and did not come in past the door."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "“I’m thinking.”"
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "“You never used to think. You used to copy.”"
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Outside, the boats had begun to lean, the way they did before the mud took them, one after another, as though someone were walking along the harbour and telling them the news."
+								}
+							]
+						}
+					],
+					"note": ""
+				},
+				{
+					"id": "leaf-3",
+					"chapter": "",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "She wrote the date. She wrote the hour of the high water and blotted it. Then she put the cap back on the pen, turned the ledger round so that he could see the column for himself, and waited."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Her brother came as far as the table. A little coal fell out of his cuff."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "“How long have we got?” he said."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "That was the question. On any other day she could have told him to the minute."
+								}
+							]
+						}
+					],
+					"note": ""
+				}
+			],
+			"firstPage": 9999
+		},
+		"variants": {
+			"tone": "cover"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "A full chapter from the summer edition, with a note by the author",
+			"heading": "The distance from the records office to the end of the pier, measured by the keeper of the harbour keys",
+			"lead": "A novel in three parts with a foreword by the first person to take a sounding on the far side of the bay.",
+			"runningHead": "The winter in which the tables came due and the water went out without a sound",
+			"pages": [
+				{
+					"id": "leaf-1",
+					"chapter": "The family meets in a kitchen above a closed shop on the morning of the first day of October",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The tables came due in October, as they always had. Ines laid the ledger open on the kitchen table and ran her thumb down the margin, where her father had written the same three words for forty years: check it twice."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "She had checked it twice. She had checked it so many times that the numbers had stopped being numbers and become a kind of weather."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "“You’ve stopped,” her brother said. He had coal on his hands and did not come in past the door."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "“I’m thinking.”"
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "“You never used to think. You used to copy.”"
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Outside, the boats had begun to lean, the way they did before the mud took them, one after another, as though someone were walking along the harbour and telling them the news."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "She wrote the date. She wrote the hour of the high water and blotted it. Then she put the cap back on the pen, turned the ledger round so that he could see the column for himself, and waited."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Her brother came as far as the table. A little coal fell out of his cuff."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "“How long have we got?” he said."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "That was the question. On any other day she could have told him to the minute."
+								}
+							]
+						}
+					],
+					"note": "The Aldous family kept the book in an old cupboard at the back of the kitchen. The key was on a red string."
+				},
+				{
+					"id": "leaf-3",
+					"chapter": "",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "She wrote the date. She wrote the hour of the high water and blotted it. Then she put the cap back on the pen, turned the ledger round so that he could see the column for himself, and waited."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Her brother came as far as the table. A little coal fell out of his cuff."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "“How long have we got?” he said."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "That was the question. On any other day she could have told him to the minute."
+								}
+							]
+						}
+					],
+					"note": ""
+				}
+			],
+			"previousLabel": "Go back to the previous page of this chapter",
+			"nextLabel": "Turn to the next page of this chapter",
+			"pageLabel": "Selected page of this preview",
+			"allLabel": "Whole chapter",
+			"actionLabel": "Read about every other book in this series and where to find them",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/books/the-salt-ledger"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"unbroken": {
+		"props": {
+			"heading": "TheWholeLengthOfThePromenadeOnTheLastAfternoonOfTheSummerHoliday",
+			"lead": "TheWholeLengthOfThePromenadeOnTheLastAfternoonOfTheSummerHoliday",
+			"runningHead": "TheWholeLengthOfThePromenadeOnTheLastAfternoonOfTheSummerHoliday",
+			"pages": [
+				{
+					"id": "leaf-1",
+					"chapter": "TheWholeLengthOfThePromenadeOnTheLastAfternoonOfTheSummerHoliday",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "TheWholeLengthOfThePromenadeOnTheLastAfternoonOfTheSummerHoliday"
+								}
+							]
+						}
+					],
+					"note": "TheWholeLengthOfThePromenadeOnTheLastAfternoonOfTheSummerHoliday"
+				},
+				{
+					"id": "leaf-3",
+					"chapter": "",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "She wrote the date. She wrote the hour of the high water and blotted it. Then she put the cap back on the pen, turned the ledger round so that he could see the column for himself, and waited."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Her brother came as far as the table. A little coal fell out of his cuff."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "“How long have we got?” he said."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "That was the question. On any other day she could have told him to the minute."
+								}
+							]
+						}
+					],
+					"note": ""
+				}
+			],
+			"previousLabel": "TheWholeLengthOfThePromenadeOnTheLastAfternoonOfTheSumm",
+			"nextLabel": "TheWholeLengthOfThePromenadeOnTheLastAfternoonOfTheSumm",
+			"pageLabel": "TheWholeLengthOfThePromenadeOnTheLastA",
+			"allLabel": "AllPagesOfTheBook",
+			"actionLabel": "Find the book",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/books/the-salt-ledger"
+			}
+		},
+		"variants": {
+			"layout": "stacked",
+			"tone": "cover"
+		}
+	},
+	"just-the-text": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"runningHead": "",
+			"pages": [
+				{
+					"id": "leaf-1",
+					"chapter": "One",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The tables came due in October, as they always had. Ines laid the ledger open on the kitchen table and ran her thumb down the margin, where her father had written the same three words for forty years: check it twice."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "She had checked it twice. She had checked it so many times that the numbers had stopped being numbers and become a kind of weather."
+								}
+							]
+						}
+					],
+					"note": ""
+				},
+				{
+					"id": "leaf-2",
+					"chapter": "",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "“You’ve stopped,” her brother said. He had coal on his hands and did not come in past the door."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "“I’m thinking.”"
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "“You never used to think. You used to copy.”"
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Outside, the boats had begun to lean, the way they did before the mud took them, one after another, as though someone were walking along the harbour and telling them the news."
+								}
+							]
+						}
+					],
+					"note": ""
+				},
+				{
+					"id": "leaf-3",
+					"chapter": "",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "She wrote the date. She wrote the hour of the high water and blotted it. Then she put the cap back on the pen, turned the ledger round so that he could see the column for himself, and waited."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Her brother came as far as the table. A little coal fell out of his cuff."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "“How long have we got?” he said."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "That was the question. On any other day she could have told him to the minute."
+								}
+							]
+						}
+					],
+					"note": ""
+				}
+			],
+			"showFolios": false,
+			"showBookmark": false
+		},
+		"variants": {
+			"layout": "stacked",
+			"tone": "default",
+			"flow": "continuous"
+		}
+	},
+	"without-header": {
+		"props": {
+			"showFolios": false,
+			"showBookmark": true,
+			"runningHead": ""
+		},
+		"variants": {
+			"tone": "cover-3"
+		}
+	},
+	"no-numbers": {
+		"props": {
+			"showFolios": false
+		},
+		"variants": {
+			"layout": "rail",
+			"flow": "continuous"
+		}
+	},
+	"no-ink": {
+		"props": {
+			"showBookmark": false
+		}
+	},
+	"contrasting-ribbon": {
+		"props": {
+			"showBookmark": true,
+			"bookmarkColor": {
+				"token": "color.accent"
+			}
+		},
+		"variants": {
+			"layout": "stacked",
+			"tone": "cover-2"
+		}
+	},
+	"narrow-measure": {
+		"props": {
+			"eyebrow": "From the chapbook",
+			"heading": "Soundings",
+			"lead": "Two poems by Mara Linden",
+			"runningHead": "Soundings",
+			"pages": [
+				{
+					"id": "leaf-1",
+					"chapter": "First light",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The gulls are back."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Someone has put the kettle on."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The ropes draw tight along the quay."
+								}
+							]
+						}
+					],
+					"note": ""
+				},
+				{
+					"id": "leaf-2",
+					"chapter": "At the slip",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A bowl of brass."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "On the sill, the keys of all the boats"
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "that have yet to come home."
+								}
+							]
+						}
+					],
+					"note": ""
+				}
+			],
+			"indent": false
+		},
+		"variants": {
+			"layout": "stacked",
+			"tone": "cover-3",
+			"flow": "continuous"
+		},
+		"overrides": {
+			"paper": {
+				"base": {
+					"var:measure": 44
+				}
+			}
+		}
+	},
+	"wide-measure": {
+		"props": {
+			"pages": [
+				{
+					"id": "leaf-1",
+					"chapter": "One",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The tables came due in October, as they always had. Ines laid the ledger open on the kitchen table and ran her thumb down the margin, where her father had written the same three words for forty years: check it twice."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "She had checked it twice. She had checked it so many times that the numbers had stopped being numbers and become a kind of weather."
+								}
+							]
+						}
+					],
+					"note": ""
+				},
+				{
+					"id": "leaf-2",
+					"chapter": "",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "“You’ve stopped,” her brother said. He had coal on his hands and did not come in past the door."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "“I’m thinking.”"
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "“You never used to think. You used to copy.”"
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Outside, the boats had begun to lean, the way they did before the mud took them, one after another, as though someone were walking along the harbour and telling them the news."
+								}
+							]
+						}
+					],
+					"note": ""
+				}
+			]
+		},
+		"variants": {
+			"tone": "default"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 3
+				}
+			},
+			"paper": {
+				"base": {
+					"var:measure": 78
+				}
+			}
+		}
+	},
+	"half-and-half": {
+		"props": {
+			"lead": "",
+			"actionLabel": "Find the book",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/books/the-salt-ledger"
+			}
+		},
+		"variants": {
+			"tone": "cover"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 6
+				}
+			}
+		}
+	},
+	"rich-text": {
+		"props": {
+			"pages": [
+				{
+					"id": "leaf-1",
+					"chapter": "One",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Read the story in "
+								},
+								{
+									"text": "the autumn issue",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/issue"
+									}
+								},
+								{
+									"text": "."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The tables came due in October, as they always had. Ines laid the ledger open on the kitchen table and ran her thumb down the margin, where her father had written the same three words for forty years: check it twice."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "She had checked it twice. She had checked it so many times that the numbers had stopped being numbers and become a kind of weather."
+								}
+							]
+						}
+					],
+					"note": ""
+				},
+				{
+					"id": "leaf-2",
+					"chapter": "",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "“You’ve stopped,” her brother said. He had coal on his hands and did not come in past the door."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "“I’m thinking.”"
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "“You never used to think. You used to copy.”"
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Outside, the boats had begun to lean, the way they did before the mud took them, one after another, as though someone were walking along the harbour and telling them the news."
+								}
+							]
+						}
+					],
+					"note": ""
+				}
+			],
+			"indent": false
+		}
+	},
+	"unlinked": {
+		"props": {
+			"actionLabel": "Get a copy",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"no-label": {
+		"props": {
+			"actionLabel": "",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			}
+		}
+	},
+	"missing-pages": {
+		"props": {
+			"pages": [
+				{
+					"id": "leaf-0",
+					"chapter": "Empty",
+					"body": [],
+					"note": ""
+				},
+				{
+					"id": "leaf-1",
+					"chapter": "One",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The tables came due in October, as they always had. Ines laid the ledger open on the kitchen table and ran her thumb down the margin, where her father had written the same three words for forty years: check it twice."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "She had checked it twice. She had checked it so many times that the numbers had stopped being numbers and become a kind of weather."
+								}
+							]
+						}
+					],
+					"note": ""
+				},
+				{
+					"id": "leaf-2",
+					"chapter": "Also absent",
+					"body": [],
+					"note": "Without words"
+				},
+				{
+					"id": "leaf-3",
+					"chapter": "",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "She wrote the date. She wrote the hour of the high water and blotted it. Then she put the cap back on the pen, turned the ledger round so that he could see the column for himself, and waited."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Her brother came as far as the table. A little coal fell out of his cuff."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "“How long have we got?” he said."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "That was the question. On any other day she could have told him to the minute."
+								}
+							]
+						}
+					],
+					"note": ""
+				}
+			]
+		}
+	},
+	"no-excerpt": {
+		"props": {
+			"pages": [],
+			"actionLabel": "Find the book",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/books/the-salt-ledger"
+			}
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"runningHead": "",
+			"pages": []
+		}
+	},
+	"empty-words": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"runningHead": "",
+			"pages": [
+				{
+					"id": "leaf-1",
+					"chapter": "Empty",
+					"body": [],
+					"note": "No text"
+				}
+			]
+		}
+	},
+	"labels-cleared": {
+		"props": {
+			"allLabel": "",
+			"pageLabel": "",
+			"nextLabel": "",
+			"previousLabel": ""
+		}
+	},
+	"right-to-left": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "الفصل الأول",
+			"heading": "سجل الملح",
+			"lead": "رواية لمارا ليندن",
+			"runningHead": "سجل الملح",
+			"pages": [
+				{
+					"id": "leaf-1",
+					"chapter": "الأول",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "فتحت إيناس الدفتر على طاولة المطبخ. كتبت التاريخ ثم توقّفت عن الكتابة."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "كان أخوها واقفاً عند الباب يحمل الفحم."
+								}
+							]
+						}
+					],
+					"note": ""
+				},
+				{
+					"id": "leaf-2",
+					"chapter": "",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "نظرت إلى السفن في المرفأ. كان البحر قد انحسر منذ ساعات."
+								}
+							]
+						}
+					],
+					"note": "من السجل العائلي، تشرين الأول."
+				},
+				{
+					"id": "leaf-3",
+					"chapter": "",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "سألها أخوها كم بقي من الوقت. لم تعرف الإجابة."
+								}
+							]
+						}
+					],
+					"note": ""
+				}
+			],
+			"previousLabel": "السابقة",
+			"nextLabel": "التالية",
+			"allLabel": "جميع الصفحات",
+			"pageLabel": "صفحة",
+			"actionLabel": "عن الكتاب",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			}
+		},
+		"variants": {
+			"layout": "rail",
+			"tone": "cover-2"
+		}
+	},
+	"rtl-scroll": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "الفصل الأول",
+			"heading": "سجل الملح",
+			"lead": "رواية لمارا ليندن",
+			"runningHead": "سجل الملح",
+			"pages": [
+				{
+					"id": "leaf-1",
+					"chapter": "الأول",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "فتحت إيناس الدفتر على طاولة المطبخ. كتبت التاريخ ثم توقّفت عن الكتابة."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "كان أخوها واقفاً عند الباب يحمل الفحم."
+								}
+							]
+						}
+					],
+					"note": ""
+				},
+				{
+					"id": "leaf-2",
+					"chapter": "",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "نظرت إلى السفن في المرفأ. كان البحر قد انحسر منذ ساعات."
+								}
+							]
+						}
+					],
+					"note": "من السجل العائلي، تشرين الأول."
+				},
+				{
+					"id": "leaf-3",
+					"chapter": "",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "سألها أخوها كم بقي من الوقت. لم تعرف الإجابة."
+								}
+							]
+						}
+					],
+					"note": ""
+				}
+			],
+			"previousLabel": "السابقة",
+			"nextLabel": "التالية",
+			"allLabel": "جميع الصفحات",
+			"pageLabel": "صفحة",
+			"actionLabel": "عن الكتاب",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			}
+		},
+		"variants": {
+			"layout": "stacked",
+			"tone": "cover-3",
+			"flow": "continuous"
+		}
+	},
+	"chinese": {
+		"lang": "zh",
+		"props": {
+			"eyebrow": "小说节选",
+			"heading": "港口的潮汐表",
+			"lead": "玛拉·林登",
+			"runningHead": "港口的潮汐表",
+			"pages": [
+				{
+					"id": "leaf-1",
+					"chapter": "第一章",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "十月份到了。伊内斯在厨房的桌上打开账本。她用拇指沿着父亲留下的笔记，一路划到了页面底部。"
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "她已经核对了许多遍。"
+								}
+							]
+						}
+					],
+					"note": ""
+				},
+				{
+					"id": "leaf-2",
+					"chapter": "",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "哥哥站在门口，双手沾满煤灰。"
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "她盖好钢笔。"
+								}
+							]
+						}
+					],
+					"note": ""
+				}
+			],
+			"previousLabel": "上一页",
+			"nextLabel": "下一页",
+			"allLabel": "所有页码",
+			"pageLabel": "页"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	}
+}

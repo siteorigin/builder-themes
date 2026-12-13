@@ -2,7 +2,7 @@
 	"componentId": "cta.banner",
 	"contractVersion": 1,
 	"name": "Call to action",
-	"description": "A closing ask: start-aligned copy, one primary button, a direct line such as a phone or email link, and a line of microcopy saying what happens next. A ruled white panel, the dark band, or the closing band that closes a page above a dark footer.",
+	"description": "Close a page with one clear next step and a note on what to include. Put a direct line or a second button beside the invitation or underneath it. Use the compact layout for a shorter page.",
 	"category": "conversion",
 	"tags": [
 		"cta",
@@ -65,7 +65,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A first conversation takes about forty-five minutes. We listen, ask what we need to, and tell you plainly whether we can help.",
+			"default": "Start with the decision you need to make and when you need to make it. We’ll tell you whether we can help and who would do the work.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -74,7 +74,9 @@
 			"type": "string",
 			"label": "Button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"maxLength": 140,
+			"description": "Choose a destination to show this button."
 		},
 		"primaryLink": {
 			"type": "link",
@@ -87,27 +89,45 @@
 		},
 		"secondaryLabel": {
 			"type": "string",
-			"label": "Direct line label",
+			"label": "Second action label",
 			"default": "",
-			"description": "A quieter second action, shown as a text link: usually a phone number or email address to reach someone directly.",
-			"group": "Actions"
+			"description": "A direct line such as a phone number or a second destination. When it is the only action it becomes the main button.",
+			"group": "Actions",
+			"maxLength": 140
 		},
 		"secondaryLink": {
 			"type": "link",
-			"label": "Direct line destination",
+			"label": "Second action link",
 			"default": {
 				"type": "none",
 				"target": ""
 			},
 			"group": "Actions"
 		},
+		"secondaryStyle": {
+			"type": "enum",
+			"label": "Second action style",
+			"default": "text",
+			"options": [
+				{
+					"value": "text",
+					"label": "Direct line"
+				},
+				{
+					"value": "secondary",
+					"label": "Outline button"
+				}
+			],
+			"group": "Actions"
+		},
 		"note": {
 			"type": "string",
 			"label": "Note",
-			"default": "We reply by the end of the next working day.",
-			"description": "A short line under the actions saying what happens next. Leave it empty to hide it. One line, small shows it on phones and tablets only.",
+			"default": "If you have a deadline, include it in your message.",
+			"description": "A short line under the actions, such as how to prepare or what to expect.",
 			"group": "Actions",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 300
 		}
 	},
 	"copyFields": [
@@ -345,7 +365,7 @@
 		},
 		"link": {
 			"nodeId": "link",
-			"label": "Text link",
+			"label": "Second action",
 			"styleControls": [
 				"textStyle",
 				"fontSize",
@@ -429,12 +449,15 @@
 					"label": "Ruled panel"
 				},
 				"muted": {
-					"label": "Soft band"
+					"label": "Soft background"
 				},
 				"inverse": {
-					"label": "Dark band"
+					"label": "Dark"
 				},
 				"brand": {
+					"label": "Brand"
+				},
+				"close": {
 					"label": "Closing band"
 				}
 			}
@@ -451,9 +474,21 @@
 					"label": "Actions under the copy"
 				},
 				"line": {
-					"label": "One line, small"
+					"label": "Compact"
 				}
 			}
+		}
+	},
+	"shownWhen": {
+		"primaryLabel": {
+			"has": [
+				"primaryLink"
+			]
+		},
+		"secondaryLabel": {
+			"has": [
+				"secondaryLink"
+			]
 		}
 	}
 }

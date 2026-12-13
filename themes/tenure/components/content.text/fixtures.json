@@ -47,12 +47,17 @@
 					]
 				}
 			]
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "default"
 		}
 	},
 	"empty": {
 		"props": {
 			"eyebrow": "",
-			"heading": ""
+			"heading": "",
+			"body": []
 		}
 	},
 	"stacked-linen": {
@@ -107,6 +112,287 @@
 		},
 		"variants": {
 			"layout": "statement"
+		}
+	},
+	"body-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": ""
+		}
+	},
+	"heading-only": {
+		"props": {
+			"eyebrow": "",
+			"body": [],
+			"heading": "How we work with your other advisers"
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "default"
+		}
+	},
+	"notice": {
+		"props": {
+			"eyebrow": "A first enquiry",
+			"heading": "Who reads your message?",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The receptionist reads each enquiry at the start of the working day. If you ask for a particular person, we pass your message to them."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "To speak in private, leave a telephone number and tell us when to ring."
+						}
+					]
+				}
+			],
+			"note": "Reviewed on 12 April by the practice manager."
+		},
+		"variants": {
+			"layout": "reading",
+			"tone": "sheet"
+		}
+	},
+	"short-source": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"body": [],
+			"note": "Source: practice records for the year to 31 March."
+		},
+		"variants": {
+			"layout": "stacked"
+		}
+	},
+	"without-rule": {
+		"props": {
+			"enlargeFirst": false,
+			"pinHeading": false,
+			"showRule": false,
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "At our first meeting we ask about the ordinary things you enjoy. Last week a couple told us about the train they take on a Friday to see their first grandchild."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We wrote the fare into their plan. A small sum each week, but one they wanted to keep even if they had to give up a bigger trip."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Bring your own example. It will tell us where to start when we put the figures on paper."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "A subheading inside the text"
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "A first point in a list"
+							}
+						],
+						[
+							{
+								"text": "A second point, a little longer than the first"
+							}
+						],
+						[
+							{
+								"text": "A third point with "
+							},
+							{
+								"text": "a link",
+								"link": {
+									"type": "url",
+									"target": "https://example.com/"
+								}
+							}
+						]
+					]
+				}
+			]
+		}
+	},
+	"arabic-reading": {
+		"lang": "ar",
+		"variants": {
+			"layout": "reading",
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "مكتب استشارات عائلية",
+			"heading": "كيف تصل إلينا؟",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "أرسل اسمك ورقم الهاتف وأخبرنا بالوقت الذي تفضّل أن نتصل بك فيه."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "إذا كنت ترغب في لقاء أحد المستشارين، سنرتّب موعداً يناسبك."
+						}
+					]
+				}
+			],
+			"note": "يمكنك طلب نسخة مطبوعة من هذا الإشعار.",
+			"enlargeFirst": true
+		}
+	},
+	"arabic-statement": {
+		"lang": "ar",
+		"variants": {
+			"layout": "statement",
+			"tone": "sheet"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "نلتقي بكم للمرة الأولى "
+						},
+						{
+							"text": "دون رسوم",
+							"strong": true
+						},
+						{
+							"text": " في مكتبنا أو عبر الهاتف."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "لن نبدأ العمل حتى تتفقوا معنا على ما تحتاجون إليه."
+						}
+					]
+				}
+			]
+		}
+	},
+	"linked-statement": {
+		"variants": {
+			"layout": "statement",
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "Make time for a question",
+			"eyebrow": "",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "You can "
+						},
+						{
+							"text": "speak to a planner",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/contact"
+							}
+						},
+						{
+							"text": " before bringing us a single paper."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "A subheading inside the text"
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "A first point in a list"
+							}
+						],
+						[
+							{
+								"text": "A second point, a little longer than the first"
+							}
+						],
+						[
+							{
+								"text": "A third point with "
+							},
+							{
+								"text": "a link",
+								"link": {
+									"type": "url",
+									"target": "https://example.com/"
+								}
+							}
+						]
+					]
+				}
+			]
+		}
+	},
+	"one-long-word": {
+		"props": {
+			"heading": "InternationalestatesandcrossborderquestionsInternationalestatesandcrossborderquestionsInternationalestatesandcrossborderquestionsInternationalestatesandcrossborderquestions",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "jointadministrationandaccountingrecordsjointadministrationandaccountingrecordsjointadministrationandaccountingrecordsjointadministrationandaccountingrecords"
+						}
+					]
+				}
+			],
+			"note": "contact@anofficewithanunusuallylongemailaddress.example"
 		}
 	}
 }

@@ -7,6 +7,10 @@
 			},
 			"name": "Sample name",
 			"initials": ""
+		},
+		"variants": {
+			"tone": "default",
+			"size": "default"
 		}
 	},
 	"long-copy": {
@@ -20,11 +24,15 @@
 				"target": "https://example.com/review"
 			},
 			"disclosure": "A longer disclosure that says the words are shown with permission and were shortened for length."
+		},
+		"variants": {
+			"tone": "inverse"
 		}
 	},
 	"featured-long": {
 		"variants": {
-			"size": "featured"
+			"size": "featured",
+			"tone": "muted"
 		},
 		"props": {
 			"quote": "A much longer quote that runs to several lines, to show how the block holds more text than its defaults give: long words and short ones, a figure such as 1,250 and a second clause all wrap as they should, and the attribution stays pinned beneath it.",
@@ -55,7 +63,8 @@
 			"quote": "事業の実態を丁寧に把握してから提案してくださり、翌週にはすぐ実行できる具体的な助言をいただきました。",
 			"name": "お客様の氏名",
 			"role": "小売業 取締役",
-			"initials": "客"
+			"initials": "客",
+			"disclosure": "ご本人の許可を得て掲載しています。"
 		}
 	},
 	"rtl": {
@@ -69,7 +78,89 @@
 			"sourceLink": {
 				"type": "url",
 				"target": "https://example.com/review"
+			},
+			"disclosure": "نُشر بإذن من صاحبه."
+		}
+	},
+	"automatic-initials": {
+		"variants": {
+			"size": "featured",
+			"tone": "inverse"
+		},
+		"props": {
+			"name": "Élodie Baker",
+			"role": "Company secretary",
+			"identity": "initials",
+			"portrait": {
+				"assetId": "@media:p-nadia-okafor",
+				"alt": "Portrait of a client"
+			},
+			"sourceLabel": "Annual review, page 17",
+			"sourceLink": {
+				"type": "none",
+				"target": ""
 			}
+		}
+	},
+	"text-only": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"identity": "text",
+			"portrait": {
+				"assetId": "@media:p-nadia-okafor",
+				"alt": "Portrait of a client"
+			},
+			"initials": "EB",
+			"name": "Élodie Baker",
+			"role": "Company secretary",
+			"sourceLabel": "Read the full review",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			},
+			"showMark": false
+		}
+	},
+	"disclosure-only": {
+		"props": {
+			"name": "",
+			"role": "",
+			"disclosure": "Feedback collected at the close of a workshop. Name withheld at the participant’s request."
+		}
+	},
+	"own-rule": {
+		"props": {
+			"name": "",
+			"role": "",
+			"sourceLabel": "Review of the year",
+			"markColor": {
+				"token": "color.brand"
+			},
+			"showMark": true
+		}
+	},
+	"missing-photo": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"name": "Lena Weber",
+			"role": "",
+			"initials": "LW",
+			"portrait": {
+				"assetId": null,
+				"alt": ""
+			}
+		}
+	},
+	"multiscript": {
+		"lang": "ja",
+		"props": {
+			"name": "佐藤真理",
+			"quote": "私たちの事業をよく理解してから、具体的な提案をしてくれました。",
+			"role": "事業部長"
 		}
 	}
 }

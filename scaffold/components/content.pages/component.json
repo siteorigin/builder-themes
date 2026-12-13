@@ -2,7 +2,7 @@
 	"componentId": "content.pages",
 	"contractVersion": 1,
 	"name": "Page list",
-	"description": "Cards linking to pages of this site in the order you choose. Each card shows its page's title, description and sharing image unless you give it its own. Use for a portfolio, case studies, a project index or a directory of services.",
+	"description": "An index of pages, projects or services. Choose pages in reading order. Each card can use the title, summary and sharing picture from its page or carry its own.",
 	"category": "content",
 	"tags": [
 		"portfolio",
@@ -22,12 +22,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": ""
+			"default": "",
+			"maxLength": 180
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -65,7 +67,8 @@
 			"type": "string",
 			"label": "Supporting text",
 			"default": "",
-			"multiline": true
+			"multiline": true,
+			"maxLength": 520
 		},
 		"items": {
 			"type": "list",
@@ -83,13 +86,17 @@
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": ""
+					"default": "",
+					"maxLength": 180,
+					"description": "Leave blank to use the page title. A link to an outside site needs its own title."
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
 					"default": "",
-					"multiline": true
+					"multiline": true,
+					"maxLength": 600,
+					"description": "Leave blank to use the description of the linked page."
 				},
 				"image": {
 					"type": "image",
@@ -97,12 +104,15 @@
 					"default": {
 						"assetId": null,
 						"alt": ""
-					}
+					},
+					"description": "Leave blank to use the page’s sharing picture."
 				},
 				"group": {
 					"type": "string",
 					"label": "Category",
-					"default": ""
+					"default": "",
+					"maxLength": 80,
+					"description": "Give two or more categories to offer a filter. Pages without a category appear under All."
 				}
 			},
 			"default": [],
@@ -115,6 +125,128 @@
 				"description": "description",
 				"image": "image"
 			}
+		},
+		"showImages": {
+			"type": "boolean",
+			"label": "Show pictures",
+			"default": true,
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "directory"
+					},
+					"value": false
+				}
+			]
+		},
+		"imageShape": {
+			"type": "enum",
+			"label": "Picture shape",
+			"default": "default",
+			"options": [
+				{
+					"value": "default",
+					"label": "Landscape 4∶3"
+				},
+				{
+					"value": "wide",
+					"label": "Wide 16∶9"
+				},
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "portrait",
+					"label": "Portrait 4∶5"
+				}
+			],
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "rows"
+					},
+					"value": "square"
+				},
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "feature"
+					},
+					"value": "wide"
+				},
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "four-columns"
+					},
+					"value": "square"
+				}
+			],
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showImages",
+						"equals": true
+					}
+				}
+			]
+		},
+		"showGroup": {
+			"type": "boolean",
+			"label": "Category on each card",
+			"default": false,
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "directory"
+					},
+					"value": true
+				},
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "feature"
+					},
+					"value": true
+				},
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "rows"
+					},
+					"value": true
+				}
+			]
+		},
+		"showFilters": {
+			"type": "boolean",
+			"label": "Filter by category",
+			"default": true
+		},
+		"showCounts": {
+			"type": "boolean",
+			"label": "Show counts on filters",
+			"default": false,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showFilters",
+						"equals": true
+					}
+				}
+			]
+		},
+		"wholeCard": {
+			"type": "boolean",
+			"label": "Link the whole card",
+			"default": true,
+			"description": "Turn off to make only the title a link and leave the rest of the card easy to select."
 		}
 	},
 	"copyFields": [
@@ -293,14 +425,15 @@
 				"transition",
 				"transitionDuration",
 				"transitionEasing"
-			]
+			],
+			"list": "items"
 		},
 		"cardImage": {
 			"nodeId": "cardImage",
 			"label": "Card image",
 			"styleControls": [
 				"aspectRatio",
-				"radius",
+				"objectPosition",
 				"scale",
 				"transition",
 				"transitionDuration",
@@ -314,7 +447,8 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "items"
 		},
 		"cardText": {
 			"nodeId": "cardText",
@@ -322,7 +456,25 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "items"
+		},
+		"cardFrame": {
+			"nodeId": "cardFrame",
+			"label": "Picture frame",
+			"styleControls": [
+				"radius"
+			],
+			"list": "items"
+		},
+		"cardGroup": {
+			"nodeId": "cardGroup",
+			"label": "Category",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
 		}
 	},
 	"variantAxes": {
@@ -352,6 +504,18 @@
 				},
 				"two-columns": {
 					"label": "Two columns"
+				},
+				"four-columns": {
+					"label": "Four columns"
+				},
+				"feature": {
+					"label": "First page large"
+				},
+				"rows": {
+					"label": "Picture list"
+				},
+				"directory": {
+					"label": "Directory"
 				}
 			}
 		}

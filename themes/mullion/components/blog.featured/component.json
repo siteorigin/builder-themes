@@ -2,7 +2,7 @@
 	"componentId": "blog.featured",
 	"contractVersion": 1,
 	"name": "Featured post",
-	"description": "One entry of a collection shown large: the picture and, beside it, its title, caption and excerpt, set from a hairline at the foot of the picture. In the standard layout the picture runs across with the details beneath.",
+	"description": "Lead with the latest project in a collection or pin a particular work. Put its picture on either side of the title and details, or across the page above them.",
 	"category": "content",
 	"tags": [
 		"blog",
@@ -28,11 +28,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
+			"maxLength": 80,
 			"default": ""
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
+			"maxLength": 144,
 			"default": ""
 		},
 		"headingLevel": {
@@ -65,11 +67,12 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+			"description": "Item titles sit one level below this heading. If you leave it blank and the items follow the page title directly, choose Heading 1 to give each item a Heading 2. The type size stays the same."
 		},
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
+			"maxLength": 440,
 			"default": "",
 			"multiline": true
 		},
@@ -98,8 +101,32 @@
 			"type": "string",
 			"label": "Pinned entry",
 			"default": "",
-			"description": "One published entry of the collection, by its ID, shown in place of the newest whatever the category and tag. Empty: automatic.",
+			"description": "Choose one published entry by its ID. Clear it to show the latest entry matching the category and tag.",
 			"group": "Entries shown"
+		},
+		"showExcerpt": {
+			"type": "boolean",
+			"label": "Excerpt",
+			"default": true,
+			"group": "Details"
+		},
+		"showCategories": {
+			"type": "boolean",
+			"label": "Categories",
+			"default": true,
+			"group": "Details"
+		},
+		"showDate": {
+			"type": "boolean",
+			"label": "Date",
+			"default": true,
+			"group": "Details"
+		},
+		"showAuthor": {
+			"type": "boolean",
+			"label": "Author",
+			"default": true,
+			"group": "Details"
 		},
 		"items": {
 			"type": "list",
@@ -223,7 +250,8 @@
 									"label": {
 										"$item": "title"
 									},
-									"appearance": "plain"
+									"appearance": "plain",
+									"itemHeading": true
 								},
 								{
 									"kind": "text",
@@ -231,6 +259,9 @@
 									"tag": "p",
 									"text": {
 										"$item": "category"
+									},
+									"when": {
+										"$prop": "showCategories"
 									}
 								},
 								{
@@ -244,6 +275,9 @@
 											"tag": "span",
 											"text": {
 												"$item": "dateLabel"
+											},
+											"when": {
+												"$prop": "showDate"
 											}
 										},
 										{
@@ -252,6 +286,9 @@
 											"tag": "span",
 											"text": {
 												"$item": "byline"
+											},
+											"when": {
+												"$prop": "showAuthor"
 											}
 										}
 									]
@@ -262,6 +299,9 @@
 									"tag": "p",
 									"text": {
 										"$item": "excerpt"
+									},
+									"when": {
+										"$prop": "showExcerpt"
 									}
 								}
 							]
@@ -287,6 +327,15 @@
 			"styleControls": [
 				"maxWidth",
 				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
 			]
 		},
 		"heading": {
@@ -330,7 +379,7 @@
 					"css": "--featured-split",
 					"kind": "number",
 					"label": "Picture width",
-					"description": "How many of twelve columns the picture takes beside the details in the image-left layout, from desktop up; the details take the rest.",
+					"description": "How many twelfths of the space the picture takes when it sits beside the text on a desktop.",
 					"min": 5,
 					"max": 9,
 					"step": 1,
@@ -352,11 +401,20 @@
 				}
 			}
 		},
+		"pictureFrame": {
+			"nodeId": "pictureFrame",
+			"label": "Picture frame",
+			"styleControls": [
+				"background",
+				"radius"
+			]
+		},
 		"cardImage": {
 			"nodeId": "cardImage",
 			"label": "Featured image",
 			"styleControls": [
 				"aspectRatio",
+				"objectPosition",
 				"radius",
 				"scale",
 				"transition",
@@ -377,7 +435,7 @@
 					"css": "--featured-heading-split",
 					"kind": "number",
 					"label": "Heading width",
-					"description": "How many of twelve columns the title takes beside the excerpt in the Standard layout, from tablet up.",
+					"description": "How many columns out of twelve the title takes beside the excerpt when both sit below the picture.",
 					"min": 4,
 					"max": 8,
 					"step": 1,
@@ -448,7 +506,7 @@
 			"part": "card",
 			"variable": "pictureShare",
 			"between": [
-				"cardImage",
+				"pictureFrame",
 				"cardBody"
 			],
 			"of": 12,
@@ -474,7 +532,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -490,12 +548,31 @@
 			"default": "image-left",
 			"options": {
 				"image-left": {
-					"label": "Picture and details beside it"
+					"label": "Picture first"
 				},
 				"standard": {
 					"label": "Picture above, details beneath"
+				},
+				"image-right": {
+					"label": "Picture last"
+				}
+			}
+		},
+		"fit": {
+			"label": "Picture fit",
+			"prop": "variant_fit",
+			"default": "cover",
+			"options": {
+				"cover": {
+					"label": "Fill the frame"
+				},
+				"contain": {
+					"label": "Whole picture"
 				}
 			}
 		}
-	}
+	},
+	"clippedPictures": [
+		"cardImage"
+	]
 }

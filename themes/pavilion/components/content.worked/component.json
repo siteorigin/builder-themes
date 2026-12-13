@@ -2,7 +2,7 @@
 	"componentId": "content.worked",
 	"contractVersion": 1,
 	"name": "Worked problem",
-	"description": "One question worked step by step down a page of squared paper: each line of the working written large, with what happens at that point beside it. For tutors, classes and courses, and anyone who explains how a thing is done. No picture.",
+	"description": "Lay out a lesson on squared paper. Draw fractions, boxes and corrections in the working, add notes for each step and let learners uncover answers to practice questions.",
 	"category": "content",
 	"tags": [
 		"steps",
@@ -13,7 +13,11 @@
 		"maths",
 		"exercise",
 		"method",
-		"learning"
+		"learning",
+		"practice",
+		"worksheet",
+		"answers",
+		"fractions"
 	],
 	"icon": "pencil",
 	"properties": {
@@ -22,7 +26,8 @@
 			"label": "Eyebrow",
 			"default": "How a lesson goes",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
@@ -67,7 +72,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Every lesson moves the same way: from what is secure to a question the learner can do alone.",
+			"default": "We start with a familiar idea, draw it together, then try a new question with different numbers.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -81,46 +86,55 @@
 					"type": "string",
 					"label": "Working",
 					"default": "",
-					"description": "The line as it would be written down, shown large. A fraction typed 3/4 is set as one. Put a number in square brackets to draw it in a box, [ ] for an empty box, and stars round anything to highlight it, such as *15*. Put ~ round a slip, such as ~8~, to ring it as a teacher would."
+					"description": "The line as it would be written down, shown large. A fraction typed 3/4 is set as one. Put a number in square brackets to draw it in a box, [ ] for an empty box, and stars round anything to highlight it, such as *15*. Put ~ round a slip, such as ~8~, to ring it as a teacher would.",
+					"maxLength": 160
 				},
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "Step title",
+					"default": "Explain the next step",
 					"sampleDefault": true
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
-					"default": "A sentence on what happens at this step.",
+					"default": "Ask the learner to describe what changed and why.",
 					"multiline": true,
 					"sampleDefault": true
+				},
+				"solution": {
+					"type": "string",
+					"label": "Answer",
+					"default": "",
+					"description": "Optional. Write a solution or an example the learner can reveal. Put each part of the answer on a new line.",
+					"multiline": true
 				}
 			},
 			"default": [
 				{
 					"id": "item-1",
 					"working": "3/4 of 20",
-					"title": "Start with what is secure",
-					"description": "What does the 4 tell you? Four equal parts. The learner has that already, so the lesson begins there."
+					"title": "What does the 4 mean?",
+					"description": "The bottom number tells us to make four equal groups."
 				},
 				{
 					"id": "item-2",
 					"working": "[5] [5] [5] [5]",
-					"title": "Draw it before working it out",
-					"description": "Twenty shared into four boxes. Now the question can be seen, not only read."
+					"title": "Draw four boxes",
+					"description": "Share twenty between the boxes. Five go in each one."
 				},
 				{
 					"id": "item-3",
 					"working": "*[5] [5] [5]* [5]",
-					"title": "Say it back",
-					"description": "The learner shades three of the boxes and says why, in their own words."
+					"title": "Shade three boxes",
+					"description": "Three lots of five make fifteen. That is three quarters of twenty."
 				},
 				{
 					"id": "item-4",
 					"working": "2/3 of 18 = [ ]",
-					"title": "Try one alone",
-					"description": "The same idea with new numbers and no help."
+					"title": "Try a new question",
+					"description": "This time, draw three boxes and shade two. What is the total in the shaded boxes?",
+					"solution": "12. Share 18 between three boxes to get 6 in each one. Two boxes hold 6 + 6."
 				}
 			],
 			"max": 8,
@@ -134,11 +148,36 @@
 			"default": true,
 			"description": "Turn this off when the lines are examples rather than steps to follow in order."
 		},
+		"solutionLabel": {
+			"type": "string",
+			"label": "Answer button",
+			"default": "Check your answer",
+			"maxLength": 72,
+			"description": "Shown for each step with an answer. Leave blank for “Answer” in English.",
+			"group": "Answers"
+		},
+		"openSolutions": {
+			"type": "boolean",
+			"label": "Start with answers open",
+			"default": false,
+			"description": "Show the full working straight away. Visitors can still close each answer to practise.",
+			"group": "Answers"
+		},
+		"slipLabel": {
+			"type": "string",
+			"label": "Spoken correction",
+			"default": "Incorrect",
+			"description": "Screen readers say this after each circled mistake. Leave blank for “Incorrect” in English.",
+			"group": "Accessibility",
+			"maxLength": 80
+		},
 		"actionLabel": {
 			"type": "string",
 			"label": "Action label",
 			"default": "",
-			"group": "Action"
+			"group": "Action",
+			"description": "Give the button a label and destination to show it.",
+			"maxLength": 72
 		},
 		"actionLink": {
 			"type": "link",
@@ -157,8 +196,33 @@
 		"steps.working",
 		"steps.title",
 		"steps.description",
+		"steps.solution",
 		"actionLabel"
 	],
+	"shownWhen": {
+		"actionLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"intro",
+					"opening",
+					"aside",
+					"action"
+				]
+			]
+		},
+		"steps.solution": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"step",
+					"solution"
+				]
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -280,6 +344,17 @@
 													"text": {
 														"$item": "description"
 													}
+												},
+												{
+													"kind": "text",
+													"id": "solution",
+													"tag": "p",
+													"text": {
+														"$item": "solution"
+													},
+													"when": {
+														"$item": "solution"
+													}
 												}
 											]
 										}
@@ -328,6 +403,17 @@
 													"tag": "p",
 													"text": {
 														"$item": "description"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "md-line-solution",
+													"tag": "p",
+													"text": {
+														"$item": "solution"
+													},
+													"when": {
+														"$item": "solution"
 													}
 												}
 											]
@@ -496,6 +582,18 @@
 			],
 			"list": "steps"
 		},
+		"solution": {
+			"nodeId": "solution",
+			"label": "Answer",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth",
+				"paddingInline",
+				"border"
+			],
+			"list": "steps"
+		},
 		"action": {
 			"nodeId": "action",
 			"label": "Action",
@@ -545,5 +643,34 @@
 			}
 		}
 	},
-	"examples": []
+	"examples": [
+		{
+			"description": "A short correction followed by a check",
+			"props": {
+				"heading": "Checking a division",
+				"lead": "Try multiplication to check your answer.",
+				"steps": [
+					{
+						"id": "a",
+						"working": "36 ÷ 4 = ~8~",
+						"title": "Check the first answer",
+						"description": "Four lots of eight make 32. We need one more group of four."
+					},
+					{
+						"id": "b",
+						"working": "36 ÷ 4 = *9*",
+						"title": "Try nine",
+						"description": "Four lots of nine make 36. The answer checks out."
+					},
+					{
+						"id": "c",
+						"working": "45 ÷ 5 = [ ]",
+						"title": "Your turn",
+						"description": "Which number gives 45 when you multiply it by five?",
+						"solution": "9. Five groups of nine make 45."
+					}
+				]
+			}
+		}
+	]
 }

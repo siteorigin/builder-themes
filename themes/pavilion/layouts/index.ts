@@ -14,7 +14,7 @@ import type { PageLayout } from '@catalogue/content';
 import { pageLayout, pageLink } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import { defaultItems } from '../defaults';
-import { APPLY_STEPS, JOIN_STEPS, NO_LINK, PEOPLE, SPEAKERS, START_STEPS, VOLUNTEER_STEPS, faq, planWords } from './samples';
+import { APPLY_STEPS, JOIN_STEPS, NO_LINK, PEOPLE, SPEAKERS, START_STEPS, VOLUNTEER_STEPS, faq, feeQuestions } from './samples';
 
 
 /** A page's own title over its introduction. */
@@ -28,7 +28,7 @@ const band = { variant: { layout: 'band' } };
 const closing = (props: Record<string, unknown> = {}) => ({ primaryLink: pageLink('contact'), secondaryLabel: '', ...props });
 
 /** The plans' buttons, which start as an email to an example address, go to Contact. */
-const plans = () => ({ plans: defaultItems('pricing.plans', 'plans', (_plan, i) => ({ ...planWords(i), actionLink: pageLink('contact') })) });
+const plans = () => ({ plans: defaultItems('pricing.plans', 'plans', () => ({ actionLink: pageLink('contact') })) });
 
 export const PAVILION_LAYOUTS: PageLayout[] = [
   // The page starters every theme offers by these IDs (shared/builder-requirements.ts).
@@ -73,16 +73,18 @@ export const PAVILION_LAYOUTS: PageLayout[] = [
     intro(b, { lead: 'The quickest ways to reach us, and where to find us.' }),
     b.place('contact.details', { eyebrow: '' }),
     // Not connected to any form service until the author connects it.
-    b.place('contact.form', { eyebrow: '', lead: 'Say what you would like to ask. A person reads every message and replies within a few days.', endpoint: '', accessKey: '' }, muted)
+    b.place('contact.form', {
+      eyebrow: '',
+      lead: 'Ask about a session or tell us when you’d like to visit.',
+      privacyNotice: ['We use your name, email and message to respond to your enquiry.'],
+      endpoint: '',
+      accessKey: ''
+    }, muted)
   ]),
-  pageLayout({ id: 'pricing', name: 'Fees', description: 'An introduction, the options side by side with what each costs, and the questions people ask about fees.', category: 'pricing', tags: ['pricing', 'fees', 'costs', 'plans', 'membership', 'tickets'] }, (b) => [
-    intro(b, { lead: 'What each option costs and what it includes.' }),
-    b.place('pricing.plans', { eyebrow: '', lead: 'Ask for a fee and we will explain what it covers.', ...plans() }),
-    b.place('faq.list', { lead: '', eyebrow: '', heading: 'Questions about fees', items: faq(
-      ['Is there help with the cost?', 'Yes. Tell us what you can manage and we will agree a fee that works. You do not need to explain why.'],
-      ['How do I pay?', 'By card or bank transfer at the start of each month. If a payment is missed we write to you before doing anything else.'],
-      ['Can I change my mind?', 'Yes. Tell us a week ahead and we refund the sessions you have not used.']
-    ) }, muted)
+  pageLayout({ id: 'pricing', name: 'Fees', description: 'An introduction, the options side by side with what each includes, and the questions people ask about fees.', category: 'pricing', tags: ['pricing', 'fees', 'costs', 'plans', 'membership', 'tickets'] }, (b) => [
+    intro(b, { lead: 'Workshop sessions for individuals and groups. Tell us the dates you have in mind and we’ll confirm the fee.' }),
+    b.place('pricing.plans', { eyebrow: '', heading: 'Ways to book', lead: '', ...plans() }),
+    b.place('faq.list', { lead: '', eyebrow: '', heading: 'Questions about fees', items: feeQuestions() }, muted)
   ]),
   pageLayout({ id: 'faq', name: 'Questions', description: 'An introduction and the questions people ask, in a list.', category: 'faq', tags: ['faq', 'questions', 'answers', 'help'] }, (b) => [
     intro(b, { lead: 'Short answers to what people ask first.' }),
@@ -95,7 +97,7 @@ export const PAVILION_LAYOUTS: PageLayout[] = [
 
   // Home pages.
   pageLayout({ id: 'home-routes', name: 'Home: routes', description: 'A type-led opening with two buttons, routes for each kind of visitor, what you do, the practical information and a closing call.', category: 'home', tags: ['home', 'routes', 'audiences', 'charity', 'community', 'organisation'] }, (b) => [
-    b.place('hero.centered', { eyebrow: '', heading: 'Help and company for the people next door', lead: 'Weekly sessions, a shared lunch and a garden on Cedar Lane, open to everyone nearby.', primaryLabel: 'Get involved', primaryLink: pageLink('get-involved'), secondaryLabel: 'About us', secondaryLink: pageLink('about'), note: '' }, { variant: { layout: 'start' } }),
+    b.place('hero.centered', { eyebrow: '', heading: 'Help and company for the people next door', lead: 'Weekly sessions, a shared lunch and a garden on Cedar Lane, open to everyone nearby.', primaryLabel: 'Get involved', primaryLink: pageLink('get-involved'), secondaryLabel: 'About us', secondaryLink: pageLink('about'), note: '' }, { variant: { layout: 'split' } }),
     b.place('routes.audience', {
       heading: 'Find your way in',
       lead: 'Choose the one that sounds most like you.',
@@ -289,11 +291,12 @@ export const PAVILION_LAYOUTS: PageLayout[] = [
       eyebrow: '',
       heading: 'The agenda',
       lead: '',
+      filterDays: true,
       items: [
         { day: 'First day', time: '09:00', title: 'Registration and coffee', details: '', place: 'Main entrance' },
         { day: 'First day', time: '10:00', title: 'Opening session', details: 'A short welcome and the plan for the day.', place: 'Main hall' },
         { day: 'First day', time: '11:00', title: 'Keeping the doors open', details: 'How a small team keeps a shared building open all week.', place: 'Main hall' },
-        { day: 'Second day', time: '09:30', title: 'Workshop: planning a busy week', details: 'Work through a real calendar in groups of four.', place: 'Room 2' },
+        { day: 'Second day', time: '09:30', title: 'Plan a busy week', details: 'Work through a real calendar in groups of four.', place: 'Room 2' },
         { day: 'Second day', time: '12:00', title: 'Closing session', details: '', place: 'Main hall' }
       ]
     }),

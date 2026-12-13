@@ -2,7 +2,7 @@
 	"componentId": "blog.issues",
 	"contractVersion": 1,
 	"name": "Issues",
-	"description": "A journal’s or newsletter’s issue archive: each issue’s number and date in a start column, its title, and its contents as a short list of the pieces inside. Unlike Posts, which lists single entries, it groups pieces by the issue they appeared in.",
+	"description": "A magazine or newsletter archive. Use the number, date, cover and table of contents of each issue. Let readers search across titles, seasons and contributors.",
 	"category": "content",
 	"tags": [
 		"issues",
@@ -16,7 +16,10 @@
 		"table of contents",
 		"editions",
 		"volumes",
-		"publication"
+		"publication",
+		"issue finder",
+		"numbered index",
+		"contributors"
 	],
 	"icon": "library",
 	"properties": {
@@ -24,14 +27,16 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 96
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Every issue, back to the first",
+			"default": "Recent issues",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 200
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -72,6 +77,31 @@
 			"default": "Four issues a year since the autumn of 2023, each one built around a single subject. Subscribers read every back issue in full.",
 			"multiline": true,
 			"group": "Text",
+			"sampleDefault": true,
+			"maxLength": 520
+		},
+		"searchable": {
+			"type": "boolean",
+			"label": "Search the archive",
+			"default": false,
+			"group": "Reading",
+			"description": "With two or more issues, let readers search the index by number, date, title or contributor."
+		},
+		"searchLabel": {
+			"type": "string",
+			"label": "Search label",
+			"default": "Find an issue, piece or writer",
+			"group": "Reading",
+			"maxLength": 90,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "searchable",
+						"equals": true
+					}
+				}
+			],
 			"sampleDefault": true
 		},
 		"items": {
@@ -84,13 +114,15 @@
 					"type": "string",
 					"label": "Number",
 					"default": "",
-					"description": "The issue’s number on its own, such as 14. It is set large at the start of the row."
+					"description": "The issue’s number on its own, such as 14. It is set large at the start of the row.",
+					"maxLength": 32
 				},
 				"date": {
 					"type": "string",
 					"label": "Date",
 					"default": "",
-					"description": "When it came out, as readers would say it, such as Winter 2026 or 6 December."
+					"description": "When it came out, as readers would say it, such as Winter 2026 or 6 December.",
+					"maxLength": 90
 				},
 				"cover": {
 					"type": "image",
@@ -105,7 +137,8 @@
 					"type": "string",
 					"label": "Title",
 					"default": "Untitled issue",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 220
 				},
 				"link": {
 					"type": "link",
@@ -177,7 +210,11 @@
 								]
 							]
 						}
-					]
+					],
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					}
 				},
 				{
 					"id": "issue-13",
@@ -221,7 +258,11 @@
 								]
 							]
 						}
-					]
+					],
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					}
 				},
 				{
 					"id": "issue-12",
@@ -265,7 +306,11 @@
 								]
 							]
 						}
-					]
+					],
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					}
 				}
 			],
 			"min": 0,
@@ -277,6 +322,7 @@
 		"eyebrow",
 		"heading",
 		"lead",
+		"searchLabel",
 		"items.number",
 		"items.date",
 		"items.title",
@@ -514,7 +560,8 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "items"
 		},
 		"issueDate": {
 			"nodeId": "issueDate",
@@ -522,7 +569,8 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "items"
 		},
 		"issueTitle": {
 			"nodeId": "issueTitle",
@@ -530,7 +578,8 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "items"
 		},
 		"issueContents": {
 			"nodeId": "issueContents",
@@ -538,7 +587,8 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "items"
 		},
 		"eyebrow": {
 			"nodeId": "eyebrow",
@@ -555,6 +605,34 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"finder": {
+			"nodeId": "finder",
+			"label": "Search",
+			"styleControls": [
+				"marginBlockEnd"
+			]
+		},
+		"search": {
+			"nodeId": "search",
+			"label": "Search field",
+			"styleControls": [
+				"textStyle",
+				"border",
+				"radius",
+				"color",
+				"background",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"feedback": {
+			"nodeId": "feedback",
+			"label": "Result count",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		}
 	},
@@ -677,5 +755,19 @@
 			"of": 12,
 			"sizing": "space"
 		}
-	]
+	],
+	"shownWhen": {
+		"items.title": [
+			{
+				"has": [
+					"items.link"
+				]
+			},
+			{
+				"lacks": [
+					"items.link"
+				]
+			}
+		]
+	}
 }

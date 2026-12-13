@@ -201,5 +201,242 @@
 		"variants": {
 			"tone": "inverse"
 		}
+	},
+	"office-talk": {
+		"variants": {
+			"tone": "default"
+		},
+		"props": {
+			"provider": "netlify",
+			"heading": "An evening with the planners",
+			"lead": "Tell us how to reach you and who is coming.",
+			"fields": [
+				{
+					"id": "item-1",
+					"label": "Your name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-2",
+					"label": "Your email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-3",
+					"label": "A daytime telephone number",
+					"name": "phone",
+					"type": "tel",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"id": "item-4",
+					"label": "First choice of day",
+					"name": "date",
+					"type": "date",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"id": "item-5",
+					"label": "A time to call",
+					"name": "time",
+					"type": "time",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"id": "item-6",
+					"label": "How many people will be joining us?",
+					"name": "attending",
+					"type": "number",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"id": "item-7",
+					"label": "A website for your business",
+					"name": "business",
+					"type": "url",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"id": "item-8",
+					"label": "Where would you like to meet?",
+					"name": "where",
+					"type": "choice",
+					"required": false,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "choice-1",
+							"label": "At the office",
+							"value": "At the office"
+						},
+						{
+							"id": "choice-2",
+							"label": "By video",
+							"value": "By video"
+						}
+					]
+				},
+				{
+					"id": "item-9",
+					"label": "Notes you would like to receive before we meet",
+					"name": "topics",
+					"type": "checkboxes",
+					"required": false,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "choice-1",
+							"label": "Planning for retirement",
+							"value": "Planning for retirement"
+						},
+						{
+							"id": "choice-2",
+							"label": "Work and pensions",
+							"value": "Work and pensions"
+						},
+						{
+							"id": "choice-3",
+							"label": "Our fees",
+							"value": "Our fees"
+						}
+					]
+				},
+				{
+					"id": "item-10",
+					"label": "How did you hear about us?",
+					"name": "source",
+					"type": "select",
+					"required": false,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "choice-1",
+							"label": "A friend",
+							"value": "A friend"
+						},
+						{
+							"id": "choice-2",
+							"label": "A colleague",
+							"value": "A colleague"
+						},
+						{
+							"id": "choice-3",
+							"label": "An event",
+							"value": "An event"
+						},
+						{
+							"id": "choice-4",
+							"label": "Somewhere else",
+							"value": "Somewhere else"
+						}
+					]
+				},
+				{
+					"id": "item-11",
+					"label": "Do you need anything in the room?",
+					"name": "request",
+					"type": "textarea",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"id": "item-12",
+					"label": "You may leave a message on my phone.",
+					"name": "voicemail",
+					"type": "checkbox",
+					"required": false,
+					"placeholder": ""
+				}
+			],
+			"submitLabel": "Request a place",
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We use your details to reply to your enquiry."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Read our privacy notice",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/privacy"
+							}
+						}
+					]
+				}
+			]
+		}
+	},
+	"empty-label": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{
+					"id": "field-1",
+					"label": "",
+					"type": "email",
+					"name": "Email",
+					"placeholder": "",
+					"required": true
+				}
+			],
+			"privacyNotice": []
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "رسائل من المكتب",
+			"eyebrow": "مرة كل ثلاثة أشهر",
+			"lead": "نرسل لك رسالة قصيرة مع كل فصل جديد.",
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{
+					"id": "field-1",
+					"label": "البريد الإلكتروني",
+					"type": "email",
+					"name": "email",
+					"placeholder": "name@example.com",
+					"required": true
+				}
+			],
+			"submitLabel": "أرسلوا لي الرسائل",
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "يمكنك إلغاء الاشتراك في أي وقت."
+						}
+					]
+				}
+			]
+		}
 	}
 }

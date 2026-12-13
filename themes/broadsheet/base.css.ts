@@ -3,8 +3,10 @@
  * a square focus ring, italic standfirsts, and nothing that moves when pressed. Its shared rules (surfaces, tables,
  * right-to-left text, reduced motion, print) are kept from Foundation's.
  */
-/** Every text style the themes define, whose metrics the base stylesheet adjusts for other scripts. */
-const TEXT_STYLES = ['display', 'h1', 'h2', 'h3', 'lead', 'body', 'small', 'eyebrow', 'stat'];
+import { BROADSHEET_TOKENS } from './tokens';
+
+/** Include the newspaper's headline and label styles when resetting Latin tracking for other scripts. */
+const TEXT_STYLES = BROADSHEET_TOKENS.filter(({ group }) => group === 'text').map(({ id }) => id.slice('text.'.length));
 /** A class ending in `suffix` anywhere in an element's class list (a component's scoped class may follow it). */
 const ends = (suffix: string) => `:is([class$='${suffix}'], [class*='${suffix} '])`;
 
@@ -166,22 +168,22 @@ address, cite { font-style: normal; }
 :where(:focus:not(.so-header *, dialog *)) { scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 1rem); }
 /* Dark and brand sections set the colours drawn on them (--so-surface-ink and its pair); elsewhere the theme's own apply. */
 ${SURFACES}
-:focus-visible { outline: 2px solid var(--so-surface-ink, var(--so-color-focus)); outline-offset: 3px; border-radius: 0; }
+:focus-visible { outline: 2px solid var(--so-surface-ink, var(--so-color-focus)); outline-offset: 3px; }
 ::selection { background: color-mix(in srgb, var(--so-color-brand) 22%, transparent); }
 
 /* Moved up by its own height, so it stays out of sight at any text size until it is focused. */
-.so-skip-link { position: absolute; inset-inline-start: 12px; top: 12px; transform: translateY(calc(-100% - 24px)); z-index: 100; padding: 10px 16px; border-radius: var(--so-radius-sm); background: var(--so-color-text); color: var(--so-color-background); text-decoration: none; }
+.so-skip-link { position: absolute; inset-inline-start: var(--so-space-sm); inset-block-start: var(--so-space-sm); transform: translateY(calc(-100% - 2 * var(--so-space-sm))); z-index: 100; padding: var(--so-space-sm) var(--so-space-md); border-radius: var(--so-radius-sm); background: var(--so-color-text); color: var(--so-color-background); text-decoration: none; }
 .so-skip-link:focus { transform: none; }
 
 .so-rich > * + * { margin-top: 1em; }
 /* Inline links are the masthead red on light grounds and the ground's ink on dark and brand ones. */
 .so-rich a { color: var(--so-surface-ink, var(--so-color-brand)); text-decoration: underline; text-decoration-thickness: max(1px, 0.0625em); text-underline-offset: 0.2em; text-decoration-color: color-mix(in srgb, currentColor 72%, transparent); transition: color 150ms cubic-bezier(0.2, 0, 0, 1), text-decoration-color 150ms cubic-bezier(0.2, 0, 0, 1); }
-.so-rich a:hover { text-decoration-color: currentColor; text-decoration-thickness: max(2px, 0.125em); }
+@media (hover: hover) { .so-rich a:hover { text-decoration-color: currentColor; text-decoration-thickness: max(2px, 0.125em); } }
 /* A link already in the red turns the deeper red, words and underline together, wherever it stands (REVIEW.md D22).
    At the resting rule's own weight, so a colour a page gives the link holds under the pointer too. */
-.so-rich a:where(:hover) { color: var(--so-surface-ink, var(--so-color-brand-strong)); }
+@media (hover: hover) { .so-rich a:where(:hover) { color: var(--so-surface-ink, var(--so-color-brand-strong)); } }
 /* So does the collection's name over a list the Builder writes itself (a tag's page), over that list's own scoped rule. */
-.so-archive .so-archive__eyebrow a:hover { color: var(--so-surface-ink, var(--so-color-brand-strong)); }
+@media (hover: hover) { .so-archive .so-archive__eyebrow a:hover { color: var(--so-surface-ink, var(--so-color-brand-strong)); } }
 .so-rich :is(h2, h3) { font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); line-height: var(--so-text-h3-line-height); font-weight: var(--so-text-h3-weight); letter-spacing: var(--so-text-h3-tracking); }
 .so-rich h4 { font-size: 1.05em; font-weight: 600; }
 .so-rich blockquote { padding-inline-start: 1em; border-inline-start: 1px solid color-mix(in srgb, currentColor 28%, transparent); font-style: italic; }
@@ -191,8 +193,8 @@ ${SURFACES}
 .so-link { color: var(--so-surface-ink, var(--so-color-brand)); background: var(--so-btn-bg, none); text-decoration: underline; text-decoration-thickness: max(1px, 0.0625em); text-underline-offset: 0.2em; text-decoration-color: color-mix(in srgb, currentColor 72%, transparent); transition: color 150ms cubic-bezier(0.2, 0, 0, 1), text-decoration-color 150ms cubic-bezier(0.2, 0, 0, 1); }
 /* A text link answers the pointer in the deeper red (REVIEW.md D22), with a fuller, thicker underline scaled with the
    text it sits in. */
-.so-link:where(a:hover, button:hover) { color: var(--so-surface-ink, var(--so-color-brand-strong)); }
-:is(a, button).so-link:hover { text-decoration-color: currentColor; text-decoration-thickness: max(2px, 0.125em); }
+@media (hover: hover) { .so-link:where(a:hover, button:hover) { color: var(--so-surface-ink, var(--so-color-brand-strong)); } }
+@media (hover: hover) { :is(a, button).so-link:hover { text-decoration-color: currentColor; text-decoration-thickness: max(2px, 0.125em); } }
 
 .so-plain-link { background: var(--so-btn-bg, none); text-decoration: none; }
 /* A plain link (a headline, an entry's title, a footer link) answers the pointer in the masthead red alone, never an
@@ -200,7 +202,7 @@ ${SURFACES}
    kickers there (--so-surface-link-hover); on the brand ground, where no red can show, it lightens to the ground's own
    hover ink. A component that wants the underline (the section row's links) sets
    --so-plain-link-line, and --so-plain-link-rule and --so-plain-link-offset to match its own current-page mark. */
-.so-plain-link:hover { text-decoration-line: var(--so-plain-link-line, none); text-decoration-thickness: var(--so-plain-link-rule, auto); text-underline-offset: var(--so-plain-link-offset, 3px); }
+@media (hover: hover) { .so-plain-link:hover { text-decoration-line: var(--so-plain-link-line, none); text-decoration-thickness: var(--so-plain-link-rule, auto); text-underline-offset: var(--so-plain-link-offset, 3px); } }
 /* Under a pointer, a link set in the ink turns the masthead red (the accent red on a dark ground, the ground's ink on
    the brand ground). */
 @media (hover: hover) { a.so-plain-link:hover { color: var(--so-surface-link-hover, var(--so-surface-ink, var(--so-color-link-hover))); } }
@@ -220,11 +222,11 @@ a.so-plain-link:active { text-decoration-line: var(--so-plain-link-line, none); 
 /* A thumbnail that opens full size (a gallery photo): a badge in its corner says so, on touch screens too. */
 .so-action--image { position: relative; cursor: zoom-in; }
 .so-action--image::after {
-  content: ''; position: absolute; inset-block-start: 0.6rem; inset-inline-end: 0.6rem; width: 2.25rem; height: 2.25rem; border-radius: 50%;
+  content: ''; position: absolute; inset-block-start: var(--so-space-xs); inset-inline-end: var(--so-space-xs); width: 2.25rem; height: 2.25rem; border-radius: var(--so-radius-sm);
   background: rgb(15 15 18 / 0.6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7'/%3E%3C/svg%3E") center / 1.05rem no-repeat;
-  pointer-events: none; transition: background-color 160ms ease;
+  pointer-events: none; transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1);
 }
-.so-action--image:hover::after { background-color: rgb(15 15 18 / 0.82); }
+@media (hover: hover) { .so-action--image:hover::after { background-color: rgb(15 15 18 / 0.82); } }
 
 /* A component's dialog or drawer (where each one sits is the generated components stylesheet's): the page's own
    colours and type on a raised surface over a dimmed page, whatever section it sits in (see SURFACES). A drawer runs to
@@ -242,66 +244,67 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 .so-viewer {
   /* Close and the arrows keep a 44 px target but stop growing with the visitor's text size once the screen is small,
      and the padding stays put, so enlarged text leaves the photo its room. */
-  --so-viewer-control: max(44px, min(2.75rem, 12vmin)); --so-viewer-nav-gap: 1.25rem; --so-viewer-figure-gap: 0.75rem;
-  width: 100%; max-width: none; height: 100%; height: 100dvh; max-height: none; margin: 0; padding: min(0.75rem, 12px);
-  border: 0; background: rgb(12 12 14 / 0.94); color: #f4f4f5; font-family: var(--so-font-body);
+  --so-viewer-control: max(44px, min(2.75rem, 12vmin)); --so-viewer-nav-gap: min(var(--so-space-lg), 5vmin); --so-viewer-figure-gap: min(var(--so-space-sm), 3vmin);
+  width: 100%; max-width: none; height: 100%; height: 100dvh; max-height: none; margin: 0; padding: min(var(--so-space-sm), 4vmin);
+  border: 0; background: var(--so-color-inverse); color: var(--so-color-on-inverse); font-family: var(--so-text-small-family); font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); letter-spacing: var(--so-text-small-tracking);
 }
 /* One column no wider than the screen: nothing inside can widen the viewer and make it pan sideways. */
-.so-viewer[open] { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; gap: 0.5rem; }
+.so-viewer[open] { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; gap: var(--so-space-xs); }
 .so-viewer::backdrop { background: rgb(0 0 0 / 0.5); }
 .so-viewer__close, .so-viewer__step {
-  display: grid; place-items: center; width: var(--so-viewer-control); height: var(--so-viewer-control); padding: 0; border: 0; border-radius: 50%;
-  background: rgb(255 255 255 / 0.12); color: inherit; cursor: pointer;
+  display: grid; place-items: center; width: var(--so-viewer-control); height: var(--so-viewer-control); padding: 0; border-radius: var(--so-radius-sm);
+  border: 1px solid color-mix(in srgb, currentColor 64%, transparent); background: none; color: inherit; cursor: pointer;
+  transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1), border-color 150ms cubic-bezier(0.2, 0, 0, 1);
 }
 .so-viewer__close { justify-self: end; }
-.so-viewer__close:hover, .so-viewer__step:hover { background: rgb(255 255 255 / 0.24); }
+@media (hover: hover) { .so-viewer__close:hover, .so-viewer__step:hover { border-color: currentColor; background: color-mix(in srgb, currentColor 8%, transparent); } }
 .so-viewer svg { width: min(1.4rem, 28px); height: min(1.4rem, 28px); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.so-viewer :focus-visible { outline-color: #fff; }
+.so-viewer :focus-visible { outline-color: var(--so-color-on-inverse); }
 /* The caption takes at most half the figure and scrolls within it, so a long caption never squeezes the photo away. */
 .so-viewer__figure {
   display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) fit-content(max(0px, 50% - var(--so-viewer-figure-gap)));
   place-items: center; gap: var(--so-viewer-figure-gap); min-height: 0;
 }
 .so-viewer__img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
-.so-viewer__caption { align-self: stretch; max-width: min(60ch, 100%); max-height: 25vh; overflow-y: auto; text-align: center; font-size: 0.95rem; line-height: 1.5; color: rgb(244 244 245 / 0.86); }
+.so-viewer__caption { align-self: stretch; max-width: min(60ch, 100%); max-height: 25vh; overflow-y: auto; text-align: center; color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse)); }
 .so-viewer__caption:focus-visible { outline-offset: 2px; }
 .so-viewer__nav { display: flex; align-items: center; justify-content: center; gap: var(--so-viewer-nav-gap); }
 .so-viewer__step { flex: none; }
 /* Previous sits at the start of the row: right to left, its arrow and Next's point the other way. */
 .so-viewer__step:dir(rtl) svg { transform: scaleX(-1); }
-.so-viewer__count { min-width: clamp(0px, calc(100% - 2 * (var(--so-viewer-control) + var(--so-viewer-nav-gap))), 4.5em); text-align: center; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
-@media (min-width: 768px) { .so-viewer { padding: min(1.5rem, 24px); } }
+.so-viewer__count { min-width: clamp(0px, calc(100% - 2 * (var(--so-viewer-control) + var(--so-viewer-nav-gap))), 4.5em); text-align: center; font-variant-numeric: tabular-nums; }
+@media (min-width: 768px) { .so-viewer { padding: min(var(--so-space-lg), 4vmin); } }
 
 /* A carousel's count of the slides showing, and its Previous and Next buttons, in the colours of the ground they sit on. */
-.so-carousel__status { font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); }
+.so-carousel__status { font-family: var(--so-text-small-family); font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); letter-spacing: var(--so-text-small-tracking); font-variant-numeric: tabular-nums; }
 .so-carousel__step {
-  display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border-radius: var(--so-radius-sm);
+  display: grid; place-items: center; width: max(44px, 2.75rem); height: max(44px, 2.75rem); padding: 0; border-radius: var(--so-radius-sm);
   border: 1px solid color-mix(in srgb, currentColor 64%, transparent); background: none; color: var(--so-surface-ink, currentColor);
-  transition: border-color 160ms ease, background-color 160ms ease;
+  transition: border-color 150ms cubic-bezier(0.2, 0, 0, 1), background-color 150ms cubic-bezier(0.2, 0, 0, 1);
 }
-.so-carousel__step:not([aria-disabled='true']):hover { border-color: currentColor; background: color-mix(in srgb, currentColor 8%, transparent); }
+@media (hover: hover) { .so-carousel__step:not([aria-disabled='true']):hover { border-color: currentColor; background: color-mix(in srgb, currentColor 8%, transparent); } }
 
 /* A list's category filter: a row of pills above its items, the one chosen filled in. Disabled until the page's script
    runs, they look the same, so nothing moves when they start working. */
-.so-filter { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block-end: var(--so-space-lg); }
+.so-filter { display: flex; flex-wrap: wrap; gap: var(--so-space-xs); margin-block-end: var(--so-space-lg); }
 .so-filter__pill {
-  display: inline-flex; align-items: center; justify-content: center; min-height: 2.5rem; padding: 0.35em 1.1em; border-radius: var(--so-radius-sm);
+  display: inline-flex; align-items: center; justify-content: center; max-width: 100%; min-height: 2.5rem; padding: 0.35em 1.1em; overflow-wrap: anywhere; border-radius: var(--so-radius-sm);
   border: 1px solid color-mix(in srgb, currentColor 64%, transparent); background: none; color: inherit;
   /* A control, so in the label face and never the reading face (REVIEW.md D23). */
   font-family: var(--so-text-small-family); font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); font-weight: 500; letter-spacing: var(--so-text-small-tracking); cursor: pointer;
-  transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+  transition: border-color 150ms cubic-bezier(0.2, 0, 0, 1), background-color 150ms cubic-bezier(0.2, 0, 0, 1), color 150ms cubic-bezier(0.2, 0, 0, 1);
 }
 .so-filter__pill:disabled { cursor: default; }
-/* At phone width each pill is a fingertip tall (WCAG 2.5.5's 44 px). */
-@media (max-width: 767.98px) { .so-filter__pill { min-width: 44px; min-height: max(44px, 2.5rem); } }
-.so-filter__pill:not([aria-pressed='true']):not(:disabled):hover { border-color: currentColor; }
+/* On a touch screen each pill is at least a fingertip tall. */
+@media (any-pointer: coarse), (max-width: 767.98px) { .so-filter__pill { min-width: 44px; min-height: max(44px, 2.5rem); } }
+@media (hover: hover) { .so-filter__pill:not([aria-pressed='true']):not(:disabled):hover { border-color: currentColor; } }
 .so-filter__pill[aria-pressed='true'] {
   border-color: var(--so-surface-ink, var(--so-color-brand)); background: var(--so-surface-ink, var(--so-color-brand)); color: var(--so-surface-ink-text, var(--so-color-on-brand));
 }
 
 .so-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5em;
-  min-height: 46px; padding: 0.7em 1.35em;
+  max-width: 100%; min-height: 46px; padding: 0.7em 1.35em; overflow-wrap: anywhere;
   border: 1px solid transparent; border-radius: var(--so-radius-button);
   /* Site styles > Buttons: the label's type, and with its size the padding, which is in em. */
   font-family: var(--so-text-button-family); font-size: var(--so-text-button-size); font-weight: var(--so-text-button-weight);
@@ -324,7 +327,7 @@ html:has(.so-viewer[open]) { overflow: hidden; }
   --so-btn-bg: var(--so-surface-ink, var(--so-color-text)); --so-btn-fg: var(--so-surface-ink-text, var(--so-color-background));
   --so-btn-bg-hover: var(--so-surface-ink-hover, color-mix(in srgb, var(--so-color-text) 82%, var(--so-color-background)));
 }
-:is(a, button).so-btn--primary:where(:not(:disabled, [aria-disabled='true'])):hover { background: var(--so-btn-bg-hover, color-mix(in srgb, var(--so-btn-bg) 84%, #000)); }
+@media (hover: hover) { :is(a, button).so-btn--primary:where(:not(:disabled, [aria-disabled='true'])):hover { background: var(--so-btn-bg-hover, color-mix(in srgb, var(--so-btn-bg) 84%, #000)); } }
 /* Pressed, the button keeps its colours, whatever they were set to, and takes an inner stroke in its label's colour:
    feedback without movement or a contrast drop. A disabled button takes neither this nor the hover. */
 :is(a, button).so-btn--primary:where(:not(:disabled, [aria-disabled='true'])):active { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--so-btn-fg, currentColor) 70%, transparent); }
@@ -332,10 +335,10 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 .so-btn--secondary { border-color: color-mix(in srgb, currentColor 64%, transparent); }
 /* The whole button the pointer is over takes a faint tint, so the hover shows the surface a click lands on. A disabled
    button (Sold out) takes neither this nor the press below. */
-:is(a, button).so-btn--secondary:where(:not(:disabled, [aria-disabled='true'])):hover { border-color: currentColor; background: color-mix(in srgb, currentColor 6%, var(--so-btn-bg, transparent)); }
+@media (hover: hover) { :is(a, button).so-btn--secondary:where(:not(:disabled, [aria-disabled='true'])):hover { border-color: currentColor; background: color-mix(in srgb, currentColor 6%, var(--so-btn-bg, transparent)); } }
 /* Pressed, the secondary button deepens its tint and keeps the solid edge. */
 :is(a, button).so-btn--secondary:where(:not(:disabled, [aria-disabled='true'])):active { border-color: currentColor; background: color-mix(in srgb, currentColor 12%, var(--so-btn-bg, transparent)); }
-.so-btn--text { position: relative; min-height: 0; padding-block: 0.2em; padding-inline: 0 1.35em; border-radius: 0; --so-btn-fg: var(--so-surface-ink, var(--so-color-brand)); background: none; }
+.so-btn--text { position: relative; min-height: 44px; min-width: min(44px, 100%); padding-block: 0.2em; padding-inline: 0 1.5em; border-radius: 0; --so-btn-fg: var(--so-surface-ink, var(--so-color-brand)); background: none; }
 /* Laid out inline rather than as a flex row, so a label that wraps keeps its arrow on its last word instead of
    leaving it at the far edge. The arrow stands out of the flow, straight after the last word and in the padding kept
    for it: an underline marks the words and never runs under the arrow (REVIEW.md D21), and the arrow can't wrap to a
@@ -344,17 +347,14 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 .so-btn--text::after { content: '→'; content: '→' / ''; position: absolute; margin-inline-start: 0.4em; }
 .so-btn--text:has(.so-link__icon) { padding-inline-end: 0; }
 /* Still on hover: the label darkens on light grounds and takes an underline everywhere; the arrow stays put. */
-:is(a, button).so-btn--text:hover { color: var(--so-surface-ink, var(--so-color-brand-strong)); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+@media (hover: hover) { :is(a, button).so-btn--text:hover { color: var(--so-surface-ink, var(--so-color-brand-strong)); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; } }
 /* Pressed, the underline thickens. */
 :is(a, button).so-btn--text:active { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.2em; }
-/* A text button standing alone is at least 24 px tall, and 44 px on a touch screen. */
-.so-btn--text { min-block-size: 24px; }
-@media (any-pointer: coarse), (max-width: 767.98px) { .so-btn--text { min-height: 44px; min-width: 44px; padding-block: max(0.2em, calc((44px - 1.2em) / 2)); } }
 /* Right to left, the arrow points the way the text runs. */
 .so-btn--text:dir(rtl)::after { content: '←'; content: '←' / ''; }
 .so-btn--text:has(.so-link__icon)::after { content: none; }
 .so-btn--light { --so-btn-bg: var(--so-color-on-brand); --so-btn-fg: var(--so-color-brand-strong); --so-btn-bg-hover: color-mix(in srgb, var(--so-color-on-brand) 88%, var(--so-color-brand)); }
-:is(a, button).so-btn--light:hover { background: var(--so-btn-bg-hover, color-mix(in srgb, var(--so-btn-bg) 88%, var(--so-btn-fg))); }
+@media (hover: hover) { :is(a, button).so-btn--light:hover { background: var(--so-btn-bg-hover, color-mix(in srgb, var(--so-btn-bg) 88%, var(--so-btn-fg))); } }
 /* The tab chosen, or a choice that is on, is marked by more than its state: its border, an inner ring on a filled
    button, a heavier underline on a text button or link. After the buttons' own rules, which they
    would otherwise lose to; a component's own styles for it still win. */
@@ -491,7 +491,9 @@ ${ALL_PANELS()}
   .so-tablist > .so-plain-link[role='tab']:not([aria-selected='true'])::after { display: none; }
   .so-tablist > .so-plain-link[role='tab'][aria-selected='true']::after,
   .so-tablist > .so-plain-link[role='tab'][aria-selected='true']:active::after { border-block-end-color: CanvasText; }
+  .so-filter__pill[aria-pressed='true'],
   .so-choice-group > .so-btn--secondary[aria-pressed='true'] { position: relative; }
+  .so-filter__pill[aria-pressed='true']::after,
   .so-choice-group > .so-btn--secondary[aria-pressed='true']::after {
     content: ''; position: absolute; inset-inline: 25%; inset-block-end: 4px; border-block-end: 2px solid ButtonText; pointer-events: none;
   }
@@ -532,6 +534,6 @@ body:has(.so-header--surface-inverse) .so-archive.so-archive:has(+ section > div
 article > .so-section + .so-section { border-block-start: 0; padding-block-start: 0; }
 `;
 
-/** Foundation base stylesheet: reset, document defaults and shared primitive styles. */
-export const BROADSHEET_BASE_CSS = `/* Foundation theme base styles */
+/** Broadsheet base stylesheet: reset, document defaults and shared primitive styles. */
+export const BROADSHEET_BASE_CSS = `/* Broadsheet theme base styles */
 ${SHARED_BASE_CSS}`;

@@ -160,6 +160,10 @@
 					}
 				}
 			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
 		}
 	},
 	"light": {
@@ -622,7 +626,12 @@
 						"target": "https://example.com/d"
 					}
 				}
-			]
+			],
+			"siteName": "Ashby Estates & Trusts",
+			"tagline": "Wills, trusts and estate administration in Linfield.",
+			"disclosure": "Example notice. Replace with the practice’s own approved wording.",
+			"copyright": "© Ashby Estates & Trusts",
+			"registration": "Example company registration details."
 		},
 		"variants": {
 			"layout": "door"
@@ -723,7 +732,12 @@
 						"target": "https://example.com/d"
 					}
 				}
-			]
+			],
+			"siteName": "Ashby Estates & Trusts",
+			"tagline": "Wills, trusts and estate administration in Linfield.",
+			"disclosure": "Example notice. Replace with the practice’s own approved wording.",
+			"copyright": "© Ashby Estates & Trusts",
+			"registration": "Example company registration details."
 		},
 		"variants": {
 			"layout": "letterhead"
@@ -824,7 +838,12 @@
 						"target": "https://example.com/d"
 					}
 				}
-			]
+			],
+			"siteName": "Ashby Estates & Trusts",
+			"tagline": "Wills, trusts and estate administration in Linfield.",
+			"disclosure": "Example notice. Replace with the practice’s own approved wording.",
+			"copyright": "© Ashby Estates & Trusts",
+			"registration": "Example company registration details."
 		},
 		"variants": {
 			"layout": "spread"
@@ -925,7 +944,12 @@
 						"target": "https://example.com/d"
 					}
 				}
-			]
+			],
+			"siteName": "Ashby Estates & Trusts",
+			"tagline": "Wills, trusts and estate administration in Linfield.",
+			"disclosure": "Example notice. Replace with the practice’s own approved wording.",
+			"copyright": "© Ashby Estates & Trusts",
+			"registration": "Example company registration details."
 		},
 		"variants": {
 			"layout": "blocks"
@@ -1026,11 +1050,902 @@
 						"target": "https://example.com/d"
 					}
 				}
-			]
+			],
+			"siteName": "Ashby Estates & Trusts",
+			"tagline": "Wills, trusts and estate administration in Linfield.",
+			"disclosure": "Example notice. Replace with the practice’s own approved wording.",
+			"copyright": "© Ashby Estates & Trusts",
+			"registration": "Example company registration details."
 		},
 		"variants": {
 			"layout": "door",
 			"tone": "light"
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"props": {
+			"siteName": "مكتب التخطيط العائلي",
+			"tagline": "نعمل معكم من أول لقاء إلى المراجعة السنوية.",
+			"linksHeading": "خدماتنا",
+			"links2Heading": "تعرّفوا علينا",
+			"links": [
+				{
+					"id": "item-1",
+					"label": "التخطيط للتقاعد",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/retirement"
+					},
+					"column": "1"
+				},
+				{
+					"id": "item-2",
+					"label": "الأسرة",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/family"
+					},
+					"column": "1"
+				},
+				{
+					"id": "item-3",
+					"label": "المكتب",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/office"
+					},
+					"column": "2"
+				},
+				{
+					"id": "item-4",
+					"label": "فريقنا",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people"
+					},
+					"column": "2"
+				}
+			],
+			"contact": [
+				{
+					"id": "item-1",
+					"label": "+44 20 7946 0321",
+					"link": {
+						"type": "tel",
+						"target": "+442079460321"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "hello@harrowlane.example",
+					"link": {
+						"type": "email",
+						"target": "hello@harrowlane.example"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "المدخل من الحديقة"
+				}
+			],
+			"copyright": "جميع الحقوق محفوظة",
+			"disclosure": "مثال لنص الإفصاح الخاص بالمكتب.",
+			"legal": [
+				{
+					"id": "item-1",
+					"label": "الخصوصية",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				}
+			],
+			"registration": ""
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "spread"
+		}
+	},
+	"arabic-door": {
+		"lang": "ar",
+		"props": {
+			"siteName": "مكتب التخطيط العائلي",
+			"tagline": "نعمل معكم من أول لقاء إلى المراجعة السنوية.",
+			"linksHeading": "خدماتنا",
+			"links2Heading": "تعرّفوا علينا",
+			"links": [
+				{
+					"id": "item-1",
+					"label": "التخطيط للتقاعد",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/retirement"
+					},
+					"column": "1"
+				},
+				{
+					"id": "item-2",
+					"label": "الأسرة",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/family"
+					},
+					"column": "1"
+				},
+				{
+					"id": "item-3",
+					"label": "المكتب",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/office"
+					},
+					"column": "2"
+				},
+				{
+					"id": "item-4",
+					"label": "فريقنا",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people"
+					},
+					"column": "2"
+				}
+			],
+			"contact": [
+				{
+					"id": "item-1",
+					"label": "+44 20 7946 0321",
+					"link": {
+						"type": "tel",
+						"target": "+442079460321"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "hello@harrowlane.example",
+					"link": {
+						"type": "email",
+						"target": "hello@harrowlane.example"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "المدخل من الحديقة"
+				}
+			],
+			"copyright": "جميع الحقوق محفوظة",
+			"disclosure": "مثال لنص الإفصاح الخاص بالمكتب.",
+			"legal": [
+				{
+					"id": "item-1",
+					"label": "الخصوصية",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				}
+			],
+			"registration": ""
+		},
+		"variants": {
+			"tone": "light",
+			"layout": "door"
+		}
+	},
+	"logo-alone": {
+		"props": {
+			"linksHeading": "Pages",
+			"links2Heading": "More pages",
+			"links3Heading": "Help",
+			"links4Heading": "Policies",
+			"links": [
+				{
+					"id": "l1",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l2",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l3",
+					"label": "Work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l4",
+					"label": "News",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/news"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l5",
+					"label": "Events",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/events"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l6",
+					"label": "Questions",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/questions"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l7",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l8",
+					"label": "Accessibility",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/accessibility"
+					},
+					"column": "4"
+				}
+			],
+			"contact": [
+				{
+					"id": "c1",
+					"label": "hello@example.com",
+					"link": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "c2",
+					"label": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "c3",
+					"label": "Street address, Town",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"legal": [
+				{
+					"id": "p1",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				},
+				{
+					"id": "p2",
+					"label": "Terms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/terms"
+					}
+				},
+				{
+					"id": "p3",
+					"label": "Cookies",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/cookies"
+					}
+				}
+			],
+			"social": [
+				{
+					"id": "s1",
+					"icon": "instagram",
+					"label": "Site name on Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://www.instagram.com/"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "facebook",
+					"label": "Site name on Facebook",
+					"link": {
+						"type": "url",
+						"target": "https://www.facebook.com/"
+					}
+				},
+				{
+					"id": "s3",
+					"icon": "linkedin",
+					"label": "Site name on LinkedIn",
+					"link": {
+						"type": "url",
+						"target": "https://www.linkedin.com/"
+					}
+				}
+			],
+			"logo": {
+				"assetId": "@media:two-chairs",
+				"alt": ""
+			},
+			"showLogo": true,
+			"showSiteName": false
+		},
+		"variants": {
+			"tone": "light",
+			"layout": "letterhead"
+		}
+	},
+	"missing-logo": {
+		"props": {
+			"showLogo": true,
+			"showSiteName": false,
+			"contact": [],
+			"links": [],
+			"disclosure": ""
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "minimal"
+		}
+	},
+	"only-policies": {
+		"props": {
+			"siteName": "",
+			"tagline": "",
+			"copyright": "",
+			"registration": "",
+			"disclosure": "",
+			"links": [],
+			"contact": [],
+			"social": [],
+			"legal": [
+				{
+					"id": "item-1",
+					"label": "Privacy notice",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/policy-0"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Client terms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/policy-1"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Accessibility",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/policy-2"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Complaints",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/policy-3"
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Use of cookies",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/policy-4"
+					}
+				},
+				{
+					"id": "item-6",
+					"label": "Service disclosures",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/policy-5"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "light",
+			"layout": "default"
+		}
+	},
+	"full-columns": {
+		"props": {
+			"linksHeading": "Our office",
+			"links2Heading": "Financial planning",
+			"links3Heading": "Working together",
+			"links4Heading": "In writing",
+			"links": [
+				{
+					"id": "item-1",
+					"label": "About us",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-0-0"
+					},
+					"column": "1"
+				},
+				{
+					"id": "item-2",
+					"label": "Planning team",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-0-1"
+					},
+					"column": "1"
+				},
+				{
+					"id": "item-3",
+					"label": "Office hours",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-0-2"
+					},
+					"column": "1"
+				},
+				{
+					"id": "item-4",
+					"label": "Getting here",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-0-3"
+					},
+					"column": "1"
+				},
+				{
+					"id": "item-5",
+					"label": "Step-free access",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-0-4"
+					},
+					"column": "1"
+				},
+				{
+					"id": "item-6",
+					"label": "Appointments",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-0-5"
+					},
+					"column": "1"
+				},
+				{
+					"id": "item-7",
+					"label": "Online meetings",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-0-6"
+					},
+					"column": "1"
+				},
+				{
+					"id": "item-8",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-0-7"
+					},
+					"column": "1"
+				},
+				{
+					"id": "item-9",
+					"label": "Retirement",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-1-0"
+					},
+					"column": "2"
+				},
+				{
+					"id": "item-10",
+					"label": "Family finances",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-1-1"
+					},
+					"column": "2"
+				},
+				{
+					"id": "item-11",
+					"label": "Protection",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-1-2"
+					},
+					"column": "2"
+				},
+				{
+					"id": "item-12",
+					"label": "Business owners",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-1-3"
+					},
+					"column": "2"
+				},
+				{
+					"id": "item-13",
+					"label": "Inheritance",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-1-4"
+					},
+					"column": "2"
+				},
+				{
+					"id": "item-14",
+					"label": "Care",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-1-5"
+					},
+					"column": "2"
+				},
+				{
+					"id": "item-15",
+					"label": "Investments",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-1-6"
+					},
+					"column": "2"
+				},
+				{
+					"id": "item-16",
+					"label": "Giving",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-1-7"
+					},
+					"column": "2"
+				},
+				{
+					"id": "item-17",
+					"label": "First conversation",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-2-0"
+					},
+					"column": "3"
+				},
+				{
+					"id": "item-18",
+					"label": "Our approach",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-2-1"
+					},
+					"column": "3"
+				},
+				{
+					"id": "item-19",
+					"label": "Annual review",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-2-2"
+					},
+					"column": "3"
+				},
+				{
+					"id": "item-20",
+					"label": "Your plan",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-2-3"
+					},
+					"column": "3"
+				},
+				{
+					"id": "item-21",
+					"label": "Costs",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-2-4"
+					},
+					"column": "3"
+				},
+				{
+					"id": "item-22",
+					"label": "Changes",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-2-5"
+					},
+					"column": "3"
+				},
+				{
+					"id": "item-23",
+					"label": "Referrals",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-2-6"
+					},
+					"column": "3"
+				},
+				{
+					"id": "item-24",
+					"label": "Introductions",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-2-7"
+					},
+					"column": "3"
+				},
+				{
+					"id": "item-25",
+					"label": "Investment notes",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-3-0"
+					},
+					"column": "4"
+				},
+				{
+					"id": "item-26",
+					"label": "Client letters",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-3-1"
+					},
+					"column": "4"
+				},
+				{
+					"id": "item-27",
+					"label": "Documents",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-3-2"
+					},
+					"column": "4"
+				},
+				{
+					"id": "item-28",
+					"label": "Terms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-3-3"
+					},
+					"column": "4"
+				},
+				{
+					"id": "item-29",
+					"label": "Questions",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-3-4"
+					},
+					"column": "4"
+				},
+				{
+					"id": "item-30",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-3-5"
+					},
+					"column": "4"
+				},
+				{
+					"id": "item-31",
+					"label": "Complaints",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-3-6"
+					},
+					"column": "4"
+				},
+				{
+					"id": "item-32",
+					"label": "Disclosures",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-3-7"
+					},
+					"column": "4"
+				}
+			],
+			"contact": [
+				{
+					"id": "item-1",
+					"label": "Harrow & Lane Planning"
+				},
+				{
+					"id": "item-2",
+					"label": "14 Kestrel Row"
+				},
+				{
+					"id": "item-3",
+					"label": "Ambridge"
+				},
+				{
+					"id": "item-4",
+					"label": "Please use the garden entrance"
+				},
+				{
+					"id": "item-5",
+					"label": "Monday to Friday"
+				},
+				{
+					"id": "item-6",
+					"label": "9am to 5.30pm"
+				},
+				{
+					"id": "item-7",
+					"label": "+44 20 7946 0321",
+					"link": {
+						"type": "tel",
+						"target": "+442079460321"
+					}
+				},
+				{
+					"id": "item-8",
+					"label": "hello@harrowlane.example",
+					"link": {
+						"type": "email",
+						"target": "hello@harrowlane.example"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"all-profiles": {
+		"variants": {
+			"tone": "default",
+			"layout": "letterhead"
+		},
+		"props": {
+			"social": [
+				{
+					"id": "item-1",
+					"icon": "instagram",
+					"label": "Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/instagram"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "facebook",
+					"label": "Facebook",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/facebook"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "linkedin",
+					"label": "LinkedIn",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/linkedin"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "youtube",
+					"label": "YouTube",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/youtube"
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "x-twitter",
+					"label": "X",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/x-twitter"
+					}
+				},
+				{
+					"id": "item-6",
+					"icon": "bluesky",
+					"label": "Bluesky",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/bluesky"
+					}
+				},
+				{
+					"id": "item-7",
+					"icon": "threads",
+					"label": "Threads",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/threads"
+					}
+				},
+				{
+					"id": "item-8",
+					"icon": "mastodon",
+					"label": "Mastodon",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/mastodon"
+					}
+				},
+				{
+					"id": "item-9",
+					"icon": "vimeo",
+					"label": "Vimeo",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/vimeo"
+					}
+				},
+				{
+					"id": "item-10",
+					"icon": "spotify",
+					"label": "Spotify",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/spotify"
+					}
+				},
+				{
+					"id": "item-11",
+					"icon": "apple-podcasts",
+					"label": "Apple Podcasts",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/apple-podcasts"
+					}
+				},
+				{
+					"id": "item-12",
+					"icon": "rss",
+					"label": "RSS",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rss"
+					}
+				}
+			]
 		}
 	}
 }

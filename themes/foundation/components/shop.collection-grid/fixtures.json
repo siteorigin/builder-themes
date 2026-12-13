@@ -1,0 +1,365 @@
+{
+  "empty": {
+    "props": { "heading": "", "lead": "" }
+  },
+  "page-title": {
+    "props": {
+      "heading": "For the reading corner",
+      "lead": "A little light, a low table and a place to put your book.",
+      "headingLevel": "h1"
+    }
+  },
+  "lead-only": {
+    "props": { "heading": "", "lead": "A little light, a low table and a place to put your book." },
+    "variants": { "tone": "inverse" }
+  },
+  "long-copy": {
+    "props": {
+      "heading": "Lamps, low tables and cushions for the corner you keep falling asleep in before the end of the first chapter",
+      "lead": "Measure the height of your chair first. The lamp should throw its light across the page while the switch and the book both stay in reach.",
+      "emptyMessage": "There’s nothing to show in this selection.",
+      "errorMessage": "We couldn’t reach the shop. Please try again.",
+      "loadingMessage": "Checking what’s available…",
+      "retryLabel": "Check the shop again"
+    }
+  },
+  "no-heading": {
+    "props": { "heading": "" },
+    "variants": { "tone": "muted" }
+  },
+  "narrow": {
+    "props": { "heading": "For the reading corner", "lead": "A little light, a low table and a place to put your book." },
+    "overrides": { "container": { "base": { "maxWidth": "19rem" } } }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "heading": "كل ما تحتاجه لركن القراءة",
+      "lead": "مصباح منخفض وطاولة جانبية ووسادة صغيرة للقراءة.",
+      "emptyMessage": "لا توجد نتائج هنا حتى الآن",
+      "loadingMessage": "نبحث في المتجر…",
+      "errorMessage": "تعذر الاتصال بالمتجر",
+      "retryLabel": "أعد المحاولة"
+    },
+    "variants": { "tone": "inverse" }
+  },
+  "translations": {
+    "props": {
+      "emptyMessage": "There’s nothing to show in this selection.",
+      "errorMessage": "We couldn’t reach the shop. Please try again.",
+      "loadingMessage": "Checking what’s available…",
+      "retryLabel": "Check the shop again"
+    },
+    "variants": { "tone": "muted" }
+  },
+  "adjacent": {
+    "props": {
+      "heading": "For the reading corner",
+      "lead": "A little light, a low table and a place to put your book.",
+      "headingLevel": "h3"
+    },
+    "after": [
+      {
+        "component": "intro.page",
+        "props": { "eyebrow": "Next section", "heading": "Where we work", "lead": "" },
+        "variants": { "tone": "default" }
+      }
+    ]
+  },
+  "one-item": {
+    "props": { "count": 1 }
+  },
+  "two-items": {
+    "props": {
+      "collections": [
+        {
+          "id": "sample1",
+          "collection": { "kind": "collection", "connectionId": "sample-studio", "handle": "room-1", "id": "gid://shopify/Collection/site-room-1" }
+        },
+        {
+          "id": "sample2",
+          "collection": { "kind": "collection", "connectionId": "sample-studio", "handle": "room-2", "id": "gid://shopify/Collection/site-room-2" }
+        }
+      ]
+    },
+    "variants": { "tone": "inverse" }
+  },
+  "max-items": {
+    "props": {
+      "collections": [
+        {
+          "id": "sample1",
+          "collection": { "kind": "collection", "connectionId": "sample-studio", "handle": "room-1", "id": "gid://shopify/Collection/site-room-1" }
+        },
+        {
+          "id": "sample2",
+          "collection": { "kind": "collection", "connectionId": "sample-studio", "handle": "room-2", "id": "gid://shopify/Collection/site-room-2" }
+        },
+        {
+          "id": "sample3",
+          "collection": { "kind": "collection", "connectionId": "sample-studio", "handle": "room-3", "id": "gid://shopify/Collection/site-room-3" }
+        },
+        {
+          "id": "sample4",
+          "collection": { "kind": "collection", "connectionId": "sample-studio", "handle": "room-4", "id": "gid://shopify/Collection/site-room-4" }
+        },
+        {
+          "id": "sample5",
+          "collection": { "kind": "collection", "connectionId": "sample-studio", "handle": "room-5", "id": "gid://shopify/Collection/site-room-5" }
+        },
+        {
+          "id": "sample6",
+          "collection": { "kind": "collection", "connectionId": "sample-studio", "handle": "room-6", "id": "gid://shopify/Collection/site-room-6" }
+        },
+        {
+          "id": "sample7",
+          "collection": { "kind": "collection", "connectionId": "sample-studio", "handle": "room-7", "id": "gid://shopify/Collection/site-room-7" }
+        },
+        {
+          "id": "sample8",
+          "collection": { "kind": "collection", "connectionId": "sample-studio", "handle": "room-8", "id": "gid://shopify/Collection/site-room-8" }
+        },
+        {
+          "id": "sample9",
+          "collection": { "kind": "collection", "connectionId": "sample-studio", "handle": "room-9", "id": "gid://shopify/Collection/site-room-9" }
+        },
+        {
+          "id": "sample10",
+          "collection": { "kind": "collection", "connectionId": "sample-studio", "handle": "room-10", "id": "gid://shopify/Collection/site-room-10" }
+        },
+        {
+          "id": "sample11",
+          "collection": { "kind": "collection", "connectionId": "sample-studio", "handle": "room-11", "id": "gid://shopify/Collection/site-room-11" }
+        },
+        {
+          "id": "sample12",
+          "collection": { "kind": "collection", "connectionId": "sample-studio", "handle": "room-12", "id": "gid://shopify/Collection/site-room-12" }
+        },
+        {
+          "id": "sample13",
+          "collection": { "kind": "collection", "connectionId": "sample-studio", "handle": "room-13", "id": "gid://shopify/Collection/site-room-13" }
+        },
+        {
+          "id": "sample14",
+          "collection": { "kind": "collection", "connectionId": "sample-studio", "handle": "room-14", "id": "gid://shopify/Collection/site-room-14" }
+        },
+        {
+          "id": "sample15",
+          "collection": { "kind": "collection", "connectionId": "sample-studio", "handle": "room-15", "id": "gid://shopify/Collection/site-room-15" }
+        },
+        {
+          "id": "sample16",
+          "collection": { "kind": "collection", "connectionId": "sample-studio", "handle": "room-16", "id": "gid://shopify/Collection/site-room-16" }
+        },
+        {
+          "id": "sample17",
+          "collection": { "kind": "collection", "connectionId": "sample-studio", "handle": "room-17", "id": "gid://shopify/Collection/site-room-17" }
+        },
+        {
+          "id": "sample18",
+          "collection": { "kind": "collection", "connectionId": "sample-studio", "handle": "room-18", "id": "gid://shopify/Collection/site-room-18" }
+        },
+        {
+          "id": "sample19",
+          "collection": { "kind": "collection", "connectionId": "sample-studio", "handle": "room-19", "id": "gid://shopify/Collection/site-room-19" }
+        },
+        {
+          "id": "sample20",
+          "collection": { "kind": "collection", "connectionId": "sample-studio", "handle": "room-20", "id": "gid://shopify/Collection/site-room-20" }
+        },
+        {
+          "id": "sample21",
+          "collection": { "kind": "collection", "connectionId": "sample-studio", "handle": "room-21", "id": "gid://shopify/Collection/site-room-21" }
+        },
+        {
+          "id": "sample22",
+          "collection": { "kind": "collection", "connectionId": "sample-studio", "handle": "room-22", "id": "gid://shopify/Collection/site-room-22" }
+        },
+        {
+          "id": "sample23",
+          "collection": { "kind": "collection", "connectionId": "sample-studio", "handle": "room-23", "id": "gid://shopify/Collection/site-room-23" }
+        },
+        {
+          "id": "sample24",
+          "collection": { "kind": "collection", "connectionId": "sample-studio", "handle": "room-24", "id": "gid://shopify/Collection/site-room-24" }
+        },
+        {
+          "id": "sample25",
+          "collection": { "kind": "collection", "connectionId": "sample-studio", "handle": "room-25", "id": "gid://shopify/Collection/site-room-25" }
+        },
+        {
+          "id": "sample26",
+          "collection": { "kind": "collection", "connectionId": "sample-studio", "handle": "room-26", "id": "gid://shopify/Collection/site-room-26" }
+        },
+        {
+          "id": "sample27",
+          "collection": { "kind": "collection", "connectionId": "sample-studio", "handle": "room-27", "id": "gid://shopify/Collection/site-room-27" }
+        },
+        {
+          "id": "sample28",
+          "collection": { "kind": "collection", "connectionId": "sample-studio", "handle": "room-28", "id": "gid://shopify/Collection/site-room-28" }
+        },
+        {
+          "id": "sample29",
+          "collection": { "kind": "collection", "connectionId": "sample-studio", "handle": "room-29", "id": "gid://shopify/Collection/site-room-29" }
+        },
+        {
+          "id": "sample30",
+          "collection": { "kind": "collection", "connectionId": "sample-studio", "handle": "room-30", "id": "gid://shopify/Collection/site-room-30" }
+        },
+        {
+          "id": "sample31",
+          "collection": { "kind": "collection", "connectionId": "sample-studio", "handle": "room-31", "id": "gid://shopify/Collection/site-room-31" }
+        },
+        {
+          "id": "sample32",
+          "collection": { "kind": "collection", "connectionId": "sample-studio", "handle": "room-32", "id": "gid://shopify/Collection/site-room-32" }
+        },
+        {
+          "id": "sample33",
+          "collection": { "kind": "collection", "connectionId": "sample-studio", "handle": "room-33", "id": "gid://shopify/Collection/site-room-33" }
+        },
+        {
+          "id": "sample34",
+          "collection": { "kind": "collection", "connectionId": "sample-studio", "handle": "room-34", "id": "gid://shopify/Collection/site-room-34" }
+        },
+        {
+          "id": "sample35",
+          "collection": { "kind": "collection", "connectionId": "sample-studio", "handle": "room-35", "id": "gid://shopify/Collection/site-room-35" }
+        },
+        {
+          "id": "sample36",
+          "collection": { "kind": "collection", "connectionId": "sample-studio", "handle": "room-36", "id": "gid://shopify/Collection/site-room-36" }
+        },
+        {
+          "id": "sample37",
+          "collection": { "kind": "collection", "connectionId": "sample-studio", "handle": "room-37", "id": "gid://shopify/Collection/site-room-37" }
+        },
+        {
+          "id": "sample38",
+          "collection": { "kind": "collection", "connectionId": "sample-studio", "handle": "room-38", "id": "gid://shopify/Collection/site-room-38" }
+        },
+        {
+          "id": "sample39",
+          "collection": { "kind": "collection", "connectionId": "sample-studio", "handle": "room-39", "id": "gid://shopify/Collection/site-room-39" }
+        },
+        {
+          "id": "sample40",
+          "collection": { "kind": "collection", "connectionId": "sample-studio", "handle": "room-40", "id": "gid://shopify/Collection/site-room-40" }
+        },
+        {
+          "id": "sample41",
+          "collection": { "kind": "collection", "connectionId": "sample-studio", "handle": "room-41", "id": "gid://shopify/Collection/site-room-41" }
+        },
+        {
+          "id": "sample42",
+          "collection": { "kind": "collection", "connectionId": "sample-studio", "handle": "room-42", "id": "gid://shopify/Collection/site-room-42" }
+        },
+        {
+          "id": "sample43",
+          "collection": { "kind": "collection", "connectionId": "sample-studio", "handle": "room-43", "id": "gid://shopify/Collection/site-room-43" }
+        },
+        {
+          "id": "sample44",
+          "collection": { "kind": "collection", "connectionId": "sample-studio", "handle": "room-44", "id": "gid://shopify/Collection/site-room-44" }
+        },
+        {
+          "id": "sample45",
+          "collection": { "kind": "collection", "connectionId": "sample-studio", "handle": "room-45", "id": "gid://shopify/Collection/site-room-45" }
+        },
+        {
+          "id": "sample46",
+          "collection": { "kind": "collection", "connectionId": "sample-studio", "handle": "room-46", "id": "gid://shopify/Collection/site-room-46" }
+        },
+        {
+          "id": "sample47",
+          "collection": { "kind": "collection", "connectionId": "sample-studio", "handle": "room-47", "id": "gid://shopify/Collection/site-room-47" }
+        },
+        {
+          "id": "sample48",
+          "collection": { "kind": "collection", "connectionId": "sample-studio", "handle": "room-48", "id": "gid://shopify/Collection/site-room-48" }
+        }
+      ],
+      "count": 48
+    },
+    "variants": { "layout": "four-columns" }
+  },
+  "missing": {
+    "props": {
+      "collections": [
+        {
+          "id": "sample99",
+          "collection": { "kind": "collection", "connectionId": "sample-studio", "handle": "room-99", "id": "gid://shopify/Collection/site-room-99" }
+        }
+      ],
+      "emptyMessage": "There’s nothing to show in this selection.",
+      "errorMessage": "We couldn’t reach the shop. Please try again.",
+      "loadingMessage": "Checking what’s available…",
+      "retryLabel": "Check the shop again"
+    }
+  },
+  "no-image": {
+    "props": {
+      "collections": [
+        {
+          "id": "sample4",
+          "collection": { "kind": "collection", "connectionId": "sample-studio", "handle": "room-4", "id": "gid://shopify/Collection/site-room-4" }
+        }
+      ]
+    }
+  },
+  "long-two": {
+    "props": {
+      "heading": "Lamps, low tables and cushions for the corner you keep falling asleep in before the end of the first chapter",
+      "lead": "Measure the height of your chair first. The lamp should throw its light across the page while the switch and the book both stay in reach."
+    },
+    "variants": { "layout": "two-columns", "tone": "inverse" }
+  },
+  "narrow-four": {
+    "props": {
+      "heading": "Lamps, low tables and cushions for the corner you keep falling asleep in before the end of the first chapter",
+      "lead": "Measure the height of your chair first. The lamp should throw its light across the page while the switch and the book both stay in reach."
+    },
+    "variants": { "layout": "four-columns" },
+    "overrides": { "container": { "base": { "maxWidth": "19rem" } } }
+  },
+  "grid-descriptions": {
+    "props": { "showDescriptions": true, "imageShape": "portrait" },
+    "variants": { "tone": "inverse" }
+  },
+  "text-grid": {
+    "props": { "showImages": false, "showDescriptions": true },
+    "variants": { "tone": "muted" }
+  },
+  "uncropped": {
+    "props": { "imageShape": "original" }
+  },
+  "shape-square": {
+    "props": { "imageShape": "square", "imageFit": "contain" }
+  },
+  "shape-wide": {
+    "props": { "imageShape": "wide" }
+  },
+  "aspect-override": {
+    "props": { "imageShape": "landscape" },
+    "overrides": { "cardImage": { "base": { "aspectRatio": "1/1" } } }
+  },
+  "directory": {
+    "props": { "imageShape": "square" },
+    "variants": { "layout": "list" }
+  },
+  "directory-rtl": {
+    "lang": "ar",
+    "props": { "showDescriptions": false },
+    "variants": { "layout": "list", "tone": "inverse" }
+  },
+  "type-directory": {
+    "props": { "showImages": false },
+    "variants": { "layout": "list" }
+  },
+  "directory-narrow": {
+    "props": { "showDescriptions": true },
+    "variants": { "layout": "list" },
+    "overrides": { "container": { "base": { "maxWidth": "16rem" } } }
+  }
+}

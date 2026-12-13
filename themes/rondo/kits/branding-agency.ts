@@ -81,6 +81,7 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
       'A brand studio with a staircase of marks, a proof room showing the work in use, case studies, services, studio notes and a brief form.',
     siteTypes: ['business', 'portfolio'],
     tags: ['branding', 'brand identity', 'logo design', 'brand strategy', 'design studio', 'creative agency', 'case studies', 'portfolio', 'packaging', 'journal'],
+    sampleSiteName: 'Form & Signal',
     siteDescription: '{siteName} is a brand strategy and identity studio. See the work, the thinking behind it, and how to start a project.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: brand strategy and identity for organisations with something to say.' }, (b) => [

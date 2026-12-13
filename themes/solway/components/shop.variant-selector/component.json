@@ -2,7 +2,7 @@
 	"componentId": "shop.variant-selector",
 	"contractVersion": 1,
 	"name": "Variant selector",
-	"description": "The options of the product in the Product details section around it, as buttons, dropdowns or swatches. Sold-out and unavailable choices say so.",
+	"description": "Choose a product option from buttons, drop-down lists or colour swatches. Stock and price change with the selection.",
 	"category": "commerce",
 	"tags": [
 		"shop",

@@ -2,15 +2,15 @@
 	/**
 	 * Device hero, for a mobile app: an eyebrow, a heading, supporting copy and the app's store buttons, beside one or
 	 * two portrait screens set in a plain CSS-drawn phone (a neutral bezel, no maker's name, notch or logo) on a quiet
-	 * stage. Screens are shown at 9:16, filled from their top edge so the top of the app is what shows.
+	 * stage. The top of the app stays in view even when the stage cuts the bottom of a screen.
 	 *
 	 * Only stores that have a link are drawn: one button gives a balanced hero, none gives the copy and the phone alone
 	 * (the note under the buttons goes with them). In the editor's Edit mode every store with a label stays, so a new
 	 * one can be found and given its link. The buttons are the theme's own and never copy a store's badge; a site that
 	 * needs official badge artwork supplies it itself.
 	 *
-	 * Each screen keeps its own proportions (9:16 until it loads, or with no picture), so a taller screenshot shows
-	 * whole, its tab bar included. The second screen shows only where the stage is wide enough for both at a readable
+	 * Each screen keeps its own proportions within the range of a phone (9:16 until it loads, or with no picture).
+	 * The second screen shows only where the stage is wide enough for both at a readable
 	 * size; anywhere narrower the first is shown alone, rather than two shrunk into a mosaic. With no picture at all the
 	 * published hero is the copy alone (the empty phone stays in the editor's Edit mode, to be filled); with only the
 	 * second, it is the one shown.
@@ -36,7 +36,7 @@
 		so_o = undefined,
 		so_oi = undefined,
 		so_id = undefined,
-		so_editing = undefined,
+		so_editing,
 		so_appear = undefined,
 		so_stagger = undefined,
 		so_eager = false,
@@ -44,47 +44,53 @@
 	} = $props();
 
 	const shown = $derived((stores ?? []).filter((s) => has(s.label) && (so_editing || has(s.link))));
+	const intro = $derived(has(eyebrow) || has(heading) || has(lead));
+	const copy = $derived(intro || shown.length > 0);
 	// The screens shown: in Edit both slots as set (an empty one is a phone to fill); published, the pictures there are.
 	// The first phone shows with its picture, or empty in Edit to be filled; the second whenever it has one, standing
 	// alone in the first's place when the first is not shown.
 	const first = $derived(has(image) || !!so_editing);
 	const second = $derived(has(imageSecondary));
 	const pair = $derived(first && second);
+	const cropped = $derived(variant_tone === 'stage' && (first || second) && !has(caption));
+	const sizes = $derived(variant_tone === 'stage' && variant_layout !== 'centered' && copy ? '(min-width: 1024px) 340px, 280px' : '280px');
 </script>
 
 <section
-	class={['device', 'so-section', `device--tone-${variant_tone}`, `device--layout-${variant_layout}`, pair && 'device--two', !first && !second && 'device--bare', so_o?.root, className]}
+	class={['device', 'so-section', `device--tone-${variant_tone}`, `device--layout-${copy ? variant_layout : 'centered'}`, cropped && 'device--cropped', !first && !second && 'device--bare', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['device__container', so_o?.container]}>
-		<div class={['device__content', so_o?.content]}>
-			{#if has(eyebrow) || has(heading) || has(lead)}
-				<div class={['device__intro', so_o?.intro]}>
-					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['device__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-					{#if has(heading)}
-						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['device__heading', so_o?.heading]}>{heading}</svelte:element>
-					{/if}
-					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['device__lead', so_o?.lead]}>{lead}</p>{/if}
-				</div>
-			{/if}
-			{#if shown.length}
-				<div class={['device__get', so_o?.get]}>
-					<ul class={['device__stores', so_o?.stores]}>
-						{#each stores ?? [] as store (store.id)}
-							{#if shown.includes(store)}
-								<li class="device__item">
-									<SoLink link={store.link} appearance="secondary" class={['device__store', so_o?.store, so_oi?.[store.id]?.store]} data-platform={store.platform}>
-										<SoIcon name="download" class="device__icon" />
-										<span data-so-text={so_text?.('stores.label', store.id)} class="device__store-label">{store.label}</span>
-									</SoLink>
-								</li>
-							{/if}
-						{/each}
-					</ul>
-					{#if has(storesNote)}<p data-so-text={so_text?.('storesNote')} class={['device__note', so_o?.storesNote]}>{storesNote}</p>{/if}
-				</div>
-			{/if}
-		</div>
+		{#if copy}
+			<div class={['device__content', so_o?.content]}>
+				{#if intro}
+					<div class={['device__intro', so_o?.intro]}>
+						{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['device__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+						{#if has(heading)}
+							<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['device__heading', so_o?.heading]}>{heading}</svelte:element>
+						{/if}
+						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['device__lead', so_o?.lead]}>{lead}</p>{/if}
+					</div>
+				{/if}
+				{#if shown.length}
+					<div class={['device__get', so_o?.get]}>
+						<ul class={['device__stores', so_o?.stores]}>
+							{#each stores ?? [] as store (store.id)}
+								{#if shown.includes(store)}
+									<li class="device__item">
+										<SoLink link={store.link} appearance="secondary" class={['device__store', so_o?.store, so_oi?.[store.id]?.store]} data-platform={store.platform}>
+											<SoIcon name="download" class="device__icon" />
+											<span data-so-text={so_text?.('stores.label', store.id)} class="device__store-label">{store.label}</span>
+										</SoLink>
+									</li>
+								{/if}
+							{/each}
+						</ul>
+						{#if has(storesNote)}<p data-so-text={so_text?.('storesNote')} class={['device__note', so_o?.storesNote]}>{storesNote}</p>{/if}
+					</div>
+				{/if}
+			</div>
+		{/if}
 
 		{#if first || second}
 			<figure class={['device__figure', so_o?.figure]}>
@@ -92,12 +98,12 @@
 					<div class={['device__phones', so_o?.phones]}>
 						{#if first}
 							<div class={['device__phone', so_o?.phone]}>
-								<SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 272px, 280px" class={['device__screen', so_o?.screen]} />
+								<SoImage {image} eager={so_eager} {sizes} class={['device__screen', so_o?.screen]} />
 							</div>
 						{/if}
 						{#if second}
 							<div class={['device__phone', pair && 'device__phone--second', so_o?.phoneSecondary]}>
-								<SoImage image={imageSecondary} eager={so_eager && !first} sizes={pair ? '272px' : '(min-width: 1024px) 272px, 280px'} class={['device__screen', so_o?.screenSecondary]} />
+								<SoImage image={imageSecondary} eager={so_eager && !first} {sizes} class={['device__screen', so_o?.screenSecondary]} />
 							</div>
 						{/if}
 					</div>
@@ -277,6 +283,7 @@
 	}
 	:where(.device--tone-inverse .device__item) :global(.device__store) {
 		--so-btn-bg: var(--so-color-on-inverse);
+		--so-btn-bg-hover: color-mix(in srgb, var(--so-color-on-inverse) 86%, var(--so-color-inverse));
 		--so-btn-fg: var(--so-color-inverse);
 		border-color: var(--so-color-on-inverse);
 	}
@@ -338,16 +345,16 @@
 		width: 100%;
 	}
 
-	/* A neutral phone: a slim dark edge and a phone's own corners (hardware, so no look squares or swells them), flat on the stage, with the screen clipped to the inner
-	   curve. It is drawn at a size whose interface text reads: 17rem a phone beside the copy, 17.5rem alone. */
+	/* A slim dark edge clips each screen to the inside of the phone's corners. */
 	.device__phone {
 		--device-bezel: calc(var(--so-space-2xs) * 1.5);
+		container-type: inline-size;
 		flex: 0 1 auto;
 		width: 17rem;
 		min-width: 0;
 		overflow: clip;
 		border: var(--device-bezel) solid var(--so-color-inverse);
-		border-radius: 2.75rem;
+		border-radius: var(--so-radius-device, 2.75rem);
 		background: var(--so-color-inverse);
 		/* A faint ring in the ground's ink: lost against a dark bezel on a light stage, it keeps the silhouette on a dark
 		   style's stage. */
@@ -357,10 +364,12 @@
 		border-color: color-mix(in srgb, var(--so-color-on-inverse) 28%, var(--so-color-inverse));
 		background: color-mix(in srgb, var(--so-color-on-inverse) 28%, var(--so-color-inverse));
 	}
-	/* The screen at its own proportions, 9:16 until it has them, so the phone is as tall as the screenshot in it. */
+	/* Keep a phone screenshot whole. Crop a landscape picture or a very long scrolling capture to a phone. */
 	:where(.device__phone) :global(.device__screen) {
 		width: 100%;
 		aspect-ratio: auto 9 / 16;
+		min-height: 150cqi;
+		max-height: 240cqi;
 		object-fit: cover;
 		object-position: top;
 		border: 0;
@@ -410,37 +419,45 @@
 		background: none;
 	}
 	:where(.device--tone-stage) .device__phone {
-		flex-shrink: 0;
 		width: min(17.5rem, 100%);
 		border-color: color-mix(in srgb, var(--so-color-inverse) 92%, black);
 		background: color-mix(in srgb, var(--so-color-inverse) 92%, black);
 		box-shadow: var(--so-shadow-frame, var(--so-shadow-lg));
 	}
-	.device:where(.device--tone-stage:not(.device--bare)) {
+	.device:where(.device--cropped) {
 		padding-block-end: 0;
 		overflow: clip;
 	}
-	:where(.device--tone-stage) .device__figure {
+	:where(.device--cropped) .device__figure {
 		max-height: 27rem;
 	}
 	@media (min-width: 1024px) {
-		.device:where(.device--tone-stage:not(.device--bare, .device--layout-centered)) {
+		.device:where(.device--cropped:not(.device--layout-centered)) {
 			padding-block-start: 0;
 		}
-		:where(.device--tone-stage:not(.device--bare, .device--layout-centered)) .device__container {
-			height: 46rem;
+		:where(.device--cropped:not(.device--layout-centered)) .device__container {
+			min-height: 46rem;
+		}
+		:where(.device--cropped:not(.device--layout-centered)) .device__content {
+			padding-block: var(--so-space-xl);
 		}
 		:where(.device--tone-stage:not(.device--layout-centered)) .device__phone {
-			width: min(21.25rem, 50%);
+			width: min(21.25rem, 100%);
 		}
-		/* The second phone stands a long step lower, so the foot of the opening cuts it clear of its tab bar. */
-		:where(.device--tone-stage .device__phones) .device__phone--second {
-			margin-block-start: 11.75rem;
-		}
-		:where(.device--tone-stage:not(.device--bare, .device--layout-centered)) .device__figure {
-			align-self: start;
+		/* Only the phones can run past the foot. The copy sets the height if it needs more room.
+		   With a caption, show the full figure in normal flow. */
+		:where(.device--cropped:not(.device--layout-centered)) .device__figure {
+			contain: size;
+			align-self: stretch;
+			justify-content: safe center;
 			max-height: none;
 			padding-block-start: var(--so-space-xl);
+		}
+		:where(.device--cropped:not(.device--layout-centered)) .device__stage {
+			flex: none;
+		}
+		:where(.device--cropped .device__phones) .device__phone--second {
+			margin-block-start: calc(var(--so-space-2xl) * 4);
 		}
 	}
 </style>

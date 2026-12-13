@@ -20,7 +20,8 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 80
 		},
 		"heading": {
 			"type": "string",
@@ -58,7 +59,7 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+			"description": "Choose the level in the page outline. Use Heading 1 for the page title only. It also uses the page title style."
 		},
 		"lead": {
 			"type": "string",
@@ -70,13 +71,33 @@
 			"type": "string",
 			"label": "Focus label",
 			"default": "Sees people for",
-			"description": "The small label over each person's focus, such as Sees people for, Teaches or Ask for them for."
+			"description": "The small label over each person's focus, such as Sees people for, Teaches or Ask for them for.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "content",
+						"equals": "names"
+					}
+				}
+			],
+			"maxLength": 72
 		},
 		"daysLabel": {
 			"type": "string",
 			"label": "Days label",
 			"default": "Days",
-			"description": "The small label over the days each person is in, such as Days or In the studio."
+			"description": "The small label over the days each person is in, such as Days or In the studio.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "content",
+						"equals": "names"
+					}
+				}
+			],
+			"maxLength": 72
 		},
 		"people": {
 			"type": "list",
@@ -95,19 +116,19 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Name",
+					"default": "Jo Hartley",
 					"sampleDefault": true
 				},
 				"role": {
 					"type": "string",
 					"label": "Role",
-					"default": "Role",
+					"default": "Practice manager",
 					"sampleDefault": true
 				},
 				"bio": {
 					"type": "string",
 					"label": "Bio",
-					"default": "A few sentences: how this person works with clients, and what they like about it.",
+					"default": "Jo answers first enquiries and helps people find a time that fits.",
 					"multiline": true,
 					"sampleDefault": true
 				},
@@ -204,9 +225,15 @@
 				}
 			],
 			"max": 16,
-			"min": 1,
+			"min": 0,
 			"titleField": "name",
 			"sampleDefault": true
+		},
+		"showPortraits": {
+			"type": "boolean",
+			"label": "Show portraits",
+			"default": true,
+			"description": "Turn off to keep a text directory without removing anyone’s picture."
 		}
 	},
 	"copyFields": [
@@ -218,7 +245,11 @@
 		"people.bio",
 		"people.focus",
 		"people.days",
-		"people.portrait"
+		"people.portrait",
+		"people.linkLabel",
+		"people.credentials",
+		"focusLabel",
+		"daysLabel"
 	],
 	"outline": {
 		"root": {
@@ -504,6 +535,30 @@
 							"label": "Original"
 						}
 					]
+				},
+				"portraitScale": {
+					"kind": "number",
+					"css": "--team-round-portrait",
+					"label": "Round portrait width",
+					"description": "How much room a round portrait takes in the centred layout, up to the width of its column.",
+					"min": 0.5,
+					"max": 1.5,
+					"step": 0.05,
+					"default": 1,
+					"presets": [
+						{
+							"value": 0.65,
+							"label": "Compact"
+						},
+						{
+							"value": 1,
+							"label": "Original"
+						},
+						{
+							"value": 1.35,
+							"label": "Large"
+						}
+					]
 				}
 			}
 		},
@@ -528,7 +583,7 @@
 		},
 		"portraitFrame": {
 			"nodeId": "portraitFrame",
-			"label": "Portrait (Centred)",
+			"label": "Round portrait frame",
 			"styleControls": [
 				"maxWidth"
 			],
@@ -574,11 +629,10 @@
 		},
 		"visit": {
 			"nodeId": "visit",
-			"label": "Visit details",
+			"label": "Practical details",
 			"styleControls": [
 				"gap",
 				"paddingBlock",
-				"paddingInline",
 				"minHeight"
 			],
 			"list": "people"
@@ -591,13 +645,16 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"opening": {
+					"label": "Opening ground"
 				}
 			}
 		},
@@ -620,6 +677,22 @@
 				},
 				"centered": {
 					"label": "Centred: round portraits"
+				}
+			}
+		},
+		"content": {
+			"label": "Details",
+			"prop": "variant_content",
+			"default": "full",
+			"options": {
+				"full": {
+					"label": "Full profiles"
+				},
+				"directory": {
+					"label": "Focus and days"
+				},
+				"names": {
+					"label": "Names and roles"
 				}
 			}
 		}

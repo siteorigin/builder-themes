@@ -2,7 +2,7 @@
 	"componentId": "block.feature",
 	"contractVersion": 1,
 	"name": "Feature card",
-	"description": "One card with an icon or a picture, a title with an optional badge, a short description and an optional link. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "A service card with a photo or icon, small label, description and link. Place it in a column or beside another service.",
 	"category": "content",
 	"tags": [
 		"feature",
@@ -20,7 +20,8 @@
 		"icon": {
 			"type": "icon",
 			"label": "Icon",
-			"default": "sparkles"
+			"default": "wrench",
+			"description": "Shown in a square key when there is no picture."
 		},
 		"image": {
 			"type": "image",
@@ -33,7 +34,7 @@
 		"title": {
 			"type": "string",
 			"label": "Title",
-			"default": "A short title",
+			"default": "Tap repairs",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -71,20 +72,21 @@
 		"badge": {
 			"type": "string",
 			"label": "Badge",
-			"default": "Badge",
+			"default": "Kitchen and bathroom",
 			"sampleDefault": true
 		},
 		"description": {
 			"type": "string",
 			"label": "Description",
-			"default": "A sentence or two about this feature: what it is and who it is for.",
+			"default": "Tell us which tap is dripping and whether water is coming from the spout or the base.",
 			"multiline": true,
 			"sampleDefault": true
 		},
 		"linkLabel": {
 			"type": "string",
 			"label": "Link label",
-			"default": ""
+			"default": "",
+			"description": "A short action such as “See repairs”. Choose a destination to publish it."
 		},
 		"link": {
 			"type": "link",
@@ -263,7 +265,119 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"shape": {
+			"label": "Picture shape",
+			"prop": "variant_shape",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Landscape"
+				},
+				"square": {
+					"label": "Square"
+				},
+				"wide": {
+					"label": "Wide"
+				}
+			}
 		}
 	},
-	"insertAs": "element"
+	"insertAs": "element",
+	"clippedPictures": [
+		"image"
+	],
+	"paint": {
+		"tag": "div",
+		"classes": [
+			"feature"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.surface"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "h3",
+				"classes": [
+					"feature__title"
+				],
+				"part": "title",
+				"text": {
+					"prop": "title",
+					"tagProp": "headingLevel"
+				},
+				"rules": {
+					"base": {
+						"textStyle": "text.h3"
+					}
+				}
+			},
+			{
+				"tag": "p",
+				"classes": [
+					"feature__badge"
+				],
+				"part": "badge",
+				"text": {
+					"prop": "badge"
+				},
+				"rules": {
+					"base": {
+						"textStyle": "text.eyebrow",
+						"color": {
+							"token": "color.brand"
+						}
+					},
+					"tone-inverse": {
+						"color": {
+							"token": "color.on-inverse"
+						}
+					}
+				}
+			},
+			{
+				"tag": "p",
+				"classes": [
+					"feature__description"
+				],
+				"part": "description",
+				"text": {
+					"prop": "description"
+				},
+				"rules": {
+					"base": {
+						"color": {
+							"token": "color.muted"
+						}
+					},
+					"tone-inverse": {
+						"color": {
+							"token": "color.on-inverse"
+						}
+					}
+				}
+			}
+		]
+	}
 }

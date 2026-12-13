@@ -158,7 +158,7 @@
 		"props": {
 			"eyebrow": "A typical project",
 			"heading": "What a first project looks like",
-			"lead": "Three steps from the first visit to an agreed plan. Choose a step to see what it involves.",
+			"lead": "We meet the people who do the work before recommending a change.",
 			"steps": [
 				{
 					"id": "s1",
@@ -510,6 +510,486 @@
 					}
 				}
 			]
+		}
+	},
+	"picture-first": {
+		"props": {
+			"eyebrow": "A typical project",
+			"heading": "What a first project looks like",
+			"lead": "Three steps from the first visit to an agreed plan. Choose a step to see what it involves.",
+			"steps": [
+				{
+					"id": "s1",
+					"title": "Walk the floor",
+					"description": "We spend half a day where the work is done, with the people who do it, before anyone writes a slide.",
+					"image": {
+						"assetId": "@media:workshop-table",
+						"alt": "Colleagues reviewing a printed process diagram"
+					}
+				},
+				{
+					"id": "s2",
+					"title": "Write down what we see",
+					"description": "A short note says what we found, what it costs you today and which of it we would change first.",
+					"image": {
+						"assetId": "@media:strategy-desk",
+						"alt": "An advisory desk with reports and a pen"
+					}
+				},
+				{
+					"id": "s3",
+					"title": "Agree what changes",
+					"description": "We choose the few changes worth making and who owns each one, then write the plan on a single page.",
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "A meeting table by a window with notebooks and a printed chart"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "media-first",
+			"tone": "default"
+		}
+	},
+	"picture-first-wide": {
+		"props": {
+			"eyebrow": "A typical project",
+			"heading": "What a first project looks like",
+			"lead": "Three steps from the first visit to an agreed plan. Choose a step to see what it involves.",
+			"steps": [
+				{
+					"id": "s1",
+					"title": "Walk the floor",
+					"description": "We spend half a day where the work is done, with the people who do it, before anyone writes a slide.",
+					"image": {
+						"assetId": "@media:workshop-table",
+						"alt": "Colleagues reviewing a printed process diagram"
+					}
+				},
+				{
+					"id": "s2",
+					"title": "Write down what we see",
+					"description": "A short note says what we found, what it costs you today and which of it we would change first.",
+					"image": {
+						"assetId": "@media:strategy-desk",
+						"alt": "An advisory desk with reports and a pen"
+					}
+				},
+				{
+					"id": "s3",
+					"title": "Agree what changes",
+					"description": "We choose the few changes worth making and who owns each one, then write the plan on a single page.",
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "A meeting table by a window with notebooks and a printed chart"
+					}
+				}
+			],
+			"stickyPicture": false
+		},
+		"overrides": {
+			"layout": {
+				"base": {
+					"var:stepsShare": 4
+				}
+			}
+		},
+		"variants": {
+			"layout": "media-first",
+			"tone": "inverse"
+		}
+	},
+	"picture-first-narrow": {
+		"props": {
+			"eyebrow": "A typical project",
+			"heading": "What a first project looks like",
+			"lead": "Three steps from the first visit to an agreed plan. Choose a step to see what it involves.",
+			"steps": [
+				{
+					"id": "s1",
+					"title": "Walk the floor",
+					"description": "We spend half a day where the work is done, with the people who do it, before anyone writes a slide.",
+					"image": {
+						"assetId": "@media:workshop-table",
+						"alt": "Colleagues reviewing a printed process diagram"
+					}
+				},
+				{
+					"id": "s2",
+					"title": "Write down what we see",
+					"description": "A short note says what we found, what it costs you today and which of it we would change first.",
+					"image": {
+						"assetId": "@media:strategy-desk",
+						"alt": "An advisory desk with reports and a pen"
+					}
+				},
+				{
+					"id": "s3",
+					"title": "Agree what changes",
+					"description": "We choose the few changes worth making and who owns each one, then write the plan on a single page.",
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "A meeting table by a window with notebooks and a printed chart"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"layout": {
+				"base": {
+					"var:stepsShare": 8
+				}
+			}
+		},
+		"variants": {
+			"layout": "media-first",
+			"tone": "muted"
+		}
+	},
+	"picture-first-rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "مشروع نموذجي",
+			"heading": "كيف يبدو المشروع الأول",
+			"lead": "ثلاث خطوات من الزيارة الأولى إلى خطة متفق عليها. اختر خطوة لترى ما تتضمنه.",
+			"steps": [
+				{
+					"id": "s1",
+					"title": "نتجول في موقع العمل",
+					"description": "نقضي نصف يوم حيث يُنجز العمل مع من يؤدونه.",
+					"image": {
+						"assetId": "@media:workshop-table",
+						"alt": "زملاء يراجعون مخططًا"
+					}
+				},
+				{
+					"id": "s2",
+					"title": "نكتب ما رأيناه",
+					"description": "مذكرة قصيرة تقول ما وجدناه وما يكلفك اليوم.",
+					"image": {
+						"assetId": "@media:strategy-desk",
+						"alt": "مكتب استشاري"
+					}
+				},
+				{
+					"id": "s3",
+					"title": "نتفق على التغييرات",
+					"description": "نختار التغييرات القليلة التي تستحق وصاحب كل منها.",
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "طاولة اجتماع"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "media-first",
+			"tone": "default"
+		}
+	},
+	"picture-first-incomplete": {
+		"props": {
+			"eyebrow": "A typical project",
+			"heading": "Some steps with a picture, some without",
+			"lead": "Three steps from the first visit to an agreed plan. Choose a step to see what it involves.",
+			"steps": [
+				{
+					"id": "s1",
+					"title": "Walk the floor",
+					"description": "We spend half a day where the work is done, with the people who do it, before anyone writes a slide.",
+					"image": {
+						"assetId": "@media:workshop-table",
+						"alt": "Colleagues reviewing a printed process diagram"
+					}
+				},
+				{
+					"id": "s2",
+					"title": "Write down what we see",
+					"description": "A short note says what we found, what it costs you today and which of it we would change first."
+				},
+				{
+					"id": "s3",
+					"title": "Agree what changes",
+					"description": "We choose the few changes worth making and who owns each one, then write the plan on a single page.",
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "A meeting table by a window with notebooks and a printed chart"
+					}
+				},
+				{
+					"id": "s4",
+					"title": "A title with nothing to open",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "media-first",
+			"tone": "muted"
+		}
+	},
+	"single-picture": {
+		"props": {
+			"steps": [
+				{
+					"id": "s1",
+					"title": "Walk the floor",
+					"description": "We spend half a day where the work is done, with the people who do it, before anyone writes a slide.",
+					"image": {
+						"assetId": "@media:workshop-table",
+						"alt": "Colleagues reviewing a printed process diagram"
+					}
+				}
+			],
+			"heading": "Your first visit",
+			"lead": "",
+			"eyebrow": ""
+		},
+		"variants": {
+			"layout": "media-first",
+			"tone": "muted"
+		}
+	},
+	"all-open": {
+		"props": {
+			"eyebrow": "A typical project",
+			"heading": "What a first project looks like",
+			"lead": "We start with a visit to your business and finish with a plan your team can use.",
+			"steps": [
+				{
+					"id": "s1",
+					"title": "Walk the floor",
+					"description": "We spend half a day where the work is done, with the people who do it, before anyone writes a slide.",
+					"image": {
+						"assetId": "@media:workshop-table",
+						"alt": "Colleagues reviewing a printed process diagram"
+					}
+				},
+				{
+					"id": "s2",
+					"title": "Write down what we see",
+					"description": "A short note says what we found, what it costs you today and which of it we would change first.",
+					"image": {
+						"assetId": "@media:strategy-desk",
+						"alt": "An advisory desk with reports and a pen"
+					}
+				},
+				{
+					"id": "s3",
+					"title": "Agree what changes",
+					"description": "We choose the few changes worth making and who owns each one, then write the plan on a single page.",
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "A meeting table by a window with notebooks and a printed chart"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "expanded",
+			"tone": "default"
+		}
+	},
+	"open-with-gaps": {
+		"props": {
+			"eyebrow": "A typical project",
+			"heading": "Some steps with a picture, some without",
+			"lead": "Some meetings take place in your office and others by phone.",
+			"steps": [
+				{
+					"id": "s1",
+					"title": "Walk the floor",
+					"description": "We spend half a day where the work is done, with the people who do it, before anyone writes a slide.",
+					"image": {
+						"assetId": "@media:workshop-table",
+						"alt": "Colleagues reviewing a printed process diagram"
+					}
+				},
+				{
+					"id": "s2",
+					"title": "Write down what we see",
+					"description": "A short note says what we found, what it costs you today and which of it we would change first."
+				},
+				{
+					"id": "s3",
+					"title": "Agree what changes",
+					"description": "We choose the few changes worth making and who owns each one, then write the plan on a single page.",
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "A meeting table by a window with notebooks and a printed chart"
+					}
+				},
+				{
+					"id": "s4",
+					"title": "A title with nothing to open",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "expanded",
+			"tone": "inverse"
+		}
+	},
+	"open-rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "مشروع نموذجي",
+			"heading": "كيف يبدو المشروع الأول",
+			"lead": "",
+			"steps": [
+				{
+					"id": "s1",
+					"title": "نتجول في موقع العمل",
+					"description": "نقضي نصف يوم حيث يُنجز العمل مع من يؤدونه.",
+					"image": {
+						"assetId": "@media:workshop-table",
+						"alt": "زملاء يراجعون مخططًا"
+					}
+				},
+				{
+					"id": "s2",
+					"title": "نكتب ما رأيناه",
+					"description": "مذكرة قصيرة تقول ما وجدناه وما يكلفك اليوم.",
+					"image": {
+						"assetId": "@media:strategy-desk",
+						"alt": "مكتب استشاري"
+					}
+				},
+				{
+					"id": "s3",
+					"title": "نتفق على التغييرات",
+					"description": "نختار التغييرات القليلة التي تستحق وصاحب كل منها.",
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "طاولة اجتماع"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "expanded",
+			"tone": "muted"
+		}
+	},
+	"mixed-headings": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"steps": [
+				{
+					"id": "check",
+					"title": "Book a visit",
+					"description": ""
+				},
+				{
+					"id": "s1",
+					"title": "",
+					"description": "We spend half a day where the work is done, with the people who do it, before anyone writes a slide.",
+					"image": {
+						"assetId": "@media:workshop-table",
+						"alt": "Colleagues reviewing a printed process diagram"
+					}
+				},
+				{
+					"id": "optional",
+					"title": "",
+					"description": ""
+				},
+				{
+					"id": "s2",
+					"title": "Write down what we see",
+					"description": "",
+					"image": {
+						"assetId": "@media:strategy-desk",
+						"alt": "An advisory desk with reports and a pen"
+					}
+				}
+			]
+		}
+	},
+	"wide-crops": {
+		"props": {
+			"eyebrow": "A typical project",
+			"heading": "What a first project looks like",
+			"lead": "We start with a visit to your business and finish with a plan your team can use.",
+			"steps": [
+				{
+					"id": "s1",
+					"title": "Walk the floor",
+					"description": "We spend half a day where the work is done, with the people who do it, before anyone writes a slide.",
+					"image": {
+						"assetId": "@media:workshop-table",
+						"alt": "Colleagues reviewing a printed process diagram"
+					}
+				},
+				{
+					"id": "s2",
+					"title": "Write down what we see",
+					"description": "A short note says what we found, what it costs you today and which of it we would change first.",
+					"image": {
+						"assetId": "@media:strategy-desk",
+						"alt": "An advisory desk with reports and a pen"
+					}
+				},
+				{
+					"id": "s3",
+					"title": "Agree what changes",
+					"description": "We choose the few changes worth making and who owns each one, then write the plan on a single page.",
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "A meeting table by a window with notebooks and a printed chart"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"picture": {
+				"base": {
+					"aspectRatio": "16/9",
+					"objectPosition": "center"
+				}
+			}
+		},
+		"variants": {
+			"layout": "expanded",
+			"tone": "muted"
+		}
+	},
+	"static-titles": {
+		"props": {
+			"lead": "",
+			"steps": [
+				{
+					"id": "s1",
+					"title": "Walk the floor",
+					"description": ""
+				},
+				{
+					"id": "s2",
+					"title": "Write down what we see",
+					"description": ""
+				},
+				{
+					"id": "s3",
+					"title": "Agree what changes",
+					"description": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "inverse"
 		}
 	}
 }

@@ -17,7 +17,13 @@
 		headingLevel = 'h2',
 		lead = 'A sentence or two that introduces this section and says who it is for.',
 		items,
+		startOpen = 'none',
+		oneAtATime = false,
+		marker = 'plus',
+		density = 'default',
 		structuredData = true,
+		variant_layout = 'default',
+		so_editing = false,
 		variant_tone = 'default',
 		so_text,
 		so_oi,
@@ -28,11 +34,14 @@
 		class: className = ''
 	} = $props();
 
+	// The browser groups disclosures by name across the entire page.
+	const uid = $props.id();
+	const group = $derived(oneAtATime && startOpen !== 'all' ? `faq-${uid}` : undefined);
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 </script>
 
 <section
-	class={['faq', 'so-section', `faq--tone-${variant_tone}`, so_o?.root, className]}
+	class={['faq', 'so-section', `faq--tone-${variant_tone}`, `faq--layout-${variant_layout}`, `faq--density-${density}`, `faq--marker-${marker}`, so_editing && 'faq--editing', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['faq__inner', so_o?.container]}>
@@ -47,15 +56,21 @@
 		{/if}
 		{#if has(items)}
 			<div class={['faq__list', so_o?.list]}>
-				{#each items as item (item.id)}
-					<details class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]}>
-						<summary class={['faq__summary', so_o?.summary, so_oi?.[item.id]?.summary]}>
-							<span data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</span>
-						</summary>
-						<div class={['faq__answer', so_o?.answer, so_oi?.[item.id]?.answer]}>
-							<SoRichText data-so-text={so_text?.('items.answer', item.id)} value={item.answer} />
-						</div>
-					</details>
+				{#each items as item, i (item.id)}
+					{#if so_editing || (has(item.question) && has(item.answer))}
+						<details
+							name={group}
+							open={startOpen === 'all' || (startOpen === 'first' && i === 0)}
+							class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]}
+						>
+							<summary class={['faq__summary', so_o?.summary, so_oi?.[item.id]?.summary]}>
+								<span data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</span>
+							</summary>
+							<div class={['faq__answer', so_o?.answer, so_oi?.[item.id]?.answer]}>
+								<SoRichText data-so-text={so_text?.('items.answer', item.id)} value={item.answer} />
+							</div>
+						</details>
+					{/if}
 				{/each}
 			</div>
 		{/if}

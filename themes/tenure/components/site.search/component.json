@@ -2,7 +2,7 @@
 	"componentId": "site.search",
 	"contractVersion": 1,
 	"name": "Site search",
-	"description": "A search box that finds pages of this site by their title and the words they show, and lists them as links with a passage of each page. Works in the exported website on any static host. Pages set to Hide from site search are never listed.",
+	"description": "Find pages on this site. Offer suggested searches, number the results and give visitors another way to get help if a search turns up nothing.",
 	"category": "content",
 	"tags": [
 		"search",
@@ -22,13 +22,15 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 96
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
 			"default": "Search this site",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 220
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -68,34 +70,39 @@
 			"label": "Supporting text",
 			"default": "Find a page by its title, or by words you remember from it.",
 			"multiline": true,
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 720
 		},
 		"label": {
 			"type": "string",
 			"label": "Search box label",
 			"default": "",
 			"description": "Empty: the search box label of the site’s visitor text, in the page’s language.",
-			"group": "Search box"
+			"group": "Search box",
+			"maxLength": 104
 		},
 		"placeholder": {
 			"type": "string",
 			"label": "Placeholder",
 			"default": "",
-			"group": "Search box"
+			"group": "Search box",
+			"maxLength": 140
 		},
 		"buttonLabel": {
 			"type": "string",
 			"label": "Button label",
 			"default": "",
 			"description": "The words on the button that sends the search. Empty: the search button of the site’s visitor text, in the page’s language.",
-			"group": "Search box"
+			"group": "Search box",
+			"maxLength": 64
 		},
 		"clearLabel": {
 			"type": "string",
 			"label": "Clear button name",
 			"default": "",
 			"description": "What screen readers call the button that empties the box once something is typed. Empty: the clear search button of the site’s visitor text, in the page’s language.",
-			"group": "Search box"
+			"group": "Search box",
+			"maxLength": 64
 		},
 		"emptyMessage": {
 			"type": "string",
@@ -103,7 +110,8 @@
 			"default": "",
 			"multiline": true,
 			"description": "Empty: the empty-search message of the site’s visitor text, in the page’s language.",
-			"group": "Messages"
+			"group": "Messages",
+			"maxLength": 280
 		},
 		"noResultsMessage": {
 			"type": "string",
@@ -111,7 +119,74 @@
 			"default": "",
 			"multiline": true,
 			"description": "Empty: the no-results advice of the site’s visitor text, in the page’s language.",
-			"group": "Messages"
+			"group": "Messages",
+			"maxLength": 480
+		},
+		"suggestionsLabel": {
+			"label": "Introduction to suggestions",
+			"group": "Suggested searches",
+			"type": "string",
+			"default": "",
+			"maxLength": 96
+		},
+		"suggestions": {
+			"type": "list",
+			"label": "Searches",
+			"group": "Suggested searches",
+			"description": "Words that visitors can search for with one press. Choose terms used on your site.",
+			"default": [],
+			"max": 6,
+			"itemLabel": "Search",
+			"titleField": "words",
+			"fields": {
+				"words": {
+					"type": "string",
+					"label": "Words to search for",
+					"maxLength": 80,
+					"default": ""
+				}
+			}
+		},
+		"numbered": {
+			"label": "Number the results",
+			"group": "Results",
+			"type": "boolean",
+			"default": false
+		},
+		"helpLabel": {
+			"label": "Help link label",
+			"group": "If search is unavailable",
+			"type": "string",
+			"default": "",
+			"description": "Shown if a search finds nothing, if the service is unavailable or if scripts are turned off.",
+			"maxLength": 96
+		},
+		"helpLink": {
+			"type": "link",
+			"label": "Help link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "If search is unavailable",
+			"description": "Pair a label with a destination. This link stays off the public page until both are present."
+		},
+		"includeCurrent": {
+			"label": "Include this page",
+			"group": "Results",
+			"type": "boolean",
+			"default": false,
+			"description": "Turn on when the page has useful material of its own. On a dedicated search page, this keeps the suggested words from leading straight back here."
+		},
+		"limit": {
+			"type": "number",
+			"label": "Maximum results",
+			"default": 12,
+			"min": 1,
+			"max": 20,
+			"step": 1,
+			"group": "Results",
+			"description": "How many matching pages to list. The count still includes matches beyond this limit."
 		}
 	},
 	"copyFields": [
@@ -163,7 +238,9 @@
 			"styleControls": [
 				"paddingBlock",
 				"background",
-				"minHeight"
+				"color",
+				"minHeight",
+				"hidden"
 			]
 		},
 		"container": {
@@ -171,8 +248,34 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth",
-				"gap"
-			]
+				"rowGap"
+			],
+			"variables": {
+				"introShare": {
+					"css": "--site-search-split",
+					"label": "Introduction width",
+					"kind": "number",
+					"description": "The share of twelve columns that the introduction takes beside the search box.",
+					"min": 3,
+					"max": 6,
+					"default": 4,
+					"step": 1,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Quarter"
+						},
+						{
+							"value": 4,
+							"label": "Third"
+						},
+						{
+							"value": 6,
+							"label": "Half"
+						}
+					]
+				}
+			}
 		},
 		"eyebrow": {
 			"nodeId": "eyebrow",
@@ -256,7 +359,82 @@
 			"nodeId": "excerpt",
 			"label": "Result excerpt",
 			"styleControls": [
+				"textStyle",
+				"color",
 				"maxWidth"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction",
+			"styleControls": [
+				"gap",
+				"paddingBlock"
+			]
+		},
+		"search": {
+			"nodeId": "search",
+			"label": "Search and results",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"clear": {
+			"nodeId": "clear",
+			"label": "Clear button",
+			"styleControls": [
+				"color",
+				"textStyle"
+			]
+		},
+		"term": {
+			"nodeId": "term",
+			"label": "Suggested search",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "suggestions"
+		},
+		"suggestions": {
+			"nodeId": "suggestions",
+			"label": "Suggestions",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"hint": {
+			"nodeId": "hint",
+			"label": "Introduction to suggestions",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"status": {
+			"nodeId": "status",
+			"label": "Result count and messages",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"resultTitle": {
+			"nodeId": "resultTitle",
+			"label": "Page title",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"help": {
+			"nodeId": "help",
+			"label": "Help link",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		}
 	},
@@ -267,15 +445,305 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Paper"
 				},
 				"muted": {
-					"label": "Soft background"
+					"label": "Linen"
 				},
 				"inverse": {
-					"label": "Dark"
+					"label": "Deep"
+				},
+				"sheet": {
+					"label": "Light sheet"
+				}
+			}
+		},
+		"layout": {
+			"label": "Arrangement",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Reading width"
+				},
+				"beside": {
+					"label": "Beside the introduction"
+				}
+			}
+		},
+		"results": {
+			"label": "Results",
+			"prop": "variant_results",
+			"default": "excerpts",
+			"options": {
+				"excerpts": {
+					"label": "Titles and passages"
+				},
+				"titles": {
+					"label": "Titles only"
 				}
 			}
 		}
+	},
+	"shownWhen": {
+		"helpLabel": {
+			"has": [
+				"helpLink"
+			]
+		},
+		"suggestionsLabel": {
+			"has": [
+				"suggestions"
+			]
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Introduction and search",
+			"part": "container",
+			"variable": "introShare",
+			"between": [
+				"intro",
+				"search"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"site-search",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"tone-default": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			},
+			"tone-sheet": {
+				"background": {
+					"token": "color.on-inverse"
+				},
+				"color": {
+					"token": "color.inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"site-search__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"site-search__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"site-search__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									},
+									"tone-sheet": {
+										"color": {
+											"token": "color.inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"site-search__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"site-search__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead"
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"site-search__main"
+						],
+						"part": "search",
+						"children": [
+							{
+								"tag": "form",
+								"classes": [
+									"site-search__form"
+								],
+								"children": [
+									{
+										"tag": "label",
+										"classes": [
+											"site-search__label"
+										],
+										"part": "label",
+										"rules": {
+											"base": {
+												"textStyle": "text.small"
+											}
+										},
+										"children": [
+											{
+												"tag": "span",
+												"classes": [
+													"site-search__prompt"
+												],
+												"text": {
+													"prop": "label"
+												}
+											}
+										]
+									}
+								]
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"site-search__suggestions"
+								],
+								"part": "suggestions",
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"site-search__hint"
+										],
+										"part": "hint",
+										"rules": {
+											"base": {
+												"textStyle": "text.small",
+												"color": {
+													"token": "color.muted"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												}
+											},
+											"tone-sheet": {
+												"color": {
+													"token": "color.inverse"
+												}
+											}
+										},
+										"text": {
+											"prop": "suggestionsLabel"
+										}
+									},
+									{
+										"tag": "button",
+										"classes": [
+											"site-search__term"
+										],
+										"part": "term",
+										"each": "suggestions",
+										"children": [
+											{
+												"tag": "span",
+												"classes": [
+													"site-search__words"
+												],
+												"rules": {
+													"base": {
+														"textStyle": "text.small",
+														"color": {
+															"token": "color.brand"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.accent"
+														}
+													},
+													"tone-sheet": {
+														"color": {
+															"token": "color.inverse"
+														}
+													}
+												},
+												"text": {
+													"field": "words"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }

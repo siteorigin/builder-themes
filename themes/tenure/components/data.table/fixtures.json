@@ -1126,10 +1126,13 @@
 	},
 	"facing-sheets": {
 		"props": {
-			"caption": "",
-			"levelColumn": "",
-			"rowHeaders": true,
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
 			"note": "",
+			"levelColumn": "",
+			"caption": "",
+			"rowHeaders": true,
 			"table": {
 				"columns": [
 					{
@@ -1215,11 +1218,14 @@
 	},
 	"steps-long-words": {
 		"props": {
-			"caption": "",
+			"eyebrow": "Hourly rate",
+			"heading": "How the fee is worked out",
+			"lead": "Each rate applies to one part of the total.",
 			"levelColumn": "",
+			"note": "",
+			"caption": "",
 			"rowHeaders": true,
 			"totals": true,
-			"note": "",
 			"table": {
 				"columns": [
 					{
@@ -1333,6 +1339,3589 @@
 		},
 		"variants": {
 			"measure": "steps"
+		}
+	},
+	"arabic": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"label": "الخدمة",
+						"id": "col_1"
+					},
+					{
+						"label": "مدة الانتظار",
+						"id": "col_2"
+					},
+					{
+						"label": "الأتعاب",
+						"id": "col_3",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"groupColumnId": "col_1",
+						"cells": {
+							"col_1": [
+								{
+									"text": "المواعيد"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_1": [
+								{
+									"text": "المحادثة الأولى"
+								}
+							],
+							"col_2": [
+								{
+									"text": "قصيرة"
+								}
+							],
+							"col_3": [
+								{
+									"text": "١٢٠"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_1": [
+								{
+									"text": "المراجعة"
+								}
+							],
+							"col_2": [
+								{
+									"text": "متوسطة"
+								}
+							],
+							"col_3": [
+								{
+									"text": "$1,200.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_4",
+						"cells": {
+							"col_1": [
+								{
+									"text": "اجتماع مع العائلة"
+								}
+							],
+							"col_2": [
+								{
+									"text": "من أسبوع إلى أسبوعين"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£450–£800"
+								}
+							]
+						}
+					}
+				]
+			},
+			"caption": "أتعاب المكتب ومواعيد المحادثات",
+			"note": "نتفق على الأتعاب مقدماً.",
+			"eyebrow": "الأتعاب",
+			"heading": "متى يمكننا اللقاء؟",
+			"lead": "مدة الانتظار والتكاليف حسب نوع المحادثة.",
+			"levelColumn": "مدة الانتظار",
+			"levelWords": "قصيرة، متوسطة، طويلة",
+			"noteLabel": "ملاحظة"
+		},
+		"lang": "ar",
+		"variants": {
+			"tone": "default",
+			"narrow": "brief",
+			"measure": "full",
+			"density": "default"
+		}
+	},
+	"arabic-scroll": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"label": "الخدمة",
+						"id": "col_1"
+					},
+					{
+						"label": "مدة الانتظار",
+						"id": "col_2"
+					},
+					{
+						"label": "الأتعاب",
+						"id": "col_3",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"groupColumnId": "col_1",
+						"cells": {
+							"col_1": [
+								{
+									"text": "المواعيد"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_1": [
+								{
+									"text": "المحادثة الأولى"
+								}
+							],
+							"col_2": [
+								{
+									"text": "قصيرة"
+								}
+							],
+							"col_3": [
+								{
+									"text": "١٢٠"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_1": [
+								{
+									"text": "المراجعة"
+								}
+							],
+							"col_2": [
+								{
+									"text": "متوسطة"
+								}
+							],
+							"col_3": [
+								{
+									"text": "$1,200.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_4",
+						"cells": {
+							"col_1": [
+								{
+									"text": "اجتماع مع العائلة"
+								}
+							],
+							"col_2": [
+								{
+									"text": "من أسبوع إلى أسبوعين"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£450–£800"
+								}
+							]
+						}
+					}
+				]
+			},
+			"caption": "أتعاب المكتب ومواعيد المحادثات",
+			"note": "نتفق على الأتعاب مقدماً.",
+			"eyebrow": "الأتعاب",
+			"heading": "متى يمكننا اللقاء؟",
+			"lead": "مدة الانتظار والتكاليف حسب نوع المحادثة.",
+			"levelColumn": "مدة الانتظار",
+			"levelWords": "قصيرة، متوسطة، طويلة",
+			"noteLabel": "ملاحظة"
+		},
+		"lang": "ar",
+		"variants": {
+			"tone": "inverse",
+			"narrow": "scroll",
+			"measure": "reading"
+		}
+	},
+	"arabic-steps": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"label": "الفئة",
+						"id": "col_1"
+					},
+					{
+						"label": "النسبة",
+						"id": "col_2"
+					},
+					{
+						"label": "الأتعاب",
+						"id": "col_3",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_1": [
+								{
+									"text": "الجزء الأول"
+								}
+							],
+							"col_2": [
+								{
+									"text": "١٪"
+								}
+							],
+							"col_3": [
+								{
+									"text": "١٠٬٠٠٠"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_1": [
+								{
+									"text": "الجزء الثاني"
+								}
+							],
+							"col_2": [
+								{
+									"text": "٠٫٧٥٪"
+								}
+							],
+							"col_3": [
+								{
+									"text": "٧٬٥٠٠"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_1": [
+								{
+									"text": "الجزء الثالث"
+								}
+							],
+							"col_2": [
+								{
+									"text": "٠٫٥٪"
+								}
+							],
+							"col_3": [
+								{
+									"text": "٥٬٠٠٠"
+								}
+							]
+						}
+					}
+				]
+			},
+			"caption": "أتعاب المكتب ومواعيد المحادثات",
+			"note": "نتفق على الأتعاب مقدماً.",
+			"eyebrow": "الأتعاب",
+			"heading": "متى يمكننا اللقاء؟",
+			"lead": "مدة الانتظار والتكاليف حسب نوع المحادثة.",
+			"levelColumn": "مدة الانتظار",
+			"levelWords": "قصيرة، متوسطة، طويلة",
+			"noteLabel": "ملاحظة"
+		},
+		"lang": "ar",
+		"variants": {
+			"measure": "steps",
+			"tone": "inverse"
+		}
+	},
+	"no-data": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"note": "",
+			"levelColumn": "",
+			"table": {
+				"columns": [
+					{
+						"label": "Meeting",
+						"id": "col_1"
+					},
+					{
+						"label": "When",
+						"id": "col_2"
+					},
+					{
+						"label": "Fee",
+						"id": "col_3"
+					}
+				],
+				"rows": []
+			}
+		}
+	},
+	"waiting": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"note": "",
+			"levelColumn": "",
+			"table": {
+				"columns": [
+					{
+						"label": "Meeting",
+						"id": "col_1"
+					},
+					{
+						"label": "When",
+						"id": "col_2"
+					},
+					{
+						"label": "Fee",
+						"id": "col_3"
+					}
+				],
+				"rows": []
+			},
+			"emptyText": "Next year’s timetable will be available in May."
+		}
+	},
+	"five-fields": {
+		"props": {
+			"caption": "Comparison by portfolio"
+		},
+		"variants": {
+			"narrow": "brief",
+			"tone": "sheet",
+			"density": "compact"
+		}
+	},
+	"linked-level": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"label": "Option",
+						"id": "col_1"
+					},
+					{
+						"label": "Risk",
+						"id": "col_2"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Savings"
+								}
+							],
+							"col_2": [
+								{
+									"text": "Lower",
+									"strong": true,
+									"link": {
+										"type": "url",
+										"target": "https://example.com/contact"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Growth"
+								}
+							],
+							"col_2": [
+								{
+									"text": "Unrated",
+									"strong": true
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Family"
+								}
+							],
+							"col_2": [
+								{
+									"text": "Medium"
+								}
+							]
+						}
+					}
+				]
+			}
+		},
+		"variants": {
+			"narrow": "brief"
+		}
+	},
+	"linked-points": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Decide where to meet",
+			"lead": "",
+			"note": "",
+			"levelColumn": "",
+			"firstAnswer": false,
+			"table": {
+				"columns": [
+					{
+						"label": "Question",
+						"id": "col_1"
+					},
+					{
+						"label": "At home",
+						"id": "col_2"
+					},
+					{
+						"label": "At our office",
+						"id": "col_3"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Who attends"
+								}
+							],
+							"col_2": [
+								{
+									"text": "Our partner",
+									"strong": true,
+									"link": {
+										"type": "url",
+										"target": "https://example.com/contact"
+									}
+								}
+							],
+							"col_3": [
+								{
+									"text": "Our team"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Who calls first"
+								}
+							],
+							"col_2": [
+								{
+									"text": "You do"
+								}
+							],
+							"col_3": [
+								{
+									"text": "Our team",
+									"strong": true,
+									"link": {
+										"type": "url",
+										"target": "https://example.com/contact"
+									}
+								}
+							]
+						}
+					}
+				]
+			}
+		},
+		"variants": {
+			"measure": "facing",
+			"tone": "inverse"
+		}
+	},
+	"unbroken-answers": {
+		"props": {
+			"eyebrow": "",
+			"heading": "By service",
+			"lead": "",
+			"note": "",
+			"levelColumn": "",
+			"table": {
+				"columns": [
+					{
+						"label": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+						"id": "col_1"
+					},
+					{
+						"label": "Details",
+						"id": "col_2"
+					},
+					{
+						"label": "Price",
+						"id": "col_3",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_1": [
+								{
+									"text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+								}
+							],
+							"col_2": [
+								{
+									"text": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£99999999999999999999999999999999999999999999999999999999999"
+								}
+							]
+						}
+					}
+				]
+			},
+			"firstAnswer": false
+		},
+		"variants": {
+			"measure": "facing",
+			"tone": "sheet"
+		}
+	},
+	"name-and-level": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"label": "Option",
+						"id": "col_1"
+					},
+					{
+						"label": "Risk",
+						"id": "col_2"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_1": [
+								{
+									"text": "First choice"
+								}
+							],
+							"col_2": [
+								{
+									"text": "A rather long name for the minimum level of risk"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Alternative"
+								}
+							],
+							"col_2": [
+								{
+									"text": "Middle"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Last"
+								}
+							],
+							"col_2": [
+								{
+									"text": "High"
+								}
+							]
+						}
+					}
+				]
+			},
+			"levelWords": "A rather long name for the minimum level of risk, Middle, High"
+		},
+		"variants": {
+			"narrow": "brief",
+			"tone": "inverse"
+		}
+	},
+	"level-first": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"label": "Risk",
+						"id": "col_1"
+					},
+					{
+						"label": "Service",
+						"id": "col_2"
+					},
+					{
+						"label": "Expected cost",
+						"id": "col_3",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Medium"
+								}
+							],
+							"col_2": [
+								{
+									"text": "Initial report"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£4,000"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Lower"
+								}
+							],
+							"col_2": [
+								{
+									"text": "Review"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£50"
+								}
+							]
+						}
+					}
+				]
+			}
+		},
+		"variants": {
+			"narrow": "rows"
+		}
+	},
+	"narrow-reading": {
+		"props": {
+			"eyebrow": "",
+			"heading": "One consultation",
+			"lead": "",
+			"note": "The fee covers one joint meeting.",
+			"levelColumn": "",
+			"table": {
+				"columns": [
+					{
+						"label": "Item",
+						"id": "col_1"
+					},
+					{
+						"label": "Total",
+						"id": "col_2",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_1": [
+								{
+									"text": "First review"
+								}
+							],
+							"col_2": [
+								{
+									"text": "£1,800"
+								}
+							]
+						}
+					}
+				]
+			},
+			"noteLabel": "What the figures include"
+		},
+		"variants": {
+			"measure": "reading",
+			"tone": "sheet",
+			"narrow": "scroll"
+		}
+	},
+	"facing-fallback": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"note": "",
+			"levelColumn": "",
+			"table": {
+				"columns": [
+					{
+						"label": "Service",
+						"id": "col_1"
+					},
+					{
+						"label": "Stage",
+						"id": "col_2"
+					},
+					{
+						"label": "Format",
+						"id": "col_3"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"groupColumnId": "col_1",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Planning",
+									"strong": true,
+									"link": {
+										"type": "url",
+										"target": "https://example.com/contact"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Review"
+								}
+							],
+							"col_2": [
+								{
+									"text": "First year",
+									"strong": true,
+									"link": {
+										"type": "url",
+										"target": "https://example.com/contact"
+									}
+								}
+							],
+							"col_3": [
+								{
+									"text": "In writing"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Interim"
+								}
+							],
+							"col_2": [
+								{
+									"text": "Second",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/contact"
+									}
+								},
+								{
+									"text": " "
+								},
+								{
+									"text": "year",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/contact"
+									},
+									"em": true
+								}
+							],
+							"col_3": [
+								{
+									"text": "A report",
+									"strong": true
+								},
+								{
+									"text": " and a "
+								},
+								{
+									"text": "letter",
+									"em": true
+								}
+							]
+						}
+					},
+					{
+						"id": "row_4",
+						"groupColumnId": "col_1",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Advice"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_5",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Meeting"
+								}
+							],
+							"col_2": [
+								{
+									"text": "In May"
+								}
+							],
+							"col_3": [
+								{
+									"text": "In person"
+								}
+							]
+						}
+					}
+				]
+			}
+		},
+		"variants": {
+			"measure": "facing"
+		}
+	},
+	"brief-long-terms": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"label": "الخدمة",
+						"id": "col_1"
+					},
+					{
+						"label": "مدة الانتظار",
+						"id": "col_2"
+					},
+					{
+						"label": "الأتعاب",
+						"id": "col_3",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"groupColumnId": "col_1",
+						"cells": {
+							"col_1": [
+								{
+									"text": "المواعيد"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_1": [
+								{
+									"text": "المحادثة الأولى"
+								}
+							],
+							"col_2": [
+								{
+									"text": "قصيرة"
+								}
+							],
+							"col_3": [
+								{
+									"text": "١٢٠"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_1": [
+								{
+									"text": "المراجعة"
+								}
+							],
+							"col_2": [
+								{
+									"text": "متوسطة"
+								}
+							],
+							"col_3": [
+								{
+									"text": "$1,200.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_4",
+						"cells": {
+							"col_1": [
+								{
+									"text": "اجتماع مع العائلة"
+								}
+							],
+							"col_2": [
+								{
+									"text": "من أسبوع إلى أسبوعين"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£450–£800"
+								}
+							]
+						}
+					}
+				]
+			},
+			"caption": "أتعاب المكتب ومواعيد المحادثات",
+			"note": "نتفق على الأتعاب مقدماً.",
+			"eyebrow": "الأتعاب",
+			"heading": "متى يمكننا اللقاء؟",
+			"lead": "مدة الانتظار والتكاليف حسب نوع المحادثة.",
+			"levelColumn": "مدة الانتظار",
+			"levelWords": "قصيرة،متوسطة،من أسبوع إلى أسبوعين",
+			"noteLabel": "ملاحظة"
+		},
+		"lang": "ar",
+		"variants": {
+			"narrow": "brief",
+			"tone": "muted"
+		}
+	},
+	"partial-rows": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"note": "",
+			"levelColumn": "",
+			"table": {
+				"columns": [
+					{
+						"label": "Name",
+						"id": "col_1"
+					},
+					{
+						"label": "Description",
+						"id": "col_2"
+					},
+					{
+						"label": "Amount",
+						"id": "col_3",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_1": [
+								{
+									"text": ""
+								}
+							],
+							"col_2": [
+								{
+									"text": "Description only"
+								}
+							],
+							"col_3": [
+								{
+									"text": ""
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Name"
+								}
+							],
+							"col_2": [
+								{
+									"text": ""
+								}
+							],
+							"col_3": [
+								{
+									"text": ""
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_1": [
+								{
+									"text": ""
+								}
+							],
+							"col_2": [
+								{
+									"text": ""
+								}
+							],
+							"col_3": [
+								{
+									"text": "£800"
+								}
+							]
+						}
+					}
+				]
+			}
+		},
+		"variants": {
+			"narrow": "rows"
+		}
+	},
+	"overrides": {
+		"props": {
+			"eyebrow": "Hourly rate",
+			"heading": "How the fee is worked out",
+			"lead": "Each rate applies to one part of the total.",
+			"levelColumn": "",
+			"note": "",
+			"table": {
+				"columns": [
+					{
+						"label": "Service",
+						"id": "col_1"
+					},
+					{
+						"label": "Stage",
+						"id": "col_2"
+					},
+					{
+						"label": "Format",
+						"id": "col_3"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"groupColumnId": "col_1",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Planning",
+									"strong": true,
+									"link": {
+										"type": "url",
+										"target": "https://example.com/contact"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Review"
+								}
+							],
+							"col_2": [
+								{
+									"text": "First year",
+									"strong": true,
+									"link": {
+										"type": "url",
+										"target": "https://example.com/contact"
+									}
+								}
+							],
+							"col_3": [
+								{
+									"text": "In writing"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Interim"
+								}
+							],
+							"col_2": [
+								{
+									"text": "Second",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/contact"
+									}
+								},
+								{
+									"text": " "
+								},
+								{
+									"text": "year",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/contact"
+									},
+									"em": true
+								}
+							],
+							"col_3": [
+								{
+									"text": "A report",
+									"strong": true
+								},
+								{
+									"text": " and a "
+								},
+								{
+									"text": "letter",
+									"em": true
+								}
+							]
+						}
+					},
+					{
+						"id": "row_4",
+						"groupColumnId": "col_1",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Advice"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_5",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Meeting"
+								}
+							],
+							"col_2": [
+								{
+									"text": "In May"
+								}
+							],
+							"col_3": [
+								{
+									"text": "In person"
+								}
+							]
+						}
+					}
+				]
+			}
+		},
+		"variants": {
+			"measure": "reading",
+			"tone": "sheet"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 6
+				}
+			}
+		}
+	},
+	"narrow-amounts": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Fees by service",
+			"lead": "",
+			"note": "",
+			"levelColumn": "Risk",
+			"table": {
+				"columns": [
+					{
+						"label": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+						"id": "col_1"
+					},
+					{
+						"label": "Details",
+						"id": "col_2"
+					},
+					{
+						"label": "Price",
+						"id": "col_3",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_1": [
+								{
+									"text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+								}
+							],
+							"col_2": [
+								{
+									"text": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£99999999999999999999999999999999999999999999999999999999999"
+								}
+							]
+						}
+					}
+				]
+			},
+			"caption": "Our fees for the coming year"
+		},
+		"variants": {
+			"density": "compact",
+			"narrow": "rows"
+		}
+	},
+	"sixty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Fees by service",
+			"lead": "",
+			"note": "",
+			"levelColumn": "Risk",
+			"table": {
+				"columns": [
+					{
+						"label": "Meeting",
+						"id": "col_1"
+					},
+					{
+						"label": "Duration",
+						"id": "col_2"
+					},
+					{
+						"label": "Fee",
+						"id": "col_3",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Consultation 1"
+								}
+							],
+							"col_2": [
+								{
+									"text": "15 minutes"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£10"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Consultation 2"
+								}
+							],
+							"col_2": [
+								{
+									"text": "16 minutes"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£20"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Consultation 3"
+								}
+							],
+							"col_2": [
+								{
+									"text": "17 minutes"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£30"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_4",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Consultation 4"
+								}
+							],
+							"col_2": [
+								{
+									"text": "18 minutes"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£40"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_5",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Consultation 5"
+								}
+							],
+							"col_2": [
+								{
+									"text": "19 minutes"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£50"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_6",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Consultation 6"
+								}
+							],
+							"col_2": [
+								{
+									"text": "20 minutes"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£60"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_7",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Consultation 7"
+								}
+							],
+							"col_2": [
+								{
+									"text": "21 minutes"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£70"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_8",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Consultation 8"
+								}
+							],
+							"col_2": [
+								{
+									"text": "22 minutes"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£80"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_9",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Consultation 9"
+								}
+							],
+							"col_2": [
+								{
+									"text": "23 minutes"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£90"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_10",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Consultation 10"
+								}
+							],
+							"col_2": [
+								{
+									"text": "24 minutes"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£100"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_11",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Consultation 11"
+								}
+							],
+							"col_2": [
+								{
+									"text": "25 minutes"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£110"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_12",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Consultation 12"
+								}
+							],
+							"col_2": [
+								{
+									"text": "26 minutes"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£120"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_13",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Consultation 13"
+								}
+							],
+							"col_2": [
+								{
+									"text": "27 minutes"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£130"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_14",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Consultation 14"
+								}
+							],
+							"col_2": [
+								{
+									"text": "28 minutes"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£140"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_15",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Consultation 15"
+								}
+							],
+							"col_2": [
+								{
+									"text": "29 minutes"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£150"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_16",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Consultation 16"
+								}
+							],
+							"col_2": [
+								{
+									"text": "30 minutes"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£160"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_17",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Consultation 17"
+								}
+							],
+							"col_2": [
+								{
+									"text": "31 minutes"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£170"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_18",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Consultation 18"
+								}
+							],
+							"col_2": [
+								{
+									"text": "32 minutes"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£180"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_19",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Consultation 19"
+								}
+							],
+							"col_2": [
+								{
+									"text": "33 minutes"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£190"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_20",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Consultation 20"
+								}
+							],
+							"col_2": [
+								{
+									"text": "34 minutes"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£200"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_21",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Consultation 21"
+								}
+							],
+							"col_2": [
+								{
+									"text": "35 minutes"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£210"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_22",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Consultation 22"
+								}
+							],
+							"col_2": [
+								{
+									"text": "36 minutes"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£220"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_23",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Consultation 23"
+								}
+							],
+							"col_2": [
+								{
+									"text": "37 minutes"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£230"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_24",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Consultation 24"
+								}
+							],
+							"col_2": [
+								{
+									"text": "38 minutes"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£240"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_25",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Consultation 25"
+								}
+							],
+							"col_2": [
+								{
+									"text": "39 minutes"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£250"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_26",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Consultation 26"
+								}
+							],
+							"col_2": [
+								{
+									"text": "40 minutes"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£260"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_27",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Consultation 27"
+								}
+							],
+							"col_2": [
+								{
+									"text": "41 minutes"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£270"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_28",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Consultation 28"
+								}
+							],
+							"col_2": [
+								{
+									"text": "42 minutes"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£280"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_29",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Consultation 29"
+								}
+							],
+							"col_2": [
+								{
+									"text": "43 minutes"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£290"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_30",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Consultation 30"
+								}
+							],
+							"col_2": [
+								{
+									"text": "44 minutes"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£300"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_31",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Consultation 31"
+								}
+							],
+							"col_2": [
+								{
+									"text": "45 minutes"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£310"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_32",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Consultation 32"
+								}
+							],
+							"col_2": [
+								{
+									"text": "46 minutes"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£320"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_33",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Consultation 33"
+								}
+							],
+							"col_2": [
+								{
+									"text": "47 minutes"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£330"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_34",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Consultation 34"
+								}
+							],
+							"col_2": [
+								{
+									"text": "48 minutes"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£340"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_35",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Consultation 35"
+								}
+							],
+							"col_2": [
+								{
+									"text": "49 minutes"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£350"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_36",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Consultation 36"
+								}
+							],
+							"col_2": [
+								{
+									"text": "50 minutes"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£360"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_37",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Consultation 37"
+								}
+							],
+							"col_2": [
+								{
+									"text": "51 minutes"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£370"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_38",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Consultation 38"
+								}
+							],
+							"col_2": [
+								{
+									"text": "52 minutes"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£380"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_39",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Consultation 39"
+								}
+							],
+							"col_2": [
+								{
+									"text": "53 minutes"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£390"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_40",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Consultation 40"
+								}
+							],
+							"col_2": [
+								{
+									"text": "54 minutes"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£400"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_41",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Consultation 41"
+								}
+							],
+							"col_2": [
+								{
+									"text": "55 minutes"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£410"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_42",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Consultation 42"
+								}
+							],
+							"col_2": [
+								{
+									"text": "56 minutes"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£420"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_43",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Consultation 43"
+								}
+							],
+							"col_2": [
+								{
+									"text": "57 minutes"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£430"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_44",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Consultation 44"
+								}
+							],
+							"col_2": [
+								{
+									"text": "58 minutes"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£440"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_45",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Consultation 45"
+								}
+							],
+							"col_2": [
+								{
+									"text": "59 minutes"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£450"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_46",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Consultation 46"
+								}
+							],
+							"col_2": [
+								{
+									"text": "60 minutes"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£460"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_47",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Consultation 47"
+								}
+							],
+							"col_2": [
+								{
+									"text": "61 minutes"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£470"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_48",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Consultation 48"
+								}
+							],
+							"col_2": [
+								{
+									"text": "62 minutes"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£480"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_49",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Consultation 49"
+								}
+							],
+							"col_2": [
+								{
+									"text": "63 minutes"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£490"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_50",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Consultation 50"
+								}
+							],
+							"col_2": [
+								{
+									"text": "64 minutes"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£500"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_51",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Consultation 51"
+								}
+							],
+							"col_2": [
+								{
+									"text": "65 minutes"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£510"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_52",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Consultation 52"
+								}
+							],
+							"col_2": [
+								{
+									"text": "66 minutes"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£520"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_53",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Consultation 53"
+								}
+							],
+							"col_2": [
+								{
+									"text": "67 minutes"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£530"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_54",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Consultation 54"
+								}
+							],
+							"col_2": [
+								{
+									"text": "68 minutes"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£540"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_55",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Consultation 55"
+								}
+							],
+							"col_2": [
+								{
+									"text": "69 minutes"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£550"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_56",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Consultation 56"
+								}
+							],
+							"col_2": [
+								{
+									"text": "70 minutes"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£560"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_57",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Consultation 57"
+								}
+							],
+							"col_2": [
+								{
+									"text": "71 minutes"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£570"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_58",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Consultation 58"
+								}
+							],
+							"col_2": [
+								{
+									"text": "72 minutes"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£580"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_59",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Consultation 59"
+								}
+							],
+							"col_2": [
+								{
+									"text": "73 minutes"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£590"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_60",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Consultation 60"
+								}
+							],
+							"col_2": [
+								{
+									"text": "74 minutes"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£600"
+								}
+							]
+						}
+					}
+				]
+			},
+			"caption": "Our fees for the coming year"
+		},
+		"variants": {
+			"density": "compact",
+			"narrow": "rows"
+		}
+	},
+	"twelve": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Fees by service",
+			"lead": "",
+			"note": "",
+			"levelColumn": "Risk",
+			"table": {
+				"columns": [
+					{
+						"label": "Quarter 1",
+						"id": "col_1"
+					},
+					{
+						"label": "Quarter 2",
+						"id": "col_2"
+					},
+					{
+						"label": "Quarter 3",
+						"id": "col_3"
+					},
+					{
+						"label": "Quarter 4",
+						"id": "col_4"
+					},
+					{
+						"label": "Quarter 5",
+						"id": "col_5"
+					},
+					{
+						"label": "Quarter 6",
+						"id": "col_6"
+					},
+					{
+						"label": "Quarter 7",
+						"id": "col_7"
+					},
+					{
+						"label": "Quarter 8",
+						"id": "col_8"
+					},
+					{
+						"label": "Quarter 9",
+						"id": "col_9"
+					},
+					{
+						"label": "Quarter 10",
+						"id": "col_10"
+					},
+					{
+						"label": "Quarter 11",
+						"id": "col_11"
+					},
+					{
+						"label": "Risk",
+						"id": "col_12"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Option 1"
+								}
+							],
+							"col_2": [
+								{
+									"text": "£100"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£200"
+								}
+							],
+							"col_4": [
+								{
+									"text": "£300"
+								}
+							],
+							"col_5": [
+								{
+									"text": "£400"
+								}
+							],
+							"col_6": [
+								{
+									"text": "£500"
+								}
+							],
+							"col_7": [
+								{
+									"text": "£600"
+								}
+							],
+							"col_8": [
+								{
+									"text": "£700"
+								}
+							],
+							"col_9": [
+								{
+									"text": "£800"
+								}
+							],
+							"col_10": [
+								{
+									"text": "£900"
+								}
+							],
+							"col_11": [
+								{
+									"text": "£1000"
+								}
+							],
+							"col_12": [
+								{
+									"text": "Lower"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Option 2"
+								}
+							],
+							"col_2": [
+								{
+									"text": "£200"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£400"
+								}
+							],
+							"col_4": [
+								{
+									"text": "£600"
+								}
+							],
+							"col_5": [
+								{
+									"text": "£800"
+								}
+							],
+							"col_6": [
+								{
+									"text": "£1000"
+								}
+							],
+							"col_7": [
+								{
+									"text": "£1200"
+								}
+							],
+							"col_8": [
+								{
+									"text": "£1400"
+								}
+							],
+							"col_9": [
+								{
+									"text": "£1600"
+								}
+							],
+							"col_10": [
+								{
+									"text": "£1800"
+								}
+							],
+							"col_11": [
+								{
+									"text": "£2000"
+								}
+							],
+							"col_12": [
+								{
+									"text": "Medium"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Option 3"
+								}
+							],
+							"col_2": [
+								{
+									"text": "£300"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£600"
+								}
+							],
+							"col_4": [
+								{
+									"text": "£900"
+								}
+							],
+							"col_5": [
+								{
+									"text": "£1200"
+								}
+							],
+							"col_6": [
+								{
+									"text": "£1500"
+								}
+							],
+							"col_7": [
+								{
+									"text": "£1800"
+								}
+							],
+							"col_8": [
+								{
+									"text": "£2100"
+								}
+							],
+							"col_9": [
+								{
+									"text": "£2400"
+								}
+							],
+							"col_10": [
+								{
+									"text": "£2700"
+								}
+							],
+							"col_11": [
+								{
+									"text": "£3000"
+								}
+							],
+							"col_12": [
+								{
+									"text": "Higher"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_4",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Option 4"
+								}
+							],
+							"col_2": [
+								{
+									"text": "£400"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£800"
+								}
+							],
+							"col_4": [
+								{
+									"text": "£1200"
+								}
+							],
+							"col_5": [
+								{
+									"text": "£1600"
+								}
+							],
+							"col_6": [
+								{
+									"text": "£2000"
+								}
+							],
+							"col_7": [
+								{
+									"text": "£2400"
+								}
+							],
+							"col_8": [
+								{
+									"text": "£2800"
+								}
+							],
+							"col_9": [
+								{
+									"text": "£3200"
+								}
+							],
+							"col_10": [
+								{
+									"text": "£3600"
+								}
+							],
+							"col_11": [
+								{
+									"text": "£4000"
+								}
+							],
+							"col_12": [
+								{
+									"text": "Lower"
+								}
+							]
+						}
+					}
+				]
+			},
+			"caption": "Our fees for the coming year"
+		},
+		"variants": {
+			"density": "compact",
+			"narrow": "scroll"
+		}
+	},
+	"with-links": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Fees by service",
+			"lead": "",
+			"note": "",
+			"levelColumn": "Risk",
+			"table": {
+				"columns": [
+					{
+						"label": "Service",
+						"id": "col_1"
+					},
+					{
+						"label": "Stage",
+						"id": "col_2"
+					},
+					{
+						"label": "Format",
+						"id": "col_3"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"groupColumnId": "col_1",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Planning",
+									"strong": true,
+									"link": {
+										"type": "url",
+										"target": "https://example.com/contact"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Review"
+								}
+							],
+							"col_2": [
+								{
+									"text": "First year",
+									"strong": true,
+									"link": {
+										"type": "url",
+										"target": "https://example.com/contact"
+									}
+								}
+							],
+							"col_3": [
+								{
+									"text": "In writing"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Interim"
+								}
+							],
+							"col_2": [
+								{
+									"text": "Second",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/contact"
+									}
+								},
+								{
+									"text": " "
+								},
+								{
+									"text": "year",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/contact"
+									},
+									"em": true
+								}
+							],
+							"col_3": [
+								{
+									"text": "A report",
+									"strong": true
+								},
+								{
+									"text": " and a "
+								},
+								{
+									"text": "letter",
+									"em": true
+								}
+							]
+						}
+					},
+					{
+						"id": "row_4",
+						"groupColumnId": "col_1",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Advice"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_5",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Meeting"
+								}
+							],
+							"col_2": [
+								{
+									"text": "In May"
+								}
+							],
+							"col_3": [
+								{
+									"text": "In person"
+								}
+							]
+						}
+					}
+				]
+			},
+			"caption": "Our fees for the coming year"
+		},
+		"variants": {
+			"density": "compact",
+			"narrow": "rows"
+		}
+	},
+	"steps": {
+		"props": {
+			"eyebrow": "Hourly rate",
+			"heading": "How the fee is worked out",
+			"lead": "Each rate applies to one part of the total.",
+			"levelColumn": "",
+			"note": "",
+			"table": {
+				"columns": [
+					{
+						"label": "Band",
+						"id": "col_1"
+					},
+					{
+						"label": "Rate",
+						"id": "col_2"
+					},
+					{
+						"label": "Fee",
+						"id": "col_3",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Part 1"
+								}
+							],
+							"col_2": [
+								{
+									"text": "1%"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£10,000"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Part 2"
+								}
+							],
+							"col_2": [
+								{
+									"text": "0.75%"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£7,500"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Part 3"
+								}
+							],
+							"col_2": [
+								{
+									"text": "0.5%"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£5,000"
+								}
+							]
+						}
+					}
+				]
+			}
+		},
+		"variants": {
+			"measure": "steps",
+			"tone": "sheet"
+		}
+	},
+	"short-steps": {
+		"props": {
+			"eyebrow": "Hourly rate",
+			"heading": "How the fee is worked out",
+			"lead": "Each rate applies to one part of the total.",
+			"levelColumn": "",
+			"note": "",
+			"table": {
+				"columns": [
+					{
+						"label": "Band",
+						"id": "col_1"
+					},
+					{
+						"label": "Rate",
+						"id": "col_2"
+					},
+					{
+						"label": "Fee",
+						"id": "col_3",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Part 1"
+								}
+							],
+							"col_2": [
+								{
+									"text": "1%"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£100"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Part 2"
+								}
+							],
+							"col_2": [
+								{
+									"text": "0.75%"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£4"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Part 3"
+								}
+							],
+							"col_2": [
+								{
+									"text": "0.5%"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£1"
+								}
+							]
+						}
+					}
+				]
+			}
+		},
+		"variants": {
+			"measure": "steps",
+			"tone": "muted"
+		}
+	},
+	"euro-steps": {
+		"props": {
+			"eyebrow": "Hourly rate",
+			"heading": "How the fee is worked out",
+			"lead": "Each rate applies to one part of the total.",
+			"levelColumn": "",
+			"note": "",
+			"table": {
+				"columns": [
+					{
+						"label": "Band",
+						"id": "col_1"
+					},
+					{
+						"label": "Rate",
+						"id": "col_2"
+					},
+					{
+						"label": "Fee",
+						"id": "col_3",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Part 1"
+								}
+							],
+							"col_2": [
+								{
+									"text": "1%"
+								}
+							],
+							"col_3": [
+								{
+									"text": "10.000,00 €"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Part 2"
+								}
+							],
+							"col_2": [
+								{
+									"text": "0.75%"
+								}
+							],
+							"col_3": [
+								{
+									"text": "7.500,00 €"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Part 3"
+								}
+							],
+							"col_2": [
+								{
+									"text": "0.5%"
+								}
+							],
+							"col_3": [
+								{
+									"text": "5.000,00 €"
+								}
+							]
+						}
+					}
+				]
+			}
+		},
+		"variants": {
+			"measure": "steps",
+			"tone": "muted"
+		}
+	},
+	"mixed-units": {
+		"props": {
+			"eyebrow": "Hourly rate",
+			"heading": "How the fee is worked out",
+			"lead": "Each rate applies to one part of the total.",
+			"levelColumn": "",
+			"note": "",
+			"table": {
+				"columns": [
+					{
+						"label": "Band",
+						"id": "col_1"
+					},
+					{
+						"label": "Rate",
+						"id": "col_2"
+					},
+					{
+						"label": "Fee",
+						"id": "col_3",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Part 1"
+								}
+							],
+							"col_2": [
+								{
+									"text": "1%"
+								}
+							],
+							"col_3": [
+								{
+									"text": "€100"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Part 2"
+								}
+							],
+							"col_2": [
+								{
+									"text": "0.75%"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£70"
+								}
+							]
+						}
+					}
+				]
+			}
+		},
+		"variants": {
+			"measure": "steps",
+			"tone": "muted"
+		}
+	},
+	"credit": {
+		"props": {
+			"eyebrow": "Hourly rate",
+			"heading": "How the fee is worked out",
+			"lead": "Each rate applies to one part of the total.",
+			"levelColumn": "",
+			"note": "",
+			"table": {
+				"columns": [
+					{
+						"label": "Band",
+						"id": "col_1"
+					},
+					{
+						"label": "Rate",
+						"id": "col_2"
+					},
+					{
+						"label": "Fee",
+						"id": "col_3",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Part 1"
+								}
+							],
+							"col_2": [
+								{
+									"text": "1%"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£100"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Part 2"
+								}
+							],
+							"col_2": [
+								{
+									"text": "0.75%"
+								}
+							],
+							"col_3": [
+								{
+									"text": "−£20"
+								}
+							]
+						}
+					}
+				]
+			}
+		},
+		"variants": {
+			"measure": "steps",
+			"tone": "muted"
+		}
+	},
+	"range": {
+		"props": {
+			"eyebrow": "Hourly rate",
+			"heading": "How the fee is worked out",
+			"lead": "Each rate applies to one part of the total.",
+			"levelColumn": "",
+			"note": "",
+			"table": {
+				"columns": [
+					{
+						"label": "Band",
+						"id": "col_1"
+					},
+					{
+						"label": "Rate",
+						"id": "col_2"
+					},
+					{
+						"label": "Fee",
+						"id": "col_3",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Part 1"
+								}
+							],
+							"col_2": [
+								{
+									"text": "1%"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£100–£300"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Part 2"
+								}
+							],
+							"col_2": [
+								{
+									"text": "0.75%"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£125"
+								}
+							]
+						}
+					}
+				]
+			}
+		},
+		"variants": {
+			"measure": "steps",
+			"tone": "muted"
+		}
+	},
+	"words": {
+		"props": {
+			"eyebrow": "Hourly rate",
+			"heading": "How the fee is worked out",
+			"lead": "Each rate applies to one part of the total.",
+			"levelColumn": "",
+			"note": "",
+			"table": {
+				"columns": [
+					{
+						"label": "Band",
+						"id": "col_1"
+					},
+					{
+						"label": "Rate",
+						"id": "col_2"
+					},
+					{
+						"label": "Fee",
+						"id": "col_3",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Part 1"
+								}
+							],
+							"col_2": [
+								{
+									"text": "1%"
+								}
+							],
+							"col_3": [
+								{
+									"text": "At cost"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Part 2"
+								}
+							],
+							"col_2": [
+								{
+									"text": "0.75%"
+								}
+							],
+							"col_3": [
+								{
+									"text": "£950"
+								}
+							]
+						}
+					}
+				]
+			}
+		},
+		"variants": {
+			"measure": "steps",
+			"tone": "muted"
 		}
 	}
 }

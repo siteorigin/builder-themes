@@ -72,12 +72,15 @@
 					"type": "string",
 					"label": "Value",
 					"default": "12",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"description": "A figure or a range, such as 14, 1,860 or 09:00–17:00. Use the unit for words and signs."
 				},
 				"unit": {
 					"type": "string",
 					"label": "Unit",
-					"default": ""
+					"default": "",
+					"maxLength": 64,
+					"description": "A sign like % prints next to the figure. Words such as “copies” use small capitals."
 				},
 				"label": {
 					"type": "string",
@@ -97,7 +100,7 @@
 						"type": "none",
 						"target": ""
 					},
-					"description": "Where the figure comes from: its table, or the report that found it."
+					"description": "Turn the label into a link to the report or table behind the figure."
 				}
 			},
 			"default": [
@@ -368,12 +371,6 @@
 		"grid": {
 			"nodeId": "grid",
 			"label": "Grid",
-			"styleControls": [
-				"columns",
-				"gridAutoFlow",
-				"gridAutoRows",
-				"rowGap"
-			],
 			"variables": {
 				"valueShare": {
 					"css": "--stats-index-share",
@@ -398,12 +395,54 @@
 							"label": "Equal"
 						}
 					]
+				},
+				"rowSpace": {
+					"css": "--stats-row-space",
+					"kind": "number",
+					"label": "Row spacing",
+					"description": "Space between rows of figures, as a percentage of the usual gap. The ruled index uses its own spacing.",
+					"min": 50,
+					"max": 150,
+					"step": 25,
+					"default": 100,
+					"presets": [
+						{
+							"value": 50,
+							"label": "Tight"
+						},
+						{
+							"value": 100,
+							"label": "Standard"
+						},
+						{
+							"value": 150,
+							"label": "Generous"
+						}
+					]
 				}
 			}
 		},
 		"value": {
 			"nodeId": "value",
 			"label": "Value",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"unit": {
+			"nodeId": "unit",
+			"label": "Unit",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"context": {
+			"nodeId": "context",
+			"label": "Context",
 			"styleControls": [
 				"textStyle",
 				"color"
@@ -482,6 +521,9 @@
 				"three-columns": {
 					"label": "Three across"
 				},
+				"two-columns": {
+					"label": "Two across"
+				},
 				"split": {
 					"label": "Heading beside figures"
 				},
@@ -504,5 +546,24 @@
 			"of": 12,
 			"sizing": "space"
 		}
-	]
+	],
+	"shownWhen": {
+		"items.label": [
+			{
+				"has": [
+					"items.link"
+				]
+			},
+			{
+				"lacks": [
+					"items.link"
+				]
+			}
+		],
+		"items.unit": {
+			"has": [
+				"items.value"
+			]
+		}
+	}
 }

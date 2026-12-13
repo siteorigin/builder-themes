@@ -2,7 +2,7 @@
 	"componentId": "shop.product-gallery",
 	"contractVersion": 1,
 	"name": "Product gallery",
-	"description": "The pictures of the product in the Product details section around it. The main one follows the options chosen.",
+	"description": "A 4:5 product picture that follows the chosen option. Fit the whole product on a ground from Site styles, or crop it to a portrait or a square. Place in the gallery column of Product details.",
 	"category": "commerce",
 	"tags": [
 		"shop",
@@ -18,6 +18,24 @@
 			"type": "boolean",
 			"label": "Show thumbnails",
 			"default": true
+		},
+		"mat": {
+			"type": "token",
+			"tokenGroup": "color",
+			"label": "Picture ground",
+			"default": {
+				"token": "color.surface-alt"
+			},
+			"description": "The space around a picture that fits inside the frame.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "frame",
+						"equals": "whole"
+					}
+				}
+			]
 		}
 	},
 	"parts": {
@@ -78,6 +96,22 @@
 				},
 				"beside": {
 					"label": "Beside"
+				}
+			}
+		},
+		"frame": {
+			"label": "Picture",
+			"prop": "variant_frame",
+			"default": "portrait",
+			"options": {
+				"portrait": {
+					"label": "Portrait crop"
+				},
+				"square": {
+					"label": "Square crop"
+				},
+				"whole": {
+					"label": "Whole picture"
 				}
 			}
 		}

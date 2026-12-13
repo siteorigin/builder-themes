@@ -37,9 +37,12 @@
 		leaveOut = undefined,
 		leaveOutAlso = undefined,
 		hideWhenEmpty = false,
-	emptyText = 'Nothing has been published here yet.',
-		columns = '3',
+		emptyText = 'Nothing has been published here yet.',
+		columns = '3',		showImage = true,
+		showWholeImages = false,
 		showExcerpt = true,
+		fullExcerpts = false,
+		showWaveform = true,
 		showDate = true,
 		showAuthor = true,
 		showCategories = true,
@@ -55,6 +58,8 @@
 		variant_side = 'start',
 		variant_rail = 'beside',
 		variant_numbers = 'none',
+		so_editing,
+		so_eager,
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -70,7 +75,7 @@
 	const hrefOf = (link) => (link && typeof link === 'object' && typeof link.href === 'string' ? link.href : '');
 	const leftOut = $derived(new Set([hrefOf(leaveOut), hrefOf(leaveOutAlso)].filter(Boolean)));
 	const entries = $derived.by(() => {
-		const kept = items
+		const kept = (items ?? [])
 			.filter((item) => has(item.pageLink) && has(item.title) && !leftOut.has(hrefOf(item.pageLink)))
 			.slice(Math.max(0, Math.floor(Number(skip) || 0)));
 		const most = Math.floor(Number(limit) || 0);
@@ -96,6 +101,7 @@
 	const railed = $derived(rail.length > 0);
 	const feature = $derived(variant_layout === 'feature');
 
+	const action = $derived(has(actionLabel) && (has(actionLink) || so_editing));
 	const headed = $derived(has(eyebrow) || has(heading) || has(lead));
 	// A group with no heading of its own opens the page: its picture runs off the edge and its headline takes the ink.
 	const opener = $derived(isLead && !headed);
@@ -112,10 +118,12 @@
 	 * A numbered series ("6. The notebook that outlived three apps"): the number a title starts with is set apart from
 	 * its words, so a list reads as an index. A title with no number keeps its words, and its place in the column.
 	 */
-	const NUMBERED = /^(?:(?:episode|ep|no)\.?\s*|#)?(\p{Nd}{1,4})\s*[.:·–—]\s+(?=\S)/iu;
+	const NUMBERED = /^\s*(?:(?:episode|ep|no)\.?\s*|#)?(\p{Nd}{1,4})\s*[.:·–—]\s+(?=\S)/iu;
 	const numbered = $derived(variant_numbers === 'title');
 	const numberOf = (item) => (numbered ? (NUMBERED.exec(item.title)?.[1] ?? '') : '');
-	const wordsOf = (item) => (numberOf(item) ? item.title.replace(NUMBERED, '') : item.title);
+	// Size the index to the widest number in this run. An unnumbered story lines up with
+	// its neighbours, but a run without numbers gets the entire column back.
+	const digits = $derived((isLead ? rail : entries).reduce((width, item) => Math.max(width, numberOf(item).length), 0));
 	/** A drawing of a voice, the same every time for one title. It is an ornament: nothing plays. */
 	const waveform = (title) => {
 		let seed = 7;
@@ -131,14 +139,19 @@
 	// What each kind of card shows. A kind is where the story sits, not the layout: the Lead layout has three.
 	const PICTURED = ['lead', 'support', 'brief', 'row', 'grid'];
 	const DECKED = ['lead', 'support', 'brief', 'row', 'ledger', 'grid'];
-	const TITLED = ['lead', 'support', 'brief', 'row', 'ledger', 'grid', 'text'];
-	const SIZES = { brief: '96px', lead: '(min-width: 56rem) 68vw, 100vw', support: '(min-width: 56rem) 32vw, (min-width: 40rem) 50vw, 100vw', row: '30vw', grid: '(min-width: 56rem) 33vw, (min-width: 40rem) 50vw, 100vw' };
+	const SIZES = { brief: '(min-width: 56rem) 96px, 25vw', lead: '(min-width: 56rem) 68vw, 100vw', support: '(min-width: 56rem) 32vw, (min-width: 40rem) 50vw, 100vw', row: '(min-width: 56rem) 12rem, 30vw', grid: '(min-width: 56rem) 33vw, (min-width: 40rem) 50vw, 100vw' };
 	const dated = (item) => showDate && has(item.dateLabel);
 	// A section filtered to one topic names it in its heading, so its stories do not repeat it as a kicker each.
 	const kickered = (item) => showCategories && !has(category) && has(item.category);
 	const authored = (item) => showAuthor && has(item.byline);
+	// Three jackets still read as a set on a phone if only short names sit below
+	// them. A long title, a missing picture or extra copy needs the whole row.
+	const portraits = $derived(variant_layout === 'grid' && variant_thumbnail === 'portrait' &&
+		columns === '3' && showImage && entries.length >= 3 && !(showReadMore && has(readMoreLabel)) &&
+		entries.every(item => has(item.image) && item.title.length <= 26 && !dated(item) && !authored(item) &&
+			!kickered(item) && !(fullExcerpts && showExcerpt && has(item.excerpt))));
 	const kinds = (kind) => ({
-		picture: PICTURED.includes(kind),
+		picture: showImage && PICTURED.includes(kind),
 		deck: DECKED.includes(kind),
 		kicker: kind !== 'text',
 		more: ['lead', 'support', 'row', 'grid'].includes(kind)
@@ -166,16 +179,21 @@
 {#snippet words(item, kind)}
 	{@const show = kinds(kind)}
 	{@const number = numberOf(item)}
+	{@const inline = kind === 'grid' || kind === 'support'}
 	{#if kind === 'lead' && has(leadLabel)}<p data-so-text={so_text?.('leadLabel')} class="posts__lead-label">{leadLabel}</p>{/if}
 	{#if show.kicker && kickered(item)}<p class={['posts__category', so_o?.cardCategory]}>{item.category}</p>{/if}
-	{#if numbered && kind === 'lead'}
-		<div class="posts__cue">
+	{#if numbered && kind === 'lead' && (number || showWaveform)}
+		<div class="posts__cue" aria-hidden="true">
 			{#if number}<p class="posts__number">{number}</p>{/if}
-			<svg class={['posts__wave', so_o?.waveform]} viewBox="0 0 360 40" preserveAspectRatio="none" aria-hidden="true"><path d={waveform(item.title)} /></svg>
+			{#if showWaveform}
+				<svg class={['posts__wave', so_o?.waveform]} viewBox="0 0 360 40" preserveAspectRatio="none"><path d={waveform(item.title)} /></svg>
+			{/if}
 		</div>
 	{/if}
 	<svelte:element this={headingFor(kind)} class="posts__headline">
-		<SoLink link={item.pageLink} appearance="plain" class={['posts__title', so_o?.cardTitle]}>{wordsOf(item)}</SoLink>
+		<SoLink link={item.pageLink} appearance="plain" aria-label={number ? item.title : undefined} class={['posts__title', so_o?.cardTitle]}>
+			{#if number && inline}<bdi class="posts__index">{number}.</bdi>{' '}{/if}{number ? item.title.replace(NUMBERED, '') : item.title}
+		</SoLink>
 	</svelte:element>
 	{#if kind === 'row'}{@render meta(item, kind)}{/if}
 	{#if show.deck && showExcerpt && has(item.excerpt)}<p class={['posts__text', so_o?.cardText]}>{item.excerpt}</p>{/if}
@@ -189,10 +207,14 @@
 	{@const show = kinds(kind)}
 	{@const picture = show.picture && has(item.image)}
 	{@const number = numberOf(item)}
-	<article class={['posts__card', `posts__card--${kind}`, numbered && kind !== 'lead' && kind !== 'support' && kind !== 'grid' && 'posts__card--numbered', picture && 'posts__card--pictured', isLead && !railed && 'posts__card--open', so_o?.card]}>
+	{@const indexed = digits > 0 && ['row', 'brief', 'ledger', 'text'].includes(kind)}
+	<article
+		class={['posts__card', `posts__card--${kind}`, indexed && 'posts__card--numbered', picture && 'posts__card--pictured', isLead && !railed && 'posts__card--open', so_o?.card]}
+		data-digits={indexed ? digits : undefined}
+	>
 		{#if kind === 'ledger'}{@render meta(item, kind)}{/if}
-		{#if picture}<SoImage image={item.image} sizes={SIZES[kind]} class={['posts__image', so_o?.cardImage, kind === 'lead' && cropped && so_o?.openingImage]} />{/if}
-		{#if numbered && kind !== 'lead'}<p class="posts__number">{number}</p>{/if}
+		{#if picture}<SoImage image={item.image} sizes={SIZES[kind]} eager={so_eager && item === entries[0]} class={['posts__image', so_o?.cardImage, kind === 'lead' && cropped && so_o?.openingImage]} />{/if}
+		{#if indexed && number}<p class="posts__number" aria-hidden="true">{number}</p>{/if}
 		<div class={['posts__body', so_o?.cardBody]}>
 			{@render words(item, kind)}
 		</div>
@@ -201,13 +223,14 @@
 
 <!-- The Feature layout's large story: its picture and its words are each a column of the group, beside the others. -->
 {#snippet featured(item)}
-	{@const picture = has(item.image)}
+	{@const picture = showImage && has(item.image)}
 	<article class={['posts__card', 'posts__card--lead', picture && 'posts__card--pictured', !railed && 'posts__card--open']}>
 		{#if picture}
 			<SoImage
 				image={item.image}
 				sizes={SIZES.lead}
-				class={['posts__image', cropped && so_o?.cardImage, squareOpener ? so_o?.coverImage : so_o?.leadImage, !cropped && so_o?.cardImage]}
+				eager={so_eager}
+				class={['posts__image', so_o?.cardImage, squareOpener ? so_o?.coverImage : so_o?.leadImage]}
 			/>
 		{/if}
 		<div class={['posts__body', so_o?.cardBody, so_o?.leadText]}>
@@ -218,90 +241,95 @@
 
 <!-- A list that asks to be hidden while empty (more from a collection with nothing more in it, or every entry already
      linked from the page) is left out whole; otherwise it keeps its heading and empty state. -->
-{#if entries.length > 0 || !hideWhenEmpty}
-<section
-	class={[
-		'posts',
-		'so-section',
-		`posts--tone-${variant_tone}`,
-		`posts--layout-${variant_layout}`,
-		`posts--thumbnail-${variant_thumbnail}`,
-		`posts--columns-${columns}`,
-		`posts--side-${variant_side}`,
-		variant_rail === 'under' && variant_layout === 'feature' && 'posts--under',
-		inked && `posts--cover-${variant_cover}`,
-		opener && 'posts--opener',
-		isLead && 'posts--group',
-		headed && 'posts--headed',
-		railed && 'posts--railed',
-		hungHead && 'posts--hung',
-		pageHead && 'posts--page',
-		so_o?.root,
-		className
-	]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
->
-	<div class={['posts__inner', so_o?.container]}>
-		{#if headed}
-			<div class={['posts__head', so_o?.headingRail]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="posts__eyebrow">{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['posts__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['posts__lead', so_o?.lead]}>{lead}</p>{/if}
-			</div>
-		{/if}
-		{#if entries.length > 0}
-			{#if isLead}
-				<div class={['posts__stories', so_o?.stories]}>
-					{#if feature}
-						{@render featured(leadStory)}
-					{:else}
-						<div class={['posts__item', 'posts__item--lead', so_o?.leadArea]}>{@render card(leadStory, 'lead')}</div>
+{#if entries.length > 0 || (!hideWhenEmpty && (headed || has(emptyText))) || so_editing}
+	<section
+		class={[
+			'posts',
+			'so-section',
+			`posts--tone-${variant_tone}`,
+			`posts--layout-${variant_layout}`,
+			`posts--thumbnail-${variant_thumbnail}`,
+			`posts--columns-${columns}`,
+			`posts--side-${variant_side}`,
+			variant_rail === 'under' && variant_layout === 'feature' && 'posts--under',
+			fullExcerpts && 'posts--full',
+			portraits && 'posts--portraits',
+			showWholeImages && 'posts--whole',
+			inked && `posts--cover-${variant_cover}`,
+			opener && 'posts--opener',
+			isLead && 'posts--group',
+			headed && 'posts--headed',
+			railed && 'posts--railed',
+			hungHead && 'posts--hung',
+			pageHead && 'posts--page',
+			so_o?.root,
+			className
+		]}
+		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	>
+		<div class={['posts__inner', so_o?.container]}>
+			{#if headed}
+				<div class={['posts__head', so_o?.headingRail]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['posts__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['posts__heading', so_o?.heading]}>{heading}</svelte:element>
 					{/if}
-					{#if supporting.length > 0}
-						<ul class={['posts__list', 'posts__list--grouped', supporting.length === 1 && 'posts__list--solo', so_o?.list]}>
-							{#each supporting as item (item.id)}
-								<li class="posts__item posts__item--support">{@render card(item, 'support')}</li>
-							{/each}
-						</ul>
-					{/if}
-					{#if rail.length > 0}
-						<section class={['posts__rail', so_o?.rail]} aria-labelledby={has(railLabel) ? `${uid}-rail` : undefined}>
-							{#if has(railLabel)}<p id="{uid}-rail" class="posts__rail-label">{railLabel}</p>{/if}
-							<ul class={['posts__list', 'posts__list--rail', supporting.length > 0 ? so_o?.railList : so_o?.list]}>
-								{#each rail as item (item.id)}
-									<li class="posts__item">{@render card(item, 'brief')}</li>
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['posts__lead', so_o?.lead]}>{lead}</p>{/if}
+				</div>
+			{/if}
+			{#if entries.length > 0}
+				{#if isLead}
+					<div class={['posts__stories', so_o?.stories]}>
+						{#if feature}
+							{@render featured(leadStory)}
+						{:else}
+							<div class={['posts__item', 'posts__item--lead', so_o?.leadArea]}>{@render card(leadStory, 'lead')}</div>
+						{/if}
+						{#if supporting.length > 0}
+							<ul class={['posts__list', 'posts__list--grouped', supporting.length === 1 && 'posts__list--solo', so_o?.list]}>
+								{#each supporting as item (item.id)}
+									<li class="posts__item posts__item--support">{@render card(item, 'support')}</li>
 								{/each}
 							</ul>
-						</section>
-					{/if}
-				</div>
-			{:else}
-				<div class={['posts__run', so_o?.storyList]}>
-					<ul class={['posts__list', so_o?.list]}>
-						{#each entries as item (item.id)}
-							<li class="posts__item">{@render card(item, variant_layout === 'rows' ? 'row' : variant_layout === 'board' ? 'grid' : variant_layout)}</li>
-						{/each}
-					</ul>
-				</div>
+						{/if}
+						{#if rail.length > 0}
+							<section class={['posts__rail', so_o?.rail]} aria-labelledby={has(railLabel) ? `${uid}-rail` : undefined}>
+								{#if has(railLabel)}<p id="{uid}-rail" data-so-text={so_text?.('railLabel')} class={['posts__rail-label', so_o?.railLabel]}>{railLabel}</p>{/if}
+								<ul class={['posts__list', 'posts__list--rail', supporting.length > 0 ? so_o?.railList : so_o?.list]}>
+									{#each rail as item (item.id)}
+										<li class="posts__item">{@render card(item, 'brief')}</li>
+									{/each}
+								</ul>
+							</section>
+						{/if}
+					</div>
+				{:else}
+					<div class={['posts__run', so_o?.storyList]}>
+						<ul class={['posts__list', so_o?.list]}>
+							{#each entries as item (item.id)}
+								<li class="posts__item">{@render card(item, variant_layout === 'rows' ? 'row' : variant_layout === 'board' ? 'grid' : variant_layout)}</li>
+							{/each}
+						</ul>
+					</div>
+				{/if}
+			{:else if has(emptyText)}
+				<!-- Nothing to list yet: a plain line in the list's place. A lead group with no heading of its own gives it the
+				     heading's level, so a front page whose collection is still empty keeps its one main heading. -->
+				{#if isLead && !has(heading)}
+					<svelte:element this={headingLevel} data-so-text={so_text?.('emptyText')} class="posts__empty posts__empty--title">{emptyText}</svelte:element>
+				{:else}
+					<p data-so-text={so_text?.('emptyText')} class="posts__empty">{emptyText}</p>
+				{/if}
 			{/if}
-		{:else if has(emptyText)}
-			<!-- Nothing to list yet: a plain line in the list's place. A lead group with no heading of its own gives it the
-			     heading's level, so a front page whose collection is still empty keeps its one main heading. -->
-			{#if isLead && !has(heading)}
-				<svelte:element this={headingLevel} data-so-text={so_text?.('emptyText')} class="posts__empty posts__empty--title">{emptyText}</svelte:element>
-			{:else}
-				<p data-so-text={so_text?.('emptyText')} class="posts__empty">{emptyText}</p>
+			{#if action && entries.length > 0}
+				<p class="posts__action">
+					<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="text" class={['posts__action-link', so_o?.action]}>{actionLabel}</SoLink>
+				</p>
 			{/if}
-		{/if}
-		{#if has(actionLabel) && entries.length > 0}
-			<p class="posts__action">
-				<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="text" class={['posts__action-link', so_o?.action]}>{actionLabel}</SoLink>
-			</p>
-		{/if}
-	</div>
-</section>
+		</div>
+	</section>
+{:else if so_id}
+	<span id={so_id}></span>
 {/if}
 
 <style>
@@ -355,7 +383,6 @@
 		align-content: start;
 		padding-block-start: var(--so-space-sm);
 		border-block-start: 1px solid currentColor;
-		border-block-start-color: currentColor;
 	}
 	.posts__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
@@ -388,7 +415,7 @@
 	.posts__list {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
-		column-gap: var(--so-space-xl);
+		column-gap: var(--so-space-lg);
 		row-gap: var(--so-space-lg);
 	}
 	.posts__item,
@@ -529,13 +556,21 @@
 		text-decoration-thickness: max(1px, 0.0625em);
 		text-underline-offset: 0.18em;
 	}
-	/* Keyboard focus on the title rings the whole card it opens. */
-	.posts__card:where(:has(:global(.posts__title:focus-visible))) {
+	/* A rule round a card works between rows. A cover or board can touch the edge of
+	   the screen or overlap a rail, so ring its headline in the panel's own ink. */
+	.posts__card:where(:not(.posts__card--lead, .posts--layout-board *):has(:global(.posts__title:focus-visible))) {
 		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
 		outline-offset: 4px;
 	}
 	:where(.posts__card) :global(.posts__title:where(:focus-visible)) {
 		outline: none;
+		text-decoration: underline;
+		text-decoration-thickness: max(1px, 0.0625em);
+		text-underline-offset: 0.16em;
+	}
+	:where(.posts__card--lead, .posts--layout-board) :global(.posts__title:where(:focus-visible)) {
+		outline: 2px solid currentColor;
+		outline-offset: 4px;
 	}
 
 	/* The large story. Its picture is a band a little under 2:1, tall enough to be read from across a room. */
@@ -670,7 +705,7 @@
 		--so-surface-ink-text: var(--posts-cover);
 		--so-surface-ink-hover: color-mix(in srgb, var(--posts-on-cover) 86%, var(--posts-cover));
 		--so-surface-ink-secondary: currentColor;
-		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 64%, transparent);
 	}
 	:where(.posts--cover-first .posts__card--lead, .posts--cover-second .posts__card--lead, .posts--cover-third .posts__card--lead) > .posts__body {
 		padding: var(--so-space-md) var(--so-space-md) var(--so-space-lg);
@@ -751,6 +786,7 @@
 	/* Where the rest are: a text link after the list, on the list's start edge, a fingertip tall. */
 	.posts__action {
 		margin: 0;
+		min-inline-size: 0;
 	}
 	:where(.posts__action) :global(.posts__action-link) {
 		display: inline-flex;
@@ -950,22 +986,22 @@
 	 * The summary is on the page each one opens.
 	 */
 	@container posts (max-width: 39.99rem) {
-		.posts__list:where(.posts--layout-grid.posts--thumbnail-portrait.posts--columns-3 .posts__list:has(> :nth-child(3)):not(:has(.posts__card:not(.posts__card--pictured)))) {
+		.posts__list:where(.posts--portraits .posts__list) {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 			column-gap: var(--so-space-sm);
 		}
-		.posts__card:where(.posts--layout-grid.posts--thumbnail-portrait.posts--columns-3 .posts__list:has(> :nth-child(3)):not(:has(.posts__card:not(.posts__card--pictured))) .posts__card) {
+		.posts__card:where(.posts--portraits .posts__list .posts__card) {
 			grid-template-columns: minmax(0, 1fr);
 			align-content: start;
 			row-gap: var(--so-space-xs);
 			padding-block-start: 0;
 			border-block-start: 0;
 		}
-		:where(.posts--layout-grid.posts--thumbnail-portrait.posts--columns-3 .posts__list:has(> :nth-child(3)):not(:has(.posts__card:not(.posts__card--pictured)))) .posts__body {
+		:where(.posts--portraits .posts__list) .posts__body {
 			grid-column: 1;
 			grid-row: 2;
 		}
-		:where(.posts--layout-grid.posts--thumbnail-portrait.posts--columns-3 .posts__list:has(> :nth-child(3)):not(:has(.posts__card:not(.posts__card--pictured)))) .posts__text {
+		:where(.posts--portraits .posts__list) .posts__text {
 			display: none;
 		}
 	}
@@ -1107,11 +1143,11 @@
 			column-gap: var(--so-space-lg);
 			align-items: start;
 		}
-		.posts__card:where(.posts__card--ledger) {
+		.posts__card:where(.posts__list:has(.posts__meta) .posts__card--ledger) {
 			grid-template-columns: 10rem minmax(0, 1fr);
 			column-gap: var(--so-space-lg);
 		}
-		:where(.posts__card--ledger) .posts__body {
+		:where(.posts__list:has(.posts__meta) .posts__card--ledger) .posts__body {
 			grid-column: 2;
 		}
 		:where(.posts__card--text) .posts__headline {
@@ -1155,7 +1191,7 @@
 		:where(.posts--railed) .posts__stories {
 			grid-template-columns: repeat(12, minmax(0, 1fr));
 			column-gap: var(--so-space-lg);
-			row-gap: var(--so-space-xl);
+			row-gap: var(--so-space-lg);
 		}
 		:where(.posts--railed) .posts__list--grouped {
 			grid-column: 1 / -1;
@@ -1225,7 +1261,7 @@
 		}
 		.posts__body:where(.posts--railed.posts--opener.posts--layout-lead .posts__card--lead > .posts__body) {
 			row-gap: var(--so-space-xs);
-			padding-block: var(--so-space-md) calc(var(--so-space-md) + var(--so-space-2xs));
+			padding-block: var(--so-space-md);
 		}
 		:where(.posts--railed.posts--opener.posts--layout-lead .posts__card--lead) .posts__text {
 			max-inline-size: 64ch;
@@ -1319,7 +1355,7 @@
 			margin-inline: 0 calc(-1 * var(--posts-bleed));
 		}
 		.posts__body:where(.posts--railed.posts--opener.posts--layout-feature .posts__card--lead > .posts__body) {
-			padding-block-start: var(--so-space-xl);
+			padding-block-start: var(--so-space-lg);
 		}
 		/*
 		 * The others in a row under the large story: the picture keeps its own wide shape, so nothing at its sides is cut
@@ -1361,9 +1397,6 @@
 			block-size: auto;
 			aspect-ratio: 1;
 		}
-		.posts__card:where(.posts--under .posts__card--numbered.posts__card--brief.posts__card--pictured) {
-			grid-template-columns: 2.25rem minmax(0, 1fr) auto;
-		}
 		/* Beside art at poster size the headline is one too. */
 		:where(.posts--railed.posts--opener.posts--layout-feature.posts--thumbnail-square .posts__card--lead) .posts__headline {
 			font-size: calc(var(--so-text-display-size) * 1.2);
@@ -1377,15 +1410,19 @@
 			column-gap: var(--so-space-lg);
 			align-items: end;
 		}
-		/* A headed group names its topic at the start of the rule and leads to the rest of it at the end. */
-		:where(.posts--group.posts--headed) .posts__inner {
-			grid-template-columns: minmax(0, 1fr) auto;
+		/* Keep a real column for a long archive link. The heading, deck and link share one rule. */
+		:where(.posts--group.posts--headed) .posts__inner:where(:has(> .posts__action)) {
+			grid-template-columns: minmax(0, 1fr) fit-content(36%);
+			column-gap: var(--so-space-lg);
+			border-block-start: 1px solid currentColor;
 		}
-		:where(.posts--group.posts--headed) :is(.posts__head, .posts__stories) {
-			grid-column: 1 / -1;
-		}
-		:where(.posts--group.posts--headed) .posts__head {
+		:where(.posts--group.posts--headed .posts__inner:has(> .posts__action)) .posts__head {
+			grid-column: 1;
 			grid-row: 1;
+			border-block-start: 0;
+		}
+		:where(.posts--group.posts--headed) .posts__stories {
+			grid-column: 1 / -1;
 		}
 		:where(.posts--group.posts--headed) .posts__action {
 			grid-column: 2;
@@ -1426,12 +1463,18 @@
 	 */
 	.posts__number {
 		font-family: var(--so-text-display-family);
-		font-size: calc(var(--so-text-h1-size) * 1.1);
+		font-size: min(var(--posts-number-size), 1.6 * var(--posts-index) / var(--posts-digits));
 		line-height: 0.9;
 		font-weight: var(--so-text-display-weight);
 		letter-spacing: var(--so-text-display-tracking);
 		font-variant-numeric: tabular-nums;
 		color: var(--posts-kicker);
+		white-space: nowrap;
+	}
+	/* In a grid, on supporting stories and on the board, the number stays with its
+	   headline. An extra grid cell here would separate the cover from its story. */
+	.posts__index {
+		font-variant-numeric: tabular-nums;
 	}
 	.posts__cue {
 		display: grid;
@@ -1442,23 +1485,39 @@
 		color: var(--posts-kicker);
 	}
 	:where(.posts__cue) .posts__number {
-		font-size: calc(var(--so-text-display-size) * 2.1);
+		font-size: min(calc(var(--so-text-display-size) * 2.1), 22cqi);
 		line-height: 0.76;
 	}
 	.posts__wave {
 		grid-column: -2 / -1;
 		inline-size: 100%;
-		block-size: calc(var(--so-text-display-size) * 1.45);
+		block-size: min(calc(var(--so-text-display-size) * 1.45), 17cqi);
 		fill: none;
 		stroke: currentColor;
 		stroke-width: 2.4px;
 	}
+	/* One measure for the run. Keep up to four figures together even on a phone. */
+	.posts__card:where(.posts__card--numbered) {
+		--posts-place: clamp(2.75rem, 9cqi, 6.5rem);
+		--posts-digits: 1;
+		--posts-index: max(var(--posts-place), var(--posts-digits) * 0.875rem);
+		--posts-number-size: calc(var(--so-text-h1-size) * 1.1);
+	}
+	.posts__card:where([data-digits='2']) {
+		--posts-digits: 2;
+	}
+	.posts__card:where([data-digits='3']) {
+		--posts-digits: 3;
+	}
+	.posts__card:where([data-digits='4']) {
+		--posts-digits: 4;
+	}
 	.posts__card:where(.posts__card--numbered:not(.posts__card--pictured)) {
-		grid-template-columns: clamp(2.75rem, 9cqi, 6.5rem) minmax(0, 1fr);
+		grid-template-columns: var(--posts-index) minmax(0, 1fr);
 		column-gap: var(--so-space-sm);
 	}
 	.posts__card:where(.posts__card--numbered.posts__card--pictured) {
-		grid-template-columns: clamp(2.75rem, 9cqi, 6.5rem) minmax(0, 1fr) calc(clamp(5.5rem, 22cqi, 10rem) * var(--posts-thumbnail) / 100);
+		grid-template-columns: var(--posts-index) minmax(0, 1fr) calc(clamp(5.5rem, 22cqi, 10rem) * var(--posts-thumbnail) / 100);
 		column-gap: var(--so-space-sm);
 	}
 	:where(.posts__card--numbered) > .posts__number {
@@ -1487,7 +1546,9 @@
 	/* On a phone the summary runs on under the picture, rather than down a strip beside it. */
 	@container posts (max-width: 39.99rem) {
 		.posts__card:where(.posts__card--numbered.posts__card--row.posts__card--pictured) {
-			grid-template-columns: 2rem minmax(0, 1fr) calc(4.75rem * var(--posts-thumbnail) / 100);
+			--posts-place: 2rem;
+			grid-template-columns: var(--posts-index) minmax(0, 1fr) min(25cqi, 4.75rem * var(--posts-thumbnail) / 100);
+			column-gap: var(--so-space-xs);
 			grid-template-rows: auto auto 1fr;
 			row-gap: var(--so-space-xs);
 		}
@@ -1511,9 +1572,11 @@
 		}
 	}
 	/* In the rail and among headlines the number keeps the headline's size, on its baseline. */
+	.posts__card:where(.posts__card--brief, .posts__card--text) {
+		--posts-number-size: calc((var(--so-text-h2-size) + var(--so-text-h3-size)) / 2);
+	}
 	:where(.posts__card--brief, .posts__card--text) > .posts__number {
 		align-self: start;
-		font-size: calc((var(--so-text-h2-size) + var(--so-text-h3-size)) / 2);
 		line-height: var(--so-text-h2-line-height);
 	}
 	.posts__card:where(.posts__card--numbered.posts__card--text) {
@@ -1524,11 +1587,20 @@
 	}
 	/* In the rail a numbered story is its number, topic, date and title: the large story has the one picture. */
 	.posts__card:where(.posts__card--numbered.posts__card--brief) {
-		grid-template-columns: 2.25rem minmax(0, 1fr);
+		--posts-place: 2.25rem;
+		grid-template-columns: var(--posts-index) minmax(0, 1fr);
 		column-gap: var(--so-space-xs);
 	}
 	:where(.posts__card--numbered.posts__card--brief) :global(.posts__image) {
 		display: none;
+	}
+	@container posts (min-width: 56rem) {
+		.posts__card:where(.posts--under .posts__card--numbered.posts__card--brief.posts__card--pictured) {
+			grid-template-columns: var(--posts-index) minmax(0, 1fr) auto;
+		}
+		:where(.posts--under .posts__card--numbered.posts__card--brief) :global(.posts__image) {
+			display: block;
+		}
 	}
 	:where(.posts__card--numbered.posts__card--brief) .posts__text {
 		display: none;
@@ -1553,7 +1625,9 @@
 			block-size: 100%;
 			padding: var(--so-space-md);
 			border-block-start: 0;
-			background-color: color-mix(in srgb, currentColor 12%, transparent);
+			background-color: color-mix(in srgb, currentColor 8%, transparent);
+			--posts-kicker: var(--posts-ink);
+			--posts-muted: var(--posts-ink);
 		}
 		:where(.posts--layout-grid.posts--thumbnail-portrait.posts--columns-3 .posts__list:has(.posts__card--pictured) .posts__card:not(.posts__card--pictured)) .posts__headline {
 			font-size: var(--so-text-h1-size);
@@ -1567,7 +1641,7 @@
 		border-block-start: 0;
 	}
 	.posts__inner:where(.posts--page .posts__inner) {
-		row-gap: var(--so-space-xl);
+		row-gap: var(--so-space-lg);
 	}
 	:where(.posts--page) .posts__heading {
 		font-family: var(--so-text-display-family);
@@ -1581,11 +1655,12 @@
 
 	/* A numbered ledger: the number very large, the words, then the date and the names in the last column. */
 	.posts__card:where(.posts__card--numbered.posts__card--ledger) {
-		grid-template-columns: clamp(3rem, 14cqi, 9rem) minmax(0, 1fr);
+		--posts-place: clamp(3rem, 14cqi, 9rem);
+		--posts-number-size: calc(var(--so-text-display-size) * 1.2);
+		grid-template-columns: var(--posts-index) minmax(0, 1fr);
 		align-items: start;
 	}
 	:where(.posts__card--numbered.posts__card--ledger) > .posts__number {
-		font-size: calc(var(--so-text-display-size) * 1.2);
 		line-height: 0.82;
 	}
 	.posts__body:where(.posts__card--numbered.posts__card--ledger > .posts__body) {
@@ -1601,8 +1676,8 @@
 		grid-row: 2;
 	}
 	@container posts (min-width: 56rem) {
-		.posts__card:where(.posts__card--numbered.posts__card--ledger) {
-			grid-template-columns: minmax(0, 2fr) minmax(0, 7fr) minmax(0, 3fr);
+		.posts__card:where(.posts__list:has(.posts__meta) .posts__card--numbered.posts__card--ledger) {
+			grid-template-columns: var(--posts-index) minmax(0, 7fr) minmax(0, 3fr);
 			column-gap: var(--so-space-lg);
 		}
 		.posts__meta:where(.posts__card--numbered.posts__card--ledger > .posts__meta) {
@@ -1738,11 +1813,11 @@
 	.posts__body:where(.posts--layout-board .posts__item:nth-child(even) .posts__card--pictured .posts__body) {
 		order: -1;
 	}
-	:where(.posts--layout-board) :is(.posts__category, .posts__text, .posts__meta) {
+	:where(.posts--layout-board) :is(.posts__category, .posts__text, .posts__meta, .posts__more) {
 		color: inherit;
 	}
 	@container posts (max-width: 39.99rem) {
-		:where(.posts--layout-board) :is(.posts__text, .posts__date) {
+		:where(.posts--layout-board) :is(.posts__text, .posts__date, .posts__meta:where(:not(:has(.posts__byline)))) {
 			display: none;
 		}
 		:where(.posts--layout-board) .posts__byline::after {
@@ -1795,5 +1870,19 @@
 		.posts__card:where(.posts--layout-board .posts__item:nth-child(3n + 1):last-child .posts__card--pictured) {
 			grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
 		}
+	}
+
+	/* Compact summaries are a choice. A full deck keeps the same measure and can
+	   finish without a line clamp wherever this layout shows it. */
+	:where(.posts--full) .posts__text {
+		-webkit-line-clamp: unset;
+		line-clamp: none;
+		overflow: visible;
+	}
+
+	/* Jackets and illustrations can keep both edges inside the chosen frame. */
+	:where(.posts--whole .posts__card) :global(.posts__image) {
+		object-fit: contain;
+		object-position: center;
 	}
 </style>

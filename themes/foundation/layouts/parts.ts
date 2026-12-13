@@ -44,7 +44,9 @@ export const letterForm = (b: ContentBuilder, words: { heading: string; lead: st
       { label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
       { label: 'Your letter', name: 'message', type: 'textarea', required: true, placeholder: '' }
     ],
+    formName: 'letters',
     submitLabel: 'Send the letter',
+    privacyNotice: ['We use your name and email only to answer your letter.'],
     endpoint: '',
     accessKey: ''
   }, { variant: { tone: 'mat' }, overrides: OPEN_FORM });

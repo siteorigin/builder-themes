@@ -9,6 +9,10 @@
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -17,6 +21,10 @@
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -25,6 +33,10 @@
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -33,6 +45,10 @@
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -41,6 +57,10 @@
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -49,6 +69,10 @@
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -57,6 +81,10 @@
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -65,6 +93,10 @@
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				}
 			]
@@ -79,6 +111,10 @@
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				}
 			]
@@ -93,6 +129,10 @@
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -101,6 +141,10 @@
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -109,6 +153,10 @@
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -117,6 +165,10 @@
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -125,6 +177,10 @@
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -133,6 +189,10 @@
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -141,6 +201,10 @@
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -149,6 +213,10 @@
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -157,6 +225,10 @@
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -165,6 +237,10 @@
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -173,6 +249,10 @@
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -181,6 +261,10 @@
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				}
 			]
@@ -195,6 +279,10 @@
 					"logo": {
 						"assetId": "@media:bus-shelter",
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -203,6 +291,10 @@
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -211,6 +303,10 @@
 					"logo": {
 						"assetId": "@media:door-handles",
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -219,15 +315,13 @@
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				}
 			]
-		}
-	},
-	"ticker-still": {
-		"props": {},
-		"variants": {
-			"layout": "ticker"
 		}
 	},
 	"no-heading": {
@@ -237,6 +331,7 @@
 	},
 	"empty": {
 		"props": {
+			"heading": "",
 			"logos": []
 		}
 	},
@@ -251,6 +346,10 @@
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -259,6 +358,10 @@
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -267,9 +370,365 @@
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				}
 			]
+		}
+	},
+	"directory": {
+		"props": {
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Bus shelter",
+					"logo": {
+						"assetId": "@media:bus-shelter",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/press/1"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Pennant Press",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/press/2"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Door handles",
+					"logo": {
+						"assetId": "@media:door-handles",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/press/3"
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Marsh Road Review",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/press/4"
+					}
+				}
+			],
+			"showNames": true
+		},
+		"variants": {
+			"layout": "directory"
+		}
+	},
+	"colour": {
+		"props": {
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Bus shelter",
+					"logo": {
+						"assetId": "@media:bus-shelter",
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Pennant Press",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Door handles",
+					"logo": {
+						"assetId": "@media:door-handles",
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Marsh Road Review",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"colourMarks": true
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"name-links": {
+		"props": {
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Pennant Press",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/press/1"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "The Slow Lantern",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/press/2"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Quire & Rowe",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/press/3"
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Marsh Road Review",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/press/4"
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Thistle Quarterly",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/press/5"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"marks-linked": {
+		"props": {
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Bus shelter",
+					"logo": {
+						"assetId": "@media:bus-shelter",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/press/1"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Pennant Press",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/press/2"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Door handles",
+					"logo": {
+						"assetId": "@media:door-handles",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/press/3"
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Marsh Road Review",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/press/4"
+					}
+				}
+			]
+		}
+	},
+	"marked-name": {
+		"props": {
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Bus shelter",
+					"logo": {
+						"assetId": "@media:bus-shelter",
+						"alt": "",
+						"decorative": true
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/press"
+					}
+				}
+			]
+		}
+	},
+	"no-label": {
+		"props": {
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "",
+					"logo": {
+						"assetId": "@media:bus-shelter",
+						"alt": "",
+						"decorative": true
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/sample"
+					}
+				}
+			]
+		}
+	},
+	"missing-mark": {
+		"props": {
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Pennant Press",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Pennant Press",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Door handles",
+					"logo": {
+						"assetId": "@media:door-handles",
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Marsh Road Review",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "empty-item",
+					"name": "",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"showNames": true
+		},
+		"variants": {
+			"layout": "directory"
+		}
+	},
+	"intro-only": {
+		"props": {
+			"logos": []
 		}
 	}
 }

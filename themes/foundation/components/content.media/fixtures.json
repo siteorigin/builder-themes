@@ -759,5 +759,471 @@
         }
       }
     }
+  },
+  "empty": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "linkLabel": "",
+      "actionLabel": "",
+      "caption": "",
+      "image": { "assetId": null, "alt": "" },
+      "body": [],
+      "points": []
+    },
+    "after": [
+      {
+        "component": "intro.page",
+        "props": { "eyebrow": "Next section", "heading": "Where we work", "lead": "" },
+        "variants": { "tone": "default" }
+      }
+    ]
+  },
+  "blank-rows": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "linkLabel": "",
+      "actionLabel": "",
+      "caption": "",
+      "image": { "assetId": null, "alt": "" },
+      "body": [],
+      "points": [ { "text": "" }, { "text": " " } ]
+    },
+    "after": [
+      {
+        "component": "intro.page",
+        "props": { "eyebrow": "Next section", "heading": "Where we work", "lead": "" },
+        "variants": { "tone": "default" }
+      }
+    ]
+  },
+  "picture-only": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "linkLabel": "",
+      "actionLabel": "",
+      "caption": "",
+      "image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+      "body": [],
+      "points": []
+    }
+  },
+  "picture-and-credit": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "linkLabel": "",
+      "actionLabel": "",
+      "caption": "The small reading corner.",
+      "image": { "assetId": "@media:reading", "alt": "A reading corner with an armchair and shelves of books" },
+      "body": [],
+      "points": []
+    },
+    "variants": { "tone": "inverse" }
+  },
+  "stacked": {
+    "props": {
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Before we draw anything we spend a morning in your home, learning how you live, what matters most and what you would "
+            },
+            { "text": "happily leave behind", "strong": true },
+            { "text": "." }
+          ]
+        }
+      ],
+      "image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+      "actionLink": { "type": "url", "target": "https://example.com/contact" },
+      "link": { "type": "url", "target": "https://example.com/about" },
+      "actionLabel": "Arrange a visit",
+      "linkLabel": "Meet the studio",
+      "caption": "Oak, porcelain and two lengths of linen beside the floor plan.",
+      "pictureFrame": "wide",
+      "marker": "number"
+    },
+    "variants": { "layout": "stack", "tone": "muted" }
+  },
+  "story-first": {
+    "props": {
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Before we draw anything we spend a morning in your home, learning how you live, what matters most and what you would "
+            },
+            { "text": "happily leave behind", "strong": true },
+            { "text": "." }
+          ]
+        }
+      ],
+      "image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+      "actionLink": { "type": "url", "target": "https://example.com/contact" },
+      "link": { "type": "url", "target": "https://example.com/about" },
+      "actionLabel": "Arrange a visit",
+      "linkLabel": "Meet the studio",
+      "caption": "Oak, porcelain and two lengths of linen beside the floor plan.",
+      "pictureFrame": "plain",
+      "actionStyle": "secondary",
+      "marker": "line"
+    },
+    "variants": { "layout": "stack-end", "tone": "inverse" }
+  },
+  "narrow-slot": {
+    "props": {
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Before we draw anything we spend a morning in your home, learning how you live, what matters most and what you would "
+            },
+            { "text": "happily leave behind", "strong": true },
+            { "text": "." }
+          ]
+        }
+      ],
+      "image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+      "actionLink": { "type": "url", "target": "https://example.com/contact" },
+      "link": { "type": "url", "target": "https://example.com/about" },
+      "actionLabel": "Arrange a visit",
+      "linkLabel": "Meet the studio",
+      "caption": "Oak, porcelain and two lengths of linen beside the floor plan.",
+      "pictureFrame": "wide",
+      "mobileOrder": "first",
+      "marker": "none"
+    },
+    "variants": { "layout": "media-end", "tone": "muted" },
+    "overrides": { "container": { "base": { "maxWidth": "24rem" } } }
+  },
+  "mobile-copy": {
+    "props": {
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Before we draw anything we spend a morning in your home, learning how you live, what matters most and what you would "
+            },
+            { "text": "happily leave behind", "strong": true },
+            { "text": "." }
+          ]
+        }
+      ],
+      "image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+      "actionLink": { "type": "url", "target": "https://example.com/contact" },
+      "link": { "type": "url", "target": "https://example.com/about" },
+      "actionLabel": "Arrange a visit",
+      "linkLabel": "Meet the studio",
+      "caption": "Oak, porcelain and two lengths of linen beside the floor plan.",
+      "mobileOrder": "last",
+      "marker": "check",
+      "pictureFormat": "square",
+      "pictureFrame": "plain"
+    },
+    "variants": { "layout": "default", "tone": "default" }
+  },
+  "portrait": {
+    "props": {
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Before we draw anything we spend a morning in your home, learning how you live, what matters most and what you would "
+            },
+            { "text": "happily leave behind", "strong": true },
+            { "text": "." }
+          ]
+        }
+      ],
+      "image": { "assetId": "@media:person-1", "alt": "Portrait of Hannah Wells" },
+      "actionLink": { "type": "url", "target": "https://example.com/contact" },
+      "link": { "type": "url", "target": "https://example.com/about" },
+      "actionLabel": "Arrange a visit",
+      "linkLabel": "Meet the studio",
+      "caption": "Hannah takes the first call and draws the plans.",
+      "pictureFormat": "portrait",
+      "eyebrow": "Hannah Wells"
+    },
+    "variants": { "layout": "media-end", "tone": "inverse" }
+  },
+  "natural": {
+    "props": {
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Before we draw anything we spend a morning in your home, learning how you live, what matters most and what you would "
+            },
+            { "text": "happily leave behind", "strong": true },
+            { "text": "." }
+          ]
+        }
+      ],
+      "image": {
+        "assetId": "@media:plan-floor",
+        "alt": "A large drawing of a room unrolled on bare floorboards in the sun, a sofa circled in blue and moved nearer the window"
+      },
+      "actionLink": { "type": "url", "target": "https://example.com/contact" },
+      "link": { "type": "url", "target": "https://example.com/about" },
+      "actionLabel": "Arrange a visit",
+      "linkLabel": "Meet the studio",
+      "caption": "One sofa, moved towards the light.",
+      "pictureFormat": "natural"
+    },
+    "variants": { "layout": "default", "tone": "inverse" }
+  },
+  "wide": {
+    "props": {
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Before we draw anything we spend a morning in your home, learning how you live, what matters most and what you would "
+            },
+            { "text": "happily leave behind", "strong": true },
+            { "text": "." }
+          ]
+        }
+      ],
+      "image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+      "actionLink": { "type": "url", "target": "https://example.com/contact" },
+      "link": { "type": "url", "target": "https://example.com/about" },
+      "actionLabel": "Arrange a visit",
+      "linkLabel": "Meet the studio",
+      "caption": "Oak, porcelain and two lengths of linen beside the floor plan.",
+      "pictureFormat": "wide",
+      "marker": "line",
+      "pictureFrame": "wide",
+      "points": [
+        { "id": "item-1", "text": "A two-hour first visit at a fixed fee" },
+        { "text": "" },
+        { "id": "item-2", "text": "A written list of priorities to keep, whoever you hire" }
+      ]
+    },
+    "variants": { "layout": "default", "tone": "default" }
+  },
+  "only-title": {
+    "props": {
+      "eyebrow": "",
+      "heading": "A first look at the room",
+      "linkLabel": "",
+      "actionLabel": "",
+      "caption": "",
+      "image": { "assetId": null, "alt": "" },
+      "body": [],
+      "points": []
+    }
+  },
+  "only-button": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "linkLabel": "",
+      "actionLabel": "Arrange a visit",
+      "caption": "",
+      "image": { "assetId": null, "alt": "" },
+      "body": [],
+      "points": [],
+      "actionLink": { "type": "url", "target": "https://example.com/contact" }
+    }
+  },
+  "only-copy": {
+    "props": {
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Before we draw anything we spend a morning in your home, learning how you live, what matters most and what you would "
+            },
+            { "text": "happily leave behind", "strong": true },
+            { "text": "." }
+          ]
+        }
+      ],
+      "image": { "assetId": null, "alt": "" },
+      "actionLink": { "type": "url", "target": "https://example.com/contact" },
+      "link": { "type": "url", "target": "https://example.com/about" },
+      "actionLabel": "Arrange a visit",
+      "linkLabel": "Meet the studio",
+      "caption": "This credit is not visible on its own.",
+      "pictureFrame": "wide"
+    },
+    "variants": { "layout": "stack", "tone": "default" }
+  },
+  "unlinked": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "linkLabel": "The team",
+      "actionLabel": "Book a meeting",
+      "caption": "",
+      "image": { "assetId": null, "alt": "" },
+      "body": [],
+      "points": [],
+      "actionLink": { "type": "none", "target": "" },
+      "link": { "type": "none", "target": "" }
+    },
+    "after": [
+      {
+        "component": "intro.page",
+        "props": { "eyebrow": "Next section", "heading": "Where we work", "lead": "" },
+        "variants": { "tone": "default" }
+      }
+    ]
+  },
+  "one-target": {
+    "props": {
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Before we draw anything we spend a morning in your home, learning how you live, what matters most and what you would "
+            },
+            { "text": "happily leave behind", "strong": true },
+            { "text": "." }
+          ]
+        }
+      ],
+      "image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+      "actionLink": { "type": "url", "target": "https://example.com/contact" },
+      "link": { "type": "none", "target": "" },
+      "actionLabel": "Arrange a visit",
+      "linkLabel": "Meet the studio",
+      "caption": "Oak, porcelain and two lengths of linen beside the floor plan.",
+      "pictureFrame": "plain",
+      "marker": "number"
+    },
+    "variants": { "layout": "default", "tone": "default" }
+  },
+  "maximum": {
+    "props": {
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Before we draw anything we spend a morning in your home, learning how you live, what matters most and what you would "
+            },
+            { "text": "happily leave behind", "strong": true },
+            { "text": "." }
+          ]
+        }
+      ],
+      "image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+      "actionLink": { "type": "url", "target": "https://example.com/contact" },
+      "link": { "type": "url", "target": "https://example.com/about" },
+      "actionLabel": "Arrange a visit",
+      "linkLabel": "Meet the studio",
+      "caption": "Oak, porcelain and two lengths of linen beside the floor plan.",
+      "points": [
+        { "id": "item-1", "text": "A two-hour first visit at a fixed fee" },
+        { "id": "item-2", "text": "A written list of priorities to keep, whoever you hire" },
+        { "id": "item-3", "text": "The designer you meet sees the project through" },
+        { "text": "A choice of two layouts" },
+        { "text": "Paint samples to try in your own light" },
+        { "text": "One copy for you and one for your builder" }
+      ],
+      "marker": "number"
+    },
+    "variants": { "layout": "default", "tone": "default" }
+  },
+  "long-credit": {
+    "props": {
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Before we draw anything we spend a morning in your home, learning how you live, what matters most and what you would "
+            },
+            { "text": "happily leave behind", "strong": true },
+            { "text": "." }
+          ]
+        }
+      ],
+      "image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+      "actionLink": { "type": "url", "target": "https://example.com/contact" },
+      "link": { "type": "url", "target": "https://example.com/about" },
+      "actionLabel": "ProjectProjectProjectProjectProjectProjectProjectProjectProjectProject",
+      "linkLabel": "ServiceServiceServiceServiceServiceServiceServiceServiceServiceService",
+      "caption": "PlateNumberOnThePlanPlateNumberOnThePlanPlateNumberOnThePlanPlateNumberOnThePlanPlateNumberOnThePlanPlateNumberOnThePlanPlateNumberOnThePlanPlateNumberOnThePlanPlateNumberOnThePlanPlateNumberOnThePlanPlateNumberOnThePlanPlateNumberOnThePlanPlateNumberOnThePlan",
+      "heading": "FloorPlanFloorPlanFloorPlanFloorPlanFloorPlanFloorPlanFloorPlanFloorPlanFloorPlanFloorPlanFloorPlanFloorPlanFloorPlanFloorPlanFloorPlanFloorPlanFloorPlanFloorPlan",
+      "points": [
+        {
+          "text": "BudgetBudgetBudgetBudgetBudgetBudgetBudgetBudgetBudgetBudgetBudgetBudgetBudgetBudgetBudgetBudgetBudgetBudgetBudgetBudgetBudgetBudgetBudgetBudgetBudgetBudgetBudgetBudgetBudgetBudgetBudgetBudgetBudgetBudgetBudgetBudgetBudgetBudgetBudgetBudget"
+        }
+      ]
+    },
+    "variants": { "layout": "media-end", "tone": "inverse" }
+  },
+  "mixed-script": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "أسلوبنا",
+      "heading": "المشاريع الجيدة تبدأ بالإصغاء",
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            { "text": "قبل أن نرسم أي شيء نقضي صباحًا في منزلك، نتعرّف على طريقة عيشك وما يهمّك أكثر وما " },
+            { "text": "يسعدك الاستغناء عنه", "strong": true },
+            { "text": "." }
+          ]
+        }
+      ],
+      "points": [
+        { "text": "زيارة أولى مدتها ساعتان برسوم ثابتة" },
+        { "text": "قائمة مكتوبة بالأولويات تحتفظ بها أيًّا كان من تختار" },
+        { "text": "المصمم الذي تلتقيه يتابع المشروع حتى التسليم" }
+      ],
+      "image": { "assetId": "@media:kitchen", "alt": "مطبخ صغير" },
+      "actionLabel": "احجز زيارة أولى",
+      "actionLink": { "type": "url", "target": "https://example.com/contact" },
+      "linkLabel": "المزيد عنّا",
+      "link": { "type": "url", "target": "https://example.com/about" },
+      "marker": "number",
+      "caption": "رسم للمطبخ قبل بدء العمل",
+      "pictureFrame": "wide"
+    },
+    "variants": { "layout": "stack-end" }
+  },
+  "cropped": {
+    "props": {
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Before we draw anything we spend a morning in your home, learning how you live, what matters most and what you would "
+            },
+            { "text": "happily leave behind", "strong": true },
+            { "text": "." }
+          ]
+        }
+      ],
+      "image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+      "actionLink": { "type": "url", "target": "https://example.com/contact" },
+      "link": { "type": "url", "target": "https://example.com/about" },
+      "actionLabel": "Arrange a visit",
+      "linkLabel": "Meet the studio",
+      "caption": "Oak, porcelain and two lengths of linen beside the floor plan."
+    },
+    "variants": { "layout": "default", "tone": "default" },
+    "overrides": {
+      "media": { "base": { "objectPosition": "70% 20%", "aspectRatio": "7/4" } },
+      "caption": { "base": { "maxWidth": "22em" } },
+      "pointText": { "base": { "textStyle": { "token": "text.lead" } } }
+    }
   }
 }

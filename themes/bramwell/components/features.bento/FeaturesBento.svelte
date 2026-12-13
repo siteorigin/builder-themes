@@ -16,7 +16,7 @@
 		featured = {
 			title: 'One adviser from the first call to the last meeting',
 			description:
-				'You do not meet a partner and then hand over to a junior. The adviser who scopes the work does the work, and writes the report you read at the end.',
+				'The person who takes your first call scopes the work, sits in on the meetings and talks you through the final report.',
 			image: { src: null, alt: '' },
 			linkLabel: '',
 			link: null
@@ -24,6 +24,8 @@
 		items = [],
 		variant_tone = 'default',
 		variant_layout = 'default',
+		variant_picture = 'above',
+		so_editing,
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -34,6 +36,12 @@
 		class: className = ''
 	} = $props();
 
+	const hasAction = (cell) => has(cell?.linkLabel) && (has(cell?.link) || so_editing);
+	const hasCopy = (cell) => has(cell?.title) || has(cell?.description) || hasAction(cell);
+	const populated = (cell) => hasCopy(cell) || has(cell?.image);
+	const portrait = (image) => Number(image?.height) > Number(image?.width);
+	const hasFeature = $derived(populated(featured));
+	const count = $derived(items.filter(populated).length);
 	/** Each cell's title sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
@@ -44,6 +52,7 @@
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
+{#if hasIntro || hasFeature || count || so_editing}
 <section
 	class={['bento', 'so-section', `bento--tone-${variant_tone}`, `bento--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -51,43 +60,60 @@
 	<div class={['bento__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['bento__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="bento__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['bento__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['bento__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['bento__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<ul class={['bento__grid', so_o?.grid]}>
-			<li class={['bento__featured', so_o?.featured]}>
-				<SoImage image={featured?.image} eager={so_eager} sizes="auto, (min-width: 1024px) 800px, 100vw" class={['bento__featured-image', so_o?.featuredImage]} />
-				{#if has(featured?.title) || has(featured?.description) || has(featured?.linkLabel)}
-					<div class={['bento__body', 'bento__body--featured', so_o?.featuredBody]}>
-						{#if has(featured?.title)}<svelte:element this={itemHeading} class="bento__title bento__title--featured">{featured.title}</svelte:element>{/if}
-						{#if has(featured?.description)}<p class={['bento__text', 'bento__text--featured', so_o?.featuredText]}>{@render prose(featured.description)}</p>{/if}
-						{#if has(featured?.linkLabel)}
-							<SoLink link={featured.link} appearance="text" class="bento__link">{featured.linkLabel}</SoLink>
+		{#if hasFeature || count}
+			<ul class={['bento__grid', !hasFeature && 'bento__grid--even', hasFeature && !has(featured?.image) && count >= 3 && 'bento__grid--rail', so_o?.grid]}>
+				{#if hasFeature}
+					<li class={['bento__featured', !has(featured?.image) && 'bento__featured--words', variant_picture === 'below' && 'bento__featured--below', so_o?.featured]}>
+						{#if has(featured?.image)}
+							<div class={['bento__frame', portrait(featured.image) && 'bento__frame--portrait']}>
+								<SoImage image={featured.image} eager={so_eager} sizes="auto, (min-width: 1024px) 800px, 100vw" class={['bento__featured-image', so_o?.featuredImage]} />
+							</div>
 						{/if}
-					</div>
+						{#if hasCopy(featured)}
+							<div class={['bento__body', 'bento__body--featured', so_o?.featuredBody]}>
+								{#if has(featured?.title)}
+									<svelte:element this={itemHeading} class={['bento__title', 'bento__title--featured', so_o?.featuredTitle]}>{featured.title}</svelte:element>
+								{/if}
+								{#if has(featured?.description)}<p class={['bento__text', 'bento__text--featured', so_o?.featuredText]}>{@render prose(featured.description)}</p>{/if}
+								{#if hasAction(featured)}<SoLink link={featured.link} appearance="text" class="bento__link">{featured.linkLabel}</SoLink>{/if}
+							</div>
+						{/if}
+					</li>
 				{/if}
-			</li>
-			{#each items as item (item.id)}
-				<li class={['bento__card', so_o?.card, so_oi?.[item.id]?.card]}>
-					{#if has(item.image)}
-						<SoImage image={item.image} sizes="auto, (min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw" class={['bento__card-image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+				{#each items as item (item.id)}
+					{#if populated(item)}
+						<li class={['bento__card', so_o?.card, so_oi?.[item.id]?.card]}>
+							{#if has(item.image)}
+								<div class={['bento__frame', portrait(item.image) && 'bento__frame--portrait']}>
+									<SoImage image={item.image} sizes="auto, (min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw" class={['bento__card-image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+								</div>
+							{/if}
+							{#if hasCopy(item)}
+								<div class={['bento__body', so_o?.cardBody, so_oi?.[item.id]?.cardBody]}>
+									{#if has(item.title)}
+										<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['bento__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>
+									{/if}
+									{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['bento__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>{/if}
+									{#if hasAction(item)}
+										<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="bento__link">{item.linkLabel}</SoLink>
+									{/if}
+								</div>
+							{/if}
+						</li>
 					{/if}
-					<div class={['bento__body', so_o?.cardBody, so_oi?.[item.id]?.cardBody]}>
-						<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['bento__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>
-						{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['bento__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>{/if}
-						{#if has(item.linkLabel)}
-							<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="bento__link">{item.linkLabel}</SoLink>
-						{/if}
-					</div>
-				</li>
-			{/each}
-		</ul>
+				{/each}
+			</ul>
+		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	/* Each tone paints its ground at no specificity. */
@@ -112,10 +138,11 @@
 		align-content: center;
 	}
 	.bento:where(.bento--tone-inverse) {
-		--bento-quiet: color-mix(in srgb, var(--so-color-on-inverse) 76%, var(--so-color-inverse));
+		--bento-quiet: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
 
 	.bento__inner {
+		container-type: inline-size;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-2xl);
@@ -194,6 +221,9 @@
 		flex-direction: column;
 		align-items: flex-start;
 	}
+	:where(.bento__featured--below) .bento__body {
+		order: -1;
+	}
 	.bento__title {
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
@@ -202,9 +232,15 @@
 		letter-spacing: var(--so-text-h3-tracking);
 		text-transform: var(--so-text-h3-transform, none);
 	}
+	/* Without a photograph the featured words carry the weight of the wide cell. */
+	:where(.bento__featured--words) .bento__title {
+		max-width: 19ch;
+		font-size: min(var(--so-text-h2-size), calc(var(--so-text-h3-size) * 1.4));
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
 	.bento__text {
 		max-width: 34em;
-		margin-block-start: var(--so-space-xs);
 		color: var(--bento-quiet);
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
@@ -212,27 +248,39 @@
 		font-weight: var(--so-text-body-weight);
 		letter-spacing: var(--so-text-body-tracking);
 	}
+	.bento__text:where(:not(:first-child)) {
+		margin-block-start: var(--so-space-xs);
+	}
 	:where(.bento__body) :global(.bento__link) {
 		min-height: 44px;
 		margin-block-start: var(--so-space-xs);
 	}
 	/* Pictures are framed in a hairline and never stretched. */
-	:where(.bento__featured) :global(.bento__featured-image),
-	:where(.bento__card) :global(.bento__card-image) {
+	.bento__frame {
+		overflow: clip;
+	}
+	:where(.bento__frame) :global(.bento__featured-image),
+	:where(.bento__frame) :global(.bento__card-image) {
 		width: 100%;
 		height: auto;
 		border: 1px solid var(--bento-rule);
 		border-radius: var(--so-radius-lg);
 		object-fit: cover;
 	}
-	:where(.bento__featured) :global(.bento__featured-image) {
+	:where(.bento__frame) :global(.bento__featured-image) {
 		aspect-ratio: 16 / 9;
 	}
-	:where(.bento__card) :global(.bento__card-image) {
+	:where(.bento__frame) :global(.bento__card-image) {
 		aspect-ratio: 3 / 2;
 	}
+	/* A tall photograph gets more headroom. The picture's own crop controls take precedence. */
+	:where(.bento__frame--portrait) :global(.bento__featured-image),
+	:where(.bento__frame--portrait) :global(.bento__card-image) {
+		aspect-ratio: 4 / 3;
+		object-position: 50% 16%;
+	}
 
-	@media (min-width: 768px) {
+	@container (min-width: 40rem) {
 		.bento__grid {
 			display: grid;
 			grid-auto-flow: dense;
@@ -245,9 +293,12 @@
 	}
 
 	/* From desktop the featured cell spans two columns and two rows, at the start or the end of the row. */
-	@media (min-width: 1024px) {
+	@container (min-width: 57rem) {
 		.bento__grid {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		.bento__grid:where(.bento__grid--even:has(> :nth-child(2):last-child, > :nth-child(4):last-child)) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 		.bento__featured {
 			grid-column: span 2;
@@ -255,6 +306,29 @@
 		}
 		:where(.bento--layout-featured-end) .bento__featured {
 			grid-column: 2 / span 2;
+		}
+		/* A text-only lead makes a heading rail beside two columns of notes. */
+		.bento__grid:where(.bento__grid--rail) {
+			grid-template-columns: 1.4fr repeat(2, minmax(0, 1fr));
+		}
+		:where(.bento--layout-featured-end) .bento__grid:where(.bento__grid--rail) {
+			grid-template-columns: repeat(2, minmax(0, 1fr)) 1.4fr;
+		}
+		:where(.bento__grid--rail) .bento__featured {
+			grid-column: 1;
+		}
+		:where(.bento--layout-featured-end .bento__grid--rail) .bento__featured {
+			grid-column: 3;
+		}
+	}
+	@container (min-width: 40rem) {
+		.bento__grid:where(:has(> :only-child)) {
+			grid-template-columns: minmax(0, 1fr);
+			max-width: 48rem;
+		}
+		.bento__featured:where(:only-child) {
+			grid-column: 1 / -1;
+			grid-row: auto;
 		}
 	}
 </style>

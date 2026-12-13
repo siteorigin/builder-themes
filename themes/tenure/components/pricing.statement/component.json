@@ -1,0 +1,1198 @@
+{
+	"componentId": "pricing.statement",
+	"contractVersion": 1,
+	"name": "Itemised statement",
+	"description": "Show how a fee is made up. Give each charge a name and an amount, mark subtotals and close with the total and what it leaves out. All figures are entered by hand.",
+	"category": "conversion",
+	"icon": "receipt",
+	"tags": [
+		"fees",
+		"cost",
+		"quote",
+		"breakdown",
+		"example",
+		"statement",
+		"charges",
+		"bill",
+		"invoice",
+		"estimate"
+	],
+	"properties": {
+		"eyebrow": {
+			"label": "Eyebrow",
+			"group": "Text",
+			"type": "string",
+			"default": "A worked example",
+			"maxLength": 96,
+			"sampleDefault": true
+		},
+		"heading": {
+			"label": "Heading",
+			"group": "Text",
+			"type": "string",
+			"default": "The first year in full",
+			"maxLength": 220,
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Introduction",
+			"default": "A couple ask for a plan, take up two recommendations and stay with us for a year.",
+			"multiline": true,
+			"group": "Text",
+			"sampleDefault": true,
+			"maxLength": 720
+		},
+		"linkLabel": {
+			"type": "string",
+			"label": "Link label",
+			"default": "",
+			"group": "Actions",
+			"maxLength": 96,
+			"description": "Pair a label with a destination. This link stays off the public page until both are present."
+		},
+		"link": {
+			"type": "link",
+			"label": "Text link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions",
+			"description": "Pair a label with a destination. This link stays off the public page until both are present."
+		},
+		"reference": {
+			"label": "Reference or period",
+			"group": "Statement",
+			"type": "string",
+			"default": "",
+			"description": "Set a date, period or short reference above the ledger.",
+			"maxLength": 100
+		},
+		"items": {
+			"type": "list",
+			"label": "Charges",
+			"itemLabel": "Charge",
+			"titleField": "label",
+			"group": "Statement",
+			"description": "Each line needs both a name and an amount. You can write “Included” or “No charge”. The amounts and total are your own figures.",
+			"fields": {
+				"group": {
+					"type": "string",
+					"label": "Start a group",
+					"default": "",
+					"maxLength": 96,
+					"description": "For example, “To the practice”. Use only on the first charge in the group."
+				},
+				"label": {
+					"type": "string",
+					"label": "Charge",
+					"default": "",
+					"maxLength": 154
+				},
+				"amount": {
+					"type": "string",
+					"label": "Amount",
+					"default": "",
+					"maxLength": 80,
+					"description": "Include the currency and any sign."
+				},
+				"detail": {
+					"type": "string",
+					"label": "How it is worked out",
+					"multiline": true,
+					"default": "",
+					"maxLength": 500
+				},
+				"subtotal": {
+					"type": "boolean",
+					"label": "Mark as a subtotal",
+					"default": false
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"label": "Initial meeting",
+					"amount": "No charge",
+					"detail": "An hour to talk through the question."
+				},
+				{
+					"id": "item-2",
+					"label": "Written plan",
+					"amount": "£1,800",
+					"detail": "One fixed fee, agreed before work starts."
+				},
+				{
+					"id": "item-3",
+					"label": "Two recommendations",
+					"amount": "£800",
+					"detail": "£400 each, only for the work you approve."
+				},
+				{
+					"id": "item-4",
+					"label": "Ongoing advice",
+					"amount": "£1,200",
+					"detail": "Twelve months, including a review."
+				}
+			],
+			"sampleDefault": true,
+			"max": 20
+		},
+		"totalLabel": {
+			"label": "Total label",
+			"group": "Statement",
+			"type": "string",
+			"default": "First year",
+			"description": "Set both a label and a figure to show a total.",
+			"maxLength": 144,
+			"sampleDefault": true
+		},
+		"total": {
+			"label": "Total amount",
+			"group": "Statement",
+			"type": "string",
+			"default": "£3,800",
+			"description": "Enter the amount including currency. Check it against the charges above whenever you edit them.",
+			"maxLength": 80,
+			"sampleDefault": true
+		},
+		"note": {
+			"label": "What the total covers",
+			"group": "Statement",
+			"type": "string",
+			"default": "An example only. Platform and fund charges are separate.",
+			"description": "Explain any assumptions or charges left out of the total.",
+			"maxLength": 960,
+			"sampleDefault": true,
+			"multiline": true
+		},
+		"ruled": {
+			"label": "Underline the total",
+			"group": "Statement",
+			"type": "boolean",
+			"default": true,
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "column"
+					},
+					"value": false
+				}
+			]
+		},
+		"ink": {
+			"type": "token",
+			"tokenGroup": "color",
+			"label": "Underline colour",
+			"default": {
+				"token": "color.accent"
+			},
+			"group": "Statement",
+			"description": "The second line under the total. The first always follows the text colour.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "ruled",
+						"equals": true
+					}
+				}
+			]
+		},
+		"printLabel": {
+			"label": "Print button label",
+			"group": "Print",
+			"type": "string",
+			"default": "",
+			"description": "Leave blank to omit the button. On a Tenure page it prints just this statement and the site masthead. On other themes it opens the page print dialog.",
+			"maxLength": 96
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"linkLabel",
+		"reference",
+		"items.group",
+		"items.label",
+		"items.amount",
+		"items.detail",
+		"totalLabel",
+		"total",
+		"note",
+		"printLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "intro",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "eyebrow",
+							"tag": "p",
+							"text": {
+								"$prop": "eyebrow"
+							},
+							"when": {
+								"$prop": "eyebrow"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "lead",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							},
+							"when": {
+								"$prop": "lead"
+							}
+						},
+						{
+							"kind": "link",
+							"id": "link",
+							"label": {
+								"$prop": "linkLabel"
+							},
+							"link": {
+								"$prop": "link"
+							},
+							"appearance": "text",
+							"when": {
+								"$prop": "link"
+							}
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"id": "account",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "reference",
+							"tag": "p",
+							"text": {
+								"$prop": "reference"
+							},
+							"when": {
+								"$prop": "reference"
+							}
+						},
+						{
+							"kind": "element",
+							"id": "lines",
+							"tag": "dl",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-items",
+									"list": "items",
+									"children": [
+										{
+											"kind": "element",
+											"id": "entry",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "element",
+													"id": "charge-label",
+													"tag": "dt",
+													"children": [
+														{
+															"kind": "text",
+															"id": "group",
+															"tag": "span",
+															"text": {
+																"$item": "group"
+															},
+															"when": {
+																"$item": "group"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "charge",
+															"tag": "span",
+															"text": {
+																"$item": "label"
+															},
+															"when": {
+																"$item": "label"
+															}
+														}
+													],
+													"when": {
+														"$item": "amount"
+													}
+												},
+												{
+													"kind": "element",
+													"id": "charge-amount",
+													"tag": "dd",
+													"children": [
+														{
+															"kind": "text",
+															"id": "amount",
+															"tag": "span",
+															"text": {
+																"$item": "amount"
+															},
+															"when": {
+																"$item": "amount"
+															}
+														}
+													],
+													"when": {
+														"$item": "amount"
+													}
+												},
+												{
+													"kind": "element",
+													"id": "charge-detail",
+													"tag": "dd",
+													"children": [
+														{
+															"kind": "text",
+															"id": "detail",
+															"tag": "span",
+															"text": {
+																"$item": "detail"
+															},
+															"when": {
+																"$item": "detail"
+															}
+														}
+													],
+													"when": {
+														"$item": "amount"
+													}
+												}
+											],
+											"when": {
+												"$item": "label"
+											}
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "closing",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "element",
+											"id": "total-name",
+											"tag": "dt",
+											"children": [
+												{
+													"kind": "text",
+													"id": "totalLabel",
+													"tag": "span",
+													"text": {
+														"$prop": "totalLabel"
+													},
+													"when": {
+														"$prop": "totalLabel"
+													}
+												}
+											],
+											"when": {
+												"$prop": "total"
+											}
+										},
+										{
+											"kind": "element",
+											"id": "total-figure",
+											"tag": "dd",
+											"children": [
+												{
+													"kind": "text",
+													"id": "total",
+													"tag": "span",
+													"text": {
+														"$prop": "total"
+													},
+													"when": {
+														"$prop": "total"
+													}
+												}
+											],
+											"when": {
+												"$prop": "total"
+											}
+										}
+									],
+									"when": {
+										"$prop": "totalLabel"
+									}
+								}
+							]
+						},
+						{
+							"kind": "text",
+							"id": "note",
+							"tag": "p",
+							"text": {
+								"$prop": "note"
+							},
+							"when": {
+								"$prop": "note"
+							}
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			],
+			"variables": {
+				"introShare": {
+					"css": "--statement-split",
+					"label": "Introduction width",
+					"kind": "number",
+					"description": "The share of twelve columns taken by the first side when the two sit side by side.",
+					"min": 4,
+					"max": 8,
+					"default": 5,
+					"step": 1,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Third"
+						},
+						{
+							"value": 5,
+							"label": "Two fifths"
+						},
+						{
+							"value": 6,
+							"label": "Half"
+						},
+						{
+							"value": 7,
+							"label": "Three fifths"
+						},
+						{
+							"value": 8,
+							"label": "Two thirds"
+						}
+					]
+				}
+			}
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Lead",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"link": {
+			"nodeId": "link",
+			"label": "Text link",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color"
+			]
+		},
+		"account": {
+			"nodeId": "account",
+			"label": "Statement",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"reference": {
+			"nodeId": "reference",
+			"label": "Reference",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lines": {
+			"nodeId": "lines",
+			"label": "Charges",
+			"styleControls": [
+				"maxWidth"
+			],
+			"variables": {
+				"amountWidth": {
+					"css": "--statement-end",
+					"label": "Amount width",
+					"kind": "number",
+					"description": "The percentage set aside for figures on wide lines. Narrow lines stack automatically.",
+					"min": 22,
+					"max": 50,
+					"default": 33,
+					"step": 1,
+					"presets": [
+						{
+							"value": 25,
+							"label": "Quarter"
+						},
+						{
+							"value": 33,
+							"label": "Third"
+						},
+						{
+							"value": 40,
+							"label": "Two fifths"
+						},
+						{
+							"value": 50,
+							"label": "Half"
+						}
+					]
+				}
+			}
+		},
+		"entry": {
+			"nodeId": "entry",
+			"label": "Line",
+			"styleControls": [
+				"paddingBlock"
+			],
+			"list": "items"
+		},
+		"group": {
+			"nodeId": "group",
+			"label": "Group name",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"charge": {
+			"nodeId": "charge",
+			"label": "Charge",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"amount": {
+			"nodeId": "amount",
+			"label": "Amount",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"detail": {
+			"nodeId": "detail",
+			"label": "Calculation",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"closing": {
+			"nodeId": "closing",
+			"label": "Total line",
+			"styleControls": [
+				"rowGap",
+				"paddingBlock"
+			]
+		},
+		"totalLabel": {
+			"nodeId": "totalLabel",
+			"label": "Total label",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"total": {
+			"nodeId": "total",
+			"label": "Total amount",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Exclusions and notes",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"print": {
+			"nodeId": "print",
+			"label": "Print button",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Introduction width",
+			"part": "container",
+			"variable": "introShare",
+			"between": [
+				"intro",
+				"account"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Paper"
+				},
+				"muted": {
+					"label": "Linen"
+				},
+				"inverse": {
+					"label": "Deep"
+				},
+				"sheet": {
+					"label": "Light sheet"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "beside",
+			"options": {
+				"beside": {
+					"label": "Account beside the words"
+				},
+				"column": {
+					"label": "Reading column"
+				},
+				"wide": {
+					"label": "Full ledger"
+				}
+			}
+		}
+	},
+	"shownWhen": {
+		"linkLabel": {
+			"has": [
+				"link"
+			]
+		},
+		"items.label": {
+			"has": [
+				"items.amount"
+			]
+		},
+		"items.amount": {
+			"has": [
+				"items.label"
+			]
+		},
+		"items.group": {
+			"has": [
+				"items.label",
+				"items.amount"
+			]
+		},
+		"items.detail": {
+			"has": [
+				"items.label",
+				"items.amount"
+			]
+		},
+		"totalLabel": {
+			"has": [
+				"total"
+			]
+		},
+		"total": {
+			"has": [
+				"totalLabel"
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"statement",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"tone-default": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			},
+			"tone-sheet": {
+				"background": {
+					"token": "color.on-inverse"
+				},
+				"color": {
+					"token": "color.inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"statement__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"statement__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"statement__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									},
+									"tone-sheet": {
+										"color": {
+											"token": "color.inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"statement__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"statement__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead"
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"statement__account"
+						],
+						"part": "account",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"statement__reference"
+								],
+								"part": "reference",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									},
+									"tone-sheet": {
+										"color": {
+											"token": "color.inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "reference"
+								}
+							},
+							{
+								"tag": "dl",
+								"classes": [
+									"statement__lines"
+								],
+								"part": "lines",
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"statement__entry"
+										],
+										"part": "entry",
+										"each": "items",
+										"children": [
+											{
+												"tag": "dt",
+												"classes": [
+													"statement__what"
+												],
+												"children": [
+													{
+														"tag": "span",
+														"classes": [
+															"statement__group"
+														],
+														"part": "group",
+														"rules": {
+															"base": {
+																"textStyle": "text.eyebrow",
+																"color": {
+																	"token": "color.brand"
+																}
+															},
+															"tone-inverse": {
+																"color": {
+																	"token": "color.accent"
+																}
+															},
+															"tone-sheet": {
+																"color": {
+																	"token": "color.inverse"
+																}
+															}
+														},
+														"text": {
+															"field": "group"
+														}
+													},
+													{
+														"tag": "span",
+														"classes": [
+															"statement__charge"
+														],
+														"part": "charge",
+														"rules": {
+															"base": {
+																"textStyle": "text.body"
+															}
+														},
+														"text": {
+															"field": "label"
+														}
+													}
+												]
+											},
+											{
+												"tag": "dd",
+												"classes": [
+													"statement__how"
+												],
+												"children": [
+													{
+														"tag": "span",
+														"classes": [
+															"statement__amount"
+														],
+														"part": "amount",
+														"rules": {
+															"base": {
+																"textStyle": "text.body"
+															}
+														},
+														"text": {
+															"field": "amount"
+														}
+													}
+												]
+											},
+											{
+												"tag": "dd",
+												"classes": [
+													"statement__reason"
+												],
+												"children": [
+													{
+														"tag": "span",
+														"classes": [
+															"statement__detail"
+														],
+														"part": "detail",
+														"rules": {
+															"base": {
+																"textStyle": "text.small",
+																"color": {
+																	"token": "color.muted"
+																}
+															},
+															"tone-inverse": {
+																"color": {
+																	"token": "color.on-inverse"
+																}
+															},
+															"tone-sheet": {
+																"color": {
+																	"token": "color.inverse"
+																}
+															}
+														},
+														"text": {
+															"field": "detail"
+														}
+													}
+												]
+											}
+										]
+									},
+									{
+										"tag": "div",
+										"classes": [
+											"statement__closing"
+										],
+										"part": "closing",
+										"children": [
+											{
+												"tag": "dt",
+												"classes": [
+													"statement__subject"
+												],
+												"children": [
+													{
+														"tag": "span",
+														"classes": [
+															"statement__total-label"
+														],
+														"part": "totalLabel",
+														"rules": {
+															"base": {
+																"textStyle": "text.h3"
+															}
+														},
+														"text": {
+															"prop": "totalLabel"
+														}
+													}
+												]
+											},
+											{
+												"tag": "dd",
+												"classes": [
+													"statement__result"
+												],
+												"children": [
+													{
+														"tag": "span",
+														"classes": [
+															"statement__total"
+														],
+														"part": "total",
+														"rules": {
+															"base": {
+																"textStyle": "text.h2"
+															}
+														},
+														"text": {
+															"prop": "total"
+														}
+													}
+												]
+											}
+										]
+									}
+								]
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"statement__note"
+								],
+								"part": "note",
+								"rules": {
+									"base": {
+										"textStyle": "text.small"
+									}
+								},
+								"text": {
+									"prop": "note"
+								}
+							}
+						]
+					}
+				]
+			}
+		]
+	}
+}

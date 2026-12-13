@@ -9,14 +9,16 @@
  *   /services/<slug>/      collection `services` (5 entries)
  *   /industries/           page `industries`     the three sectors served
  *   /support/              page `support`        the support approach, qualitative expectations only, six questions
+ *   /changing-providers/   page `changing-providers`    a handover plan and sample scope
  *   /projects/             collection `projects` (index)   three example projects
  *   /projects/<slug>/      collection `projects` (3 entries)
- *   /about/                page `about`          the firm and its three people
+ *   /about/                page `about`          the firm and its three profiles (#rahul, #sofia, #marcus)
  *   /contact/              page `contact`        the quote form
  *   /privacy/              page `privacy`        a short notice for what the form collects (footer only)
  *
  * Linked from: the header menu (Services, Industries, Support, Projects, About) and its one action button (Discuss
- * your business needs: the quote form); the footer (everything above, grouped); Home.
+ * your business needs: the quote form). Support opens onto Changing providers. Home links to the three profiles.
+ * Each sector links to a project, each project back to the services. The footer includes the full set of pages.
  *
  * The header's action area is the quote and nothing else. An existing-client support link is deliberately not part of
  * the kit: a site that has a real support portal adds it as a header link or in the footer, and the header works
@@ -25,11 +27,13 @@
  *
  * Spelling is US-neutral.
  */
+import { privacyNotice, privacyPage } from './privacy';
 import type { SiteKit } from '@catalogue/content';
 import { tok } from '@catalogue/dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { connect, pictureOverForm, wordsOnPicture } from './law-firm';
+import { entry, known } from './entries';
+import { pictureOverForm, wordsOnPicture } from './openings';
 
 const PROJECTS = '@collection:projects';
 
@@ -112,10 +116,11 @@ function theQueue(b: ContentBuilder): string[] {
 
 /** Three things a working day waits on, each as large as the page: two people writing one clause, a name on a waiting-room screen, a dispatch label. */
 function whatCannotStop(b: ContentBuilder): string[] {
-  const words = (id: string, title: string, text: string[], more: Record<string, unknown> = {}) =>
-    b.el(`${id}-words`, 'div', { name: title, styles: { base: { layout: 'stack', gap: tok('space.sm'), maxWidth: '40rem' }, ...more } }, [
+  const words = (id: string, title: string, text: string, projectId: string, project: string, more: Record<string, unknown> = {}) =>
+    b.el(`${id}-words`, 'div', { name: title, styles: { base: { layout: 'stack', gap: tok('space.sm'), align: 'start', maxWidth: '40rem' }, ...more } }, [
       b.text(`${id}-title`, 'h2', title, { name: 'Kind of business', styles: { textStyle: tok('text.h2') } }),
-      ...text.map((line, i) => b.text(`${id}-text-${i + 1}`, 'p', line, { name: 'What we do', styles: { textStyle: tok('text.lead'), customCss: 'text-wrap: pretty' } }))
+      b.text(`${id}-text`, 'p', text, { name: 'What we do', styles: { textStyle: tok('text.lead'), customCss: 'text-wrap: pretty' } }),
+      b.link(`${id}-project`, entry(projectId), project, 'text', { name: 'Example project', icon: 'arrow-right', styles: { customCss: 'color: inherit' } })
     ]);
   const band = (id: string, name: string, styles: Record<string, unknown>, children: string[]) =>
     b.el(id, 'section', { name, styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter'), ...styles }, desktop: { paddingBlock: tok('space.3xl') } } }, [b.el(`${id}-column`, 'div', { name, styles: { base: { ...COLUMN, gap: tok('space.xl') } } }, children)]);
@@ -145,17 +150,17 @@ function whatCannotStop(b: ContentBuilder): string[] {
         line('clause-2', ' '),
         theirs('clause-3', 'and shall not cut down the pear tree without asking first.', 'accent')
       ]),
-      words('clause-about', 'Professional services', ['Two people in one document at the same moment. We look after who can open what, keep both of them in it, and test the backup that would bring it back.'], { desktop: { maxWidth: '40rem', customCss: 'margin-inline-start: auto' } })
+      words('clause-about', 'Professional services', 'Two people in one document at the same moment. We look after who can open what, keep both of them in it, and test the backup that would bring it back.', 'en_accountancy', 'Moving the accountancy online', { desktop: { maxWidth: '40rem', customCss: 'margin-inline-start: auto' } })
     ]),
     band('screen', 'Healthcare practices', { background: tok('color.inverse'), color: tok('color.on-inverse') }, [
       b.el('screen-call', 'p', { name: 'The waiting-room screen', styles: { base: { layout: 'stack', fontWeight: '600', customCss: 'font-size: clamp(3.5rem, 15.5vw, 14rem); line-height: 0.94; letter-spacing: -0.045em' } } }, [
         b.text('screen-name', 'span', 'Mrs Lund', { name: 'Who is called', styles: { customCss: 'display: block' } }),
         b.text('screen-room', 'span', 'Room 3', { name: 'Where to', styles: { color: tok('color.accent'), customCss: 'display: block' } })
       ]),
-      words('screen-about', 'Healthcare practices', ['Before that can appear in the waiting room, the front desk, the patient’s record and room 3 all have to agree. We look after the network, the devices and the phones around the clinical system, which stays with its own supplier.'])
+      words('screen-about', 'Healthcare practices', 'Before that can appear in the waiting room, the front desk, the patient’s record and room 3 all have to agree. We look after the network, the devices and the phones around the clinical system, which stays with its own supplier.', 'en_dental', 'A network for the new treatment rooms')
     ]),
     band('label', 'Manufacturing and distribution', { background: tok('color.background'), color: tok('color.text'), overflow: 'hidden' }, [
-      words('label-about', 'Manufacturing and distribution', ['Until this prints, the lorry waits. We look after the printers, the scanners and the wireless between the racks, and make our changes around your shifts.']),
+      words('label-about', 'Manufacturing and distribution', 'Until this prints, the lorry waits. We look after the printers, the scanners and the wireless between the racks, and make our changes around your shifts.', 'en_distribution', 'New devices for a distributor'),
       b.el('label-paper', 'div', { name: 'A dispatch label', styles: { base: { background: tok('color.surface'), color: tok('color.text'), layout: 'stack', gap: tok('space.md'), paddingBlock: tok('space.md'), paddingInline: tok('space.md'), customCss: 'border-radius: 0.75rem; box-shadow: 0 0 0 1px var(--so-color-border)' }, desktop: { paddingBlock: tok('space.xl'), paddingInline: tok('space.xl') } } }, [
         b.el('label-head', 'div', { name: 'Where it is going', styles: { base: { customCss: 'display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1.5rem' } } }, [
           b.text('label-bay', 'p', 'Bay 4', { name: 'Bay', styles: { fontWeight: '700', customCss: 'font-size: clamp(3rem, 11vw, 9.5rem); line-height: 0.95; letter-spacing: -0.04em' } }),
@@ -202,26 +207,22 @@ const PHONE = '+1 555 010 0100';
 /** A form field's choices, each with the ID the form wants. */
 const choices = (...labels: string[]) => labels.map((label, i) => ({ id: `choice-${i + 1}`, label, value: label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') }));
 
-const NO_LINK = { type: 'none', target: '' };
+const SWITCH = pageLink('changing-providers');
+const personLink = (anchor: string) => ({ ...pageLink('about'), anchor });
 const SERVICES_INDEX = collectionLink('services');
 const CONTACT = pageLink('contact');
 const NOTE = 'We reply by email.';
-
-/** A link straight to one entry: a row that names a service opens that service. */
-const entry = (entryId: string) => ({ type: 'entry', target: entryId });
-/** An entry with an ID of its own, so that a row on Home can name it. The kit type leaves `entryId` out. */
-type KitEntry = NonNullable<SiteKit['collections']>[number]['entries'][number];
-const known = (entryId: string, fields: KitEntry): KitEntry => ({ ...fields, entryId }) as KitEntry;
 
 export const IT_SERVICES_KIT: SiteKit = siteKit(
   {
     id: 'it-services',
     name: 'IT services',
     description:
-      'For managed IT providers and technology consultancies serving small businesses: leads with a technician’s legs under a desk and a services index, with services and project examples as collections, the sectors served, a support page, FAQs and a quote request form.',
+      'A small IT firm that shows how it handles support, plans a handover and records the work. Follow a project from an industry page to the services involved, meet the team or request a quote.',
     siteTypes: ['business'],
     variation: 'slate',
     tags: ['it services', 'managed it', 'msp', 'it support', 'tech support', 'cloud migration', 'backup and recovery', 'technology consulting'],
+    sampleSiteName: 'Northpoint Technology',
     siteDescription: '{siteName} provides managed IT support, infrastructure and technology projects for small and mid-sized businesses.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName} provides managed IT support, network and cloud projects and technology planning for growing businesses.' }, (b) => [
@@ -267,7 +268,7 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
           {
             eyebrow: '',
             heading: 'Three kinds of project, and how each one usually goes',
-            lead: 'A practice moving premises, a firm moving to the cloud, a business replacing its devices: the situation, the work and what it changes.',
+            lead: 'See what we leave behind when a practice expands, a firm moves to the cloud or a distributor replaces its computers.',
             collection: PROJECTS,
             count: 3,
             columns: '3',
@@ -288,9 +289,9 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
             heading: 'The people you will deal with',
             lead: 'Three people with your setup on file, so you rarely explain anything twice.',
             people: [
-              { portrait: sampleImage('w-rahul-mehta', 'Rahul Mehta'), name: 'Rahul Mehta', role: 'Technical director', specialism: 'Planning, cloud and infrastructure projects', bio: 'Rahul designs the larger changes and writes the plans.', link: NO_LINK },
-              { portrait: sampleImage('w-sofia-lindqvist', 'Sofia Lindqvist'), name: 'Sofia Lindqvist', role: 'Service delivery lead', specialism: 'Managed support', bio: 'Sofia runs the support team and the regular reviews.', link: NO_LINK },
-              { portrait: sampleImage('w-marcus-boateng', 'Marcus Boateng'), name: 'Marcus Boateng', role: 'Senior engineer', specialism: 'Networks, devices and backups', bio: 'Marcus builds networks, sets up devices and tests the backups.', link: NO_LINK }
+              { portrait: sampleImage('w-rahul-mehta', 'Rahul Mehta'), name: 'Rahul Mehta', role: 'Technical director', specialism: 'Planning, cloud and infrastructure projects', bio: 'Rahul designs the larger changes and writes the plans.', link: personLink('rahul') },
+              { portrait: sampleImage('w-sofia-lindqvist', 'Sofia Lindqvist'), name: 'Sofia Lindqvist', role: 'Service delivery lead', specialism: 'Managed support', bio: 'Sofia runs the support team and the regular reviews.', link: personLink('sofia') },
+              { portrait: sampleImage('w-marcus-boateng', 'Marcus Boateng'), name: 'Marcus Boateng', role: 'Senior engineer', specialism: 'Networks, devices and backups', bio: 'Marcus builds networks, sets up devices and tests the backups.', link: personLink('marcus') }
             ]
           },
           { variant: { tone: 'muted' } }
@@ -307,7 +308,7 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
             secondaryLabel: 'See how support works',
             secondaryLink: pageLink('support')
           },
-          { variant: { tone: 'brand' } }
+          { variant: { tone: 'close' } }
         )
       ]),
 
@@ -322,9 +323,9 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
             lead: 'If your sector is not here, say so. If another firm knows it better, we will name one.',
             primaryLabel: 'Discuss your business needs',
             primaryLink: CONTACT,
-            secondaryLabel: ''
+            secondaryLabel: 'How to change providers', secondaryLink: SWITCH
           },
-          { variant: { tone: 'brand' } }
+          { variant: { tone: 'close' } }
         )
       ]),
 
@@ -338,7 +339,7 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
         ...theQueue(b),
         b.place('faq.list', {
           eyebrow: 'Questions',
-          heading: 'Six questions we are asked',
+          heading: 'Questions about support',
           lead: 'If yours is not here, ask it in the form and we will answer by email.',
           items: [
             { question: 'What does managed IT support actually cover?', answer: ['Help for your staff when something does not work, looking after devices and accounts, keeping software up to date and watching what fails quietly, such as backups and expiring licences. The exact scope is written down at the start, and larger changes are agreed as separate projects.'] },
@@ -358,28 +359,106 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
             lead: 'Tell us about the business and what is happening.',
             primaryLabel: 'Discuss your business needs',
             primaryLink: CONTACT,
-            secondaryLabel: ''
+            secondaryLabel: 'How to change providers', secondaryLink: SWITCH
           },
-          { variant: { tone: 'brand' } }
+          { variant: { tone: 'close' } }
         )
+      ]),
+
+      kitPage({ key: 'changing-providers', title: 'Changing providers', route: '/changing-providers/', description: 'How {siteName} would take over support, agree the changeover with your current team and keep staff informed.' }, (b) => [
+        b.place('hero.split', {
+          eyebrow: 'Changing IT providers',
+          heading: 'Who do I call on Monday?',
+          lead: 'At 8:45 someone will have that question. We agree the answer with your current team and put it in everyone’s hands before the switch.',
+          factsHeading: 'One example of a handover',
+          facts: [
+            { label: 'Friday afternoon', value: 'An open request about a printer, still with the old team' },
+            { label: 'Before the switch', value: 'Both teams agree who will see it through' },
+            { label: 'Monday morning', value: 'One name and number for the person waiting to print' },
+            { label: 'After the call', value: 'A check that the labels are coming out at the right desk' }
+          ]
+        }, { variant: { size: 'compact', panel: 'ledger', tone: 'inverse' } }),
+        b.place('content.guide', {
+          indexLabel: 'The handover plan', backLabel: 'Back to the plan',
+          note: 'A guide for the person organizing the move',
+          sections: [
+            { title: 'Choose a date around the business', body: [
+              'Which week is payroll? When do orders have to leave the warehouse? We start with dates you want to avoid and work back from a quieter day.',
+              'You choose one person who can agree the timing. We put that person, our lead and the outgoing team on the same call.'
+            ] },
+            { title: 'Agree who will finish each job', body: [
+              'A change of provider can leave a small job unfinished. We make one list of the requests still open, with the name of the person taking each one and when the next update is due.',
+              'Your team can check it with us before the change. A request stays on that list until somebody has told the person waiting what happens next.'
+            ] },
+            { title: 'Tell staff where to go', body: [
+              'Together we prepare a short note with the changeover date, the new contact details and what to do about work already in progress. The night shift gets it too.',
+              { type: 'p', spans: [{ text: 'See ' }, { text: 'how we handle the support queue', link: pageLink('support') }, { text: ' when several things need attention at once.' }] }
+            ] },
+            { title: 'Walk through an ordinary day', body: [
+              'We ask the people who do the work to show us what a normal morning looks like. Can reception book an appointment? Does a dispatch label come out at the right bay?',
+              'At the first review we go back to the list, look at what people had to ask about and amend the notes the next person will need.'
+            ] }
+          ]
+        }),
+        b.place('pricing.scope', {
+          eyebrow: 'Agreeing the work', heading: 'What goes in the quote?',
+          lead: 'A changeover and a month of support are different pieces of work. The proposal sets them out separately.',
+          feeLabel: 'Handover', fee: 'Quoted as a project',
+          basis: 'The number of locations, the work already in progress and the time you want us on site all affect the quote.',
+          includedHeading: 'For the changeover',
+          included: [
+            { text: 'A plan agreed with both teams' },
+            { text: 'A named owner for each open request' },
+            { text: 'A staff announcement and a review of the first few days' }
+          ],
+          extrasHeading: 'Agreed separately',
+          extras: [
+            { text: 'Ongoing support and hours of cover' },
+            { text: 'Equipment orders or other projects you decide to bring forward' }
+          ],
+          note: 'We confirm the work and the dates with you in writing before we start.',
+          actionLabel: 'What ongoing support covers', actionLink: entry('en_managed')
+        }, { variant: { tone: 'muted' } }),
+        b.place('cta.banner', {
+          eyebrow: 'New business', heading: 'When does your current arrangement end?',
+          lead: 'An approximate month and the number of people we would look after are enough for a first conversation. Please keep account details and documents out of the form.',
+          primaryLabel: 'Discuss a handover', primaryLink: CONTACT,
+          secondaryLabel: 'Meet our support lead', secondaryLink: personLink('sofia'), note: NOTE
+        }, { variant: { tone: 'close' } })
       ]),
 
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'About {siteName}: a small team that looks after business technology, and the three people you will deal with.' }, (b) => [
         ...theGreyBox(b),
-        b.place(
-          'team.grid',
-          {
-            eyebrow: '',
-            heading: 'Three people write it',
-            lead: 'The same three from the first visit onward.',
-            people: [
-              { portrait: sampleImage('p-rahul-mehta', 'Rahul Mehta'), name: 'Rahul Mehta', role: 'Technical director', specialism: 'Planning, cloud and infrastructure projects', bio: 'Rahul designs the larger changes and writes the plans. He is the person to talk to when the question is what to do about a system, not how to fix it.', link: NO_LINK },
-              { portrait: sampleImage('p-sofia-lindqvist', 'Sofia Lindqvist'), name: 'Sofia Lindqvist', role: 'Service delivery lead', specialism: 'Managed support', bio: 'Sofia runs the support team and the regular reviews. She makes sure what was asked, and what was done, is written down.', link: NO_LINK },
-              { portrait: sampleImage('p-marcus-boateng', 'Marcus Boateng'), name: 'Marcus Boateng', role: 'Senior engineer', specialism: 'Networks, devices and backups', bio: 'Marcus builds networks, sets up devices and tests the backups. He is usually the person on site.', link: NO_LINK }
-            ]
-          },
-          { variant: { tone: 'default', layout: 'wide' } }
-        ),
+        b.place('team.profile', {
+          eyebrow: '01 / What will we need next?',
+          name: 'Rahul Mehta', role: 'Technical director',
+          portrait: sampleImage('p-rahul-mehta'), crop: 'square',
+          bio: 'Rahul writes the plans for larger changes. If a business is taking on a second floor, he wants to know who will sit there, what they need to do and the first day they need to do it.',
+          details: [
+            { label: 'Service', value: 'Technology planning', link: entry('en_planning') },
+            { label: 'Project', value: 'Moving an accountancy firm to the cloud', link: entry('en_accountancy') }
+          ]
+        }, { name: 'Rahul Mehta', anchor: 'rahul', variant: { size: 'compact' } }),
+        b.place('team.profile', {
+          eyebrow: '02 / Who has my request?',
+          name: 'Sofia Lindqvist', role: 'Service delivery lead',
+          portrait: sampleImage('p-sofia-lindqvist'), crop: 'square',
+          bio: 'Sofia runs support. At the regular review she brings the record of what people asked for, which problems came back and what we can change to prevent a repeat.',
+          details: [
+            { label: 'Service', value: 'Managed IT support', link: entry('en_managed') },
+            { label: 'Guide', value: 'Changing providers', link: SWITCH }
+          ]
+        }, { name: 'Sofia Lindqvist', anchor: 'sofia', variant: { size: 'compact', tone: 'muted' } }),
+        b.place('team.profile', {
+          eyebrow: '03 / What does this cable do?',
+          name: 'Marcus Boateng', role: 'Senior engineer',
+          portrait: sampleImage('p-marcus-boateng'), crop: 'square',
+          bio: 'Marcus is usually the person on site. When he fits something, he labels it and writes down what it serves. Ask him about the grey box under the stairs.',
+          details: [
+            { label: 'Service', value: 'Networks and infrastructure', link: entry('en_networks') },
+            { label: 'Project', value: 'A new network for a dental practice', link: entry('en_dental') }
+          ]
+        }, { name: 'Marcus Boateng', anchor: 'marcus', variant: { size: 'compact' } }),
         b.place(
           'cta.banner',
           {
@@ -389,9 +468,9 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
             lead: 'Describe the business and what you are dealing with.',
             primaryLabel: 'Discuss your business needs',
             primaryLink: CONTACT,
-            secondaryLabel: ''
+            secondaryLabel: 'How to change providers', secondaryLink: SWITCH
           },
-          { variant: { tone: 'brand' } }
+          { variant: { tone: 'close' } }
         )
       ]),
 
@@ -401,7 +480,7 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
           eyebrow: '',
           heading: 'Discuss your business needs',
           headingLevel: 'h1',
-          lead: 'A few lines is enough. We will ask for more if we need it.',
+          lead: 'A few lines are enough to start a quote. If you already work with us and need help, use your usual support number.',
           stepsHeading: '',
           steps: [
             { title: 'We read your request', text: 'With the service you chose, and anything you said about the business.' },
@@ -418,29 +497,21 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
           accessKey: '',
           submitLabel: 'Send your request',
           successMessage: 'Thank you. We will read your request and reply by email.',
-          privacyNotice: ['Please do not send passwords or confidential details through this form.'],
+          privacyNotice: privacyNotice('We use your details to reply and prepare a proposal. Please leave out passwords and confidential information.'),
           whatNext: 'We reply by email.',
           fields: [
             { label: 'Your name', name: 'name', type: 'text', required: true },
             { label: 'Work email', name: 'email', type: 'email', required: true },
             { label: 'Company', name: 'company', type: 'text', required: true },
-            { label: 'Service of interest', name: 'service', type: 'select', required: true, placeholder: 'Choose a service', options: choices('Managed IT support', 'Network and infrastructure', 'Cloud and workplace migration', 'Backup and recovery planning', 'Technology planning', 'Not sure yet') },
-            { label: 'What is happening?', name: 'message', type: 'textarea', required: true, hint: 'What you are dealing with and what you would like to be different.' }
+            { label: 'Service of interest', name: 'service', type: 'select', required: true, placeholder: 'Choose a service', options: choices('Managed IT support', 'Network and infrastructure', 'Cloud and workplace migration', 'Backup and recovery planning', 'Technology planning', 'Changing providers', 'Not sure yet') },
+            { label: 'What is happening?', name: 'message', type: 'textarea', required: true, hint: 'How many people need support? Is there a date to plan around? Leave out passwords, system details and client records.' }
           ]
         }, { variant: { layout: 'cable' } })
       ]),
 
-      kitPage({ key: 'privacy', title: 'Privacy', route: '/privacy/', description: 'What {siteName} does with the details sent through its form.', inMenu: false }, (b) => [
-        b.place('intro.page', { eyebrow: 'Privacy', heading: 'What happens to the details you send', lead: 'A short, plain account of what the form on this site collects and why.' }),
-        b.place('content.text', {
-          eyebrow: '',
-          heading: 'Details sent through the form',
-          body: [
-            'The quote form collects your name, work email, company, the service you are interested in and what is happening in your business. We use these details to reply to you and to prepare a proposal.',
-            'The form does not ask for passwords, network details or client records, and you should not send them. Please leave those out until we have spoken.',
-            'To ask what we hold about you, or to have it corrected or removed, email us at the address on the contact page.'
-          ]
-        })
+      privacyPage(EMAIL, 'How we handle a request for a proposal and what to leave out of the form.', [
+        { title: 'Your quote request', body: ['We ask for your name, work email, company, the service you are interested in and a description of what is happening. We use this information to reply and prepare a proposal.'] },
+        { title: 'System details', body: ['A short description of the issue is enough. Keep passwords, network details and client records out of your message.'] }
       ])
     ],
     collections: [
@@ -649,6 +720,7 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
             }
           },
           fields: {
+            services: { type: 'reference', label: 'Services involved', collection: 'services', multiple: true, default: [] },
             folder: { type: 'string', label: 'The folder’s name', default: '', description: 'Every project leaves a folder behind. This is the name on its tab.' },
             ask: { type: 'string', label: 'A question it answers', default: '', description: 'Set large on the index.' },
             files: {
@@ -671,7 +743,7 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
         archiveLayout: 'it-services-project-archive',
         inMenu: false,
         entries: [
-          {
+          known('en_dental', {
             title: 'A new network for a growing dental practice',
             slug: 'new-network-for-a-dental-practice',
             terms: { categories: ['healthcare-practices'] },
@@ -679,7 +751,8 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
             draft: false,
             featuredImage: sampleRef('network-cabinet'),
             excerpt: 'A practice doubling its treatment rooms needed a network that reached every room and kept patient systems apart from guest Wi-Fi.',
-            values: { 
+            values: {
+              services: ['en_networks'],
               folder: 'Network handover',
               ask: 'What does the yellow cable do?',
               files: [
@@ -699,8 +772,8 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
               '## What the work produced',
               'A wired connection in every treatment room, a visitor network kept apart from clinical devices, and a labelled comms cabinet. The practice manager keeps a diagram of the network, a list of what is plugged in where and a note of who to call. Support continues under a small ongoing agreement, with a first review planned to look at what staff ask about after the move.'
             ].join('\n\n')
-          },
-          {
+          }),
+          known('en_accountancy', {
             title: 'Moving a small accountancy’s email and files to the cloud',
             slug: 'moving-an-accountancy-to-the-cloud',
             terms: { categories: ['professional-services'] },
@@ -708,7 +781,8 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
             draft: false,
             featuredImage: sampleRef('rack-technician'),
             excerpt: 'An accountancy with files on an office server and email on old hosting moved both, in stages, while the office kept working.',
-            values: { 
+            values: {
+              services: ['en_cloud', 'en_planning'],
               folder: 'Cloud handover',
               ask: 'Who said they could open that?',
               files: [
@@ -728,8 +802,8 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
               '## What the work produced',
               'One set of shared folders reachable from the office and from home, with access to client files set by group so the partners can see and change who has it. The old server was retired, and the firm was handed a written record of how everything is set up. It chose to look after the new setup with its own staff, with us on call for projects.'
             ].join('\n\n')
-          },
-          {
+          }),
+          known('en_distribution', {
             title: 'New devices and tested backups for a distribution business',
             slug: 'devices-and-backups-for-a-distribution-business',
             terms: { categories: ['light-manufacturing-and-distribution'] },
@@ -737,7 +811,8 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
             draft: false,
             featuredImage: sampleRef('device-bench'),
             excerpt: 'A distributor with mixed-age PCs, shared logins on the warehouse floor and a backup nobody had checked replaced all three.',
-            values: { 
+            values: {
+              services: ['en_managed', 'en_backup'],
               folder: 'Devices and recovery',
               ask: 'Has anyone ever tried the backup?',
               files: [
@@ -757,7 +832,7 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
               '## What the work produced',
               'A standard build for every PC, so a replacement follows a written routine. Individual logins for everyone. Backups with a restore tested in front of the owners, and a note of where the copies are kept. The standard build is part of the regular review under the managed support agreement that followed.'
             ].join('\n\n')
-          }
+          })
         ]
       }
     ]
@@ -771,6 +846,7 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
           { label: 'Services', link: SERVICES_INDEX },
           { label: 'Industries', link: pageLink('industries') },
           { label: 'Support', link: pageLink('support') },
+          { label: 'Changing providers', link: SWITCH, sub: true },
           { label: 'Projects', link: collectionLink('projects') },
           { label: 'About', link: pageLink('about') }
         ],
@@ -790,6 +866,7 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
           { label: 'Projects', link: collectionLink('projects'), column: '1' },
           { label: 'Industries', link: pageLink('industries'), column: '2' },
           { label: 'Support', link: pageLink('support'), column: '2' },
+          { label: 'Changing providers', link: SWITCH, column: '2' },
           { label: 'About', link: pageLink('about'), column: '3' },
           { label: 'Contact', link: CONTACT, column: '3' }
         ],

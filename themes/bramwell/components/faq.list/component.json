@@ -2,7 +2,7 @@
 	"componentId": "faq.list",
 	"contractVersion": 1,
 	"name": "FAQ",
-	"description": "Numbered hairline rows hung from a heading rail, each opening to formatted text: frequently asked questions, a syllabus, an itinerary or specifications.",
+	"description": "Ruled disclosures for questions, specifications or an itinerary. Use large questions for a full page. Choose the tone and which answers start open. Turn off FAQ structured data for other lists.",
 	"category": "conversion",
 	"tags": [
 		"faq",
@@ -71,19 +71,19 @@
 		},
 		"items": {
 			"type": "list",
-			"label": "Items",
-			"itemLabel": "Item",
+			"label": "Questions and answers",
+			"itemLabel": "Question",
 			"fields": {
 				"question": {
 					"type": "string",
-					"label": "Heading",
+					"label": "Question or heading",
 					"default": "Question?",
 					"required": true,
 					"sampleDefault": true
 				},
 				"answer": {
 					"type": "richtext",
-					"label": "Content",
+					"label": "Answer",
 					"default": [
 						{
 							"type": "p",
@@ -180,6 +180,21 @@
 			"label": "Include in FAQ structured data",
 			"default": true,
 			"description": "Tells search engines the items are questions and answers. Turn it off when they hold something else, such as a syllabus, an itinerary or specifications."
+		},
+		"oneAtATime": {
+			"type": "boolean",
+			"label": "Keep one answer open at a time",
+			"default": false,
+			"description": "Opening a new answer closes the previous one in this list.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "opening",
+						"equals": "all"
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -226,7 +241,7 @@
 				},
 				{
 					"kind": "element",
-					"id": "md-list",
+					"id": "list",
 					"tag": "div",
 					"children": [
 						{
@@ -240,28 +255,41 @@
 									"tag": "details",
 									"children": [
 										{
+											"id": "md-pair",
 											"kind": "element",
-											"id": "md-summary",
-											"tag": "summary",
+											"tag": "div",
+											"when": {
+												"$item": "answer"
+											},
 											"children": [
 												{
-													"kind": "text",
-													"id": "question",
-													"tag": "span",
+													"kind": "element",
+													"id": "summary",
+													"tag": "summary",
+													"children": [
+														{
+															"kind": "text",
+															"id": "question",
+															"tag": "span",
+															"text": {
+																"$item": "question"
+															}
+														}
+													]
+												},
+												{
+													"kind": "rich",
+													"id": "answer",
 													"text": {
-														"$item": "question"
+														"$item": "answer"
 													}
 												}
 											]
-										},
-										{
-											"kind": "rich",
-											"id": "answer",
-											"text": {
-												"$item": "answer"
-											}
 										}
-									]
+									],
+									"when": {
+										"$item": "question"
+									}
 								}
 							]
 						}
@@ -309,6 +337,10 @@
 						{
 							"value": 5,
 							"label": "Wide rail"
+						},
+						{
+							"value": 6,
+							"label": "Equal columns"
 						}
 					]
 				}
@@ -366,7 +398,7 @@
 		},
 		"question": {
 			"nodeId": "question",
-			"label": "Item heading",
+			"label": "Question",
 			"styleControls": [
 				"textStyle",
 				"color"
@@ -375,13 +407,21 @@
 		},
 		"answer": {
 			"nodeId": "answer",
-			"label": "Item content",
+			"label": "Answer",
 			"styleControls": [
 				"textStyle",
 				"color",
 				"maxWidth"
 			],
 			"list": "items"
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"handles": [
@@ -412,6 +452,9 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"field": {
+					"label": "Evidence field"
 				}
 			}
 		},
@@ -424,7 +467,23 @@
 					"label": "Ruled list"
 				},
 				"register": {
-					"label": "Large, on the strong field"
+					"label": "Large questions"
+				}
+			}
+		},
+		"opening": {
+			"label": "Answers on arrival",
+			"prop": "variant_opening",
+			"default": "closed",
+			"options": {
+				"closed": {
+					"label": "All closed"
+				},
+				"first": {
+					"label": "First answer open"
+				},
+				"all": {
+					"label": "All open"
 				}
 			}
 		}
@@ -506,5 +565,17 @@
 				]
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"items.question": {
+			"has": [
+				"items.answer"
+			]
+		},
+		"items.answer": {
+			"has": [
+				"items.question"
+			]
+		}
+	}
 }

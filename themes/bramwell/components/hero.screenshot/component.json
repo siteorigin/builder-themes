@@ -1,8 +1,8 @@
 {
 	"componentId": "hero.screenshot",
 	"contractVersion": 1,
-	"name": "Screenshot hero",
-	"description": "An opening for a page built around one picture: an eyebrow, a heading, supporting copy and up to two actions, then a large picture in hairline chrome (a slim window title bar, or the plain edge) with a caption under it.",
+	"name": "Framed picture hero",
+	"description": "Show a sample report, screenshot or photograph in a hairline frame. Hang the picture under the introduction or give a report its own column. A visitor can open the full picture or follow a link.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -92,7 +92,9 @@
 			"type": "string",
 			"label": "Primary button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"maxLength": 100,
+			"description": "Set the link to show this button on the published page."
 		},
 		"primaryLink": {
 			"type": "link",
@@ -107,7 +109,9 @@
 			"type": "string",
 			"label": "Secondary button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"maxLength": 100,
+			"description": "Set the link to show this button on the published page."
 		},
 		"secondaryLink": {
 			"type": "link",
@@ -125,8 +129,94 @@
 				"assetId": null,
 				"alt": ""
 			},
-			"description": "A wide picture, about 16:9: a sample report, a page of the work, or a photograph of the practice. On a phone a taller part of it shows, around its Image focus.",
+			"description": "A sample report, page of work or photograph. Use the whole picture for a screenshot or document and write a short description for anyone who cannot see it.",
 			"group": "Picture"
+		},
+		"crop": {
+			"type": "enum",
+			"label": "Picture crop",
+			"default": "adaptive",
+			"options": [
+				{
+					"value": "adaptive",
+					"label": "Wide, taller on phones"
+				},
+				{
+					"value": "full",
+					"label": "Whole picture"
+				},
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "portrait",
+					"label": "Portrait"
+				}
+			],
+			"group": "Picture",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "report"
+					},
+					"value": "full"
+				},
+				{
+					"when": {
+						"axis": "frame",
+						"equals": "window"
+					},
+					"value": "full"
+				}
+			]
+		},
+		"pictureAction": {
+			"type": "enum",
+			"label": "When the picture is clicked",
+			"default": "none",
+			"options": [
+				{
+					"value": "none",
+					"label": "Nothing"
+				},
+				{
+					"value": "image",
+					"label": "Show full image"
+				},
+				{
+					"value": "link",
+					"label": "Follow link"
+				}
+			],
+			"group": "Picture"
+		},
+		"pictureLink": {
+			"type": "link",
+			"label": "Picture link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"description": "Use a meaningful caption, title or picture description so the link has a name.",
+			"group": "Picture",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "pictureAction",
+						"equals": "link"
+					}
+				},
+				{
+					"effect": "required",
+					"when": {
+						"prop": "pictureAction",
+						"equals": "link"
+					}
+				}
+			]
 		},
 		"frameTitle": {
 			"type": "string",
@@ -134,12 +224,22 @@
 			"default": "Monthly summary, sample",
 			"description": "Shown with the picture when the frame is a window, such as the page or project name. Leave it empty for none.",
 			"group": "Picture",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "frame",
+						"equals": "window"
+					}
+				}
+			],
+			"maxLength": 150
 		},
 		"caption": {
 			"type": "string",
 			"label": "Caption",
-			"default": "A sample summary: the business, names and figures are illustrative.",
+			"default": "The sample uses a fictional business and illustrative figures.",
 			"description": "A short line under the picture, such as saying the names and figures in it are samples.",
 			"group": "Picture",
 			"sampleDefault": true
@@ -264,7 +364,16 @@
 										"$prop": "caption"
 									}
 								}
-							]
+							],
+							"when": {
+								"$prop": "image"
+							},
+							"action": {
+								"$prop": "pictureAction"
+							},
+							"link": {
+								"$prop": "pictureLink"
+							}
 						}
 					]
 				}
@@ -277,6 +386,7 @@
 			"label": "Section",
 			"styleControls": [
 				"paddingBlock",
+				"paddingInline",
 				"background",
 				"color",
 				"minHeight"
@@ -289,7 +399,33 @@
 				"maxWidth",
 				"rowGap",
 				"align"
-			]
+			],
+			"variables": {
+				"reportShare": {
+					"css": "--hero-report-split",
+					"kind": "number",
+					"label": "Text beside a report",
+					"description": "How many of twelve columns the introduction takes beside the report on a desktop screen.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wider picture"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 8,
+							"label": "Wider text"
+						}
+					]
+				}
+			}
 		},
 		"content": {
 			"nodeId": "content",
@@ -439,7 +575,9 @@
 			"label": "Title bar",
 			"styleControls": [
 				"paddingInline",
-				"minHeight"
+				"minHeight",
+				"textStyle",
+				"color"
 			]
 		},
 		"media": {
@@ -447,7 +585,11 @@
 			"label": "Picture",
 			"styleControls": [
 				"aspectRatio",
-				"objectPosition"
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			]
 		},
 		"caption": {
@@ -459,6 +601,16 @@
 				"maxWidth",
 				"marginBlockStart"
 			]
+		},
+		"introColumn": {
+			"nodeId": "introColumn",
+			"label": "Introduction column",
+			"styleControls": []
+		},
+		"pictureColumn": {
+			"nodeId": "pictureColumn",
+			"label": "Report column",
+			"styleControls": []
 		}
 	},
 	"handles": [
@@ -470,6 +622,18 @@
 			"between": [
 				"title",
 				"copy"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Introduction and report",
+			"part": "container",
+			"variable": "reportShare",
+			"between": [
+				"introColumn",
+				"pictureColumn"
 			],
 			"of": 12,
 			"sizing": "tracks"
@@ -502,6 +666,9 @@
 				},
 				"centered": {
 					"label": "Stacked"
+				},
+				"report": {
+					"label": "Report beside the copy"
 				}
 			}
 		},
@@ -540,5 +707,251 @@
 				"caption": "A sample record. Part numbers and measurements are illustrative."
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"primaryLabel": {
+			"has": [
+				"primaryLink"
+			]
+		},
+		"secondaryLabel": {
+			"has": [
+				"secondaryLink"
+			]
+		},
+		"frameTitle": {
+			"has": [
+				"image"
+			],
+			"variant": {
+				"frame": [
+					"window"
+				]
+			}
+		},
+		"caption": {
+			"has": [
+				"image"
+			]
+		}
+	},
+	"clippedPictures": [
+		"media"
+	],
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"hero",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"hero__container"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"hero__intro"
+						],
+						"part": "content",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"hero__title"
+								],
+								"part": "title",
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"hero__eyebrow"
+										],
+										"part": "eyebrow",
+										"rules": {
+											"base": {
+												"textStyle": "text.eyebrow",
+												"color": {
+													"token": "color.brand"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												}
+											}
+										},
+										"text": {
+											"prop": "eyebrow"
+										}
+									},
+									{
+										"tag": "h1",
+										"classes": [
+											"hero__heading"
+										],
+										"part": "heading",
+										"rules": {
+											"base": {
+												"textStyle": "text.h1"
+											}
+										},
+										"text": {
+											"prop": "heading",
+											"tagProp": "headingLevel"
+										}
+									}
+								]
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"hero__copy"
+								],
+								"part": "copy",
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"hero__lead"
+										],
+										"part": "lead",
+										"rules": {
+											"base": {
+												"textStyle": "text.lead",
+												"color": {
+													"token": "color.muted"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												},
+												"opacity": 0.82
+											}
+										},
+										"text": {
+											"prop": "lead"
+										}
+									}
+								]
+							}
+						]
+					},
+					{
+						"tag": "figure",
+						"classes": [
+							"hero__figure"
+						],
+						"part": "figure",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"hero__frame"
+								],
+								"part": "frame",
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"hero__frame-title"
+										],
+										"part": "frameBar",
+										"rules": {
+											"base": {
+												"textStyle": "text.small",
+												"color": {
+													"token": "color.muted"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												},
+												"opacity": 0.86
+											}
+										},
+										"text": {
+											"prop": "frameTitle"
+										}
+									}
+								],
+								"rules": {
+									"base": {
+										"background": {
+											"token": "color.surface"
+										},
+										"color": {
+											"token": "color.text"
+										}
+									},
+									"tone-inverse": {
+										"background": {
+											"token": "color.inverse"
+										},
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								}
+							},
+							{
+								"tag": "figcaption",
+								"classes": [
+									"hero__caption"
+								],
+								"part": "caption",
+								"rules": {
+									"base": {
+										"textStyle": "text.small",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.82
+									}
+								},
+								"text": {
+									"prop": "caption"
+								}
+							}
+						]
+					}
+				]
+			}
+		]
+	}
 }

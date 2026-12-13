@@ -1,16 +1,19 @@
 /**
- * Mara Linden: a fictional author's site. Home leads with the featured book, an excerpt and the other books, then a
+ * Mara Linden, a fictional author. Home leads with the featured book, a way into the sample and the other books, then a
  * piece from the journal as a picture, the next reading's date across the page, and the newsletter. A book with no buy
  * link shows no Buy button. The route plan is:
  *   /                    Home (page)
  *   /books/              Books (collection index);  /books/<slug>/  Book detail (entry)
  *   /events/             Events (collection index); /events/<slug>/ Event detail (entry)
  *   /journal/            Journal (collection index); /journal/<slug>/ Article detail (entry)
- *   /about/  /contact/   About and Contact (pages)
+ *   /sample/             Sample chapter and discussion guide
+ *   /about/  /for-hosts/  /contact/  /search/   About, event information, correspondence and search
  */
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
-import { AUTHOR_COLLECTIONS } from './author-data';
+import { AUTHOR_COLLECTIONS, READING } from './author-data';
+import { BOOKS } from './books';
+import { entryLink } from './entry';
 import { colophon, masthead, navLink, termLink, underAbove } from './helpers';
 import { signupSection } from '../sections';
 
@@ -32,12 +35,13 @@ export const AUTHOR_KIT: SiteKit = siteKit(
   {
     id: 'author',
     name: 'Mara Linden',
-    description: 'For a novelist or nonfiction author: Home opens on the new book’s cover painting with its title in the sky, then an excerpt and the backlist, then a piece from the journal drawn across the page, the next reading and a newsletter signup. Includes a books catalogue with a page for each book, an events list, a journal blog, an About page and Contact.',
+    description: 'A novelist’s site that opens on a painted book cover. Turn the first three pages, take questions to a reading group or find the next appearance. Includes a book catalogue, a journal, notes for event hosts, a mailing list and letters to the author.',
     siteTypes: ['personal', 'publication'],
     tags: ['author', 'writer', 'novelist', 'books', 'book launch', 'readings', 'events', 'literary'],
     // The author's own look: salmon paper, burgundy ink and open columns.
     variation: 'paper',
-    siteDescription: '{siteName}: novels and essays, with news of readings and a journal of short pieces.',
+    sampleSiteName: 'Mara Linden',
+    siteDescription: 'Novels and essays by {siteName}, with a reading sample, appearances and a journal of short pieces.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
         b.place('book.feature', {
@@ -56,19 +60,10 @@ export const AUTHOR_KIT: SiteKit = siteKit(
           ],
           body: [],
           retailers: [],
-          // The excerpt follows on this page, so the action goes to the catalogue, where this book leads.
-          actionLabel: 'Browse the books',
-          actionLink: collectionLink('books')
+          actionLabel: 'Read the first pages',
+          actionLink: pageLink('sample')
         }, { variant: { layout: 'landscape' }, overrides: { jacket: { base: { 'var:coverFocus': 70 } } } }),
-        b.place('content.text', {
-          eyebrow: 'An excerpt',
-          heading: 'From the first chapter',
-          body: [
-            'The tables came due in October, as they always had. Ines laid the ledger open on the kitchen table and ran her thumb down the margin, where her father had written the same three words for forty years: check it twice.',
-            'She had checked it twice. She had checked it so many times that the numbers had stopped being numbers and become a kind of weather.'
-          ]
-        }, { anchor: 'excerpt', variant: { tone: 'muted', layout: 'passage' } }),
-        b.place('blog.posts', { collection: '@collection:books', heading: 'Also by Mara Linden', eyebrow: '', columns: '2', count: 3, skip: 1, hideWhenEmpty: true, showExcerpt: true, showDate: true, showAuthor: false }, { variant: { layout: 'grid', thumbnail: 'portrait' } }),
+        b.place('blog.posts', { collection: '@collection:books', heading: 'Also by Mara Linden', eyebrow: '', columns: '2', count: 3, skip: 1, hideWhenEmpty: true, showWholeImages: true, showExcerpt: true, showDate: true, showAuthor: false, actionLabel: 'Browse all books', actionLink: collectionLink('books') }, { variant: { layout: 'grid', thumbnail: 'portrait' } }),
         // A whole piece from the journal (author-data.ts), drawn: one coast made of the three places it names.
         b.place('hero.split', {
           eyebrow: '',
@@ -87,12 +82,69 @@ export const AUTHOR_KIT: SiteKit = siteKit(
           heading: 'Come and hear the first chapters',
           lead: '',
           items: [
-            { id: 'e1', day: '', date: '2027-02-18', time: '', title: 'An evening of readings', details: 'A reading from The Salt Ledger, then questions from the room.', place: 'The Reading Room', status: 'none', linkLabel: '', link: { type: 'none', target: '' } }
+            { id: 'e1', day: '', date: '2027-02-18', time: '', title: 'An evening of readings', details: 'A reading from The Salt Ledger, then questions from the room.', place: 'The Reading Room', status: 'none', linkLabel: 'Reading details', link: entryLink(READING) }
           ],
           actionLabel: 'All appearances',
           actionLink: collectionLink('events')
         }, { variant: { layout: 'poster' }, overrides: { date: { base: { 'var:dateScale': 120 } } } }),
         signupSection(b, { eyebrow: '', heading: 'A few emails a year', lead: 'News of a new book or a reading, and nothing in between.', ...signup }, 'cover-2', undefined, 'poster')
+      ]),
+      kitPage({ key: 'sample', title: 'Read a sample', route: '/sample/', description: 'The first three pages of The Salt Ledger and a guide for reading groups.' }, (b) => [
+        b.place('book.excerpt', {
+          eyebrow: 'The first three pages',
+          heading: 'The Salt Ledger',
+          headingLevel: 'h1',
+          lead: 'A novel by Mara Linden',
+          showBookmark: true,
+          actionLabel: 'About the book',
+          actionLink: entryLink(BOOKS.ledger)
+        }),
+        b.place('content.steps', {
+          eyebrow: 'For reading groups',
+          heading: 'Three questions to take to the table',
+          lead: 'All three come from the opening scene. You can start before anyone has finished the book.',
+          steps: [
+            { id: 'margin', icon: 'pencil', title: 'In the margin', description: 'Whose voice do you hear when Ines reads “check it twice”? What instruction would you recognise in someone else’s hand?' },
+            { id: 'door', icon: 'door-open', title: 'At the door', description: 'Her brother stops on the threshold. What brings him the rest of the way into the kitchen?' },
+            { id: 'hour', icon: 'clock', title: 'By the clock', description: 'Read his last question aloud, once impatiently and once in fear. Which reading changes your mind about Ines?' }
+          ],
+          actionLabel: 'Send Mara a question',
+          actionLink: pageLink('contact')
+        }, { variant: { marker: 'folio' } })
+      ]),
+      kitPage({ key: 'for-hosts', title: 'For hosts', route: '/for-hosts/', description: 'A short biography, an introduction for a reading and how to invite Mara Linden.' }, (b) => [
+        b.place('content.media', {
+          eyebrow: 'For bookshops, libraries and festivals',
+          heading: 'Hosting a reading',
+          headingLevel: 'h1',
+          body: ['Mara reads the kitchen scene from The Salt Ledger, brings along the tide table that started the book and takes questions. For a smaller group, she can bring drafts of the same page to pass around.'],
+          points: [],
+          image: sampleImage('reading-room', 'A room prepared for a reading'),
+          caption: '',
+          credit: '',
+          actionLabel: 'Invite Mara',
+          actionLink: pageLink('contact'),
+          linkLabel: 'Read the opening',
+          link: pageLink('sample')
+        }, { variant: { layout: 'media-end', tone: 'muted' } }),
+        b.place('content.text', {
+          eyebrow: 'For your programme',
+          heading: 'A short introduction',
+          body: [
+            'Mara Linden writes novels, stories and essays about people who keep small places going. She grew up above a chandlery and worked in a records office. Her books include Small Weather, A Lamp in the Next Room and her latest novel, The Salt Ledger.'
+          ],
+          noteLabel: 'For the chair',
+          note: ['To get the conversation going, ask Mara what was on the other side of the first draft.']
+        }, { variant: { layout: 'essay' } }),
+        b.place('cta.banner', {
+          eyebrow: 'An invitation',
+          heading: 'Start with a town and a date',
+          lead: 'Tell Mara about the room, the audience and the kind of evening you have in mind. Include any access arrangements you would like to discuss.',
+          primaryLabel: 'Write to Mara',
+          primaryLink: pageLink('contact'),
+          secondaryLabel: 'See all appearances',
+          secondaryLink: collectionLink('events')
+        }, { variant: { layout: 'row', tone: 'cover-2' } })
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'About {siteName}.' }, (b) => [
         // The page is the back of a records office form, the paper her first book was written on.
@@ -118,8 +170,8 @@ export const AUTHOR_KIT: SiteKit = siteKit(
           points: []
         }, { variant: { layout: 'verso', tone: 'muted' } }),
         // Three books, whole: the same catalogue the Books page lists.
-        b.place('blog.posts', { collection: '@collection:books', heading: 'The books', eyebrow: '', columns: '3', count: 3, hideWhenEmpty: true, showExcerpt: false, showDate: true, showAuthor: false, actionLabel: 'Browse the books', actionLink: collectionLink('books') }, { variant: { layout: 'grid', thumbnail: 'portrait' } }),
-        b.place('cta.banner', { eyebrow: '', heading: 'Ask Mara to read', lead: 'Bookshops, libraries and festivals: send a date and a place.', primaryLabel: 'Write to Mara', primaryLink: pageLink('contact'), secondaryLabel: 'See where she is reading', secondaryLink: collectionLink('events') }, { variant: { tone: 'cover' } })
+        b.place('blog.posts', { collection: '@collection:books', heading: 'The books', eyebrow: '', columns: '3', count: 3, hideWhenEmpty: true, showWholeImages: true, showExcerpt: false, showDate: true, showAuthor: false, actionLabel: 'Browse the books', actionLink: collectionLink('books') }, { variant: { layout: 'grid', thumbnail: 'portrait' } }),
+        b.place('cta.banner', { eyebrow: '', heading: 'Ask Mara to read', lead: 'A programme note and an invitation for bookshops, libraries and festivals.', primaryLabel: 'Notes for hosts', primaryLink: pageLink('for-hosts'), secondaryLabel: 'See where she is reading', secondaryLink: collectionLink('events') }, { variant: { tone: 'cover' } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Write to {siteName}.' }, (b) => [
         // An invitation from the author herself: Mara at her table, a pen in her hand, and the two addresses under it.
@@ -127,11 +179,11 @@ export const AUTHOR_KIT: SiteKit = siteKit(
           eyebrow: '',
           heading: 'Letters to Mara',
           headingLevel: 'h1',
-          lead: 'About a book, or a date you would like her to read on. She answers them herself, usually within a week.',
+          lead: 'Write about a book, ask for a signed copy or suggest a date for a reading.',
           image: sampleImage('mara-writing', 'Mara Linden at her table, writing a letter'),
           items: [
-            { id: 'c1', icon: 'mail', label: 'Letters', value: 'hello@maralinden.example', link: { type: 'email', target: 'hello@maralinden.example' } },
-            { id: 'c2', icon: 'mail', label: 'Readings and talks', value: 'events@maralinden.example', link: { type: 'email', target: 'events@maralinden.example' } }
+            { id: 'c1', icon: 'mail', label: 'Letters', value: 'hello@maralinden.example', detail: '', link: { type: 'email', target: 'hello@maralinden.example' } },
+            { id: 'c2', icon: 'mail', label: 'Readings and talks', value: 'events@maralinden.example', detail: 'Include a town, a venue and a date, even if it is a guess.', link: { type: 'email', target: 'events@maralinden.example' } }
           ]
         }, { variant: { layout: 'statement' } }),
         // Not connected to any form service until its owner connects one; the addresses above work meanwhile.
@@ -146,9 +198,33 @@ export const AUTHOR_KIT: SiteKit = siteKit(
             { id: 'email', label: 'Your email, for her reply', name: 'email', type: 'email', required: true, placeholder: '' }
           ],
           submitLabel: 'Send the letter',
+          privacyNotice: ['Mara uses your name and email to answer this letter. Joining her mailing list is a separate choice.'],
           endpoint: '',
           accessKey: ''
         }, { variant: { tone: 'inverse', layout: 'letter' } })
+      ]),
+      kitPage({ key: 'search', title: 'Search', route: '/search/', description: 'Look up a book, an appearance or a journal entry by {siteName}.' }, (b) => [
+        b.place('site.search', {
+          eyebrow: 'Books, readings and the journal',
+          heading: 'Search the shelves',
+          headingLevel: 'h1',
+          lead: 'Try a title, a place or a few words you remember.',
+          label: 'Search words',
+          placeholder: 'The Salt Ledger',
+          suggestions: [{ id: 'harbour', term: 'harbour' }, { id: 'train', term: 'train' }, { id: 'reading', term: 'reading' }],
+          showNumbers: true
+        }, { variant: { tone: 'muted' } }),
+        b.place('blog.posts', {
+          collection: '@collection:journal',
+          eyebrow: '',
+          heading: 'From the journal',
+          count: 3,
+          hideWhenEmpty: true,
+          showAuthor: false,
+          showExcerpt: false,
+          actionLabel: 'All journal entries',
+          actionLink: collectionLink('journal')
+        }, { variant: { layout: 'ledger' } })
       ])
     ],
     collections: AUTHOR_COLLECTIONS
@@ -156,16 +232,28 @@ export const AUTHOR_KIT: SiteKit = siteKit(
   {
     header: (b) => masthead(b, {
       tagline: 'Novels, readings and a journal of short pieces.',
-      links: [navLink('n2', 'About', pageLink('about')), navLink('n3', 'Events', collectionLink('events')), navLink('n4', 'Journal', collectionLink('journal')), ...underAbove(journalTopics), navLink('n5', 'Contact', pageLink('contact'))],
+      showSearch: true,
+      searchStyle: 'icon',
+      links: [
+        navLink('n2', 'About', pageLink('about')),
+        navLink('n3', 'Events', collectionLink('events')),
+        ...underAbove([navLink('hosts', 'For hosts', pageLink('for-hosts'))]),
+        navLink('n4', 'Journal', collectionLink('journal')),
+        ...underAbove(journalTopics),
+        navLink('n5', 'Contact', pageLink('contact'))
+      ],
       ctaLabel: 'The books',
       ctaLink: collectionLink('books'),
       ctaStyle: 'secondary'
     }),
     footer: (b) => colophon(b, { tagline: 'Novels, stories and essays by Mara Linden.', linksHeading: 'Books and writing', links2Heading: 'The journal', links: [
       { id: 'f1', label: 'Books', link: collectionLink('books'), column: '1' },
+      { id: 'sample', label: 'Read a sample', link: pageLink('sample'), column: '1' },
       { id: 'f2', label: 'Events', link: collectionLink('events'), column: '1' },
+      { id: 'hosts', label: 'For hosts', link: pageLink('for-hosts'), column: '1' },
       { id: 'f4', label: 'About', link: pageLink('about'), column: '1' },
       { id: 'f3', label: 'Every piece', link: collectionLink('journal'), column: '2' },
+      { id: 'search', label: 'Search', link: pageLink('search'), column: '2' },
       ...journalTopics.map((t) => ({ ...t, id: `f-${t.id}`, column: '2' }))
     ], contactHeading: 'Write', contact: [{ id: 'c1', label: 'Get in touch', link: pageLink('contact') }], legal: [] })
   }

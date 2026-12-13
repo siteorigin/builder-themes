@@ -2,7 +2,7 @@
 	"componentId": "content.steps-media",
 	"contractVersion": 1,
 	"name": "Steps with pictures",
-	"description": "A list of steps beside a picture: choosing a step opens its description and shows its own picture. Use for a process, how it works, or a product tour.",
+	"description": "Show a process, an itinerary or a product tour. Open one step at a time, with a picture beside the list or just under the text. Or show the full sequence at once.",
 	"category": "content",
 	"tags": [
 		"steps",
@@ -21,14 +21,16 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "How it works",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
 			"default": "From first call to finished project",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 180
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -69,7 +71,8 @@
 			"default": "Agree the brief at the first visit, review the drawings before work starts, and walk through the finished space at handover.",
 			"multiline": true,
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 520
 		},
 		"steps": {
 			"type": "list",
@@ -80,14 +83,17 @@
 					"type": "string",
 					"label": "Title",
 					"default": "Step",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 160,
+					"description": "A published step needs a title and either a description, a picture or a link."
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
 					"default": "Describe what happens at this step and what the client gets from it.",
 					"multiline": true,
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 900
 				},
 				"image": {
 					"type": "image",
@@ -95,6 +101,20 @@
 					"default": {
 						"assetId": null,
 						"alt": ""
+					}
+				},
+				"linkLabel": {
+					"type": "string",
+					"label": "Link label",
+					"default": "",
+					"maxLength": 80
+				},
+				"link": {
+					"type": "link",
+					"label": "Destination",
+					"default": {
+						"type": "none",
+						"target": ""
 					}
 				}
 			},
@@ -106,6 +126,11 @@
 					"image": {
 						"assetId": null,
 						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -115,6 +140,11 @@
 					"image": {
 						"assetId": null,
 						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -124,12 +154,69 @@
 					"image": {
 						"assetId": null,
 						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				}
 			],
 			"max": 8,
 			"titleField": "title",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"min": 1
+		},
+		"startStep": {
+			"type": "number",
+			"label": "Open first",
+			"default": 1,
+			"min": 1,
+			"max": 8,
+			"step": 1,
+			"group": "Display",
+			"description": "Step to show when the page opens. Numbers beyond the list open the last step."
+		},
+		"numbered": {
+			"type": "boolean",
+			"label": "Show step numbers",
+			"default": false,
+			"group": "Display"
+		},
+		"imageShape": {
+			"type": "enum",
+			"label": "Picture shape",
+			"default": "landscape",
+			"options": [
+				{
+					"value": "landscape",
+					"label": "Landscape (4:3)"
+				},
+				{
+					"value": "wide",
+					"label": "Wide (16:9)"
+				},
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "portrait",
+					"label": "Portrait (4:5)"
+				},
+				{
+					"value": "original",
+					"label": "Original"
+				}
+			],
+			"group": "Pictures"
+		},
+		"stickyPicture": {
+			"type": "boolean",
+			"label": "Keep the picture in view",
+			"default": true,
+			"group": "Pictures",
+			"description": "When the picture sits beside the list and fits on screen."
 		}
 	},
 	"copyFields": [
@@ -138,7 +225,8 @@
 		"lead",
 		"steps.title",
 		"steps.description",
-		"steps.image"
+		"steps.image",
+		"steps.linkLabel"
 	],
 	"outline": {
 		"root": {
@@ -229,10 +317,27 @@
 																	"text": {
 																		"$item": "description"
 																	}
+																},
+																{
+																	"kind": "link",
+																	"id": "stepLink",
+																	"link": {
+																		"$item": "link"
+																	},
+																	"label": {
+																		"$item": "linkLabel"
+																	},
+																	"appearance": "text",
+																	"when": {
+																		"$item": "linkLabel"
+																	}
 																}
 															]
 														}
-													]
+													],
+													"when": {
+														"$item": "title"
+													}
 												}
 											]
 										}
@@ -306,7 +411,7 @@
 					"css": "--tour-split",
 					"kind": "number",
 					"label": "Steps width",
-					"description": "How many of twelve columns the steps take beside the picture, from tablet up; the picture takes the rest.",
+					"description": "Share of the available space for the steps when every step has a picture and there is room for two columns.",
 					"min": 4,
 					"max": 8,
 					"step": 1,
@@ -355,14 +460,16 @@
 				"paddingBlock",
 				"paddingInline",
 				"minHeight"
-			]
+			],
+			"list": "steps"
 		},
 		"stepDetails": {
 			"nodeId": "stepDetails",
 			"label": "Step details",
 			"styleControls": [
 				"paddingInline"
-			]
+			],
+			"list": "steps"
 		},
 		"stepText": {
 			"nodeId": "stepText",
@@ -378,7 +485,8 @@
 			"label": "Picture in the step",
 			"styleControls": [
 				"marginBlockStart"
-			]
+			],
+			"list": "steps"
 		},
 		"stage": {
 			"nodeId": "stage",
@@ -392,7 +500,17 @@
 				"aspectRatio",
 				"radius",
 				"shadow"
-			]
+			],
+			"list": "steps"
+		},
+		"stepLink": {
+			"nodeId": "stepLink",
+			"label": "Step action",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "steps"
 		}
 	},
 	"handles": [
@@ -436,9 +554,28 @@
 				},
 				"media-first": {
 					"label": "Picture first"
+				},
+				"inline": {
+					"label": "Picture in each step"
+				},
+				"expanded": {
+					"label": "All steps open"
 				}
 			}
 		}
 	},
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"shownWhen": {
+		"steps.description": {
+			"has": [
+				"steps.title"
+			]
+		},
+		"steps.linkLabel": {
+			"has": [
+				"steps.title",
+				"steps.link"
+			]
+		}
+	}
 }

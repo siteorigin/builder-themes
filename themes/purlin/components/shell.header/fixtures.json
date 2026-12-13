@@ -699,5 +699,1210 @@
 				"target": "+15550100100"
 			}
 		}
+	},
+	"strip-long-contact": {
+		"props": {
+			"siteName": "NorthHarbourIndustrialPipework",
+			"ctaLabel": "Send us the details of your next project",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/estimate"
+			},
+			"links": [
+				{
+					"id": "n1",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Service areas",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-areas"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			],
+			"noticeLabel": "Request a site visit or a written quote",
+			"noticeLink": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			},
+			"arrangement": "strip",
+			"notice": "Harbour Bay, Eastside, North Quay and Millbrook • Monday to Friday"
+		}
+	},
+	"below-long-contact": {
+		"props": {
+			"siteName": "NorthHarbourIndustrialPipework",
+			"ctaLabel": "Send us the details of your next project",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/estimate"
+			},
+			"links": [
+				{
+					"id": "n1",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Service areas",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-areas"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			],
+			"noticeLabel": "Request a site visit or a written quote",
+			"noticeLink": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			},
+			"arrangement": "below",
+			"notice": "Harbour Bay, Eastside, North Quay and Millbrook • Monday to Friday"
+		}
+	},
+	"bar-long-contact": {
+		"props": {
+			"siteName": "NorthHarbourIndustrialPipework",
+			"ctaLabel": "Send us the details of your next project",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/estimate"
+			},
+			"links": [
+				{
+					"id": "n1",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Service areas",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-areas"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			],
+			"noticeLabel": "Request a site visit or a written quote",
+			"noticeLink": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			},
+			"arrangement": "bar",
+			"notice": "Harbour Bay, Eastside, North Quay and Millbrook • Monday to Friday"
+		}
+	},
+	"stacked-long-contact": {
+		"props": {
+			"siteName": "NorthHarbourIndustrialPipework",
+			"ctaLabel": "Send us the details of your next project",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/estimate"
+			},
+			"links": [
+				{
+					"id": "n1",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Service areas",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-areas"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			],
+			"noticeLabel": "Request a site visit or a written quote",
+			"noticeLink": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			},
+			"arrangement": "stacked",
+			"notice": "Harbour Bay, Eastside, North Quay and Millbrook • Monday to Friday"
+		}
+	},
+	"plate-long-contact": {
+		"props": {
+			"siteName": "NorthHarbourIndustrialPipework",
+			"ctaLabel": "Send us the details of your next project",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/estimate"
+			},
+			"links": [
+				{
+					"id": "n1",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Service areas",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-areas"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			],
+			"noticeLabel": "Request a site visit or a written quote",
+			"noticeLink": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			},
+			"arrangement": "plate",
+			"notice": "Harbour Bay, Eastside, North Quay and Millbrook • Monday to Friday"
+		}
+	},
+	"centered-long-contact": {
+		"props": {
+			"siteName": "NorthHarbourIndustrialPipework",
+			"ctaLabel": "Send us the details of your next project",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/estimate"
+			},
+			"links": [
+				{
+					"id": "n1",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Service areas",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-areas"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			],
+			"noticeLabel": "Request a site visit or a written quote",
+			"noticeLink": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			},
+			"arrangement": "centered",
+			"notice": "Harbour Bay, Eastside, North Quay and Millbrook • Monday to Friday"
+		}
+	},
+	"bar-with-logo": {
+		"props": {
+			"siteName": "Harbour Bay Plumbing & Heating",
+			"ctaLabel": "Request a quote",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"links": [
+				{
+					"id": "n1",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Service areas",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-areas"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			],
+			"logoSize": "large",
+			"logo": {
+				"assetId": "@media:oakline-plan-loft",
+				"alt": "Oakline Build"
+			},
+			"noticeLabel": "Call (555) 010-0142",
+			"noticeLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"arrangement": "bar",
+			"surface": "sign"
+		}
+	},
+	"plate-with-logo": {
+		"props": {
+			"siteName": "Harbour Bay Plumbing & Heating",
+			"ctaLabel": "Request a quote",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"links": [
+				{
+					"id": "n1",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Service areas",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-areas"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			],
+			"logoSize": "large",
+			"logo": {
+				"assetId": "@media:oakline-plan-loft",
+				"alt": "Oakline Build"
+			},
+			"noticeLabel": "Call (555) 010-0142",
+			"noticeLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"arrangement": "plate",
+			"surface": "sign"
+		}
+	},
+	"centered-with-logo": {
+		"props": {
+			"siteName": "Harbour Bay Plumbing & Heating",
+			"ctaLabel": "Request a quote",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"links": [
+				{
+					"id": "n1",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Service areas",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-areas"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			],
+			"logoSize": "large",
+			"logo": {
+				"assetId": "@media:oakline-plan-loft",
+				"alt": "Oakline Build"
+			},
+			"noticeLabel": "Call (555) 010-0142",
+			"noticeLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"arrangement": "centered",
+			"surface": "sign"
+		}
+	},
+	"stacked-with-logo": {
+		"props": {
+			"siteName": "Harbour Bay Plumbing & Heating",
+			"ctaLabel": "Request a quote",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"links": [
+				{
+					"id": "n1",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Service areas",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-areas"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			],
+			"logoSize": "large",
+			"logo": {
+				"assetId": "@media:oakline-plan-loft",
+				"alt": "Oakline Build"
+			},
+			"noticeLabel": "Call (555) 010-0142",
+			"noticeLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"arrangement": "stacked",
+			"surface": "sign"
+		}
+	},
+	"text-when-logo-missing": {
+		"props": {
+			"siteName": "Harbour Plumbing",
+			"logo": {
+				"assetId": null,
+				"alt": ""
+			},
+			"showSiteName": false,
+			"links": [
+				{
+					"id": "n1",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Service areas",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-areas"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			]
+		}
+	},
+	"small-mark": {
+		"props": {
+			"logo": {
+				"assetId": "@media:oakline-plan-loft",
+				"alt": "Oakline Build"
+			},
+			"showSiteName": false,
+			"logoSize": "small",
+			"siteName": "Oakline Build",
+			"links": [
+				{
+					"id": "n1",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Service areas",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-areas"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			],
+			"arrangement": "plate",
+			"noticeLabel": "Call (555) 010-0142",
+			"noticeLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			}
+		}
+	},
+	"no-visible-name": {
+		"props": {
+			"siteName": "",
+			"showSiteName": false,
+			"links": [
+				{
+					"id": "n1",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Service areas",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-areas"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			],
+			"ctaLabel": "Ask us",
+			"ctaLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"no-destinations": {
+		"props": {
+			"siteName": "Harbour Plumbing",
+			"links": [
+				{
+					"id": "a",
+					"label": "Services",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "b",
+					"label": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/unlabelled"
+					}
+				},
+				{
+					"id": "c",
+					"label": "    ",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"noticeLabel": "Call us",
+			"noticeLink": {
+				"type": "none",
+				"target": ""
+			},
+			"ctaLabel": "Write to us",
+			"ctaLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"missing-menu-label": {
+		"props": {
+			"siteName": "Harbour Plumbing",
+			"links": [
+				{
+					"id": "n1",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Service areas",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-areas"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				},
+				{
+					"id": "top",
+					"label": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				},
+				{
+					"id": "sub",
+					"label": "Previous jobs",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/jobs"
+					},
+					"sub": true
+				},
+				{
+					"id": "sub2",
+					"label": " ",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/full"
+					},
+					"sub": true
+				}
+			]
+		}
+	},
+	"forty-links": {
+		"props": {
+			"siteName": "Harbour Plumbing",
+			"links": [
+				{
+					"id": "n0",
+					"label": "Plumbing",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-0"
+					},
+					"sub": false
+				},
+				{
+					"id": "n1",
+					"label": "Visit details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-1"
+					},
+					"sub": true
+				},
+				{
+					"id": "n2",
+					"label": "Common questions",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-2"
+					},
+					"sub": true
+				},
+				{
+					"id": "n3",
+					"label": "Request a quote",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-3"
+					},
+					"sub": true
+				},
+				{
+					"id": "n4",
+					"label": "Bathrooms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-4"
+					},
+					"sub": false
+				},
+				{
+					"id": "n5",
+					"label": "Visit details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-5"
+					},
+					"sub": true
+				},
+				{
+					"id": "n6",
+					"label": "Common questions",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-6"
+					},
+					"sub": true
+				},
+				{
+					"id": "n7",
+					"label": "Request a quote",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-7"
+					},
+					"sub": true
+				},
+				{
+					"id": "n8",
+					"label": "Pipework",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-8"
+					},
+					"sub": false
+				},
+				{
+					"id": "n9",
+					"label": "Visit details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-9"
+					},
+					"sub": true
+				},
+				{
+					"id": "n10",
+					"label": "Common questions",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-10"
+					},
+					"sub": true
+				},
+				{
+					"id": "n11",
+					"label": "Request a quote",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-11"
+					},
+					"sub": true
+				},
+				{
+					"id": "n12",
+					"label": "Fixture fitting",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-12"
+					},
+					"sub": false
+				},
+				{
+					"id": "n13",
+					"label": "Visit details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-13"
+					},
+					"sub": true
+				},
+				{
+					"id": "n14",
+					"label": "Common questions",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-14"
+					},
+					"sub": true
+				},
+				{
+					"id": "n15",
+					"label": "Request a quote",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-15"
+					},
+					"sub": true
+				},
+				{
+					"id": "n16",
+					"label": "Maintenance",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-16"
+					},
+					"sub": false
+				},
+				{
+					"id": "n17",
+					"label": "Visit details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-17"
+					},
+					"sub": true
+				},
+				{
+					"id": "n18",
+					"label": "Common questions",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-18"
+					},
+					"sub": true
+				},
+				{
+					"id": "n19",
+					"label": "Request a quote",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-19"
+					},
+					"sub": true
+				},
+				{
+					"id": "n20",
+					"label": "Repairs",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-20"
+					},
+					"sub": false
+				},
+				{
+					"id": "n21",
+					"label": "Visit details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-21"
+					},
+					"sub": true
+				},
+				{
+					"id": "n22",
+					"label": "Common questions",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-22"
+					},
+					"sub": true
+				},
+				{
+					"id": "n23",
+					"label": "Request a quote",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-23"
+					},
+					"sub": true
+				},
+				{
+					"id": "n24",
+					"label": "Areas",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-24"
+					},
+					"sub": false
+				},
+				{
+					"id": "n25",
+					"label": "Visit details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-25"
+					},
+					"sub": true
+				},
+				{
+					"id": "n26",
+					"label": "Common questions",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-26"
+					},
+					"sub": true
+				},
+				{
+					"id": "n27",
+					"label": "Request a quote",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-27"
+					},
+					"sub": true
+				},
+				{
+					"id": "n28",
+					"label": "Example jobs",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-28"
+					},
+					"sub": false
+				},
+				{
+					"id": "n29",
+					"label": "Visit details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-29"
+					},
+					"sub": true
+				},
+				{
+					"id": "n30",
+					"label": "Common questions",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-30"
+					},
+					"sub": true
+				},
+				{
+					"id": "n31",
+					"label": "Request a quote",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-31"
+					},
+					"sub": true
+				},
+				{
+					"id": "n32",
+					"label": "Questions",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-32"
+					},
+					"sub": false
+				},
+				{
+					"id": "n33",
+					"label": "Visit details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-33"
+					},
+					"sub": true
+				},
+				{
+					"id": "n34",
+					"label": "Common questions",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-34"
+					},
+					"sub": true
+				},
+				{
+					"id": "n35",
+					"label": "Request a quote",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-35"
+					},
+					"sub": true
+				},
+				{
+					"id": "n36",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-36"
+					},
+					"sub": false
+				},
+				{
+					"id": "n37",
+					"label": "Visit details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-37"
+					},
+					"sub": true
+				},
+				{
+					"id": "n38",
+					"label": "Common questions",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-38"
+					},
+					"sub": true
+				},
+				{
+					"id": "n39",
+					"label": "Request a quote",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-39"
+					},
+					"sub": true
+				}
+			],
+			"ctaLabel": "Request a quote",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"noticeLabel": "Call (555) 010-0142",
+			"noticeLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"arrangement": "below",
+			"notice": "Mon to Fri, 7:30 to 17:00"
+		}
+	},
+	"rtl-call": {
+		"lang": "ar",
+		"props": {
+			"siteName": "سباكة الميناء",
+			"links": [
+				{
+					"id": "s",
+					"label": "الخدمات",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "q",
+					"label": "تركيب أنابيب جديدة",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/pipes"
+					},
+					"sub": true
+				},
+				{
+					"id": "a",
+					"label": "عن الشركة",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			],
+			"ctaLabel": "اطلب عرض سعر",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"notice": "من الإثنين إلى الجمعة",
+			"noticeLabel": "اتصل بنا",
+			"noticeLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"surface": "inverse"
+		}
+	},
+	"outline-at-home": {
+		"props": {
+			"ctaLabel": "Request a quote",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"ctaStyle": "home-secondary",
+			"noticeLabel": "Call (555) 010-0142",
+			"noticeLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"arrangement": "bar",
+			"surface": "sign",
+			"siteName": "Harbour Plumbing",
+			"links": [
+				{
+					"id": "n1",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Service areas",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-areas"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			]
+		}
+	},
+	"surface-menu": {
+		"props": {
+			"links": [
+				{
+					"id": "n1",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "First service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/first"
+					},
+					"sub": true
+				},
+				{
+					"id": "n4",
+					"label": "Second service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/second"
+					},
+					"sub": true
+				},
+				{
+					"id": "n5",
+					"label": "Third service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/third"
+					},
+					"sub": true
+				},
+				{
+					"id": "n6",
+					"label": "Work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				},
+				{
+					"id": "n7",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			],
+			"ctaLabel": "Main action",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/action"
+			},
+			"surface": "surface",
+			"siteName": "Harbour Plumbing",
+			"showSearch": true
+		}
 	}
 }

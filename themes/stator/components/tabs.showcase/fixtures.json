@@ -1396,8 +1396,12 @@
 						"target": "https://example.com/product/plans"
 					},
 					"image": {
-						"assetId": "@media:taskline-board",
-						"alt": "The Taskline board"
+						"assetId": "@media:taskline-board-tab",
+						"alt": "Tasks on the board"
+					},
+					"imagePhone": {
+						"assetId": "@media:taskline-board-phone",
+						"alt": "This week on the board"
 					}
 				},
 				{
@@ -1422,8 +1426,12 @@
 						"target": "https://example.com/product/reviews"
 					},
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:taskline-review-tab",
+						"alt": "Review queue"
+					},
+					"imagePhone": {
+						"assetId": "@media:taskline-review-phone",
+						"alt": "A request for review"
 					}
 				},
 				{
@@ -1448,8 +1456,12 @@
 						"target": "https://example.com/product/timeline"
 					},
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:taskline-timeline-tab",
+						"alt": "Timeline"
+					},
+					"imagePhone": {
+						"assetId": "@media:taskline-timeline-phone",
+						"alt": "The next two tasks"
 					}
 				},
 				{
@@ -1474,8 +1486,12 @@
 						"target": "https://example.com/product/inbox"
 					},
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:taskline-weekly-tab",
+						"alt": "Weekly totals"
+					},
+					"imagePhone": {
+						"assetId": "@media:taskline-weekly-focus",
+						"alt": "The week at a glance"
 					}
 				}
 			]
@@ -1513,6 +1529,971 @@
 					"var:captionTitleShare": 6
 				}
 			}
+		}
+	},
+	"product-tour": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Plans",
+					"summary": "Tasks, owners and dates",
+					"icon": "clipboard-list",
+					"heading": "Every task has an owner and a date",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Build a plan from tasks and read it as a board, a list or a timeline. Moving a task updates every view."
+								}
+							]
+						}
+					],
+					"actionLabel": "Explore plans",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/plans"
+					},
+					"image": {
+						"assetId": "@media:taskline-board-tab",
+						"alt": "Tasks on the board"
+					},
+					"imagePhone": {
+						"assetId": "@media:taskline-board-phone",
+						"alt": "This week on the board"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Reviews",
+					"summary": "Feedback on the task itself",
+					"icon": "clipboard-check",
+					"heading": "Reviews stay with the work",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Request a review, comment in place and approve from your inbox. The history stays on the task."
+								}
+							]
+						}
+					],
+					"actionLabel": "How reviews work",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/reviews"
+					},
+					"image": {
+						"assetId": "@media:taskline-review-tab",
+						"alt": "Review queue"
+					},
+					"imagePhone": {
+						"assetId": "@media:taskline-review-phone",
+						"alt": "A request for review"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Timeline",
+					"summary": "Dates across the whole plan",
+					"icon": "calendar-days",
+					"heading": "See the plan as dates",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Move a deadline and see what else it touches before you commit to the change."
+								}
+							]
+						}
+					],
+					"actionLabel": "About the timeline",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/timeline"
+					},
+					"image": {
+						"assetId": "@media:taskline-timeline-tab",
+						"alt": "Timeline"
+					},
+					"imagePhone": {
+						"assetId": "@media:taskline-timeline-phone",
+						"alt": "The next two tasks"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Inbox",
+					"summary": "What needs you today",
+					"icon": "inbox",
+					"heading": "One list for what needs you",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Mentions, reviews and due dates arrive in a single inbox, newest first."
+								}
+							]
+						}
+					],
+					"actionLabel": "Inbox settings",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/inbox"
+					},
+					"image": {
+						"assetId": "@media:taskline-weekly-tab",
+						"alt": "Weekly totals"
+					},
+					"imagePhone": {
+						"assetId": "@media:taskline-weekly-focus",
+						"alt": "The week at a glance"
+					}
+				}
+			],
+			"headingLevel": "h1",
+			"phoneTabs": "row"
+		},
+		"variants": {
+			"tone": "stage",
+			"layout": "wide"
+		}
+	},
+	"last-first": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Plans",
+					"summary": "Tasks, owners and dates",
+					"icon": "clipboard-list",
+					"heading": "Every task has an owner and a date",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Build a plan from tasks and read it as a board, a list or a timeline. Moving a task updates every view."
+								}
+							]
+						}
+					],
+					"actionLabel": "Explore plans",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/plans"
+					},
+					"image": {
+						"assetId": "@media:taskline-board-tab",
+						"alt": "Tasks on the board"
+					},
+					"imagePhone": {
+						"assetId": "@media:taskline-board-phone",
+						"alt": "This week on the board"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Reviews",
+					"summary": "Feedback on the task itself",
+					"icon": "clipboard-check",
+					"heading": "Reviews stay with the work",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Request a review, comment in place and approve from your inbox. The history stays on the task."
+								}
+							]
+						}
+					],
+					"actionLabel": "How reviews work",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/reviews"
+					},
+					"image": {
+						"assetId": "@media:taskline-review-tab",
+						"alt": "Review queue"
+					},
+					"imagePhone": {
+						"assetId": "@media:taskline-review-phone",
+						"alt": "A request for review"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Timeline",
+					"summary": "Dates across the whole plan",
+					"icon": "calendar-days",
+					"heading": "See the plan as dates",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Move a deadline and see what else it touches before you commit to the change."
+								}
+							]
+						}
+					],
+					"actionLabel": "About the timeline",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/timeline"
+					},
+					"image": {
+						"assetId": "@media:taskline-timeline-tab",
+						"alt": "Timeline"
+					},
+					"imagePhone": {
+						"assetId": "@media:taskline-timeline-phone",
+						"alt": "The next two tasks"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Inbox",
+					"summary": "What needs you today",
+					"icon": "inbox",
+					"heading": "One list for what needs you",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Mentions, reviews and due dates arrive in a single inbox, newest first."
+								}
+							]
+						}
+					],
+					"actionLabel": "Inbox settings",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/inbox"
+					},
+					"image": {
+						"assetId": "@media:taskline-weekly-tab",
+						"alt": "Weekly totals"
+					},
+					"imagePhone": {
+						"assetId": "@media:taskline-weekly-focus",
+						"alt": "The week at a glance"
+					}
+				}
+			],
+			"initialTab": 6
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"phone-only": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Plans",
+					"summary": "Tasks, owners and dates",
+					"icon": "clipboard-list",
+					"heading": "Every task has an owner and a date",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Build a plan from tasks and read it as a board, a list or a timeline. Moving a task updates every view."
+								}
+							]
+						}
+					],
+					"actionLabel": "Explore plans",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/plans"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"imagePhone": {
+						"assetId": "@media:taskline-board-phone",
+						"alt": "This week on the board"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Timeline",
+					"summary": "Dates across the whole plan",
+					"icon": "calendar-days",
+					"heading": "See the plan as dates",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Move a deadline and see what else it touches before you commit to the change."
+								}
+							]
+						}
+					],
+					"actionLabel": "About the timeline",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/timeline"
+					},
+					"image": {
+						"assetId": "@media:taskline-timeline-tab",
+						"alt": "Timeline"
+					},
+					"imagePhone": {
+						"assetId": "@media:taskline-timeline-phone",
+						"alt": "The next two tasks"
+					}
+				}
+			],
+			"pictureFit": "contain",
+			"stageRings": "off"
+		},
+		"variants": {
+			"tone": "stage",
+			"layout": "wide"
+		}
+	},
+	"stage-long-caption": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-3",
+					"label": "Timeline",
+					"summary": "Dates across the whole plan",
+					"icon": "calendar-days",
+					"heading": "A schedule shared across two departments and all of their projects",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Every task has one owner. Filter the list by person to see where work is waiting. When a task needs approval it appears in the reviewer’s inbox as well as the owner’s plan."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Say what should change on the task. Everyone sees the latest version and the note together. After the review, move the task into the next column. The summary updates too."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "At the end of the week, choose the projects to include in a summary and send it to the team."
+								}
+							]
+						}
+					],
+					"actionLabel": "About the timeline",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/timeline"
+					},
+					"image": {
+						"assetId": "@media:taskline-timeline-tab",
+						"alt": "Timeline"
+					},
+					"imagePhone": {
+						"assetId": "@media:taskline-timeline-phone",
+						"alt": "The next two tasks"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Inbox",
+					"summary": "What needs you today",
+					"icon": "inbox",
+					"heading": "One list for what needs you",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Mentions, reviews and due dates arrive in a single inbox, newest first."
+								}
+							]
+						}
+					],
+					"actionLabel": "Inbox settings",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/inbox"
+					},
+					"image": {
+						"assetId": "@media:taskline-weekly-tab",
+						"alt": "Weekly totals"
+					},
+					"imagePhone": {
+						"assetId": "@media:taskline-weekly-focus",
+						"alt": "The week at a glance"
+					}
+				}
+			],
+			"stageRings": "center"
+		},
+		"variants": {
+			"tone": "stage",
+			"layout": "wide"
+		}
+	},
+	"mixed": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Plans",
+					"summary": "Tasks, owners and dates",
+					"icon": "clipboard-list",
+					"heading": "Every task has an owner and a date",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Build a plan from tasks and read it as a board, a list or a timeline. Moving a task updates every view."
+								}
+							]
+						}
+					],
+					"actionLabel": "Explore plans",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/plans"
+					},
+					"image": {
+						"assetId": "@media:taskline-board-tab",
+						"alt": "Tasks on the board"
+					},
+					"imagePhone": {
+						"assetId": "@media:taskline-board-phone",
+						"alt": "This week on the board"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Reviews",
+					"summary": "Feedback on the task itself",
+					"icon": "clipboard-check",
+					"heading": "Reviews stay with the work",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Request a review, comment in place and approve from your inbox. The history stays on the task."
+								}
+							]
+						}
+					],
+					"actionLabel": "How reviews work",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/reviews"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"imagePhone": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Timeline",
+					"summary": "Dates across the whole plan",
+					"icon": "calendar-days",
+					"heading": "",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Move a deadline and see what else it touches before you commit to the change."
+								}
+							]
+						}
+					],
+					"actionLabel": "About the timeline",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:taskline-timeline-tab",
+						"alt": "Timeline"
+					},
+					"imagePhone": {
+						"assetId": "@media:taskline-timeline-phone",
+						"alt": "The next two tasks"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Inbox",
+					"summary": "What needs you today",
+					"icon": "inbox",
+					"heading": "",
+					"copy": [],
+					"actionLabel": "Inbox settings",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:taskline-weekly-tab",
+						"alt": "Weekly totals"
+					},
+					"imagePhone": {
+						"assetId": "@media:taskline-weekly-focus",
+						"alt": "The week at a glance"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "stage",
+			"layout": "wide"
+		}
+	},
+	"long-labels": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Plans 1",
+					"summary": "Tasks, owners and dates",
+					"icon": "clipboard-list",
+					"heading": "Every task has an owner and a date",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Build a plan from tasks and read it as a board, a list or a timeline. Moving a task updates every view."
+								}
+							]
+						}
+					],
+					"actionLabel": "Explore plans",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/plans"
+					},
+					"image": {
+						"assetId": "@media:taskline-board-tab",
+						"alt": "Tasks on the board"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Reviews 1",
+					"summary": "Feedback on the task itself",
+					"icon": "clipboard-check",
+					"heading": "Reviews stay with the work",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Request a review, comment in place and approve from your inbox. The history stays on the task."
+								}
+							]
+						}
+					],
+					"actionLabel": "How reviews work",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/reviews"
+					},
+					"image": {
+						"assetId": "@media:taskline-review-tab",
+						"alt": "Review queue"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "AssignmentAndReviewStatusForTasksInTheFirstMilestone",
+					"summary": "Dates across the whole plan",
+					"icon": "calendar-days",
+					"heading": "See the plan as dates",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Move a deadline and see what else it touches before you commit to the change."
+								}
+							]
+						}
+					],
+					"actionLabel": "About the timeline",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/timeline"
+					},
+					"image": {
+						"assetId": "@media:taskline-timeline-tab",
+						"alt": "Timeline"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Inbox 1",
+					"summary": "ReassessmentReassessmentReassessmentReassessmentReassessmentReassessmentReassessmentReassessmentReassessmentReassessmentReassessmentReassessmentReassessmentReassessmentReassessment",
+					"icon": "inbox",
+					"heading": "One list for what needs you",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Mentions, reviews and due dates arrive in a single inbox, newest first."
+								}
+							]
+						}
+					],
+					"actionLabel": "Inbox settings",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/inbox"
+					},
+					"image": {
+						"assetId": "@media:taskline-weekly-tab",
+						"alt": "Weekly totals"
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Plans 2",
+					"summary": "Tasks, owners and dates",
+					"icon": "clipboard-list",
+					"heading": "Every task has an owner and a date",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Build a plan from tasks and read it as a board, a list or a timeline. Moving a task updates every view."
+								}
+							]
+						}
+					],
+					"actionLabel": "Explore plans",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/plans"
+					},
+					"image": {
+						"assetId": "@media:taskline-board-tab",
+						"alt": "Tasks on the board"
+					}
+				},
+				{
+					"id": "item-6",
+					"label": "Reviews 2",
+					"summary": "Feedback on the task itself",
+					"icon": "clipboard-check",
+					"heading": "Reviews stay with the work",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Request a review, comment in place and approve from your inbox. The history stays on the task."
+								}
+							]
+						}
+					],
+					"actionLabel": "How reviews work",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/reviews"
+					},
+					"image": {
+						"assetId": "@media:taskline-review-tab",
+						"alt": "Review queue"
+					}
+				}
+			],
+			"phoneTabs": "row",
+			"pictureFit": "contain"
+		},
+		"variants": {
+			"tone": "stage",
+			"layout": "wide"
+		}
+	},
+	"missing-labels": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "",
+					"summary": "Tasks, owners and dates",
+					"icon": "clipboard-list",
+					"heading": "Every task has an owner and a date",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Build a plan from tasks and read it as a board, a list or a timeline. Moving a task updates every view."
+								}
+							]
+						}
+					],
+					"actionLabel": "Explore plans",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:taskline-board-tab",
+						"alt": "Tasks on the board"
+					},
+					"imagePhone": {
+						"assetId": "@media:taskline-board-phone",
+						"alt": "This week on the board"
+					}
+				},
+				{
+					"id": "empty",
+					"label": "",
+					"summary": "",
+					"icon": "clipboard-list",
+					"heading": "",
+					"copy": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"imagePhone": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "",
+					"summary": "What needs you today",
+					"icon": "inbox",
+					"heading": "",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Mentions, reviews and due dates arrive in a single inbox, newest first."
+								}
+							]
+						}
+					],
+					"actionLabel": "Inbox settings",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/inbox"
+					},
+					"image": {
+						"assetId": "@media:taskline-weekly-tab",
+						"alt": "Weekly totals"
+					},
+					"imagePhone": {
+						"assetId": "@media:taskline-weekly-focus",
+						"alt": "The week at a glance"
+					}
+				}
+			],
+			"initialTab": 3
+		}
+	},
+	"supporting-copy-only": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Plans",
+					"summary": "Tasks, owners and dates",
+					"icon": "clipboard-list",
+					"heading": "",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Build a plan from tasks and read it as a board, a list or a timeline. Moving a task updates every view."
+								}
+							]
+						}
+					],
+					"actionLabel": "Explore plans",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Reviews",
+					"summary": "Feedback on the task itself",
+					"icon": "clipboard-check",
+					"heading": "Reviews stay with the work",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Request a review, comment in place and approve from your inbox. The history stays on the task."
+								}
+							]
+						}
+					],
+					"actionLabel": "How reviews work",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/reviews"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "stage",
+			"layout": "wide"
+		}
+	},
+	"rtl-tour": {
+		"lang": "ar",
+		"props": {
+			"heading": "شاهد تاسكلاين في العمل",
+			"lead": "اختر جزءا من المنتج.",
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "خطط",
+					"summary": "ملخص قصير",
+					"icon": "clipboard-list",
+					"heading": "عنوان اللوحة",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "وصف قصير لهذا الجزء."
+								}
+							]
+						}
+					],
+					"actionLabel": "اقرأ المزيد",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/plans"
+					},
+					"image": {
+						"assetId": "@media:taskline-board-tab",
+						"alt": "Tasks on the board"
+					},
+					"imagePhone": {
+						"assetId": "@media:taskline-board-phone",
+						"alt": "This week on the board"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "مراجعات",
+					"summary": "ملخص قصير",
+					"icon": "clipboard-check",
+					"heading": "عنوان اللوحة",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "وصف قصير لهذا الجزء."
+								}
+							]
+						}
+					],
+					"actionLabel": "اقرأ المزيد",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/reviews"
+					},
+					"image": {
+						"assetId": "@media:taskline-review-tab",
+						"alt": "Review queue"
+					},
+					"imagePhone": {
+						"assetId": "@media:taskline-review-phone",
+						"alt": "A request for review"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "جدول زمني",
+					"summary": "ملخص قصير",
+					"icon": "calendar-days",
+					"heading": "عنوان اللوحة",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "وصف قصير لهذا الجزء."
+								}
+							]
+						}
+					],
+					"actionLabel": "اقرأ المزيد",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/timeline"
+					},
+					"image": {
+						"assetId": "@media:taskline-timeline-tab",
+						"alt": "Timeline"
+					},
+					"imagePhone": {
+						"assetId": "@media:taskline-timeline-phone",
+						"alt": "The next two tasks"
+					}
+				}
+			],
+			"eyebrow": "المنتج",
+			"phoneTabs": "row"
+		},
+		"variants": {
+			"tone": "stage",
+			"layout": "wide"
 		}
 	}
 }

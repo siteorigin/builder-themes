@@ -2,7 +2,7 @@
 	"componentId": "content.media",
 	"contractVersion": 1,
 	"name": "Content with image",
-	"description": "A heading, text, an optional list of check-marked points and up to two actions beside a large image, the image placed first or last.",
+	"description": "A picture beside a heading, text, checked points and two optional actions. Keep a cover whole or crop to a frame. Without a picture the heading faces the copy.",
 	"category": "content",
 	"tags": [
 		"image",
@@ -120,6 +120,14 @@
 			},
 			"group": "Media"
 		},
+		"caption": {
+			"type": "string",
+			"label": "Picture caption",
+			"default": "",
+			"group": "Media",
+			"multiline": true,
+			"description": "A credit or context for the picture. Hidden when the picture is missing."
+		},
 		"actionLabel": {
 			"type": "string",
 			"label": "Button label",
@@ -156,6 +164,7 @@
 		"heading",
 		"body",
 		"image",
+		"caption",
 		"points.text",
 		"actionLabel",
 		"linkLabel"
@@ -262,6 +271,17 @@
 									}
 								}
 							]
+						},
+						{
+							"kind": "text",
+							"id": "caption",
+							"tag": "p",
+							"text": {
+								"$prop": "caption"
+							},
+							"when": {
+								"$prop": "image"
+							}
 						}
 					]
 				}
@@ -289,7 +309,7 @@
 					"css": "--media-split",
 					"kind": "number",
 					"label": "Picture width",
-					"description": "How many of twelve parts of the width the picture takes beside the words, from desktop up; the words take the rest.",
+					"description": "Share of the row for the picture on large screens, in twelfths.",
 					"min": 5,
 					"max": 8,
 					"step": 1,
@@ -343,7 +363,7 @@
 			"nodeId": "points",
 			"label": "Points",
 			"styleControls": [
-				"gap",
+				"rowGap",
 				"textStyle",
 				"color"
 			]
@@ -358,7 +378,7 @@
 		},
 		"frame": {
 			"nodeId": "frame",
-			"label": "Image frame",
+			"label": "Picture and caption",
 			"styleControls": [
 				"background",
 				"border",
@@ -370,10 +390,13 @@
 		},
 		"media": {
 			"nodeId": "media",
-			"label": "Image",
+			"label": "Picture",
 			"styleControls": [
-				"aspectRatio",
-				"radius"
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			]
 		},
 		"action": {
@@ -421,6 +444,32 @@
 			"styleControls": [
 				"gap"
 			]
+		},
+		"crop": {
+			"nodeId": "crop",
+			"label": "Picture frame",
+			"styleControls": [
+				"aspectRatio",
+				"radius"
+			]
+		},
+		"pointText": {
+			"nodeId": "pointText",
+			"label": "Point",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "points"
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Picture caption",
+			"styleControls": [
+				"maxWidth",
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"handles": [
@@ -466,6 +515,62 @@
 					"label": "Image last"
 				}
 			}
+		},
+		"shape": {
+			"label": "Picture shape",
+			"prop": "variant_shape",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Landscape"
+				},
+				"square": {
+					"label": "Square"
+				},
+				"portrait": {
+					"label": "Portrait"
+				},
+				"wide": {
+					"label": "Wide"
+				},
+				"original": {
+					"label": "Original proportions"
+				}
+			}
+		}
+	},
+	"clippedPictures": [
+		"media"
+	],
+	"shownWhen": {
+		"actionLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"content",
+					"copy",
+					"actions",
+					"action"
+				]
+			]
+		},
+		"linkLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"content",
+					"copy",
+					"actions",
+					"link"
+				]
+			]
+		},
+		"caption": {
+			"has": [
+				"image"
+			]
 		}
 	}
 }

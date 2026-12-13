@@ -1,4 +1,18 @@
 {
+	"with-source": {
+		"props": {
+			"name": "Volunteer",
+			"role": "Garden days",
+			"initials": "ME",
+			"quote": "A volunteer’s own words about a first morning in the community garden.",
+			"sourceLabel": "Garden notebook",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.org/garden-notes"
+			},
+			"disclosure": "From a conversation at the hall."
+		}
+	},
 	"long-copy": {
 		"props": {
 			"quote": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
@@ -25,7 +39,7 @@
 	},
 	"every-control": {
 		"overrides": {
-			"portrait": {
+			"frame": {
 				"base": {
 					"width": "128px",
 					"aspectRatio": "3 / 4"
@@ -36,7 +50,9 @@
 			"portrait": {
 				"assetId": "@media:conference-speaker-elena",
 				"alt": "Elena Voss"
-			}
+			},
+			"name": "Elena Voss",
+			"role": "Speaker"
 		}
 	},
 	"portrait": {
@@ -44,7 +60,71 @@
 			"portrait": {
 				"assetId": "@media:conference-speaker-elena",
 				"alt": "Elena Voss"
+			},
+			"name": "Elena Voss",
+			"role": "Speaker"
+		}
+	},
+	"printed-source": {
+		"props": {
+			"name": "Volunteer",
+			"role": "Garden days",
+			"initials": "ME",
+			"quote": "A volunteer’s own words about a first morning in the community garden.",
+			"sourceLabel": "Garden notebook",
+			"sourceLink": {
+				"type": "none",
+				"target": ""
+			},
+			"disclosure": "From a conversation at the hall."
+		}
+	},
+	"no-words": {
+		"props": {
+			"name": "Volunteer",
+			"role": "Garden days",
+			"initials": "ME",
+			"quote": "",
+			"sourceLabel": "Garden notebook",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.org/garden-notes"
+			},
+			"disclosure": "From a conversation at the hall."
+		}
+	},
+	"full-initials": {
+		"props": {
+			"name": "Volunteer",
+			"role": "Garden days",
+			"initials": "MLJKTRSQ",
+			"quote": "A volunteer’s own words about a first morning in the community garden.",
+			"sourceLabel": "Garden notebook",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.org/garden-notes"
+			},
+			"disclosure": "From a conversation at the hall."
+		},
+		"variants": {
+			"size": "featured"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"quote": "كلمات أحد المتطوعين عن يومه الأول في الحديقة.",
+			"role": "الحديقة",
+			"name": "متطوع",
+			"initials": "مس",
+			"sourceLabel": "ملاحظات الحديقة",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.org/garden-notes"
 			}
+		},
+		"variants": {
+			"tone": "inverse"
 		}
 	}
 }

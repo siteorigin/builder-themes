@@ -1,8 +1,8 @@
 {
 	"componentId": "blog.posts",
 	"contractVersion": 1,
-	"name": "Posts",
-	"description": "The newest entries of a collection (the blog unless you choose another), filled in automatically, in the layout you choose: Standard, Image left, Image right, Alternating, Grid, Masonry, Featured first or Text only. Each entry shows its title (its link) and, as you choose, its featured image, categories, date, author, excerpt and a Read more cue. Choose a category or tag, and how many to show. Use for a “Latest articles” strip, a list of recent posts, a blog index or “Related posts”. Drafts are left out; on a post’s own page that post is left out, so it works as “Related posts”.",
+	"name": "Article feed",
+	"description": "Show the latest guides, stories or news. Filter by category or tag, set a limit and link to the archive. Choose pages to show while the feed is empty.",
 	"category": "content",
 	"tags": [
 		"blog",
@@ -30,19 +30,24 @@
 		"archive",
 		"masonry",
 		"featured first",
-		"text only"
+		"text only",
+		"guide",
+		"workroom",
+		"retail"
 	],
 	"icon": "layout-grid",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 60
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Latest articles"
+			"default": "From the journal",
+			"maxLength": 158
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -80,7 +85,8 @@
 			"type": "string",
 			"label": "Supporting text",
 			"default": "",
-			"multiline": true
+			"multiline": true,
+			"maxLength": 440
 		},
 		"collection": {
 			"type": "string",
@@ -130,8 +136,45 @@
 					"label": "Four"
 				}
 			],
-			"description": "How many columns on a wide screen, for Grid, Masonry and Featured first. Fewer where the section is narrow.",
-			"group": "Layout options"
+			"description": "Maximum on a wide screen. A short row can use fewer columns.",
+			"group": "Layout options",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "text"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "standard"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "alternating"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "image-left"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "image-right"
+					}
+				}
+			]
 		},
 		"imageShape": {
 			"type": "enum",
@@ -161,10 +204,30 @@
 				{
 					"value": "3/4",
 					"label": "Portrait (3:4)"
+				},
+				{
+					"value": "4/5",
+					"label": "Shelf (4:5)"
 				}
 			],
-			"description": "The shape every featured image is cropped to. Layout default: wide for Standard, landscape for the others. Masonry keeps each picture's own shape, and Text only shows none.",
-			"group": "Layout options"
+			"description": "Wide for Standard, portrait on the shelf and landscape elsewhere. Masonry keeps the original proportions.",
+			"group": "Layout options",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "text"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "masonry"
+					}
+				}
+			]
 		},
 		"showExcerpt": {
 			"type": "boolean",
@@ -201,7 +264,17 @@
 			"type": "string",
 			"label": "Read more wording",
 			"default": "Read more",
-			"group": "Each entry shows"
+			"group": "Each entry shows",
+			"maxLength": 58,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showReadMore",
+						"equals": true
+					}
+				}
+			]
 		},
 		"items": {
 			"type": "list",
@@ -261,13 +334,76 @@
 			"titleField": "title",
 			"min": 0,
 			"feed": "entries"
+		},
+		"fallback": {
+			"type": "list",
+			"label": "Pages if the feed is empty",
+			"itemLabel": "Page",
+			"group": "Entries shown",
+			"description": "Optional. A published entry in this feed takes the place of these links.",
+			"min": 0,
+			"max": 24,
+			"default": [],
+			"titleField": "title",
+			"fields": {
+				"pageLink": {
+					"type": "link",
+					"label": "Page",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				"title": {
+					"type": "string",
+					"label": "Title",
+					"default": "",
+					"maxLength": 180
+				},
+				"image": {
+					"type": "image",
+					"label": "Featured image",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				"excerpt": {
+					"type": "string",
+					"label": "Excerpt",
+					"default": "",
+					"multiline": true,
+					"maxLength": 490
+				}
+			},
+			"pageTeaser": {
+				"link": "pageLink",
+				"title": "title",
+				"description": "excerpt",
+				"image": "image"
+			}
+		},
+		"archiveLabel": {
+			"type": "string",
+			"label": "Archive link label",
+			"default": "",
+			"maxLength": 80
+		},
+		"archiveLink": {
+			"type": "link",
+			"label": "Archive link",
+			"default": {
+				"type": "none",
+				"target": ""
+			}
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
 		"lead",
-		"readMoreLabel"
+		"readMoreLabel",
+		"archiveLabel"
 	],
 	"outline": {
 		"root": {
@@ -364,7 +500,8 @@
 																	"label": {
 																		"$item": "title"
 																	},
-																	"appearance": "plain"
+																	"appearance": "plain",
+																	"itemHeading": true
 																},
 																{
 																	"kind": "element",
@@ -413,8 +550,65 @@
 											]
 										}
 									]
+								},
+								{
+									"kind": "repeat",
+									"id": "md-fallback",
+									"list": "fallback",
+									"unless": {
+										"$prop": "items"
+									},
+									"children": [
+										{
+											"kind": "element",
+											"id": "md-page",
+											"tag": "li",
+											"when": {
+												"$item": "pageLink"
+											},
+											"children": [
+												{
+													"kind": "link",
+													"id": "md-title",
+													"link": {
+														"$item": "pageLink"
+													},
+													"label": {
+														"$item": "title"
+													},
+													"appearance": "plain",
+													"itemHeading": true
+												},
+												{
+													"kind": "text",
+													"id": "md-excerpt",
+													"tag": "p",
+													"text": {
+														"$item": "excerpt"
+													},
+													"when": {
+														"$prop": "showExcerpt"
+													}
+												}
+											]
+										}
+									]
 								}
 							]
+						},
+						{
+							"kind": "link",
+							"id": "archive",
+							"link": {
+								"$prop": "archiveLink"
+							},
+							"label": {
+								"$prop": "archiveLabel"
+							},
+							"appearance": "text",
+							"when": {
+								"$prop": "archiveLink"
+							}
 						}
 					]
 				}
@@ -428,7 +622,9 @@
 			"styleControls": [
 				"paddingBlock",
 				"background",
-				"minHeight"
+				"minHeight",
+				"color",
+				"hidden"
 			]
 		},
 		"container": {
@@ -654,7 +850,9 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"objectFit",
+				"objectPosition"
 			]
 		},
 		"cardBody": {
@@ -701,6 +899,23 @@
 		"cardReadMore": {
 			"nodeId": "cardReadMore",
 			"label": "Read more",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"archive": {
+			"nodeId": "archive",
+			"label": "Archive link",
 			"styleControls": [
 				"textStyle",
 				"color"
@@ -778,8 +993,21 @@
 				},
 				"text": {
 					"label": "Text only"
+				},
+				"shelf": {
+					"label": "Picture shelf"
 				}
 			}
 		}
-	}
+	},
+	"shownWhen": {
+		"archiveLabel": {
+			"has": [
+				"archiveLink"
+			]
+		}
+	},
+	"clippedPictures": [
+		"cardImage"
+	]
 }

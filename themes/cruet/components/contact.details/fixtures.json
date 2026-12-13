@@ -48,13 +48,13 @@
 			"actionLabel": "",
 			"items": [
 				{
-					"id": "a",
-					"icon": "phone",
+					"id": "detail-2",
 					"label": "Phone",
-					"value": "+1 555 0134",
+					"value": "+1 555 0142",
+					"icon": "phone",
 					"link": {
 						"type": "tel",
-						"target": "+15550134"
+						"target": "+15550142"
 					}
 				}
 			]
@@ -83,6 +83,7 @@
 		}
 	},
 	"rtl": {
+		"lang": "ar",
 		"props": {
 			"heading": "زورونا أو اتصلوا بنا",
 			"eyebrow": "",
@@ -152,6 +153,380 @@
 					"width": "3.5rem"
 				}
 			}
+		}
+	},
+	"full-list": {
+		"props": {
+			"items": [
+				{
+					"id": "detail-1",
+					"label": "Address",
+					"value": "14 Juniper Lane, Harbour Quarter",
+					"icon": "map-pin",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "detail-2",
+					"label": "Phone",
+					"value": "+1 555 0142",
+					"icon": "phone",
+					"link": {
+						"type": "tel",
+						"target": "+15550142"
+					}
+				},
+				{
+					"id": "detail-3",
+					"label": "Email",
+					"value": "hello@example.com",
+					"icon": "mail",
+					"link": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "detail-4",
+					"label": "Dinner",
+					"value": "Tuesday to Sunday, from 5 pm",
+					"icon": "clock",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "detail-5",
+					"label": "Weekend lunch",
+					"value": "Saturday and Sunday, noon to 3 pm",
+					"icon": "sun",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "detail-6",
+					"label": "Kitchen",
+					"value": "Dinner orders until 9 pm",
+					"icon": "utensils",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "detail-7",
+					"label": "Entrance",
+					"value": "Step-free from Dock Street",
+					"icon": "door-open",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "detail-8",
+					"label": "Deliveries",
+					"value": "Use the green door in the courtyard",
+					"icon": "truck",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:labelWidth": 12
+				}
+			}
+		}
+	},
+	"no-methods": {
+		"props": {
+			"items": [],
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"actionLabel": "Call the restaurant",
+			"actionLink": {
+				"type": "tel",
+				"target": "+15550142"
+			}
+		}
+	},
+	"columns-full": {
+		"variants": {
+			"layout": "columns",
+			"tone": "muted"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "detail-1",
+					"label": "Address",
+					"value": "14 Juniper Lane, Harbour Quarter",
+					"icon": "map-pin",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "detail-2",
+					"label": "Phone",
+					"value": "+1 555 0142",
+					"icon": "phone",
+					"link": {
+						"type": "tel",
+						"target": "+15550142"
+					}
+				},
+				{
+					"id": "detail-3",
+					"label": "Email",
+					"value": "hello@example.com",
+					"icon": "mail",
+					"link": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "detail-4",
+					"label": "Dinner",
+					"value": "Tuesday to Sunday, from 5 pm",
+					"icon": "clock",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "detail-5",
+					"label": "Weekend lunch",
+					"value": "Saturday and Sunday, noon to 3 pm",
+					"icon": "sun",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "detail-6",
+					"label": "Kitchen",
+					"value": "Dinner orders until 9 pm",
+					"icon": "utensils",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "detail-7",
+					"label": "Entrance",
+					"value": "Step-free from Dock Street",
+					"icon": "door-open",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "detail-8",
+					"label": "Deliveries",
+					"value": "Use the green door in the courtyard",
+					"icon": "truck",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"columns-odd": {
+		"variants": {
+			"layout": "columns",
+			"tone": "inverse"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "detail-1",
+					"label": "Address",
+					"value": "14 Juniper Lane, Harbour Quarter",
+					"icon": "map-pin",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "detail-2",
+					"label": "Phone",
+					"value": "+1 555 0142",
+					"icon": "phone",
+					"link": {
+						"type": "tel",
+						"target": "+15550142"
+					}
+				},
+				{
+					"id": "detail-3",
+					"label": "Email",
+					"value": "hello@example.com",
+					"icon": "mail",
+					"link": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "detail-4",
+					"label": "Dinner",
+					"value": "Tuesday to Sunday, from 5 pm",
+					"icon": "clock",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "detail-5",
+					"label": "Weekend lunch",
+					"value": "Saturday and Sunday, noon to 3 pm",
+					"icon": "sun",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"showIcons": true,
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"labels-and-values": {
+		"variants": {
+			"layout": "stacked"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "detail-1",
+					"label": "",
+					"value": "+1 555 0142",
+					"icon": "phone",
+					"link": {
+						"type": "tel",
+						"target": "+15550142"
+					}
+				},
+				{
+					"id": "detail-2",
+					"label": "Closed on Mondays",
+					"value": "",
+					"icon": "clock",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "detail-3",
+					"label": "",
+					"value": "",
+					"icon": "mail",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"showIcons": false,
+			"actionLabel": "",
+			"eyebrow": "",
+			"heading": "",
+			"lead": "Weekend bookings by phone."
+		}
+	},
+	"unlinked": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "detail-1",
+					"label": "Address",
+					"value": "14 Juniper Lane, Harbour Quarter",
+					"icon": "map-pin",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"actionLabel": "Book a table",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"columns-rtl": {
+		"lang": "ar",
+		"variants": {
+			"layout": "columns",
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "المطعم",
+			"heading": "مواعيد الزيارة",
+			"lead": "اتصل بنا لحجز طاولة.",
+			"items": [
+				{
+					"id": "detail-1",
+					"label": "العنوان",
+					"value": "١٤ شارع الميناء",
+					"icon": "map-pin",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "detail-2",
+					"label": "الهاتف",
+					"value": "+1 555 0142",
+					"icon": "phone",
+					"link": {
+						"type": "tel",
+						"target": "+15550142"
+					}
+				},
+				{
+					"id": "detail-3",
+					"label": "العشاء",
+					"value": "من الثلاثاء إلى الأحد من الخامسة",
+					"icon": "clock",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"actionLabel": ""
 		}
 	}
 }

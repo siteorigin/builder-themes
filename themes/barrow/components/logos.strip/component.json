@@ -1,8 +1,8 @@
 {
 	"componentId": "logos.strip",
 	"contractVersion": 1,
-	"name": "Logo strip",
-	"description": "A row of client, partner or stockist logos under a short label, in one grey at one optical size, that wraps or moves past as a slow ticker. Logos without an image show the name as a wordmark.",
+	"name": "Names and logos",
+	"description": "Set out materials, makers or stockists. Add a short line and a link to each one. The ticker moves only when the names have no links and the row is wider than the available space.",
 	"category": "social-proof",
 	"tags": [
 		"logos",
@@ -13,15 +13,20 @@
 		"press",
 		"stockists",
 		"ticker",
-		"marquee"
+		"marquee",
+		"materials",
+		"makers",
+		"directory",
+		"labels"
 	],
 	"icon": "gallery-horizontal",
 	"properties": {
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Names we work with",
-			"sampleDefault": true
+			"default": "In the collection",
+			"sampleDefault": true,
+			"maxLength": 125
 		},
 		"logos": {
 			"type": "list",
@@ -31,8 +36,10 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Company",
-					"sampleDefault": true
+					"default": "Cotton",
+					"sampleDefault": true,
+					"maxLength": 76,
+					"description": "The wordmark without a picture, and an accessible name for a logo with no description."
 				},
 				"logo": {
 					"type": "image",
@@ -41,53 +48,94 @@
 						"assetId": null,
 						"alt": ""
 					}
+				},
+				"caption": {
+					"type": "string",
+					"label": "Short line",
+					"default": "",
+					"maxLength": 108
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "A row with any links stays still so every destination remains available."
 				}
 			},
 			"default": [
 				{
 					"id": "item-1",
-					"name": "First logo",
+					"name": "Cotton",
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
 					"id": "item-2",
-					"name": "Second logo",
+					"name": "Linen",
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
 					"id": "item-3",
-					"name": "Third logo",
+					"name": "Merino",
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
 					"id": "item-4",
-					"name": "Fourth logo",
+					"name": "Leather",
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
 					"id": "item-5",
-					"name": "Fifth logo",
+					"name": "Canvas",
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				}
 			],
 			"max": 12,
 			"titleField": "name",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"min": 0
 		},
 		"speed": {
 			"type": "enum",
@@ -101,6 +149,15 @@
 				{
 					"value": "standard",
 					"label": "Standard"
+				}
+			],
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "ticker"
+					}
 				}
 			]
 		},
@@ -117,12 +174,21 @@
 					"value": "end",
 					"label": "Toward the end"
 				}
+			],
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "ticker"
+					}
+				}
 			]
 		}
 	},
 	"copyFields": [
 		"heading",
-		"logos.logo"
+		"logos.caption"
 	],
 	"outline": {
 		"root": {
@@ -168,8 +234,19 @@
 													"unless": {
 														"$item": "logo"
 													}
+												},
+												{
+													"kind": "text",
+													"id": "caption",
+													"tag": "span",
+													"text": {
+														"$item": "caption"
+													}
 												}
-											]
+											],
+											"link": {
+												"$item": "link"
+											}
 										}
 									]
 								}
@@ -187,7 +264,9 @@
 			"styleControls": [
 				"paddingBlock",
 				"background",
-				"minHeight"
+				"minHeight",
+				"hidden",
+				"color"
 			]
 		},
 		"container": {
@@ -214,7 +293,33 @@
 			"styleControls": [
 				"gap",
 				"justify"
-			]
+			],
+			"variables": {
+				"scale": {
+					"css": "--mark-scale",
+					"kind": "number",
+					"label": "Logo size",
+					"min": 65,
+					"max": 145,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 75,
+							"label": "Small"
+						},
+						{
+							"value": 100,
+							"label": "Standard"
+						},
+						{
+							"value": 130,
+							"label": "Large"
+						}
+					],
+					"description": "Percentage of the usual image height before any individual change."
+				}
+			}
 		},
 		"logo": {
 			"nodeId": "logo",
@@ -232,6 +337,25 @@
 				"textStyle",
 				"color",
 				"fontFamily"
+			],
+			"list": "logos"
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Short line",
+			"styleControls": [
+				"color",
+				"textStyle"
+			],
+			"list": "logos"
+		},
+		"item": {
+			"nodeId": "item",
+			"label": "Name and details",
+			"styleControls": [
+				"gap",
+				"paddingBlock",
+				"background"
 			],
 			"list": "logos"
 		}
@@ -263,8 +387,159 @@
 				},
 				"ticker": {
 					"label": "Ticker"
+				},
+				"index": {
+					"label": "Ruled directory"
+				}
+			}
+		},
+		"finish": {
+			"label": "Logo colour",
+			"prop": "variant_finish",
+			"default": "grey",
+			"options": {
+				"grey": {
+					"label": "Greyscale"
+				},
+				"original": {
+					"label": "Original colour"
+				},
+				"ink": {
+					"label": "Silhouette for transparent logos"
 				}
 			}
 		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"logos",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"color": {
+					"token": "color.text"
+				},
+				"background": {
+					"token": "color.background"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"color": {
+					"token": "color.on-inverse"
+				},
+				"background": {
+					"token": "color.inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"logos__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "p",
+						"classes": [
+							"logos__heading"
+						],
+						"part": "heading",
+						"rules": {
+							"base": {
+								"textStyle": "text.small",
+								"color": {
+									"token": "color.muted"
+								}
+							},
+							"tone-inverse": {
+								"color": {
+									"token": "color.on-inverse"
+								},
+								"opacity": 0.84
+							}
+						},
+						"text": {
+							"prop": "heading"
+						}
+					},
+					{
+						"tag": "ul",
+						"classes": [
+							"logos__row"
+						],
+						"part": "row",
+						"children": [
+							{
+								"tag": "li",
+								"classes": [
+									"logos__item"
+								],
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"logos__mark"
+										],
+										"part": "item",
+										"children": [
+											{
+												"tag": "span",
+												"classes": [
+													"logos__wordmark"
+												],
+												"part": "wordmark",
+												"rules": {
+													"base": {
+														"textStyle": "text.h3"
+													}
+												},
+												"text": {
+													"field": "name"
+												}
+											},
+											{
+												"tag": "span",
+												"classes": [
+													"logos__caption"
+												],
+												"part": "caption",
+												"rules": {
+													"base": {
+														"textStyle": "text.small",
+														"color": {
+															"token": "color.muted"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.on-inverse"
+														},
+														"opacity": 0.84
+													}
+												},
+												"text": {
+													"field": "caption"
+												}
+											}
+										]
+									}
+								],
+								"each": "logos"
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }

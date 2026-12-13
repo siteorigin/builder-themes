@@ -186,6 +186,7 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
     description: 'For an independent estate agent: it opens on the whole town with a price on each home for sale in it, then the areas and properties with guide price, status (available, under offer, sold) and floorplans, a selling guide, the agents and a viewing request page.',
     siteTypes: ['business'],
     tags: ['estate agent', 'real estate', 'realtor', 'property for sale', 'homes for sale', 'property listings', 'valuation', 'floorplans'],
+    sampleSiteName: 'Harbour & Hill Property',
     siteDescription: '{siteName} is an independent estate agent for the harbour, the hill and the village. See the properties and book a viewing.',
     variation: 'city',
     pages: [
@@ -288,13 +289,13 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
         }, { variant: { tone: 'inverse', layout: 'portrait' }, overrides: { container: { base: { 'var:pictureShare': 6 } }, media: { base: { aspectRatio: '3 / 2' } } } }),
         // What he measures: one house's plan, as a buyer sees it.
         b.place('floorplan.sheet', {
-          eyebrow: '', heading: 'Hillside Villa, as he measured it', headingLevel: 'h2', lead: 'Buyers see the plan beside the photographs.',
+          eyebrow: '', heading: 'Hillside Villa, as he measured it', headingLevel: 'h2', lead: 'The photographs show the rooms. The plans show how they fit together.',
           items: [
-            { id: 'p1', label: 'Ground floor', image: sampleImage('hh-plan-p2-g'), caption: 'Not to scale.', downloadLink: NONE, downloadLabel: '' },
-            { id: 'p2', label: 'First floor', image: sampleImage('hh-plan-p2-f'), caption: 'Not to scale.', downloadLink: NONE, downloadLabel: '' }
+            { id: 'p1', label: 'Ground floor', image: sampleImage('hh-plan-p2-g'), caption: 'The kitchen and dining room open onto the garden. The study is just off the hall.', downloadLink: NONE, downloadLabel: '' },
+            { id: 'p2', label: 'First floor', image: sampleImage('hh-plan-p2-f'), caption: 'Four bedrooms share the landing. The main bedroom has its own bathroom.', downloadLink: NONE, downloadLabel: '' }
           ],
-          note: '', downloadLabel: ''
-        }),
+          note: 'Both plans are for guidance and are not to scale.', downloadLabel: '', showNumbers: false
+        }, { variant: { layout: 'compare' } }),
         b.place(
           'faq.list',
           {
@@ -360,7 +361,8 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
             { id: 'n2', title: 'We agree a time', text: 'To view the home, or for a valuation visit.' }
           ],
           optionalLabel: 'optional',
-          setupNote: 'Until it is, please call or email:',
+          setupNote: 'You can call or email us directly.',
+          privacyNotice: ['The office will use these details to follow up on your request. We will send details of similar homes only if you ask.'],
           fields: [
             { id: 'f1', label: 'I would like to', name: 'purpose', type: 'select', required: true, placeholder: 'Choose one', hint: '', options: [{ id: 'o1', label: 'Request a viewing' }, { id: 'o2', label: 'Hear about similar homes' }, { id: 'o4', label: 'Talk about selling' }, { id: 'o3', label: 'Ask something else' }] },
             { id: 'f2', label: 'Property', name: 'property', type: 'text', required: false, placeholder: '', hint: 'The property you are asking about, if any' },

@@ -4,23 +4,54 @@
 			"primary": [
 				{
 					"kind": "text",
+					"text": "Before you choose a size",
 					"tag": "h2",
-					"text": "A heading for the wider column"
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
 				},
 				{
 					"kind": "text",
+					"text": "Button a shirt you like, lay it flat and measure across the chest just below the sleeves. Double that measurement and compare it with the size guide.",
 					"tag": "p",
-					"text": "A paragraph or two of the main content goes here, written by the author for this page."
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
 				},
 				{
 					"kind": "text",
+					"text": "Between two sizes? Choose the larger one if you plan to layer a knit underneath.",
 					"tag": "p",
-					"text": "A second paragraph, to show how the column holds more than one."
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
 				}
 			],
 			"secondary": [
 				{
-					"component": "block.callout"
+					"component": "block.callout",
+					"props": {
+						"heading": "Need another measurement?",
+						"text": "Send us the style and size you have in mind.",
+						"icon": "ruler",
+						"actionLabel": "Ask the shop",
+						"actionLink": {
+							"type": "url",
+							"target": "https://example.com/contact"
+						}
+					}
 				}
 			]
 		},
@@ -30,12 +61,22 @@
 					"var:primaryShare": 8
 				}
 			}
+		},
+		"variants": {
+			"tone": "default",
+			"side": "start",
+			"sticky": "flow",
+			"divider": "none",
+			"align": "start",
+			"spacing": "default",
+			"gutter": "default"
 		}
 	},
 	"pinned-divider": {
 		"variants": {
 			"divider": "line",
-			"sticky": "pin-secondary"
+			"sticky": "pin-secondary",
+			"tone": "muted"
 		},
 		"slots": {
 			"primary": [
@@ -67,7 +108,27 @@
 			],
 			"secondary": [
 				{
-					"component": "block.facts"
+					"component": "block.facts",
+					"props": {
+						"heading": "Overshirt",
+						"items": [
+							{
+								"label": "Fabric",
+								"value": "Cotton twill",
+								"id": "f1"
+							},
+							{
+								"label": "Cut",
+								"value": "Straight",
+								"id": "f2"
+							},
+							{
+								"label": "Colour",
+								"value": "Olive",
+								"id": "f3"
+							}
+						]
+					}
 				}
 			]
 		},
@@ -117,6 +178,389 @@
 				}
 			],
 			"secondary": []
+		}
+	},
+	"on-the-rail": {
+		"variants": {
+			"side": "end",
+			"tone": "inverse",
+			"align": "center",
+			"gutter": "wide",
+			"spacing": "compact",
+			"divider": "line"
+		},
+		"slots": {
+			"primary": [
+				{
+					"kind": "image",
+					"image": {
+						"assetId": "@media:alder-buttoned",
+						"alt": ""
+					},
+					"styles": {
+						"base": {
+							"aspectRatio": "4/5",
+							"objectFit": "cover"
+						}
+					}
+				}
+			],
+			"secondary": [
+				{
+					"kind": "text",
+					"text": "A little extra room",
+					"tag": "h2",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"text": "The back pleat opens when you reach forward. The sleeve has enough room to roll twice.",
+					"tag": "p",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 7
+				}
+			}
+		}
+	},
+	"paired-pictures": {
+		"variants": {
+			"side": "start",
+			"gutter": "shelf",
+			"spacing": "none"
+		},
+		"slots": {
+			"primary": [
+				{
+					"kind": "image",
+					"image": {
+						"assetId": "@media:alder-folded",
+						"alt": ""
+					},
+					"styles": {
+						"base": {
+							"aspectRatio": "4/5",
+							"objectFit": "cover"
+						}
+					}
+				}
+			],
+			"secondary": [
+				{
+					"kind": "image",
+					"image": {
+						"assetId": "@media:alder-buttoned",
+						"alt": ""
+					},
+					"styles": {
+						"base": {
+							"aspectRatio": "4/5",
+							"objectFit": "cover"
+						}
+					}
+				}
+			]
+		}
+	},
+	"wide-form": {
+		"variants": {
+			"side": "end",
+			"tone": "inverse",
+			"align": "end",
+			"gutter": "wide"
+		},
+		"slots": {
+			"primary": [
+				{
+					"component": "block.signup",
+					"props": {
+						"heading": "The workshop list"
+					}
+				}
+			],
+			"secondary": [
+				{
+					"kind": "text",
+					"text": "News from the bench",
+					"tag": "h2",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 9
+				}
+			}
+		}
+	},
+	"narrow-column": {
+		"variants": {
+			"tone": "muted",
+			"divider": "line",
+			"side": "end",
+			"sticky": "pin-secondary"
+		},
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"text": "Take care",
+					"tag": "h2",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"text": "Air between wears. Fold and store out of direct light.",
+					"tag": "p",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				}
+			],
+			"secondary": [
+				{
+					"component": "block.signup",
+					"props": {
+						"heading": "Mending dates",
+						"lead": "Get the next date in your inbox."
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 3
+				}
+			}
+		}
+	},
+	"only-secondary": {
+		"variants": {
+			"divider": "line",
+			"align": "center",
+			"tone": "muted",
+			"side": "end"
+		},
+		"props": {
+			"expandSingle": true
+		},
+		"slots": {
+			"secondary": [
+				{
+					"component": "block.signup",
+					"props": {
+						"heading": "Back in the shop"
+					}
+				}
+			]
+		}
+	},
+	"only-primary": {
+		"variants": {
+			"divider": "line",
+			"side": "end"
+		},
+		"props": {
+			"expandSingle": true
+		},
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"text": "Collect your order at the side entrance on Chapel Lane.",
+					"tag": "p",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				}
+			]
+		}
+	},
+	"rtl": {
+		"variants": {
+			"tone": "inverse",
+			"align": "center",
+			"gutter": "wide",
+			"side": "end",
+			"divider": "line"
+		},
+		"lang": "ar",
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"text": "كيف تختار مقاسك؟",
+					"tag": "h2",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"text": "افرد قميصًا يناسبك وقِس عرض الصدر تحت الأكمام.",
+					"tag": "p",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				}
+			],
+			"secondary": [
+				{
+					"kind": "text",
+					"text": "المقاسات بالسنتيمتر",
+					"tag": "h3",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"text": "إذا كنت بين مقاسين، اختر المقاس الأكبر.",
+					"tag": "p",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 8
+				}
+			}
+		}
+	},
+	"nested": {
+		"variants": {
+			"side": "end",
+			"divider": "line"
+		},
+		"slots": {
+			"primary": [
+				{
+					"component": "layout.split",
+					"variants": {
+						"spacing": "none",
+						"gutter": "shelf",
+						"side": "end"
+					},
+					"slots": {
+						"primary": [
+							{
+								"kind": "image",
+								"image": {
+									"assetId": "@media:alder-knit",
+									"alt": ""
+								},
+								"styles": {
+									"base": {
+										"aspectRatio": "4/5",
+										"objectFit": "cover"
+									}
+								}
+							}
+						],
+						"secondary": [
+							{
+								"kind": "image",
+								"image": {
+									"assetId": "@media:alder-fabric",
+									"alt": ""
+								},
+								"styles": {
+									"base": {
+										"aspectRatio": "4/5",
+										"objectFit": "cover"
+									}
+								}
+							}
+						]
+					}
+				}
+			],
+			"secondary": [
+				{
+					"kind": "text",
+					"text": "Up close",
+					"tag": "h2",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"text": "Fine wool, brushed cotton and a rib that holds its shape.",
+					"tag": "p",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				}
+			]
 		}
 	}
 }

@@ -9,7 +9,12 @@
 				{
 					"kind": "text",
 					"tag": "h2",
-					"text": "Visiting the community hall"
+					"text": "Visiting the community hall",
+					"styles": {
+						"base": {
+							"textStyle": "text.h2"
+						}
+					}
 				},
 				{
 					"kind": "text",
@@ -30,7 +35,12 @@
 				{
 					"kind": "text",
 					"tag": "h2",
-					"text": "Need help getting here?"
+					"text": "Need help getting here?",
+					"styles": {
+						"base": {
+							"textStyle": "text.h2"
+						}
+					}
 				},
 				{
 					"kind": "text",
@@ -50,7 +60,12 @@
 				{
 					"kind": "text",
 					"tag": "h2",
-					"text": "A short band for one message"
+					"text": "A short band for one message",
+					"styles": {
+						"base": {
+							"textStyle": "text.h2"
+						}
+					}
 				},
 				{
 					"kind": "text",
@@ -70,7 +85,12 @@
 				{
 					"kind": "text",
 					"tag": "h2",
-					"text": "Content centred in a tall band"
+					"text": "Content centred in a tall band",
+					"styles": {
+						"base": {
+							"textStyle": "text.h2"
+						}
+					}
 				}
 			]
 		}
@@ -85,7 +105,12 @@
 				{
 					"kind": "text",
 					"tag": "h2",
-					"text": "Visiting the community hall"
+					"text": "Visiting the community hall",
+					"styles": {
+						"base": {
+							"textStyle": "text.h2"
+						}
+					}
 				},
 				{
 					"kind": "text",
@@ -101,6 +126,179 @@
 					"paddingInline": "6rem"
 				}
 			}
+		}
+	},
+	"marked-on-brand": {
+		"variants": {
+			"frame": "marked",
+			"width": "reading",
+			"spacing": "compact",
+			"tone": "brand"
+		},
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "The garden gate is open",
+					"styles": {
+						"base": {
+							"textStyle": "text.h2"
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "You can come straight in from Cedar Lane. Tools and gloves are on the bench by the shed."
+				}
+			]
+		}
+	},
+	"screen-at-end": {
+		"variants": {
+			"position": "end",
+			"tone": "inverse",
+			"height": "screen",
+			"spacing": "spacious"
+		},
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "At the foot of the page",
+					"styles": {
+						"base": {
+							"textStyle": "text.h2"
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A last line for the people leaving the hall."
+				}
+			]
+		}
+	},
+	"full-width-panel": {
+		"variants": {
+			"width": "full",
+			"spacing": "none",
+			"frame": "panel"
+		},
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "Use the side entrance",
+					"styles": {
+						"base": {
+							"textStyle": "text.h2"
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The front steps are being repaired. The level entrance is next to the garden."
+				}
+			]
+		}
+	},
+	"empty-canvas": {
+		"slots": {
+			"content": []
+		}
+	},
+	"arabic-panel": {
+		"lang": "ar",
+		"variants": {
+			"width": "reading",
+			"height": "medium",
+			"position": "center",
+			"frame": "marked",
+			"tone": "inverse"
+		},
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "المائدة المشتركة",
+					"styles": {
+						"base": {
+							"textStyle": "text.h2"
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "نلتقي كل أربعاء في قاعة الحي. يمكنك الانضمام إلينا من دون حجز."
+				}
+			]
+		}
+	},
+	"single-line": {
+		"variants": {
+			"width": "reading",
+			"tone": "muted"
+		},
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Coats can go on the hooks just inside the door."
+				}
+			]
+		}
+	},
+	"nested-blocks": {
+		"variants": {
+			"tone": "brand",
+			"frame": "panel",
+			"width": "reading"
+		},
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"styles": {
+						"base": {
+							"textStyle": "text.h2"
+						}
+					},
+					"text": "Saturday at the hall"
+				},
+				{
+					"component": "block.feature",
+					"props": {
+						"title": "Community garden",
+						"badge": "10:00 to 13:00",
+						"description": "Meet at the garden gate for a morning of planting and weeding.",
+						"linkLabel": "Find the garden",
+						"link": {
+							"type": "url",
+							"target": "https://example.org/visit"
+						}
+					}
+				},
+				{
+					"component": "block.callout",
+					"props": {
+						"heading": "Borrow a pair of gloves",
+						"text": "We keep spare pairs in the shed, next to the watering cans."
+					},
+					"variants": {
+						"tone": "muted"
+					}
+				}
+			]
 		}
 	}
 }

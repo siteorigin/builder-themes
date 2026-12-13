@@ -27,6 +27,7 @@ import { SiteIconMaker, setSiteIconRenderer } from '@builder/main/project/site-i
 import { renderSiteIcons } from '@builder/main/project/image-variants';
 import { THEMES } from '../themes/index';
 import { releaseOf } from '../shared/release';
+import { sampleSiteName } from '../shared/sample-name';
 import { firstFixture, showcasePages, showcaseState } from './showcase-state';
 import { auditBuiltSite, type AuditPage, type TargetAuditReport } from './audit-runner';
 
@@ -224,7 +225,7 @@ try {
       const state =
         t.starter === 'showcase'
           ? showcaseState({ site: themeId, packs: registered, fixture: (p, id) => firstFixture(root, p, id) })
-          : createStarterState(t.starter, 'Studio', true, themeId, t.variation);
+          : createStarterState(t.starter, sampleSiteName(themeId, t.starter), true, themeId, t.variation);
       const buildDir = await buildSite(workDir, sharedModulesDir, state, currentRelease.files, releases);
       const pages = discoverRoutes(buildDir, showcasePages(state));
 

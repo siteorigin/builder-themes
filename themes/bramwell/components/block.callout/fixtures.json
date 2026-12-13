@@ -9,17 +9,159 @@
 				"type": "url",
 				"target": "https://example.com/action"
 			}
+		},
+		"variants": {
+			"tone": "default",
+			"rule": "side"
 		}
 	},
 	"no-icon": {
 		"props": {
 			"icon": "",
 			"eyebrow": "Short label"
+		},
+		"variants": {
+			"tone": "muted",
+			"rule": "top"
 		}
 	},
 	"empty": {
 		"props": {
+			"icon": "",
+			"eyebrow": "",
+			"text": "",
+			"heading": ""
+		}
+	},
+	"heading-only": {
+		"props": {
 			"text": ""
+		}
+	},
+	"plain-note": {
+		"props": {
+			"icon": "",
+			"eyebrow": "",
+			"heading": "",
+			"text": "Reception is through the courtyard. Use the second door on the left."
+		}
+	},
+	"file-reminder": {
+		"variants": {
+			"tone": "inverse",
+			"rule": "side"
+		},
+		"props": {
+			"eyebrow": "Sending documents",
+			"icon": "shield",
+			"heading": "Keep personal records out of your message",
+			"text": "Ask for a secure way to send your documents. We will include instructions in our reply.",
+			"actionLabel": "Ask a question",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			}
+		}
+	},
+	"time": {
+		"variants": {
+			"tone": "muted",
+			"rule": "top"
+		},
+		"props": {
+			"heading": "Need to change a booking?",
+			"icon": "clock",
+			"text": "Let us know by 16:30 the day before. Reception can find another time while you’re on the phone.",
+			"eyebrow": "Appointments",
+			"actionStyle": "secondary",
+			"actionLabel": "Phone reception",
+			"actionLink": {
+				"type": "tel",
+				"target": "+15550128"
+			}
+		}
+	},
+	"unlinked": {
+		"props": {
+			"actionLabel": "Set up a call",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"only-icon": {
+		"props": {
+			"text": "",
+			"heading": ""
+		}
+	},
+	"own-rule": {
+		"variants": {
+			"tone": "muted",
+			"rule": "side"
+		},
+		"props": {
+			"accentRule": true,
+			"markColor": {
+				"token": "color.brand"
+			},
+			"heading": "What we’ll send you",
+			"text": "After the visit you will receive a short report and an itemised quote.",
+			"actionLabel": "See an example",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			},
+			"actionStyle": "text"
+		}
+	},
+	"action-only": {
+		"props": {
+			"icon": "",
+			"heading": "",
+			"text": "",
+			"actionLabel": "Reserve a time for a call with one of the firm’s partners",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			},
+			"actionStyle": "secondary"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"variants": {
+			"tone": "inverse",
+			"rule": "side"
+		},
+		"props": {
+			"eyebrow": "الزيارات",
+			"heading": "قبل الموعد",
+			"text": "اتصل بمكتبنا من 16:30–17:30 لتأكيد موعدك.",
+			"actionLabel": "تأكيد الموعد",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			}
+		}
+	},
+	"japanese": {
+		"lang": "ja",
+		"variants": {
+			"tone": "default",
+			"rule": "top"
+		},
+		"props": {
+			"eyebrow": "ご予約",
+			"heading": "初回のご相談",
+			"text": "現在のお悩みと、今後どうしたいかをお聞かせください。",
+			"actionLabel": "相談を予約する",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			},
+			"actionStyle": "text"
 		}
 	}
 }

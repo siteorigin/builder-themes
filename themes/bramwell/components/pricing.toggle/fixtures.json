@@ -110,6 +110,10 @@
 					}
 				}
 			]
+		},
+		"variants": {
+			"tone": "default",
+			"period": "monthly"
 		}
 	},
 	"max-plans": {
@@ -629,7 +633,8 @@
 					}
 				}
 			]
-		}
+		},
+		"lang": "ja"
 	},
 	"narrow-heading": {
 		"props": {
@@ -793,6 +798,614 @@
 					"var:headingShare": 6
 				}
 			}
+		}
+	},
+	"bare-list": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"plans": []
+		}
+	},
+	"missing-links": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Essentials",
+					"description": "A named partner and a monthly call, for owners who want a steady second opinion.",
+					"badge": "",
+					"monthlyPrice": "$450",
+					"monthlyNote": "per month",
+					"annualPrice": "$4,500",
+					"annualNote": "per year, two months included",
+					"features": [],
+					"actionLabel": "Discuss Essentials",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Advisory",
+					"description": "Regular planning and a review of the figures every month.",
+					"badge": "Recommended",
+					"monthlyPrice": "$900",
+					"monthlyNote": "per month",
+					"annualPrice": "$9,000",
+					"annualNote": "per year, two months included",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Essentials"
+									}
+								],
+								[
+									{
+										"text": "A monthly review of management figures"
+									}
+								],
+								[
+									{
+										"text": "A planning session each quarter"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Discuss Advisory",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"short-list": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "An introductory call",
+					"description": "",
+					"badge": "",
+					"monthlyPrice": "$450",
+					"monthlyNote": "per month",
+					"annualPrice": "$4,500",
+					"annualNote": "per year, two months included",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "",
+					"description": "",
+					"badge": "",
+					"monthlyPrice": "$900",
+					"monthlyNote": "per month",
+					"annualPrice": "$9,000",
+					"annualNote": "per year, two months included",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"annual-start": {
+		"variants": {
+			"tone": "inverse",
+			"period": "annual"
+		},
+		"props": {
+			"monthlyLabel": "Pay each month",
+			"annualLabel": "Pay for the year"
+		}
+	},
+	"show-both": {
+		"variants": {
+			"tone": "muted",
+			"period": "both"
+		},
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Essentials",
+					"description": "A named partner and a monthly call, for owners who want a steady second opinion.",
+					"badge": "",
+					"monthlyPrice": "$450",
+					"monthlyNote": "",
+					"annualPrice": "$4,500",
+					"annualNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A monthly call with a partner"
+									}
+								],
+								[
+									{
+										"text": "Email access in office hours"
+									}
+								],
+								[
+									{
+										"text": "A written summary each quarter"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Discuss Essentials",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@northline.example"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Advisory",
+					"description": "Regular planning and a review of the figures every month.",
+					"badge": "Recommended",
+					"monthlyPrice": "$900",
+					"monthlyNote": "",
+					"annualPrice": "$9,000",
+					"annualNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Essentials"
+									}
+								],
+								[
+									{
+										"text": "A monthly review of management figures"
+									}
+								],
+								[
+									{
+										"text": "A planning session each quarter"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Discuss Advisory",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@northline.example"
+					}
+				}
+			]
+		}
+	},
+	"annual-only": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "Annual retainers",
+			"lead": "One payment covers the year.",
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Essentials",
+					"description": "A named partner and a monthly call, for owners who want a steady second opinion.",
+					"badge": "",
+					"monthlyPrice": "",
+					"monthlyNote": "",
+					"annualPrice": "$4,500",
+					"annualNote": "per year, two months included",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A monthly call with a partner"
+									}
+								],
+								[
+									{
+										"text": "Email access in office hours"
+									}
+								],
+								[
+									{
+										"text": "A written summary each quarter"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Discuss Essentials",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@northline.example"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Advisory",
+					"description": "Regular planning and a review of the figures every month.",
+					"badge": "Recommended",
+					"monthlyPrice": "",
+					"monthlyNote": "",
+					"annualPrice": "$9,000",
+					"annualNote": "per year, two months included",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Essentials"
+									}
+								],
+								[
+									{
+										"text": "A monthly review of management figures"
+									}
+								],
+								[
+									{
+										"text": "A planning session each quarter"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Discuss Advisory",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@northline.example"
+					}
+				}
+			]
+		}
+	},
+	"different-periods": {
+		"variants": {
+			"period": "annual"
+		},
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Essentials",
+					"description": "A named partner and a monthly call, for owners who want a steady second opinion.",
+					"badge": "",
+					"monthlyPrice": "$450",
+					"monthlyNote": "per month",
+					"annualPrice": "$4,500",
+					"annualNote": "per year, two months included",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A monthly call with a partner"
+									}
+								],
+								[
+									{
+										"text": "Email access in office hours"
+									}
+								],
+								[
+									{
+										"text": "A written summary each quarter"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Discuss Essentials",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@northline.example"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Advisory",
+					"description": "Regular planning and a review of the figures every month.",
+					"badge": "Recommended",
+					"monthlyPrice": "",
+					"monthlyNote": "",
+					"annualPrice": "$9,000",
+					"annualNote": "per year, two months included",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Essentials"
+									}
+								],
+								[
+									{
+										"text": "A monthly review of management figures"
+									}
+								],
+								[
+									{
+										"text": "A planning session each quarter"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Discuss Advisory",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@northline.example"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Partner",
+					"description": "Closer involvement for a business with several moving parts.",
+					"badge": "",
+					"monthlyPrice": "$1,800",
+					"monthlyNote": "per month",
+					"annualPrice": "",
+					"annualNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Advisory"
+									}
+								],
+								[
+									{
+										"text": "A weekly call with your partner"
+									}
+								],
+								[
+									{
+										"text": "Support with lenders, boards and advisers"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Discuss Partner",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@northline.example"
+					}
+				}
+			]
+		}
+	},
+	"long-options": {
+		"props": {
+			"monthlyLabel": "A separate payment each month",
+			"annualLabel": "One payment for the entire year",
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Essentials",
+					"description": "A named partner and a monthly call, for owners who want a steady second opinion.",
+					"badge": "",
+					"monthlyPrice": "$450",
+					"monthlyNote": "per month",
+					"annualPrice": "$4,500",
+					"annualNote": "per year, two months included",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A monthly call with a partner"
+									}
+								],
+								[
+									{
+										"text": "Email access in office hours"
+									}
+								],
+								[
+									{
+										"text": "A written summary each quarter"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Discuss Essentials",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@northline.example"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"split": {
+				"base": {
+					"var:headingShare": 3
+				}
+			}
+		}
+	},
+	"blank-labels": {
+		"props": {
+			"monthlyLabel": "",
+			"annualLabel": "",
+			"switchLabel": "",
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Essentials",
+					"description": "A named partner and a monthly call, for owners who want a steady second opinion.",
+					"badge": "",
+					"monthlyPrice": "$450",
+					"monthlyNote": "per month",
+					"annualPrice": "$4,500",
+					"annualNote": "per year, two months included",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A monthly call with a partner"
+									}
+								],
+								[
+									{
+										"text": "Email access in office hours"
+									}
+								],
+								[
+									{
+										"text": "A written summary each quarter"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Discuss Essentials",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@northline.example"
+					}
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"variants": {
+			"period": "annual"
+		},
+		"props": {
+			"eyebrow": "الرسوم",
+			"heading": "خدمات استشارية",
+			"lead": "نتفق على التكلفة قبل بدء العمل.",
+			"monthlyLabel": "شهرياً",
+			"annualLabel": "سنوياً",
+			"switchLabel": "فترة الدفع",
+			"plans": [
+				{
+					"id": "service",
+					"name": "استشارة شهرية",
+					"description": "لقاء شهري مع مستشار لمراجعة الحسابات وخطة العمل.",
+					"badge": "",
+					"monthlyPrice": "$450",
+					"monthlyNote": "في الشهر",
+					"annualPrice": "$4,500",
+					"annualNote": "في السنة",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "مراجعة شهرية"
+									}
+								],
+								[
+									{
+										"text": "ملخص مكتوب"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "اطلب استشارة",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			]
+		}
+	},
+	"prices-on-request": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Essentials",
+					"description": "A named partner and a monthly call, for owners who want a steady second opinion.",
+					"badge": "",
+					"monthlyPrice": "",
+					"monthlyNote": "Quoted after a call",
+					"annualPrice": "",
+					"annualNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A monthly call with a partner"
+									}
+								],
+								[
+									{
+										"text": "Email access in office hours"
+									}
+								],
+								[
+									{
+										"text": "A written summary each quarter"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Discuss Essentials",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@northline.example"
+					}
+				}
+			]
+		}
+	},
+	"empty-plans": {
+		"props": {
+			"plans": []
 		}
 	}
 }

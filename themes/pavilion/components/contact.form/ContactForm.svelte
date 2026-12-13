@@ -32,7 +32,7 @@
 		eyebrow = '',
 		heading = 'Send us a message',
 		headingLevel = 'h2',
-		lead = 'A sentence on what to include in a message and how soon you reply.',
+		lead = 'Ask us about a session, tell us when you’d like to visit or offer a hand in the garden.',
 		nextStep = 'Your message goes to the team, who reply by email.',
 		provider = 'endpoint',
 		endpoint = '',
@@ -58,8 +58,22 @@
 	} = $props();
 
 	const uid = $props.id();
+	// A visible name survives an accidentally cleared label, including in the visitor’s language.
+	function labelOf(field, i) {
+		if (has(field.label)) return field.label;
+		if (has(field.placeholder)) return field.placeholder;
+		if (field.type === 'email') return text().formTypeEmail;
+		if (field.type === 'tel') return text().formTypePhone;
+		const label = ['choice', 'checkboxes', 'select'].includes(field.type) ? text().formQuestion : text().formField;
+		return label.replace('{number}', String(i + 1));
+	}
 	// The other ways to reach you, beside the form: only those that say something.
 	const reachable = $derived((contacts ?? []).filter((way) => has(way?.value)));
+	const contactName = (way, i) => {
+		if (way.link?.href?.startsWith('tel:')) return text().formTypePhone;
+		if (way.link?.href?.startsWith('mailto:')) return text().formTypeEmail;
+		return text().formField.replace('{number}', String(i + 1));
+	};
 	// Each arrival on a page, the form's first included: a form in the header or footer stays as the visitor moves on.
 	let visits = 0;
 	// Set while the page after sending waits for the analytics' reports (count).
@@ -106,14 +120,17 @@
 	const ambiguous = $derived(new Set(names.map((name) => name.replace(/\[\]$/, ''))).size < names.length);
 	// A required question with no choices could not be answered, and an optional one asks nothing.
 	const unchoosable = $derived((fields ?? []).some((field) => ['choice', 'select', 'checkboxes'].includes(field?.type) && !choicesOf(field).length));
-	const ready = $derived(connected && !ambiguous && !unchoosable);
+	// A number can identify a cleared question, but never stand in for an agreement.
+	const missingWording = (field) => field.type === 'checkbox' && field.required && !has(field.label);
+	const unstated = $derived((fields ?? []).some(missingWording));
+	const ready = $derived(connected && !ambiguous && !unchoosable && !unstated);
 	// The heading rail is there only with something in it; without it the form stands alone at the start.
 	const intro = $derived(has(eyebrow) || has(heading) || has(lead) || reachable.length > 0);
 	// A hidden field is sent with the answers and never shown.
 	const isHidden = (field) => field?.type === 'hidden';
 
-	// The line under the form: why it cannot send yet, or how sending went.
-	const notice = $derived(!connected ? text().formNotConnected : ambiguous ? text().formDuplicateNames : unchoosable ? text().formNoChoices : status === 'sending' ? text().formSendingStatus : status === 'sent' ? successMessage || text().formSent : '');
+	// A setup notice before the first field or a status update after sending.
+	const notice = $derived(!connected ? text().formNotConnected : ambiguous ? text().formDuplicateNames : unchoosable ? text().formNoChoices : unstated ? text().formConsentUnstated : status === 'sending' ? text().formSendingStatus : status === 'sent' ? successMessage || text().formSent : '');
 	const noticeKind = $derived(!ready ? 'setup' : status);
 
 	// A file travels as one of the form's parts, which a form without one has no need of.
@@ -456,8 +473,9 @@
 	{/if}
 {/snippet}
 
+{#if intro || has(fields) || so_editing}
 <section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, `so-form--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<div class={['so-form__inner', intro && 'so-form__inner--split', so_o?.container]}>
+	<div class={['so-form__inner', intro && has(fields) && 'so-form__inner--split', so_o?.container]}>
 		{#if intro}
 			<div class={['so-form__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
@@ -474,11 +492,15 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
 				{#if reachable.length}
 					<dl class="so-form__contacts">
-						{#each reachable as way (way.id)}
+						{#each reachable as way, i (way.id)}
 							<div class={['so-form__contact', so_o?.contactRow]}>
-								<dt data-so-text={so_text?.('contacts.label', way.id)} class="so-form__contact-label">{way.label}</dt>
-								<dd class="so-form__contact-value">
-									{#if has(way.link)}<SoLink data-so-text={so_text?.('contacts.value', way.id)} link={way.link} appearance="plain" class="so-form__contact-link">{way.value}</SoLink>{:else}<span data-so-text={so_text?.('contacts.value', way.id)}>{way.value}</span>{/if}
+								{#if has(way.label)}
+									<dt data-so-text={so_text?.('contacts.label', way.id)} class={['so-form__contact-label', so_o?.contactLabel]}>{way.label}</dt>
+								{:else}
+									<dt class="so-visually-hidden">{contactName(way, i)}</dt>
+								{/if}
+								<dd class={['so-form__contact-value', so_o?.contactValue]}>
+									{#if has(way.link)}<SoLink data-so-text={so_text?.('contacts.value', way.id)} link={way.link} appearance="plain" dir={way.link?.href?.startsWith('tel:') ? 'ltr' : 'auto'} class="so-form__contact-link">{way.value}</SoLink>{:else}<span data-so-text={so_text?.('contacts.value', way.id)} dir="auto">{way.value}</span>{/if}
 								</dd>
 							</div>
 						{/each}
@@ -486,6 +508,7 @@
 				{/if}
 			</div>
 		{/if}
+		{#if has(fields) || so_editing}
 		<div class={['so-form__panel', 'so-surface', so_o?.panel]}>
 			{#if variant_layout === 'pass'}
 				<svg class="so-form__lanyard" viewBox="0 0 320 150" aria-hidden="true">
@@ -509,12 +532,16 @@
 				data-netlify={provider === 'netlify' ? 'true' : undefined}
 				netlify-honeypot={provider === 'netlify' ? honeypot : undefined}
 				aria-labelledby={has(heading) ? uid + '-heading' : undefined}
+				aria-label={!has(heading) ? submitLabel || text().formSubmit : undefined}
+				aria-describedby={!ready ? uid + '-setup' : undefined}
 				aria-busy={status === 'sending'}
 				novalidate={live || undefined}
 				data-keep-draft
 				ondraftsendstate={(event) => (status = event.detail === 'sending' ? 'sending' : 'idle')}
 				onsubmit={submit}
 			>
+				<!-- Tell people before they start typing when this form cannot send. -->
+				{#if !ready}<p id={uid + '-setup'} class="so-form__status so-form__status--setup so-form__setup" role="status">{notice}</p>{/if}
 				{#if provider === 'netlify'}<input type="hidden" name="form-name" value={netlifyName} />{/if}
 				{#if provider === 'web3forms'}<input type="hidden" name="access_key" value={key} />{/if}
 				{#if nativeRedirect}<input type="hidden" name="redirect" value={nativeRedirect} />{/if}
@@ -524,7 +551,7 @@
 						     its legend. Disabled while a message sends: its answers were already taken. Only a radio button says the
 						     group is required: a required checkbox would have to be ticked itself. -->
 						<fieldset class="so-form__field so-form__choices" role={field.type === 'choice' ? 'radiogroup' : undefined} aria-invalid={problems[i] ? 'true' : undefined} disabled={status === 'sending'}>
-							<legend class={['so-form__label', so_o?.label]}>{field.label}{@render required(field)}</legend>
+							<legend class={['so-form__label', so_o?.label]}>{labelOf(field, i)}{@render required(field)}</legend>
 							{#each choicesOf(field) as choice, j (choice.key)}
 								<label class="so-form__option">
 									<input
@@ -549,6 +576,8 @@
 					{:else if isHidden(field)}
 						<!-- Never shown: its value, else the page it is sent from, as the router has it now. -->
 						<input type="hidden" name={names[i]} value={String(field.value ?? '').trim() || page.url.pathname} />
+					{:else if missingWording(field) && !so_editing}
+						<!-- The setup notice gives the reason. Never offer an empty agreement. -->
 					{:else if field.type === 'checkbox'}
 						<div class="so-form__field">
 							<label class="so-form__option">
@@ -567,14 +596,14 @@
 									oninput={(event) => edited(i, event)}
 								/>
 								<span class="so-form__box" aria-hidden="true"></span>
-								<span class={['so-form__option-text', so_o?.label]}>{field.label}{@render required(field)}</span>
+								<span class={['so-form__option-text', so_o?.label]}>{labelOf(field, i)}{@render required(field)}</span>
 							</label>
 							{@render hint(field, i)}
 							{@render fieldError(i)}
 						</div>
 					{:else}
 						<div class="so-form__field">
-							<label class={['so-form__label', so_o?.label]} for={uid + '-' + i}>{field.label}{@render required(field)}</label>
+							<label class={['so-form__label', so_o?.label]} for={uid + '-' + i}>{labelOf(field, i)}{@render required(field)}</label>
 							{@render control(field, i)}
 							{@render hint(field, i)}
 							{@render fieldError(i)}
@@ -590,29 +619,30 @@
 						<label>{text().formHoneypot} <input type="text" name={honeypot} tabindex="-1" autocomplete="off" /></label>
 					{/if}
 				</div>
-				{#if has(privacyNotice)}<SoRichText data-so-text={so_text?.('privacyNotice')} value={privacyNotice} class="so-form__privacy" />{/if}
+				{#if has(privacyNotice)}<SoRichText data-so-text={so_text?.('privacyNotice')} value={privacyNotice} id={uid + '-privacy'} class={['so-form__privacy', so_o?.privacy]} />{/if}
 				{#if siteKey}<SoTurnstile bind:this={check} {siteKey} />{/if}
 				<!-- While a message sends the button keeps its focus and says so; it cannot send again until the reply. -->
 				<div class="so-form__actions">
-					<!-- Why the form cannot send yet: a quiet line beside the button it has switched off. -->
-					{#if !ready}<p class="so-form__status so-form__status--setup so-form__setup" role="status">{notice}</p>{/if}
-					<button class={['so-btn', 'so-btn--primary', 'so-form__send', so_o?.submit]} type="submit" disabled={!ready || unchecked} aria-disabled={status === 'sending' ? 'true' : undefined}>
+					<button class={['so-btn', 'so-btn--primary', 'so-form__send', so_o?.submit]} type="submit" aria-describedby={has(privacyNotice) ? uid + '-privacy' : undefined} disabled={!ready || unchecked} aria-disabled={status === 'sending' ? 'true' : undefined}>
 						{status === 'sending' ? text().formSending : submitLabel || text().formSubmit}
 					</button>
 				</div>
-				{#if has(nextStep) && (ready || so_editing)}<p data-so-text={so_text?.('nextStep')} class="so-form__next">{nextStep}</p>{/if}
+				{#if has(nextStep) && (ready || so_editing)}<p data-so-text={so_text?.('nextStep')} class={['so-form__next', so_o?.nextStep]}>{nextStep}</p>{/if}
 			</form>
 			<!-- Live regions stay in the page, outside the busy form, so their changes are announced: why the form cannot send
 			     yet or how sending goes, and an error. Empty, they show nothing. -->
 			<div class="so-form__messages">
-				<p class={['so-form__status', `so-form__status--${noticeKind}`]} role="status">{#if ready}{notice}{/if}</p>
-				<p class="so-form__status so-form__status--error" role="alert">{#if status === 'error'}{errorMessage || text().formFailed}{/if}</p>
+				<p dir="auto" class={['so-form__status', `so-form__status--${noticeKind}`]} role="status">{#if ready}{notice}{/if}</p>
+				<p dir="auto" class="so-form__status so-form__status--error" role="alert">{#if status === 'error'}{errorMessage || text().formFailed}{/if}</p>
 			</div>
 		</div>
+		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
+	/* design-lint-allow-component spacing-budget: the small field and option steps sit inside a panel, with a separate board inset or a wider column gap beside the form. */
 	.so-form {
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
@@ -675,7 +705,7 @@
 		font-weight: var(--so-text-h2-weight);
 		letter-spacing: var(--so-text-h2-tracking);
 		text-transform: var(--so-text-h2-transform, none);
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 	}
 	/* The eyebrow tight to the heading, the lead a small step under it, as the section intros beside it. */
 	.so-form__lead {
@@ -711,7 +741,7 @@
 		background: var(--so-color-surface);
 		color: var(--so-form-ink);
 		border: var(--so-border-default);
-		border-radius: var(--so-radius-md);
+		border-radius: var(--so-radius-board, var(--so-radius-lg));
 	}
 	@media (min-width: 768px) {
 		.so-form__panel {
@@ -722,6 +752,7 @@
 	/* One column, label above its control, each field a step of space from the next. */
 	.so-form__form {
 		display: flex;
+		min-width: 0;
 		flex-direction: column;
 		gap: var(--so-space-lg);
 	}
@@ -739,7 +770,7 @@
 		color: var(--so-form-ink);
 	}
 	.so-form__required {
-		margin-inline-start: 0.2em;
+		margin-inline-start: var(--so-space-2xs);
 		font-weight: var(--so-text-small-weight);
 		color: var(--so-form-muted);
 	}
@@ -908,6 +939,7 @@
 		outline: none;
 	}
 	.so-form__box {
+		direction: ltr;
 		position: relative;
 		display: grid;
 		place-items: center;
@@ -935,7 +967,7 @@
 		display: block;
 		width: 0.3rem;
 		height: 0.6rem;
-		margin-block-start: -0.1rem;
+		margin-block-start: -2px;
 		border: solid var(--so-color-on-brand);
 		border-width: 0;
 		border-block-end-width: 2px;
@@ -1076,10 +1108,7 @@
 		line-height: var(--so-text-small-line-height);
 		color: var(--so-form-muted);
 	}
-	/* Cannot send yet: small and quiet after the button, where a visitor looks to send. */
 	.so-form__status:where(.so-form__setup) {
-		order: 1;
-		flex: 1 1 14rem;
 		margin: 0;
 		padding: 0;
 		border: 0;
@@ -1119,8 +1148,14 @@
 	}
 	@media (min-width: 768px) {
 		.so-form:where(.so-form--tone-opening) {
-			padding-block-start: var(--so-space-2xl);
+			padding-block-start: var(--so-space-section);
 		}
+	}
+
+	/* A short enquiry can stay in a single reading column even on a wide page. */
+	:where(.so-form--layout-stacked) .so-form__inner {
+		grid-template-columns: minmax(0, 1fr);
+		max-width: var(--so-container-reading);
 	}
 
 	/* The other ways to reach you, ruled under the words on the section's own ground. */
@@ -1138,16 +1173,19 @@
 		border-block-end: 1px solid color-mix(in srgb, currentColor 24%, transparent);
 	}
 	.so-form__contact-label {
-		flex: 0 0 5rem;
+		flex: 0 1 min-content;
+		max-width: 100%;
+		min-width: min(100%, 5rem);
+		overflow-wrap: break-word;
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 		font-weight: var(--so-text-eyebrow-weight);
 	}
 	.so-form__contact-value {
-		flex: 1 1 0;
+		/* An address first gets a line of its own. Only a word wider than that line needs to break. */
+		flex: 1 1 min-content;
 		margin: 0;
-		/* Beside its label while its longest word fits there, under it when not. */
-		min-width: min-content;
+		min-width: 0;
 		max-width: 100%;
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-body-size);
@@ -1157,9 +1195,12 @@
 		overflow-wrap: break-word;
 	}
 	:where(.so-form__contact-value) :global(a.so-form__contact-link) {
-		display: inline-flex;
-		align-items: center;
+		display: inline-block;
+		align-content: center;
 		min-height: 44px;
+		max-width: 100%;
+		overflow-wrap: break-word;
+		text-wrap: balance;
 		color: inherit;
 		text-decoration: underline;
 		text-decoration-thickness: 1px;
@@ -1186,6 +1227,7 @@
 		color: var(--so-color-on-strip-muted, var(--so-color-on-brand));
 	}
 	.so-form__panel:where(.so-form--layout-board *) {
+		padding: var(--so-space-board, var(--so-space-xl));
 		border: 0;
 		border-radius: 0;
 	}
@@ -1208,7 +1250,7 @@
 	}
 	/* Beside a long form the introduction and the contacts stay in view. */
 	@media (min-width: 1024px) {
-		.so-form__intro:where(:not(.so-form--layout-board *)) {
+		.so-form__intro:where(:not(.so-form--layout-board *, .so-form--layout-stacked *)) {
 			position: sticky;
 			inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg));
 			align-self: start;
@@ -1272,7 +1314,7 @@
 		counter-increment: question;
 		position: relative;
 		padding-block: var(--so-space-md) var(--so-space-lg);
-		padding-inline-start: 2.75rem;
+		padding-inline-start: calc(1.25 * var(--so-text-h3-size) + var(--so-space-md));
 		border-block-start: 2px solid var(--so-color-text);
 	}
 	.so-form__field:where(.so-form--layout-exercise *)::before {
@@ -1307,8 +1349,8 @@
 	}
 	/* A chosen answer is marked with the highlighter, in room kept for it, so nothing moves when it is chosen. */
 	.so-form__option-text:where(.so-form--layout-exercise *) {
-		padding-inline: 0.3em;
-		margin-inline: -0.3em;
+		padding-inline: var(--so-space-2xs);
+		margin-inline: calc(-1 * var(--so-space-2xs));
 		border-radius: 0.2em 0.12em 0.24em 0.14em / 0.14em 0.26em 0.12em 0.22em;
 	}
 	.so-form__option-text:where(.so-form--layout-exercise .so-form__toggle:checked ~ *) {
@@ -1324,6 +1366,10 @@
 			padding-inline-start: var(--so-space-sm);
 			font-size: var(--so-text-body-size);
 		}
+	}
+	.so-form__setup:where(.so-form--layout-exercise *),
+	:where(.so-form--layout-exercise .so-form__form) > :global(.so-form__privacy) {
+		margin-block-end: var(--so-space-md);
 	}
 	.so-form__actions:where(.so-form--layout-exercise *) {
 		padding-block-start: var(--so-space-lg);
@@ -1347,11 +1393,13 @@
 	}
 	.so-form__panel:where(.so-form--layout-pass *) {
 		position: relative;
-		margin-block-start: 5rem;
-		padding-block-start: 6.5rem;
+		--form-hang: 5rem;
+		--form-band: 4.5rem;
+		margin-block-start: var(--form-hang);
+		padding-block-start: calc(var(--form-band) + var(--so-space-xl));
 		border: 0;
 		border-radius: var(--so-radius-board, var(--so-radius-lg));
-		background: linear-gradient(var(--so-color-accent) 4.5rem, var(--so-color-surface) 4.5rem);
+		background: linear-gradient(var(--so-color-accent) var(--form-band), var(--so-color-surface) var(--form-band));
 	}
 	.so-form__lanyard {
 		position: absolute;
@@ -1374,16 +1422,17 @@
 		fill: color-mix(in srgb, var(--so-color-on-inverse) 60%, var(--so-color-inverse));
 	}
 	.so-form__slot {
+		--form-slot-height: 1rem;
 		position: absolute;
-		inset-block-start: 1.75rem;
+		inset-block-start: calc((var(--form-band) - var(--form-slot-height)) / 2);
 		inset-inline-start: calc(50% - 3rem);
 		width: 6rem;
-		height: 1rem;
-		border-radius: 1em;
+		height: var(--form-slot-height);
+		border-radius: var(--so-radius-pill);
 		background: var(--so-color-inverse);
 	}
 	.so-form__control:where(.so-form--layout-pass *, .so-form--layout-letterbox *) {
-		padding-inline: 0.15em;
+		padding-inline: var(--so-space-2xs);
 		border-width: 0 0 2px;
 		border-radius: 0;
 	}
@@ -1402,21 +1451,21 @@
 		.so-form__panel:where(.so-form--layout-pass .so-form__inner--split *)::before {
 			content: '';
 			position: absolute;
-			inset-block-start: calc(-5rem - var(--so-space-sm));
+			inset-block-start: calc(-1 * var(--form-hang) - var(--so-space-sm));
 			inset-inline-start: calc(50% - 7rem);
 			width: 14rem;
 			height: 0.5rem;
-			border-radius: 1em;
+			border-radius: var(--so-radius-pill);
 			background: var(--form-rail);
 		}
 		.so-form__lanyard:where(.so-form__inner--split *) {
-			clip-path: inset(calc(100% - 7.625rem - var(--so-space-sm)) -100vw 0);
+			clip-path: inset(calc(100% - var(--form-hang) - 2.625rem - var(--so-space-sm)) -100vw 0);
 		}
 	}
 	@media (min-width: 1024px) {
 		.so-form__panel:where(.so-form--layout-pass *) {
-			margin-block-start: 3rem;
-			padding-block-start: 7rem;
+			--form-hang: 3rem;
+			padding-block-start: calc(var(--form-band) + var(--so-space-board, var(--so-space-xl)));
 		}
 	}
 
@@ -1523,7 +1572,7 @@
 			inset-inline-start: var(--so-space-2xs);
 			width: 1.75rem;
 			height: 6rem;
-			border-radius: 1em;
+			border-radius: var(--so-radius-pill);
 			background: radial-gradient(circle at 50% 1.6rem, color-mix(in srgb, var(--so-color-surface) 88%, var(--form-door-ink)) 0.62rem, transparent 0.66rem), var(--form-door-ink);
 		}
 		.so-form__hinge {

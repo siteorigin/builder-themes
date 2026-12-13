@@ -26,11 +26,18 @@
 		loadingMessage = '',
 		errorMessage = '',
 		retryLabel = '',
+		imageShape = 'square',
+		imageFit = 'cover',
+		thumbnailPosition = 'below',
+		showCompareAt = true,
+		quantityLabel = '',
+		descriptionPosition = 'after',
 		variant_tone = 'default',
 		variant_content = 'built-in',
 		variant_layout = 'split',
 		slot_gallery = undefined,
 		slot_details = undefined,
+		so_editing = false,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -39,31 +46,65 @@
 	} = $props();
 
 	const shop = productDetails(() => ({ product }));
+	const pictured = $derived(!!(shop.variant?.image || shop.product?.images?.nodes?.length || shop.product?.featuredImage));
+	const gallery = $derived(variant_content === 'built-in' ? pictured : !!slot_gallery || so_editing);
 </script>
 
-<section class={['product-details', 'so-section', `product-details--tone-${variant_tone}`, `product-details--content-${variant_content}`, `product-details--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<div class={['product-details__inner', so_o?.container]}>
-		<ShopNote status={shop.status} sampled={shop.unreached} retry={shop.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
-		{#if shop.product}
-			<div class={['product-details__columns', so_o?.columns]}>
-				<div class={['product-details__column', so_o?.galleryColumn]}>
-					{#if variant_content === 'built-in'}<ShopGallery {showThumbnails} rootClass={so_o?.gallery} imageClass={so_o?.image} thumbnailsClass={so_o?.thumbnails} thumbnailClass={so_o?.thumbnail} />{:else}{@render slot_gallery?.()}{/if}
-				</div>
-				<div class={['product-details__column', so_o?.details]}>
-					{#if showVendor && has(shop.product.vendor)}<p class={['product-details__vendor', so_o?.vendor]}>{shop.product.vendor}</p>{/if}
-					<svelte:element this={headingLevel} class={['product-details__title', so_o?.title]}>{shop.product.title}</svelte:element>
-					{#if variant_content !== 'blocks'}
-						<ShopPrice money={shop.variant?.price} compareAt={shop.variant?.compareAtPrice} class={['product-details__price', so_o?.price]} />
-						<ShopOptions presentation={optionStyle} rootClass={so_o?.options} optionClass={so_o?.option} />
-						<ShopPurchase {showQuantity} {buttonLabel} rootClass={so_o?.purchase} buttonClass={so_o?.button} />
+{#if so_editing || shop.status !== 'idle'}
+	<section
+		class={[
+			'product-details', 'so-section',
+			`product-details--tone-${variant_tone}`,
+			`product-details--content-${variant_content}`,
+			`product-details--layout-${variant_layout}`,
+			variant_layout !== 'stacked' && 'product-details--beside',
+			variant_content === 'built-in' && `product-details--shape-${imageShape}`,
+			variant_content === 'built-in' && `product-details--fit-${imageFit}`,
+			so_o?.root,
+			className
+		]}
+		id={so_id}
+		data-appear={so_appear}
+		data-appear-stagger={so_stagger}
+	>
+		<div class={['product-details__inner', so_o?.container]}>
+			<ShopNote
+				status={shop.status}
+				sampled={shop.unreached}
+				retry={shop.retry}
+				loadingMessage={loadingMessage?.trim()}
+				emptyMessage={emptyMessage?.trim()}
+				errorMessage={errorMessage?.trim()}
+				retryLabel={retryLabel?.trim()}
+			/>
+			{#if shop.product}
+				<div class={['product-details__columns', so_o?.columns]}>
+					{#if gallery}
+						<div class={['product-details__column', 'product-details__gallery-column', so_o?.galleryColumn]}>
+							{#if variant_content === 'built-in'}
+								<ShopGallery {showThumbnails} beside={thumbnailPosition === 'beside'} rootClass={so_o?.gallery} imageClass={so_o?.image} thumbnailsClass={so_o?.thumbnails} thumbnailClass={so_o?.thumbnail} />
+							{:else}
+								{@render slot_gallery?.()}
+							{/if}
+						</div>
 					{/if}
-					{@render slot_details?.()}
-					{#if showDescription}<ShopDescription class={so_o?.description} />{/if}
+					<div class={['product-details__column', 'product-details__details', so_o?.details]}>
+						{#if showVendor && has(shop.product.vendor)}<p class={['product-details__vendor', so_o?.vendor]}>{shop.product.vendor}</p>{/if}
+						<svelte:element this={headingLevel} class={['product-details__title', so_o?.title]}>{shop.product.title}</svelte:element>
+						{#if showDescription && descriptionPosition === 'before'}<ShopDescription class={so_o?.description} />{/if}
+						{#if variant_content !== 'blocks'}
+							<ShopPrice {showCompareAt} money={shop.variant?.price} compareAt={shop.variant?.compareAtPrice} class={['product-details__price', so_o?.price]} />
+							<ShopOptions presentation={optionStyle} rootClass={so_o?.options} optionClass={so_o?.option} />
+							<ShopPurchase {showQuantity} quantityLabel={quantityLabel?.trim()} buttonLabel={buttonLabel?.trim()} rootClass={so_o?.purchase} buttonClass={so_o?.button} />
+						{/if}
+						{@render slot_details?.()}
+						{#if showDescription && descriptionPosition === 'after'}<ShopDescription class={so_o?.description} />{/if}
+					</div>
 				</div>
-			</div>
-		{/if}
-	</div>
-</section>
+			{/if}
+		</div>
+	</section>
+{/if}
 
 <style>
 	.product-details {
@@ -82,6 +123,7 @@
 		color: var(--so-color-on-inverse);
 	}
 	.product-details__inner {
+		container: product / inline-size;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xl);
@@ -94,6 +136,7 @@
 	.product-details__columns {
 		--product-split: 6;
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-xl);
 	}
 	.product-details__column {
@@ -102,14 +145,30 @@
 		gap: var(--so-space-lg);
 		min-width: 0;
 	}
+	.product-details__gallery-column {
+		container: product-photo / inline-size;
+	}
+	.product-details__details {
+		overflow-wrap: anywhere;
+	}
+	/* No blank half-page when the store has no picture for this item. */
+	.product-details__columns:where(:not(:has(.product-details__gallery-column))),
+	:where(.product-details--layout-stacked) .product-details__columns {
+		max-width: var(--so-container-reading);
+		width: 100%;
+		margin-inline: auto;
+	}
 	.product-details__vendor {
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
-		letter-spacing: var(--so-text-small-tracking);
-		text-transform: var(--so-text-small-transform, none);
-		opacity: 0.78;
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-brand);
+	}
+	:where(.product-details--tone-inverse) .product-details__vendor {
+		color: var(--so-color-accent);
 	}
 	.product-details__title {
 		font-family: var(--so-text-h2-family);
@@ -122,19 +181,98 @@
 	:where(.product-details__column) :global(.product-details__price) {
 		font-size: var(--so-text-lead-size);
 	}
-	/* From tablet the split layout sets the gallery beside the details, the gallery taking its share of twelve (half by
+	/* The split layout sets the gallery beside the details, the gallery taking its share of twelve (half by
 	   default) and the details the rest: a row of two, the shares dividing what the gap leaves. The gap between them is
 	   the layout's own, so the owner spaces the stacked columns only. */
-	@media (min-width: 768px) {
-		:where(.product-details--layout-split) .product-details__columns {
+	@container product (min-width: 44rem) {
+		:where(.product-details--beside) .product-details__columns {
 			display: flex;
 			gap: var(--so-space-2xl);
 		}
-		:where(.product-details--layout-split .product-details__columns) > .product-details__column {
+		:where(.product-details--beside .product-details__columns) > .product-details__column {
 			flex: calc(12 - var(--product-split)) 1 0;
 		}
-		:where(.product-details--layout-split .product-details__columns) > .product-details__column:where(:first-child) {
+		:where(.product-details--beside .product-details__columns) > .product-details__gallery-column {
 			flex: var(--product-split) 1 0;
+		}
+		:where(.product-details--layout-reversed) .product-details__gallery-column {
+			order: 1;
+		}
+	}
+
+	/* The runtime and this component each have a scoped class. Keep
+	   the rules here local so a style set on the part still wins. */
+	@scope (.product-details) {
+		:scope:where(.product-details--shape-square) :global(:where(.shop-gallery__image)) {
+			aspect-ratio: 1;
+		}
+		:scope:where(.product-details--shape-landscape) :global(:where(.shop-gallery__image)) {
+			aspect-ratio: 4 / 3;
+		}
+		:scope:where(.product-details--shape-portrait) :global(:where(.shop-gallery__image)) {
+			aspect-ratio: 4 / 5;
+		}
+		:scope:where(.product-details--shape-wide) :global(:where(.shop-gallery__image)) {
+			aspect-ratio: 16 / 9;
+		}
+		:scope:where(.product-details--shape-original) :global(:where(.shop-gallery__image)) {
+			aspect-ratio: auto;
+		}
+		:scope:where(.product-details--fit-contain) :global(:where(.shop-gallery__image)) {
+			object-fit: contain;
+		}
+
+		:scope:where(.product-details--content-built-in) :global(:where(.shop-gallery__thumbnail:focus-visible)) {
+			outline-color: currentColor;
+		}
+		:scope:where(.product-details--content-built-in) :global(:where(.shop-gallery__thumbnail)) {
+			max-width: 100%;
+		}
+		:scope:where(.product-details--content-built-in) :global(:where(.shop-gallery__thumbnails)) {
+			gap: var(--so-space-sm);
+		}
+		/* The width the gallery has, even in another component's column. */
+		@container product-photo (width < 24rem) {
+			:scope:where(.product-details--content-built-in) :global(:where(.shop-gallery--beside)) {
+				flex-direction: column;
+				align-items: stretch;
+			}
+			:scope:where(.product-details--content-built-in) :global(:where(.shop-gallery--beside .shop-gallery__thumbnails)) {
+				flex-direction: row;
+			}
+		}
+
+		:scope:where(:not(.product-details--content-blocks)) :global(:where(.shop-options__value)) {
+			min-block-size: 46px;
+			min-inline-size: 46px;
+			max-inline-size: 100%;
+			overflow-wrap: anywhere;
+		}
+		:scope:where(:not(.product-details--content-blocks)) :global(:where(.shop-options__name, .shop-options__legend, .shop-options__select)) {
+			min-width: 0;
+			max-width: 100%;
+		}
+		:scope:where(:not(.product-details--content-blocks)) :global(:where(.shop-options__select)) {
+			width: 100%;
+		}
+		:scope:where(:not(.product-details--content-blocks)) :global(:where(.shop-options__select option)) {
+			color: var(--so-color-text);
+			background: var(--so-color-surface);
+		}
+		:scope:where(:not(.product-details--content-blocks)) :global(:where(.shop-options__value:has(input:focus-visible))) {
+			outline-color: currentColor;
+		}
+
+		:scope:where(:not(.product-details--content-blocks)) :global(:where(.shop-buy__button, .shop-buy__quantity)) {
+			min-width: 0;
+			max-width: 100%;
+		}
+		:scope:where(:not(.product-details--content-blocks)) :global(:where(.shop-buy__button)) {
+			white-space: normal;
+			overflow-wrap: anywhere;
+		}
+		:scope:where(:not(.product-details--content-blocks)) :global(:where(.shop-buy__quantity input)) {
+			flex: 1 1 auto;
 		}
 	}
 </style>

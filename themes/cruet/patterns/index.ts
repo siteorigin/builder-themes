@@ -42,8 +42,8 @@ export const CRUET_PATTERNS: Pattern[] = [
     b.place('faq.list', {}, muted)
   ]),
   pattern({ id: 'process-and-quote', name: 'Process and a request for a quote', description: 'The steps from first message to the last plate, then a banner to ask for a quote.', category: 'content', tags: ['process', 'steps', 'catering', 'cta'] }, (b) => [
-    b.place('content.steps', { actionLabel: 'Request a quote', actionLink: pageLink('quote') }),
-    b.place('cta.banner', { primaryLabel: 'Request a quote', primaryLink: pageLink('quote'), secondaryLabel: '' }, dark)
+    b.place('content.steps'),
+    b.place('cta.banner', { eyebrow: 'Catering enquiries', heading: 'Tell us what you have in mind', lead: 'Start with a date, a place and a rough head count. We’ll work out the rest with you.', primaryLabel: 'Request a quote', primaryLink: pageLink('quote'), secondaryLabel: '' }, dark)
   ]),
   pattern({ id: 'latest-notes', name: 'Latest notes', description: "The latest notes from the site's blog, then a call to action.", category: 'content', tags: ['blog', 'news', 'notes', 'seasonal'] }, (b) => [
     b.place('blog.posts'),

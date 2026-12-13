@@ -1,0 +1,543 @@
+{
+	"componentId": "content.checklist",
+	"contractVersion": 1,
+	"name": "Preparation checklist",
+	"description": "Help clients get ready for a visit or sitting. They can tick tasks and print the list on its own or with the page. The ticks stay in the browser. A numbered list works as a reading guide.",
+	"category": "content",
+	"tags": [
+		"checklist",
+		"visit",
+		"project",
+		"tasks",
+		"preparation",
+		"printable",
+		"planner",
+		"handout",
+		"guide",
+		"brief",
+		"list",
+		"print"
+	],
+	"icon": "list-checks",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "",
+			"maxLength": 64,
+			"group": "Introduction"
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Before we visit",
+			"maxLength": 144,
+			"sampleDefault": true,
+			"group": "Introduction"
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Introduction"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "A few things to have to hand when we walk through the rooms.",
+			"maxLength": 440,
+			"multiline": true,
+			"sampleDefault": true,
+			"group": "Introduction"
+		},
+		"items": {
+			"type": "list",
+			"label": "Checklist",
+			"itemLabel": "Task",
+			"titleField": "title",
+			"max": 24,
+			"fields": {
+				"group": {
+					"type": "string",
+					"label": "Start a group",
+					"default": "",
+					"maxLength": 80,
+					"description": "Write a heading on the first task in a group only."
+				},
+				"title": {
+					"type": "string",
+					"label": "Task",
+					"default": "",
+					"maxLength": 144
+				},
+				"detail": {
+					"type": "string",
+					"label": "Detail",
+					"default": "",
+					"maxLength": 400,
+					"multiline": true
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"title": "A plan of the rooms",
+					"detail": "A sketch is fine. Mark doors, windows and the way the light comes in.",
+					"group": ""
+				},
+				{
+					"id": "item-2",
+					"title": "The pieces that stay",
+					"detail": "Measure any furniture you want to keep, including the height of the arms.",
+					"group": ""
+				},
+				{
+					"id": "item-3",
+					"title": "An ordinary day",
+					"detail": "Notice one part of the day when the room works against you.",
+					"group": ""
+				},
+				{
+					"id": "item-4",
+					"title": "Colours and materials",
+					"detail": "Set aside a fabric, a postcard or a piece of wood you keep coming back to.",
+					"group": ""
+				}
+			],
+			"sampleDefault": true
+		},
+		"note": {
+			"type": "string",
+			"label": "Note below the list",
+			"default": "",
+			"maxLength": 300,
+			"multiline": true
+		},
+		"progressLabel": {
+			"type": "string",
+			"label": "Count label",
+			"default": "Ready",
+			"maxLength": 48,
+			"description": "Clear to remove the count and the line of ticks.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "mode",
+						"equals": "check"
+					}
+				}
+			],
+			"group": "Tools"
+		},
+		"resetLabel": {
+			"type": "string",
+			"label": "Reset button",
+			"default": "Clear ticks",
+			"maxLength": 48,
+			"description": "Clear to leave just the individual checkboxes.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "mode",
+						"equals": "check"
+					}
+				}
+			],
+			"group": "Tools"
+		},
+		"printLabel": {
+			"type": "string",
+			"label": "Print button",
+			"default": "Print",
+			"maxLength": 48,
+			"description": "Opens the print dialog. Clear to omit the button.",
+			"group": "Tools"
+		},
+		"printOnly": {
+			"type": "boolean",
+			"label": "Print just the list",
+			"default": true,
+			"description": "Leave the rest of the page out when visitors use the Print button here. The list includes its notes and resources.",
+			"group": "Tools"
+		},
+		"printMarks": {
+			"type": "boolean",
+			"label": "Keep ticks on paper",
+			"default": false,
+			"description": "Leave this off to print a blank checklist.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "mode",
+						"equals": "check"
+					}
+				}
+			],
+			"group": "Tools"
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"items.group",
+		"items.title",
+		"items.detail",
+		"note"
+	],
+	"shownWhen": {
+		"progressLabel": {
+			"variant": {
+				"mode": [
+					"check"
+				]
+			},
+			"parts": [
+				[
+					"root",
+					"container",
+					"rows",
+					"rail",
+					"tools",
+					"count"
+				]
+			]
+		},
+		"resetLabel": {
+			"variant": {
+				"mode": [
+					"check"
+				]
+			},
+			"parts": [
+				[
+					"root",
+					"container",
+					"rows",
+					"rail",
+					"tools",
+					"reset"
+				]
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"color",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Content width",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"rows": {
+			"nodeId": "rows",
+			"label": "Layout",
+			"styleControls": [
+				"rowGap"
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--tasks-share",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "Twelfths of the width beside the list on large screens.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Room for the list"
+						},
+						{
+							"value": 4,
+							"label": "Original"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
+		},
+		"rail": {
+			"nodeId": "rail",
+			"label": "Introduction and tools",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"tools": {
+			"nodeId": "tools",
+			"label": "Tools",
+			"styleControls": [
+				"columnGap",
+				"maxWidth"
+			]
+		},
+		"count": {
+			"nodeId": "count",
+			"label": "Count",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"reset": {
+			"nodeId": "reset",
+			"label": "Reset button",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"print": {
+			"nodeId": "print",
+			"label": "Print button",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"sheet": {
+			"nodeId": "sheet",
+			"label": "List and resources",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "List",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"item": {
+			"nodeId": "item",
+			"label": "Row",
+			"styleControls": [
+				"paddingInline",
+				"background"
+			],
+			"list": "items"
+		},
+		"group": {
+			"nodeId": "group",
+			"label": "Group heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Task",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"detail": {
+			"nodeId": "detail",
+			"label": "Detail",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"resources": {
+			"nodeId": "resources",
+			"label": "Resources",
+			"styleControls": [
+				"rowGap",
+				"maxWidth"
+			]
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Introduction and list",
+			"part": "rows",
+			"variable": "headingShare",
+			"between": [
+				"rail",
+				"sheet"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
+	"slots": {
+		"resources": {
+			"label": "Resources",
+			"description": "Add a guide to download or a note about the visit after the list.",
+			"componentIds": [
+				"block.download",
+				"block.callout",
+				"block.facts"
+			],
+			"max": 2
+		}
+	},
+	"examples": [
+		{
+			"description": "A checklist for a first look at the site",
+			"props": {
+				"heading": "Walking the site",
+				"items": [
+					{
+						"id": "item-1",
+						"title": "The site plan",
+						"detail": "Mark the boundary and the way in.",
+						"group": ""
+					},
+					{
+						"id": "item-2",
+						"title": "Photographs at different times of day",
+						"detail": "Show us where the sun reaches the windows.",
+						"group": ""
+					}
+				]
+			}
+		}
+	],
+	"variantAxes": {
+		"layout": {
+			"label": "Introduction",
+			"prop": "variant_layout",
+			"default": "split",
+			"options": {
+				"split": {
+					"label": "Beside the list"
+				},
+				"wide": {
+					"label": "Above the list"
+				}
+			}
+		},
+		"mode": {
+			"label": "List style",
+			"prop": "variant_mode",
+			"default": "check",
+			"options": {
+				"check": {
+					"label": "Tick as you go"
+				},
+				"read": {
+					"label": "Numbered list"
+				}
+			}
+		},
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Page background"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	}
+}

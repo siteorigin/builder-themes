@@ -2,7 +2,7 @@
 	"componentId": "blog.featured",
 	"contractVersion": 1,
 	"name": "Featured post",
-	"description": "The newest entry of a collection (the blog unless you choose another), shown large: its featured image, category, title, date, author and excerpt, filled in automatically. Choose a category or tag to feature the newest of those, or pin one entry to lead with it whatever its date. Drafts are left out; on a post’s own page that post is left out, so it works as “Related posts”.",
+	"description": "Lead with the newest post, a story in one category or an entry you pin. Choose the picture, type and byline treatment. Drafts and the entry currently open stay out.",
 	"category": "content",
 	"tags": [
 		"blog",
@@ -28,12 +28,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": ""
+			"default": "",
+			"maxLength": 180
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -71,7 +73,8 @@
 			"type": "string",
 			"label": "Supporting text",
 			"default": "",
-			"multiline": true
+			"multiline": true,
+			"maxLength": 520
 		},
 		"collection": {
 			"type": "string",
@@ -159,12 +162,154 @@
 			"titleField": "title",
 			"min": 0,
 			"feed": "entries"
+		},
+		"imageShape": {
+			"type": "enum",
+			"label": "Image shape",
+			"default": "auto",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Layout default"
+				},
+				{
+					"value": "16/9",
+					"label": "Wide (16:9)"
+				},
+				{
+					"value": "3/2",
+					"label": "Landscape (3:2)"
+				},
+				{
+					"value": "4/3",
+					"label": "Classic (4:3)"
+				},
+				{
+					"value": "1/1",
+					"label": "Square (1:1)"
+				},
+				{
+					"value": "3/4",
+					"label": "Portrait (3:4)"
+				},
+				{
+					"value": "original",
+					"label": "Uncropped"
+				}
+			],
+			"description": "Crop the image or leave it in its own proportions. Layout default is landscape beside the text and wide above it.",
+			"group": "Layout options",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "text"
+					}
+				}
+			]
+		},
+		"showExcerpt": {
+			"type": "boolean",
+			"label": "Excerpt",
+			"default": true,
+			"group": "Each entry shows"
+		},
+		"showDate": {
+			"type": "boolean",
+			"label": "Date",
+			"default": true,
+			"group": "Each entry shows"
+		},
+		"showAuthor": {
+			"type": "boolean",
+			"label": "Author",
+			"default": true,
+			"group": "Each entry shows"
+		},
+		"showCategories": {
+			"type": "boolean",
+			"label": "Categories",
+			"default": true,
+			"group": "Each entry shows"
+		},
+		"showReadMore": {
+			"type": "boolean",
+			"label": "Read more",
+			"default": false,
+			"description": "A cue under the excerpt, part of the same link as the title.",
+			"group": "Each entry shows"
+		},
+		"readMoreLabel": {
+			"type": "string",
+			"label": "Read more wording",
+			"default": "Read more",
+			"group": "Each entry shows",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showReadMore",
+						"equals": true
+					}
+				}
+			],
+			"maxLength": 80
+		},
+		"framed": {
+			"type": "boolean",
+			"label": "Coloured surround",
+			"default": true,
+			"group": "Layout options",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "text"
+					},
+					"value": false
+				}
+			]
+		},
+		"showEmpty": {
+			"type": "boolean",
+			"label": "Keep section when empty",
+			"default": false,
+			"group": "Entries shown",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"prop": "headingLevel",
+						"equals": "h1"
+					},
+					"value": true
+				}
+			],
+			"description": "Keep the introduction and an optional message until a post appears. On for page titles by default."
+		},
+		"emptyMessage": {
+			"type": "string",
+			"label": "Empty message",
+			"default": "There are no posts here yet.",
+			"group": "Entries shown",
+			"multiline": true,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showEmpty",
+						"equals": true
+					}
+				}
+			],
+			"maxLength": 300
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead"
+		"lead",
+		"emptyMessage"
 	],
 	"outline": {
 		"root": {
@@ -183,33 +328,104 @@
 							"tag": "div",
 							"children": [
 								{
-									"kind": "text",
+									"kind": "element",
 									"id": "eyebrow",
-									"tag": "p",
-									"text": {
-										"$prop": "eyebrow"
-									}
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "eyebrow-with-entries",
+											"tag": "p",
+											"text": {
+												"$prop": "eyebrow"
+											},
+											"when": {
+												"$prop": "items"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "eyebrow-empty",
+											"tag": "p",
+											"text": {
+												"$prop": "eyebrow"
+											},
+											"unless": {
+												"$prop": "items"
+											},
+											"when": {
+												"$prop": "showEmpty"
+											}
+										}
+									]
 								},
 								{
-									"kind": "text",
+									"kind": "element",
 									"id": "heading",
-									"tag": {
-										"$prop": "headingLevel"
-									},
-									"text": {
-										"$prop": "heading"
-									},
-									"when": {
-										"$prop": "heading"
-									}
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "heading-with-entries",
+											"tag": {
+												"$prop": "headingLevel"
+											},
+											"text": {
+												"$prop": "heading"
+											},
+											"when": {
+												"$prop": "items"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "heading-empty",
+											"tag": {
+												"$prop": "headingLevel"
+											},
+											"text": {
+												"$prop": "heading"
+											},
+											"when": {
+												"$prop": "showEmpty"
+											},
+											"unless": {
+												"$prop": "items"
+											}
+										}
+									]
 								},
 								{
-									"kind": "text",
+									"kind": "element",
 									"id": "lead",
-									"tag": "p",
-									"text": {
-										"$prop": "lead"
-									}
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "lead-with-entries",
+											"tag": "p",
+											"text": {
+												"$prop": "lead"
+											},
+											"when": {
+												"$prop": "items"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "lead-empty",
+											"tag": "p",
+											"text": {
+												"$prop": "lead"
+											},
+											"unless": {
+												"$prop": "items"
+											},
+											"when": {
+												"$prop": "showEmpty"
+											}
+										}
+									]
 								}
 							]
 						},
@@ -237,6 +453,9 @@
 													"tag": "p",
 													"text": {
 														"$item": "category"
+													},
+													"when": {
+														"$prop": "showCategories"
 													}
 												},
 												{
@@ -248,7 +467,8 @@
 													"label": {
 														"$item": "title"
 													},
-													"appearance": "plain"
+													"appearance": "plain",
+													"itemHeading": true
 												},
 												{
 													"kind": "element",
@@ -261,6 +481,9 @@
 															"tag": "span",
 															"text": {
 																"$item": "dateLabel"
+															},
+															"when": {
+																"$prop": "showDate"
 															}
 														},
 														{
@@ -269,6 +492,9 @@
 															"tag": "span",
 															"text": {
 																"$item": "byline"
+															},
+															"when": {
+																"$prop": "showAuthor"
 															}
 														}
 													]
@@ -279,6 +505,9 @@
 													"tag": "p",
 													"text": {
 														"$item": "excerpt"
+													},
+													"when": {
+														"$prop": "showExcerpt"
 													}
 												}
 											]
@@ -286,6 +515,20 @@
 									]
 								}
 							]
+						},
+						{
+							"kind": "text",
+							"id": "notice",
+							"tag": "p",
+							"text": {
+								"$prop": "emptyMessage"
+							},
+							"when": {
+								"$prop": "showEmpty"
+							},
+							"unless": {
+								"$prop": "items"
+							}
 						}
 					]
 				}
@@ -359,14 +602,14 @@
 					"css": "--featured-split",
 					"kind": "number",
 					"label": "Picture width",
-					"description": "How many of twelve columns the picture takes beside the text in the Image left layout, from tablet up; the text takes the rest.",
+					"description": "The picture’s share of the space beside the text. The title keeps enough space to read.",
 					"min": 4,
 					"max": 8,
 					"step": 1,
 					"default": 6,
 					"presets": [
 						{
-							"value": 5,
+							"value": 4,
 							"label": "Wide text"
 						},
 						{
@@ -374,7 +617,7 @@
 							"label": "Equal"
 						},
 						{
-							"value": 7,
+							"value": 8,
 							"label": "Wide picture"
 						}
 					]
@@ -434,6 +677,23 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"cardReadMore": {
+			"nodeId": "cardReadMore",
+			"label": "Read more",
+			"styleControls": [
+				"color",
+				"textStyle"
+			]
+		},
+		"notice": {
+			"nodeId": "notice",
+			"label": "Empty message",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
 		}
 	},
 	"handles": [
@@ -475,8 +735,14 @@
 				"image-left": {
 					"label": "Image left"
 				},
+				"image-right": {
+					"label": "Image right"
+				},
 				"standard": {
-					"label": "Standard"
+					"label": "Image above"
+				},
+				"text": {
+					"label": "Text only"
 				}
 			}
 		}

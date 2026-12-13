@@ -130,6 +130,7 @@ export const ALDER_HOUSE_KIT: SiteKit = siteKit(
     description: 'For a boutique or country-house hotel, guest house or B&B: it opens on a furnished bedroom in the old house, then the rooms (each with a page of beds, size, rates and pictures), experiences, a gallery, the location and a request-for-availability page.',
     siteTypes: ['hospitality'],
     tags: ['hotel', 'boutique hotel', 'country house hotel', 'guest house', 'bed and breakfast', 'b&b', 'inn', 'rooms'],
+    sampleSiteName: 'Alder House',
     siteDescription: '{siteName} is a small country-house hotel in a river valley. See the rooms, the house and how to ask about a stay.',
     variation: 'countryside',
     pages: [
@@ -253,14 +254,14 @@ export const ALDER_HOUSE_KIT: SiteKit = siteKit(
         b.place('media.gallery', {
           eyebrow: '', heading: '', lead: '',
           images: [
-            { id: 'g1', image: sampleImage('alder-hero'), caption: 'The front of the house at dusk', action: 'image', link: { type: 'none', target: '' } },
-            { id: 'g2', image: sampleImage('alder-garden'), caption: 'The walled garden', action: 'image', link: { type: 'none', target: '' } },
-            { id: 'g3', image: sampleImage('alder-lounge'), caption: 'The lounge', action: 'image', link: { type: 'none', target: '' } },
-            { id: 'g4', image: sampleImage('alder-dining'), caption: 'The breakfast room', action: 'image', link: { type: 'none', target: '' } },
-            { id: 'g5', image: sampleImage('alder-valley-1'), caption: 'Valley Room', action: 'image', link: { type: 'none', target: '' } },
-            { id: 'g6', image: sampleImage('alder-loft-2'), caption: 'Loft Suite', action: 'image', link: { type: 'none', target: '' } }
+            { id: 'g1', category: 'Grounds', image: sampleImage('alder-hero'), caption: 'The front of the house at dusk', action: 'image', link: { type: 'none', target: '' } },
+            { id: 'g2', category: 'Grounds', image: sampleImage('alder-garden'), caption: 'The walled garden', action: 'image', link: { type: 'none', target: '' } },
+            { id: 'g3', category: 'Downstairs', image: sampleImage('alder-lounge'), caption: 'The lounge', action: 'image', link: { type: 'none', target: '' } },
+            { id: 'g4', category: 'Downstairs', image: sampleImage('alder-dining'), caption: 'The breakfast room', action: 'image', link: { type: 'none', target: '' } },
+            { id: 'g5', category: 'Bedrooms', image: sampleImage('alder-valley-1'), caption: 'Valley Room', action: 'image', link: { type: 'none', target: '' } },
+            { id: 'g6', category: 'Bedrooms', image: sampleImage('alder-loft-2'), caption: 'Loft Suite', action: 'image', link: { type: 'none', target: '' } }
           ]
-        }),
+        }, { variant: { layout: 'grid' } }),
         b.place('booking.panel', { eyebrow: '', heading: 'Ask about your dates', lead: 'Choose the room you would like, or ask us which suits.', primaryLabel: 'Request availability', primaryLink: pageLink('book'), secondaryLabel: 'See the rooms', secondaryLink: pageLink('rooms'), details: [], phone: '', email: '', note: 'A request is not a confirmed booking.' })
       ]),
       kitPage({ key: 'location', title: 'Location', route: '/location/', description: 'How to reach {siteName} and what is nearby.' }, (b) => [
@@ -312,7 +313,8 @@ export const ALDER_HOUSE_KIT: SiteKit = siteKit(
             { id: 'n3', title: 'We confirm', text: 'By email, with arrival times and how to find us.' }
           ],
           optionalLabel: 'optional',
-          setupNote: 'Until it is, please call or email:',
+          setupNote: 'You can call or email us directly.',
+          privacyNotice: ['We use these details to check room availability and reply about your stay. Please leave payment details out of your message.'],
           fields: [
             { id: 'f1', label: 'Your name', name: 'name', type: 'text', required: true, placeholder: '', hint: '' },
             { id: 'f2', label: 'Email', name: 'email', type: 'email', required: true, placeholder: '', hint: '' },
@@ -320,14 +322,15 @@ export const ALDER_HOUSE_KIT: SiteKit = siteKit(
             { id: 'f4', label: 'Departure', name: 'departure', type: 'date', required: true, placeholder: '', hint: '', minDate: 'today', after: 'arrival', afterMessage: 'Choose a departure after your arrival.' },
             { id: 'f7', label: 'Room', name: 'room', type: 'select', required: false, placeholder: 'No preference', hint: 'Or leave it and we will suggest one', options: [{ id: 'o1', label: 'Valley Room' }, { id: 'o2', label: 'Loft Suite' }, { id: 'o3', label: 'Garden Room' }, { id: 'o4', label: 'Gatehouse Room' }] },
             { id: 'f5', label: 'Guests', name: 'guests', type: 'number', required: true, placeholder: '', hint: 'Adults and children together, up to 6', minNumber: '1', maxNumber: '6', wholeNumbers: true },
-            { id: 'f6', label: 'Anything we should know', name: 'message', type: 'textarea', required: false, placeholder: '', hint: 'Access needs, dogs or dietary needs' }
+            { id: 'f6', label: 'Anything we should know', name: 'message', type: 'textarea', required: false, placeholder: '', hint: 'For example, a ground-floor room or a place for a dog' }
           ],
           endpoint: '', accessKey: '', submitLabel: 'Send request', successMessage: 'Thank you. We will reply within a day. Your request is not yet a booking.', errorMessage: 'Sorry, your request was not sent. Please try again.'
         }, { variant: { tone: 'muted', layout: 'desk' } }),
         b.place('faq.list', {
           eyebrow: 'Practical', heading: 'Arrival, breakfast and dogs', headingLevel: 'h2', lead: '',
+          openFirst: true, actionLabel: 'Directions to the house', actionLink: pageLink('location'),
           items: [
-            { id: 'q1', question: 'When can we arrive and leave?', answer: ['Check-in is from 3pm and check-out is by 11am. If you will arrive later, tell us and we will leave the door open.'] },
+            { id: 'q1', question: 'When can we arrive and leave?', answer: ['Check-in is from 3pm and check-out is by 11am. For a late arrival, call the house so we can arrange to meet you.'] },
             { id: 'q2', question: 'Is breakfast included?', answer: ['Yes. It is cooked to order in the breakfast room from half past seven until half past nine.'] },
             { id: 'q3', question: 'Do you take dogs?', answer: ['Dogs are welcome in the Garden Room and the Gatehouse Room, by arrangement. Please tell us when you ask.'] },
             { id: 'q4', question: 'Is there parking?', answer: ['Yes, free and beside the house.'] },

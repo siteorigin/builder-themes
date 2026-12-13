@@ -12,7 +12,7 @@
 					},
 					"name": "Alex Morgan",
 					"role": "Physiotherapist",
-					"bio": "A few sentences about this person and how they work.",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
 					"credentials": "",
 					"focus": "Back and neck pain, and stiffness from sitting",
 					"days": "Monday to Thursday",
@@ -30,7 +30,7 @@
 					},
 					"name": "Sam Reid",
 					"role": "Physiotherapist",
-					"bio": "A few sentences about this person and how they work.",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
 					"credentials": "",
 					"focus": "Getting back to sport and activity",
 					"days": "Tuesday to Saturday",
@@ -48,7 +48,7 @@
 					},
 					"name": "Jo Hartley",
 					"role": "Practice manager",
-					"bio": "A few sentences about this person and how they work.",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
 					"credentials": "",
 					"focus": "Bookings, fees and first questions",
 					"days": "Monday to Friday",
@@ -66,7 +66,7 @@
 					},
 					"name": "Dr Kiran Shah",
 					"role": "Visiting dentist",
-					"bio": "A few sentences about this person and how they work.",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
 					"credentials": "",
 					"focus": "Check-ups and nervous patients",
 					"days": "Alternate Saturdays",
@@ -90,7 +90,7 @@
 					},
 					"name": "Alex Morgan",
 					"role": "Physiotherapist",
-					"bio": "A few sentences about this person and how they work.",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
 					"credentials": "",
 					"focus": "Back and neck pain, and stiffness from sitting",
 					"days": "Monday to Thursday",
@@ -108,7 +108,7 @@
 					},
 					"name": "Sam Reid",
 					"role": "Physiotherapist",
-					"bio": "A few sentences about this person and how they work.",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
 					"credentials": "",
 					"focus": "Getting back to sport and activity",
 					"days": "Tuesday to Saturday",
@@ -126,7 +126,7 @@
 					},
 					"name": "Jo Hartley",
 					"role": "Practice manager",
-					"bio": "A few sentences about this person and how they work.",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
 					"credentials": "",
 					"focus": "Bookings, fees and first questions",
 					"days": "Monday to Friday",
@@ -150,7 +150,7 @@
 					},
 					"name": "Alex Morgan",
 					"role": "Physiotherapist",
-					"bio": "A few sentences about this person and how they work.",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
 					"credentials": "",
 					"focus": "Back and neck pain, and stiffness from sitting",
 					"days": "Monday to Thursday",
@@ -168,7 +168,7 @@
 					},
 					"name": "Sam Reid",
 					"role": "Physiotherapist",
-					"bio": "A few sentences about this person and how they work.",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
 					"credentials": "",
 					"focus": "Getting back to sport and activity",
 					"days": "Tuesday to Saturday",
@@ -192,7 +192,7 @@
 					},
 					"name": "Alex Morgan",
 					"role": "Physiotherapist",
-					"bio": "A few sentences about this person and how they work.",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
 					"credentials": "Credentials the owner supplies, such as a degree or a professional membership.",
 					"focus": "Back and neck pain, and stiffness from sitting",
 					"days": "Monday to Thursday",
@@ -210,7 +210,7 @@
 					},
 					"name": "Sam Reid",
 					"role": "Physiotherapist",
-					"bio": "A few sentences about this person and how they work.",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
 					"credentials": "",
 					"focus": "Getting back to sport and activity",
 					"days": "Tuesday to Saturday",
@@ -228,7 +228,7 @@
 					},
 					"name": "Jo Hartley",
 					"role": "Practice manager",
-					"bio": "A few sentences about this person and how they work.",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
 					"credentials": "Credentials the owner supplies, such as a degree or a professional membership.",
 					"focus": "Bookings, fees and first questions",
 					"days": "Monday to Friday",
@@ -252,14 +252,14 @@
 					},
 					"name": "Alex Morgan",
 					"role": "Physiotherapist",
-					"bio": "A few sentences about this person and how they work.",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
 					"credentials": "",
 					"focus": "Back and neck pain, and stiffness from sitting",
 					"days": "Monday to Thursday",
 					"linkLabel": "About Alex",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/team/alex"
+						"target": "https://example.com/team/item-1"
 					}
 				},
 				{
@@ -270,14 +270,14 @@
 					},
 					"name": "Sam Reid",
 					"role": "Physiotherapist",
-					"bio": "A few sentences about this person and how they work.",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
 					"credentials": "",
 					"focus": "Getting back to sport and activity",
 					"days": "Tuesday to Saturday",
 					"linkLabel": "About Sam",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/team/alex"
+						"target": "https://example.com/team/item-2"
 					}
 				},
 				{
@@ -288,14 +288,14 @@
 					},
 					"name": "Jo Hartley",
 					"role": "Practice manager",
-					"bio": "A few sentences about this person and how they work.",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
 					"credentials": "",
 					"focus": "Bookings, fees and first questions",
 					"days": "Monday to Friday",
 					"linkLabel": "",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/team/alex"
+						"target": "https://example.com/team/item-3"
 					}
 				}
 			]
@@ -312,7 +312,7 @@
 					},
 					"name": "Alex Morgan",
 					"role": "Physiotherapist",
-					"bio": "A few sentences about this person and how they work.",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
 					"credentials": "",
 					"focus": "Back and neck pain, and stiffness from sitting",
 					"days": "Monday to Thursday",
@@ -330,7 +330,7 @@
 					},
 					"name": "Sam Reid",
 					"role": "Physiotherapist",
-					"bio": "A few sentences about this person and how they work.",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
 					"credentials": "",
 					"focus": "Getting back to sport and activity",
 					"days": "Tuesday to Saturday",
@@ -348,7 +348,7 @@
 					},
 					"name": "Jo Hartley",
 					"role": "Practice manager",
-					"bio": "A few sentences about this person and how they work.",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
 					"credentials": "",
 					"focus": "Bookings, fees and first questions",
 					"days": "Monday to Friday",
@@ -372,7 +372,7 @@
 					},
 					"name": "Alex Morgan",
 					"role": "Physiotherapist",
-					"bio": "A few sentences about this person and how they work.",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
 					"credentials": "",
 					"focus": "Back and neck pain, and stiffness from sitting",
 					"days": "Monday to Thursday",
@@ -390,7 +390,7 @@
 					},
 					"name": "Sam Reid",
 					"role": "Physiotherapist",
-					"bio": "A few sentences about this person and how they work.",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
 					"credentials": "",
 					"focus": "Getting back to sport and activity",
 					"days": "",
@@ -408,7 +408,7 @@
 					},
 					"name": "Jo Hartley",
 					"role": "Practice manager",
-					"bio": "A few sentences about this person and how they work.",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
 					"credentials": "",
 					"focus": "",
 					"days": "Monday to Friday",
@@ -518,7 +518,7 @@
 					"linkLabel": "Read about Alexandra and how her appointments work",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/team/alex"
+						"target": "https://example.com/team/item-1"
 					}
 				},
 				{
@@ -529,7 +529,7 @@
 					},
 					"name": "Sam Reid",
 					"role": "Physiotherapist",
-					"bio": "A few sentences about this person and how they work.",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
 					"credentials": "",
 					"focus": "Getting back to sport and activity",
 					"days": "Tuesday to Saturday",
@@ -547,7 +547,7 @@
 					},
 					"name": "Jo Hartley",
 					"role": "Practice manager",
-					"bio": "A few sentences about this person and how they work.",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
 					"credentials": "",
 					"focus": "Bookings, fees and first questions",
 					"days": "Monday to Friday",
@@ -571,7 +571,7 @@
 					},
 					"name": "Alex Morgan 1",
 					"role": "Physiotherapist",
-					"bio": "A few sentences about this person and how they work.",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
 					"credentials": "",
 					"focus": "Back and neck pain, and stiffness from sitting",
 					"days": "Monday to Thursday",
@@ -589,7 +589,7 @@
 					},
 					"name": "Sam Reid 2",
 					"role": "Physiotherapist",
-					"bio": "A few sentences about this person and how they work.",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
 					"credentials": "",
 					"focus": "Getting back to sport and activity",
 					"days": "Tuesday to Saturday",
@@ -607,7 +607,7 @@
 					},
 					"name": "Jo Hartley 3",
 					"role": "Practice manager",
-					"bio": "A few sentences about this person and how they work.",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
 					"credentials": "",
 					"focus": "Bookings, fees and first questions",
 					"days": "Monday to Friday",
@@ -625,7 +625,7 @@
 					},
 					"name": "Dr Kiran Shah 4",
 					"role": "Visiting dentist",
-					"bio": "A few sentences about this person and how they work.",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
 					"credentials": "",
 					"focus": "Check-ups and nervous patients",
 					"days": "Alternate Saturdays",
@@ -643,7 +643,7 @@
 					},
 					"name": "Alex Morgan 5",
 					"role": "Physiotherapist",
-					"bio": "A few sentences about this person and how they work.",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
 					"credentials": "",
 					"focus": "Back and neck pain, and stiffness from sitting",
 					"days": "Monday to Thursday",
@@ -661,7 +661,7 @@
 					},
 					"name": "Sam Reid 6",
 					"role": "Physiotherapist",
-					"bio": "A few sentences about this person and how they work.",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
 					"credentials": "",
 					"focus": "Getting back to sport and activity",
 					"days": "Tuesday to Saturday",
@@ -679,7 +679,7 @@
 					},
 					"name": "Jo Hartley 7",
 					"role": "Practice manager",
-					"bio": "A few sentences about this person and how they work.",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
 					"credentials": "",
 					"focus": "Bookings, fees and first questions",
 					"days": "Monday to Friday",
@@ -697,7 +697,7 @@
 					},
 					"name": "Dr Kiran Shah 8",
 					"role": "Visiting dentist",
-					"bio": "A few sentences about this person and how they work.",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
 					"credentials": "",
 					"focus": "Check-ups and nervous patients",
 					"days": "Alternate Saturdays",
@@ -715,7 +715,7 @@
 					},
 					"name": "Alex Morgan 9",
 					"role": "Physiotherapist",
-					"bio": "A few sentences about this person and how they work.",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
 					"credentials": "",
 					"focus": "Back and neck pain, and stiffness from sitting",
 					"days": "Monday to Thursday",
@@ -733,7 +733,7 @@
 					},
 					"name": "Sam Reid 10",
 					"role": "Physiotherapist",
-					"bio": "A few sentences about this person and how they work.",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
 					"credentials": "",
 					"focus": "Getting back to sport and activity",
 					"days": "Tuesday to Saturday",
@@ -751,7 +751,7 @@
 					},
 					"name": "Jo Hartley 11",
 					"role": "Practice manager",
-					"bio": "A few sentences about this person and how they work.",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
 					"credentials": "",
 					"focus": "Bookings, fees and first questions",
 					"days": "Monday to Friday",
@@ -769,7 +769,7 @@
 					},
 					"name": "Dr Kiran Shah 12",
 					"role": "Visiting dentist",
-					"bio": "A few sentences about this person and how they work.",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
 					"credentials": "",
 					"focus": "Check-ups and nervous patients",
 					"days": "Alternate Saturdays",
@@ -804,7 +804,7 @@
 					"linkLabel": "Ask for an appointment with Alex",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/team/alex"
+						"target": "https://example.com/team/item-1"
 					}
 				}
 			]
@@ -825,7 +825,7 @@
 					},
 					"name": "Alex Morgan",
 					"role": "Physiotherapist",
-					"bio": "A few sentences about this person and how they work.",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
 					"credentials": "Credentials the owner supplies.",
 					"focus": "Back and neck pain, and stiffness from sitting",
 					"days": "Monday to Thursday",
@@ -852,7 +852,7 @@
 					},
 					"name": "Alex Morgan",
 					"role": "Physiotherapist",
-					"bio": "A few sentences about this person and how they work.",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
 					"credentials": "",
 					"focus": "Back and neck pain, and stiffness from sitting",
 					"days": "Monday to Thursday",
@@ -870,7 +870,7 @@
 					},
 					"name": "Sam Reid",
 					"role": "Physiotherapist",
-					"bio": "A few sentences about this person and how they work.",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
 					"credentials": "",
 					"focus": "Getting back to sport and activity",
 					"days": "Tuesday to Saturday",
@@ -924,7 +924,7 @@
 					},
 					"name": "Alex Morgan",
 					"role": "Physiotherapist",
-					"bio": "A few sentences about this person and how they work.",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
 					"credentials": "",
 					"focus": "Back and neck pain, and stiffness from sitting",
 					"days": "Monday to Thursday",
@@ -942,7 +942,7 @@
 					},
 					"name": "Sam Reid",
 					"role": "Physiotherapist",
-					"bio": "A few sentences about this person and how they work.",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
 					"credentials": "",
 					"focus": "Getting back to sport and activity",
 					"days": "Tuesday to Saturday",
@@ -960,7 +960,7 @@
 					},
 					"name": "Jo Hartley",
 					"role": "Practice manager",
-					"bio": "A few sentences about this person and how they work.",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
 					"credentials": "",
 					"focus": "Bookings, fees and first questions",
 					"days": "Monday to Friday",
@@ -987,7 +987,7 @@
 					},
 					"name": "Alex Morgan",
 					"role": "Physiotherapist",
-					"bio": "A few sentences about this person and how they work.",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
 					"credentials": "",
 					"focus": "Back and neck pain, and stiffness from sitting",
 					"days": "Monday to Thursday",
@@ -1005,7 +1005,7 @@
 					},
 					"name": "Sam Reid",
 					"role": "Physiotherapist",
-					"bio": "A few sentences about this person and how they work.",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
 					"credentials": "",
 					"focus": "Getting back to sport and activity",
 					"days": "Tuesday to Saturday",
@@ -1023,7 +1023,7 @@
 					},
 					"name": "Jo Hartley",
 					"role": "Practice manager",
-					"bio": "A few sentences about this person and how they work.",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
 					"credentials": "Credentials the owner supplies.",
 					"focus": "Bookings, fees and first questions",
 					"days": "Monday to Friday",
@@ -1093,7 +1093,7 @@
 					},
 					"name": "Alex Morgan",
 					"role": "Physiotherapist",
-					"bio": "A few sentences about this person and how they work.",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
 					"credentials": "",
 					"focus": "Back and neck pain, and stiffness from sitting",
 					"days": "Monday to Thursday",
@@ -1129,7 +1129,7 @@
 					},
 					"name": "Sam Reid",
 					"role": "Physiotherapist",
-					"bio": "A few sentences about this person and how they work.",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
 					"credentials": "",
 					"focus": "Getting back to sport and activity",
 					"days": "Tuesday to Saturday",
@@ -1231,7 +1231,7 @@
 					"linkLabel": "Ask for an appointment with Alex",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/team/alex"
+						"target": "https://example.com/team/item-1"
 					}
 				}
 			]
@@ -1266,7 +1266,7 @@
 					"linkLabel": "Ask for an appointment with Alex",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/team/alex"
+						"target": "https://example.com/team/item-1"
 					}
 				}
 			]
@@ -1301,7 +1301,7 @@
 					"linkLabel": "Ask for an appointment with Alex",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/team/alex"
+						"target": "https://example.com/team/item-1"
 					}
 				}
 			]
@@ -1336,7 +1336,7 @@
 					"linkLabel": "Ask for an appointment with Alex",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/team/alex"
+						"target": "https://example.com/team/item-1"
 					}
 				}
 			]
@@ -1371,7 +1371,7 @@
 					"linkLabel": "Ask for an appointment with Alex",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/team/alex"
+						"target": "https://example.com/team/item-1"
 					}
 				}
 			]
@@ -1380,10 +1380,1085 @@
 			"visit": {
 				"base": {
 					"paddingBlock": "40px",
-					"paddingInline": "48px",
 					"minHeight": "14rem"
 				}
 			}
+		}
+	},
+	"roster-portraits": {
+		"variants": {
+			"layout": "roster",
+			"tone": "muted"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "Who you’ll meet",
+			"lead": "",
+			"people": [
+				{
+					"id": "p0",
+					"name": "Helen Marsh",
+					"role": "Principal physiotherapist",
+					"days": "Monday and Thursday",
+					"portrait": {
+						"assetId": "@media:physio-3",
+						"alt": "Helen Marsh"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/helen"
+					},
+					"linkLabel": "",
+					"bio": "Helen keeps the first session open for questions and a plan for the week ahead."
+				},
+				{
+					"id": "p1",
+					"name": "Tomas Varga",
+					"role": "Physiotherapist",
+					"days": "Tuesday and Friday",
+					"portrait": {
+						"assetId": "@media:physio-1",
+						"alt": "Tomas Varga"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/tomas"
+					},
+					"linkLabel": "",
+					"bio": "Tomas often explains things with a drawing you can take home."
+				}
+			]
+		}
+	},
+	"open-portraits": {
+		"variants": {
+			"layout": "open",
+			"tone": "default"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "Who you’ll meet",
+			"lead": "",
+			"people": [
+				{
+					"id": "p0",
+					"name": "Nia Okafor",
+					"role": "Stylist",
+					"days": "Tuesday and Thursday",
+					"portrait": {
+						"assetId": "@media:salon-1",
+						"alt": "Nia Okafor"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/nia"
+					},
+					"linkLabel": "Meet Nia",
+					"bio": "Short crops and bobs, shaped to suit the way your hair dries."
+				},
+				{
+					"id": "p1",
+					"name": "Tom Ashby",
+					"role": "Colourist",
+					"days": "Wednesday and Saturday",
+					"portrait": {
+						"assetId": "@media:salon-2",
+						"alt": "Tom Ashby"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/tom"
+					},
+					"linkLabel": "Meet Tom",
+					"bio": "Tom mixes colour with you by the window, in daylight."
+				},
+				{
+					"id": "p2",
+					"name": "Marisol Reyes",
+					"role": "Owner and senior stylist",
+					"days": "Friday",
+					"portrait": {
+						"assetId": "@media:salon-3",
+						"alt": "Marisol Reyes"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/marisol"
+					},
+					"linkLabel": "Meet Marisol",
+					"bio": "Bring a picture or talk through the shape you have in mind."
+				}
+			]
+		}
+	},
+	"centered-portraits": {
+		"variants": {
+			"layout": "centered",
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "Who you’ll meet",
+			"lead": "",
+			"people": [
+				{
+					"id": "p0",
+					"name": "Freya Marsh",
+					"role": "Yoga teacher",
+					"days": "Tuesday mornings",
+					"portrait": {
+						"assetId": "@media:studio-1",
+						"alt": "Freya Marsh"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/freya"
+					},
+					"linkLabel": "Meet Freya",
+					"bio": "Teaches the small group for people coming to yoga for the first time."
+				},
+				{
+					"id": "p1",
+					"name": "Daniel Okoro",
+					"role": "Pilates instructor",
+					"days": "Friday evenings",
+					"portrait": {
+						"assetId": "@media:studio-2",
+						"alt": "Daniel Okoro"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/daniel"
+					},
+					"linkLabel": "Meet Daniel",
+					"bio": "Daniel introduces the reformer in pairs before his Friday class."
+				}
+			]
+		}
+	},
+	"directory": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:physio-1",
+						"alt": "Alex Morgan in a bright treatment room"
+					},
+					"name": "Alex Morgan",
+					"role": "Physiotherapist",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
+					"credentials": "",
+					"focus": "Back and neck pain, and stiffness from sitting",
+					"days": "Monday to Thursday",
+					"linkLabel": "About Alex",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/item-1"
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:physio-2",
+						"alt": "Sam Reid beside a clinic window"
+					},
+					"name": "Sam Reid",
+					"role": "Physiotherapist",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
+					"credentials": "",
+					"focus": "Getting back to sport and activity",
+					"days": "Tuesday to Saturday",
+					"linkLabel": "About Sam",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/item-2"
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": "@media:physio-3",
+						"alt": "Jo Hartley in a bright corridor"
+					},
+					"name": "Jo Hartley",
+					"role": "Practice manager",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
+					"credentials": "",
+					"focus": "Bookings, fees and first questions",
+					"days": "Monday to Friday",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/item-3"
+					}
+				}
+			],
+			"focusLabel": "",
+			"daysLabel": "At the practice"
+		},
+		"variants": {
+			"layout": "roster",
+			"content": "directory",
+			"tone": "opening"
+		}
+	},
+	"names": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:physio-1",
+						"alt": "Alex Morgan in a bright treatment room"
+					},
+					"name": "Alex Morgan",
+					"role": "Physiotherapist",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
+					"credentials": "",
+					"focus": "Back and neck pain, and stiffness from sitting",
+					"days": "Monday to Thursday",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sam Reid",
+					"role": "Physiotherapist",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
+					"credentials": "",
+					"focus": "Getting back to sport and activity",
+					"days": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": "@media:physio-3",
+						"alt": "Jo Hartley in a bright corridor"
+					},
+					"name": "Jo Hartley",
+					"role": "Practice manager",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
+					"credentials": "",
+					"focus": "",
+					"days": "Monday to Friday",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Dr Kiran Shah",
+					"role": "Visiting dentist",
+					"bio": "",
+					"credentials": "",
+					"focus": "Check-ups and nervous patients",
+					"days": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "roster",
+			"content": "names",
+			"tone": "muted"
+		}
+	},
+	"no-bios": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:physio-1",
+						"alt": "Alex Morgan in a bright treatment room"
+					},
+					"name": "Alex Morgan",
+					"role": "Physiotherapist",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
+					"credentials": "",
+					"focus": "Back and neck pain, and stiffness from sitting",
+					"days": "Monday to Thursday",
+					"linkLabel": "About Alex",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/item-1"
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:physio-2",
+						"alt": "Sam Reid beside a clinic window"
+					},
+					"name": "Sam Reid",
+					"role": "Physiotherapist",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
+					"credentials": "",
+					"focus": "Getting back to sport and activity",
+					"days": "Tuesday to Saturday",
+					"linkLabel": "About Sam",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/item-2"
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": "@media:physio-3",
+						"alt": "Jo Hartley in a bright corridor"
+					},
+					"name": "Jo Hartley",
+					"role": "Practice manager",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
+					"credentials": "",
+					"focus": "Bookings, fees and first questions",
+					"days": "Monday to Friday",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/item-3"
+					}
+				}
+			],
+			"showPortraits": false
+		},
+		"variants": {
+			"layout": "profile",
+			"content": "directory",
+			"tone": "inverse"
+		}
+	},
+	"open-one": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:physio-1",
+						"alt": "Alex Morgan in a bright treatment room"
+					},
+					"name": "Alex Morgan",
+					"role": "Physiotherapist",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
+					"credentials": "",
+					"focus": "Back and neck pain, and stiffness from sitting",
+					"days": "Monday to Thursday",
+					"linkLabel": "About Alex",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/item-1"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "open",
+			"tone": "opening"
+		}
+	},
+	"open-five": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:physio-1",
+						"alt": "Alex Morgan in a bright treatment room"
+					},
+					"name": "Alex Morgan",
+					"role": "Physiotherapist",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
+					"credentials": "",
+					"focus": "Back and neck pain, and stiffness from sitting",
+					"days": "Monday to Thursday",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sam Reid",
+					"role": "Physiotherapist",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
+					"credentials": "",
+					"focus": "Getting back to sport and activity",
+					"days": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": "@media:physio-3",
+						"alt": "Jo Hartley in a bright corridor"
+					},
+					"name": "Jo Hartley",
+					"role": "Practice manager",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
+					"credentials": "",
+					"focus": "",
+					"days": "Monday to Friday",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Dr Kiran Shah",
+					"role": "Visiting dentist",
+					"bio": "",
+					"credentials": "",
+					"focus": "Check-ups and nervous patients",
+					"days": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "last",
+					"portrait": {
+						"assetId": "@media:physio-1",
+						"alt": "Alex Morgan in a bright treatment room"
+					},
+					"name": "Alex Morgan",
+					"role": "Physiotherapist",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
+					"credentials": "",
+					"focus": "Back and neck pain, and stiffness from sitting",
+					"days": "Monday to Thursday",
+					"linkLabel": "About Alex",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/item-1"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "open",
+			"tone": "inverse"
+		}
+	},
+	"no-faces": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:physio-1",
+						"alt": "Alex Morgan in a bright treatment room"
+					},
+					"name": "Alex Morgan",
+					"role": "Physiotherapist",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
+					"credentials": "",
+					"focus": "Back and neck pain, and stiffness from sitting",
+					"days": "Monday to Thursday",
+					"linkLabel": "About Alex",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/item-1"
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:physio-2",
+						"alt": "Sam Reid beside a clinic window"
+					},
+					"name": "Sam Reid",
+					"role": "Physiotherapist",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
+					"credentials": "",
+					"focus": "Getting back to sport and activity",
+					"days": "Tuesday to Saturday",
+					"linkLabel": "About Sam",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/item-2"
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": "@media:physio-3",
+						"alt": "Jo Hartley in a bright corridor"
+					},
+					"name": "Jo Hartley",
+					"role": "Practice manager",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
+					"credentials": "",
+					"focus": "Bookings, fees and first questions",
+					"days": "Monday to Friday",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/item-3"
+					}
+				}
+			],
+			"showPortraits": false,
+			"daysLabel": ""
+		},
+		"variants": {
+			"layout": "open",
+			"tone": "opening"
+		}
+	},
+	"alt-from-name": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:physio-1",
+						"alt": ""
+					},
+					"name": "Alex Morgan",
+					"role": "Physiotherapist",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
+					"credentials": "",
+					"focus": "Back and neck pain, and stiffness from sitting",
+					"days": "Monday to Thursday",
+					"linkLabel": "About Alex",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/item-1"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "profile",
+			"tone": "opening"
+		}
+	},
+	"unlinked": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:physio-1",
+						"alt": "Alex Morgan in a bright treatment room"
+					},
+					"name": "Alex Morgan",
+					"role": "Physiotherapist",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
+					"credentials": "",
+					"focus": "Back and neck pain, and stiffness from sitting",
+					"days": "Monday to Thursday",
+					"linkLabel": "About Alex",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:physio-2",
+						"alt": "Sam Reid beside a clinic window"
+					},
+					"name": "Sam Reid",
+					"role": "Physiotherapist",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
+					"credentials": "",
+					"focus": "Getting back to sport and activity",
+					"days": "Tuesday to Saturday",
+					"linkLabel": "About Sam",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": "@media:physio-3",
+						"alt": "Jo Hartley in a bright corridor"
+					},
+					"name": "Jo Hartley",
+					"role": "Practice manager",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
+					"credentials": "",
+					"focus": "Bookings, fees and first questions",
+					"days": "Monday to Friday",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "opening",
+			"layout": "centered"
+		}
+	},
+	"no-titles": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "",
+					"role": "",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
+					"credentials": "",
+					"focus": "Back and neck pain, and stiffness from sitting",
+					"days": "Monday to Thursday",
+					"linkLabel": "About Alex",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/item-1"
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "",
+					"role": "",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
+					"credentials": "",
+					"focus": "Getting back to sport and activity",
+					"days": "Tuesday to Saturday",
+					"linkLabel": "About Sam",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/item-2"
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "",
+					"role": "",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
+					"credentials": "",
+					"focus": "Bookings, fees and first questions",
+					"days": "Monday to Friday",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/item-3"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "roster",
+			"tone": "opening"
+		}
+	},
+	"empty-directory": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "",
+					"role": "",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
+					"credentials": "",
+					"focus": "Back and neck pain, and stiffness from sitting",
+					"days": "Monday to Thursday",
+					"linkLabel": "About Alex",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/item-1"
+					}
+				}
+			]
+		},
+		"variants": {
+			"content": "names"
+		}
+	},
+	"compact": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:physio-1",
+						"alt": "Alex Morgan in a bright treatment room"
+					},
+					"name": "Alex Morgan",
+					"role": "Physiotherapist",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
+					"credentials": "",
+					"focus": "Back and neck pain, and stiffness from sitting",
+					"days": "Monday to Thursday",
+					"linkLabel": "About Alex",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/item-1"
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:physio-2",
+						"alt": "Sam Reid beside a clinic window"
+					},
+					"name": "Sam Reid",
+					"role": "Physiotherapist",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
+					"credentials": "",
+					"focus": "Getting back to sport and activity",
+					"days": "Tuesday to Saturday",
+					"linkLabel": "About Sam",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/item-2"
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": "@media:physio-3",
+						"alt": "Jo Hartley in a bright corridor"
+					},
+					"name": "Jo Hartley",
+					"role": "Practice manager",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
+					"credentials": "",
+					"focus": "Bookings, fees and first questions",
+					"days": "Monday to Friday",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/item-3"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "centered",
+			"tone": "opening",
+			"content": "names"
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:portraitScale": 0.5
+				}
+			}
+		}
+	},
+	"large-portraits": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:physio-1",
+						"alt": "Alex Morgan in a bright treatment room"
+					},
+					"name": "Alex Morgan",
+					"role": "Physiotherapist",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
+					"credentials": "",
+					"focus": "Back and neck pain, and stiffness from sitting",
+					"days": "Monday to Thursday",
+					"linkLabel": "About Alex",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/item-1"
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:physio-2",
+						"alt": "Sam Reid beside a clinic window"
+					},
+					"name": "Sam Reid",
+					"role": "Physiotherapist",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
+					"credentials": "",
+					"focus": "Getting back to sport and activity",
+					"days": "Tuesday to Saturday",
+					"linkLabel": "About Sam",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/item-2"
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": "@media:physio-3",
+						"alt": "Jo Hartley in a bright corridor"
+					},
+					"name": "Jo Hartley",
+					"role": "Practice manager",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
+					"credentials": "",
+					"focus": "Bookings, fees and first questions",
+					"days": "Monday to Friday",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/item-3"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "centered",
+			"tone": "inverse",
+			"content": "directory"
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:portraitScale": 1.5
+				}
+			}
+		}
+	},
+	"short-profile": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:physio-1",
+						"alt": "Alex Morgan in a bright treatment room"
+					},
+					"name": "Alex Morgan",
+					"role": "Physiotherapist",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
+					"credentials": "",
+					"focus": "Back and neck pain, and stiffness from sitting",
+					"days": "Monday to Thursday",
+					"linkLabel": "About Alex",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/item-1"
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:physio-2",
+						"alt": "Sam Reid beside a clinic window"
+					},
+					"name": "Sam Reid",
+					"role": "Physiotherapist",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
+					"credentials": "",
+					"focus": "Getting back to sport and activity",
+					"days": "Tuesday to Saturday",
+					"linkLabel": "About Sam",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/item-2"
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": "@media:physio-3",
+						"alt": "Jo Hartley in a bright corridor"
+					},
+					"name": "Jo Hartley",
+					"role": "Practice manager",
+					"bio": "We make time for your questions and agree on one small change to try before your next visit.",
+					"credentials": "",
+					"focus": "Bookings, fees and first questions",
+					"days": "Monday to Friday",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/item-3"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "profile",
+			"tone": "opening"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "22rem"
+				}
+			}
+		}
+	},
+	"rtl-roster": {
+		"props": {
+			"heading": "الأشخاص الذين ستقابلهم",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:physio-1",
+						"alt": "أليكس مورغان في غرفة علاج مشرقة"
+					},
+					"name": "أليكس مورغان",
+					"role": "أخصائي علاج طبيعي",
+					"bio": "يعمل أليكس مع كل شخص على حدة.",
+					"credentials": "",
+					"focus": "آلام الظهر والرقبة",
+					"days": "من الاثنين إلى الخميس",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "سام ريد",
+					"role": "أخصائي علاج طبيعي",
+					"bio": "يشرح سام الأمور بالرسم.",
+					"credentials": "",
+					"focus": "العودة إلى الرياضة والنشاط",
+					"days": "من الثلاثاء إلى السبت",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"focusLabel": "يستقبل المراجعين من أجل",
+			"daysLabel": "الأيام"
+		},
+		"variants": {
+			"layout": "roster",
+			"tone": "opening"
+		},
+		"lang": "ar"
+	},
+	"rtl-profile": {
+		"props": {
+			"heading": "الأشخاص الذين ستقابلهم",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:physio-1",
+						"alt": "أليكس مورغان في غرفة علاج مشرقة"
+					},
+					"name": "أليكس مورغان",
+					"role": "أخصائي علاج طبيعي",
+					"bio": "يعمل أليكس مع كل شخص على حدة.",
+					"credentials": "",
+					"focus": "آلام الظهر والرقبة",
+					"days": "من الاثنين إلى الخميس",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "سام ريد",
+					"role": "أخصائي علاج طبيعي",
+					"bio": "يشرح سام الأمور بالرسم.",
+					"credentials": "",
+					"focus": "العودة إلى الرياضة والنشاط",
+					"days": "من الثلاثاء إلى السبت",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"focusLabel": "يستقبل المراجعين من أجل",
+			"daysLabel": "الأيام"
+		},
+		"variants": {
+			"layout": "profile",
+			"tone": "inverse"
+		},
+		"lang": "ar"
+	},
+	"cleared-page-title": {
+		"props": {
+			"heading": "",
+			"headingLevel": "h1"
+		}
+	},
+	"page-without-rows": {
+		"props": {
+			"heading": "The people you will see",
+			"headingLevel": "h1",
+			"lead": "",
+			"eyebrow": "",
+			"focusLabel": "",
+			"daysLabel": "",
+			"people": []
 		}
 	}
 }

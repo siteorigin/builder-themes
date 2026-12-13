@@ -11,6 +11,7 @@ import type { ContentBuilder } from '@catalogue/content-dsl';
 import { cardAndIndex, indexHeading, letterForm, OPEN_FACTS } from './parts';
 import { centeredHome, landingPage, productHome, studioHome } from './homes';
 import { aboutPage, contactPage, letterPage, policyPage, portfolioPage, pricingPage, processPage, questionsPage, servicesPage, teamPage, visitPage } from './pages';
+import { firstVisit, serviceDetail } from './guides';
 import { tok } from '@catalogue/dsl';
 
 /** A page's own title over its introduction, with nothing else said yet. */
@@ -43,6 +44,10 @@ export const FOUNDATION_LAYOUTS: PageLayout[] = [
   pageLayout({ id: 'home-centered', name: 'Home: centred', description: 'The things a visitor might say about their own trouble, centered and very large, each one a way in, then how it starts.', category: 'home', tags: ['home', 'landing', 'centred', 'bold'] }, (b) => centeredHome(b)),
   pageLayout({ id: 'home-product', name: 'Home: product', description: 'Something you sell as its own order sheet: what is in it on one side, the price and the button on a tear-off stub.', category: 'home', tags: ['home', 'product', 'software', 'app', 'saas'] }, (b) => productHome(b)),
 
+  // Individual services and appointments.
+  pageLayout({ id: 'service-detail', name: 'Single service', description: 'An estimate with a tear-off price, a timetable of decisions and questions about the fee.', category: 'services', tags: ['service', 'package', 'design', 'project', 'quote', 'estimate', 'deliverables'] }, serviceDetail),
+  pageLayout({ id: 'first-visit', name: 'Before a visit', description: 'A checklist people can print or use on a phone, with the fee, the time to set aside and how to arrange a call.', category: 'services', tags: ['appointment', 'visit', 'preparation', 'packing list', 'checklist', 'consultation'] }, firstVisit),
+
   // Other kinds of page.
   pageLayout({ id: 'landing', name: 'Landing page', description: 'One offer and no menu: the case for it down the page, with the price and the button staying beside it all the way.', category: 'landing', tags: ['landing', 'campaign', 'offer', 'launch'], showHeader: false }, (b) => landingPage(b)),
   pageLayout({ id: 'process', name: 'How we work', description: 'Who does what: your part on one side and ours on the other, meeting in a band at the end of each stage.', category: 'services', tags: ['process', 'how it works', 'method', 'steps'] }, (b) => processPage(b)),
@@ -51,7 +56,7 @@ export const FOUNDATION_LAYOUTS: PageLayout[] = [
   pageLayout({ id: 'legal', name: 'Policy', description: 'A privacy policy or terms: the whole of it in a few large lines first, then the full text.', category: 'legal', tags: ['privacy', 'terms', 'policy', 'legal', 'cookies'] }, (b) => policyPage(b, POLICY)),
   // One feed: a featured post above a grid of the latest would show the newest post twice.
   pageLayout({ id: 'blog', name: 'Blog', description: "The newest post large at the top, and the ones before it under it: the site's journal or news page.", category: 'blog', tags: ['blog', 'news', 'journal', 'posts', 'articles'] }, (b) => [
-    b.place('blog.posts', { heading: '{pageTitle}', headingLevel: 'h1', count: 7 }, { variant: { layout: 'featured' }, overrides: { heading: { base: { textStyle: tok('text.display') } } } })
+    b.place('blog.posts', { heading: '{pageTitle}', headingLevel: 'h1', count: 7, showEmpty: true, emptyMessage: 'There are no articles here yet.' }, { variant: { layout: 'featured' }, overrides: { heading: { base: { textStyle: tok('text.display') } } } })
   ]),
   pageLayout({ id: 'contact-visit', name: 'Contact: visit us', description: 'For somewhere people come to: the address at the size of a poster, when the door is open, and how to find it.', category: 'contact', tags: ['contact', 'visit', 'directions', 'phone', 'shop', 'studio'] }, (b) => visitPage(b)),
   pageLayout({ id: 'contact-letters', name: 'Contact: a letter', description: 'A short form on a wide card, with email addresses in a ruled list beside it. For a publication or a writer.', category: 'contact', tags: ['contact', 'form', 'publication', 'writer', 'blog'] }, (b) => [

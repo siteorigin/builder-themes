@@ -1,4 +1,95 @@
 {
+	"at-the-hall": {
+		"props": {
+			"heading": "At the hall",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/directory/1"
+					},
+					"title": "Garden mornings",
+					"description": "Bring gloves and meet us by the raised beds on Saturday.",
+					"group": "Garden",
+					"image": {
+						"assetId": "@media:charity-planting",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/directory/2"
+					},
+					"title": "Shared table",
+					"description": "Join us on Wednesday for lunch or help cook from ten.",
+					"group": "Hall",
+					"image": {
+						"assetId": "@media:charity-meal",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/directory/3"
+					},
+					"title": "Repair workshop",
+					"description": "Bring a repair on Thursday 18:00–20:30.",
+					"group": "Hall",
+					"image": {
+						"assetId": "@media:charity-repair",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/directory/4"
+					},
+					"title": "Visiting the hall",
+					"description": "Find the entrance and tell us what you need for your visit.",
+					"group": "Visiting",
+					"image": {
+						"assetId": "@media:charity-hall",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/directory/5"
+					},
+					"title": "Seed exchange",
+					"description": "Bring a labelled packet of seeds or take some to try.",
+					"group": "Garden",
+					"image": {
+						"assetId": "@media:charity-seeds",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/directory/6"
+					},
+					"title": "Volunteer with us",
+					"description": "Ask about sharing the cooking or helping at the workshop.",
+					"group": "Hall",
+					"image": {
+						"assetId": "@media:charity-hands",
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
 	"long-copy": {
 		"props": {
 			"eyebrow": "Short label",
@@ -94,114 +185,116 @@
 	},
 	"categories": {
 		"props": {
-			"heading": "A heading for this section",
+			"heading": "Find what you need",
 			"items": [
 				{
 					"id": "item-1",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/first-page"
+						"target": "https://example.org/directory/1"
 					},
-					"title": "First page",
-					"description": "A sentence or two about the first page.",
+					"title": "Garden mornings",
+					"description": "Bring gloves and meet us by the raised beds on Saturday.",
+					"group": "Garden",
 					"image": {
 						"assetId": null,
 						"alt": ""
-					},
-					"group": "First category"
+					}
 				},
 				{
 					"id": "item-2",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/second-page"
+						"target": "https://example.org/directory/2"
 					},
-					"title": "Second page",
-					"description": "A sentence or two about the second page.",
+					"title": "Shared table",
+					"description": "Join us on Wednesday for lunch or help cook from ten.",
+					"group": "Hall",
 					"image": {
 						"assetId": null,
 						"alt": ""
-					},
-					"group": "Second category"
+					}
 				},
 				{
 					"id": "item-3",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/third-page"
+						"target": "https://example.org/directory/3"
 					},
-					"title": "Third page",
-					"description": "A sentence or two about the third page.",
+					"title": "Repair workshop",
+					"description": "Bring a repair on Thursday 18:00–20:30.",
+					"group": "Hall",
 					"image": {
 						"assetId": null,
 						"alt": ""
-					},
-					"group": "A third, longer category"
+					}
 				},
 				{
 					"id": "item-4",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/fourth-page"
+						"target": "https://example.org/directory/4"
 					},
-					"title": "Fourth page",
-					"description": "A sentence or two about the fourth page.",
+					"title": "Visiting the hall",
+					"description": "Find the entrance and tell us what you need for your visit.",
+					"group": "Visiting",
 					"image": {
 						"assetId": null,
 						"alt": ""
-					},
-					"group": "First category"
+					}
 				},
 				{
 					"id": "item-5",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/fifth-page"
+						"target": "https://example.org/directory/5"
 					},
-					"title": "Fifth page",
-					"description": "A sentence or two about the fifth page.",
+					"title": "Seed exchange",
+					"description": "Bring a labelled packet of seeds or take some to try.",
+					"group": "Garden",
 					"image": {
 						"assetId": null,
 						"alt": ""
-					},
-					"group": "Second category"
+					}
 				},
 				{
 					"id": "item-6",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/sixth-page"
+						"target": "https://example.org/directory/6"
 					},
-					"title": "Sixth page",
-					"description": "A sentence or two about the sixth page.",
+					"title": "Volunteer with us",
+					"description": "Ask about sharing the cooking or helping at the workshop.",
+					"group": "Hall",
 					"image": {
 						"assetId": null,
 						"alt": ""
-					},
-					"group": "A third, longer category"
+					}
 				}
-			]
+			],
+			"lead": ""
 		}
 	},
 	"one-item": {
 		"props": {
-			"heading": "A heading for this section",
+			"heading": "Find what you need",
 			"items": [
 				{
 					"id": "item-1",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/first-page"
+						"target": "https://example.org/directory/1"
 					},
-					"title": "First page",
-					"description": "A sentence or two about the first page.",
+					"title": "Garden mornings",
+					"description": "Bring gloves and meet us by the raised beds on Saturday.",
+					"group": "",
 					"image": {
-						"assetId": null,
+						"assetId": "@media:charity-planting",
 						"alt": ""
-					},
-					"group": ""
+					}
 				}
-			]
+			],
+			"lead": ""
 		}
 	},
 	"empty": {
@@ -214,91 +307,91 @@
 		"props": {
 			"eyebrow": "Explore",
 			"heading": "Find what you need",
-			"lead": "Short summaries of the main pages.",
+			"lead": "",
 			"items": [
 				{
 					"id": "item-1",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/first-page"
+						"target": "https://example.org/directory/1"
 					},
-					"title": "First page",
-					"description": "A sentence or two about the first page.",
+					"title": "Garden mornings",
+					"description": "Bring gloves and meet us by the raised beds on Saturday.",
+					"group": "",
 					"image": {
 						"assetId": null,
 						"alt": ""
-					},
-					"group": ""
+					}
 				},
 				{
 					"id": "item-2",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/second-page"
+						"target": "https://example.org/directory/2"
 					},
-					"title": "Second page",
-					"description": "A sentence or two about the second page.",
+					"title": "Shared table",
+					"description": "Join us on Wednesday for lunch or help cook from ten.",
+					"group": "",
 					"image": {
 						"assetId": null,
 						"alt": ""
-					},
-					"group": ""
+					}
 				},
 				{
 					"id": "item-3",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/third-page"
+						"target": "https://example.org/directory/3"
 					},
-					"title": "Third page",
-					"description": "A sentence or two about the third page.",
+					"title": "Repair workshop",
+					"description": "Bring a repair on Thursday 18:00–20:30.",
+					"group": "",
 					"image": {
 						"assetId": null,
 						"alt": ""
-					},
-					"group": ""
+					}
 				},
 				{
 					"id": "item-4",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/fourth-page"
+						"target": "https://example.org/directory/4"
 					},
-					"title": "Fourth page",
-					"description": "A sentence or two about the fourth page.",
+					"title": "Visiting the hall",
+					"description": "Find the entrance and tell us what you need for your visit.",
+					"group": "",
 					"image": {
 						"assetId": null,
 						"alt": ""
-					},
-					"group": ""
+					}
 				},
 				{
 					"id": "item-5",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/fifth-page"
+						"target": "https://example.org/directory/5"
 					},
-					"title": "Fifth page",
-					"description": "A sentence or two about the fifth page.",
+					"title": "Seed exchange",
+					"description": "Bring a labelled packet of seeds or take some to try.",
+					"group": "",
 					"image": {
 						"assetId": null,
 						"alt": ""
-					},
-					"group": ""
+					}
 				},
 				{
 					"id": "item-6",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/sixth-page"
+						"target": "https://example.org/directory/6"
 					},
-					"title": "Sixth page",
-					"description": "A sentence or two about the sixth page.",
+					"title": "Volunteer with us",
+					"description": "Ask about sharing the cooking or helping at the workshop.",
+					"group": "",
 					"image": {
 						"assetId": null,
 						"alt": ""
-					},
-					"group": ""
+					}
 				}
 			]
 		},
@@ -310,91 +403,91 @@
 		"props": {
 			"eyebrow": "Explore",
 			"heading": "Find what you need",
-			"lead": "Short summaries of the main pages.",
+			"lead": "",
 			"items": [
 				{
 					"id": "item-1",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/first-page"
+						"target": "https://example.org/directory/1"
 					},
-					"title": "First page",
-					"description": "A sentence or two about the first page.",
+					"title": "Garden mornings",
+					"description": "Bring gloves and meet us by the raised beds on Saturday.",
+					"group": "",
 					"image": {
 						"assetId": null,
 						"alt": ""
-					},
-					"group": ""
+					}
 				},
 				{
 					"id": "item-2",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/second-page"
+						"target": "https://example.org/directory/2"
 					},
-					"title": "Second page",
-					"description": "A sentence or two about the second page.",
+					"title": "Shared table",
+					"description": "Join us on Wednesday for lunch or help cook from ten.",
+					"group": "",
 					"image": {
 						"assetId": null,
 						"alt": ""
-					},
-					"group": ""
+					}
 				},
 				{
 					"id": "item-3",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/third-page"
+						"target": "https://example.org/directory/3"
 					},
-					"title": "Third page",
-					"description": "A sentence or two about the third page.",
+					"title": "Repair workshop",
+					"description": "Bring a repair on Thursday 18:00–20:30.",
+					"group": "",
 					"image": {
 						"assetId": null,
 						"alt": ""
-					},
-					"group": ""
+					}
 				},
 				{
 					"id": "item-4",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/fourth-page"
+						"target": "https://example.org/directory/4"
 					},
-					"title": "Fourth page",
-					"description": "A sentence or two about the fourth page.",
+					"title": "Visiting the hall",
+					"description": "Find the entrance and tell us what you need for your visit.",
+					"group": "",
 					"image": {
 						"assetId": null,
 						"alt": ""
-					},
-					"group": ""
+					}
 				},
 				{
 					"id": "item-5",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/fifth-page"
+						"target": "https://example.org/directory/5"
 					},
-					"title": "Fifth page",
-					"description": "A sentence or two about the fifth page.",
+					"title": "Seed exchange",
+					"description": "Bring a labelled packet of seeds or take some to try.",
+					"group": "",
 					"image": {
 						"assetId": null,
 						"alt": ""
-					},
-					"group": ""
+					}
 				},
 				{
 					"id": "item-6",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/sixth-page"
+						"target": "https://example.org/directory/6"
 					},
-					"title": "Sixth page",
-					"description": "A sentence or two about the sixth page.",
+					"title": "Volunteer with us",
+					"description": "Ask about sharing the cooking or helping at the workshop.",
+					"group": "",
 					"image": {
 						"assetId": null,
 						"alt": ""
-					},
-					"group": ""
+					}
 				}
 			]
 		}
@@ -403,91 +496,91 @@
 		"props": {
 			"eyebrow": "Explore",
 			"heading": "Find what you need",
-			"lead": "Short summaries of the main pages.",
+			"lead": "",
 			"items": [
 				{
 					"id": "item-1",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/first-page"
+						"target": "https://example.org/directory/1"
 					},
-					"title": "First page",
-					"description": "A sentence or two about the first page.",
+					"title": "Garden mornings",
+					"description": "Bring gloves and meet us by the raised beds on Saturday.",
+					"group": "",
 					"image": {
-						"assetId": null,
+						"assetId": "@media:charity-planting",
 						"alt": ""
-					},
-					"group": ""
+					}
 				},
 				{
 					"id": "item-2",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/second-page"
+						"target": "https://example.org/directory/2"
 					},
-					"title": "Second page",
-					"description": "A sentence or two about the second page.",
+					"title": "Shared table",
+					"description": "Join us on Wednesday for lunch or help cook from ten.",
+					"group": "",
 					"image": {
-						"assetId": null,
+						"assetId": "@media:charity-meal",
 						"alt": ""
-					},
-					"group": ""
+					}
 				},
 				{
 					"id": "item-3",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/third-page"
+						"target": "https://example.org/directory/3"
 					},
-					"title": "Third page",
-					"description": "A sentence or two about the third page.",
+					"title": "Repair workshop",
+					"description": "Bring a repair on Thursday 18:00–20:30.",
+					"group": "",
 					"image": {
-						"assetId": null,
+						"assetId": "@media:charity-repair",
 						"alt": ""
-					},
-					"group": ""
+					}
 				},
 				{
 					"id": "item-4",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/fourth-page"
+						"target": "https://example.org/directory/4"
 					},
-					"title": "Fourth page",
-					"description": "A sentence or two about the fourth page.",
+					"title": "Visiting the hall",
+					"description": "Find the entrance and tell us what you need for your visit.",
+					"group": "",
 					"image": {
-						"assetId": null,
+						"assetId": "@media:charity-hall",
 						"alt": ""
-					},
-					"group": ""
+					}
 				},
 				{
 					"id": "item-5",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/fifth-page"
+						"target": "https://example.org/directory/5"
 					},
-					"title": "Fifth page",
-					"description": "A sentence or two about the fifth page.",
+					"title": "Seed exchange",
+					"description": "Bring a labelled packet of seeds or take some to try.",
+					"group": "",
 					"image": {
-						"assetId": null,
+						"assetId": "@media:charity-seeds",
 						"alt": ""
-					},
-					"group": ""
+					}
 				},
 				{
 					"id": "item-6",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/sixth-page"
+						"target": "https://example.org/directory/6"
 					},
-					"title": "Sixth page",
-					"description": "A sentence or two about the sixth page.",
+					"title": "Volunteer with us",
+					"description": "Ask about sharing the cooking or helping at the workshop.",
+					"group": "",
 					"image": {
-						"assetId": null,
+						"assetId": "@media:charity-hands",
 						"alt": ""
-					},
-					"group": ""
+					}
 				}
 			]
 		},
@@ -497,93 +590,94 @@
 	},
 	"every-control": {
 		"props": {
-			"heading": "A heading for this section",
+			"heading": "Find what you need",
 			"items": [
 				{
 					"id": "item-1",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/first-page"
+						"target": "https://example.org/directory/1"
 					},
-					"title": "First page",
-					"description": "A sentence or two about the first page.",
+					"title": "Garden mornings",
+					"description": "Bring gloves and meet us by the raised beds on Saturday.",
+					"group": "Garden",
 					"image": {
 						"assetId": null,
 						"alt": ""
-					},
-					"group": "First category"
+					}
 				},
 				{
 					"id": "item-2",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/second-page"
+						"target": "https://example.org/directory/2"
 					},
-					"title": "Second page",
-					"description": "A sentence or two about the second page.",
+					"title": "Shared table",
+					"description": "Join us on Wednesday for lunch or help cook from ten.",
+					"group": "Hall",
 					"image": {
-						"assetId": null,
+						"assetId": "@media:charity-meal",
 						"alt": ""
-					},
-					"group": "Second category"
+					}
 				},
 				{
 					"id": "item-3",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/third-page"
+						"target": "https://example.org/directory/3"
 					},
-					"title": "Third page",
-					"description": "A sentence or two about the third page.",
+					"title": "Repair workshop",
+					"description": "Bring a repair on Thursday 18:00–20:30.",
+					"group": "Hall",
 					"image": {
 						"assetId": null,
 						"alt": ""
-					},
-					"group": "A third, longer category"
+					}
 				},
 				{
 					"id": "item-4",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/fourth-page"
+						"target": "https://example.org/directory/4"
 					},
-					"title": "Fourth page",
-					"description": "A sentence or two about the fourth page.",
+					"title": "Visiting the hall",
+					"description": "Find the entrance and tell us what you need for your visit.",
+					"group": "Visiting",
 					"image": {
-						"assetId": null,
+						"assetId": "@media:charity-hall",
 						"alt": ""
-					},
-					"group": "First category"
+					}
 				},
 				{
 					"id": "item-5",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/fifth-page"
+						"target": "https://example.org/directory/5"
 					},
-					"title": "Fifth page",
-					"description": "A sentence or two about the fifth page.",
+					"title": "Seed exchange",
+					"description": "Bring a labelled packet of seeds or take some to try.",
+					"group": "Garden",
 					"image": {
 						"assetId": null,
 						"alt": ""
-					},
-					"group": "Second category"
+					}
 				},
 				{
 					"id": "item-6",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/sixth-page"
+						"target": "https://example.org/directory/6"
 					},
-					"title": "Sixth page",
-					"description": "A sentence or two about the sixth page.",
+					"title": "Volunteer with us",
+					"description": "Ask about sharing the cooking or helping at the workshop.",
+					"group": "Hall",
 					"image": {
-						"assetId": null,
+						"assetId": "@media:charity-hands",
 						"alt": ""
-					},
-					"group": "A third, longer category"
+					}
 				}
-			]
+			],
+			"lead": ""
 		},
 		"overrides": {
 			"card": {
@@ -610,93 +704,94 @@
 	},
 	"every-control-two-columns": {
 		"props": {
-			"heading": "A heading for this section",
+			"heading": "Find what you need",
 			"items": [
 				{
 					"id": "item-1",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/first-page"
+						"target": "https://example.org/directory/1"
 					},
-					"title": "First page",
-					"description": "A sentence or two about the first page.",
+					"title": "Garden mornings",
+					"description": "Bring gloves and meet us by the raised beds on Saturday.",
+					"group": "Garden",
 					"image": {
 						"assetId": null,
 						"alt": ""
-					},
-					"group": "First category"
+					}
 				},
 				{
 					"id": "item-2",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/second-page"
+						"target": "https://example.org/directory/2"
 					},
-					"title": "Second page",
-					"description": "A sentence or two about the second page.",
+					"title": "Shared table",
+					"description": "Join us on Wednesday for lunch or help cook from ten.",
+					"group": "Hall",
 					"image": {
-						"assetId": null,
+						"assetId": "@media:charity-meal",
 						"alt": ""
-					},
-					"group": "Second category"
+					}
 				},
 				{
 					"id": "item-3",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/third-page"
+						"target": "https://example.org/directory/3"
 					},
-					"title": "Third page",
-					"description": "A sentence or two about the third page.",
+					"title": "Repair workshop",
+					"description": "Bring a repair on Thursday 18:00–20:30.",
+					"group": "Hall",
 					"image": {
 						"assetId": null,
 						"alt": ""
-					},
-					"group": "A third, longer category"
+					}
 				},
 				{
 					"id": "item-4",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/fourth-page"
+						"target": "https://example.org/directory/4"
 					},
-					"title": "Fourth page",
-					"description": "A sentence or two about the fourth page.",
+					"title": "Visiting the hall",
+					"description": "Find the entrance and tell us what you need for your visit.",
+					"group": "Visiting",
 					"image": {
-						"assetId": null,
+						"assetId": "@media:charity-hall",
 						"alt": ""
-					},
-					"group": "First category"
+					}
 				},
 				{
 					"id": "item-5",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/fifth-page"
+						"target": "https://example.org/directory/5"
 					},
-					"title": "Fifth page",
-					"description": "A sentence or two about the fifth page.",
+					"title": "Seed exchange",
+					"description": "Bring a labelled packet of seeds or take some to try.",
+					"group": "Garden",
 					"image": {
 						"assetId": null,
 						"alt": ""
-					},
-					"group": "Second category"
+					}
 				},
 				{
 					"id": "item-6",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/sixth-page"
+						"target": "https://example.org/directory/6"
 					},
-					"title": "Sixth page",
-					"description": "A sentence or two about the sixth page.",
+					"title": "Volunteer with us",
+					"description": "Ask about sharing the cooking or helping at the workshop.",
+					"group": "Hall",
 					"image": {
-						"assetId": null,
+						"assetId": "@media:charity-hands",
 						"alt": ""
-					},
-					"group": "A third, longer category"
+					}
 				}
-			]
+			],
+			"lead": ""
 		},
 		"variants": {
 			"layout": "two-columns"
@@ -722,6 +817,883 @@
 					"maxWidth": "20rem"
 				}
 			}
+		}
+	},
+	"picture-board": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/directory/1"
+					},
+					"title": "Garden mornings",
+					"description": "Bring gloves and meet us by the raised beds on Saturday.",
+					"group": "Garden",
+					"image": {
+						"assetId": "@media:charity-planting",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/directory/2"
+					},
+					"title": "Shared table",
+					"description": "Join us on Wednesday for lunch or help cook from ten.",
+					"group": "Hall",
+					"image": {
+						"assetId": "@media:charity-meal",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/directory/3"
+					},
+					"title": "Repair workshop",
+					"description": "Bring a repair on Thursday 18:00–20:30.",
+					"group": "Hall",
+					"image": {
+						"assetId": "@media:charity-repair",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/directory/4"
+					},
+					"title": "Visiting the hall",
+					"description": "Find the entrance and tell us what you need for your visit.",
+					"group": "Visiting",
+					"image": {
+						"assetId": "@media:charity-hall",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/directory/5"
+					},
+					"title": "Seed exchange",
+					"description": "Bring a labelled packet of seeds or take some to try.",
+					"group": "Garden",
+					"image": {
+						"assetId": "@media:charity-seeds",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/directory/6"
+					},
+					"title": "Volunteer with us",
+					"description": "Ask about sharing the cooking or helping at the workshop.",
+					"group": "Hall",
+					"image": {
+						"assetId": "@media:charity-hands",
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "tiles",
+			"tone": "muted"
+		}
+	},
+	"five-pictures": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/directory/1"
+					},
+					"title": "Garden mornings",
+					"description": "Bring gloves and meet us by the raised beds on Saturday.",
+					"group": "Garden",
+					"image": {
+						"assetId": "@media:charity-planting",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/directory/2"
+					},
+					"title": "Shared table",
+					"description": "Join us on Wednesday for lunch or help cook from ten.",
+					"group": "Hall",
+					"image": {
+						"assetId": "@media:charity-meal",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/directory/3"
+					},
+					"title": "Repair workshop",
+					"description": "Bring a repair on Thursday 18:00–20:30.",
+					"group": "Hall",
+					"image": {
+						"assetId": "@media:charity-repair",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/directory/4"
+					},
+					"title": "Visiting the hall",
+					"description": "Find the entrance and tell us what you need for your visit.",
+					"group": "Visiting",
+					"image": {
+						"assetId": "@media:charity-hall",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/directory/5"
+					},
+					"title": "Seed exchange",
+					"description": "Bring a labelled packet of seeds or take some to try.",
+					"group": "Garden",
+					"image": {
+						"assetId": "@media:charity-seeds",
+						"alt": ""
+					}
+				}
+			],
+			"imageShape": "square"
+		},
+		"variants": {
+			"layout": "tiles"
+		}
+	},
+	"one-picture": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/directory/1"
+					},
+					"title": "Garden mornings",
+					"description": "Bring gloves and meet us by the raised beds on Saturday.",
+					"group": "Garden",
+					"image": {
+						"assetId": "@media:charity-planting",
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "tiles",
+			"tone": "inverse"
+		}
+	},
+	"mixed": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/directory/1"
+					},
+					"title": "Garden mornings",
+					"description": "Bring gloves and meet us by the raised beds on Saturday.",
+					"group": "Garden",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/directory/2"
+					},
+					"title": "Shared table",
+					"description": "Join us on Wednesday for lunch or help cook from ten.",
+					"group": "Hall",
+					"image": {
+						"assetId": "@media:charity-meal",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/directory/3"
+					},
+					"title": "Repair workshop",
+					"description": "Bring a repair on Thursday 18:00–20:30.",
+					"group": "Hall",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/directory/4"
+					},
+					"title": "Visiting the hall",
+					"description": "Find the entrance and tell us what you need for your visit.",
+					"group": "Visiting",
+					"image": {
+						"assetId": "@media:charity-hall",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/directory/5"
+					},
+					"title": "Seed exchange",
+					"description": "Bring a labelled packet of seeds or take some to try.",
+					"group": "Garden",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "two-columns",
+			"tone": "inverse"
+		}
+	},
+	"no-filters": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/directory/1"
+					},
+					"title": "Garden mornings",
+					"description": "Bring gloves and meet us by the raised beds on Saturday.",
+					"group": "Garden",
+					"image": {
+						"assetId": "@media:charity-planting",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/directory/2"
+					},
+					"title": "Shared table",
+					"description": "Join us on Wednesday for lunch or help cook from ten.",
+					"group": "Hall",
+					"image": {
+						"assetId": "@media:charity-meal",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/directory/3"
+					},
+					"title": "Repair workshop",
+					"description": "Bring a repair on Thursday 18:00–20:30.",
+					"group": "Hall",
+					"image": {
+						"assetId": "@media:charity-repair",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/directory/4"
+					},
+					"title": "Visiting the hall",
+					"description": "Find the entrance and tell us what you need for your visit.",
+					"group": "Visiting",
+					"image": {
+						"assetId": "@media:charity-hall",
+						"alt": ""
+					}
+				}
+			],
+			"filterGroups": false,
+			"imageShape": "none"
+		},
+		"variants": {
+			"layout": "two-columns",
+			"details": "titles"
+		}
+	},
+	"missing-page": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "none",
+						"target": ""
+					},
+					"title": "Garden mornings",
+					"description": "Bring gloves and meet us by the raised beds on Saturday.",
+					"group": "Garden",
+					"image": {
+						"assetId": "@media:charity-planting",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/directory/2"
+					},
+					"title": "Shared table",
+					"description": "Join us on Wednesday for lunch or help cook from ten.",
+					"group": "Hall",
+					"image": {
+						"assetId": "@media:charity-meal",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/directory/3"
+					},
+					"title": "",
+					"description": "Bring a repair on Thursday 18:00–20:30.",
+					"group": "Hall",
+					"image": {
+						"assetId": "@media:charity-repair",
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"no-intro": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/directory/1"
+					},
+					"title": "Garden mornings",
+					"description": "Bring gloves and meet us by the raised beds on Saturday.",
+					"group": "Garden",
+					"image": {
+						"assetId": "@media:charity-planting",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/directory/2"
+					},
+					"title": "Shared table",
+					"description": "Join us on Wednesday for lunch or help cook from ten.",
+					"group": "Hall",
+					"image": {
+						"assetId": "@media:charity-meal",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/directory/3"
+					},
+					"title": "Repair workshop",
+					"description": "Bring a repair on Thursday 18:00–20:30.",
+					"group": "Hall",
+					"image": {
+						"assetId": "@media:charity-repair",
+						"alt": ""
+					}
+				}
+			],
+			"heading": "",
+			"imageShape": "wide"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:thumb": 10
+				}
+			}
+		}
+	},
+	"small-images": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/directory/1"
+					},
+					"title": "Garden mornings",
+					"description": "Bring gloves and meet us by the raised beds on Saturday.",
+					"group": "Garden",
+					"image": {
+						"assetId": "@media:charity-planting",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/directory/2"
+					},
+					"title": "Shared table",
+					"description": "Join us on Wednesday for lunch or help cook from ten.",
+					"group": "Hall",
+					"image": {
+						"assetId": "@media:charity-meal",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/directory/3"
+					},
+					"title": "Repair workshop",
+					"description": "Bring a repair on Thursday 18:00–20:30.",
+					"group": "Hall",
+					"image": {
+						"assetId": "@media:charity-repair",
+						"alt": ""
+					}
+				}
+			],
+			"imageShape": "square"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:thumb": 4
+				}
+			}
+		}
+	},
+	"long-groups": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/directory/1"
+					},
+					"title": "Garden mornings",
+					"description": "Bring gloves and meet us by the raised beds on Saturday.",
+					"group": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+					"image": {
+						"assetId": "@media:charity-planting",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/directory/2"
+					},
+					"title": "Shared table",
+					"description": "Join us on Wednesday for lunch or help cook from ten.",
+					"group": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+					"image": {
+						"assetId": "@media:charity-meal",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/directory/3"
+					},
+					"title": "Repair workshop",
+					"description": "Bring a repair on Thursday 18:00–20:30.",
+					"group": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+					"image": {
+						"assetId": "@media:charity-repair",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/directory/4"
+					},
+					"title": "Visiting the hall",
+					"description": "Find the entrance and tell us what you need for your visit.",
+					"group": "Another group",
+					"image": {
+						"assetId": "@media:charity-hall",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/directory/5"
+					},
+					"title": "Seed exchange",
+					"description": "Bring a labelled packet of seeds or take some to try.",
+					"group": "  another group ",
+					"image": {
+						"assetId": "@media:charity-seeds",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/directory/6"
+					},
+					"title": "Volunteer with us",
+					"description": "Ask about sharing the cooking or helping at the workshop.",
+					"group": "  another group ",
+					"image": {
+						"assetId": "@media:charity-hands",
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"maximum": {
+		"props": {
+			"items": [
+				{
+					"id": "page-0",
+					"title": "Workshop 1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/workshop/0"
+					},
+					"group": "Garden"
+				},
+				{
+					"id": "page-1",
+					"title": "Workshop 2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/workshop/1"
+					},
+					"group": "Hall"
+				},
+				{
+					"id": "page-2",
+					"title": "Workshop 3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/workshop/2"
+					},
+					"group": "Hall"
+				},
+				{
+					"id": "page-3",
+					"title": "Workshop 4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/workshop/3"
+					},
+					"group": "Visiting"
+				},
+				{
+					"id": "page-4",
+					"title": "Workshop 5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/workshop/4"
+					},
+					"group": "Garden"
+				},
+				{
+					"id": "page-5",
+					"title": "Workshop 6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/workshop/5"
+					},
+					"group": "Hall"
+				},
+				{
+					"id": "page-6",
+					"title": "Workshop 7",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/workshop/6"
+					},
+					"group": "Garden"
+				},
+				{
+					"id": "page-7",
+					"title": "Workshop 8",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/workshop/7"
+					},
+					"group": "Hall"
+				},
+				{
+					"id": "page-8",
+					"title": "Workshop 9",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/workshop/8"
+					},
+					"group": "Hall"
+				},
+				{
+					"id": "page-9",
+					"title": "Workshop 10",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/workshop/9"
+					},
+					"group": "Visiting"
+				},
+				{
+					"id": "page-10",
+					"title": "Workshop 11",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/workshop/10"
+					},
+					"group": "Garden"
+				},
+				{
+					"id": "page-11",
+					"title": "Workshop 12",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/workshop/11"
+					},
+					"group": "Hall"
+				},
+				{
+					"id": "page-12",
+					"title": "Workshop 13",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/workshop/12"
+					},
+					"group": "Garden"
+				},
+				{
+					"id": "page-13",
+					"title": "Workshop 14",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/workshop/13"
+					},
+					"group": "Hall"
+				},
+				{
+					"id": "page-14",
+					"title": "Workshop 15",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/workshop/14"
+					},
+					"group": "Hall"
+				},
+				{
+					"id": "page-15",
+					"title": "Workshop 16",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/workshop/15"
+					},
+					"group": "Visiting"
+				},
+				{
+					"id": "page-16",
+					"title": "Workshop 17",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/workshop/16"
+					},
+					"group": "Garden"
+				},
+				{
+					"id": "page-17",
+					"title": "Workshop 18",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/workshop/17"
+					},
+					"group": "Hall"
+				},
+				{
+					"id": "page-18",
+					"title": "Workshop 19",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/workshop/18"
+					},
+					"group": "Garden"
+				},
+				{
+					"id": "page-19",
+					"title": "Workshop 20",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/workshop/19"
+					},
+					"group": "Hall"
+				},
+				{
+					"id": "page-20",
+					"title": "Workshop 21",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/workshop/20"
+					},
+					"group": "Hall"
+				},
+				{
+					"id": "page-21",
+					"title": "Workshop 22",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/workshop/21"
+					},
+					"group": "Visiting"
+				},
+				{
+					"id": "page-22",
+					"title": "Workshop 23",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/workshop/22"
+					},
+					"group": "Garden"
+				},
+				{
+					"id": "page-23",
+					"title": "Workshop 24",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/workshop/23"
+					},
+					"group": "Hall"
+				}
+			]
+		},
+		"variants": {
+			"layout": "two-columns"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "في القاعة",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/directory/1"
+					},
+					"title": "صباح في الحديقة",
+					"description": "تفضل بزيارتنا الخميس من 18:00–20:30.",
+					"group": "الحديقة",
+					"image": {
+						"assetId": "@media:charity-planting",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/directory/2"
+					},
+					"title": "غداء الأربعاء",
+					"description": "تفضل بزيارتنا الخميس من 18:00–20:30.",
+					"group": "القاعة",
+					"image": {
+						"assetId": "@media:charity-meal",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/directory/3"
+					},
+					"title": "ورشة الإصلاح",
+					"description": "تفضل بزيارتنا الخميس من 18:00–20:30.",
+					"group": "القاعة",
+					"image": {
+						"assetId": "@media:charity-repair",
+						"alt": ""
+					}
+				}
+			],
+			"allLabel": "الكل"
+		},
+		"variants": {
+			"layout": "two-columns"
 		}
 	}
 }

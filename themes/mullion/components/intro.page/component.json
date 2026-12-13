@@ -2,7 +2,7 @@
 	"componentId": "intro.page",
 	"contractVersion": 1,
 	"name": "Page introduction",
-	"description": "A compact title block for the top of inner pages: the title at the start and its description beside it, over one hairline, with an optional breadcrumb that leads back up to Home from the pages above it.",
+	"description": "Introduce an inner page with a compact title block, a single column of text or a captioned picture above the title. Add a breadcrumb to lead visitors back through the site.",
 	"category": "hero",
 	"tags": [
 		"intro",
@@ -11,18 +11,23 @@
 		"heading",
 		"inner page",
 		"breadcrumb",
-		"breadcrumbs"
+		"breadcrumbs",
+		"page title",
+		"caption",
+		"photograph"
 	],
 	"icon": "heading-1",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
+			"maxLength": 80,
 			"default": ""
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
+			"maxLength": 144,
 			"default": "Projects",
 			"sampleDefault": true
 		},
@@ -61,6 +66,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Description",
+			"maxLength": 440,
 			"default": "Houses, extensions and interiors, each with the drawings and photographs that describe it.",
 			"multiline": true,
 			"sampleDefault": true
@@ -69,13 +75,112 @@
 			"type": "boolean",
 			"label": "Show breadcrumb",
 			"default": false,
-			"description": "Links back up to Home above the eyebrow (Home / Systems / Flight control), from the pages this one sits under. Nothing shows on Home."
+			"description": "A trail from Home to this page, above the title block. Hidden on the home page."
+		},
+		"showRule": {
+			"type": "boolean",
+			"label": "Line under the title block",
+			"default": true,
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "picture"
+					},
+					"value": false
+				}
+			]
+		},
+		"image": {
+			"type": "image",
+			"label": "Opening picture",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"group": "Picture",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "picture"
+					}
+				}
+			]
+		},
+		"imageFit": {
+			"type": "enum",
+			"label": "Picture shape",
+			"default": "whole",
+			"options": [
+				{
+					"value": "whole",
+					"label": "Whole picture"
+				},
+				{
+					"value": "crop",
+					"label": "Wide crop"
+				}
+			],
+			"group": "Picture",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "picture"
+					}
+				}
+			]
+		},
+		"caption": {
+			"type": "string",
+			"label": "Caption",
+			"default": "",
+			"maxLength": 240,
+			"multiline": true,
+			"group": "Picture",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "picture"
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead"
+		"lead",
+		"image",
+		"caption"
+	],
+	"shownWhen": {
+		"caption": {
+			"variant": {
+				"layout": [
+					"picture"
+				]
+			},
+			"has": [
+				"image"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"figure",
+					"caption"
+				]
+			]
+		}
+	},
+	"clippedPictures": [
+		"picture"
 	],
 	"outline": {
 		"root": {
@@ -84,33 +189,88 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "figure",
+							"tag": "figure",
+							"children": [
+								{
+									"kind": "text",
+									"id": "caption",
+									"tag": "figcaption",
+									"text": {
+										"$prop": "caption"
+									},
+									"when": {
+										"$prop": "caption"
+									}
+								}
+							],
+							"when": {
+								"$prop": "image"
+							}
+						},
+						{
+							"kind": "element",
+							"id": "content",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "titleColumn",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "eyebrow",
+											"tag": "p",
+											"text": {
+												"$prop": "eyebrow"
+											},
+											"when": {
+												"$prop": "eyebrow"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "heading",
+											"tag": {
+												"$prop": "headingLevel"
+											},
+											"text": {
+												"$prop": "heading"
+											},
+											"when": {
+												"$prop": "heading"
+											}
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "leadColumn",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "lead",
+											"tag": "p",
+											"text": {
+												"$prop": "lead"
+											},
+											"when": {
+												"$prop": "lead"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
 				}
 			]
 		}
@@ -204,6 +364,62 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"figure": {
+			"nodeId": "figure",
+			"label": "Picture and caption",
+			"styleControls": [
+				"maxWidth",
+				"rowGap",
+				"marginBlockEnd"
+			],
+			"variables": {
+				"height": {
+					"css": "--intro-height",
+					"kind": "number",
+					"label": "Room for the picture",
+					"description": "Maximum height of the whole picture as a percentage of the screen height.",
+					"min": 30,
+					"max": 85,
+					"step": 1,
+					"default": 58,
+					"presets": [
+						{
+							"value": 36,
+							"label": "Short"
+						},
+						{
+							"value": 58,
+							"label": "Original"
+						},
+						{
+							"value": 78,
+							"label": "Tall"
+						}
+					]
+				}
+			}
+		},
+		"picture": {
+			"nodeId": "picture",
+			"label": "Picture",
+			"styleControls": [
+				"objectPosition",
+				"radius",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Picture caption",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
 		}
 	},
 	"handles": [
@@ -234,6 +450,22 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Title block"
+				},
+				"stack": {
+					"label": "Stacked title"
+				},
+				"picture": {
+					"label": "Picture and title"
 				}
 			}
 		}

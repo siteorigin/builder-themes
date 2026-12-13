@@ -29,11 +29,13 @@
 	} = $props();
 
 	const text = visitorText();
+	const visible = (item) => so_editing || has(item.name) || has(item.logo);
+	const hasLogos = $derived((logos ?? []).some(visible));
 	const ticker = $derived(variant_layout === 'ticker');
 
 	let viewport = $state();
 	let row = $state();
-	let live = $state(false);
+	let motion = $state(false);
 	let overflows = $state(false);
 	let paused = $state(false);
 	let seconds = $state(40);
@@ -43,32 +45,41 @@
 		if (!viewport || !row) return;
 		const gap = parseFloat(getComputedStyle(row).columnGap) || 0;
 		const span = [...row.children].reduce((sum, item) => sum + (item.firstElementChild ?? item).getBoundingClientRect().width + gap, 0);
-		overflows = span > viewport.clientWidth + 1;
+		// The pause button shares the stage once the ticker starts. Compare against the space the row would
+		// have without that button or the gap before the closing copy.
+		overflows = span - gap > viewport.parentElement.clientWidth + 1;
 		// A steady pace whatever the length of the row: pixels a second, from the speed chosen.
 		seconds = Math.max(12, span / (speed === 'slow' ? 24 : 40));
 	}
 	$effect(() => {
 		// No marks, no viewport to watch (the owner removed every item).
-		if (!ticker || !viewport) return;
-		live = true;
+		if (!ticker || !viewport || !row || so_editing) return;
+		const preference = window.matchMedia('screen and (prefers-reduced-motion: no-preference)');
+		const update = () => { motion = preference.matches; };
+		update();
+		preference.addEventListener('change', update);
 		measure();
 		const watch = new ResizeObserver(measure);
 		watch.observe(viewport);
-		return () => watch.disconnect();
+		watch.observe(row);
+		return () => {
+			preference.removeEventListener('change', update);
+			watch.disconnect();
+		};
 	});
 	// The items or the speed changed: measure again.
 	$effect(() => {
 		logos;
 		speed;
-		if (ticker && live) queueMicrotask(measure);
+		if (ticker && motion) queueMicrotask(measure);
 	});
 
-	const running = $derived(ticker && live && overflows && !so_editing);
+	const running = $derived(ticker && motion && overflows && !so_editing);
 </script>
 
 <!-- With no marks, a published page leaves the strip out (a heading over empty rules says nothing); in Edit it stays,
      to be filled. -->
-{#if has(logos) || so_editing}
+{#if hasLogos || so_editing}
 <section
 	class={[
 		'logos',
@@ -90,31 +101,35 @@
 				<p data-so-text={so_text?.('heading')} class={['logos__heading', so_o?.heading]}>{heading}</p>
 			</div>
 		{/if}
-		{#if has(logos)}
+		{#if hasLogos}
 			<div class={['logos__stage', so_o?.logoStage]}>
 				<div class="logos__viewport" bind:this={viewport}>
 					<div class="logos__track" style={running ? `--logos-seconds: ${seconds}s` : undefined}>
 						<ul class={['logos__row', so_o?.row]} bind:this={row}>
 							{#each logos as logo (logo.id)}
-								<li class="logos__item">
-									{#if has(logo.logo)}
-										<SoImage image={logo.logo} fallbackAlt={logo.name} sizes="auto, 100vw" class={['logos__image', so_o?.logo, so_oi?.[logo.id]?.logo]} />
-									{:else}
-										<span data-so-text={so_text?.('logos.name', logo.id)} class={['logos__wordmark', so_o?.wordmark, so_oi?.[logo.id]?.wordmark]}>{logo.name}</span>
-									{/if}
-								</li>
+								{#if visible(logo)}
+									<li class="logos__item">
+										{#if has(logo.logo)}
+											<SoImage image={logo.logo} fallbackAlt={logo.name} sizes="auto, 10rem" class={['logos__image', so_o?.logo, so_oi?.[logo.id]?.logo]} />
+										{:else}
+											<span data-so-text={so_text?.('logos.name', logo.id)} class={['logos__wordmark', so_o?.wordmark, so_oi?.[logo.id]?.wordmark]}>{logo.name}</span>
+										{/if}
+									</li>
+								{/if}
 							{/each}
 						</ul>
 						{#if running}
 							<ul class={['logos__row', 'logos__row--copy', so_o?.row]} aria-hidden="true" inert>
 								{#each logos as logo (logo.id)}
-									<li class="logos__item">
-										{#if has(logo.logo)}
-											<SoImage image={logo.logo} sizes="auto, 100vw" class={['logos__image', so_o?.logo, so_oi?.[logo.id]?.logo]} />
-										{:else}
-											<span class={['logos__wordmark', so_o?.wordmark, so_oi?.[logo.id]?.wordmark]}>{logo.name}</span>
-										{/if}
-									</li>
+									{#if visible(logo)}
+										<li class="logos__item">
+											{#if has(logo.logo)}
+												<SoImage image={logo.logo} sizes="auto, 10rem" class={['logos__image', so_o?.logo, so_oi?.[logo.id]?.logo]} />
+											{:else}
+												<span class={['logos__wordmark', so_o?.wordmark, so_oi?.[logo.id]?.wordmark]}>{logo.name}</span>
+											{/if}
+										</li>
+									{/if}
 								{/each}
 							</ul>
 						{/if}
@@ -173,7 +188,7 @@
 		display: grid;
 		row-gap: var(--so-space-md);
 		align-items: center;
-		max-width: calc(var(--so-container-content) - 2 * var(--so-container-gutter));
+		max-width: var(--so-container-content);
 		margin-inline: auto;
 		padding-block: var(--so-space-lg);
 		border-block: 1px solid var(--logos-line);
@@ -208,7 +223,7 @@
 		flex: 1 1 auto;
 		min-width: 0;
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+		grid-template-columns: repeat(auto-fill, minmax(min(8.5rem, 100%), 1fr));
 		align-items: center;
 		gap: var(--so-space-md) var(--so-space-xl);
 		margin: 0;
@@ -233,11 +248,15 @@
 	}
 	:where(.logos__item) :global(.logos__image) {
 		width: auto;
-		max-width: 10rem;
+		max-width: min(10rem, 100%);
 		height: var(--so-space-lg);
 		object-fit: contain;
 		filter: grayscale(1);
 		opacity: 0.8;
+	}
+
+	.logos__stage:where(:only-child) {
+		grid-column: 1 / -1;
 	}
 
 	/* A wide strip: heading rail at the start, the marks filling the rest. */
@@ -260,6 +279,9 @@
 			width: max-content;
 			/* design-lint-allow linear-motion: a ticker is the one movement DESIGN §3.6 lets drift at a constant pace */
 			animation: logos-drift var(--logos-seconds, 40s) linear infinite;
+		}
+		:where(.logos--running:dir(rtl)) .logos__track {
+			animation-name: logos-drift-rtl;
 		}
 		:where(.logos--running.logos--direction-end) .logos__track {
 			animation-direction: reverse;
@@ -293,9 +315,6 @@
 		to {
 			transform: translateX(-50%);
 		}
-	}
-	:where(.logos--layout-ticker:dir(rtl)) .logos__track {
-		animation-name: logos-drift-rtl;
 	}
 	@keyframes logos-drift-rtl {
 		to {

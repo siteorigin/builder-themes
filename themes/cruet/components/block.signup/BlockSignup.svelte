@@ -20,7 +20,7 @@
 	import { page } from '$app/state';
 	import { afterNavigate } from '$app/navigation';
 	import { has } from '../runtime/util.js';
-	import { visitorText } from '../runtime/visitor-text.js';
+	import { fill, visitorText, visitorTextLang } from '../runtime/visitor-text.js';
 	import { siteAddress } from '../runtime/site-address.js';
 	import SoRichText from '../runtime/RichText.svelte';
 	import SoTurnstile from '../runtime/Turnstile.svelte';
@@ -42,6 +42,7 @@
 		privacyNotice = [],
 		redirect = null,
 		variant_tone = 'default',
+		variant_layout = 'default',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -67,6 +68,8 @@
 	});
 	// What the form says of its own progress, in the language of the page.
 	const text = visitorText();
+	const textLang = visitorTextLang();
+	const submitText = $derived(has(submitLabel) ? submitLabel : text().formSubmit);
 
 	const HONEYPOT = { endpoint: '_gotcha', web3forms: 'botcheck', netlify: 'bot-field' };
 	// Names the services or the form itself use; a visible field never takes one of them.
@@ -97,7 +100,7 @@
 	const isHidden = (field) => field?.type === 'hidden';
 
 	// The line under the form: why it cannot send yet, or how sending went.
-	const notice = $derived(!connected ? text().formNotConnected : ambiguous ? text().formDuplicateNames : unchoosable ? text().formNoChoices : status === 'sending' ? text().formSendingStatus : status === 'sent' ? successMessage || text().formSent : '');
+	const notice = $derived(!connected ? text().formNotConnected : ambiguous ? text().formDuplicateNames : unchoosable ? text().formNoChoices : status === 'sending' ? text().formSendingStatus : status === 'sent' ? (has(successMessage) ? successMessage : text().formSent) : '');
 	const noticeKind = $derived(!ready ? 'setup' : status);
 
 	// A file travels as one of the form's parts, which a form without one has no need of.
@@ -321,6 +324,16 @@
 	}
 </script>
 
+<!-- A cleared label still names its control. Never substitute the field's internal submission key. -->
+{#snippet fieldLabel(field, i)}
+	{#if has(field.label)}{field.label}
+	{:else if field.type === 'choice' || field.type === 'checkboxes'}
+		<span lang={textLang('formQuestion')}>{fill(text().formQuestion, { number: i + 1 })}</span>
+	{:else if has(field.placeholder) && field.type !== 'checkbox'}{field.placeholder}
+	{:else}<span lang={textLang('formField')}>{fill(text().formField, { number: i + 1 })}</span>{/if}
+	{@render required(field)}
+{/snippet}
+
 {#snippet required(field)}{#if field.required}<span class="so-form__required" aria-hidden="true">*</span>{/if}{/snippet}
 
 <!-- Read with its control. The browser's words claim no language; a group of checkboxes says what is missing in the
@@ -403,7 +416,7 @@
 	{/if}
 {/snippet}
 
-<div class={['so-form', `so-form--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<div class={['so-form', `so-form--tone-${variant_tone}`, `so-form--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['so-form__inner', so_o?.inner]}>
 		{#if has(eyebrow) || has(heading) || has(lead)}
 			<div class={['so-form__intro', so_o?.intro]}>
@@ -432,6 +445,7 @@
 			data-netlify={provider === 'netlify' ? 'true' : undefined}
 			netlify-honeypot={provider === 'netlify' ? honeypot : undefined}
 			aria-labelledby={has(heading) ? uid + '-heading' : undefined}
+			aria-label={has(heading) ? undefined : submitText}
 			aria-busy={status === 'sending'}
 			novalidate={live || undefined}
 			data-keep-draft
@@ -447,7 +461,7 @@
 					     its legend. Disabled while a message sends: its answers were already taken. Only a radio button says the
 					     group is required: a required checkbox would have to be ticked itself. -->
 					<fieldset class="so-form__field so-form__choices" role={field.type === 'choice' ? 'radiogroup' : undefined} aria-invalid={problems[i] ? 'true' : undefined} disabled={status === 'sending'}>
-						<legend class={['so-form__label', so_o?.label]}>{field.label}{@render required(field)}</legend>
+						<legend class={['so-form__label', so_o?.label]}>{@render fieldLabel(field, i)}</legend>
 						{#each choicesOf(field) as choice, j (choice.key)}
 							<label class="so-form__option">
 								<input
@@ -487,13 +501,13 @@
 								aria-describedby={problems[i] ? uid + '-' + i + '-error' : undefined}
 								oninput={(event) => edited(i, event)}
 							/>
-							<span class={['so-form__option-text', so_o?.label]}>{field.label}{@render required(field)}</span>
+							<span class={['so-form__option-text', so_o?.label]}>{@render fieldLabel(field, i)}</span>
 						</label>
 						{@render fieldError(i)}
 					</div>
 				{:else}
 					<div class="so-form__field">
-						<label class={['so-form__label', so_o?.label]} for={uid + '-' + i}>{field.label}{@render required(field)}</label>
+						<label class={['so-form__label', so_o?.label]} for={uid + '-' + i}>{@render fieldLabel(field, i)}</label>
 						{@render control(field, i)}
 						{@render fieldError(i)}
 					</div>
@@ -508,12 +522,12 @@
 					<label>{text().formHoneypot} <input type="text" name={honeypot} tabindex="-1" autocomplete="off" /></label>
 				{/if}
 			</div>
-			{#if has(privacyNotice)}<SoRichText data-so-text={so_text?.('privacyNotice')} value={privacyNotice} class="so-form__privacy" />{/if}
+			{#if has(privacyNotice)}<SoRichText data-so-text={so_text?.('privacyNotice')} value={privacyNotice} class={['so-form__privacy', so_o?.privacy]} />{/if}
 			{#if siteKey}<SoTurnstile bind:this={check} {siteKey} />{/if}
 			<!-- While a message sends the button keeps its focus and says so; it cannot send again until the reply. -->
 			<div class="so-form__actions">
 				<button class={['so-btn', 'so-btn--primary', 'so-form__send', so_o?.submit]} type="submit" disabled={!ready || unchecked} aria-disabled={status === 'sending' ? 'true' : undefined}>
-					{status === 'sending' ? text().formSending : submitLabel || text().formSubmit}
+					{status === 'sending' ? text().formSending : submitText}
 				</button>
 			</div>
 		</form>
@@ -521,7 +535,7 @@
 		     yet or how sending goes, and an error. Empty, they show nothing. -->
 		<div class="so-form__messages">
 			<p class={['so-form__status', `so-form__status--${noticeKind}`]} role="status">{notice}</p>
-			<p class="so-form__status so-form__status--error" role="alert">{#if status === 'error'}{errorMessage || text().formFailed}{/if}</p>
+			<p class="so-form__status so-form__status--error" role="alert">{#if status === 'error'}{has(errorMessage) ? errorMessage : text().formFailed}{/if}</p>
 		</div>
 		</div>
 	</div>
@@ -579,6 +593,13 @@
 		flex-wrap: wrap;
 		gap: var(--so-space-lg) var(--so-space-xl);
 		align-items: flex-start;
+	}
+	/* A counter card keeps the label and answers together even in a wide footer. */
+	:where(.so-form--layout-stacked) .so-form__inner {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		max-inline-size: var(--so-container-reading);
+		margin-inline: auto;
 	}
 	/* Equal halves while each has 19rem; an intro held narrower leaves the form the rest. */
 	:where(.so-form__inner) > :is(.so-form__intro, .so-form__body) {
@@ -653,13 +674,14 @@
 		overflow-wrap: anywhere;
 	}
 	.so-form__required {
-		margin-inline-start: 0.2em;
+		margin-inline-start: var(--so-space-xs);
 		color: var(--signup-quiet);
 	}
 	/* The controls: near-square hairline rectangles on a field ground, with an edge dark enough to see. */
 	.so-form__control {
 		box-sizing: border-box;
 		inline-size: 100%;
+		min-inline-size: 0;
 		min-block-size: 3rem;
 		padding: var(--so-space-xs) var(--so-space-md);
 		border: 1px solid var(--signup-field-edge);
@@ -714,40 +736,50 @@
 	.so-form__choices {
 		min-inline-size: 0;
 	}
+	/* Keep the ink mark small, with a full target around it. Both pieces share one grid cell, so a tick
+	   stays centred when text runs right to left. The label remains part of the target when it wraps. */
 	.so-form__option {
 		display: flex;
-		align-items: center;
-		gap: var(--so-space-xs);
-		min-block-size: 2.75rem;
+		align-items: flex-start;
+		gap: var(--so-space-sm);
+		min-block-size: 44px;
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
+		cursor: pointer;
 	}
 	.so-form__option-text {
 		min-inline-size: 0;
+		padding-block: max(0px, calc((max(44px, 2.75rem) - 1lh) / 2));
 		overflow-wrap: anywhere;
 	}
-	/* The tick box is a 44px target that draws a 1.25rem square (a circle for a single choice) with a tick when set. */
 	.so-form__toggle {
-		position: relative;
+		--toggle-set: var(--so-surface-ink, var(--so-color-brand));
+		--toggle-mark: var(--so-surface-ink-text, var(--so-color-on-brand));
+		--toggle-size: max(44px, 2.75rem);
+		--toggle-inset: calc((var(--toggle-size) - 1.25rem) / 2);
 		flex: none;
 		display: grid;
 		place-items: center;
-		inline-size: 2.75rem;
-		block-size: 2.75rem;
-		margin: 0;
-		margin-inline: -0.75rem calc(-1 * var(--so-space-xs));
+		inline-size: var(--toggle-size);
+		block-size: var(--toggle-size);
+		margin-block: 0;
+		margin-inline: calc(-1 * var(--toggle-inset));
 		padding: 0;
+		border: 0;
 		appearance: none;
 		background: none;
+		color: inherit;
 		cursor: pointer;
+		outline-offset: calc(var(--so-space-2xs) - var(--toggle-inset));
 	}
 	.so-form__toggle::before {
 		content: '';
+		grid-area: 1 / 1;
 		box-sizing: border-box;
 		inline-size: 1.25rem;
 		block-size: 1.25rem;
-		border: 1px solid var(--signup-field-edge);
+		border: 1px solid color-mix(in srgb, currentColor 62%, transparent);
 		border-radius: var(--so-radius-sm);
 		background-color: var(--signup-field-ground);
 	}
@@ -755,41 +787,42 @@
 		border-radius: var(--so-radius-pill);
 	}
 	.so-form__toggle:where(:checked)::before {
-		border-color: var(--so-surface-ink, var(--so-color-brand));
-		background-color: var(--so-surface-ink, var(--so-color-brand));
-	}
-	.so-form__toggle::after {
-		content: '';
-		position: absolute;
-		inset-block-start: 50%;
-		inset-inline-start: 50%;
-		inline-size: 0.35rem;
-		block-size: 0.65rem;
-		border: solid var(--so-surface-ink-text, var(--so-color-on-brand));
-		border-width: 0;
-		border-inline-end-width: 2px;
-		border-block-end-width: 2px;
-		transform: translate(-50%, -62%) rotate(45deg);
-		opacity: 0;
+		border-color: var(--toggle-set);
+		background-color: var(--toggle-set);
 	}
 	.so-form__toggle:where(:checked)::after {
-		opacity: 1;
+		content: '';
+		grid-area: 1 / 1;
+		inline-size: 1rem;
+		block-size: 1rem;
+		background-color: var(--toggle-mark);
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
 	}
-	.so-form__toggle:where([type='radio'])::after {
+	.so-form__toggle:where([type='radio']:checked)::after {
 		inline-size: 0.5rem;
 		block-size: 0.5rem;
-		border: 0;
 		border-radius: var(--so-radius-pill);
-		background-color: var(--so-surface-ink-text, var(--so-color-on-brand));
-		transform: translate(-50%, -50%);
+		mask: none;
 	}
-	/* The spam trap holds a field no person sees: no size, so it is never a target. */
+	@media (forced-colors: active) {
+		.so-form__toggle {
+			appearance: auto;
+			margin-inline: 0;
+			outline-offset: 0;
+		}
+		.so-form__toggle::before,
+		.so-form__toggle:where(:checked)::after {
+			content: none;
+		}
+	}
+	/* The spam trap stays in the form, with no target for a visitor to hit. */
 	:where(.so-form__trap) input {
 		inline-size: 0;
 		block-size: 0;
 		padding: 0;
 		border: 0;
 	}
+
 	.so-form__hint {
 		margin: 0;
 		color: var(--signup-quiet);
@@ -816,6 +849,12 @@
 		display: flex;
 		flex-wrap: wrap;
 		gap: var(--so-space-sm);
+	}
+	.so-form__send:where(:disabled) {
+		background: transparent;
+		color: var(--signup-quiet);
+		border-color: var(--signup-field-edge);
+		cursor: not-allowed;
 	}
 	.so-form__send:where([aria-disabled='true']) {
 		cursor: progress;

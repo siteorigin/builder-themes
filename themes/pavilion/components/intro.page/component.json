@@ -2,7 +2,7 @@
 	"componentId": "intro.page",
 	"contractVersion": 1,
 	"name": "Page introduction",
-	"description": "A compact title and description for the top of inner pages, with an optional breadcrumb that leads back up to Home from the pages above it.",
+	"description": "A compact opening for an inner page. Add a breadcrumb trail or a captioned picture beside the title, below it, or within a centred reading column. Without a picture the title keeps its full measure.",
 	"category": "hero",
 	"tags": [
 		"intro",
@@ -11,14 +11,17 @@
 		"heading",
 		"inner page",
 		"breadcrumb",
-		"breadcrumbs"
+		"breadcrumbs",
+		"photograph",
+		"article"
 	],
 	"icon": "heading-1",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
@@ -69,14 +72,71 @@
 			"type": "boolean",
 			"label": "Show breadcrumb",
 			"default": false,
-			"description": "Links back up to Home above the eyebrow (Home / Systems / Flight control), from the pages this one sits under. Nothing shows on Home."
+			"description": "Links to the pages above this one, such as Home and Get involved. The trail stays off the home page."
+		},
+		"image": {
+			"type": "image",
+			"label": "Picture",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"description": "Optional. Choose a picture of the place or activity and describe it for people who cannot see it.",
+			"group": "Picture"
+		},
+		"caption": {
+			"type": "string",
+			"label": "Caption",
+			"default": "",
+			"description": "A short note beside the picture, such as a meeting point or a credit. Clearing the picture also hides this line.",
+			"maxLength": 160,
+			"group": "Picture"
+		},
+		"pictureShape": {
+			"type": "enum",
+			"label": "Picture shape",
+			"default": "landscape",
+			"options": [
+				{
+					"value": "landscape",
+					"label": "Landscape"
+				},
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "wide",
+					"label": "Wide"
+				}
+			],
+			"description": "The picture fills this frame. Use the picture’s focal point to keep the subject in view.",
+			"group": "Picture",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "wide"
+					},
+					"value": "wide"
+				}
+			]
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead"
+		"lead",
+		"image",
+		"caption"
 	],
+	"shownWhen": {
+		"caption": {
+			"has": [
+				"image"
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -111,10 +171,24 @@
 					"text": {
 						"$prop": "lead"
 					}
+				},
+				{
+					"kind": "text",
+					"id": "caption",
+					"tag": "p",
+					"text": {
+						"$prop": "caption"
+					},
+					"when": {
+						"$prop": "image"
+					}
 				}
 			]
 		}
 	},
+	"clippedPictures": [
+		"image"
+	],
 	"parts": {
 		"root": {
 			"nodeId": "root",
@@ -129,7 +203,46 @@
 			"nodeId": "container",
 			"label": "Container",
 			"styleControls": [
-				"maxWidth"
+				"maxWidth",
+				"rowGap"
+			],
+			"variables": {
+				"titleShare": {
+					"css": "--intro-title",
+					"kind": "number",
+					"label": "Title width",
+					"description": "Columns out of twelve for the title when it sits beside the picture.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Larger picture"
+						},
+						{
+							"value": 6,
+							"label": "Equal columns"
+						},
+						{
+							"value": 7,
+							"label": "Wider title"
+						},
+						{
+							"value": 8,
+							"label": "Small picture"
+						}
+					]
+				}
+			}
+		},
+		"titleSide": {
+			"nodeId": "titleSide",
+			"label": "Title column",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"content": {
@@ -165,8 +278,62 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"figure": {
+			"nodeId": "figure",
+			"label": "Picture and caption",
+			"styleControls": [
+				"gap",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"frame": {
+			"nodeId": "frame",
+			"label": "Picture frame",
+			"styleControls": [
+				"radius",
+				"border"
+			]
+		},
+		"image": {
+			"nodeId": "image",
+			"label": "Picture",
+			"styleControls": [
+				"aspectRatio",
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Caption",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"fontSize",
+				"fontWeight",
+				"textAlign"
+			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"part": "container",
+			"label": "Title and picture",
+			"variable": "titleShare",
+			"between": [
+				"titleSide",
+				"figure"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",
@@ -174,15 +341,57 @@
 			"default": "muted",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page"
 				},
 				"muted": {
-					"label": "Soft background"
+					"label": "Opening"
 				},
 				"inverse": {
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Picture at the end"
+				},
+				"start": {
+					"label": "Picture at the start"
+				},
+				"wide": {
+					"label": "Picture below"
+				},
+				"reading": {
+					"label": "Centred reading column"
+				}
+			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "A short title for the top of a visitor guide",
+			"props": {
+				"heading": "Your first visit",
+				"eyebrow": "Millbrook Community Hall",
+				"lead": "How to get here, where to come in and who to look for at the door.",
+				"showBreadcrumbs": true
+			}
+		},
+		{
+			"description": "A reading column for a story",
+			"props": {
+				"heading": "A shared table on Cedar Lane",
+				"eyebrow": "From the hall",
+				"lead": ""
+			},
+			"variants": {
+				"layout": "reading",
+				"tone": "default"
+			}
+		}
+	]
 }

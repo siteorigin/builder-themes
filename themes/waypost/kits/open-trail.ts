@@ -237,6 +237,7 @@ export const OPEN_TRAIL_KIT: SiteKit = siteKit(
     description: 'For a small tour operator or outdoor guide: it opens on one map of every route with a numbered key, then each tour’s page with its duration, pace, meeting point and stops numbered on its own map, the guides, FAQs and a tour enquiry page.',
     siteTypes: ['hospitality', 'business'],
     tags: ['tour operator', 'guided tours', 'walking tours', 'outdoor activities', 'adventure', 'kayaking', 'cycling tours', 'itinerary', 'travel'],
+    sampleSiteName: 'Open Trail Experiences',
     siteDescription: '{siteName} runs guided walks, paddles and rides on the coast and in the hills. See each tour and ask about dates.',
     variation: 'headland',
     pages: [
@@ -378,14 +379,15 @@ export const OPEN_TRAIL_KIT: SiteKit = siteKit(
             { id: 'n3', title: 'We confirm', text: 'By email, with the meeting point and what to bring.' }
           ],
           optionalLabel: 'optional',
-          setupNote: 'Until it is, please call or email:',
+          setupNote: 'You can call or email us directly.',
+          privacyNotice: ['A guide will use your details to check the date and reply about your group. Please leave medical details out of your message.'],
           fields: [
             { id: 'f1', label: 'Tour', name: 'tour', type: 'select', required: true, placeholder: 'Choose a tour', hint: '', options: [{ id: 'o1', label: 'Headland Walk' }, { id: 'o2', label: 'Estuary Paddle' }, { id: 'o3', label: 'Ridge Day' }, { id: 'o4', label: 'Marsh Birds' }, { id: 'o5', label: 'Valley Cycle' }, { id: 'o6', label: 'A private tour' }] },
             { id: 'f2', label: 'Your name', name: 'name', type: 'text', required: true, placeholder: '', hint: '' },
             { id: 'f3', label: 'Email', name: 'email', type: 'email', required: true, placeholder: '', hint: '' },
             { id: 'f4', label: 'Preferred date', name: 'date', type: 'date', required: false, placeholder: '', hint: '', minDate: 'today' },
             { id: 'f5', label: 'Number of people', name: 'people', type: 'number', required: true, placeholder: '', hint: 'Including children. Each tour’s page gives its group size, up to 10', minNumber: '1', maxNumber: '10', wholeNumbers: true },
-            { id: 'f6', label: 'Anything we should know', name: 'message', type: 'textarea', required: false, placeholder: '', hint: 'Fitness, access needs or a dog' }
+            { id: 'f6', label: 'Anything we should know', name: 'message', type: 'textarea', required: false, placeholder: '', hint: 'Tell us about the pace and terrain that suit your group' }
           ],
           endpoint: '', accessKey: '', submitLabel: 'Send enquiry', successMessage: 'Thank you. We will reply with dates and the price. This is not yet a booking.', errorMessage: 'Sorry, your enquiry was not sent. Please try again.'
         }, { variant: { layout: 'key' } })

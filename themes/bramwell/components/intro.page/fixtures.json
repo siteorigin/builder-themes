@@ -37,6 +37,10 @@
 		"props": {
 			"eyebrow": "",
 			"lead": ""
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "intro"
 		}
 	},
 	"heading-and-meta": {
@@ -110,7 +114,7 @@
 		"props": {
 			"image": {
 				"assetId": "@media:process-wall",
-				"alt": "Sample picture"
+				"alt": "Three colleagues with their backs to us moving blank cards into order along a pinboard in a workshop"
 			}
 		}
 	},
@@ -121,7 +125,7 @@
 		"props": {
 			"image": {
 				"assetId": "@media:planning-table",
-				"alt": "Sample picture"
+				"alt": "A meeting table by a window with notebooks and a printed chart"
 			},
 			"heading": "What we help with, and what we do not"
 		}
@@ -134,7 +138,7 @@
 		"props": {
 			"image": {
 				"assetId": "@media:machine-shop",
-				"alt": "Sample picture"
+				"alt": "A clean machine shop floor with two machining centres"
 			},
 			"meta": "Visits by arrangement"
 		}
@@ -147,7 +151,7 @@
 		"props": {
 			"image": {
 				"assetId": "@media:law-library",
-				"alt": "Sample picture"
+				"alt": "A quiet library with oak shelving and a reading table lamp"
 			}
 		}
 	},
@@ -176,7 +180,7 @@
 		"props": {
 			"image": {
 				"assetId": "@media:meeting-room",
-				"alt": "Sample picture"
+				"alt": "A calm meeting room with a long oak table, notebooks, a teapot and a window onto city rooftops"
 			},
 			"heading": "Employment law for owner-managed businesses and the people who work in them",
 			"lead": "A longer passage that runs to three or four sentences, to show how the half holds more text than its defaults give. Long words and short ones all wrap as they should. Nothing here is about any one business."
@@ -219,7 +223,7 @@
 		"props": {
 			"image": {
 				"assetId": "@media:meeting-room",
-				"alt": "Sample picture"
+				"alt": "A calm meeting room with a long oak table, notebooks, a teapot and a window onto city rooftops"
 			},
 			"heading": "Employment law for owner-managed businesses and the people who work in them",
 			"lead": "A longer passage that runs to three or four sentences, to show how the half holds more text than its defaults give. Long words and short ones all wrap as they should. Nothing here is about any one business."
@@ -239,7 +243,7 @@
 		"props": {
 			"image": {
 				"assetId": "@media:meeting-room",
-				"alt": "Sample picture"
+				"alt": "A calm meeting room with a long oak table, notebooks, a teapot and a window onto city rooftops"
 			},
 			"heading": "Employment law for owner-managed businesses and the people who work in them",
 			"lead": "A longer passage that runs to three or four sentences, to show how the half holds more text than its defaults give. Long words and short ones all wrap as they should. Nothing here is about any one business."
@@ -260,7 +264,7 @@
 		"props": {
 			"image": {
 				"assetId": "@media:law-library",
-				"alt": "Sample picture"
+				"alt": "A quiet library with oak shelving and a reading table lamp"
 			}
 		},
 		"overrides": {
@@ -279,7 +283,7 @@
 		"props": {
 			"image": {
 				"assetId": "@media:law-library",
-				"alt": "Sample picture"
+				"alt": "A quiet library with oak shelving and a reading table lamp"
 			}
 		},
 		"overrides": {
@@ -298,7 +302,7 @@
 		"props": {
 			"image": {
 				"assetId": "@media:machine-shop",
-				"alt": "Sample picture"
+				"alt": "A clean machine shop floor with two machining centres"
 			},
 			"meta": "Visits by arrangement"
 		},
@@ -318,7 +322,7 @@
 		"props": {
 			"image": {
 				"assetId": "@media:machine-shop",
-				"alt": "Sample picture"
+				"alt": "A clean machine shop floor with two machining centres"
 			},
 			"meta": "Visits by arrangement"
 		},
@@ -328,6 +332,136 @@
 					"var:plateShare": 10
 				}
 			}
+		}
+	},
+	"soft-background": {
+		"props": {
+			"eyebrow": "The practice",
+			"heading": "Meet the people you’ll work with",
+			"lead": "Our team works from Leeds and visits clients throughout Yorkshire.",
+			"meta": "Partners and associates",
+			"markColor": {
+				"token": "color.brand"
+			}
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "default"
+		}
+	},
+	"picture-at-start": {
+		"props": {
+			"image": {
+				"assetId": "@media:process-wall",
+				"alt": "Three colleagues with their backs to us moving blank cards into order along a pinboard in a workshop"
+			},
+			"textSide": "end",
+			"showMark": false,
+			"lead": "An hour in the workshop can tell us more than a week of reports."
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "split"
+		}
+	},
+	"plate-at-end": {
+		"props": {
+			"image": {
+				"assetId": "@media:machine-shop",
+				"alt": "A clean machine shop floor with two machining centres"
+			},
+			"meta": "Visits by arrangement",
+			"textSide": "end",
+			"eyebrow": "Visit the works",
+			"heading": "See how a batch moves through the shop",
+			"lead": "Bring a drawing to discuss with the production team."
+		},
+		"variants": {
+			"tone": "intro",
+			"layout": "plate"
+		}
+	},
+	"portrait-at-start": {
+		"props": {
+			"image": {
+				"assetId": "@media:p-priya-nair",
+				"alt": "Priya Nair"
+			},
+			"textSide": "end",
+			"eyebrow": "Our people",
+			"heading": "Priya Nair",
+			"lead": "Priya works with owners as they prepare to hand over the day-to-day running of the business.",
+			"meta": "Partner, succession planning"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "portrait"
+		}
+	},
+	"plate-rtl": {
+		"lang": "ar",
+		"variants": {
+			"tone": "field",
+			"layout": "plate"
+		},
+		"props": {
+			"eyebrow": "خدماتنا",
+			"heading": "طريقة عملنا مع الشركات المملوكة لأصحابها",
+			"lead": "أربع خطوات من أول محادثة إلى عقد موقع، بأجر ثابت متفق عليه قبل بدء أي عمل.",
+			"meta": "آخر تحديث 14 مارس 2027",
+			"image": {
+				"assetId": "@media:process-wall",
+				"alt": "Three colleagues with their backs to us moving blank cards into order along a pinboard in a workshop"
+			},
+			"textSide": "end"
+		}
+	},
+	"single-line": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"meta": "Working paper   /   October 2026"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "default"
+		}
+	},
+	"only-description": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "Send us a drawing, the quantity and when the first batch is needed."
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "statement"
+		}
+	},
+	"only-picture": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"image": {
+				"assetId": "@media:machine-shop",
+				"alt": "A clean machine shop floor with two machining centres"
+			}
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "split"
+		}
+	},
+	"no-picture": {
+		"props": {
+			"textSide": "end",
+			"showBreadcrumbs": true
+		},
+		"variants": {
+			"tone": "intro",
+			"layout": "plate"
 		}
 	}
 }

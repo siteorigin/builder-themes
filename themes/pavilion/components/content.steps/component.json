@@ -2,7 +2,7 @@
 	"componentId": "content.steps",
 	"contractVersion": 1,
 	"name": "Process steps",
-	"description": "A process in order: numbered steps, each with an icon, a title and a short description, with an optional closing button. Every step is always in view; for a step-by-step tour with a picture per step use Steps with pictures.",
+	"description": "Walk through a visit, application or project in order. Use the rising steps, a vertical line, large words or drawings. Choose Steps with pictures for a photo tour.",
 	"category": "content",
 	"tags": [
 		"steps",
@@ -21,12 +21,13 @@
 			"label": "Eyebrow",
 			"default": "How to take part",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Getting started takes four steps",
+			"default": "From your first visit to your first shift",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -66,7 +67,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "There is nothing to prepare. We tell you what to bring and who will meet you.",
+			"default": "Come and look around before you decide. We’ll tell you what to bring and who will meet you.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -148,34 +149,34 @@
 					"id": "item-1",
 					"icon": "mail",
 					"title": "Say hello",
-					"description": "Tell us a little about yourself and what you would like to do. A short form or a phone call both work.",
+					"description": "Tell us what you enjoy and when you’re free. A call or an email is enough.",
 					"drawing": "letter"
 				},
 				{
 					"id": "item-2",
 					"icon": "users",
 					"title": "Come to a welcome session",
-					"description": "Meet the team, look around and ask questions. You do not have to commit to anything.",
+					"description": "Walk around the hall with a volunteer. Ask about the jobs you’d like to try.",
 					"drawing": "door"
 				},
 				{
 					"id": "item-3",
 					"icon": "calendar",
 					"title": "Choose a role or group",
-					"description": "We suggest a few options that fit your time and interests, and you pick the one you prefer.",
+					"description": "Cook on a Wednesday, help at the repair table on Thursday or dig in the garden on Saturday.",
 					"drawing": "plan"
 				},
 				{
 					"id": "item-4",
 					"icon": "heart",
 					"title": "Start at your own pace",
-					"description": "Begin with one session. A named person is there to answer questions as you settle in.",
+					"description": "Try one shift alongside a regular volunteer. Afterwards, decide whether to come back.",
 					"drawing": "cans"
 				}
 			],
-			"max": 6,
+			"max": 8,
 			"titleField": "title",
-			"min": 2,
+			"min": 1,
 			"sampleDefault": true
 		},
 		"markers": {
@@ -193,13 +194,49 @@
 					"label": "Icons"
 				}
 			],
-			"description": "What the marker beside each step shows: its number, or the icon chosen for it. The Large words layout shows neither."
+			"description": "Use each step’s icon or show its number. A missing icon falls back to the number.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "words"
+					}
+				}
+			]
+		},
+		"firstNumber": {
+			"type": "number",
+			"label": "First step number",
+			"default": 1,
+			"min": 1,
+			"max": 90,
+			"group": "Steps",
+			"description": "Continue numbering a process that starts in another section.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "words"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "markers",
+						"equals": "icon"
+					}
+				}
+			]
 		},
 		"actionLabel": {
 			"type": "string",
 			"label": "Action label",
 			"default": "",
-			"group": "Action"
+			"group": "Action",
+			"maxLength": 72,
+			"description": "Add a label and a destination to show this button."
 		},
 		"actionLink": {
 			"type": "link",
@@ -219,6 +256,18 @@
 		"steps.description",
 		"actionLabel"
 	],
+	"shownWhen": {
+		"actionLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"stepsBody",
+					"action"
+				]
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -416,6 +465,14 @@
 				"gap"
 			]
 		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -529,7 +586,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -574,19 +631,22 @@
 						"id": "a",
 						"icon": "circle-check",
 						"title": "Tell us the subject and level",
-						"description": "The form asks for subject, year group and whether you prefer online or in person."
+						"description": "The form asks for subject, year group and whether you prefer online or in person.",
+						"drawing": "letter"
 					},
 					{
 						"id": "b",
 						"icon": "circle-check",
 						"title": "Book a trial lesson",
-						"description": "Choose a time that suits you. The trial lasts 45 minutes."
+						"description": "Choose a time that suits you. The trial lasts 45 minutes.",
+						"drawing": "lesson"
 					},
 					{
 						"id": "c",
 						"icon": "circle-check",
 						"title": "Agree a plan",
-						"description": "We talk through what we saw and suggest how often to meet."
+						"description": "We talk through what we saw and suggest how often to meet.",
+						"drawing": "plan"
 					}
 				]
 			}

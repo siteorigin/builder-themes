@@ -3,11 +3,11 @@
 	 * Facts band: a ruled row of labelled facts about a place, label over value, such as the number of rooms, the check-in
 	 * time, the setting and how people arrive. The facts are separated by hairlines, in one row from desktop up and in
 	 * two columns on a tablet and a phone. A fact with no label or no value is left out, and with none left the band
-	 * is not drawn. The overlap layout joins the band to the title panel of the panorama above it, on the same ground, so the two
-	 * read as one panel.
-	 * The icon is optional and decorative; the label and the value carry the meaning.
+	 * is not drawn. Join a panorama to continue its title panel, or give each fact its own row for longer values.
+	 * Icons are optional and decorative. A link gives the value somewhere to lead, such as the full access guide.
 	 */
-	import { has } from '../runtime/util.js';
+	import { has, itemKey } from '../runtime/util.js';
+	import SoLink from '../runtime/Link.svelte';
 	import SoIcon from '../runtime/Icon.svelte';
 
 	let {
@@ -19,19 +19,23 @@
 			{ id: 'item-4', label: 'Arrival', value: 'By road or rail', icon: '' }
 		],
 		note = '',
+		showIcons = true,
 		variant_tone = 'default',
 		variant_layout = 'ruled',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_oi = undefined,
 		so_id = undefined,
 		class: className = ''
 	} = $props();
 
+	const uid = $props.id();
 	const shown = $derived((Array.isArray(items) ? items : []).filter((item) => has(item?.label) && has(item?.value)));
+	const icons = $derived(showIcons && shown.some((item) => has(item.icon)));
 </script>
 
-{#if shown.length}
+{#if shown.length || so_editing}
 	<section
 		class={['facts', 'so-section', `facts--tone-${variant_tone}`, `facts--layout-${variant_layout}`, so_o?.root, className]}
 		id={so_id}
@@ -41,10 +45,23 @@
 			<dl class={['facts__list', so_o?.list]}>
 				{#each items ?? [] as item (item.id)}
 					{#if shown.includes(item)}
+						{@const nameId = `${uid}-name-${itemKey(item.id)}`}
 						<div class={['facts__item', so_o?.item, so_oi?.[item.id]?.item]}>
-							{#if has(item.icon)}<SoIcon name={item.icon} class={['facts__icon', so_o?.icon]} />{/if}
-							<dt data-so-text={so_text?.('items.label', item.id)} class={['facts__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>
-							<dd data-so-text={so_text?.('items.value', item.id)} class={['facts__value', so_o?.value, so_oi?.[item.id]?.value]}>{item.value}</dd>
+							<dt id={nameId} class={['facts__label', so_o?.label, so_oi?.[item.id]?.label]}>
+								{#if icons}
+									<span class={['facts__symbol', so_o?.icon, so_oi?.[item.id]?.icon]} aria-hidden="true">
+										{#if has(item.icon)}<SoIcon name={item.icon} class="facts__icon" />{/if}
+									</span>
+								{/if}
+								<span data-so-text={so_text?.('items.label', item.id)}>{item.label}</span>
+							</dt>
+							<dd class={['facts__value', so_o?.value, so_oi?.[item.id]?.value]}>
+								{#if has(item.link)}
+									<SoLink link={item.link} appearance="plain" class="facts__link" aria-describedby={nameId} data-so-text={so_text?.('items.value', item.id)}>{item.value}</SoLink>
+								{:else}
+									<span data-so-text={so_text?.('items.value', item.id)}>{item.value}</span>
+								{/if}
+							</dd>
 						</div>
 					{/if}
 				{/each}
@@ -52,12 +69,15 @@
 			{#if has(note)}<p data-so-text={so_text?.('note')} class={['facts__note', so_o?.note]}>{note}</p>{/if}
 		</div>
 	</section>
+{:else if so_id}
+	<span id={so_id}></span>
 {/if}
 
 <style>
 	/* The tone paints the band's ground; the hairlines are the text colour at a low strength, so they suit every ground. */
 	.facts {
 		align-content: center;
+		overflow-wrap: anywhere;
 		--facts-ground: var(--so-color-background);
 		--facts-ink: var(--so-color-text);
 		--facts-muted: var(--so-color-muted);
@@ -66,6 +86,15 @@
 		padding-inline: var(--so-container-gutter);
 		background: var(--facts-ground);
 		color: var(--facts-ink);
+	}
+	.facts:where(.facts--tone-muted) {
+		--facts-ground: var(--so-color-surface-alt);
+	}
+	.facts:where(.facts--tone-panel) {
+		--facts-ground: var(--so-color-panel, var(--so-color-surface));
+		--facts-ink: var(--so-color-panel-text, var(--so-color-text));
+		--facts-muted: var(--so-color-panel-muted, var(--so-color-muted));
+		--facts-line: color-mix(in srgb, currentColor 24%, transparent);
 	}
 	.facts:where(.facts--tone-sand) {
 		--facts-ground: var(--so-color-sand, var(--so-color-surface-alt));
@@ -80,6 +109,7 @@
 	}
 
 	.facts__inner {
+		container-type: inline-size;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
 		display: flex;
@@ -89,7 +119,9 @@
 
 	/* Two columns on a phone and a tablet. Each fact is ruled from the one above, and every second one from the one beside it. */
 	.facts__list {
+		--fact-value: 100;
 		display: grid;
+		margin: 0;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		border-block-end: 1px solid var(--facts-line);
 	}
@@ -110,18 +142,30 @@
 	.facts__item:where(:last-child:nth-child(odd)) {
 		grid-column: 1 / -1;
 	}
-	:where(.facts__item) :global(.facts__icon) {
+	.facts__symbol {
+		display: flex;
+		align-items: start;
 		inline-size: 1.5rem;
-		block-size: auto;
+		max-inline-size: 100%;
 		aspect-ratio: 1;
 		flex: none;
-		margin-block-end: var(--so-space-xs);
+		margin-block-end: var(--so-space-sm);
 		color: var(--so-color-brand);
 	}
-	:where(.facts--tone-inverse) :global(.facts__icon) {
+	.facts__symbol:where(.facts--tone-panel *) {
+		color: var(--so-color-panel-accent, var(--so-color-brand));
+	}
+	.facts__symbol:where(.facts--tone-sand *) {
+		color: var(--so-color-text);
+	}
+	.facts__symbol:where(.facts--tone-inverse *) {
 		color: var(--so-color-accent);
 	}
 
+	:where(.facts__symbol) :global(.facts__icon) {
+		inline-size: 100%;
+		block-size: auto;
+	}
 	.facts__label {
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
@@ -133,15 +177,35 @@
 	}
 	.facts__value {
 		font-family: var(--so-text-h3-family);
-		font-size: calc(var(--so-text-h3-size) * 0.85);
+		font-size: calc(var(--so-text-h3-size) * 0.85 * var(--fact-value) / 100);
 		line-height: var(--so-text-h3-line-height);
 		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-h3-tracking);
 		font-variant-numeric: lining-nums tabular-nums;
-		overflow-wrap: break-word;
+		margin: 0;
 		hyphens: auto;
 		hyphenate-limit-chars: 11 4 4;
 		text-wrap: balance;
+	}
+
+	:where(.facts__item) :global(.facts__link) {
+		display: inline-block;
+		min-block-size: 44px;
+		min-inline-size: 44px;
+		max-inline-size: 100%;
+		color: inherit;
+		text-decoration: underline;
+		text-underline-offset: 0.18em;
+		text-decoration-thickness: 1px;
+	}
+	:where(.facts__item) :global(.facts__link:where(:focus-visible)) {
+		outline: 2px solid currentColor;
+		outline-offset: 3px;
+	}
+	@media (hover: hover) {
+		:where(.facts__item) :global(.facts__link:where(:hover)) {
+			text-decoration-thickness: 2px;
+		}
 	}
 
 	.facts__note {
@@ -158,19 +222,11 @@
 	.facts:where(.facts--layout-overlap) {
 		position: relative;
 		z-index: 1;
-		margin-block-start: calc(-1 * var(--so-space-section));
 		padding: 0;
 		background: transparent;
 	}
-	.facts:where(.facts--layout-overlap.facts--tone-default) {
-		--facts-ground: var(--so-color-panel, var(--so-color-surface));
-		--facts-ink: var(--so-color-panel-text, var(--so-color-text));
-		--facts-muted: var(--so-color-panel-muted, var(--so-color-muted));
-		--facts-line: color-mix(in srgb, currentColor 24%, transparent);
-	}
 	/* Under a panorama whose panel runs from edge to edge, there is nothing to rise over: the band follows it at full width. */
 	:where(:global(.hero--layout-panel-below, .hero--layout-sequence)) + .facts:where(.facts--layout-overlap) {
-		margin-block-start: 0;
 		background: var(--facts-ground);
 	}
 	:where(.facts--layout-overlap) .facts__inner {
@@ -184,7 +240,7 @@
 	/* On a phone the facts are read in a scroll, close under the place they describe: the band and its rows tighten so
 	   the price and the action after them arrive sooner, while the type keeps its size. */
 	@media (max-width: 767px) {
-		.facts:where(.facts--layout-ruled) {
+		.facts:where(.facts--layout-ruled, .facts--layout-ledger) {
 			padding-block: var(--so-space-md) var(--so-space-sm);
 		}
 		.facts__item {
@@ -194,7 +250,7 @@
 
 	@media (min-width: 768px) {
 		.facts__value {
-			font-size: var(--so-text-h3-size);
+			font-size: calc(var(--so-text-h3-size) * var(--fact-value) / 100);
 		}
 		.facts:where(.facts--layout-overlap) {
 			padding-inline: var(--so-container-gutter);
@@ -207,10 +263,7 @@
 		}
 	}
 
-	@media (min-width: 1024px) {
-		.facts {
-			padding-block: var(--so-space-2xl);
-		}
+	@container (min-width: 52rem) {
 		.facts__list {
 			grid-template-columns: none;
 			grid-auto-flow: column;
@@ -231,8 +284,40 @@
 		.facts__item:where(:last-child:nth-child(odd)) {
 			grid-column: auto;
 		}
-		.facts:where(.facts--layout-overlap) {
-			padding-block: 0;
+	}
+
+	/* A long value can use the whole width beside its label. Under high magnification they stack. */
+	.facts__list:where(.facts--layout-ledger *) {
+		grid-auto-flow: row;
+		grid-template-columns: minmax(0, 1fr);
+		border-block-start: 0;
+	}
+	.facts__item:where(.facts--layout-ledger *) {
+		display: grid;
+		grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+		gap: var(--so-space-md);
+		align-items: baseline;
+		padding: var(--so-space-md) 0;
+		border-block-start: 1px solid var(--facts-line);
+		border-inline-start: 0;
+	}
+	.facts__label:where(.facts--layout-ledger *) {
+		display: flex;
+		align-items: center;
+		gap: var(--so-space-sm);
+	}
+	.facts__symbol:where(.facts--layout-ledger *) {
+		margin-block-end: 0;
+	}
+	@container (width < 18rem) {
+		.facts__list {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.facts__item {
+			grid-template-columns: minmax(0, 1fr);
+			gap: var(--so-space-2xs);
+			padding-inline: 0;
+			border-inline-start: 0;
 		}
 	}
 </style>

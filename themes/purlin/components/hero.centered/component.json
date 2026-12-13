@@ -1,8 +1,8 @@
 {
 	"componentId": "hero.centered",
 	"contractVersion": 1,
-	"name": "Centered hero",
-	"description": "A type-only opening for a page: an eyebrow, a large heading, supporting copy, up to two actions and an optional note under them.",
+	"name": "Text hero",
+	"description": "Lead with the work and the place. Add a call or quote link and a short line about the next visit or opening hours.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -10,21 +10,25 @@
 		"intro",
 		"headline",
 		"landing",
-		"top"
+		"top",
+		"service",
+		"hours",
+		"call",
+		"centred"
 	],
 	"icon": "text-align-center",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Short label",
+			"default": "Harbour Bay",
 			"group": "Text",
 			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A headline that says what you offer",
+			"default": "A plumber for the small jobs",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -81,7 +85,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two on who it is for and what happens next.",
+			"default": "Tell us where the leak is and which suburb you’re in. We’ll call to arrange a visit.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -90,7 +94,8 @@
 			"type": "string",
 			"label": "Primary button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"description": "Add a destination to show this button on the page."
 		},
 		"primaryLink": {
 			"type": "link",
@@ -105,7 +110,8 @@
 			"type": "string",
 			"label": "Secondary button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"description": "An optional second action with its own destination."
 		},
 		"secondaryLink": {
 			"type": "link",
@@ -119,8 +125,8 @@
 		"note": {
 			"type": "string",
 			"label": "Note",
-			"default": "A short note under the buttons, such as when you open or what the first step costs.",
-			"description": "A short line under the buttons with the practical detail a visitor wants before they click: a fee, opening hours, who it is for. Leave it empty to hide it.",
+			"default": "Monday to Friday, 7:30 to 17:00",
+			"description": "Use this line for opening hours, an agreed fee or what to have ready when calling.",
 			"group": "Actions",
 			"sampleDefault": true
 		}
@@ -145,76 +151,83 @@
 					"tag": "div",
 					"children": [
 						{
-							"kind": "text",
-							"id": "eyebrow",
-							"tag": "p",
-							"text": {
-								"$prop": "eyebrow"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "heading",
-							"tag": {
-								"$prop": "headingLevel"
-							},
-							"text": {
-								"$prop": "heading"
-							},
-							"when": {
-								"$prop": "heading"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "lead",
-							"tag": "p",
-							"text": {
-								"$prop": "lead"
-							}
-						},
-						{
 							"kind": "element",
-							"id": "actions",
+							"id": "content",
 							"tag": "div",
 							"children": [
 								{
-									"kind": "link",
-									"id": "action",
-									"link": {
-										"$prop": "primaryLink"
-									},
-									"label": {
-										"$prop": "primaryLabel"
-									},
-									"appearance": "primary",
-									"when": {
-										"$prop": "primaryLabel"
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
 									}
 								},
 								{
-									"kind": "link",
-									"id": "secondaryAction",
-									"link": {
-										"$prop": "secondaryLink"
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
 									},
-									"label": {
-										"$prop": "secondaryLabel"
+									"text": {
+										"$prop": "heading"
 									},
-									"appearance": "secondary",
 									"when": {
-										"$prop": "secondaryLabel"
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								},
+								{
+									"kind": "element",
+									"id": "actions",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "link",
+											"id": "action",
+											"link": {
+												"$prop": "primaryLink"
+											},
+											"label": {
+												"$prop": "primaryLabel"
+											},
+											"appearance": "primary",
+											"when": {
+												"$prop": "primaryLabel"
+											}
+										},
+										{
+											"kind": "link",
+											"id": "secondaryAction",
+											"link": {
+												"$prop": "secondaryLink"
+											},
+											"label": {
+												"$prop": "secondaryLabel"
+											},
+											"appearance": "secondary",
+											"when": {
+												"$prop": "secondaryLabel"
+											}
+										}
+									]
+								},
+								{
+									"kind": "text",
+									"id": "note",
+									"tag": "p",
+									"text": {
+										"$prop": "note"
 									}
 								}
 							]
-						},
-						{
-							"kind": "text",
-							"id": "note",
-							"tag": "p",
-							"text": {
-								"$prop": "note"
-							}
 						}
 					]
 				}
@@ -266,7 +279,37 @@
 				"color",
 				"maxWidth",
 				"textAlign"
-			]
+			],
+			"variables": {
+				"scale": {
+					"css": "--hero-size",
+					"kind": "number",
+					"label": "Heading size",
+					"description": "Percentage of the display size at each screen width.",
+					"min": 75,
+					"max": 110,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 75,
+							"label": "Compact"
+						},
+						{
+							"value": 90,
+							"label": "Medium"
+						},
+						{
+							"value": 100,
+							"label": "Standard"
+						},
+						{
+							"value": 110,
+							"label": "Large"
+						}
+					]
+				}
+			}
 		},
 		"lead": {
 			"nodeId": "lead",
@@ -340,7 +383,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -349,7 +392,7 @@
 					"label": "Dark"
 				},
 				"brand": {
-					"label": "Brand"
+					"label": "Sign"
 				}
 			}
 		},

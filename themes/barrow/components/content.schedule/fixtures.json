@@ -390,5 +390,1452 @@
 				}
 			}
 		}
+	},
+	"roastery": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"day": "Saturday",
+					"time": "09:00",
+					"title": "Smell the roast",
+					"details": "Break the crust on a line of cups and compare the aromas.",
+					"place": "Tasting table",
+					"linkLabel": "Enquire about smell the roast",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/class-0"
+					}
+				},
+				{
+					"id": "item-2",
+					"day": "Saturday",
+					"time": "10:00–11:00",
+					"title": "Two grinds, one coffee",
+					"details": "Try the same beans in a French press and a paper filter.",
+					"place": "Brew bar",
+					"linkLabel": "Enquire about two grinds, one coffee",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/class-1"
+					}
+				},
+				{
+					"id": "item-3",
+					"day": "Saturday",
+					"time": "11:30",
+					"title": "Choose a grind",
+					"details": "Bring your own brewer to the counter.",
+					"place": "Front counter",
+					"linkLabel": "Enquire about choose a grind",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/class-2"
+					}
+				},
+				{
+					"id": "item-4",
+					"day": "Sunday",
+					"time": "09:30",
+					"title": "Pour together",
+					"details": "Practise a slow, even circle with a kettle.",
+					"place": "Brew bar",
+					"linkLabel": "Enquire about pour together",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/class-3"
+					}
+				},
+				{
+					"id": "item-5",
+					"day": "Sunday",
+					"time": "10:30",
+					"title": "Taste it cool",
+					"details": "Try the same pour at three temperatures.",
+					"place": "Tasting table",
+					"linkLabel": "Enquire about taste it cool",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/class-4"
+					}
+				}
+			],
+			"actionLabel": "Write to the roastery",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"layout": "counter",
+			"tone": "muted"
+		}
+	},
+	"sessions": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"day": "Saturday",
+					"time": "09:00",
+					"title": "Smell the roast",
+					"details": "Break the crust on a line of cups and compare the aromas.",
+					"place": "Tasting table",
+					"linkLabel": "Enquire about smell the roast",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/class-0"
+					}
+				},
+				{
+					"id": "item-2",
+					"day": "Saturday",
+					"time": "10:00–11:00",
+					"title": "Two grinds, one coffee",
+					"details": "Try the same beans in a French press and a paper filter.",
+					"place": "Brew bar",
+					"linkLabel": "Enquire about two grinds, one coffee",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/class-1"
+					}
+				},
+				{
+					"id": "item-3",
+					"day": "Saturday",
+					"time": "11:30",
+					"title": "Choose a grind",
+					"details": "Bring your own brewer to the counter.",
+					"place": "Front counter",
+					"linkLabel": "Enquire about choose a grind",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/class-2"
+					}
+				},
+				{
+					"id": "item-4",
+					"day": "Sunday",
+					"time": "09:30",
+					"title": "Pour together",
+					"details": "Practise a slow, even circle with a kettle.",
+					"place": "Brew bar",
+					"linkLabel": "Enquire about pour together",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/class-3"
+					}
+				},
+				{
+					"id": "item-5",
+					"day": "Sunday",
+					"time": "10:30",
+					"title": "Taste it cool",
+					"details": "Try the same pour at three temperatures.",
+					"place": "Tasting table",
+					"linkLabel": "Enquire about taste it cool",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/class-4"
+					}
+				}
+			],
+			"dayLinks": true,
+			"actionLabel": "Write to the roastery",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"layout": "timeline",
+			"tone": "inverse"
+		}
+	},
+	"no-place": {
+		"props": {
+			"items": [
+				{
+					"id": "item-3",
+					"day": "",
+					"time": "11:30",
+					"title": "Choose a grind",
+					"details": "Bring your own brewer to the counter.",
+					"place": "",
+					"linkLabel": "Enquire about choose a grind",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"actionLabel": "Write to us",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"layout": "counter",
+			"tone": "inverse"
+		}
+	},
+	"unnamed": {
+		"props": {
+			"items": [
+				{
+					"id": "item-2",
+					"day": "",
+					"time": "",
+					"title": "Two grinds, one coffee",
+					"details": "Try the same beans in a French press and a paper filter.",
+					"place": "Brew bar",
+					"linkLabel": "Enquire about two grinds, one coffee",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/class-1"
+					}
+				},
+				{
+					"id": "item-5",
+					"day": "",
+					"time": "10:30",
+					"title": "Taste it cool",
+					"details": "Try the same pour at three temperatures.",
+					"place": "Tasting table",
+					"linkLabel": "Enquire about taste it cool",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/class-4"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "counter",
+			"tone": "muted"
+		}
+	},
+	"long-times": {
+		"props": {
+			"items": [
+				{
+					"id": "item-2",
+					"day": "The last Saturday of every month",
+					"time": "Between 09:30 and 11:30, local time",
+					"title": "Two grinds, one coffee",
+					"details": "Try the same beans in a French press and a paper filter.",
+					"place": "Brew bar",
+					"linkLabel": "Ask us about the roastery’s weekend tasting sessions",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/class-1"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "counter",
+			"tone": "default"
+		},
+		"overrides": {
+			"days": {
+				"base": {
+					"var:dayShare": 5
+				}
+			}
+		}
+	},
+	"all-sessions": {
+		"props": {
+			"items": [
+				{
+					"id": "row-1",
+					"day": "Day 1",
+					"time": "09:00",
+					"title": "Workshop 1",
+					"details": "Break the crust on a line of cups and compare the aromas.",
+					"place": "Tasting table",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-2",
+					"day": "Day 1",
+					"time": "10:00–11:00",
+					"title": "Workshop 2",
+					"details": "Try the same beans in a French press and a paper filter.",
+					"place": "Brew bar",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-3",
+					"day": "Day 1",
+					"time": "11:30",
+					"title": "Workshop 3",
+					"details": "Bring your own brewer to the counter.",
+					"place": "Front counter",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-4",
+					"day": "Day 1",
+					"time": "09:30",
+					"title": "Workshop 4",
+					"details": "Practise a slow, even circle with a kettle.",
+					"place": "Brew bar",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-5",
+					"day": "Day 1",
+					"time": "10:30",
+					"title": "Workshop 5",
+					"details": "Try the same pour at three temperatures.",
+					"place": "Tasting table",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-6",
+					"day": "Day 1",
+					"time": "09:00",
+					"title": "Workshop 6",
+					"details": "Break the crust on a line of cups and compare the aromas.",
+					"place": "Tasting table",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-7",
+					"day": "Day 1",
+					"time": "10:00–11:00",
+					"title": "Workshop 7",
+					"details": "Try the same beans in a French press and a paper filter.",
+					"place": "Brew bar",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-8",
+					"day": "Day 1",
+					"time": "11:30",
+					"title": "Workshop 8",
+					"details": "Bring your own brewer to the counter.",
+					"place": "Front counter",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-9",
+					"day": "Day 1",
+					"time": "09:30",
+					"title": "Workshop 9",
+					"details": "Practise a slow, even circle with a kettle.",
+					"place": "Brew bar",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-10",
+					"day": "Day 1",
+					"time": "10:30",
+					"title": "Workshop 10",
+					"details": "Try the same pour at three temperatures.",
+					"place": "Tasting table",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-11",
+					"day": "Day 2",
+					"time": "09:00",
+					"title": "Workshop 11",
+					"details": "Break the crust on a line of cups and compare the aromas.",
+					"place": "Tasting table",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-12",
+					"day": "Day 2",
+					"time": "10:00–11:00",
+					"title": "Workshop 12",
+					"details": "Try the same beans in a French press and a paper filter.",
+					"place": "Brew bar",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-13",
+					"day": "Day 2",
+					"time": "11:30",
+					"title": "Workshop 13",
+					"details": "Bring your own brewer to the counter.",
+					"place": "Front counter",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-14",
+					"day": "Day 2",
+					"time": "09:30",
+					"title": "Workshop 14",
+					"details": "Practise a slow, even circle with a kettle.",
+					"place": "Brew bar",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-15",
+					"day": "Day 2",
+					"time": "10:30",
+					"title": "Workshop 15",
+					"details": "Try the same pour at three temperatures.",
+					"place": "Tasting table",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-16",
+					"day": "Day 2",
+					"time": "09:00",
+					"title": "Workshop 16",
+					"details": "Break the crust on a line of cups and compare the aromas.",
+					"place": "Tasting table",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-17",
+					"day": "Day 2",
+					"time": "10:00–11:00",
+					"title": "Workshop 17",
+					"details": "Try the same beans in a French press and a paper filter.",
+					"place": "Brew bar",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-18",
+					"day": "Day 2",
+					"time": "11:30",
+					"title": "Workshop 18",
+					"details": "Bring your own brewer to the counter.",
+					"place": "Front counter",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-19",
+					"day": "Day 2",
+					"time": "09:30",
+					"title": "Workshop 19",
+					"details": "Practise a slow, even circle with a kettle.",
+					"place": "Brew bar",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-20",
+					"day": "Day 2",
+					"time": "10:30",
+					"title": "Workshop 20",
+					"details": "Try the same pour at three temperatures.",
+					"place": "Tasting table",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-21",
+					"day": "Day 3",
+					"time": "09:00",
+					"title": "Workshop 21",
+					"details": "Break the crust on a line of cups and compare the aromas.",
+					"place": "Tasting table",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-22",
+					"day": "Day 3",
+					"time": "10:00–11:00",
+					"title": "Workshop 22",
+					"details": "Try the same beans in a French press and a paper filter.",
+					"place": "Brew bar",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-23",
+					"day": "Day 3",
+					"time": "11:30",
+					"title": "Workshop 23",
+					"details": "Bring your own brewer to the counter.",
+					"place": "Front counter",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-24",
+					"day": "Day 3",
+					"time": "09:30",
+					"title": "Workshop 24",
+					"details": "Practise a slow, even circle with a kettle.",
+					"place": "Brew bar",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-25",
+					"day": "Day 3",
+					"time": "10:30",
+					"title": "Workshop 25",
+					"details": "Try the same pour at three temperatures.",
+					"place": "Tasting table",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-26",
+					"day": "Day 3",
+					"time": "09:00",
+					"title": "Workshop 26",
+					"details": "Break the crust on a line of cups and compare the aromas.",
+					"place": "Tasting table",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-27",
+					"day": "Day 3",
+					"time": "10:00–11:00",
+					"title": "Workshop 27",
+					"details": "Try the same beans in a French press and a paper filter.",
+					"place": "Brew bar",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-28",
+					"day": "Day 3",
+					"time": "11:30",
+					"title": "Workshop 28",
+					"details": "Bring your own brewer to the counter.",
+					"place": "Front counter",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-29",
+					"day": "Day 3",
+					"time": "09:30",
+					"title": "Workshop 29",
+					"details": "Practise a slow, even circle with a kettle.",
+					"place": "Brew bar",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-30",
+					"day": "Day 3",
+					"time": "10:30",
+					"title": "Workshop 30",
+					"details": "Try the same pour at three temperatures.",
+					"place": "Tasting table",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-31",
+					"day": "Day 4",
+					"time": "09:00",
+					"title": "Workshop 31",
+					"details": "Break the crust on a line of cups and compare the aromas.",
+					"place": "Tasting table",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-32",
+					"day": "Day 4",
+					"time": "10:00–11:00",
+					"title": "Workshop 32",
+					"details": "Try the same beans in a French press and a paper filter.",
+					"place": "Brew bar",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-33",
+					"day": "Day 4",
+					"time": "11:30",
+					"title": "Workshop 33",
+					"details": "Bring your own brewer to the counter.",
+					"place": "Front counter",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-34",
+					"day": "Day 4",
+					"time": "09:30",
+					"title": "Workshop 34",
+					"details": "Practise a slow, even circle with a kettle.",
+					"place": "Brew bar",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-35",
+					"day": "Day 4",
+					"time": "10:30",
+					"title": "Workshop 35",
+					"details": "Try the same pour at three temperatures.",
+					"place": "Tasting table",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-36",
+					"day": "Day 4",
+					"time": "09:00",
+					"title": "Workshop 36",
+					"details": "Break the crust on a line of cups and compare the aromas.",
+					"place": "Tasting table",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-37",
+					"day": "Day 4",
+					"time": "10:00–11:00",
+					"title": "Workshop 37",
+					"details": "Try the same beans in a French press and a paper filter.",
+					"place": "Brew bar",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-38",
+					"day": "Day 4",
+					"time": "11:30",
+					"title": "Workshop 38",
+					"details": "Bring your own brewer to the counter.",
+					"place": "Front counter",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-39",
+					"day": "Day 4",
+					"time": "09:30",
+					"title": "Workshop 39",
+					"details": "Practise a slow, even circle with a kettle.",
+					"place": "Brew bar",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-40",
+					"day": "Day 4",
+					"time": "10:30",
+					"title": "Workshop 40",
+					"details": "Try the same pour at three temperatures.",
+					"place": "Tasting table",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-41",
+					"day": "Day 5",
+					"time": "09:00",
+					"title": "Workshop 41",
+					"details": "Break the crust on a line of cups and compare the aromas.",
+					"place": "Tasting table",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-42",
+					"day": "Day 5",
+					"time": "10:00–11:00",
+					"title": "Workshop 42",
+					"details": "Try the same beans in a French press and a paper filter.",
+					"place": "Brew bar",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-43",
+					"day": "Day 5",
+					"time": "11:30",
+					"title": "Workshop 43",
+					"details": "Bring your own brewer to the counter.",
+					"place": "Front counter",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-44",
+					"day": "Day 5",
+					"time": "09:30",
+					"title": "Workshop 44",
+					"details": "Practise a slow, even circle with a kettle.",
+					"place": "Brew bar",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-45",
+					"day": "Day 5",
+					"time": "10:30",
+					"title": "Workshop 45",
+					"details": "Try the same pour at three temperatures.",
+					"place": "Tasting table",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-46",
+					"day": "Day 5",
+					"time": "09:00",
+					"title": "Workshop 46",
+					"details": "Break the crust on a line of cups and compare the aromas.",
+					"place": "Tasting table",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-47",
+					"day": "Day 5",
+					"time": "10:00–11:00",
+					"title": "Workshop 47",
+					"details": "Try the same beans in a French press and a paper filter.",
+					"place": "Brew bar",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-48",
+					"day": "Day 5",
+					"time": "11:30",
+					"title": "Workshop 48",
+					"details": "Bring your own brewer to the counter.",
+					"place": "Front counter",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-49",
+					"day": "Day 5",
+					"time": "09:30",
+					"title": "Workshop 49",
+					"details": "Practise a slow, even circle with a kettle.",
+					"place": "Brew bar",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-50",
+					"day": "Day 5",
+					"time": "10:30",
+					"title": "Workshop 50",
+					"details": "Try the same pour at three temperatures.",
+					"place": "Tasting table",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-51",
+					"day": "Day 6",
+					"time": "09:00",
+					"title": "Workshop 51",
+					"details": "Break the crust on a line of cups and compare the aromas.",
+					"place": "Tasting table",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-52",
+					"day": "Day 6",
+					"time": "10:00–11:00",
+					"title": "Workshop 52",
+					"details": "Try the same beans in a French press and a paper filter.",
+					"place": "Brew bar",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-53",
+					"day": "Day 6",
+					"time": "11:30",
+					"title": "Workshop 53",
+					"details": "Bring your own brewer to the counter.",
+					"place": "Front counter",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-54",
+					"day": "Day 6",
+					"time": "09:30",
+					"title": "Workshop 54",
+					"details": "Practise a slow, even circle with a kettle.",
+					"place": "Brew bar",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-55",
+					"day": "Day 6",
+					"time": "10:30",
+					"title": "Workshop 55",
+					"details": "Try the same pour at three temperatures.",
+					"place": "Tasting table",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-56",
+					"day": "Day 6",
+					"time": "09:00",
+					"title": "Workshop 56",
+					"details": "Break the crust on a line of cups and compare the aromas.",
+					"place": "Tasting table",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-57",
+					"day": "Day 6",
+					"time": "10:00–11:00",
+					"title": "Workshop 57",
+					"details": "Try the same beans in a French press and a paper filter.",
+					"place": "Brew bar",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-58",
+					"day": "Day 6",
+					"time": "11:30",
+					"title": "Workshop 58",
+					"details": "Bring your own brewer to the counter.",
+					"place": "Front counter",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-59",
+					"day": "Day 6",
+					"time": "09:30",
+					"title": "Workshop 59",
+					"details": "Practise a slow, even circle with a kettle.",
+					"place": "Brew bar",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-60",
+					"day": "Day 6",
+					"time": "10:30",
+					"title": "Workshop 60",
+					"details": "Try the same pour at three temperatures.",
+					"place": "Tasting table",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-61",
+					"day": "Day 7",
+					"time": "09:00",
+					"title": "Workshop 61",
+					"details": "Break the crust on a line of cups and compare the aromas.",
+					"place": "Tasting table",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-62",
+					"day": "Day 7",
+					"time": "10:00–11:00",
+					"title": "Workshop 62",
+					"details": "Try the same beans in a French press and a paper filter.",
+					"place": "Brew bar",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-63",
+					"day": "Day 7",
+					"time": "11:30",
+					"title": "Workshop 63",
+					"details": "Bring your own brewer to the counter.",
+					"place": "Front counter",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-64",
+					"day": "Day 7",
+					"time": "09:30",
+					"title": "Workshop 64",
+					"details": "Practise a slow, even circle with a kettle.",
+					"place": "Brew bar",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-65",
+					"day": "Day 7",
+					"time": "10:30",
+					"title": "Workshop 65",
+					"details": "Try the same pour at three temperatures.",
+					"place": "Tasting table",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-66",
+					"day": "Day 7",
+					"time": "09:00",
+					"title": "Workshop 66",
+					"details": "Break the crust on a line of cups and compare the aromas.",
+					"place": "Tasting table",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-67",
+					"day": "Day 7",
+					"time": "10:00–11:00",
+					"title": "Workshop 67",
+					"details": "Try the same beans in a French press and a paper filter.",
+					"place": "Brew bar",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-68",
+					"day": "Day 7",
+					"time": "11:30",
+					"title": "Workshop 68",
+					"details": "Bring your own brewer to the counter.",
+					"place": "Front counter",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-69",
+					"day": "Day 7",
+					"time": "09:30",
+					"title": "Workshop 69",
+					"details": "Practise a slow, even circle with a kettle.",
+					"place": "Brew bar",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-70",
+					"day": "Day 7",
+					"time": "10:30",
+					"title": "Workshop 70",
+					"details": "Try the same pour at three temperatures.",
+					"place": "Tasting table",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-71",
+					"day": "Day 8",
+					"time": "09:00",
+					"title": "Workshop 71",
+					"details": "Break the crust on a line of cups and compare the aromas.",
+					"place": "Tasting table",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-72",
+					"day": "Day 8",
+					"time": "10:00–11:00",
+					"title": "Workshop 72",
+					"details": "Try the same beans in a French press and a paper filter.",
+					"place": "Brew bar",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-73",
+					"day": "Day 8",
+					"time": "11:30",
+					"title": "Workshop 73",
+					"details": "Bring your own brewer to the counter.",
+					"place": "Front counter",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-74",
+					"day": "Day 8",
+					"time": "09:30",
+					"title": "Workshop 74",
+					"details": "Practise a slow, even circle with a kettle.",
+					"place": "Brew bar",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-75",
+					"day": "Day 8",
+					"time": "10:30",
+					"title": "Workshop 75",
+					"details": "Try the same pour at three temperatures.",
+					"place": "Tasting table",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-76",
+					"day": "Day 8",
+					"time": "09:00",
+					"title": "Workshop 76",
+					"details": "Break the crust on a line of cups and compare the aromas.",
+					"place": "Tasting table",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-77",
+					"day": "Day 8",
+					"time": "10:00–11:00",
+					"title": "Workshop 77",
+					"details": "Try the same beans in a French press and a paper filter.",
+					"place": "Brew bar",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-78",
+					"day": "Day 8",
+					"time": "11:30",
+					"title": "Workshop 78",
+					"details": "Bring your own brewer to the counter.",
+					"place": "Front counter",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-79",
+					"day": "Day 8",
+					"time": "09:30",
+					"title": "Workshop 79",
+					"details": "Practise a slow, even circle with a kettle.",
+					"place": "Brew bar",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "row-80",
+					"day": "Day 8",
+					"time": "10:30",
+					"title": "Workshop 80",
+					"details": "Try the same pour at three temperatures.",
+					"place": "Tasting table",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "counter",
+			"tone": "default"
+		}
+	},
+	"nonconsecutive": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"day": "Saturday",
+					"time": "09:00",
+					"title": "Smell the roast",
+					"details": "Break the crust on a line of cups and compare the aromas.",
+					"place": "Tasting table",
+					"linkLabel": "Enquire about smell the roast",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/class-0"
+					}
+				},
+				{
+					"id": "item-2",
+					"day": " saturday ",
+					"time": "10:00–11:00",
+					"title": "Two grinds, one coffee",
+					"details": "Try the same beans in a French press and a paper filter.",
+					"place": "Brew bar",
+					"linkLabel": "Enquire about two grinds, one coffee",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/class-1"
+					}
+				},
+				{
+					"id": "item-3",
+					"day": "",
+					"time": "11:30",
+					"title": "Choose a grind",
+					"details": "Bring your own brewer to the counter.",
+					"place": "Front counter",
+					"linkLabel": "Enquire about choose a grind",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/class-2"
+					}
+				},
+				{
+					"id": "item-5",
+					"day": "Sunday",
+					"time": "10:30",
+					"title": "Taste it cool",
+					"details": "Try the same pour at three temperatures.",
+					"place": "Tasting table",
+					"linkLabel": "Enquire about taste it cool",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/class-4"
+					}
+				},
+				{
+					"id": "item-4",
+					"day": "Saturday",
+					"time": "09:30",
+					"title": "Pour together",
+					"details": "Practise a slow, even circle with a kettle.",
+					"place": "Brew bar",
+					"linkLabel": "Enquire about pour together",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/class-3"
+					}
+				}
+			],
+			"dayLinks": true
+		},
+		"variants": {
+			"layout": "timeline",
+			"tone": "muted"
+		}
+	},
+	"cleared": {
+		"props": {
+			"items": [
+				{
+					"id": "item-2",
+					"day": "Saturday",
+					"time": "",
+					"title": "",
+					"details": "",
+					"place": "",
+					"linkLabel": "Enquire about two grinds, one coffee",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/class-1"
+					}
+				}
+			],
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"layout": "timeline",
+			"tone": "default"
+		}
+	},
+	"right-to-left": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"day": "السبت",
+					"time": "٩:٠٠–١٠:٣٠",
+					"title": "تذوق القهوة",
+					"details": "تذوق أنواعاً مختلفة من القهوة.",
+					"place": "المقهى",
+					"linkLabel": "احجز مكانك",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/class-0"
+					}
+				},
+				{
+					"id": "item-4",
+					"day": "الأحد",
+					"time": "10:30–11:45",
+					"title": "الطحن",
+					"details": "",
+					"place": "المحمصة",
+					"linkLabel": "احجز الآن",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/class-3"
+					}
+				}
+			],
+			"heading": "في المحمصة",
+			"lead": "",
+			"dayLinksLabel": "الأيام"
+		},
+		"variants": {
+			"layout": "counter",
+			"tone": "inverse"
+		},
+		"lang": "ar"
 	}
 }

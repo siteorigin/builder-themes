@@ -2,7 +2,7 @@
 	"componentId": "content.story",
 	"contractVersion": 1,
 	"name": "Told story",
-	"description": "A story told by the people who did the work: a narrow leaf with who is telling it, the date and a way to what it is about, beside the title as large as it goes, the picture across both, then the text with every heading standing large in the margin. For stories, news and field notes; a collection's entry fills all of it.",
+	"description": "A story with a writer card beside its title, an optional captioned photograph and a choice of headings in the margin or a single reading column.",
 	"category": "content",
 	"tags": [
 		"story",
@@ -21,7 +21,8 @@
 			"type": "string",
 			"label": "Back link label",
 			"default": "",
-			"group": "Back link"
+			"group": "Back link",
+			"maxLength": 72
 		},
 		"backLink": {
 			"type": "link",
@@ -83,7 +84,8 @@
 			"type": "string",
 			"label": "Words over the author",
 			"default": "Told by",
-			"group": "Who and when"
+			"group": "Who and when",
+			"maxLength": 48
 		},
 		"author": {
 			"type": "string",
@@ -103,7 +105,8 @@
 			"label": "Related link label",
 			"default": "",
 			"group": "Who and when",
-			"description": "What the story is about, such as Repair workshop."
+			"description": "Name the related programme. It stays as plain text if a related link is absent.",
+			"maxLength": 64
 		},
 		"aboutLink": {
 			"type": "link",
@@ -123,6 +126,14 @@
 			},
 			"group": "Media",
 			"description": "Shown across the page under the title."
+		},
+		"caption": {
+			"type": "string",
+			"label": "Caption",
+			"default": "",
+			"description": "A short note or photo credit below the picture. This line disappears with the picture.",
+			"maxLength": 200,
+			"group": "Picture"
 		},
 		"body": {
 			"type": "richtext",
@@ -149,7 +160,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "Lamps, chairs, coats and radios. Anything one person can carry can be looked at, and the owner stays to see how it is done."
+							"text": "Lamps, toasters, chairs, coats and radios. We look at anything one person can carry. You stay at the bench to see how it’s done."
 						}
 					]
 				},
@@ -191,9 +202,48 @@
 		"author",
 		"date",
 		"aboutLabel",
+		"caption",
 		"body",
 		"image"
 	],
+	"shownWhen": {
+		"backLabel": {
+			"has": [
+				"backLink"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"titleLeaf",
+					"back"
+				]
+			]
+		},
+		"byLabel": {
+			"has": [
+				"author"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"teller"
+				]
+			]
+		},
+		"caption": {
+			"has": [
+				"image"
+			],
+			"parts": [
+				[
+					"root",
+					"caption"
+				]
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -221,7 +271,7 @@
 									},
 									"appearance": "plain",
 									"when": {
-										"$prop": "backLabel"
+										"$prop": "backLink"
 									}
 								},
 								{
@@ -305,6 +355,17 @@
 							]
 						}
 					]
+				},
+				{
+					"kind": "text",
+					"id": "caption",
+					"tag": "p",
+					"text": {
+						"$prop": "caption"
+					},
+					"when": {
+						"$prop": "image"
+					}
 				},
 				{
 					"kind": "rich",
@@ -497,7 +558,21 @@
 			"label": "Picture",
 			"styleControls": [
 				"objectFit",
-				"objectPosition"
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Caption",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth",
+				"textAlign"
 			]
 		},
 		"body": {
@@ -524,6 +599,83 @@
 			"sizing": "space"
 		}
 	],
-	"variantAxes": {},
-	"examples": []
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "opening",
+			"options": {
+				"opening": {
+					"label": "Page opening"
+				},
+				"page": {
+					"label": "Page"
+				},
+				"muted": {
+					"label": "Soft background"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "margin",
+			"options": {
+				"margin": {
+					"label": "Headings in the margin"
+				},
+				"reading": {
+					"label": "Reading column"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "A short story from the garden, in a single column",
+			"variants": {
+				"layout": "reading",
+				"tone": "page"
+			},
+			"props": {
+				"heading": "The first harvest",
+				"lead": "Our first crop of carrots went straight to the kitchen.",
+				"author": "Saturday garden group",
+				"aboutLabel": "Join the garden group",
+				"aboutLink": {
+					"type": "email",
+					"target": "hello@openhands.example"
+				},
+				"body": [
+					{
+						"type": "p",
+						"spans": [
+							{
+								"text": "It took a whole morning to lift the carrots. We washed them in a bucket by the gate."
+							}
+						]
+					},
+					{
+						"type": "h3",
+						"spans": [
+							{
+								"text": "Enough for the table"
+							}
+						]
+					},
+					{
+						"type": "p",
+						"spans": [
+							{
+								"text": "On Wednesday, the kitchen team turned them into soup. A few went home in school lunch boxes."
+							}
+						]
+					}
+				]
+			}
+		}
+	],
+	"clippedPictures": [
+		"media"
+	]
 }

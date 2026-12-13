@@ -1,8 +1,8 @@
 {
 	"componentId": "hero.centered",
 	"contractVersion": 1,
-	"name": "Centered hero",
-	"description": "A type-only introduction: a large heading, supporting copy, up to two actions and an optional note under them. Centred, or aligned to the start edge.",
+	"name": "Collection title",
+	"description": "A shop headline on its own, between two photographs or beside one. Add a shelf of products beneath it. Choose a short band for a collection or a full-height opening for a campaign.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -10,23 +10,30 @@
 		"intro",
 		"headline",
 		"landing",
-		"top"
+		"top",
+		"shop",
+		"collection",
+		"shelf",
+		"centred",
+		"diptych"
 	],
 	"icon": "text-align-center",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Short label",
+			"default": "New in",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 60
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A headline that says what you offer",
+			"default": "Layers for cooler days",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 158
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -81,16 +88,18 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two on who it is for and what happens next.",
+			"default": "Shirts, overshirts and soft wool knits to wear together.",
 			"multiline": true,
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 440
 		},
 		"primaryLabel": {
 			"type": "string",
 			"label": "Primary button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"maxLength": 72
 		},
 		"primaryLink": {
 			"type": "link",
@@ -105,7 +114,8 @@
 			"type": "string",
 			"label": "Secondary button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"maxLength": 72
 		},
 		"secondaryLink": {
 			"type": "link",
@@ -119,10 +129,30 @@
 		"note": {
 			"type": "string",
 			"label": "Note",
-			"default": "A short note under the buttons, such as when you open or what the first step costs.",
+			"default": "",
 			"description": "A short line under the buttons with the practical detail a visitor wants before they click: a fee, opening hours, who it is for. Leave it empty to hide it.",
 			"group": "Actions",
-			"sampleDefault": true
+			"maxLength": 260
+		},
+		"first": {
+			"type": "image",
+			"label": "First picture",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"description": "On a phone both pictures sit together above the headline.",
+			"group": "Pictures"
+		},
+		"last": {
+			"type": "image",
+			"label": "Last picture",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"description": "On a phone both pictures sit together above the headline.",
+			"group": "Pictures"
 		}
 	},
 	"copyFields": [
@@ -131,103 +161,10 @@
 		"lead",
 		"primaryLabel",
 		"secondaryLabel",
-		"note"
+		"note",
+		"first",
+		"last"
 	],
-	"outline": {
-		"root": {
-			"kind": "element",
-			"id": "root",
-			"tag": "section",
-			"children": [
-				{
-					"kind": "element",
-					"id": "container",
-					"tag": "div",
-					"children": [
-						{
-							"kind": "element",
-							"id": "content",
-							"tag": "div",
-							"children": [
-								{
-									"kind": "text",
-									"id": "eyebrow",
-									"tag": "p",
-									"text": {
-										"$prop": "eyebrow"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "heading",
-									"tag": {
-										"$prop": "headingLevel"
-									},
-									"text": {
-										"$prop": "heading"
-									},
-									"when": {
-										"$prop": "heading"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "lead",
-									"tag": "p",
-									"text": {
-										"$prop": "lead"
-									}
-								},
-								{
-									"kind": "element",
-									"id": "actions",
-									"tag": "div",
-									"children": [
-										{
-											"kind": "link",
-											"id": "action",
-											"link": {
-												"$prop": "primaryLink"
-											},
-											"label": {
-												"$prop": "primaryLabel"
-											},
-											"appearance": "primary",
-											"when": {
-												"$prop": "primaryLabel"
-											}
-										},
-										{
-											"kind": "link",
-											"id": "secondaryAction",
-											"link": {
-												"$prop": "secondaryLink"
-											},
-											"label": {
-												"$prop": "secondaryLabel"
-											},
-											"appearance": "secondary",
-											"when": {
-												"$prop": "secondaryLabel"
-											}
-										}
-									]
-								},
-								{
-									"kind": "text",
-									"id": "note",
-									"tag": "p",
-									"text": {
-										"$prop": "note"
-									}
-								}
-							]
-						}
-					]
-				}
-			]
-		}
-	},
 	"parts": {
 		"root": {
 			"nodeId": "root",
@@ -238,7 +175,8 @@
 				"backgroundImage",
 				"parallax",
 				"color",
-				"minHeight"
+				"minHeight",
+				"hidden"
 			]
 		},
 		"container": {
@@ -289,7 +227,8 @@
 			"label": "Actions",
 			"styleControls": [
 				"gap",
-				"justify"
+				"justify",
+				"maxWidth"
 			]
 		},
 		"action": {
@@ -338,6 +277,63 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"first": {
+			"nodeId": "first",
+			"label": "First picture",
+			"styleControls": [
+				"objectPosition",
+				"objectFit",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			]
+		},
+		"last": {
+			"nodeId": "last",
+			"label": "Last picture",
+			"styleControls": [
+				"objectPosition",
+				"objectFit",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			]
+		},
+		"stage": {
+			"nodeId": "stage",
+			"label": "Title band",
+			"styleControls": [
+				"minHeight"
+			],
+			"variables": {
+				"share": {
+					"css": "--sign-share",
+					"kind": "number",
+					"label": "Picture width",
+					"min": 14,
+					"max": 30,
+					"step": 1,
+					"default": 23,
+					"presets": [
+						{
+							"value": 14,
+							"label": "Slender"
+						},
+						{
+							"value": 23,
+							"label": "Standard"
+						},
+						{
+							"value": 30,
+							"label": "Wide"
+						}
+					],
+					"description": "Percentage of the band taken by each picture when it sits beside the title."
+				}
+			}
 		}
 	},
 	"variantAxes": {
@@ -372,26 +368,234 @@
 					"label": "Start-aligned"
 				}
 			}
+		},
+		"height": {
+			"label": "Height",
+			"prop": "variant_height",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Standard"
+				},
+				"band": {
+					"label": "Short band"
+				},
+				"screen": {
+					"label": "Fills the screen"
+				}
+			}
 		}
 	},
 	"examples": [
 		{
-			"description": "Home page introduction for a design studio",
+			"description": "Introduce a shirt with its two ways to wear it",
 			"props": {
-				"heading": "Spaces that feel like home",
-				"primaryLabel": "Book a consultation"
+				"eyebrow": "The field shirt",
+				"heading": "Buttoned up or worn open",
+				"lead": "Leave room for a fine knit under the cotton twill."
 			}
 		},
 		{
-			"description": "Home page introduction for a dental practice",
+			"description": "A title above winter accessories",
 			"props": {
-				"eyebrow": "Harbour Street Dental",
-				"heading": "A dentist that runs on time",
-				"lead": "Check-ups, hygiene visits and same-day emergency appointments for adults and children.",
-				"primaryLabel": "Book an appointment",
-				"secondaryLabel": "See treatment prices",
-				"note": "Open until 8 pm on weekdays and on Saturday mornings."
+				"eyebrow": "Wool and cashmere",
+				"heading": "Scarves and hats",
+				"lead": "",
+				"note": "See each label for washing instructions."
 			}
 		}
-	]
+	],
+	"slots": {
+		"products": {
+			"label": "Below the title",
+			"description": "Set a shelf of priced products or a list of collections against the bottom edge.",
+			"componentIds": [
+				"shop.product-grid",
+				"shop.collection-grid",
+				"shop.product-card"
+			],
+			"max": 1
+		}
+	},
+	"clippedPictures": [
+		"first",
+		"last"
+	],
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"hero",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"color": {
+					"token": "color.text"
+				},
+				"background": {
+					"token": "color.background"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"color": {
+					"token": "color.on-inverse"
+				},
+				"background": {
+					"token": "color.inverse"
+				}
+			},
+			"tone-brand": {
+				"color": {
+					"token": "color.on-brand"
+				},
+				"background": {
+					"token": "color.brand"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"hero__stage"
+				],
+				"part": "stage",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"hero__inner"
+						],
+						"part": "container",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"hero__content"
+								],
+								"part": "content",
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"hero__eyebrow"
+										],
+										"part": "eyebrow",
+										"rules": {
+											"base": {
+												"textStyle": "text.eyebrow",
+												"color": {
+													"token": "color.brand"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.accent"
+												}
+											},
+											"tone-brand": {
+												"color": {
+													"token": "color.on-brand"
+												}
+											}
+										},
+										"text": {
+											"prop": "eyebrow"
+										}
+									},
+									{
+										"tag": "h1",
+										"classes": [
+											"hero__heading"
+										],
+										"part": "heading",
+										"rules": {
+											"base": {
+												"textStyle": "text.display"
+											}
+										},
+										"text": {
+											"prop": "heading",
+											"tagProp": "headingLevel"
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"hero__lead"
+										],
+										"part": "lead",
+										"rules": {
+											"base": {
+												"textStyle": "text.lead",
+												"color": {
+													"token": "color.muted"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												},
+												"opacity": 0.86
+											},
+											"tone-brand": {
+												"color": {
+													"token": "color.on-brand"
+												}
+											}
+										},
+										"text": {
+											"prop": "lead"
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"hero__note"
+										],
+										"part": "note",
+										"rules": {
+											"base": {
+												"textStyle": "text.small",
+												"color": {
+													"token": "color.muted"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												},
+												"opacity": 0.86
+											},
+											"tone-brand": {
+												"color": {
+													"token": "color.on-brand"
+												}
+											}
+										},
+										"text": {
+											"prop": "note"
+										}
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"tag": "div",
+				"classes": [
+					"hero__products"
+				],
+				"slot": "products"
+			}
+		]
+	}
 }

@@ -194,7 +194,33 @@
 				"paddingBlock",
 				"paddingInline",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"inset": {
+					"kind": "number",
+					"css": "--pause-inset",
+					"label": "Panel inset (%)",
+					"description": "How far across the section the coloured panel begins on wider screens.",
+					"min": 20,
+					"max": 50,
+					"step": 2,
+					"default": 42,
+					"presets": [
+						{
+							"value": 20,
+							"label": "Wide panel"
+						},
+						{
+							"value": 42,
+							"label": "Original"
+						},
+						{
+							"value": 50,
+							"label": "Half width"
+						}
+					]
+				}
+			}
 		},
 		"cue": {
 			"nodeId": "cue",
@@ -222,6 +248,14 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"counting": {
+			"nodeId": "counting",
+			"label": "Before the pause",
+			"styleControls": [
+				"gap",
+				"maxWidth"
+			]
 		}
 	},
 	"variantAxes": {
@@ -234,10 +268,26 @@
 					"label": "Page background"
 				},
 				"opening": {
-					"label": "Opening colour"
+					"label": "Opening ground"
 				},
 				"muted": {
 					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"side": {
+			"label": "Colour panel",
+			"prop": "variant_side",
+			"default": "end",
+			"options": {
+				"end": {
+					"label": "At the end edge"
+				},
+				"start": {
+					"label": "At the start edge"
 				}
 			}
 		}

@@ -2,7 +2,7 @@
 	"componentId": "shell.header",
 	"contractVersion": 1,
 	"name": "Header",
-	"description": "Site name or logo, navigation links, an optional action, an optional search link to the site's search page (also opened with Cmd+K or Ctrl+K), an optional notice bar shown on every page with the header (a closure, holiday hours or an announcement) and a working mobile menu.",
+	"description": "Shop name or logo, collections and submenus, an optional action or search box link, and a notice for announcements or opening hours. The menu folds away when space runs short.",
 	"category": "shell",
 	"tags": [
 		"header",
@@ -54,7 +54,7 @@
 					"label": "Large"
 				}
 			],
-			"description": "How tall the logo shows: small for a wide wordmark, large for a compact mark."
+			"description": "Small suits a wide wordmark. Large gives a compact mark room."
 		},
 		"links": {
 			"type": "list",
@@ -65,7 +65,8 @@
 					"type": "string",
 					"label": "Label",
 					"default": "Page",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 90
 				},
 				"link": {
 					"type": "link",
@@ -73,7 +74,8 @@
 					"default": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"description": "Leave the destination empty on a group heading to open the submenu from its name."
 				},
 				"sub": {
 					"type": "boolean",
@@ -91,7 +93,9 @@
 			"type": "string",
 			"label": "Action label",
 			"default": "",
-			"group": "Action"
+			"group": "Action",
+			"maxLength": 60,
+			"description": "Set both a label and a destination to show the action."
 		},
 		"ctaLink": {
 			"type": "link",
@@ -106,7 +110,7 @@
 			"type": "enum",
 			"label": "Action style",
 			"default": "primary",
-			"description": "Link drawn as a search box is still a link: nobody can type in it. Set Action link to your search page.",
+			"description": "For a shop search, link to the page with Product search. The search link becomes a magnifying glass on phones.",
 			"options": [
 				{
 					"value": "primary",
@@ -118,7 +122,7 @@
 				},
 				{
 					"value": "search",
-					"label": "Link drawn as a search box"
+					"label": "Search link"
 				}
 			],
 			"group": "Action"
@@ -127,7 +131,7 @@
 			"type": "boolean",
 			"label": "Show search",
 			"default": false,
-			"description": "A search icon in the header that leads to the site's search page, also opened with Cmd+K or Ctrl+K. It shows once a page of the site has a Site search section."
+			"description": "Show a link to Site search and enable Cmd+K or Ctrl+K. In a shop without Site search, the shortcut follows the Search link action."
 		},
 		"notice": {
 			"type": "string",
@@ -142,7 +146,8 @@
 			"label": "Notice link label",
 			"default": "",
 			"maxLength": 40,
-			"group": "Notice"
+			"group": "Notice",
+			"description": "Add a destination to show this link after the notice."
 		},
 		"noticeLink": {
 			"type": "link",
@@ -158,7 +163,7 @@
 			"label": "End date",
 			"default": "",
 			"format": "date",
-			"description": "The notice's last day, as a reminder: once it has passed, Project health and the export say so, so you can update or clear the notice. The website keeps showing it until you do. Leave it empty for a notice that stays.",
+			"description": "The last day of the notice. Project health and export remind you when it has passed. Clear the notice text to remove it from the site.",
 			"group": "Notice"
 		},
 		"surface": {
@@ -230,8 +235,8 @@
 				"menuScale": {
 					"css": "--header-menu-scale",
 					"kind": "number",
-					"label": "Phone menu: link size",
-					"description": "The size of the links in the menu a phone opens, against their usual size. Large ones turn the menu into a page of its own.",
+					"label": "Phone menu link size",
+					"description": "Scale top-level links as a percentage of their usual phone size.",
 					"min": 80,
 					"max": 260,
 					"step": 5,
@@ -254,8 +259,8 @@
 				"menuFill": {
 					"css": "--header-menu-fill",
 					"kind": "number",
-					"label": "Phone menu: screen covered",
-					"description": "How much of the screen under the header the open phone menu covers at least, as a percentage. It is always as tall as its links need.",
+					"label": "Minimum menu height on phones",
+					"description": "Percentage of the screen below the header that the open menu fills. Longer menus scroll.",
 					"min": 0,
 					"max": 100,
 					"step": 5,

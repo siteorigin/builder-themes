@@ -2,7 +2,7 @@
 	"componentId": "content.text",
 	"contractVersion": 1,
 	"name": "Text section",
-	"description": "A heading beside (or above) rich text at a comfortable reading width: paragraphs, subheadings, lists, quotes and links. For longer copy, policies and stories.",
+	"description": "Set an article, policy, personal letter or update in rich text. Use a heading beside the text, a single column or a large greeting and sign-off.",
 	"category": "content",
 	"tags": [
 		"text",
@@ -12,7 +12,10 @@
 		"story",
 		"prose",
 		"policy",
-		"terms"
+		"terms",
+		"letter",
+		"update",
+		"greeting"
 	],
 	"icon": "type",
 	"properties": {
@@ -20,12 +23,14 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "The studio",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "How we work"
+			"default": "How we work",
+			"maxLength": 180
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -58,6 +63,14 @@
 				}
 			],
 			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"opening": {
+			"type": "string",
+			"label": "Opening line",
+			"default": "",
+			"maxLength": 240,
+			"multiline": true,
+			"description": "A short introduction, or a greeting set large in the letter layout."
 		},
 		"body": {
 			"type": "richtext",
@@ -97,12 +110,39 @@
 			],
 			"codeForm": "blocks",
 			"sampleDefault": true
+		},
+		"signature": {
+			"type": "string",
+			"label": "Sign-off",
+			"default": "",
+			"multiline": true,
+			"maxLength": 250,
+			"description": "A closing line or names, one on each line."
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Link label",
+			"default": "",
+			"maxLength": 80,
+			"group": "Action"
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Destination",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Action"
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"body"
+		"opening",
+		"body",
+		"signature",
+		"actionLabel"
 	],
 	"outline": {
 		"root": {
@@ -140,6 +180,17 @@
 									"when": {
 										"$prop": "heading"
 									}
+								},
+								{
+									"kind": "text",
+									"id": "opening",
+									"tag": "p",
+									"text": {
+										"$prop": "opening"
+									},
+									"when": {
+										"$prop": "opening"
+									}
 								}
 							]
 						},
@@ -147,15 +198,37 @@
 							"kind": "element",
 							"id": "content",
 							"tag": "div",
-							"when": {
-								"$prop": "body"
-							},
 							"children": [
 								{
 									"kind": "rich",
 									"id": "body",
 									"text": {
 										"$prop": "body"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "signature",
+									"tag": "p",
+									"text": {
+										"$prop": "signature"
+									},
+									"when": {
+										"$prop": "signature"
+									}
+								},
+								{
+									"kind": "link",
+									"id": "action",
+									"label": {
+										"$prop": "actionLabel"
+									},
+									"link": {
+										"$prop": "actionLink"
+									},
+									"appearance": "text",
+									"when": {
+										"$prop": "actionLabel"
 									}
 								}
 							]
@@ -204,6 +277,10 @@
 						{
 							"value": 5,
 							"label": "Text a little wider"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
 						}
 					]
 				}
@@ -230,7 +307,8 @@
 			"label": "Text column",
 			"styleControls": [
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"gap"
 			]
 		},
 		"body": {
@@ -240,6 +318,32 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"opening": {
+			"nodeId": "opening",
+			"label": "Opening line",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"signature": {
+			"nodeId": "signature",
+			"label": "Sign-off",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Link",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		}
 	},
@@ -271,6 +375,9 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"card": {
+					"label": "Paper"
 				}
 			}
 		},
@@ -284,6 +391,15 @@
 				},
 				"stacked": {
 					"label": "Heading above text"
+				},
+				"pinned": {
+					"label": "Keep the heading in view"
+				},
+				"reading": {
+					"label": "Reading column"
+				},
+				"letter": {
+					"label": "Letter"
 				}
 			}
 		}
@@ -295,6 +411,161 @@
 			"so-section"
 		],
 		"part": "root",
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"text__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"text__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"text__words"
+								],
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"text__eyebrow"
+										],
+										"text": {
+											"prop": "eyebrow"
+										},
+										"rules": {
+											"base": {
+												"textStyle": "text.eyebrow",
+												"color": {
+													"token": "color.brand"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.accent"
+												}
+											}
+										}
+									},
+									{
+										"tag": "h2",
+										"classes": [
+											"text__heading"
+										],
+										"part": "heading",
+										"text": {
+											"prop": "heading",
+											"tagProp": "headingLevel"
+										},
+										"rules": {
+											"base": {
+												"textStyle": "text.h2"
+											},
+											"layout-letter": {
+												"textStyle": "text.h3"
+											}
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"text__opening"
+										],
+										"part": "opening",
+										"text": {
+											"prop": "opening"
+										},
+										"rules": {
+											"base": {
+												"textStyle": "text.lead"
+											},
+											"layout-letter": {
+												"textStyle": "text.display",
+												"color": {
+													"token": "color.brand"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												}
+											}
+										}
+									}
+								],
+								"rules": {
+									"layout-pinned@desktop": {
+										"position": "sticky",
+										"top": "calc(var(--so-header-offset, 4.5rem) + 1.5rem)"
+									}
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"text__content"
+						],
+						"part": "content",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"text__body"
+								],
+								"part": "body",
+								"text": {
+									"prop": "body",
+									"rich": true
+								},
+								"rules": {
+									"base": {
+										"textStyle": "text.body"
+									},
+									"layout-letter": {
+										"textStyle": "text.lead"
+									}
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"text__signature"
+								],
+								"part": "signature",
+								"text": {
+									"prop": "signature"
+								},
+								"rules": {
+									"base": {
+										"textStyle": "text.h3"
+									},
+									"layout-letter": {
+										"color": {
+											"token": "color.brand"
+										},
+										"textStyle": "text.h1"
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								}
+							}
+						]
+					}
+				]
+			}
+		],
 		"rules": {
 			"base": {
 				"background": {
@@ -316,91 +587,13 @@
 				"color": {
 					"token": "color.on-inverse"
 				}
+			},
+			"tone-card": {
+				"background": {
+					"token": "color.surface"
+				}
 			}
-		},
-		"children": [
-			{
-				"tag": "div",
-				"classes": [
-					"text__inner"
-				],
-				"part": "container",
-				"children": [
-					{
-						"tag": "div",
-						"classes": [
-							"text__intro"
-						],
-						"part": "intro",
-						"children": [
-							{
-								"tag": "p",
-								"classes": [
-									"text__eyebrow"
-								],
-								"rules": {
-									"base": {
-										"textStyle": "text.eyebrow",
-										"color": {
-											"token": "color.brand"
-										}
-									},
-									"tone-inverse": {
-										"color": {
-											"token": "color.accent"
-										}
-									}
-								},
-								"text": {
-									"prop": "eyebrow"
-								}
-							},
-							{
-								"tag": "h2",
-								"classes": [
-									"text__heading"
-								],
-								"part": "heading",
-								"rules": {
-									"base": {
-										"textStyle": "text.h2"
-									}
-								},
-								"text": {
-									"prop": "heading",
-									"tagProp": "headingLevel"
-								}
-							}
-						]
-					},
-					{
-						"tag": "div",
-						"classes": [
-							"text__content"
-						],
-						"part": "content",
-						"children": [
-							{
-								"tag": "div",
-								"classes": [
-									"text__body"
-								],
-								"part": "body",
-								"rules": {
-									"base": {
-										"textStyle": "text.body"
-									}
-								},
-								"text": {
-									"prop": "body",
-									"rich": true
-								}
-							}
-						]
-					}
-				]
-			}
-		]
+		}
 	},
 	"examples": [
 		{
@@ -411,5 +604,12 @@
 				"body": "Every pound buys food at wholesale prices from two local suppliers.\n\nOur rent and vans are covered by a grant from the council, so **nothing you give** pays for them."
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		}
+	}
 }

@@ -2,7 +2,8 @@
 	"long-copy": {
 		"props": {
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"headingLevel": "h1"
 		}
 	},
 	"cards-in-full": {
@@ -39,6 +40,583 @@
 		"props": {
 			"heading": "",
 			"lead": ""
+		}
+	},
+	"square": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"quickAdd": true,
+			"quickAddLabel": "Add to my order for workshop collection",
+			"shape": "square",
+			"showVendor": true,
+			"wholePicture": true
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "المنتجات",
+			"quickAdd": true,
+			"quickAddLabel": "أضف إلى السلة",
+			"shape": "wide",
+			"showBadge": true
+		}
+	},
+	"sort-featured": {
+		"variants": {
+			"layout": "four-columns",
+			"tone": "inverse"
+		},
+		"props": {
+			"sort": "featured",
+			"pageSize": 1,
+			"shape": "portrait",
+			"quickAdd": true
+		}
+	},
+	"sort-best-selling": {
+		"variants": {
+			"layout": "two-columns",
+			"tone": "muted"
+		},
+		"props": {
+			"sort": "best-selling",
+			"pageSize": 48,
+			"shape": "square",
+			"quickAdd": false
+		}
+	},
+	"sort-newest": {
+		"variants": {
+			"layout": "four-columns",
+			"tone": "muted"
+		},
+		"props": {
+			"sort": "newest",
+			"pageSize": 48,
+			"shape": "wide",
+			"quickAdd": true
+		}
+	},
+	"sort-price-up": {
+		"variants": {
+			"layout": "two-columns",
+			"tone": "inverse"
+		},
+		"props": {
+			"sort": "price-up",
+			"pageSize": 48,
+			"shape": "portrait",
+			"quickAdd": false
+		}
+	},
+	"sort-price-down": {
+		"variants": {
+			"layout": "four-columns",
+			"tone": "muted"
+		},
+		"props": {
+			"sort": "price-down",
+			"pageSize": 48,
+			"shape": "square",
+			"quickAdd": true
+		}
+	},
+	"sort-title-up": {
+		"variants": {
+			"layout": "two-columns",
+			"tone": "muted"
+		},
+		"props": {
+			"sort": "title-up",
+			"pageSize": 48,
+			"shape": "wide",
+			"quickAdd": false
+		}
+	},
+	"sort-title-down": {
+		"variants": {
+			"layout": "four-columns",
+			"tone": "inverse"
+		},
+		"props": {
+			"sort": "title-down",
+			"pageSize": 48,
+			"shape": "portrait",
+			"quickAdd": true
+		}
+	},
+	"manual": {
+		"props": {
+			"source": "manual",
+			"heading": "Counter stock",
+			"products": [
+				{
+					"id": "part-a",
+					"product": {
+						"connectionId": "sample",
+						"kind": "product",
+						"id": "gid://shopify/Product/1",
+						"handle": "part-a"
+					}
+				}
+			]
+		}
+	},
+	"manual-empty": {
+		"props": {
+			"source": "manual",
+			"products": []
+		}
+	},
+	"full-counter": {
+		"variants": {
+			"layout": "four-columns",
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "Parts at the counter",
+			"products": [
+				{
+					"id": "part-a",
+					"product": {
+						"connectionId": "sample",
+						"kind": "product",
+						"id": "gid://shopify/Product/1",
+						"handle": "part-a"
+					}
+				},
+				{
+					"id": "part-1",
+					"product": {
+						"connectionId": "sample",
+						"kind": "product",
+						"id": "gid://shopify/Product/2",
+						"handle": "part-1"
+					}
+				},
+				{
+					"id": "part-2",
+					"product": {
+						"connectionId": "sample",
+						"kind": "product",
+						"id": "gid://shopify/Product/3",
+						"handle": "part-2"
+					}
+				},
+				{
+					"id": "part-3",
+					"product": {
+						"connectionId": "sample",
+						"kind": "product",
+						"id": "gid://shopify/Product/4",
+						"handle": "part-3"
+					}
+				},
+				{
+					"id": "part-4",
+					"product": {
+						"connectionId": "sample",
+						"kind": "product",
+						"id": "gid://shopify/Product/5",
+						"handle": "part-4"
+					}
+				},
+				{
+					"id": "part-5",
+					"product": {
+						"connectionId": "sample",
+						"kind": "product",
+						"id": "gid://shopify/Product/6",
+						"handle": "part-5"
+					}
+				},
+				{
+					"id": "part-6",
+					"product": {
+						"connectionId": "sample",
+						"kind": "product",
+						"id": "gid://shopify/Product/7",
+						"handle": "part-6"
+					}
+				},
+				{
+					"id": "part-7",
+					"product": {
+						"connectionId": "sample",
+						"kind": "product",
+						"id": "gid://shopify/Product/8",
+						"handle": "part-7"
+					}
+				},
+				{
+					"id": "part-8",
+					"product": {
+						"connectionId": "sample",
+						"kind": "product",
+						"id": "gid://shopify/Product/9",
+						"handle": "part-8"
+					}
+				},
+				{
+					"id": "part-9",
+					"product": {
+						"connectionId": "sample",
+						"kind": "product",
+						"id": "gid://shopify/Product/10",
+						"handle": "part-9"
+					}
+				},
+				{
+					"id": "part-10",
+					"product": {
+						"connectionId": "sample",
+						"kind": "product",
+						"id": "gid://shopify/Product/11",
+						"handle": "part-10"
+					}
+				},
+				{
+					"id": "part-11",
+					"product": {
+						"connectionId": "sample",
+						"kind": "product",
+						"id": "gid://shopify/Product/12",
+						"handle": "part-11"
+					}
+				},
+				{
+					"id": "part-12",
+					"product": {
+						"connectionId": "sample",
+						"kind": "product",
+						"id": "gid://shopify/Product/13",
+						"handle": "part-12"
+					}
+				},
+				{
+					"id": "part-13",
+					"product": {
+						"connectionId": "sample",
+						"kind": "product",
+						"id": "gid://shopify/Product/14",
+						"handle": "part-13"
+					}
+				},
+				{
+					"id": "part-14",
+					"product": {
+						"connectionId": "sample",
+						"kind": "product",
+						"id": "gid://shopify/Product/15",
+						"handle": "part-14"
+					}
+				},
+				{
+					"id": "part-15",
+					"product": {
+						"connectionId": "sample",
+						"kind": "product",
+						"id": "gid://shopify/Product/16",
+						"handle": "part-15"
+					}
+				},
+				{
+					"id": "part-16",
+					"product": {
+						"connectionId": "sample",
+						"kind": "product",
+						"id": "gid://shopify/Product/17",
+						"handle": "part-16"
+					}
+				},
+				{
+					"id": "part-17",
+					"product": {
+						"connectionId": "sample",
+						"kind": "product",
+						"id": "gid://shopify/Product/18",
+						"handle": "part-17"
+					}
+				},
+				{
+					"id": "part-18",
+					"product": {
+						"connectionId": "sample",
+						"kind": "product",
+						"id": "gid://shopify/Product/19",
+						"handle": "part-18"
+					}
+				},
+				{
+					"id": "part-19",
+					"product": {
+						"connectionId": "sample",
+						"kind": "product",
+						"id": "gid://shopify/Product/20",
+						"handle": "part-19"
+					}
+				},
+				{
+					"id": "part-20",
+					"product": {
+						"connectionId": "sample",
+						"kind": "product",
+						"id": "gid://shopify/Product/21",
+						"handle": "part-20"
+					}
+				},
+				{
+					"id": "part-21",
+					"product": {
+						"connectionId": "sample",
+						"kind": "product",
+						"id": "gid://shopify/Product/22",
+						"handle": "part-21"
+					}
+				},
+				{
+					"id": "part-22",
+					"product": {
+						"connectionId": "sample",
+						"kind": "product",
+						"id": "gid://shopify/Product/23",
+						"handle": "part-22"
+					}
+				},
+				{
+					"id": "part-23",
+					"product": {
+						"connectionId": "sample",
+						"kind": "product",
+						"id": "gid://shopify/Product/24",
+						"handle": "part-23"
+					}
+				},
+				{
+					"id": "part-24",
+					"product": {
+						"connectionId": "sample",
+						"kind": "product",
+						"id": "gid://shopify/Product/25",
+						"handle": "part-24"
+					}
+				},
+				{
+					"id": "part-25",
+					"product": {
+						"connectionId": "sample",
+						"kind": "product",
+						"id": "gid://shopify/Product/26",
+						"handle": "part-25"
+					}
+				},
+				{
+					"id": "part-26",
+					"product": {
+						"connectionId": "sample",
+						"kind": "product",
+						"id": "gid://shopify/Product/27",
+						"handle": "part-26"
+					}
+				},
+				{
+					"id": "part-27",
+					"product": {
+						"connectionId": "sample",
+						"kind": "product",
+						"id": "gid://shopify/Product/28",
+						"handle": "part-27"
+					}
+				},
+				{
+					"id": "part-28",
+					"product": {
+						"connectionId": "sample",
+						"kind": "product",
+						"id": "gid://shopify/Product/29",
+						"handle": "part-28"
+					}
+				},
+				{
+					"id": "part-29",
+					"product": {
+						"connectionId": "sample",
+						"kind": "product",
+						"id": "gid://shopify/Product/30",
+						"handle": "part-29"
+					}
+				},
+				{
+					"id": "part-30",
+					"product": {
+						"connectionId": "sample",
+						"kind": "product",
+						"id": "gid://shopify/Product/31",
+						"handle": "part-30"
+					}
+				},
+				{
+					"id": "part-31",
+					"product": {
+						"connectionId": "sample",
+						"kind": "product",
+						"id": "gid://shopify/Product/32",
+						"handle": "part-31"
+					}
+				},
+				{
+					"id": "part-32",
+					"product": {
+						"connectionId": "sample",
+						"kind": "product",
+						"id": "gid://shopify/Product/33",
+						"handle": "part-32"
+					}
+				},
+				{
+					"id": "part-33",
+					"product": {
+						"connectionId": "sample",
+						"kind": "product",
+						"id": "gid://shopify/Product/34",
+						"handle": "part-33"
+					}
+				},
+				{
+					"id": "part-34",
+					"product": {
+						"connectionId": "sample",
+						"kind": "product",
+						"id": "gid://shopify/Product/35",
+						"handle": "part-34"
+					}
+				},
+				{
+					"id": "part-35",
+					"product": {
+						"connectionId": "sample",
+						"kind": "product",
+						"id": "gid://shopify/Product/36",
+						"handle": "part-35"
+					}
+				},
+				{
+					"id": "part-36",
+					"product": {
+						"connectionId": "sample",
+						"kind": "product",
+						"id": "gid://shopify/Product/37",
+						"handle": "part-36"
+					}
+				},
+				{
+					"id": "part-37",
+					"product": {
+						"connectionId": "sample",
+						"kind": "product",
+						"id": "gid://shopify/Product/38",
+						"handle": "part-37"
+					}
+				},
+				{
+					"id": "part-38",
+					"product": {
+						"connectionId": "sample",
+						"kind": "product",
+						"id": "gid://shopify/Product/39",
+						"handle": "part-38"
+					}
+				},
+				{
+					"id": "part-39",
+					"product": {
+						"connectionId": "sample",
+						"kind": "product",
+						"id": "gid://shopify/Product/40",
+						"handle": "part-39"
+					}
+				},
+				{
+					"id": "part-40",
+					"product": {
+						"connectionId": "sample",
+						"kind": "product",
+						"id": "gid://shopify/Product/41",
+						"handle": "part-40"
+					}
+				},
+				{
+					"id": "part-41",
+					"product": {
+						"connectionId": "sample",
+						"kind": "product",
+						"id": "gid://shopify/Product/42",
+						"handle": "part-41"
+					}
+				},
+				{
+					"id": "part-42",
+					"product": {
+						"connectionId": "sample",
+						"kind": "product",
+						"id": "gid://shopify/Product/43",
+						"handle": "part-42"
+					}
+				},
+				{
+					"id": "part-43",
+					"product": {
+						"connectionId": "sample",
+						"kind": "product",
+						"id": "gid://shopify/Product/44",
+						"handle": "part-43"
+					}
+				},
+				{
+					"id": "part-44",
+					"product": {
+						"connectionId": "sample",
+						"kind": "product",
+						"id": "gid://shopify/Product/45",
+						"handle": "part-44"
+					}
+				},
+				{
+					"id": "part-45",
+					"product": {
+						"connectionId": "sample",
+						"kind": "product",
+						"id": "gid://shopify/Product/46",
+						"handle": "part-45"
+					}
+				},
+				{
+					"id": "part-46",
+					"product": {
+						"connectionId": "sample",
+						"kind": "product",
+						"id": "gid://shopify/Product/47",
+						"handle": "part-46"
+					}
+				},
+				{
+					"id": "part-47",
+					"product": {
+						"connectionId": "sample",
+						"kind": "product",
+						"id": "gid://shopify/Product/48",
+						"handle": "part-47"
+					}
+				}
+			],
+			"source": "manual",
+			"showBadge": false
 		}
 	}
 }

@@ -16,7 +16,7 @@
 		eyebrow = '',
 		heading = 'What we do',
 		headingLevel = 'h2',
-		lead = 'Each one says what happens, who it is for and how to join.',
+		lead = 'Join us for a meal, meet a weekly group or give a few hours to help at Millbrook Community Hall.',
 		items,
 		variant_tone = 'default',
 		variant_layout = 'default',
@@ -34,10 +34,13 @@
 	 * Each card's title sits one level below the section's heading (Heading 6 at most), or at the heading's own level
 	 * when the section has no heading, so the outline skips none.
 	 */
+	// Count only published cells when sharing the last row. In Edit, empty items stay available to fill.
+	const visible = (item) => !!so_editing || has(item.title) || has(item.description) || has(item.image) || (has(item.linkLabel) && has(item.link));
+	const cards = $derived((items ?? []).filter(visible));
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	const itemHeading = $derived(has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}` : headingLevel);
 	/** A section with nothing in it is left off the published page; the editor still shows it, to be filled. */
-	const shown = $derived(hasIntro || has(items) || !!so_editing);
+	const shown = $derived(hasIntro || cards.length > 0 || !!so_editing);
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
@@ -53,29 +56,33 @@
 	<div class={['features__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['features__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="features__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['features__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['features__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['features__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#if has(items)}
-			<ul class={['features__grid', items.length === 1 && 'features__grid--single', so_o?.grid]}>
+		{#if cards.length > 0}
+			<ul role="list" class={['features__grid', cards.length === 1 && 'features__grid--single', so_o?.grid]}>
 				{#each items as item (item.id)}
-					<li class={['features__card', so_o?.card, so_oi?.[item.id]?.card]}>
-						{#if has(item.image)}
-							<SoImage image={item.image} sizes="auto, 100vw" class={['features__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
-						{:else}
-							<SoIcon name={item.icon} class={['features__icon', so_o?.cardIcon]} />
-						{/if}
-						<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['features__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>
-						{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['features__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>{/if}
-						<!-- A link shows only with both its words and somewhere to go: a label whose link was cleared is left out. -->
-						{#if has(item.linkLabel) && has(item.link)}
-							<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class={['features__link', so_o?.cardLink, so_oi?.[item.id]?.cardLink]}>{item.linkLabel}</SoLink>
-						{/if}
-					</li>
+					{#if visible(item)}
+						<li class={['features__card', so_o?.card, so_oi?.[item.id]?.card]}>
+							{#if has(item.image)}
+								<div class="features__frame">
+									<SoImage image={item.image} sizes="auto, 100vw" class={['features__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+								</div>
+							{:else}
+								<SoIcon name={item.icon} class={['features__icon', so_o?.cardIcon]} />
+							{/if}
+							{#if has(item.title)}<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['features__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>{/if}
+							{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['features__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>{/if}
+							<!-- A link shows only with both its words and somewhere to go: a label whose link was cleared is left out. -->
+							{#if has(item.linkLabel) && has(item.link)}
+								<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class={['features__link', so_o?.cardLink, so_oi?.[item.id]?.cardLink]}>{item.linkLabel}</SoLink>
+							{/if}
+						</li>
+					{/if}
 				{/each}
 			</ul>
 		{/if}
@@ -163,7 +170,7 @@
 		gap: 1px;
 		background: var(--features-rule);
 		border: 1px solid var(--features-rule);
-		border-radius: var(--so-radius-md);
+		border-radius: var(--so-radius-board, var(--so-radius-lg));
 		overflow: hidden;
 		min-width: 0;
 	}
@@ -175,18 +182,26 @@
 		--features-pad: var(--so-space-lg);
 		min-width: 0;
 		padding: var(--features-pad);
+		overflow: clip;
 		background: var(--features-cell);
 	}
 	:where(.features__card) :global(.features__icon) {
 		font-size: var(--so-text-lead-size);
 		color: var(--features-label);
 	}
-	:where(.features__card) :global(.features__image) {
+	.features__frame {
+		overflow: hidden;
 		/* Out to the cell's edges, as in the theme's boards. */
 		width: calc(100% + 2 * var(--features-pad));
 		max-width: none;
 		margin-block: calc(-1 * var(--features-pad)) var(--so-space-sm);
 		margin-inline: calc(-1 * var(--features-pad));
+	}
+	.features__frame:where(:only-child) {
+		margin-block-end: calc(-1 * var(--features-pad));
+	}
+	:where(.features__frame) :global(.features__image) {
+		width: 100%;
 		aspect-ratio: 3 / 2;
 		object-fit: cover;
 		border-radius: 0;
@@ -223,9 +238,9 @@
 	/* The text link follows its own copy a step after it, so a short cell beside a long one never leaves its link
 	   stranded at the foot of the row, far from the words it belongs to; the cells stay level, any spare height below. */
 	:where(.features__card) :global(.features__link) {
-		margin-block-start: var(--so-space-xs);
-		padding-block: 0.8em;
-		margin-block-end: -0.6em;
+		min-height: 44px;
+		padding-block: var(--so-space-xs);
+		margin-block-end: calc(-1 * var(--so-space-xs));
 	}
 
 	/* Two columns from 640px; a last cell alone in its row stretches across it. */
@@ -343,9 +358,5 @@
 		.features__grid:where(.features--layout-sticky-split .features__intro + .features__grid--single) {
 			max-width: none;
 		}
-	}
-
-	.features__grid {
-		border-radius: var(--so-radius-board, var(--so-radius-lg));
 	}
 </style>

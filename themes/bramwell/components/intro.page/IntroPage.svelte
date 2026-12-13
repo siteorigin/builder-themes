@@ -22,9 +22,13 @@
 		meta = '',
 		showBreadcrumbs = false,
 		image = { src: null, alt: '' },
-		variant_tone = 'muted',
+		textSide = 'start',
+		showMark = true,
+		markColor = 'var(--so-color-accent)',
+		variant_tone = 'intro',
 		variant_layout = 'default',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_px = undefined,
 		so_id = undefined,
@@ -38,10 +42,11 @@
 	// search engines. Nothing on Home, or where no page hands one down.
 	const trail = getContext('siteorigin:breadcrumb');
 	const steps = $derived(showBreadcrumbs === true && Array.isArray(trail) && trail.length > 1 ? trail : []);
-	const hasContent = $derived(steps.length > 0 || has(eyebrow) || has(heading) || has(lead) || has(meta));
-	// The picture layouts are only that with their picture; without one the page opens on the band.
-	const layout = $derived(has(image) || variant_layout === 'statement' ? variant_layout : 'default');
-	const pictured = $derived(has(image) && layout !== 'default' && layout !== 'statement');
+	const hasHead = $derived(steps.length > 0 || has(eyebrow) || has(heading));
+	const hasContent = $derived(hasHead || has(lead) || has(meta));
+	// A missing picture leaves the title band. A picture left on its own runs across the page.
+	const pictured = $derived((has(image) || so_editing) && variant_layout !== 'default' && variant_layout !== 'statement');
+	const layout = $derived(pictured ? (hasContent ? variant_layout : 'panorama') : variant_layout === 'statement' ? 'statement' : 'default');
 	const pictureSizes = $derived(layout === 'split' ? '(min-width: 1024px) 50vw, 100vw' : layout === 'portrait' ? '(min-width: 1024px) 30vw, 100vw' : '100vw');
 	// The breadcrumb's name and Home's, in the language of the page.
 	const text = visitorText();
@@ -50,50 +55,66 @@
 	const nameId = `so-crumbs:${uid}`;
 </script>
 
-<section class={['intro', 'so-section', `intro--tone-${variant_tone}`, `intro--layout-${layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+{#if hasContent || pictured || so_editing}
+<section
+	class={[
+		'intro', 'so-section', `intro--tone-${variant_tone}`, `intro--layout-${layout}`,
+		pictured && textSide === 'end' && 'intro--reversed',
+		!hasContent && 'intro--picture-only',
+		showMark && 'intro--marked',
+		so_o?.root, className
+	]}
+	style:--intro-mark={markColor}
+	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+>
 	<div class={['intro__inner', so_o?.container]}>
 		{#if hasContent}
 			<div class={['intro__copy', layout === 'split' && so_o?.copyColumn, layout === 'portrait' && so_o?.portraitCopyColumn]}>
-			<div class={['intro__content', has(lead) && 'intro__content--lead', so_o?.content]}>
-				<div class={['intro__head', so_o?.titleGroup]}>
-					{#if steps.length}
-						<!-- Named by a hidden element rather than aria-label, so the name can be marked as English when it is. -->
-						<nav class="intro__breadcrumb" aria-labelledby={nameId}>
-							<span id={nameId} hidden lang={textLang('breadcrumb')}>{text().breadcrumb}</span>
-							<ol class="intro__crumbs">
-								{#each steps as step, i (i)}
-									<li class="intro__crumb">
-										{#if i < steps.length - 1}
-											<a class="intro__crumb-link" href={resolve(step.route)} lang={step.name ? undefined : textLang('home')}>{step.name || text().home}</a>
-										{:else}
-											<span aria-current="page">{step.name}</span>
-										{/if}
-									</li>
-								{/each}
-							</ol>
-						</nav>
-					{/if}
-					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['intro__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-					{#if has(heading)}
-						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['intro__heading', so_o?.heading]}>{heading}</svelte:element>
-					{/if}
-				</div>
-				{#if has(lead)}
-					<div class={['intro__lead-column', (layout === 'default' || layout === 'panorama') && so_o?.leadColumn]}><p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p></div>
+				{#if hasHead || has(lead)}
+					<div class={['intro__content', hasHead && has(lead) && 'intro__content--lead', so_o?.content]}>
+						{#if hasHead}
+							<div class={['intro__head', so_o?.titleGroup]}>
+								{#if steps.length}
+									<!-- Named by a hidden element rather than aria-label, so the name can be marked as English when it is. -->
+									<nav class="intro__breadcrumb" aria-labelledby={nameId}>
+										<span id={nameId} hidden lang={textLang('breadcrumb')}>{text().breadcrumb}</span>
+										<ol class="intro__crumbs">
+											{#each steps as step, i (i)}
+												<li class="intro__crumb">
+													{#if i < steps.length - 1}
+														<a class="intro__crumb-link" href={resolve(step.route)} lang={step.name ? undefined : textLang('home')}>{step.name || text().home}</a>
+													{:else}
+														<span aria-current="page">{step.name}</span>
+													{/if}
+												</li>
+											{/each}
+										</ol>
+									</nav>
+								{/if}
+								{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['intro__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+								{#if has(heading)}
+									<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['intro__heading', so_o?.heading]}>{heading}</svelte:element>
+								{/if}
+							</div>
+						{/if}
+						{#if has(lead)}
+							<div class={['intro__lead-column', (layout === 'default' || layout === 'panorama') && so_o?.leadColumn]}><p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p></div>
+						{/if}
+					</div>
 				{/if}
-			</div>
-			{#if has(meta)}<p data-so-text={so_text?.('meta')} class={['intro__meta', so_o?.meta]}>{meta}</p>{/if}
+				{#if has(meta)}<p data-so-text={so_text?.('meta')} class={['intro__meta', so_o?.meta]}>{meta}</p>{/if}
 			</div>
 		{/if}
 		{#if pictured}
 			<div class={['intro__picture', layout === 'split' && so_o?.pictureColumn, layout === 'portrait' && so_o?.portraitColumn, layout === 'panorama' && so_o?.panoramaStrip]}>
-			<figure class={['intro__figure', so_o?.figure]}>
-				<SoImage {image} eager={so_eager} sizes={pictureSizes} frame={so_px?.media} class={['intro__media', so_o?.media]} />
-			</figure>
+				<figure class={['intro__figure', so_o?.figure]}>
+					<SoImage {image} eager={so_eager} sizes={pictureSizes} frame={so_px?.media} class={['intro__media', so_o?.media]} />
+				</figure>
 			</div>
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	.intro {
@@ -108,8 +129,11 @@
 		background: var(--intro-ground);
 		color: var(--so-color-text);
 	}
-	/* The soft ground of a page's introduction is its own where the theme gives it one, with its own ink. */
 	.intro:where(.intro--tone-muted) {
+		--intro-ground: var(--so-color-surface-alt);
+	}
+	/* The opening's own colour can be light or dark, with the ink the site chose for it. */
+	.intro:where(.intro--tone-intro) {
 		--intro-hair: color-mix(in srgb, currentColor 30%, transparent);
 		--intro-quiet: color-mix(in srgb, currentColor 82%, transparent);
 		--intro-label: currentColor;
@@ -118,7 +142,7 @@
 	}
 	.intro:where(.intro--tone-inverse) {
 		--intro-hair: color-mix(in srgb, currentColor 24%, transparent);
-		--intro-quiet: color-mix(in srgb, currentColor 78%, transparent);
+		--intro-quiet: color-mix(in srgb, currentColor 82%, transparent);
 		/* On a dark ground the label takes the ground's own ink. */
 		--intro-label: currentColor;
 		--intro-ground: var(--so-color-inverse);
@@ -134,6 +158,7 @@
 	}
 
 	.intro__inner {
+		--intro-columns: max(2, var(--so-grid-columns));
 		--intro-copy-share: 6;
 		--intro-portrait-copy-share: 7;
 		--intro-plate-share: 7;
@@ -152,20 +177,18 @@
 		padding-block-end: var(--so-space-lg);
 		border-block-end: 1px solid var(--intro-hair);
 	}
-	/* The strong field ends where its colour does. */
-	:where(.intro--tone-field) .intro__inner {
-		border-block-end: 0;
-	}
 	.intro__head {
+		container-type: inline-size;
+		align-self: stretch;
 		display: flex;
 		flex-direction: column;
+		justify-content: end;
 		gap: var(--so-space-sm);
 		min-width: 0;
 	}
 
 	/* The trail: small and quiet above the eyebrow, each step a link back up, a slash between steps. */
 	.intro__breadcrumb {
-		margin-block-end: var(--so-space-xs);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -176,7 +199,7 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-items: baseline;
-		gap: 0 var(--so-space-xs);
+		gap: 0 var(--so-space-sm);
 		margin: 0;
 		padding: 0;
 		list-style: none;
@@ -184,7 +207,7 @@
 	.intro__crumb {
 		display: inline-flex;
 		align-items: baseline;
-		gap: var(--so-space-xs);
+		gap: var(--so-space-sm);
 		min-width: 0;
 		overflow-wrap: anywhere;
 	}
@@ -193,16 +216,18 @@
 		opacity: 0.6;
 	}
 	.intro__crumb-link {
+		display: inline-flex;
+		align-items: center;
+		min-width: 44px;
+		min-height: 44px;
 		color: inherit;
 		text-decoration: underline;
 		text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
 		text-underline-offset: 0.28em;
 	}
-	:where(.intro__crumb) > :where([aria-current='page']) {
-		color: inherit;
-	}
-	:where(.intro--tone-inverse .intro__crumb) > :where([aria-current='page']) {
-		color: var(--so-color-on-inverse);
+	.intro__crumb-link:where(:focus-visible) {
+		outline: 2px solid currentColor;
+		outline-offset: 3px;
 	}
 	@media (hover: hover) {
 		.intro__crumb-link:where(:hover) {
@@ -214,7 +239,7 @@
 	.intro__eyebrow {
 		display: flex;
 		align-items: flex-start;
-		gap: var(--so-space-xs);
+		gap: var(--so-space-sm);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -224,10 +249,18 @@
 		color: var(--intro-label);
 	}
 
+	:where(.intro--marked) .intro__eyebrow::before {
+		content: '';
+		flex: 0 0 0.6em;
+		height: 0.6em;
+		margin-block-start: calc((1lh - 0.6em) / 2);
+		background: var(--intro-mark);
+	}
+
 	.intro__heading {
 		max-width: 22em;
 		font-family: var(--so-text-h1-family);
-		font-size: var(--so-text-h1-size);
+		font-size: clamp(var(--so-text-h2-size), 15cqi, var(--so-text-h1-size));
 		line-height: var(--so-text-h1-line-height);
 		font-weight: var(--so-text-h1-weight);
 		letter-spacing: var(--so-text-h1-tracking);
@@ -236,6 +269,7 @@
 	}
 	.intro__lead {
 		max-width: 30em;
+		text-wrap: pretty;
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -260,14 +294,15 @@
 	   sitting on the title's last line, so the two read across the rule they share. */
 	@media (min-width: 1024px) {
 		.intro__content:where(.intro__content--lead) {
-			grid-template-columns: repeat(12, minmax(0, 1fr));
+			--intro-heading-tracks: round(clamp(1, var(--intro-columns) * var(--intro-heading-share) / 12, var(--intro-columns) - 1), 1);
+			grid-template-columns: repeat(var(--intro-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 		}
 		:where(.intro__content--lead) > .intro__head {
-			grid-column: 1 / span var(--intro-heading-share);
+			grid-column: 1 / span var(--intro-heading-tracks);
 		}
 		:where(.intro__content--lead) > .intro__lead-column {
-			grid-column: calc(var(--intro-heading-share) + 1) / -1;
+			grid-column: calc(var(--intro-heading-tracks) + 1) / -1;
 			min-width: 0;
 		}
 	}
@@ -293,6 +328,7 @@
 	/* The picture: its frame holds it at every size, and it fills the frame. */
 	.intro__figure {
 		position: relative;
+		overflow: clip;
 		aspect-ratio: 2 / 1;
 		min-width: 0;
 		margin: var(--so-space-xl) calc(-1 * var(--so-container-gutter)) calc(-1 * var(--so-space-xl));
@@ -362,7 +398,7 @@
 			grid-column: 1 / -1;
 		}
 		:where(.intro--layout-statement .intro__content--lead) > .intro__lead-column {
-			grid-column: 5 / span 7;
+			grid-column: calc(round(var(--intro-columns) / 3, 1) + 1) / -1;
 		}
 		:where(.intro--layout-statement .intro__content--lead) .intro__lead {
 			font-size: calc(var(--so-text-lead-size) * 1.15);
@@ -374,8 +410,9 @@
 			padding-block: 0;
 		}
 		:where(.intro--layout-split) .intro__inner {
+			--intro-copy-tracks: round(clamp(1, var(--intro-columns) * var(--intro-copy-share) / 12, var(--intro-columns) - 1), 1);
 			display: grid;
-			grid-template-columns: repeat(12, minmax(0, 1fr));
+			grid-template-columns: repeat(var(--intro-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 			min-height: min(32rem, calc(100vh - 12rem));
 		}
@@ -388,11 +425,11 @@
 			flex: 1 0 auto;
 		}
 		:where(.intro--layout-split) .intro__copy {
-			grid-column: 1 / span var(--intro-copy-share);
+			grid-column: 1 / span var(--intro-copy-tracks);
 		}
 		:where(.intro--layout-split) .intro__picture {
 			display: grid;
-			grid-column: calc(var(--intro-copy-share) + 1) / -1;
+			grid-column: calc(var(--intro-copy-tracks) + 1) / -1;
 			min-width: 0;
 		}
 		:where(.intro--layout-split) .intro__content {
@@ -401,7 +438,7 @@
 			align-items: start;
 			justify-content: space-between;
 			gap: var(--so-space-2xl);
-			padding-block: calc(var(--so-space-2xl) + var(--so-space-2xs)) var(--so-space-2xl);
+			padding-block: var(--so-space-2xl);
 		}
 		:where(.intro--layout-split) .intro__meta {
 			margin-block: calc(var(--so-space-lg) - var(--so-space-2xl)) var(--so-space-2xl);
@@ -409,7 +446,7 @@
 		:where(.intro--layout-split) .intro__figure {
 			aspect-ratio: auto;
 			margin-block: 0;
-			margin-inline: var(--so-space-md) calc(-1 * var(--intro-bleed));
+			margin-inline: var(--so-space-sm) calc(-1 * var(--intro-bleed));
 		}
 
 		/* Across the top: a wide strip, then the title and its description under it. */
@@ -427,8 +464,9 @@
 			padding-block: 0;
 		}
 		:where(.intro--layout-plate) .intro__inner {
+			--intro-plate-tracks: round(clamp(1, var(--intro-columns) * var(--intro-plate-share) / 12, var(--intro-columns) - 1), 1);
 			display: grid;
-			grid-template-columns: repeat(12, minmax(0, 1fr));
+			grid-template-columns: repeat(var(--intro-columns), minmax(0, 1fr));
 			grid-template-rows: minmax(0, 1fr) auto;
 			column-gap: var(--so-grid-gutter);
 			min-height: min(40rem, calc(100vh - 10rem));
@@ -442,7 +480,7 @@
 			position: relative;
 			z-index: 1;
 			grid-row: 2;
-			grid-column: 1 / span var(--intro-plate-share);
+			grid-column: 1 / span var(--intro-plate-tracks);
 			min-width: 0;
 		}
 		:where(.intro--layout-plate) .intro__figure {
@@ -454,7 +492,7 @@
 			display: flex;
 			flex-direction: column;
 			align-items: start;
-			gap: var(--so-space-md);
+			gap: var(--so-space-sm);
 			margin-inline-start: calc(-1 * var(--intro-bleed));
 			padding-block: var(--so-space-xl);
 			padding-inline: var(--intro-bleed) var(--so-space-xl);
@@ -470,17 +508,20 @@
 
 		/* Upright: the title beside it, the description at the picture's foot. */
 		:where(.intro--layout-portrait) .intro__inner {
+			--intro-portrait-copy-tracks: round(clamp(1, var(--intro-columns) * var(--intro-portrait-copy-share) / 12, var(--intro-columns) - 1), 1);
 			display: grid;
-			grid-template-columns: repeat(12, minmax(0, 1fr));
+			grid-template-columns: repeat(var(--intro-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 		}
 		:where(.intro--layout-portrait) .intro__copy {
-			grid-column: 1 / span var(--intro-portrait-copy-share);
+			grid-column: 1 / span var(--intro-portrait-copy-tracks);
 		}
 		/* The picture's side keeps its first column clear. */
 		:where(.intro--layout-portrait) .intro__picture {
-			grid-column: calc(var(--intro-portrait-copy-share) + 1) / -1;
-			padding-inline-start: calc((100% + var(--so-grid-gutter)) / (12 - var(--intro-portrait-copy-share)));
+			grid-column: calc(var(--intro-portrait-copy-tracks) + 1) / -1;
+			--intro-room: calc(var(--intro-columns) - var(--intro-portrait-copy-tracks));
+			--intro-inset: calc((100% + var(--so-grid-gutter)) * clamp(0, var(--intro-room) - 2, 1) / var(--intro-room));
+			padding-inline-start: var(--intro-inset);
 		}
 		:where(.intro--layout-portrait) .intro__content {
 			display: flex;
@@ -490,7 +531,7 @@
 			gap: var(--so-space-2xl);
 		}
 		:where(.intro--layout-portrait) .intro__heading {
-			font-size: calc(var(--so-text-display-size) * 0.94);
+			font-size: clamp(var(--so-text-h2-size), 15cqi, var(--so-text-display-size) * 0.94);
 			line-height: var(--so-text-display-line-height);
 			letter-spacing: var(--so-text-display-tracking);
 		}
@@ -498,14 +539,40 @@
 			aspect-ratio: 4 / 5;
 			margin: 0;
 		}
-	}
-	/* A fingertip's target on a phone, and on any touch screen whatever its width. */
-	@media (max-width: 767.98px), (pointer: coarse) {
-		.intro__crumb-link {
-			display: inline-flex;
-			align-items: center;
-			min-width: 44px;
-			min-height: 44px;
+
+		/* Place the picture at the start, or put the plate over the other side of a photograph.
+		   These are logical sides so that the choice follows the language of the page. */
+		:where(.intro--reversed:is(.intro--layout-split, .intro--layout-portrait)) :is(.intro__copy, .intro__picture) {
+			grid-row: 1;
 		}
+		:where(.intro--layout-split.intro--reversed) .intro__copy {
+			grid-column: span var(--intro-copy-tracks) / -1;
+		}
+		:where(.intro--layout-split.intro--reversed) .intro__picture {
+			grid-column: 1 / span calc(var(--intro-columns) - var(--intro-copy-tracks));
+		}
+		:where(.intro--layout-split.intro--reversed) .intro__figure {
+			margin-inline: calc(-1 * var(--intro-bleed)) var(--so-space-sm);
+		}
+		:where(.intro--layout-portrait.intro--reversed) .intro__copy {
+			grid-column: span var(--intro-portrait-copy-tracks) / -1;
+		}
+		:where(.intro--layout-portrait.intro--reversed) .intro__picture {
+			grid-column: 1 / span calc(var(--intro-columns) - var(--intro-portrait-copy-tracks));
+			padding-inline: 0 var(--intro-inset);
+		}
+		:where(.intro--layout-plate.intro--reversed) .intro__copy {
+			grid-column: span var(--intro-plate-tracks) / -1;
+		}
+		:where(.intro--layout-plate.intro--reversed) :is(.intro__content, .intro__meta) {
+			margin-inline: 0 calc(-1 * var(--intro-bleed));
+			padding-inline: var(--so-space-xl) var(--intro-bleed);
+		}
+	}
+	.intro:where(.intro--picture-only) {
+		padding-block: 0;
+	}
+	:where(.intro--picture-only) .intro__picture {
+		margin-block: 0;
 	}
 </style>

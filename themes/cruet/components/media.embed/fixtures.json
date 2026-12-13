@@ -44,7 +44,7 @@
 			"url": "https://example.com/embed",
 			"title": "Playlist",
 			"size": "fixed",
-			"height": 152,
+			"height": 150,
 			"eyebrow": "",
 			"lead": ""
 		}
@@ -64,7 +64,8 @@
 			"url": "https://example.com/embed",
 			"title": "Reserve a table",
 			"eyebrow": "",
-			"lead": ""
+			"lead": "",
+			"heading": ""
 		}
 	},
 	"no-address": {
@@ -90,11 +91,109 @@
 					"paddingInline": "72px"
 				}
 			},
-			"intro": {
+			"heading": {
 				"base": {
 					"maxWidth": "320px"
 				}
 			}
+		}
+	},
+	"page-title": {
+		"props": {
+			"url": "",
+			"headingLevel": "h1",
+			"eyebrow": "",
+			"lead": "Reservations open on the first of each month."
+		},
+		"variants": {
+			"layout": "beside"
+		}
+	},
+	"booking-slip": {
+		"props": {
+			"url": "https://example.com/reservations",
+			"title": "Book the long table",
+			"size": "fixed",
+			"height": 680,
+			"prompt": "slip"
+		},
+		"variants": {
+			"layout": "beside",
+			"tone": "muted"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 3
+				}
+			}
+		}
+	},
+	"longest-short": {
+		"props": {
+			"url": "https://bookings.the-long-table.example.org/book",
+			"title": "TableForTwoTableForTwoTableForTwoTableForTwoTableForTwoTableForTwoTableForTwoTableForTwoTableForTwoTableForTwoTableForTwoTableForTwoTableForTwoTableForTwoTableForTwoTableForTwoTableForTwoTableForTwo",
+			"size": "fixed",
+			"height": 100
+		},
+		"variants": {
+			"layout": "beside",
+			"tone": "inverse"
+		}
+	},
+	"automatic": {
+		"props": {
+			"url": "https://example.com/reservations",
+			"title": "Tables for this week",
+			"clickToLoad": false,
+			"size": "4:3"
+		},
+		"variants": {
+			"layout": "beside"
+		}
+	},
+	"open-rtl": {
+		"lang": "ar",
+		"props": {
+			"url": "https://example.com/reservations",
+			"title": "طاولة لشخصين",
+			"size": "1:1",
+			"prompt": "slip",
+			"eyebrow": "الحجوزات",
+			"heading": "احجز طاولة",
+			"lead": "اختر اليوم والوقت ثم أخبرنا بعدد الضيوف."
+		},
+		"variants": {
+			"layout": "beside",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 6
+				}
+			}
+		}
+	},
+	"no-title": {
+		"props": {
+			"url": "https://example.com/reservations",
+			"title": ""
+		}
+	},
+	"unsupported": {
+		"props": {
+			"url": "A booking calendar",
+			"title": "Reserve a table"
+		}
+	},
+	"empty": {
+		"props": {
+			"title": "",
+			"url": "",
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
 		}
 	}
 }

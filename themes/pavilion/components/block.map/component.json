@@ -2,7 +2,7 @@
 	"componentId": "block.map",
 	"contractVersion": 1,
 	"name": "Compact map",
-	"description": "One place on an OpenStreetMap or Google Maps map with its address, a Get directions link and an optional caption, sized to its column. The map loads from the provider only when a visitor presses Show map. Use beside contact details or opening hours.",
+	"description": "One place, its address and a directions link. Visitors can read the arrival notes and get directions before loading OpenStreetMap or Google Maps. Fits a column, grid cell or slot.",
 	"category": "media",
 	"tags": [
 		"map",
@@ -43,21 +43,21 @@
 			"label": "Address",
 			"default": "",
 			"maxLength": 300,
-			"description": "The place’s address on one line, such as “12 Harbour Street, Bristol BS1 4RN”. Visitors read it beside the map, and Google Maps finds the place from it."
+			"description": "An address on one line. On OpenStreetMap the pin follows the coordinates. On Google Maps the address comes first."
 		},
 		"latitude": {
 			"type": "string",
 			"label": "Latitude",
 			"default": "",
 			"maxLength": 24,
-			"description": "How far north or south the place is, such as 51.4545. OpenStreetMap needs it: on openstreetmap.org, right-click the place and choose Show address, or copy it from Google Maps."
+			"description": "North or south in decimal degrees, such as 51.5007. OpenStreetMap needs both coordinates. For Google Maps, add an address or supply both coordinates."
 		},
 		"longitude": {
 			"type": "string",
 			"label": "Longitude",
 			"default": "",
 			"maxLength": 24,
-			"description": "How far east or west the place is, such as -2.5879. OpenStreetMap needs it with the latitude."
+			"description": "East or west in decimal degrees, such as -0.1246. Clear both coordinates if using just a Google Maps address."
 		},
 		"title": {
 			"type": "string",
@@ -70,12 +70,78 @@
 			"type": "string",
 			"label": "Caption",
 			"default": "",
-			"maxLength": 300
+			"maxLength": 300,
+			"description": "Give the last few steps from the map pin to the right door."
 		}
 	},
 	"copyFields": [
 		"caption"
 	],
+	"shownWhen": {
+		"caption": {
+			"parts": [
+				[
+					"root",
+					"caption"
+				]
+			]
+		}
+	},
+	"paint": {
+		"tag": "figure",
+		"classes": [
+			"map-block"
+		],
+		"part": "root",
+		"children": [
+			{
+				"tag": "figcaption",
+				"classes": [
+					"map-block__caption"
+				],
+				"part": "caption",
+				"text": {
+					"prop": "caption"
+				},
+				"rules": {
+					"base": {
+						"fontSize": "var(--so-text-small-size)",
+						"color": {
+							"token": "color.muted"
+						}
+					},
+					"tone-inverse": {
+						"color": {
+							"token": "color.on-inverse"
+						}
+					}
+				}
+			}
+		],
+		"rules": {
+			"tone-default": {
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-card": {
+				"background": {
+					"token": "color.surface"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		}
+	},
 	"parts": {
 		"root": {
 			"nodeId": "root",
@@ -103,6 +169,7 @@
 			"label": "Caption",
 			"styleControls": [
 				"textStyle",
+				"color",
 				"maxWidth"
 			]
 		}

@@ -2,19 +2,6 @@
 	"with-pictures": {
 		"props": {
 			"eyebrow": "Services",
-			"featured": {
-				"title": "A first appointment, unhurried",
-				"description": "We give you time to explain what is going on, look at how you move, and agree what happens next.",
-				"image": {
-					"assetId": "@media:physio-hero",
-					"alt": "A physiotherapist talking with a patient"
-				},
-				"linkLabel": "What to expect",
-				"link": {
-					"type": "url",
-					"target": "https://example.com/service"
-				}
-			},
 			"items": [
 				{
 					"id": "item-1",
@@ -22,7 +9,7 @@
 					"description": "Say what this is and who it is for, in a sentence.",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist with a patient"
+						"alt": "A physiotherapist supporting a seated patient’s leg"
 					},
 					"linkLabel": "Read more",
 					"link": {
@@ -36,7 +23,7 @@
 					"description": "Say what this is and who it is for, in a sentence.",
 					"image": {
 						"assetId": "@media:physio-exercise",
-						"alt": "A patient exercising"
+						"alt": "An older woman exercising with a resistance band beside a wall rail"
 					},
 					"linkLabel": "Read more",
 					"link": {
@@ -72,7 +59,18 @@
 						"target": "https://example.com/service"
 					}
 				}
-			]
+			],
+			"featuredTitle": "A first appointment, unhurried",
+			"featuredDescription": "We give you time to explain what is going on, look at how you move, and agree what happens next.",
+			"featuredImage": {
+				"assetId": "@media:physio-hero",
+				"alt": "A physiotherapist checking a standing patient’s posture"
+			},
+			"featuredLinkLabel": "What to expect",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/service"
+			}
 		}
 	},
 	"featured-last": {
@@ -80,19 +78,6 @@
 			"layout": "featured-end"
 		},
 		"props": {
-			"featured": {
-				"title": "A first appointment, unhurried",
-				"description": "We give you time to explain what is going on, look at how you move, and agree what happens next.",
-				"image": {
-					"assetId": "@media:physio-hero",
-					"alt": "A physiotherapist talking with a patient"
-				},
-				"linkLabel": "What to expect",
-				"link": {
-					"type": "url",
-					"target": "https://example.com/service"
-				}
-			},
 			"items": [
 				{
 					"id": "item-1",
@@ -150,24 +135,22 @@
 						"target": "https://example.com/service"
 					}
 				}
-			]
+			],
+			"featuredTitle": "A first appointment, unhurried",
+			"featuredDescription": "We give you time to explain what is going on, look at how you move, and agree what happens next.",
+			"featuredImage": {
+				"assetId": "@media:physio-hero",
+				"alt": "A physiotherapist checking a standing patient’s posture"
+			},
+			"featuredLinkLabel": "What to expect",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/service"
+			}
 		}
 	},
 	"no-featured-picture": {
 		"props": {
-			"featured": {
-				"title": "A first appointment, unhurried",
-				"description": "We give you time to explain what is going on, look at how you move, and agree what happens next.",
-				"image": {
-					"assetId": null,
-					"alt": ""
-				},
-				"linkLabel": "What to expect",
-				"link": {
-					"type": "url",
-					"target": "https://example.com/service"
-				}
-			},
 			"items": [
 				{
 					"id": "item-1",
@@ -211,24 +194,22 @@
 						"target": "https://example.com/service"
 					}
 				}
-			]
+			],
+			"featuredTitle": "A first appointment, unhurried",
+			"featuredDescription": "We give you time to explain what is going on, look at how you move, and agree what happens next.",
+			"featuredImage": {
+				"assetId": null,
+				"alt": ""
+			},
+			"featuredLinkLabel": "What to expect",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/service"
+			}
 		}
 	},
 	"rows-only": {
 		"props": {
-			"featured": {
-				"title": "",
-				"description": "",
-				"image": {
-					"assetId": null,
-					"alt": ""
-				},
-				"linkLabel": "",
-				"link": {
-					"type": "none",
-					"target": ""
-				}
-			},
 			"items": [
 				{
 					"id": "item-1",
@@ -272,24 +253,22 @@
 						"target": "https://example.com/service"
 					}
 				}
-			]
+			],
+			"featuredTitle": "",
+			"featuredDescription": "",
+			"featuredImage": {
+				"assetId": null,
+				"alt": ""
+			},
+			"featuredLinkLabel": "",
+			"featuredLink": {
+				"type": "none",
+				"target": ""
+			}
 		}
 	},
 	"maximum": {
 		"props": {
-			"featured": {
-				"title": "A first appointment, unhurried",
-				"description": "We give you time to explain what is going on, look at how you move, and agree what happens next.",
-				"image": {
-					"assetId": "@media:physio-hero",
-					"alt": "A physiotherapist talking with a patient"
-				},
-				"linkLabel": "What to expect",
-				"link": {
-					"type": "url",
-					"target": "https://example.com/service"
-				}
-			},
 			"items": [
 				{
 					"id": "item-1",
@@ -403,24 +382,22 @@
 						"target": "https://example.com/service"
 					}
 				}
-			]
+			],
+			"featuredTitle": "A first appointment, unhurried",
+			"featuredDescription": "We give you time to explain what is going on, look at how you move, and agree what happens next.",
+			"featuredImage": {
+				"assetId": "@media:physio-hero",
+				"alt": "A physiotherapist checking a standing patient’s posture"
+			},
+			"featuredLinkLabel": "What to expect",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/service"
+			}
 		}
 	},
 	"long-copy": {
 		"props": {
-			"featured": {
-				"title": "A comprehensive first appointment with assessment and personalised planning for adults at every stage of life",
-				"description": "A longer passage that runs to several sentences, to show how the featured panel holds more text than its defaults give. Long words such as physiotherapeutic and figures such as 1,250 all wrap.",
-				"image": {
-					"assetId": "@media:physio-hero",
-					"alt": "A physiotherapist talking with a patient"
-				},
-				"linkLabel": "What to expect",
-				"link": {
-					"type": "url",
-					"target": "https://example.com/service"
-				}
-			},
 			"items": [
 				{
 					"id": "item-1",
@@ -428,7 +405,7 @@
 					"description": "A longer passage that runs to three or four sentences, to show how a row holds more text than its defaults give, and that nothing is clipped.",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist with a patient"
+						"alt": "A physiotherapist supporting a seated patient’s leg"
 					},
 					"linkLabel": "Read the full description of this appointment",
 					"link": {
@@ -450,7 +427,18 @@
 						"target": "https://example.com/service"
 					}
 				}
-			]
+			],
+			"featuredTitle": "A comprehensive first appointment with assessment and personalised planning for adults at every stage of life",
+			"featuredDescription": "A longer passage that runs to several sentences, to show how the featured panel holds more text than its defaults give. Long words such as physiotherapeutic and figures such as 1,250 all wrap.",
+			"featuredImage": {
+				"assetId": "@media:physio-hero",
+				"alt": "A physiotherapist checking a standing patient’s posture"
+			},
+			"featuredLinkLabel": "What to expect",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/service"
+			}
 		}
 	},
 	"on-soft-ground": {
@@ -458,19 +446,6 @@
 			"tone": "muted"
 		},
 		"props": {
-			"featured": {
-				"title": "A first appointment, unhurried",
-				"description": "We give you time to explain what is going on, look at how you move, and agree what happens next.",
-				"image": {
-					"assetId": "@media:physio-hero",
-					"alt": "A physiotherapist talking with a patient"
-				},
-				"linkLabel": "What to expect",
-				"link": {
-					"type": "url",
-					"target": "https://example.com/service"
-				}
-			},
 			"items": [
 				{
 					"id": "item-1",
@@ -514,7 +489,18 @@
 						"target": "https://example.com/service"
 					}
 				}
-			]
+			],
+			"featuredTitle": "A first appointment, unhurried",
+			"featuredDescription": "We give you time to explain what is going on, look at how you move, and agree what happens next.",
+			"featuredImage": {
+				"assetId": "@media:physio-hero",
+				"alt": "A physiotherapist checking a standing patient’s posture"
+			},
+			"featuredLinkLabel": "What to expect",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/service"
+			}
 		}
 	},
 	"on-dark": {
@@ -522,19 +508,6 @@
 			"tone": "inverse"
 		},
 		"props": {
-			"featured": {
-				"title": "A first appointment, unhurried",
-				"description": "We give you time to explain what is going on, look at how you move, and agree what happens next.",
-				"image": {
-					"assetId": "@media:physio-hero",
-					"alt": "A physiotherapist talking with a patient"
-				},
-				"linkLabel": "What to expect",
-				"link": {
-					"type": "url",
-					"target": "https://example.com/service"
-				}
-			},
 			"items": [
 				{
 					"id": "item-1",
@@ -578,26 +551,24 @@
 						"target": "https://example.com/service"
 					}
 				}
-			]
+			],
+			"featuredTitle": "A first appointment, unhurried",
+			"featuredDescription": "We give you time to explain what is going on, look at how you move, and agree what happens next.",
+			"featuredImage": {
+				"assetId": "@media:physio-hero",
+				"alt": "A physiotherapist checking a standing patient’s posture"
+			},
+			"featuredLinkLabel": "What to expect",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/service"
+			}
 		}
 	},
 	"rtl": {
 		"lang": "ar",
 		"props": {
 			"heading": "ما تتضمنه الزيارة",
-			"featured": {
-				"title": "موعد أول دون استعجال",
-				"description": "نمنحك الوقت لتشرح ما يحدث ثم نتفق على الخطوة التالية.",
-				"image": {
-					"assetId": "@media:physio-hero",
-					"alt": "A physiotherapist talking with a patient"
-				},
-				"linkLabel": "ماذا تتوقع",
-				"link": {
-					"type": "url",
-					"target": "https://example.com/service"
-				}
-			},
 			"items": [
 				{
 					"id": "item-1",
@@ -627,44 +598,40 @@
 						"target": "https://example.com/service"
 					}
 				}
-			]
+			],
+			"featuredTitle": "موعد أول دون استعجال",
+			"featuredDescription": "نمنحك الوقت لتشرح ما يحدث ثم نتفق على الخطوة التالية.",
+			"featuredImage": {
+				"assetId": "@media:physio-hero",
+				"alt": "A physiotherapist checking a standing patient’s posture"
+			},
+			"featuredLinkLabel": "ماذا تتوقع",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/service"
+			}
 		}
 	},
 	"empty": {
 		"props": {
 			"lead": "",
-			"featured": {
-				"title": "",
-				"description": "",
-				"image": {
-					"assetId": null,
-					"alt": ""
-				},
-				"linkLabel": "",
-				"link": {
-					"type": "none",
-					"target": ""
-				}
+			"items": [],
+			"featuredTitle": "",
+			"featuredDescription": "",
+			"featuredImage": {
+				"assetId": null,
+				"alt": ""
 			},
-			"items": []
+			"featuredLinkLabel": "",
+			"featuredLink": {
+				"type": "none",
+				"target": ""
+			}
 		}
 	},
 	"featured-least": {
 		"props": {
 			"eyebrow": "Services",
-			"featured": {
-				"title": "A first appointment, unhurried",
-				"description": "We give you time to explain what is going on, look at how you move, and agree what happens next.",
-				"image": {
-					"assetId": "@media:physio-hero",
-					"alt": "A physiotherapist talking with a patient"
-				},
-				"linkLabel": "What to expect",
-				"link": {
-					"type": "url",
-					"target": "https://example.com/service"
-				}
-			},
 			"items": [
 				{
 					"id": "item-1",
@@ -672,7 +639,7 @@
 					"description": "Say what this is and who it is for, in a sentence.",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist with a patient"
+						"alt": "A physiotherapist supporting a seated patient’s leg"
 					},
 					"linkLabel": "Read more",
 					"link": {
@@ -686,7 +653,7 @@
 					"description": "Say what this is and who it is for, in a sentence.",
 					"image": {
 						"assetId": "@media:physio-exercise",
-						"alt": "A patient exercising"
+						"alt": "An older woman exercising with a resistance band beside a wall rail"
 					},
 					"linkLabel": "Read more",
 					"link": {
@@ -722,7 +689,18 @@
 						"target": "https://example.com/service"
 					}
 				}
-			]
+			],
+			"featuredTitle": "A first appointment, unhurried",
+			"featuredDescription": "We give you time to explain what is going on, look at how you move, and agree what happens next.",
+			"featuredImage": {
+				"assetId": "@media:physio-hero",
+				"alt": "A physiotherapist checking a standing patient’s posture"
+			},
+			"featuredLinkLabel": "What to expect",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/service"
+			}
 		},
 		"overrides": {
 			"pair": {
@@ -735,19 +713,6 @@
 	"featured-most": {
 		"props": {
 			"eyebrow": "Services",
-			"featured": {
-				"title": "A first appointment, unhurried",
-				"description": "We give you time to explain what is going on, look at how you move, and agree what happens next.",
-				"image": {
-					"assetId": "@media:physio-hero",
-					"alt": "A physiotherapist talking with a patient"
-				},
-				"linkLabel": "What to expect",
-				"link": {
-					"type": "url",
-					"target": "https://example.com/service"
-				}
-			},
 			"items": [
 				{
 					"id": "item-1",
@@ -755,7 +720,7 @@
 					"description": "Say what this is and who it is for, in a sentence.",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist with a patient"
+						"alt": "A physiotherapist supporting a seated patient’s leg"
 					},
 					"linkLabel": "Read more",
 					"link": {
@@ -769,7 +734,7 @@
 					"description": "Say what this is and who it is for, in a sentence.",
 					"image": {
 						"assetId": "@media:physio-exercise",
-						"alt": "A patient exercising"
+						"alt": "An older woman exercising with a resistance band beside a wall rail"
 					},
 					"linkLabel": "Read more",
 					"link": {
@@ -805,7 +770,18 @@
 						"target": "https://example.com/service"
 					}
 				}
-			]
+			],
+			"featuredTitle": "A first appointment, unhurried",
+			"featuredDescription": "We give you time to explain what is going on, look at how you move, and agree what happens next.",
+			"featuredImage": {
+				"assetId": "@media:physio-hero",
+				"alt": "A physiotherapist checking a standing patient’s posture"
+			},
+			"featuredLinkLabel": "What to expect",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/service"
+			}
 		},
 		"overrides": {
 			"pair": {
@@ -820,19 +796,6 @@
 			"layout": "featured-end"
 		},
 		"props": {
-			"featured": {
-				"title": "A first appointment, unhurried",
-				"description": "We give you time to explain what is going on, look at how you move, and agree what happens next.",
-				"image": {
-					"assetId": "@media:physio-hero",
-					"alt": "A physiotherapist talking with a patient"
-				},
-				"linkLabel": "What to expect",
-				"link": {
-					"type": "url",
-					"target": "https://example.com/service"
-				}
-			},
 			"items": [
 				{
 					"id": "item-1",
@@ -890,7 +853,18 @@
 						"target": "https://example.com/service"
 					}
 				}
-			]
+			],
+			"featuredTitle": "A first appointment, unhurried",
+			"featuredDescription": "We give you time to explain what is going on, look at how you move, and agree what happens next.",
+			"featuredImage": {
+				"assetId": "@media:physio-hero",
+				"alt": "A physiotherapist checking a standing patient’s posture"
+			},
+			"featuredLinkLabel": "What to expect",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/service"
+			}
 		},
 		"overrides": {
 			"pair": {
@@ -905,19 +879,6 @@
 			"layout": "featured-end"
 		},
 		"props": {
-			"featured": {
-				"title": "A first appointment, unhurried",
-				"description": "We give you time to explain what is going on, look at how you move, and agree what happens next.",
-				"image": {
-					"assetId": "@media:physio-hero",
-					"alt": "A physiotherapist talking with a patient"
-				},
-				"linkLabel": "What to expect",
-				"link": {
-					"type": "url",
-					"target": "https://example.com/service"
-				}
-			},
 			"items": [
 				{
 					"id": "item-1",
@@ -975,7 +936,18 @@
 						"target": "https://example.com/service"
 					}
 				}
-			]
+			],
+			"featuredTitle": "A first appointment, unhurried",
+			"featuredDescription": "We give you time to explain what is going on, look at how you move, and agree what happens next.",
+			"featuredImage": {
+				"assetId": "@media:physio-hero",
+				"alt": "A physiotherapist checking a standing patient’s posture"
+			},
+			"featuredLinkLabel": "What to expect",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/service"
+			}
 		},
 		"overrides": {
 			"pair": {
@@ -988,19 +960,6 @@
 	"every-spacing": {
 		"props": {
 			"eyebrow": "Services",
-			"featured": {
-				"title": "A first appointment, unhurried",
-				"description": "We give you time to explain what is going on, look at how you move, and agree what happens next.",
-				"image": {
-					"assetId": "@media:physio-hero",
-					"alt": "A physiotherapist talking with a patient"
-				},
-				"linkLabel": "What to expect",
-				"link": {
-					"type": "url",
-					"target": "https://example.com/service"
-				}
-			},
 			"items": [
 				{
 					"id": "item-1",
@@ -1008,7 +967,7 @@
 					"description": "Say what this is and who it is for, in a sentence.",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist with a patient"
+						"alt": "A physiotherapist supporting a seated patient’s leg"
 					},
 					"linkLabel": "Read more",
 					"link": {
@@ -1022,7 +981,7 @@
 					"description": "Say what this is and who it is for, in a sentence.",
 					"image": {
 						"assetId": "@media:physio-exercise",
-						"alt": "A patient exercising"
+						"alt": "An older woman exercising with a resistance band beside a wall rail"
 					},
 					"linkLabel": "Read more",
 					"link": {
@@ -1058,7 +1017,18 @@
 						"target": "https://example.com/service"
 					}
 				}
-			]
+			],
+			"featuredTitle": "A first appointment, unhurried",
+			"featuredDescription": "We give you time to explain what is going on, look at how you move, and agree what happens next.",
+			"featuredImage": {
+				"assetId": "@media:physio-hero",
+				"alt": "A physiotherapist checking a standing patient’s posture"
+			},
+			"featuredLinkLabel": "What to expect",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/service"
+			}
 		},
 		"overrides": {
 			"grid": {
@@ -1081,6 +1051,666 @@
 					"maxWidth": "18rem"
 				}
 			}
+		}
+	},
+	"first-only": {
+		"props": {
+			"eyebrow": "Services",
+			"items": [],
+			"featuredTitle": "A first appointment, unhurried",
+			"featuredDescription": "We give you time to explain what is going on, look at how you move, and agree what happens next.",
+			"featuredImage": {
+				"assetId": "@media:physio-hero",
+				"alt": "A physiotherapist checking a standing patient’s posture"
+			},
+			"featuredLinkLabel": "What to expect",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/service"
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"two-columns": {
+		"props": {
+			"eyebrow": "Services",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Service 1",
+					"description": "Say what this is and who it is for, in a sentence.",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist supporting a seated patient’s leg"
+					},
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Service 2",
+					"description": "Say what this is and who it is for, in a sentence.",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "An older woman exercising with a resistance band beside a wall rail"
+					},
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Service 3",
+					"description": "Say what this is and who it is for, in a sentence.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Service 4",
+					"description": "Say what this is and who it is for, in a sentence.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				}
+			],
+			"featuredTitle": "A first appointment, unhurried",
+			"featuredDescription": "We give you time to explain what is going on, look at how you move, and agree what happens next.",
+			"featuredImage": {
+				"assetId": "@media:physio-hero",
+				"alt": "A physiotherapist checking a standing patient’s posture"
+			},
+			"featuredLinkLabel": "What to expect",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/service"
+			}
+		},
+		"variants": {
+			"layout": "above",
+			"tone": "opening"
+		}
+	},
+	"one-row": {
+		"props": {
+			"eyebrow": "Services",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Service 1",
+					"description": "Say what this is and who it is for, in a sentence.",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist supporting a seated patient’s leg"
+					},
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				}
+			],
+			"featuredTitle": "A first appointment, unhurried",
+			"featuredDescription": "We give you time to explain what is going on, look at how you move, and agree what happens next.",
+			"featuredImage": {
+				"assetId": "@media:physio-hero",
+				"alt": "A physiotherapist checking a standing patient’s posture"
+			},
+			"featuredLinkLabel": "What to expect",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/service"
+			},
+			"pinFeatured": false
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "featured-end"
+		}
+	},
+	"no-photo": {
+		"props": {
+			"eyebrow": "Services",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Service 1",
+					"description": "Say what this is and who it is for, in a sentence.",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist supporting a seated patient’s leg"
+					},
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Service 2",
+					"description": "Say what this is and who it is for, in a sentence.",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "An older woman exercising with a resistance band beside a wall rail"
+					},
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Service 3",
+					"description": "Say what this is and who it is for, in a sentence.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Service 4",
+					"description": "Say what this is and who it is for, in a sentence.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				}
+			],
+			"featuredTitle": "A first appointment, unhurried",
+			"featuredDescription": "We give you time to explain what is going on, look at how you move, and agree what happens next.",
+			"featuredImage": {
+				"assetId": null,
+				"alt": ""
+			},
+			"featuredLinkLabel": "What to expect",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/service"
+			}
+		},
+		"variants": {
+			"tone": "opening"
+		}
+	},
+	"just-the-panel": {
+		"props": {
+			"eyebrow": "Services",
+			"items": [],
+			"featuredTitle": "A first appointment, unhurried",
+			"featuredDescription": "We give you time to explain what is going on, look at how you move, and agree what happens next.",
+			"featuredImage": {
+				"assetId": null,
+				"alt": ""
+			},
+			"featuredLinkLabel": "What to expect",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/service"
+			}
+		},
+		"variants": {
+			"layout": "above",
+			"tone": "inverse"
+		}
+	},
+	"no-words": {
+		"props": {
+			"lead": "",
+			"items": [],
+			"featuredTitle": "",
+			"featuredDescription": "",
+			"featuredImage": {
+				"assetId": "@media:physio-hero",
+				"alt": "A physiotherapist checking a standing patient’s posture"
+			},
+			"featuredLinkLabel": "",
+			"featuredLink": {
+				"type": "none",
+				"target": ""
+			},
+			"heading": ""
+		}
+	},
+	"one-valid": {
+		"props": {
+			"lead": "",
+			"items": [
+				{
+					"id": "blank",
+					"title": "",
+					"description": "",
+					"linkLabel": "Ask for a call",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-1",
+					"title": "Service 1",
+					"description": "Say what this is and who it is for, in a sentence.",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist supporting a seated patient’s leg"
+					},
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				}
+			],
+			"featuredTitle": "",
+			"featuredDescription": "",
+			"featuredImage": {
+				"assetId": null,
+				"alt": ""
+			},
+			"featuredLinkLabel": "Unlinked",
+			"featuredLink": {
+				"type": "none",
+				"target": ""
+			},
+			"heading": ""
+		}
+	},
+	"no-link": {
+		"props": {
+			"eyebrow": "Services",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Service 1",
+					"description": "Say what this is and who it is for, in a sentence.",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist supporting a seated patient’s leg"
+					},
+					"linkLabel": "Read more",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Service 2",
+					"description": "Say what this is and who it is for, in a sentence.",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "An older woman exercising with a resistance band beside a wall rail"
+					},
+					"linkLabel": "Read more",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Service 3",
+					"description": "Say what this is and who it is for, in a sentence.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read more",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Service 4",
+					"description": "Say what this is and who it is for, in a sentence.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read more",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"featuredTitle": "A first appointment, unhurried",
+			"featuredDescription": "We give you time to explain what is going on, look at how you move, and agree what happens next.",
+			"featuredImage": {
+				"assetId": null,
+				"alt": ""
+			},
+			"featuredLinkLabel": "What to expect",
+			"featuredLink": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"blanks": {
+		"props": {
+			"lead": "",
+			"items": [
+				{
+					"id": "blank",
+					"title": "",
+					"description": "",
+					"linkLabel": "Ask for a call",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			],
+			"featuredTitle": "",
+			"featuredDescription": "",
+			"featuredImage": {
+				"assetId": null,
+				"alt": ""
+			},
+			"featuredLinkLabel": "Arrange a visit",
+			"featuredLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"narrow": {
+		"props": {
+			"eyebrow": "Services",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Service 1",
+					"description": "Say what this is and who it is for, in a sentence.",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist supporting a seated patient’s leg"
+					},
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Service 2",
+					"description": "Say what this is and who it is for, in a sentence.",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "An older woman exercising with a resistance band beside a wall rail"
+					},
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Service 3",
+					"description": "Say what this is and who it is for, in a sentence.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Service 4",
+					"description": "Say what this is and who it is for, in a sentence.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				}
+			],
+			"featuredTitle": "A first appointment, unhurried",
+			"featuredDescription": "We give you time to explain what is going on, look at how you move, and agree what happens next.",
+			"featuredImage": {
+				"assetId": "@media:physio-hero",
+				"alt": "A physiotherapist checking a standing patient’s posture"
+			},
+			"featuredLinkLabel": "What to expect",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/service"
+			}
+		},
+		"variants": {
+			"layout": "featured-end",
+			"tone": "opening"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "24rem"
+				}
+			}
+		}
+	},
+	"large-thumbs": {
+		"props": {
+			"eyebrow": "Services",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Service 1",
+					"description": "Say what this is and who it is for, in a sentence.",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist supporting a seated patient’s leg"
+					},
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Service 2",
+					"description": "Say what this is and who it is for, in a sentence.",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "An older woman exercising with a resistance band beside a wall rail"
+					},
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Service 3",
+					"description": "Say what this is and who it is for, in a sentence.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Service 4",
+					"description": "Say what this is and who it is for, in a sentence.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				}
+			],
+			"featuredTitle": "A first appointment, unhurried",
+			"featuredDescription": "We give you time to explain what is going on, look at how you move, and agree what happens next.",
+			"featuredImage": {
+				"assetId": null,
+				"alt": ""
+			},
+			"featuredLinkLabel": "What to expect",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/service"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"overrides": {
+			"rows": {
+				"base": {
+					"var:thumbWidth": 9
+				}
+			}
+		}
+	},
+	"small-thumbs": {
+		"props": {
+			"heading": "ما تتضمنه الزيارة",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "علاج يدوي",
+					"description": "عمل لطيف على المنطقة التي تزعجك.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "اقرأ المزيد",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "تمارين للمنزل",
+					"description": "مجموعة قصيرة وواقعية.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "اقرأ المزيد",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				}
+			],
+			"featuredTitle": "موعد أول دون استعجال",
+			"featuredDescription": "نمنحك الوقت لتشرح ما يحدث ثم نتفق على الخطوة التالية.",
+			"featuredImage": {
+				"assetId": "@media:physio-hero",
+				"alt": "A physiotherapist checking a standing patient’s posture"
+			},
+			"featuredLinkLabel": "ماذا تتوقع",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/service"
+			}
+		},
+		"variants": {
+			"layout": "above",
+			"tone": "opening"
+		},
+		"lang": "ar",
+		"overrides": {
+			"rows": {
+				"base": {
+					"var:thumbWidth": 3
+				}
+			}
+		}
+	},
+	"cleared-page-title": {
+		"props": {
+			"heading": "",
+			"headingLevel": "h1"
+		}
+	},
+	"page-without-rows": {
+		"props": {
+			"heading": "What a visit can include",
+			"headingLevel": "h1",
+			"lead": "",
+			"eyebrow": "",
+			"featuredTitle": "",
+			"featuredDescription": "",
+			"featuredImage": {
+				"assetId": null,
+				"alt": ""
+			},
+			"featuredLinkLabel": "",
+			"featuredLink": {
+				"type": "none",
+				"target": ""
+			},
+			"items": []
 		}
 	}
 }

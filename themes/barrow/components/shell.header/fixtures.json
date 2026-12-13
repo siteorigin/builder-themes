@@ -4,69 +4,72 @@
 			"links": [
 				{
 					"id": "n1",
-					"label": "About",
+					"label": "New in",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/about"
+						"target": "https://example.com/new-in"
 					}
 				},
 				{
 					"id": "n2",
-					"label": "Services",
+					"label": "Shop",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/services"
+						"target": "https://example.com/shop"
 					}
 				},
 				{
 					"id": "n3",
-					"label": "First service",
+					"label": "Shirts",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/services/first"
+						"target": "https://example.com/shirts"
 					},
 					"sub": true
 				},
 				{
 					"id": "n4",
-					"label": "Second service",
+					"label": "Trousers",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/services/second"
+						"target": "https://example.com/trousers"
 					},
 					"sub": true
 				},
 				{
 					"id": "n5",
-					"label": "Third service",
+					"label": "Accessories",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/services/third"
+						"target": "https://example.com/accessories"
 					},
 					"sub": true
 				},
 				{
 					"id": "n6",
-					"label": "Work",
+					"label": "Field notes",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/work"
+						"target": "https://example.com/field-notes"
 					}
 				},
 				{
 					"id": "n7",
-					"label": "Contact",
+					"label": "About",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/contact"
+						"target": "https://example.com/about"
 					}
 				}
 			],
-			"ctaLabel": "Main action",
+			"ctaLabel": "Find a store",
 			"ctaLink": {
 				"type": "url",
-				"target": "https://example.com/action"
-			}
+				"target": "https://example.com/stores"
+			},
+			"siteName": "Alder Thread",
+			"surface": "background",
+			"navPosition": "start"
 		}
 	},
 	"submenu-without-a-page": {
@@ -74,7 +77,7 @@
 			"links": [
 				{
 					"id": "n1",
-					"label": "A link with no page yet",
+					"label": "Shop by room",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -82,7 +85,7 @@
 				},
 				{
 					"id": "n2",
-					"label": "First page under it",
+					"label": "Dining",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/first"
@@ -91,7 +94,7 @@
 				},
 				{
 					"id": "n3",
-					"label": "Second page under it",
+					"label": "Office",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/second"
@@ -100,7 +103,7 @@
 				},
 				{
 					"id": "n4",
-					"label": "Contact",
+					"label": "Our workshop",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/contact"
@@ -159,7 +162,7 @@
 	},
 	"notice": {
 		"props": {
-			"notice": "A short notice shown on every page, such as a closure or new opening hours.",
+			"notice": "The fitting room is open on Saturday mornings.",
 			"noticeLabel": "More details",
 			"noticeLink": {
 				"type": "url",
@@ -183,17 +186,17 @@
 					}
 				}
 			],
-			"ctaLabel": "Main action",
+			"ctaLabel": "Find a store",
 			"ctaLink": {
 				"type": "url",
-				"target": "https://example.com/action"
+				"target": "https://example.com/stores"
 			}
 		}
 	},
 	"notice-long": {
 		"props": {
-			"notice": "A longer notice that runs to the most the field allows, to show how the header holds two or three lines of it on a phone with its link after.",
-			"noticeLabel": "A longer link label for it",
+			"notice": "The workroom is moving to the market hall. Collect orders at the side door on Linden Street while we unpack the new space and set up the fitting rooms.",
+			"noticeLabel": "Get directions to the market hall",
 			"noticeLink": {
 				"type": "url",
 				"target": "https://example.com/notice"
@@ -220,7 +223,7 @@
 	},
 	"notice-without-a-link": {
 		"props": {
-			"notice": "A notice with no link of its own.",
+			"notice": "Our studio is closed for the winter break.",
 			"links": [
 				{
 					"id": "n1",
@@ -268,20 +271,21 @@
 					}
 				}
 			],
-			"ctaLabel": "Main action",
+			"ctaLabel": "Find a store",
 			"ctaLink": {
 				"type": "url",
-				"target": "https://example.com/action"
+				"target": "https://example.com/stores"
 			},
-			"ctaStyle": "secondary"
+			"ctaStyle": "secondary",
+			"navPosition": "end"
 		}
 	},
 	"action-only": {
 		"props": {
-			"ctaLabel": "Main action",
+			"ctaLabel": "Find a store",
 			"ctaLink": {
 				"type": "url",
-				"target": "https://example.com/action"
+				"target": "https://example.com/stores"
 			}
 		}
 	},
@@ -421,10 +425,10 @@
 					}
 				}
 			],
-			"ctaLabel": "Main action",
+			"ctaLabel": "Find a store",
 			"ctaLink": {
 				"type": "url",
-				"target": "https://example.com/action"
+				"target": "https://example.com/stores"
 			}
 		}
 	},
@@ -467,10 +471,10 @@
 					}
 				}
 			],
-			"ctaLabel": "Main action",
+			"ctaLabel": "Find a store",
 			"ctaLink": {
 				"type": "url",
-				"target": "https://example.com/action"
+				"target": "https://example.com/stores"
 			}
 		}
 	},
@@ -499,68 +503,68 @@
 			"links": [
 				{
 					"id": "n1",
-					"label": "About",
+					"label": "New in",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/about"
+						"target": "https://example.com/new-in"
 					}
 				},
 				{
 					"id": "n2",
-					"label": "Services",
+					"label": "Shop",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/services"
+						"target": "https://example.com/shop"
 					}
 				},
 				{
 					"id": "n3",
-					"label": "First service",
+					"label": "Shirts",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/services/first"
+						"target": "https://example.com/shirts"
 					},
 					"sub": true
 				},
 				{
 					"id": "n4",
-					"label": "Second service",
+					"label": "Trousers",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/services/second"
+						"target": "https://example.com/trousers"
 					},
 					"sub": true
 				},
 				{
 					"id": "n5",
-					"label": "Third service",
+					"label": "Accessories",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/services/third"
+						"target": "https://example.com/accessories"
 					},
 					"sub": true
 				},
 				{
 					"id": "n6",
-					"label": "Work",
+					"label": "Field notes",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/work"
+						"target": "https://example.com/field-notes"
 					}
 				},
 				{
 					"id": "n7",
-					"label": "Contact",
+					"label": "About",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/contact"
+						"target": "https://example.com/about"
 					}
 				}
 			],
-			"ctaLabel": "Main action",
+			"ctaLabel": "Find a store",
 			"ctaLink": {
 				"type": "url",
-				"target": "https://example.com/action"
+				"target": "https://example.com/stores"
 			},
 			"notice": "A short notice shown on every page, such as a closure or new opening hours.",
 			"noticeLabel": "More details",
@@ -571,7 +575,8 @@
 			"logo": {
 				"assetId": "@media:form-story",
 				"alt": "The site’s logo"
-			}
+			},
+			"siteName": "Alder Thread"
 		},
 		"overrides": {
 			"noticeInner": {
@@ -610,69 +615,70 @@
 			"links": [
 				{
 					"id": "n1",
-					"label": "About",
+					"label": "New in",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/about"
+						"target": "https://example.com/new-in"
 					}
 				},
 				{
 					"id": "n2",
-					"label": "Services",
+					"label": "Shop",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/services"
+						"target": "https://example.com/shop"
 					}
 				},
 				{
 					"id": "n3",
-					"label": "First service",
+					"label": "Shirts",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/services/first"
+						"target": "https://example.com/shirts"
 					},
 					"sub": true
 				},
 				{
 					"id": "n4",
-					"label": "Second service",
+					"label": "Trousers",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/services/second"
+						"target": "https://example.com/trousers"
 					},
 					"sub": true
 				},
 				{
 					"id": "n5",
-					"label": "Third service",
+					"label": "Accessories",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/services/third"
+						"target": "https://example.com/accessories"
 					},
 					"sub": true
 				},
 				{
 					"id": "n6",
-					"label": "Work",
+					"label": "Field notes",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/work"
+						"target": "https://example.com/field-notes"
 					}
 				},
 				{
 					"id": "n7",
-					"label": "Contact",
+					"label": "About",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/contact"
+						"target": "https://example.com/about"
 					}
 				}
 			],
-			"ctaLabel": "Main action",
+			"ctaLabel": "Find a store",
 			"ctaLink": {
 				"type": "url",
-				"target": "https://example.com/action"
-			}
+				"target": "https://example.com/stores"
+			},
+			"siteName": "Alder Thread"
 		},
 		"overrides": {
 			"root": {
@@ -688,69 +694,70 @@
 			"links": [
 				{
 					"id": "n1",
-					"label": "About",
+					"label": "New in",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/about"
+						"target": "https://example.com/new-in"
 					}
 				},
 				{
 					"id": "n2",
-					"label": "Services",
+					"label": "Shop",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/services"
+						"target": "https://example.com/shop"
 					}
 				},
 				{
 					"id": "n3",
-					"label": "First service",
+					"label": "Shirts",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/services/first"
+						"target": "https://example.com/shirts"
 					},
 					"sub": true
 				},
 				{
 					"id": "n4",
-					"label": "Second service",
+					"label": "Trousers",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/services/second"
+						"target": "https://example.com/trousers"
 					},
 					"sub": true
 				},
 				{
 					"id": "n5",
-					"label": "Third service",
+					"label": "Accessories",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/services/third"
+						"target": "https://example.com/accessories"
 					},
 					"sub": true
 				},
 				{
 					"id": "n6",
-					"label": "Work",
+					"label": "Field notes",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/work"
+						"target": "https://example.com/field-notes"
 					}
 				},
 				{
 					"id": "n7",
-					"label": "Contact",
+					"label": "About",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/contact"
+						"target": "https://example.com/about"
 					}
 				}
 			],
-			"ctaLabel": "Main action",
+			"ctaLabel": "Find a store",
 			"ctaLink": {
 				"type": "url",
-				"target": "https://example.com/action"
-			}
+				"target": "https://example.com/stores"
+			},
+			"siteName": "Alder Thread"
 		},
 		"overrides": {
 			"root": {
@@ -759,6 +766,565 @@
 					"var:menuFill": 100
 				}
 			}
+		}
+	},
+	"search-only": {
+		"props": {
+			"siteName": "Kindred",
+			"ctaLabel": "Find a blend",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/search"
+			},
+			"ctaStyle": "search",
+			"showSearch": true,
+			"surface": "surface"
+		}
+	},
+	"shop-arabic": {
+		"lang": "ar",
+		"props": {
+			"siteName": "خيوط الكتان",
+			"links": [
+				{
+					"id": "new",
+					"label": "الجديد",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/arrivals"
+					}
+				},
+				{
+					"id": "shop",
+					"label": "المجموعة"
+				},
+				{
+					"id": "shirts",
+					"label": "قمصان",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shirts"
+					},
+					"sub": true
+				},
+				{
+					"id": "scarves",
+					"label": "أوشحة",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/scarves"
+					},
+					"sub": true
+				},
+				{
+					"id": "find",
+					"label": "دليل المقاسات",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fit"
+					}
+				}
+			],
+			"navPosition": "end",
+			"surface": "campaign",
+			"notice": "يمكنك استلام طلبك من المتجر.",
+			"noticeLabel": "ساعات العمل",
+			"noticeLink": {
+				"type": "url",
+				"target": "https://example.com/hours"
+			},
+			"ctaLabel": "بحث في المتجر",
+			"ctaStyle": "search",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/search"
+			}
+		}
+	},
+	"logo-only": {
+		"props": {
+			"siteName": "Ember Run",
+			"logoSize": "large",
+			"logo": {
+				"assetId": "@media:ember-bloom",
+				"alt": "Ember Run"
+			},
+			"showSiteName": false,
+			"navPosition": "centred",
+			"links": [
+				{
+					"id": "n1",
+					"label": "Beans",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/coffee"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			],
+			"ctaLabel": "Shop",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/shop"
+			}
+		}
+	},
+	"lockup": {
+		"lang": "ja",
+		"props": {
+			"siteName": "手づくりの木の家具と小さな暮らしの道具の店",
+			"logoSize": "small",
+			"logo": {
+				"assetId": "@media:form-gap",
+				"alt": "木製の椅子"
+			},
+			"notice": "ショールームの見学は事前のご予約をお願いします。",
+			"noticeLabel": "詳しくはこちら",
+			"noticeLink": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			},
+			"ctaLabel": "店舗を探す",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/shops"
+			},
+			"links": [
+				{
+					"id": "home",
+					"label": "ホーム",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/home"
+					}
+				},
+				{
+					"id": "table",
+					"label": "ダイニングテーブルと収納家具",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tables"
+					}
+				},
+				{
+					"id": "care",
+					"label": "メンテナンスのご相談",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/care"
+					}
+				}
+			]
+		}
+	},
+	"draft": {
+		"props": {
+			"siteName": "",
+			"logoSize": "medium",
+			"links": [
+				{
+					"id": "start",
+					"label": "About"
+				},
+				{
+					"id": "missing",
+					"label": "   ",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/empty"
+					}
+				},
+				{
+					"id": "group",
+					"label": ""
+				},
+				{
+					"id": "care",
+					"label": "Care",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/care"
+					},
+					"sub": true
+				},
+				{
+					"id": "unfinished",
+					"label": "Delivery",
+					"sub": true
+				}
+			],
+			"ctaLabel": "   ",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/guide"
+			},
+			"notice": "   "
+		}
+	},
+	"departments": {
+		"props": {
+			"siteName": "Alder Thread",
+			"navPosition": "centred",
+			"surface": "inverse",
+			"links": [
+				{
+					"id": "d0x0",
+					"label": "Shirts",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shirts"
+					}
+				},
+				{
+					"id": "d0x1",
+					"label": "Linen",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/linen"
+					},
+					"sub": true
+				},
+				{
+					"id": "d0x2",
+					"label": "Poplin",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/poplin"
+					},
+					"sub": true
+				},
+				{
+					"id": "d0x3",
+					"label": "Denim",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/denim"
+					},
+					"sub": true
+				},
+				{
+					"id": "d1x0",
+					"label": "Trousers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/trousers"
+					}
+				},
+				{
+					"id": "d1x1",
+					"label": "Cropped",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/cropped"
+					},
+					"sub": true
+				},
+				{
+					"id": "d1x2",
+					"label": "Wide leg",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/wide-leg"
+					},
+					"sub": true
+				},
+				{
+					"id": "d1x3",
+					"label": "Tailored",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tailored"
+					},
+					"sub": true
+				},
+				{
+					"id": "d2x0",
+					"label": "Layers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/layers"
+					}
+				},
+				{
+					"id": "d2x1",
+					"label": "Knits",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/knits"
+					},
+					"sub": true
+				},
+				{
+					"id": "d2x2",
+					"label": "Vests",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/vests"
+					},
+					"sub": true
+				},
+				{
+					"id": "d2x3",
+					"label": "Cardigans",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/cardigans"
+					},
+					"sub": true
+				},
+				{
+					"id": "d3x0",
+					"label": "Outerwear",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/outerwear"
+					}
+				},
+				{
+					"id": "d3x1",
+					"label": "Jackets",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/jackets"
+					},
+					"sub": true
+				},
+				{
+					"id": "d3x2",
+					"label": "Rainwear",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rainwear"
+					},
+					"sub": true
+				},
+				{
+					"id": "d3x3",
+					"label": "Coats",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/coats"
+					},
+					"sub": true
+				},
+				{
+					"id": "d4x0",
+					"label": "Accessories",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/accessories"
+					}
+				},
+				{
+					"id": "d4x1",
+					"label": "Scarves",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/scarves"
+					},
+					"sub": true
+				},
+				{
+					"id": "d4x2",
+					"label": "Belts",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/belts"
+					},
+					"sub": true
+				},
+				{
+					"id": "d4x3",
+					"label": "Bags",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/bags"
+					},
+					"sub": true
+				},
+				{
+					"id": "d5x0",
+					"label": "Home",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/home"
+					}
+				},
+				{
+					"id": "d5x1",
+					"label": "Kitchen",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/kitchen"
+					},
+					"sub": true
+				},
+				{
+					"id": "d5x2",
+					"label": "Bath",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/bath"
+					},
+					"sub": true
+				},
+				{
+					"id": "d5x3",
+					"label": "Bedroom",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/bedroom"
+					},
+					"sub": true
+				},
+				{
+					"id": "d6x0",
+					"label": "Gifts",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/gifts"
+					}
+				},
+				{
+					"id": "d6x1",
+					"label": "Cards",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/cards"
+					},
+					"sub": true
+				},
+				{
+					"id": "d6x2",
+					"label": "Stationery",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stationery"
+					},
+					"sub": true
+				},
+				{
+					"id": "d6x3",
+					"label": "Wrapping",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/wrapping"
+					},
+					"sub": true
+				},
+				{
+					"id": "d7x0",
+					"label": "Our studio",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/our-studio"
+					}
+				},
+				{
+					"id": "d7x1",
+					"label": "Materials",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/materials"
+					},
+					"sub": true
+				},
+				{
+					"id": "d7x2",
+					"label": "People",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people"
+					},
+					"sub": true
+				},
+				{
+					"id": "d7x3",
+					"label": "Suppliers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/suppliers"
+					},
+					"sub": true
+				},
+				{
+					"id": "d8x0",
+					"label": "Visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				},
+				{
+					"id": "d8x1",
+					"label": "Address",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/address"
+					},
+					"sub": true
+				},
+				{
+					"id": "d8x2",
+					"label": "Hours",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/hours"
+					},
+					"sub": true
+				},
+				{
+					"id": "d8x3",
+					"label": "Directions",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					},
+					"sub": true
+				},
+				{
+					"id": "d9x0",
+					"label": "Help",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/help"
+					}
+				},
+				{
+					"id": "d9x1",
+					"label": "Measurements",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/measurements"
+					},
+					"sub": true
+				},
+				{
+					"id": "d9x2",
+					"label": "Delivery",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/delivery"
+					},
+					"sub": true
+				},
+				{
+					"id": "d9x3",
+					"label": "Returns",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/returns"
+					},
+					"sub": true
+				}
+			]
 		}
 	}
 }

@@ -4,6 +4,7 @@
  * collections declare for them. `article` is the default entry layout of a new blog.
  */
 import type { CollectionLayout } from '@catalogue/content';
+import { JOURNAL_LAYOUT } from './journal';
 import { ARTICLE_LAYOUT } from './article';
 import { SERVICE_ENTRY_LAYOUT, SERVICE_ENTRY_SPLIT_LAYOUT, SERVICE_ENTRY_CENTERED_LAYOUT, SERVICE_ENTRY_HEADLINE_LAYOUT, SERVICE_ENTRY_MEDIA_LAYOUT } from './service-entry';
 import { PERSON_ENTRY_LAYOUT, PERSON_ENTRY_CENTERED_LAYOUT, PERSON_ENTRY_MEDIA_LAYOUT, PERSON_ENTRY_SPLIT_LAYOUT } from './person-entry';
@@ -14,6 +15,7 @@ import { PERSON_CENTERED_LAYOUT, PERSON_PORTRAITS_LAYOUT, PERSON_ROSTER_EVERYDAY
 
 export const SOLWAY_COLLECTION_LAYOUTS: CollectionLayout[] = [
   ARTICLE_LAYOUT,
+  JOURNAL_LAYOUT,
   SERVICE_ENTRY_LAYOUT,
   SERVICE_ENTRY_SPLIT_LAYOUT,
   SERVICE_ENTRY_MEDIA_LAYOUT,

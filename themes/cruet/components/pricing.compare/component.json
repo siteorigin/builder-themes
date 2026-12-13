@@ -2,7 +2,7 @@
 	"componentId": "pricing.compare",
 	"contractVersion": 1,
 	"name": "Package comparison",
-	"description": "A ruled table comparing set menus or catering packages: a column for each with its name and price, a row for each inclusion marked with a check, a dash or a short note, and the recommended package on a paper panel.",
+	"description": "Compare up to four packages by price and what each includes. Keep the ruled table at every width or give each package a list of its own. Leave a name blank to hide that package.",
 	"category": "conversion",
 	"tags": [
 		"pricing",
@@ -68,14 +68,14 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Every package is priced per guest. Here is what comes with each.",
+			"default": "Choose a menu and see what comes to the table, from the first tasting to the last plate.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
 		},
 		"planOne": {
 			"type": "object",
-			"label": "First plan",
+			"label": "First package",
 			"fields": {
 				"name": {
 					"type": "string",
@@ -119,12 +119,12 @@
 					"target": ""
 				}
 			},
-			"description": "Always shown.",
-			"group": "Plans"
+			"description": "Clear the name to hide this package. Its inclusions stay in the table when you give it a name again.",
+			"group": "Packages"
 		},
 		"planTwo": {
 			"type": "object",
-			"label": "Second plan",
+			"label": "Second package",
 			"fields": {
 				"name": {
 					"type": "string",
@@ -167,12 +167,12 @@
 					"target": ""
 				}
 			},
-			"description": "Always shown.",
-			"group": "Plans"
+			"description": "Clear the name to hide this package. Its inclusions stay in the table when you give it a name again.",
+			"group": "Packages"
 		},
 		"planThree": {
 			"type": "object",
-			"label": "Third plan",
+			"label": "Third package",
 			"fields": {
 				"name": {
 					"type": "string",
@@ -215,12 +215,12 @@
 					"target": ""
 				}
 			},
-			"description": "Shown while it has a name. Enter a name to show this plan; clear it to hide the plan.",
-			"group": "Plans"
+			"description": "Clear the name to hide this package. Its inclusions stay in the table when you give it a name again.",
+			"group": "Packages"
 		},
 		"planFour": {
 			"type": "object",
-			"label": "Fourth plan",
+			"label": "Fourth package",
 			"fields": {
 				"name": {
 					"type": "string",
@@ -261,15 +261,57 @@
 					"target": ""
 				}
 			},
-			"description": "Shown while it has a name. Enter a name to show this plan; clear it to hide the plan.",
-			"group": "Plans"
+			"description": "Clear the name to hide this package. Its inclusions stay in the table when you give it a name again.",
+			"group": "Packages"
 		},
 		"highlightLabel": {
 			"type": "string",
 			"label": "Recommended label",
 			"default": "Recommended",
-			"description": "Shown above the recommended plan’s name. Choose the plan in the Recommended plan option. Keep it factual: not a popularity claim you cannot support.",
-			"group": "Plans"
+			"description": "Above the recommended package. Use a practical description like “For larger parties”.",
+			"group": "Packages",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "highlight",
+						"equals": "none"
+					}
+				}
+			]
+		},
+		"showKey": {
+			"type": "boolean",
+			"label": "Explain the symbols",
+			"description": "Show the meaning of a check and a dash above the comparison. The scrolling table starts with the key visible.",
+			"default": false,
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "table"
+					},
+					"value": true
+				}
+			],
+			"group": "Labels"
+		},
+		"scrollHint": {
+			"type": "string",
+			"label": "Scrolling hint",
+			"group": "Labels",
+			"default": "Scroll across to compare all the packages.",
+			"maxLength": 120,
+			"description": "Shown when the table is wider than the space available.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "table"
+					}
+				}
+			]
 		},
 		"features": {
 			"type": "list",
@@ -279,7 +321,7 @@
 				"feature": {
 					"type": "string",
 					"label": "Feature",
-					"default": "A feature",
+					"default": "Table service",
 					"required": true,
 					"sampleDefault": true
 				},
@@ -290,7 +332,7 @@
 				},
 				"one": {
 					"type": "enum",
-					"label": "First plan",
+					"label": "First package",
 					"default": "included",
 					"options": [
 						{
@@ -309,12 +351,12 @@
 				},
 				"oneNote": {
 					"type": "string",
-					"label": "First plan note",
+					"label": "First package note",
 					"default": ""
 				},
 				"two": {
 					"type": "enum",
-					"label": "Second plan",
+					"label": "Second package",
 					"default": "included",
 					"options": [
 						{
@@ -333,12 +375,12 @@
 				},
 				"twoNote": {
 					"type": "string",
-					"label": "Second plan note",
+					"label": "Second package note",
 					"default": ""
 				},
 				"three": {
 					"type": "enum",
-					"label": "Third plan",
+					"label": "Third package",
 					"default": "included",
 					"options": [
 						{
@@ -357,12 +399,12 @@
 				},
 				"threeNote": {
 					"type": "string",
-					"label": "Third plan note",
+					"label": "Third package note",
 					"default": ""
 				},
 				"four": {
 					"type": "enum",
-					"label": "Fourth plan",
+					"label": "Fourth package",
 					"default": "text",
 					"options": [
 						{
@@ -381,7 +423,7 @@
 				},
 				"fourNote": {
 					"type": "string",
-					"label": "Fourth plan note",
+					"label": "Fourth package note",
 					"default": ""
 				}
 			},
@@ -484,16 +526,16 @@
 		},
 		"includedLabel": {
 			"type": "string",
-			"label": "Included, for screen readers",
+			"label": "Check mark label",
 			"default": "Included",
-			"description": "What screen readers say for a check.",
+			"description": "Read aloud for a check mark. Also used in the key.",
 			"group": "Labels"
 		},
 		"excludedLabel": {
 			"type": "string",
-			"label": "Not included, for screen readers",
+			"label": "Dash label",
 			"default": "Not included",
-			"description": "What screen readers say for a dash.",
+			"description": "Read aloud for a dash. Also used in the key.",
 			"group": "Labels"
 		},
 		"note": {
@@ -678,14 +720,14 @@
 		},
 		"plans": {
 			"nodeId": "plans",
-			"label": "Plans row",
+			"label": "Packages row",
 			"styleControls": [
 				"background"
 			]
 		},
 		"plan": {
 			"nodeId": "plan",
-			"label": "Plan heading",
+			"label": "Package heading",
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline"
@@ -718,7 +760,7 @@
 		},
 		"action": {
 			"nodeId": "action",
-			"label": "Plan button",
+			"label": "Package button",
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline",
@@ -727,7 +769,7 @@
 		},
 		"mobileCards": {
 			"nodeId": "mobileCards",
-			"label": "Packages on a phone",
+			"label": "Package list",
 			"styleControls": [
 				"rowGap"
 			]
@@ -739,6 +781,38 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"flag": {
+			"nodeId": "flag",
+			"label": "Recommendation",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Package names",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"key": {
+			"nodeId": "key",
+			"label": "Symbol key",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		}
 	},
@@ -760,7 +834,7 @@
 			}
 		},
 		"highlight": {
-			"label": "Recommended plan",
+			"label": "Recommended package",
 			"prop": "variant_highlight",
 			"default": "two",
 			"options": {
@@ -768,19 +842,50 @@
 					"label": "None"
 				},
 				"one": {
-					"label": "First plan"
+					"label": "First package"
 				},
 				"two": {
-					"label": "Second plan"
+					"label": "Second package"
 				},
 				"three": {
-					"label": "Third plan"
+					"label": "Third package"
 				},
 				"four": {
-					"label": "Fourth plan"
+					"label": "Fourth package"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Table, then cards on smaller screens"
+				},
+				"cards": {
+					"label": "Package cards"
+				},
+				"table": {
+					"label": "Table at every width"
 				}
 			}
 		}
 	},
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"shownWhen": {
+		"scrollHint": {
+			"variant": {
+				"layout": [
+					"table"
+				]
+			},
+			"parts": [
+				[
+					"root",
+					"container"
+				]
+			]
+		}
+	}
 }

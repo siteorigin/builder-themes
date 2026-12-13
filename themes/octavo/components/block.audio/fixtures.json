@@ -1,8 +1,8 @@
 {
 	"with-recording": {
 		"props": {
-			"title": "Episode 12: The notebook that outlived its owner",
-			"artist": "The Open Notebook",
+			"title": "A sound effect",
+			"artist": "Audio test",
 			"audio": {
 				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			},
@@ -11,33 +11,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "Host: This week we start with a single notebook, found in a drawer, and the walks it records."
-						}
-					]
-				},
-				{
-					"type": "h3",
-					"spans": [
-						{
-							"text": "Chapter two"
-						}
-					]
-				},
-				{
-					"type": "p",
-					"spans": [
-						{
-							"text": "Guest: Every page is a street, a date and a "
-						},
-						{
-							"text": "few lines",
-							"link": {
-								"type": "url",
-								"target": "https://example.com/"
-							}
-						},
-						{
-							"text": " about what was there."
+							"text": "A brief, low roar."
 						}
 					]
 				}
@@ -181,6 +155,192 @@
 				}
 			],
 			"transcriptLabel": "النص"
+		}
+	},
+	"empty": {
+		"props": {
+			"title": "",
+			"artist": "",
+			"audio": {
+				"url": ""
+			},
+			"transcript": []
+		}
+	},
+	"library-setup": {
+		"props": {
+			"audio": {
+				"url": ""
+			},
+			"showDownload": true,
+			"artwork": {
+				"assetId": "@media:episode-art-table",
+				"alt": "Two microphones leaning over an open notebook"
+			},
+			"title": "Studio notes",
+			"artist": "",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A short sequence of notes."
+						}
+					]
+				}
+			],
+			"downloadLabel": "Save studio notes"
+		},
+		"variants": {
+			"tone": "card"
+		}
+	},
+	"image-and-text": {
+		"props": {
+			"artwork": {
+				"assetId": "@media:episode-art-table",
+				"alt": "Two microphones leaning over an open notebook"
+			}
+		},
+		"variants": {
+			"tone": "card"
+		}
+	},
+	"audio-with-art": {
+		"props": {
+			"title": "A sound effect",
+			"artist": "Audio test",
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"artwork": {
+				"assetId": "@media:episode-art-table",
+				"alt": "Two microphones leaning over an open notebook"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A brief, low roar."
+						}
+					]
+				}
+			],
+			"transcriptDisplay": "open"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"book": {
+		"props": {
+			"artwork": {
+				"assetId": "@media:book-salt-ledger",
+				"alt": "Cover of The Salt Ledger by Mara Linden"
+			},
+			"artworkShape": "book",
+			"title": "The Salt Ledger",
+			"artist": "Mara Linden",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The tables came due in October, as they always had."
+						}
+					]
+				}
+			]
+		}
+	},
+	"uncropped": {
+		"props": {
+			"artwork": {
+				"assetId": "@media:two-microphones",
+				"alt": "A pair of microphones at a table"
+			},
+			"artworkShape": "original",
+			"transcriptDisplay": "closed"
+		}
+	},
+	"captions-cleared": {
+		"props": {
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"title": "",
+			"artist": "",
+			"transcriptLabel": "",
+			"downloadLabel": ""
+		}
+	},
+	"artwork-only": {
+		"props": {
+			"artwork": {
+				"assetId": "@media:episode-art-table",
+				"alt": "Two microphones leaning over an open notebook"
+			},
+			"title": "",
+			"artist": "",
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"transcript": []
+		}
+	},
+	"long-summary": {
+		"props": {
+			"artwork": {
+				"assetId": "@media:episode-art-table",
+				"alt": "Two microphones leaning over an open notebook"
+			},
+			"transcriptLabel": "Readthecompletetranscriptincludingcreditsandfurtherreading",
+			"transcriptDisplay": "closed",
+			"title": "TheNotebookThatOutlivedThreeAppsAndTheDrawerOnTheLeftHandSideOfTheDesk"
+		}
+	},
+	"rtl-open": {
+		"lang": "ar",
+		"props": {
+			"title": "من داخل غرفة التسجيل",
+			"artist": "دفتر مفتوح",
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"artwork": {
+				"assetId": "@media:episode-art-table",
+				"alt": "Two microphones leaning over an open notebook"
+			},
+			"transcriptDisplay": "open",
+			"transcriptLabel": "النص",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "صوت قصير"
+						}
+					]
+				}
+			],
+			"unavailableLabel": "تعذّر تحميل التسجيل."
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"fallback-label-ar": {
+		"lang": "ar",
+		"props": {
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"title": "",
+			"artist": "",
+			"transcriptLabel": "النص",
+			"downloadLabel": "",
+			"unavailableLabel": "تعذّر تحميل التسجيل."
 		}
 	}
 }

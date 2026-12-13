@@ -1,8 +1,8 @@
 {
 	"componentId": "team.grid",
 	"contractVersion": 1,
-	"name": "Team",
-	"description": "People as ruled cells: a square portrait (a quiet placeholder where others have one), name, role in small type and a short biography, with an optional profile link, in two to four columns by width. Use for a publication's contributors, a podcast's guests, an author's collaborators or an about page's team. Works with no portraits at all. Large portraits puts each person under a tall picture, side by side across the page.",
+	"name": "Contributors and guests",
+	"description": "A directory of contributors, guests or collaborators. Show small pictures beside the names, set large portraits across the page, or give each person a headline. Missing portraits take initials when others have pictures.",
 	"category": "social-proof",
 	"tags": [
 		"team",
@@ -21,8 +21,9 @@
 	"properties": {
 		"eyebrow": {
 			"type": "string",
-			"label": "Eyebrow",
-			"default": ""
+			"label": "Kicker",
+			"default": "",
+			"maxLength": 96
 		},
 		"heading": {
 			"type": "string",
@@ -63,7 +64,7 @@
 		},
 		"lead": {
 			"type": "string",
-			"label": "Supporting text",
+			"label": "Deck",
 			"default": "The people who write, photograph and draw for Field Notes Quarterly.",
 			"multiline": true,
 			"sampleDefault": true
@@ -156,6 +157,60 @@
 			"max": 16,
 			"titleField": "name",
 			"sampleDefault": true
+		},
+		"portraits": {
+			"type": "enum",
+			"label": "Portraits",
+			"default": "auto",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Pictures with initials for gaps"
+				},
+				{
+					"value": "initials",
+					"label": "Initials for everyone"
+				},
+				{
+					"value": "none",
+					"label": "Names only"
+				}
+			],
+			"group": "Media",
+			"description": "With automatic portraits and no pictures, the directory is set in type alone."
+		},
+		"portraitShape": {
+			"type": "enum",
+			"label": "Portrait shape",
+			"default": "auto",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Follow layout"
+				},
+				{
+					"value": "portrait",
+					"label": "Tall (4:5)"
+				},
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "tall",
+					"label": "Book portrait (2:3)"
+				}
+			],
+			"group": "Media",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "portraits",
+						"equals": "none"
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -338,7 +393,7 @@
 		},
 		"lead": {
 			"nodeId": "lead",
-			"label": "Supporting text",
+			"label": "Deck",
 			"styleControls": [
 				"textStyle",
 				"color",
@@ -367,7 +422,7 @@
 				"shadow",
 				"paddingBlock",
 				"paddingInline",
-				"gap",
+				"rowGap",
 				"transition",
 				"transitionDuration",
 				"transitionEasing"
@@ -379,8 +434,7 @@
 			"label": "Portrait",
 			"styleControls": [
 				"aspectRatio",
-				"width",
-				"radius",
+				"objectPosition",
 				"scale",
 				"transition",
 				"transitionDuration",
@@ -404,6 +458,32 @@
 				"maxWidth"
 			],
 			"list": "people"
+		},
+		"role": {
+			"nodeId": "role",
+			"label": "Role",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "people"
+		},
+		"initials": {
+			"nodeId": "initials",
+			"label": "Initials",
+			"styleControls": [
+				"color",
+				"background"
+			],
+			"list": "people"
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Kicker",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"handles": [
@@ -453,5 +533,234 @@
 				}
 			}
 		}
+	},
+	"clippedPictures": [
+		"portrait"
+	],
+	"shownWhen": {
+		"people.role": {
+			"has": [
+				"people.name"
+			]
+		},
+		"people.bio": {
+			"has": [
+				"people.name"
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"team",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"team__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"team__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"team__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"team__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									},
+									"layout-portraits": {
+										"textStyle": "text.h1"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"team__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "ul",
+						"classes": [
+							"team__grid"
+						],
+						"part": "grid",
+						"children": [
+							{
+								"tag": "li",
+								"classes": [
+									"team__member"
+								],
+								"part": "card",
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"team__text"
+										],
+										"children": [
+											{
+												"tag": "h3",
+												"classes": [
+													"team__name"
+												],
+												"part": "name",
+												"rules": {
+													"base": {
+														"textStyle": "text.h3"
+													},
+													"layout-portraits": {
+														"textStyle": "text.h2"
+													},
+													"layout-lines": {
+														"textStyle": "text.display"
+													}
+												},
+												"text": {
+													"field": "name",
+													"itemHeading": true
+												}
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"team__role"
+												],
+												"part": "role",
+												"rules": {
+													"base": {
+														"textStyle": "text.small",
+														"color": {
+															"token": "color.muted"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.on-inverse"
+														}
+													},
+													"layout-lines": {
+														"textStyle": "text.display",
+														"color": {
+															"token": "color.brand"
+														}
+													},
+													"tone-inverse+layout-lines": {
+														"color": {
+															"token": "color.accent"
+														}
+													}
+												},
+												"text": {
+													"field": "role"
+												}
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"team__bio"
+												],
+												"part": "bio",
+												"rules": {
+													"base": {
+														"textStyle": "text.body"
+													}
+												},
+												"text": {
+													"field": "bio"
+												}
+											}
+										]
+									}
+								],
+								"each": "people"
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }

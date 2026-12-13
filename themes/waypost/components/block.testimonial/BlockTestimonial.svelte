@@ -1,27 +1,21 @@
 <script>
-	/**
-	 * Testimonial, plain: a figure holding the quote, then a caption with who said it (a portrait, or their initials when
-	 * there is none, their name and what they had done), an optional link to where the quote first appeared and a
-	 * disclosure. Its size and tone are modifier classes for the theme to design, and it has nothing around it for the
-	 * column, slot or design it is placed in. It keeps the contract and carries no design: redesign it in the theme's own
-	 * language.
-	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		quote = 'A short quote from a client, in their own words.',
-		name = 'Client name',
-		role = 'What they had done',
+		quote = 'A guest’s words about their stay.',
+		name = 'Guest name',
+		role = 'Room and month of stay',
 		portrait = { src: null, alt: '' },
-		initials = 'CN',
+		initials = 'GN',
 		sourceLabel = '',
 		sourceLink = null,
-		disclosure = 'A sample quote, not a client’s own words.',
+		disclosure = 'Sample quotation.',
 		variant_size = 'default',
 		variant_tone = 'default',
 		so_text,
+		so_editing = false,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -29,66 +23,82 @@
 		so_eager = false,
 		class: className = ''
 	} = $props();
+	const source = $derived(has(sourceLabel) && (has(sourceLink) || so_editing));
+	const mark = $derived(has(portrait) || has(initials));
 </script>
 
-<figure
-	class={['testimonial', `testimonial--size-${variant_size}`, `testimonial--tone-${variant_tone}`, so_o?.root, className]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
->
-	{#if has(quote)}
-		<blockquote class="testimonial__body">
-			<p data-so-text={so_text?.('quote')} class={['testimonial__quote', so_o?.quote]}>{quote}</p>
-		</blockquote>
-	{/if}
-	{#if has(portrait) || has(initials) || has(name) || has(role) || has(sourceLabel) || has(disclosure)}
-		<figcaption class={['testimonial__attribution', so_o?.attribution]}>
-			{#if has(portrait)}
-				<div class="testimonial__portrait-frame">
-					<SoImage image={portrait} eager={so_eager} sizes="auto, 100vw" class={['testimonial__portrait', so_o?.portrait]} />
-				</div>
-			{:else if has(initials)}
-				<span data-so-text={so_text?.('initials')} class="testimonial__initials">{initials}</span>
-			{/if}
-			{#if has(name)}<p data-so-text={so_text?.('name')} class="testimonial__name">{name}</p>{/if}
-			{#if has(role)}<p data-so-text={so_text?.('role')} class="testimonial__role">{role}</p>{/if}
-			{#if has(sourceLabel)}
-				<SoLink data-so-text={so_text?.('sourceLabel')} link={sourceLink} appearance="text" class={['testimonial__source', so_o?.source]}>{sourceLabel}</SoLink>
-			{/if}
-			{#if has(disclosure)}<p data-so-text={so_text?.('disclosure')} class="testimonial__disclosure">{disclosure}</p>{/if}
-		</figcaption>
-	{/if}
-</figure>
+{#if has(quote) || so_editing}
+	<figure
+		class={['testimonial', `testimonial--size-${variant_size}`, variant_tone === 'plain' ? 'testimonial--plain' : `testimonial--tone-${variant_tone}`, so_o?.root, className]}
+		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	>
+		{#if has(quote)}
+			<blockquote class="testimonial__body">
+				<p data-so-text={so_text?.('quote')} class={['testimonial__quote', so_o?.quote]}>{quote}</p>
+			</blockquote>
+		{/if}
+		{#if mark || has(name) || has(role) || source || has(disclosure)}
+			<figcaption class={['testimonial__attribution', mark && 'testimonial__attribution--mark', so_o?.attribution]}>
+				{#if has(portrait)}
+					<div class="testimonial__portrait-frame">
+						<SoImage image={portrait} eager={so_eager} sizes="auto, 100vw" class={['testimonial__portrait', so_o?.portrait]} />
+					</div>
+				{:else if has(initials)}
+					<span data-so-text={so_text?.('initials')} class="testimonial__initials">{initials}</span>
+				{/if}
+				{#if has(name) || has(role) || source}
+					<div class="testimonial__byline">
+						{#if has(name)}<p data-so-text={so_text?.('name')} class={['testimonial__name', so_o?.name]}>{name}</p>{/if}
+						{#if has(role)}<p data-so-text={so_text?.('role')} class={['testimonial__role', so_o?.role]}>{role}</p>{/if}
+						{#if source}
+							<SoLink data-so-text={so_text?.('sourceLabel')} link={sourceLink} appearance="text" class={['testimonial__source', so_o?.source]}>{sourceLabel}</SoLink>
+						{/if}
+					</div>
+				{/if}
+				{#if has(disclosure)}<p data-so-text={so_text?.('disclosure')} class={['testimonial__disclosure', so_o?.disclosure]}>{disclosure}</p>{/if}
+			</figcaption>
+		{/if}
+	</figure>
+{:else if so_id}
+	<span id={so_id}></span>
+{/if}
 
 <style>
-	/* Waypost: square, ruled and token-only. A block sits inside a column or slot, so it carries no section padding. */
-
 	.testimonial {
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-md);
 		width: 100%;
 		min-width: 0;
+		overflow-wrap: anywhere;
+		container-type: inline-size;
 		margin: 0;
-	--testimonial-rule: var(--so-color-border);
-	--testimonial-muted: var(--so-color-muted);
-	--testimonial-accent: var(--so-color-brand);
+		--testimonial-rule: var(--so-color-border);
+		--testimonial-muted: var(--so-color-muted);
+		--testimonial-accent: var(--so-color-brand);
+	}
+	.testimonial:where(.testimonial--plain) {
+		--testimonial-rule: color-mix(in srgb, currentColor 26%, transparent);
+		--testimonial-muted: currentColor;
+		--testimonial-accent: currentColor;
+		color: inherit;
 	}
 	.testimonial:where(.testimonial--tone-default) {
-		padding: var(--so-space-lg);
+		padding: var(--so-space-lg) min(8%, var(--so-space-lg));
 		border: 1px solid var(--testimonial-rule);
 		border-radius: var(--so-radius-md);
 		background: var(--so-color-surface);
 		color: var(--so-color-text);
 	}
 	.testimonial:where(.testimonial--tone-muted) {
-		padding: var(--so-space-lg);
+		padding: var(--so-space-lg) min(8%, var(--so-space-lg));
 		border-radius: var(--so-radius-md);
 		background: var(--so-color-surface-alt);
 		color: var(--so-color-text);
 		--testimonial-rule: color-mix(in srgb, var(--so-color-text) 26%, transparent);
 	}
 	.testimonial:where(.testimonial--tone-inverse) {
-		padding: var(--so-space-lg);
+		padding: var(--so-space-lg) min(8%, var(--so-space-lg));
 		border-radius: var(--so-radius-md);
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
@@ -100,7 +110,7 @@
 	.testimonial__body {
 		margin: 0;
 	}
-	/* A quote in the display face, a start-edge rule rather than quotation-mark art. */
+	/* The quotation hangs from a rule at the reading edge. */
 	.testimonial__quote {
 		padding-inline-start: var(--so-space-md);
 		border-inline-start: 2px solid var(--testimonial-accent);
@@ -123,50 +133,59 @@
 	}
 	.testimonial__attribution {
 		display: grid;
-		grid-template-columns: auto minmax(0, 1fr);
-		column-gap: var(--so-space-md);
+		grid-template-columns: minmax(0, 1fr);
 		align-items: center;
 		align-content: start;
+		gap: var(--so-space-xs) var(--so-space-md);
 		padding-block-start: var(--so-space-sm);
 		border-block-start: 1px solid var(--testimonial-rule);
 	}
 	.testimonial__portrait-frame {
-		grid-row: span 3;
+		justify-self: start;
+		overflow: clip;
+		max-inline-size: 100%;
+		border-radius: var(--so-radius-sm);
 	}
 	:where(.testimonial__portrait-frame) :global(.testimonial__portrait) {
 		inline-size: 3.5rem;
+		max-inline-size: 100%;
 		block-size: auto;
 		aspect-ratio: 4 / 5;
 		object-fit: cover;
-		border-radius: var(--so-radius-sm);
 	}
-	/* Initials sit in a square mark, in the display face; never a circle. */
 	.testimonial__initials {
-		grid-row: span 3;
 		display: grid;
 		place-items: center;
 		width: 3.5rem;
-		height: 3.5rem;
+		max-width: 100%;
+		min-height: 3.5rem;
 		border: 1px solid var(--testimonial-rule);
 		border-radius: var(--so-radius-sm);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
-		letter-spacing: var(--so-text-small-tracking);
 		font-weight: var(--so-text-button-weight);
+		text-align: center;
 	}
-	.testimonial__attribution > :where(:not(.testimonial__portrait-frame, .testimonial__initials)) {
-		grid-column: 2;
+	@container (min-width: 15rem) {
+		.testimonial__attribution:where(.testimonial__attribution--mark) {
+			grid-template-columns: fit-content(32%) minmax(0, 1fr);
+		}
+		.testimonial__portrait-frame,
+		.testimonial__initials {
+			align-self: start;
+		}
 	}
-	.testimonial__attribution > :where(:first-child:not(.testimonial__portrait-frame, .testimonial__initials)) {
-		grid-column: 1 / -1;
+	.testimonial__byline {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		justify-items: start;
+		gap: var(--so-space-xs);
 	}
 	.testimonial__name {
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
 		letter-spacing: var(--so-text-small-tracking);
 		font-weight: var(--so-text-button-weight);
 	}
@@ -178,7 +197,10 @@
 		letter-spacing: var(--so-text-small-tracking);
 		color: var(--testimonial-muted);
 	}
-	.testimonial__source {
+	:where(.testimonial__byline) :global(.testimonial__source) {
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+		min-width: min(100%, 44px);
 		display: inline-flex;
 		align-items: center;
 		align-self: start;
@@ -187,7 +209,6 @@
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
 		letter-spacing: var(--so-text-small-tracking);
 		font-weight: var(--so-text-button-weight);
 	}

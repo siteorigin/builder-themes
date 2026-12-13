@@ -10,7 +10,8 @@
 			"secondaryLink": {
 				"type": "url",
 				"target": "https://example.com/work"
-			}
+			},
+			"headingEntrance": "words"
 		}
 	},
 	"reading-column-actions": {
@@ -152,6 +153,101 @@
 					"var:statementInset": 4
 				}
 			}
+		}
+	},
+	"unlinked": {
+		"props": {
+			"heading": "A room to work in",
+			"eyebrow": "",
+			"lead": "",
+			"primaryLabel": "See the room",
+			"primaryLink": {
+				"type": "none"
+			},
+			"secondaryLabel": "Visit the studio",
+			"secondaryLink": {
+				"type": "none"
+			},
+			"note": ""
+		}
+	},
+	"unlinked-alone": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"primaryLabel": "See the room",
+			"primaryLink": {
+				"type": "none"
+			},
+			"secondaryLabel": "Visit the studio",
+			"secondaryLink": {
+				"type": "none"
+			},
+			"note": ""
+		}
+	},
+	"second-alone": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "A room to work in",
+			"eyebrow": "",
+			"lead": "",
+			"primaryLabel": "",
+			"secondaryLabel": "Other rooms",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			}
+		}
+	},
+	"muted": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"primaryLabel": "Start a conversation",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See recent work",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			},
+			"note": "Bring a sketch or a few photographs to the first meeting."
+		}
+	},
+	"on-brand": {
+		"variants": {
+			"tone": "brand",
+			"layout": "start"
+		},
+		"props": {
+			"primaryLabel": "Start a conversation",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See recent work",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			}
+		}
+	},
+	"cleared": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"note": ""
 		}
 	}
 }

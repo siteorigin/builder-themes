@@ -4,7 +4,7 @@
 			"showBreadcrumbs": true,
 			"eyebrow": "Work",
 			"heading": "Corner House",
-			"lead": "A brick terrace in the north coast, extended with a timber garden room to the south."
+			"lead": "A brick terrace on the north coast, extended with a timber garden room to the south."
 		}
 	},
 	"heading-only": {
@@ -40,9 +40,9 @@
 	"long-copy": {
 		"props": {
 			"showBreadcrumbs": true,
-			"eyebrow": "A much longer label that runs to a second line on a narrow screen",
-			"heading": "A much longer page title that runs over three or four lines on a phone and still holds beside its description",
-			"lead": "A longer description that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a place and a year, and a second clause all wrap as they should."
+			"eyebrow": "Renovations and additions · Northumberland and the Scottish Borders",
+			"heading": "A house, a small print workshop and a winter garden on a narrow plot above the harbour",
+			"lead": "The house faces the water. A path along its west wall gives the workshop an entrance of its own. Between them, the winter garden catches the last of the afternoon sun."
 		}
 	},
 	"description-only": {
@@ -121,6 +121,182 @@
 					"rowGap": "32px"
 				}
 			}
+		}
+	},
+	"picture-intro": {
+		"variants": {
+			"layout": "picture"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:ar-court-1",
+				"alt": "A glazed courtyard extension opening onto a brick terrace"
+			},
+			"caption": "Court House, the new garden room seen from the lawn.",
+			"eyebrow": "Renovations",
+			"heading": "Court House",
+			"lead": "A glazed room brings daylight back into the centre of a narrow terrace."
+		}
+	},
+	"wide-picture": {
+		"variants": {
+			"layout": "picture",
+			"tone": "inverse"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:ar-court-1",
+				"alt": "A glazed courtyard extension opening onto a brick terrace"
+			},
+			"caption": "Court House, the new garden room seen from the lawn.",
+			"eyebrow": "Renovations",
+			"heading": "Court House",
+			"lead": "A glazed room brings daylight back into the centre of a narrow terrace.",
+			"imageFit": "crop",
+			"showBreadcrumbs": true,
+			"showRule": true
+		}
+	},
+	"print": {
+		"variants": {
+			"layout": "picture",
+			"tone": "muted"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:ac-tide-2",
+				"alt": "Gulls over the chalk cliffs"
+			},
+			"heading": "Strata",
+			"eyebrow": "Tide Lines",
+			"lead": "",
+			"caption": "Gouache and linocut on paper, 28 × 60 cm."
+		},
+		"overrides": {
+			"figure": {
+				"base": {
+					"var:height": 36
+				}
+			}
+		}
+	},
+	"large-print": {
+		"variants": {
+			"layout": "picture"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:ac-tide-1",
+				"alt": "Waders on a wide sweep of sand"
+			},
+			"heading": "Tide Lines",
+			"lead": "A series of prints made on the walk between the beach and the studio."
+		},
+		"overrides": {
+			"figure": {
+				"base": {
+					"var:height": 78
+				}
+			}
+		}
+	},
+	"stacked": {
+		"variants": {
+			"layout": "stack"
+		},
+		"props": {
+			"showBreadcrumbs": true,
+			"eyebrow": "Renovations and additions · Northumberland and the Scottish Borders",
+			"heading": "A house, a small print workshop and a winter garden on a narrow plot above the harbour",
+			"lead": "The house faces the water. A path along its west wall gives the workshop an entrance of its own. Between them, the winter garden catches the last of the afternoon sun.",
+			"showRule": false
+		}
+	},
+	"missing-picture": {
+		"variants": {
+			"layout": "picture"
+		},
+		"props": {
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"caption": "Court House, the new garden room seen from the lawn.",
+			"eyebrow": "Renovations",
+			"heading": "Court House",
+			"lead": "A glazed room brings daylight back into the centre of a narrow terrace."
+		}
+	},
+	"title-after-switch": {
+		"variants": {
+			"layout": "default"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:ar-court-1",
+				"alt": "A glazed courtyard extension opening onto a brick terrace"
+			},
+			"caption": "Court House, the new garden room seen from the lawn.",
+			"eyebrow": "Renovations",
+			"heading": "Court House",
+			"lead": "A glazed room brings daylight back into the centre of a narrow terrace."
+		}
+	},
+	"plate-only": {
+		"variants": {
+			"layout": "picture"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:ar-court-1",
+				"alt": "A glazed courtyard extension opening onto a brick terrace"
+			},
+			"caption": "Court House, the new garden room seen from the lawn.",
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
+	},
+	"rtl-plate": {
+		"lang": "ar",
+		"variants": {
+			"layout": "picture",
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "بيت الفناء",
+			"lead": "غرفة زجاجية تطل على الحديقة وتعيد ضوء النهار إلى قلب البيت.",
+			"image": {
+				"assetId": "@media:ar-court-1",
+				"alt": "غرفة زجاجية تطل على حديقة"
+			},
+			"caption": "واجهة الحديقة بعد انتهاء العمل.",
+			"imageFit": "crop",
+			"showBreadcrumbs": true
+		}
+	},
+	"long-credit": {
+		"variants": {
+			"layout": "picture"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:ar-court-1",
+				"alt": "A glazed courtyard extension opening onto a brick terrace"
+			},
+			"caption": "A first look from the garden, photographed just before the afternoon rain. The bricks in the foreground came from the kitchen wall. The joinery, the oak bench and the shutters were made in the yard next door.",
+			"eyebrow": "Renovations",
+			"heading": "Court House",
+			"lead": "A glazed room brings daylight back into the centre of a narrow terrace."
+		}
+	},
+	"cleared": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "",
+			"lead": ""
 		}
 	}
 }

@@ -1,7 +1,7 @@
 {
 	"componentId": "block.stat",
 	"contractVersion": 1,
-	"name": "Stat card",
+	"name": "Practical figure",
 	"description": "One large figure in the display face with an optional unit, a short label above it and a footnote for its source or date. On the page with no card; soft and dark tones set it on a ground. A block: it goes inside a column, a grid cell or a component’s slot.",
 	"category": "social-proof",
 	"tags": [
@@ -21,12 +21,15 @@
 			"type": "string",
 			"label": "Value",
 			"default": "50",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"description": "The figure to show. Clearing it hides the block, including its unit and note.",
+			"maxLength": 32
 		},
 		"unit": {
 			"type": "string",
 			"label": "Unit",
-			"default": "minutes"
+			"default": "minutes",
+			"maxLength": 64
 		},
 		"label": {
 			"type": "string",
@@ -210,7 +213,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Card"
+					"label": "Plain"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -241,5 +244,22 @@
 				"footnote": "Small groups, so everyone is seen."
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"label": {
+			"has": [
+				"value"
+			]
+		},
+		"unit": {
+			"has": [
+				"value"
+			]
+		},
+		"footnote": {
+			"has": [
+				"value"
+			]
+		}
+	}
 }

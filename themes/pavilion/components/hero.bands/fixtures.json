@@ -6,12 +6,12 @@
 			"primaryLabel": "See the programmes",
 			"primaryLink": {
 				"type": "url",
-				"target": "https://example.com/a"
+				"target": "https://example.org/programmes"
 			},
 			"secondaryLabel": "This week’s times",
 			"secondaryLink": {
 				"type": "url",
-				"target": "https://example.com/a"
+				"target": "https://example.org/this-week"
 			},
 			"bands": [
 				{
@@ -25,7 +25,7 @@
 					},
 					"link": {
 						"type": "url",
-						"target": "https://example.com/a"
+						"target": "https://example.org/garden"
 					}
 				},
 				{
@@ -39,7 +39,7 @@
 					},
 					"link": {
 						"type": "url",
-						"target": "https://example.com/b"
+						"target": "https://example.org/meals"
 					}
 				},
 				{
@@ -53,7 +53,7 @@
 					},
 					"link": {
 						"type": "url",
-						"target": "https://example.com/c"
+						"target": "https://example.org/repair"
 					}
 				}
 			]
@@ -62,7 +62,7 @@
 	"long-copy": {
 		"props": {
 			"eyebrow": "Community charity",
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"heading": "What we grow, cook and repair together at Millbrook Community Hall",
 			"primaryLabel": "See the programmes",
 			"primaryLink": {
 				"type": "url",
@@ -71,7 +71,7 @@
 			"secondaryLabel": "This week’s times",
 			"secondaryLink": {
 				"type": "url",
-				"target": "https://example.com/a"
+				"target": "https://example.org/this-week"
 			},
 			"bands": [
 				{
@@ -145,7 +145,7 @@
 					}
 				}
 			],
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give."
+			"lead": "Choose a morning on the allotment, a meal with neighbours or an evening at the repair bench. Our volunteers can help you find the right group before you visit."
 		}
 	},
 	"bands-only": {
@@ -195,7 +195,7 @@
 			"secondaryLabel": "This week’s times",
 			"secondaryLink": {
 				"type": "url",
-				"target": "https://example.com/a"
+				"target": "https://example.org/this-week"
 			},
 			"bands": [
 				{
@@ -291,7 +291,7 @@
 			"secondaryLabel": "This week’s times",
 			"secondaryLink": {
 				"type": "url",
-				"target": "https://example.com/a"
+				"target": "https://example.org/this-week"
 			},
 			"bands": [
 				{
@@ -387,7 +387,7 @@
 			"secondaryLabel": "This week’s times",
 			"secondaryLink": {
 				"type": "url",
-				"target": "https://example.com/a"
+				"target": "https://example.org/this-week"
 			},
 			"bands": [
 				{
@@ -455,7 +455,7 @@
 			"secondaryLabel": "This week’s times",
 			"secondaryLink": {
 				"type": "url",
-				"target": "https://example.com/a"
+				"target": "https://example.org/this-week"
 			},
 			"bands": [
 				{
@@ -523,7 +523,7 @@
 			"secondaryLabel": "This week’s times",
 			"secondaryLink": {
 				"type": "url",
-				"target": "https://example.com/a"
+				"target": "https://example.org/this-week"
 			},
 			"bands": [
 				{
@@ -641,6 +641,345 @@
 				"base": {
 					"minHeight": "240px"
 				}
+			}
+		}
+	},
+	"one-programme": {
+		"props": {
+			"eyebrow": "Community charity",
+			"heading": "Join your neighbours at Millbrook Community Hall",
+			"primaryLabel": "See the programmes",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.org/programmes"
+			},
+			"secondaryLabel": "This week’s times",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.org/this-week"
+			},
+			"bands": [
+				{
+					"id": "item-1",
+					"title": "Grow food",
+					"day": "Saturday",
+					"time": "10:00 to 13:00",
+					"image": {
+						"assetId": "@media:charity-garden",
+						"alt": "A raised bed of young lettuces"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.org/garden"
+					}
+				}
+			]
+		}
+	},
+	"words-only": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "Community charity",
+			"heading": "Join your neighbours at Millbrook Community Hall",
+			"primaryLabel": "See the programmes",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.org/programmes"
+			},
+			"secondaryLabel": "This week’s times",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.org/this-week"
+			},
+			"bands": [
+				{
+					"id": "item-1",
+					"title": "Grow food",
+					"day": "Saturday",
+					"time": "10:00 to 13:00",
+					"image": {
+						"assetId": "@media:charity-garden",
+						"alt": "A raised bed of young lettuces"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.org/garden"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Share meals",
+					"day": "Wednesday",
+					"time": "12:00 to 14:00",
+					"image": {
+						"assetId": "@media:charity-meal",
+						"alt": "Neighbours at a long table"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.org/meals"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Fix things",
+					"day": "Thursday",
+					"time": "18:00 to 20:30",
+					"image": {
+						"assetId": "@media:charity-repair",
+						"alt": "A toaster being repaired"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.org/repair"
+					}
+				}
+			],
+			"showPictures": false
+		}
+	},
+	"mixed-photos": {
+		"variants": {
+			"tone": "page"
+		},
+		"props": {
+			"eyebrow": "Community charity",
+			"heading": "Join your neighbours at Millbrook Community Hall",
+			"primaryLabel": "See the programmes",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.org/programmes"
+			},
+			"secondaryLabel": "This week’s times",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.org/this-week"
+			},
+			"bands": [
+				{
+					"id": "item-1",
+					"title": "Grow food",
+					"day": "Saturday",
+					"time": "10:00 to 13:00",
+					"image": {
+						"assetId": "@media:charity-garden",
+						"alt": "A raised bed of young lettuces"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.org/garden"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Share meals",
+					"day": "Wednesday",
+					"time": "12:00 to 14:00",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.org/meals"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Fix things",
+					"day": "Thursday",
+					"time": "18:00 to 20:30",
+					"image": {
+						"assetId": "@media:charity-repair",
+						"alt": "A toaster being repaired"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.org/repair"
+					}
+				}
+			]
+		}
+	},
+	"pictures-only": {
+		"props": {
+			"heading": "",
+			"bands": [
+				{
+					"id": "item-1",
+					"title": "",
+					"day": "",
+					"time": "",
+					"image": {
+						"assetId": "@media:charity-garden",
+						"alt": "A raised bed of young lettuces"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.org/garden"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "",
+					"day": "",
+					"time": "",
+					"image": {
+						"assetId": "@media:charity-meal",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.org/meals"
+					}
+				}
+			]
+		}
+	},
+	"schedule-only": {
+		"variants": {
+			"tone": "surface"
+		},
+		"props": {
+			"heading": "Weekly opening times",
+			"bands": [
+				{
+					"id": "a",
+					"day": "Wednesday",
+					"time": "10:00 to 14:00",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "b",
+					"day": "Saturday",
+					"time": "10:00 to 13:00",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"rtl-week": {
+		"lang": "ar",
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "هذا الأسبوع في قاعة الحي",
+			"primaryLabel": "البرامج",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.org/programmes"
+			},
+			"secondaryLabel": "المواعيد",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.org/week"
+			},
+			"bands": [
+				{
+					"id": "item-1",
+					"title": "الحديقة",
+					"day": "السبت",
+					"time": "١٠:٠٠ – ١٣:٠٠",
+					"image": {
+						"assetId": "@media:charity-garden",
+						"alt": "زراعة الخس"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.org/garden"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "الغداء",
+					"day": "الأربعاء",
+					"time": "12:00 – 14:00",
+					"image": {
+						"assetId": "@media:charity-meal",
+						"alt": "غداء جماعي"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.org/meals"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "الإصلاح",
+					"day": "الخميس",
+					"time": "18:00 to 20:30",
+					"image": {
+						"assetId": "@media:charity-repair",
+						"alt": "أدوات لإصلاح المحمصة"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.org/repair"
+					}
+				}
+			]
+		}
+	},
+	"no-heading": {
+		"props": {
+			"heading": "",
+			"lead": "Call the hall to ask about this week’s sessions.",
+			"secondaryLabel": "Email Open Hands",
+			"secondaryLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			},
+			"primaryLabel": "Missing destination",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"cleared": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"bands": [
+				{
+					"id": "empty",
+					"title": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"day": "",
+					"time": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/visit"
+					}
+				}
+			],
+			"secondaryLabel": "Programme",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
 			}
 		}
 	}

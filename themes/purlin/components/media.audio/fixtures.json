@@ -50,7 +50,8 @@
 						]
 					]
 				}
-			]
+			],
+			"headingLevel": "h1"
 		}
 	},
 	"recording": {
@@ -121,6 +122,175 @@
 					"var:introShare": 6
 				}
 			}
+		}
+	},
+	"with-intro": {
+		"props": {
+			"title": "How we plan the visit",
+			"artist": "The workshop team",
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Please have the model number ready when you call. If the plate is hard to reach, a photo of the front will do."
+						}
+					]
+				}
+			],
+			"eyebrow": "Before the visit",
+			"heading": "Plan your visit",
+			"lead": "We’re just behind the timber yard. Look for the green door next to the loading bay."
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "split"
+		}
+	},
+	"stacked": {
+		"props": {
+			"title": "",
+			"artist": "The workshop team",
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Please have the model number ready when you call. If the plate is hard to reach, a photo of the front will do."
+						}
+					]
+				}
+			],
+			"heading": "How we plan the visit",
+			"lead": ""
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "stacked"
+		}
+	},
+	"no-intro": {
+		"props": {
+			"title": "How we plan the visit",
+			"artist": "The workshop team",
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Please have the model number ready when you call. If the plate is hard to reach, a photo of the front will do."
+						}
+					]
+				}
+			],
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "split"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"title": "الورشة",
+			"artist": "فريق الصيانة",
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "يرجى الاتصال بنا لتحديد الموعد."
+						}
+					]
+				}
+			],
+			"heading": "زيارة الورشة",
+			"lead": "عند وصولك اتصل بنا لمقابلتك عند الباب الرئيسي.",
+			"eyebrow": "المدخل",
+			"transcriptLabel": "النص المكتوب"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"open": {
+		"props": {
+			"title": "How we plan the visit",
+			"artist": "The workshop team",
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Please have the model number ready when you call. If the plate is hard to reach, a photo of the front will do."
+						}
+					]
+				}
+			],
+			"openTranscript": true,
+			"showDownload": true
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"transcript-only": {
+		"props": {
+			"title": "First visit",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Please have the model number ready when you call. If the plate is hard to reach, a photo of the front will do."
+						}
+					]
+				}
+			],
+			"transcriptLabel": "How to prepare"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"no-details": {
+		"props": {
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"title": "",
+			"artist": "",
+			"heading": ""
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"no-audio": {
+		"props": {
+			"title": "A title on its own",
+			"artist": "Workshop crew"
+		},
+		"variants": {
+			"tone": "inverse"
 		}
 	}
 }

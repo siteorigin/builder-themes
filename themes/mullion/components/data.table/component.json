@@ -2,7 +2,7 @@
 	"componentId": "data.table",
 	"contractVersion": 1,
 	"name": "Data table",
-	"description": "A table with named columns shown as ruled rows: timetables, schedules, opening hours, price lists and side-by-side comparisons. Every cell keeps its column header, and a wide table scrolls sideways on a phone.",
+	"description": "A ruled table with optional group headings. Pin the first column to keep row names in view as visitors scroll. Use for print sizes, prices, opening hours or a programme.",
 	"category": "content",
 	"tags": [
 		"table",
@@ -23,11 +23,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
+			"maxLength": 80,
 			"default": ""
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
+			"maxLength": 144,
 			"default": "Print sizes and prices",
 			"sampleDefault": true
 		},
@@ -66,12 +68,14 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
+			"maxLength": 440,
 			"default": "",
 			"multiline": true
 		},
 		"caption": {
 			"type": "string",
 			"label": "Caption",
+			"maxLength": 300,
 			"default": "Archival prints, signed and numbered",
 			"description": "A short title for the table, read out before it. It also names the table’s scrolling area.",
 			"sampleDefault": true
@@ -208,8 +212,9 @@
 		},
 		"rowHeaders": {
 			"type": "boolean",
-			"label": "Use the first column as row headings",
-			"default": true
+			"label": "Keep row headings in view",
+			"default": true,
+			"description": "Use the first column to name each row for screen readers and pin it beside the values as the table scrolls."
 		}
 	},
 	"parts": {
@@ -240,6 +245,15 @@
 				"rowGap"
 			]
 		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -258,10 +272,31 @@
 				"maxWidth"
 			]
 		},
+		"table": {
+			"nodeId": "table",
+			"label": "Table",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"border"
+			]
+		},
+		"groupHead": {
+			"nodeId": "groupHead",
+			"label": "Group heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
 		"columnHead": {
 			"nodeId": "columnHead",
 			"label": "Column heading",
 			"styleControls": [
+				"textStyle",
+				"color",
 				"paddingBlock",
 				"paddingInline"
 			]
@@ -270,6 +305,8 @@
 			"nodeId": "rowHead",
 			"label": "Row heading",
 			"styleControls": [
+				"textStyle",
+				"color",
 				"paddingBlock",
 				"paddingInline"
 			]
@@ -278,6 +315,8 @@
 			"nodeId": "cell",
 			"label": "Cell",
 			"styleControls": [
+				"textStyle",
+				"color",
 				"paddingBlock",
 				"paddingInline"
 			]
@@ -290,13 +329,26 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"density": {
+			"label": "Density",
+			"prop": "variant_density",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Standard"
+				},
+				"compact": {
+					"label": "Compact"
 				}
 			}
 		}

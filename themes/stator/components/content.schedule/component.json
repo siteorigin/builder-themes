@@ -2,7 +2,7 @@
 	"componentId": "content.schedule",
 	"contractVersion": 1,
 	"name": "Schedule",
-	"description": "A running order as ruled rows: each day's name in a rail at the start, and rows that read time, title, details and place, in the order the author sets. Use for live sessions, webinars, event programmes or a release calendar.",
+	"description": "A running order grouped by day, with times, places and optional booking links. Show the full schedule or let readers choose a day. Useful for webinars, demos and workshops.",
 	"category": "content",
 	"tags": [
 		"schedule",
@@ -10,7 +10,9 @@
 		"programme",
 		"sessions",
 		"webinars",
-		"timetable"
+		"timetable",
+		"workshop",
+		"booking"
 	],
 	"icon": "calendar-clock",
 	"properties": {
@@ -68,6 +70,53 @@
 			"group": "Text",
 			"sampleDefault": true
 		},
+		"zoneNote": {
+			"type": "string",
+			"label": "Time zone or schedule note",
+			"description": "Shown once above the sessions. For example, “All times are in London time (UTC+1).”",
+			"default": "",
+			"maxLength": 240,
+			"group": "Text"
+		},
+		"pinDays": {
+			"type": "boolean",
+			"label": "Keep day headings in view",
+			"description": "On taller desktops the day stays beside its sessions as the reader scrolls.",
+			"default": true,
+			"group": "Days"
+		},
+		"filterLabel": {
+			"type": "string",
+			"label": "Day filter label",
+			"default": "Choose a day",
+			"maxLength": 100,
+			"group": "Days",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "filter"
+					}
+				}
+			]
+		},
+		"allLabel": {
+			"type": "string",
+			"label": "All days label",
+			"default": "All days",
+			"maxLength": 60,
+			"group": "Days",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "filter"
+					}
+				}
+			]
+		},
 		"items": {
 			"type": "list",
 			"label": "Items",
@@ -90,7 +139,7 @@
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "Session title",
+					"default": "Review a task",
 					"required": true,
 					"sampleDefault": true
 				},
@@ -105,6 +154,20 @@
 					"label": "Place",
 					"default": "",
 					"description": "Where it happens, such as a room or a stage. Leave it empty to show none."
+				},
+				"linkLabel": {
+					"type": "string",
+					"label": "Session link label",
+					"default": "",
+					"maxLength": 100
+				},
+				"link": {
+					"type": "link",
+					"label": "Session link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			},
 			"default": [
@@ -114,7 +177,12 @@
 					"time": "10:00–10:30",
 					"title": "Getting started with plans",
 					"details": "Create a plan, add tasks and invite your team.",
-					"place": "Online"
+					"place": "Online",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-2",
@@ -122,7 +190,12 @@
 					"time": "14:00–14:30",
 					"title": "Reviews and handovers",
 					"details": "Ask for a review, hand a task over and keep the notes with it.",
-					"place": "Online"
+					"place": "Online",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-3",
@@ -130,7 +203,12 @@
 					"time": "10:00–10:30",
 					"title": "The timeline view",
 					"details": "Read a plan as dates, and move a deadline without breaking the rest.",
-					"place": "Online"
+					"place": "Online",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-4",
@@ -138,7 +216,12 @@
 					"time": "14:00–14:30",
 					"title": "Exports and history",
 					"details": "Export a plan or its history for anyone who needs the record.",
-					"place": "Online"
+					"place": "Online",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			],
 			"max": 80,
@@ -149,7 +232,8 @@
 			"type": "string",
 			"label": "Action label",
 			"default": "",
-			"group": "Action"
+			"group": "Action",
+			"maxLength": 100
 		},
 		"actionLink": {
 			"type": "link",
@@ -165,10 +249,12 @@
 		"eyebrow",
 		"heading",
 		"lead",
+		"zoneNote",
 		"items.time",
 		"items.title",
 		"items.details",
 		"items.place",
+		"items.linkLabel",
 		"actionLabel"
 	],
 	"outline": {
@@ -185,9 +271,30 @@
 					"children": [
 						{
 							"kind": "element",
-							"id": "md-body",
+							"id": "days",
 							"tag": "div",
 							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-sessions",
+									"list": "items",
+									"children": [
+										{
+											"kind": "link",
+											"id": "sessionLink",
+											"link": {
+												"$item": "link"
+											},
+											"label": {
+												"$item": "linkLabel"
+											},
+											"appearance": "text",
+											"when": {
+												"$item": "linkLabel"
+											}
+										}
+									]
+								},
 								{
 									"kind": "link",
 									"id": "action",
@@ -369,6 +476,30 @@
 							"label": "Wide day heading"
 						}
 					]
+				},
+				"density": {
+					"kind": "number",
+					"css": "--schedule-spacing",
+					"label": "Session spacing",
+					"description": "Space around each session as a percentage of the normal inset.",
+					"min": 50,
+					"max": 175,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 60,
+							"label": "Compact"
+						},
+						{
+							"value": 100,
+							"label": "Standard"
+						},
+						{
+							"value": 150,
+							"label": "Open"
+						}
+					]
 				}
 			}
 		},
@@ -385,6 +516,38 @@
 			"label": "Session details",
 			"styleControls": [
 				"maxWidth"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"zoneNote": {
+			"nodeId": "zoneNote",
+			"label": "Schedule note",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"sessionLink": {
+			"nodeId": "sessionLink",
+			"label": "Session link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"place": {
+			"nodeId": "place",
+			"label": "Session location",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		}
 	},
@@ -404,6 +567,19 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Full schedule"
+				},
+				"filter": {
+					"label": "Filter by day"
+				}
+			}
 		}
 	},
 	"handles": [
@@ -419,5 +595,17 @@
 			"of": 12,
 			"sizing": "space"
 		}
-	]
+	],
+	"shownWhen": {
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		},
+		"items.linkLabel": {
+			"has": [
+				"items.link"
+			]
+		}
+	}
 }

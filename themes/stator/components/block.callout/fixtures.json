@@ -86,5 +86,152 @@
 				"target": "https://example.com/x"
 			}
 		}
+	},
+	"primary": {
+		"props": {
+			"actionLabel": "How reviews work",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/reviews"
+			}
+		},
+		"variants": {
+			"layout": "default"
+		}
+	},
+	"side": {
+		"props": {
+			"actionLabel": "How reviews work",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/reviews"
+			},
+			"actionStyle": "secondary"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "beside"
+		}
+	},
+	"secondary": {
+		"props": {
+			"actionLabel": "How reviews work",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/reviews"
+			},
+			"actionStyle": "secondary",
+			"icon": ""
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"text-link": {
+		"props": {
+			"actionLabel": "How reviews work",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/reviews"
+			},
+			"actionStyle": "text"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "beside"
+		}
+	},
+	"action-only": {
+		"props": {
+			"actionLabel": "How reviews work",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/reviews"
+			},
+			"actionStyle": "text",
+			"icon": "",
+			"eyebrow": "",
+			"heading": "",
+			"text": ""
+		},
+		"variants": {
+			"layout": "beside"
+		}
+	},
+	"no-link": {
+		"props": {
+			"actionLabel": "Read more",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"empty-note": {
+		"props": {
+			"heading": "",
+			"text": "",
+			"actionLabel": "Read more",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"long-action": {
+		"props": {
+			"eyebrow": "Short label",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"actionLabel": "SeeAllTheChangesToTheEngineeringReviewWorkflowAndReleaseProcess",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/reviews"
+			}
+		},
+		"variants": {
+			"layout": "beside",
+			"tone": "muted"
+		}
+	},
+	"narrow": {
+		"props": {
+			"actionLabel": "Open review settings",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/reviews"
+			}
+		},
+		"variants": {
+			"layout": "beside"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"maxWidth": "16rem"
+				}
+			}
+		}
+	},
+	"rtl-action": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "ملاحظة",
+			"heading": "تبقى المراجعات مع المهمة",
+			"text": "تحفظ التعليقات على المهمة نفسها.",
+			"actionLabel": "دليل المراجعة",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/reviews"
+			},
+			"actionStyle": "secondary"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "beside"
+		}
 	}
 }

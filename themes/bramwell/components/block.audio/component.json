@@ -2,7 +2,7 @@
 	"componentId": "block.audio",
 	"contractVersion": 1,
 	"name": "Compact audio",
-	"description": "One recording in the browser’s own audio player, set as a ruled row with its title, a byline, an optional transcript and an optional download link. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "A recording with title, byline and expandable transcript. Offer a download for a file from the library.",
 	"category": "media",
 	"tags": [
 		"audio",
@@ -30,7 +30,7 @@
 		"title": {
 			"type": "string",
 			"label": "Title",
-			"default": "Episode 3: Reading your management accounts",
+			"default": "Episode 3. Reading the monthly accounts",
 			"maxLength": 200,
 			"description": "What the recording is, such as “Episode 3: Reading your management accounts”. Screen readers name the player with it.",
 			"sampleDefault": true
@@ -38,7 +38,7 @@
 		"artist": {
 			"type": "string",
 			"label": "Artist or subtitle",
-			"default": "Northline Advisory, 14 minutes",
+			"default": "Northline Advisory · 14 minutes",
 			"maxLength": 200,
 			"description": "Who made it, or a line about it, such as the show’s or the album’s name.",
 			"sampleDefault": true
@@ -56,11 +56,11 @@
 			"label": "Transcript",
 			"default": [],
 			"codeForm": "blocks",
-			"description": "What is said in the recording, for visitors who can’t listen or would rather read. It opens under the player."
+			"description": "Write out what is said in the recording. Visitors can read it below the player. It opens automatically when there is no audio."
 		},
 		"transcriptLabel": {
 			"type": "string",
-			"label": "Transcript button",
+			"label": "Transcript label",
 			"default": "Transcript",
 			"maxLength": 60
 		},
@@ -72,12 +72,28 @@
 		},
 		"downloadLabel": {
 			"type": "string",
-			"label": "Download link",
+			"label": "Download label",
 			"default": "Download",
-			"maxLength": 60
+			"maxLength": 60,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showDownload",
+						"equals": true
+					}
+				}
+			]
+		},
+		"transcriptOpen": {
+			"type": "boolean",
+			"label": "Open transcript initially",
+			"default": false,
+			"description": "Show the transcript in full when the page loads."
 		}
 	},
 	"copyFields": [
+		"title",
 		"artist",
 		"transcript"
 	],
@@ -153,10 +169,13 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Plain"
+					"label": "Inherit"
 				},
 				"card": {
 					"label": "Card"
+				},
+				"muted": {
+					"label": "Soft background"
 				},
 				"inverse": {
 					"label": "Dark"
@@ -199,5 +218,149 @@
 				"tone": "card"
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"transcriptLabel": {
+			"has": [
+				"transcript"
+			]
+		}
+	},
+	"paint": {
+		"tag": "figure",
+		"classes": [
+			"audio-block"
+		],
+		"part": "root",
+		"rules": {
+			"tone-card": {
+				"background": {
+					"token": "color.surface"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "p",
+				"classes": [
+					"audio-block__title"
+				],
+				"part": "title",
+				"rules": {
+					"base": {
+						"textStyle": "text.body"
+					}
+				},
+				"text": {
+					"prop": "title"
+				}
+			},
+			{
+				"tag": "p",
+				"classes": [
+					"audio-block__artist"
+				],
+				"part": "artist",
+				"rules": {
+					"base": {
+						"textStyle": "text.small"
+					}
+				},
+				"text": {
+					"prop": "artist"
+				}
+			},
+			{
+				"tag": "span",
+				"classes": [
+					"audio-block__summary"
+				],
+				"part": "transcriptLabel",
+				"rules": {
+					"base": {
+						"textStyle": "text.body"
+					}
+				},
+				"text": {
+					"prop": "transcriptLabel"
+				}
+			},
+			{
+				"tag": "div",
+				"classes": [
+					"audio-block__transcript-text"
+				],
+				"part": "transcript",
+				"rules": {
+					"base": {
+						"textStyle": "text.small"
+					}
+				},
+				"text": {
+					"prop": "transcript",
+					"rich": true
+				}
+			}
+		]
+	},
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "figure",
+			"children": [
+				{
+					"kind": "text",
+					"id": "title",
+					"tag": "p",
+					"text": {
+						"$prop": "title"
+					},
+					"when": {
+						"$prop": "title"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "artist",
+					"tag": "p",
+					"text": {
+						"$prop": "artist"
+					},
+					"when": {
+						"$prop": "artist"
+					}
+				},
+				{
+					"kind": "rich",
+					"id": "transcript",
+					"text": {
+						"$prop": "transcript"
+					},
+					"when": {
+						"$prop": "transcript"
+					}
+				}
+			]
+		}
+	}
 }

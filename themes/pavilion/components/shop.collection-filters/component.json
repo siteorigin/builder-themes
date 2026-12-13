@@ -2,7 +2,7 @@
 	"componentId": "shop.collection-filters",
 	"contractVersion": 1,
 	"name": "Collection filters",
-	"description": "Sorting and Shopify’s own filters, with their counts, for the Product grid section it is in.",
+	"description": "Offer the collection’s sort order and filters above a Product grid. Group them across the page or stack them in a narrow column.",
 	"category": "commerce",
 	"tags": [
 		"shop",
@@ -25,6 +25,13 @@
 			"type": "boolean",
 			"label": "Show filters",
 			"default": true
+		},
+		"summaryLabel": {
+			"type": "string",
+			"label": "Disclosure label",
+			"default": "",
+			"description": "Add a label to tuck the controls into a disclosure. Leave it blank to show them immediately.",
+			"maxLength": 72
 		}
 	},
 	"parts": {
@@ -92,6 +99,30 @@
 				"paddingInline",
 				"minHeight"
 			]
+		},
+		"summary": {
+			"nodeId": "summary",
+			"label": "Disclosure label",
+			"styleControls": [
+				"color",
+				"textStyle",
+				"paddingBlock"
+			]
+		}
+	},
+	"variantAxes": {
+		"layout": {
+			"label": "Filter groups",
+			"prop": "variant_layout",
+			"default": "across",
+			"options": {
+				"across": {
+					"label": "Across"
+				},
+				"stacked": {
+					"label": "Stacked"
+				}
+			}
 		}
 	}
 }

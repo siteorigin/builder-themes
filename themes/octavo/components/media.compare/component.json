@@ -1,0 +1,866 @@
+{
+	"componentId": "media.compare",
+	"contractVersion": 1,
+	"name": "Picture comparison",
+	"description": "Set two illustrations side by side or slide a rule across a single frame. Use matching views for the slider. A single picture keeps its own caption. Both pictures print in full.",
+	"category": "media",
+	"tags": [
+		"comparison",
+		"photos",
+		"reveal",
+		"switch",
+		"before",
+		"after",
+		"study",
+		"illustration",
+		"slider",
+		"gallery",
+		"proof",
+		"before and after",
+		"side by side"
+	],
+	"icon": "columns-2",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Kicker",
+			"default": "Field notes",
+			"sampleDefault": true,
+			"maxLength": 72
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Look once. Look again.",
+			"sampleDefault": true,
+			"maxLength": 180
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Deck",
+			"default": "The shelter as it was drawn and as the neighbours use it.",
+			"sampleDefault": true,
+			"multiline": true,
+			"maxLength": 440
+		},
+		"first": {
+			"type": "image",
+			"label": "First picture",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"group": "First picture",
+			"description": "Choose two views taken from the same spot, or set them side by side."
+		},
+		"firstLabel": {
+			"type": "string",
+			"label": "Label",
+			"default": "Before",
+			"group": "First picture",
+			"maxLength": 66
+		},
+		"firstCaption": {
+			"type": "string",
+			"label": "Caption",
+			"default": "",
+			"group": "First picture",
+			"multiline": true,
+			"maxLength": 440
+		},
+		"firstGround": {
+			"type": "token",
+			"label": "Paper behind the picture",
+			"default": {
+				"token": "color.surface"
+			},
+			"tokenGroup": "color",
+			"group": "First picture",
+			"description": "Shows through a cut-out or around a whole picture."
+		},
+		"second": {
+			"type": "image",
+			"label": "Second picture",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"group": "Second picture"
+		},
+		"secondLabel": {
+			"type": "string",
+			"label": "Label",
+			"default": "After",
+			"group": "Second picture",
+			"maxLength": 66
+		},
+		"secondCaption": {
+			"type": "string",
+			"label": "Caption",
+			"default": "",
+			"group": "Second picture",
+			"multiline": true,
+			"maxLength": 440
+		},
+		"secondGround": {
+			"type": "token",
+			"label": "Paper behind the picture",
+			"default": {
+				"token": "color.surface-alt"
+			},
+			"tokenGroup": "color",
+			"group": "Second picture",
+			"description": "Shows through a cut-out or around a whole picture."
+		},
+		"imageShape": {
+			"type": "enum",
+			"label": "Frame shape",
+			"default": "landscape",
+			"options": [
+				{
+					"value": "landscape",
+					"label": "Landscape (3:2)"
+				},
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "portrait",
+					"label": "Portrait (4:5)"
+				},
+				{
+					"value": "wide",
+					"label": "Widescreen (16:9)"
+				},
+				{
+					"value": "panorama",
+					"label": "Panorama (7:3)"
+				}
+			],
+			"group": "Frame",
+			"description": "Both pictures use the same frame to keep the two views aligned."
+		},
+		"showWholeImages": {
+			"type": "boolean",
+			"label": "Show whole pictures",
+			"default": true,
+			"group": "Frame",
+			"description": "Turn off to fill each frame, cropping the edges of a picture if needed."
+		},
+		"start": {
+			"type": "number",
+			"label": "First picture visible (%)",
+			"default": 50,
+			"min": 0,
+			"max": 100,
+			"step": 1,
+			"group": "Slider",
+			"description": "Where the dividing rule starts, measured from the side where reading begins.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "reveal"
+					}
+				}
+			]
+		},
+		"sliderLabel": {
+			"type": "string",
+			"label": "Slider label",
+			"default": "Compare the pictures",
+			"group": "Slider",
+			"description": "Read by screen readers.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "reveal"
+					}
+				}
+			],
+			"maxLength": 114
+		},
+		"showButtons": {
+			"type": "boolean",
+			"label": "One-tap choices",
+			"default": true,
+			"group": "Slider",
+			"description": "Let readers see either picture or return to both without dragging the rule.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "reveal"
+					}
+				}
+			]
+		},
+		"bothLabel": {
+			"type": "string",
+			"label": "Middle button",
+			"default": "Both",
+			"group": "Slider",
+			"description": "Returns to the starting view. If it begins at an edge, returns to the middle.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "spread"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "showButtons",
+						"equals": false
+					}
+				}
+			],
+			"maxLength": 54
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Link label",
+			"default": "",
+			"group": "Link",
+			"maxLength": 82
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Destination",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Link"
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"first",
+		"firstLabel",
+		"firstCaption",
+		"second",
+		"secondLabel",
+		"secondCaption",
+		"actionLabel"
+	],
+	"shownWhen": {
+		"firstLabel": {
+			"has": [
+				"first"
+			]
+		},
+		"firstCaption": {
+			"has": [
+				"first"
+			]
+		},
+		"secondLabel": {
+			"has": [
+				"second"
+			]
+		},
+		"secondCaption": {
+			"has": [
+				"second"
+			]
+		},
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		}
+	},
+	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "reveal",
+			"options": {
+				"reveal": {
+					"label": "Reveal with a slider"
+				},
+				"spread": {
+					"label": "Facing pictures"
+				}
+			}
+		},
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"scale": {
+			"label": "Heading size",
+			"prop": "variant_scale",
+			"default": "section",
+			"options": {
+				"section": {
+					"label": "Section heading"
+				},
+				"opening": {
+					"label": "Page opening"
+				}
+			}
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"background",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Contents",
+			"styleControls": [
+				"rowGap",
+				"maxWidth"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Opening",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Kicker",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Deck",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"pair": {
+			"nodeId": "pair",
+			"label": "Pictures",
+			"styleControls": [
+				"rowGap"
+			],
+			"variables": {
+				"ruleWidth": {
+					"css": "--compare-rule",
+					"kind": "number",
+					"label": "Dividing rule",
+					"description": "Width of the line on each side of the division, in pixels.",
+					"min": 1,
+					"max": 5,
+					"step": 1,
+					"default": 2,
+					"presets": [
+						{
+							"value": 1,
+							"label": "Fine"
+						},
+						{
+							"value": 2,
+							"label": "Standard"
+						},
+						{
+							"value": 4,
+							"label": "Heavy"
+						}
+					]
+				}
+			}
+		},
+		"first": {
+			"nodeId": "first",
+			"label": "First picture",
+			"styleControls": [
+				"objectPosition"
+			]
+		},
+		"second": {
+			"nodeId": "second",
+			"label": "Second picture",
+			"styleControls": [
+				"objectPosition"
+			]
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Picture labels",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Captions",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Story link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"compare",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"compare__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"compare__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"compare__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"compare__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									},
+									"scale-opening": {
+										"textStyle": "text.h1"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"compare__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead"
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"compare__pair"
+						],
+						"part": "pair",
+						"children": [
+							{
+								"tag": "figure",
+								"classes": [
+									"compare__side"
+								],
+								"children": [
+									{
+										"tag": "figcaption",
+										"classes": [
+											"compare__note"
+										],
+										"children": [
+											{
+												"tag": "p",
+												"classes": [
+													"compare__label"
+												],
+												"part": "label",
+												"rules": {
+													"base": {
+														"textStyle": "text.eyebrow",
+														"color": {
+															"token": "color.brand"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.accent"
+														}
+													}
+												},
+												"text": {
+													"prop": "firstLabel"
+												}
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"compare__caption"
+												],
+												"part": "caption",
+												"rules": {
+													"base": {
+														"textStyle": "text.body"
+													}
+												},
+												"text": {
+													"prop": "firstCaption"
+												}
+											}
+										]
+									}
+								]
+							},
+							{
+								"tag": "figure",
+								"classes": [
+									"compare__side"
+								],
+								"children": [
+									{
+										"tag": "figcaption",
+										"classes": [
+											"compare__note"
+										],
+										"children": [
+											{
+												"tag": "p",
+												"classes": [
+													"compare__label"
+												],
+												"part": "label",
+												"rules": {
+													"base": {
+														"textStyle": "text.eyebrow",
+														"color": {
+															"token": "color.brand"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.accent"
+														}
+													}
+												},
+												"text": {
+													"prop": "secondLabel"
+												}
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"compare__caption"
+												],
+												"part": "caption",
+												"rules": {
+													"base": {
+														"textStyle": "text.body"
+													}
+												},
+												"text": {
+													"prop": "secondCaption"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"tag": "span",
+						"classes": [
+							"compare__action"
+						],
+						"part": "action",
+						"rules": {
+							"base": {
+								"textStyle": "text.eyebrow",
+								"color": {
+									"token": "color.brand"
+								}
+							},
+							"tone-inverse": {
+								"color": {
+									"token": "color.accent"
+								}
+							}
+						},
+						"text": {
+							"prop": "actionLabel"
+						}
+					}
+				]
+			}
+		]
+	},
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "eyebrow",
+					"tag": "p",
+					"text": {
+						"$prop": "eyebrow"
+					},
+					"when": {
+						"$prop": "eyebrow"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "lead",
+					"tag": "p",
+					"text": {
+						"$prop": "lead"
+					},
+					"when": {
+						"$prop": "lead"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "firstFigure",
+					"tag": "figure",
+					"children": [
+						{
+							"kind": "text",
+							"id": "firstLabel",
+							"tag": "p",
+							"text": {
+								"$prop": "firstLabel"
+							},
+							"when": {
+								"$prop": "firstLabel"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "firstCaption",
+							"tag": "figcaption",
+							"text": {
+								"$prop": "firstCaption"
+							},
+							"when": {
+								"$prop": "firstCaption"
+							}
+						}
+					],
+					"when": {
+						"$prop": "first"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "secondFigure",
+					"tag": "figure",
+					"children": [
+						{
+							"kind": "text",
+							"id": "secondLabel",
+							"tag": "p",
+							"text": {
+								"$prop": "secondLabel"
+							},
+							"when": {
+								"$prop": "secondLabel"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "secondCaption",
+							"tag": "figcaption",
+							"text": {
+								"$prop": "secondCaption"
+							},
+							"when": {
+								"$prop": "secondCaption"
+							}
+						}
+					],
+					"when": {
+						"$prop": "second"
+					}
+				},
+				{
+					"kind": "link",
+					"id": "action",
+					"label": {
+						"$prop": "actionLabel"
+					},
+					"link": {
+						"$prop": "actionLink"
+					},
+					"appearance": "text",
+					"when": {
+						"$prop": "actionLabel"
+					}
+				}
+			]
+		}
+	},
+	"examples": [
+		{
+			"description": "A drawing and a finished shelter seen from the same spot.",
+			"props": {
+				"heading": "The bench was a dotted line",
+				"firstLabel": "On paper",
+				"secondLabel": "On the street",
+				"start": 40
+			}
+		}
+	]
+}

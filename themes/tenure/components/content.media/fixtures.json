@@ -97,6 +97,9 @@
 	},
 	"empty": {
 		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"body": [],
 			"points": []
 		}
 	},
@@ -104,7 +107,7 @@
 		"props": {
 			"image": {
 				"assetId": "@media:meeting-table",
-				"alt": ""
+				"alt": "A round oak table with two chairs, a notebook and a carafe of water by a window onto trees"
 			},
 			"actionLabel": "See our fees",
 			"actionLink": {
@@ -115,15 +118,21 @@
 			"link": {
 				"type": "url",
 				"target": "https://example.com/plan"
-			}
+			},
+			"caption": "The meeting room at the practice."
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "default"
 		}
 	},
 	"picture-end-linen": {
 		"props": {
 			"image": {
 				"assetId": "@media:kitchen-table",
-				"alt": ""
-			}
+				"alt": "Two people at a kitchen table reading through papers over cups of tea"
+			},
+			"markers": "numbers"
 		},
 		"variants": {
 			"layout": "media-end",
@@ -134,7 +143,7 @@
 		"props": {
 			"image": {
 				"assetId": "@media:meeting-table",
-				"alt": ""
+				"alt": "A round oak table with two chairs, a notebook and a carafe of water by a window onto trees"
 			},
 			"actionLabel": "See our fees",
 			"actionLink": {
@@ -162,7 +171,7 @@
 		"props": {
 			"image": {
 				"assetId": "@media:meeting-table",
-				"alt": ""
+				"alt": "A round oak table with two chairs, a notebook and a carafe of water by a window onto trees"
 			},
 			"actionLabel": "See our fees",
 			"actionLink": {
@@ -184,6 +193,578 @@
 					"var:panelShare": 8
 				}
 			}
+		}
+	},
+	"spread": {
+		"props": {
+			"image": {
+				"assetId": "@media:valley-oak",
+				"alt": "An old oak tree above rolling farmland at golden hour, seen from a country lane"
+			},
+			"caption": "A view over the valley.",
+			"markers": "numbers",
+			"actionLabel": "Speak to a planner",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"linkLabel": "Our fees",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/fees"
+			}
+		},
+		"variants": {
+			"layout": "spread",
+			"tone": "muted"
+		}
+	},
+	"wide-spread": {
+		"props": {
+			"image": {
+				"assetId": "@media:four-mandates",
+				"alt": "Four cloth-bound volumes, each thicker than the last, between brass bookends on a dark wooden shelf with a pair of folded spectacles"
+			},
+			"caption": "Four mandates for one family.",
+			"showWhole": true,
+			"showMat": true,
+			"actionLabel": "Speak to a planner",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"linkLabel": "Our fees",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/fees"
+			}
+		},
+		"variants": {
+			"layout": "spread",
+			"tone": "sheet"
+		}
+	},
+	"deep-plaque": {
+		"props": {
+			"image": {
+				"assetId": "@media:valley-oak",
+				"alt": "An old oak tree above rolling farmland at golden hour, seen from a country lane"
+			},
+			"actionLabel": "Speak to a planner",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"linkLabel": "Our fees",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/fees"
+			}
+		},
+		"variants": {
+			"layout": "plaque-end",
+			"tone": "inverse"
+		}
+	},
+	"light-plaque": {
+		"props": {
+			"image": {
+				"assetId": "@media:valley-oak",
+				"alt": "An old oak tree above rolling farmland at golden hour, seen from a country lane"
+			},
+			"markers": "plain",
+			"actionLabel": "Speak to a planner",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"linkLabel": "Our fees",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/fees"
+			}
+		},
+		"variants": {
+			"layout": "plaque",
+			"tone": "sheet"
+		}
+	},
+	"narrow-print": {
+		"props": {
+			"image": {
+				"assetId": "@media:p-hannah-lowe",
+				"alt": "Portrait of Hannah Lowe"
+			},
+			"caption": "An adviser at the practice",
+			"showWhole": true,
+			"markers": "numbers",
+			"actionLabel": "Speak to a planner",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"linkLabel": "Our fees",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/fees"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:pictureShare": 4
+				}
+			}
+		},
+		"variants": {
+			"layout": "media-end",
+			"tone": "inverse"
+		}
+	},
+	"wide-print": {
+		"props": {
+			"image": {
+				"assetId": "@media:quarterly-letter",
+				"alt": "An open bound report, a letter, glasses and a pen in the light of a brass lamp on a dark stone table"
+			},
+			"caption": "A letter from the practice",
+			"showMat": false,
+			"points": [],
+			"actionLabel": "Speak to a planner",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"linkLabel": "Our fees",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/fees"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:pictureShare": 8
+				}
+			}
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "sheet"
+		}
+	},
+	"just-photo": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"body": [],
+			"points": [],
+			"image": {
+				"assetId": "@media:valley-oak",
+				"alt": "An old oak tree above rolling farmland at golden hour, seen from a country lane"
+			},
+			"caption": "Oak tree above the stream."
+		},
+		"variants": {
+			"layout": "media-end"
+		}
+	},
+	"just-photo-end": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"body": [],
+			"points": [],
+			"image": {
+				"assetId": "@media:valley-oak",
+				"alt": "An old oak tree above rolling farmland at golden hour, seen from a country lane"
+			}
+		},
+		"variants": {
+			"layout": "plaque-end"
+		}
+	},
+	"just-points": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"body": [],
+			"points": [
+				{
+					"id": "item-1",
+					"text": "What the agreed fee covers"
+				},
+				{
+					"id": "item-2",
+					"text": "Any costs paid to other firms"
+				},
+				{
+					"id": "item-3",
+					"text": "When you would be asked to pay"
+				}
+			],
+			"markers": "plain"
+		},
+		"variants": {
+			"layout": "plaque"
+		}
+	},
+	"just-links": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"body": [],
+			"points": [],
+			"actionLabel": "Speak to a planner",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"linkLabel": "Our fees",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/fees"
+			}
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "plaque"
+		}
+	},
+	"just-note": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"body": [],
+			"points": [],
+			"supplement": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Please bring the estimate with you to the meeting."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"layout": "plaque",
+			"tone": "inverse"
+		}
+	},
+	"disclosure": {
+		"props": {
+			"image": {
+				"assetId": "@media:kitchen-table",
+				"alt": "Two people at a kitchen table reading through papers over cups of tea"
+			},
+			"actionLabel": "Speak to a planner",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"linkLabel": "Our fees",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/fees"
+			},
+			"supplement": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Fee estimate. ",
+							"strong": true
+						},
+						{
+							"text": "The estimate covers the work named above. Check the date it expires."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"no-picture": {
+		"props": {
+			"actionLabel": "Speak to a planner",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"linkLabel": "Our fees",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/fees"
+			},
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"caption": "Should not appear",
+			"markers": "numbers"
+		},
+		"variants": {
+			"layout": "plaque-end",
+			"tone": "inverse"
+		}
+	},
+	"unfinished": {
+		"props": {
+			"points": [
+				{
+					"id": "item-1",
+					"text": " "
+				},
+				{
+					"id": "item-2",
+					"text": "One point"
+				},
+				{
+					"id": "item-3",
+					"text": ""
+				}
+			],
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"actionLabel": "Draft",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/fees"
+			},
+			"linkLabel": "",
+			"markers": "numbers"
+		}
+	},
+	"long-words": {
+		"props": {
+			"image": {
+				"assetId": "@media:valley-oak",
+				"alt": "An old oak tree above rolling farmland at golden hour, seen from a country lane"
+			},
+			"heading": "LimitedPartnershipLimitedPartnershipLimitedPartnershipLimitedPartnershipLimitedPartnershipLimitedPartnershipLimitedPartnershipLimitedPartnershipLimitedPartnershipLimitedPartnershipLimitedPartnershipLimitedPartnership",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "FamilyOfficeFamilyOfficeFamilyOfficeFamilyOfficeFamilyOfficeFamilyOfficeFamilyOfficeFamilyOfficeFamilyOfficeFamilyOfficeFamilyOfficeFamilyOfficeFamilyOfficeFamilyOfficeFamilyOfficeFamilyOfficeFamilyOfficeFamilyOfficeFamilyOfficeFamilyOfficeFamilyOfficeFamilyOfficeFamilyOfficeFamilyOfficeFamilyOfficeFamilyOffice"
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"id": "item-1",
+					"text": "GoodQuestionGoodQuestionGoodQuestionGoodQuestionGoodQuestionGoodQuestionGoodQuestionGoodQuestionGoodQuestionGoodQuestionGoodQuestionGoodQuestionGoodQuestionGoodQuestionGoodQuestionGoodQuestionGoodQuestionGoodQuestionGoodQuestionGoodQuestionGoodQuestionGoodQuestionGoodQuestionGoodQuestionGoodQuestion"
+				}
+			],
+			"actionLabel": "ImportantQuestionImportantQuestionImportantQuestionImportantQuestionImportantQuestion",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"linkLabel": "FeeEstimateFeeEstimateFeeEstimateFeeEstimateFeeEstimateFeeEstimateFeeEstimateFeeEstimate",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"layout": "plaque-end",
+			"tone": "sheet"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:panelShare": 4
+				}
+			}
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "قبل البدء",
+			"heading": "اطلب بياناً مكتوباً بالأتعاب",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "نراجع معك تفاصيل العمل قبل أن نتفق على الخطوة المقبلة."
+						}
+					]
+				}
+			],
+			"image": {
+				"assetId": "@media:meeting-table",
+				"alt": "طاولة مستديرة في قاعة الاجتماعات"
+			},
+			"caption": "قاعة الاجتماعات",
+			"points": [
+				{
+					"id": "item-1",
+					"text": "متى أدفع الأتعاب؟"
+				},
+				{
+					"id": "item-2",
+					"text": "ما الذي تشمل التكلفة؟"
+				},
+				{
+					"id": "item-3",
+					"text": "ماذا يحدث إذا تغيرت الخطة؟"
+				}
+			],
+			"actionLabel": "حدّد موعداً",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"linkLabel": "تفاصيل الأتعاب",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/fees-ar"
+			}
+		},
+		"variants": {
+			"layout": "media-end",
+			"tone": "sheet"
+		}
+	},
+	"arabic-plaque": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "قبل البدء",
+			"heading": "اطلب بياناً مكتوباً بالأتعاب",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "نراجع معك تفاصيل العمل قبل أن نتفق على الخطوة المقبلة."
+						}
+					]
+				}
+			],
+			"image": {
+				"assetId": "@media:meeting-table",
+				"alt": "طاولة مستديرة في قاعة الاجتماعات"
+			},
+			"caption": "قاعة الاجتماعات",
+			"points": [
+				{
+					"id": "item-1",
+					"text": "متى أدفع الأتعاب؟"
+				},
+				{
+					"id": "item-2",
+					"text": "ما الذي تشمل التكلفة؟"
+				},
+				{
+					"id": "item-3",
+					"text": "ماذا يحدث إذا تغيرت الخطة؟"
+				}
+			],
+			"actionLabel": "حدّد موعداً",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"linkLabel": "تفاصيل الأتعاب",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/fees-ar"
+			},
+			"markers": "numbers"
+		},
+		"variants": {
+			"layout": "plaque-end",
+			"tone": "inverse"
+		}
+	},
+	"arabic-text": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "قبل البدء",
+			"heading": "اطلب بياناً مكتوباً بالأتعاب",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "نراجع معك تفاصيل العمل قبل أن نتفق على الخطوة المقبلة."
+						}
+					]
+				}
+			],
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"caption": "قاعة الاجتماعات",
+			"points": [
+				{
+					"id": "item-1",
+					"text": "متى أدفع الأتعاب؟"
+				},
+				{
+					"id": "item-2",
+					"text": "ما الذي تشمل التكلفة؟"
+				},
+				{
+					"id": "item-3",
+					"text": "ماذا يحدث إذا تغيرت الخطة؟"
+				}
+			],
+			"actionLabel": "حدّد موعداً",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"linkLabel": "تفاصيل الأتعاب",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/fees-ar"
+			}
+		},
+		"variants": {
+			"layout": "plaque",
+			"tone": "muted"
+		}
+	},
+	"note-with-list": {
+		"props": {
+			"actionLabel": "Speak to a planner",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"linkLabel": "Our fees",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/fees"
+			},
+			"supplement": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Please bring the estimate with you to the meeting."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "sheet",
+			"layout": "media-end"
 		}
 	}
 }

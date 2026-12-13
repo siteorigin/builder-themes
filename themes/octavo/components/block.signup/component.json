@@ -81,7 +81,8 @@
 					"type": "string",
 					"label": "Label",
 					"default": "Field",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"description": "Use a clear name. A checkbox needs an explicit statement for readers to agree to."
 				},
 				"name": {
 					"type": "string",
@@ -178,7 +179,7 @@
 					"type": "string",
 					"label": "Hint",
 					"default": "",
-					"description": "Shown under the file chooser, such as “PDF or Word, up to 5 MB”. The form service sets the real limit."
+					"description": "Extra guidance below this field, read with the control by screen readers."
 				},
 				"value": {
 					"type": "string",
@@ -207,7 +208,7 @@
 			"options": [
 				{
 					"value": "endpoint",
-					"label": "Form endpoint (Formspree, Basin, Getform…)"
+					"label": "Form endpoint"
 				},
 				{
 					"value": "web3forms",
@@ -225,14 +226,32 @@
 			"label": "Form endpoint URL",
 			"default": "",
 			"description": "The HTTPS address your form service gives you, such as https://formspree.io/f/abc123, or one of the site’s own API endpoints, such as /api/contact, on a Node.js server.",
-			"group": "Sending"
+			"group": "Sending",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "provider",
+						"equals": "endpoint"
+					}
+				}
+			]
 		},
 		"accessKey": {
 			"type": "string",
 			"label": "Web3Forms access key",
 			"default": "",
 			"description": "Only used with Web3Forms.",
-			"group": "Sending"
+			"group": "Sending",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "provider",
+						"equals": "web3forms"
+					}
+				}
+			]
 		},
 		"formName": {
 			"type": "string",
@@ -247,13 +266,29 @@
 			"maxLength": 32,
 			"default": "",
 			"description": "The public site key of a Cloudflare Turnstile widget, for a form that sends to a form service’s HTTPS endpoint or Web3Forms. Its secret key goes in the form service’s settings, never here. Empty: no check.",
-			"group": "Sending"
+			"group": "Sending",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "provider",
+						"equals": "endpoint"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"prop": "provider",
+						"equals": "web3forms"
+					}
+				}
+			]
 		},
 		"submitLabel": {
 			"type": "string",
 			"label": "Button label",
 			"default": "Subscribe",
-			"description": "Say what pressing it does. Empty: the send button of the site’s visitor text, in the page’s language.",
+			"description": "Say what the button does. Leave empty to use the site’s translated send label.",
 			"group": "Messages"
 		},
 		"successMessage": {
@@ -464,6 +499,15 @@
 				"paddingBlock",
 				"paddingInline",
 				"minHeight"
+			]
+		},
+		"privacy": {
+			"nodeId": "privacy",
+			"label": "Privacy notice",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
 			]
 		}
 	},

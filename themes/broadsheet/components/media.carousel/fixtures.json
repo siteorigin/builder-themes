@@ -14,7 +14,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"credit": ""
 				},
 				{
 					"id": "item-2",
@@ -26,7 +27,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/essays/eleven-nights"
-					}
+					},
+					"credit": ""
 				},
 				{
 					"id": "item-3",
@@ -38,7 +40,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"credit": ""
 				},
 				{
 					"id": "item-4",
@@ -50,7 +53,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"credit": ""
 				},
 				{
 					"id": "item-5",
@@ -62,7 +66,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"credit": ""
 				},
 				{
 					"id": "item-6",
@@ -74,7 +79,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"credit": ""
 				},
 				{
 					"id": "item-7",
@@ -86,7 +92,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"credit": ""
 				},
 				{
 					"id": "item-8",
@@ -98,7 +105,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"credit": ""
 				}
 			]
 		}
@@ -116,7 +124,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"credit": ""
 				}
 			]
 		}
@@ -159,7 +168,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/rooms/1"
-					}
+					},
+					"credit": ""
 				},
 				{
 					"id": "item-2",
@@ -171,7 +181,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/rooms/2"
-					}
+					},
+					"credit": ""
 				},
 				{
 					"id": "item-3",
@@ -183,7 +194,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/rooms/3"
-					}
+					},
+					"credit": ""
 				},
 				{
 					"id": "item-4",
@@ -195,7 +207,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/rooms/4"
-					}
+					},
+					"credit": ""
 				}
 			]
 		}
@@ -215,7 +228,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"credit": ""
 				},
 				{
 					"id": "item-2",
@@ -227,7 +241,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"credit": ""
 				},
 				{
 					"id": "item-3",
@@ -239,7 +254,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"credit": ""
 				},
 				{
 					"id": "item-4",
@@ -251,7 +267,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"credit": ""
 				}
 			]
 		},
@@ -277,7 +294,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"credit": ""
 				},
 				{
 					"id": "item-2",
@@ -289,7 +307,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/essays/eleven-nights"
-					}
+					},
+					"credit": ""
 				},
 				{
 					"id": "item-3",
@@ -301,7 +320,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"credit": ""
 				},
 				{
 					"id": "item-4",
@@ -313,7 +333,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"credit": ""
 				},
 				{
 					"id": "item-5",
@@ -325,7 +346,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"credit": ""
 				},
 				{
 					"id": "item-6",
@@ -337,7 +359,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"credit": ""
 				},
 				{
 					"id": "item-7",
@@ -349,7 +372,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"credit": ""
 				},
 				{
 					"id": "item-8",
@@ -361,7 +385,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"credit": ""
 				}
 			]
 		}
@@ -379,7 +404,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/rooms/1"
-					}
+					},
+					"credit": ""
 				},
 				{
 					"id": "item-2",
@@ -391,7 +417,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/rooms/2"
-					}
+					},
+					"credit": ""
 				},
 				{
 					"id": "item-3",
@@ -403,7 +430,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/rooms/3"
-					}
+					},
+					"credit": ""
 				}
 			]
 		}
@@ -413,5 +441,1594 @@
 			"eyebrow": "Where it was written",
 			"heading": ""
 		}
+	},
+	"originals": {
+		"props": {
+			"heading": "From the picture desk",
+			"lead": "",
+			"slides": [
+				{
+					"image": {
+						"assetId": "@media:print-fennel",
+						"alt": "A white fennel stem and seed heads on blue paper"
+					},
+					"caption": "Fennel gone to seed",
+					"credit": "I. Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-1"
+				},
+				{
+					"image": {
+						"assetId": "@media:night-bus",
+						"alt": "A diagram of the night bus with the occupied part picked out in red"
+					},
+					"caption": "The last bus",
+					"credit": "Studio archive",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-2"
+				},
+				{
+					"image": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "A white bridge drawn on a red book cover"
+					},
+					"caption": "Crossings, winter 2026",
+					"credit": "I. Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-3"
+				},
+				{
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four volumes fanned out on a table"
+					},
+					"caption": "A year in print",
+					"credit": "Studio archive",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-4"
+				},
+				{
+					"image": {
+						"assetId": "@media:print-garlic",
+						"alt": "A botanical sun print of garlic and three cloves"
+					},
+					"caption": "The first planting",
+					"credit": "I. Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-5"
+				},
+				{
+					"image": {
+						"assetId": "@media:review-shelf",
+						"alt": "A row of fourteen coloured spines"
+					},
+					"caption": "The archive",
+					"credit": "Studio archive",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-6"
+				},
+				{
+					"image": {
+						"assetId": "@media:print-sea-holly",
+						"alt": "Pale seed heads of sea holly on indigo"
+					},
+					"caption": "The garden in winter",
+					"credit": "I. Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-7"
+				},
+				{
+					"image": {
+						"assetId": "@media:crossings-bridge",
+						"alt": "A bridge with five arches drawn in white against red"
+					},
+					"caption": "From the front cover",
+					"credit": "Studio archive",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-8"
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "one-column"
+		}
+	},
+	"dark-room": {
+		"props": {
+			"heading": "From the picture desk",
+			"lead": "",
+			"slides": [
+				{
+					"image": {
+						"assetId": "@media:print-fennel",
+						"alt": "A white fennel stem and seed heads on blue paper"
+					},
+					"caption": "Fennel gone to seed",
+					"credit": "I. Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-1"
+				},
+				{
+					"image": {
+						"assetId": "@media:night-bus",
+						"alt": "A diagram of the night bus with the occupied part picked out in red"
+					},
+					"caption": "The last bus",
+					"credit": "Studio archive",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-2"
+				},
+				{
+					"image": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "A white bridge drawn on a red book cover"
+					},
+					"caption": "Crossings, winter 2026",
+					"credit": "I. Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-3"
+				},
+				{
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four volumes fanned out on a table"
+					},
+					"caption": "A year in print",
+					"credit": "Studio archive",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-4"
+				},
+				{
+					"image": {
+						"assetId": "@media:print-garlic",
+						"alt": "A botanical sun print of garlic and three cloves"
+					},
+					"caption": "The first planting",
+					"credit": "I. Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-5"
+				}
+			],
+			"imageShape": "portrait",
+			"fit": "whole"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "two-columns"
+		}
+	},
+	"wide": {
+		"props": {
+			"heading": "From the picture desk",
+			"lead": "",
+			"slides": [
+				{
+					"image": {
+						"assetId": "@media:print-fennel",
+						"alt": "A white fennel stem and seed heads on blue paper"
+					},
+					"caption": "Fennel gone to seed",
+					"credit": "I. Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-1"
+				},
+				{
+					"image": {
+						"assetId": "@media:night-bus",
+						"alt": "A diagram of the night bus with the occupied part picked out in red"
+					},
+					"caption": "The last bus",
+					"credit": "Studio archive",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-2"
+				},
+				{
+					"image": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "A white bridge drawn on a red book cover"
+					},
+					"caption": "Crossings, winter 2026",
+					"credit": "I. Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-3"
+				},
+				{
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four volumes fanned out on a table"
+					},
+					"caption": "A year in print",
+					"credit": "Studio archive",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-4"
+				},
+				{
+					"image": {
+						"assetId": "@media:print-garlic",
+						"alt": "A botanical sun print of garlic and three cloves"
+					},
+					"caption": "The first planting",
+					"credit": "I. Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-5"
+				},
+				{
+					"image": {
+						"assetId": "@media:review-shelf",
+						"alt": "A row of fourteen coloured spines"
+					},
+					"caption": "The archive",
+					"credit": "Studio archive",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-6"
+				}
+			],
+			"imageShape": "wide"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "default"
+		}
+	},
+	"squares": {
+		"props": {
+			"heading": "From the picture desk",
+			"lead": "",
+			"slides": [
+				{
+					"image": {
+						"assetId": "@media:print-fennel",
+						"alt": "A white fennel stem and seed heads on blue paper"
+					},
+					"caption": "Fennel gone to seed",
+					"credit": "I. Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-1"
+				},
+				{
+					"image": {
+						"assetId": "@media:night-bus",
+						"alt": "A diagram of the night bus with the occupied part picked out in red"
+					},
+					"caption": "The last bus",
+					"credit": "Studio archive",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-2"
+				},
+				{
+					"image": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "A white bridge drawn on a red book cover"
+					},
+					"caption": "Crossings, winter 2026",
+					"credit": "I. Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-3"
+				},
+				{
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four volumes fanned out on a table"
+					},
+					"caption": "A year in print",
+					"credit": "Studio archive",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-4"
+				},
+				{
+					"image": {
+						"assetId": "@media:print-garlic",
+						"alt": "A botanical sun print of garlic and three cloves"
+					},
+					"caption": "The first planting",
+					"credit": "I. Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-5"
+				},
+				{
+					"image": {
+						"assetId": "@media:review-shelf",
+						"alt": "A row of fourteen coloured spines"
+					},
+					"caption": "The archive",
+					"credit": "Studio archive",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-6"
+				},
+				{
+					"image": {
+						"assetId": "@media:print-sea-holly",
+						"alt": "Pale seed heads of sea holly on indigo"
+					},
+					"caption": "The garden in winter",
+					"credit": "I. Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-7"
+				}
+			],
+			"imageShape": "square"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "two-columns"
+		}
+	},
+	"contact-sheet": {
+		"props": {
+			"heading": "From the picture desk",
+			"lead": "",
+			"slides": [
+				{
+					"image": {
+						"assetId": "@media:print-fennel",
+						"alt": "A white fennel stem and seed heads on blue paper"
+					},
+					"caption": "Fennel gone to seed",
+					"credit": "I. Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-1"
+				},
+				{
+					"image": {
+						"assetId": "@media:night-bus",
+						"alt": "A diagram of the night bus with the occupied part picked out in red"
+					},
+					"caption": "The last bus",
+					"credit": "Studio archive",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-2"
+				},
+				{
+					"image": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "A white bridge drawn on a red book cover"
+					},
+					"caption": "Crossings, winter 2026",
+					"credit": "I. Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-3"
+				},
+				{
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four volumes fanned out on a table"
+					},
+					"caption": "A year in print",
+					"credit": "Studio archive",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-4"
+				},
+				{
+					"image": {
+						"assetId": "@media:print-garlic",
+						"alt": "A botanical sun print of garlic and three cloves"
+					},
+					"caption": "The first planting",
+					"credit": "I. Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-5"
+				},
+				{
+					"image": {
+						"assetId": "@media:review-shelf",
+						"alt": "A row of fourteen coloured spines"
+					},
+					"caption": "The archive",
+					"credit": "Studio archive",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-6"
+				}
+			],
+			"imageShape": "square",
+			"fit": "whole"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"narrow": {
+		"props": {
+			"heading": "From the picture desk",
+			"lead": "",
+			"slides": [
+				{
+					"image": {
+						"assetId": "@media:print-fennel",
+						"alt": "A white fennel stem and seed heads on blue paper"
+					},
+					"caption": "Fennel gone to seed",
+					"credit": "I. Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-1"
+				},
+				{
+					"image": {
+						"assetId": "@media:night-bus",
+						"alt": "A diagram of the night bus with the occupied part picked out in red"
+					},
+					"caption": "The last bus",
+					"credit": "Studio archive",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-2"
+				},
+				{
+					"image": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "A white bridge drawn on a red book cover"
+					},
+					"caption": "Crossings, winter 2026",
+					"credit": "I. Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-3"
+				},
+				{
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four volumes fanned out on a table"
+					},
+					"caption": "A year in print",
+					"credit": "Studio archive",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-4"
+				}
+			],
+			"imageShape": "landscape"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "22rem"
+				}
+			}
+		}
+	},
+	"one-work": {
+		"props": {
+			"heading": "From the picture desk",
+			"lead": "",
+			"slides": [
+				{
+					"image": {
+						"assetId": "@media:print-fennel",
+						"alt": "A white fennel stem and seed heads on blue paper"
+					},
+					"caption": "Fennel gone to seed",
+					"credit": "I. Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-1"
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "default"
+		}
+	},
+	"exactly-two": {
+		"props": {
+			"heading": "From the picture desk",
+			"lead": "",
+			"slides": [
+				{
+					"image": {
+						"assetId": "@media:print-fennel",
+						"alt": "A white fennel stem and seed heads on blue paper"
+					},
+					"caption": "Fennel gone to seed",
+					"credit": "I. Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-1"
+				},
+				{
+					"image": {
+						"assetId": "@media:night-bus",
+						"alt": "A diagram of the night bus with the occupied part picked out in red"
+					},
+					"caption": "The last bus",
+					"credit": "Studio archive",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-2"
+				}
+			],
+			"imageShape": "portrait"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"tall": {
+		"props": {
+			"heading": "From the picture desk",
+			"lead": "",
+			"slides": [
+				{
+					"image": {
+						"assetId": "@media:print-fennel",
+						"alt": "A white fennel stem and seed heads on blue paper"
+					},
+					"caption": "Fennel gone to seed",
+					"credit": "I. Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-1"
+				},
+				{
+					"image": {
+						"assetId": "@media:night-bus",
+						"alt": "A diagram of the night bus with the occupied part picked out in red"
+					},
+					"caption": "The last bus",
+					"credit": "Studio archive",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-2"
+				},
+				{
+					"image": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "A white bridge drawn on a red book cover"
+					},
+					"caption": "Crossings, winter 2026",
+					"credit": "I. Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-3"
+				},
+				{
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four volumes fanned out on a table"
+					},
+					"caption": "A year in print",
+					"credit": "Studio archive",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-4"
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "one-column"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:height": 125
+				}
+			}
+		}
+	},
+	"small": {
+		"props": {
+			"heading": "From the picture desk",
+			"lead": "",
+			"slides": [
+				{
+					"image": {
+						"assetId": "@media:print-fennel",
+						"alt": "A white fennel stem and seed heads on blue paper"
+					},
+					"caption": "Fennel gone to seed",
+					"credit": "I. Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-1"
+				},
+				{
+					"image": {
+						"assetId": "@media:night-bus",
+						"alt": "A diagram of the night bus with the occupied part picked out in red"
+					},
+					"caption": "The last bus",
+					"credit": "Studio archive",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-2"
+				},
+				{
+					"image": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "A white bridge drawn on a red book cover"
+					},
+					"caption": "Crossings, winter 2026",
+					"credit": "I. Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-3"
+				},
+				{
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four volumes fanned out on a table"
+					},
+					"caption": "A year in print",
+					"credit": "Studio archive",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-4"
+				},
+				{
+					"image": {
+						"assetId": "@media:print-garlic",
+						"alt": "A botanical sun print of garlic and three cloves"
+					},
+					"caption": "The first planting",
+					"credit": "I. Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-5"
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "one-column"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:height": 75
+				}
+			}
+		}
+	},
+	"mixed-links": {
+		"props": {
+			"heading": "From the picture desk",
+			"lead": "",
+			"slides": [
+				{
+					"image": {
+						"assetId": "@media:print-fennel",
+						"alt": "A white fennel stem and seed heads on blue paper"
+					},
+					"caption": "At the turn of the year.",
+					"credit": "Ruth Kimani",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-1"
+				},
+				{
+					"image": {
+						"assetId": "@media:night-bus",
+						"alt": "A diagram of the night bus with the occupied part picked out in red"
+					},
+					"caption": "",
+					"credit": "Studio archive",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/report"
+					},
+					"id": "work-2"
+				},
+				{
+					"image": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "A white bridge drawn on a red book cover"
+					},
+					"caption": "Crossings, winter 2026",
+					"credit": "I. Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-3"
+				},
+				{
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four volumes fanned out on a table"
+					},
+					"caption": "",
+					"credit": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-4"
+				},
+				{
+					"image": {
+						"assetId": "@media:print-garlic",
+						"alt": "A botanical sun print of garlic and three cloves"
+					},
+					"caption": "The first planting",
+					"credit": "I. Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-5"
+				},
+				{
+					"image": {
+						"assetId": "@media:review-shelf",
+						"alt": "A row of fourteen coloured spines"
+					},
+					"caption": "",
+					"credit": "Studio archive",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-6"
+				},
+				{
+					"image": {
+						"assetId": "@media:print-sea-holly",
+						"alt": "Pale seed heads of sea holly on indigo"
+					},
+					"caption": "The garden in winter",
+					"credit": "I. Lane",
+					"link": {
+						"type": "email",
+						"target": "prints@example.com"
+					},
+					"id": "work-7"
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "one-column"
+		}
+	},
+	"only-links": {
+		"props": {
+			"heading": "From the picture desk",
+			"lead": "",
+			"slides": [
+				{
+					"image": {
+						"assetId": "@media:print-fennel",
+						"alt": "A white fennel stem and seed heads on blue paper"
+					},
+					"caption": "At the turn of the year.",
+					"credit": "Ruth Kimani",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-1"
+				},
+				{
+					"image": {
+						"assetId": "@media:night-bus",
+						"alt": "A diagram of the night bus with the occupied part picked out in red"
+					},
+					"caption": "",
+					"credit": "Studio archive",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/report"
+					},
+					"id": "work-2"
+				},
+				{
+					"image": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "A white bridge drawn on a red book cover"
+					},
+					"caption": "Crossings, winter 2026",
+					"credit": "I. Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-3"
+				},
+				{
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four volumes fanned out on a table"
+					},
+					"caption": "",
+					"credit": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-4"
+				},
+				{
+					"image": {
+						"assetId": "@media:print-garlic",
+						"alt": "A botanical sun print of garlic and three cloves"
+					},
+					"caption": "The first planting",
+					"credit": "I. Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-5"
+				},
+				{
+					"image": {
+						"assetId": "@media:review-shelf",
+						"alt": "A row of fourteen coloured spines"
+					},
+					"caption": "",
+					"credit": "Studio archive",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-6"
+				},
+				{
+					"image": {
+						"assetId": "@media:print-sea-holly",
+						"alt": "Pale seed heads of sea holly on indigo"
+					},
+					"caption": "The garden in winter",
+					"credit": "I. Lane",
+					"link": {
+						"type": "email",
+						"target": "prints@example.com"
+					},
+					"id": "work-7"
+				}
+			],
+			"imageShape": "wide",
+			"openImages": false
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "two-columns"
+		}
+	},
+	"partial": {
+		"props": {
+			"heading": "From the picture desk",
+			"lead": "",
+			"slides": [
+				{
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"credit": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"image": {
+						"assetId": "@media:print-fennel",
+						"alt": "A white fennel stem and seed heads on blue paper"
+					},
+					"caption": "Fennel gone to seed",
+					"credit": "I. Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-1"
+				},
+				{
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "A waiting commission",
+					"credit": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "one-column"
+		}
+	},
+	"thin": {
+		"props": {
+			"heading": "From the picture desk",
+			"lead": "",
+			"slides": [
+				{
+					"image": {
+						"assetId": "@media:review-shelf",
+						"alt": "A row of fourteen coloured spines"
+					},
+					"caption": "The archive",
+					"credit": "Studio archive",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-6"
+				},
+				{
+					"image": {
+						"assetId": "@media:print-sea-holly",
+						"alt": "Pale seed heads of sea holly on indigo"
+					},
+					"caption": "The garden in winter",
+					"credit": "I. Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-7"
+				},
+				{
+					"image": {
+						"assetId": "@media:crossings-bridge",
+						"alt": "A bridge with five arches drawn in white against red"
+					},
+					"caption": "From the front cover",
+					"credit": "Studio archive",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-8"
+				},
+				{
+					"image": {
+						"assetId": "@media:print-fennel",
+						"alt": "A white fennel stem and seed heads on blue paper"
+					},
+					"caption": "Fennel gone to seed",
+					"credit": "I. Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-1"
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "one-column"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:height": 75
+				}
+			}
+		}
+	},
+	"exhibition": {
+		"props": {
+			"heading": "From the picture desk",
+			"lead": "",
+			"slides": [
+				{
+					"image": {
+						"assetId": "@media:print-fennel",
+						"alt": "A white fennel stem and seed heads on blue paper"
+					},
+					"caption": "Our notes on the last few weeks of the year. The bridge was covered in frost and the crew were late for the bus. The bridge was covered in frost and the crew were late for the bus. The bridge was covered in frost and the crew were late for the bus. The bridge was covered in frost and the crew were late for the bus. The bridge was covered in frost and the crew were late for the bus. The bridge was covered in frost and the crew were late for the bus. The bridge was covered in frost and the crew were late for the bus. ",
+					"credit": "The Eastgate photographic society, with the permission of the artist",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-1"
+				},
+				{
+					"image": {
+						"assetId": "@media:night-bus",
+						"alt": "A diagram of the night bus with the occupied part picked out in red"
+					},
+					"caption": "ExhibitionEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+					"credit": "Niiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-2"
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "one-column"
+		}
+	},
+	"maximum": {
+		"props": {
+			"heading": "From the picture desk",
+			"lead": "",
+			"slides": [
+				{
+					"image": {
+						"assetId": "@media:print-fennel",
+						"alt": "A white fennel stem and seed heads on blue paper"
+					},
+					"caption": "Fennel gone to seed",
+					"credit": "I. Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-1"
+				},
+				{
+					"image": {
+						"assetId": "@media:night-bus",
+						"alt": "A diagram of the night bus with the occupied part picked out in red"
+					},
+					"caption": "The last bus",
+					"credit": "Studio archive",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-2"
+				},
+				{
+					"image": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "A white bridge drawn on a red book cover"
+					},
+					"caption": "Crossings, winter 2026",
+					"credit": "I. Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-3"
+				},
+				{
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four volumes fanned out on a table"
+					},
+					"caption": "A year in print",
+					"credit": "Studio archive",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-4"
+				},
+				{
+					"image": {
+						"assetId": "@media:print-garlic",
+						"alt": "A botanical sun print of garlic and three cloves"
+					},
+					"caption": "The first planting",
+					"credit": "I. Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-5"
+				},
+				{
+					"image": {
+						"assetId": "@media:review-shelf",
+						"alt": "A row of fourteen coloured spines"
+					},
+					"caption": "The archive",
+					"credit": "Studio archive",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-6"
+				},
+				{
+					"image": {
+						"assetId": "@media:print-sea-holly",
+						"alt": "Pale seed heads of sea holly on indigo"
+					},
+					"caption": "The garden in winter",
+					"credit": "I. Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-7"
+				},
+				{
+					"image": {
+						"assetId": "@media:crossings-bridge",
+						"alt": "A bridge with five arches drawn in white against red"
+					},
+					"caption": "From the front cover",
+					"credit": "Studio archive",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-8"
+				},
+				{
+					"image": {
+						"assetId": "@media:print-fennel",
+						"alt": "A white fennel stem and seed heads on blue paper"
+					},
+					"caption": "Fennel gone to seed",
+					"credit": "I. Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-9"
+				},
+				{
+					"image": {
+						"assetId": "@media:night-bus",
+						"alt": "A diagram of the night bus with the occupied part picked out in red"
+					},
+					"caption": "The last bus",
+					"credit": "Studio archive",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-10"
+				},
+				{
+					"image": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "A white bridge drawn on a red book cover"
+					},
+					"caption": "Crossings, winter 2026",
+					"credit": "I. Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-11"
+				},
+				{
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four volumes fanned out on a table"
+					},
+					"caption": "A year in print",
+					"credit": "Studio archive",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-12"
+				},
+				{
+					"image": {
+						"assetId": "@media:print-garlic",
+						"alt": "A botanical sun print of garlic and three cloves"
+					},
+					"caption": "The first planting",
+					"credit": "I. Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-13"
+				},
+				{
+					"image": {
+						"assetId": "@media:review-shelf",
+						"alt": "A row of fourteen coloured spines"
+					},
+					"caption": "The archive",
+					"credit": "Studio archive",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-14"
+				},
+				{
+					"image": {
+						"assetId": "@media:print-sea-holly",
+						"alt": "Pale seed heads of sea holly on indigo"
+					},
+					"caption": "The garden in winter",
+					"credit": "I. Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-15"
+				},
+				{
+					"image": {
+						"assetId": "@media:crossings-bridge",
+						"alt": "A bridge with five arches drawn in white against red"
+					},
+					"caption": "From the front cover",
+					"credit": "Studio archive",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-16"
+				},
+				{
+					"image": {
+						"assetId": "@media:print-fennel",
+						"alt": "A white fennel stem and seed heads on blue paper"
+					},
+					"caption": "Fennel gone to seed",
+					"credit": "I. Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-17"
+				},
+				{
+					"image": {
+						"assetId": "@media:night-bus",
+						"alt": "A diagram of the night bus with the occupied part picked out in red"
+					},
+					"caption": "The last bus",
+					"credit": "Studio archive",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-18"
+				},
+				{
+					"image": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "A white bridge drawn on a red book cover"
+					},
+					"caption": "Crossings, winter 2026",
+					"credit": "I. Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-19"
+				},
+				{
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four volumes fanned out on a table"
+					},
+					"caption": "A year in print",
+					"credit": "Studio archive",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-20"
+				},
+				{
+					"image": {
+						"assetId": "@media:print-garlic",
+						"alt": "A botanical sun print of garlic and three cloves"
+					},
+					"caption": "The first planting",
+					"credit": "I. Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-21"
+				},
+				{
+					"image": {
+						"assetId": "@media:review-shelf",
+						"alt": "A row of fourteen coloured spines"
+					},
+					"caption": "The archive",
+					"credit": "Studio archive",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-22"
+				},
+				{
+					"image": {
+						"assetId": "@media:print-sea-holly",
+						"alt": "Pale seed heads of sea holly on indigo"
+					},
+					"caption": "The garden in winter",
+					"credit": "I. Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-23"
+				},
+				{
+					"image": {
+						"assetId": "@media:crossings-bridge",
+						"alt": "A bridge with five arches drawn in white against red"
+					},
+					"caption": "From the front cover",
+					"credit": "Studio archive",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-24"
+				}
+			],
+			"imageShape": "portrait"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "default"
+		}
+	},
+	"no-content": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"slides": []
+		}
+	},
+	"ar": {
+		"props": {
+			"heading": "From the picture desk",
+			"lead": "",
+			"slides": [
+				{
+					"image": {
+						"assetId": "@media:print-fennel",
+						"alt": "A white fennel stem and seed heads on blue paper"
+					},
+					"caption": "ننتظر آخر قطار في محطة المدينة القديمة.",
+					"credit": "نهاية الخط",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-1"
+				},
+				{
+					"image": {
+						"assetId": "@media:night-bus",
+						"alt": "A diagram of the night bus with the occupied part picked out in red"
+					},
+					"caption": "تعمل العبارة من ١٦:٣٠–١٧:٣٠ في أيام الشتاء.",
+					"credit": "على ضفة النهر",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-2"
+				},
+				{
+					"image": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "A white bridge drawn on a red book cover"
+					},
+					"caption": "تغلق المكتبة أبوابها عند العاشرة مساءً.",
+					"credit": "قاعات القراءة",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-3"
+				},
+				{
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four volumes fanned out on a table"
+					},
+					"caption": "رسومات للمدينة قبل إعادة بناء الجسر.",
+					"credit": "جسر المدينة",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-4"
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "one-column"
+		},
+		"lang": "ar"
+	},
+	"ja": {
+		"props": {
+			"heading": "From the picture desk",
+			"lead": "",
+			"slides": [
+				{
+					"image": {
+						"assetId": "@media:print-fennel",
+						"alt": "A white fennel stem and seed heads on blue paper"
+					},
+					"caption": "平日は午後十時まで開いています。",
+					"credit": "市立図書館",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-1"
+				},
+				{
+					"image": {
+						"assetId": "@media:night-bus",
+						"alt": "A diagram of the night bus with the occupied part picked out in red"
+					},
+					"caption": "終電のあともホームは明るい。",
+					"credit": "最終電車",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-2"
+				},
+				{
+					"image": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "A white bridge drawn on a red book cover"
+					},
+					"caption": "古い橋を渡ってみた。",
+					"credit": "橋の上から",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "work-3"
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "one-column"
+		},
+		"lang": "ja"
 	}
 }

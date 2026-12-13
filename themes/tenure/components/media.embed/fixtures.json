@@ -1,56 +1,282 @@
 {
 	"booking": {
 		"props": {
-			"eyebrow": "Book a time",
-			"heading": "Arrange a first conversation",
-			"lead": "Choose a half-hour that suits you. There is no charge, and nothing to prepare.",
 			"url": "https://example.com/booking",
 			"title": "Booking calendar",
 			"size": "fixed",
-			"height": 560
+			"height": 600,
+			"clickToLoad": true,
+			"eyebrow": "Book a time",
+			"heading": "A first conversation",
+			"lead": "Choose a half-hour that suits you. There’s no charge and nothing to prepare.",
+			"notes": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Prefer to speak to us? Reception can arrange a time by telephone, Monday to Friday."
+						}
+					]
+				}
+			],
+			"actionLabel": "Call reception",
+			"actionLink": {
+				"type": "tel",
+				"target": "+442079460321"
+			},
+			"caption": "Choose a date to see local times."
+		},
+		"variants": {
+			"tone": "default",
+			"view": "default",
+			"layout": "default"
+		}
+	},
+	"compact": {
+		"props": {
+			"url": "https://example.com/booking",
+			"title": "Booking calendar",
+			"size": "fixed",
+			"height": 600,
+			"clickToLoad": true,
+			"eyebrow": "Book a time",
+			"heading": "A first conversation",
+			"lead": "Choose a half-hour that suits you. There’s no charge and nothing to prepare.",
+			"notes": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Prefer to speak to us? Reception can arrange a time by telephone, Monday to Friday."
+						}
+					]
+				}
+			],
+			"actionLabel": "Call reception",
+			"actionLink": {
+				"type": "tel",
+				"target": "+442079460321"
+			},
+			"caption": "Choose a date to see local times."
+		},
+		"variants": {
+			"tone": "muted",
+			"view": "link",
+			"layout": "stacked"
+		}
+	},
+	"direct": {
+		"props": {
+			"url": "https://example.com/booking",
+			"title": "",
+			"size": "fixed",
+			"height": 600,
+			"clickToLoad": true
+		},
+		"variants": {
+			"tone": "inverse",
+			"view": "link"
 		}
 	},
 	"long-copy": {
 		"props": {
-			"eyebrow": "Short label",
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-			"url": "https://example.com/embed",
-			"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it"
-		}
-	},
-	"fixed-height": {
-		"props": {
-			"heading": "A heading for this section",
-			"lead": "A sentence or two that introduces this section.",
-			"url": "https://example.com/embed",
-			"title": "A title for the content",
+			"url": "https://example.com/booking",
+			"title": "A private room for the people looking after family businesses and for those who expect to take their places in the course of the next few years",
 			"size": "fixed",
-			"height": 640
+			"height": 100,
+			"clickToLoad": true,
+			"eyebrow": "Book a time",
+			"heading": "A first conversation",
+			"lead": "Choose a half-hour that suits you. There’s no charge and nothing to prepare.",
+			"notes": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A private room for the people looking after family businesses and for those who expect to take their places in the course of the next few years"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Let us know if you would like to invite a colleague or arrange a meeting by telephone."
+						}
+					]
+				}
+			],
+			"actionLabel": "Call reception",
+			"actionLink": {
+				"type": "tel",
+				"target": "+442079460321"
+			},
+			"caption": "A private room for the people looking after family businesses and for those who expect to take their places in the course of the next few years"
+		},
+		"variants": {
+			"tone": "sheet"
 		}
 	},
-	"square": {
+	"unbroken": {
 		"props": {
-			"heading": "A heading for this section",
-			"lead": "A sentence or two that introduces this section.",
-			"url": "https://example.com/embed",
-			"title": "A title for the content",
-			"size": "1:1"
+			"url": "https://example.com/booking",
+			"title": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+			"size": "fixed",
+			"height": 100,
+			"clickToLoad": true,
+			"eyebrow": "Book a time",
+			"heading": "A first conversation",
+			"lead": "Choose a half-hour that suits you. There’s no charge and nothing to prepare.",
+			"notes": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+						}
+					]
+				}
+			],
+			"actionLabel": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+			"actionLink": {
+				"type": "tel",
+				"target": "+442079460321"
+			},
+			"caption": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+		},
+		"variants": {
+			"tone": "muted"
 		}
 	},
-	"no-address": {
+	"unbroken-link": {
 		"props": {
-			"heading": "A heading for this section",
-			"lead": "A sentence or two that introduces this section.",
-			"url": ""
+			"url": "https://example.com/booking",
+			"title": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+			"size": "fixed",
+			"height": 600,
+			"clickToLoad": true
+		},
+		"variants": {
+			"tone": "inverse",
+			"view": "link"
 		}
+	},
+	"unlinked": {
+		"props": {
+			"url": "https://example.com/booking",
+			"title": "Booking calendar",
+			"size": "fixed",
+			"height": 600,
+			"clickToLoad": true,
+			"actionLabel": "Speak to the office"
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"alternative-only": {
+		"props": {
+			"actionLabel": "Call reception",
+			"actionLink": {
+				"type": "tel",
+				"target": "+442079460321"
+			},
+			"notes": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Prefer to speak to us? Reception can arrange a time by telephone, Monday to Friday."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "sheet"
+		}
+	},
+	"empty": {
+		"props": {},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"titled-empty": {
+		"props": {
+			"title": "Booking calendar",
+			"caption": "Optional information",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"arabic": {
+		"props": {
+			"eyebrow": "موعد مع المكتب",
+			"heading": "زيارتكم الأولى",
+			"lead": "يمكننا أن نتحدث في المكتب أو عبر الهاتف.",
+			"url": "https://example.com/booking",
+			"title": "حجز موعد",
+			"size": "fixed",
+			"height": 600,
+			"clickToLoad": true,
+			"notes": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "اتصلوا بنا لترتيب موعد الزيارة واختيار الغرفة المناسبة."
+						}
+					]
+				}
+			],
+			"caption": "نستقبلكم من الاثنين إلى الجمعة.",
+			"actionLabel": "اتصلوا بنا",
+			"actionLink": {
+				"type": "tel",
+				"target": "+442079460321"
+			}
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "stacked"
+		},
+		"lang": "ar"
 	},
 	"narrow-intro": {
 		"props": {
-			"heading": "Arrange a first conversation",
-			"lead": "Choose a half-hour that suits you. There is no charge, and nothing to prepare.",
+			"url": "https://example.com/booking",
 			"title": "Booking calendar",
-			"url": "https://example.com/booking"
+			"size": "fixed",
+			"height": 600,
+			"clickToLoad": true,
+			"eyebrow": "Book a time",
+			"heading": "A first conversation",
+			"lead": "Choose a half-hour that suits you. There’s no charge and nothing to prepare.",
+			"notes": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Prefer to speak to us? Reception can arrange a time by telephone, Monday to Friday."
+						}
+					]
+				}
+			],
+			"actionLabel": "Call reception",
+			"actionLink": {
+				"type": "tel",
+				"target": "+442079460321"
+			},
+			"caption": "Choose a date to see local times."
+		},
+		"variants": {
+			"tone": "default"
 		},
 		"overrides": {
 			"container": {
@@ -62,10 +288,33 @@
 	},
 	"wide-intro": {
 		"props": {
-			"heading": "Arrange a first conversation",
-			"lead": "Choose a half-hour that suits you. There is no charge, and nothing to prepare.",
+			"url": "https://example.com/booking",
 			"title": "Booking calendar",
-			"url": "https://example.com/booking"
+			"size": "fixed",
+			"height": 600,
+			"clickToLoad": true,
+			"eyebrow": "Book a time",
+			"heading": "A first conversation",
+			"lead": "Choose a half-hour that suits you. There’s no charge and nothing to prepare.",
+			"notes": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Prefer to speak to us? Reception can arrange a time by telephone, Monday to Friday."
+						}
+					]
+				}
+			],
+			"actionLabel": "Call reception",
+			"actionLink": {
+				"type": "tel",
+				"target": "+442079460321"
+			},
+			"caption": "Choose a date to see local times."
+		},
+		"variants": {
+			"tone": "muted"
 		},
 		"overrides": {
 			"container": {
@@ -73,6 +322,95 @@
 					"var:introShare": 6
 				}
 			}
+		}
+	},
+	"no-address": {
+		"props": {
+			"eyebrow": "Book a time",
+			"heading": "A first conversation",
+			"lead": "Choose a half-hour that suits you. There’s no charge and nothing to prepare."
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"click-to-load": {
+		"props": {
+			"url": "https://example.com/booking",
+			"title": "Choose an appointment",
+			"size": "16:9",
+			"height": 600,
+			"clickToLoad": true
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"fixed-height": {
+		"props": {
+			"url": "https://example.com/booking",
+			"title": "A short recording",
+			"size": "fixed",
+			"height": 100,
+			"clickToLoad": true
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"automatic": {
+		"props": {
+			"url": "https://example.com/booking",
+			"title": "Calendar",
+			"size": "4:3",
+			"height": 600,
+			"clickToLoad": false
+		},
+		"variants": {
+			"tone": "sheet"
+		}
+	},
+	"square": {
+		"props": {
+			"url": "https://example.com/booking",
+			"title": "A conversation about care",
+			"size": "1:1",
+			"height": 600,
+			"clickToLoad": true
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"without-title": {
+		"props": {
+			"url": "https://example.com/booking",
+			"size": "4:3"
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"code": {
+		"props": {
+			"url": "<iframe src=\"https://example.com/calendar?month=4&amp;year=2026\"></iframe>",
+			"title": "April dates"
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"deep-booking": {
+		"props": {
+			"url": "https://example.com/booking",
+			"title": "Booking calendar",
+			"size": "fixed",
+			"height": 780,
+			"clickToLoad": true,
+			"caption": "Next month’s appointments open on Friday."
+		},
+		"variants": {
+			"tone": "inverse"
 		}
 	}
 }

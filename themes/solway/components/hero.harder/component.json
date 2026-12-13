@@ -201,7 +201,7 @@
 			"default": "opening",
 			"options": {
 				"opening": {
-					"label": "Opening colour"
+					"label": "Opening ground"
 				},
 				"default": {
 					"label": "Page background"

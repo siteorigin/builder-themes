@@ -103,10 +103,10 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "A line on how the address is used, with a link to the "
+							"text": "We use your email for the kitchen letter. "
 						},
 						{
-							"text": "privacy policy",
+							"text": "Privacy policy",
 							"link": {
 								"type": "url",
 								"target": "https://example.com/privacy"
@@ -118,7 +118,7 @@
 					]
 				}
 			],
-			"successMessage": "A sentence that says the signup went through and what happens next."
+			"successMessage": "You’re on the list."
 		}
 	},
 	"long-copy": {
@@ -335,6 +335,331 @@
 					"maxWidth": "240px"
 				}
 			}
+		}
+	},
+	"all-fields": {
+		"variants": {
+			"layout": "stacked",
+			"tone": "inverse"
+		},
+		"props": {
+			"provider": "netlify",
+			"formName": "kitchen-letter",
+			"fields": [
+				{
+					"id": "f-email",
+					"type": "email",
+					"name": "email",
+					"label": "Email",
+					"required": true
+				},
+				{
+					"id": "f-name",
+					"type": "text",
+					"name": "name",
+					"label": "First name",
+					"required": false
+				},
+				{
+					"id": "f-surname",
+					"type": "text",
+					"name": "surname",
+					"label": "Last name",
+					"required": false
+				},
+				{
+					"id": "f-city",
+					"type": "text",
+					"name": "city",
+					"label": "Town",
+					"required": false
+				},
+				{
+					"id": "f-topics",
+					"type": "select",
+					"name": "topics",
+					"label": "Which counter?",
+					"required": false,
+					"options": [
+						{
+							"id": "choice-1",
+							"label": "The bakery",
+							"value": "choice-1"
+						},
+						{
+							"id": "choice-2",
+							"label": "The kitchen",
+							"value": "choice-2"
+						}
+					]
+				},
+				{
+					"id": "f-interval",
+					"type": "choice",
+					"name": "interval",
+					"label": "How often?",
+					"required": false,
+					"options": [
+						{
+							"id": "choice-1",
+							"label": "Monthly",
+							"value": "choice-1"
+						},
+						{
+							"id": "choice-2",
+							"label": "Once a season",
+							"value": "choice-2"
+						}
+					]
+				},
+				{
+					"id": "f-interest",
+					"type": "checkboxes",
+					"name": "interest",
+					"label": "What should we write about?",
+					"required": false,
+					"options": [
+						{
+							"id": "choice-1",
+							"label": "New dishes",
+							"value": "choice-1"
+						},
+						{
+							"id": "choice-2",
+							"label": "Markets and walks",
+							"value": "choice-2"
+						},
+						{
+							"id": "choice-3",
+							"label": "Evening events",
+							"value": "choice-3"
+						}
+					]
+				},
+				{
+					"id": "f-from",
+					"type": "date",
+					"name": "from",
+					"label": "First issue after",
+					"required": false
+				},
+				{
+					"id": "f-party",
+					"type": "number",
+					"name": "party",
+					"label": "How many people do you usually cook for?",
+					"required": false
+				},
+				{
+					"id": "f-note",
+					"type": "textarea",
+					"name": "note",
+					"label": "What would you like to cook next?",
+					"required": false
+				},
+				{
+					"id": "f-recipe",
+					"type": "checkbox",
+					"name": "recipe",
+					"label": "Include the recipe card",
+					"required": false
+				},
+				{
+					"id": "f-source",
+					"type": "hidden",
+					"name": "source",
+					"label": "Source",
+					"required": false,
+					"value": "journal"
+				}
+			],
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We use your email for the kitchen letter. "
+						},
+						{
+							"text": "Privacy policy",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/privacy"
+							}
+						},
+						{
+							"text": "."
+						}
+					]
+				}
+			]
+		}
+	},
+	"no-fields": {
+		"props": {
+			"fields": [],
+			"lead": "",
+			"heading": "",
+			"eyebrow": "",
+			"privacyNotice": []
+		}
+	},
+	"single-field": {
+		"variants": {
+			"tone": "muted",
+			"layout": "stacked"
+		},
+		"props": {
+			"fields": [
+				{
+					"id": "f-email",
+					"type": "email",
+					"name": "email",
+					"label": "Email",
+					"required": true
+				}
+			],
+			"submitLabel": "Send me the next menu",
+			"heading": "The next supper menu",
+			"eyebrow": "",
+			"lead": "Get the menu by email when we open the next sitting.",
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We use your email to send the menu. "
+						},
+						{
+							"text": "Privacy policy",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/privacy"
+							}
+						},
+						{
+							"text": "."
+						}
+					]
+				}
+			]
+		}
+	},
+	"labels-cleared": {
+		"variants": {
+			"tone": "muted",
+			"layout": "default"
+		},
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"submitLabel": "   ",
+			"provider": "web3forms",
+			"fields": [
+				{
+					"id": "f-email",
+					"type": "email",
+					"name": "email",
+					"label": "",
+					"required": true,
+					"placeholder": "Email"
+				},
+				{
+					"id": "f-frequency",
+					"type": "choice",
+					"name": "frequency",
+					"label": "",
+					"required": false,
+					"options": [
+						{
+							"id": "choice-1",
+							"label": "Weekly",
+							"value": "choice-1"
+						},
+						{
+							"id": "choice-2",
+							"label": "Monthly",
+							"value": "choice-2"
+						}
+					]
+				},
+				{
+					"id": "f-copy",
+					"type": "checkbox",
+					"name": "copy",
+					"label": "",
+					"required": false
+				}
+			]
+		}
+	},
+	"arabic-choices": {
+		"lang": "ar",
+		"variants": {
+			"layout": "stacked",
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "رسائل من المطبخ",
+			"lead": "",
+			"fields": [
+				{
+					"id": "f-email",
+					"type": "email",
+					"name": "email",
+					"label": "البريد الإلكتروني",
+					"required": true
+				},
+				{
+					"id": "f-meal",
+					"type": "choice",
+					"name": "meal",
+					"label": "الوجبة",
+					"required": false,
+					"options": [
+						{
+							"id": "choice-1",
+							"label": "الغداء",
+							"value": "choice-1"
+						},
+						{
+							"id": "choice-2",
+							"label": "العشاء",
+							"value": "choice-2"
+						}
+					]
+				},
+				{
+					"id": "f-newsletter",
+					"type": "checkbox",
+					"name": "newsletter",
+					"label": "أرغب في تلقي أخبار المطعم",
+					"required": false
+				}
+			],
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "نستخدم عنوانك للرد على رسالتك. "
+						},
+						{
+							"text": "سياسة الخصوصية",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/privacy"
+							}
+						},
+						{
+							"text": "."
+						}
+					]
+				}
+			],
+			"submitLabel": "اشترك"
 		}
 	}
 }

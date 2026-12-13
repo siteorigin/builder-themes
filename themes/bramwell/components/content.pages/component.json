@@ -122,6 +122,12 @@
 				"description": "description",
 				"image": "image"
 			}
+		},
+		"showFilter": {
+			"type": "boolean",
+			"label": "Offer category filters",
+			"default": true,
+			"description": "Offer a choice of categories when the pages have two or more. Clear to keep just the category labels."
 		}
 	},
 	"copyFields": [
@@ -259,6 +265,10 @@
 						{
 							"value": 5,
 							"label": "Wide intro"
+						},
+						{
+							"value": 6,
+							"label": "Equal columns"
 						}
 					]
 				}
@@ -308,7 +318,8 @@
 			"styleControls": [
 				"paddingBlock",
 				"gap"
-			]
+			],
+			"list": "items"
 		},
 		"thumbnail": {
 			"nodeId": "thumbnail",
@@ -337,7 +348,8 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "items"
 		},
 		"cardText": {
 			"nodeId": "cardText",
@@ -346,11 +358,21 @@
 				"textStyle",
 				"color",
 				"maxWidth"
-			]
+			],
+			"list": "items"
 		},
 		"cardMeta": {
 			"nodeId": "cardMeta",
 			"label": "Meta",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
 			"styleControls": [
 				"textStyle",
 				"color"
@@ -422,5 +444,8 @@
 				"lead": "Each page explains who we act for, how long a matter usually takes and what it costs."
 			}
 		}
+	],
+	"clippedPictures": [
+		"cardImage"
 	]
 }

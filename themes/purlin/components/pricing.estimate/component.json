@@ -1,0 +1,693 @@
+{
+	"componentId": "pricing.estimate",
+	"contractVersion": 1,
+	"name": "Job estimate",
+	"description": "Let visitors add services and see an illustrative subtotal. Choose a fixed charge, an optional extra or a quantity for each line. The calculation stays on this page. It never books work or submits a request.",
+	"category": "conversion",
+	"tags": [
+		"prices",
+		"quote",
+		"cost",
+		"estimator",
+		"calculator",
+		"budget",
+		"work order",
+		"services",
+		"rate card",
+		"price list",
+		"subtotal"
+	],
+	"icon": "calculator",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "Example rates",
+			"group": "Text",
+			"sampleDefault": true,
+			"maxLength": 82
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "What might a garden visit cost?",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Choose Heading 1 for the page title. It uses the larger title style. Other levels keep the section style and set the order for screen readers.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Start with the visit, then add the jobs you have in mind. These prices are examples.",
+			"group": "Text",
+			"sampleDefault": true,
+			"multiline": true
+		},
+		"items": {
+			"type": "list",
+			"label": "Price list",
+			"itemLabel": "Service",
+			"fields": {
+				"title": {
+					"type": "string",
+					"label": "Service",
+					"default": "New service",
+					"maxLength": 140,
+					"sampleDefault": true
+				},
+				"detail": {
+					"type": "string",
+					"label": "Details",
+					"default": "",
+					"maxLength": 360,
+					"multiline": true
+				},
+				"basis": {
+					"type": "enum",
+					"label": "Charge",
+					"default": "extra",
+					"options": [
+						{
+							"value": "extra",
+							"label": "Optional extra"
+						},
+						{
+							"value": "quantity",
+							"label": "Choose a quantity"
+						},
+						{
+							"value": "fixed",
+							"label": "Always included"
+						}
+					]
+				},
+				"rate": {
+					"type": "number",
+					"label": "Price",
+					"default": 0,
+					"min": 0,
+					"max": 1000000,
+					"step": 0.01,
+					"description": "Price for one unit, to two decimal places. Give any tax or other conditions in the note."
+				},
+				"unit": {
+					"type": "string",
+					"label": "Unit",
+					"default": "",
+					"maxLength": 64,
+					"description": "A short line under the price, such as “per bag”."
+				}
+			},
+			"default": [
+				{
+					"id": "visit",
+					"title": "Visit and set-up",
+					"detail": "Bringing tools to the garden and setting up.",
+					"rate": 35,
+					"basis": "fixed",
+					"unit": ""
+				},
+				{
+					"id": "bags",
+					"title": "Garden waste",
+					"detail": "Bagged clippings and leaves to take away.",
+					"rate": 8.5,
+					"basis": "quantity",
+					"unit": "per bag"
+				},
+				{
+					"id": "beds",
+					"title": "Weeding",
+					"detail": "Small beds up to two metres long.",
+					"rate": 18,
+					"basis": "quantity",
+					"unit": "per bed"
+				},
+				{
+					"id": "paths",
+					"title": "Sweep paths",
+					"detail": "The front path and the steps to the door.",
+					"rate": 12,
+					"basis": "extra",
+					"unit": ""
+				}
+			],
+			"sampleDefault": true,
+			"max": 16,
+			"titleField": "title",
+			"min": 0,
+			"description": "Set rates in one currency. Only named services appear on the published page."
+		},
+		"currency": {
+			"type": "string",
+			"label": "Currency symbol or code",
+			"default": "$",
+			"maxLength": 12,
+			"group": "Prices"
+		},
+		"suffix": {
+			"type": "boolean",
+			"label": "Currency after the price",
+			"default": false,
+			"group": "Prices"
+		},
+		"format": {
+			"type": "enum",
+			"label": "Number format",
+			"default": "point",
+			"options": [
+				{
+					"value": "point",
+					"label": "1,234.50"
+				},
+				{
+					"value": "comma",
+					"label": "1.234,50"
+				},
+				{
+					"value": "space",
+					"label": "1 234,50"
+				}
+			],
+			"group": "Prices"
+		},
+		"maxUnits": {
+			"type": "number",
+			"label": "Highest quantity",
+			"default": 10,
+			"min": 1,
+			"max": 25,
+			"step": 1,
+			"group": "Prices",
+			"description": "For services priced by quantity. Zero is always available."
+		},
+		"itemised": {
+			"type": "boolean",
+			"label": "List selected services",
+			"default": true,
+			"group": "Summary",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "stack"
+					},
+					"value": false
+				}
+			]
+		},
+		"fixedLabel": {
+			"type": "string",
+			"label": "Fixed charge",
+			"default": "Included",
+			"maxLength": 80,
+			"group": "Labels"
+		},
+		"extraLabel": {
+			"type": "string",
+			"label": "Optional extra",
+			"default": "Add",
+			"maxLength": 80,
+			"group": "Labels"
+		},
+		"quantityLabel": {
+			"type": "string",
+			"label": "Quantity",
+			"default": "Quantity",
+			"maxLength": 80,
+			"group": "Labels"
+		},
+		"totalLabel": {
+			"type": "string",
+			"label": "Subtotal",
+			"default": "Estimated total",
+			"maxLength": 80,
+			"group": "Labels"
+		},
+		"resetLabel": {
+			"type": "string",
+			"label": "Reset button",
+			"default": "Start again",
+			"maxLength": 80,
+			"group": "Labels"
+		},
+		"note": {
+			"type": "string",
+			"label": "Note",
+			"default": "Choices stay on this page. Ask for a written quote before arranging the work.",
+			"group": "Summary",
+			"sampleDefault": true,
+			"multiline": true
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Button label",
+			"default": "",
+			"group": "Action",
+			"maxLength": 86,
+			"description": "Add the link as well to show the button."
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Action"
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"items.title",
+		"items.detail",
+		"items.unit",
+		"note",
+		"actionLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									},
+									"when": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "body",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "list",
+									"tag": "ul",
+									"children": [
+										{
+											"kind": "repeat",
+											"id": "lines",
+											"list": "items",
+											"children": [
+												{
+													"kind": "element",
+													"id": "item",
+													"tag": "li",
+													"children": [
+														{
+															"kind": "text",
+															"id": "title",
+															"tag": "span",
+															"text": {
+																"$item": "title"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "detail",
+															"tag": "span",
+															"text": {
+																"$item": "detail"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "rate",
+															"tag": "span",
+															"text": {
+																"$item": "rate"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "unit",
+															"tag": "span",
+															"text": {
+																"$item": "unit"
+															}
+														}
+													]
+												}
+											]
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "summary",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "note",
+											"tag": "p",
+											"text": {
+												"$prop": "note"
+											},
+											"when": {
+												"$prop": "note"
+											}
+										},
+										{
+											"kind": "link",
+											"id": "action",
+											"link": {
+												"$prop": "actionLink"
+											},
+											"label": {
+												"$prop": "actionLabel"
+											},
+											"appearance": "primary",
+											"when": {
+												"$prop": "actionLabel"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"body": {
+			"nodeId": "body",
+			"label": "Price list and summary",
+			"styleControls": [
+				"rowGap"
+			],
+			"variables": {
+				"listShare": {
+					"css": "--estimate-share",
+					"kind": "number",
+					"label": "Price list width",
+					"description": "Twelfths of the row used by the list when the summary sits beside it.",
+					"min": 6,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Equal widths"
+						},
+						{
+							"value": 7,
+							"label": "Standard"
+						},
+						{
+							"value": 8,
+							"label": "Compact summary"
+						}
+					]
+				}
+			}
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Price list",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"item": {
+			"nodeId": "item",
+			"label": "Price line",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"border",
+				"background",
+				"gap"
+			],
+			"list": "items"
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Service name",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"detail": {
+			"nodeId": "detail",
+			"label": "Description",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"rate": {
+			"nodeId": "rate",
+			"label": "Unit price",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"unit": {
+			"nodeId": "unit",
+			"label": "Unit",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"summary": {
+			"nodeId": "summary",
+			"label": "Summary",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"border",
+				"radius",
+				"gap",
+				"background",
+				"color"
+			]
+		},
+		"total": {
+			"nodeId": "total",
+			"label": "Estimated total",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Button",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Price list and summary",
+			"part": "body",
+			"variable": "listShare",
+			"between": [
+				"list",
+				"summary"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "split",
+			"options": {
+				"split": {
+					"label": "Summary beside rates"
+				},
+				"stack": {
+					"label": "Summary below rates"
+				}
+			}
+		}
+	}
+}

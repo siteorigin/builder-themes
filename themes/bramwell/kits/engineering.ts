@@ -13,6 +13,7 @@
  * /projects/<slug>/        collection `projects` (3 entries)        the archive
  * /resources/              collection `resources` (archive)         header, footer, Home's technical resources
  * /resources/<slug>/       collection `resources` (3 entries)       the archive, Home's technical resources (connected list)
+ * /quotation-checklist/    static page `checklist`                Resources menu, footer, Home, About and quotation request
  * /about/                  static page `about`                      header, footer
  * /request-a-quote/        static page `quote` (contact.form)       header action, footer, hero, banners, entry pages
  * /privacy/                static page `privacy`                    footer's policy links
@@ -21,18 +22,17 @@
  * The header and footer menus are written out here (a collection's archive is linked by collectionLink), in the order a
  * buyer scans them; the quotation page is the header action and so is left out of the menu rows.
  *
- * The Resources records carry a "file" field: a link to the document. The entry layout and the archive row show their
- * download button only while it has a value. Two of the three records have a (placeholder) file address; the third has
- * none, so the "no file attached yet" state shows on its page and its row has no download link.
- *
- * Capability records have an optional "accreditation" field, left empty: nothing about accreditation shows until the
- * owner fills it in. No figures, tolerances, customers or certifications are stated anywhere.
+ * The three technical notes have no file yet. Each points to the document request form while its file field is
+ * empty. The checklist links to the notes by entry ID. Projects and notes refer to the capabilities they involve.
+ * The example dimensions belong to the illustrated parts. Accreditation stays empty until the owner fills it in.
  */
+import { privacyNotice, privacyPage } from './privacy';
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import { tok } from '@catalogue/dsl';
-import { wordsOnPicture } from './law-firm';
+import { connect, entry, known } from './entries';
+import { wordsOnPicture } from './openings';
 
 /** The opening's button where it stands on the page rather than on the picture. */
 const BUTTON = { background: tok('color.text'), color: tok('color.background'), borderColor: tok('color.text') };
@@ -149,6 +149,7 @@ function whatThePartMustDo(b: ContentBuilder): string[] {
   ];
 }
 
+const CHECKLIST = pageLink('checklist');
 const NO_LINK = { type: 'none', target: '' };
 const DESCRIPTION = '{siteName} machines, fabricates, assembles and inspects parts for equipment builders, in metal and engineering plastics.';
 
@@ -157,19 +158,16 @@ const muted = { variant: { tone: 'muted' } };
 /** The structured fields every collection below declares, as the entry layouts read them. */
 const text = (label: string, extra: Record<string, unknown> = {}) => ({ type: 'string', label, default: '', ...extra });
 
-/** A connected list: the placed section shows the entries a collection holds instead of its own sample items. */
-function connect(b: ContentBuilder, id: string, collectionId: string, prop: string, fields: Record<string, string>, sort = 'publishedAt'): void {
-  const node = b.nodes[id] as unknown as Record<string, unknown>;
-  node.listSources = { [prop]: { query: { collectionId, sort: [{ field: sort, direction: 'asc' }] }, fields } };
-}
-
 // ---------------------------------------------------------------------------------------------------------------------
 // The records. Descriptions of what is made and how it is run: no figures, customers, tolerances or certifications.
 // ---------------------------------------------------------------------------------------------------------------------
 
+const CAPABILITY_LINKS = { type: 'reference', label: 'Capabilities', collection: 'capabilities', multiple: true, default: [] };
+
 const CAPABILITIES = [
   {
     title: 'CNC machining',
+    id: 'en_machining',
     slug: 'cnc-machining',
     icon: 'settings',
     date: '2026-03-02',
@@ -194,6 +192,7 @@ const CAPABILITIES = [
   },
   {
     title: 'Sheet-metal fabrication',
+    id: 'en_fabrication',
     slug: 'sheet-metal-fabrication',
     icon: 'layers',
     date: '2026-03-03',
@@ -218,6 +217,7 @@ const CAPABILITIES = [
   },
   {
     title: 'Assembly',
+    id: 'en_assembly',
     slug: 'assembly',
     icon: 'package',
     date: '2026-03-04',
@@ -242,6 +242,7 @@ const CAPABILITIES = [
   },
   {
     title: 'Inspection and finishing',
+    id: 'en_inspection',
     slug: 'inspection-and-finishing',
     icon: 'ruler',
     date: '2026-03-05',
@@ -270,6 +271,7 @@ const CAPABILITIES = [
 const PROJECTS = [
   {
     title: 'A pump manifold for repeat machining',
+    id: 'en_manifold',
     slug: 'pump-manifold',
     date: '2026-04-06',
     image: 'precision-parts',
@@ -278,7 +280,7 @@ const PROJECTS = [
     stop: 'Before we cut another block, get the designer to the machine.',
     again: 'Quote the drawing revision and the agreed inspection plan. We set up from those two, not from the last part we made.',
     sector: 'An instrument maker',
-    capabilitiesUsed: 'CNC machining, Inspection and finishing',
+    capabilities: ['en_machining', 'en_inspection'],
     scope: 'A prototype batch, then repeat orders',
     excerpt: 'The block has to fit the existing instrument. The ports, the fittings and the sealing faces are already decided. Getting at the internal passages takes several set-ups, and each one is paid for on every block.',
     body: [
@@ -305,7 +307,7 @@ const PROJECTS = [
     stop: 'Before we pack anything, find out where the fitters start.',
     again: 'Give us the line section and the part revision, both on the label inside the guard. One guard can then be replaced without measuring the line.',
     sector: 'A packaging line builder',
-    capabilitiesUsed: 'Sheet-metal fabrication, Assembly',
+    capabilities: ['en_fabrication', 'en_assembly'],
     scope: 'Guards and frames, supplied as kits',
     excerpt: 'There are guards, covers and welded frames for the whole length of the line, all in stainless steel. A perfectly good guard can still be a nuisance if it arrives at the wrong end.',
     body: [
@@ -332,7 +334,7 @@ const PROJECTS = [
     stop: 'Before we close the lid, agree what counts as a complete visit.',
     again: 'Give us the visit type and the kit revision. If one part in it has changed, tell us once and every kit that uses it follows.',
     sector: 'A machine builder with engineers on the road',
-    capabilitiesUsed: 'CNC machining, Assembly',
+    capabilities: ['en_machining', 'en_assembly'],
     scope: 'Repeat kits, one for each kind of visit',
     excerpt: 'The machined spares are on the bench. The seals and the fasteners have come in. There is enough here for several different kinds of service visit, and an engineer two hours from the stores will only have one box.',
     body: [
@@ -352,6 +354,8 @@ const PROJECTS = [
 const RESOURCES = [
   {
     title: 'Drawing and file requirements',
+    id: 'en_drawings',
+    capabilities: ['en_machining', 'en_fabrication'],
     slug: 'drawing-and-file-requirements',
     date: '2026-05-04',
     format: 'PDF on request',
@@ -359,7 +363,6 @@ const RESOURCES = [
     where: 'On the drawing',
     example: 'Roller, 40 mm long.\nClear opening in bracket, 42 mm.\nMark the opening as critical.',
     specSummary: 'The file types we work from, what the title block needs to say, and how to mark the features that matter most.',
-    // No file yet: the owner attaches their own; until then the record offers the quotation request.
     file: NO_LINK,
     body: [
       'The roller has to turn, so the opening matters more than anything else on this part. Nobody in the shop can tell that from the shape. It has to be on the drawing.',
@@ -377,6 +380,8 @@ const RESOURCES = [
   },
   {
     title: 'Materials and finishes we work with',
+    id: 'en_materials',
+    capabilities: ['en_fabrication', 'en_inspection'],
     slug: 'materials-and-finishes',
     date: '2026-05-05',
     format: 'PDF on request',
@@ -384,7 +389,6 @@ const RESOURCES = [
     where: 'Beside the finish',
     example: 'Bracket: mild steel, 2 mm. Powder coat all over.\nRoller and pin: leave bare.',
     specSummary: 'The material families we machine and fabricate, the finishes we arrange with partners, and how to call one out on a drawing.',
-    // No file yet: the owner attaches their own; until then the record offers the quotation request.
     file: NO_LINK,
     body: [
       'Coat the bracket and it will not rust. Coat the roller as well and it will not turn. One line on the drawing is the difference.',
@@ -400,6 +404,8 @@ const RESOURCES = [
   },
   {
     title: 'Inspection report: what it contains',
+    id: 'en_reports',
+    capabilities: ['en_inspection'],
     slug: 'inspection-report-contents',
     date: '2026-05-06',
     format: 'PDF on request',
@@ -407,7 +413,6 @@ const RESOURCES = [
     where: 'On the order',
     example: 'Check the opening after coating.\n42 mm, 0.2 mm either way.\nRecord what you measured.',
     specSummary: 'What a report from us records: the drawing and revision, the features measured, what was found, and who signed it off.',
-    // No file: the record shows its "no file attached yet" state and offers the quotation request instead.
     file: NO_LINK,
     body: [
       'A tick says that somebody looked. A number says what they saw. Ask for the number.',
@@ -434,23 +439,24 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
     id: 'engineering',
     name: 'Engineering',
     description:
-      'For contract engineering and manufacturing firms selling to other businesses: leads with one part, half drawing and half metal, then how a job runs and a capabilities index, with capabilities, example projects and technical resources (with optional downloads) as collections, the sectors served, About and a quotation request form.',
+      'For contract engineering and manufacturing firms selling to other businesses: leads with one part, half drawing and half metal, then how a job runs and a capabilities index, with capabilities, example projects and technical resources (with optional downloads) as collections, a printable quotation checklist and separate forms for parts and documents.',
     siteTypes: ['business'],
     variation: 'charcoal',
     tags: ['engineering', 'manufacturing', 'machine shop', 'cnc machining', 'fabrication', 'sheet metal', 'contract manufacturing', 'industrial', 'b2b'],
+    sampleSiteName: 'Stonebridge Engineering',
     siteDescription: DESCRIPTION,
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: 'Machined and fabricated parts for equipment builders: CNC machining, sheet-metal fabrication, assembly, and inspection.' }, (b) => {
         const rows = b.place('features.grid', {
           eyebrow: 'Capabilities',
-          heading: 'Four capabilities under one roof',
+          heading: 'What we do in the shop',
           lead: 'A part can move from the saw to the inspection bench without leaving the site, which keeps the drawing, the revision and the person who knows it in one place.',
           // The manual items wait unused while the list is connected to the Capabilities collection below; they are
           // what the section shows if it is ever disconnected.
           items: CAPABILITIES.map((c) => ({ icon: c.icon, title: c.title, tag: c.processes, description: c.excerpt, linkLabel: '', link: collectionLink('capabilities') }))
         });
         // The title is the row's link; the processes are its small print.
-        connect(b, rows, 'capabilities', 'items', { title: 'title', tag: 'field.processes', description: 'excerpt', link: 'entryLink' });
+        connect(b, rows, { collectionId: 'capabilities', sort: [{ field: 'publishedAt', direction: 'asc' }] }, { title: 'title', tag: 'field.processes', description: 'excerpt', link: 'entryLink' });
 
         const resources = b.place(
           'content.pages',
@@ -461,7 +467,7 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
             items: RESOURCES.map((r) => ({ pageLink: collectionLink('resources'), title: r.title, description: r.specSummary, group: '', meta: r.format }))
           }
         );
-        connect(b, resources, 'resources', 'items', { pageLink: 'entryLink', title: 'title', description: 'field.specSummary', meta: 'field.format' });
+        connect(b, resources, { collectionId: 'resources', sort: [{ field: 'publishedAt', direction: 'asc' }] }, { pageLink: 'entryLink', title: 'title', description: 'field.specSummary', meta: 'field.format' });
 
         return [
           // The drawing and the part, meeting at the centre line.
@@ -476,13 +482,13 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
           // The job on its way through the building, each stage with its picture: no other kit shows its process this way.
           b.place('content.steps-media', {
             eyebrow: 'How a job moves',
-            heading: 'From drawing to shipped parts, in one building',
-            lead: 'Four stages, in the order a job moves through the building.',
+            heading: 'From drawing to delivery',
+            lead: 'The people who read your drawing at the start check the work against it at the end.',
             steps: [
               { title: 'We read the drawing', description: 'The person who will program it and the person who will inspect it read it together, and send any questions back first. You get a quotation.', image: sampleImage('technical-drawings') },
               { title: 'We set up and make', description: 'Machining and fabrication run in the same building. A first part is checked against the drawing before the batch is released.', image: sampleImage('first-part') },
               { title: 'We assemble and finish', description: 'Assembly, deburring and, where the drawing asks, finishing arranged with partners. Parts are packed in the order they are used.', image: sampleImage('shopfloor-team') },
-              { title: 'We inspect and ship', description: 'Measured against the drawing revision you named, with a report where you asked for one. Anything out of tolerance is reported with the batch.', image: sampleImage('inspection-bench') }
+              { title: 'We inspect and ship', description: 'We check the parts against the revision you named. If something falls outside the limits on the drawing, we stop and call you before we ship.', image: sampleImage('inspection-bench') }
             ]
           }, { overrides: { layout: { base: { 'var:stepsShare': 4 }, tablet: { 'var:stepsShare': 6 } } } }),
           rows,
@@ -490,15 +496,18 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
             'content.media',
             {
               eyebrow: 'An example project',
-              heading: 'A pump manifold, reworked for the machine rather than the drawing',
+              heading: 'A pump manifold that took too many set-ups',
               body: [
                 'An instrument maker needed a fluid manifold block that was taking several set-ups to machine. We read the drawing with their designer, kept every sealing face as drawn, and changed only what did not seal.',
                 'We proposed the change as a new revision for their designer to approve, so the part could be made in fewer set-ups, repeated, and shipped with the same inspection record every batch.'
               ],
               points: [{ text: 'Machined, inspected and finished in one building' }, { text: 'A prototype batch first, then repeat orders' }, { text: 'One inspection record, the same every batch' }],
               image: sampleImage('precision-parts'),
-              actionLabel: '',
-              linkLabel: 'See all projects',
+              pictureAction: 'image',
+              caption: 'Checking a set of parts against the revised drawing.',
+              actionLabel: 'Read the manifold project',
+              actionLink: entry('en_manifold'),
+              linkLabel: 'All projects',
               link: collectionLink('projects')
             },
             { variant: { layout: 'media-end', tone: 'muted' } }
@@ -522,25 +531,49 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
               note: '',
               eyebrow: 'Request a quotation',
               heading: 'Tell us about the part',
-              lead: 'Tell us the material, the quantity and when you need it. We reply by email, and you answer with the drawing.',
+              lead: 'Start with the material, the quantity and when you need the parts. We’ll agree how to exchange drawings in our reply.',
               primaryLabel: 'Request a quotation',
               primaryLink: pageLink('quote'),
-              secondaryLabel: 'About the shop',
-              secondaryLink: pageLink('about')
+              secondaryLabel: 'Quotation checklist',
+              secondaryLink: CHECKLIST
             },
-            { variant: { tone: 'brand' } }
+            { variant: { tone: 'close' } }
           )
         ];
       }),
 
       kitPage({ key: 'sectors', title: 'Sectors', route: '/sectors/', description: 'The kinds of equipment builder we make parts for, and what each usually sends us.' }, (b) => [
         ...whatThePartMustDo(b),
-        b.place('cta.banner', { note: '', eyebrow: '', heading: 'Not sure which sector you fit?', lead: 'Describe the part and what it goes into. We will tell you whether we are the right shop for it.', primaryLabel: 'Request a quotation', primaryLink: pageLink('quote'), secondaryLabel: '' }, { variant: { tone: 'brand' } })
+        b.place('cta.banner', { note: '', eyebrow: '', heading: 'Not sure which sector you fit?', lead: 'Describe the part and what it goes into. We will tell you whether we are the right shop for it.', primaryLabel: 'Request a quotation', primaryLink: pageLink('quote'), secondaryLabel: '' }, { variant: { tone: 'close' } })
       ]),
 
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'The shop, the way we work with drawings and revisions, and the people who answer your quotation request.' }, (b) => [
         ...madeToHoldYours(b),
-        b.place('cta.banner', { note: '', eyebrow: '', heading: 'What shape is yours?', lead: 'Send the drawing, the material and the quantity.', primaryLabel: 'Request a quotation', primaryLink: pageLink('quote'), secondaryLabel: '' }, { variant: { tone: 'brand' } })
+        b.place('cta.banner', { note: '', eyebrow: '', heading: 'What shape is yours?', lead: 'Tell us what the part has to do and how many you need. We’ll ask for the drawing by email.', primaryLabel: 'Request a quotation', primaryLink: pageLink('quote'), secondaryLabel: 'Quotation checklist', secondaryLink: CHECKLIST }, { variant: { tone: 'close' } })
+      ]),
+
+      kitPage({ key: 'checklist', title: 'Quotation checklist', route: '/quotation-checklist/', description: 'A printable list for the buyer and the person responsible for the drawing, with examples from our technical notes.' }, (b) => [
+        b.place('content.checklist', {
+          eyebrow: 'For purchasing and design',
+          heading: 'Quotation checklist',
+          headingLevel: 'h1',
+          lead: 'Use this list at the drawing table. You can start a request with a description of the part and fill in the gaps with us by email.',
+          items: [
+            { title: 'Which part, and which revision?', detail: 'Find the part number and revision on the drawing. If you have a model too, check that the two agree.', linkLabel: 'Drawing and file requirements', link: entry('en_drawings') },
+            { title: 'How many, and by when?', detail: 'Give a quantity and a date for the first delivery. Tell us separately about repeat orders.' },
+            { title: 'What material and finish?', detail: 'Note the grade, the finish and any faces to leave bare. Say who will supply the stock.', linkLabel: 'Materials and finishes', link: entry('en_materials') },
+            { title: 'What has to fit?', detail: 'Mark the features that matter on the drawing. A note about the part it meets can save a round of questions.' },
+            { title: 'Which records go with the parts?', detail: 'List any reports you need with the first part and with later batches.', linkLabel: 'Inside an inspection report', link: entry('en_reports') },
+            { title: 'Who can answer a drawing question?', detail: 'Agree who will take our call and whether we need to sign a confidentiality agreement first.' }
+          ],
+          note: 'These ticks stay on this page. Print a copy for your records before you leave.'
+        }, { variant: { layout: 'sheet', density: 'compact' } }),
+        b.place('cta.banner', {
+          note: '', eyebrow: '', heading: 'Start with a description',
+          lead: 'Keep the drawing with you. We’ll agree how to exchange files in our first email.',
+          primaryLabel: 'Request a quotation', primaryLink: pageLink('quote'),
+          secondaryLabel: 'Technical notes', secondaryLink: collectionLink('resources')
+        }, { variant: { tone: 'close' } })
       ]),
 
       kitPage({ key: 'quote', title: 'Request a quotation', route: '/request-a-quote/', description: 'Tell us the part, the material, the quantity and when you need it. We reply by email.', inMenu: false }, (b) => [
@@ -555,14 +588,16 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
             eyebrow: '',
             heading: 'Specify the part',
             headingLevel: 'h1',
-            lead: 'Have the part’s material, the quantity and when you need it to hand. This form does not take files: send drawings with your reply to our first email.',
+            lead: 'Tell us what you need, in words. Keep the files with you until we agree how to exchange drawings.',
+            contactsHeading: 'Preparing your request',
             stepsHeading: 'From request to quotation',
             steps: [
               { title: 'We reply by email', text: 'With any questions about the part, the material or the quantity.' },
-              { title: 'You send the drawings', text: 'With your reply. Say if you need an agreement signed first.' },
+              { title: 'You send the drawings', text: 'Once we’ve agreed how to share files and signed any agreement you need.' },
               { title: 'A quotation in writing', text: 'For the part, the material, the quantity and the timescale you gave.' }
             ],
             contacts: [
+              { icon: 'list-checks', label: 'Before you write', value: 'Quotation checklist', link: CHECKLIST },
               { icon: 'mail', label: 'Quotations', value: 'quotes@stonebridge.example', link: { type: 'email', target: 'quotes@stonebridge.example' } },
               { icon: 'phone', label: 'Phone', value: '+1 555 0100', link: { type: 'tel', target: '+15550100' } },
               { icon: 'file-text', label: 'Documents', value: 'Request a technical document', link: { ...pageLink('quote'), anchor: 'documents' } }
@@ -609,7 +644,7 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
               { label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
               { label: 'Phone', name: 'phone', type: 'tel', required: false, placeholder: '', hint: 'Optional.' }
             ],
-            privacyNotice: ['Drawings and specifications you send us are treated as confidential and used only to prepare your quotation. If you need an agreement signed first, say so in the notes.'],
+            privacyNotice: privacyNotice('We use these details to prepare your quotation. Say in the notes if you need an agreement signed before you send drawings.'),
             whatNext: 'We reply by email.'
           },
           { variant: { layout: 'sheet' }, anchor: 'quotation' }),
@@ -620,16 +655,20 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
           {
             eyebrow: 'Technical resources',
             heading: 'Request a document',
-            lead: 'Name the document and we send the current revision by email.',
+            lead: 'Choose a technical note and we’ll email the current revision. For other documents, write to us directly.',
             contactsHeading: 'Or ask by email',
             contacts: [{ icon: 'mail', label: 'Documents', value: 'quotes@stonebridge.example', link: { type: 'email', target: 'quotes@stonebridge.example' } }],
             formName: 'document-request',
+            privacyNotice: privacyNotice('We use these details to identify the document and email you the current revision.'),
             endpoint: '',
             accessKey: '',
             submitLabel: 'Request the document',
             successMessage: 'Thank you. We will send the document by email.',
             fields: [
-              { label: 'Document', name: 'document', type: 'text', required: true, placeholder: '', hint: 'Its title, as on its page.' },
+              {
+                label: 'Document', name: 'document', type: 'select', required: true, placeholder: 'Choose a technical note',
+                options: RESOURCES.map((r) => ({ id: r.id, label: r.title, value: r.slug }))
+              },
               { label: 'Your name', name: 'name', type: 'text', required: true, placeholder: '' },
               { label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
               { label: 'Company', name: 'company', type: 'text', required: false, placeholder: '', hint: 'Optional.' },
@@ -640,17 +679,10 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
           { anchor: 'documents', variant: { tone: 'muted' } }
         )
       ]),
-      kitPage({ key: 'privacy', title: 'Privacy', route: '/privacy/', description: 'What {siteName} does with the details sent through its quote form.', inMenu: false }, (b) => [
-        b.place('intro.page', { eyebrow: 'Privacy', heading: 'Privacy notice', lead: 'What this website does with the details you send us.' }),
-        b.place('content.text', {
-          eyebrow: '',
-          heading: 'Your quote request',
-          body: [
-            'When you request a quote through this website, we receive the details you enter in the form. We use them to price the work, to reply to you and to ask what else we need to know.',
-            'The form does not take files. Drawings you send by email afterwards stay with the people preparing your quote, and you can ask us to sign an agreement before you send them.',
-            'To ask what we hold about you, or to have it removed, email us at the address at the foot of every page.'
-          ]
-        })
+      privacyPage('quotes@stonebridge.example', 'What we receive when you ask for a quotation or a technical document.', [
+        { title: 'Requesting a quotation', body: ['We use your contact and company details, the description of the part, material, quantity and timing to price the job and ask any follow-up questions.'] },
+        { title: 'Drawings and specifications', body: ['The form does not take files. Drawings sent in reply to our email stay with the people preparing your quotation. Tell us in the notes if you need an agreement signed before sending a drawing.'] },
+        { title: 'Requesting a document', body: ['We use your name, email, the document title and any company name you give to identify the right document and send you the current revision.'] }
       ])
     ],
     collections: [
@@ -677,7 +709,7 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
         entryLayout: 'engineering-capability-entry',
         archiveLayout: 'engineering-capability-archive',
         inMenu: false,
-        entries: CAPABILITIES.map((c) => ({
+        entries: CAPABILITIES.map((c) => known(c.id, {
           title: c.title,
           slug: c.slug,
           publishedAt: c.date,
@@ -703,7 +735,7 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
             stop: text('Where we stop', { multiline: true, description: 'The sentence that stops the job until something is agreed. Set large across its page.' }),
             again: text('Ordering it again', { multiline: true, description: 'What the customer should quote next time.' }),
             sector: text('Sector'),
-            capabilitiesUsed: text('Capabilities used'),
+            capabilities: CAPABILITY_LINKS,
             scope: text('Scope')
           },
           archiveSort: { field: 'publishedAt', direction: 'asc' },
@@ -713,13 +745,14 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
         archiveLayout: 'engineering-project-archive',
         inMenu: false,
         entries: PROJECTS.map((p) => ({
+          ...(p.id ? { entryId: p.id } : {}),
           title: p.title,
           slug: p.slug,
           publishedAt: p.date,
           draft: false,
           excerpt: p.excerpt,
           featuredImage: sampleRef(p.image),
-          values: { ...('seen' in p ? { seen: sampleRef(p.seen as string) } : {}), supplied: p.supplied, line: p.line, stop: p.stop, again: p.again, sector: p.sector, capabilitiesUsed: p.capabilitiesUsed, scope: p.scope },
+          values: { ...('seen' in p ? { seen: sampleRef(p.seen as string) } : {}), supplied: p.supplied, line: p.line, stop: p.stop, again: p.again, sector: p.sector, capabilities: p.capabilities, scope: p.scope },
           body: p.body
         }))
       },
@@ -736,7 +769,8 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
             where: text('Where it is written', { description: '“On the drawing”. Over the words themselves.' }),
             example: text('What you would write', { multiline: true, description: 'The words about the part in the picture, a line to each. Set large under it.' }),
             specSummary: text('Specification summary', { multiline: true }),
-            // The document itself. Empty: the entry page and the list row leave the download out.
+            capabilities: CAPABILITY_LINKS,
+            // A document request takes the place of an empty download.
             file: { type: 'link', label: 'File', description: 'Where the document is. Leave empty until there is one: the download button is left out while it is.', default: NO_LINK }
           },
           archiveSort: { field: 'publishedAt', direction: 'asc' },
@@ -745,14 +779,14 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
         entryLayout: 'engineering-resource-entry',
         archiveLayout: 'engineering-resource-archive',
         inMenu: false,
-        entries: RESOURCES.map((r) => ({
+        entries: RESOURCES.map((r) => known(r.id, {
           title: r.title,
           slug: r.slug,
           publishedAt: r.date,
           draft: false,
           excerpt: r.specSummary,
           featuredImage: sampleRef(r.image),
-          values: { where: r.where, example: r.example, format: r.format, specSummary: r.specSummary, file: r.file },
+          values: { where: r.where, example: r.example, format: r.format, specSummary: r.specSummary, file: r.file, capabilities: r.capabilities },
           body: r.body
         }))
       }
@@ -769,6 +803,7 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
           { label: 'Sectors', link: pageLink('sectors') },
           { label: 'Projects', link: collectionLink('projects') },
           { label: 'Resources', link: collectionLink('resources') },
+          { label: 'Quotation checklist', link: CHECKLIST, sub: true },
           { label: 'About', link: pageLink('about') }
         ],
         ctaLabel: 'Request a quotation',
@@ -787,6 +822,7 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
           { label: 'Projects', link: collectionLink('projects'), column: '1' },
           { label: 'Resources', link: collectionLink('resources'), column: '2' },
           { label: 'About', link: pageLink('about'), column: '2' },
+          { label: 'Quotation checklist', link: CHECKLIST, column: '2' },
           { label: 'Quotations', link: pageLink('quote'), column: '2' }
         ],
         contactHeading: 'Quotations',

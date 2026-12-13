@@ -962,5 +962,413 @@
 				}
 			}
 		}
+	},
+	"one-without-price": {
+		"props": {
+			"image": {
+				"assetId": "@media:hh-town",
+				"alt": "A harbour town climbing a hill"
+			},
+			"homes": [
+				{
+					"id": "pin1",
+					"name": "Quay Cottage",
+					"price": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					},
+					"across": 40.4,
+					"down": 61,
+					"away": false
+				}
+			]
+		}
+	},
+	"crowded-roofs": {
+		"props": {
+			"image": {
+				"assetId": "@media:hh-town",
+				"alt": "A harbour town climbing a hill"
+			},
+			"homes": [
+				{
+					"id": "pin1",
+					"name": "Quay Cottage",
+					"price": "£395,000",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					},
+					"across": 52,
+					"down": 50,
+					"away": false
+				},
+				{
+					"id": "pin2",
+					"name": "Harbour Apartment",
+					"price": "£340,000",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					},
+					"across": 51,
+					"down": 53,
+					"away": false
+				},
+				{
+					"id": "pin3",
+					"name": "The apartment above the harbour master’s office",
+					"price": "Offers over £1,195,000",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					},
+					"across": 51,
+					"down": 55,
+					"away": false
+				}
+			]
+		}
+	},
+	"edges-at-capacity": {
+		"props": {
+			"image": {
+				"assetId": "@media:hh-town",
+				"alt": "A harbour town climbing a hill"
+			},
+			"homes": [
+				{
+					"id": "pin1",
+					"name": "Harbour House 1",
+					"price": "£395,000",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					},
+					"across": 1,
+					"down": 1,
+					"away": false
+				},
+				{
+					"id": "pin2",
+					"name": "Harbour House 2",
+					"price": "£340,000",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					},
+					"across": 12,
+					"down": 12,
+					"away": false
+				},
+				{
+					"id": "pin3",
+					"name": "Harbour House 3",
+					"price": "£925,000",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					},
+					"across": 23,
+					"down": 23,
+					"away": false
+				},
+				{
+					"id": "pin4",
+					"name": "Harbour House 4",
+					"price": "£780,000",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					},
+					"across": 34,
+					"down": 34,
+					"away": false
+				},
+				{
+					"id": "pin5",
+					"name": "Harbour House 5",
+					"price": "£395,000",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					},
+					"across": 45,
+					"down": 45,
+					"away": false
+				},
+				{
+					"id": "pin6",
+					"name": "Harbour House 6",
+					"price": "£340,000",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					},
+					"across": 56,
+					"down": 56,
+					"away": false
+				},
+				{
+					"id": "pin7",
+					"name": "Harbour House 7",
+					"price": "£925,000",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					},
+					"across": 67,
+					"down": 67,
+					"away": false
+				},
+				{
+					"id": "pin8",
+					"name": "Harbour House 8",
+					"price": "£780,000",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					},
+					"across": 78,
+					"down": 78,
+					"away": false
+				},
+				{
+					"id": "pin9",
+					"name": "Harbour House 9",
+					"price": "£395,000",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					},
+					"across": 89,
+					"down": 89,
+					"away": false
+				},
+				{
+					"id": "pin10",
+					"name": "Harbour House 10",
+					"price": "£340,000",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					},
+					"across": 100,
+					"down": 100,
+					"away": false
+				}
+			],
+			"note": "Guide prices, subject to change."
+		}
+	},
+	"portrait": {
+		"props": {
+			"image": {
+				"assetId": "@media:hh-agent-1",
+				"alt": "A portrait in a sitting room"
+			},
+			"homes": [
+				{
+					"id": "r1",
+					"name": "Quay Cottage",
+					"price": "£395,000",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					},
+					"across": 40.4,
+					"down": 61,
+					"away": false
+				},
+				{
+					"id": "r2",
+					"name": "Harbour Apartment",
+					"price": "£340,000",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					},
+					"across": 62,
+					"down": 57,
+					"away": false
+				},
+				{
+					"id": "r3",
+					"name": "Hillside Villa",
+					"price": "£925,000",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					},
+					"across": 74,
+					"down": 37,
+					"away": false
+				},
+				{
+					"id": "r4",
+					"name": "Orchard House",
+					"price": "£780,000",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					},
+					"across": 87,
+					"down": 24.5,
+					"away": false
+				},
+				{
+					"id": "r5",
+					"name": "Mill House",
+					"price": "£1,150,000",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					},
+					"across": 50,
+					"down": 50,
+					"away": true
+				},
+				{
+					"id": "r6",
+					"name": "Chapel Row",
+					"price": "Sold",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					},
+					"across": 50,
+					"down": 50,
+					"away": true
+				}
+			]
+		}
+	},
+	"page-ground": {
+		"variants": {
+			"tone": "default"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:hh-town",
+				"alt": "A harbour town climbing a hill"
+			},
+			"homes": [
+				{
+					"id": "r1",
+					"name": "Quay Cottage",
+					"price": "£395,000",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					},
+					"across": 40.4,
+					"down": 61,
+					"away": false
+				},
+				{
+					"id": "r2",
+					"name": "Harbour Apartment",
+					"price": "£340,000",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					},
+					"across": 62,
+					"down": 57,
+					"away": false
+				},
+				{
+					"id": "r3",
+					"name": "Hillside Villa",
+					"price": "£925,000",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					},
+					"across": 74,
+					"down": 37,
+					"away": false
+				},
+				{
+					"id": "r4",
+					"name": "Orchard House",
+					"price": "£780,000",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					},
+					"across": 87,
+					"down": 24.5,
+					"away": false
+				},
+				{
+					"id": "r5",
+					"name": "Mill House",
+					"price": "£1,150,000",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					},
+					"across": 50,
+					"down": 50,
+					"away": true
+				},
+				{
+					"id": "r6",
+					"name": "Chapel Row",
+					"price": "Sold",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					},
+					"across": 50,
+					"down": 50,
+					"away": true
+				}
+			]
+		}
+	},
+	"rtl": {
+		"props": {
+			"image": {
+				"assetId": "@media:hh-town",
+				"alt": "A harbour town climbing a hill"
+			},
+			"heading": "منازل مطلة على الميناء",
+			"homes": [
+				{
+					"id": "pin1",
+					"name": "منزل على الرصيف",
+					"price": "٣٩٥٬٠٠٠ جنيه",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					},
+					"across": 40.4,
+					"down": 61,
+					"away": false
+				},
+				{
+					"id": "pin2",
+					"name": "شقة مطلة على المرفأ",
+					"price": "قيد العرض",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					},
+					"across": 62,
+					"down": 57,
+					"away": false
+				}
+			]
+		},
+		"lang": "ar"
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"primaryLabel": "Ask about a house"
+		}
 	}
 }

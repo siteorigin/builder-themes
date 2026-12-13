@@ -3,7 +3,9 @@
 		"props": {
 			"showVendor": true,
 			"optionStyle": "swatches",
-			"buttonLabel": "A button label"
+			"buttonLabel": "Add to basket",
+			"note": "Collect your order at the hall on Wednesday.",
+			"descriptionLabel": "About this item"
 		}
 	},
 	"dropdowns-and-no-extras": {
@@ -20,7 +22,7 @@
 				{
 					"kind": "text",
 					"tag": "p",
-					"text": "A sentence of your own after the built-in controls, such as how an order is sent."
+					"text": "Bring your order number to the collection desk at the hall."
 				}
 			]
 		}
@@ -58,12 +60,15 @@
 					"component": "shop.variant-selector",
 					"variants": {
 						"presentation": "dropdowns"
+					},
+					"props": {
+						"note": "If you are between sizes, choose the larger one."
 					}
 				},
 				{
 					"component": "shop.purchase",
 					"props": {
-						"buttonLabel": "A button label"
+						"buttonLabel": "Add to my basket"
 					}
 				}
 			]
@@ -71,11 +76,157 @@
 	},
 	"own-messages": {
 		"props": {
-			"loadingMessage": "A loading message of your own",
-			"emptyMessage": "A message for when nothing is found",
-			"errorMessage": "A message for when the store cannot be reached",
-			"retryLabel": "Try once more",
+			"loadingMessage": "Checking the latest price…",
+			"emptyMessage": "This item is no longer in the shop.",
+			"errorMessage": "We couldn’t reach the shop. Please try again.",
+			"retryLabel": "Check again",
 			"headingLevel": "h2"
+		}
+	},
+	"loose": {
+		"variants": {
+			"surface": "plain",
+			"tone": "inverse"
+		},
+		"props": {
+			"showVendor": true,
+			"shape": "portrait",
+			"fit": "cover",
+			"thumbnails": "beside",
+			"descriptionLabel": "How we made it"
+		}
+	},
+	"price-only": {
+		"variants": {
+			"content": "blocks",
+			"tone": "muted"
+		},
+		"slots": {
+			"details": [
+				{
+					"component": "shop.price",
+					"variants": {
+						"size": "display"
+					},
+					"props": {
+						"note": "For one set of cards"
+					}
+				}
+			]
+		}
+	},
+	"notes-and-stock": {
+		"props": {
+			"shape": "wide",
+			"quantityLabel": "How many packs?",
+			"showCompareAt": false,
+			"descriptionLabel": "Materials and sizing",
+			"note": "Ask at reception when you collect your order."
+		},
+		"variants": {
+			"layout": "stacked",
+			"tone": "muted"
+		}
+	},
+	"narrow-details": {
+		"props": {
+			"optionStyle": "swatches",
+			"showVendor": true,
+			"buttonLabel": "Add the selected size and colour to my shopping basket",
+			"note": "CommunityWorkshopAndNeighbourhoodGardenCollective",
+			"descriptionLabel": "About the materials and colours in this collection"
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"overrides": {
+			"columns": {
+				"base": {
+					"var:galleryShare": 8
+				}
+			}
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"optionStyle": "dropdowns",
+			"quantityLabel": "الكمية",
+			"buttonLabel": "أضف إلى السلة",
+			"descriptionLabel": "المزيد عن المنتج",
+			"note": "استلم طلبك من الصالة يوم الأربعاء.",
+			"showVendor": true
+		},
+		"variants": {
+			"tone": "inverse",
+			"surface": "plain"
+		}
+	},
+	"rtl-blocks": {
+		"lang": "ar",
+		"variants": {
+			"content": "blocks",
+			"tone": "inverse"
+		},
+		"slots": {
+			"gallery": [
+				{
+					"component": "shop.product-gallery",
+					"variants": {
+						"frame": "portrait",
+						"thumbnails": "beside"
+					}
+				}
+			],
+			"details": [
+				{
+					"component": "shop.price"
+				},
+				{
+					"component": "shop.variant-selector",
+					"variants": {
+						"presentation": "swatches",
+						"layout": "columns"
+					}
+				},
+				{
+					"component": "shop.purchase",
+					"variants": {
+						"layout": "stacked"
+					},
+					"props": {
+						"buttonLabel": "أضف إلى السلة"
+					}
+				}
+			]
+		}
+	},
+	"every-control": {
+		"props": {
+			"shape": "portrait",
+			"optionStyle": "swatches"
+		},
+		"overrides": {
+			"image": {
+				"base": {
+					"aspectRatio": "16 / 9"
+				}
+			},
+			"quantity": {
+				"base": {
+					"radius": "2px"
+				}
+			},
+			"option": {
+				"base": {
+					"minHeight": "3.75rem"
+				}
+			},
+			"thumbnails": {
+				"base": {
+					"gap": "2rem"
+				}
+			}
 		}
 	}
 }

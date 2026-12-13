@@ -78,5 +78,113 @@
 				}
 			}
 		}
+	},
+	"short-frame": {
+		"props": {
+			"url": "https://example.com/embed",
+			"title": "A long introduction to the booking calendar for the reading room, with all of the spring events and the address for the last session",
+			"caption": "Bookings open a week before each reading.",
+			"size": "fixed",
+			"height": 100
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"maximum": {
+		"props": {
+			"url": "https://example.com/embed",
+			"title": "Reserve a seat for the reading",
+			"caption": "Bookings open a week before each reading.",
+			"size": "fixed",
+			"height": 1600
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"standard": {
+		"props": {
+			"url": "https://example.com/embed",
+			"title": "Reserve a seat for the reading",
+			"caption": "Bookings open a week before each reading.",
+			"size": "4:3"
+		}
+	},
+	"load-directly": {
+		"props": {
+			"url": "https://example.com/embed",
+			"title": "Reserve a seat for the reading",
+			"caption": "Bookings open a week before each reading.",
+			"clickToLoad": false
+		}
+	},
+	"untitled": {
+		"props": {
+			"url": "https://example.com/embed",
+			"title": "",
+			"caption": "Bookings open a week before each reading."
+		}
+	},
+	"stacked": {
+		"props": {
+			"url": "https://example.com/embed",
+			"title": "Reserve a seat for the reading",
+			"caption": "Bookings open a week before each reading.",
+			"eyebrow": "The reading room",
+			"heading": "Book a seat"
+		},
+		"variants": {
+			"layout": "stack",
+			"tone": "inverse"
+		}
+	},
+	"wide-layout": {
+		"props": {
+			"url": "https://example.com/embed",
+			"title": "Reserve a seat for the reading",
+			"caption": "Bookings open a week before each reading.",
+			"heading": "This Friday"
+		},
+		"variants": {
+			"layout": "wide",
+			"tone": "muted"
+		}
+	},
+	"narrow-rail": {
+		"props": {
+			"url": "https://example.com/embed",
+			"title": "Reserve a seat for the reading",
+			"caption": "Bookings open a week before each reading.",
+			"heading": "At the end of the week"
+		},
+		"variants": {
+			"layout": "rail"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 3
+				}
+			}
+		}
+	},
+	"caption-only": {
+		"props": {
+			"caption": "Text without a frame",
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"url": "",
+			"title": "",
+			"caption": ""
+		}
 	}
 }

@@ -23,10 +23,11 @@
  * generic and live in the footer's owner-editable notice on every page, and on the Disclosures page. Nothing on the pages
  * depends on pricing or metrics, so the site is complete without them.
  */
+import { privacyNotice, privacyPage } from './privacy';
 import type { SiteKit } from '@catalogue/content';
 import { tok } from '@catalogue/dsl';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit, type ContentBuilder } from '@catalogue/content-dsl';
-import { connect, known } from './law-firm';
+import { connect, entry, known } from './entries';
 
 const NO_LINK = { type: 'none', target: '' };
 
@@ -82,6 +83,7 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
     siteTypes: ['business'],
     variation: 'evergreen',
     tags: ['financial adviser', 'financial advisor', 'financial planner', 'financial planning', 'retirement planning', 'ifa', 'money guides', 'professional services'],
+    sampleSiteName: 'Westmere Planning',
     siteDescription: '{siteName} is a financial planning practice for individuals, families and owner-managed businesses. General information, not personal advice.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: financial planning for retirement, family changes and owner-managed businesses, set out so you can decide.' }, (b) => {
@@ -123,8 +125,7 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
             { eyebrow: '', heading: 'Three areas of planning', lead: 'Each service has its own page: who it suits, what it covers and how we usually begin.' },
             { variant: { layout: 'sticky-split' } }
           ),
-          'items',
-          'services',
+          { collectionId: 'services', sort: [{ field: 'publishedAt', direction: 'desc' }] },
           { title: 'title', description: 'excerpt', link: 'entryLink' }
         );
         // What a client leaves with, not the stages again: Our process has those in full.
@@ -140,6 +141,7 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
               { text: 'A review at intervals you choose, and when life changes' }
             ],
             image: sampleImage('planning-table'),
+            pointStyle: 'number',
             actionLabel: 'More on our process',
             actionLink: pageLink('our-process'),
             linkLabel: ''
@@ -167,7 +169,7 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
           primaryLabel: 'Arrange an introduction',
           primaryLink: pageLink('contact'),
           secondaryLabel: '', note: 'We reply by email.'
-        }, { variant: { tone: 'brand' } });
+        }, { variant: { tone: 'close' } });
         return [hero, situations, process, scope, team, resources, cta];
       }),
       // What somebody might say on the first call, as large as the page, and then the answer to each part of it; last, what
@@ -191,7 +193,6 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
             ])
           ])
         ]);
-        const entry = (target: string) => ({ type: 'entry', target });
         const reply = (id: string, quoted: string, answer: string, label: string, link: unknown) =>
           b.el(`reply-${id}`, 'article', { name: quoted, anchor: `reply-${id}`, styles: { base: { layout: 'stack', gap: tok('space.sm') }, desktop: { layout: 'grid', gridTemplate: 'site', columnGap: tok('grid.gutter'), align: 'start' } } }, [
             b.text(`reply-${id}-said`, 'h3', quoted, { name: 'What they said', styles: { base: { textStyle: tok('text.h2'), color: tok('color.brand'), customCss: 'text-wrap: balance' }, desktop: { columnSpan: '4' } } }),
@@ -215,7 +216,7 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
             b.text('limits-text', 'p', 'When one of those is what you need, we say so and, if you like, work alongside them. And we won’t mention a product until the plan says what it is for.', { name: 'Text', styles: { textStyle: tok('text.lead'), maxWidth: '36em', customCss: 'text-wrap: pretty' } })
           ])
         ]);
-        return [speech, replies, limits, b.place('cta.banner', { eyebrow: '', heading: 'Say it however it comes out', lead: 'Two lines will do. The introduction is a conversation, not a form to fill.', primaryLabel: 'Arrange an introduction', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'brand', layout: 'line' } })];
+        return [speech, replies, limits, b.place('cta.banner', { eyebrow: '', heading: 'Say it however it comes out', lead: 'Two lines will do. The introduction is a conversation, not a form to fill.', primaryLabel: 'Arrange an introduction', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'close', layout: 'line' } })];
       }),
       kitPage({ key: 'our-process', title: 'Our process', route: '/our-process/', description: 'How an engagement with {siteName} works, from the first conversation to regular reviews.' }, (b) => [
         ...theSameTable(b),
@@ -230,10 +231,10 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
             { question: 'What do you need from me, and what do you not?', answer: ['We need the facts of your situation and your goals. We do not need account numbers, passwords or identity documents to arrange an introduction, and please do not send them through the contact form.'] }
           ]
         }),
-        b.place('cta.banner', { eyebrow: '', heading: 'The kettle is on', lead: 'The first meeting is a conversation about your situation. You decide afterwards whether to go further.', primaryLabel: 'Arrange an introduction', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'brand' } })
+        b.place('cta.banner', { eyebrow: '', heading: 'The kettle is on', lead: 'The first meeting is a conversation about your situation. You decide afterwards whether to go further.', primaryLabel: 'Arrange an introduction', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'close' } })
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'About {siteName}: how we work and the people you will meet.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: 'A practice that explains itself', lead: 'We work with a limited number of people at a time, so that each plan gets the attention it needs.', image: sampleImage('consultation-room') }, { variant: { tone: 'muted', layout: 'panorama' } }),
+        b.place('intro.page', { eyebrow: '', heading: 'A practice that explains itself', lead: 'We work with a limited number of people at a time, so that each plan gets the attention it needs.', image: sampleImage('consultation-room') }, { variant: { tone: 'intro', layout: 'panorama' } }),
         b.place('content.text', {
           eyebrow: '',
           heading: 'We say what we think, and why',
@@ -265,7 +266,7 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
           },
           { variant: { tone: 'muted', layout: 'wide' } }
         ),
-        b.place('cta.banner', { eyebrow: '', heading: 'Meet us before you decide', lead: 'An introduction is a conversation about your situation and how we work. Nothing more.', primaryLabel: 'Arrange an introduction', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'brand' } })
+        b.place('cta.banner', { eyebrow: '', heading: 'Meet us before you decide', lead: 'An introduction is a conversation about your situation and how we work. Nothing more.', primaryLabel: 'Arrange an introduction', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'close' } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Arrange an introduction with {siteName}: tell us what you would like to talk about.' }, (b) => [
         // The first meeting, as the visitor will find it: a planner, and an empty chair. The picture stays beside the form
@@ -324,7 +325,7 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
             accessKey: '',
             submitLabel: 'Send message',
             whatNext: 'We reply by email.',
-            privacyNotice: ['We use what you send only to reply to you, by email. This form is not for advice, and nothing on this site is personal advice.']
+            privacyNotice: privacyNotice('We use these details to arrange an introduction by email. Nothing on this site is personal advice.')
           }, { variant: { layout: 'letter' } })
         ])
       ]),
@@ -340,17 +341,9 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
           ]
         })
       ]),
-      kitPage({ key: 'privacy', title: 'Privacy', route: '/privacy/', description: 'What {siteName} does with the details you send through this site.', inMenu: false }, (b) => [
-        b.place('intro.page', { eyebrow: 'Privacy', heading: 'Privacy notice', lead: 'What this website does with the details you send us.' }),
-        b.place('content.text', {
-          eyebrow: '',
-          heading: 'Your request for an introduction',
-          body: [
-            'When you ask for an introduction through this website, we receive the details you enter in the form. We use them to reply to you and to arrange the conversation.',
-            'The form does not ask for account numbers, passwords or identity documents, and you should not send them through it.',
-            'To ask what we hold about you, or to have it removed, email us at the address at the foot of every page.'
-          ]
-        })
+      privacyPage('hello@westmereplanning.example', 'What we use to arrange an introduction and what to leave until we meet.', [
+        { title: 'Arranging a conversation', body: ['We ask for your name, email and the service you are interested in so a planner can reply. You can also share a phone number, say how you would like to meet and send a short message.'] },
+        { title: 'Personal records', body: ['There is no need to send account numbers, passwords or identity documents to arrange a conversation. Please leave them out of the form.'] }
       ])
     ],
     collections: [

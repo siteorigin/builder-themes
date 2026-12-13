@@ -2,7 +2,7 @@
 	"componentId": "content.text",
 	"contractVersion": 1,
 	"name": "Text section",
-	"description": "A heading and rich text at a comfortable reading width: paragraphs, subheadings, lists, quotes and links. For longer copy, policies and stories.",
+	"description": "An article, letter or policy on a reading column. Set a byline and dateline above the piece, choose a drop cap and sign off underneath.",
 	"category": "content",
 	"tags": [
 		"text",
@@ -12,7 +12,12 @@
 		"story",
 		"prose",
 		"policy",
-		"terms"
+		"terms",
+		"dateline",
+		"byline",
+		"signature",
+		"reading",
+		"essay"
 	],
 	"icon": "type",
 	"properties": {
@@ -20,13 +25,15 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "Editor’s letter",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 96
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
 			"default": "On the work of repair",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 200
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -60,6 +67,31 @@
 			],
 			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
 		},
+		"byline": {
+			"type": "string",
+			"label": "Byline",
+			"default": "",
+			"maxLength": 160,
+			"description": "Include any wording before the name, such as “By” or “Photographs by”.",
+			"group": "Attribution"
+		},
+		"bylineLink": {
+			"type": "link",
+			"label": "Byline link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Attribution"
+		},
+		"dateline": {
+			"type": "string",
+			"label": "Dateline",
+			"default": "",
+			"maxLength": 140,
+			"description": "A date, place or issue number, in the order you want it to appear.",
+			"group": "Attribution"
+		},
 		"body": {
 			"type": "richtext",
 			"label": "Text",
@@ -91,12 +123,22 @@
 			],
 			"codeForm": "blocks",
 			"sampleDefault": true
+		},
+		"signature": {
+			"type": "string",
+			"label": "Sign-off",
+			"default": "",
+			"maxLength": 200,
+			"description": "Set a name in italic under the text, for a letter or an editorial."
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"body"
+		"byline",
+		"dateline",
+		"body",
+		"signature"
 	],
 	"outline": {
 		"root": {
@@ -126,10 +168,40 @@
 					}
 				},
 				{
+					"kind": "link",
+					"id": "byline",
+					"link": {
+						"$prop": "bylineLink"
+					},
+					"label": {
+						"$prop": "byline"
+					},
+					"appearance": "link",
+					"when": {
+						"$prop": "byline"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "dateline",
+					"tag": "p",
+					"text": {
+						"$prop": "dateline"
+					}
+				},
+				{
 					"kind": "rich",
 					"id": "body",
 					"text": {
 						"$prop": "body"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "signature",
+					"tag": "p",
+					"text": {
+						"$prop": "signature"
 					}
 				}
 			]
@@ -200,6 +272,40 @@
 				"textStyle",
 				"color"
 			]
+		},
+		"measure": {
+			"nodeId": "measure",
+			"label": "Overall width",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"byline": {
+			"nodeId": "byline",
+			"label": "Byline",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"dateline": {
+			"nodeId": "dateline",
+			"label": "Dateline",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"signature": {
+			"nodeId": "signature",
+			"label": "Sign-off",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
 		}
 	},
 	"variantAxes": {
@@ -229,6 +335,9 @@
 				},
 				"default": {
 					"label": "Heading beside text"
+				},
+				"aligned": {
+					"label": "Heading on the text edge"
 				}
 			}
 		},
@@ -238,13 +347,19 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Large under a heading"
+					"label": "Drop cap under an opening"
 				},
 				"large": {
-					"label": "Large, in the brand color"
+					"label": "Drop cap in the accent ink"
 				},
 				"plain": {
 					"label": "Same as the text"
+				},
+				"ink": {
+					"label": "Drop cap in the text ink"
+				},
+				"small": {
+					"label": "Two-line drop cap"
 				}
 			}
 		}

@@ -1,19 +1,20 @@
 {
 	"long-copy": {
 		"props": {
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-			"note": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-			"primaryLabel": "An action",
+			"primaryLabel": "Request an estimate for a kitchen or bathroom",
 			"primaryLink": {
 				"type": "url",
-				"target": "https://example.com/primary"
+				"target": "https://example.com/request-a-quote"
 			},
-			"secondaryLabel": "A secondary action",
+			"secondaryLabel": "Discuss the work on (555) 010-0142",
 			"secondaryLink": {
-				"type": "url",
-				"target": "https://example.com/secondary"
-			}
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"eyebrow": "Household plumbing in Harbour Bay and the surrounding suburbs",
+			"heading": "New plumbing for an older kitchen or bathroom",
+			"lead": "A new sink can mean moving the drain or changing where the pipes enter the cupboard. Tell us what’s moving, what’s staying and when the other trades are due on site.",
+			"note": "If a cabinet maker has already drawn up a plan, include the sink position and the available space for pipes and valves."
 		}
 	},
 	"empty": {
@@ -73,6 +74,135 @@
 		"variants": {
 			"tone": "inverse",
 			"layout": "centered"
+		}
+	},
+	"note-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"note": "Monday to Friday, 7:30 to 17:00"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"unlinked": {
+		"props": {
+			"primaryLabel": "Ask for a quote",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLabel": "Call",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"tone": "brand"
+		}
+	},
+	"only-call": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"note": "",
+			"secondaryLabel": "Call the workshop",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			}
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "centered"
+		}
+	},
+	"cleared": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"note": ""
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "السباكة المنزلية",
+			"heading": "إصلاح صنابير المطبخ والحمام",
+			"lead": "صِف لنا المشكلة وحدّد الوقت المناسب للاتصال بك.",
+			"primaryLabel": "طلب عرض سعر",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "اتصل بنا",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"note": "من الاثنين إلى الجمعة"
+		},
+		"variants": {
+			"tone": "brand"
+		}
+	},
+	"compact": {
+		"props": {
+			"primaryLabel": "Request an estimate for a kitchen or bathroom",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/request-a-quote"
+			},
+			"secondaryLabel": "Discuss the work on (555) 010-0142",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"eyebrow": "Household plumbing in Harbour Bay and the surrounding suburbs",
+			"heading": "New plumbing for an older kitchen or bathroom",
+			"lead": "A new sink can mean moving the drain or changing where the pipes enter the cupboard. Tell us what’s moving, what’s staying and when the other trades are due on site.",
+			"headingLevel": "h2",
+			"headingEntrance": "words"
+		},
+		"variants": {
+			"tone": "muted"
+		},
+		"overrides": {
+			"heading": {
+				"base": {
+					"var:scale": 75
+				}
+			}
+		}
+	},
+	"large": {
+		"props": {
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/request-a-quote"
+			},
+			"secondaryLabel": "Call (555) 010-0142",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"heading": "ResidentialPlumbingRepairs"
+		},
+		"variants": {
+			"layout": "centered"
+		},
+		"overrides": {
+			"heading": {
+				"base": {
+					"var:scale": 110
+				}
+			}
 		}
 	}
 }

@@ -1,14 +1,10 @@
 <script>
 	/**
-	 * Frequently asked questions: a heading rail beside a hairline list from tablet up, stacked below. Each question is
-	 * a native disclosure (`details` and `summary`), the whole row the target, with a chevron that turns when it opens;
-	 * it opens with the keyboard and reads correctly without any script, and the answer is set at a comfortable
-	 * measure. Whether the rows are offered to search engines as questions and answers (`structuredData`) is the
-	 * placement's choice, which the Builder reads from it: the markup is the same either way. The Reading layout sets
-	 * each line as a large sentence with no rule between them, so the lines alone are the short version of the page and
-	 * each opens on the rest. A question or an answer
-	 * left empty leaves its entry out, and a list with none is left out of the page; the editor's Edit (so_editing) keeps them, to be filled.
+	 * A whole row opens on its answer, including without scripting. Each set of exclusive
+	 * disclosures has its own name so two lists on a page never close one another.
+	 * The Builder reads structuredData independently of how the questions are arranged.
 	 */
+	import SoLink from '../runtime/Link.svelte';
 	import { has } from '../runtime/util.js';
 	import SoRichText from '../runtime/RichText.svelte';
 
@@ -19,6 +15,10 @@
 		lead = '',
 		items,
 		structuredData = true,
+		startingState = 'closed',
+		oneAtATime = false,
+		actionLabel = '',
+		actionLink = null,
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
@@ -31,7 +31,10 @@
 		class: className = ''
 	} = $props();
 
-	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	const uid = $props.id();
+	const group = $derived(oneAtATime && startingState !== 'all' ? uid : undefined);
+	const contact = $derived(has(actionLink) && has(actionLabel));
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead) || contact);
 	/** Whether rich text says anything: a word in a paragraph, list or table, or a picture. */
 	const said = (value) =>
 		typeof value === 'string'
@@ -44,8 +47,7 @@
 	const shown = $derived((Array.isArray(items) ? items : []).filter((item) => so_editing || (has(item?.question) && said(item?.answer))));
 </script>
 
-<!-- A list with no question to show is left out of the page, introduction and all; in Edit it stays to be filled. -->
-{#if shown.length || so_editing}
+{#if shown.length || so_editing || (headingLevel === 'h1' && has(heading))}
 <section
 	class={['faq', 'so-section', `faq--tone-${variant_tone}`, `faq--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -53,24 +55,35 @@
 	<div class={['faq__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['faq__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="faq__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['faq__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['faq__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['faq__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if contact}
+					<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="text" class={['faq__action', so_o?.action]}>{actionLabel}</SoLink>
+				{/if}
 			</div>
 		{/if}
 		{#if shown.length}
 			<div class={['faq__list', so_o?.list]}>
 				{#each items ?? [] as item (item.id)}
 					{#if shown.includes(item)}
-						<details class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]}>
+						<details
+							name={group}
+							open={startingState === 'all' || (startingState === 'first' && shown[0] === item)}
+							class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]}
+						>
 							<summary class={['faq__summary', so_o?.summary, so_oi?.[item.id]?.summary]}>
 								<span data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</span>
 								<span class="faq__chevron" aria-hidden="true"></span>
 							</summary>
 							<div class={['faq__answer', so_o?.answer, so_oi?.[item.id]?.answer]}>
 								<SoRichText data-so-text={so_text?.('items.answer', item.id)} value={item.answer} />
+								{#if has(item.link) && has(item.linkLabel)}
+									<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text"
+										class={['faq__link', so_o?.answerLink, so_oi?.[item.id]?.answerLink]}>{item.linkLabel}</SoLink>
+								{/if}
 							</div>
 						</details>
 					{/if}
@@ -82,7 +95,6 @@
 {/if}
 
 <style>
-/* The section: Solway's section rhythm on a quiet ground; a minimum height set on it leaves room, the content sits in the middle. */
 	.faq {
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
@@ -98,18 +110,17 @@
 		color: var(--so-color-on-inverse);
 	}
 	.faq:where(.faq--tone-opening) {
-		background: var(--so-color-opening, color-mix(in srgb, var(--so-color-brand) 16%, var(--so-color-surface-alt)));
+		background: var(--so-color-opening, var(--so-color-surface-alt));
 		color: var(--so-color-on-opening, var(--so-color-text));
 	}
 	.faq__inner {
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-2xl);
+		gap: var(--so-space-xl) var(--so-grid-gutter);
 		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
 	}
-/* The introduction: a sentence-case eyebrow on the heading, a lead a step away. */
 	.faq__intro {
 		display: flex;
 		flex-direction: column;
@@ -128,7 +139,7 @@
 		color: var(--so-color-accent);
 	}
 	.faq__heading {
-		max-width: 40rem;
+		max-width: var(--so-container-reading);
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);
@@ -143,7 +154,7 @@
 		font-weight: var(--so-text-lead-weight);
 		letter-spacing: var(--so-text-lead-tracking);
 		text-transform: var(--so-text-lead-transform, none);
-		max-width: 34em;
+		max-width: 27em;
 		margin-block-start: var(--so-space-xs);
 		color: var(--so-color-muted);
 	}
@@ -151,23 +162,37 @@
 		color: color-mix(in srgb, var(--so-color-on-inverse) 84%, var(--so-color-inverse));
 	}
 
-	/* The Container's split: how many of twelve columns the heading rail takes beside the questions, from tablet up,
-	   each its share of what the gap leaves; stacked below. */
+	:where(.faq__answer) :global(.faq__link) {
+		margin-block-start: var(--so-space-xs);
+		max-width: 100%;
+		min-height: max(44px, 2.75rem);
+		overflow-wrap: anywhere;
+	}
+	:global(.faq__action) {
+		min-height: max(44px, 2.75rem);
+		align-self: start;
+		max-width: 100%;
+	}
 	.faq__inner {
 		--faq-split: 4;
+		min-width: 0;
+	}
+	.faq__intro, .faq__list {
+		min-width: 0;
+	}
+	:where(.faq--layout-column) .faq__inner {
+		max-width: var(--so-container-reading);
 	}
 	@media (min-width: 768px) {
-		.faq__inner {
-			flex-direction: row;
-			gap: var(--so-space-2xl);
+		:where(.faq--layout-default, .faq--layout-reading) .faq__inner {
+			flex-flow: row wrap;
+			align-items: start;
 		}
-		:where(.faq__inner) > .faq__intro {
-			flex: var(--faq-split) 1 0;
-			min-width: 0;
+		:where(.faq--layout-default, .faq--layout-reading) .faq__intro {
+			flex: 1 0 max(min(100%, 15rem), (100% - var(--so-grid-gutter)) * var(--faq-split) / 12);
 		}
-		:where(.faq__inner) > .faq__list {
-			flex: calc(12 - var(--faq-split)) 1 0;
-			min-width: 0;
+		:where(.faq--layout-default, .faq--layout-reading) .faq__list {
+			flex: 1 1 max(min(100%, 22rem), (100% - var(--so-grid-gutter)) * (12 - var(--faq-split)) / 12);
 		}
 	}
 
@@ -185,7 +210,7 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: var(--so-space-md);
-		min-height: 2.75rem;
+		min-height: max(44px, 2.75rem);
 		padding-block: var(--so-space-md);
 		list-style: none;
 		cursor: pointer;
@@ -195,7 +220,6 @@
 	}
 	.faq__question {
 		font-family: var(--so-text-h3-family);
-		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
 		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-h3-tracking);
@@ -210,13 +234,17 @@
 		margin-inline-end: var(--so-space-xs);
 		border-block-end: 2px solid var(--so-color-brand);
 		border-inline-end: 2px solid var(--so-color-brand);
-		transform: translateY(-0.15em) rotate(45deg);
+		--chevron-angle: 45deg;
+		transform: translateY(-0.15em) rotate(var(--chevron-angle));
+	}
+	.faq__chevron:where(:dir(rtl)) {
+		--chevron-angle: -45deg;
 	}
 	:where(.faq--tone-inverse) .faq__chevron {
 		border-color: var(--so-color-accent);
 	}
 	:where(.faq__item[open]) .faq__chevron {
-		transform: translateY(0.15em) rotate(-135deg);
+		transform: translateY(0.15em) rotate(calc(var(--chevron-angle) - 180deg));
 	}
 	.faq__summary:where(:focus-visible) {
 		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
@@ -234,7 +262,7 @@
 
 	/* The answer: set at about sixty characters, in the muted tone, with room below it. */
 	.faq__answer {
-		max-width: 60ch;
+		max-width: 27em;
 		padding-block-end: var(--so-space-md);
 		color: var(--so-color-muted);
 	}
@@ -295,14 +323,14 @@
 		block-size: 0.7em;
 	}
 	.faq__answer:where(.faq--layout-reading *) {
-		max-width: 36em;
+		max-width: 27em;
 		padding-block: var(--so-space-xs) var(--so-space-lg);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
 	}
 
 	/* Where the browser can animate the answer's height it does, and only for visitors who accept motion. */
-	@media (prefers-reduced-motion: no-preference) {
+	@media screen and (prefers-reduced-motion: no-preference) {
 		.faq__chevron {
 			transition: transform 200ms cubic-bezier(0.2, 0, 0, 1);
 		}
@@ -314,6 +342,17 @@
 			:where(.faq__item:not([open]))::details-content {
 				block-size: 0;
 			}
+		}
+	}
+	@media print {
+		.faq__chevron {
+			display: none;
+		}
+		.faq__inner {
+			display: block;
+		}
+		.faq__intro {
+			margin-block-end: var(--so-space-lg);
 		}
 	}
 </style>

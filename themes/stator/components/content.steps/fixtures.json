@@ -425,5 +425,591 @@
 				}
 			}
 		}
+	},
+	"one-step": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "clipboard-list",
+					"title": "Create a plan",
+					"description": "Start from a template or a blank plan, and add the tasks you already know about.",
+					"label": "Day 1",
+					"linkLabel": "Plan a project",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/step-1"
+					}
+				}
+			],
+			"heading": "Create a workspace",
+			"lead": ""
+		}
+	},
+	"five-steps": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "clipboard-list",
+					"title": "Create a plan",
+					"description": "Start from a template or a blank plan, and add the tasks you already know about.",
+					"label": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "user-plus",
+					"title": "Invite your team",
+					"description": "Add teammates by email and give every task one owner.",
+					"label": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "calendar-days",
+					"title": "Set the dates",
+					"description": "Put due dates on tasks and see them lined up on the timeline.",
+					"label": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "clipboard-check",
+					"title": "Review and close",
+					"description": "Request a review, approve it, and mark the task done.",
+					"label": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "clipboard-list",
+					"title": "Write the summary",
+					"description": "Select the finished tasks to share with your team.",
+					"label": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"timeline": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "clipboard-list",
+					"title": "Create a plan",
+					"description": "Start from a template or a blank plan, and add the tasks you already know about.",
+					"label": "Day 1",
+					"linkLabel": "Plan a project",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/step-1"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "user-plus",
+					"title": "Invite your team",
+					"description": "Add teammates by email and give every task one owner.",
+					"label": "Day 2",
+					"linkLabel": "Invite a teammate",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/step-2"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "calendar-days",
+					"title": "Set the dates",
+					"description": "Put due dates on tasks and see them lined up on the timeline.",
+					"label": "Week 1",
+					"linkLabel": "Use the timeline",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/step-3"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "clipboard-check",
+					"title": "Review and close",
+					"description": "Request a review, approve it, and mark the task done.",
+					"label": "Week 2",
+					"linkLabel": "Request a review",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/step-4"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "timeline"
+		}
+	},
+	"timeline-icons": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "clipboard-list",
+					"title": "Create a plan",
+					"description": "Start from a template or a blank plan, and add the tasks you already know about.",
+					"label": "Day 1",
+					"linkLabel": "Plan a project",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/step-1"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "user-plus",
+					"title": "Invite your team",
+					"description": "Add teammates by email and give every task one owner.",
+					"label": "Day 2",
+					"linkLabel": "Invite a teammate",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/step-2"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "calendar-days",
+					"title": "Set the dates",
+					"description": "Put due dates on tasks and see them lined up on the timeline.",
+					"label": "Week 1",
+					"linkLabel": "Use the timeline",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/step-3"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "clipboard-check",
+					"title": "Review and close",
+					"description": "Request a review, approve it, and mark the task done.",
+					"label": "Week 2",
+					"linkLabel": "Request a review",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/step-4"
+					}
+				}
+			],
+			"icons": "all"
+		},
+		"variants": {
+			"layout": "timeline",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"stepList": {
+				"base": {
+					"var:spacing": 60
+				}
+			}
+		}
+	},
+	"long-milestones": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "clipboard-list",
+					"title": "Create a plan",
+					"description": "Start from a template or a blank plan, and add the tasks you already know about.",
+					"label": "InternationalUserOnboardingAndDeploymentApproval",
+					"linkLabel": "Plan a project",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/step-1"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "user-plus",
+					"title": "Invite your team",
+					"description": "Add teammates by email and give every task one owner.",
+					"label": "Day 2",
+					"linkLabel": "Invite a teammate",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/step-2"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "calendar-days",
+					"title": "Set the dates",
+					"description": "Put due dates on tasks and see them lined up on the timeline.",
+					"label": "On the first working day of the week after launch",
+					"linkLabel": "Use the timeline",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/step-3"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "clipboard-check",
+					"title": "Review and close",
+					"description": "Request a review, approve it, and mark the task done.",
+					"label": "Week 2",
+					"linkLabel": "Request a review",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/step-4"
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "clipboard-list",
+					"title": "Write the summary",
+					"description": "Select the finished tasks to share with your team.",
+					"label": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"labels-and-icons": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "clipboard-list",
+					"title": "Create a plan",
+					"description": "Start from a template or a blank plan, and add the tasks you already know about.",
+					"label": "Day 1",
+					"linkLabel": "Plan a project",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/step-1"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "user-plus",
+					"title": "Invite your team",
+					"description": "Add teammates by email and give every task one owner.",
+					"label": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "",
+					"title": "Set the dates",
+					"description": "Put due dates on tasks and see them lined up on the timeline.",
+					"label": "Week 1",
+					"linkLabel": "Use the timeline",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/step-3"
+					}
+				}
+			],
+			"icons": "all"
+		}
+	},
+	"unlinked": {
+		"props": {
+			"actionLabel": "Take the next step",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "clipboard-list",
+					"title": "Create a plan",
+					"description": "Start from a template or a blank plan, and add the tasks you already know about.",
+					"label": "Day 1",
+					"linkLabel": "Plan a project",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "user-plus",
+					"title": "",
+					"description": "",
+					"label": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "calendar-days",
+					"title": "",
+					"description": "Put due dates on tasks and see them lined up on the timeline.",
+					"label": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"timeline-rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "ابدأ بخطة ثم اترك الفريق يكمل",
+			"lead": "هكذا يبدأ الفريق مع تاسكلاين.",
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "clipboard-list",
+					"title": "أنشئ خطة",
+					"description": "وصف قصير لهذه الخطوة.",
+					"label": "الاثنين",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/more"
+					},
+					"linkLabel": "المزيد"
+				},
+				{
+					"id": "item-2",
+					"icon": "user-plus",
+					"title": "ادع فريقك",
+					"description": "وصف قصير لهذه الخطوة.",
+					"label": "الأربعاء",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/more"
+					},
+					"linkLabel": "المزيد"
+				},
+				{
+					"id": "item-3",
+					"icon": "calendar-days",
+					"title": "حدد التواريخ",
+					"description": "وصف قصير لهذه الخطوة.",
+					"label": "الجمعة",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/more"
+					},
+					"linkLabel": "المزيد"
+				},
+				{
+					"id": "item-4",
+					"icon": "clipboard-check",
+					"title": "راجع وأغلق",
+					"description": "وصف قصير لهذه الخطوة.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/more"
+					},
+					"linkLabel": "المزيد"
+				}
+			],
+			"actionLabel": "ابدأ خطة",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/start"
+			},
+			"eyebrow": "الخطوات"
+		},
+		"variants": {
+			"layout": "timeline",
+			"tone": "muted"
+		}
+	},
+	"quiet": {
+		"props": {
+			"icons": "none",
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "clipboard-list",
+					"title": "Create a plan",
+					"description": "Start from a template or a blank plan, and add the tasks you already know about.",
+					"label": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "user-plus",
+					"title": "Invite your team",
+					"description": "Add teammates by email and give every task one owner.",
+					"label": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "calendar-days",
+					"title": "Set the dates",
+					"description": "Put due dates on tasks and see them lined up on the timeline.",
+					"label": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "clipboard-check",
+					"title": "Review and close",
+					"description": "Request a review, approve it, and mark the task done.",
+					"label": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "clipboard-list",
+					"title": "Write the summary",
+					"description": "Select the finished tasks to share with your team.",
+					"label": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"pinHeading": false
+		},
+		"variants": {
+			"layout": "split",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"stepList": {
+				"base": {
+					"var:spacing": 140
+				}
+			}
+		}
+	},
+	"bare-list": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "clipboard-list",
+					"title": "Create a plan",
+					"description": "Start from a template or a blank plan, and add the tasks you already know about.",
+					"label": "Day 1",
+					"linkLabel": "Plan a project",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/step-1"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "user-plus",
+					"title": "Invite your team",
+					"description": "Add teammates by email and give every task one owner.",
+					"label": "Day 2",
+					"linkLabel": "Invite a teammate",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/step-2"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "calendar-days",
+					"title": "Set the dates",
+					"description": "Put due dates on tasks and see them lined up on the timeline.",
+					"label": "Week 1",
+					"linkLabel": "Use the timeline",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/step-3"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "clipboard-check",
+					"title": "Review and close",
+					"description": "Request a review, approve it, and mark the task done.",
+					"label": "Week 2",
+					"linkLabel": "Request a review",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/step-4"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "split"
+		}
+	},
+	"no-list": {
+		"props": {
+			"steps": [],
+			"actionLabel": "Plan the first week",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/start"
+			}
+		},
+		"variants": {
+			"layout": "split"
+		}
 	}
 }

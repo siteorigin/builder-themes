@@ -1495,5 +1495,1236 @@
 				}
 			}
 		}
+	},
+	"muted": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"linkLabel": "Compare all plans",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/pricing"
+			}
+		}
+	},
+	"inverse": {
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"stage": {
+		"variants": {
+			"tone": "stage"
+		},
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Starter",
+					"pricePrefix": "",
+					"price": "$0",
+					"period": "per member, per month",
+					"priceNote": "Free for small teams",
+					"description": "For a small team getting its first projects in order.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited projects and tasks"
+									}
+								],
+								[
+									{
+										"text": "Board, list and timeline views"
+									}
+								],
+								[
+									{
+										"text": "Comments and file attachments"
+									}
+								],
+								[
+									{
+										"text": "Email and calendar reminders"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Start free",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Team",
+					"pricePrefix": "",
+					"price": "$9",
+					"period": "per member, per month",
+					"priceNote": "Billed monthly",
+					"description": "For teams that plan together and review work before it ships.",
+					"badge": "Recommended",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Starter"
+									}
+								],
+								[
+									{
+										"text": "Review and approval steps"
+									}
+								],
+								[
+									{
+										"text": "Workload view across the team"
+									}
+								],
+								[
+									{
+										"text": "Recurring tasks and templates"
+									}
+								],
+								[
+									{
+										"text": "Shared dashboards"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Try Team",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			],
+			"linkLabel": "Compare every feature",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/compare"
+			}
+		}
+	},
+	"five-plans": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Starter",
+					"pricePrefix": "",
+					"price": "$0",
+					"period": "per member, per month",
+					"priceNote": "Free for small teams",
+					"description": "For a small team getting its first projects in order.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited projects and tasks"
+									}
+								],
+								[
+									{
+										"text": "Board, list and timeline views"
+									}
+								],
+								[
+									{
+										"text": "Comments and file attachments"
+									}
+								],
+								[
+									{
+										"text": "Email and calendar reminders"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Start free",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Team",
+					"pricePrefix": "",
+					"price": "$9",
+					"period": "per member, per month",
+					"priceNote": "Billed monthly",
+					"description": "For teams that plan together and review work before it ships.",
+					"badge": "Recommended",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Starter"
+									}
+								],
+								[
+									{
+										"text": "Review and approval steps"
+									}
+								],
+								[
+									{
+										"text": "Workload view across the team"
+									}
+								],
+								[
+									{
+										"text": "Recurring tasks and templates"
+									}
+								],
+								[
+									{
+										"text": "Shared dashboards"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Try Team",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Business",
+					"pricePrefix": "",
+					"price": "$18",
+					"period": "per member, per month",
+					"priceNote": "Billed monthly",
+					"description": "For larger teams with several departments and admin needs.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Team"
+									}
+								],
+								[
+									{
+										"text": "Roles and permissions"
+									}
+								],
+								[
+									{
+										"text": "Single sign-on"
+									}
+								],
+								[
+									{
+										"text": "Audit log"
+									}
+								],
+								[
+									{
+										"text": "Priority support"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Talk to us",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "more-0",
+					"name": "Company",
+					"pricePrefix": "",
+					"price": "$36.50",
+					"period": "per member, per month",
+					"priceNote": "Billed monthly",
+					"description": "For teams that plan together and review work before it ships.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Starter"
+									}
+								],
+								[
+									{
+										"text": "Review and approval steps"
+									}
+								],
+								[
+									{
+										"text": "Workload view across the team"
+									}
+								],
+								[
+									{
+										"text": "Recurring tasks and templates"
+									}
+								],
+								[
+									{
+										"text": "Shared dashboards"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Try Team",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "more-1",
+					"name": "Enterprise",
+					"pricePrefix": "",
+					"price": "$299.90",
+					"period": "per member, per month",
+					"priceNote": "Billed monthly",
+					"description": "For larger teams with several departments and admin needs.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Team"
+									}
+								],
+								[
+									{
+										"text": "Roles and permissions"
+									}
+								],
+								[
+									{
+										"text": "Single sign-on"
+									}
+								],
+								[
+									{
+										"text": "Audit log"
+									}
+								],
+								[
+									{
+										"text": "Priority support"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Talk to us",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			]
+		}
+	},
+	"empty-between": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Starter",
+					"pricePrefix": "",
+					"price": "$0",
+					"period": "per member, per month",
+					"priceNote": "Free for small teams",
+					"description": "For a small team getting its first projects in order.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited projects and tasks"
+									}
+								],
+								[
+									{
+										"text": "Board, list and timeline views"
+									}
+								],
+								[
+									{
+										"text": "Comments and file attachments"
+									}
+								],
+								[
+									{
+										"text": "Email and calendar reminders"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Start free",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "blank",
+					"name": "",
+					"price": "",
+					"period": "",
+					"pricePrefix": "",
+					"priceNote": "",
+					"description": "",
+					"badge": "",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Business",
+					"pricePrefix": "",
+					"price": "$18",
+					"period": "per member, per month",
+					"priceNote": "Billed monthly",
+					"description": "For larger teams with several departments and admin needs.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Team"
+									}
+								],
+								[
+									{
+										"text": "Roles and permissions"
+									}
+								],
+								[
+									{
+										"text": "Single sign-on"
+									}
+								],
+								[
+									{
+										"text": "Audit log"
+									}
+								],
+								[
+									{
+										"text": "Priority support"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Talk to us",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			]
+		}
+	},
+	"no-prices": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Starter",
+					"pricePrefix": "",
+					"price": "",
+					"period": "",
+					"priceNote": "",
+					"description": "For a small team getting its first projects in order.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited projects and tasks"
+									}
+								],
+								[
+									{
+										"text": "Board, list and timeline views"
+									}
+								],
+								[
+									{
+										"text": "Comments and file attachments"
+									}
+								],
+								[
+									{
+										"text": "Email and calendar reminders"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Start free",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Team",
+					"pricePrefix": "",
+					"price": "",
+					"period": "",
+					"priceNote": "",
+					"description": "For teams that plan together and review work before it ships.",
+					"badge": "Recommended",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Starter"
+									}
+								],
+								[
+									{
+										"text": "Review and approval steps"
+									}
+								],
+								[
+									{
+										"text": "Workload view across the team"
+									}
+								],
+								[
+									{
+										"text": "Recurring tasks and templates"
+									}
+								],
+								[
+									{
+										"text": "Shared dashboards"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Try Team",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Business",
+					"pricePrefix": "",
+					"price": "",
+					"period": "",
+					"priceNote": "",
+					"description": "For larger teams with several departments and admin needs.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Team"
+									}
+								],
+								[
+									{
+										"text": "Roles and permissions"
+									}
+								],
+								[
+									{
+										"text": "Single sign-on"
+									}
+								],
+								[
+									{
+										"text": "Audit log"
+									}
+								],
+								[
+									{
+										"text": "Priority support"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Talk to us",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			]
+		}
+	},
+	"no-destinations": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Starter",
+					"pricePrefix": "",
+					"price": "$0",
+					"period": "per member, per month",
+					"priceNote": "Free for small teams",
+					"description": "For a small team getting its first projects in order.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited projects and tasks"
+									}
+								],
+								[
+									{
+										"text": "Board, list and timeline views"
+									}
+								],
+								[
+									{
+										"text": "Comments and file attachments"
+									}
+								],
+								[
+									{
+										"text": "Email and calendar reminders"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Start free",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Team",
+					"pricePrefix": "",
+					"price": "$9",
+					"period": "per member, per month",
+					"priceNote": "Billed monthly",
+					"description": "For teams that plan together and review work before it ships.",
+					"badge": "Recommended",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Starter"
+									}
+								],
+								[
+									{
+										"text": "Review and approval steps"
+									}
+								],
+								[
+									{
+										"text": "Workload view across the team"
+									}
+								],
+								[
+									{
+										"text": "Recurring tasks and templates"
+									}
+								],
+								[
+									{
+										"text": "Shared dashboards"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Try Team",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Business",
+					"pricePrefix": "",
+					"price": "$18",
+					"period": "per member, per month",
+					"priceNote": "Billed monthly",
+					"description": "For larger teams with several departments and admin needs.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Team"
+									}
+								],
+								[
+									{
+										"text": "Roles and permissions"
+									}
+								],
+								[
+									{
+										"text": "Single sign-on"
+									}
+								],
+								[
+									{
+										"text": "Audit log"
+									}
+								],
+								[
+									{
+										"text": "Priority support"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Talk to us",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"linkLabel": "Find out more",
+			"link": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"long-prices": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Starter",
+					"pricePrefix": "From",
+					"price": "$1,245.50",
+					"period": "per member, per month",
+					"priceNote": "Annual contract, including implementation and the first month of support",
+					"description": "For a small team getting its first projects in order.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited projects and tasks"
+									}
+								],
+								[
+									{
+										"text": "Board, list and timeline views"
+									}
+								],
+								[
+									{
+										"text": "Comments and file attachments"
+									}
+								],
+								[
+									{
+										"text": "Email and calendar reminders"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Start free",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Team",
+					"pricePrefix": "",
+					"price": "€215,490.00",
+					"period": "for 250 people in a single workspace",
+					"priceNote": "Billed monthly",
+					"description": "For teams that plan together and review work before it ships.",
+					"badge": "Recommended",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Starter"
+									}
+								],
+								[
+									{
+										"text": "Review and approval steps"
+									}
+								],
+								[
+									{
+										"text": "Workload view across the team"
+									}
+								],
+								[
+									{
+										"text": "Recurring tasks and templates"
+									}
+								],
+								[
+									{
+										"text": "Shared dashboards"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Try Team",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Business",
+					"pricePrefix": "",
+					"price": "Talk to us about volume licensing",
+					"period": "",
+					"priceNote": "",
+					"description": "",
+					"badge": "",
+					"features": [],
+					"actionLabel": "Ask about the volume discount for a larger group",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			]
+		}
+	},
+	"statement-inverse": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "statement"
+		},
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Starter",
+					"pricePrefix": "From",
+					"price": "$1,245.50",
+					"period": "per member, per month",
+					"priceNote": "Annual contract, including implementation and the first month of support",
+					"description": "For a small team getting its first projects in order.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited projects and tasks"
+									}
+								],
+								[
+									{
+										"text": "Board, list and timeline views"
+									}
+								],
+								[
+									{
+										"text": "Comments and file attachments"
+									}
+								],
+								[
+									{
+										"text": "Email and calendar reminders"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Start free",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Team",
+					"pricePrefix": "",
+					"price": "€215,490.00",
+					"period": "for 250 people in a single workspace",
+					"priceNote": "Billed monthly",
+					"description": "For teams that plan together and review work before it ships.",
+					"badge": "Recommended",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Starter"
+									}
+								],
+								[
+									{
+										"text": "Review and approval steps"
+									}
+								],
+								[
+									{
+										"text": "Workload view across the team"
+									}
+								],
+								[
+									{
+										"text": "Recurring tasks and templates"
+									}
+								],
+								[
+									{
+										"text": "Shared dashboards"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Try Team",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Business",
+					"pricePrefix": "",
+					"price": "Talk to us about volume licensing",
+					"period": "",
+					"priceNote": "",
+					"description": "",
+					"badge": "",
+					"features": [],
+					"actionLabel": "Ask about the volume discount for a larger group",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:statementShare": 6
+				}
+			}
+		}
+	},
+	"statement-muted": {
+		"variants": {
+			"tone": "muted",
+			"layout": "statement"
+		},
+		"props": {
+			"plans": [
+				{
+					"id": "no-terms",
+					"name": "Community",
+					"price": "Free",
+					"period": "",
+					"pricePrefix": "",
+					"priceNote": "Includes every feature in the public repository",
+					"description": "",
+					"badge": "",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Team",
+					"pricePrefix": "",
+					"price": "€215,490.00",
+					"period": "for 250 people in a single workspace",
+					"priceNote": "Billed monthly",
+					"description": "For teams that plan together and review work before it ships.",
+					"badge": "Recommended",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Starter"
+									}
+								],
+								[
+									{
+										"text": "Review and approval steps"
+									}
+								],
+								[
+									{
+										"text": "Workload view across the team"
+									}
+								],
+								[
+									{
+										"text": "Recurring tasks and templates"
+									}
+								],
+								[
+									{
+										"text": "Shared dashboards"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Try Team",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Business",
+					"pricePrefix": "",
+					"price": "Talk to us about volume licensing",
+					"period": "",
+					"priceNote": "",
+					"description": "",
+					"badge": "",
+					"features": [],
+					"actionLabel": "Ask about the volume discount for a larger group",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:statementShare": 9
+				}
+			}
+		}
+	},
+	"statement-rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "الأسعار",
+			"heading": "ابدأ مجانًا وأضف المقاعد مع نمو الفريق",
+			"lead": "كل خطة تشمل المشاريع والمهام والجداول الزمنية المشتركة.",
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "المبتدئ",
+					"pricePrefix": "",
+					"price": "$0",
+					"period": "لكل عضو شهريًا",
+					"priceNote": "مجاني للفرق الصغيرة",
+					"description": "لفريق صغير ينظم مشاريعه الأولى.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "مشاريع ومهام غير محدودة"
+									}
+								],
+								[
+									{
+										"text": "عرض اللوحة والقائمة"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "ابدأ مجانًا",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "الفريق",
+					"pricePrefix": "",
+					"price": "$9",
+					"period": "لكل عضو شهريًا",
+					"priceNote": "يُدفع سنويًا",
+					"description": "لفرق تخطط معًا.",
+					"badge": "موصى بها",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "كل ما في المبتدئ"
+									}
+								],
+								[
+									{
+										"text": "خطوات المراجعة"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "جرّب الفريق",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "الأعمال",
+					"pricePrefix": "",
+					"price": "$18",
+					"period": "لكل عضو شهريًا",
+					"priceNote": "يُدفع سنويًا",
+					"description": "لفرق أكبر.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "كل ما في الفريق"
+									}
+								],
+								[
+									{
+										"text": "الأدوار والصلاحيات"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "تحدث إلينا",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "stage",
+			"layout": "statement"
+		}
+	},
+	"empty": {
+		"props": {
+			"plans": [
+				{
+					"id": "blank",
+					"name": "",
+					"price": "",
+					"period": "",
+					"pricePrefix": "",
+					"priceNote": "",
+					"description": "",
+					"badge": "",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"linkLabel": ""
+		}
+	},
+	"no-plans": {
+		"props": {
+			"plans": [],
+			"linkLabel": "Talk to us",
+			"link": {
+				"type": "email",
+				"target": "hello@example.com"
+			}
+		}
 	}
 }

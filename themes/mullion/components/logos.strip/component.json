@@ -20,6 +20,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
+			"maxLength": 144,
 			"default": "Worked with",
 			"sampleDefault": true
 		},
@@ -31,8 +32,10 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
+					"maxLength": 140,
 					"default": "Name",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"description": "The wordmark shown without an image. The same name describes the logo when its alternative text is blank."
 				},
 				"logo": {
 					"type": "image",
@@ -40,7 +43,8 @@
 					"default": {
 						"assetId": null,
 						"alt": ""
-					}
+					},
+					"description": "Marks are shown in greyscale. Use a light version for a dark background."
 				}
 			},
 			"default": [
@@ -94,6 +98,21 @@
 		"heading",
 		"logos.logo"
 	],
+	"shownWhen": {
+		"logos.name": {
+			"lacks": [
+				"logos.logo"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"row",
+					"wordmark"
+				]
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -208,7 +227,33 @@
 			"styleControls": [
 				"rowGap",
 				"justify"
-			]
+			],
+			"variables": {
+				"markScale": {
+					"css": "--logos-scale",
+					"kind": "number",
+					"label": "Logo size",
+					"description": "Enlarge or reduce the image marks together. Written names keep their text style.",
+					"min": 0.75,
+					"max": 2,
+					"step": 0.25,
+					"default": 1,
+					"presets": [
+						{
+							"value": 0.75,
+							"label": "Small"
+						},
+						{
+							"value": 1,
+							"label": "Original"
+						},
+						{
+							"value": 1.5,
+							"label": "Large"
+						}
+					]
+				}
+			}
 		},
 		"logo": {
 			"nodeId": "logo",

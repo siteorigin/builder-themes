@@ -2,7 +2,7 @@
 	"componentId": "layout.split",
 	"contractVersion": 1,
 	"name": "Split layout",
-	"description": "A section with two side-by-side areas, Primary and Secondary, optionally parted by a hairline. Add headings, text, images, buttons and components to each, such as an article beside a newsletter sign-up or callout. Primary takes a share of twelve columns on wider screens (half by default, from a quarter to three quarters; drag the divider between the two or set Primary width) and Secondary the rest, whichever side Primary takes: the first column, or the second. Secondary can stay in view while a longer Primary scrolls. Phones always show Primary above Secondary, so alternating rows of picture and text read the same way on a phone.",
+	"description": "Two columns for an article, pictures or other components. Drag the split to set their widths and pin the shorter secondary column if needed. Primary always comes first on a phone.",
 	"category": "layout",
 	"tags": [
 		"split",
@@ -13,7 +13,32 @@
 		"slots"
 	],
 	"icon": "columns-2",
-	"properties": {},
+	"properties": {
+		"dividerColor": {
+			"type": "token",
+			"label": "Divider colour",
+			"tokenGroup": "color",
+			"default": {
+				"token": "color.border"
+			},
+			"description": "Use the site’s border for a soft hairline or choose another colour for a stronger line.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "divider",
+						"equals": "line"
+					}
+				}
+			]
+		},
+		"reserveEmpty": {
+			"type": "boolean",
+			"label": "Keep space for an empty column",
+			"default": false,
+			"description": "Leave off to let a single column take the full width. Both columns are always available while editing."
+		}
+	},
 	"parts": {
 		"root": {
 			"nodeId": "root",
@@ -39,7 +64,7 @@
 					"css": "--split-share",
 					"kind": "number",
 					"label": "Primary width",
-					"description": "How many of twelve columns Primary takes beside Secondary, from tablet up; Secondary takes the rest.",
+					"description": "The share of the site grid in twelfths. The narrowest splits stack on small tablets to keep both columns readable.",
 					"min": 3,
 					"max": 9,
 					"step": 1,
@@ -127,13 +152,19 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"opening": {
+					"label": "Opening ground"
+				},
+				"brand": {
+					"label": "Brand"
 				}
 			}
 		},

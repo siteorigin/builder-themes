@@ -101,5 +101,182 @@
 				}
 			}
 		}
+	},
+	"live-frame": {
+		"props": {
+			"url": "https://example.com/calendar",
+			"title": "The reading room",
+			"clickToLoad": false,
+			"size": "4:3"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"short-frame": {
+		"props": {
+			"url": "https://example.com/calendar",
+			"title": "The reading room",
+			"size": "fixed",
+			"height": 100,
+			"clickToLoad": true
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"tall-frame": {
+		"props": {
+			"url": "https://example.com/calendar",
+			"title": "The reading room",
+			"size": "fixed",
+			"height": 1600,
+			"clickToLoad": false
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"wide-screen": {
+		"props": {
+			"url": "https://example.com/calendar",
+			"title": "The reading room",
+			"size": "16:9"
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"small-square": {
+		"props": {
+			"url": "https://example.com/calendar",
+			"title": "The reading room",
+			"size": "1:1"
+		},
+		"variants": {
+			"tone": "muted"
+		},
+		"overrides": {
+			"frame": {
+				"base": {
+					"maxWidth": "16rem"
+				}
+			}
+		}
+	},
+	"long-host": {
+		"props": {
+			"url": "https://booking-and-enquiries-for-the-library-reading-room.example.com/autumn",
+			"title": "Brrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"tight-frame": {
+		"props": {
+			"url": "https://example.com/calendar",
+			"title": "The reading room"
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"overrides": {
+			"frame": {
+				"base": {
+					"maxWidth": "12rem"
+				}
+			}
+		}
+	},
+	"blank": {
+		"props": {
+			"title": "",
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"arabic": {
+		"props": {
+			"url": "https://example.com/calendar",
+			"title": "حجز مقعد في أمسية القراءة",
+			"eyebrow": "أرشيف",
+			"heading": "رسائل من المدينة",
+			"lead": "ثلاثة تقارير من العدد الأخير."
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"lang": "ar"
+	},
+	"practical-details": {
+		"props": {
+			"url": "https://example.com/calendar",
+			"title": "The reading room",
+			"details": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "To book by telephone, call the desk on weekday afternoons."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"details-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"details": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "To book by telephone, call the desk on weekday afternoons."
+						}
+					]
+				}
+			],
+			"title": ""
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"broad-rail": {
+		"props": {
+			"url": "https://example.com/calendar",
+			"title": "The reading room",
+			"details": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "To book by telephone, call the desk on weekday afternoons."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 7
+				}
+			}
+		}
 	}
 }

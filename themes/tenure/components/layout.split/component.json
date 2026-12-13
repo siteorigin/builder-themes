@@ -2,7 +2,7 @@
 	"componentId": "layout.split",
 	"contractVersion": 1,
 	"name": "Split layout",
-	"description": "A section with two side-by-side areas, Primary and Secondary, optionally parted by a hairline. Add headings, text, images, buttons and components to each, such as an article beside a newsletter sign-up or callout. Primary takes a share of twelve columns on wider screens (half by default, from a quarter to three quarters; drag the divider between the two or set Primary width) and Secondary the rest, whichever side Primary takes: the first column, or the second. Secondary can stay in view while a longer Primary scrolls. Phones always show Primary above Secondary, so alternating rows of picture and text read the same way on a phone.",
+	"description": "Two columns with room for an introduction above both and a note below. Set their widths and order, pin one while the other scrolls, or divide them with a rule. A lone column takes the full width.",
 	"category": "layout",
 	"tags": [
 		"split",
@@ -23,7 +23,8 @@
 				"paddingInline",
 				"background",
 				"color",
-				"minHeight"
+				"minHeight",
+				"hidden"
 			]
 		},
 		"container": {
@@ -39,31 +40,39 @@
 					"css": "--split-share",
 					"kind": "number",
 					"label": "Primary width",
-					"description": "How many of twelve columns Primary takes beside Secondary, from tablet up; Secondary takes the rest.",
+					"description": "How many of twelve columns the primary side takes when both are present. Retains that share on either side of the page.",
 					"min": 3,
 					"max": 9,
 					"step": 1,
 					"default": 6,
 					"presets": [
 						{
+							"value": 3,
+							"label": "Quarter"
+						},
+						{
 							"value": 4,
-							"label": "Wider Secondary"
+							"label": "Third"
 						},
 						{
 							"value": 5,
-							"label": "Wide Secondary"
+							"label": "Two fifths"
 						},
 						{
 							"value": 6,
-							"label": "Equal"
+							"label": "Half"
 						},
 						{
 							"value": 7,
-							"label": "Wide Primary"
+							"label": "Three fifths"
 						},
 						{
 							"value": 8,
-							"label": "Wider Primary"
+							"label": "Two thirds"
+						},
+						{
+							"value": 9,
+							"label": "Three quarters"
 						}
 					]
 				}
@@ -94,6 +103,38 @@
 				"paddingBlock",
 				"paddingInline"
 			]
+		},
+		"frame": {
+			"nodeId": "frame",
+			"label": "Whole layout",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"opening": {
+			"nodeId": "opening",
+			"label": "Above both columns",
+			"styleControls": [
+				"gap",
+				"paddingBlock",
+				"paddingInline",
+				"background",
+				"color",
+				"textAlign"
+			]
+		},
+		"closing": {
+			"nodeId": "closing",
+			"label": "Below both columns",
+			"styleControls": [
+				"gap",
+				"paddingBlock",
+				"paddingInline",
+				"background",
+				"color",
+				"textAlign"
+			]
 		}
 	},
 	"handles": [
@@ -111,13 +152,21 @@
 		}
 	],
 	"slots": {
+		"opening": {
+			"label": "Above both columns",
+			"description": "An optional heading or introduction across the full row."
+		},
 		"primary": {
 			"label": "Primary",
-			"description": "The first column, or the second when Primary column says so, and on top on phones."
+			"description": "Main content. Always comes first on a phone."
 		},
 		"secondary": {
 			"label": "Secondary",
-			"description": "The other column, and underneath on phones."
+			"description": "Supporting content, such as a picture, a contact card or a list of figures."
+		},
+		"closing": {
+			"label": "Below both columns",
+			"description": "An optional source, note, form or next step across the full row."
 		}
 	},
 	"variantAxes": {
@@ -127,13 +176,13 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Paper"
 				},
 				"muted": {
-					"label": "Soft background"
+					"label": "Linen"
 				},
 				"inverse": {
-					"label": "Dark"
+					"label": "Deep"
 				},
 				"sheet": {
 					"label": "Light sheet"
@@ -149,20 +198,23 @@
 					"label": "None"
 				},
 				"line": {
-					"label": "Hairline between"
+					"label": "Between columns"
 				}
 			}
 		},
 		"sticky": {
-			"label": "Secondary column",
+			"label": "Keep in view",
 			"prop": "variant_sticky",
 			"default": "flow",
 			"options": {
 				"flow": {
-					"label": "Scrolls with the page"
+					"label": "Neither"
 				},
 				"pin-secondary": {
-					"label": "Stays in view (sticky)"
+					"label": "Secondary column"
+				},
+				"pin-primary": {
+					"label": "Primary column"
 				}
 			}
 		},
@@ -178,7 +230,133 @@
 					"label": "Second on wide screens"
 				}
 			}
+		},
+		"spacing": {
+			"label": "Spacing",
+			"prop": "variant_spacing",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Section spacing"
+				},
+				"compact": {
+					"label": "Compact"
+				},
+				"spacious": {
+					"label": "Spacious"
+				},
+				"none": {
+					"label": "None"
+				}
+			}
+		},
+		"stack": {
+			"label": "Stack the columns",
+			"prop": "variant_stack",
+			"default": "tablet",
+			"options": {
+				"tablet": {
+					"label": "On small screens"
+				},
+				"desktop": {
+					"label": "On tablets too"
+				}
+			}
 		}
 	},
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"split",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"tone-default": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			},
+			"tone-sheet": {
+				"background": {
+					"token": "color.on-inverse"
+				},
+				"color": {
+					"token": "color.inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"split__frame"
+				],
+				"part": "frame",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"split__opening"
+						],
+						"part": "opening",
+						"slot": "opening"
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"split__container"
+						],
+						"part": "container",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"split__primary"
+								],
+								"part": "primary",
+								"slot": "primary"
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"split__secondary"
+								],
+								"part": "secondary",
+								"slot": "secondary"
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"split__closing"
+						],
+						"part": "closing",
+						"slot": "closing"
+					}
+				]
+			}
+		]
+	}
 }

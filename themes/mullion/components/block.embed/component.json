@@ -75,7 +75,16 @@
 			"min": 100,
 			"max": 1600,
 			"step": 10,
-			"description": "Used with Fixed height. Booking calendars usually need 600 to 700, audio players 150 to 380."
+			"description": "Used with Fixed height. Booking calendars usually need 600 to 700, audio players 150 to 380.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "size",
+						"equals": "fixed"
+					}
+				}
+			]
 		},
 		"clickToLoad": {
 			"type": "boolean",
@@ -131,10 +140,10 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Plain"
+					"label": "Page background"
 				},
 				"card": {
-					"label": "Card"
+					"label": "Hairline frame"
 				},
 				"inverse": {
 					"label": "Dark"

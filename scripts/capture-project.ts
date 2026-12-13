@@ -26,6 +26,7 @@ import { STYLES_DIR, generateProject, pageFile, routeCssFile, routeId } from '@g
 import type { ThemePack } from '@catalogue/pack';
 import { ADOPTED_COMPONENTS } from '../themes/index';
 import { loadFixtures } from '../shared/fixtures';
+import { sampleSiteName } from '../shared/sample-name';
 
 /**
  * Content for a slot, or a section placed beside the one under review: a placement of another component, or an element
@@ -112,7 +113,7 @@ export function componentProject(root: string, source: ThemePack, siteId: string
  * variations over the kit's own choice, `null` for the theme's own look, or left out for whatever the kit chose.
  */
 export function starterProject(themeId: string, id: StarterId, variation?: string | null): CaptureProject {
-  const state = createStarterState(id, 'Studio', true, themeId, variation);
+  const state = createStarterState(id, sampleSiteName(themeId, id), true, themeId, variation);
   return { state, cases: caseNames(state.site.pageOrder.map((pageId) => ({ pageId, route: state.pages[pageId].route }))) };
 }
 

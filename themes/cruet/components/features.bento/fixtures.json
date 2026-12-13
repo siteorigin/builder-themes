@@ -4,19 +4,6 @@
 			"eyebrow": "A longer eyebrow for the section",
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
 			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
-			"featured": {
-				"title": "A long, long name for the featured dish that keeps going over several lines on a phone",
-				"description": "A longer description that runs to three or four sentences, to show how the feature holds more text than its default gives. Braised for a long time, finished at the pass, served with something sharp and something soft, and a spoon for the last of it.",
-				"image": {
-					"assetId": null,
-					"alt": ""
-				},
-				"linkLabel": "Read how we cook it",
-				"link": {
-					"type": "url",
-					"target": "https://example.com/link"
-				}
-			},
 			"items": [
 				{
 					"id": "item-1",
@@ -60,7 +47,18 @@
 						"target": "https://example.com/link"
 					}
 				}
-			]
+			],
+			"featuredTitle": "A long, long name for the featured dish that keeps going over several lines on a phone",
+			"featuredDescription": "A longer description that runs to three or four sentences, to show how the feature holds more text than its default gives. Braised for a long time, finished at the pass, served with something sharp and something soft, and a spoon for the last of it.",
+			"featuredImage": {
+				"assetId": null,
+				"alt": ""
+			},
+			"featuredLabel": "Read how we cook it",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/link"
+			}
 		}
 	},
 	"one-item": {
@@ -208,21 +206,19 @@
 	},
 	"feature-only-title": {
 		"props": {
-			"featured": {
-				"title": "Tonight's special",
-				"description": "",
-				"image": {
-					"assetId": null,
-					"alt": ""
-				},
-				"linkLabel": "",
-				"link": {
-					"type": "none",
-					"target": ""
-				}
-			},
 			"eyebrow": "",
-			"lead": ""
+			"lead": "",
+			"featuredTitle": "Tonight's special",
+			"featuredDescription": "",
+			"featuredImage": {
+				"assetId": null,
+				"alt": ""
+			},
+			"featuredLabel": "",
+			"featuredLink": {
+				"type": "none",
+				"target": ""
+			}
 		}
 	},
 	"empty": {
@@ -230,35 +226,32 @@
 			"lead": "",
 			"heading": "",
 			"items": [],
-			"featured": {
-				"title": "",
-				"description": "",
-				"image": {
-					"assetId": null,
-					"alt": ""
-				},
-				"linkLabel": "",
-				"link": {
-					"type": "none",
-					"target": ""
-				}
-			}
+			"featuredTitle": "",
+			"featuredDescription": "",
+			"featuredImage": {
+				"assetId": null,
+				"alt": ""
+			},
+			"featuredLabel": "",
+			"featuredLink": {
+				"type": "none",
+				"target": ""
+			},
+			"eyebrow": ""
 		}
 	},
 	"layout-featured-end-links": {
 		"props": {
-			"featured": {
-				"title": "Wood-fired whole fish",
-				"description": "Sea bream roasted over oak, carved at the table.",
-				"image": {
-					"assetId": null,
-					"alt": ""
-				},
-				"linkLabel": "Book a table",
-				"link": {
-					"type": "url",
-					"target": "https://example.com/link"
-				}
+			"featuredTitle": "Wood-fired whole fish",
+			"featuredDescription": "Sea bream roasted over oak, carved at the table.",
+			"featuredImage": {
+				"assetId": null,
+				"alt": ""
+			},
+			"featuredLabel": "Book a table",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/link"
 			}
 		},
 		"variants": {
@@ -337,6 +330,199 @@
 					"maxWidth": "200px"
 				}
 			}
+		}
+	},
+	"picture-spread": {
+		"props": {
+			"featuredTitle": "Pan-roasted fish",
+			"featuredDescription": "Crisp skin, braised greens and a lemon wedge. We cook the catch of the day as it comes in.",
+			"featuredPrice": "Market price",
+			"featuredImage": {
+				"assetId": "@media:dish-fish",
+				"alt": "Crisp-skinned fish with greens and lemon"
+			},
+			"featuredLabel": "Ask about the catch",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"items": [
+				{"id": "entry-1", "title": "Hand-rolled pasta", "description": "Tomato and wild fennel.", "price": "£14", "image": {"assetId": "@media:dish-pasta", "alt": "Ribbons of pasta in a tomato sauce"}, "linkLabel": "View menu", "link": {"type": "url", "target": "https://example.com/menu"}},
+				{"id": "entry-2", "title": "Roasted squash", "description": "Browned butter and sage.", "price": "£11", "image": {"assetId": "@media:dish-squash", "alt": "Squash with toasted seeds and sage"}, "linkLabel": "View menu", "link": {"type": "url", "target": "https://example.com/menu"}},
+				{"id": "entry-3", "title": "Plum tart", "description": "A spoonful of whipped cream.", "price": "£7.50", "image": {"assetId": "@media:dish-tart", "alt": "Plum tart with cream"}, "linkLabel": "View menu", "link": {"type": "url", "target": "https://example.com/menu"}}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"feature-above": {
+		"props": {
+			"featuredTitle": "Pan-roasted fish",
+			"featuredDescription": "Crisp skin, braised greens and a lemon wedge. We cook the catch of the day as it comes in.",
+			"featuredPrice": "Market price",
+			"featuredImage": {
+				"assetId": "@media:dish-fish",
+				"alt": "Crisp-skinned fish with greens and lemon"
+			},
+			"featuredLabel": "Ask about the catch",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"items": [
+				{"id": "entry-1", "title": "Hand-rolled pasta", "description": "Tomato and wild fennel.", "price": "£14", "image": {"assetId": "@media:dish-pasta", "alt": "Ribbons of pasta in a tomato sauce"}, "linkLabel": "View menu", "link": {"type": "url", "target": "https://example.com/menu"}},
+				{"id": "entry-2", "title": "Roasted squash", "description": "Browned butter and sage.", "price": "£11", "image": {"assetId": "@media:dish-squash", "alt": "Squash with toasted seeds and sage"}, "linkLabel": "View menu", "link": {"type": "url", "target": "https://example.com/menu"}},
+				{"id": "entry-3", "title": "Plum tart", "description": "A spoonful of whipped cream.", "price": "£7.50", "image": {"assetId": "@media:dish-tart", "alt": "Plum tart with cream"}, "linkLabel": "View menu", "link": {"type": "url", "target": "https://example.com/menu"}}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "above"
+		}
+	},
+	"end-with-pictures": {
+		"props": {
+			"featuredTitle": "Pan-roasted fish",
+			"featuredDescription": "Crisp skin, braised greens and a lemon wedge. We cook the catch of the day as it comes in.",
+			"featuredPrice": "Market price",
+			"featuredImage": {
+				"assetId": "@media:dish-fish",
+				"alt": "Crisp-skinned fish with greens and lemon"
+			},
+			"featuredLabel": "Ask about the catch",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"items": [
+				{"id": "entry-1", "title": "Hand-rolled pasta", "description": "Tomato and wild fennel.", "price": "£14", "image": {"assetId": "@media:dish-pasta", "alt": "Ribbons of pasta in a tomato sauce"}, "linkLabel": "View menu", "link": {"type": "url", "target": "https://example.com/menu"}},
+				{"id": "entry-2", "title": "Roasted squash", "description": "Browned butter and sage.", "price": "£11", "image": {"assetId": "@media:dish-squash", "alt": "Squash with toasted seeds and sage"}, "linkLabel": "View menu", "link": {"type": "url", "target": "https://example.com/menu"}},
+				{"id": "entry-3", "title": "Plum tart", "description": "A spoonful of whipped cream.", "price": "£7.50", "image": {"assetId": "@media:dish-tart", "alt": "Plum tart with cream"}, "linkLabel": "View menu", "link": {"type": "url", "target": "https://example.com/menu"}}
+			]
+		},
+		"variants": {
+			"layout": "featured-end"
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:featuredShare": 8
+				}
+			}
+		}
+	},
+	"feature-alone": {
+		"props": {
+			"featuredTitle": "Pan-roasted fish",
+			"featuredDescription": "Crisp skin, braised greens and a lemon wedge. We cook the catch of the day as it comes in.",
+			"featuredPrice": "Market price",
+			"featuredImage": {
+				"assetId": "@media:dish-fish",
+				"alt": "Crisp-skinned fish with greens and lemon"
+			},
+			"featuredLabel": "Ask about the catch",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"items": []
+		}
+	},
+	"list-only": {
+		"props": {
+			"featuredTitle": "",
+			"featuredDescription": "",
+			"featuredImage": {
+				"assetId": null,
+				"alt": ""
+			},
+			"items": [
+				{"id": "entry-1", "title": "Hand-rolled pasta", "description": "Tomato and wild fennel.", "price": "£14", "image": {"assetId": "@media:dish-pasta", "alt": "Ribbons of pasta in a tomato sauce"}, "linkLabel": "View menu", "link": {"type": "url", "target": "https://example.com/menu"}},
+				{"id": "entry-2", "title": "Roasted squash", "description": "Browned butter and sage.", "price": "£11", "image": {"assetId": "@media:dish-squash", "alt": "Squash with toasted seeds and sage"}, "linkLabel": "View menu", "link": {"type": "url", "target": "https://example.com/menu"}},
+				{"id": "entry-3", "title": "Plum tart", "description": "A spoonful of whipped cream.", "price": "£7.50", "image": {"assetId": "@media:dish-tart", "alt": "Plum tart with cream"}, "linkLabel": "View menu", "link": {"type": "url", "target": "https://example.com/menu"}}
+			]
+		}
+	},
+	"missing-labels": {
+		"props": {
+			"featuredTitle": "Pan-roasted fish",
+			"featuredDescription": "Crisp skin, braised greens and a lemon wedge. We cook the catch of the day as it comes in.",
+			"featuredPrice": "Market price",
+			"featuredImage": {
+				"assetId": "@media:dish-fish",
+				"alt": "Crisp-skinned fish with greens and lemon"
+			},
+			"featuredLabel": "",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"items": [
+				{"id": "item-1", "title": "Hand-rolled pappardelle", "description": "Slow tomato and fennel sauce, finished with sheep's cheese.", "image": {"assetId": null, "alt": ""}, "linkLabel": "Where to find us", "link": {"type": "none", "target": ""}},
+				{"id": "entry-1", "title": "", "description": "", "price": "", "image": {"assetId": "@media:dish-pasta", "alt": "Ribbons of pasta in a tomato sauce"}, "linkLabel": "", "link": {"type": "url", "target": "https://example.com/menu"}},
+				{"id": "blank", "title": "", "description": "", "image": {"assetId": null, "alt": ""}, "linkLabel": "", "link": {"type": "none", "target": ""}}
+			]
+		}
+	},
+	"no-links": {
+		"props": {
+			"featuredTitle": "House special",
+			"featuredDescription": "",
+			"featuredImage": {
+				"assetId": null,
+				"alt": ""
+			},
+			"featuredPrice": "For two",
+			"featuredLabel": "Find us",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Hand-rolled pappardelle",
+					"description": "Slow tomato and fennel sauce, finished with sheep's cheese.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Ask us",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "above"
+		}
+	},
+	"right-to-left": {
+		"lang": "ar",
+		"variants": {
+			"layout": "featured-end",
+			"tone": "inverse"
+		},
+		"props": {
+			"featuredTitle": "سمك بالليمون",
+			"featuredDescription": "يقدم مع الخضروات الطازجة",
+			"featuredPrice": "سعر السوق",
+			"featuredImage": {
+				"assetId": "@media:dish-fish",
+				"alt": "Crisp-skinned fish with greens and lemon"
+			},
+			"featuredLabel": "اتصل بنا",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"eyebrow": "الموسم",
+			"heading": "نكهات من السوق",
+			"lead": "طبق للمشاركة في وسط الطاولة",
+			"items": [
+				{"id": "entry-1", "title": "المعكرونة", "description": "طبق من مكونات الموسم", "price": "١٤", "image": {"assetId": "@media:dish-pasta", "alt": "Ribbons of pasta in a tomato sauce"}, "linkLabel": "القائمة", "link": {"type": "url", "target": "https://example.com/menu"}},
+				{"id": "entry-2", "title": "القرع المشوي", "description": "طبق من مكونات الموسم", "price": "١١", "image": {"assetId": "@media:dish-squash", "alt": "Squash with toasted seeds and sage"}, "linkLabel": "القائمة", "link": {"type": "url", "target": "https://example.com/menu"}},
+				{"id": "entry-3", "title": "تارت البرقوق", "description": "طبق من مكونات الموسم", "price": "٧٫٥٠", "image": {"assetId": "@media:dish-tart", "alt": "Plum tart with cream"}, "linkLabel": "القائمة", "link": {"type": "url", "target": "https://example.com/menu"}}
+			]
 		}
 	}
 }

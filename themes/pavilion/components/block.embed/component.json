@@ -2,7 +2,7 @@
 	"componentId": "block.embed",
 	"contractVersion": 1,
 	"name": "Compact embed",
-	"description": "Content from another site in a sandboxed frame with an optional caption, sized to its column: a booking calendar, an audio player or a newsletter form. Paste its HTTPS address or embed code. It loads only when a visitor presses Show, unless the placement loads it at once.",
+	"description": "A booking calendar, audio player or sign-up form from another site. Paste its HTTPS address or embed code. Visitors choose when to load it and can open the original directly. Fits a column, grid cell or slot.",
 	"category": "media",
 	"tags": [
 		"embed",
@@ -75,7 +75,16 @@
 			"min": 100,
 			"max": 1600,
 			"step": 10,
-			"description": "Used with Fixed height. Booking calendars usually need 600 to 700, audio players 150 to 380."
+			"description": "Used with Fixed height. Booking calendars usually need 600 to 700, audio players 150 to 380.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "size",
+						"equals": "fixed"
+					}
+				}
+			]
 		},
 		"clickToLoad": {
 			"type": "boolean",
@@ -87,12 +96,78 @@
 			"type": "string",
 			"label": "Caption",
 			"default": "",
-			"maxLength": 300
+			"maxLength": 300,
+			"description": "Explain what to expect or how to get in touch another way."
 		}
 	},
 	"copyFields": [
 		"caption"
 	],
+	"shownWhen": {
+		"caption": {
+			"parts": [
+				[
+					"root",
+					"caption"
+				]
+			]
+		}
+	},
+	"paint": {
+		"tag": "figure",
+		"classes": [
+			"embed-block"
+		],
+		"part": "root",
+		"children": [
+			{
+				"tag": "figcaption",
+				"classes": [
+					"embed-block__caption"
+				],
+				"part": "caption",
+				"text": {
+					"prop": "caption"
+				},
+				"rules": {
+					"base": {
+						"fontSize": "var(--so-text-small-size)",
+						"color": {
+							"token": "color.muted"
+						}
+					},
+					"tone-inverse": {
+						"color": {
+							"token": "color.on-inverse"
+						}
+					}
+				}
+			}
+		],
+		"rules": {
+			"tone-default": {
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-card": {
+				"background": {
+					"token": "color.surface"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		}
+	},
 	"parts": {
 		"root": {
 			"nodeId": "root",
@@ -120,6 +195,7 @@
 			"label": "Caption",
 			"styleControls": [
 				"textStyle",
+				"color",
 				"maxWidth"
 			]
 		}

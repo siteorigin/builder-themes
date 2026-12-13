@@ -557,5 +557,571 @@
 				]
 			}
 		}
+	},
+	"compact": {
+		"variants": {
+			"density": "compact"
+		}
+	},
+	"grouped": {
+		"variants": {
+			"density": "compact"
+		},
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "c0",
+						"label": "Add-on"
+					},
+					{
+						"id": "c1",
+						"label": "Billed"
+					},
+					{
+						"id": "c2",
+						"label": "Price",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "storage",
+						"groupColumnId": "c0",
+						"cells": {
+							"c0": [
+								{
+									"text": "Storage and workspace"
+								}
+							]
+						}
+					},
+					{
+						"id": "r1",
+						"cells": {
+							"c0": [
+								{
+									"text": "Extra storage"
+								}
+							],
+							"c1": [
+								{
+									"text": "Per 100 GB, monthly"
+								}
+							],
+							"c2": [
+								{
+									"text": "$4"
+								}
+							]
+						}
+					},
+					{
+						"id": "r2",
+						"cells": {
+							"c0": [
+								{
+									"text": "Advanced reports"
+								}
+							],
+							"c1": [
+								{
+									"text": "Per member, monthly"
+								}
+							],
+							"c2": [
+								{
+									"text": "$6"
+								}
+							]
+						}
+					},
+					{
+						"id": "support",
+						"groupColumnId": "c0",
+						"cells": {
+							"c0": [
+								{
+									"text": "Reporting and support"
+								}
+							]
+						}
+					},
+					{
+						"id": "r3",
+						"cells": {
+							"c0": [
+								{
+									"text": "Priority support"
+								}
+							],
+							"c1": [
+								{
+									"text": "Per workspace, monthly"
+								}
+							],
+							"c2": [
+								{
+									"text": "$25"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"cell-links": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "c0",
+						"label": "Add-on"
+					},
+					{
+						"id": "c1",
+						"label": "Billed"
+					},
+					{
+						"id": "c2",
+						"label": "Price",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "r1",
+						"cells": {
+							"c0": [
+								{
+									"text": "Details",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/details"
+									}
+								}
+							],
+							"c1": [
+								{
+									"text": "Per 100 GB, monthly"
+								}
+							],
+							"c2": [
+								{
+									"text": "$4"
+								}
+							]
+						}
+					},
+					{
+						"id": "r2",
+						"cells": {
+							"c0": [
+								{
+									"text": "Advanced reports"
+								}
+							],
+							"c1": [
+								{
+									"text": "Plan",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/plans"
+									}
+								}
+							],
+							"c2": [
+								{
+									"text": "$6"
+								}
+							]
+						}
+					},
+					{
+						"id": "r3",
+						"cells": {
+							"c0": [
+								{
+									"text": "Priority support"
+								}
+							],
+							"c1": [
+								{
+									"text": "Per workspace, monthly"
+								}
+							],
+							"c2": [
+								{
+									"text": "$25"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"no-row-heads": {
+		"props": {
+			"rowHeaders": false,
+			"table": {
+				"columns": [
+					{
+						"id": "c0",
+						"label": "Release"
+					},
+					{
+						"id": "c1",
+						"label": "Column 1"
+					},
+					{
+						"id": "c2",
+						"label": "Column 2"
+					},
+					{
+						"id": "c3",
+						"label": "Column 3"
+					},
+					{
+						"id": "c4",
+						"label": "Column 4"
+					},
+					{
+						"id": "c5",
+						"label": "Column 5"
+					},
+					{
+						"id": "c6",
+						"label": "Column 6"
+					},
+					{
+						"id": "c7",
+						"label": "Column 7"
+					}
+				],
+				"rows": [
+					{
+						"id": "r1",
+						"cells": {
+							"c0": [
+								{
+									"text": "Version 1.1"
+								}
+							],
+							"c1": [
+								{
+									"text": "Value 1.1"
+								}
+							],
+							"c2": [
+								{
+									"text": "Value 1.2"
+								}
+							],
+							"c3": [
+								{
+									"text": "Value 1.3"
+								}
+							],
+							"c4": [
+								{
+									"text": "Value 1.4"
+								}
+							],
+							"c5": [
+								{
+									"text": "Value 1.5"
+								}
+							],
+							"c6": [
+								{
+									"text": "Value 1.6"
+								}
+							],
+							"c7": [
+								{
+									"text": "Value 1.7"
+								}
+							]
+						}
+					},
+					{
+						"id": "r2",
+						"cells": {
+							"c0": [
+								{
+									"text": "Version 1.2"
+								}
+							],
+							"c1": [
+								{
+									"text": "Value 2.1"
+								}
+							],
+							"c2": [
+								{
+									"text": "Value 2.2"
+								}
+							],
+							"c3": [
+								{
+									"text": "Value 2.3"
+								}
+							],
+							"c4": [
+								{
+									"text": "Value 2.4"
+								}
+							],
+							"c5": [
+								{
+									"text": "Value 2.5"
+								}
+							],
+							"c6": [
+								{
+									"text": "Value 2.6"
+								}
+							],
+							"c7": [
+								{
+									"text": "Value 2.7"
+								}
+							]
+						}
+					},
+					{
+						"id": "r3",
+						"cells": {
+							"c0": [
+								{
+									"text": "Version 1.3"
+								}
+							],
+							"c1": [
+								{
+									"text": "Value 3.1"
+								}
+							],
+							"c2": [
+								{
+									"text": "Value 3.2"
+								}
+							],
+							"c3": [
+								{
+									"text": "Value 3.3"
+								}
+							],
+							"c4": [
+								{
+									"text": "Value 3.4"
+								}
+							],
+							"c5": [
+								{
+									"text": "Value 3.5"
+								}
+							],
+							"c6": [
+								{
+									"text": "Value 3.6"
+								}
+							],
+							"c7": [
+								{
+									"text": "Value 3.7"
+								}
+							]
+						}
+					},
+					{
+						"id": "r4",
+						"cells": {
+							"c0": [
+								{
+									"text": "Version 1.4"
+								}
+							],
+							"c1": [
+								{
+									"text": "Value 4.1"
+								}
+							],
+							"c2": [
+								{
+									"text": "Value 4.2"
+								}
+							],
+							"c3": [
+								{
+									"text": "Value 4.3"
+								}
+							],
+							"c4": [
+								{
+									"text": "Value 4.4"
+								}
+							],
+							"c5": [
+								{
+									"text": "Value 4.5"
+								}
+							],
+							"c6": [
+								{
+									"text": "Value 4.6"
+								}
+							],
+							"c7": [
+								{
+									"text": "Value 4.7"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"narrow-rtl": {
+		"lang": "ar",
+		"props": {
+			"caption": "إضافات",
+			"rowHeaders": true,
+			"table": {
+				"columns": [
+					{
+						"id": "c0",
+						"label": "الإضافة"
+					},
+					{
+						"id": "c1",
+						"label": "الفوترة"
+					},
+					{
+						"id": "c2",
+						"label": "السعر",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "a",
+						"cells": {
+							"c0": [
+								{
+									"text": "مساحة تخزين"
+								}
+							],
+							"c1": [
+								{
+									"text": "لكل 100 جيجابايت"
+								}
+							],
+							"c2": [
+								{
+									"text": "$4"
+								}
+							]
+						}
+					},
+					{
+						"id": "b",
+						"cells": {
+							"c0": [
+								{
+									"text": "تقارير"
+								}
+							],
+							"c1": [
+								{
+									"text": "لكل عضو"
+								}
+							],
+							"c2": [
+								{
+									"text": "$6"
+								}
+							]
+						}
+					}
+				]
+			}
+		},
+		"variants": {
+			"density": "compact"
+		}
+	},
+	"no-data": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "c0",
+						"label": "Add-on"
+					},
+					{
+						"id": "c1",
+						"label": "Billed"
+					},
+					{
+						"id": "c2",
+						"label": "Price",
+						"align": "end"
+					}
+				],
+				"rows": []
+			},
+			"emptyMessage": "The new rates will appear here on Monday."
+		}
+	},
+	"one-column": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "c0",
+						"label": "Add-on"
+					}
+				],
+				"rows": [
+					{
+						"id": "r1",
+						"cells": {
+							"c0": [
+								{
+									"text": "Extra storage"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"empty": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "c0",
+						"label": "Add-on"
+					},
+					{
+						"id": "c1",
+						"label": "Billed"
+					},
+					{
+						"id": "c2",
+						"label": "Price",
+						"align": "end"
+					}
+				],
+				"rows": []
+			},
+			"caption": ""
+		}
 	}
 }

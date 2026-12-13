@@ -1,0 +1,439 @@
+{
+	"kitchen": {
+		"props": {
+			"firstImage": {
+				"assetId": "@media:table-long",
+				"alt": "A card model of a kitchen from above, its table lengthways and in the way of the door"
+			},
+			"secondImage": { "assetId": "@media:table-turned", "alt": "The same card model from above, its table turned and the way in clear" }
+		}
+	},
+	"paired": {
+		"props": {
+			"firstImage": {
+				"assetId": "@media:table-long",
+				"alt": "A card model of a kitchen from above, its table lengthways and in the way of the door"
+			},
+			"secondImage": { "assetId": "@media:table-turned", "alt": "The same card model from above, its table turned and the way in clear" }
+		},
+		"variants": { "layout": "pair" }
+	},
+	"stacked": {
+		"props": {
+			"firstImage": {
+				"assetId": "@media:table-long",
+				"alt": "A card model of a kitchen from above, its table lengthways and in the way of the door"
+			},
+			"secondImage": { "assetId": "@media:table-turned", "alt": "The same card model from above, its table turned and the way in clear" }
+		},
+		"variants": { "layout": "stack", "tone": "muted" }
+	},
+	"inverse": {
+		"props": {
+			"firstImage": {
+				"assetId": "@media:corner-square",
+				"alt": "A card model of a kitchen island with a square end, a curve pencilled on its corner and a tiny stool jammed against it"
+			},
+			"firstLabel": "Square edge",
+			"firstCaption": "The corner meets the stool.",
+			"secondImage": {
+				"assetId": "@media:corner-round",
+				"alt": "The same card island with its end cut round, the stool standing clear and scissors beside the offcuts"
+			},
+			"secondLabel": "Round edge",
+			"secondCaption": "The stool pulls out without catching.",
+			"heading": "Make room for the stool",
+			"lead": "",
+			"eyebrow": "",
+			"startPosition": 36,
+			"dividerColor": { "token": "color.brand" }
+		},
+		"variants": { "tone": "inverse" }
+	},
+	"night": {
+		"props": {
+			"firstImage": {
+				"assetId": "@media:corner-morning",
+				"alt": "A round table and a green chair by a window in early sun, with half a slice of toast left on a plate"
+			},
+			"secondImage": {
+				"assetId": "@media:corner-night",
+				"alt": "The same table and chair at night, under one lit globe lamp, with a glass of wine"
+			},
+			"shape": "wide",
+			"heading": "A chair at either end of the day",
+			"lead": "",
+			"eyebrow": "Light",
+			"firstLabel": "Morning",
+			"secondLabel": "Evening",
+			"firstCaption": "",
+			"secondCaption": ""
+		},
+		"variants": { "tone": "inverse" }
+	},
+	"captions-only": {
+		"props": { "heading": "", "lead": "", "eyebrow": "" }
+	},
+	"no-captions": {
+		"props": {
+			"firstImage": {
+				"assetId": "@media:table-long",
+				"alt": "A card model of a kitchen from above, its table lengthways and in the way of the door"
+			},
+			"secondImage": { "assetId": "@media:table-turned", "alt": "The same card model from above, its table turned and the way in clear" },
+			"firstLabel": "",
+			"secondLabel": "",
+			"firstCaption": "",
+			"secondCaption": ""
+		}
+	},
+	"no-intro": {
+		"props": {
+			"firstImage": {
+				"assetId": "@media:corner-square",
+				"alt": "A card model of a kitchen island with a square end, a curve pencilled on its corner and a tiny stool jammed against it"
+			},
+			"firstLabel": "Square edge",
+			"firstCaption": "The corner meets the stool.",
+			"secondImage": {
+				"assetId": "@media:corner-round",
+				"alt": "The same card island with its end cut round, the stool standing clear and scissors beside the offcuts"
+			},
+			"secondLabel": "Round edge",
+			"secondCaption": "The stool pulls out without catching.",
+			"heading": "",
+			"lead": "",
+			"eyebrow": ""
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"firstLabel": "",
+			"secondLabel": "",
+			"firstCaption": "",
+			"secondCaption": "",
+			"firstImage": { "assetId": null, "alt": "" },
+			"secondImage": { "assetId": null, "alt": "" }
+		}
+	},
+	"only-first": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"firstImage": {
+				"assetId": "@media:table-long",
+				"alt": "A card model of a kitchen from above, its table lengthways and in the way of the door"
+			},
+			"secondImage": { "assetId": null, "alt": "" },
+			"secondLabel": "",
+			"secondCaption": ""
+		}
+	},
+	"missing-second": {
+		"props": {
+			"firstImage": {
+				"assetId": "@media:table-long",
+				"alt": "A card model of a kitchen from above, its table lengthways and in the way of the door"
+			},
+			"secondImage": { "assetId": null, "alt": "" }
+		}
+	},
+	"missing-first": {
+		"props": {
+			"secondImage": { "assetId": "@media:table-turned", "alt": "The same card model from above, its table turned and the way in clear" },
+			"firstImage": { "assetId": null, "alt": "" }
+		}
+	},
+	"first-edge": {
+		"props": {
+			"firstImage": {
+				"assetId": "@media:table-long",
+				"alt": "A card model of a kitchen from above, its table lengthways and in the way of the door"
+			},
+			"secondImage": { "assetId": "@media:table-turned", "alt": "The same card model from above, its table turned and the way in clear" },
+			"startPosition": 100
+		}
+	},
+	"second-edge": {
+		"props": {
+			"firstImage": {
+				"assetId": "@media:table-long",
+				"alt": "A card model of a kitchen from above, its table lengthways and in the way of the door"
+			},
+			"secondImage": { "assetId": "@media:table-turned", "alt": "The same card model from above, its table turned and the way in clear" },
+			"startPosition": 0
+		}
+	},
+	"portrait": {
+		"props": {
+			"firstImage": { "assetId": "@media:door", "alt": "A dark green front door standing ajar at dusk, warm light on the steps" },
+			"secondImage": { "assetId": "@media:green-door", "alt": "A dark green shopfront on a wet morning, its door half open and its windows lit" },
+			"shape": "portrait",
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"firstLabel": "",
+			"secondLabel": "",
+			"firstCaption": "",
+			"secondCaption": ""
+		}
+	},
+	"square": {
+		"props": {
+			"firstImage": {
+				"assetId": "@media:corner-square",
+				"alt": "A card model of a kitchen island with a square end, a curve pencilled on its corner and a tiny stool jammed against it"
+			},
+			"firstLabel": "Square edge",
+			"firstCaption": "The corner meets the stool.",
+			"secondImage": {
+				"assetId": "@media:corner-round",
+				"alt": "The same card island with its end cut round, the stool standing clear and scissors beside the offcuts"
+			},
+			"secondLabel": "Round edge",
+			"secondCaption": "The stool pulls out without catching.",
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"shape": "square",
+			"dividerColor": { "token": "color.inverse" }
+		}
+	},
+	"different-ratios": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"firstLabel": "",
+			"secondLabel": "",
+			"firstCaption": "",
+			"secondCaption": "",
+			"firstImage": { "assetId": "@media:desk", "alt": "An open notebook and a blue pen on a white desk by a window" },
+			"secondImage": {
+				"assetId": "@media:hours",
+				"alt": "One green dining room in four strips: at dawn, at noon, in late sun and after dark under a lamp"
+			}
+		}
+	},
+	"long-copy": {
+		"props": {
+			"firstImage": {
+				"assetId": "@media:table-long",
+				"alt": "A card model of a kitchen from above, its table lengthways and in the way of the door"
+			},
+			"secondImage": { "assetId": "@media:table-turned", "alt": "The same card model from above, its table turned and the way in clear" },
+			"firstLabel": "Before the move, with a long table along the opposite wall",
+			"secondLabel": "After we turned it",
+			"firstCaption": "The first sketch puts a table between the back door and the kitchen sink. It looks right until you put all four chairs in and try to carry a bag of groceries through."
+		}
+	},
+	"long-pair": {
+		"props": {
+			"firstImage": {
+				"assetId": "@media:table-long",
+				"alt": "A card model of a kitchen from above, its table lengthways and in the way of the door"
+			},
+			"secondImage": { "assetId": "@media:table-turned", "alt": "The same card model from above, its table turned and the way in clear" },
+			"firstLabel": "Before the move, with a long table along the opposite wall",
+			"secondLabel": "After we turned it",
+			"firstCaption": "The first sketch puts a table between the back door and the kitchen sink. It looks right until you put all four chairs in and try to carry a bag of groceries through."
+		},
+		"variants": { "layout": "pair" }
+	},
+	"unbroken": {
+		"props": {
+			"firstImage": {
+				"assetId": "@media:table-long",
+				"alt": "A card model of a kitchen from above, its table lengthways and in the way of the door"
+			},
+			"secondImage": { "assetId": "@media:table-turned", "alt": "The same card model from above, its table turned and the way in clear" },
+			"firstLabel": "BeforeTheCarpentersMovedTheKitchenTableFromTheWindowToTheDoorway",
+			"secondCaption": "StudioEnquiriesAndAppointmentsOnSaturday@example.com"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"firstImage": { "assetId": "@media:table-turned", "alt": "The same card model from above, its table turned and the way in clear" },
+			"secondImage": {
+				"assetId": "@media:table-long",
+				"alt": "A card model of a kitchen from above, its table lengthways and in the way of the door"
+			},
+			"eyebrow": "المطبخ",
+			"heading": "مكان للطاولة",
+			"lead": "نجرّب مكانين للطاولة نفسها.",
+			"firstLabel": "بعد",
+			"secondLabel": "قبل",
+			"firstCaption": "الآن يمكن فتح الباب.",
+			"secondCaption": "الطاولة تسد الطريق.",
+			"sliderLabel": "اعرض المزيد من الصورة الأولى"
+		}
+	},
+	"rtl-pair": {
+		"lang": "ar",
+		"props": {
+			"firstImage": { "assetId": "@media:table-turned", "alt": "The same card model from above, its table turned and the way in clear" },
+			"secondImage": {
+				"assetId": "@media:table-long",
+				"alt": "A card model of a kitchen from above, its table lengthways and in the way of the door"
+			},
+			"eyebrow": "المطبخ",
+			"heading": "مكان للطاولة",
+			"lead": "نجرّب مكانين للطاولة نفسها.",
+			"firstLabel": "بعد",
+			"secondLabel": "قبل",
+			"firstCaption": "الآن يمكن فتح الباب.",
+			"secondCaption": "الطاولة تسد الطريق.",
+			"sliderLabel": "اعرض المزيد من الصورة الأولى"
+		},
+		"variants": { "layout": "pair" }
+	},
+	"narrow": {
+		"props": {
+			"firstImage": {
+				"assetId": "@media:table-long",
+				"alt": "A card model of a kitchen from above, its table lengthways and in the way of the door"
+			},
+			"secondImage": { "assetId": "@media:table-turned", "alt": "The same card model from above, its table turned and the way in clear" }
+		},
+		"overrides": { "container": { "base": { "maxWidth": "22rem", "rowGap": "1.5rem" } } }
+	},
+	"inset": {
+		"props": {
+			"firstImage": {
+				"assetId": "@media:table-long",
+				"alt": "A card model of a kitchen from above, its table lengthways and in the way of the door"
+			},
+			"secondImage": { "assetId": "@media:table-turned", "alt": "The same card model from above, its table turned and the way in clear" },
+			"startPosition": 73,
+			"shape": "wide"
+		},
+		"overrides": { "frame": { "base": { "radius": "0px" } }, "container": { "base": { "maxWidth": "48rem" } } }
+	},
+	"light-seam": {
+		"props": {
+			"firstImage": {
+				"assetId": "@media:table-long",
+				"alt": "A card model of a kitchen from above, its table lengthways and in the way of the door"
+			},
+			"secondImage": { "assetId": "@media:table-turned", "alt": "The same card model from above, its table turned and the way in clear" },
+			"dividerColor": { "token": "color.background" }
+		},
+		"variants": { "tone": "muted" }
+	},
+	"unguided": {
+		"props": {
+			"firstImage": {
+				"assetId": "@media:table-long",
+				"alt": "A card model of a kitchen from above, its table lengthways and in the way of the door"
+			},
+			"secondImage": { "assetId": "@media:table-turned", "alt": "The same card model from above, its table turned and the way in clear" },
+			"sliderLabel": ""
+		}
+	},
+	"split": {
+		"props": {
+			"firstImage": {
+				"assetId": "@media:corner-morning",
+				"alt": "A round table and a green chair by a window in early sun, with half a slice of toast left on a plate"
+			},
+			"secondImage": {
+				"assetId": "@media:corner-night",
+				"alt": "The same table and chair at night, under one lit globe lamp, with a glass of wine"
+			},
+			"heading": "A chair at either end of the day",
+			"lead": "The door, lamp and chair stay put. See how the light moves from the window to the table.",
+			"eyebrow": "Light",
+			"firstLabel": "Morning",
+			"secondLabel": "Evening",
+			"firstCaption": "",
+			"secondCaption": ""
+		},
+		"variants": { "tone": "inverse", "layout": "split" },
+		"overrides": { "container": { "base": { "var:copyShare": 6 } } }
+	},
+	"split-wide": {
+		"props": {
+			"firstImage": {
+				"assetId": "@media:table-long",
+				"alt": "A card model of a kitchen from above, its table lengthways and in the way of the door"
+			},
+			"secondImage": { "assetId": "@media:table-turned", "alt": "The same card model from above, its table turned and the way in clear" },
+			"shape": "landscape"
+		},
+		"variants": { "layout": "split" },
+		"overrides": { "container": { "base": { "var:copyShare": 4 } } }
+	},
+	"split-narrow": {
+		"props": {
+			"firstImage": {
+				"assetId": "@media:table-long",
+				"alt": "A card model of a kitchen from above, its table lengthways and in the way of the door"
+			},
+			"secondImage": { "assetId": "@media:table-turned", "alt": "The same card model from above, its table turned and the way in clear" },
+			"firstLabel": "Before the move, with a long table along the opposite wall",
+			"secondLabel": "After we turned it",
+			"firstCaption": "The first sketch puts a table between the back door and the kitchen sink. It looks right until you put all four chairs in and try to carry a bag of groceries through."
+		},
+		"variants": { "layout": "split" },
+		"overrides": { "container": { "base": { "var:copyShare": 7 } } }
+	},
+	"split-rtl": {
+		"lang": "ar",
+		"props": {
+			"firstImage": { "assetId": "@media:table-turned", "alt": "The same card model from above, its table turned and the way in clear" },
+			"secondImage": {
+				"assetId": "@media:table-long",
+				"alt": "A card model of a kitchen from above, its table lengthways and in the way of the door"
+			},
+			"eyebrow": "المطبخ",
+			"heading": "مكان للطاولة",
+			"lead": "نجرّب مكانين للطاولة نفسها.",
+			"firstLabel": "بعد",
+			"secondLabel": "قبل",
+			"firstCaption": "الآن يمكن فتح الباب.",
+			"secondCaption": "الطاولة تسد الطريق.",
+			"sliderLabel": "اعرض المزيد من الصورة الأولى"
+		},
+		"variants": { "layout": "split" },
+		"overrides": { "container": { "base": { "var:copyShare": 6 } } }
+	},
+	"split-one": {
+		"props": {
+			"secondImage": { "assetId": "@media:table-turned", "alt": "The same card model from above, its table turned and the way in clear" },
+			"firstImage": { "assetId": null, "alt": "" }
+		},
+		"variants": { "layout": "split" },
+		"overrides": { "container": { "base": { "var:copyShare": 6 } } }
+	},
+	"split-pictures": {
+		"props": {
+			"firstImage": {
+				"assetId": "@media:corner-square",
+				"alt": "A card model of a kitchen island with a square end, a curve pencilled on its corner and a tiny stool jammed against it"
+			},
+			"firstLabel": "Square edge",
+			"firstCaption": "The corner meets the stool.",
+			"secondImage": {
+				"assetId": "@media:corner-round",
+				"alt": "The same card island with its end cut round, the stool standing clear and scissors beside the offcuts"
+			},
+			"secondLabel": "Round edge",
+			"secondCaption": "The stool pulls out without catching.",
+			"heading": "",
+			"lead": "",
+			"eyebrow": ""
+		},
+		"variants": { "layout": "split" },
+		"overrides": { "container": { "base": { "var:copyShare": 6 } } }
+	},
+	"split-notes": {
+		"props": { "heading": "", "lead": "", "eyebrow": "" },
+		"variants": { "layout": "split" },
+		"overrides": { "container": { "base": { "var:copyShare": 6 } } }
+	}
+}

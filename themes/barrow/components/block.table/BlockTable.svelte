@@ -23,7 +23,7 @@
 	} = $props();
 </script>
 
-<div class={['table-block', `table-block--density-${variant_density}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<div class={['table-block', `table-block--density-${variant_density}`, !table?.rows?.length && 'table-block--empty', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<SoTable {table} {caption} {rowHeaders} tableClass={so_o?.table} columnHeadClass={so_o?.columnHead} rowHeadClass={so_o?.rowHead} cellClass={so_o?.cell} />
 </div>
 
@@ -34,6 +34,9 @@
 		min-width: 0;
 		max-width: 100%;
 	}
+	:global(:where(html:not([data-so-editing]))) .table-block:where(.table-block--empty) {
+		display: none;
+	}
 	/* Compact: tighter cells, the type and the rules between rows as they were. */
 	.table-block:where(.table-block--density-compact) {
 		--so-table-cell-padding-block: var(--so-space-xs);
@@ -42,8 +45,8 @@
 	/* On a phone the cells draw closer and the words smaller, so a sheet of a few columns is read without scrolling. */
 	@media screen and (max-width: 767.98px) {
 		.table-block {
-			--so-table-cell-padding-block: 0.6rem;
-			--so-table-cell-padding-inline: 0.35rem;
+			--so-table-cell-padding-block: var(--so-space-xs);
+			--so-table-cell-padding-inline: var(--so-space-2xs);
 			font-size: var(--so-text-small-size);
 			line-height: var(--so-text-small-line-height);
 		}

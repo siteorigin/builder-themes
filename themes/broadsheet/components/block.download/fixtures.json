@@ -113,5 +113,829 @@
 				}
 			}
 		}
+	},
+	"maximum": {
+		"props": {
+			"heading": "",
+			"files": [
+				{
+					"title": "Issue 14",
+					"format": "EPUB",
+					"size": "12 MB",
+					"description": "The winter issue, with corrections.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/14.pdf"
+					},
+					"id": "file-1"
+				},
+				{
+					"title": "Issue 13",
+					"format": "PDF",
+					"size": "11 MB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/13.pdf"
+					},
+					"id": "file-2"
+				},
+				{
+					"title": "Issue 12",
+					"format": "EPUB",
+					"size": "10 MB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/12.pdf"
+					},
+					"id": "file-3"
+				},
+				{
+					"title": "Issue 11",
+					"format": "PDF",
+					"size": "9 MB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/11.pdf"
+					},
+					"id": "file-4"
+				},
+				{
+					"title": "Issue 10",
+					"format": "EPUB",
+					"size": "8 MB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/10.pdf"
+					},
+					"id": "file-5"
+				},
+				{
+					"title": "Issue 9",
+					"format": "PDF",
+					"size": "7 MB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/9.pdf"
+					},
+					"id": "file-6"
+				},
+				{
+					"title": "Issue 8",
+					"format": "EPUB",
+					"size": "6 MB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/8.pdf"
+					},
+					"id": "file-7"
+				},
+				{
+					"title": "Issue 7",
+					"format": "PDF",
+					"size": "5 MB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/7.pdf"
+					},
+					"id": "file-8"
+				},
+				{
+					"title": "Issue 6",
+					"format": "EPUB",
+					"size": "4 MB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/6.pdf"
+					},
+					"id": "file-9"
+				},
+				{
+					"title": "Issue 5",
+					"format": "PDF",
+					"size": "3 MB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/5.pdf"
+					},
+					"id": "file-10"
+				},
+				{
+					"title": "Issue 4",
+					"format": "EPUB",
+					"size": "2 MB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/4.pdf"
+					},
+					"id": "file-11"
+				},
+				{
+					"title": "Issue 3",
+					"format": "PDF",
+					"size": "1 MB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/3.pdf"
+					},
+					"id": "file-12"
+				}
+			]
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"no-format": {
+		"props": {
+			"heading": "",
+			"files": [
+				{
+					"title": "A map of Mill Lane",
+					"format": "",
+					"size": "9 MB",
+					"description": "Walk the route in “Nine Bridges.”",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/map.pdf"
+					},
+					"id": "file-1"
+				}
+			]
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"no-size": {
+		"props": {
+			"heading": "",
+			"files": [
+				{
+					"title": "A map of Mill Lane",
+					"format": "PDF",
+					"size": "",
+					"description": "Walk the route in “Nine Bridges.”",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/map.pdf"
+					},
+					"id": "file-1"
+				}
+			]
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"missing-title": {
+		"props": {
+			"heading": "",
+			"files": [
+				{
+					"title": "",
+					"format": "PDF",
+					"size": "9 MB",
+					"description": "Walk the route in “Nine Bridges.”",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/map.pdf"
+					},
+					"id": "file-1"
+				},
+				{
+					"title": "",
+					"format": "",
+					"size": "",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/read"
+					},
+					"id": "file-2"
+				}
+			]
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"empty-files": {
+		"props": {
+			"heading": "",
+			"files": [
+				{
+					"title": "",
+					"format": "",
+					"size": "",
+					"description": "",
+					"file": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "file-1"
+				},
+				{
+					"title": " ",
+					"format": "",
+					"size": "",
+					"description": "",
+					"file": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "file-2"
+				},
+				{
+					"title": "A map of Mill Lane",
+					"format": "PDF",
+					"size": "9 MB",
+					"description": "Walk the route in “Nine Bridges.”",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/map.pdf"
+					},
+					"id": "file-3"
+				}
+			]
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"name-only": {
+		"props": {
+			"heading": "",
+			"files": [
+				{
+					"title": "X",
+					"format": "",
+					"size": "",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/x.pdf"
+					},
+					"id": "file-1"
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"no-links": {
+		"props": {
+			"heading": "",
+			"files": [
+				{
+					"title": "Back issues",
+					"format": "EPUB",
+					"size": "4 MB",
+					"description": "",
+					"file": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "file-1"
+				},
+				{
+					"title": "Index of contributors",
+					"format": "CSV",
+					"size": "12 KB",
+					"description": "",
+					"file": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "file-2"
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"unbroken": {
+		"props": {
+			"heading": "",
+			"files": [
+				{
+					"title": "IndexXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+					"format": "National Open Document",
+					"size": "1204406800 bytes",
+					"description": "NAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/read"
+					},
+					"id": "file-1"
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"long-format": {
+		"props": {
+			"heading": "",
+			"files": [
+				{
+					"title": "The print archive",
+					"format": "OpenDocument text file",
+					"size": "Nine megabytes",
+					"description": "The complete text.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/archive"
+					},
+					"id": "file-1"
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"anonymous": {
+		"props": {
+			"heading": "",
+			"files": [
+				{
+					"title": "",
+					"format": "",
+					"size": "",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/read"
+					},
+					"id": "file-1"
+				},
+				{
+					"title": "",
+					"format": "",
+					"size": "",
+					"description": "The illustrated essay.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/book"
+					},
+					"id": "file-2"
+				}
+			]
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"rtl": {
+		"props": {
+			"heading": "",
+			"files": [
+				{
+					"title": "خريطة المدينة",
+					"format": "PDF",
+					"size": "٤ ميغابايت",
+					"description": "تفتح غرفة القراءة أبوابها من ١٦:٣٠–١٧:٣٠ طيلة الأسبوع.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/map.pdf"
+					},
+					"id": "file-1"
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"lang": "ar"
+	},
+	"japanese": {
+		"props": {
+			"heading": "",
+			"files": [
+				{
+					"title": "市街地図",
+					"format": "PDF",
+					"size": "4 MB",
+					"description": "印刷用",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/map"
+					},
+					"id": "file-1"
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		},
+		"lang": "ja"
+	},
+	"index-maximum": {
+		"props": {
+			"heading": "",
+			"files": [
+				{
+					"title": "Issue 14",
+					"format": "EPUB",
+					"size": "12 MB",
+					"description": "The winter issue, with corrections.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/14.pdf"
+					},
+					"id": "file-1"
+				},
+				{
+					"title": "Issue 13",
+					"format": "PDF",
+					"size": "11 MB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/13.pdf"
+					},
+					"id": "file-2"
+				},
+				{
+					"title": "Issue 12",
+					"format": "EPUB",
+					"size": "10 MB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/12.pdf"
+					},
+					"id": "file-3"
+				},
+				{
+					"title": "Issue 11",
+					"format": "PDF",
+					"size": "9 MB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/11.pdf"
+					},
+					"id": "file-4"
+				},
+				{
+					"title": "Issue 10",
+					"format": "EPUB",
+					"size": "8 MB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/10.pdf"
+					},
+					"id": "file-5"
+				},
+				{
+					"title": "Issue 9",
+					"format": "PDF",
+					"size": "7 MB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/9.pdf"
+					},
+					"id": "file-6"
+				},
+				{
+					"title": "Issue 8",
+					"format": "EPUB",
+					"size": "6 MB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/8.pdf"
+					},
+					"id": "file-7"
+				},
+				{
+					"title": "Issue 7",
+					"format": "PDF",
+					"size": "5 MB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/7.pdf"
+					},
+					"id": "file-8"
+				},
+				{
+					"title": "Issue 6",
+					"format": "EPUB",
+					"size": "4 MB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/6.pdf"
+					},
+					"id": "file-9"
+				},
+				{
+					"title": "Issue 5",
+					"format": "PDF",
+					"size": "3 MB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/5.pdf"
+					},
+					"id": "file-10"
+				},
+				{
+					"title": "Issue 4",
+					"format": "EPUB",
+					"size": "2 MB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/4.pdf"
+					},
+					"id": "file-11"
+				},
+				{
+					"title": "Issue 3",
+					"format": "PDF",
+					"size": "1 MB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/3.pdf"
+					},
+					"id": "file-12"
+				}
+			],
+			"note": "Files last checked on 9 December. The print and screen editions have the same page numbers."
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "index"
+		}
+	},
+	"index-rtl": {
+		"props": {
+			"heading": "",
+			"files": [
+				{
+					"title": "خريطة المدينة",
+					"format": "PDF",
+					"size": "٤ ميغابايت",
+					"description": "تفتح غرفة القراءة أبوابها من ١٦:٣٠–١٧:٣٠ طيلة الأسبوع.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/map.pdf"
+					},
+					"id": "file-1"
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "index"
+		},
+		"lang": "ar"
+	},
+	"index-other-business": {
+		"props": {
+			"heading": "Forms for new patients",
+			"files": [
+				{
+					"id": "item-1",
+					"title": "Registration form",
+					"format": "PDF",
+					"size": "220 KB",
+					"description": "Bring it filled in to your first appointment, or fill it in at the desk.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/registration.pdf"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Medical history",
+					"format": "PDF",
+					"size": "310 KB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/history.pdf"
+					}
+				}
+			],
+			"note": "Files last checked on 9 December. The print and screen editions have the same page numbers."
+		},
+		"variants": {
+			"layout": "index"
+		}
+	},
+	"index-unbroken": {
+		"props": {
+			"heading": "",
+			"files": [
+				{
+					"title": "IndexXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+					"format": "National Open Document",
+					"size": "1204406800 bytes",
+					"description": "NAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/read"
+					},
+					"id": "file-1"
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "index"
+		}
+	},
+	"index-no-format": {
+		"props": {
+			"heading": "",
+			"files": [
+				{
+					"title": "A map of Mill Lane",
+					"format": "",
+					"size": "9 MB",
+					"description": "Walk the route in “Nine Bridges.”",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/map.pdf"
+					},
+					"id": "file-1"
+				}
+			],
+			"note": "Files last checked on 9 December. The print and screen editions have the same page numbers."
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "index"
+		}
+	},
+	"index-no-size": {
+		"props": {
+			"heading": "",
+			"files": [
+				{
+					"title": "A map of Mill Lane",
+					"format": "PDF",
+					"size": "",
+					"description": "Walk the route in “Nine Bridges.”",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/map.pdf"
+					},
+					"id": "file-1"
+				}
+			],
+			"note": "Files last checked on 9 December. The print and screen editions have the same page numbers."
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "index"
+		}
+	},
+	"index-empty-files": {
+		"props": {
+			"heading": "",
+			"files": [
+				{
+					"title": "",
+					"format": "",
+					"size": "",
+					"description": "",
+					"file": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "file-1"
+				},
+				{
+					"title": " ",
+					"format": "",
+					"size": "",
+					"description": "",
+					"file": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "file-2"
+				},
+				{
+					"title": "A map of Mill Lane",
+					"format": "PDF",
+					"size": "9 MB",
+					"description": "Walk the route in “Nine Bridges.”",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/map.pdf"
+					},
+					"id": "file-3"
+				}
+			],
+			"note": "Files last checked on 9 December. The print and screen editions have the same page numbers."
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "index"
+		}
+	},
+	"index-no-links": {
+		"props": {
+			"heading": "",
+			"files": [
+				{
+					"title": "Back issues",
+					"format": "EPUB",
+					"size": "4 MB",
+					"description": "",
+					"file": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "file-1"
+				},
+				{
+					"title": "Index of contributors",
+					"format": "CSV",
+					"size": "12 KB",
+					"description": "",
+					"file": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "file-2"
+				}
+			],
+			"note": "Files last checked on 9 December. The print and screen editions have the same page numbers."
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "index"
+		}
+	},
+	"index-one-file": {
+		"props": {
+			"files": [
+				{
+					"id": "item-1",
+					"title": "Index of issues 1 to 14",
+					"format": "",
+					"size": "",
+					"description": "",
+					"file": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"note": "Files last checked on 9 December. The print and screen editions have the same page numbers."
+		},
+		"variants": {
+			"layout": "index"
+		}
+	},
+	"note-only": {
+		"props": {
+			"heading": "",
+			"files": [],
+			"note": "The winter issue will be available on Friday."
+		}
+	},
+	"all-blank": {
+		"props": {
+			"heading": "",
+			"files": [
+				{
+					"title": "",
+					"format": "",
+					"description": "",
+					"size": "",
+					"id": "none",
+					"file": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"note": ""
+		}
 	}
 }

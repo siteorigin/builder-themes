@@ -2,7 +2,7 @@
 	"componentId": "shop.product-details",
 	"contractVersion": 1,
 	"name": "Product details",
-	"description": "One product’s own section: gallery, options, price, quantity, add to cart and description, which follow the options a visitor chooses. Use the built-in arrangement, or your own blocks in its two columns.",
+	"description": "A product page with the whole jacket, edition choices, price and ordering. Supply your own gallery or arrange individual blocks. Empty slots fall back to the built-in controls.",
 	"category": "commerce",
 	"tags": [
 		"shop",
@@ -20,7 +20,7 @@
 			"label": "Product",
 			"bindingKind": "product",
 			"default": null,
-			"description": "Empty: the product the page’s address names."
+			"description": "Choose a product or leave blank to use the one in the page address."
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -72,7 +72,16 @@
 					"label": "Swatches"
 				}
 			],
-			"group": "Built-in arrangement"
+			"group": "Built-in arrangement",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "content",
+						"equals": "blocks"
+					}
+				}
+			]
 		},
 		"showVendor": {
 			"type": "boolean",
@@ -83,13 +92,107 @@
 			"type": "boolean",
 			"label": "Show thumbnails",
 			"default": true,
-			"group": "Built-in arrangement"
+			"group": "Built-in gallery",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "content",
+						"equals": "built-in"
+					}
+				}
+			]
+		},
+		"imageShape": {
+			"type": "enum",
+			"label": "Picture fit",
+			"default": "book",
+			"options": [
+				{
+					"value": "book",
+					"label": "Whole book cover"
+				},
+				{
+					"value": "portrait",
+					"label": "Portrait crop (4:5)"
+				},
+				{
+					"value": "square",
+					"label": "Square crop"
+				},
+				{
+					"value": "landscape",
+					"label": "Landscape crop (3:2)"
+				},
+				{
+					"value": "original",
+					"label": "Original proportions"
+				}
+			],
+			"group": "Built-in gallery",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "content",
+						"equals": "built-in"
+					}
+				}
+			]
 		},
 		"showQuantity": {
 			"type": "boolean",
 			"label": "Show quantity",
 			"default": true,
+			"group": "Built-in arrangement",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "content",
+						"equals": "blocks"
+					}
+				}
+			]
+		},
+		"quantityLabel": {
+			"type": "string",
+			"label": "Quantity field name",
+			"default": "",
+			"description": "Empty: the site’s own wording.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showQuantity",
+						"equals": true
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "content",
+						"equals": "blocks"
+					}
+				}
+			],
+			"maxLength": 88,
 			"group": "Built-in arrangement"
+		},
+		"showCompareAt": {
+			"type": "boolean",
+			"label": "Show regular price on sale items",
+			"default": true,
+			"group": "Built-in arrangement",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "content",
+						"equals": "blocks"
+					}
+				}
+			]
 		},
 		"showDescription": {
 			"type": "boolean",
@@ -101,35 +204,58 @@
 			"label": "Add to cart label",
 			"default": "",
 			"group": "Built-in arrangement",
-			"description": "Empty: the site’s own wording."
+			"description": "Empty: the site’s own wording.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "content",
+						"equals": "blocks"
+					}
+				}
+			],
+			"maxLength": 96
+		},
+		"note": {
+			"type": "string",
+			"label": "Order note",
+			"default": "",
+			"group": "Text",
+			"multiline": true,
+			"description": "A note below the order controls or your own blocks.",
+			"maxLength": 300
 		},
 		"emptyMessage": {
 			"type": "string",
 			"label": "Nothing found message",
 			"default": "",
 			"group": "Messages",
-			"description": "Empty: the site’s own wording."
+			"description": "Empty: the site’s own wording.",
+			"maxLength": 300
 		},
 		"loadingMessage": {
 			"type": "string",
 			"label": "Loading message",
 			"default": "",
 			"group": "Messages",
-			"description": "Empty: the site’s own wording."
+			"description": "Empty: the site’s own wording.",
+			"maxLength": 240
 		},
 		"errorMessage": {
 			"type": "string",
 			"label": "Could not load message",
 			"default": "",
 			"group": "Messages",
-			"description": "Empty: the site’s own wording."
+			"description": "Empty: the site’s own wording.",
+			"maxLength": 300
 		},
 		"retryLabel": {
 			"type": "string",
 			"label": "Try again button",
 			"default": "",
 			"group": "Messages",
-			"description": "Empty: the site’s own wording."
+			"description": "Empty: the site’s own wording.",
+			"maxLength": 78
 		}
 	},
 	"parts": {
@@ -302,6 +428,56 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Order note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"quantity": {
+			"nodeId": "quantity",
+			"label": "Quantity",
+			"styleControls": [
+				"border",
+				"radius"
+			]
+		},
+		"compare": {
+			"nodeId": "compare",
+			"label": "Regular price",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"group": {
+			"nodeId": "group",
+			"label": "Option",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"legend": {
+			"nodeId": "legend",
+			"label": "Option name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"swatch": {
+			"nodeId": "swatch",
+			"label": "Swatch",
+			"styleControls": [
+				"radius",
+				"border",
+				"width",
+				"height"
+			]
 		}
 	},
 	"handles": [
@@ -321,11 +497,11 @@
 	"slots": {
 		"gallery": {
 			"label": "Gallery column",
-			"description": "Shown with your own gallery or your own blocks."
+			"description": "Shown in either custom arrangement. Leave empty to keep the product gallery."
 		},
 		"details": {
 			"label": "Details column",
-			"description": "Between the title and the description: after the built-in controls, or in place of them with your own blocks."
+			"description": "After the title and built-in controls. With Your own blocks, filling this slot replaces the controls. Leave it empty to keep them."
 		}
 	},
 	"variantAxes": {
@@ -371,8 +547,116 @@
 				},
 				"stacked": {
 					"label": "Stacked"
+				},
+				"reverse": {
+					"label": "Details first"
 				}
 			}
 		}
+	},
+	"copyFields": [
+		"note"
+	],
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"product-details",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"product-details__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"product-details__columns"
+						],
+						"part": "columns",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"product-details__column",
+									"product-details__gallery-column"
+								],
+								"part": "galleryColumn",
+								"slot": "gallery"
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"product-details__column",
+									"product-details__details"
+								],
+								"part": "details",
+								"slot": "details"
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"product-details__column",
+									"product-details__details"
+								],
+								"part": "details",
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"product-details__note"
+										],
+										"part": "note",
+										"rules": {
+											"base": {
+												"textStyle": "text.small",
+												"color": {
+													"token": "color.muted"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												}
+											}
+										},
+										"text": {
+											"prop": "note"
+										}
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }

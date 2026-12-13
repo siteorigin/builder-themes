@@ -2,7 +2,7 @@
 	"componentId": "block.facts",
 	"contractVersion": 1,
 	"name": "Key facts",
-	"description": "Labels and their values as a ruled list, such as plan details, technical requirements or what a service includes, each value optionally a link. Set with the labels beside the values, above them, or as a grid of pairs (a requirements sheet). A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "Set out technical requirements, plan limits or contact details. Each fact can link to a page, phone number or map.",
 	"category": "content",
 	"tags": [
 		"facts",
@@ -127,6 +127,31 @@
 			"titleField": "label",
 			"min": 1,
 			"sampleDefault": true
+		},
+		"gridColumns": {
+			"type": "number",
+			"label": "Maximum columns",
+			"description": "Wide grids share the available width. Narrow columns and phones show fewer facts per row.",
+			"default": 4,
+			"min": 2,
+			"max": 4,
+			"step": 1,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "grid"
+					}
+				}
+			]
+		},
+		"emptyValue": {
+			"type": "string",
+			"label": "Missing value",
+			"description": "Shown in a row with a label but no value. Leave blank for a dash.",
+			"maxLength": 80,
+			"default": "—"
 		}
 	},
 	"copyFields": [
@@ -192,7 +217,9 @@
 													"kind": "text",
 													"id": "md-none",
 													"tag": "span",
-													"text": "—",
+													"text": {
+														"$prop": "emptyValue"
+													},
 													"unless": {
 														"$item": "value"
 													}
@@ -307,7 +334,7 @@
 					"css": "--facts-label-split",
 					"kind": "number",
 					"label": "Label width",
-					"description": "The label’s share of twelve in rows with the value beside it, from 480px up.",
+					"description": "The label’s share of twelve when the block is wide enough to set labels beside values.",
 					"min": 3,
 					"max": 6,
 					"step": 1,
@@ -337,7 +364,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Card"
+					"label": "Top rule"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -364,5 +391,111 @@
 			}
 		}
 	},
-	"insertAs": "element"
+	"insertAs": "element",
+	"paint": {
+		"tag": "div",
+		"classes": [
+			"facts"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "h3",
+				"classes": [
+					"facts__heading"
+				],
+				"part": "heading",
+				"rules": {
+					"base": {
+						"textStyle": "text.h3"
+					}
+				},
+				"text": {
+					"prop": "heading",
+					"tagProp": "headingLevel"
+				}
+			},
+			{
+				"tag": "dl",
+				"classes": [
+					"facts__list"
+				],
+				"part": "factsList",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"facts__row"
+						],
+						"part": "row",
+						"each": "items",
+						"children": [
+							{
+								"tag": "dt",
+								"classes": [
+									"facts__label"
+								],
+								"part": "label",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.72
+									}
+								},
+								"text": {
+									"field": "label"
+								}
+							},
+							{
+								"tag": "dd",
+								"classes": [
+									"facts__value"
+								],
+								"part": "value",
+								"rules": {
+									"base": {
+										"textStyle": "text.body"
+									}
+								},
+								"text": {
+									"field": "value"
+								}
+							}
+						]
+					}
+				]
+			}
+		]
+	}
 }

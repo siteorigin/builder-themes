@@ -44,6 +44,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
     variation: 'volt',
     siteTypes: ['business'],
     tags: ['reporting', 'journal', 'digital marketing', 'marketing agency', 'seo', 'ppc', 'paid ads', 'email marketing', 'analytics', 'case studies'],
+    sampleSiteName: 'Good Measure',
     siteDescription: '{siteName} is a small digital marketing agency: search and content, paid media, email and lifecycle, and the reporting that ties them together.',
     pages: [
       kitPage({ key: 'home', title: 'Home', inMenu: false, route: '/', description: '{siteName}: search, paid media, email and measurement, planned together and on one page a month.' }, (b) => [

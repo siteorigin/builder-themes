@@ -1,21 +1,43 @@
 {
 	"text-and-callout": {
 		"slots": {
-			"primary": [
+			"intro": [
 				{
 					"kind": "text",
 					"tag": "h2",
-					"text": "A heading for the wider column"
+					"text": "First time at the shared table?",
+					"styles": {
+						"base": {
+							"textStyle": "text.h2"
+						}
+					}
 				},
 				{
 					"kind": "text",
 					"tag": "p",
-					"text": "A paragraph or two of the main content goes here, written by the author for this page."
+					"text": "Join us for lunch at Millbrook Community Hall any Wednesday."
+				}
+			],
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "Pull up a chair",
+					"styles": {
+						"base": {
+							"textStyle": "text.h3"
+						}
+					}
 				},
 				{
 					"kind": "text",
 					"tag": "p",
-					"text": "A second paragraph, to show how the column holds more than one."
+					"text": "We sit down to lunch at noon. Come through the side door on Cedar Lane and a volunteer will show you where to put your coat."
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "If you would like to cook, come at ten. We’ll give you an apron and show you where everything lives."
 				}
 			],
 			"secondary": [
@@ -27,7 +49,673 @@
 		"overrides": {
 			"container": {
 				"base": {
-					"var:primaryShare": 8
+					"var:primaryShare": 7
+				}
+			}
+		}
+	},
+	"marked-board": {
+		"variants": {
+			"tone": "muted",
+			"divider": "marked"
+		},
+		"slots": {
+			"intro": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "First time at the shared table?",
+					"styles": {
+						"base": {
+							"textStyle": "text.h2"
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Join us for lunch at Millbrook Community Hall any Wednesday."
+				}
+			],
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "Pull up a chair",
+					"styles": {
+						"base": {
+							"textStyle": "text.h3"
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "We sit down to lunch at noon. Come through the side door on Cedar Lane and a volunteer will show you where to put your coat."
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "If you would like to cook, come at ten. We’ll give you an apron and show you where everything lives."
+				}
+			],
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "When and where",
+					"styles": {
+						"base": {
+							"textStyle": "text.h3"
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Wednesdays, noon to 2 pm"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Millbrook Community Hall, 12 Cedar Lane"
+				}
+			]
+		}
+	},
+	"ruled-panel-on-muted": {
+		"variants": {
+			"tone": "muted",
+			"divider": "panel"
+		},
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "Pull up a chair",
+					"styles": {
+						"base": {
+							"textStyle": "text.h3"
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "We sit down to lunch at noon. Come through the side door on Cedar Lane and a volunteer will show you where to put your coat."
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "If you would like to cook, come at ten. We’ll give you an apron and show you where everything lives."
+				}
+			],
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "When and where",
+					"styles": {
+						"base": {
+							"textStyle": "text.h3"
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Wednesdays, noon to 2 pm"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Millbrook Community Hall, 12 Cedar Lane"
+				}
+			]
+		}
+	},
+	"ruled-panel-inverse-end": {
+		"variants": {
+			"tone": "inverse",
+			"divider": "panel",
+			"side": "end"
+		},
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "Pull up a chair",
+					"styles": {
+						"base": {
+							"textStyle": "text.h3"
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "We sit down to lunch at noon. Come through the side door on Cedar Lane and a volunteer will show you where to put your coat."
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "If you would like to cook, come at ten. We’ll give you an apron and show you where everything lives."
+				}
+			],
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "When and where",
+					"styles": {
+						"base": {
+							"textStyle": "text.h3"
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Wednesdays, noon to 2 pm"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Millbrook Community Hall, 12 Cedar Lane"
+				}
+			]
+		}
+	},
+	"line-first": {
+		"variants": {
+			"divider": "line"
+		},
+		"slots": {
+			"intro": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "First time at the shared table?",
+					"styles": {
+						"base": {
+							"textStyle": "text.h2"
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Join us for lunch at Millbrook Community Hall any Wednesday."
+				}
+			],
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "Pull up a chair",
+					"styles": {
+						"base": {
+							"textStyle": "text.h3"
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "We sit down to lunch at noon. Come through the side door on Cedar Lane and a volunteer will show you where to put your coat."
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "If you would like to cook, come at ten. We’ll give you an apron and show you where everything lives."
+				}
+			],
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "When and where",
+					"styles": {
+						"base": {
+							"textStyle": "text.h3"
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Wednesdays, noon to 2 pm"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Millbrook Community Hall, 12 Cedar Lane"
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 6
+				}
+			}
+		}
+	},
+	"one-side": {
+		"variants": {
+			"divider": "line",
+			"side": "end"
+		},
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "First time at the shared table?",
+					"styles": {
+						"base": {
+							"textStyle": "text.h2"
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Join us for lunch at Millbrook Community Hall any Wednesday."
+				}
+			],
+			"secondary": []
+		}
+	},
+	"only-secondary": {
+		"variants": {
+			"divider": "panel",
+			"side": "end",
+			"tone": "muted"
+		},
+		"slots": {
+			"primary": [],
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "When and where",
+					"styles": {
+						"base": {
+							"textStyle": "text.h3"
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Wednesdays, noon to 2 pm"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Millbrook Community Hall, 12 Cedar Lane"
+				}
+			]
+		}
+	},
+	"no-panel": {
+		"variants": {
+			"divider": "marked",
+			"tone": "brand"
+		},
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "First time at the shared table?",
+					"styles": {
+						"base": {
+							"textStyle": "text.h2"
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Join us for lunch at Millbrook Community Hall any Wednesday."
+				}
+			]
+		}
+	},
+	"narrow-primary": {
+		"variants": {
+			"tone": "inverse",
+			"divider": "line",
+			"side": "end",
+			"spacing": "compact"
+		},
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "When and where",
+					"styles": {
+						"base": {
+							"textStyle": "text.h3"
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Wednesdays, noon to 2 pm"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Millbrook Community Hall, 12 Cedar Lane"
+				}
+			],
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "Pull up a chair",
+					"styles": {
+						"base": {
+							"textStyle": "text.h3"
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "We sit down to lunch at noon. Come through the side door on Cedar Lane and a volunteer will show you where to put your coat."
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "If you would like to cook, come at ten. We’ll give you an apron and show you where everything lives."
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 3
+				}
+			}
+		}
+	},
+	"narrow-secondary": {
+		"variants": {
+			"tone": "brand",
+			"divider": "marked",
+			"spacing": "spacious"
+		},
+		"slots": {
+			"intro": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "First time at the shared table?",
+					"styles": {
+						"base": {
+							"textStyle": "text.h2"
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Join us for lunch at Millbrook Community Hall any Wednesday."
+				}
+			],
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "Pull up a chair",
+					"styles": {
+						"base": {
+							"textStyle": "text.h3"
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "We sit down to lunch at noon. Come through the side door on Cedar Lane and a volunteer will show you where to put your coat."
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "If you would like to cook, come at ten. We’ll give you an apron and show you where everything lives."
+				}
+			],
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "When and where",
+					"styles": {
+						"base": {
+							"textStyle": "text.h3"
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Wednesdays, noon to 2 pm"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Millbrook Community Hall, 12 Cedar Lane"
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 9
+				}
+			}
+		}
+	},
+	"rtl": {
+		"variants": {
+			"tone": "inverse",
+			"divider": "marked",
+			"side": "end"
+		},
+		"slots": {
+			"intro": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "الطاولة المشتركة",
+					"styles": {
+						"base": {
+							"textStyle": "text.h2"
+						}
+					}
+				}
+			],
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "لنتناول الغداء معاً",
+					"styles": {
+						"base": {
+							"textStyle": "text.h3"
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "تفضلوا بالجلوس معنا كل يوم أربعاء. سيستقبلكم أحد المتطوعين عند الباب."
+				}
+			],
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "موعد اللقاء",
+					"styles": {
+						"base": {
+							"textStyle": "text.h3"
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "من الظهر حتى الساعة الثانية بعد الظهر"
+				}
+			]
+		}
+	},
+	"no-padding": {
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "Pull up a chair",
+					"styles": {
+						"base": {
+							"textStyle": "text.h3"
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "We sit down to lunch at noon. Come through the side door on Cedar Lane and a volunteer will show you where to put your coat."
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "If you would like to cook, come at ten. We’ll give you an apron and show you where everything lives."
+				}
+			],
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "When and where",
+					"styles": {
+						"base": {
+							"textStyle": "text.h3"
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Wednesdays, noon to 2 pm"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Millbrook Community Hall, 12 Cedar Lane"
+				}
+			]
+		},
+		"variants": {
+			"spacing": "none",
+			"divider": "line"
+		}
+	},
+	"every-control": {
+		"slots": {
+			"intro": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "First time at the shared table?",
+					"styles": {
+						"base": {
+							"textStyle": "text.h2"
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Join us for lunch at Millbrook Community Hall any Wednesday."
+				}
+			],
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "Pull up a chair",
+					"styles": {
+						"base": {
+							"textStyle": "text.h3"
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "We sit down to lunch at noon. Come through the side door on Cedar Lane and a volunteer will show you where to put your coat."
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "If you would like to cook, come at ten. We’ll give you an apron and show you where everything lives."
+				}
+			],
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "When and where",
+					"styles": {
+						"base": {
+							"textStyle": "text.h3"
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Wednesdays, noon to 2 pm"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Millbrook Community Hall, 12 Cedar Lane"
+				}
+			]
+		},
+		"variants": {
+			"tone": "brand",
+			"divider": "marked",
+			"side": "end",
+			"sticky": "pin-secondary",
+			"spacing": "compact"
+		},
+		"props": {
+			"edgeColor": {
+				"token": "color.brand"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 5
+				}
+			},
+			"intro": {
+				"base": {
+					"maxWidth": "760px"
 				}
 			}
 		}
@@ -42,7 +730,12 @@
 				{
 					"kind": "text",
 					"tag": "h2",
-					"text": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it"
+					"text": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"styles": {
+						"base": {
+							"textStyle": "text.h2"
+						}
+					}
 				},
 				{
 					"kind": "text",
@@ -85,7 +778,12 @@
 				{
 					"kind": "text",
 					"tag": "h2",
-					"text": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it"
+					"text": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"styles": {
+						"base": {
+							"textStyle": "text.h2"
+						}
+					}
 				},
 				{
 					"kind": "text",
@@ -97,7 +795,12 @@
 				{
 					"kind": "text",
 					"tag": "h2",
-					"text": "A heading for the second column"
+					"text": "A heading for the second column",
+					"styles": {
+						"base": {
+							"textStyle": "text.h2"
+						}
+					}
 				},
 				{
 					"kind": "text",
@@ -107,81 +810,216 @@
 			]
 		}
 	},
-	"one-side": {
+	"tall-secondary": {
 		"slots": {
 			"primary": [
 				{
 					"kind": "text",
-					"tag": "h2",
-					"text": "Only the first column has content"
+					"tag": "h3",
+					"text": "Pull up a chair",
+					"styles": {
+						"base": {
+							"textStyle": "text.h3"
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "We sit down to lunch at noon. Come through the side door on Cedar Lane and a volunteer will show you where to put your coat."
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "If you would like to cook, come at ten. We’ll give you an apron and show you where everything lives."
 				}
 			],
-			"secondary": []
-		}
-	},
-	"ruled-panel-on-muted": {
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "When and where",
+					"styles": {
+						"base": {
+							"textStyle": "text.h3"
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Wednesdays, noon to 2 pm"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Millbrook Community Hall, 12 Cedar Lane"
+				},
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"styles": {
+						"base": {
+							"textStyle": "text.h2"
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+				}
+			]
+		},
 		"variants": {
-			"tone": "muted",
+			"sticky": "pin-secondary",
 			"divider": "panel"
-		},
-		"slots": {
-			"primary": [
-				{
-					"kind": "text",
-					"tag": "h2",
-					"text": "Visiting the community hall"
-				},
-				{
-					"kind": "text",
-					"tag": "p",
-					"text": "The hall is on the first floor, with a lift at the side entrance. Tea and coffee are always on, and a volunteer is at the desk whenever the doors are open."
-				}
-			],
-			"secondary": [
-				{
-					"kind": "text",
-					"tag": "h3",
-					"text": "Opening times"
-				},
-				{
-					"kind": "text",
-					"tag": "p",
-					"text": "Tuesday to Saturday, 9:00 to 16:00."
-				}
-			]
 		}
 	},
-	"ruled-panel-inverse-end": {
-		"variants": {
-			"tone": "inverse",
-			"divider": "panel",
-			"side": "end"
-		},
+	"sticky-note": {
 		"slots": {
-			"primary": [
+			"intro": [
 				{
 					"kind": "text",
 					"tag": "h2",
-					"text": "Getting here"
+					"text": "First time at the shared table?",
+					"styles": {
+						"base": {
+							"textStyle": "text.h2"
+						}
+					}
 				},
 				{
 					"kind": "text",
 					"tag": "p",
-					"text": "Buses 14 and 22 stop outside. There are two accessible parking bays behind the hall."
+					"text": "Join us for lunch at Millbrook Community Hall any Wednesday."
+				}
+			],
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "Pull up a chair",
+					"styles": {
+						"base": {
+							"textStyle": "text.h3"
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "We sit down to lunch at noon. Come through the side door on Cedar Lane and a volunteer will show you where to put your coat."
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "If you would like to cook, come at ten. We’ll give you an apron and show you where everything lives."
+				},
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"styles": {
+						"base": {
+							"textStyle": "text.h2"
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+				},
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"styles": {
+						"base": {
+							"textStyle": "text.h2"
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
 				}
 			],
 			"secondary": [
 				{
 					"kind": "text",
 					"tag": "h3",
-					"text": "Contact"
+					"text": "When and where",
+					"styles": {
+						"base": {
+							"textStyle": "text.h3"
+						}
+					}
 				},
 				{
 					"kind": "text",
 					"tag": "p",
-					"text": "hello@example.org"
+					"text": "Wednesdays, noon to 2 pm"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Millbrook Community Hall, 12 Cedar Lane"
 				}
 			]
+		},
+		"variants": {
+			"sticky": "pin-secondary",
+			"divider": "marked",
+			"side": "end"
 		}
 	}
 }

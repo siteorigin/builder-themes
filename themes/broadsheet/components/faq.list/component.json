@@ -2,7 +2,7 @@
 	"componentId": "faq.list",
 	"contractVersion": 1,
 	"name": "FAQ",
-	"description": "Expandable rows, each a heading that opens to formatted text: frequently asked questions, a syllabus, an itinerary or specifications.",
+	"description": "Questions and answers with optional search. Choose which answers start open, show one at a time, or set every answer in a two-column printed notice.",
 	"category": "conversion",
 	"tags": [
 		"faq",
@@ -69,6 +69,82 @@
 			"multiline": true,
 			"sampleDefault": true
 		},
+		"opening": {
+			"type": "enum",
+			"label": "Answers open at first",
+			"default": "closed",
+			"options": [
+				{
+					"value": "closed",
+					"label": "None"
+				},
+				{
+					"value": "first",
+					"label": "First answer"
+				},
+				{
+					"value": "all",
+					"label": "Every answer"
+				}
+			],
+			"group": "Reading",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "notice"
+					}
+				}
+			]
+		},
+		"oneAtATime": {
+			"type": "boolean",
+			"label": "Open one at a time",
+			"default": false,
+			"description": "Opening a question closes the previous one.",
+			"group": "Reading",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "notice"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "opening",
+						"equals": "all"
+					}
+				}
+			]
+		},
+		"searchable": {
+			"type": "boolean",
+			"label": "Search questions and answers",
+			"default": false,
+			"description": "Add a search box for lists with two or more answers. It searches only this section.",
+			"group": "Reading"
+		},
+		"searchLabel": {
+			"type": "string",
+			"label": "Search label",
+			"default": "Search these questions",
+			"group": "Reading",
+			"maxLength": 90,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "searchable",
+						"equals": true
+					}
+				}
+			],
+			"sampleDefault": true
+		},
 		"items": {
 			"type": "list",
 			"label": "Items",
@@ -77,7 +153,7 @@
 				"question": {
 					"type": "string",
 					"label": "Heading",
-					"default": "Question?",
+					"default": "Has my copy been posted?",
 					"required": true,
 					"sampleDefault": true
 				},
@@ -89,7 +165,7 @@
 							"type": "p",
 							"spans": [
 								{
-									"text": "Answer."
+									"text": "Send us your order number and we’ll look up the posting date."
 								}
 							]
 						}
@@ -108,7 +184,7 @@
 							"type": "p",
 							"spans": [
 								{
-									"text": "Issues are posted in the first week of March, June, September and December. Subscribe before the twentieth of the month before, and the next one is yours; after that, your first is the one that follows, and you can read the current issue online the day you join."
+									"text": "We post issues in the first week of March, June, September and December. Subscribe by the twentieth of the previous month to get the next issue by post. You can read the current one online as soon as you join."
 								}
 							]
 						}
@@ -122,7 +198,7 @@
 							"type": "p",
 							"spans": [
 								{
-									"text": "Yes. Every subscription, online or in print, opens the whole archive: every essay since the first issue, with the photographs and maps that ran beside it."
+									"text": "Yes. An online subscription opens the whole archive, including the photographs and maps that ran with each essay."
 								}
 							]
 						}
@@ -136,7 +212,7 @@
 							"type": "p",
 							"spans": [
 								{
-									"text": "Yes, for $24 a year more than a subscription in the US, and issues travel by air. Write with your country before you subscribe and we will tell you how long the post takes there."
+									"text": "Yes. Airmail outside the US costs an extra $24 a year. Tell us where you live and we’ll check delivery times before you order."
 								}
 							]
 						}
@@ -150,7 +226,7 @@
 							"type": "p",
 							"spans": [
 								{
-									"text": "Write to the managing editor from the address you subscribed with. An online subscription ends at the close of the month you write; a print one stops after the issue that is already being posted to you."
+									"text": "Write to the managing editor from the address you used to subscribe. Online access ends that month. If we’ve already mailed a print issue, it will be your last."
 								}
 							]
 						}
@@ -164,7 +240,7 @@
 							"type": "p",
 							"spans": [
 								{
-									"text": "We do. Send a page about the city and the argument, and say why you are the person to make it. We read everything and reply to everyone within six weeks."
+									"text": "Yes. Send three hundred words about the place and the person at its centre. Tell us why you’re the one to write it. We reply to every pitch within three weeks."
 								}
 							]
 						}
@@ -173,7 +249,8 @@
 			],
 			"max": 30,
 			"titleField": "question",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"description": "Only complete pairs appear on the published page."
 		},
 		"structuredData": {
 			"type": "boolean",
@@ -186,6 +263,7 @@
 		"eyebrow",
 		"heading",
 		"lead",
+		"searchLabel",
 		"items.question",
 		"items.answer"
 	],
@@ -400,7 +478,7 @@
 					"css": "--faq-notice-scale",
 					"kind": "number",
 					"label": "Notice size",
-					"description": "In Printed notice, the size of the questions and answers, as a percentage of the layout’s own.",
+					"description": "Scale the type of the printed notice as a percentage of the standard size.",
 					"min": 70,
 					"max": 140,
 					"step": 5,
@@ -430,6 +508,34 @@
 				"paddingBlock",
 				"paddingInline",
 				"minHeight"
+			]
+		},
+		"finder": {
+			"nodeId": "finder",
+			"label": "Search",
+			"styleControls": [
+				"marginBlockEnd"
+			]
+		},
+		"search": {
+			"nodeId": "search",
+			"label": "Search field",
+			"styleControls": [
+				"textStyle",
+				"border",
+				"radius",
+				"color",
+				"background",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"feedback": {
+			"nodeId": "feedback",
+			"label": "Result count",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		}
 	},

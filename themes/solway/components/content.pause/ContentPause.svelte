@@ -14,28 +14,38 @@
 		headingLevel = 'h2',
 		text = '',
 		variant_tone = 'default',
+		variant_side = 'end',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+	const starts = $derived(has(lead) || has(count));
+	const ends = $derived(has(cue) || has(heading) || has(text));
 </script>
 
-<section class={['pause', 'so-section', `pause--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+{#if starts || ends || so_editing}
+<section class={['pause', 'so-section', `pause--tone-${variant_tone}`, `pause--side-${variant_side}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['pause__inner', 'so-container', so_o?.container]}>
-		<div class="pause__counting">
-			{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['pause__lead', so_o?.lead]}>{lead}</p>{/if}
-			{#if has(count)}<p data-so-text={so_text?.('count')} class={['pause__count', so_o?.count]}>{count}</p>{/if}
-		</div>
-		<div class={['pause__pool', so_o?.pool]}>
-			{#if has(cue)}<p data-so-text={so_text?.('cue')} class={['pause__cue', so_o?.cue]}>{cue}</p>{/if}
-			{#if has(heading)}<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['pause__heading', so_o?.heading]}>{heading}</svelte:element>{/if}
-			{#if has(text)}<p data-so-text={so_text?.('text')} class={['pause__text', so_o?.text]}>{text}</p>{/if}
-		</div>
+		{#if starts}
+			<div class={['pause__counting', so_o?.counting]}>
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['pause__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if has(count)}<p data-so-text={so_text?.('count')} class={['pause__count', so_o?.count]}>{count}</p>{/if}
+			</div>
+		{/if}
+		{#if ends}
+			<div class={['pause__pool', so_o?.pool]}>
+				{#if has(cue)}<p data-so-text={so_text?.('cue')} class={['pause__cue', so_o?.cue]}>{cue}</p>{/if}
+				{#if has(heading)}<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['pause__heading', so_o?.heading]}>{heading}</svelte:element>{/if}
+				{#if has(text)}<p data-so-text={so_text?.('text')} class={['pause__text', so_o?.text]}>{text}</p>{/if}
+			</div>
+		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	.pause {
@@ -46,8 +56,12 @@
 		overflow: clip;
 	}
 	.pause:where(.pause--tone-opening) {
-		background: var(--so-color-opening, color-mix(in srgb, var(--so-color-brand) 16%, var(--so-color-surface-alt)));
+		background: var(--so-color-opening, var(--so-color-surface-alt));
 		color: var(--so-color-on-opening, var(--so-color-text));
+	}
+	.pause:where(.pause--tone-inverse) {
+		background: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
 	}
 	.pause:where(.pause--tone-muted) {
 		background: var(--so-color-surface-alt);
@@ -57,6 +71,7 @@
 		row-gap: var(--so-space-3xl);
 	}
 	.pause__counting {
+		container-type: inline-size;
 		display: grid;
 		gap: var(--so-space-xs);
 	}
@@ -76,11 +91,12 @@
 	}
 	/* It reaches the page's far edge, as if the colour came in from there. */
 	.pause__pool {
+		--pause-inset: 42;
 		display: grid;
 		gap: var(--so-space-xs);
 		margin-inline: calc(-1 * var(--so-container-gutter));
 		padding: var(--so-space-xl) var(--so-container-gutter);
-		background: var(--so-color-opening, color-mix(in srgb, var(--so-color-brand) 16%, var(--so-color-surface-alt)));
+		background: var(--so-color-opening, var(--so-color-surface-alt));
 		color: var(--so-color-on-opening, var(--so-color-text));
 	}
 	.pause__pool:where(.pause--tone-opening *) {
@@ -96,7 +112,7 @@
 		text-wrap: balance;
 	}
 	.pause__text {
-		max-width: 32em;
+		max-width: 27em;
 		margin-block-start: var(--so-space-xs);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -106,8 +122,17 @@
 			row-gap: var(--so-space-xl);
 		}
 		.pause__pool {
-			margin-inline: 42% calc(50% - 50cqi);
+			margin-inline: clamp(0px, 100% - 25rem, var(--pause-inset) * 1%) calc(50% - 50cqi);
 			padding: var(--so-space-xl) var(--so-space-2xl);
+		}
+		.pause__pool:where(.pause--side-start *) {
+			margin-inline: calc(50% - 50cqi) clamp(0px, 100% - 25rem, var(--pause-inset) * 1%);
+			border-start-end-radius: var(--so-radius-lg);
+			border-end-end-radius: var(--so-radius-lg);
+			padding-inline-start: max(var(--so-space-2xl), 50cqi - 50%);
+		}
+		.pause__pool:where(.pause--side-end *) {
+			padding-inline-end: max(var(--so-space-2xl), 50cqi - 50%);
 			border-start-start-radius: var(--so-radius-lg);
 			border-end-start-radius: var(--so-radius-lg);
 		}

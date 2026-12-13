@@ -12,7 +12,9 @@
 	 * rows are offered to search engines as questions and answers (`structuredData`) is the placement's choice, which
 	 * the Builder reads from it: the markup is the same either way.
 	 */
-	import { has } from '../runtime/util.js';
+	import { onMount } from 'svelte';
+	import { fill, visitorText, visitorTextLang } from '../runtime/visitor-text.js';
+	import { has, richParagraphs } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
 	import SoRichText from '../runtime/RichText.svelte';
 
@@ -22,6 +24,11 @@
 		headingLevel = 'h2',
 		lead = 'If yours is not here, write to the managing editor. We answer within two working days.',
 		items,
+		opening = 'closed',
+		oneAtATime = false,
+		searchable = false,
+		searchLabel = 'Search these questions',
+		so_editing,
 		structuredData = true,
 		variant_tone = 'default',
 		variant_layout = 'default',
@@ -39,6 +46,35 @@
 	/** A question in a notice sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+
+	const uid = $props.id();
+	const text = visitorText();
+	const language = visitorTextLang();
+	const single = $derived(oneAtATime && opening !== 'all');
+	const answered = (item) => has(item.question) && (so_editing || has(item.answer));
+	const entries = $derived((items ?? []).filter(answered));
+	const first = $derived(entries[0]?.id);
+	const canSearch = $derived(searchable && entries.length > 1);
+	let ready = $state(false);
+	let query = $state('');
+	let search = $state();
+	onMount(() => { ready = true; });
+
+	// Search the readable words in paragraphs and lists. A search for "cafe" also finds "café".
+	const normal = (value) => String(value ?? '').trim().toLowerCase().normalize('NFD').replace(/(\p{Script=Latin})\p{M}+/gu, '$1').normalize('NFC').replace(/\s+/gu, ' ');
+	const index = $derived(canSearch ? entries.map((item) => ({
+		id: item.id,
+		text: normal([item.question, ...richParagraphs(item.answer ?? [])].join(' '))
+	})) : []);
+	const terms = $derived(canSearch && !so_editing ? normal(query).split(' ').filter(Boolean) : []);
+	const matches = $derived(new Set(index.filter((row) => terms.every((term) => row.text.includes(term))).map((row) => row.id)));
+	const count = $derived(matches.size === 1 ? 'filterOne' : 'filterMany');
+	const miss = (item) => terms.length > 0 && !matches.has(item.id);
+
+	function clear() {
+		query = '';
+		search?.focus();
+	}
 </script>
 
 <section class={['faq', 'so-section', `faq--tone-${variant_tone}`, `faq--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
@@ -52,19 +88,44 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['faq__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#if has(items)}
+		{#if entries.length}
 			<div class={['faq__column', so_o?.questionsColumn]}>
-				<div class={['faq__list', so_o?.list]}>
+				{#if ready && canSearch}
+					<div class={['faq__finder', so_o?.finder]} role="search" aria-label={has(heading) ? heading : text().searchLandmark}>
+						<label class="faq__label" for={uid + '-find'}>
+							{#if has(searchLabel)}<span data-so-text={so_text?.('searchLabel')}>{searchLabel}</span>{:else}<span lang={language('searchLabel')}>{text().searchLabel}</span>{/if}
+						</label>
+						<input
+							id={uid + '-find'} class={['faq__search', so_o?.search]} type="search" dir="auto" autocomplete="off"
+							aria-controls={uid + '-list'} bind:this={search} bind:value={query} disabled={so_editing}
+						/>
+						<div class="faq__results">
+							<p role="status" aria-atomic="true" dir="auto" lang={language(count)} class={['faq__feedback', so_o?.feedback]}>
+								{fill(text()[count], { count: matches.size })}
+							</p>
+							{#if query && !so_editing}
+								<button class="faq__clear" type="button" dir="auto" lang={language('searchClear')} onclick={clear}>{text().searchClear}</button>
+							{/if}
+						</div>
+						{#if !matches.size}<p class="faq__advice" dir="auto" lang={language('searchAdvice')}>{text().searchAdvice}</p>{/if}
+					</div>
+				{/if}
+				<div id={uid + '-list'} class={['faq__list', so_o?.list]}>
 					{#each items as item (item.id)}
-						{#if has(item.question) && notice}
-							<div class={['faq__entry', so_o?.item, so_oi?.[item.id]?.item]}>
+						{#if answered(item) && notice}
+							<div data-miss={miss(item)} class={['faq__entry', so_o?.item, so_oi?.[item.id]?.item]}>
 								<svelte:element this={itemHeading} data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</svelte:element>
 								<div class={['faq__answer', so_o?.answer, so_oi?.[item.id]?.answer]}>
 									<SoRichText data-so-text={so_text?.('items.answer', item.id)} value={item.answer} />
 								</div>
 							</div>
-						{:else if has(item.question)}
-							<details class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]}>
+						{:else if answered(item)}
+							<details
+								class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]}
+								name={single ? uid + '-questions' : undefined}
+								open={opening === 'all' || (opening === 'first' && first === item.id)}
+								data-miss={miss(item)}
+							>
 								<summary class={['faq__summary', so_o?.summary, so_oi?.[item.id]?.summary]}>
 									<span data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</span>
 									<span class="faq__mark" aria-hidden="true"><SoIcon name="plus" class="faq__toggle-icon" /></span>
@@ -85,6 +146,7 @@
 	/* A taller section than its content (the Section part's minimum height) holds the content on its middle. */
 	.faq {
 		align-content: center;
+		overflow-wrap: anywhere;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 		background-color: var(--so-color-background);
@@ -112,8 +174,10 @@
 
 	/* The opening's label `space.lg` over its heading and the heading `space.md` over its standfirst, so the gaps open
 	   up going down and the label reads at a glance, not stuck to the heading (REVIEW.md D19). */
-	.faq__eyebrow {
+	.faq__eyebrow:where(:not(:last-child)) {
 		margin-block-end: var(--so-space-lg);
+	}
+	.faq__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -146,9 +210,11 @@
 		text-transform: var(--so-text-h1-transform, none);
 	}
 	/* The standfirst in the ground's own ink, not the small print's grey (REVIEW.md D8). */
+	.faq__lead:where(.faq__heading + *) {
+		margin-block-start: var(--so-space-md);
+	}
 	.faq__lead {
 		max-width: var(--so-container-reading);
-		margin-block-start: var(--so-space-md);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -163,6 +229,81 @@
 	.faq__column {
 		min-width: 0;
 	}
+	.faq__finder {
+		max-width: var(--so-container-reading);
+		margin-inline: auto;
+		margin-block-end: var(--so-space-lg);
+	}
+	.faq__label {
+		display: block;
+		margin-block-end: var(--so-space-xs);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+	}
+	.faq__search {
+		display: block;
+		width: 100%;
+		min-width: 0;
+		min-height: 44px;
+		padding: var(--so-space-sm) var(--so-space-md);
+		border: 1px solid currentColor;
+		border-radius: var(--so-radius-sm);
+		background-color: transparent;
+		color: inherit;
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+		text-transform: var(--so-text-body-transform, none);
+	}
+	/* Use one labelled, keyboard-reachable clear control at every size. */
+	.faq__search::-webkit-search-cancel-button {
+		display: none;
+	}
+	.faq__results {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		column-gap: var(--so-space-sm);
+		min-height: 44px;
+	}
+	.faq__feedback, .faq__clear, .faq__advice {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
+	}
+	.faq__clear {
+		background: none;
+		border: 0;
+		color: inherit;
+		padding: 0;
+		min-height: 44px;
+		min-width: min(44px, 100%);
+		max-width: 100%;
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+		cursor: pointer;
+	}
+	@media screen {
+		.faq__item:where([data-miss='true']), .faq__entry:where([data-miss='true']) {
+			display: none;
+		}
+	}
+	@media print {
+		.faq__finder {
+			display: none;
+		}
+	}
+
 	/* One column on the reading measure, each question and its answer over a hairline (REVIEW.md D50). */
 	.faq__list {
 		display: flex;
@@ -208,6 +349,8 @@
 		align-self: start;
 		height: 1lh;
 		padding-inline-start: var(--so-space-md);
+		/* A plus turned through 45 degrees reaches past the edge of its square. */
+		padding-inline-end: calc(var(--so-text-small-size) / 4);
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
 	}
@@ -264,7 +407,7 @@
 		}
 	}
 	@media (min-width: 1024px) {
-		.faq__list {
+		.faq__list, .faq__finder {
 			max-width: calc(var(--so-container-reading) + var(--so-space-xl));
 		}
 		.faq__mark {
@@ -284,6 +427,7 @@
 		.faq__lead:where(.faq--layout-beside *) {
 			text-wrap: pretty;
 		}
+		.faq__finder:where(.faq--layout-beside .faq__intro + * > *),
 		.faq__list:where(.faq--layout-beside .faq__intro + * > *) {
 			max-width: none;
 			margin-inline: 0;
@@ -306,13 +450,16 @@
 		align-items: start;
 		text-align: start;
 	}
+	.faq__finder:where(.faq--layout-notice *) {
+		margin-inline: 0;
+	}
 	.faq__list:where(.faq--layout-notice *) {
 		--faq-notice-size: calc(var(--so-text-h3-size) * var(--faq-notice-scale) / 100);
 		display: block;
 		max-width: none;
 		margin-inline: 0;
 		columns: 22em 2;
-		column-gap: var(--so-space-2xl);
+		column-gap: var(--so-grid-gutter);
 		font-size: var(--faq-notice-size);
 	}
 	.faq__entry {

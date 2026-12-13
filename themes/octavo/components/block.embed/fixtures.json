@@ -49,5 +49,59 @@
 			"caption": "تعليق قصير على المحتوى."
 		},
 		"lang": "ar"
+	},
+	"short-frame": {
+		"props": {
+			"url": "https://example.com/embed",
+			"title": "A long introduction to the booking calendar for the reading room, with all of the spring events and the address for the last session",
+			"caption": "Bookings open a week before each reading.",
+			"size": "fixed",
+			"height": 100
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"maximum": {
+		"props": {
+			"url": "https://example.com/embed",
+			"title": "Reserve a seat for the reading",
+			"caption": "Bookings open a week before each reading.",
+			"size": "fixed",
+			"height": 1600
+		},
+		"variants": {
+			"tone": "card"
+		}
+	},
+	"standard": {
+		"props": {
+			"url": "https://example.com/embed",
+			"title": "Reserve a seat for the reading",
+			"caption": "Bookings open a week before each reading.",
+			"size": "4:3"
+		}
+	},
+	"load-directly": {
+		"props": {
+			"url": "https://example.com/embed",
+			"title": "Reserve a seat for the reading",
+			"caption": "Bookings open a week before each reading.",
+			"clickToLoad": false
+		}
+	},
+	"untitled": {
+		"props": {
+			"url": "https://example.com/embed",
+			"title": "",
+			"caption": "Bookings open a week before each reading."
+		}
+	},
+	"empty": {
+		"props": {
+			"url": "",
+			"title": "",
+			"caption": ""
+		}
 	}
 }

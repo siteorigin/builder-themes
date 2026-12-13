@@ -23,8 +23,165 @@
 	},
 	"empty": {
 		"props": {
-			"badge": "",
-			"description": ""
+			"icon": "",
+			"title": "",
+			"description": "",
+			"badge": ""
+		}
+	},
+	"on-muted": {
+		"props": {
+			"image": {
+				"assetId": "@media:alder-garden",
+				"alt": "An enclosed garden with a path to the house"
+			},
+			"link": {
+				"type": "url",
+				"target": "https://example.com/garden"
+			},
+			"linkLabel": "Explore the garden"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"on-inverse": {
+		"props": {
+			"image": {
+				"assetId": "@media:alder-garden",
+				"alt": "An enclosed garden with a path to the house"
+			},
+			"link": {
+				"type": "url",
+				"target": "https://example.com/garden"
+			},
+			"linkLabel": "Explore the garden"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"on-plain": {
+		"props": {
+			"image": {
+				"assetId": "@media:alder-garden",
+				"alt": "An enclosed garden with a path to the house"
+			},
+			"link": {
+				"type": "url",
+				"target": "https://example.com/garden"
+			},
+			"linkLabel": "Explore the garden"
+		},
+		"variants": {
+			"tone": "plain"
+		}
+	},
+	"beside": {
+		"props": {
+			"image": {
+				"assetId": "@media:alder-garden",
+				"alt": "An enclosed garden with a path to the house"
+			},
+			"link": {
+				"type": "url",
+				"target": "https://example.com/garden"
+			},
+			"linkLabel": "Explore the garden"
+		},
+		"variants": {
+			"layout": "beside"
+		}
+	},
+	"illustration": {
+		"props": {
+			"image": {
+				"assetId": "@media:alder-map",
+				"alt": "Map of the approach to the house"
+			},
+			"link": {
+				"type": "url",
+				"target": "https://example.com/garden"
+			},
+			"linkLabel": "Explore the garden",
+			"showWhole": true
+		},
+		"variants": {
+			"tone": "plain",
+			"layout": "beside"
+		}
+	},
+	"zoom": {
+		"props": {
+			"image": {
+				"assetId": "@media:alder-garden",
+				"alt": "An enclosed garden with a path to the house"
+			},
+			"link": {
+				"type": "url",
+				"target": "https://example.com/garden"
+			},
+			"linkLabel": "Explore the garden"
+		},
+		"overrides": {
+			"image": {
+				"base": {
+					"scale": 1.45,
+					"aspectRatio": "1/1"
+				}
+			}
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"image": {
+				"assetId": "@media:alder-garden",
+				"alt": "An enclosed garden with a path to the house"
+			},
+			"link": {
+				"type": "url",
+				"target": "https://example.com/garden"
+			},
+			"linkLabel": "زيارة الحديقة",
+			"title": "باب إلى الحديقة",
+			"badge": "بلا درجات",
+			"description": "يمتد ممر مستوٍ من موقف السيارات إلى الشرفة."
+		},
+		"variants": {
+			"layout": "beside",
+			"tone": "inverse"
+		}
+	},
+	"long-words": {
+		"props": {
+			"image": {
+				"assetId": "@media:alder-garden",
+				"alt": "An enclosed garden with a path to the house"
+			},
+			"link": {
+				"type": "url",
+				"target": "https://example.com/garden"
+			},
+			"linkLabel": "FollowThePathFromTheTerraceToTheOrchard",
+			"title": "ThroughTheGardenGateAndPastTheBees",
+			"badge": "ThroughTheLanesOfTheOldTown"
+		}
+	},
+	"unlinked": {
+		"props": {
+			"linkLabel": "Read more"
+		}
+	},
+	"image-only": {
+		"props": {
+			"image": {
+				"assetId": "@media:alder-garden",
+				"alt": "An enclosed garden with a path to the house"
+			},
+			"title": "",
+			"description": "",
+			"badge": ""
 		}
 	}
 }

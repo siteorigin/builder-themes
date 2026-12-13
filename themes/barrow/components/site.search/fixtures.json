@@ -1,9 +1,9 @@
 {
 	"own-words": {
 		"props": {
-			"eyebrow": "Short label",
-			"heading": "A heading for this search",
-			"lead": "A sentence that says what this search finds.",
+			"eyebrow": "Help",
+			"heading": "Search the care guides",
+			"lead": "Try the name of a fabric or a product.",
 			"label": "Words to look for",
 			"placeholder": "A word or phrase",
 			"buttonLabel": "Find",
@@ -37,10 +37,14 @@
 		}
 	},
 	"muted": {
-		"variants": { "tone": "muted" }
+		"variants": {
+			"tone": "muted"
+		}
 	},
 	"inverse": {
-		"variants": { "tone": "inverse" }
+		"variants": {
+			"tone": "inverse"
+		}
 	},
 	"sizes-and-spacing": {
 		"overrides": {
@@ -110,5 +114,382 @@
 				}
 			}
 		}
+	},
+	"counter": {
+		"props": {
+			"eyebrow": "Shop help",
+			"heading": "What can we help with?",
+			"lead": "Search for washing instructions, sizes and shop policies.",
+			"label": "Search pages and guides",
+			"placeholder": "Try “overshirt”",
+			"shortcutLabel": "Quick links",
+			"shortcuts": [
+				{
+					"label": "Repairs",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/repairs"
+					},
+					"id": "row-1"
+				},
+				{
+					"label": "Sizes and care",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/size"
+					},
+					"id": "row-2"
+				},
+				{
+					"label": "Returns",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/returns"
+					},
+					"id": "row-3"
+				},
+				{
+					"label": "Contact us",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					},
+					"id": "row-4"
+				}
+			]
+		},
+		"variants": {
+			"layout": "counter",
+			"tone": "default",
+			"results": "titles"
+		}
+	},
+	"titles": {
+		"props": {
+			"eyebrow": "Shop help",
+			"heading": "What can we help with?",
+			"lead": "Search for washing instructions, sizes and shop policies.",
+			"label": "Search pages and guides",
+			"placeholder": "Try “overshirt”",
+			"shortcutLabel": "Quick links",
+			"shortcuts": [
+				{
+					"label": "Repairs",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/repairs"
+					},
+					"id": "row-1"
+				},
+				{
+					"label": "Sizes and care",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/size"
+					},
+					"id": "row-2"
+				}
+			]
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "muted",
+			"results": "titles"
+		}
+	},
+	"one-link": {
+		"props": {
+			"eyebrow": "",
+			"heading": "What can we help with?",
+			"lead": "",
+			"label": "Search pages and guides",
+			"placeholder": "Try “overshirt”",
+			"shortcutLabel": "Quick links",
+			"shortcuts": [
+				{
+					"label": "Repairs",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/repairs"
+					},
+					"id": "row-1"
+				}
+			]
+		},
+		"variants": {
+			"layout": "counter",
+			"tone": "inverse",
+			"results": "excerpts"
+		}
+	},
+	"no-destinations": {
+		"props": {
+			"eyebrow": "Shop help",
+			"heading": "What can we help with?",
+			"lead": "Search for washing instructions, sizes and shop policies.",
+			"label": "Search pages and guides",
+			"placeholder": "Try “overshirt”",
+			"shortcutLabel": "Quick links",
+			"shortcuts": [
+				{
+					"label": "Repairs",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "row-1"
+				},
+				{
+					"label": " ",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/size"
+					},
+					"id": "row-2"
+				}
+			]
+		},
+		"variants": {
+			"layout": "counter",
+			"tone": "muted",
+			"results": "titles"
+		}
+	},
+	"only-links": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"label": "Search pages and guides",
+			"placeholder": "Try “overshirt”",
+			"shortcutLabel": "",
+			"shortcuts": [
+				{
+					"label": "Repairs",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/repairs"
+					},
+					"id": "row-1"
+				},
+				{
+					"label": "Sizes and care",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/size"
+					},
+					"id": "row-2"
+				},
+				{
+					"label": "Returns",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/returns"
+					},
+					"id": "row-3"
+				}
+			]
+		},
+		"variants": {
+			"layout": "counter",
+			"tone": "default",
+			"results": "excerpts"
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"label": "   ",
+			"placeholder": "  ",
+			"shortcutLabel": "Quick links",
+			"shortcuts": [],
+			"buttonLabel": " ",
+			"clearLabel": " ",
+			"emptyMessage": " ",
+			"noResultsMessage": " "
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "inverse",
+			"results": "titles"
+		}
+	},
+	"narrow": {
+		"props": {
+			"eyebrow": "Shop help",
+			"heading": "What can we help with?",
+			"lead": "Search for washing instructions, sizes and shop policies.",
+			"label": "Search pages and guides",
+			"placeholder": "Try “overshirt”",
+			"shortcutLabel": "Quick links",
+			"shortcuts": [
+				{
+					"label": "Repairs",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/repairs"
+					},
+					"id": "row-1"
+				},
+				{
+					"label": "Sizes and care",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/size"
+					},
+					"id": "row-2"
+				},
+				{
+					"label": "Returns",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/returns"
+					},
+					"id": "row-3"
+				},
+				{
+					"label": "Contact us",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					},
+					"id": "row-4"
+				}
+			]
+		},
+		"variants": {
+			"layout": "counter",
+			"tone": "inverse",
+			"results": "excerpts"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "220px"
+				}
+			}
+		}
+	},
+	"maximum": {
+		"props": {
+			"eyebrow": "Shop help",
+			"heading": "Orders, repairs, returns and exchanges",
+			"lead": "Learn how to return a piece, visit us at the counter or book a fitting.",
+			"label": "Read our notes on shipping, delivery, returns and exchanges",
+			"placeholder": "Try “overshirt”",
+			"shortcutLabel": "Quick links",
+			"shortcuts": [
+				{
+					"label": "Versandbestätigungsbenachrichtigungen",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/repairs"
+					},
+					"id": "row-1"
+				},
+				{
+					"label": "Shipping to a different address from your billing address",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/size"
+					},
+					"id": "row-2"
+				},
+				{
+					"label": "Versandbestätigungsbenachrichtigungen",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/returns"
+					},
+					"id": "row-3"
+				},
+				{
+					"label": "Shipping to a different address from your billing address",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					},
+					"id": "row-4"
+				},
+				{
+					"label": "Versandbestätigungsbenachrichtigungen",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/repairs"
+					},
+					"id": "row-5"
+				},
+				{
+					"label": "Shipping to a different address from your billing address",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/size"
+					},
+					"id": "row-6"
+				}
+			],
+			"buttonLabel": "Find the page that contains these words"
+		},
+		"variants": {
+			"layout": "counter",
+			"tone": "inverse",
+			"results": "titles"
+		}
+	},
+	"rtl": {
+		"props": {
+			"eyebrow": "مساعدة",
+			"heading": "كيف يمكننا المساعدة؟",
+			"lead": "ابحث عن تعليمات الغسيل والمقاسات وسياسات المتجر.",
+			"label": "البحث في الصفحات",
+			"placeholder": "كلمة أو عبارة",
+			"shortcutLabel": "روابط سريعة",
+			"shortcuts": [
+				{
+					"label": "الإصلاحات",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/repairs"
+					},
+					"id": "row-1"
+				},
+				{
+					"label": "المقاسات والعناية",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/size"
+					},
+					"id": "row-2"
+				},
+				{
+					"label": "الإرجاع",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/returns"
+					},
+					"id": "row-3"
+				},
+				{
+					"label": "اتصل بنا",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					},
+					"id": "row-4"
+				}
+			],
+			"buttonLabel": "ابحث",
+			"clearLabel": "مسح البحث",
+			"emptyMessage": "اكتب كلمة للبحث عنها.",
+			"noResultsMessage": "جرّب كلمة أخرى."
+		},
+		"variants": {
+			"layout": "counter",
+			"tone": "muted",
+			"results": "excerpts"
+		},
+		"lang": "ar"
 	}
 }

@@ -1,0 +1,982 @@
+{
+	"componentId": "content.checklist",
+	"contractVersion": 1,
+	"name": "Visitor checklist",
+	"description": "A packing list on a clipboard, in a backpack pocket or in open rows or columns. Let visitors tick things off or list what you supply. Works on paper too.",
+	"category": "content",
+	"tags": [
+		"checklist",
+		"what to bring",
+		"packing list",
+		"first visit",
+		"clipboard",
+		"preparation",
+		"supplies",
+		"tick boxes",
+		"backpack",
+		"school"
+	],
+	"icon": "list-checks",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "Saturday in the garden",
+			"sampleDefault": true,
+			"maxLength": 100
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "What to bring",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "The tools are in the shed. Come in clothes you don’t mind getting muddy.",
+			"sampleDefault": true,
+			"multiline": true
+		},
+		"items": {
+			"type": "list",
+			"label": "Checklist",
+			"itemLabel": "Item",
+			"titleField": "title",
+			"max": 12,
+			"sampleDefault": true,
+			"fields": {
+				"title": {
+					"type": "string",
+					"label": "Item",
+					"default": "New item",
+					"sampleDefault": true,
+					"maxLength": 140
+				},
+				"detail": {
+					"type": "string",
+					"label": "Detail",
+					"default": "",
+					"description": "Add a short note, or leave this out.",
+					"multiline": true
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"title": "Shoes for the beds",
+					"detail": "Wear a pair you can get wet."
+				},
+				{
+					"id": "item-2",
+					"title": "A water bottle",
+					"detail": "Fill it at the hall before you go outside."
+				},
+				{
+					"id": "item-3",
+					"title": "Something for the weather",
+					"detail": "A hat for the sun or a jacket for the rain."
+				}
+			]
+		},
+		"interactive": {
+			"type": "boolean",
+			"label": "Let visitors tick items off",
+			"default": true,
+			"description": "These boxes work on the page. They do not collect answers or save them to the site.",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "columns"
+					},
+					"value": false
+				}
+			]
+		},
+		"hint": {
+			"type": "string",
+			"label": "Ticking instructions",
+			"default": "Tick things off as you go. Your marks stay on this page.",
+			"description": "A short line above the items. Clear it to hide.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "interactive",
+						"equals": true
+					}
+				}
+			],
+			"maxLength": 220
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Action label",
+			"default": "",
+			"maxLength": 72,
+			"description": "Add a label and a destination to show this button."
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Action link",
+			"default": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"actionLabel",
+		"hint"
+	],
+	"shownWhen": {
+		"eyebrow": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"introColumn",
+					"intro",
+					"eyebrow"
+				]
+			]
+		},
+		"heading": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"introColumn",
+					"intro",
+					"heading"
+				]
+			]
+		},
+		"lead": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"introColumn",
+					"intro",
+					"lead"
+				]
+			]
+		},
+		"actionLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"introColumn",
+					"intro",
+					"action"
+				]
+			]
+		},
+		"hint": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"board",
+					"sheet",
+					"hint"
+				]
+			],
+			"has": [
+				"interactive",
+				"items"
+			]
+		},
+		"items.title": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"board",
+					"sheet",
+					"list",
+					"row",
+					"copy",
+					"title"
+				]
+			]
+		},
+		"items.detail": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"board",
+					"sheet",
+					"list",
+					"row",
+					"copy",
+					"detail"
+				]
+			]
+		}
+	},
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "introColumn",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								},
+								{
+									"kind": "link",
+									"id": "action",
+									"appearance": "primary",
+									"label": {
+										"$prop": "actionLabel"
+									},
+									"link": {
+										"$prop": "actionLink"
+									},
+									"when": {
+										"$prop": "actionLabel"
+									}
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"id": "board",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "sheet",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "hint",
+									"tag": "p",
+									"text": {
+										"$prop": "hint"
+									},
+									"when": {
+										"$prop": "interactive"
+									}
+								},
+								{
+									"kind": "element",
+									"id": "list",
+									"tag": "ul",
+									"children": [
+										{
+											"kind": "repeat",
+											"id": "md-items",
+											"list": "items",
+											"children": [
+												{
+													"kind": "element",
+													"id": "row",
+													"tag": "li",
+													"children": [
+														{
+															"kind": "element",
+															"id": "copy",
+															"tag": "div",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "title",
+																	"tag": "p",
+																	"text": {
+																		"$item": "title"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "detail",
+																	"tag": "p",
+																	"text": {
+																		"$item": "detail"
+																	}
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					],
+					"when": {
+						"$prop": "items"
+					}
+				}
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"checklist",
+			"so-section"
+		],
+		"part": "root",
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"checklist__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"checklist__rail"
+						],
+						"part": "introColumn",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"checklist__intro"
+								],
+								"part": "intro",
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"checklist__eyebrow"
+										],
+										"part": "eyebrow",
+										"text": {
+											"prop": "eyebrow"
+										},
+										"rules": {
+											"base": {
+												"textStyle": "text.eyebrow",
+												"color": {
+													"token": "color.brand"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												}
+											}
+										}
+									},
+									{
+										"tag": "h2",
+										"classes": [
+											"checklist__heading"
+										],
+										"part": "heading",
+										"text": {
+											"prop": "heading",
+											"tagProp": "headingLevel"
+										},
+										"rules": {
+											"base": {
+												"textStyle": "text.h2"
+											}
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"checklist__lead"
+										],
+										"part": "lead",
+										"text": {
+											"prop": "lead"
+										},
+										"rules": {
+											"base": {
+												"textStyle": "text.lead"
+											}
+										}
+									}
+								]
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"checklist__board"
+						],
+						"part": "board",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"checklist__paper"
+								],
+								"part": "sheet",
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"checklist__hint"
+										],
+										"part": "hint",
+										"text": {
+											"prop": "hint"
+										},
+										"rules": {
+											"base": {
+												"textStyle": "text.small"
+											}
+										}
+									},
+									{
+										"tag": "ul",
+										"classes": [
+											"checklist__list"
+										],
+										"part": "list",
+										"children": [
+											{
+												"tag": "li",
+												"classes": [
+													"checklist__row"
+												],
+												"part": "row",
+												"each": "items",
+												"children": [
+													{
+														"tag": "div",
+														"classes": [
+															"checklist__copy"
+														],
+														"part": "copy",
+														"children": [
+															{
+																"tag": "p",
+																"classes": [
+																	"checklist__title"
+																],
+																"part": "title",
+																"text": {
+																	"field": "title"
+																},
+																"rules": {
+																	"base": {
+																		"textStyle": "text.h3"
+																	}
+																}
+															},
+															{
+																"tag": "p",
+																"classes": [
+																	"checklist__detail"
+																],
+																"part": "detail",
+																"text": {
+																	"field": "detail"
+																}
+															}
+														]
+													}
+												],
+												"rules": {
+													"base": {
+														"position": "relative"
+													}
+												}
+											}
+										]
+									}
+								],
+								"rules": {
+									"layout-backpack": {
+										"background": {
+											"token": "color.surface"
+										},
+										"color": {
+											"token": "color.text"
+										}
+									},
+									"layout-clipboard": {
+										"background": {
+											"token": "color.surface"
+										},
+										"color": {
+											"token": "color.text"
+										}
+									},
+									"layout-columns": {
+										"background": {
+											"token": "color.surface"
+										},
+										"color": {
+											"token": "color.text"
+										}
+									}
+								}
+							}
+						],
+						"rules": {
+							"layout-backpack": {
+								"background": {
+									"token": "color.brand"
+								}
+							},
+							"layout-clipboard": {
+								"position": "relative",
+								"background": {
+									"token": "color.brand"
+								}
+							}
+						}
+					}
+				]
+			}
+		],
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			],
+			"variables": {
+				"introShare": {
+					"css": "--checklist-share",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "Columns out of twelve for the introduction beside the clipboard or backpack.",
+					"min": 4,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide list"
+						},
+						{
+							"value": 5,
+							"label": "Standard"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide introduction"
+						}
+					]
+				}
+			}
+		},
+		"introColumn": {
+			"nodeId": "introColumn",
+			"label": "Intro column",
+			"styleControls": []
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"gap",
+				"maxWidth",
+				"paddingBlock"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Action",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"board": {
+			"nodeId": "board",
+			"label": "Board",
+			"styleControls": [
+				"radius",
+				"background"
+			]
+		},
+		"sheet": {
+			"nodeId": "sheet",
+			"label": "Paper",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"background",
+				"radius"
+			]
+		},
+		"hint": {
+			"nodeId": "hint",
+			"label": "Ticking instructions",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "List",
+			"styleControls": [
+				"rowGap"
+			],
+			"variables": {
+				"markSize": {
+					"css": "--checklist-mark",
+					"kind": "number",
+					"label": "Tick size (px)",
+					"description": "Sets the size of all the ticks. The entire row remains a target.",
+					"min": 22,
+					"max": 44,
+					"step": 2,
+					"default": 30,
+					"presets": [
+						{
+							"value": 22,
+							"label": "Small"
+						},
+						{
+							"value": 30,
+							"label": "Standard"
+						},
+						{
+							"value": 38,
+							"label": "Large"
+						},
+						{
+							"value": 44,
+							"label": "Extra large"
+						}
+					]
+				}
+			}
+		},
+		"row": {
+			"nodeId": "row",
+			"label": "Item",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"columnGap",
+				"minHeight",
+				"background"
+			],
+			"list": "items"
+		},
+		"copy": {
+			"nodeId": "copy",
+			"label": "Words",
+			"styleControls": [
+				"gap"
+			],
+			"list": "items"
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Item name",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"detail": {
+			"nodeId": "detail",
+			"label": "Item detail",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and packing list",
+			"part": "container",
+			"variable": "introShare",
+			"between": [
+				"introColumn",
+				"board"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Page"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "clipboard",
+			"options": {
+				"clipboard": {
+					"label": "On a clipboard"
+				},
+				"backpack": {
+					"label": "In a backpack pocket"
+				},
+				"rows": {
+					"label": "Open rows"
+				},
+				"columns": {
+					"label": "Two columns"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "A tutor’s list for a first lesson",
+			"props": {
+				"eyebrow": "Before your lesson",
+				"heading": "Have these to hand",
+				"lead": "A little preparation helps us choose a question to start with.",
+				"items": [
+					{
+						"id": "item-1",
+						"title": "Something to write on",
+						"detail": ""
+					},
+					{
+						"id": "item-2",
+						"title": "A question you tried",
+						"detail": "Bring your working, even if you stopped halfway."
+					},
+					{
+						"id": "item-3",
+						"title": "A topic you want to practise",
+						"detail": ""
+					}
+				]
+			}
+		},
+		{
+			"description": "Equipment provided for a community garden session",
+			"props": {
+				"interactive": false,
+				"eyebrow": "At the shed",
+				"heading": "Tools to share",
+				"lead": "Collect a tool from the garden team and return it at the end of the morning.",
+				"items": [
+					{
+						"id": "item-1",
+						"title": "Trowels",
+						"detail": "For planting out."
+					},
+					{
+						"id": "item-2",
+						"title": "Watering cans",
+						"detail": "Fill these at the water butt."
+					},
+					{
+						"id": "item-3",
+						"title": "Forks and spades",
+						"detail": "For preparing a new bed."
+					},
+					{
+						"id": "item-4",
+						"title": "Labels and pencils",
+						"detail": "To mark the ends of the rows."
+					}
+				]
+			}
+		},
+		{
+			"description": "A preschool backpack for the first day",
+			"props": {
+				"eyebrow": "The first day",
+				"heading": "What to pack",
+				"lead": "Put your child’s name on the things you bring. There’s a peg for their bag and coat by the green door.",
+				"items": [
+					{
+						"id": "clothes",
+						"title": "A spare set of clothes",
+						"detail": "A dry outfit, right down to the socks."
+					},
+					{
+						"id": "outside",
+						"title": "For the garden",
+						"detail": "Bring a jacket and boots for muddy days."
+					},
+					{
+						"id": "sleep",
+						"title": "Something familiar",
+						"detail": "A small toy or a book to share with a key adult."
+					}
+				]
+			}
+		}
+	]
+}

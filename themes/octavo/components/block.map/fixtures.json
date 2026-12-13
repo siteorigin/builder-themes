@@ -36,5 +36,75 @@
 			"provider": "google"
 		},
 		"lang": "ar"
+	},
+	"wide": {
+		"props": {
+			"latitude": "51.5078",
+			"longitude": "-0.0994",
+			"address": "Bankside, London",
+			"title": "The riverside walk at Bankside",
+			"caption": "Meet on the south bank, under the footbridge.",
+			"mapShape": "wide"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"square": {
+		"props": {
+			"latitude": "51.5078",
+			"longitude": "-0.0994",
+			"address": "Bankside, London",
+			"title": "The riverside walk at Bankside",
+			"caption": "Meet on the south bank, under the footbridge.",
+			"mapShape": "square"
+		},
+		"variants": {
+			"tone": "card"
+		}
+	},
+	"address-as-title": {
+		"props": {
+			"latitude": "51.5078",
+			"longitude": "-0.0994",
+			"address": "Bankside, London",
+			"title": "",
+			"caption": "Meet on the south bank, under the footbridge."
+		}
+	},
+	"only-one-coordinate": {
+		"props": {
+			"title": "The meeting point",
+			"latitude": "51.5078",
+			"longitude": ""
+		}
+	},
+	"google-coordinates": {
+		"props": {
+			"latitude": "51.5078",
+			"longitude": "-0.0994",
+			"address": "",
+			"title": "The riverside walk at Bankside",
+			"caption": "Meet on the south bank, under the footbridge.",
+			"provider": "google"
+		}
+	},
+	"long-address": {
+		"props": {
+			"latitude": "51.5078",
+			"longitude": "-0.0994",
+			"address": "Averylongunbrokenstreetnameinaseasidetownwhereallstreetsaredescribedbysightonly",
+			"title": "The riverside walk at Bankside",
+			"caption": "Meet on the south bank, under the footbridge."
+		}
+	},
+	"empty": {
+		"props": {
+			"address": "",
+			"latitude": "",
+			"longitude": "",
+			"title": "",
+			"caption": ""
+		}
 	}
 }

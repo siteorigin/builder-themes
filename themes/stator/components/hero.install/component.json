@@ -114,8 +114,8 @@
 				},
 				{
 					"id": "item-3",
-					"label": "curl",
-					"command": "curl -fsSL https://example.com/install.sh | sh"
+					"label": "pnpm",
+					"command": "pnpm add -g example-cli"
 				}
 			],
 			"min": 0,
@@ -204,7 +204,37 @@
 			"default": "",
 			"group": "Picture",
 			"multiline": true,
-			"description": "Optional. What a command prints, shown in the frame as real, selectable text on a terminal ground, in place of the picture: write the command on the first line after a $, then its output. Spaces are kept, so columns line up; a line longer than about 40 characters scrolls inside the frame on a phone. On the full-width stage, a first line of output with a blank line after it is set large, as the result; on a phone, output in three or more columns then shows its first and last."
+			"description": "Show a terminal session in place of the picture. Start a command with $ and a space. Leave a blank line after the first result to set it large on the full-width stage. Use spaces to line up columns."
+		},
+		"stageOutput": {
+			"type": "enum",
+			"label": "Stage output",
+			"group": "Picture",
+			"default": "rows",
+			"description": "Lead with the first result and show each row with its details on phones. Keep columns to preserve the table, or use the original text to display a transcript.",
+			"options": [
+				{
+					"value": "rows",
+					"label": "Result and responsive rows"
+				},
+				{
+					"value": "columns",
+					"label": "Result and aligned columns"
+				},
+				{
+					"value": "plain",
+					"label": "Original text"
+				}
+			],
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "stage"
+					}
+				}
+			]
 		},
 		"image": {
 			"type": "image",
@@ -221,7 +251,7 @@
 			"label": "Frame title",
 			"default": "",
 			"group": "Picture",
-			"description": "A short mono title above the picture, such as a path or window name. Leave it empty for none."
+			"description": "A short title for the picture or terminal session. A project name or folder path works well."
 		},
 		"caption": {
 			"type": "string",
@@ -1086,8 +1116,8 @@
 				"lead": "Schedule snapshots, check them and restore a copy to a laptop or a server.",
 				"commands": [
 					{
-						"label": "macOS and Linux",
-						"command": "curl -fsSL https://example.com/install.sh | sh"
+						"label": "Homebrew",
+						"command": "brew install example-cli"
 					},
 					{
 						"label": "Windows",
@@ -1097,5 +1127,46 @@
 				"note": "Runs on macOS 13, Windows 11 and current Linux distributions."
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"primaryLabel": {
+			"has": [
+				"primaryLink"
+			]
+		},
+		"secondaryLabel": {
+			"has": [
+				"secondaryLink"
+			]
+		},
+		"caption": [
+			{
+				"has": [
+					"image"
+				]
+			},
+			{
+				"has": [
+					"output"
+				]
+			}
+		],
+		"frameTitle": [
+			{
+				"has": [
+					"image"
+				]
+			},
+			{
+				"has": [
+					"output"
+				]
+			}
+		],
+		"commands.label": {
+			"has": [
+				"commands.command"
+			]
+		}
+	}
 }

@@ -1,0 +1,209 @@
+{
+  "empty": {
+    "props": { "eyebrow": "", "heading": "", "lead": "" }
+  },
+  "empty-intro": {
+    "props": {
+      "eyebrow": "At the drawing table",
+      "heading": "Notes on making a home",
+      "lead": "Working drawings and second thoughts from the rooms we’re making."
+    }
+  },
+  "page-title": {
+    "props": {
+      "eyebrow": "At the drawing table",
+      "heading": "Notes on making a home",
+      "lead": "Working drawings and second thoughts from the rooms we’re making.",
+      "headingLevel": "h1"
+    }
+  },
+  "with-intro": {
+    "props": {
+      "eyebrow": "At the drawing table",
+      "heading": "Notes on making a home",
+      "lead": "Working drawings and second thoughts from the rooms we’re making."
+    },
+    "variants": { "tone": "muted" }
+  },
+  "one-item": {
+    "props": { "eyebrow": "", "heading": "", "lead": "" }
+  },
+  "no-title": {
+    "props": {
+      "eyebrow": "At the drawing table",
+      "heading": "Notes on making a home",
+      "lead": "Working drawings and second thoughts from the rooms we’re making."
+    }
+  },
+  "no-image": {
+    "props": {
+      "eyebrow": "At the drawing table",
+      "heading": "Notes on making a home",
+      "lead": "Working drawings and second thoughts from the rooms we’re making."
+    },
+    "variants": { "tone": "inverse" }
+  },
+  "long-copy": {
+    "props": {
+      "eyebrow": "Making room",
+      "heading": "How to read a floor plan, arrange a room and find space for a chair you promised yourself years ago",
+      "lead": "We start the week with one drawing on the table. Here are four things we learned when we took those drawings to the houses and walked the routes we had marked out on paper."
+    }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "دفتر الملاحظات",
+      "heading": "كيف نسكن الغرف الصغيرة",
+      "lead": "ملاحظات من الغرف التي نعمل فيها ومن طاولة الرسم."
+    },
+    "variants": { "tone": "muted" }
+  },
+  "cjk": {
+    "lang": "ja",
+    "props": { "heading": "工房で書いたこと", "eyebrow": "日記" }
+  },
+  "narrow": {
+    "props": {
+      "eyebrow": "At the drawing table",
+      "heading": "Notes on making a home",
+      "lead": "Working drawings and second thoughts from the rooms we’re making."
+    },
+    "overrides": { "container": { "base": { "maxWidth": "20rem" } } }
+  },
+  "narrow-inverse": {
+    "props": {
+      "eyebrow": "At the drawing table",
+      "heading": "Notes on making a home",
+      "lead": "Working drawings and second thoughts from the rooms we’re making."
+    },
+    "variants": { "tone": "inverse" },
+    "overrides": { "container": { "base": { "maxWidth": "24rem" } } }
+  },
+  "filtered-empty": {
+    "props": { "category": "Studio visits" }
+  },
+  "filtered": {
+    "props": { "category": "Planning", "tag": "reading", "heading": "Reading corners" }
+  },
+  "pinned": {
+    "props": { "entry": "the-blue-chair", "heading": "Editor’s pick" }
+  },
+  "standard": {
+    "props": {
+      "eyebrow": "At the drawing table",
+      "heading": "Notes on making a home",
+      "lead": "Working drawings and second thoughts from the rooms we’re making."
+    },
+    "variants": { "layout": "standard" }
+  },
+  "standard-no-intro": {
+    "props": { "eyebrow": "", "heading": "", "lead": "" },
+    "variants": { "layout": "standard", "tone": "inverse" }
+  },
+  "picture-least": {
+    "props": {
+      "eyebrow": "At the drawing table",
+      "heading": "Notes on making a home",
+      "lead": "Working drawings and second thoughts from the rooms we’re making."
+    },
+    "overrides": { "card": { "base": { "var:pictureShare": 4 } } }
+  },
+  "picture-most": {
+    "props": {
+      "eyebrow": "At the drawing table",
+      "heading": "Notes on making a home",
+      "lead": "Working drawings and second thoughts from the rooms we’re making."
+    },
+    "overrides": { "card": { "base": { "var:pictureShare": 8 } } }
+  },
+  "long-picture-most": {
+    "props": { "eyebrow": "", "heading": "", "lead": "" },
+    "overrides": { "card": { "base": { "var:pictureShare": 8 } }, "container": { "base": { "maxWidth": "46rem" } } }
+  },
+  "photo-override": {
+    "props": { "eyebrow": "", "heading": "", "lead": "" },
+    "overrides": { "cardImage": { "base": { "aspectRatio": "1/1" } } }
+  },
+  "empty-page": {
+    "props": { "heading": "From the workshop", "headingLevel": "h1" },
+    "variants": { "tone": "muted" }
+  },
+  "empty-category": {
+    "props": {
+      "heading": "Light studies",
+      "category": "Light",
+      "showEmpty": true,
+      "emptyMessage": "Our next notes on light and shadow will appear here."
+    },
+    "variants": { "tone": "inverse" }
+  },
+  "empty-no-message": {
+    "props": { "heading": "Journal", "showEmpty": true, "emptyMessage": "" }
+  },
+  "empty-rtl": {
+    "lang": "ar",
+    "props": { "heading": "المجلة", "showEmpty": true, "emptyMessage": "لا توجد مقالات هنا حتى الآن." }
+  },
+  "empty-without-intro": {
+    "props": { "heading": "", "lead": "", "eyebrow": "", "showEmpty": true }
+  },
+  "uncropped": {
+    "props": { "imageShape": "original" }
+  },
+  "right": {
+    "props": { "showReadMore": true, "readMoreLabel": "Read this note" },
+    "variants": { "layout": "image-right", "tone": "muted" }
+  },
+  "right-inverse": {
+    "props": { "showDate": false, "framed": false },
+    "variants": { "layout": "image-right", "tone": "inverse" }
+  },
+  "rtl-right": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "دفتر الملاحظات",
+      "heading": "كيف نسكن الغرف الصغيرة",
+      "lead": "ملاحظات من الغرف التي نعمل فيها ومن طاولة الرسم."
+    },
+    "variants": { "layout": "image-right" }
+  },
+  "text-only": {
+    "props": { "showReadMore": true },
+    "variants": { "layout": "text", "tone": "inverse" }
+  },
+  "text-framed": {
+    "props": { "showCategories": false, "framed": true },
+    "variants": { "layout": "text" }
+  },
+  "title-only": {
+    "props": { "showAuthor": false, "showDate": false, "showCategories": false, "showExcerpt": false }
+  },
+  "no-excerpt": {
+    "props": { "showExcerpt": false, "imageShape": "4/3", "showReadMore": true }
+  },
+  "no-date": {
+    "props": { "showDate": false, "imageShape": "3/2" }
+  },
+  "no-author": {
+    "props": { "showAuthor": false, "imageShape": "16/9" }
+  },
+  "empty-label": {
+    "props": { "showReadMore": true, "readMoreLabel": "" }
+  },
+  "portrait": {
+    "props": { "imageShape": "3/4" },
+    "variants": { "layout": "image-right" }
+  },
+  "square": {
+    "props": { "imageShape": "1/1" }
+  },
+  "plain": {
+    "props": { "framed": false, "showReadMore": true },
+    "variants": { "layout": "standard" }
+  },
+  "long-plain": {
+    "props": { "framed": false, "showReadMore": true, "readMoreLabel": "Continue reading this story and see the photographs" },
+    "variants": { "layout": "image-right", "tone": "inverse" }
+  }
+}

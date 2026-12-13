@@ -1,20 +1,18 @@
 <script>
-	/**
-	 * Testimonials, plain: an eyebrow, a heading and supporting copy, then a list of quotes, each signed with a name, a
-	 * role, where it was given and an optional portrait. A quote set large is a featured card, its card and quote
-	 * taking the featured parts' classes and a modifier class for the theme to design. It keeps the contract and
-	 * carries no design: redesign it in the theme's own language.
-	 */
+	/** A set of signed quotations. The original review can be linked beside its attribution, with a disclosure kept with that quotation. */
 	import { has } from '../runtime/util.js';
+	import SoLink from '../runtime/Link.svelte';
 	import SoImage from '../runtime/Image.svelte';
 
 	let {
 		eyebrow = '',
-		heading = 'A heading for this section',
+		heading = 'Customer feedback',
 		headingLevel = 'h2',
-		lead = 'Placeholder quotes: replace them with your customers’ own words, used with their permission.',
+		lead = 'Replace these examples with customers’ own words, used with their permission.',
 		items,
 		variant_tone = 'muted',
+		variant_layout = 'grid',
+		so_editing,
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -26,12 +24,12 @@
 </script>
 
 <!-- Published with no quotes, the section leaves nothing behind; the editor keeps it to fill. -->
-{#if has(items) || so_text}
-<section class={['testimonials', 'so-section', `testimonials--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+{#if items?.some((item) => has(item.quote)) || so_editing}
+<section class={['testimonials', 'so-section', `testimonials--tone-${variant_tone}`, `testimonials--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['testimonials__inner', so_o?.container]}>
 		{#if has(eyebrow) || has(heading) || has(lead)}
 			<div class={['testimonials__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="testimonials__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['testimonials__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['testimonials__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
@@ -41,29 +39,46 @@
 		{#if has(items)}
 			<ul class={['testimonials__grid', so_o?.grid]}>
 				{#each items as item (item.id)}
-					<li
-						class={[
-							'testimonials__card',
-							item.featured && 'testimonials__card--featured',
-							item.featured ? so_o?.featuredCard : so_o?.card,
-							item.featured ? so_oi?.[item.id]?.featuredCard : so_oi?.[item.id]?.card
-						]}
-					>
-						<blockquote class="testimonials__blockquote">
-							<p
-								data-so-text={so_text?.('items.quote', item.id)}
-								class={[
-									'testimonials__quote',
-									item.featured ? so_o?.featuredQuote : so_o?.quote,
-									item.featured ? so_oi?.[item.id]?.featuredQuote : so_oi?.[item.id]?.quote
-								]}
-							>{item.quote}</p>
-						</blockquote>
-						{#if has(item.portrait)}<SoImage image={item.portrait} sizes="auto, 100vw" class={['testimonials__portrait', so_o?.portrait, so_oi?.[item.id]?.portrait]} />{/if}
-						{#if has(item.name)}<p data-so-text={so_text?.('items.name', item.id)} class="testimonials__name">{item.name}</p>{/if}
-						{#if has(item.role)}<p data-so-text={so_text?.('items.role', item.id)} class="testimonials__role">{item.role}</p>{/if}
-						{#if has(item.source)}<p data-so-text={so_text?.('items.source', item.id)} class="testimonials__source">{item.source}</p>{/if}
-					</li>
+					{#if has(item.quote) || so_editing}
+						<li
+							class={[
+								'testimonials__card',
+								item.featured && 'testimonials__card--featured',
+								item.featured ? so_o?.featuredCard : so_o?.card,
+								item.featured ? so_oi?.[item.id]?.featuredCard : so_oi?.[item.id]?.card
+							]}
+						>
+							<blockquote class="testimonials__blockquote">
+								<p
+									data-so-text={so_text?.('items.quote', item.id)}
+									class={[
+										'testimonials__quote',
+										item.featured ? so_o?.featuredQuote : so_o?.quote,
+										item.featured ? so_oi?.[item.id]?.featuredQuote : so_oi?.[item.id]?.quote
+									]}
+								>{item.quote}</p>
+							</blockquote>
+							{#if has(item.portrait) || has(item.name) || has(item.role) || has(item.source) || has(item.disclosure)}
+								<div class="testimonials__signature">
+									{#if has(item.portrait)}
+										<div class="testimonials__frame">
+											<SoImage image={item.portrait} sizes="auto, 56px" fallbackAlt={item.name} class={['testimonials__portrait', so_o?.portrait, so_oi?.[item.id]?.portrait]} />
+										</div>
+									{/if}
+									{#if has(item.name)}<p data-so-text={so_text?.('items.name', item.id)} class={['testimonials__name', so_o?.name, so_oi?.[item.id]?.name]}>{item.name}</p>{/if}
+									{#if has(item.role)}<p data-so-text={so_text?.('items.role', item.id)} class={['testimonials__role', so_o?.role, so_oi?.[item.id]?.role]}>{item.role}</p>{/if}
+									{#if has(item.source)}
+										{#if has(item.sourceLink?.href)}
+											<SoLink data-so-text={so_text?.('items.source', item.id)} link={item.sourceLink} appearance="plain" class="testimonials__reference">{item.source}</SoLink>
+										{:else}
+											<p class="testimonials__source" data-so-text={so_text?.('items.source', item.id)}>{item.source}</p>
+										{/if}
+									{/if}
+									{#if has(item.disclosure)}<p data-so-text={so_text?.('items.disclosure', item.id)} class={['testimonials__note', so_o?.disclosure, so_oi?.[item.id]?.disclosure]}>{item.disclosure}</p>{/if}
+								</div>
+							{/if}
+						</li>
+					{/if}
 				{/each}
 			</ul>
 		{/if}
@@ -88,6 +103,7 @@
 	}
 	.testimonials {
 		align-content: center;
+		container-type: inline-size;
 		padding-block: var(--so-space-section);
 	}
 	:where(.testimonials--tone-inverse) {
@@ -128,30 +144,80 @@
 		font-stretch: var(--so-container-display-lettering, normal);
 		text-wrap: balance;
 	}
+	.testimonials__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		font-weight: var(--so-text-h1-weight);
+		line-height: var(--so-text-h1-line-height);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
+	}
 	.testimonials__lead { max-width: 34em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); letter-spacing: var(--so-text-lead-tracking); color: var(--testimonials-quiet); text-wrap: pretty; }
 
 	/* A customer's words, set as a ruled quote rather than a card: a small highlight square, the quote, then who said it.
 	   A featured quote takes two of the three columns, larger. */
 	.testimonials__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--so-space-xl) var(--so-space-lg); margin: 0; padding: 0; list-style: none; }
-	.testimonials__card { display: grid; align-content: start; gap: 0 var(--so-space-md); min-width: 0; padding-block-start: var(--so-space-md); border-block-start: 1px solid var(--testimonials-rule); }
-	.testimonials__card:where(:has(:global(.testimonials__portrait))) { grid-template-columns: fit-content(45%) minmax(0, 1fr); }
-	.testimonials__blockquote { grid-column: 1 / -1; margin: 0 0 var(--so-space-md); padding: 0; border: 0; }
+	.testimonials__card { display: grid; align-content: start; gap: var(--so-space-md); grid-template-columns: minmax(0, 1fr); min-width: 0; padding-block-start: var(--so-space-md); border-block-start: 1px solid var(--testimonials-rule); }
+	.testimonials__blockquote { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
 	.testimonials__blockquote::before { content: ''; display: block; width: 0.8rem; height: 0.8rem; margin-block-end: var(--so-space-sm); background: var(--so-eyebrow-mark, var(--so-color-accent)); }
 	.testimonials__quote { max-width: 34em; margin: 0; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); letter-spacing: var(--so-text-lead-tracking); text-wrap: pretty; }
 	:where(.testimonials__card--featured) .testimonials__quote { max-width: 30em; font-family: var(--so-text-h3-family); font-size: var(--so-text-h2-size); font-weight: var(--so-text-h3-weight); line-height: var(--so-text-h2-line-height); letter-spacing: var(--so-text-h2-tracking); text-wrap: balance; }
-	:where(.testimonials__card) :global(.testimonials__portrait) { grid-row: 2 / span 3; width: 3.5rem; max-width: 100%; aspect-ratio: 1; border-radius: var(--so-radius-sm); object-fit: cover; }
-	.testimonials__name { font-weight: var(--so-text-h2-weight); line-height: 1.3; }
-	.testimonials__role, .testimonials__source { font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); color: var(--testimonials-quiet); }
-	.testimonials__card > :where(.testimonials__name, .testimonials__role, .testimonials__source):where(:first-child) { grid-column: 1 / -1; }
-	@media (min-width: 768px) { .testimonials__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .testimonials__card--featured { grid-column: 1 / -1; } }
-	@media (min-width: 1024px) { .testimonials__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--so-grid-gutter); } .testimonials__card--featured { grid-column: span 2; } }
-	/* One quote keeps a reading width rather than a third of the row; two share the row. */
-	@media (min-width: 768px) {
-		.testimonials__grid:where(:has(> :only-child)) { grid-template-columns: minmax(0, 44rem); }
-		:where(.testimonials__grid:has(> :only-child)) > .testimonials__card--featured { grid-column: auto; }
+	:where(.testimonials--tone-brand) {
+		background: var(--so-color-sign, var(--so-color-brand));
+		color: var(--so-color-on-sign, var(--so-color-on-brand));
+		--testimonials-rule: color-mix(in srgb, currentColor 30%, transparent);
+		--testimonials-quiet: color-mix(in srgb, currentColor 88%, transparent);
+		--so-eyebrow-mark: var(--so-color-sign-mark, var(--so-color-accent));
 	}
-	@media (min-width: 1024px) {
-		.testimonials__grid:where(:has(> :nth-child(2):last-child):not(:has(> .testimonials__card--featured))) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	:where(.testimonials--tone-brand) .testimonials__eyebrow { color: inherit; }
+	.testimonials__signature {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		column-gap: var(--so-space-md);
+		align-content: start;
+		min-inline-size: 0;
 	}
-	@media (forced-colors: active) { .testimonials__eyebrow::before { background: Highlight; } }
+	.testimonials__signature:where(:has(.testimonials__frame)) { grid-template-columns: fit-content(40%) minmax(0, 1fr); }
+	.testimonials__frame { grid-row: 1 / span 3; align-self: start; min-inline-size: 0; border-radius: var(--so-radius-sm); overflow: hidden; }
+	:where(.testimonials__frame) :global(.testimonials__portrait) { display: block; width: 3.5rem; max-width: 100%; aspect-ratio: 1; object-fit: cover; }
+	.testimonials__name { font-weight: var(--so-text-h2-weight); line-height: var(--so-text-h3-line-height); }
+	.testimonials__role, .testimonials__source, .testimonials__note {
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: var(--testimonials-quiet);
+	}
+	:where(.testimonials__signature) :global(.testimonials__reference) {
+		display: inline-flex;
+		justify-self: start;
+		align-items: center;
+		min-block-size: 44px;
+		color: inherit;
+		font-weight: var(--so-text-h3-weight);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+	.testimonials__note { grid-column: 1 / -1; max-width: 40em; margin-block-start: var(--so-space-xs); }
+	@media (hover: hover) { :where(.testimonials__signature) :global(.testimonials__reference:where(:hover)) { text-decoration-thickness: 2px; } }
+
+	/* A single quote holds its reading width. With a pair, let a featured quote take twice the space. */
+	:where(.testimonials--layout-grid) .testimonials__card:where(:only-child) { max-inline-size: 44rem; }
+	@container (min-width: 44rem) {
+		:where(.testimonials--layout-grid) .testimonials__grid:where(:has(> :nth-child(2))) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		:where(.testimonials--layout-grid) .testimonials__card--featured { grid-column: 1 / -1; }
+		:where(.testimonials--layout-rows) .testimonials__card:where(:has(.testimonials__signature)) { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+		:where(.testimonials--layout-rows) .testimonials__signature { margin-block-start: calc(0.8rem + var(--so-space-sm)); }
+	}
+	@container (min-width: 62rem) {
+		:where(.testimonials--layout-grid) .testimonials__grid:where(:has(> :nth-child(3)), :has(.testimonials__card--featured:not(:only-child))) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+		}
+		:where(.testimonials--layout-grid) .testimonials__card--featured:where(:not(:only-child)) { grid-column: span 2; }
+		/* A pair of featured cards, or a recurring feature followed by three short quotes, reads in full rows. */
+		:where(.testimonials--layout-grid) .testimonials__grid:where(:has(.testimonials__card--featured:first-child):has(> :nth-child(3):last-child)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		:where(.testimonials__grid:has(.testimonials__card--featured ~ .testimonials__card--featured)) .testimonials__card--featured { grid-column: 1 / -1; }
+	}
+	@media (forced-colors: active) { .testimonials__eyebrow::before, .testimonials__blockquote::before { background: Highlight; } }
 </style>

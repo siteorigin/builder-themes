@@ -928,5 +928,537 @@
 				}
 			}
 		}
+	},
+	"all": {
+		"props": {
+			"items": [
+				{
+					"id": "fact-0",
+					"label": "Browsers",
+					"value": "Current Chrome, Edge, Firefox and Safari",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "fact-1",
+					"label": "Desktop app",
+					"value": "macOS 13 or later, Windows 11, Linux (AppImage)",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "fact-2",
+					"label": "Mobile",
+					"value": "iOS 17 or later, Android 13 or later",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "fact-3",
+					"label": "Sign-in",
+					"value": "Email and password, or single sign-on",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "fact-4",
+					"label": "Network",
+					"value": "HTTPS on port 443; no inbound ports",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "fact-5",
+					"label": "Data export",
+					"value": "CSV and JSON, from Settings",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/docs/export"
+					}
+				},
+				{
+					"id": "fact-6",
+					"label": "Storage",
+					"value": "Attachments up to 100 MB each",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "fact-7",
+					"label": "Support",
+					"value": "Email, weekdays",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/support"
+					}
+				},
+				{
+					"id": "fact-8",
+					"label": "Browsers",
+					"value": "Current Chrome, Edge, Firefox and Safari",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "fact-9",
+					"label": "Desktop app",
+					"value": "macOS 13 or later, Windows 11, Linux (AppImage)",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "fact-10",
+					"label": "Mobile",
+					"value": "iOS 17 or later, Android 13 or later",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "fact-11",
+					"label": "Sign-in",
+					"value": "Email and password, or single sign-on",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "fact-12",
+					"label": "Network",
+					"value": "HTTPS on port 443; no inbound ports",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "fact-13",
+					"label": "Data export",
+					"value": "CSV and JSON, from Settings",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/docs/export"
+					}
+				},
+				{
+					"id": "fact-14",
+					"label": "Storage",
+					"value": "Attachments up to 100 MB each",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "fact-15",
+					"label": "Support",
+					"value": "Email, weekdays",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/support"
+					}
+				}
+			],
+			"gridColumns": 4
+		},
+		"variants": {
+			"layout": "grid",
+			"tone": "inverse"
+		}
+	},
+	"two": {
+		"props": {
+			"items": [
+				{
+					"id": "fact-0",
+					"label": "Browsers",
+					"value": "Current Chrome, Edge, Firefox and Safari",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "fact-1",
+					"label": "Desktop app",
+					"value": "macOS 13 or later, Windows 11, Linux (AppImage)",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "fact-2",
+					"label": "Mobile",
+					"value": "iOS 17 or later, Android 13 or later",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "fact-3",
+					"label": "Sign-in",
+					"value": "Email and password, or single sign-on",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "fact-4",
+					"label": "Network",
+					"value": "HTTPS on port 443; no inbound ports",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"gridColumns": 2
+		},
+		"variants": {
+			"layout": "grid",
+			"tone": "muted"
+		}
+	},
+	"three": {
+		"props": {
+			"items": [
+				{
+					"id": "fact-0",
+					"label": "Browsers",
+					"value": "Current Chrome, Edge, Firefox and Safari",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "fact-1",
+					"label": "Desktop app",
+					"value": "macOS 13 or later, Windows 11, Linux (AppImage)",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "fact-2",
+					"label": "Mobile",
+					"value": "iOS 17 or later, Android 13 or later",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "fact-3",
+					"label": "Sign-in",
+					"value": "Email and password, or single sign-on",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "fact-4",
+					"label": "Network",
+					"value": "HTTPS on port 443; no inbound ports",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "fact-5",
+					"label": "Data export",
+					"value": "CSV and JSON, from Settings",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/docs/export"
+					}
+				},
+				{
+					"id": "fact-6",
+					"label": "Storage",
+					"value": "Attachments up to 100 MB each",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "fact-7",
+					"label": "Support",
+					"value": "Email, weekdays",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/support"
+					}
+				}
+			],
+			"gridColumns": 3
+		},
+		"variants": {
+			"layout": "grid"
+		}
+	},
+	"single": {
+		"props": {
+			"items": [
+				{
+					"id": "fact-0",
+					"label": "Browsers",
+					"value": "Current Chrome, Edge, Firefox and Safari",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"heading": ""
+		},
+		"variants": {
+			"layout": "grid"
+		}
+	},
+	"narrow": {
+		"props": {
+			"items": [
+				{
+					"id": "fact-0",
+					"label": "Browsers",
+					"value": "Current Chrome, Edge, Firefox and Safari",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "fact-1",
+					"label": "Desktop app",
+					"value": "macOS 13 or later, Windows 11, Linux (AppImage)",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "fact-2",
+					"label": "Mobile",
+					"value": "iOS 17 or later, Android 13 or later",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "muted"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"maxWidth": "18rem"
+				}
+			}
+		}
+	},
+	"pending": {
+		"props": {
+			"items": [
+				{
+					"id": "fact-0",
+					"label": "Browsers",
+					"value": "Current Chrome, Edge, Firefox and Safari",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "fact-1",
+					"label": "Desktop app",
+					"value": "macOS 13 or later, Windows 11, Linux (AppImage)",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "fact-2",
+					"label": "Mobile",
+					"value": "iOS 17 or later, Android 13 or later",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "next",
+					"label": "Desktop release",
+					"value": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/not-yet"
+					}
+				}
+			],
+			"emptyValue": "Date to be confirmed"
+		},
+		"variants": {
+			"layout": "stacked",
+			"tone": "inverse"
+		}
+	},
+	"long-link": {
+		"props": {
+			"items": [
+				{
+					"id": "ref",
+					"label": "Download",
+					"value": "TasklineProjectPlanningWorksheetForTheNextRelease",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/files"
+					}
+				},
+				{
+					"id": "fact-0",
+					"label": "Browsers",
+					"value": "Current Chrome, Edge, Firefox and Safari",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "fact-1",
+					"label": "Desktop app",
+					"value": "macOS 13 or later, Windows 11, Linux (AppImage)",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"rtl-times": {
+		"lang": "ar",
+		"props": {
+			"heading": "مواعيد العمل",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "المتصفحات",
+					"value": "أحدث إصدارات كروم وفايرفوكس",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "المنصات",
+					"value": "ويندوز 11",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "الهاتف",
+					"value": "09:00–17:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "hours",
+					"label": "موعد الحجز",
+					"value": "٠٩:٣٠–١٧:٠٠",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/book"
+					}
+				},
+				{
+					"id": "range",
+					"label": "عدد المقاعد",
+					"value": "٣–١٥",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "default"
+		}
+	},
+	"rtl-stacked": {
+		"lang": "ar",
+		"props": {
+			"heading": "المتطلبات",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "المتصفحات",
+					"value": "أحدث إصدارات كروم وفايرفوكس",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "المنصات",
+					"value": "ويندوز 11",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "الهاتف",
+					"value": "09:00–17:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "stacked"
+		}
 	}
 }

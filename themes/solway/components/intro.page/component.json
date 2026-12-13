@@ -67,12 +67,18 @@
 			"multiline": true,
 			"sampleDefault": true
 		},
+		"showIcons": {
+			"type": "boolean",
+			"label": "Show fact icons",
+			"default": true,
+			"group": "Practical details"
+		},
 		"facts": {
 			"type": "list",
 			"label": "Practical facts",
 			"itemLabel": "Fact",
 			"group": "Practical details",
-			"description": "Up to four facts this page answers at a glance, such as what a first appointment costs, how long it lasts or how to pay: each a line icon and a few words. Two or more, or one with a next step, sit in a visit card beside the title; one on its own is a note under the sentence; leave the list empty and the card goes. Use only facts the page itself states, and not the ones the closing panel repeats.",
+			"description": "Up to four useful facts about this page, such as the length and cost of a first appointment. A single fact without an action becomes a note under the introduction.",
 			"fields": {
 				"icon": {
 					"type": "icon",
@@ -136,7 +142,33 @@
 			"type": "boolean",
 			"label": "Show breadcrumb",
 			"default": false,
-			"description": "Links back up to Home above the eyebrow (Home / Systems / Flight control), from the pages this one sits under. Nothing shows on Home."
+			"description": "A short trail above the title, linking back to Home and any parent pages. Hidden on Home."
+		},
+		"plateSide": {
+			"type": "enum",
+			"label": "Visit card position",
+			"default": "start",
+			"group": "Media",
+			"options": [
+				{
+					"value": "start",
+					"label": "Start of picture"
+				},
+				{
+					"value": "end",
+					"label": "End of picture"
+				}
+			],
+			"description": "On wide screens, put the card on the quieter side of the picture. Start follows the reading direction.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "plate"
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -483,7 +515,9 @@
 				"objectPosition",
 				"parallax",
 				"radius",
-				"shadow"
+				"shadow",
+				"scale",
+				"transition"
 			]
 		}
 	},
@@ -606,5 +640,15 @@
 				"lead": "Prices for single classes, ten-class passes and monthly membership, and how to pause or cancel."
 			}
 		}
-	]
+	],
+	"clippedPictures": [
+		"media"
+	],
+	"shownWhen": {
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		}
+	}
 }

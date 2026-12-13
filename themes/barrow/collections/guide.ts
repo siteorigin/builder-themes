@@ -39,6 +39,7 @@ const guide = (id: string, layout: string, name: string, description: string, ta
 
 export const GUIDE_LAYOUTS: CollectionLayout[] = [
   guide('guide-plain', 'plain', 'Guide in plain language', 'The title and a line under it, then one open field of colour in which each term stands large beside its explanation, closed by the picture. For explaining words, parts or choices.', ['guide', 'explainer', 'glossary', 'advice']),
+  guide('guide-label', 'label', 'Care label', 'A portrait at the outside edge beside a column of short notes. Headings draw a line above each instruction. For fabric care, fit and repairs.', ['guide', 'clothing', 'details', 'care', 'repair']),
   guide('guide-room', 'room', 'Guide with room', 'A large title, the picture running off the page at one side and the text well clear of it at the other, with measurements set as large as furniture. For advice about objects and space.', ['guide', 'advice', 'measurements', 'home']),
   guide('guide-counter', 'counter', 'Guide to follow', 'A dark page with the steps set large enough to read from across a counter and the amounts marked in colour. For recipes and instructions.', ['guide', 'recipe', 'instructions', 'steps']),
   guide('guide-landscape', 'landscape', 'Place', 'A picture the width of the page, the name very large under it, then the story in one reading column. For places, farms, makers and journeys.', ['story', 'place', 'producer', 'maker'])

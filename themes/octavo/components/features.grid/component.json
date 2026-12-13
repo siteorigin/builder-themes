@@ -2,7 +2,7 @@
 	"componentId": "features.grid",
 	"contractVersion": 1,
 	"name": "Ruled notes",
-	"description": "Short notes in ruled columns: each a number (or an icon or picture), a title, a few lines of text and an optional link. Three columns by default, two or four on request, or the heading pinned beside the notes.",
+	"description": "Short notes in ruled columns with optional pictures, numbers or icons. Set two to four columns or pin a title beside the notes.",
 	"category": "content",
 	"tags": [
 		"services",
@@ -17,9 +17,10 @@
 	"properties": {
 		"eyebrow": {
 			"type": "string",
-			"label": "Eyebrow",
+			"label": "Kicker",
 			"default": "Inside the magazine",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 96
 		},
 		"heading": {
 			"type": "string",
@@ -61,7 +62,7 @@
 		},
 		"lead": {
 			"type": "string",
-			"label": "Supporting text",
+			"label": "Deck",
 			"default": "A small magazine keeps to a small shape. Every issue has the same six parts, in the same order.",
 			"multiline": true,
 			"sampleDefault": true
@@ -74,8 +75,8 @@
 				"icon": {
 					"type": "icon",
 					"label": "Icon",
-					"default": "",
-					"description": "Shown in place of the note’s number. Leave it empty to keep the number."
+					"default": "book-open",
+					"description": "Shown on notes without a picture when icons are selected under Note markers."
 				},
 				"image": {
 					"type": "image",
@@ -84,7 +85,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"description": "A 3:2 picture shown above the note’s title, in place of its number."
+					"description": "Picture above the note. Takes precedence over its icon."
 				},
 				"title": {
 					"type": "string",
@@ -102,7 +103,8 @@
 				"linkLabel": {
 					"type": "string",
 					"label": "Link label",
-					"default": ""
+					"default": "",
+					"maxLength": 96
 				},
 				"link": {
 					"type": "link",
@@ -116,7 +118,7 @@
 			"default": [
 				{
 					"id": "item-1",
-					"icon": "",
+					"icon": "book-open",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -131,7 +133,7 @@
 				},
 				{
 					"id": "item-2",
-					"icon": "",
+					"icon": "pencil",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -146,7 +148,7 @@
 				},
 				{
 					"id": "item-3",
-					"icon": "",
+					"icon": "book",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -161,7 +163,7 @@
 				},
 				{
 					"id": "item-4",
-					"icon": "",
+					"icon": "mail",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -176,7 +178,7 @@
 				},
 				{
 					"id": "item-5",
-					"icon": "",
+					"icon": "file-text",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -191,7 +193,7 @@
 				},
 				{
 					"id": "item-6",
-					"icon": "",
+					"icon": "clock",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -208,6 +210,70 @@
 			"max": 12,
 			"titleField": "title",
 			"sampleDefault": true
+		},
+		"markers": {
+			"type": "enum",
+			"label": "Note markers",
+			"default": "numbers",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Icons where there is no picture"
+				},
+				{
+					"value": "numbers",
+					"label": "Numbers only"
+				},
+				{
+					"value": "none",
+					"label": "No markers"
+				}
+			],
+			"group": "Layout"
+		},
+		"imageShape": {
+			"type": "enum",
+			"label": "Picture shape",
+			"default": "landscape",
+			"options": [
+				{
+					"value": "landscape",
+					"label": "Landscape (3:2)"
+				},
+				{
+					"value": "portrait",
+					"label": "Portrait (4:5)"
+				},
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "wide",
+					"label": "Wide (16:9)"
+				},
+				{
+					"value": "original",
+					"label": "Original proportions"
+				}
+			],
+			"group": "Media"
+		},
+		"showWholeImage": {
+			"type": "boolean",
+			"label": "Show whole pictures",
+			"default": false,
+			"group": "Media",
+			"description": "Keep all four edges inside each frame. Useful for book covers and diagrams.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "imageShape",
+						"equals": "original"
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -371,7 +437,7 @@
 		},
 		"lead": {
 			"nodeId": "lead",
-			"label": "Supporting text",
+			"label": "Deck",
 			"styleControls": [
 				"textStyle",
 				"color",
@@ -431,7 +497,12 @@
 			"nodeId": "cardImage",
 			"label": "Note picture",
 			"styleControls": [
-				"height"
+				"aspectRatio",
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			],
 			"list": "items"
 		},
@@ -443,6 +514,24 @@
 				"background",
 				"width",
 				"height"
+			],
+			"list": "items"
+		},
+		"link": {
+			"nodeId": "link",
+			"label": "Note link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Kicker",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		}
 	},
@@ -497,5 +586,170 @@
 				}
 			}
 		}
+	},
+	"shownWhen": {
+		"items.linkLabel": {
+			"has": [
+				"items.link"
+			]
+		}
+	},
+	"clippedPictures": [
+		"cardImage"
+	],
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"features",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"features__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"features__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"features__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"features__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"features__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead"
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "ul",
+						"classes": [
+							"features__grid"
+						],
+						"part": "grid",
+						"children": [
+							{
+								"tag": "li",
+								"classes": [
+									"features__card"
+								],
+								"part": "card",
+								"children": [
+									{
+										"tag": "h3",
+										"classes": [
+											"features__title"
+										],
+										"part": "cardTitle",
+										"rules": {
+											"base": {
+												"textStyle": "text.h3"
+											}
+										},
+										"text": {
+											"field": "title",
+											"itemHeading": true
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"features__text"
+										],
+										"part": "cardText",
+										"rules": {
+											"base": {
+												"textStyle": "text.body"
+											}
+										},
+										"text": {
+											"field": "description"
+										}
+									}
+								],
+								"each": "items"
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }

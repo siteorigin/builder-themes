@@ -25,7 +25,7 @@
 		"props": {
 			"image": {
 				"assetId": "@media:harbour-hero",
-				"alt": "A plumber tightening a copper joint"
+				"alt": "A plumber tightening the trap under a kitchen sink"
 			},
 			"services": [
 				{
@@ -34,7 +34,7 @@
 					"note": "Traced, repaired, tested",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/1"
 					},
 					"image": {
 						"assetId": null,
@@ -47,7 +47,7 @@
 					"note": "Cleared, and the cause explained",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/2"
 					},
 					"image": {
 						"assetId": null,
@@ -60,7 +60,7 @@
 					"note": "Repaired or replaced",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/3"
 					},
 					"image": {
 						"assetId": null,
@@ -73,7 +73,7 @@
 					"note": "Pipework and fitting",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/4"
 					},
 					"image": {
 						"assetId": null,
@@ -90,7 +90,7 @@
 		"props": {
 			"image": {
 				"assetId": "@media:harbour-hero",
-				"alt": "A plumber tightening a copper joint"
+				"alt": "A plumber tightening the trap under a kitchen sink"
 			},
 			"services": [
 				{
@@ -99,7 +99,7 @@
 					"note": "Traced, repaired, tested",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/1"
 					},
 					"image": {
 						"assetId": null,
@@ -112,7 +112,7 @@
 					"note": "Cleared, and the cause explained",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/2"
 					},
 					"image": {
 						"assetId": null,
@@ -125,7 +125,7 @@
 					"note": "Repaired or replaced",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/3"
 					},
 					"image": {
 						"assetId": null,
@@ -138,7 +138,7 @@
 					"note": "Pipework and fitting",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/4"
 					},
 					"image": {
 						"assetId": null,
@@ -155,7 +155,7 @@
 		"props": {
 			"image": {
 				"assetId": "@media:harbour-hero",
-				"alt": "A plumber tightening a copper joint"
+				"alt": "A plumber tightening the trap under a kitchen sink"
 			},
 			"services": [
 				{
@@ -164,7 +164,7 @@
 					"note": "Traced, repaired, tested",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/1"
 					},
 					"image": {
 						"assetId": null,
@@ -177,7 +177,7 @@
 					"note": "Cleared, and the cause explained",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/2"
 					},
 					"image": {
 						"assetId": null,
@@ -190,7 +190,7 @@
 					"note": "Repaired or replaced",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/3"
 					},
 					"image": {
 						"assetId": null,
@@ -203,7 +203,7 @@
 					"note": "Pipework and fitting",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/4"
 					},
 					"image": {
 						"assetId": null,
@@ -220,7 +220,7 @@
 		"props": {
 			"image": {
 				"assetId": "@media:harbour-hero",
-				"alt": "A plumber tightening a copper joint"
+				"alt": "A plumber tightening the trap under a kitchen sink"
 			},
 			"services": [
 				{
@@ -229,7 +229,7 @@
 					"note": "Traced, repaired, tested",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/1"
 					},
 					"image": {
 						"assetId": null,
@@ -242,7 +242,7 @@
 					"note": "Cleared, and the cause explained",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/2"
 					},
 					"image": {
 						"assetId": null,
@@ -255,7 +255,7 @@
 					"note": "Repaired or replaced",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/3"
 					},
 					"image": {
 						"assetId": null,
@@ -268,7 +268,7 @@
 					"note": "Pipework and fitting",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/4"
 					},
 					"image": {
 						"assetId": null,
@@ -285,7 +285,7 @@
 		"props": {
 			"image": {
 				"assetId": "@media:harbour-hero",
-				"alt": "A plumber tightening a copper joint"
+				"alt": "A plumber tightening the trap under a kitchen sink"
 			},
 			"services": [
 				{
@@ -294,7 +294,7 @@
 					"note": "Traced, repaired, tested",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/1"
 					},
 					"image": {
 						"assetId": null,
@@ -307,7 +307,7 @@
 					"note": "Cleared, and the cause explained",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/2"
 					},
 					"image": {
 						"assetId": null,
@@ -320,7 +320,7 @@
 					"note": "Repaired or replaced",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/3"
 					},
 					"image": {
 						"assetId": null,
@@ -333,7 +333,7 @@
 					"note": "Pipework and fitting",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/4"
 					},
 					"image": {
 						"assetId": null,
@@ -350,7 +350,7 @@
 		"props": {
 			"image": {
 				"assetId": "@media:harbour-hero",
-				"alt": "A plumber tightening a copper joint"
+				"alt": "A plumber tightening the trap under a kitchen sink"
 			},
 			"services": [
 				{
@@ -359,7 +359,7 @@
 					"note": "Traced, repaired, tested",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/1"
 					},
 					"image": {
 						"assetId": null,
@@ -372,7 +372,7 @@
 					"note": "Cleared, and the cause explained",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/2"
 					},
 					"image": {
 						"assetId": null,
@@ -385,7 +385,7 @@
 					"note": "Repaired or replaced",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/3"
 					},
 					"image": {
 						"assetId": null,
@@ -398,7 +398,7 @@
 					"note": "Pipework and fitting",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/4"
 					},
 					"image": {
 						"assetId": null,
@@ -420,11 +420,11 @@
 					"note": "Copper and plastic",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/1"
 					},
 					"image": {
 						"assetId": "@media:harbour-pipework",
-						"alt": "A finished job"
+						"alt": "Copper and plastic pipes clipped to a utility room wall"
 					}
 				},
 				{
@@ -433,11 +433,11 @@
 					"note": "Pipework and fitting",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/2"
 					},
 					"image": {
 						"assetId": "@media:harbour-bathroom",
-						"alt": "A finished job"
+						"alt": "A white basin and chrome tap beside a bath with pale grey tiles"
 					}
 				},
 				{
@@ -446,11 +446,11 @@
 					"note": "Repaired or replaced",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/3"
 					},
 					"image": {
 						"assetId": "@media:harbour-heater",
-						"alt": "A finished job"
+						"alt": "A hot water cylinder and insulated pipes fitted inside a cupboard"
 					}
 				},
 				{
@@ -459,11 +459,11 @@
 					"note": "Sinks and taps",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/4"
 					},
 					"image": {
 						"assetId": "@media:harbour-kitchen",
-						"alt": "A finished job"
+						"alt": "A mixer tap over a stainless steel sink set into a timber worktop"
 					}
 				}
 			]
@@ -476,7 +476,7 @@
 		"props": {
 			"image": {
 				"assetId": "@media:harbour-hero",
-				"alt": "A plumber tightening a copper joint"
+				"alt": "A plumber tightening the trap under a kitchen sink"
 			},
 			"services": [
 				{
@@ -499,7 +499,7 @@
 		"props": {
 			"image": {
 				"assetId": "@media:harbour-hero",
-				"alt": "A plumber tightening a copper joint"
+				"alt": "A plumber tightening the trap under a kitchen sink"
 			},
 			"services": [
 				{
@@ -508,7 +508,7 @@
 					"note": "Traced, repaired, tested",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/1"
 					},
 					"image": {
 						"assetId": null,
@@ -521,7 +521,7 @@
 					"note": "Cleared, and the cause explained",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/2"
 					},
 					"image": {
 						"assetId": null,
@@ -534,7 +534,7 @@
 					"note": "Repaired or replaced",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/3"
 					},
 					"image": {
 						"assetId": null,
@@ -547,7 +547,7 @@
 					"note": "Pipework and fitting",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/4"
 					},
 					"image": {
 						"assetId": null,
@@ -560,7 +560,7 @@
 					"note": "Sinks, dishwashers and washing machines connected",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/5"
 					},
 					"image": {
 						"assetId": null,
@@ -573,7 +573,7 @@
 					"note": "A look over the pipework",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/6"
 					},
 					"image": {
 						"assetId": null,
@@ -587,7 +587,7 @@
 		"props": {
 			"image": {
 				"assetId": "@media:harbour-hero",
-				"alt": "A plumber tightening a copper joint"
+				"alt": "A plumber tightening the trap under a kitchen sink"
 			},
 			"services": []
 		}
@@ -601,16 +601,16 @@
 			"primaryLabel": "Request a quote",
 			"primaryLink": {
 				"type": "url",
-				"target": "/contact/"
+				"target": "https://example.com/contact/"
 			},
 			"secondaryLabel": "See our services",
 			"secondaryLink": {
 				"type": "url",
-				"target": "/services/"
+				"target": "https://example.com/services/"
 			},
 			"image": {
 				"assetId": "@media:harbour-hero",
-				"alt": "A plumber tightening the trap under a sink"
+				"alt": "A plumber tightening the trap under a kitchen sink"
 			},
 			"services": [
 				{
@@ -618,7 +618,7 @@
 					"note": "Traced, repaired, tested",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/1"
 					},
 					"id": "item-1"
 				},
@@ -627,7 +627,7 @@
 					"note": "Cleared, and the cause explained",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/2"
 					},
 					"id": "item-2"
 				},
@@ -636,7 +636,7 @@
 					"note": "Repaired or replaced",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/3"
 					},
 					"id": "item-3"
 				},
@@ -645,7 +645,7 @@
 					"note": "Pipework and fitting",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/4"
 					},
 					"id": "item-4"
 				}
@@ -664,12 +664,12 @@
 			"primaryLabel": "Request a quote",
 			"primaryLink": {
 				"type": "url",
-				"target": "/contact/"
+				"target": "https://example.com/contact/"
 			},
 			"secondaryLabel": "See our services",
 			"secondaryLink": {
 				"type": "url",
-				"target": "/services/"
+				"target": "https://example.com/services/"
 			},
 			"services": [
 				{
@@ -677,7 +677,7 @@
 					"note": "Traced, repaired, tested",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/1"
 					},
 					"id": "item-1"
 				},
@@ -686,7 +686,7 @@
 					"note": "Cleared, and the cause explained",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/2"
 					},
 					"id": "item-2"
 				},
@@ -695,7 +695,7 @@
 					"note": "Repaired or replaced",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/3"
 					},
 					"id": "item-3"
 				},
@@ -704,7 +704,7 @@
 					"note": "Pipework and fitting",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/4"
 					},
 					"id": "item-4"
 				},
@@ -713,7 +713,7 @@
 					"note": "Sinks and washing machines",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/5"
 					},
 					"id": "item-5"
 				},
@@ -722,7 +722,7 @@
 					"note": "Checked in one visit",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/6"
 					},
 					"id": "item-6"
 				}
@@ -741,12 +741,12 @@
 			"primaryLabel": "Request a quote",
 			"primaryLink": {
 				"type": "url",
-				"target": "/contact/"
+				"target": "https://example.com/contact/"
 			},
 			"secondaryLabel": "See our services",
 			"secondaryLink": {
 				"type": "url",
-				"target": "/services/"
+				"target": "https://example.com/services/"
 			},
 			"image": {
 				"assetId": "@media:northwind-hero",
@@ -758,7 +758,7 @@
 					"note": "Heat pumps, boilers, air conditioning",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/1"
 					},
 					"id": "item-1"
 				},
@@ -767,7 +767,7 @@
 					"note": "No heat, a noise, a yearly check",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/2"
 					},
 					"id": "item-2"
 				},
@@ -776,7 +776,7 @@
 					"note": "What suits which home",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/3"
 					},
 					"id": "item-3"
 				}
@@ -795,11 +795,11 @@
 			"primaryLabel": "Request an appointment",
 			"primaryLink": {
 				"type": "url",
-				"target": "/contact/"
+				"target": "https://example.com/contact/"
 			},
 			"image": {
 				"assetId": "@media:paw-half",
-				"alt": "A cream dog with one half of its coat long and the other freshly trimmed"
+				"alt": "One side of a ginger dog’s face is neatly trimmed and the longer curls on the other side cover one eye"
 			},
 			"services": [
 				{
@@ -807,7 +807,7 @@
 					"note": "Baths, trims and tidy-ups",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/1"
 					},
 					"id": "item-1"
 				},
@@ -816,7 +816,7 @@
 					"note": "The salon and finished grooms",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/2"
 					},
 					"id": "item-2"
 				},
@@ -825,7 +825,7 @@
 					"note": "What people ask before they come",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/3"
 					},
 					"id": "item-3"
 				},
@@ -834,7 +834,7 @@
 					"note": "Three ways to groom",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/4"
 					},
 					"id": "item-4"
 				}
@@ -854,7 +854,7 @@
 			"primaryLabel": "Request a quote",
 			"primaryLink": {
 				"type": "url",
-				"target": "/contact/"
+				"target": "https://example.com/contact/"
 			},
 			"secondaryLabel": "",
 			"secondaryLink": {
@@ -872,7 +872,7 @@
 					"note": "Trips, flickers and sockets that have stopped working",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/1"
 					}
 				},
 				{
@@ -881,7 +881,7 @@
 					"note": "Replaced, tested and labelled",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/2"
 					}
 				},
 				{
@@ -890,7 +890,7 @@
 					"note": "Paths, walls and patios",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/3"
 					}
 				},
 				{
@@ -899,7 +899,7 @@
 					"note": "Power and data",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/4"
 					}
 				}
 			]
@@ -917,7 +917,7 @@
 			"primaryLabel": "Request a quote",
 			"primaryLink": {
 				"type": "url",
-				"target": "/contact/"
+				"target": "https://example.com/contact/"
 			},
 			"secondaryLabel": "",
 			"secondaryLink": {
@@ -935,7 +935,7 @@
 					"note": "Trips, flickers and sockets that have stopped working",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/1"
 					}
 				},
 				{
@@ -944,7 +944,7 @@
 					"note": "Replaced, tested and labelled",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/2"
 					}
 				},
 				{
@@ -953,7 +953,7 @@
 					"note": "Paths, walls and patios",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/3"
 					}
 				},
 				{
@@ -962,7 +962,7 @@
 					"note": "Power and data",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/4"
 					}
 				},
 				{
@@ -971,7 +971,7 @@
 					"note": "New circuits and controls",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/5"
 					}
 				},
 				{
@@ -980,7 +980,7 @@
 					"note": "Reports on old wiring",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/6"
 					}
 				}
 			]
@@ -999,7 +999,7 @@
 			"primaryLabel": "Request a quote",
 			"primaryLink": {
 				"type": "url",
-				"target": "/contact/"
+				"target": "https://example.com/contact/"
 			},
 			"secondaryLabel": "",
 			"secondaryLink": {
@@ -1017,7 +1017,7 @@
 					"note": "Oil, filters and checks",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/1"
 					}
 				},
 				{
@@ -1026,7 +1026,7 @@
 					"note": "Pads, discs and fluid",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/2"
 					}
 				},
 				{
@@ -1035,7 +1035,7 @@
 					"note": "Fitting and punctures",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/3"
 					}
 				},
 				{
@@ -1044,7 +1044,7 @@
 					"note": "Read, then checked",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/4"
 					}
 				},
 				{
@@ -1053,7 +1053,7 @@
 					"note": "Knocks and pulling",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/5"
 					}
 				},
 				{
@@ -1062,7 +1062,7 @@
 					"note": "Batteries and bulbs",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/6"
 					}
 				}
 			]
@@ -1080,7 +1080,7 @@
 			"primaryLabel": "Request a quote",
 			"primaryLink": {
 				"type": "url",
-				"target": "/contact/"
+				"target": "https://example.com/contact/"
 			},
 			"secondaryLabel": "",
 			"secondaryLink": {
@@ -1098,7 +1098,7 @@
 					"note": "Oil, filters and checks",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/1"
 					}
 				},
 				{
@@ -1107,7 +1107,7 @@
 					"note": "Pads, discs and fluid",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/2"
 					}
 				},
 				{
@@ -1116,7 +1116,7 @@
 					"note": "Fitting and punctures",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/3"
 					}
 				},
 				{
@@ -1125,7 +1125,7 @@
 					"note": "Read, then checked",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/4"
 					}
 				},
 				{
@@ -1134,7 +1134,7 @@
 					"note": "Knocks and pulling",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/5"
 					}
 				},
 				{
@@ -1143,7 +1143,7 @@
 					"note": "Batteries and bulbs",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/6"
 					}
 				}
 			]
@@ -1162,7 +1162,7 @@
 			"primaryLabel": "Request a quote",
 			"primaryLink": {
 				"type": "url",
-				"target": "/contact/"
+				"target": "https://example.com/contact/"
 			},
 			"secondaryLabel": "",
 			"secondaryLink": {
@@ -1171,7 +1171,7 @@
 			},
 			"image": {
 				"assetId": "@media:fieldline-seasons",
-				"alt": "One garden in four seasons"
+				"alt": "The same garden in winter frost, spring blossom, full summer leaf and autumn colour"
 			},
 			"services": [
 				{
@@ -1180,7 +1180,7 @@
 					"note": "Winter",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/1"
 					}
 				},
 				{
@@ -1189,7 +1189,7 @@
 					"note": "Spring",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/2"
 					}
 				},
 				{
@@ -1198,7 +1198,7 @@
 					"note": "Summer",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/3"
 					}
 				},
 				{
@@ -1207,7 +1207,7 @@
 					"note": "Autumn",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/4"
 					}
 				}
 			]
@@ -1225,7 +1225,7 @@
 			"primaryLabel": "Request a quote",
 			"primaryLink": {
 				"type": "url",
-				"target": "/contact/"
+				"target": "https://example.com/contact/"
 			},
 			"secondaryLabel": "",
 			"secondaryLink": {
@@ -1234,61 +1234,61 @@
 			},
 			"image": {
 				"assetId": "@media:fieldline-seasons",
-				"alt": "One garden in four seasons"
+				"alt": "The same garden in winter frost, spring blossom, full summer leaf and autumn colour"
 			},
 			"services": [
 				{
-					"id": "item-1",
-					"label": "Emergency fault finding",
-					"note": "Trips, flickers and sockets that have stopped working",
+					"id": "s1",
+					"label": "Hedge cutting and care",
+					"note": "Trimmed to the right height for the season",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/1"
 					}
 				},
 				{
-					"id": "item-2",
-					"label": "Consumer unit replacement",
-					"note": "Replaced, tested and labelled",
+					"id": "s2",
+					"label": "Garden maintenance",
+					"note": "A visit plan for beds, borders and lawns",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/2"
 					}
 				},
 				{
-					"id": "item-3",
-					"label": "Outdoor and garden lighting",
-					"note": "Paths, walls and patios",
+					"id": "s3",
+					"label": "Planting and aftercare",
+					"note": "From the first bulb to the watering plan",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/3"
 					}
 				},
 				{
-					"id": "item-4",
-					"label": "Shops and offices",
-					"note": "Power and data",
+					"id": "s4",
+					"label": "Paving and paths",
+					"note": "Steps, walls and repairs",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/4"
 					}
 				},
 				{
-					"id": "item-5",
-					"label": "Underfloor heating circuits",
-					"note": "New circuits and controls",
+					"id": "s5",
+					"label": "Lawn care",
+					"note": "Mowing, edging and turf",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/5"
 					}
 				},
 				{
-					"id": "item-6",
-					"label": "Testing",
-					"note": "Reports on old wiring",
+					"id": "s6",
+					"label": "Garden design",
+					"note": "A planting plan for the whole garden",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/6"
 					}
 				}
 			]
@@ -1307,7 +1307,7 @@
 			"primaryLabel": "Get a cleaning quote",
 			"primaryLink": {
 				"type": "url",
-				"target": "/contact/"
+				"target": "https://example.com/contact/"
 			},
 			"image": {
 				"assetId": "@media:clearday-wipe",
@@ -1320,7 +1320,7 @@
 					"note": "Houses and flats",
 					"link": {
 						"type": "url",
-						"target": "/home-cleaning/"
+						"target": "https://example.com/home-cleaning/"
 					}
 				},
 				{
@@ -1329,7 +1329,7 @@
 					"note": "Offices, shops and studios",
 					"link": {
 						"type": "url",
-						"target": "/commercial-cleaning/"
+						"target": "https://example.com/commercial-cleaning/"
 					}
 				},
 				{
@@ -1338,7 +1338,7 @@
 					"note": "One-off, regular or deep",
 					"link": {
 						"type": "url",
-						"target": "/service-options/"
+						"target": "https://example.com/service-options/"
 					}
 				}
 			]
@@ -1356,12 +1356,12 @@
 			"primaryLabel": "Get a cleaning quote",
 			"primaryLink": {
 				"type": "url",
-				"target": "/contact/"
+				"target": "https://example.com/contact/"
 			},
 			"secondaryLabel": "See our service areas",
 			"secondaryLink": {
 				"type": "url",
-				"target": "/service-areas/"
+				"target": "https://example.com/service-areas/"
 			},
 			"services": [
 				{
@@ -1370,7 +1370,7 @@
 					"note": "A one-off or regular clean",
 					"link": {
 						"type": "url",
-						"target": "/home-cleaning/"
+						"target": "https://example.com/home-cleaning/"
 					}
 				},
 				{
@@ -1379,7 +1379,7 @@
 					"note": "Empty rooms, ready for the next person",
 					"link": {
 						"type": "url",
-						"target": "/home-cleaning/"
+						"target": "https://example.com/home-cleaning/"
 					}
 				},
 				{
@@ -1388,7 +1388,7 @@
 					"note": "Desks, floors and kitchens",
 					"link": {
 						"type": "url",
-						"target": "/commercial-cleaning/"
+						"target": "https://example.com/commercial-cleaning/"
 					}
 				},
 				{
@@ -1397,7 +1397,7 @@
 					"note": "Before or after you open",
 					"link": {
 						"type": "url",
-						"target": "/commercial-cleaning/"
+						"target": "https://example.com/commercial-cleaning/"
 					}
 				},
 				{
@@ -1406,7 +1406,7 @@
 					"note": "Stairs, halls and entrances",
 					"link": {
 						"type": "url",
-						"target": "/commercial-cleaning/"
+						"target": "https://example.com/commercial-cleaning/"
 					}
 				},
 				{
@@ -1415,7 +1415,7 @@
 					"note": "Oven, grout and skirting boards",
 					"link": {
 						"type": "url",
-						"target": "/service-options/"
+						"target": "https://example.com/service-options/"
 					}
 				}
 			]
@@ -1433,7 +1433,7 @@
 			"primaryLabel": "Request a quote",
 			"primaryLink": {
 				"type": "url",
-				"target": "/contact/"
+				"target": "https://example.com/contact/"
 			},
 			"secondaryLabel": "",
 			"secondaryLink": {
@@ -1451,7 +1451,7 @@
 					"note": "Trips, flickers and sockets that have stopped working",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/1"
 					}
 				},
 				{
@@ -1460,7 +1460,7 @@
 					"note": "Replaced, tested and labelled",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/2"
 					}
 				},
 				{
@@ -1469,7 +1469,7 @@
 					"note": "Paths, walls and patios",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/3"
 					}
 				},
 				{
@@ -1478,7 +1478,7 @@
 					"note": "Power and data",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/4"
 					}
 				}
 			]
@@ -1503,7 +1503,7 @@
 			"primaryLabel": "Request a quote",
 			"primaryLink": {
 				"type": "url",
-				"target": "/contact/"
+				"target": "https://example.com/contact/"
 			},
 			"secondaryLabel": "",
 			"secondaryLink": {
@@ -1521,7 +1521,7 @@
 					"note": "Trips, flickers and sockets that have stopped working",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/1"
 					}
 				},
 				{
@@ -1530,7 +1530,7 @@
 					"note": "Replaced, tested and labelled",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/2"
 					}
 				},
 				{
@@ -1539,7 +1539,7 @@
 					"note": "Paths, walls and patios",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/3"
 					}
 				},
 				{
@@ -1548,7 +1548,7 @@
 					"note": "Power and data",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/4"
 					}
 				}
 			]
@@ -1573,16 +1573,16 @@
 			"primaryLabel": "Request a quote",
 			"primaryLink": {
 				"type": "url",
-				"target": "/contact/"
+				"target": "https://example.com/contact/"
 			},
 			"secondaryLabel": "See our services",
 			"secondaryLink": {
 				"type": "url",
-				"target": "/services/"
+				"target": "https://example.com/services/"
 			},
 			"image": {
 				"assetId": "@media:harbour-hero",
-				"alt": "A plumber tightening the trap under a sink"
+				"alt": "A plumber tightening the trap under a kitchen sink"
 			},
 			"services": [
 				{
@@ -1590,7 +1590,7 @@
 					"note": "Traced, repaired, tested",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/1"
 					},
 					"id": "item-1"
 				},
@@ -1599,7 +1599,7 @@
 					"note": "Cleared, and the cause explained",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/2"
 					},
 					"id": "item-2"
 				},
@@ -1608,7 +1608,7 @@
 					"note": "Repaired or replaced",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/3"
 					},
 					"id": "item-3"
 				},
@@ -1617,7 +1617,7 @@
 					"note": "Pipework and fitting",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/4"
 					},
 					"id": "item-4"
 				}
@@ -1643,16 +1643,16 @@
 			"primaryLabel": "Request a quote",
 			"primaryLink": {
 				"type": "url",
-				"target": "/contact/"
+				"target": "https://example.com/contact/"
 			},
 			"secondaryLabel": "See our services",
 			"secondaryLink": {
 				"type": "url",
-				"target": "/services/"
+				"target": "https://example.com/services/"
 			},
 			"image": {
 				"assetId": "@media:harbour-hero",
-				"alt": "A plumber tightening the trap under a sink"
+				"alt": "A plumber tightening the trap under a kitchen sink"
 			},
 			"services": [
 				{
@@ -1660,7 +1660,7 @@
 					"note": "Traced, repaired, tested",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/1"
 					},
 					"id": "item-1"
 				},
@@ -1669,7 +1669,7 @@
 					"note": "Cleared, and the cause explained",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/2"
 					},
 					"id": "item-2"
 				},
@@ -1678,7 +1678,7 @@
 					"note": "Repaired or replaced",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/3"
 					},
 					"id": "item-3"
 				},
@@ -1687,7 +1687,7 @@
 					"note": "Pipework and fitting",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/4"
 					},
 					"id": "item-4"
 				}
@@ -1731,7 +1731,7 @@
 					"note": "Oil, filters and checks",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/1"
 					}
 				},
 				{
@@ -1740,7 +1740,7 @@
 					"note": "Pads, discs and fluid",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/2"
 					}
 				},
 				{
@@ -1749,7 +1749,7 @@
 					"note": "Fitting and punctures",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/3"
 					}
 				},
 				{
@@ -1758,7 +1758,7 @@
 					"note": "Read, then checked",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/4"
 					}
 				},
 				{
@@ -1767,7 +1767,7 @@
 					"note": "Knocks and pulling",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/5"
 					}
 				},
 				{
@@ -1776,7 +1776,7 @@
 					"note": "Batteries and bulbs",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/6"
 					}
 				}
 			]
@@ -1801,7 +1801,7 @@
 			"primaryLabel": "Request a quote",
 			"primaryLink": {
 				"type": "url",
-				"target": "/contact/"
+				"target": "https://example.com/contact/"
 			},
 			"secondaryLabel": "",
 			"secondaryLink": {
@@ -1819,7 +1819,7 @@
 					"note": "Trips, flickers and sockets that have stopped working",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/1"
 					}
 				},
 				{
@@ -1828,7 +1828,7 @@
 					"note": "Replaced, tested and labelled",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/2"
 					}
 				},
 				{
@@ -1837,7 +1837,7 @@
 					"note": "Paths, walls and patios",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/3"
 					}
 				},
 				{
@@ -1846,7 +1846,7 @@
 					"note": "Power and data",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/4"
 					}
 				}
 			]
@@ -1864,7 +1864,7 @@
 			"primaryLabel": "Request a quote",
 			"primaryLink": {
 				"type": "url",
-				"target": "/contact/"
+				"target": "https://example.com/contact/"
 			},
 			"secondaryLabel": "",
 			"secondaryLink": {
@@ -1882,7 +1882,7 @@
 					"note": "Trips, flickers and sockets that have stopped working",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/1"
 					}
 				},
 				{
@@ -1891,7 +1891,7 @@
 					"note": "Replaced, tested and labelled",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/2"
 					}
 				},
 				{
@@ -1900,7 +1900,7 @@
 					"note": "Paths, walls and patios",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/3"
 					}
 				},
 				{
@@ -1909,7 +1909,7 @@
 					"note": "Power and data",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/4"
 					}
 				},
 				{
@@ -1918,7 +1918,7 @@
 					"note": "New circuits and controls",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/5"
 					}
 				},
 				{
@@ -1927,7 +1927,7 @@
 					"note": "Reports on old wiring",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/6"
 					}
 				}
 			]
@@ -1945,7 +1945,7 @@
 			"primaryLabel": "Request a quote",
 			"primaryLink": {
 				"type": "url",
-				"target": "/contact/"
+				"target": "https://example.com/contact/"
 			},
 			"secondaryLabel": "",
 			"secondaryLink": {
@@ -1963,7 +1963,7 @@
 					"note": "Trips, flickers and sockets that have stopped working",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/1"
 					}
 				},
 				{
@@ -1972,7 +1972,7 @@
 					"note": "Replaced, tested and labelled",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/2"
 					}
 				},
 				{
@@ -1981,7 +1981,7 @@
 					"note": "Paths, walls and patios",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/3"
 					}
 				},
 				{
@@ -1990,7 +1990,7 @@
 					"note": "Power and data",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/4"
 					}
 				}
 			]
@@ -2015,7 +2015,7 @@
 			"primaryLabel": "Request a quote",
 			"primaryLink": {
 				"type": "url",
-				"target": "/contact/"
+				"target": "https://example.com/contact/"
 			},
 			"secondaryLabel": "",
 			"secondaryLink": {
@@ -2033,7 +2033,7 @@
 					"note": "Trips, flickers and sockets that have stopped working",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/1"
 					}
 				},
 				{
@@ -2042,7 +2042,7 @@
 					"note": "Replaced, tested and labelled",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/2"
 					}
 				},
 				{
@@ -2051,7 +2051,7 @@
 					"note": "Paths, walls and patios",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/3"
 					}
 				},
 				{
@@ -2060,7 +2060,7 @@
 					"note": "Power and data",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/4"
 					}
 				}
 			]
@@ -2085,7 +2085,7 @@
 			"primaryLabel": "Request a quote",
 			"primaryLink": {
 				"type": "url",
-				"target": "/contact/"
+				"target": "https://example.com/contact/"
 			},
 			"secondaryLabel": "",
 			"secondaryLink": {
@@ -2103,7 +2103,7 @@
 					"note": "Trips, flickers and sockets that have stopped working",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/1"
 					}
 				},
 				{
@@ -2112,7 +2112,7 @@
 					"note": "Replaced, tested and labelled",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/2"
 					}
 				},
 				{
@@ -2121,7 +2121,7 @@
 					"note": "Paths, walls and patios",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/3"
 					}
 				},
 				{
@@ -2130,7 +2130,7 @@
 					"note": "Power and data",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/4"
 					}
 				}
 			]
@@ -2148,7 +2148,7 @@
 			"primaryLabel": "Request a quote",
 			"primaryLink": {
 				"type": "url",
-				"target": "/contact/"
+				"target": "https://example.com/contact/"
 			},
 			"secondaryLabel": "",
 			"secondaryLink": {
@@ -2166,7 +2166,7 @@
 					"note": "Trips, flickers and sockets that have stopped working",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/1"
 					}
 				},
 				{
@@ -2175,7 +2175,7 @@
 					"note": "Replaced, tested and labelled",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/2"
 					}
 				},
 				{
@@ -2184,7 +2184,7 @@
 					"note": "Paths, walls and patios",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/3"
 					}
 				},
 				{
@@ -2193,7 +2193,7 @@
 					"note": "Power and data",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/4"
 					}
 				},
 				{
@@ -2202,7 +2202,7 @@
 					"note": "New circuits and controls",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/5"
 					}
 				},
 				{
@@ -2211,7 +2211,7 @@
 					"note": "Reports on old wiring",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/6"
 					}
 				}
 			]
@@ -2229,7 +2229,7 @@
 			"primaryLabel": "Request a quote",
 			"primaryLink": {
 				"type": "url",
-				"target": "/contact/"
+				"target": "https://example.com/contact/"
 			},
 			"secondaryLabel": "",
 			"secondaryLink": {
@@ -2247,7 +2247,7 @@
 					"note": "Trips, flickers and sockets that have stopped working",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/1"
 					}
 				},
 				{
@@ -2256,7 +2256,7 @@
 					"note": "Replaced, tested and labelled",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/2"
 					}
 				},
 				{
@@ -2265,7 +2265,7 @@
 					"note": "Paths, walls and patios",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/3"
 					}
 				},
 				{
@@ -2274,7 +2274,7 @@
 					"note": "Power and data",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/4"
 					}
 				}
 			]
@@ -2299,7 +2299,7 @@
 			"primaryLabel": "Request a quote",
 			"primaryLink": {
 				"type": "url",
-				"target": "/contact/"
+				"target": "https://example.com/contact/"
 			},
 			"secondaryLabel": "",
 			"secondaryLink": {
@@ -2317,7 +2317,7 @@
 					"note": "Trips, flickers and sockets that have stopped working",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/1"
 					}
 				},
 				{
@@ -2326,7 +2326,7 @@
 					"note": "Replaced, tested and labelled",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/2"
 					}
 				},
 				{
@@ -2335,7 +2335,7 @@
 					"note": "Paths, walls and patios",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/3"
 					}
 				},
 				{
@@ -2344,7 +2344,7 @@
 					"note": "Power and data",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/4"
 					}
 				}
 			]
@@ -2369,7 +2369,7 @@
 			"primaryLabel": "Request a quote",
 			"primaryLink": {
 				"type": "url",
-				"target": "/contact/"
+				"target": "https://example.com/contact/"
 			},
 			"secondaryLabel": "",
 			"secondaryLink": {
@@ -2387,7 +2387,7 @@
 					"note": "Trips, flickers and sockets that have stopped working",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/1"
 					}
 				},
 				{
@@ -2396,7 +2396,7 @@
 					"note": "Replaced, tested and labelled",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/2"
 					}
 				},
 				{
@@ -2405,7 +2405,7 @@
 					"note": "Paths, walls and patios",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/3"
 					}
 				},
 				{
@@ -2414,7 +2414,7 @@
 					"note": "Power and data",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/4"
 					}
 				}
 			]
@@ -2439,7 +2439,7 @@
 			"primaryLabel": "Request a quote",
 			"primaryLink": {
 				"type": "url",
-				"target": "/contact/"
+				"target": "https://example.com/contact/"
 			},
 			"secondaryLabel": "",
 			"secondaryLink": {
@@ -2457,7 +2457,7 @@
 					"note": "Trips, flickers and sockets that have stopped working",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/1"
 					}
 				},
 				{
@@ -2466,7 +2466,7 @@
 					"note": "Replaced, tested and labelled",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/2"
 					}
 				},
 				{
@@ -2475,7 +2475,7 @@
 					"note": "Paths, walls and patios",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/3"
 					}
 				},
 				{
@@ -2484,7 +2484,7 @@
 					"note": "Power and data",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/4"
 					}
 				}
 			]
@@ -2504,7 +2504,7 @@
 		"props": {
 			"image": {
 				"assetId": "@media:harbour-hero",
-				"alt": "A plumber tightening a copper joint"
+				"alt": "A plumber tightening the trap under a kitchen sink"
 			},
 			"services": [
 				{
@@ -2513,7 +2513,7 @@
 					"note": "Traced, repaired, tested",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/1"
 					},
 					"image": {
 						"assetId": null,
@@ -2526,7 +2526,7 @@
 					"note": "Cleared, and the cause explained",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/2"
 					},
 					"image": {
 						"assetId": null,
@@ -2539,7 +2539,7 @@
 					"note": "Repaired or replaced",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/3"
 					},
 					"image": {
 						"assetId": null,
@@ -2552,7 +2552,7 @@
 					"note": "Pipework and fitting",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/4"
 					},
 					"image": {
 						"assetId": null,
@@ -2576,7 +2576,7 @@
 		"props": {
 			"image": {
 				"assetId": "@media:harbour-hero",
-				"alt": "A plumber tightening a copper joint"
+				"alt": "A plumber tightening the trap under a kitchen sink"
 			},
 			"services": [
 				{
@@ -2585,7 +2585,7 @@
 					"note": "Traced, repaired, tested",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/1"
 					},
 					"image": {
 						"assetId": null,
@@ -2598,7 +2598,7 @@
 					"note": "Cleared, and the cause explained",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/2"
 					},
 					"image": {
 						"assetId": null,
@@ -2611,7 +2611,7 @@
 					"note": "Repaired or replaced",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/3"
 					},
 					"image": {
 						"assetId": null,
@@ -2624,7 +2624,7 @@
 					"note": "Pipework and fitting",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/4"
 					},
 					"image": {
 						"assetId": null,
@@ -2653,7 +2653,7 @@
 			"primaryLabel": "Request a quote",
 			"primaryLink": {
 				"type": "url",
-				"target": "/contact/"
+				"target": "https://example.com/contact/"
 			},
 			"secondaryLabel": "",
 			"secondaryLink": {
@@ -2666,39 +2666,39 @@
 			},
 			"services": [
 				{
-					"id": "item-1",
-					"label": "Emergency fault finding",
-					"note": "Trips, flickers and sockets that have stopped working",
+					"id": "s1",
+					"label": "Heating",
+					"note": "New boilers and heat pumps",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/1"
 					}
 				},
 				{
-					"id": "item-2",
-					"label": "Consumer unit replacement",
-					"note": "Replaced, tested and labelled",
+					"id": "s2",
+					"label": "Cooling",
+					"note": "Air conditioning for a room or the whole home",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/2"
 					}
 				},
 				{
-					"id": "item-3",
-					"label": "Outdoor and garden lighting",
-					"note": "Paths, walls and patios",
+					"id": "s3",
+					"label": "Repairs",
+					"note": "Tell us what has changed",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/3"
 					}
 				},
 				{
-					"id": "item-4",
-					"label": "Shops and offices",
-					"note": "Power and data",
+					"id": "s4",
+					"label": "Maintenance",
+					"note": "Checks and cleaning",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/4"
 					}
 				}
 			]
@@ -2716,7 +2716,7 @@
 			"primaryLabel": "Request a quote",
 			"primaryLink": {
 				"type": "url",
-				"target": "/contact/"
+				"target": "https://example.com/contact/"
 			},
 			"secondaryLabel": "",
 			"secondaryLink": {
@@ -2729,39 +2729,39 @@
 			},
 			"services": [
 				{
-					"id": "item-1",
-					"label": "Emergency fault finding",
-					"note": "Trips, flickers and sockets that have stopped working",
+					"id": "s1",
+					"label": "Heating",
+					"note": "New boilers and heat pumps",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/1"
 					}
 				},
 				{
-					"id": "item-2",
-					"label": "Consumer unit replacement",
-					"note": "Replaced, tested and labelled",
+					"id": "s2",
+					"label": "Cooling",
+					"note": "Air conditioning for a room or the whole home",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/2"
 					}
 				},
 				{
-					"id": "item-3",
-					"label": "Outdoor and garden lighting",
-					"note": "Paths, walls and patios",
+					"id": "s3",
+					"label": "Repairs",
+					"note": "Tell us what has changed",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/3"
 					}
 				},
 				{
-					"id": "item-4",
-					"label": "Shops and offices",
-					"note": "Power and data",
+					"id": "s4",
+					"label": "Maintenance",
+					"note": "Checks and cleaning",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/4"
 					}
 				}
 			]
@@ -2779,7 +2779,7 @@
 			"primaryLabel": "Request a quote",
 			"primaryLink": {
 				"type": "url",
-				"target": "/contact/"
+				"target": "https://example.com/contact/"
 			},
 			"secondaryLabel": "",
 			"secondaryLink": {
@@ -2792,39 +2792,39 @@
 			},
 			"services": [
 				{
-					"id": "item-1",
-					"label": "Emergency fault finding",
-					"note": "Trips, flickers and sockets that have stopped working",
+					"id": "s1",
+					"label": "Heating",
+					"note": "New boilers and heat pumps",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/1"
 					}
 				},
 				{
-					"id": "item-2",
-					"label": "Consumer unit replacement",
-					"note": "Replaced, tested and labelled",
+					"id": "s2",
+					"label": "Cooling",
+					"note": "Air conditioning for a room or the whole home",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/2"
 					}
 				},
 				{
-					"id": "item-3",
-					"label": "Outdoor and garden lighting",
-					"note": "Paths, walls and patios",
+					"id": "s3",
+					"label": "Repairs",
+					"note": "Tell us what has changed",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/3"
 					}
 				},
 				{
-					"id": "item-4",
-					"label": "Shops and offices",
-					"note": "Power and data",
+					"id": "s4",
+					"label": "Maintenance",
+					"note": "Checks and cleaning",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/4"
 					}
 				}
 			]
@@ -2849,7 +2849,7 @@
 			"primaryLabel": "Request a quote",
 			"primaryLink": {
 				"type": "url",
-				"target": "/contact/"
+				"target": "https://example.com/contact/"
 			},
 			"secondaryLabel": "",
 			"secondaryLink": {
@@ -2862,39 +2862,39 @@
 			},
 			"services": [
 				{
-					"id": "item-1",
-					"label": "Emergency fault finding",
-					"note": "Trips, flickers and sockets that have stopped working",
+					"id": "s1",
+					"label": "Heating",
+					"note": "New boilers and heat pumps",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/1"
 					}
 				},
 				{
-					"id": "item-2",
-					"label": "Consumer unit replacement",
-					"note": "Replaced, tested and labelled",
+					"id": "s2",
+					"label": "Cooling",
+					"note": "Air conditioning for a room or the whole home",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/2"
 					}
 				},
 				{
-					"id": "item-3",
-					"label": "Outdoor and garden lighting",
-					"note": "Paths, walls and patios",
+					"id": "s3",
+					"label": "Repairs",
+					"note": "Tell us what has changed",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/3"
 					}
 				},
 				{
-					"id": "item-4",
-					"label": "Shops and offices",
-					"note": "Power and data",
+					"id": "s4",
+					"label": "Maintenance",
+					"note": "Checks and cleaning",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/4"
 					}
 				}
 			]
@@ -2919,7 +2919,7 @@
 			"primaryLabel": "Request a quote",
 			"primaryLink": {
 				"type": "url",
-				"target": "/contact/"
+				"target": "https://example.com/contact/"
 			},
 			"secondaryLabel": "",
 			"secondaryLink": {
@@ -2928,39 +2928,39 @@
 			},
 			"services": [
 				{
-					"id": "item-1",
-					"label": "Emergency fault finding",
-					"note": "Trips, flickers and sockets that have stopped working",
+					"id": "s1",
+					"label": "Heating",
+					"note": "New boilers and heat pumps",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/1"
 					}
 				},
 				{
-					"id": "item-2",
-					"label": "Consumer unit replacement",
-					"note": "Replaced, tested and labelled",
+					"id": "s2",
+					"label": "Cooling",
+					"note": "Air conditioning for a room or the whole home",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/2"
 					}
 				},
 				{
-					"id": "item-3",
-					"label": "Outdoor and garden lighting",
-					"note": "Paths, walls and patios",
+					"id": "s3",
+					"label": "Repairs",
+					"note": "Tell us what has changed",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/3"
 					}
 				},
 				{
-					"id": "item-4",
-					"label": "Shops and offices",
-					"note": "Power and data",
+					"id": "s4",
+					"label": "Maintenance",
+					"note": "Checks and cleaning",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/4"
 					}
 				}
 			]
@@ -2978,7 +2978,7 @@
 			"primaryLabel": "Request a quote",
 			"primaryLink": {
 				"type": "url",
-				"target": "/contact/"
+				"target": "https://example.com/contact/"
 			},
 			"secondaryLabel": "",
 			"secondaryLink": {
@@ -2987,25 +2987,25 @@
 			},
 			"image": {
 				"assetId": "@media:westside-under",
-				"alt": "A car from underneath"
+				"alt": "A car from below, with four wheels, the gearbox and exhaust visible"
 			},
 			"services": [
-				{
-					"id": "item-1",
-					"label": "Servicing",
-					"note": "Oil, filters and checks",
-					"link": {
-						"type": "url",
-						"target": "/services/"
-					}
-				},
 				{
 					"id": "item-2",
 					"label": "Brakes",
 					"note": "Pads, discs and fluid",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/1"
+					}
+				},
+				{
+					"id": "item-1",
+					"label": "Servicing",
+					"note": "Oil, filters and checks",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/2"
 					}
 				},
 				{
@@ -3014,7 +3014,7 @@
 					"note": "Fitting and punctures",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/3"
 					}
 				},
 				{
@@ -3023,7 +3023,7 @@
 					"note": "Read, then checked",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/4"
 					}
 				},
 				{
@@ -3032,7 +3032,7 @@
 					"note": "Knocks and pulling",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/5"
 					}
 				},
 				{
@@ -3041,7 +3041,7 @@
 					"note": "Batteries and bulbs",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/6"
 					}
 				}
 			]
@@ -3059,7 +3059,7 @@
 			"primaryLabel": "Request a quote",
 			"primaryLink": {
 				"type": "url",
-				"target": "/contact/"
+				"target": "https://example.com/contact/"
 			},
 			"secondaryLabel": "",
 			"secondaryLink": {
@@ -3068,25 +3068,25 @@
 			},
 			"image": {
 				"assetId": "@media:westside-under",
-				"alt": "A car from underneath"
+				"alt": "A car from below, with four wheels, the gearbox and exhaust visible"
 			},
 			"services": [
 				{
-					"id": "item-1",
-					"label": "Yearly servicing and checks",
-					"note": "Oil, filters and checks",
-					"link": {
-						"type": "url",
-						"target": "/services/"
-					}
-				},
-				{
 					"id": "item-2",
-					"label": "Brakes",
+					"label": "Brake checks and repairs",
 					"note": "Pads, discs and fluid",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/1"
+					}
+				},
+				{
+					"id": "item-1",
+					"label": "Servicing",
+					"note": "Oil, filters and checks",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/2"
 					}
 				},
 				{
@@ -3095,7 +3095,7 @@
 					"note": "Fitting and punctures",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/3"
 					}
 				},
 				{
@@ -3104,7 +3104,7 @@
 					"note": "Read, then checked",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/4"
 					}
 				},
 				{
@@ -3113,7 +3113,7 @@
 					"note": "Knocks and pulling",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/5"
 					}
 				},
 				{
@@ -3122,7 +3122,7 @@
 					"note": "Batteries and bulbs",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/6"
 					}
 				}
 			]
@@ -3140,7 +3140,7 @@
 			"primaryLabel": "Request a quote",
 			"primaryLink": {
 				"type": "url",
-				"target": "/contact/"
+				"target": "https://example.com/contact/"
 			},
 			"secondaryLabel": "",
 			"secondaryLink": {
@@ -3149,21 +3149,21 @@
 			},
 			"services": [
 				{
-					"id": "item-1",
-					"label": "Servicing",
-					"note": "Oil, filters and checks",
-					"link": {
-						"type": "url",
-						"target": "/services/"
-					}
-				},
-				{
 					"id": "item-2",
 					"label": "Brakes",
 					"note": "Pads, discs and fluid",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/1"
+					}
+				},
+				{
+					"id": "item-1",
+					"label": "Servicing",
+					"note": "Oil, filters and checks",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/2"
 					}
 				},
 				{
@@ -3172,7 +3172,7 @@
 					"note": "Fitting and punctures",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/3"
 					}
 				},
 				{
@@ -3181,7 +3181,7 @@
 					"note": "Read, then checked",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/4"
 					}
 				},
 				{
@@ -3190,7 +3190,7 @@
 					"note": "Knocks and pulling",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/5"
 					}
 				},
 				{
@@ -3199,7 +3199,7 @@
 					"note": "Batteries and bulbs",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/6"
 					}
 				}
 			]
@@ -3217,7 +3217,7 @@
 			"primaryLabel": "Request a quote",
 			"primaryLink": {
 				"type": "url",
-				"target": "/contact/"
+				"target": "https://example.com/contact/"
 			},
 			"secondaryLabel": "",
 			"secondaryLink": {
@@ -3226,25 +3226,25 @@
 			},
 			"image": {
 				"assetId": "@media:westside-under",
-				"alt": "A car from underneath"
+				"alt": "A car from below, with four wheels, the gearbox and exhaust visible"
 			},
 			"services": [
-				{
-					"id": "item-1",
-					"label": "Servicing",
-					"note": "Oil, filters and checks",
-					"link": {
-						"type": "url",
-						"target": "/services/"
-					}
-				},
 				{
 					"id": "item-2",
 					"label": "Brakes",
 					"note": "Pads, discs and fluid",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/1"
+					}
+				},
+				{
+					"id": "item-1",
+					"label": "Servicing",
+					"note": "Oil, filters and checks",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/2"
 					}
 				},
 				{
@@ -3253,7 +3253,7 @@
 					"note": "Fitting and punctures",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/3"
 					}
 				},
 				{
@@ -3262,7 +3262,7 @@
 					"note": "Read, then checked",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/4"
 					}
 				},
 				{
@@ -3271,7 +3271,7 @@
 					"note": "Knocks and pulling",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/5"
 					}
 				},
 				{
@@ -3280,7 +3280,7 @@
 					"note": "Batteries and bulbs",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/6"
 					}
 				}
 			]
@@ -3305,7 +3305,7 @@
 			"primaryLabel": "Request a quote",
 			"primaryLink": {
 				"type": "url",
-				"target": "/contact/"
+				"target": "https://example.com/contact/"
 			},
 			"secondaryLabel": "",
 			"secondaryLink": {
@@ -3314,25 +3314,25 @@
 			},
 			"image": {
 				"assetId": "@media:westside-under",
-				"alt": "A car from underneath"
+				"alt": "A car from below, with four wheels, the gearbox and exhaust visible"
 			},
 			"services": [
-				{
-					"id": "item-1",
-					"label": "Servicing",
-					"note": "Oil, filters and checks",
-					"link": {
-						"type": "url",
-						"target": "/services/"
-					}
-				},
 				{
 					"id": "item-2",
 					"label": "Brakes",
 					"note": "Pads, discs and fluid",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/1"
+					}
+				},
+				{
+					"id": "item-1",
+					"label": "Servicing",
+					"note": "Oil, filters and checks",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/2"
 					}
 				},
 				{
@@ -3341,7 +3341,7 @@
 					"note": "Fitting and punctures",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/3"
 					}
 				},
 				{
@@ -3350,7 +3350,7 @@
 					"note": "Read, then checked",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/4"
 					}
 				},
 				{
@@ -3359,7 +3359,7 @@
 					"note": "Knocks and pulling",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/5"
 					}
 				},
 				{
@@ -3368,7 +3368,7 @@
 					"note": "Batteries and bulbs",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/6"
 					}
 				}
 			]
@@ -3392,7 +3392,7 @@
 			"primaryLabel": "Request a quote",
 			"primaryLink": {
 				"type": "url",
-				"target": "/contact/"
+				"target": "https://example.com/contact/"
 			},
 			"secondaryLabel": "",
 			"secondaryLink": {
@@ -3405,30 +3405,30 @@
 			},
 			"services": [
 				{
-					"id": "item-1",
-					"label": "Servicing",
-					"note": "Oil, filters and checks",
+					"id": "s1",
+					"label": "Home cleaning",
+					"note": "Regular visits",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/1"
 					}
 				},
 				{
-					"id": "item-2",
-					"label": "Brakes",
-					"note": "Pads, discs and fluid",
+					"id": "s2",
+					"label": "Workplaces",
+					"note": "Shops and offices",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/2"
 					}
 				},
 				{
-					"id": "item-3",
-					"label": "Tyres",
-					"note": "Fitting and punctures",
+					"id": "s3",
+					"label": "One-off cleans",
+					"note": "Before moving in",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/3"
 					}
 				}
 			]
@@ -3440,12 +3440,12 @@
 	"swept-long": {
 		"props": {
 			"eyebrow": "",
-			"heading": "Servicing, repairs and upkeep for homes and workplaces",
+			"heading": "Regular and one-off cleaning for homes and small workplaces in Brookfield",
 			"lead": "What we agree with you before we start, and what we leave behind when we have finished the work.",
 			"primaryLabel": "Request a quote",
 			"primaryLink": {
 				"type": "url",
-				"target": "/contact/"
+				"target": "https://example.com/contact/"
 			},
 			"secondaryLabel": "",
 			"secondaryLink": {
@@ -3458,30 +3458,30 @@
 			},
 			"services": [
 				{
-					"id": "item-1",
-					"label": "Servicing",
-					"note": "Oil, filters and checks",
+					"id": "s1",
+					"label": "Home cleaning",
+					"note": "Regular visits",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/1"
 					}
 				},
 				{
-					"id": "item-2",
-					"label": "Brakes",
-					"note": "Pads, discs and fluid",
+					"id": "s2",
+					"label": "Workplaces",
+					"note": "Shops and offices",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/2"
 					}
 				},
 				{
-					"id": "item-3",
-					"label": "Tyres",
-					"note": "Fitting and punctures",
+					"id": "s3",
+					"label": "One-off cleans",
+					"note": "Before moving in",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/3"
 					}
 				}
 			]
@@ -3498,7 +3498,7 @@
 			"primaryLabel": "Request a quote",
 			"primaryLink": {
 				"type": "url",
-				"target": "/contact/"
+				"target": "https://example.com/contact/"
 			},
 			"secondaryLabel": "",
 			"secondaryLink": {
@@ -3508,30 +3508,30 @@
 			"image": null,
 			"services": [
 				{
-					"id": "item-1",
-					"label": "Servicing",
-					"note": "Oil, filters and checks",
+					"id": "s1",
+					"label": "Home cleaning",
+					"note": "Regular visits",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/1"
 					}
 				},
 				{
-					"id": "item-2",
-					"label": "Brakes",
-					"note": "Pads, discs and fluid",
+					"id": "s2",
+					"label": "Workplaces",
+					"note": "Shops and offices",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/2"
 					}
 				},
 				{
-					"id": "item-3",
-					"label": "Tyres",
-					"note": "Fitting and punctures",
+					"id": "s3",
+					"label": "One-off cleans",
+					"note": "Before moving in",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/3"
 					}
 				}
 			]
@@ -3548,7 +3548,7 @@
 			"primaryLabel": "Request a quote",
 			"primaryLink": {
 				"type": "url",
-				"target": "/contact/"
+				"target": "https://example.com/contact/"
 			},
 			"secondaryLabel": "",
 			"secondaryLink": {
@@ -3561,30 +3561,30 @@
 			},
 			"services": [
 				{
-					"id": "item-1",
-					"label": "Servicing",
-					"note": "Oil, filters and checks",
+					"id": "s1",
+					"label": "Home cleaning",
+					"note": "Regular visits",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/1"
 					}
 				},
 				{
-					"id": "item-2",
-					"label": "Brakes",
-					"note": "Pads, discs and fluid",
+					"id": "s2",
+					"label": "Workplaces",
+					"note": "Shops and offices",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/2"
 					}
 				},
 				{
-					"id": "item-3",
-					"label": "Tyres",
-					"note": "Fitting and punctures",
+					"id": "s3",
+					"label": "One-off cleans",
+					"note": "Before moving in",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/3"
 					}
 				}
 			]
@@ -3608,7 +3608,7 @@
 			"primaryLabel": "Request a quote",
 			"primaryLink": {
 				"type": "url",
-				"target": "/contact/"
+				"target": "https://example.com/contact/"
 			},
 			"secondaryLabel": "",
 			"secondaryLink": {
@@ -3621,30 +3621,30 @@
 			},
 			"services": [
 				{
-					"id": "item-1",
-					"label": "Servicing",
-					"note": "Oil, filters and checks",
+					"id": "s1",
+					"label": "Home cleaning",
+					"note": "Regular visits",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/1"
 					}
 				},
 				{
-					"id": "item-2",
-					"label": "Brakes",
-					"note": "Pads, discs and fluid",
+					"id": "s2",
+					"label": "Workplaces",
+					"note": "Shops and offices",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/2"
 					}
 				},
 				{
-					"id": "item-3",
-					"label": "Tyres",
-					"note": "Fitting and punctures",
+					"id": "s3",
+					"label": "One-off cleans",
+					"note": "Before moving in",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/3"
 					}
 				}
 			]
@@ -3668,7 +3668,7 @@
 			"primaryLabel": "Request a quote",
 			"primaryLink": {
 				"type": "url",
-				"target": "/contact/"
+				"target": "https://example.com/contact/"
 			},
 			"secondaryLabel": "",
 			"secondaryLink": {
@@ -3681,30 +3681,30 @@
 			},
 			"services": [
 				{
-					"id": "item-1",
-					"label": "Servicing",
-					"note": "Oil, filters and checks",
+					"id": "s1",
+					"label": "Heating",
+					"note": "New boilers and heat pumps",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/1"
 					}
 				},
 				{
-					"id": "item-2",
-					"label": "Brakes",
-					"note": "Pads, discs and fluid",
+					"id": "s2",
+					"label": "Cooling",
+					"note": "Air conditioning for a room or the whole home",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/2"
 					}
 				},
 				{
-					"id": "item-3",
-					"label": "Tyres",
-					"note": "Fitting and punctures",
+					"id": "s3",
+					"label": "Repairs",
+					"note": "Tell us what has changed",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/3"
 					}
 				}
 			]
@@ -3716,12 +3716,12 @@
 	"rise-long": {
 		"props": {
 			"eyebrow": "",
-			"heading": "Servicing, repairs and upkeep for homes and workplaces",
+			"heading": "Heating, cooling and fresh air for the whole home in Northfield",
 			"lead": "What we agree with you before we start, and what we leave behind when we have finished the work.",
 			"primaryLabel": "Request a quote",
 			"primaryLink": {
 				"type": "url",
-				"target": "/contact/"
+				"target": "https://example.com/contact/"
 			},
 			"secondaryLabel": "",
 			"secondaryLink": {
@@ -3734,30 +3734,30 @@
 			},
 			"services": [
 				{
-					"id": "item-1",
-					"label": "Servicing",
-					"note": "Oil, filters and checks",
+					"id": "s1",
+					"label": "Heating",
+					"note": "New boilers and heat pumps",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/1"
 					}
 				},
 				{
-					"id": "item-2",
-					"label": "Brakes",
-					"note": "Pads, discs and fluid",
+					"id": "s2",
+					"label": "Cooling",
+					"note": "Air conditioning for a room or the whole home",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/2"
 					}
 				},
 				{
-					"id": "item-3",
-					"label": "Tyres",
-					"note": "Fitting and punctures",
+					"id": "s3",
+					"label": "Repairs",
+					"note": "Tell us what has changed",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/3"
 					}
 				}
 			]
@@ -3774,7 +3774,7 @@
 			"primaryLabel": "Request a quote",
 			"primaryLink": {
 				"type": "url",
-				"target": "/contact/"
+				"target": "https://example.com/contact/"
 			},
 			"secondaryLabel": "",
 			"secondaryLink": {
@@ -3784,30 +3784,30 @@
 			"image": null,
 			"services": [
 				{
-					"id": "item-1",
-					"label": "Servicing",
-					"note": "Oil, filters and checks",
+					"id": "s1",
+					"label": "Heating",
+					"note": "New boilers and heat pumps",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/1"
 					}
 				},
 				{
-					"id": "item-2",
-					"label": "Brakes",
-					"note": "Pads, discs and fluid",
+					"id": "s2",
+					"label": "Cooling",
+					"note": "Air conditioning for a room or the whole home",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/2"
 					}
 				},
 				{
-					"id": "item-3",
-					"label": "Tyres",
-					"note": "Fitting and punctures",
+					"id": "s3",
+					"label": "Repairs",
+					"note": "Tell us what has changed",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/3"
 					}
 				}
 			]
@@ -3824,7 +3824,7 @@
 			"primaryLabel": "Request a quote",
 			"primaryLink": {
 				"type": "url",
-				"target": "/contact/"
+				"target": "https://example.com/contact/"
 			},
 			"secondaryLabel": "",
 			"secondaryLink": {
@@ -3837,30 +3837,30 @@
 			},
 			"services": [
 				{
-					"id": "item-1",
-					"label": "Servicing",
-					"note": "Oil, filters and checks",
+					"id": "s1",
+					"label": "Heating",
+					"note": "New boilers and heat pumps",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/1"
 					}
 				},
 				{
-					"id": "item-2",
-					"label": "Brakes",
-					"note": "Pads, discs and fluid",
+					"id": "s2",
+					"label": "Cooling",
+					"note": "Air conditioning for a room or the whole home",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/2"
 					}
 				},
 				{
-					"id": "item-3",
-					"label": "Tyres",
-					"note": "Fitting and punctures",
+					"id": "s3",
+					"label": "Repairs",
+					"note": "Tell us what has changed",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/3"
 					}
 				}
 			]
@@ -3884,7 +3884,7 @@
 			"primaryLabel": "Request a quote",
 			"primaryLink": {
 				"type": "url",
-				"target": "/contact/"
+				"target": "https://example.com/contact/"
 			},
 			"secondaryLabel": "",
 			"secondaryLink": {
@@ -3897,30 +3897,30 @@
 			},
 			"services": [
 				{
-					"id": "item-1",
-					"label": "Servicing",
-					"note": "Oil, filters and checks",
+					"id": "s1",
+					"label": "Heating",
+					"note": "New boilers and heat pumps",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/1"
 					}
 				},
 				{
-					"id": "item-2",
-					"label": "Brakes",
-					"note": "Pads, discs and fluid",
+					"id": "s2",
+					"label": "Cooling",
+					"note": "Air conditioning for a room or the whole home",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/2"
 					}
 				},
 				{
-					"id": "item-3",
-					"label": "Tyres",
-					"note": "Fitting and punctures",
+					"id": "s3",
+					"label": "Repairs",
+					"note": "Tell us what has changed",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/3"
 					}
 				}
 			]
@@ -3940,7 +3940,7 @@
 		"props": {
 			"image": {
 				"assetId": "@media:harbour-hero",
-				"alt": "A plumber tightening a copper joint"
+				"alt": "A plumber tightening the trap under a kitchen sink"
 			},
 			"services": [
 				{
@@ -3949,7 +3949,7 @@
 					"note": "Traced, repaired, tested",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/1"
 					},
 					"image": {
 						"assetId": null,
@@ -3962,7 +3962,7 @@
 					"note": "Cleared, and the cause explained",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/2"
 					},
 					"image": {
 						"assetId": null,
@@ -3975,7 +3975,7 @@
 					"note": "Repaired or replaced",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/3"
 					},
 					"image": {
 						"assetId": null,
@@ -3988,7 +3988,7 @@
 					"note": "Pipework and fitting",
 					"link": {
 						"type": "url",
-						"target": "/services/"
+						"target": "https://example.com/services/4"
 					},
 					"image": {
 						"assetId": null,
@@ -4004,6 +4004,1539 @@
 			"figure": {
 				"phone": {
 					"aspectRatio": "1 / 1"
+				}
+			}
+		}
+	},
+	"label-without-link": {
+		"props": {
+			"heading": "Plumbing repairs in Harbour Bay",
+			"eyebrow": "",
+			"lead": "",
+			"primaryLabel": "Get a quote",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLabel": "Call",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"services": []
+		}
+	},
+	"unfinished-services": {
+		"props": {
+			"eyebrow": "Repairs and new pipework",
+			"heading": "Plumbing repairs in Harbour Bay",
+			"lead": "Leaks, blocked drains, hot water and new pipework for homes around Harbour Bay.",
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLabel": "See our services",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/services/"
+			},
+			"image": {
+				"assetId": "@media:harbour-hero",
+				"alt": "A plumber tightening the trap under a kitchen sink"
+			},
+			"services": [
+				{
+					"id": "flush",
+					"label": "",
+					"note": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/unused"
+					}
+				},
+				{
+					"id": "s1",
+					"label": "Hot water",
+					"note": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/1"
+					}
+				},
+				{
+					"id": "drip",
+					"label": "",
+					"note": "Leaky taps",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/taps"
+					}
+				},
+				{
+					"id": "cold",
+					"label": "   ",
+					"note": " ",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "pipes"
+		}
+	},
+	"empty-sign": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"services": [],
+			"primaryLabel": "",
+			"secondaryLabel": "",
+			"image": {
+				"assetId": null,
+				"alt": ""
+			}
+		}
+	},
+	"just-a-picture": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"services": [],
+			"image": {
+				"assetId": "@media:harbour-hero",
+				"alt": "A plumber tightening the trap under a kitchen sink"
+			}
+		}
+	},
+	"single-call": {
+		"props": {
+			"eyebrow": "Repairs and new pipework",
+			"heading": "Plumbing repairs in Harbour Bay",
+			"lead": "Leaks, blocked drains, hot water and new pipework for homes around Harbour Bay.",
+			"primaryLabel": "",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLabel": "Call (555) 010-0142",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"image": {
+				"assetId": "@media:harbour-hero",
+				"alt": "A plumber tightening the trap under a kitchen sink"
+			},
+			"services": [
+				{
+					"id": "s1",
+					"label": "Call with your street and suburb",
+					"note": "The office can check the area",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/1"
+					}
+				}
+			],
+			"headingEntrance": "words"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "centered"
+		}
+	},
+	"under-extended": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Repairs for cars and small vans",
+			"lead": "Is there a noise on a bend, or a warning light that only comes on after a few miles? Tell us what you hear and when it happens. Include the make, model and year, along with a phone number we can reach you on before we start any work.",
+			"primaryLabel": "Request a workshop appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/request-a-quote"
+			},
+			"secondaryLabel": "Call (555) 010-0142",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"image": {
+				"assetId": "@media:westside-under",
+				"alt": "A car from below, with four wheels, the gearbox and exhaust visible"
+			},
+			"services": [
+				{
+					"id": "s1",
+					"label": "Brakes and wheel alignment",
+					"note": "Pads, discs and brake fluid",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/1"
+					}
+				},
+				{
+					"id": "s2",
+					"label": "Yearly servicing for cars and small vans",
+					"note": "Oil and filters",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/2"
+					}
+				},
+				{
+					"id": "s3",
+					"label": "Tyre fitting and puncture repairs",
+					"note": "Check the spare too",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/3"
+					}
+				},
+				{
+					"id": "s4",
+					"label": "Warning lights and diagnostics",
+					"note": "Tell us what you saw on the dash",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/4"
+					}
+				},
+				{
+					"id": "s5",
+					"label": "Suspension and steering",
+					"note": "Knocks, pulling and uneven wear",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/5"
+					}
+				},
+				{
+					"id": "s6",
+					"label": "Battery checks and electrical repairs",
+					"note": "Lamps, fuses and intermittent faults",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/6"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "under",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:carScale": 110
+				}
+			}
+		}
+	},
+	"under-one": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Car servicing in Westside",
+			"lead": "",
+			"primaryLabel": "",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"image": {
+				"assetId": "@media:westside-under",
+				"alt": "A car from below, with four wheels, the gearbox and exhaust visible"
+			},
+			"services": [
+				{
+					"id": "s1",
+					"label": "Brakes and wheel alignment",
+					"note": "Pads, discs and brake fluid",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/1"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "under",
+			"tone": "default"
+		}
+	},
+	"under-rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "خدمات محلية",
+			"heading": "تصليح السيارات في الميناء",
+			"lead": "أخبرنا بما لاحظته في سيارتك لنتفق على موعد للفحص.",
+			"primaryLabel": "اطلب موعداً",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "اتصل بنا",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"services": [
+				{
+					"id": "s1",
+					"label": "الفرامل",
+					"note": "عرض تفاصيل الخدمة",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/1"
+					}
+				},
+				{
+					"id": "s2",
+					"label": "الصيانة",
+					"note": "عرض تفاصيل الخدمة",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/2"
+					}
+				},
+				{
+					"id": "s3",
+					"label": "الإطارات",
+					"note": "عرض تفاصيل الخدمة",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/3"
+					}
+				},
+				{
+					"id": "s4",
+					"label": "فحص الأعطال",
+					"note": "عرض تفاصيل الخدمة",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/4"
+					}
+				},
+				{
+					"id": "s5",
+					"label": "التعليق",
+					"note": "عرض تفاصيل الخدمة",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/5"
+					}
+				},
+				{
+					"id": "s6",
+					"label": "البطارية",
+					"note": "عرض تفاصيل الخدمة",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/6"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:westside-under",
+				"alt": "A car from below, with four wheels, the gearbox and exhaust visible"
+			}
+		},
+		"variants": {
+			"layout": "under",
+			"tone": "inverse"
+		}
+	},
+	"lift-rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "خدمات محلية",
+			"heading": "تصليح السيارات في الميناء",
+			"lead": "أخبرنا بما لاحظته في سيارتك لنتفق على موعد للفحص.",
+			"primaryLabel": "اطلب موعداً",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "اتصل بنا",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"services": [
+				{
+					"id": "s1",
+					"label": "الفرامل",
+					"note": "عرض تفاصيل الخدمة",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/1"
+					}
+				},
+				{
+					"id": "s2",
+					"label": "الصيانة",
+					"note": "عرض تفاصيل الخدمة",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/2"
+					}
+				},
+				{
+					"id": "s3",
+					"label": "الإطارات",
+					"note": "عرض تفاصيل الخدمة",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/3"
+					}
+				},
+				{
+					"id": "s4",
+					"label": "فحص الأعطال",
+					"note": "عرض تفاصيل الخدمة",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/4"
+					}
+				},
+				{
+					"id": "s5",
+					"label": "التعليق",
+					"note": "عرض تفاصيل الخدمة",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/5"
+					}
+				},
+				{
+					"id": "s6",
+					"label": "البطارية",
+					"note": "عرض تفاصيل الخدمة",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/6"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:westside-raised",
+				"alt": "A silver estate car raised on a lift"
+			}
+		},
+		"variants": {
+			"layout": "lift"
+		}
+	},
+	"columns-one": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Gardens built and kept",
+			"lead": "One garden, all year.",
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact/"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"image": {
+				"assetId": "@media:fieldline-seasons",
+				"alt": "The same garden in winter frost, spring blossom, full summer leaf and autumn colour"
+			},
+			"services": [
+				{
+					"id": "s1",
+					"label": "Hedge cutting and care",
+					"note": "Trimmed to the right height for the season",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/1"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "columns"
+		}
+	},
+	"columns-three": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Gardens built and kept",
+			"lead": "One garden, all year.",
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/request-a-quote"
+			},
+			"secondaryLabel": "Call (555) 010-0142",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"image": {
+				"assetId": "@media:fieldline-seasons",
+				"alt": "The same garden in winter frost, spring blossom, full summer leaf and autumn colour"
+			},
+			"services": [
+				{
+					"id": "s1",
+					"label": "Hedge cutting and care",
+					"note": "Trimmed to the right height for the season",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/1"
+					}
+				},
+				{
+					"id": "s2",
+					"label": "Garden maintenance",
+					"note": "A visit plan for beds, borders and lawns",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/2"
+					}
+				},
+				{
+					"id": "s3",
+					"label": "Planting and aftercare",
+					"note": "From the first bulb to the watering plan",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/3"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "columns",
+			"tone": "muted"
+		}
+	},
+	"columns-no-picture": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Gardens built and kept",
+			"lead": "One garden, all year.",
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact/"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"services": [
+				{
+					"id": "item-1",
+					"label": "Upkeep",
+					"note": "Winter",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/1"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Lawns",
+					"note": "Spring",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/2"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Planting",
+					"note": "Summer",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/3"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Patios and walls",
+					"note": "Autumn",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/4"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "columns",
+			"tone": "default"
+		}
+	},
+	"columns-full-names": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Gardens built and kept",
+			"lead": "One garden, all year.",
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact/"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"image": {
+				"assetId": "@media:fieldline-seasons",
+				"alt": "The same garden in winter frost, spring blossom, full summer leaf and autumn colour"
+			},
+			"services": [
+				{
+					"id": "s1",
+					"label": "Hedge cutting and care",
+					"note": "Trimmed to the right height for the season",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/1"
+					}
+				},
+				{
+					"id": "s2",
+					"label": "Garden maintenance",
+					"note": "A visit plan for beds, borders and lawns",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/2"
+					}
+				},
+				{
+					"id": "s3",
+					"label": "Planting and aftercare",
+					"note": "From the first bulb to the watering plan",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/3"
+					}
+				},
+				{
+					"id": "s4",
+					"label": "Paving and paths",
+					"note": "Steps, walls and repairs",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/4"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "columns",
+			"tone": "inverse"
+		}
+	},
+	"over-six": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Gardens built and kept",
+			"lead": "One garden, all year.",
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact/"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"image": {
+				"assetId": "@media:fieldline-seasons",
+				"alt": "The same garden in winter frost, spring blossom, full summer leaf and autumn colour"
+			},
+			"services": [
+				{
+					"id": "s1",
+					"label": "Hedge cutting and care",
+					"note": "Trimmed to the right height for the season",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/1"
+					}
+				},
+				{
+					"id": "s2",
+					"label": "Garden maintenance",
+					"note": "A visit plan for beds, borders and lawns",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/2"
+					}
+				},
+				{
+					"id": "s3",
+					"label": "Planting and aftercare",
+					"note": "From the first bulb to the watering plan",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/3"
+					}
+				},
+				{
+					"id": "s4",
+					"label": "Paving and paths",
+					"note": "Steps, walls and repairs",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/4"
+					}
+				},
+				{
+					"id": "s5",
+					"label": "Lawn care",
+					"note": "Mowing, edging and turf",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/5"
+					}
+				},
+				{
+					"id": "s6",
+					"label": "Garden design",
+					"note": "A planting plan for the whole garden",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/6"
+					}
+				},
+				{
+					"id": "s7",
+					"label": "Tree planting",
+					"note": "Position and aftercare",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/7"
+					}
+				},
+				{
+					"id": "s8",
+					"label": "Seasonal visits",
+					"note": "Autumn clean-up",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/8"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "columns"
+		}
+	},
+	"phone-first": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "خدمات محلية",
+			"heading": "سباكة المنازل في الميناء",
+			"lead": "اذكر لنا المنطقة ونوع العمل المطلوب.",
+			"primaryLabel": "اطلب موعداً",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "اتصل بنا",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"services": [
+				{
+					"id": "s1",
+					"label": "صيانة الأنابيب",
+					"note": "عرض التفاصيل",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/1"
+					}
+				},
+				{
+					"id": "s2",
+					"label": "إصلاح التسريبات",
+					"note": "عرض التفاصيل",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/2"
+					}
+				},
+				{
+					"id": "s3",
+					"label": "تركيب الصنابير",
+					"note": "عرض التفاصيل",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/3"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:harbour-hero",
+				"alt": "A plumber tightening the trap under a kitchen sink"
+			}
+		},
+		"variants": {
+			"layout": "pipes"
+		}
+	},
+	"name-on-one-line": {
+		"props": {
+			"eyebrow": "Repairs and new pipework",
+			"heading": "HarbourBayIndustrialPlumbingAndMaintenance",
+			"lead": "Leaks, blocked drains, hot water and new pipework for homes around Harbour Bay.",
+			"primaryLabel": "Get a quote for a larger project and discuss how to phase the work",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact/"
+			},
+			"secondaryLabel": "See our services",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/services/"
+			},
+			"image": {
+				"assetId": "@media:harbour-hero",
+				"alt": "A plumber tightening the trap under a kitchen sink"
+			},
+			"services": []
+		},
+		"variants": {
+			"layout": "media-start",
+			"tone": "reversed"
+		}
+	},
+	"lift-extended": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Repairs for cars and small vans",
+			"lead": "Is there a noise on a bend, or a warning light that only comes on after a few miles? Tell us what you hear and when it happens. Include the make, model and year, along with a phone number we can reach you on before we start any work.",
+			"primaryLabel": "Request a workshop appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/request-a-quote"
+			},
+			"secondaryLabel": "Call (555) 010-0142",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"image": {
+				"assetId": "@media:westside-raised",
+				"alt": "A silver estate car raised on a lift"
+			},
+			"services": [
+				{
+					"id": "s1",
+					"label": "Brakes and wheel alignment",
+					"note": "Pads, discs and brake fluid",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/1"
+					}
+				},
+				{
+					"id": "s2",
+					"label": "Yearly servicing for cars and small vans",
+					"note": "Oil and filters",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/2"
+					}
+				},
+				{
+					"id": "s3",
+					"label": "Tyre fitting and puncture repairs",
+					"note": "Check the spare too",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/3"
+					}
+				},
+				{
+					"id": "s4",
+					"label": "Warning lights and diagnostics",
+					"note": "Tell us what you saw on the dash",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/4"
+					}
+				},
+				{
+					"id": "s5",
+					"label": "Suspension and steering",
+					"note": "Knocks, pulling and uneven wear",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/5"
+					}
+				},
+				{
+					"id": "s6",
+					"label": "Battery checks and electrical repairs",
+					"note": "Lamps, fuses and intermittent faults",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/6"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "lift",
+			"tone": "muted"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:carScale": 110
+				}
+			}
+		}
+	},
+	"lift-photo": {
+		"description": "A car on a lift with a line to each service",
+		"props": {
+			"eyebrow": "Harbour Plumbing",
+			"heading": "Repairs around the house",
+			"lead": "We fit taps, connect appliances and repair the pipes under the sink.",
+			"primaryLabel": "Arrange a visit",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"image": {
+				"assetId": "@media:harbour-hero",
+				"alt": "A plumber reaching under a kitchen sink to remove the trap"
+			},
+			"services": [
+				{
+					"id": "item-1",
+					"label": "Leaks and taps",
+					"note": "Found, fixed and tested",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/jobs/0"
+					},
+					"image": {
+						"assetId": "@media:harbour-visit",
+						"alt": "Collecting tools and copper pipe from the van"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Blocked drains",
+					"note": "Cleared, with the cause explained",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/jobs/1"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Hot water",
+					"note": "Repairs and replacements",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/jobs/2"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "BathroomRemodellingService",
+					"note": "Pipework and fitting",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/jobs/3"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "lift",
+			"tone": "muted"
+		}
+	},
+	"under-photo": {
+		"description": "A car from below with a line to each service",
+		"props": {
+			"eyebrow": "Harbour Plumbing",
+			"heading": "Repairs around the house",
+			"lead": "We fit taps, connect appliances and repair the pipes under the sink.",
+			"primaryLabel": "Arrange a visit",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"image": {
+				"assetId": "@media:harbour-hero",
+				"alt": "A plumber reaching under a kitchen sink to remove the trap"
+			},
+			"services": [
+				{
+					"id": "item-1",
+					"label": "Leaks and taps",
+					"note": "Found, fixed and tested",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/jobs/0"
+					},
+					"image": {
+						"assetId": "@media:harbour-visit",
+						"alt": "Collecting tools and copper pipe from the van"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Blocked drains",
+					"note": "Cleared, with the cause explained",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/jobs/1"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Hot water",
+					"note": "Repairs and replacements",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/jobs/2"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Bathrooms",
+					"note": "Pipework and fitting",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/jobs/3"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "under",
+			"tone": "muted"
+		}
+	},
+	"columns-photo": {
+		"description": "A wide picture in four columns, one for each service",
+		"props": {
+			"eyebrow": "Harbour Plumbing",
+			"heading": "Repairs around the house",
+			"lead": "We fit taps, connect appliances and repair the pipes under the sink.",
+			"primaryLabel": "Arrange a visit",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"image": {
+				"assetId": "@media:harbour-hero",
+				"alt": "A plumber reaching under a kitchen sink to remove the trap"
+			},
+			"services": [
+				{
+					"id": "item-1",
+					"label": "Leaks and taps",
+					"note": "Found, fixed and tested",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/jobs/0"
+					},
+					"image": {
+						"assetId": "@media:harbour-visit",
+						"alt": "Collecting tools and copper pipe from the van"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Blocked drains",
+					"note": "Cleared, with the cause explained",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/jobs/1"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Hot water",
+					"note": "Repairs and replacements",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/jobs/2"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Bathrooms",
+					"note": "Pipework and fitting",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/jobs/3"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "columns",
+			"tone": "muted"
+		}
+	},
+	"swept-photo": {
+		"props": {
+			"eyebrow": "Harbour Plumbing",
+			"heading": "Repairs around the house",
+			"lead": "We fit taps, connect appliances and repair the pipes under the sink.",
+			"primaryLabel": "Arrange a visit",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"image": {
+				"assetId": "@media:harbour-hero",
+				"alt": "A plumber reaching under a kitchen sink to remove the trap"
+			},
+			"services": []
+		},
+		"variants": {
+			"layout": "swept",
+			"tone": "muted"
+		}
+	},
+	"rise-photo": {
+		"props": {
+			"eyebrow": "Harbour Plumbing",
+			"heading": "Repairs around the house",
+			"lead": "We fit taps, connect appliances and repair the pipes under the sink.",
+			"primaryLabel": "Arrange a visit",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"image": {
+				"assetId": "@media:harbour-hero",
+				"alt": "A plumber reaching under a kitchen sink to remove the trap"
+			},
+			"services": []
+		},
+		"variants": {
+			"layout": "rise",
+			"tone": "muted"
+		}
+	},
+	"portrait-photo": {
+		"description": "One large portrait fading into the sign in its button colour",
+		"props": {
+			"eyebrow": "Harbour Plumbing",
+			"heading": "Repairs around the house",
+			"lead": "We fit taps, connect appliances and repair the pipes under the sink.",
+			"primaryLabel": "Arrange a visit",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			},
+			"image": {
+				"assetId": "@media:harbour-hero",
+				"alt": "A plumber reaching under a kitchen sink to remove the trap"
+			},
+			"services": [
+				{
+					"id": "item-1",
+					"label": "Leaks and taps",
+					"note": "Found, fixed and tested",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/jobs/0"
+					},
+					"image": {
+						"assetId": "@media:harbour-visit",
+						"alt": "Collecting tools and copper pipe from the van"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Blocked drains",
+					"note": "Cleared, with the cause explained",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/jobs/1"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Hot water",
+					"note": "Repairs and replacements",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/jobs/2"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Bathrooms",
+					"note": "Pipework and fitting",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/jobs/3"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "portrait",
+			"tone": "muted"
+		}
+	},
+	"reach-photo": {
+		"description": "A switch for each service and a main switch for the action",
+		"props": {
+			"eyebrow": "Harbour Plumbing",
+			"heading": "Repairs around the house",
+			"lead": "We fit taps, connect appliances and repair the pipes under the sink.",
+			"primaryLabel": "Arrange a visit",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"image": {
+				"assetId": "@media:harbour-hero",
+				"alt": "A plumber reaching under a kitchen sink to remove the trap"
+			},
+			"services": []
+		},
+		"variants": {
+			"layout": "reach",
+			"tone": "muted"
+		}
+	},
+	"wide-work-photo": {
+		"props": {
+			"image": {
+				"assetId": "@media:harbour-hero",
+				"alt": "A plumber tightening the trap under a kitchen sink"
+			},
+			"services": [
+				{
+					"id": "item-1",
+					"label": "Leaks and taps",
+					"note": "Traced, repaired, tested",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/1"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Blocked drains",
+					"note": "Cleared, and the cause explained",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/2"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Hot water",
+					"note": "Repaired or replaced",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/3"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Bathrooms",
+					"note": "Pipework and fitting",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/4"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			],
+			"heading": "Repairs in Harbour Bay"
+		},
+		"variants": {
+			"layout": "default"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 4
+				}
+			}
+		}
+	},
+	"small-portrait": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Dog grooming in Birchfield",
+			"lead": "Baths, trims and tidy-ups, matched to your dog’s size and coat.",
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact/"
+			},
+			"image": {
+				"assetId": "@media:paw-half",
+				"alt": "One side of a ginger dog’s face is neatly trimmed and the longer curls on the other side cover one eye"
+			},
+			"services": [
+				{
+					"label": "Grooming services",
+					"note": "Baths, trims and tidy-ups",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/1"
+					},
+					"id": "item-1"
+				},
+				{
+					"label": "See the gallery",
+					"note": "The salon and finished grooms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/2"
+					},
+					"id": "item-2"
+				},
+				{
+					"label": "First visit",
+					"note": "What people ask before they come",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/3"
+					},
+					"id": "item-3"
+				},
+				{
+					"label": "Packages",
+					"note": "Three ways to groom",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/4"
+					},
+					"id": "item-4"
+				}
+			]
+		},
+		"variants": {
+			"layout": "portrait",
+			"tone": "reversed"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:portraitScale": 80
+				}
+			}
+		}
+	},
+	"wide-wipe": {
+		"props": {
+			"eyebrow": "Cleaning in Brightwater",
+			"heading": "One clean sweep.",
+			"lead": "A written checklist for every home and workplace we clean.",
+			"primaryLabel": "Get a cleaning quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact/"
+			},
+			"image": {
+				"assetId": "@media:clearday-wipe",
+				"alt": "A blue-gloved hand drawing a squeegee across a soapy window"
+			},
+			"services": [
+				{
+					"id": "item-1",
+					"label": "Home cleaning",
+					"note": "Houses and flats",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/home-cleaning/"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Commercial cleaning",
+					"note": "Offices, shops and studios",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/commercial-cleaning/"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Cleaning options",
+					"note": "One-off, regular or deep",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-options/"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "wipe"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:wipeClearance": 5
+				}
+			}
+		}
+	},
+	"narrow-wipe": {
+		"props": {
+			"eyebrow": "Cleaning in Brightwater",
+			"heading": "Regular and one-off cleaning for homes, shops and offices across Brightwater",
+			"lead": "Tell us which rooms to clean and how often. We’ll send a list and a price.",
+			"primaryLabel": "Get a cleaning quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact/"
+			},
+			"secondaryLabel": "See our service areas",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/service-areas/"
+			},
+			"services": [
+				{
+					"id": "item-1",
+					"label": "Houses and flats",
+					"note": "A one-off or regular clean",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/home-cleaning/"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Moving in or out",
+					"note": "Empty rooms, ready for the next person",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/home-cleaning/"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Offices and studios",
+					"note": "Desks, floors and kitchens",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/commercial-cleaning/"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Shops",
+					"note": "Before or after you open",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/commercial-cleaning/"
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Shared areas",
+					"note": "Stairs, halls and entrances",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/commercial-cleaning/"
+					}
+				},
+				{
+					"id": "item-6",
+					"label": "Deep cleaning",
+					"note": "Oven, grout and skirting boards",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-options/"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "wipe"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:wipeClearance": -5
 				}
 			}
 		}

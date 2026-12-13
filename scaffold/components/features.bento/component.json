@@ -21,14 +21,16 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "",
-			"group": "Text"
+			"group": "Introduction",
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
 			"default": "A heading for this section",
-			"group": "Text",
-			"sampleDefault": true
+			"group": "Introduction",
+			"sampleDefault": true,
+			"maxLength": 180
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -61,15 +63,16 @@
 				}
 			],
 			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
-			"group": "Text"
+			"group": "Introduction"
 		},
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
 			"default": "A sentence or two that introduces this section and says who it is for.",
 			"multiline": true,
-			"group": "Text",
-			"sampleDefault": true
+			"group": "Introduction",
+			"sampleDefault": true,
+			"maxLength": 520
 		},
 		"featured": {
 			"type": "object",
@@ -79,14 +82,16 @@
 					"type": "string",
 					"label": "Title",
 					"default": "The featured item",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 170
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
 					"default": "A few sentences about the item that leads the grid.",
 					"multiline": true,
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 740
 				},
 				"image": {
 					"type": "image",
@@ -99,7 +104,9 @@
 				"linkLabel": {
 					"type": "string",
 					"label": "Link label",
-					"default": ""
+					"default": "",
+					"maxLength": 80,
+					"description": "Add a destination to publish this action."
 				},
 				"link": {
 					"type": "link",
@@ -123,7 +130,7 @@
 					"target": ""
 				}
 			},
-			"description": "The card the section leads with, before the others, with its picture."
+			"description": "Featured card can lead a row or stand alone. Clear all of its fields to show only the other cards."
 		},
 		"items": {
 			"type": "list",
@@ -134,14 +141,16 @@
 					"type": "string",
 					"label": "Title",
 					"default": "Feature",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 170
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
 					"default": "Say what this is and who it is for, in a sentence or two.",
 					"multiline": true,
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 740
 				},
 				"image": {
 					"type": "image",
@@ -154,7 +163,9 @@
 				"linkLabel": {
 					"type": "string",
 					"label": "Link label",
-					"default": ""
+					"default": "",
+					"maxLength": 80,
+					"description": "Add a destination to publish this action."
 				},
 				"link": {
 					"type": "link",
@@ -239,8 +250,127 @@
 			],
 			"max": 8,
 			"titleField": "title",
-			"min": 2,
+			"min": 0,
 			"sampleDefault": true
+		},
+		"featuredTone": {
+			"type": "enum",
+			"label": "Featured background",
+			"default": "default",
+			"options": [
+				{
+					"value": "default",
+					"label": "Match cards"
+				},
+				{
+					"value": "brand",
+					"label": "Brand color"
+				}
+			],
+			"group": "Display",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "banner"
+					},
+					"value": "brand"
+				}
+			]
+		},
+		"picturePosition": {
+			"type": "enum",
+			"label": "Pictures",
+			"default": "after",
+			"options": [
+				{
+					"value": "after",
+					"label": "After the words"
+				},
+				{
+					"value": "before",
+					"label": "Before the words"
+				},
+				{
+					"value": "none",
+					"label": "Hide pictures"
+				}
+			],
+			"group": "Display",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "paired"
+					},
+					"value": "before"
+				}
+			]
+		},
+		"imageShape": {
+			"type": "enum",
+			"label": "Small picture shape",
+			"default": "wide",
+			"options": [
+				{
+					"value": "wide",
+					"label": "Wide 16∶9"
+				},
+				{
+					"value": "landscape",
+					"label": "Landscape 4∶3"
+				},
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "portrait",
+					"label": "Portrait 4∶5"
+				}
+			],
+			"group": "Display",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "picturePosition",
+						"equals": "before"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"prop": "picturePosition",
+						"equals": "after"
+					}
+				}
+			],
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "paired"
+					},
+					"value": "landscape"
+				}
+			]
+		},
+		"linkStyle": {
+			"type": "enum",
+			"label": "Action style",
+			"default": "text",
+			"options": [
+				{
+					"value": "text",
+					"label": "Text with arrow"
+				},
+				{
+					"value": "secondary",
+					"label": "Outline button"
+				}
+			],
+			"group": "Display"
 		}
 	},
 	"copyFields": [
@@ -299,7 +429,7 @@
 							"children": [
 								{
 									"kind": "text",
-									"id": "md-featured-title",
+									"id": "featuredTitle",
 									"tag": "h3",
 									"text": {
 										"$prop": "featured",
@@ -318,7 +448,7 @@
 								},
 								{
 									"kind": "link",
-									"id": "md-featured-link",
+									"id": "featuredLink",
 									"link": {
 										"$prop": "featured",
 										"field": "link"
@@ -364,7 +494,7 @@
 										},
 										{
 											"kind": "link",
-											"id": "md-link",
+											"id": "cardLink",
 											"link": {
 												"$item": "link"
 											},
@@ -433,8 +563,6 @@
 			"nodeId": "grid",
 			"label": "Card grid",
 			"styleControls": [
-				"columns",
-				"gridAutoFlow",
 				"gap"
 			]
 		},
@@ -467,6 +595,7 @@
 			"nodeId": "featuredText",
 			"label": "Featured text",
 			"styleControls": [
+				"textStyle",
 				"color",
 				"maxWidth"
 			]
@@ -487,7 +616,6 @@
 			"nodeId": "card",
 			"label": "Card",
 			"styleControls": [
-				"rowSpan",
 				"background",
 				"border",
 				"radius",
@@ -523,6 +651,7 @@
 			"nodeId": "cardText",
 			"label": "Card text",
 			"styleControls": [
+				"textStyle",
 				"color",
 				"maxWidth"
 			],
@@ -538,6 +667,32 @@
 				"transition",
 				"transitionDuration",
 				"transitionEasing"
+			],
+			"list": "items"
+		},
+		"featuredTitle": {
+			"nodeId": "featuredTitle",
+			"label": "Featured title",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"featuredLink": {
+			"nodeId": "featuredLink",
+			"label": "Featured action",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"cardLink": {
+			"nodeId": "cardLink",
+			"label": "Card action",
+			"styleControls": [
+				"textStyle",
+				"color"
 			],
 			"list": "items"
 		}
@@ -569,6 +724,12 @@
 				},
 				"featured-end": {
 					"label": "Featured card on the end side"
+				},
+				"banner": {
+					"label": "Featured band above"
+				},
+				"paired": {
+					"label": "Equal pairs"
 				}
 			}
 		}

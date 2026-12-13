@@ -10,7 +10,13 @@
 			"secondaryLink": {
 				"type": "url",
 				"target": "https://example.com/rates"
-			}
+			},
+			"image": {
+				"assetId": "@media:review-shelf",
+				"alt": "The spines of fourteen issues on a shelf, with Crossings leaning on the rest"
+			},
+			"caption": "The archive in print, from the first issue to Crossings.",
+			"fit": "original"
 		}
 	},
 	"long-copy": {
@@ -172,6 +178,389 @@
 					"marginBlockStart": {
 						"token": "space.2xl"
 					}
+				}
+			}
+		}
+	},
+	"window": {
+		"props": {
+			"heading": "A letter from a town built on the water",
+			"lead": "Our writers return to the river in every season, from the first spring tide to the ice at the end of winter.",
+			"image": {
+				"assetId": "@media:essay-river",
+				"alt": "The woven willow bank with a section torn out by the flood"
+			},
+			"caption": "The bank after the flood, from a sketch by Ruth Ainsley.",
+			"primaryLabel": "Read the essay",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/essay"
+			},
+			"secondaryLabel": "In this issue",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/issue"
+			},
+			"frameTitle": "The Review • Field notes"
+		}
+	},
+	"plain": {
+		"props": {
+			"heading": "In the stacks",
+			"image": {
+				"assetId": "@media:review-shelf",
+				"alt": "The spines of fourteen issues on a shelf, with Crossings leaning on the rest"
+			},
+			"caption": "All fourteen issues on the editors’ shelf.",
+			"fit": "original"
+		},
+		"variants": {
+			"frame": "plain",
+			"tone": "muted"
+		}
+	},
+	"cover-in-frame": {
+		"props": {
+			"heading": "A first look at the new paperback",
+			"lead": "",
+			"image": {
+				"assetId": "@media:issue-14-cover",
+				"alt": "The cover of Crossings, a white bridge on red"
+			},
+			"frameTitle": "Crossings",
+			"caption": "Cover proof, 17 November."
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "inverse"
+		}
+	},
+	"plain-whole": {
+		"props": {
+			"heading": "A letter from a town built on the water",
+			"lead": "Our writers return to the river in every season, from the first spring tide to the ice at the end of winter.",
+			"primaryLabel": "Read the essay",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/essay"
+			},
+			"secondaryLabel": "In this issue",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/issue"
+			},
+			"image": {
+				"assetId": "@media:issue-14-cover",
+				"alt": "The cover of Crossings, a white bridge on red"
+			},
+			"fit": "whole",
+			"caption": "Issue 14, before binding."
+		},
+		"variants": {
+			"layout": "default",
+			"frame": "plain"
+		}
+	},
+	"window-crop": {
+		"props": {
+			"heading": "A letter from a town built on the water",
+			"lead": "Our writers return to the river in every season, from the first spring tide to the ice at the end of winter.",
+			"image": {
+				"assetId": "@media:essay-river",
+				"alt": "The woven willow bank with a section torn out by the flood"
+			},
+			"caption": "The bank after the flood, from a sketch by Ruth Ainsley.",
+			"frameTitle": "",
+			"fit": "crop"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"blank-plate": {
+		"props": {
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"frameTitle": "This disappears too",
+			"caption": "There is no picture to credit.",
+			"heading": "A letter from a town built on the water",
+			"lead": "Our writers return to the river in every season, from the first spring tide to the ice at the end of winter."
+		},
+		"variants": {
+			"frame": "plain",
+			"layout": "default"
+		}
+	},
+	"long-frame": {
+		"props": {
+			"heading": "A letter from a town built on the water",
+			"lead": "Our writers return to the river in every season, from the first spring tide to the ice at the end of winter.",
+			"primaryLabel": "Read the essay",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/essay"
+			},
+			"image": {
+				"assetId": "@media:review-shelf",
+				"alt": "The spines of fourteen issues on a shelf, with Crossings leaning on the rest"
+			},
+			"frameTitle": "ArchiveRecordsAndFindingAidsForTheEntireHistoryOfTheQuarterly",
+			"caption": "One issue for each of fourteen seasons, numbered in order of appearance from the left. Crossings, on the far right, is the first cover in colour."
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "inverse"
+		}
+	},
+	"no-frame-title": {
+		"props": {
+			"image": {
+				"assetId": "@media:essay-river",
+				"alt": "The woven willow bank with a section torn out by the flood"
+			},
+			"frameTitle": "",
+			"caption": "",
+			"lead": "",
+			"heading": "The willow bank"
+		}
+	},
+	"title-style": {
+		"props": {
+			"image": {
+				"assetId": "@media:essay-river",
+				"alt": "The woven willow bank with a section torn out by the flood"
+			},
+			"caption": "The bank after the flood, from a sketch by Ruth Ainsley.",
+			"heading": "A letter from a town built on the water",
+			"lead": "Our writers return to the river in every season, from the first spring tide to the ice at the end of winter."
+		},
+		"overrides": {
+			"frameTitle": {
+				"base": {
+					"color": {
+						"token": "color.on-brand"
+					},
+					"background": {
+						"token": "color.brand"
+					}
+				}
+			}
+		}
+	},
+	"no-link": {
+		"props": {
+			"image": {
+				"assetId": "@media:essay-river",
+				"alt": "The woven willow bank with a section torn out by the flood"
+			},
+			"caption": "The bank after the flood, from a sketch by Ruth Ainsley.",
+			"primaryLabel": "Read on",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLabel": "Subscribe",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"second-button": {
+		"props": {
+			"image": {
+				"assetId": "@media:essay-river",
+				"alt": "The woven willow bank with a section torn out by the flood"
+			},
+			"caption": "The bank after the flood, from a sketch by Ruth Ainsley.",
+			"primaryLabel": "",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/read"
+			},
+			"secondaryLabel": "Read the issue",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/issue"
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"long-buttons": {
+		"props": {
+			"image": {
+				"assetId": "@media:essay-river",
+				"alt": "The woven willow bank with a section torn out by the flood"
+			},
+			"caption": "The bank after the flood, from a sketch by Ruth Ainsley.",
+			"heading": "The river we crossed to school each morning is gone. Who will tell the children where it ran?",
+			"lead": "Long before it was a road, this was a stream with three bridges, a mill and a name. We asked the people who remember it to draw the course it followed through the neighbourhood, from the old station to the sea.",
+			"primaryLabel": "Read the full account from our archive",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/field-notes"
+			},
+			"secondaryLabel": "Meet the writers and photographers",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/people"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"rtl": {
+		"props": {
+			"eyebrow": "العدد الرابع عشر",
+			"heading": "تسعة جسور فوق نهر واحد",
+			"lead": "من ضفة إلى أخرى نسير مع سكان المدينة لنتعرّف إلى الجسور التي تربط بين أحيائها.",
+			"primaryLabel": "اقرأ المقال",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/essay"
+			},
+			"secondaryLabel": "العدد السابق",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/previous"
+			},
+			"image": {
+				"assetId": "@media:essay-nine",
+				"alt": "تسعة جسور مرسومة في ثلاثة صفوف"
+			},
+			"caption": "رسم لتسعة جسور فوق النهر"
+		},
+		"lang": "ar",
+		"variants": {
+			"tone": "inverse",
+			"layout": "default"
+		}
+	},
+	"japanese": {
+		"props": {
+			"heading": "一本の川に架かる九つの橋",
+			"lead": "町に暮らす人たちと一緒に、朝から晩まで川沿いを歩きました。",
+			"headingEntrance": "words",
+			"image": {
+				"assetId": "@media:essay-nine",
+				"alt": "川に架かる九つの橋の絵"
+			},
+			"caption": "川に架かる九つの橋の絵"
+		},
+		"lang": "ja"
+	},
+	"unbroken": {
+		"props": {
+			"heading": "RiversideCommunityRestorationProgramme",
+			"lead": "councilforthepreservationofhistoricbridges.example.org",
+			"image": {
+				"assetId": "@media:essay-river",
+				"alt": "The woven willow bank with a section torn out by the flood"
+			},
+			"caption": "The bank after the flood, from a sketch by Ruth Ainsley.",
+			"primaryLabel": "RiversideCommunityRestorationProgramme",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/read"
+			}
+		}
+	},
+	"words": {
+		"props": {
+			"heading": "A letter from a town built on the water",
+			"lead": "Our writers return to the river in every season, from the first spring tide to the ice at the end of winter.",
+			"image": {
+				"assetId": "@media:essay-river",
+				"alt": "The woven willow bank with a section torn out by the flood"
+			},
+			"caption": "The bank after the flood, from a sketch by Ruth Ainsley.",
+			"primaryLabel": "Read the essay",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/essay"
+			},
+			"secondaryLabel": "In this issue",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/issue"
+			},
+			"headingEntrance": "words",
+			"headingLevel": "h2"
+		}
+	},
+	"actions-only": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"primaryLabel": "Read the essay",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/essay"
+			},
+			"secondaryLabel": "In this issue",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/issue"
+			}
+		}
+	},
+	"no-heading": {
+		"props": {
+			"heading": "",
+			"image": {
+				"assetId": "@media:essay-river",
+				"alt": "The woven willow bank with a section torn out by the flood"
+			},
+			"caption": "The bank after the flood, from a sketch by Ruth Ainsley.",
+			"primaryLabel": "Read the essay",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/essay"
+			}
+		}
+	},
+	"picture-only": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"image": {
+				"assetId": "@media:crossings-bridge",
+				"alt": "A sculler below the middle arch of a bridge and its reflection"
+			},
+			"caption": "Before the first ferry.",
+			"fit": "original",
+			"frameTitle": ""
+		},
+		"variants": {
+			"tone": "inverse",
+			"frame": "plain"
+		}
+	},
+	"narrow-container": {
+		"props": {
+			"heading": "A first look at the new paperback",
+			"lead": "",
+			"image": {
+				"assetId": "@media:issue-14-cover",
+				"alt": "The cover of Crossings, a white bridge on red"
+			},
+			"frameTitle": "Crossings",
+			"caption": "Cover proof, 17 November."
+		},
+		"variants": {
+			"layout": "default"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "40rem"
 				}
 			}
 		}

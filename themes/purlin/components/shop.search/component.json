@@ -49,7 +49,7 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+			"description": "Choose Heading 1 for the page title. It uses the larger title style. Other levels keep the section style and set the order for screen readers."
 		},
 		"lead": {
 			"type": "string",
@@ -68,7 +68,8 @@
 			"type": "string",
 			"label": "Placeholder",
 			"default": "",
-			"group": "Search"
+			"group": "Search",
+			"maxLength": 82
 		},
 		"pageSize": {
 			"type": "number",
@@ -76,33 +77,86 @@
 			"default": 12,
 			"min": 1,
 			"max": 48,
-			"group": "Search"
+			"group": "Search",
+			"rules": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "suggestions"
+					},
+					"effect": "hide"
+				}
+			]
 		},
 		"showVendor": {
 			"type": "boolean",
 			"label": "Show vendor",
 			"default": false,
-			"group": "Product cards"
+			"group": "Product cards",
+			"rules": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "suggestions"
+					},
+					"effect": "hide"
+				}
+			]
 		},
 		"showBadge": {
 			"type": "boolean",
 			"label": "Show sold-out and sale badges",
 			"default": true,
-			"group": "Product cards"
+			"group": "Product cards",
+			"rules": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "suggestions"
+					},
+					"effect": "hide"
+				}
+			]
 		},
 		"quickAdd": {
 			"type": "boolean",
 			"label": "Quick add button",
 			"default": false,
 			"group": "Product cards",
-			"description": "Adds a product that has one variant to the cart; one with options opens its page."
+			"description": "Adds a product that has one variant to the cart; one with options opens its page.",
+			"rules": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "suggestions"
+					},
+					"effect": "hide"
+				}
+			]
 		},
 		"quickAddLabel": {
 			"type": "string",
 			"label": "Quick add label",
 			"default": "",
 			"group": "Product cards",
-			"description": "Empty: the site’s own wording."
+			"description": "Empty: the site’s own wording.",
+			"maxLength": 60,
+			"rules": [
+				{
+					"when": {
+						"prop": "quickAdd",
+						"equals": true
+					},
+					"effect": "show"
+				},
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "suggestions"
+					},
+					"effect": "hide"
+				}
+			]
 		},
 		"emptyMessage": {
 			"type": "string",
@@ -130,7 +184,82 @@
 			"label": "Try again button",
 			"default": "",
 			"group": "Messages",
-			"description": "Empty: the site’s own wording."
+			"description": "Empty: the site’s own wording.",
+			"maxLength": 60
+		},
+		"shape": {
+			"type": "enum",
+			"label": "Card picture",
+			"default": "portrait",
+			"options": [
+				{
+					"value": "portrait",
+					"label": "Portrait"
+				},
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "wide",
+					"label": "Landscape"
+				}
+			],
+			"group": "Pictures",
+			"rules": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "suggestions"
+					},
+					"effect": "hide"
+				}
+			]
+		},
+		"wholePicture": {
+			"type": "boolean",
+			"label": "Show the whole picture",
+			"default": false,
+			"group": "Pictures",
+			"description": "Leave space around the image instead of cropping the edges.",
+			"rules": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "suggestions"
+					},
+					"effect": "hide"
+				}
+			]
+		},
+		"columns": {
+			"type": "enum",
+			"label": "Results across",
+			"default": "three-columns",
+			"options": [
+				{
+					"value": "three-columns",
+					"label": "Three"
+				},
+				{
+					"value": "two-columns",
+					"label": "Two"
+				},
+				{
+					"value": "four-columns",
+					"label": "Four"
+				}
+			],
+			"group": "Pictures",
+			"rules": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "suggestions"
+					},
+					"effect": "hide"
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -144,25 +273,32 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "lead",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							}
+						}
+					]
 				}
 			]
 		}

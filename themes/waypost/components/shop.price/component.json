@@ -18,6 +18,12 @@
 			"type": "boolean",
 			"label": "Show the regular price on sale",
 			"default": true
+		},
+		"note": {
+			"type": "string",
+			"label": "Note after the price",
+			"default": "",
+			"maxLength": 140
 		}
 	},
 	"parts": {
@@ -36,6 +42,17 @@
 				"textStyle",
 				"color"
 			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Price note",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
-	}
+	},
+	"copyFields": [
+		"note"
+	]
 }

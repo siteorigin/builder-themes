@@ -2,7 +2,7 @@
 	"componentId": "shop.price",
 	"contractVersion": 1,
 	"name": "Product price",
-	"description": "The price of the options chosen in the Product details section around it, with the regular price struck through on sale.",
+	"description": "The selected variant’s price, with the option to include the unit and the regular price on sale. Place in Product details with your own blocks.",
 	"category": "commerce",
 	"tags": [
 		"shop",
@@ -18,6 +18,13 @@
 			"type": "boolean",
 			"label": "Show the regular price on sale",
 			"default": true
+		},
+		"unit": {
+			"type": "string",
+			"label": "Selling unit",
+			"default": "",
+			"maxLength": 90,
+			"description": "For example, “per pair” or “per delegate”. The store supplies the price."
 		}
 	},
 	"parts": {
@@ -26,7 +33,8 @@
 			"label": "Price",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"gap"
 			]
 		},
 		"compare": {
@@ -36,6 +44,42 @@
 				"textStyle",
 				"color"
 			]
+		},
+		"unit": {
+			"nodeId": "unit",
+			"label": "Selling unit",
+			"styleControls": [
+				"color",
+				"textStyle",
+				"maxWidth"
+			]
 		}
+	},
+	"copyFields": [
+		"unit"
+	],
+	"paint": {
+		"tag": "div",
+		"part": "root",
+		"classes": [
+			"product-price"
+		],
+		"children": [
+			{
+				"tag": "span",
+				"classes": [
+					"product-price__unit"
+				],
+				"part": "unit",
+				"rules": {
+					"base": {
+						"textStyle": "text.small"
+					}
+				},
+				"text": {
+					"prop": "unit"
+				}
+			}
+		]
 	}
 }

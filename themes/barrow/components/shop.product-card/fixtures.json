@@ -4,7 +4,11 @@
 			"showVendor": true,
 			"showBadge": true,
 			"quickAdd": true,
-			"quickAddLabel": "A quick add label"
+			"quickAddLabel": "Add to bag"
+		},
+		"variants": {
+			"layout": "card",
+			"tone": "default"
 		}
 	},
 	"featured-in-full": {
@@ -12,11 +16,12 @@
 			"showVendor": true,
 			"showBadge": true,
 			"quickAdd": true,
-			"quickAddLabel": "A quick add label",
+			"quickAddLabel": "Add to bag",
 			"headingLevel": "h2"
 		},
 		"variants": {
-			"layout": "featured"
+			"layout": "featured",
+			"tone": "muted"
 		}
 	},
 	"no-badge": {
@@ -26,10 +31,95 @@
 	},
 	"own-messages": {
 		"props": {
-			"loadingMessage": "A loading message of your own",
-			"emptyMessage": "A message for when nothing is found",
-			"errorMessage": "A message for when the store cannot be reached",
-			"retryLabel": "Try once more"
+			"loadingMessage": "Looking up this piece…",
+			"emptyMessage": "This piece is no longer listed.",
+			"errorMessage": "We couldn’t reach the shop.",
+			"retryLabel": "Try again"
+		}
+	},
+	"shirt-rtl": {
+		"lang": "ar",
+		"props": {
+			"quickAdd": true,
+			"quickAddLabel": "أضف إلى السلة",
+			"wholePicture": true,
+			"mat": {
+				"token": "color.surface-alt"
+			}
+		},
+		"variants": {
+			"layout": "featured-end",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:pictureShare": 65
+				}
+			}
+		}
+	},
+	"compact": {
+		"props": {
+			"quickAdd": true,
+			"quickAddLabel": "Add this piece to the shopping bag",
+			"showVendor": true
+		},
+		"variants": {
+			"layout": "row",
+			"tone": "muted"
+		}
+	},
+	"narrow-photo": {
+		"props": {
+			"wholePicture": true,
+			"mat": {
+				"token": "color.surface"
+			},
+			"showVendor": true
+		},
+		"variants": {
+			"layout": "featured",
+			"tone": "default"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:pictureShare": 35
+				}
+			}
+		}
+	},
+	"one-line": {
+		"props": {
+			"showBadge": false,
+			"showVendor": false
+		},
+		"variants": {
+			"layout": "row",
+			"tone": "default"
+		}
+	},
+	"column": {
+		"props": {
+			"showVendor": true,
+			"quickAdd": true,
+			"quickAddLabel": "Add to bag"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "row",
+			"spacing": "compact"
+		}
+	},
+	"shelf": {
+		"props": {
+			"wholePicture": true
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "row",
+			"spacing": "none"
 		}
 	}
 }

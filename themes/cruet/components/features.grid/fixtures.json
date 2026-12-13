@@ -524,7 +524,7 @@
 					"icon": "soup",
 					"image": {
 						"assetId": "@media:dish-pasta",
-						"alt": "A plate of food"
+						"alt": "Ribbons of hand-rolled pasta with a slow tomato and fennel sauce in a shallow bowl"
 					},
 					"title": "Saffron fish stew",
 					"description": "Hake, fennel and saffron broth with grilled bread rubbed with garlic.",
@@ -539,7 +539,7 @@
 					"icon": "salad",
 					"image": {
 						"assetId": "@media:sourdough",
-						"alt": "A plate of food"
+						"alt": "A sourdough loaf cut open to show its crumb, on a floured cloth"
 					},
 					"title": "Roasted squash salad",
 					"description": "Squash, pickled shallot, toasted seeds and a sharp yoghurt dressing.",
@@ -554,7 +554,7 @@
 					"icon": "utensils",
 					"image": {
 						"assetId": "@media:dish-fish",
-						"alt": "A plate of food"
+						"alt": "A crisp-skinned white fish fillet on braised greens with a lemon wedge"
 					},
 					"title": "Red wine short rib",
 					"description": "Eight slow hours in the oven, served over soft polenta.",
@@ -649,6 +649,202 @@
 					"paddingInline": "16px"
 				}
 			}
+		}
+	},
+	"priced-plates": {
+		"props": {
+			"items": [
+				{"id": "entry-0", "icon": "utensils", "title": "Pan-roasted fish", "description": "Lemon and braised greens.", "price": "Market price", "image": {"assetId": "@media:dish-fish", "alt": "Crisp-skinned fish with greens and lemon"}, "linkLabel": "View menu", "link": {"type": "url", "target": "https://example.com/menu"}},
+				{"id": "entry-1", "icon": "utensils", "title": "Hand-rolled pasta", "description": "Tomato and wild fennel.", "price": "£14", "image": {"assetId": "@media:dish-pasta", "alt": "Ribbons of pasta in a tomato sauce"}, "linkLabel": "View menu", "link": {"type": "url", "target": "https://example.com/menu"}},
+				{"id": "entry-2", "icon": "utensils", "title": "Roasted squash", "description": "Browned butter and sage.", "price": "£11", "image": {"assetId": "@media:dish-squash", "alt": "Squash with toasted seeds and sage"}, "linkLabel": "View menu", "link": {"type": "url", "target": "https://example.com/menu"}},
+				{"id": "entry-3", "icon": "utensils", "title": "Plum tart", "description": "A spoonful of whipped cream.", "price": "£7.50", "image": {"assetId": "@media:dish-tart", "alt": "Plum tart with cream"}, "linkLabel": "View menu", "link": {"type": "url", "target": "https://example.com/menu"}}
+			]
+		},
+		"variants": {
+			"layout": "four-columns"
+		}
+	},
+	"mixed-pictures": {
+		"props": {
+			"items": [
+				{"id": "entry-0", "icon": "utensils", "title": "Pan-roasted fish", "description": "Lemon and braised greens.", "price": "Market price", "image": {"assetId": "@media:dish-fish", "alt": "Crisp-skinned fish with greens and lemon"}, "linkLabel": "View menu", "link": {"type": "url", "target": "https://example.com/menu"}},
+				{"id": "entry-1", "icon": "utensils", "title": "Hand-rolled pasta", "description": "Tomato and wild fennel.", "price": "£14", "image": {"assetId": "@media:dish-pasta", "alt": "Ribbons of pasta in a tomato sauce"}, "linkLabel": "View menu", "link": {"type": "url", "target": "https://example.com/menu"}},
+				{"id": "entry-2", "icon": "utensils", "title": "Roast squash with toasted seeds, browned butter and the last sage in the garden", "description": "Browned butter and sage.", "price": "£11", "image": {"assetId": null, "alt": ""}, "linkLabel": "View menu", "link": {"type": "url", "target": "https://example.com/menu"}},
+				{"id": "entry-3", "icon": "utensils", "title": "Plum tart", "description": "A spoonful of whipped cream.", "price": "£7.50", "image": {"assetId": "@media:dish-tart", "alt": "Plum tart with cream"}, "linkLabel": "View menu", "link": {"type": "url", "target": "https://example.com/menu"}}
+			],
+			"phoneLayout": "stack"
+		},
+		"variants": {
+			"layout": "four-columns",
+			"tone": "inverse"
+		}
+	},
+	"one-square": {
+		"props": {
+			"items": [
+				{
+					"id": "entry-1",
+					"icon": "utensils",
+					"title": "Hand-rolled pasta",
+					"description": "Tomato and wild fennel.",
+					"price": "£14",
+					"image": {
+						"assetId": "@media:dish-pasta",
+						"alt": "Ribbons of pasta in a tomato sauce"
+					},
+					"linkLabel": "View menu",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menu"
+					}
+				}
+			],
+			"phoneLayout": "stack"
+		},
+		"variants": {
+			"layout": "sticky-split",
+			"shape": "square",
+			"tone": "muted"
+		}
+	},
+	"six-portraits": {
+		"props": {
+			"items": [
+				{"id": "entry-0", "icon": "utensils", "title": "Pan-roasted fish", "description": "Lemon and braised greens.", "price": "Market price", "image": {"assetId": "@media:dish-fish", "alt": "Crisp-skinned fish with greens and lemon"}, "linkLabel": "View menu", "link": {"type": "url", "target": "https://example.com/menu"}},
+				{"id": "entry-1", "icon": "utensils", "title": "Hand-rolled pasta", "description": "Tomato and wild fennel.", "price": "£14", "image": {"assetId": "@media:dish-pasta", "alt": "Ribbons of pasta in a tomato sauce"}, "linkLabel": "View menu", "link": {"type": "url", "target": "https://example.com/menu"}},
+				{"id": "entry-2", "icon": "utensils", "title": "Roasted squash", "description": "Browned butter and sage.", "price": "£11", "image": {"assetId": "@media:dish-squash", "alt": "Squash with toasted seeds and sage"}, "linkLabel": "View menu", "link": {"type": "url", "target": "https://example.com/menu"}},
+				{"id": "entry-3", "icon": "utensils", "title": "Plum tart", "description": "A spoonful of whipped cream.", "price": "£7.50", "image": {"assetId": "@media:dish-tart", "alt": "Plum tart with cream"}, "linkLabel": "View menu", "link": {"type": "url", "target": "https://example.com/menu"}},
+				{"id": "item-3", "icon": "utensils", "image": {"assetId": null, "alt": ""}, "title": "Red wine short rib", "description": "Eight slow hours in the oven, served over soft polenta.", "linkLabel": "", "link": {"type": "none", "target": ""}},
+				{"id": "item-5", "icon": "leaf", "image": {"assetId": null, "alt": ""}, "title": "Charred greens", "description": "Whatever is green and good, charred and finished with lemon oil.", "linkLabel": "", "link": {"type": "none", "target": ""}}
+			],
+			"phoneLayout": "stack"
+		},
+		"variants": {
+			"layout": "four-columns",
+			"shape": "portrait"
+		}
+	},
+	"empty-title": {
+		"props": {
+			"items": [
+				{"id": "entry-0", "icon": "utensils", "title": "", "description": "Lemon and braised greens.", "price": "Market price", "image": {"assetId": "@media:dish-fish", "alt": "Crisp-skinned fish with greens and lemon"}, "linkLabel": "View menu", "link": {"type": "url", "target": "https://example.com/menu"}},
+				{"id": "entry-1", "icon": "utensils", "title": "", "description": "", "price": "", "image": {"assetId": "@media:dish-pasta", "alt": "Ribbons of pasta in a tomato sauce"}, "linkLabel": "", "link": {"type": "url", "target": "https://example.com/menu"}},
+				{"id": "entry-2", "icon": "utensils", "title": "Roasted squash", "description": "Browned butter and sage.", "price": "£11", "image": {"assetId": null, "alt": ""}, "linkLabel": "View menu", "link": {"type": "none", "target": ""}},
+				{"id": "entry-3", "icon": "utensils", "title": "Plum tart", "description": "A spoonful of whipped cream.", "price": "£7.50", "image": {"assetId": "@media:dish-tart", "alt": "Plum tart with cream"}, "linkLabel": "", "link": {"type": "url", "target": "https://example.com/menu"}}
+			]
+		},
+		"variants": {
+			"layout": "sticky-split",
+			"shape": "landscape"
+		}
+	},
+	"unlinked": {
+		"props": {
+			"showIcons": false,
+			"items": [
+				{"id": "item-1", "icon": "soup", "image": {"assetId": null, "alt": ""}, "title": "Saffron fish stew", "description": "Hake, fennel and saffron broth with grilled bread rubbed with garlic.", "linkLabel": "See the menu", "link": {"type": "none", "target": ""}},
+				{"id": "item-2", "icon": "salad", "image": {"assetId": null, "alt": ""}, "title": "Roasted squash salad", "description": "Squash, pickled shallot, toasted seeds and a sharp yoghurt dressing.", "linkLabel": "", "link": {"type": "url", "target": "https://example.com/menu"}}
+			]
+		}
+	},
+	"full-list": {
+		"props": {
+			"items": [
+				{"id": "item-1", "icon": "soup", "image": {"assetId": null, "alt": ""}, "title": "Saffron fish stew", "description": "Hake, fennel and saffron broth with grilled bread rubbed with garlic.", "linkLabel": "", "link": {"type": "none", "target": ""}},
+				{"id": "item-2", "icon": "salad", "image": {"assetId": null, "alt": ""}, "title": "Roasted squash salad", "description": "Squash, pickled shallot, toasted seeds and a sharp yoghurt dressing.", "linkLabel": "", "link": {"type": "none", "target": ""}},
+				{"id": "item-3", "icon": "utensils", "image": {"assetId": null, "alt": ""}, "title": "Red wine short rib", "description": "Eight slow hours in the oven, served over soft polenta.", "linkLabel": "", "link": {"type": "none", "target": ""}},
+				{"id": "item-4", "icon": "croissant", "image": {"assetId": null, "alt": ""}, "title": "Morning bakes", "description": "Seeded sourdough, cardamom buns and a laminated loaf of the day.", "linkLabel": "", "link": {"type": "none", "target": ""}},
+				{"id": "item-5", "icon": "leaf", "image": {"assetId": null, "alt": ""}, "title": "Charred greens", "description": "Whatever is green and good, charred and finished with lemon oil.", "linkLabel": "", "link": {"type": "none", "target": ""}},
+				{"id": "item-6", "icon": "cake", "image": {"assetId": null, "alt": ""}, "title": "Burnt honey tart", "description": "A thin crust, a dark custard and a pinch of salt.", "linkLabel": "", "link": {"type": "none", "target": ""}},
+				{"id": "entry-0", "icon": "utensils", "title": "Pan-roasted fish", "description": "Lemon and braised greens.", "price": "Market price", "image": {"assetId": "@media:dish-fish", "alt": "Crisp-skinned fish with greens and lemon"}, "linkLabel": "View menu", "link": {"type": "url", "target": "https://example.com/menu"}},
+				{"id": "entry-1", "icon": "utensils", "title": "Hand-rolled pasta", "description": "Tomato and wild fennel.", "price": "£14", "image": {"assetId": "@media:dish-pasta", "alt": "Ribbons of pasta in a tomato sauce"}, "linkLabel": "View menu", "link": {"type": "url", "target": "https://example.com/menu"}},
+				{"id": "entry-2", "icon": "utensils", "title": "Roasted squash", "description": "Browned butter and sage.", "price": "£11", "image": {"assetId": "@media:dish-squash", "alt": "Squash with toasted seeds and sage"}, "linkLabel": "View menu", "link": {"type": "url", "target": "https://example.com/menu"}},
+				{"id": "entry-3", "icon": "utensils", "title": "Plum tart", "description": "A spoonful of whipped cream.", "price": "£7.50", "image": {"assetId": "@media:dish-tart", "alt": "Plum tart with cream"}, "linkLabel": "View menu", "link": {"type": "url", "target": "https://example.com/menu"}},
+				{"id": "house", "icon": "salad", "image": {"assetId": null, "alt": ""}, "title": "House salad", "description": "Mixed leaves and the house dressing.", "linkLabel": "", "link": {"type": "none", "target": ""}},
+				{"id": "pot", "icon": "utensils", "image": {"assetId": null, "alt": ""}, "title": "Soup of the day", "description": "A cup or a bowl at the counter.", "linkLabel": "", "link": {"type": "none", "target": ""}}
+			]
+		},
+		"variants": {
+			"layout": "sticky-split"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
+		}
+	},
+	"no-heading-pinned": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{"id": "entry-0", "icon": "utensils", "title": "Pan-roasted fish", "description": "Lemon and braised greens.", "price": "Market price", "image": {"assetId": "@media:dish-fish", "alt": "Crisp-skinned fish with greens and lemon"}, "linkLabel": "View menu", "link": {"type": "url", "target": "https://example.com/menu"}},
+				{"id": "entry-1", "icon": "utensils", "title": "Hand-rolled pasta", "description": "Tomato and wild fennel.", "price": "£14", "image": {"assetId": "@media:dish-pasta", "alt": "Ribbons of pasta in a tomato sauce"}, "linkLabel": "View menu", "link": {"type": "url", "target": "https://example.com/menu"}},
+				{"id": "entry-2", "icon": "utensils", "title": "Roasted squash", "description": "Browned butter and sage.", "price": "£11", "image": {"assetId": "@media:dish-squash", "alt": "Squash with toasted seeds and sage"}, "linkLabel": "View menu", "link": {"type": "url", "target": "https://example.com/menu"}}
+			]
+		},
+		"variants": {
+			"layout": "sticky-split"
+		}
+	},
+	"right-to-left": {
+		"lang": "ar",
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "هذا الأسبوع",
+			"heading": "أطباق المطبخ",
+			"lead": "أطباق من سوق الخضار",
+			"items": [
+				{"id": "entry-0", "icon": "utensils", "title": "سمك مشوي", "description": "مع الليمون والخضروات", "price": "حسب السوق", "image": {"assetId": "@media:dish-fish", "alt": "Crisp-skinned fish with greens and lemon"}, "linkLabel": "القائمة", "link": {"type": "url", "target": "https://example.com/menu"}},
+				{"id": "entry-1", "icon": "utensils", "title": "معكرونة طازجة", "description": "مع صلصة الطماطم", "price": "١٤ ر.س", "image": {"assetId": "@media:dish-pasta", "alt": "Ribbons of pasta in a tomato sauce"}, "linkLabel": "القائمة", "link": {"type": "url", "target": "https://example.com/menu"}},
+				{"id": "entry-2", "icon": "utensils", "title": "قرع مشوي", "description": "مع الزبدة والمريمية", "price": "١١ ر.س", "image": {"assetId": "@media:dish-squash", "alt": "Squash with toasted seeds and sage"}, "linkLabel": "القائمة", "link": {"type": "url", "target": "https://example.com/menu"}}
+			]
+		}
+	},
+	"pair-of-plates": {
+		"props": {
+			"items": [
+				{
+					"id": "entry-0",
+					"icon": "utensils",
+					"title": "Pan-roasted fish",
+					"description": "Lemon and braised greens.",
+					"price": "Market price",
+					"image": {
+						"assetId": "@media:dish-fish",
+						"alt": "Crisp-skinned fish with greens and lemon"
+					},
+					"linkLabel": "View menu",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menu"
+					}
+				},
+				{
+					"id": "entry-1",
+					"icon": "utensils",
+					"title": "Hand-rolled pasta",
+					"description": "Tomato and wild fennel.",
+					"price": "£14",
+					"image": {
+						"assetId": "@media:dish-pasta",
+						"alt": "Ribbons of pasta in a tomato sauce"
+					},
+					"linkLabel": "View menu",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menu"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "two-columns"
 		}
 	}
 }

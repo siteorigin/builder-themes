@@ -15,6 +15,8 @@ export interface AreasPage {
   intro: { eyebrow: string; heading: string; lead: string };
   /** The practical facts beside the areas, the phone number first. */
   facts: Props[];
+  /** When supplied, visitors can search the list, including the local names recorded with each area. */
+  lookupLabel?: string;
   /** The board's ground and layout. */
   look: { tone: 'default' | 'muted' | 'inverse' | 'brand' | 'accent'; layout: 'board' | 'strip' | 'chart' | 'fields' | 'wiped' };
   /** A photograph to open on, with the places under it. */
@@ -22,7 +24,7 @@ export interface AreasPage {
   /** The page's one action. */
   action: { label: string; link: unknown };
   /** The areas, the base first. */
-  areas: Array<{ name: string; note: string; base?: boolean; direction?: string }>;
+  areas: Array<{ name: string; note: string; base?: boolean; direction?: string; aliases?: string }>;
   /** What happens if a visitor's place is not on the list. The phone number beside it is the way to ask, so it needs no link of its own. */
   edge: { heading: string; text: string };
   /** The closing band's heading and lead, in the trade's own words. */
@@ -42,11 +44,13 @@ export function areasPage(b: ContentBuilder, page: AreasPage): string[] {
         ...(page.image ? { eyebrow: '', heading: 'The places we cover', lead: '' } : page.intro),
         headingLevel: page.image ? 'h2' : 'h1',
         facts: page.facts,
+        showLookup: !!page.lookupLabel,
+        ...(page.lookupLabel ? { lookupLabel: page.lookupLabel } : {}),
         // With no work between the board and the close, the close carries the action alone, so the page never shows
         // the same button twice in one screen; the board keeps the phone number and hours.
         actionLabel: page.work ? page.action.label : '',
         actionLink: page.work ? page.action.link : NO_LINK,
-        areas: page.areas.map((area, i) => ({ id: `area-${i + 1}`, base: false, direction: 'auto', ...area, link: NO_LINK })),
+        areas: page.areas.map((area, i) => ({ id: `area-${i + 1}`, base: false, direction: 'auto', aliases: '', ...area, link: NO_LINK })),
         edgeHeading: page.edge.heading,
         edgeText: page.edge.text,
         edgeLinkLabel: '',
@@ -86,7 +90,7 @@ export interface AreasStrip {
   /** The practical facts beside the areas, when the home page has not already shown them. */
   facts?: Props[];
   /** The areas, the base first: the same list the Service areas page shows. */
-  areas: Array<{ name: string; note: string; base?: boolean; direction?: string }>;
+  areas: Array<{ name: string; note: string; base?: boolean; direction?: string; aliases?: string }>;
   /** One line for anyone just outside, and the way to the Service areas page. */
   edge: { heading: string; text: string; linkLabel: string; link: unknown };
   /** The strip's ground, set against its neighbours on the page (soft by default). */
@@ -100,9 +104,10 @@ export function areasStrip(b: ContentBuilder, strip: AreasStrip): string {
     {
       ...strip.intro,
       facts: strip.facts ?? [],
+      showLookup: false,
       actionLabel: '',
       actionLink: NO_LINK,
-      areas: strip.areas.map((area, i) => ({ id: `area-${i + 1}`, base: false, direction: 'auto', ...area, link: NO_LINK })),
+      areas: strip.areas.map((area, i) => ({ id: `area-${i + 1}`, base: false, direction: 'auto', aliases: '', ...area, link: NO_LINK })),
       edgeHeading: strip.edge.heading,
       edgeText: strip.edge.text,
       edgeLinkLabel: strip.edge.linkLabel,

@@ -153,7 +153,7 @@ function scopeOpening(b: ContentBuilder, layout: 'shutter' | 'union' | 'warmth')
       note: { $entry: 'field.note' },
       image: layout === 'union' ? { src: null, alt: '' } : { $entry: 'featuredImage' }
     },
-    { name: 'Title and scope', variant: { layout, tone: layout === 'shutter' ? 'muted' : 'default' }, overrides: layout === 'warmth' ? { container: { base: { 'var:scopeShare': 7 } } } : { root: layout === 'shutter' ? { base: { paddingBlockEnd: '0px' } } : { base: { paddingBlock: tok('space.xl') } } } }
+    { name: 'Title and scope', variant: { layout, tone: layout === 'shutter' ? 'muted' : layout === 'warmth' ? 'sign' : 'default' }, overrides: layout === 'warmth' ? { container: { base: { 'var:scopeShare': 7 } } } : { root: layout === 'shutter' ? { base: { paddingBlockEnd: '0px' } } : { base: { paddingBlock: tok('space.xl') } } } }
   );
   // What to do first when the problem is happening now, straight under the door, or over the plumber's title, where it is seen before the list.
   const urgent = b.el('urgent', 'div', { name: 'If it is happening now', when: { $entry: 'field.urgent' }, collapseEmpty: true, styles: { base: { paddingBlockStart: layout === 'union' ? tok('space.md') : tok('space.lg') }, phone: { paddingBlockStart: tok('space.sm') } } }, [

@@ -2,7 +2,7 @@
 	"componentId": "hero.screenshot",
 	"contractVersion": 1,
 	"name": "Screenshot hero",
-	"description": "An opening for a page that shows the product: a heading, supporting copy and up to two actions with a large framed picture, such as a screenshot, a sample page or a photograph of the work, in a window frame or a plain one.",
+	"description": "A screenshot or facsimile in a titled window or a plain frame. Set it below the introduction or beside it, with a caption the width of the plate.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -62,7 +62,7 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"description": "Use Heading 1 once, for the page title. The level sets the page outline.",
 			"group": "Text"
 		},
 		"headingEntrance": {
@@ -79,7 +79,7 @@
 					"label": "Words"
 				}
 			],
-			"description": "Words brings the heading's words in one after another the first time the hero scrolls into view. Without scripts, in print and for visitors who ask for less motion, the heading simply shows.",
+			"description": "Reveal one word at a time when the heading comes into view. The whole heading appears at once with reduced motion.",
 			"group": "Text"
 		},
 		"lead": {
@@ -94,7 +94,8 @@
 			"type": "string",
 			"label": "Primary button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"description": "Add a destination to show this button to visitors."
 		},
 		"primaryLink": {
 			"type": "link",
@@ -109,7 +110,8 @@
 			"type": "string",
 			"label": "Secondary button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"description": "Add a destination to show this button to visitors."
 		},
 		"secondaryLink": {
 			"type": "link",
@@ -125,10 +127,40 @@
 			"label": "Picture",
 			"default": {
 				"assetId": null,
-				"alt": "The archive page listing essays from the winter issue by department"
+				"alt": ""
 			},
-			"description": "A wide picture, about 16:10: a screenshot of the product, a sample page, or a photograph of the work. On a phone a taller part of it shows, around its Image focus.",
+			"description": "A screenshot, a sample page or a photograph. Choose Original proportions for long pages or panoramic views.",
 			"group": "Picture"
+		},
+		"fit": {
+			"type": "enum",
+			"label": "Picture fit",
+			"default": "crop",
+			"options": [
+				{
+					"value": "crop",
+					"label": "Fill the frame"
+				},
+				{
+					"value": "whole",
+					"label": "Show the whole picture"
+				},
+				{
+					"value": "original",
+					"label": "Original proportions"
+				}
+			],
+			"group": "Picture",
+			"description": "Keep the frame and crop to the focal point, fit the whole picture inside it, or let the picture set its own height.",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "frame",
+						"equals": "window"
+					},
+					"value": "whole"
+				}
+			]
 		},
 		"frameTitle": {
 			"type": "string",
@@ -136,7 +168,16 @@
 			"default": "The Lantern Review archive",
 			"description": "Shown with the picture when the frame is a window, such as the page or project name. Leave it empty for none.",
 			"group": "Picture",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "frame",
+						"equals": "window"
+					}
+				}
+			]
 		},
 		"caption": {
 			"type": "string",
@@ -404,7 +445,11 @@
 			"label": "Picture",
 			"styleControls": [
 				"aspectRatio",
-				"objectPosition"
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			]
 		},
 		"caption": {
@@ -413,6 +458,15 @@
 			"styleControls": [
 				"textStyle",
 				"color"
+			]
+		},
+		"frameTitle": {
+			"nodeId": "frameTitle",
+			"label": "Window title",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background"
 			]
 		}
 	},
@@ -453,7 +507,7 @@
 			"default": "centered",
 			"options": {
 				"centered": {
-					"label": "Centered introduction"
+					"label": "Centred introduction"
 				},
 				"default": {
 					"label": "Split introduction"
@@ -473,5 +527,39 @@
 				}
 			}
 		}
-	}
+	},
+	"shownWhen": {
+		"primaryLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"content",
+					"actions",
+					"action"
+				]
+			]
+		},
+		"secondaryLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"content",
+					"actions",
+					"secondaryAction"
+				]
+			]
+		},
+		"frameTitle": {
+			"variant": {
+				"frame": [
+					"window"
+				]
+			}
+		}
+	},
+	"clippedPictures": [
+		"media"
+	]
 }

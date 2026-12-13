@@ -17,6 +17,7 @@
 		headingLevel = 'h2',
 		body = [],
 		points,
+		caption = '',
 		image = { src: null, alt: '' },
 		actionLabel = '',
 		actionLink = null,
@@ -24,6 +25,7 @@
 		link = null,
 		variant_tone = 'default',
 		variant_layout = 'default',
+		variant_shape = 'default',
 		so_text,
 		so_oi,
 		so_editing,
@@ -38,11 +40,21 @@
 	/** Published, or in Preview, with no picture: the frame goes and the section reads as text. */
 	const plain = $derived(!so_editing && !has(image));
 	const last = $derived(variant_layout === 'media-end');
+	const checks = $derived(points?.some((point) => has(point.text)));
+	// Keep the Builder’s missing-destination hint in Edit. No empty action row in the printed page.
+	const actions = $derived((has(actionLabel) && (so_editing || has(actionLink))) || (has(linkLabel) && (so_editing || has(link))));
+	const copy = $derived(has(body) || checks || actions);
+	const words = $derived(has(eyebrow) || has(heading) || copy);
 </script>
 
 {#snippet picture()}
 	<figure class={['media__frame', so_o?.frame]}>
-		<SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 55vw, 100vw" class={['media__image', so_o?.media]} />
+		<div data-shape={has(image) ? variant_shape : 'default'} class={['media__crop', so_o?.crop]}>
+			<SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 60vw, 100vw" class={['media__image', so_o?.media]} />
+		</div>
+		{#if has(caption) && has(image)}
+			<figcaption data-so-text={so_text?.('caption')} class={['media__caption', so_o?.caption]}>{caption}</figcaption>
+		{/if}
 	</figure>
 {/snippet}
 
@@ -52,7 +64,7 @@
 >
 	<div class={['media__container', so_o?.container]}>
 		{#if !last && !plain}{@render picture()}{/if}
-		<div class={['media__content', so_o?.content]}>
+		<div hidden={!words} class={['media__content', so_o?.content]}>
 			{#if has(eyebrow) || has(heading)}
 				<div class="media__head">
 					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['media__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
@@ -61,31 +73,29 @@
 					{/if}
 				</div>
 			{/if}
-			{#if has(body) || has(points) || has(actionLabel) || has(linkLabel)}
-				<div class={['media__copy', so_o?.copy]}>
-					{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['media__body', so_o?.body]} />{/if}
-					{#if has(points)}
-						<ul class={['media__points', so_o?.points]}>
-							{#each points as point (point.id)}
+			<div hidden={!copy} class={['media__copy', so_o?.copy]}>
+				{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['media__body', so_o?.body]} />{/if}
+				{#if checks}
+					<ul role="list" class={['media__points', so_o?.points]}>
+						{#each points as point (point.id)}
+							{#if has(point.text)}
 								<li class="media__point">
 									<span class={['media__mark', so_o?.mark, so_oi?.[point.id]?.mark]} aria-hidden="true"></span>
-									<span class="media__point-text" data-so-text={so_text?.('points.text', point.id)}>{point.text}</span>
+									<span data-so-text={so_text?.('points.text', point.id)} class={['media__point-text', so_o?.pointText, so_oi?.[point.id]?.pointText]}>{point.text}</span>
 								</li>
-							{/each}
-						</ul>
+							{/if}
+						{/each}
+					</ul>
+				{/if}
+				<div hidden={!actions} class={['media__actions', so_o?.actions]}>
+					{#if has(actionLabel)}
+						<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['media__action', so_o?.action]}>{actionLabel}</SoLink>
 					{/if}
-					{#if has(actionLabel) || has(linkLabel)}
-						<div class={['media__actions', so_o?.actions]}>
-							{#if has(actionLabel)}
-								<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['media__action', so_o?.action]}>{actionLabel}</SoLink>
-							{/if}
-							{#if has(linkLabel)}
-								<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['media__link', so_o?.link]}>{linkLabel}</SoLink>
-							{/if}
-						</div>
+					{#if has(linkLabel)}
+						<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['media__link', so_o?.link]}>{linkLabel}</SoLink>
 					{/if}
 				</div>
-			{/if}
+			</div>
 		</div>
 		{#if last && !plain}{@render picture()}{/if}
 	</div>
@@ -95,6 +105,7 @@
 	/* A taller minimum height (the Section's handle) centres the picture and the words in it. */
 	.media {
 		align-content: center;
+		overflow-wrap: anywhere;
 		padding-block: var(--so-space-section);
 		padding-inline: max(var(--so-container-gutter), calc((100% - var(--so-container-content)) / 2));
 		background-color: var(--so-color-background);
@@ -117,30 +128,68 @@
 		color: var(--so-color-on-inverse);
 	}
 
-	/* The picture: square-cornered at 3:2. */
+	/* Keep the credit outside the crop and let original artwork set the width of its caption. */
 	.media__frame {
 		min-width: 0;
 		margin: 0;
 	}
-	:where(.media__frame) :global(.media__image:where(:not(.so-img--placeholder))) {
-		display: block;
-	}
-	:where(.media__frame) :global(.media__image) {
+	.media__crop {
+		overflow: hidden;
 		width: 100%;
 		aspect-ratio: 3 / 2;
-		min-height: 0;
-		object-fit: cover;
 		border-radius: var(--so-radius-md);
+	}
+	.media__crop:where([data-shape='square']) {
+		aspect-ratio: 1;
+	}
+	.media__crop:where([data-shape='portrait']) {
+		aspect-ratio: 4 / 5;
+	}
+	.media__crop:where([data-shape='wide']) {
+		aspect-ratio: 2 / 1;
+	}
+	:where(.media__crop) > :global(.media__image) {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+	.media__crop:where([data-shape='original']) {
+		aspect-ratio: auto;
+	}
+	.media__frame:where(:has(.media__crop[data-shape='original'])) {
+		max-width: 100%;
+		justify-self: center;
+	}
+	:where(.media__crop[data-shape='original']) > :global(.media__image) {
+		display: block;
+		width: auto;
+		max-width: 100%;
+		height: auto;
+		max-height: 40rem;
+		object-fit: contain;
+	}
+	.media__caption {
+		contain: inline-size;
+		max-width: var(--so-container-reading);
+		margin-block-start: var(--so-space-xs);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
+		text-wrap: pretty;
+		white-space: pre-line;
 	}
 
 	/* The words: one column, the text and the points on the reading measure where the column is wider. */
-	.media__content {
+	.media__content:where(:not([hidden])) {
 		display: flex;
 		flex-direction: column;
 		row-gap: var(--so-space-lg);
 		min-width: 0;
 	}
-	.media__copy {
+	.media__copy:where(:not([hidden])) {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: var(--so-space-lg);
@@ -148,8 +197,10 @@
 	}
 	/* The opening's label `space.lg` over its heading and the heading `space.md` over its standfirst, so the gaps open
 	   up going down and the label reads at a glance, not stuck to the heading (REVIEW.md D19). */
-	.media__eyebrow {
+	.media__eyebrow:where(:not(:last-child)) {
 		margin-block-end: var(--so-space-lg);
+	}
+	.media__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -214,27 +265,28 @@
 	}
 	.media__point-text {
 		min-width: 0;
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
+		white-space: pre-line;
 	}
 
-	.media__actions {
+	.media__actions:where(:not([hidden])) {
 		display: flex;
 		flex-direction: column;
 		align-items: stretch;
 		gap: var(--so-space-sm);
+	}
+	.media__actions:where(:not(:first-child)) {
 		margin-block-start: var(--so-space-sm);
 	}
-	/* A text link stands alone here: at least 24 px tall, and 44 px on a touch screen, on any host. */
+	:where(.media__actions) :global(.media__link),
+	:where(.media__actions) :global(.media__action) {
+		min-block-size: 44px;
+		min-width: min(44px, 100%);
+		max-width: 100%;
+	}
 	:where(.media__actions) :global(.media__link) {
 		align-self: start;
-		min-block-size: 24px;
 	}
-	@media (any-pointer: coarse) {
-		:where(.media__actions) :global(.media__link) {
-			min-block-size: 44px;
-		}
-	}
-
 	@media (min-width: 600px) {
 		.media__actions {
 			flex-direction: row;
@@ -253,17 +305,17 @@
 	 * picture, the heading stands beside the text, points and actions.
 	 */
 	@media (min-width: 1024px) {
-		.media__container:where(:not(.media--plain > *)) {
-			grid-template-columns: minmax(0, calc((100% - var(--so-space-2xl)) * var(--media-split) / 12)) minmax(0, 1fr);
-			column-gap: var(--so-space-2xl);
+		.media__container:where(:has(> .media__frame):has(> .media__content:not([hidden]))) {
+			grid-template-columns: minmax(0, calc((100% - var(--so-grid-gutter)) * var(--media-split) / 12)) minmax(0, 1fr);
+			column-gap: var(--so-grid-gutter);
 		}
-		.media__container:where(.media--layout-media-end:not(.media--plain) > *) {
-			grid-template-columns: minmax(0, 1fr) minmax(0, calc((100% - var(--so-space-2xl)) * var(--media-split) / 12));
+		.media__container:where(.media--layout-media-end:not(.media--plain) > *):where(:has(> .media__content:not([hidden]))) {
+			grid-template-columns: minmax(0, 1fr) minmax(0, calc((100% - var(--so-grid-gutter)) * var(--media-split) / 12));
 		}
-		.media__content:where(.media--plain > * > *):where(:has(> .media__head + .media__copy)) {
+		.media__content:where(.media--plain > * > *):where(:has(> .media__head + .media__copy:not([hidden]))) {
 			display: grid;
-			grid-template-columns: minmax(20rem, 1fr) minmax(0, var(--so-container-reading));
-			column-gap: var(--so-space-2xl);
+			grid-template-columns: minmax(min(40%, 20rem), 1fr) minmax(0, var(--so-container-reading));
+			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
 	}

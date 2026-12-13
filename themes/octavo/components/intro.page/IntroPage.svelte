@@ -5,8 +5,7 @@
 	 *
 	 * The strong move: a compact header with no decoration of its own. The title sits on the page's own ground (no band,
 	 * no centring, no rule) and the page's first band below it opens on its own ruled rail, so the page carries one
-	 * separator, not a header rule stacked over a band rule; a very long title or no deck at all still reads as the top
-	 * of a page.
+	 * separator. A deck can also sit beside the title, meeting its last line like the two columns of a contents page.
 	 */
 	import { getContext } from 'svelte';
 	import { resolve } from '$app/paths';
@@ -17,9 +16,11 @@
 		eyebrow = '',
 		heading = 'What the bus shelter taught the town',
 		headingLevel = 'h1',
-		lead = 'A deck says in a sentence or two what the page covers and why it is worth the time.',
+		lead = 'The drawing called for a roof and two panes of glass. A pencilled note in the margin made room for a bench.',
 		showBreadcrumbs = false,
 		variant_tone = 'default',
+		variant_layout = 'default',
+		so_editing,
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -32,7 +33,8 @@
 	// search engines. Nothing on Home, or where no page hands one down.
 	const trail = getContext('siteorigin:breadcrumb');
 	const steps = $derived(showBreadcrumbs === true && Array.isArray(trail) && trail.length > 1 ? trail : []);
-	const hasContent = $derived(steps.length > 0 || has(eyebrow) || has(heading) || has(lead));
+	const hasTitle = $derived(has(eyebrow) || has(heading));
+	const hasContent = $derived(steps.length > 0 || hasTitle || has(lead));
 	// The breadcrumb's name and Home's, in the language of the page.
 	const text = visitorText();
 	const textLang = visitorTextLang();
@@ -40,9 +42,9 @@
 	const nameId = `so-crumbs:${uid}`;
 </script>
 
-<section class={['intro', 'so-section', `intro--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<div class={['intro__inner', so_o?.container]}>
-		{#if hasContent}
+{#if hasContent || so_editing}
+	<section class={['intro', 'so-section', `intro--tone-${variant_tone}`, `intro--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+		<div class={['intro__inner', so_o?.container]}>
 			<div class={['intro__content', so_o?.content]}>
 				{#if steps.length}
 					<!-- Named by a hidden element rather than aria-label, so the name can be marked as English when it is. -->
@@ -62,15 +64,29 @@
 						</ol>
 					</nav>
 				{/if}
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['intro__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['intro__heading', so_o?.heading]}>{heading}</svelte:element>
+				{#if hasTitle || has(lead)}
+					<div class={['intro__columns', so_o?.columns]}>
+						{#if hasTitle}
+							<div class={['intro__title', so_o?.titleColumn]}>
+								{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['intro__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+								{#if has(heading)}
+									<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['intro__heading', so_o?.heading]}>{heading}</svelte:element>
+								{/if}
+							</div>
+						{/if}
+						{#if has(lead)}
+							<div class={['intro__deck', so_o?.deckColumn]}>
+								<p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p>
+							</div>
+						{/if}
+					</div>
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
-		{/if}
-	</div>
-</section>
+		</div>
+	</section>
+{:else if so_id}
+	<span id={so_id}></span>
+{/if}
 
 <style>
 	/* Each tone paints its ground from the core tokens; the section sits on the page by default, never in a band. */
@@ -111,10 +127,8 @@
 		--so-surface-ink-text: var(--intro-field);
 		--so-surface-ink-hover: color-mix(in srgb, var(--intro-on-field) 86%, var(--intro-field));
 		--so-surface-ink-secondary: currentColor;
-		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 64%, transparent);
 		--intro-quiet: currentColor;
-	}
-	.intro:where(.intro--tone-cover, .intro--tone-cover-2, .intro--tone-cover-3) {
 		padding-block: var(--so-space-section) var(--so-space-xl);
 	}
 
@@ -124,12 +138,45 @@
 	}
 
 	.intro__content {
+		container: intro / inline-size;
 		display: flex;
 		flex-direction: column;
-		align-items: flex-start;
 		gap: var(--so-space-sm);
 		max-width: calc(var(--so-container-reading) + 12rem);
 		min-width: 0;
+	}
+	.intro__columns {
+		--intro-split: 7;
+		display: flex;
+		flex-direction: column;
+		row-gap: inherit;
+		min-inline-size: 0;
+	}
+	.intro__title {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: inherit;
+		min-inline-size: 0;
+	}
+	.intro__deck {
+		min-inline-size: 0;
+	}
+	/* Keep a narrow placement stacked. A missing deck or title never reserves an empty column. */
+	:where(.intro--layout-beside) .intro__content {
+		max-width: none;
+	}
+	@container intro (min-width: 45rem) {
+		:where(.intro--layout-beside) .intro__columns:where(:has(> :nth-child(2))) {
+			flex-direction: row;
+			column-gap: var(--so-grid-gutter);
+			align-items: flex-end;
+		}
+		:where(.intro--layout-beside) .intro__title:where(:not(:only-child)) {
+			flex: var(--intro-split) 1 0;
+		}
+		:where(.intro--layout-beside) .intro__deck:where(:not(:only-child)) {
+			flex: calc(12 - var(--intro-split)) 1 0;
+		}
 	}
 
 	/* The breadcrumb: a small muted line of links, a slash between them, the page itself last and set apart by weight. */
@@ -153,6 +200,7 @@
 		column-gap: var(--so-space-xs);
 		min-block-size: 44px;
 		min-inline-size: 0;
+		max-inline-size: 100%;
 		overflow-wrap: anywhere;
 	}
 	.intro__sep {
@@ -189,6 +237,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform);
+		overflow-wrap: anywhere;
 		color: var(--so-color-brand);
 	}
 	:where(.intro--tone-inverse) .intro__eyebrow {
@@ -213,7 +262,7 @@
 	:where(.intro--tone-cover, .intro--tone-cover-2, .intro--tone-cover-3) .intro__heading {
 		max-width: 14em;
 		font-size: calc(var(--so-text-h1-size) * 1.3);
-		line-height: 1;
+		line-height: var(--so-text-display-line-height);
 	}
 	:where(.intro--tone-cover, .intro--tone-cover-2, .intro--tone-cover-3) .intro__content {
 		max-width: none;
@@ -221,7 +270,7 @@
 
 	/* The deck: serif, a size above reading text, held to a reading measure. */
 	.intro__lead {
-		max-width: var(--so-container-reading);
+		max-width: min(32em, var(--so-container-reading));
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);

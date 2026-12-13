@@ -110,13 +110,15 @@ export function plainFact(b: ContentBuilder, id: string, label: string, field: s
   ]);
 }
 
-/**
- * The end of an index: a question for someone still choosing and the way to ask it, on the soft ground across the page,
- * so a list of one or two still ends as a page. The button leads where the site takes enquiries: Contact, Book or
- * Location and booking, whichever it has (a link to a page the site lacks is left out).
- */
-export function chooseNext(b: ContentBuilder, words: { heading: string; text: string; label: string }, centred = false): string {
-  const button = (id: string, page: string, name: string) => b.link(id, pageLink(page), words.label, 'primary', { name: `Next step: ${name}` });
+type Invitation = {
+  heading: string;
+  text: string;
+  label: string;
+  page?: 'book' | 'location' | 'contact';
+};
+
+/** Each index names one destination, even when the site has separate enquiry and contact pages. */
+export function chooseNext(b: ContentBuilder, words: Invitation, centred = false): string {
   return b.el('next', 'section', { name: 'Still choosing', styles: { base: { background: tok('color.surface-alt'), paddingBlock: tok('space.3xl'), paddingInline: tok('container.gutter') }, phone: { paddingBlock: tok('space.2xl') } } }, [
     b.el('next-row', 'div', { name: 'Question and next step', styles: {
       base: { layout: 'stack', gap: tok('space.lg'), ...(centred ? { align: 'center', textAlign: 'center' } : { align: 'start' }), ...WIDTH },
@@ -127,7 +129,7 @@ export function chooseNext(b: ContentBuilder, words: { heading: string; text: st
         b.text('next-text', 'p', words.text, { name: 'What to send', styles: { base: { color: tok('color.muted') } } })
       ]),
       b.el('next-links', 'div', { name: 'Next step', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, gap: tok('space.sm'), flexShrink: 0 } } }, [
-        button('next-contact', 'contact', 'Contact'), button('next-book', 'book', 'Book'), button('next-location', 'location', 'Location and booking')
+        b.link('next-link', pageLink(words.page ?? 'contact'), words.label, 'primary', { name: 'Enquiry' })
       ])
     ])
   ]);

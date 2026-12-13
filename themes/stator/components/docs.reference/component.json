@@ -1,0 +1,1236 @@
+{
+	"componentId": "docs.reference",
+	"contractVersion": 1,
+	"name": "Command reference",
+	"description": "An index of commands, with an explanation and one or two selectable examples for each. Switch arguments to compare sample output or read the full manual. Copy takes only the command. Nothing runs on the page.",
+	"category": "content",
+	"tags": [
+		"commands",
+		"command line",
+		"cli",
+		"terminal",
+		"developer",
+		"code",
+		"documentation",
+		"reference",
+		"manual",
+		"examples"
+	],
+	"icon": "code",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "Reference",
+			"maxLength": 80,
+			"sampleDefault": true
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Branchkit commands",
+			"maxLength": 160,
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Choose a command to see what it prints. The examples use one sample repository.",
+			"maxLength": 400,
+			"multiline": true,
+			"sampleDefault": true
+		},
+		"items": {
+			"type": "list",
+			"label": "Commands",
+			"itemLabel": "Command",
+			"titleField": "name",
+			"description": "Add a name for each command to show the index. A second example can show how one option affects the output.",
+			"fields": {
+				"name": {
+					"type": "string",
+					"label": "Name",
+					"default": "Command",
+					"maxLength": 96,
+					"sampleDefault": true
+				},
+				"summary": {
+					"type": "string",
+					"label": "What it does",
+					"default": "Explain when to use this command.",
+					"maxLength": 320,
+					"multiline": true,
+					"sampleDefault": true
+				},
+				"notes": {
+					"type": "richtext",
+					"label": "Details",
+					"codeForm": "blocks",
+					"default": []
+				},
+				"label": {
+					"type": "string",
+					"label": "Example label",
+					"default": "",
+					"maxLength": 64
+				},
+				"command": {
+					"type": "string",
+					"label": "Command",
+					"multiline": true,
+					"default": "",
+					"description": "Enter the exact text to copy. The prompt appears separately."
+				},
+				"output": {
+					"type": "string",
+					"label": "Sample output",
+					"multiline": true,
+					"default": ""
+				},
+				"alternateLabel": {
+					"type": "string",
+					"label": "Second example label",
+					"default": "",
+					"maxLength": 64,
+					"description": "Give each example a different label to let readers switch between them."
+				},
+				"alternate": {
+					"type": "string",
+					"label": "Second command",
+					"multiline": true,
+					"default": "",
+					"description": "Enter the exact text to copy. The prompt appears separately."
+				},
+				"alternateOutput": {
+					"type": "string",
+					"label": "Second sample output",
+					"multiline": true,
+					"default": ""
+				},
+				"linkLabel": {
+					"type": "string",
+					"label": "Guide link label",
+					"default": "",
+					"maxLength": 80
+				},
+				"link": {
+					"type": "link",
+					"label": "Guide link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "cmd-1",
+					"name": "status",
+					"summary": "See which branches are ahead of main and which have already merged.",
+					"notes": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The age check counts days since the last commit. With --exit-code, one or more stale branches give a result of 1."
+								}
+							]
+						}
+					],
+					"label": "All branches",
+					"command": "branchkit status",
+					"output": "2 safe to tidy · 1 protected\n\nbranch          ahead behind state\nfix/login-typo      0      2 merged\nchore/bump-deps     0      3 merged\nfeat/dark-mode      3      0 pending\nfeat/csv-export     6      1 failing\nrelease/2.4         0      4 protected",
+					"alternateLabel": "Stale for 30 days",
+					"alternate": "branchkit status --stale 30 --exit-code",
+					"alternateOutput": "1 stale · over 30 days\n\nbranch          last commit\nrelease/2.4     41 days ago\n\nexit code 1",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "cmd-2",
+					"name": "graph",
+					"summary": "Trace a branch back to the commit where it left main.",
+					"notes": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The two columns meet where work on the CSV export began. The colon stands for four more commits."
+								}
+							]
+						}
+					],
+					"label": "",
+					"command": "branchkit graph",
+					"output": "* a41c9e2 (feat/dark-mode) fix charts\n* 6d0b3f1 store theme choice\n* 19e7c55 add theme toggle\n| * 4f2a91c (feat/csv-export) add CSV\n| : 4 more commits\n| * 8c3e0d9 add export button\n* | 2b6f8a4 (main) update README\n|/\n* e5a7c31 sort orders by date\n* d9f02b6 (fix/login-typo) fix typo\n* 7e0c1aa (chore/bump-deps) bump deps\n* 3a9d4c0 (release/2.4) release 2.4.0",
+					"alternateLabel": "",
+					"alternate": "",
+					"alternateOutput": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "cmd-3",
+					"name": "tidy",
+					"summary": "Preview the branches that would be removed without deleting anything.",
+					"notes": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Check the names in the preview. The release branch stays because the project protects it."
+								}
+							]
+						}
+					],
+					"label": "",
+					"command": "branchkit tidy --dry-run",
+					"output": "delete  fix/login-typo  merged\ndelete  chore/bump-deps merged\nkeep    release/2.4     protected\ndry run: nothing was deleted",
+					"alternateLabel": "",
+					"alternate": "",
+					"alternateOutput": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "cmd-4",
+					"name": "config",
+					"summary": "Read the settings in effect and find the file that supplied them.",
+					"notes": [],
+					"label": "",
+					"command": "branchkit config",
+					"output": "main          main\nprotect       main, release/*\nmerged only   yes\nread from     .branchkit.toml",
+					"alternateLabel": "",
+					"alternate": "",
+					"alternateOutput": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"max": 16,
+			"sampleDefault": true
+		},
+		"navigation": {
+			"type": "enum",
+			"label": "Command picker",
+			"default": "auto",
+			"options": [
+				{
+					"value": "auto",
+					"label": "List, then menu after seven"
+				},
+				{
+					"value": "list",
+					"label": "List"
+				},
+				{
+					"value": "menu",
+					"label": "Menu"
+				}
+			],
+			"group": "Index",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "explorer"
+					}
+				}
+			],
+			"description": "Narrow screens always use a menu."
+		},
+		"indexLabel": {
+			"type": "string",
+			"label": "Command picker label",
+			"default": "Choose a command",
+			"maxLength": 96,
+			"group": "Index",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "explorer"
+					}
+				}
+			]
+		},
+		"initialCommand": {
+			"type": "number",
+			"label": "Open command",
+			"group": "Index",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "explorer"
+					}
+				}
+			],
+			"description": "Count from 1. A shorter index starts on its last command.",
+			"min": 1,
+			"max": 16,
+			"step": 1,
+			"default": 1
+		},
+		"comparison": {
+			"type": "enum",
+			"label": "Two examples",
+			"default": "switch",
+			"options": [
+				{
+					"value": "switch",
+					"label": "Switch between examples"
+				},
+				{
+					"value": "both",
+					"label": "Show both"
+				}
+			],
+			"group": "Examples",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "manual"
+					},
+					"value": "both"
+				}
+			],
+			"description": "Both examples appear in print and whenever one is missing a label."
+		},
+		"showPrompt": {
+			"type": "boolean",
+			"label": "Show the $ prompt",
+			"default": true,
+			"group": "Examples",
+			"description": "The prompt stays outside the command when copying."
+		},
+		"showOutput": {
+			"type": "boolean",
+			"label": "Show sample output",
+			"default": true,
+			"group": "Examples"
+		},
+		"outputLabel": {
+			"type": "string",
+			"label": "Output label",
+			"default": "Sample output",
+			"maxLength": 80,
+			"group": "Examples",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showOutput",
+						"equals": true
+					}
+				}
+			],
+			"description": "Names the scrolling area for screen readers."
+		},
+		"wrapOutput": {
+			"type": "boolean",
+			"label": "Wrap output lines",
+			"default": false,
+			"group": "Examples",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showOutput",
+						"equals": true
+					}
+				}
+			],
+			"description": "Keep this off for columns. Readers can scroll across long lines."
+		},
+		"showCopy": {
+			"type": "boolean",
+			"label": "Offer a Copy button",
+			"default": true,
+			"group": "Copy button"
+		},
+		"copyLabel": {
+			"type": "string",
+			"label": "Button label",
+			"default": "Copy",
+			"maxLength": 48,
+			"group": "Copy button",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showCopy",
+						"equals": true
+					}
+				}
+			]
+		},
+		"copiedLabel": {
+			"type": "string",
+			"label": "After copying",
+			"default": "Copied",
+			"maxLength": 48,
+			"group": "Copy button",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showCopy",
+						"equals": true
+					}
+				}
+			]
+		},
+		"copyFailedLabel": {
+			"type": "string",
+			"label": "If copying fails",
+			"default": "The command is selected. Copy it by hand.",
+			"maxLength": 220,
+			"group": "Copy button",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showCopy",
+						"equals": true
+					}
+				}
+			],
+			"multiline": true
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"items.summary",
+		"items.notes",
+		"items.linkLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "eyebrow",
+					"tag": "p",
+					"text": {
+						"$prop": "eyebrow"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "lead",
+					"tag": "p",
+					"text": {
+						"$prop": "lead"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "list",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-items",
+							"list": "items",
+							"children": [
+								{
+									"kind": "element",
+									"id": "entry",
+									"tag": "article",
+									"children": [
+										{
+											"kind": "text",
+											"id": "name",
+											"tag": "h3",
+											"text": {
+												"$item": "name"
+											},
+											"itemHeading": true
+										},
+										{
+											"kind": "text",
+											"id": "summary",
+											"tag": "p",
+											"text": {
+												"$item": "summary"
+											}
+										},
+										{
+											"kind": "rich",
+											"id": "notes",
+											"text": {
+												"$item": "notes"
+											}
+										},
+										{
+											"kind": "link",
+											"id": "entryLink",
+											"link": {
+												"$item": "link"
+											},
+											"label": {
+												"$item": "linkLabel"
+											},
+											"appearance": "text",
+											"when": {
+												"$item": "linkLabel"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "md-label",
+											"tag": "p",
+											"text": {
+												"$item": "label"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "md-command",
+											"tag": "p",
+											"text": {
+												"$item": "command"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "md-output",
+											"tag": "p",
+											"text": {
+												"$item": "output"
+											},
+											"when": {
+												"$prop": "showOutput"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "md-alternateLabel",
+											"tag": "p",
+											"text": {
+												"$item": "alternateLabel"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "md-alternate",
+											"tag": "p",
+											"text": {
+												"$item": "alternate"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "md-alternateOutput",
+											"tag": "p",
+											"text": {
+												"$item": "alternateOutput"
+											},
+											"when": {
+												"$prop": "showOutput"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"layout": {
+			"nodeId": "layout",
+			"label": "Reference",
+			"styleControls": [
+				"rowGap"
+			],
+			"variables": {
+				"indexShare": {
+					"css": "--reference-index",
+					"kind": "number",
+					"label": "Index width",
+					"description": "Twelfths of the wide explorer taken by the list of commands.",
+					"min": 2,
+					"max": 5,
+					"step": 1,
+					"default": 3,
+					"presets": [
+						{
+							"label": "Narrow",
+							"value": 2
+						},
+						{
+							"label": "Regular",
+							"value": 3
+						},
+						{
+							"label": "Wide",
+							"value": 5
+						}
+					]
+				},
+				"explanationShare": {
+					"css": "--reference-description",
+					"kind": "number",
+					"label": "Explanation width",
+					"description": "Twelfths taken by the text beside examples in the full manual or a single command.",
+					"min": 4,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"label": "Wider terminal",
+							"value": 4
+						},
+						{
+							"label": "Regular",
+							"value": 5
+						},
+						{
+							"label": "Wider text",
+							"value": 7
+						}
+					]
+				}
+			}
+		},
+		"picker": {
+			"nodeId": "picker",
+			"label": "Command picker",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Commands",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"entry": {
+			"nodeId": "entry",
+			"label": "Command entry",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"border",
+				"background",
+				"rowGap"
+			],
+			"list": "items"
+		},
+		"description": {
+			"nodeId": "description",
+			"label": "Explanation",
+			"styleControls": [
+				"rowGap",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"summary": {
+			"nodeId": "summary",
+			"label": "What it does",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"notes": {
+			"nodeId": "notes",
+			"label": "Details",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"entryLink": {
+			"nodeId": "entryLink",
+			"label": "Guide link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"examples": {
+			"nodeId": "examples",
+			"label": "Examples",
+			"styleControls": [
+				"rowGap",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Example label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"terminal": {
+			"nodeId": "terminal",
+			"label": "Terminal",
+			"styleControls": [
+				"border",
+				"radius",
+				"shadow"
+			],
+			"variables": {
+				"padding": {
+					"css": "--reference-padding",
+					"kind": "number",
+					"label": "Terminal padding",
+					"description": "Space around the command and output as a percentage of the usual space.",
+					"min": 60,
+					"max": 160,
+					"step": 10,
+					"default": 100,
+					"presets": [
+						{
+							"label": "Compact",
+							"value": 60
+						},
+						{
+							"label": "Regular",
+							"value": 100
+						},
+						{
+							"label": "Roomy",
+							"value": 160
+						}
+					]
+				},
+				"codeSize": {
+					"css": "--reference-font",
+					"kind": "number",
+					"label": "Code size",
+					"description": "Size of the command, output and Copy button as a percentage of the usual size.",
+					"min": 90,
+					"max": 140,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"label": "Small",
+							"value": 90
+						},
+						{
+							"label": "Regular",
+							"value": 100
+						},
+						{
+							"label": "Large",
+							"value": 125
+						}
+					]
+				}
+			}
+		},
+		"line": {
+			"nodeId": "line",
+			"label": "Command line",
+			"styleControls": [
+				"paddingBlock"
+			]
+		},
+		"output": {
+			"nodeId": "output",
+			"label": "Sample output",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"copy": {
+			"nodeId": "copy",
+			"label": "Copy button",
+			"styleControls": [
+				"border",
+				"radius"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "explorer",
+			"options": {
+				"explorer": {
+					"label": "Command explorer"
+				},
+				"manual": {
+					"label": "Full manual"
+				}
+			}
+		}
+	},
+	"shownWhen": {
+		"items.linkLabel": {
+			"has": [
+				"items.link"
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"reference",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"reference__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"reference__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"reference__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.76
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"reference__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"reference__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.76
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"reference__layout"
+						],
+						"part": "layout",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"reference__entries"
+								],
+								"part": "list",
+								"children": [
+									{
+										"tag": "article",
+										"classes": [
+											"reference__entry"
+										],
+										"part": "entry",
+										"each": "items",
+										"children": [
+											{
+												"tag": "div",
+												"classes": [
+													"reference__description"
+												],
+												"part": "description",
+												"children": [
+													{
+														"tag": "h3",
+														"classes": [
+															"reference__name"
+														],
+														"part": "name",
+														"rules": {
+															"base": {
+																"textStyle": "text.h3"
+															}
+														},
+														"text": {
+															"field": "name",
+															"itemHeading": true
+														}
+													},
+													{
+														"tag": "p",
+														"classes": [
+															"reference__summary"
+														],
+														"part": "summary",
+														"rules": {
+															"base": {
+																"textStyle": "text.body"
+															}
+														},
+														"text": {
+															"field": "summary"
+														}
+													},
+													{
+														"tag": "div",
+														"classes": [
+															"reference__notes"
+														],
+														"part": "notes",
+														"rules": {
+															"base": {
+																"textStyle": "text.body",
+																"color": {
+																	"token": "color.muted"
+																}
+															},
+															"tone-inverse": {
+																"color": {
+																	"token": "color.on-inverse"
+																},
+																"opacity": 0.76
+															}
+														},
+														"text": {
+															"field": "notes",
+															"rich": true
+														}
+													}
+												]
+											},
+											{
+												"tag": "div",
+												"classes": [
+													"reference__examples"
+												],
+												"part": "examples",
+												"children": [
+													{
+														"tag": "div",
+														"classes": [
+															"reference__example"
+														],
+														"children": [
+															{
+																"tag": "p",
+																"classes": [
+																	"reference__caption"
+																],
+																"part": "caption",
+																"rules": {
+																	"base": {
+																		"textStyle": "text.eyebrow",
+																		"color": {
+																			"token": "color.muted"
+																		}
+																	},
+																	"tone-inverse": {
+																		"color": {
+																			"token": "color.on-inverse"
+																		},
+																		"opacity": 0.76
+																	}
+																},
+																"text": {
+																	"field": "label"
+																}
+															}
+														]
+													},
+													{
+														"tag": "div",
+														"classes": [
+															"reference__example"
+														],
+														"children": [
+															{
+																"tag": "p",
+																"classes": [
+																	"reference__caption"
+																],
+																"part": "caption",
+																"rules": {
+																	"base": {
+																		"textStyle": "text.eyebrow",
+																		"color": {
+																			"token": "color.muted"
+																		}
+																	},
+																	"tone-inverse": {
+																		"color": {
+																			"token": "color.on-inverse"
+																		},
+																		"opacity": 0.76
+																	}
+																},
+																"text": {
+																	"field": "alternateLabel"
+																}
+															}
+														]
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
+	},
+	"examples": [
+		{
+			"description": "Compare a daily and a weekly report with sample output",
+			"props": {
+				"heading": "Report commands",
+				"lead": "The totals below come from one sample week.",
+				"items": [
+					{
+						"name": "report",
+						"summary": "Count tasks closed in a day or a week.",
+						"label": "Today",
+						"command": "tasks report",
+						"output": "2 completed",
+						"alternateLabel": "This week",
+						"alternate": "tasks report --week",
+						"alternateOutput": "11 completed"
+					},
+					{
+						"name": "list",
+						"summary": "Show the tasks that are still open.",
+						"command": "tasks list",
+						"output": "2 open"
+					}
+				]
+			}
+		}
+	]
+}

@@ -71,7 +71,10 @@
 					]
 				}
 			],
-			"transcriptLabel": "Read the transcript"
+			"transcriptLabel": "Read the transcript",
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			}
 		},
 		"variants": {
 			"tone": "card"
@@ -99,10 +102,282 @@
 					]
 				}
 			],
-			"transcriptLabel": "Read the transcript"
+			"transcriptLabel": "Read the transcript",
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			}
 		},
 		"variants": {
 			"tone": "inverse"
+		}
+	},
+	"empty": {
+		"props": {
+			"title": "",
+			"artist": "",
+			"transcriptLabel": "",
+			"downloadLabel": ""
+		}
+	},
+	"empty-transcript": {
+		"props": {
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "   "
+						}
+					]
+				}
+			],
+			"title": "Introduction"
+		}
+	},
+	"no-source": {
+		"props": {
+			"title": "Walk through the studio"
+		}
+	},
+	"transcript-only": {
+		"props": {
+			"title": "The mat room",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Welcome. I’m in the doorway of our mat room. There are hooks on the left for coats and a row of benches by the windows."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "I’ll meet you here a few minutes before class. If you need a mat, take one from the rack beside the door."
+						}
+					]
+				}
+			],
+			"transcriptOpen": true
+		}
+	},
+	"with-transcript": {
+		"props": {
+			"title": "The mat room",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Welcome. I’m in the doorway of our mat room. There are hooks on the left for coats and a row of benches by the windows."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "I’ll meet you here a few minutes before class. If you need a mat, take one from the rack beside the door."
+						}
+					]
+				}
+			],
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"artist": "Jess · Moving well, episode four"
+		},
+		"variants": {
+			"tone": "card"
+		}
+	},
+	"rtl": {
+		"props": {
+			"title": "جولة في القاعة",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "نلتقي في القاعة الكبيرة إلى يسار المدخل. يمكنكم استعارة الحصائر قبل بدء الدرس."
+						}
+					]
+				}
+			],
+			"transcriptLabel": "قراءة النص",
+			"transcriptOpen": true,
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"artist": "جيس، الحلقة الرابعة"
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"lang": "ar"
+	},
+	"long-label": {
+		"props": {
+			"title": "The mat room",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Welcome. I’m in the doorway of our mat room. There are hooks on the left for coats and a row of benches by the windows."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "I’ll meet you here a few minutes before class. If you need a mat, take one from the rack beside the door."
+						}
+					]
+				}
+			],
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"artist": "Jess · Moving well, episode four",
+			"transcriptLabel": "Read the full transcript of the recording in plain text",
+			"transcriptOpen": true
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"empty-label": {
+		"props": {
+			"title": "The mat room",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Welcome. I’m in the doorway of our mat room. There are hooks on the left for coats and a row of benches by the windows."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "I’ll meet you here a few minutes before class. If you need a mat, take one from the rack beside the door."
+						}
+					]
+				}
+			],
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"artist": "Jess · Moving well, episode four",
+			"transcriptLabel": ""
+		}
+	},
+	"narrow": {
+		"props": {
+			"title": "The mat room",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Welcome. I’m in the doorway of our mat room. There are hooks on the left for coats and a row of benches by the windows."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "I’ll meet you here a few minutes before class. If you need a mat, take one from the rack beside the door."
+						}
+					]
+				}
+			],
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"artist": "Jess · Moving well, episode four",
+			"transcriptOpen": true
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"maxWidth": "16rem"
+				}
+			}
+		}
+	},
+	"open-transcript": {
+		"props": {
+			"title": "The mat room",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Welcome. I’m in the doorway of our mat room. There are hooks on the left for coats and a row of benches by the windows."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "I’ll meet you here a few minutes before class. If you need a mat, take one from the rack beside the door."
+						}
+					]
+				}
+			],
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"artist": "Jess · Moving well, episode four",
+			"transcriptOpen": true
+		},
+		"variants": {
+			"tone": "card"
+		}
+	},
+	"external-no-download": {
+		"props": {
+			"title": "The mat room",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Welcome. I’m in the doorway of our mat room. There are hooks on the left for coats and a row of benches by the windows."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "I’ll meet you here a few minutes before class. If you need a mat, take one from the rack beside the door."
+						}
+					]
+				}
+			],
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"artist": "Jess · Moving well, episode four",
+			"showDownload": true,
+			"downloadLabel": "Save this episode"
+		}
+	},
+	"remote-only": {
+		"props": {
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			}
 		}
 	}
 }

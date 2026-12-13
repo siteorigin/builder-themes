@@ -1,13 +1,5 @@
 <script>
-	/**
-	 * Embed, plain: content from another site and an optional caption, in a figure with nothing around it for the
-	 * column, slot or design it is placed in. Its tone is a modifier class for the theme to design. It keeps the contract
-	 * and carries no design: redesign it in the theme's own language.
-	 *
-	 * The site's runtime EmbedFrame does the framing: it accepts only an HTTPS address, sandboxes the content at the
-	 * chosen size and, unless the placement turns click-to-load off, loads it only once a visitor presses Show. With no
-	 * address it can use, nothing shows.
-	 */
+	/** A booking calendar, a tour or another view from a separate site. The runtime frame handles loading it. */
 	import { has } from '../runtime/util.js';
 	import EmbedFrame from '../runtime/EmbedFrame.svelte';
 	import { parseEmbedUrl } from '../runtime/embed.js';
@@ -38,14 +30,14 @@
 </figure>
 
 <style>
-	/* Each tone paints its own ground from the core tokens, at no specificity. Card is a hairline frame, not a filled card. */
+	/* A frame can sit inside a dark section. Keep its paper and ink together. */
 	:where(.embed-block--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
 	:where(.embed-block--tone-card) {
 		border: 1px solid var(--so-color-border);
-		background-color: transparent;
+		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
 	:where(.embed-block--tone-inverse) {
@@ -74,8 +66,7 @@
 		color: var(--so-color-muted);
 	}
 	:where(.embed-block--tone-inverse) .embed-block__caption {
-		color: var(--so-color-on-inverse);
-		opacity: 0.78;
+		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
 	}
 
 	/* Nothing to show: nothing at all outside Edit, where the box and its note stay for the author. Important, since a

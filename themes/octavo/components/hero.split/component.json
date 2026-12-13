@@ -2,7 +2,7 @@
 	"componentId": "hero.split",
 	"contractVersion": 1,
 	"name": "Split opening statement",
-	"description": "An opening statement beside a 3:2 cover with its caption, each hung from a strong rule on the site grid. Works with no picture: the statement then stands alone. In the scene layout a wide picture stands on the section’s foot from edge to edge, best a cut-out with an empty sky, and the words are printed in the sky: two of them with the same scene, one after the other, show a thing changing.",
+	"description": "A headline beside a picture on two ruled columns. Choose a cover ink for a picture that runs off the edge, or Scene for a picture across the page with text above it.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -17,7 +17,7 @@
 	"properties": {
 		"eyebrow": {
 			"type": "string",
-			"label": "Eyebrow",
+			"label": "Kicker",
 			"default": "Lead story",
 			"group": "Text",
 			"sampleDefault": true
@@ -81,7 +81,7 @@
 		},
 		"lead": {
 			"type": "string",
-			"label": "Supporting text",
+			"label": "Deck",
 			"default": "Four seats, one roof and a timetable nobody trusted. A winter of watching one stop on Marsh Road showed how a small piece of street furniture holds a neighbourhood together.",
 			"multiline": true,
 			"group": "Text",
@@ -89,13 +89,14 @@
 		},
 		"primaryLabel": {
 			"type": "string",
-			"label": "Primary action label",
+			"label": "Button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"description": "Add a link to show the button to visitors."
 		},
 		"primaryLink": {
 			"type": "link",
-			"label": "Primary action link",
+			"label": "Button link",
 			"default": {
 				"type": "none",
 				"target": ""
@@ -106,11 +107,12 @@
 			"type": "string",
 			"label": "Text link label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"description": "Add a destination to show the quieter text link with an arrow."
 		},
 		"secondaryLink": {
 			"type": "link",
-			"label": "Text link",
+			"label": "Text link destination",
 			"default": {
 				"type": "none",
 				"target": ""
@@ -125,14 +127,46 @@
 				"alt": ""
 			},
 			"group": "Media",
-			"description": "A 3:2 picture: a cover, a photograph or a figure. Leave it empty and the statement stands alone across the first eight columns."
+			"description": "A cover, photograph or illustration. The usual crop is 3:2. For Scene, choose a wide picture with space for the words or switch off the overlap."
+		},
+		"showWholeImage": {
+			"type": "boolean",
+			"label": "Keep the whole picture in view",
+			"default": false,
+			"group": "Media",
+			"description": "Fit a book jacket, poster or diagram inside the available space without cropping the edges.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "scene"
+					}
+				}
+			]
 		},
 		"caption": {
 			"type": "string",
 			"label": "Caption",
 			"default": "",
-			"description": "A line under the cover: what it shows, and who made it. Shown only with a cover. In the layout with the picture across the page it stands in the picture, at its start, like a note in the margin.",
+			"description": "Credit the picture or name a detail. A short caption can sit in the open sky of a scene. Longer captions run below it.",
 			"group": "Media"
+		},
+		"sceneOverlay": {
+			"type": "boolean",
+			"label": "Set short text in the sky",
+			"default": true,
+			"group": "Media",
+			"description": "Let the deck and a short caption sit in the clear part of a wide illustration. Switch off for a photograph or a busy picture. Long text always gets its own space.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "scene"
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -314,7 +348,7 @@
 					"css": "--hero-sky",
 					"kind": "number",
 					"label": "Words’ width in the sky",
-					"description": "In the layout with the picture across the page, how much of its width the lead takes beside the scene from desktop up, as a percentage: as wide as the picture’s sky is clear.",
+					"description": "The width of the clear space beside an illustration on wide screens, as a percentage. Used when short text sits in the sky.",
 					"min": 16,
 					"max": 45,
 					"step": 1,
@@ -334,7 +368,7 @@
 		},
 		"eyebrow": {
 			"nodeId": "eyebrow",
-			"label": "Eyebrow",
+			"label": "Kicker",
 			"styleControls": [
 				"textStyle",
 				"color"
@@ -352,7 +386,7 @@
 		},
 		"lead": {
 			"nodeId": "lead",
-			"label": "Supporting text",
+			"label": "Deck",
 			"styleControls": [
 				"textStyle",
 				"color",
@@ -416,7 +450,7 @@
 					"css": "--hero-focus",
 					"kind": "number",
 					"label": "Picture focus",
-					"description": "In the layout with the picture across the page, which part of its width a phone keeps in view, as a percentage from the start.",
+					"description": "Which part of a scene stays in view when a phone crops it, measured from the left edge as a percentage.",
 					"min": 0,
 					"max": 100,
 					"step": 1,
@@ -424,7 +458,7 @@
 					"presets": [
 						{
 							"value": 0,
-							"label": "Start"
+							"label": "Left"
 						},
 						{
 							"value": 50,
@@ -432,7 +466,7 @@
 						},
 						{
 							"value": 100,
-							"label": "End"
+							"label": "Right"
 						}
 					]
 				}
@@ -519,9 +553,220 @@
 					"label": "Cover first on wide screens"
 				},
 				"scene": {
-					"label": "Picture across the page, words above it"
+					"label": "Scene across the page"
 				}
 			}
 		}
+	},
+	"examples": [
+		{
+			"description": "A theatre’s season programme",
+			"props": {
+				"eyebrow": "At the Lantern",
+				"heading": "Plays for the long evenings",
+				"lead": "The season opens with a rehearsal you can walk in on. Take a seat and watch a scene change shape."
+			}
+		}
+	],
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"hero",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			},
+			"tone-cover": {
+				"background": {
+					"token": "color.cover"
+				},
+				"color": {
+					"token": "color.on-cover"
+				}
+			},
+			"tone-cover-2": {
+				"background": {
+					"token": "color.cover-2"
+				},
+				"color": {
+					"token": "color.on-cover-2"
+				}
+			},
+			"tone-cover-3": {
+				"background": {
+					"token": "color.cover-3"
+				},
+				"color": {
+					"token": "color.on-cover-3"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"hero__container"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"hero__content"
+						],
+						"part": "content",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"hero__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									},
+									"tone-cover": {
+										"color": {
+											"token": "color.on-cover"
+										}
+									},
+									"tone-cover-2": {
+										"color": {
+											"token": "color.on-cover-2"
+										}
+									},
+									"tone-cover-3": {
+										"color": {
+											"token": "color.on-cover-3"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h1",
+								"classes": [
+									"hero__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.display"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"hero__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead"
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "figure",
+						"classes": [
+							"hero__figure"
+						],
+						"part": "figure",
+						"children": [
+							{
+								"tag": "figcaption",
+								"classes": [
+									"hero__caption"
+								],
+								"part": "caption",
+								"rules": {
+									"base": {
+										"textStyle": "text.small",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									},
+									"tone-cover": {
+										"color": {
+											"token": "color.on-cover"
+										}
+									},
+									"tone-cover-2": {
+										"color": {
+											"token": "color.on-cover-2"
+										}
+									},
+									"tone-cover-3": {
+										"color": {
+											"token": "color.on-cover-3"
+										}
+									},
+									"layout-scene+tone-default": {
+										"color": {
+											"token": "color.text"
+										}
+									},
+									"layout-scene+tone-muted": {
+										"color": {
+											"token": "color.text"
+										}
+									}
+								},
+								"text": {
+									"prop": "caption"
+								}
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }

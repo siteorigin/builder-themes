@@ -350,5 +350,169 @@
 				}
 			]
 		}
+	},
+	"forum-on-the-page": {
+		"props": {
+			"eyebrow": "18–19 March 2027 · The Quay Hall",
+			"heading": "Common Ground Forum",
+			"primaryLabel": "Explore the programme",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.org/programme"
+			},
+			"secondaryLabel": "Meet the speakers",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.org/speakers"
+			}
+		},
+		"variants": {
+			"tone": "page"
+		}
+	},
+	"written-out": {
+		"props": {
+			"eyebrow": "18–19 March 2027 · The Quay Hall",
+			"heading": "Common Ground Forum",
+			"primaryLabel": "Explore the programme",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.org/programme"
+			},
+			"secondaryLabel": "Meet the speakers",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.org/speakers"
+			},
+			"days": [
+				{
+					"id": "a",
+					"date": "18 March",
+					"day": "Thursday",
+					"note": "Opening keynote at 9:30",
+					"crew": "paint"
+				},
+				{
+					"id": "b",
+					"date": "19 March",
+					"day": "Friday",
+					"note": "First session at 9:45",
+					"crew": "push"
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"long-dates": {
+		"props": {
+			"heading": "Summer open days",
+			"lead": "",
+			"days": [
+				{
+					"id": "a",
+					"date": "Saturday morning",
+					"day": "Doors at 10",
+					"note": "Meet the hosts at the hall.",
+					"crew": "sweep"
+				},
+				{
+					"id": "b",
+					"date": "Sunday afternoon",
+					"day": "Doors at 2",
+					"note": "Look around the workshop.",
+					"crew": "push"
+				},
+				{
+					"id": "c",
+					"date": "Monday evening",
+					"day": "Doors at 6",
+					"note": "Join us for the closing session.",
+					"crew": "none"
+				}
+			]
+		}
+	},
+	"one-hidden-date": {
+		"props": {
+			"heading": "Open morning",
+			"lead": "",
+			"eyebrow": "March",
+			"days": [
+				{
+					"id": "a",
+					"date": "",
+					"day": "Tuesday",
+					"note": "Leave out this day.",
+					"crew": "paint"
+				},
+				{
+					"id": "b",
+					"date": "18",
+					"day": "Thursday",
+					"note": "Doors at 9:00",
+					"crew": "sweep"
+				}
+			]
+		}
+	},
+	"no-dates-yet": {
+		"props": {
+			"heading": "Dates to come",
+			"lead": "Ask the programme team when the dates will be announced.",
+			"days": [],
+			"primaryLabel": "Email the team",
+			"primaryLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			},
+			"secondaryLabel": "Programme",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"rtl-event": {
+		"lang": "ar",
+		"props": {
+			"heading": "ملتقى الجيران",
+			"lead": "يومان من الاجتماعات واللقاءات في القاعة.",
+			"eyebrow": "مارس ٢٠٢٧",
+			"primaryLabel": "اقرأ البرنامج",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.org/programme"
+			},
+			"secondaryLabel": "اسأل المنظمين",
+			"secondaryLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			},
+			"days": [
+				{
+					"id": "a",
+					"date": "١٨",
+					"day": "الخميس",
+					"note": "الافتتاح في التاسعة والنصف",
+					"crew": "paint"
+				},
+				{
+					"id": "b",
+					"date": "١٩",
+					"day": "الجمعة",
+					"note": "الاجتماع الأول في العاشرة",
+					"crew": "push"
+				}
+			]
+		}
+	},
+	"cleared": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"days": []
+		}
 	}
 }

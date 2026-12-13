@@ -1,8 +1,8 @@
 {
 	"componentId": "content.routes",
 	"contractVersion": 1,
-	"name": "Route choice",
-	"description": "The fork after a page's opening: two or three ways in, each a panel with a short tag, a title, what it covers, the signs it is yours as a ticked list, what happens first and one action. Lead first draws the first route as the one to reach for, a contrasting panel with a filled action; Equal weight draws them alike. Ruled rows draws the routes as hairline rows instead of panels (title at the start, signs in the middle, action at the end edge), for a choice a visitor makes at a glance.",
+	"name": "Service choices",
+	"description": "Help visitors choose between urgent and planned work, types of service or visit schedules. Use panels, ruled rows or example calendars with marked days.",
 	"category": "content",
 	"tags": [
 		"routes",
@@ -14,7 +14,12 @@
 		"commercial",
 		"install or repair",
 		"which service",
-		"get started"
+		"get started",
+		"booking",
+		"calendar",
+		"regular visits",
+		"frequency",
+		"repair"
 	],
 	"icon": "route",
 	"properties": {
@@ -56,7 +61,7 @@
 					"label": "Heading 5"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Each route's title sits one level under it, or at this level when the heading is left empty. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"description": "Choose Heading 1 only for the page title. Each route sits one level below this heading. With no heading, the routes start at the selected level, at least Heading 2.",
 			"group": "Text"
 		},
 		"lead": {
@@ -85,15 +90,15 @@
 			"label": "Route links when stacked",
 			"default": false,
 			"group": "Routes",
-			"description": "While the routes stack one under the other (on a phone, a tablet with three routes, or ruled rows below a wide screen), list their titles under the intro, each a link to its route. Turn it on when the route most visitors need is not the first one."
+			"description": "Show links to the choices when they stack, so people can jump to the one they need."
 		},
 		"routes": {
 			"type": "list",
-			"label": "Routes",
-			"itemLabel": "Route",
+			"label": "Choices",
+			"itemLabel": "Choice",
 			"titleField": "title",
 			"group": "Routes",
-			"description": "Two routes, or three. Put the one most visitors need first: with Lead first it is the contrasting panel with the filled button (dark on a light section, light on a dark one), and on a phone it comes first.",
+			"description": "Use a short title for each choice. The first can stand out with a filled button. Untitled choices stay off the page.",
 			"fields": {
 				"tag": {
 					"type": "string",
@@ -109,13 +114,13 @@
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "A kind of job",
+					"default": "A repair at home",
 					"sampleDefault": true
 				},
 				"summary": {
 					"type": "string",
 					"label": "What it covers",
-					"default": "Say in a sentence what this route is for.",
+					"default": "A tap is dripping or a pipe is leaking.",
 					"multiline": true,
 					"sampleDefault": true
 				},
@@ -128,12 +133,12 @@
 							"items": [
 								[
 									{
-										"text": "Something the visitor would recognise"
+										"text": "Water is collecting under the sink"
 									}
 								],
 								[
 									{
-										"text": "Another one"
+										"text": "The tap will not turn off fully"
 									}
 								]
 							]
@@ -154,7 +159,8 @@
 				"linkLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": ""
+					"default": "",
+					"description": "Add a link for this button to appear on the site."
 				},
 				"link": {
 					"type": "link",
@@ -174,28 +180,28 @@
 					"type": "string",
 					"label": "Days marked",
 					"default": "",
-					"description": "The days filled in on its calendar, as numbers from 1 to 30, such as 2, 9, 16. Only the layout with calendars shows them."
+					"description": "In Calendars, list the days to mark, such as 2, 9, 16. The description should explain how often you visit."
 				}
 			},
 			"default": [
 				{
 					"id": "route-1",
-					"tag": "Urgent",
+					"tag": "Repair",
 					"icon": "phone",
 					"title": "Something has stopped working",
-					"summary": "A fault you need looked at soon.",
+					"summary": "A leak, a blocked drain or a loss of hot water.",
 					"signs": [
 						{
 							"type": "check",
 							"items": [
 								[
 									{
-										"text": "It worked yesterday and does not today"
+										"text": "Water is pooling under a sink"
 									}
 								],
 								[
 									{
-										"text": "It is getting worse"
+										"text": "A drain is backing up"
 									}
 								]
 							]
@@ -213,20 +219,20 @@
 					"id": "route-2",
 					"tag": "Planned",
 					"icon": "clipboard-list",
-					"title": "New work or a replacement",
-					"summary": "Something you want fitted, changed or replaced.",
+					"title": "Planned work",
+					"summary": "A new sink, replacement taps or a bathroom refit.",
 					"signs": [
 						{
 							"type": "check",
 							"items": [
 								[
 									{
-										"text": "You have a date in mind, or no rush"
+										"text": "You can plan a date for the work"
 									}
 								],
 								[
 									{
-										"text": "You would like it priced first"
+										"text": "You need a written estimate"
 									}
 								]
 							]
@@ -242,6 +248,41 @@
 				}
 			],
 			"sampleDefault": true
+		},
+		"monthLength": {
+			"type": "number",
+			"label": "Days in the month",
+			"default": 30,
+			"min": 28,
+			"max": 31,
+			"group": "Calendars",
+			"description": "Choose 28, 29, 30 or 31 days. Marks outside the month are ignored.",
+			"rules": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "months"
+					},
+					"effect": "show"
+				}
+			]
+		},
+		"monthLabel": {
+			"type": "string",
+			"label": "Calendar heading",
+			"default": "",
+			"group": "Calendars",
+			"maxLength": 64,
+			"description": "A caption such as “Example visits in May”. Screen readers hear the marked dates with this heading.",
+			"rules": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "months"
+					},
+					"effect": "show"
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -255,7 +296,9 @@
 		"routes.summary",
 		"routes.signs",
 		"routes.start",
-		"routes.note"
+		"routes.note",
+		"monthLabel",
+		"routes.linkLabel"
 	],
 	"outline": {
 		"root": {
@@ -366,6 +409,24 @@
 														},
 														{
 															"kind": "element",
+															"id": "month",
+															"tag": "div",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-month-label",
+																	"tag": "p",
+																	"text": {
+																		"$prop": "monthLabel"
+																	},
+																	"when": {
+																		"$prop": "monthLabel"
+																	}
+																}
+															]
+														},
+														{
+															"kind": "element",
 															"id": "md-signs",
 															"tag": "div",
 															"when": {
@@ -430,7 +491,7 @@
 													"children": [
 														{
 															"kind": "link",
-															"id": "md-action",
+															"id": "button",
 															"link": {
 																"$item": "link"
 															},
@@ -611,9 +672,31 @@
 					"min": 60,
 					"max": 110,
 					"step": 5,
-					"default": 90
+					"default": 90,
+					"presets": [
+						{
+							"value": 60,
+							"label": "Short"
+						},
+						{
+							"value": 90,
+							"label": "Standard"
+						},
+						{
+							"value": 110,
+							"label": "Tall"
+						}
+					]
 				}
 			}
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"color",
+				"textStyle"
+			]
 		}
 	},
 	"variantAxes": {
@@ -623,7 +706,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -663,6 +746,15 @@
 				"months": {
 					"label": "Calendars"
 				}
+			}
+		}
+	},
+	"shownWhen": {
+		"monthLabel": {
+			"variant": {
+				"layout": [
+					"months"
+				]
 			}
 		}
 	}

@@ -2,7 +2,7 @@
 	"componentId": "block.feature",
 	"contractVersion": 1,
 	"name": "Feature card",
-	"description": "One card with a title, a short description, an optional picture or icon and an optional link. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "A short brief for a column, with a picture and caption or a small mark above the headline. Add a link for the full story.",
 	"category": "content",
 	"tags": [
 		"feature",
@@ -29,6 +29,12 @@
 				"assetId": null,
 				"alt": ""
 			}
+		},
+		"caption": {
+			"type": "string",
+			"label": "Caption",
+			"default": "",
+			"description": "A credit or a short note, printed only with the picture."
 		},
 		"title": {
 			"type": "string",
@@ -93,7 +99,8 @@
 		"title",
 		"description",
 		"image",
-		"linkLabel"
+		"linkLabel",
+		"caption"
 	],
 	"outline": {
 		"root": {
@@ -101,6 +108,17 @@
 			"id": "root",
 			"tag": "div",
 			"children": [
+				{
+					"kind": "text",
+					"tag": "p",
+					"id": "caption",
+					"text": {
+						"$prop": "caption"
+					},
+					"when": {
+						"$prop": "image"
+					}
+				},
 				{
 					"kind": "text",
 					"id": "title",
@@ -181,13 +199,11 @@
 			"nodeId": "image",
 			"label": "Picture",
 			"styleControls": [
-				"aspectRatio",
 				"objectPosition",
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing",
-				"maxWidth"
+				"transitionEasing"
 			]
 		},
 		"title": {
@@ -210,7 +226,34 @@
 		},
 		"link": {
 			"nodeId": "link",
-			"label": "Link"
+			"label": "Link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"frame": {
+			"nodeId": "frame",
+			"label": "Frame",
+			"styleControls": [
+				"aspectRatio",
+				"radius"
+			]
+		},
+		"plate": {
+			"nodeId": "plate",
+			"label": "Picture and caption",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Caption",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"variantAxes": {
@@ -229,7 +272,139 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"shape": {
+			"label": "Picture",
+			"prop": "variant_shape",
+			"default": "landscape",
+			"options": {
+				"landscape": {
+					"label": "Landscape"
+				},
+				"square": {
+					"label": "Square"
+				},
+				"portrait": {
+					"label": "Portrait"
+				},
+				"original": {
+					"label": "Show whole picture"
+				}
+			}
 		}
 	},
-	"insertAs": "element"
+	"insertAs": "element",
+	"shownWhen": {
+		"caption": {
+			"has": [
+				"image"
+			]
+		},
+		"linkLabel": {
+			"parts": [
+				[
+					"root",
+					"link"
+				]
+			]
+		}
+	},
+	"clippedPictures": [
+		"image"
+	],
+	"paint": {
+		"tag": "div",
+		"classes": [
+			"feature"
+		],
+		"part": "root",
+		"children": [
+			{
+				"tag": "figure",
+				"classes": [
+					"feature__plate"
+				],
+				"part": "plate",
+				"children": [
+					{
+						"tag": "figcaption",
+						"classes": [
+							"feature__caption"
+						],
+						"part": "caption",
+						"text": {
+							"prop": "caption"
+						},
+						"rules": {
+							"base": {
+								"textStyle": "text.small",
+								"color": {
+									"token": "color.muted"
+								}
+							},
+							"tone-inverse": {
+								"color": {
+									"token": "color.on-inverse"
+								}
+							}
+						}
+					}
+				]
+			},
+			{
+				"tag": "h3",
+				"classes": [
+					"feature__title"
+				],
+				"part": "title",
+				"text": {
+					"prop": "title",
+					"tagProp": "headingLevel"
+				},
+				"rules": {
+					"base": {
+						"textStyle": "text.h3"
+					}
+				}
+			},
+			{
+				"tag": "p",
+				"classes": [
+					"feature__description"
+				],
+				"part": "description",
+				"text": {
+					"prop": "description"
+				},
+				"rules": {
+					"base": {
+						"textStyle": "text.body"
+					}
+				}
+			}
+		],
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		}
+	}
 }

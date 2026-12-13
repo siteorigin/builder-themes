@@ -591,7 +591,7 @@
 			]
 		},
 		"overrides": {
-			"panels": {
+			"panel": {
 				"base": {
 					"var:copyShare": 4
 				}
@@ -774,6 +774,902 @@
 					"maxWidth": "17em"
 				}
 			}
+		}
+	},
+	"wrapped-index": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Six tabs",
+			"lead": "",
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Tab 1",
+					"icon": "bed",
+					"heading": "Heading 1",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence about tab 1."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:alder-loft-1",
+						"alt": "Tab 1"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Tab 2",
+					"icon": "utensils",
+					"heading": "Heading 2",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence about tab 2."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:alder-dining",
+						"alt": "Tab 2"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Tab 3",
+					"icon": "mountain",
+					"heading": "Heading 3",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence about tab 3."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "Tab 3"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Tab 4",
+					"icon": "waves",
+					"heading": "Heading 4",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence about tab 4."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:alder-lounge",
+						"alt": "Tab 4"
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Tab 5",
+					"icon": "compass",
+					"heading": "Heading 5",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence about tab 5."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:alder-valley-2",
+						"alt": "Tab 5"
+					}
+				},
+				{
+					"id": "item-6",
+					"label": "Tab 6",
+					"icon": "ticket",
+					"heading": "Heading 6",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence about tab 6."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:alder-gatehouse-1",
+						"alt": "Tab 6"
+					}
+				}
+			],
+			"wrapTabs": true,
+			"firstTab": 6
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "media-start"
+		}
+	},
+	"whole": {
+		"props": {
+			"eyebrow": "Alder House",
+			"heading": "One house, three ways to spend a day",
+			"lead": "Choose a tab to see the rooms, the table or the grounds.",
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Rooms",
+					"icon": "bed",
+					"heading": "Fourteen quiet rooms",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Each room has its own character, from a loft under the timbers to a garden room with a terrace."
+								}
+							]
+						}
+					],
+					"actionLabel": "See the rooms",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					},
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "The house seen beyond the hedges in the garden"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Dining",
+					"icon": "utensils",
+					"heading": "Breakfast at one long table",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Eat together at the oak table, or take a window seat over the garden."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:alder-dining",
+						"alt": "The breakfast room"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Grounds",
+					"icon": "mountain",
+					"heading": "A walled garden and the river",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Paths start at the gate and follow the water into the valley."
+								}
+							]
+						}
+					],
+					"actionLabel": "Explore the area",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/area"
+					},
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "The walled garden"
+					}
+				}
+			],
+			"showWhole": true
+		},
+		"variants": {
+			"layout": "media-start"
+		},
+		"overrides": {
+			"panel": {
+				"base": {
+					"var:copyShare": 8
+				}
+			}
+		}
+	},
+	"no-heading": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Rooms",
+					"icon": "bed",
+					"heading": "Fourteen quiet rooms",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Each room has its own character, from a loft under the timbers to a garden room with a terrace."
+								}
+							]
+						}
+					],
+					"actionLabel": "See the rooms",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					},
+					"image": {
+						"assetId": "@media:alder-loft-1",
+						"alt": "Loft Suite"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Dining",
+					"icon": "utensils",
+					"heading": "Breakfast at one long table",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Eat together at the oak table, or take a window seat over the garden."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:alder-dining",
+						"alt": "The breakfast room"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Grounds",
+					"icon": "mountain",
+					"heading": "A walled garden and the river",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Paths start at the gate and follow the water into the valley."
+								}
+							]
+						}
+					],
+					"actionLabel": "Explore the area",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/area"
+					},
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "The walled garden"
+					}
+				}
+			],
+			"tabListLabel": "The house and gardens",
+			"firstTab": 6
+		}
+	},
+	"no-images-or-labels": {
+		"props": {
+			"tabs": [
+				{
+					"id": "first",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Each room has its own character, from a loft under the timbers to a garden room with a terrace."
+								}
+							]
+						}
+					],
+					"label": "",
+					"heading": ""
+				},
+				{
+					"id": "second",
+					"heading": "Walls of stone",
+					"label": ""
+				},
+				{
+					"id": "third",
+					"label": "",
+					"image": {
+						"assetId": "@media:alder-loft-1",
+						"alt": "Loft Suite"
+					},
+					"heading": ""
+				}
+			]
+		}
+	},
+	"blank": {
+		"props": {
+			"lead": "",
+			"heading": "",
+			"eyebrow": "",
+			"tabs": [
+				{
+					"id": "blank",
+					"label": "Missing",
+					"heading": "",
+					"copy": [],
+					"actionLabel": "See more"
+				},
+				{
+					"id": "empty",
+					"heading": "",
+					"copy": []
+				}
+			]
+		}
+	},
+	"only-picture": {
+		"props": {
+			"tabs": [
+				{
+					"id": "picture",
+					"heading": "",
+					"label": "From the path",
+					"image": {
+						"assetId": "@media:alder-loft-1",
+						"alt": "Loft Suite"
+					},
+					"copy": []
+				}
+			]
+		}
+	},
+	"one-action": {
+		"props": {
+			"tabs": [
+				{
+					"id": "a",
+					"label": "Directions",
+					"heading": "",
+					"actionLabel": "Find us",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					},
+					"copy": []
+				}
+			]
+		}
+	},
+	"narrow": {
+		"props": {
+			"eyebrow": "Alder House",
+			"heading": "One house, three ways to spend a day",
+			"lead": "Choose a tab to see the rooms, the table or the grounds.",
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "TheRoomsAboveTheGreenhouseAndPottingShedByTheGlassHouse",
+					"icon": "bed",
+					"heading": "AnEveningAtTheTableByTheOldStables",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Each room has its own character, from a loft under the timbers to a garden room with a terrace."
+								}
+							]
+						}
+					],
+					"actionLabel": "ReadMoreAboutTheFoodAndDrinkOnOffer",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/table"
+					},
+					"image": {
+						"assetId": "@media:alder-loft-1",
+						"alt": "Loft Suite"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Dining",
+					"icon": "utensils",
+					"heading": "Breakfast at one long table",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Eat together at the oak table, or take a window seat over the garden."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:alder-dining",
+						"alt": "The breakfast room"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Grounds",
+					"icon": "mountain",
+					"heading": "A walled garden and the river",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Paths start at the gate and follow the water into the valley."
+								}
+							]
+						}
+					],
+					"actionLabel": "Explore the area",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/area"
+					},
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "The walled garden"
+					}
+				}
+			]
+		}
+	},
+	"no-link": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Rooms",
+					"icon": "bed",
+					"heading": "Fourteen quiet rooms",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Each room has its own character, from a loft under the timbers to a garden room with a terrace."
+								}
+							]
+						}
+					],
+					"actionLabel": "View rooms",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:alder-loft-1",
+						"alt": "Loft Suite"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Dining",
+					"icon": "utensils",
+					"heading": "Breakfast at one long table",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Eat together at the oak table, or take a window seat over the garden."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:alder-dining",
+						"alt": "The breakfast room"
+					}
+				}
+			]
+		}
+	},
+	"last-in-row": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Six tabs",
+			"lead": "",
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Tab 1",
+					"icon": "bed",
+					"heading": "Heading 1",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence about tab 1."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:alder-loft-1",
+						"alt": "Tab 1"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Tab 2",
+					"icon": "utensils",
+					"heading": "Heading 2",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence about tab 2."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:alder-dining",
+						"alt": "Tab 2"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Tab 3",
+					"icon": "mountain",
+					"heading": "Heading 3",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence about tab 3."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "Tab 3"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Tab 4",
+					"icon": "waves",
+					"heading": "Heading 4",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence about tab 4."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:alder-lounge",
+						"alt": "Tab 4"
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Tab 5",
+					"icon": "compass",
+					"heading": "Heading 5",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence about tab 5."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:alder-valley-2",
+						"alt": "Tab 5"
+					}
+				},
+				{
+					"id": "item-6",
+					"label": "Tab 6",
+					"icon": "ticket",
+					"heading": "Heading 6",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence about tab 6."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:alder-gatehouse-1",
+						"alt": "Tab 6"
+					}
+				}
+			],
+			"firstTab": 6
+		}
+	},
+	"long-rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "",
+			"heading": "جولة في أرجاء المنزل",
+			"lead": "",
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "غرف المنزل وحدائقه 1",
+					"icon": "bed",
+					"heading": "Heading 1",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence about tab 1."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:alder-loft-1",
+						"alt": "Tab 1"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "غرف المنزل وحدائقه 2",
+					"icon": "utensils",
+					"heading": "Heading 2",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence about tab 2."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:alder-dining",
+						"alt": "Tab 2"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "غرف المنزل وحدائقه 3",
+					"icon": "mountain",
+					"heading": "Heading 3",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence about tab 3."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "Tab 3"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "غرف المنزل وحدائقه 4",
+					"icon": "waves",
+					"heading": "Heading 4",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence about tab 4."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:alder-lounge",
+						"alt": "Tab 4"
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "غرف المنزل وحدائقه 5",
+					"icon": "compass",
+					"heading": "Heading 5",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence about tab 5."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:alder-valley-2",
+						"alt": "Tab 5"
+					}
+				},
+				{
+					"id": "item-6",
+					"label": "غرف المنزل وحدائقه 6",
+					"icon": "ticket",
+					"heading": "Heading 6",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence about tab 6."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:alder-gatehouse-1",
+						"alt": "Tab 6"
+					}
+				}
+			],
+			"firstTab": 6
 		}
 	}
 }

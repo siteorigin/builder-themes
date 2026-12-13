@@ -2,7 +2,7 @@
 	"componentId": "nav.topics",
 	"contractVersion": 1,
 	"name": "Topic navigation",
-	"description": "A labelled strip of topic links under the masthead: a small kicker, then each topic as a plain text link on a line that wraps, and an optional link to every story. The topic of the page being read is marked by weight and an underline as well as colour.",
+	"description": "A strip of topics beneath the masthead. The links wrap, with a heavier underlined title for the current page and an optional link to all stories.",
 	"category": "content",
 	"tags": [
 		"topics",
@@ -22,6 +22,12 @@
 			"label": "Label",
 			"default": "Browse by topic",
 			"description": "A small kicker at the start of the row. It also names the navigation for screen readers."
+		},
+		"showMobileLabel": {
+			"type": "boolean",
+			"label": "Show label on phones",
+			"default": false,
+			"description": "When hidden, the label still names the navigation for screen readers."
 		},
 		"links": {
 			"type": "list",
@@ -102,7 +108,7 @@
 			"type": "string",
 			"label": "All stories label",
 			"default": "",
-			"description": "The link at the end of the row to every story, such as All stories. It shows once it has words and a destination, so a label never stands without its page."
+			"description": "The last link appears once it has a label and a destination."
 		},
 		"allLink": {
 			"type": "link",
@@ -249,9 +255,7 @@
 						},
 						"rules": {
 							"base": {
-								"color": {
-									"token": "color.muted"
-								}
+								"textStyle": "text.eyebrow"
 							},
 							"tone-inverse": {
 								"color": {
@@ -267,7 +271,8 @@
 						],
 						"part": "list"
 					}
-				]
+				],
+				"part": "container"
 			}
 		]
 	},
@@ -315,7 +320,8 @@
 				"textTransform",
 				"letterSpacing",
 				"color"
-			]
+			],
+			"list": "links"
 		}
 	},
 	"variantAxes": {

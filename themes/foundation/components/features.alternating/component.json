@@ -2,7 +2,7 @@
 	"componentId": "features.alternating",
 	"contractVersion": 1,
 	"name": "Alternating features",
-	"description": "A tour of features or services under one heading: each row a short title and text beside a large picture, the picture swapping sides from row to row on wide screens. Each row says which side its picture takes.",
+	"description": "A sequence of services or project stages, each with a picture and credit. Alternate automatically, choose a side per row, or align the whole sequence. Rows without a photograph become a ruled list.",
 	"category": "content",
 	"tags": [
 		"features",
@@ -22,14 +22,16 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "How we work",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
 			"default": "From the first visit to the last cushion",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 180
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -70,7 +72,8 @@
 			"default": "Most projects take six to ten weeks from the first meeting to final drawings. This is what happens along the way.",
 			"multiline": true,
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 520
 		},
 		"items": {
 			"type": "list",
@@ -80,21 +83,24 @@
 				"eyebrow": {
 					"type": "string",
 					"label": "Eyebrow",
-					"default": ""
+					"default": "",
+					"maxLength": 88
 				},
 				"title": {
 					"type": "string",
 					"label": "Title",
 					"default": "Feature",
 					"required": true,
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 170
 				},
 				"text": {
 					"type": "string",
 					"label": "Text",
 					"default": "Say what this is and why it matters, in two or three sentences.",
 					"multiline": true,
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 750
 				},
 				"image": {
 					"type": "image",
@@ -107,8 +113,12 @@
 				"side": {
 					"type": "enum",
 					"label": "Picture side",
-					"default": "end",
+					"default": "auto",
 					"options": [
+						{
+							"value": "auto",
+							"label": "Automatic"
+						},
 						{
 							"value": "end",
 							"label": "After the text"
@@ -118,12 +128,13 @@
 							"label": "Before the text"
 						}
 					],
-					"description": "Which side of the text the picture takes on wide screens; alternate it from row to row. On a phone the picture always follows the text."
+					"description": "Applies when Layout is set to Set each row. Automatic starts after the words, then alternates."
 				},
 				"linkLabel": {
 					"type": "string",
 					"label": "Link label",
-					"default": ""
+					"default": "",
+					"maxLength": 72
 				},
 				"link": {
 					"type": "link",
@@ -132,6 +143,13 @@
 						"type": "none",
 						"target": ""
 					}
+				},
+				"caption": {
+					"type": "string",
+					"label": "Picture caption",
+					"default": "",
+					"maxLength": 320,
+					"description": "A credit or a short note below the picture."
 				}
 			},
 			"default": [
@@ -149,7 +167,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"caption": ""
 				},
 				{
 					"id": "item-2",
@@ -165,7 +184,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"caption": ""
 				},
 				{
 					"id": "item-3",
@@ -181,13 +201,74 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"caption": ""
 				}
 			],
 			"max": 6,
 			"titleField": "title",
 			"min": 1,
 			"sampleDefault": true
+		},
+		"pictureFrame": {
+			"type": "enum",
+			"label": "Picture surrounds",
+			"default": "default",
+			"options": [
+				{
+					"value": "default",
+					"label": "First picture"
+				},
+				{
+					"value": "all",
+					"label": "Every picture"
+				},
+				{
+					"value": "plain",
+					"label": "None"
+				}
+			],
+			"group": "Display",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "stack"
+					},
+					"value": "plain"
+				}
+			]
+		},
+		"pictureFirst": {
+			"type": "boolean",
+			"label": "Picture before words when stacked",
+			"default": false,
+			"group": "Display",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "stack"
+					},
+					"value": true
+				}
+			]
+		},
+		"linkStyle": {
+			"type": "enum",
+			"label": "Action style",
+			"default": "text",
+			"options": [
+				{
+					"value": "text",
+					"label": "Text with arrow"
+				},
+				{
+					"value": "secondary",
+					"label": "Outline button"
+				}
+			],
+			"group": "Display"
 		}
 	},
 	"copyFields": [
@@ -198,7 +279,8 @@
 		"items.title",
 		"items.text",
 		"items.image",
-		"items.linkLabel"
+		"items.linkLabel",
+		"items.caption"
 	],
 	"outline": {
 		"root": {
@@ -269,7 +351,7 @@
 													"children": [
 														{
 															"kind": "text",
-															"id": "md-eyebrow",
+															"id": "rowEyebrow",
 															"tag": "p",
 															"text": {
 																"$item": "eyebrow"
@@ -294,7 +376,7 @@
 														},
 														{
 															"kind": "link",
-															"id": "md-link",
+															"id": "rowLink",
 															"link": {
 																"$item": "link"
 															},
@@ -304,6 +386,21 @@
 															"appearance": "text",
 															"when": {
 																"$item": "linkLabel"
+															}
+														}
+													]
+												},
+												{
+													"kind": "element",
+													"id": "rowFrame",
+													"tag": "figure",
+													"children": [
+														{
+															"kind": "text",
+															"id": "rowCaption",
+															"tag": "figcaption",
+															"text": {
+																"$item": "caption"
 															}
 														}
 													]
@@ -443,7 +540,11 @@
 			"label": "Picture mount",
 			"styleControls": [
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"background",
+				"border",
+				"radius",
+				"shadow"
 			],
 			"list": "items"
 		},
@@ -452,7 +553,39 @@
 			"label": "Row image",
 			"styleControls": [
 				"objectPosition",
-				"aspectRatio"
+				"aspectRatio",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "items"
+		},
+		"rowCaption": {
+			"nodeId": "rowCaption",
+			"label": "Picture caption",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"rowLink": {
+			"nodeId": "rowLink",
+			"label": "Row action",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"rowEyebrow": {
+			"nodeId": "rowEyebrow",
+			"label": "Row eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
 			],
 			"list": "items"
 		}
@@ -487,6 +620,34 @@
 				},
 				"wide": {
 					"label": "Wide"
+				},
+				"portrait": {
+					"label": "Portrait"
+				},
+				"natural": {
+					"label": "Original proportions"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Set each row"
+				},
+				"alternate": {
+					"label": "Alternate automatically"
+				},
+				"start": {
+					"label": "Pictures first"
+				},
+				"end": {
+					"label": "Pictures last"
+				},
+				"stack": {
+					"label": "Full-width pictures"
 				}
 			}
 		}
@@ -520,5 +681,8 @@
 				]
 			}
 		}
+	],
+	"clippedPictures": [
+		"rowImage"
 	]
 }

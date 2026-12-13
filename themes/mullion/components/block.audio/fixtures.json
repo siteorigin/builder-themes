@@ -51,12 +51,30 @@
 	},
 	"recording": {
 		"props": {
-			"title": "In the studio",
-			"artist": "Recorded in spring",
+			"title": "How the long table found its place",
+			"artist": "An interview with the printer",
 			"audio": {
 				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			},
-			"showDownload": false
+			"showDownload": false,
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We moved the long table five times before we found its place. Early in the morning you can see the waviness in the glass on the wall behind it."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The table and light stayed. Everything else in the room followed."
+						}
+					]
+				}
+			]
 		}
 	},
 	"card-tone": {
@@ -89,6 +107,104 @@
 			"audio": {
 				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			}
+		}
+	},
+	"expanded": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"title": "How the long table found its place",
+			"artist": "An interview with the printer",
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"showDownload": false,
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We moved the long table five times before we found its place. Early in the morning you can see the waviness in the glass on the wall behind it."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The table and light stayed. Everything else in the room followed."
+						}
+					]
+				}
+			],
+			"transcriptOpen": true
+		}
+	},
+	"transcript-alone": {
+		"variants": {
+			"tone": "card"
+		},
+		"props": {
+			"title": "The long table",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We moved the long table five times before we found its place. Early in the morning you can see the waviness in the glass on the wall behind it."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The table and light stayed. Everything else in the room followed."
+						}
+					]
+				}
+			],
+			"transcriptOpen": true,
+			"transcriptLabel": "Read the interview",
+			"showDownload": false,
+			"downloadLabel": "Save the recording"
+		}
+	},
+	"no-label": {
+		"props": {
+			"title": "",
+			"artist": "",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "On a still day the far bank looks close enough to walk to. The channel is in the way, a dark line just behind the sand spit."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "At low tide I can take the tripod out to the second post. I mark the spot in my notebook and come back there every month."
+						}
+					]
+				}
+			],
+			"transcriptOpen": true,
+			"transcriptLabel": "",
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			}
+		}
+	},
+	"empty": {
+		"props": {
+			"title": "",
+			"artist": "",
+			"transcript": []
 		}
 	}
 }

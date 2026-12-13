@@ -2,7 +2,7 @@
 	"componentId": "block.stat",
 	"contractVersion": 1,
 	"name": "Stat card",
-	"description": "One large figure with an optional unit, a short label and a footnote for its source or date. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "A single figure with an optional unit, explanation and source. A sign such as % stays with its number.",
 	"category": "social-proof",
 	"tags": [
 		"stat",
@@ -27,7 +27,9 @@
 			"type": "string",
 			"label": "Unit",
 			"default": "essays",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"description": "A sign like % prints at the size of the number. Words such as “copies” appear in small capitals.",
+			"maxLength": 64
 		},
 		"label": {
 			"type": "string",
@@ -143,7 +145,7 @@
 	"parts": {
 		"root": {
 			"nodeId": "root",
-			"label": "Card",
+			"label": "Statistic",
 			"styleControls": [
 				"background",
 				"color",
@@ -208,7 +210,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Card"
+					"label": "Default"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -219,5 +221,35 @@
 			}
 		}
 	},
-	"insertAs": "element"
+	"insertAs": "element",
+	"shownWhen": {
+		"value": [
+			{
+				"has": [
+					"label"
+				]
+			},
+			{
+				"lacks": [
+					"label"
+				]
+			}
+		],
+		"unit": [
+			{
+				"has": [
+					"label",
+					"value"
+				]
+			},
+			{
+				"has": [
+					"value"
+				],
+				"lacks": [
+					"label"
+				]
+			}
+		]
+	}
 }

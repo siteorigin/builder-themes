@@ -12,11 +12,12 @@
 	let {
 		heading = 'Where does it hurt?',
 		headingLevel = 'h2',
-		lead = 'Choose the nearest place. You will see what helps, and who you would see.',
+		lead = 'Tell us where you notice it most and what it stops you doing.',
 		places,
-		othersLabel = 'Or it is not one place',
+		othersLabel = 'Other reasons people come',
 		others,
 		variant_tone = 'default',
+		variant_layout = 'default',
 		so_text,
 		so_editing,
 		so_oi,
@@ -29,6 +30,7 @@
 
 	const named = (list) => (Array.isArray(list) ? list : []).filter((item) => so_editing || has(item?.name));
 	const shown = $derived(named(places));
+	const intro = $derived(has(heading) || has(lead));
 	const rest = $derived(named(others));
 	/** The sway of a spine from the neck down: in at the neck, out at the shoulders, in at the waist, out at the hips. */
 	const sway = (i) => (shown.length < 3 ? 0 : Math.round(Math.sin((i / (shown.length - 1)) * Math.PI * 2 - 0.5) * 100) / 100);
@@ -36,13 +38,13 @@
 	const width = (i) => Math.round((0.6 + 0.4 * Math.sin(Math.min(1, (i + 1) / Math.max(2, shown.length * 0.8)) * Math.PI * 0.62)) * 100) / 100;
 </script>
 
-{#if shown.length || rest.length || so_editing}
+{#if shown.length || rest.length || so_editing || (headingLevel === 'h1' && has(heading))}
 <section
 	class={['places', 'so-section', `places--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class={['places__inner', so_o?.container]}>
-		{#if has(heading) || has(lead)}
+	<div class={['places__inner', variant_layout !== 'stack' && shown.length && (intro || rest.length) && 'places__inner--pair', so_o?.container]}>
+		{#if intro}
 			<div class={['places__intro', so_o?.intro]}>
 				{#if has(heading)}<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['places__heading', so_o?.heading]}>{heading}</svelte:element>{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['places__lead', so_o?.lead]}>{lead}</p>{/if}
@@ -67,7 +69,7 @@
 		{/if}
 		{#if rest.length}
 			<div class="places__others">
-				{#if has(othersLabel)}<p data-so-text={so_text?.('othersLabel')} class="places__others-label">{othersLabel}</p>{/if}
+				{#if has(othersLabel)}<p data-so-text={so_text?.('othersLabel')} class={['places__others-label', so_o?.othersLabel]}>{othersLabel}</p>{/if}
 				<ul role="list" class="places__others-list">
 					{#each others ?? [] as other (other.id)}
 						{#if rest.includes(other)}
@@ -99,7 +101,14 @@
 	.places:where(.places--tone-muted) {
 		background: var(--so-color-surface-alt);
 	}
+	.places:where(.places--tone-opening) {
+		--places-bone: var(--so-color-opening-figure, var(--so-color-brand));
+		--places-quiet: var(--so-color-on-opening-muted, var(--so-color-muted));
+		background: var(--so-color-opening, var(--so-color-surface-alt));
+		color: var(--so-color-on-opening, var(--so-color-text));
+	}
 	.places:where(.places--tone-inverse) {
+		--places-bone: color-mix(in srgb, var(--so-color-opening, var(--so-color-accent)) 60%, var(--so-color-on-inverse));
 		--places-quiet: color-mix(in srgb, var(--so-color-on-inverse) 84%, var(--so-color-inverse));
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
@@ -112,6 +121,14 @@
 		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
+	}
+	.places__inner:where(.places__inner--pair) {
+		grid-template-columns: calc((100% - var(--so-grid-gutter)) * var(--places-split) / 12) minmax(0, 1fr);
+		column-gap: var(--so-grid-gutter);
+	}
+	.places__inner > * {
+		grid-column: 1 / -1;
+		min-width: 0;
 	}
 	.places__intro {
 		display: grid;
@@ -141,7 +158,7 @@
 		--spine-bone: 4.5rem;
 		--spine-close: 0.375rem;
 		display: grid;
-		padding-inline-start: calc(var(--spine-step) * var(--places-sway-scale));
+		padding-inline: calc(var(--spine-step) * var(--places-sway-scale));
 	}
 	.places__place {
 		transform: translateX(calc(var(--sway) * var(--places-sway-scale) * var(--spine-step)));
@@ -162,10 +179,12 @@
 	.places__bone {
 		grid-row: 1 / span 2;
 		justify-self: end;
-		align-self: stretch;
+		align-self: center;
 		width: calc(var(--spine-bone) * var(--bone));
 		height: calc(100% + var(--spine-close) * 2);
 		min-height: 2.75rem;
+		/* A long description must not stretch a rotated bone across its own label. */
+		max-height: calc(var(--spine-bone) * 1.45);
 		margin-block: calc(-1 * var(--spine-close));
 		fill: var(--places-bone);
 		rotate: calc(var(--sway) * var(--places-sway-scale) * -7deg);
@@ -184,20 +203,32 @@
 		overflow-wrap: break-word;
 		hyphens: auto;
 		text-decoration: underline transparent;
-		text-decoration-thickness: 3px;
+		text-decoration-thickness: max(1px, 0.04em);
 		text-underline-offset: 0.14em;
 		transition: text-decoration-color 200ms ease;
 	}
 	.places__detail {
 		grid-column: 2;
+		max-width: 27em;
 		color: var(--places-quiet);
 	}
+	/* A quiet line distinguishes links from plain entries on touch screens, too. */
+	.places__name:where(:global(a.places__link) *),
+	.places__other-name:where(:global(a.places__other-link) *) {
+		text-decoration-line: underline;
+		text-decoration-color: color-mix(in srgb, currentColor 48%, transparent);
+	}
+	:where(.places__place) :global(a.places__link:where(:focus-visible)),
+	:where(.places__other) :global(a.places__other-link:where(:focus-visible)) {
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
+		outline-offset: 3px;
+	}
 	.places__name:where(:global(a.places__link:focus-visible) *) {
-		text-decoration-color: var(--places-bone);
+		text-decoration-color: currentColor;
 	}
 	@media (hover: hover) {
 		.places__name:where(:global(a.places__link:hover) *) {
-			text-decoration-color: var(--places-bone);
+			text-decoration-color: currentColor;
 		}
 		.places__bone:where(:global(a.places__link:hover) *) {
 			scale: 1.12;
@@ -226,7 +257,7 @@
 	}
 	:where(.places__other) :global(.places__other-link) {
 		display: grid;
-		gap: var(--so-space-2xs);
+		gap: var(--so-space-xs);
 		padding-block: var(--so-space-md);
 		color: inherit;
 		text-decoration: none;
@@ -239,7 +270,6 @@
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
 		font-weight: var(--so-text-h3-weight);
-		text-decoration: underline transparent;
 		text-underline-offset: 0.2em;
 	}
 	@media (hover: hover) {
@@ -250,14 +280,18 @@
 
 	/* With room, the question stays at the side with the other reasons under it, and the spine takes the height. */
 	@container places (min-width: 56rem) {
-		.places__inner > * {
-			min-width: 0;
+		:where(.places__inner--pair) .places__spine {
+			grid-column: 2;
+			grid-row: 1 / span 2;
+		}
+		:where(.places__inner--pair) .places__intro,
+		:where(.places__inner--pair) .places__others {
+			grid-column: 1;
 		}
 		.places__spine {
 			--spine-step: var(--so-space-2xl);
 			--spine-bone: 10.5rem;
 			--spine-close: 0rem;
-			padding-inline: calc(var(--spine-step) * var(--places-sway-scale));
 		}
 		:where(.places__place) :global(.places__link) {
 			column-gap: var(--so-space-2xl);
@@ -265,8 +299,8 @@
 		}
 		.places__name {
 			align-self: end;
-				/* As large as the spine leaves room for: a one-word place such as Shoulder stays whole in a narrow spine. */
-			font-size: min(var(--so-text-display-size) * 1.2, (100cqi - var(--spine-bone) - var(--so-space-2xl)) / 4.4);
+			/* As large as the spine leaves room for: a one-word place such as Shoulder stays whole in a narrow spine. */
+			font-size: clamp(var(--so-text-h3-size), (100cqi - var(--spine-bone) - var(--so-space-2xl)) / 4.4, var(--so-text-display-size) * 1.2);
 			line-height: 1.04;
 		}
 		.places__name:where(.places__spine--long *) {
@@ -274,21 +308,6 @@
 		}
 		.places__detail {
 			align-self: start;
-		}
-	}
-	@media (min-width: 1024px) {
-		.places__inner {
-			grid-template-columns: calc((100% - var(--so-grid-gutter)) * var(--places-split) / 12) minmax(0, 1fr);
-			grid-template-rows: auto 1fr;
-			column-gap: var(--so-grid-gutter);
-		}
-		.places__spine {
-			grid-column: 2;
-			grid-row: 1 / -1;
-		}
-		.places__intro,
-		.places__others {
-			grid-column: 1;
 		}
 	}
 </style>

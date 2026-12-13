@@ -34,7 +34,7 @@
 </script>
 
 <section
-	class={['contact', 'so-section', `contact--tone-${variant_tone}`, `contact--layout-${variant_layout}`, !hasContent && 'contact--list-only', so_o?.root, className]}
+	class={['contact', 'so-section', `contact--tone-${variant_tone}`, `contact--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id}
 	data-appear={so_appear}
 	data-appear-stagger={so_stagger}
@@ -135,6 +135,9 @@
 		gap: var(--so-space-xl);
 		min-width: 0;
 	}
+	.contact__content:where(:not(:has(> *))) {
+		display: none;
+	}
 	.contact__intro {
 		display: flex;
 		flex-direction: column;
@@ -166,6 +169,10 @@
 		font-weight: var(--so-text-lead-weight);
 		line-height: var(--so-text-lead-line-height);
 		letter-spacing: var(--so-text-lead-tracking);
+	}
+
+	.contact__lead:where(:first-child) {
+		margin-block-start: 0;
 	}
 
 	/* The ledger: an ink rule above, a hairline between rows, label over value until the list is wide. */
@@ -228,6 +235,10 @@
 		text-underline-offset: 0.2em;
 		text-decoration-color: color-mix(in srgb, currentColor 70%, transparent);
 	}
+	:where(.contact__detail--direct) :global(.contact__value) {
+		direction: ltr;
+		unicode-bidi: isolate;
+	}
 	@media (hover: hover) {
 		:where(.contact__detail) :global(a.contact__value:where(:hover)) {
 			text-decoration-color: currentColor;
@@ -254,7 +265,7 @@
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
-		:where(.contact--list-only) .contact__inner {
+		.contact__inner:where(:not(:has(.contact__content > *)), :not(:has(.contact__list))) {
 			grid-template-columns: minmax(0, 1fr);
 		}
 	}

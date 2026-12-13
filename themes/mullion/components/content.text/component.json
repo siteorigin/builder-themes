@@ -2,7 +2,7 @@
 	"componentId": "content.text",
 	"contractVersion": 1,
 	"name": "Text section",
-	"description": "A caption and heading in the margin, with the text beside them in a reading column: paragraphs, subheadings, lists, quotes and links. For longer copy, notes and policies.",
+	"description": "Set an artist statement, project note or longer article beside a short heading or beneath it. Keep a longer reading column in the middle of the page.",
 	"category": "content",
 	"tags": [
 		"text",
@@ -19,12 +19,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Caption",
+			"maxLength": 80,
 			"default": "Approach",
 			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
+			"maxLength": 144,
 			"default": "How a project begins",
 			"sampleDefault": true
 		},
@@ -178,6 +180,15 @@
 				"gap"
 			]
 		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -226,7 +237,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -246,6 +257,9 @@
 				},
 				"stacked": {
 					"label": "Heading above text"
+				},
+				"reading": {
+					"label": "Centred reading column"
 				}
 			}
 		}

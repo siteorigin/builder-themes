@@ -1,0 +1,902 @@
+{
+	"studio": {
+		"props": {
+			"image": {
+				"assetId": "@media:on-the-table",
+				"alt": "Blue wool, a sketch of a chair, paint tests and a tape measure left lying on a scratched table"
+			},
+			"notes": [
+				{
+					"id": "note-1",
+					"x": 31,
+					"y": 42,
+					"title": "A piece of cloth",
+					"description": "Fold the cloth in half to see the blue in shadow. That is the colour you will see under the seat.",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				},
+				{
+					"id": "note-2",
+					"x": 47,
+					"y": 46,
+					"title": "A drawing to scale",
+					"description": "We draw the chair before we choose a table. The arms have to pass under it.",
+					"actionLabel": "Read the drawing",
+					"actionLink": { "type": "url", "target": "https://example.com/drawing" }
+				},
+				{
+					"id": "note-3",
+					"x": 71,
+					"y": 40,
+					"title": "Paint on card",
+					"description": "Stand the samples upright against the wall. Flat on a table, they all look lighter.",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				},
+				{
+					"id": "note-4",
+					"x": 69,
+					"y": 61,
+					"title": "A handle to try",
+					"description": "Put two fingers behind the bar. There should be room for them even with a ring on.",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				}
+			]
+		}
+	},
+	"portrait": {
+		"props": {
+			"image": {
+				"assetId": "@media:corner-morning",
+				"alt": "A round table and a green chair by a window in early sun, with half a slice of toast left on a plate"
+			},
+			"heading": "A room at breakfast",
+			"eyebrow": "Seven o’clock",
+			"lead": "",
+			"caption": "The same shade of green on all four walls.",
+			"notes": [
+				{
+					"id": "note-1",
+					"x": 7,
+					"y": 33,
+					"title": "The coat hook",
+					"description": "The wall by the door never sees direct light.",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				},
+				{
+					"id": "note-2",
+					"x": 58,
+					"y": 39,
+					"title": "The pendant",
+					"description": "The bulb sits below the line of the window.",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				},
+				{
+					"id": "note-3",
+					"x": 87,
+					"y": 44,
+					"title": "The morning sun",
+					"description": "A tree outside softens the light over breakfast.",
+					"actionLabel": "See the room at dusk",
+					"actionLink": { "type": "url", "target": "https://example.com/dusk" }
+				}
+			]
+		},
+		"variants": { "tone": "muted", "layout": "end" }
+	},
+	"no-intro": {
+		"props": {
+			"image": {
+				"assetId": "@media:on-the-table",
+				"alt": "Blue wool, a sketch of a chair, paint tests and a tape measure left lying on a scratched table"
+			},
+			"heading": "",
+			"eyebrow": "",
+			"lead": ""
+		}
+	},
+	"empty": {
+		"props": { "heading": "", "eyebrow": "", "lead": "", "image": { "assetId": null, "alt": "" }, "notes": [] }
+	},
+	"no-notes": {
+		"props": {
+			"image": {
+				"assetId": "@media:on-the-table",
+				"alt": "Blue wool, a sketch of a chair, paint tests and a tape measure left lying on a scratched table"
+			},
+			"notes": []
+		}
+	},
+	"no-picture": {
+		"props": { "image": { "assetId": null, "alt": "" }, "caption": "Remove with the picture." }
+	},
+	"no-label": {
+		"props": {
+			"image": {
+				"assetId": "@media:on-the-table",
+				"alt": "Blue wool, a sketch of a chair, paint tests and a tape measure left lying on a scratched table"
+			},
+			"controlsLabel": ""
+		}
+	},
+	"one-item": {
+		"props": {
+			"image": {
+				"assetId": "@media:corner-morning",
+				"alt": "A round table and a green chair by a window in early sun, with half a slice of toast left on a plate"
+			},
+			"heading": "A room at breakfast",
+			"eyebrow": "Seven o’clock",
+			"lead": "",
+			"caption": "The same shade of green on all four walls.",
+			"notes": [
+				{
+					"id": "note-1",
+					"x": 7,
+					"y": 33,
+					"title": "The coat hook",
+					"description": "The wall by the door never sees direct light.",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				}
+			]
+		}
+	},
+	"max-items": {
+		"props": {
+			"image": {
+				"assetId": "@media:on-the-table",
+				"alt": "Blue wool, a sketch of a chair, paint tests and a tape measure left lying on a scratched table"
+			},
+			"notes": [
+				{
+					"id": "note-1",
+					"x": 10,
+					"y": 25,
+					"title": "Detail 1",
+					"description": "A small mark on the drawing.",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				},
+				{
+					"id": "note-2",
+					"x": 30,
+					"y": 25,
+					"title": "Detail 2",
+					"description": "A small mark on the drawing.",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				},
+				{
+					"id": "note-3",
+					"x": 50,
+					"y": 25,
+					"title": "Detail 3",
+					"description": "A small mark on the drawing.",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				},
+				{
+					"id": "note-4",
+					"x": 70,
+					"y": 25,
+					"title": "Detail 4",
+					"description": "A small mark on the drawing.",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				},
+				{
+					"id": "note-5",
+					"x": 90,
+					"y": 25,
+					"title": "Detail 5",
+					"description": "A small mark on the drawing.",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				},
+				{
+					"id": "note-6",
+					"x": 10,
+					"y": 75,
+					"title": "Detail 6",
+					"description": "A small mark on the drawing.",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				},
+				{
+					"id": "note-7",
+					"x": 30,
+					"y": 75,
+					"title": "Detail 7",
+					"description": "A small mark on the drawing.",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				},
+				{
+					"id": "note-8",
+					"x": 50,
+					"y": 75,
+					"title": "Detail 8",
+					"description": "A small mark on the drawing.",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				},
+				{
+					"id": "note-9",
+					"x": 70,
+					"y": 75,
+					"title": "Detail 9",
+					"description": "A small mark on the drawing.",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				},
+				{
+					"id": "note-10",
+					"x": 90,
+					"y": 75,
+					"title": "Detail 10",
+					"description": "A small mark on the drawing.",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				}
+			]
+		}
+	},
+	"same-spot": {
+		"props": {
+			"image": {
+				"assetId": "@media:on-the-table",
+				"alt": "Blue wool, a sketch of a chair, paint tests and a tape measure left lying on a scratched table"
+			},
+			"notes": [
+				{
+					"id": "note-1",
+					"x": 50,
+					"y": 50,
+					"title": "A piece of cloth",
+					"description": "Fold the cloth in half to see the blue in shadow. That is the colour you will see under the seat.",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				},
+				{
+					"id": "note-2",
+					"x": 50,
+					"y": 50,
+					"title": "A drawing to scale",
+					"description": "We draw the chair before we choose a table. The arms have to pass under it.",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				},
+				{
+					"id": "note-3",
+					"x": 50,
+					"y": 50,
+					"title": "Paint on card",
+					"description": "Stand the samples upright against the wall. Flat on a table, they all look lighter.",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				},
+				{
+					"id": "note-4",
+					"x": 50,
+					"y": 50,
+					"title": "A handle to try",
+					"description": "Put two fingers behind the bar. There should be room for them even with a ring on.",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				}
+			]
+		}
+	},
+	"corners": {
+		"props": {
+			"image": {
+				"assetId": "@media:on-the-table",
+				"alt": "Blue wool, a sketch of a chair, paint tests and a tape measure left lying on a scratched table"
+			},
+			"notes": [
+				{
+					"id": "note-1",
+					"x": 0,
+					"y": 0,
+					"title": "A piece of cloth",
+					"description": "Fold the cloth in half to see the blue in shadow. That is the colour you will see under the seat.",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				},
+				{
+					"id": "note-2",
+					"x": 100,
+					"y": 0,
+					"title": "A drawing to scale",
+					"description": "We draw the chair before we choose a table. The arms have to pass under it.",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				},
+				{
+					"id": "note-3",
+					"x": 0,
+					"y": 100,
+					"title": "Paint on card",
+					"description": "Stand the samples upright against the wall. Flat on a table, they all look lighter.",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				},
+				{
+					"id": "note-4",
+					"x": 100,
+					"y": 100,
+					"title": "A handle to try",
+					"description": "Put two fingers behind the bar. There should be room for them even with a ring on.",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				}
+			]
+		}
+	},
+	"wide": {
+		"props": {
+			"image": {
+				"assetId": "@media:plan-floor",
+				"alt": "A large drawing of a room unrolled on bare floorboards in the sun, a sofa circled in blue and moved nearer the window"
+			},
+			"heading": "Morning shadows",
+			"lead": "",
+			"notes": [
+				{
+					"id": "note-1",
+					"x": 18,
+					"y": 20,
+					"title": "The boot",
+					"description": "A weight for a loose corner.",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				},
+				{
+					"id": "note-2",
+					"x": 57,
+					"y": 66,
+					"title": "The sofa",
+					"description": "In the shade until the afternoon.",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				},
+				{
+					"id": "note-3",
+					"x": 82,
+					"y": 21,
+					"title": "The mug",
+					"description": "Tucked into the corner of the plan.",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				}
+			]
+		},
+		"variants": { "layout": "stack" }
+	},
+	"short-image": {
+		"props": {
+			"image": {
+				"assetId": "@media:four-lights",
+				"alt": "One green window seat in four strips: at dawn, at midday, in late sun and after dark under a lamp"
+			},
+			"notes": [
+				{
+					"id": "note-1",
+					"x": 13,
+					"y": 49,
+					"title": "Dawn",
+					"description": "The blue in the sky reaches the seat first.",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				},
+				{
+					"id": "note-2",
+					"x": 38,
+					"y": 49,
+					"title": "Noon",
+					"description": "The bright patch on the cushion draws a sharp edge.",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				},
+				{
+					"id": "note-3",
+					"x": 63,
+					"y": 49,
+					"title": "Late afternoon",
+					"description": "The shadow of the branches reaches across the wall.",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				},
+				{
+					"id": "note-4",
+					"x": 87,
+					"y": 49,
+					"title": "After dark",
+					"description": "A small lamp lights the book on the seat.",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				}
+			],
+			"placement": "below",
+			"heading": "A window through the day",
+			"eyebrow": "One seat",
+			"lead": ""
+		}
+	},
+	"below": {
+		"props": {
+			"image": {
+				"assetId": "@media:on-the-table",
+				"alt": "Blue wool, a sketch of a chair, paint tests and a tape measure left lying on a scratched table"
+			},
+			"placement": "below"
+		},
+		"variants": { "tone": "inverse" }
+	},
+	"inverse": {
+		"props": {
+			"image": {
+				"assetId": "@media:corner-morning",
+				"alt": "A round table and a green chair by a window in early sun, with half a slice of toast left on a plate"
+			},
+			"heading": "A room at breakfast",
+			"eyebrow": "Seven o’clock",
+			"lead": "",
+			"caption": "The same shade of green on all four walls.",
+			"notes": [
+				{
+					"id": "note-1",
+					"x": 7,
+					"y": 33,
+					"title": "The coat hook",
+					"description": "The wall by the door never sees direct light.",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				},
+				{
+					"id": "note-2",
+					"x": 58,
+					"y": 39,
+					"title": "The pendant",
+					"description": "The bulb sits below the line of the window.",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				},
+				{
+					"id": "note-3",
+					"x": 87,
+					"y": 44,
+					"title": "The morning sun",
+					"description": "A tree outside softens the light over breakfast.",
+					"actionLabel": "See the room at dusk",
+					"actionLink": { "type": "url", "target": "https://example.com/dusk" }
+				}
+			],
+			"startNote": 3
+		},
+		"variants": { "tone": "inverse" }
+	},
+	"second": {
+		"props": {
+			"image": {
+				"assetId": "@media:on-the-table",
+				"alt": "Blue wool, a sketch of a chair, paint tests and a tape measure left lying on a scratched table"
+			},
+			"notes": [
+				{
+					"id": "note-1",
+					"x": 31,
+					"y": 42,
+					"title": "A piece of cloth",
+					"description": "Fold the cloth in half to see the blue in shadow. That is the colour you will see under the seat.",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				},
+				{
+					"id": "note-2",
+					"x": 47,
+					"y": 46,
+					"title": "A drawing to scale",
+					"description": "We draw the chair before we choose a table. The arms have to pass under it.",
+					"actionLabel": "Read the drawing",
+					"actionLink": { "type": "url", "target": "https://example.com/drawing" }
+				},
+				{
+					"id": "note-3",
+					"x": 71,
+					"y": 40,
+					"title": "Paint on card",
+					"description": "Stand the samples upright against the wall. Flat on a table, they all look lighter.",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				},
+				{
+					"id": "note-4",
+					"x": 69,
+					"y": 61,
+					"title": "A handle to try",
+					"description": "Put two fingers behind the bar. There should be room for them even with a ring on.",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				}
+			],
+			"startNote": 2
+		}
+	},
+	"out-of-range": {
+		"props": {
+			"image": {
+				"assetId": "@media:on-the-table",
+				"alt": "Blue wool, a sketch of a chair, paint tests and a tape measure left lying on a scratched table"
+			},
+			"startNote": 10
+		}
+	},
+	"no-link": {
+		"props": {
+			"image": {
+				"assetId": "@media:on-the-table",
+				"alt": "Blue wool, a sketch of a chair, paint tests and a tape measure left lying on a scratched table"
+			},
+			"notes": [
+				{
+					"id": "note-1",
+					"x": 31,
+					"y": 42,
+					"title": "A piece of cloth",
+					"description": "",
+					"actionLabel": "Read the article",
+					"actionLink": { "type": "none", "target": "" }
+				},
+				{
+					"id": "note-2",
+					"x": 48,
+					"y": 43,
+					"title": "A pencil line",
+					"description": "",
+					"actionLabel": "",
+					"actionLink": { "type": "url", "target": "https://example.com/contact" }
+				}
+			]
+		}
+	},
+	"empty-between": {
+		"props": {
+			"image": {
+				"assetId": "@media:on-the-table",
+				"alt": "Blue wool, a sketch of a chair, paint tests and a tape measure left lying on a scratched table"
+			},
+			"notes": [
+				{
+					"id": "note-1",
+					"x": 31,
+					"y": 42,
+					"title": "A piece of cloth",
+					"description": "Fold the cloth in half to see the blue in shadow. That is the colour you will see under the seat.",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				},
+				{
+					"id": "note-2",
+					"x": 50,
+					"y": 50,
+					"title": "",
+					"description": "",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				},
+				{
+					"id": "note-3",
+					"x": 71,
+					"y": 40,
+					"title": "Paint on card",
+					"description": "Stand the samples upright against the wall. Flat on a table, they all look lighter.",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"image": {
+				"assetId": "@media:bring",
+				"alt": "A floor plan drawn on a napkin, four instant photographs and an old brass lamp on an oak table"
+			},
+			"eyebrow": "الزيارة الأولى",
+			"heading": "ما نحتاج إليه",
+			"lead": "اختر رقمًا لقراءة الملاحظة.",
+			"notes": [
+				{
+					"id": "note-1",
+					"x": 18,
+					"y": 52,
+					"title": "الرسم",
+					"description": "مخطط بسيط للغرفة.",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				},
+				{
+					"id": "note-2",
+					"x": 50,
+					"y": 44,
+					"title": "الصور",
+					"description": "صوّر المكان في أوقات مختلفة.",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				},
+				{
+					"id": "note-3",
+					"x": 83,
+					"y": 43,
+					"title": "المصباح",
+					"description": "اختر قطعة واحدة تريد الاحتفاظ بها.",
+					"actionLabel": "احجز موعدًا",
+					"actionLink": { "type": "email", "target": "studio@example.com" }
+				}
+			],
+			"controlsLabel": "تفاصيل الصورة"
+		}
+	},
+	"rtl-end": {
+		"lang": "ar",
+		"props": {
+			"image": {
+				"assetId": "@media:bring",
+				"alt": "A floor plan drawn on a napkin, four instant photographs and an old brass lamp on an oak table"
+			},
+			"eyebrow": "الزيارة الأولى",
+			"heading": "ما نحتاج إليه",
+			"lead": "اختر رقمًا لقراءة الملاحظة.",
+			"notes": [
+				{
+					"id": "note-1",
+					"x": 18,
+					"y": 52,
+					"title": "الرسم",
+					"description": "مخطط بسيط للغرفة.",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				},
+				{
+					"id": "note-2",
+					"x": 50,
+					"y": 44,
+					"title": "الصور",
+					"description": "صوّر المكان في أوقات مختلفة.",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				},
+				{
+					"id": "note-3",
+					"x": 83,
+					"y": 43,
+					"title": "المصباح",
+					"description": "اختر قطعة واحدة تريد الاحتفاظ بها.",
+					"actionLabel": "احجز موعدًا",
+					"actionLink": { "type": "email", "target": "studio@example.com" }
+				}
+			],
+			"controlsLabel": "تفاصيل الصورة"
+		},
+		"variants": { "layout": "end", "tone": "inverse" }
+	},
+	"cjk": {
+		"lang": "ja",
+		"props": {
+			"image": {
+				"assetId": "@media:on-the-table",
+				"alt": "Blue wool, a sketch of a chair, paint tests and a tape measure left lying on a scratched table"
+			},
+			"heading": "制作の道具",
+			"eyebrow": "",
+			"lead": "",
+			"notes": [
+				{
+					"id": "note-1",
+					"x": 48,
+					"y": 44,
+					"title": "鉛筆のスケッチ",
+					"description": "椅子の高さを確認します。",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				},
+				{
+					"id": "note-2",
+					"x": 31,
+					"y": 46,
+					"title": "青い布",
+					"description": "影に入った時の色合い。",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"image": {
+				"assetId": "@media:on-the-table",
+				"alt": "Blue wool, a sketch of a chair, paint tests and a tape measure left lying on a scratched table"
+			},
+			"notes": [
+				{
+					"id": "note-1",
+					"x": 49,
+					"y": 45,
+					"title": "A drawing in pencil to keep on the table until every measurement is right",
+					"description": "A pencil line on a page this size can stand for the thickness of a book. If your chair is a close fit under the table, measure it again before the carpenter takes the drawing away.",
+					"actionLabel": "Arrange a time to bring in the drawing and look at the chair",
+					"actionLink": { "type": "url", "target": "https://example.com/contact" }
+				},
+				{
+					"id": "note-2",
+					"x": 20,
+					"y": 34,
+					"title": "TheNameOfTheClothWeChoseForTheChairsInTheDrawing",
+					"description": "AnExtraordinarilyLongDescriptionOfTheClothAcrossTheSeatAndDownTheSidesOfTheChair",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				}
+			]
+		}
+	},
+	"long-end": {
+		"props": {
+			"image": {
+				"assetId": "@media:on-the-table",
+				"alt": "Blue wool, a sketch of a chair, paint tests and a tape measure left lying on a scratched table"
+			},
+			"notes": [
+				{
+					"id": "note-1",
+					"x": 49,
+					"y": 45,
+					"title": "A drawing in pencil to keep on the table until every measurement is right",
+					"description": "A pencil line on a page this size can stand for the thickness of a book. If your chair is a close fit under the table, measure it again before the carpenter takes the drawing away.",
+					"actionLabel": "Arrange a time to bring in the drawing and look at the chair",
+					"actionLink": { "type": "url", "target": "https://example.com/contact" }
+				},
+				{
+					"id": "note-2",
+					"x": 20,
+					"y": 34,
+					"title": "TheNameOfTheClothWeChoseForTheChairsInTheDrawing",
+					"description": "AnExtraordinarilyLongDescriptionOfTheClothAcrossTheSeatAndDownTheSidesOfTheChair",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				}
+			],
+			"startNote": 2
+		},
+		"variants": { "layout": "end" }
+	},
+	"wide-notes": {
+		"props": {
+			"image": {
+				"assetId": "@media:corner-morning",
+				"alt": "A round table and a green chair by a window in early sun, with half a slice of toast left on a plate"
+			},
+			"heading": "A room at breakfast",
+			"eyebrow": "Seven o’clock",
+			"lead": "",
+			"caption": "The same shade of green on all four walls.",
+			"notes": [
+				{
+					"id": "note-1",
+					"x": 7,
+					"y": 33,
+					"title": "The coat hook",
+					"description": "The wall by the door never sees direct light.",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				},
+				{
+					"id": "note-2",
+					"x": 58,
+					"y": 39,
+					"title": "The pendant",
+					"description": "The bulb sits below the line of the window.",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				},
+				{
+					"id": "note-3",
+					"x": 87,
+					"y": 44,
+					"title": "The morning sun",
+					"description": "A tree outside softens the light over breakfast.",
+					"actionLabel": "See the room at dusk",
+					"actionLink": { "type": "url", "target": "https://example.com/dusk" }
+				}
+			]
+		},
+		"overrides": { "spread": { "base": { "var:pictureShare": 5 } } }
+	},
+	"wide-photo": {
+		"props": {
+			"image": {
+				"assetId": "@media:on-the-table",
+				"alt": "Blue wool, a sketch of a chair, paint tests and a tape measure left lying on a scratched table"
+			},
+			"notes": [
+				{
+					"id": "note-1",
+					"x": 49,
+					"y": 45,
+					"title": "A drawing in pencil to keep on the table until every measurement is right",
+					"description": "A pencil line on a page this size can stand for the thickness of a book. If your chair is a close fit under the table, measure it again before the carpenter takes the drawing away.",
+					"actionLabel": "Arrange a time to bring in the drawing and look at the chair",
+					"actionLink": { "type": "url", "target": "https://example.com/contact" }
+				},
+				{
+					"id": "note-2",
+					"x": 20,
+					"y": 34,
+					"title": "TheNameOfTheClothWeChoseForTheChairsInTheDrawing",
+					"description": "AnExtraordinarilyLongDescriptionOfTheClothAcrossTheSeatAndDownTheSidesOfTheChair",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				}
+			]
+		},
+		"overrides": { "spread": { "base": { "var:pictureShare": 8 } } }
+	},
+	"narrow": {
+		"props": {
+			"image": {
+				"assetId": "@media:on-the-table",
+				"alt": "Blue wool, a sketch of a chair, paint tests and a tape measure left lying on a scratched table"
+			}
+		},
+		"overrides": { "container": { "base": { "maxWidth": "20rem" } } }
+	},
+	"square": {
+		"props": {
+			"image": {
+				"assetId": "@media:corner-morning",
+				"alt": "A round table and a green chair by a window in early sun, with half a slice of toast left on a plate"
+			},
+			"heading": "A room at breakfast",
+			"eyebrow": "Seven o’clock",
+			"lead": "",
+			"caption": "The same shade of green on all four walls.",
+			"notes": [
+				{
+					"id": "note-1",
+					"x": 7,
+					"y": 33,
+					"title": "The coat hook",
+					"description": "The wall by the door never sees direct light.",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				},
+				{
+					"id": "note-2",
+					"x": 58,
+					"y": 39,
+					"title": "The pendant",
+					"description": "The bulb sits below the line of the window.",
+					"actionLabel": "",
+					"actionLink": { "type": "none", "target": "" }
+				},
+				{
+					"id": "note-3",
+					"x": 87,
+					"y": 44,
+					"title": "The morning sun",
+					"description": "A tree outside softens the light over breakfast.",
+					"actionLabel": "See the room at dusk",
+					"actionLink": { "type": "url", "target": "https://example.com/dusk" }
+				}
+			]
+		},
+		"variants": { "layout": "stack" },
+		"overrides": { "frame": { "base": { "radius": "0px" } } }
+	}
+}

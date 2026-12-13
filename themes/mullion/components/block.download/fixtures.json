@@ -276,5 +276,255 @@
 				}
 			}
 		}
+	},
+	"register": {
+		"variants": {
+			"layout": "grid",
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "Drawings for tender",
+			"files": [
+				{
+					"title": "01  Location plan",
+					"format": "PDF",
+					"size": "300 KB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.org/plans/01.pdf"
+					}
+				},
+				{
+					"title": "02  Site plan",
+					"format": "PDF",
+					"size": "317 KB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.org/plans/02.pdf"
+					}
+				},
+				{
+					"title": "03  Lower ground floor",
+					"format": "PDF",
+					"size": "334 KB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.org/plans/03.pdf"
+					}
+				},
+				{
+					"title": "04  Upper ground floor",
+					"format": "PDF",
+					"size": "351 KB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.org/plans/04.pdf"
+					}
+				},
+				{
+					"title": "05  First floor",
+					"format": "PDF",
+					"size": "368 KB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.org/plans/05.pdf"
+					}
+				},
+				{
+					"title": "06  Roof plan",
+					"format": "PDF",
+					"size": "385 KB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.org/plans/06.pdf"
+					}
+				},
+				{
+					"title": "07  West elevation",
+					"format": "PDF",
+					"size": "402 KB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.org/plans/07.pdf"
+					}
+				},
+				{
+					"title": "08  South elevation",
+					"format": "PDF",
+					"size": "419 KB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.org/plans/08.pdf"
+					}
+				},
+				{
+					"title": "09  North elevation",
+					"format": "PDF",
+					"size": "436 KB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.org/plans/09.pdf"
+					}
+				},
+				{
+					"title": "10  East elevation",
+					"format": "PDF",
+					"size": "453 KB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.org/plans/10.pdf"
+					}
+				},
+				{
+					"title": "11  Entrance detail",
+					"format": "PDF",
+					"size": "470 KB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.org/plans/11.pdf"
+					}
+				},
+				{
+					"title": "12  Rear window detail",
+					"format": "PDF",
+					"size": "487 KB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.org/plans/12.pdf"
+					}
+				}
+			]
+		}
+	},
+	"formats": {
+		"props": {
+			"heading": "Photographs",
+			"files": [
+				{
+					"title": "Schoolhouse, exterior at dusk",
+					"format": "TIFF with embedded colour profile",
+					"size": "1.5 GB",
+					"description": "Print resolution. Credit the photographer in the caption.",
+					"file": {
+						"type": "url",
+						"target": "https://example.org/plans"
+					}
+				},
+				{
+					"title": "Contact sheet",
+					"format": "Portable Document Format",
+					"size": "1,237,914 bytes",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.org/photos/contacts.pdf"
+					}
+				},
+				{
+					"title": "Index of projects",
+					"format": "",
+					"size": "",
+					"description": "",
+					"file": {
+						"type": "none"
+					}
+				}
+			]
+		}
+	},
+	"unlinked": {
+		"props": {
+			"files": [
+				{
+					"title": "Coming next month",
+					"format": "PDF",
+					"size": "1.2 MB",
+					"description": "",
+					"file": {
+						"type": "none"
+					}
+				},
+				{
+					"title": "Current timetable",
+					"format": "PDF",
+					"size": "1.2 MB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.org/plans"
+					}
+				}
+			]
+		}
+	},
+	"cleared": {
+		"props": {
+			"files": [
+				{
+					"title": "",
+					"format": "PDF",
+					"size": "1.2 MB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.org/plans"
+					}
+				},
+				{
+					"title": "",
+					"format": "PDF",
+					"size": "1.2 MB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.org/plans"
+					}
+				}
+			]
+		}
+	},
+	"rtl-grid": {
+		"lang": "ar",
+		"props": {
+			"heading": "قبل زيارتك الأولى",
+			"files": [
+				{
+					"title": "الرسوم والمراحل، 2026",
+					"format": "PDF",
+					"size": "180 كيلوبايت",
+					"description": "تكلفة كل مرحلة وما تشمله وموعد إصدار فاتورتها.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/fees-2026.pdf"
+					}
+				},
+				{
+					"title": "استمارة الغرف",
+					"format": "DOCX",
+					"size": "64 كيلوبايت",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/brief.docx"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "grid",
+			"tone": "inverse"
+		}
 	}
 }

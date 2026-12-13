@@ -425,5 +425,291 @@
 				}
 			}
 		}
+	},
+	"one": {
+		"props": {
+			"looks": [
+				{
+					"id": "look-3",
+					"image": {
+						"assetId": "@media:salon-work-6",
+						"alt": "Waves with a soft balayage"
+					},
+					"title": "Balayage",
+					"detail": "from £130",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/prices#look-3"
+					}
+				}
+			],
+			"eyebrow": "Colour with Tom",
+			"heading": "A warmer shade",
+			"lead": "Bring a picture with you. We’ll look at it together in daylight.",
+			"primaryLabel": "See colour prices",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/prices"
+			}
+		}
+	},
+	"maximum": {
+		"props": {
+			"heading": "Curls, cuts & colour",
+			"looks": [
+				{
+					"id": "look-1",
+					"image": {
+						"assetId": "@media:salon-work-3",
+						"alt": "A short textured crop"
+					},
+					"title": "Crop",
+					"detail": "£34",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/prices#look-1"
+					}
+				},
+				{
+					"id": "look-2",
+					"image": {
+						"assetId": "@media:salon-work-1",
+						"alt": "A shoulder-length bob"
+					},
+					"title": "Bob",
+					"detail": "£56",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/prices#look-2"
+					}
+				},
+				{
+					"id": "look-3",
+					"image": {
+						"assetId": "@media:salon-work-6",
+						"alt": "Waves with a soft balayage"
+					},
+					"title": "Balayage",
+					"detail": "from £130",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/prices#look-3"
+					}
+				},
+				{
+					"id": "look-4",
+					"image": {
+						"assetId": "@media:salon-work-5",
+						"alt": "A long French braid"
+					},
+					"title": "Braid",
+					"detail": "£48",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/prices#look-4"
+					}
+				},
+				{
+					"id": "look-5",
+					"image": {
+						"assetId": "@media:salon-work-7",
+						"alt": "A polished silver cut just below the chin"
+					},
+					"title": "Silver bob",
+					"detail": "from £52",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/prices"
+					}
+				},
+				{
+					"id": "look-6",
+					"image": {
+						"assetId": "@media:salon-work-2",
+						"alt": "Long layers in warm caramel tones"
+					},
+					"title": "Long layers",
+					"detail": "from £65",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/prices"
+					}
+				}
+			],
+			"primaryLabel": "Request a visit",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"rtl": {
+		"props": {
+			"heading": "كيف تحبين شعرك؟",
+			"lead": "نختار اللون معك في ضوء النهار.",
+			"looks": [
+				{
+					"id": "look-1",
+					"image": {
+						"assetId": "@media:salon-work-3",
+						"alt": "شعر قصير"
+					},
+					"title": "قصير",
+					"detail": "٣٤ £",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/prices#look-1"
+					}
+				},
+				{
+					"id": "look-2",
+					"image": {
+						"assetId": "@media:salon-work-1",
+						"alt": "شعر بطول الكتف"
+					},
+					"title": "كاريه",
+					"detail": "٥٦ £",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/prices#look-2"
+					}
+				},
+				{
+					"id": "look-3",
+					"image": {
+						"assetId": "@media:salon-work-6",
+						"alt": "شعر مموج بأطراف عسلية"
+					},
+					"title": "صبغة",
+					"detail": "١٣٠ £",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/prices#look-3"
+					}
+				},
+				{
+					"id": "look-4",
+					"image": {
+						"assetId": "@media:salon-work-5",
+						"alt": "ضفيرة طويلة"
+					},
+					"title": "ضفيرة",
+					"detail": "٤٨ £",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/prices#look-4"
+					}
+				}
+			],
+			"primaryLabel": "طلب موعد",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"lang": "ar"
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"looks": [],
+			"primaryLabel": "",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"missing-captions": {
+		"props": {
+			"heading": "Transformations",
+			"looks": [
+				{
+					"id": "look-1",
+					"image": {
+						"assetId": "@media:salon-work-3",
+						"alt": "A short textured crop"
+					},
+					"title": "",
+					"detail": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/prices#look-1"
+					}
+				},
+				{
+					"id": "look-3",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Balayage",
+					"detail": "from £130",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/prices#look-3"
+					}
+				},
+				{
+					"id": "look-2",
+					"image": {
+						"assetId": "@media:salon-work-1",
+						"alt": "A shoulder-length bob"
+					},
+					"title": "Bob",
+					"detail": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/prices#look-2"
+					}
+				}
+			],
+			"primaryLabel": "Request an appointment"
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"photos-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"looks": [
+				{
+					"id": "look-1",
+					"image": {
+						"assetId": "@media:salon-work-3",
+						"alt": "A short textured crop"
+					},
+					"title": "Crop",
+					"detail": "£34",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/prices#look-1"
+					}
+				}
+			],
+			"primaryLabel": "",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
 	}
 }

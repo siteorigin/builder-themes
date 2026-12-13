@@ -27,7 +27,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Everything under one roof, or one van",
+			"default": "From a blocked sink to a new bathroom",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -61,70 +61,58 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"description": "Choose Heading 1 for the page title. It uses the larger title style. Other levels keep the section style and set the order for screen readers.",
 			"group": "Text"
 		},
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "The common jobs, and the bigger ones, from a single local team.",
+			"default": "We handle repairs, replacements and the plumbing for a refit.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
 		},
-		"featured": {
-			"type": "object",
-			"label": "Featured card",
-			"fields": {
-				"title": {
-					"type": "string",
-					"label": "Title",
-					"default": "The featured item",
-					"sampleDefault": true
-				},
-				"description": {
-					"type": "string",
-					"label": "Description",
-					"default": "A few sentences about the item that leads the grid.",
-					"multiline": true,
-					"sampleDefault": true
-				},
-				"image": {
-					"type": "image",
-					"label": "Picture",
-					"default": {
-						"assetId": null,
-						"alt": ""
-					}
-				},
-				"linkLabel": {
-					"type": "string",
-					"label": "Link label",
-					"default": ""
-				},
-				"link": {
-					"type": "link",
-					"label": "Link",
-					"default": {
-						"type": "none",
-						"target": ""
-					}
-				}
-			},
+		"featuredTitle": {
+			"type": "string",
+			"label": "Featured title",
+			"default": "Bathroom renovations",
+			"sampleDefault": true,
+			"group": "Featured card",
+			"maxLength": 120
+		},
+		"featuredDescription": {
+			"type": "string",
+			"label": "Featured description",
+			"default": "Plan, strip out, plumb and finish with one tradesperson responsible from the first visit to the last.",
+			"multiline": true,
+			"sampleDefault": true,
+			"group": "Featured card",
+			"maxLength": 500
+		},
+		"featuredImage": {
+			"type": "image",
+			"label": "Featured picture",
 			"default": {
-				"title": "Bathroom renovations",
-				"description": "Plan, strip out, plumb and finish with one tradesperson responsible from the first visit to the last.",
-				"image": {
-					"assetId": null,
-					"alt": ""
-				},
-				"linkLabel": "",
-				"link": {
-					"type": "none",
-					"target": ""
-				}
+				"assetId": null,
+				"alt": ""
 			},
-			"description": "The card the section leads with, before the others, with its picture."
+			"group": "Featured card"
+		},
+		"featuredLinkLabel": {
+			"type": "string",
+			"label": "Featured link label",
+			"default": "",
+			"group": "Featured card",
+			"maxLength": 80
+		},
+		"featuredLink": {
+			"type": "link",
+			"label": "Featured link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Featured card"
 		},
 		"items": {
 			"type": "list",
@@ -240,14 +228,25 @@
 			],
 			"max": 8,
 			"titleField": "title",
-			"min": 2,
+			"min": 0,
 			"sampleDefault": true
+		},
+		"wholePictures": {
+			"type": "boolean",
+			"label": "Keep pictures whole",
+			"default": false,
+			"group": "Pictures",
+			"description": "Fit the entire image in each frame. Useful for plans and diagrams."
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
 		"lead",
+		"featuredTitle",
+		"featuredDescription",
+		"featuredImage",
+		"featuredLinkLabel",
 		"items.title",
 		"items.description",
 		"items.image",
@@ -260,122 +259,145 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "grid",
-					"tag": "ul",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
 							"kind": "element",
-							"id": "featured",
-							"tag": "li",
+							"id": "intro",
+							"tag": "div",
 							"children": [
 								{
 									"kind": "text",
-									"id": "md-featured-title",
-									"tag": "h3",
-									"text": {
-										"$prop": "featured",
-										"field": "title"
-									},
-									"itemHeading": true
-								},
-								{
-									"kind": "text",
-									"id": "md-featured-description",
+									"id": "eyebrow",
 									"tag": "p",
 									"text": {
-										"$prop": "featured",
-										"field": "description"
+										"$prop": "eyebrow"
 									}
 								},
 								{
-									"kind": "link",
-									"id": "md-featured-link",
-									"link": {
-										"$prop": "featured",
-										"field": "link"
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
 									},
-									"label": {
-										"$prop": "featured",
-										"field": "linkLabel"
+									"text": {
+										"$prop": "heading"
 									},
-									"appearance": "text",
 									"when": {
-										"$prop": "featured",
-										"field": "linkLabel"
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
 									}
 								}
 							]
 						},
 						{
-							"kind": "repeat",
-							"id": "md-items",
-							"list": "items",
+							"kind": "element",
+							"id": "grid",
+							"tag": "ul",
 							"children": [
 								{
 									"kind": "element",
-									"id": "card",
+									"id": "featured",
 									"tag": "li",
 									"children": [
 										{
-											"kind": "text",
-											"id": "cardTitle",
-											"tag": "h3",
-											"text": {
-												"$item": "title"
-											},
-											"itemHeading": true
-										},
+											"kind": "element",
+											"id": "featuredBody",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "featuredTitle",
+													"tag": "h3",
+													"text": {
+														"$prop": "featuredTitle"
+													},
+													"itemHeading": true
+												},
+												{
+													"kind": "text",
+													"id": "featuredText",
+													"tag": "p",
+													"text": {
+														"$prop": "featuredDescription"
+													}
+												},
+												{
+													"kind": "link",
+													"id": "md-featured-link",
+													"link": {
+														"$prop": "featuredLink"
+													},
+													"label": {
+														"$prop": "featuredLinkLabel"
+													},
+													"appearance": "text",
+													"when": {
+														"$prop": "featuredLinkLabel"
+													}
+												}
+											]
+										}
+									]
+								},
+								{
+									"kind": "repeat",
+									"id": "md-items",
+									"list": "items",
+									"children": [
 										{
-											"kind": "text",
-											"id": "md-description",
-											"tag": "p",
-											"text": {
-												"$item": "description"
-											}
-										},
-										{
-											"kind": "link",
-											"id": "md-link",
-											"link": {
-												"$item": "link"
-											},
-											"label": {
-												"$item": "linkLabel"
-											},
-											"appearance": "text",
-											"when": {
-												"$item": "linkLabel"
-											}
+											"kind": "element",
+											"id": "card",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "element",
+													"id": "cardBody",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "text",
+															"id": "cardTitle",
+															"tag": "h3",
+															"text": {
+																"$item": "title"
+															},
+															"itemHeading": true
+														},
+														{
+															"kind": "text",
+															"id": "cardText",
+															"tag": "p",
+															"text": {
+																"$item": "description"
+															}
+														},
+														{
+															"kind": "link",
+															"id": "md-link",
+															"link": {
+																"$item": "link"
+															},
+															"label": {
+																"$item": "linkLabel"
+															},
+															"appearance": "text",
+															"when": {
+																"$item": "linkLabel"
+															}
+														}
+													]
+												}
+											]
 										}
 									]
 								}
@@ -487,7 +509,8 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"aspectRatio"
 			]
 		},
 		"card": {
@@ -547,6 +570,15 @@
 				"transitionEasing"
 			],
 			"list": "items"
+		},
+		"featuredTitle": {
+			"nodeId": "featuredTitle",
+			"label": "Featured title",
+			"styleControls": [
+				"color",
+				"textStyle",
+				"maxWidth"
+			]
 		}
 	},
 	"variantAxes": {
@@ -579,5 +611,9 @@
 				}
 			}
 		}
-	}
+	},
+	"clippedPictures": [
+		"cardImage",
+		"featuredImage"
+	]
 }

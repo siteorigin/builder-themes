@@ -2,7 +2,7 @@
 	"componentId": "stats.row",
 	"contractVersion": 1,
 	"name": "Figures strip",
-	"description": "Three or four serif figures on linen, each on its own hairline: a value with its unit beside it, a caption that finishes the sentence, and, when the figure links, a line naming the page that explains it, so the strip under the plaque doubles as the page's contents. The figures are the firm's own to supply: the sample ones describe how a firm works, not results, and should be replaced. With no figures and no words the strip takes no room.",
+	"description": "Facts about the way you work. Set a value and unit above each caption or place them alongside in a ledger. A named link makes the whole figure clickable. Use figures you can verify.",
 	"category": "social-proof",
 	"tags": [
 		"facts",
@@ -19,12 +19,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"group": "Introduction"
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": ""
+			"default": "",
+			"group": "Introduction"
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -56,13 +58,15 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Introduction"
 		},
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
 			"default": "",
-			"multiline": true
+			"multiline": true,
+			"group": "Introduction"
 		},
 		"items": {
 			"type": "list",
@@ -73,25 +77,30 @@
 					"type": "string",
 					"label": "Value",
 					"default": "2",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 32,
+					"description": "A short figure, such as 2 or £450. Put the unit in the next field."
 				},
 				"unit": {
 					"type": "string",
 					"label": "Unit",
 					"default": "",
-					"description": "A word or two that finishes the figure, set beside it in the same face: meetings, months, planner."
+					"description": "A word or two that finishes the figure, set beside it in the same face: meetings, months, planner.",
+					"maxLength": 64
 				},
 				"label": {
 					"type": "string",
 					"label": "Caption",
 					"default": "before we recommend anything",
 					"sampleDefault": true,
-					"description": "Finishes the sentence the figure starts: \"2 meetings\" … \"before we recommend anything\"."
+					"description": "Finishes the sentence the figure starts: \"2 meetings\" … \"before we recommend anything\".",
+					"maxLength": 280
 				},
 				"context": {
 					"type": "string",
 					"label": "Context",
-					"default": ""
+					"default": "",
+					"description": "A qualification, date or source, set in smaller type."
 				},
 				"link": {
 					"type": "link",
@@ -106,13 +115,14 @@
 					"type": "string",
 					"label": "Link text",
 					"default": "",
-					"description": "Where the link leads, in a few words (\"How we work\"), shown at the foot of the figure. A figure links only when it has both a link and this text."
+					"description": "Where the link leads, in a few words (\"How we work\"), shown at the foot of the figure. A figure links only when it has both a link and this text.",
+					"maxLength": 96
 				},
 				"wide": {
 					"type": "boolean",
 					"label": "Full width in two columns",
 					"default": false,
-					"description": "Where the figures stand two to a row (phones and tablets, or beside a heading), this one takes a row of its own: for a figure explained by a paragraph."
+					"description": "When the strip divides into pairs, give this figure a line to itself."
 				}
 			},
 			"default": [
@@ -172,14 +182,29 @@
 			"max": 8,
 			"titleField": "label",
 			"sampleDefault": true,
-			"description": "Figures that describe your service or your practice, in your own words: a value, its unit, and a caption that finishes the sentence. Link each to the page that explains it. Replace the sample figures with your own; leave out anything you cannot stand behind."
+			"description": "Give each figure a value and a caption. Only complete pairs appear on the page. State how you arrived at a figure in its context or the note below.",
+			"group": "Figures"
 		},
 		"note": {
 			"type": "string",
 			"label": "Source note",
 			"default": "How we work with every client. Your own plan and fee agreement set out the details.",
 			"multiline": true,
-			"sampleDefault": true
+			"sampleDefault": true,
+			"group": "Figures"
+		},
+		"stackUnits": {
+			"label": "Put the unit below the figure",
+			"group": "Figures",
+			"type": "boolean",
+			"default": false,
+			"description": "For longer units or a row of amounts that need to line up."
+		},
+		"showContext": {
+			"label": "Show the context below captions",
+			"group": "Figures",
+			"type": "boolean",
+			"default": true
 		}
 	},
 	"copyFields": [
@@ -281,7 +306,7 @@
 																},
 																{
 																	"kind": "text",
-																	"id": "md-unit",
+																	"id": "unit",
 																	"tag": "span",
 																	"text": {
 																		"$item": "unit"
@@ -405,6 +430,10 @@
 						{
 							"value": 5,
 							"label": "Figures a little wider"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
 						}
 					]
 				}
@@ -446,14 +475,35 @@
 			"nodeId": "grid",
 			"label": "Grid",
 			"styleControls": [
-				"columns",
-				"gridTemplateRows",
-				"gridAutoFlow",
-				"gridAutoRows",
-				"gridAutoColumns",
 				"columnGap",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"figureScale": {
+					"css": "--stats-scale",
+					"label": "Figure size",
+					"kind": "number",
+					"description": "Scale all the figures together. Longer values still make room for their digits.",
+					"min": 0.7,
+					"max": 1.2,
+					"default": 1,
+					"step": 0.1,
+					"presets": [
+						{
+							"value": 0.8,
+							"label": "Quiet"
+						},
+						{
+							"value": 1,
+							"label": "Regular"
+						},
+						{
+							"value": 1.2,
+							"label": "Large"
+						}
+					]
+				}
+			}
 		},
 		"figure": {
 			"nodeId": "figure",
@@ -485,8 +535,11 @@
 			"nodeId": "context",
 			"label": "Context",
 			"styleControls": [
+				"color",
+				"textStyle",
 				"maxWidth"
-			]
+			],
+			"list": "items"
 		},
 		"note": {
 			"nodeId": "note",
@@ -496,6 +549,23 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"unit": {
+			"nodeId": "unit",
+			"label": "Unit",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
 		}
 	},
 	"handles": [
@@ -535,15 +605,307 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Four across"
+					"label": "Up to four across"
 				},
 				"three-columns": {
-					"label": "Three across"
+					"label": "Up to three across"
 				},
 				"split": {
 					"label": "Heading beside figures"
+				},
+				"ledger": {
+					"label": "One per line"
 				}
 			}
 		}
+	},
+	"shownWhen": {
+		"items.value": {
+			"has": [
+				"items.value",
+				"items.label"
+			]
+		},
+		"items.unit": {
+			"has": [
+				"items.value",
+				"items.label"
+			]
+		},
+		"items.label": {
+			"has": [
+				"items.value",
+				"items.label"
+			]
+		},
+		"items.context": {
+			"has": [
+				"items.value",
+				"items.label",
+				"showContext"
+			]
+		},
+		"items.linkLabel": {
+			"has": [
+				"items.value",
+				"items.label",
+				"items.link"
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"stats",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"tone-default": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"stats__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"stats__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"stats__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"stats__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"stats__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"stats__body"
+						],
+						"part": "body",
+						"children": [
+							{
+								"tag": "dl",
+								"classes": [
+									"stats__grid"
+								],
+								"part": "grid",
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"stats__figure"
+										],
+										"part": "figure",
+										"each": "items",
+										"children": [
+											{
+												"tag": "dt",
+												"classes": [
+													"stats__amount"
+												],
+												"rules": {
+													"base": {
+														"color": {
+															"token": "color.brand"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.on-inverse"
+														}
+													}
+												},
+												"children": [
+													{
+														"tag": "span",
+														"classes": [
+															"stats__value"
+														],
+														"part": "value",
+														"rules": {
+															"base": {
+																"textStyle": "text.stat"
+															}
+														},
+														"text": {
+															"field": "value"
+														}
+													},
+													{
+														"tag": "span",
+														"classes": [
+															"stats__unit"
+														],
+														"part": "unit",
+														"rules": {
+															"base": {
+																"textStyle": "text.h3"
+															}
+														},
+														"text": {
+															"field": "unit"
+														}
+													}
+												]
+											},
+											{
+												"tag": "dd",
+												"classes": [
+													"stats__label"
+												],
+												"part": "label",
+												"rules": {
+													"base": {
+														"textStyle": "text.body"
+													}
+												},
+												"text": {
+													"field": "label"
+												}
+											},
+											{
+												"tag": "dd",
+												"classes": [
+													"stats__context"
+												],
+												"part": "context",
+												"rules": {
+													"base": {
+														"textStyle": "text.small",
+														"color": {
+															"token": "color.muted"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.on-inverse"
+														}
+													}
+												},
+												"text": {
+													"field": "context"
+												}
+											}
+										]
+									}
+								]
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"stats__note"
+								],
+								"part": "note",
+								"rules": {
+									"base": {
+										"textStyle": "text.small",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "note"
+								}
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }

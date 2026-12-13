@@ -22,6 +22,13 @@
 			"default": "Northline Advisory",
 			"sampleDefault": true
 		},
+		"shortName": {
+			"type": "string",
+			"label": "Short name for phones",
+			"description": "An optional shorter form of the site name shown below 768 px. Leave empty to keep the full name.",
+			"default": "",
+			"maxLength": 32
+		},
 		"logo": {
 			"type": "image",
 			"label": "Logo",
@@ -55,6 +62,15 @@
 				}
 			],
 			"description": "How tall the logo shows: small for a wide wordmark, large for a compact mark."
+		},
+		"markColor": {
+			"type": "token",
+			"tokenGroup": "color",
+			"label": "Brand mark colour",
+			"default": {
+				"token": "color.accent"
+			},
+			"description": "The narrow stripe beside the site name when there is no logo. Follows the selected site colour in every style."
 		},
 		"links": {
 			"type": "list",
@@ -202,9 +218,13 @@
 				{
 					"value": "block",
 					"label": "Action closes the bar"
+				},
+				{
+					"value": "stacked",
+					"label": "Links on a second line"
 				}
 			],
-			"description": "How the bar is laid out on a wide screen. On a phone it is always the name and the menu button."
+			"description": "On wide screens, give the links their own line or fit them in the bar. Long menus automatically take a second line."
 		},
 		"sticky": {
 			"type": "boolean",

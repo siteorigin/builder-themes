@@ -8,6 +8,10 @@
 			"title": "Booking calendar",
 			"size": "fixed",
 			"height": 640
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "rail"
 		}
 	},
 	"widescreen": {
@@ -67,7 +71,12 @@
 	"no-embed": {
 		"props": {
 			"url": "",
-			"lead": "A sentence or two that sets out what the recording, film or map shows, and why it is here."
+			"lead": "Write to us with a few times that would suit you.",
+			"actionLabel": "Email the practice",
+			"actionLink": {
+				"type": "email",
+				"target": "visits@example.com"
+			}
 		}
 	},
 	"no-intro": {
@@ -129,6 +138,76 @@
 					"var:introShare": 6
 				}
 			}
+		}
+	},
+	"booking": {
+		"variants": {
+			"layout": "rail",
+			"tone": "muted"
+		},
+		"props": {
+			"eyebrow": "Book a call",
+			"heading": "Choose a time for a first conversation",
+			"lead": "Thirty minutes, no preparation needed.",
+			"url": "https://cal.com/example/intro",
+			"title": "Booking calendar",
+			"size": "fixed",
+			"height": 640,
+			"actionLabel": "Book by email instead",
+			"actionLink": {
+				"type": "email",
+				"target": "visits@example.com"
+			},
+			"caption": "You’ll get a confirmation by email when the appointment is booked."
+		}
+	},
+	"full-width": {
+		"variants": {
+			"layout": "stacked",
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "Book a call",
+			"heading": "Choose a time for a first conversation",
+			"lead": "Choose a date below or call the office.",
+			"url": "https://cal.com/example/intro",
+			"title": "Booking calendar",
+			"size": "fixed",
+			"height": 800,
+			"actionLabel": "Call reception",
+			"actionLink": {
+				"type": "tel",
+				"target": "+15550128"
+			}
+		}
+	},
+	"no-link": {
+		"variants": {
+			"layout": "rail",
+			"tone": "default"
+		},
+		"props": {
+			"eyebrow": "Book a call",
+			"heading": "Choose a time for a first conversation",
+			"lead": "Thirty minutes, no preparation needed.",
+			"url": "https://cal.com/example/intro",
+			"title": "Booking calendar",
+			"size": "fixed",
+			"height": 100,
+			"actionLabel": "Unlinked action",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"caption": "Unused caption",
+			"actionLabel": "Not linked"
 		}
 	}
 }

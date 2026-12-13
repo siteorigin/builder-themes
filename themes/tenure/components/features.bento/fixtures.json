@@ -1,144 +1,115 @@
 {
 	"long-copy": {
 		"props": {
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"heading": "What will happen after your first conversation with a member of the practice?",
+			"lead": "Start by asking who is responsible for the plan, what the work costs and how to get back in touch if the decision you are weighing up changes.",
+			"featuredTitle": "Working with family members who live in different places and cannot all make the same meeting",
+			"featuredText": "Each person brings a different question and a different set of circumstances. We give everyone time to think before we meet to decide what to do.",
+			"featuredImage": {
+				"assetId": "@media:meeting-table",
+				"alt": "A round oak table with two chairs, a notebook and a carafe of water by a window onto trees"
+			},
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/approach"
+			},
+			"featuredLinkLabel": "How we work",
 			"items": [
 				{
 					"id": "item-1",
-					"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"linkLabel": "A text link",
+					"title": "Your first conversation",
+					"description": "Read about the people who can help and how to make time to talk things through at the office or from home.",
+					"linkLabel": "Read about your first conversation",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.com/guide-0"
 					}
 				},
 				{
 					"id": "item-2",
-					"title": "Second card",
-					"description": "A sentence or two about the second card.",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"linkLabel": "A text link",
+					"title": "Changing your plan",
+					"description": "Read about the people who can help and how to make time to talk things through at the office or from home.",
+					"linkLabel": "Read about changing your plan",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.com/guide-1"
 					}
 				},
 				{
 					"id": "item-3",
-					"title": "Third card",
-					"description": "A sentence or two about the third card.",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"linkLabel": "A text link",
+					"title": "Keeping track of costs",
+					"description": "Read about the people who can help and how to make time to talk things through at the office or from home.",
+					"linkLabel": "Read about keeping track of costs",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.com/guide-2"
 					}
 				},
 				{
 					"id": "item-4",
-					"title": "Fourth card",
-					"description": "A sentence or two about the fourth card.",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"linkLabel": "A text link",
+					"title": "Reviewing after a change",
+					"description": "Read about the people who can help and how to make time to talk things through at the office or from home.",
+					"linkLabel": "Read about reviewing after a change",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.com/guide-3"
 					}
 				},
 				{
 					"id": "item-5",
-					"title": "Fifth card",
-					"description": "A sentence or two about the fifth card.",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"linkLabel": "A text link",
+					"title": "Where to find us",
+					"description": "Read about the people who can help and how to make time to talk things through at the office or from home.",
+					"linkLabel": "Read about where to find us",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.com/guide-4"
 					}
 				},
 				{
 					"id": "item-6",
-					"title": "Sixth card",
-					"description": "A sentence or two about the sixth card.",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"linkLabel": "A text link",
+					"title": "Writing to your planner",
+					"description": "Read about the people who can help and how to make time to talk things through at the office or from home.",
+					"linkLabel": "Read about writing to your planner",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.com/guide-5"
 					}
 				},
 				{
 					"id": "item-7",
-					"title": "Seventh card",
-					"description": "A sentence or two about the seventh card.",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"linkLabel": "A text link",
+					"title": "Meetings at home",
+					"description": "Read about the people who can help and how to make time to talk things through at the office or from home.",
+					"linkLabel": "Read about meetings at home",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.com/guide-6"
 					}
 				},
 				{
 					"id": "item-8",
-					"title": "Eighth card",
-					"description": "A sentence or two about the eighth card.",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"linkLabel": "A text link",
+					"title": "Asking for help",
+					"description": "Read about the people who can help and how to make time to talk things through at the office or from home.",
+					"linkLabel": "Read about asking for help",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/link"
+						"target": "https://example.com/guide-7"
 					}
 				}
 			],
-			"featured": {
-				"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-				"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-				"image": {
-					"assetId": null,
-					"alt": ""
-				},
-				"linkLabel": "A text link",
-				"link": {
-					"type": "url",
-					"target": "https://example.com/link"
-				}
-			}
+			"showNumbers": true
 		}
 	},
 	"one-item": {
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		},
 		"props": {
 			"items": [
 				{
 					"id": "item-1",
-					"title": "First card",
-					"description": "A sentence or two about the first card.",
+					"title": "Who you will meet",
+					"description": "We introduce the planner who will take your case and the people who will help them.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -154,66 +125,70 @@
 	},
 	"empty": {
 		"props": {
+			"eyebrow": "",
+			"heading": "",
 			"lead": "",
+			"featuredTitle": "",
+			"featuredText": "",
+			"featuredImage": {
+				"assetId": null,
+				"alt": ""
+			},
 			"items": []
 		}
 	},
 	"pictures": {
 		"props": {
-			"featured": {
-				"title": "Free to recommend anything on the market",
-				"description": "We can suggest any pension, investment or policy that suits you, and we are paid by you rather than by the companies whose products we recommend.",
-				"image": {
-					"assetId": "@media:meeting-table",
-					"alt": ""
-				},
-				"linkLabel": "Why we are independent",
-				"link": {
-					"type": "url",
-					"target": "https://example.com/independent"
-				}
+			"featuredImage": {
+				"assetId": "@media:meeting-table",
+				"alt": "A round oak table with two chairs, a notebook and a carafe of water by a window onto trees"
 			},
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/approach"
+			},
+			"featuredLinkLabel": "How we work",
 			"items": [
 				{
 					"id": "item-1",
-					"title": "One planner, for the long run",
-					"description": "The partner you meet first writes your plan and reviews it with you every year after.",
+					"title": "Who you will meet",
+					"description": "We introduce the planner who will take your case and the people who will help them.",
 					"image": {
 						"assetId": "@media:p-eleanor-harrow",
-						"alt": ""
+						"alt": "Portrait of Eleanor Harrow"
 					},
-					"linkLabel": "",
+					"linkLabel": "Who we are",
 					"link": {
-						"type": "none",
-						"target": ""
+						"type": "url",
+						"target": "https://example.com/people"
 					}
 				},
 				{
 					"id": "item-2",
-					"title": "Fees agreed in writing",
-					"description": "You know what you will pay, and what it covers, before any work begins.",
+					"title": "What it will cost",
+					"description": "Before work begins we set out the fee in writing, including what it covers.",
 					"image": {
 						"assetId": "@media:reading-corner",
-						"alt": ""
+						"alt": "A leather wing chair beside a lit standard lamp and a window at dusk"
 					},
-					"linkLabel": "",
+					"linkLabel": "Our fees",
 					"link": {
-						"type": "none",
-						"target": ""
+						"type": "url",
+						"target": "https://example.com/fees"
 					}
 				},
 				{
 					"id": "item-3",
-					"title": "A plan you can read",
-					"description": "Where a term matters we explain it in a sentence, and the rest is plain English.",
+					"title": "What you take away",
+					"description": "A plan in plain English and a list of the next steps, with a name beside each one.",
 					"image": {
 						"assetId": "@media:kitchen-table",
-						"alt": ""
+						"alt": "Two people at a kitchen table reading through papers over cups of tea"
 					},
-					"linkLabel": "",
+					"linkLabel": "Our work",
 					"link": {
-						"type": "none",
-						"target": ""
+						"type": "url",
+						"target": "https://example.com/services"
 					}
 				}
 			]
@@ -221,18 +196,9 @@
 	},
 	"end-linen": {
 		"props": {
-			"featured": {
-				"title": "Free to recommend anything on the market",
-				"description": "We can suggest any pension, investment or policy that suits you, and we are paid by you rather than by the companies whose products we recommend.",
-				"image": {
-					"assetId": "@media:morning-street",
-					"alt": ""
-				},
-				"linkLabel": "",
-				"link": {
-					"type": "none",
-					"target": ""
-				}
+			"featuredImage": {
+				"assetId": "@media:morning-street",
+				"alt": "A tree-lined street of brick terraced houses in early morning autumn light"
 			}
 		},
 		"variants": {
@@ -242,60 +208,56 @@
 	},
 	"narrow-feature": {
 		"props": {
-			"featured": {
-				"title": "Free to recommend anything on the market",
-				"description": "We can suggest any pension, investment or policy that suits you, and we are paid by you rather than by the companies whose products we recommend.",
-				"image": {
-					"assetId": "@media:meeting-table",
-					"alt": ""
-				},
-				"linkLabel": "Why we are independent",
-				"link": {
-					"type": "url",
-					"target": "https://example.com/independent"
-				}
+			"featuredImage": {
+				"assetId": "@media:meeting-table",
+				"alt": "A round oak table with two chairs, a notebook and a carafe of water by a window onto trees"
 			},
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/approach"
+			},
+			"featuredLinkLabel": "How we work",
 			"items": [
 				{
 					"id": "item-1",
-					"title": "One planner, for the long run",
-					"description": "The partner you meet first writes your plan and reviews it with you every year after.",
+					"title": "Who you will meet",
+					"description": "We introduce the planner who will take your case and the people who will help them.",
 					"image": {
 						"assetId": "@media:p-eleanor-harrow",
-						"alt": ""
+						"alt": "Portrait of Eleanor Harrow"
 					},
-					"linkLabel": "",
+					"linkLabel": "Who we are",
 					"link": {
-						"type": "none",
-						"target": ""
+						"type": "url",
+						"target": "https://example.com/people"
 					}
 				},
 				{
 					"id": "item-2",
-					"title": "Fees agreed in writing",
-					"description": "You know what you will pay, and what it covers, before any work begins.",
+					"title": "What it will cost",
+					"description": "Before work begins we set out the fee in writing, including what it covers.",
 					"image": {
 						"assetId": "@media:reading-corner",
-						"alt": ""
+						"alt": "A leather wing chair beside a lit standard lamp and a window at dusk"
 					},
-					"linkLabel": "",
+					"linkLabel": "Our fees",
 					"link": {
-						"type": "none",
-						"target": ""
+						"type": "url",
+						"target": "https://example.com/fees"
 					}
 				},
 				{
 					"id": "item-3",
-					"title": "A plan you can read",
-					"description": "Where a term matters we explain it in a sentence, and the rest is plain English.",
+					"title": "What you take away",
+					"description": "A plan in plain English and a list of the next steps, with a name beside each one.",
 					"image": {
 						"assetId": "@media:kitchen-table",
-						"alt": ""
+						"alt": "Two people at a kitchen table reading through papers over cups of tea"
 					},
-					"linkLabel": "",
+					"linkLabel": "Our work",
 					"link": {
-						"type": "none",
-						"target": ""
+						"type": "url",
+						"target": "https://example.com/services"
 					}
 				}
 			]
@@ -313,60 +275,56 @@
 	},
 	"wide-feature-end": {
 		"props": {
-			"featured": {
-				"title": "Free to recommend anything on the market",
-				"description": "We can suggest any pension, investment or policy that suits you, and we are paid by you rather than by the companies whose products we recommend.",
-				"image": {
-					"assetId": "@media:meeting-table",
-					"alt": ""
-				},
-				"linkLabel": "Why we are independent",
-				"link": {
-					"type": "url",
-					"target": "https://example.com/independent"
-				}
+			"featuredImage": {
+				"assetId": "@media:meeting-table",
+				"alt": "A round oak table with two chairs, a notebook and a carafe of water by a window onto trees"
 			},
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/approach"
+			},
+			"featuredLinkLabel": "How we work",
 			"items": [
 				{
 					"id": "item-1",
-					"title": "One planner, for the long run",
-					"description": "The partner you meet first writes your plan and reviews it with you every year after.",
+					"title": "Who you will meet",
+					"description": "We introduce the planner who will take your case and the people who will help them.",
 					"image": {
 						"assetId": "@media:p-eleanor-harrow",
-						"alt": ""
+						"alt": "Portrait of Eleanor Harrow"
 					},
-					"linkLabel": "",
+					"linkLabel": "Who we are",
 					"link": {
-						"type": "none",
-						"target": ""
+						"type": "url",
+						"target": "https://example.com/people"
 					}
 				},
 				{
 					"id": "item-2",
-					"title": "Fees agreed in writing",
-					"description": "You know what you will pay, and what it covers, before any work begins.",
+					"title": "What it will cost",
+					"description": "Before work begins we set out the fee in writing, including what it covers.",
 					"image": {
 						"assetId": "@media:reading-corner",
-						"alt": ""
+						"alt": "A leather wing chair beside a lit standard lamp and a window at dusk"
 					},
-					"linkLabel": "",
+					"linkLabel": "Our fees",
 					"link": {
-						"type": "none",
-						"target": ""
+						"type": "url",
+						"target": "https://example.com/fees"
 					}
 				},
 				{
 					"id": "item-3",
-					"title": "A plan you can read",
-					"description": "Where a term matters we explain it in a sentence, and the rest is plain English.",
+					"title": "What you take away",
+					"description": "A plan in plain English and a list of the next steps, with a name beside each one.",
 					"image": {
 						"assetId": "@media:kitchen-table",
-						"alt": ""
+						"alt": "Two people at a kitchen table reading through papers over cups of tea"
 					},
-					"linkLabel": "",
+					"linkLabel": "Our work",
 					"link": {
-						"type": "none",
-						"target": ""
+						"type": "url",
+						"target": "https://example.com/services"
 					}
 				}
 			]
@@ -380,6 +338,547 @@
 					"var:featuredShare": 8
 				}
 			}
+		}
+	},
+	"intro-only": {
+		"props": {
+			"featuredTitle": "",
+			"featuredText": "",
+			"featuredImage": {
+				"assetId": null,
+				"alt": ""
+			},
+			"items": []
+		}
+	},
+	"only-feature": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"featuredImage": {
+				"assetId": "@media:meeting-table",
+				"alt": "A round oak table with two chairs, a notebook and a carafe of water by a window onto trees"
+			},
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/approach"
+			},
+			"featuredLinkLabel": "How we work",
+			"items": []
+		}
+	},
+	"only-picture": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"featuredTitle": "",
+			"featuredText": "",
+			"featuredImage": {
+				"assetId": "@media:kitchen-table",
+				"alt": "Two people at a kitchen table reading through papers over cups of tea"
+			},
+			"items": []
+		}
+	},
+	"only-points": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"featuredTitle": "",
+			"featuredText": "",
+			"featuredImage": {
+				"assetId": null,
+				"alt": ""
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Who you will meet",
+					"description": "We introduce the planner who will take your case and the people who will help them.",
+					"image": {
+						"assetId": "@media:p-eleanor-harrow",
+						"alt": "Portrait of Eleanor Harrow"
+					},
+					"linkLabel": "Who we are",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "What it will cost",
+					"description": "Before work begins we set out the fee in writing, including what it covers.",
+					"image": {
+						"assetId": "@media:reading-corner",
+						"alt": "A leather wing chair beside a lit standard lamp and a window at dusk"
+					},
+					"linkLabel": "Our fees",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fees"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "What you take away",
+					"description": "A plan in plain English and a list of the next steps, with a name beside each one.",
+					"image": {
+						"assetId": "@media:kitchen-table",
+						"alt": "Two people at a kitchen table reading through papers over cups of tea"
+					},
+					"linkLabel": "Our work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				}
+			],
+			"showNumbers": true
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"small-ledger": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"featuredTitle": "",
+			"featuredText": "",
+			"featuredImage": {
+				"assetId": null,
+				"alt": ""
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Who you will meet",
+					"description": "We introduce the planner who will take your case and the people who will help them.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"spread": {
+		"variants": {
+			"layout": "spread",
+			"tone": "inverse"
+		},
+		"props": {
+			"featuredImage": {
+				"assetId": "@media:meeting-table",
+				"alt": "A round oak table with two chairs, a notebook and a carafe of water by a window onto trees"
+			},
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/approach"
+			},
+			"featuredLinkLabel": "How we work",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Who you will meet",
+					"description": "We introduce the planner who will take your case and the people who will help them.",
+					"image": {
+						"assetId": "@media:p-eleanor-harrow",
+						"alt": "Portrait of Eleanor Harrow"
+					},
+					"linkLabel": "Who we are",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "What it will cost",
+					"description": "Before work begins we set out the fee in writing, including what it covers.",
+					"image": {
+						"assetId": "@media:reading-corner",
+						"alt": "A leather wing chair beside a lit standard lamp and a window at dusk"
+					},
+					"linkLabel": "Our fees",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fees"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "What you take away",
+					"description": "A plan in plain English and a list of the next steps, with a name beside each one.",
+					"image": {
+						"assetId": "@media:kitchen-table",
+						"alt": "Two people at a kitchen table reading through papers over cups of tea"
+					},
+					"linkLabel": "Our work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				}
+			],
+			"showNumbers": true
+		}
+	},
+	"no-thumbnails": {
+		"variants": {
+			"layout": "featured-end",
+			"tone": "inverse"
+		},
+		"props": {
+			"featuredImage": {
+				"assetId": "@media:meeting-table",
+				"alt": "A round oak table with two chairs, a notebook and a carafe of water by a window onto trees"
+			},
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/approach"
+			},
+			"featuredLinkLabel": "How we work",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Who you will meet",
+					"description": "We introduce the planner who will take your case and the people who will help them.",
+					"image": {
+						"assetId": "@media:p-eleanor-harrow",
+						"alt": "Portrait of Eleanor Harrow"
+					},
+					"linkLabel": "Who we are",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "What it will cost",
+					"description": "Before work begins we set out the fee in writing, including what it covers.",
+					"image": {
+						"assetId": "@media:reading-corner",
+						"alt": "A leather wing chair beside a lit standard lamp and a window at dusk"
+					},
+					"linkLabel": "Our fees",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fees"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "What you take away",
+					"description": "A plan in plain English and a list of the next steps, with a name beside each one.",
+					"image": {
+						"assetId": "@media:kitchen-table",
+						"alt": "Two people at a kitchen table reading through papers over cups of tea"
+					},
+					"linkLabel": "Our work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				}
+			],
+			"showPictures": false
+		}
+	},
+	"one-wide": {
+		"variants": {
+			"layout": "spread",
+			"tone": "default"
+		},
+		"props": {
+			"featuredImage": {
+				"assetId": "@media:four-mandates",
+				"alt": "Four cloth-bound volumes, each thicker than the last, between brass bookends on a dark wooden shelf with a pair of folded spectacles"
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Who you will meet",
+					"description": "We introduce the planner who will take your case and the people who will help them.",
+					"image": {
+						"assetId": "@media:p-fiona-calder",
+						"alt": "Portrait of Fiona Calder"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"portrait": {
+		"variants": {
+			"tone": "muted",
+			"layout": "default"
+		},
+		"props": {
+			"featuredImage": {
+				"assetId": "@media:p-fiona-calder",
+				"alt": "Portrait of Fiona Calder"
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Who you will meet",
+					"description": "We introduce the planner who will take your case and the people who will help them.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "What it will cost",
+					"description": "Before work begins we set out the fee in writing, including what it covers.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "What you take away",
+					"description": "A plan in plain English and a list of the next steps, with a name beside each one.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"unfinished": {
+		"variants": {
+			"layout": "spread",
+			"tone": "muted"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"featuredLink": {
+				"type": "none",
+				"target": ""
+			},
+			"featuredLinkLabel": "Our work",
+			"showNumbers": true,
+			"items": [
+				{
+					"id": "item-1",
+					"title": "",
+					"linkLabel": "Call",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "  ",
+					"image": {
+						"assetId": "@media:two-chairs",
+						"alt": "A burgundy armchair and a tan leather one turned towards each other at a small round table with an open notebook and two cups of tea, in morning light from tall windows"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Our office",
+					"linkLabel": "How to find us",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"description": "A meeting room on the ground floor."
+				},
+				{
+					"id": "item-5",
+					"linkLabel": "Visit us",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/office"
+					}
+				}
+			]
+		}
+	},
+	"long-words": {
+		"props": {
+			"featuredImage": {
+				"assetId": "@media:meeting-table",
+				"alt": "A round oak table with two chairs, a notebook and a carafe of water by a window onto trees"
+			},
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/approach"
+			},
+			"featuredLinkLabel": "How we work",
+			"featuredTitle": "DocumentationReferenceNumberDocumentationReferenceNumberDocumentationReferenceNumberDocumentationReferenceNumberDocumentationReferenceNumberDocumentationReferenceNumberDocumentationReferenceNumber",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "AccountingAndBookkeepingAccountingAndBookkeepingAccountingAndBookkeepingAccountingAndBookkeepingAccountingAndBookkeepingAccountingAndBookkeepingAccountingAndBookkeeping",
+					"description": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+					"image": {
+						"assetId": "@media:p-eleanor-harrow",
+						"alt": "Portrait of Eleanor Harrow"
+					},
+					"linkLabel": "ContactThePracticeContactThePracticeContactThePracticeContactThePracticeContactThePractice",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "What it will cost",
+					"description": "Before work begins we set out the fee in writing, including what it covers.",
+					"image": {
+						"assetId": "@media:reading-corner",
+						"alt": "A leather wing chair beside a lit standard lamp and a window at dusk"
+					},
+					"linkLabel": "Our fees",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fees"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:featuredShare": 8
+				}
+			}
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "featured-end"
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"variants": {
+			"tone": "default",
+			"layout": "featured-end"
+		},
+		"props": {
+			"eyebrow": "مكتب استشارات عائلية",
+			"heading": "ما الذي تريد أن تبدأ به؟",
+			"lead": "نبدأ بلقاء قصير نتعرّف فيه على الأسرة وعلى ما يشغلكم في السنوات المقبلة.",
+			"featuredTitle": "سؤالك الأول",
+			"featuredText": "أحضر الأسئلة التي تود مناقشتها في اللقاء الأول.",
+			"featuredImage": {
+				"assetId": "@media:meeting-table",
+				"alt": "طاولة الاجتماعات"
+			},
+			"featuredLinkLabel": "مواعيد اللقاءات",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/meetings"
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"title": "اعرف فريق العمل",
+					"description": "تعرّف على المستشار الذي سوف يرافقك.",
+					"image": {
+						"assetId": "@media:p-samuel-lane",
+						"alt": "صورة المستشار"
+					},
+					"linkLabel": "فريقنا",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "زيارة المكتب",
+					"description": "نستقبل الزوار ٩:٠٠–١٦:٠٠."
+				}
+			]
+		}
+	},
+	"arabic-spread": {
+		"lang": "ar",
+		"variants": {
+			"layout": "spread",
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "مكتب استشارات عائلية",
+			"heading": "ما الذي تريد أن تبدأ به؟",
+			"lead": "نبدأ بلقاء قصير نتعرّف فيه على الأسرة وعلى ما يشغلكم في السنوات المقبلة.",
+			"featuredTitle": "سؤالك الأول",
+			"featuredText": "أحضر الأسئلة التي تود مناقشتها في اللقاء الأول.",
+			"featuredImage": {
+				"assetId": "@media:meeting-table",
+				"alt": "طاولة الاجتماعات"
+			},
+			"featuredLinkLabel": "مواعيد اللقاءات",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/meetings"
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"title": "اعرف فريق العمل",
+					"description": "تعرّف على المستشار الذي سوف يرافقك.",
+					"image": {
+						"assetId": "@media:p-samuel-lane",
+						"alt": "صورة المستشار"
+					},
+					"linkLabel": "فريقنا",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "زيارة المكتب",
+					"description": "نستقبل الزوار ٩:٠٠–١٦:٠٠."
+				}
+			],
+			"showNumbers": true
 		}
 	}
 }

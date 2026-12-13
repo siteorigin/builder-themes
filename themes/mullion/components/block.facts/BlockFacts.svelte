@@ -1,11 +1,7 @@
 <script>
 	/**
-	 * Key facts: the details a project page opens with (place, year, status, role) as a description list in ruled
-	 * rows, the label in the quiet ink at the start and its value beside it. A value links somewhere when it has a
-	 * link. A row with no value is left out on the page (while the page is edited it shows a dash, to be filled), and
-	 * with no rows left the block draws nothing. Layouts: labels beside values, labels above values, pairs in columns, or
- * compact rows (a narrow label column beside the value at every width, tight rows: the facts under a project's title).
-	 * It sits in whatever column it is placed in and answers to that column's width, not the screen's.
+	 * A description list for the title block of a drawing or project. Compact rows
+	 * keep labels and values together until the column is too narrow for both.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
@@ -16,72 +12,63 @@
 		items,
 		variant_tone = 'default',
 		variant_layout = 'default',
+		so_editing,
 		so_text,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
-		so_editing,
 		class: className = ''
 	} = $props();
 
 	const rows = $derived(so_editing === true ? items : (items ?? []).filter((item) => has(item.value)));
+	// Only a block that paints its own background starts a new colour scheme.
+	const ground = $derived(variant_tone === 'default' ? 'plain' : `tone-${variant_tone}`);
 </script>
 
-<!-- With no rows there is nothing to title: the block draws nothing rather than a heading over an empty rule. -->
-{#if has(rows)}
-<div class={['facts', `facts--tone-${variant_tone}`, `facts--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	{#if has(heading)}
-		<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['facts__heading', so_o?.heading]}>{heading}</svelte:element>
-	{/if}
-	{#if has(rows)}
-		<dl class="facts__list">
-			{#each items ?? [] as item (item.id)}
-				{#if rows.includes(item)}
-					<div class={['facts__row', so_o?.row, so_oi?.[item.id]?.row]}>
-						<dt data-so-text={so_text?.('items.label', item.id)} class={['facts__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>
-						<!-- A value runs the way its own words do (dir="auto"): on a right-to-left page "09:00–17:00" or a phone number
-						     reads as written, while an Arabic date still reads right to left. -->
-						<dd class={['facts__value', so_o?.value, so_oi?.[item.id]?.value]}>
-							{#if !has(item.value)}
-								—
-							{:else if has(item.link)}
-								<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="link" dir="auto">{item.value}</SoLink>
-							{:else}
-								<span data-so-text={so_text?.('items.value', item.id)} dir="auto">{item.value}</span>
-							{/if}
-						</dd>
-					</div>
-				{/if}
-			{/each}
-		</dl>
-	{/if}
-</div>
+{#if has(rows) || so_editing}
+	<div class={['facts', `facts--${ground}`, `facts--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+		{#if has(heading)}
+			<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['facts__heading', so_o?.heading]}>{heading}</svelte:element>
+		{/if}
+		{#if has(rows)}
+			<dl class="facts__list">
+				{#each items ?? [] as item (item.id)}
+					{#if rows.includes(item)}
+						<div class={['facts__row', so_o?.row, so_oi?.[item.id]?.row]}>
+							<dt data-so-text={so_text?.('items.label', item.id)} class={['facts__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>
+							<!-- A value runs the way its own words do (dir="auto"): on a right-to-left page "09:00–17:00" or a phone number
+							     reads as written, while an Arabic date still reads right to left. -->
+							<dd class={['facts__value', so_o?.value, so_oi?.[item.id]?.value]}>
+								{#if !has(item.value)}
+									—
+								{:else}
+									<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="link" dir="auto">{item.value}</SoLink>
+								{/if}
+							</dd>
+						</div>
+					{/if}
+				{/each}
+			</dl>
+		{/if}
+	</div>
 {/if}
+
 <style>
 	/* On the page's ground it takes the ground's ink (a dark section's too), its quieter text and rules mixed from it;
 	   a tone with a ground of its own sets its own. */
 	/* The Label width: how many twelfths of a row the label takes beside its value. */
 	.facts {
 		--facts-label-split: 5;
+		overflow-wrap: anywhere;
 		container: facts / inline-size;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-md);
 		width: 100%;
-		--facts-quiet: color-mix(in srgb, currentColor 70%, transparent);
 		--facts-line: color-mix(in srgb, currentColor 14%, transparent);
 		--facts-rule: currentColor;
-	}
-	/* On the ground it sits on (no tone of its own) the facts paint nothing, so they keep that ground's ink for links and
-	   focus rings: a facts list in a dark band keeps the band's light ink rather than the page's. */
-	.facts:where(.facts--tone-default) {
-		--so-surface-ink: inherit;
-		--so-surface-ink-text: inherit;
-		--so-surface-ink-hover: inherit;
-		--so-surface-ink-secondary: inherit;
-		--so-surface-ink-secondary-edge: inherit;
 	}
 	/* A ground of its own gets room inside it; on the page's ground the facts hang from the rule alone. */
 	.facts:where(.facts--tone-muted) {
@@ -90,7 +77,6 @@
 		background: var(--so-color-surface-alt);
 	}
 	.facts:where(.facts--tone-inverse) {
-		--facts-quiet: color-mix(in srgb, var(--so-color-on-inverse) 72%, var(--so-color-inverse));
 		--facts-line: color-mix(in srgb, var(--so-color-on-inverse) 22%, transparent);
 		--facts-rule: var(--so-color-on-inverse);
 		padding: var(--so-space-lg);
@@ -131,13 +117,14 @@
 		line-height: var(--so-text-small-line-height);
 		font-weight: var(--so-text-small-weight);
 		letter-spacing: var(--so-text-small-tracking);
-		color: var(--facts-quiet);
+		opacity: 0.78;
 		/* A long label (Commissioned by) breaks between its words in a narrow column, and inside one only when it must. */
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 		hyphens: auto;
 	}
 	.facts__value {
 		min-width: 0;
+		overflow-wrap: anywhere;
 		margin: 0;
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
@@ -150,14 +137,25 @@
 		display: inline-flex;
 		align-items: center;
 		min-height: 44px;
-		margin-block: calc((1lh - 44px) / 2);
+		min-width: min(44px, 100%);
+		max-width: 100%;
+		color: inherit;
+		outline-color: currentColor;
+		margin-block: min(0px, (1lh - 44px) / 2);
+	}
+
+	.facts__label:where(:empty) {
+		display: none;
+	}
+	:where(.facts__label:empty) + .facts__value {
+		grid-column: 1 / -1;
 	}
 
 	/* Pairs in columns: each pair under its own rule, so the columns read as separate short lists. */
 	:where(.facts--layout-grid) .facts__list {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
-		column-gap: var(--so-space-xl);
+		column-gap: var(--so-space-lg);
 		border-block-start: 0;
 	}
 	:where(.facts--layout-grid) .facts__row {
@@ -165,9 +163,8 @@
 		border-block-end: 0;
 	}
 
-	/* Compact rows: a narrow label column beside the value at every width and tight rows, so a project's facts stay a
-	   short block beside or under its title instead of pushing the first picture down. Long values wrap in place. The
-	   Label width moves the narrow column by steps of its own. */
+	/* Compact rows normally keep the label alongside the value. The label
+	   width control adjusts a narrower measure than in the full list. */
 	:where(.facts--layout-compact) .facts__row {
 		display: grid;
 		grid-template-columns: calc(5.5rem + max((var(--facts-label-split) - 5) * 0.3rem, (var(--facts-label-split) - 5) * 0.75rem)) minmax(0, 1fr);
@@ -179,6 +176,13 @@
 	   rather than two links' targets overlapping. */
 	:where(.facts--layout-compact .facts__value) :global(.so-link) {
 		margin-block: 0;
+	}
+	@container facts (width < 15rem) {
+		:where(.facts--layout-compact) .facts__row {
+			display: flex;
+			align-items: stretch;
+			padding-block: var(--so-space-xs);
+		}
 	}
 	@container facts (min-width: 30rem) {
 		:where(.facts--layout-compact) .facts__row {

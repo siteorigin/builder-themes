@@ -1,8 +1,8 @@
 {
 	"componentId": "data.table",
 	"contractVersion": 1,
-	"name": "Data table",
-	"description": "A table with named columns: timetables, schedules, opening hours, price lists and side-by-side comparisons. Every cell keeps its column header, and a wide table scrolls sideways on a phone. Two large layouts make a size chart or a comparison the picture of its page.",
+	"name": "Size chart and table",
+	"description": "Compare measurements, care instructions or finishes. Run sizes across the page with optional unit conversion, pin row names on narrow screens or mark the options each product has.",
 	"category": "content",
 	"tags": [
 		"table",
@@ -16,20 +16,27 @@
 		"columns",
 		"opening hours",
 		"price list",
-		"specifications"
+		"specifications",
+		"fit",
+		"size chart",
+		"clothing",
+		"units",
+		"matrix"
 	],
 	"icon": "list",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 60
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A table with named columns",
-			"sampleDefault": true
+			"default": "Care by fabric",
+			"sampleDefault": true,
+			"maxLength": 158
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -67,14 +74,16 @@
 			"type": "string",
 			"label": "Supporting text",
 			"default": "",
-			"multiline": true
+			"multiline": true,
+			"maxLength": 440
 		},
 		"caption": {
 			"type": "string",
 			"label": "Caption",
-			"default": "What the table lists",
+			"default": "Washing and drying",
 			"description": "A short title for the table, read out before it. It also names the table’s scrolling area.",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 200
 		},
 		"table": {
 			"type": "table",
@@ -83,36 +92,35 @@
 			"default": {
 				"columns": [
 					{
-						"id": "col_item",
-						"label": "Item"
+						"id": "col_1",
+						"label": "Cloth"
 					},
 					{
-						"id": "col_when",
-						"label": "When"
+						"id": "col_2",
+						"label": "Wash"
 					},
 					{
-						"id": "col_price",
-						"label": "Price",
-						"align": "end"
+						"id": "col_3",
+						"label": "Dry"
 					}
 				],
 				"rows": [
 					{
 						"id": "row_1",
 						"cells": {
-							"col_item": [
+							"col_1": [
 								{
-									"text": "First item"
+									"text": "Cotton"
 								}
 							],
-							"col_when": [
+							"col_2": [
 								{
-									"text": "Mondays"
+									"text": "Cool with similar colours"
 								}
 							],
-							"col_price": [
+							"col_3": [
 								{
-									"text": "$10"
+									"text": "Hang in the shade"
 								}
 							]
 						}
@@ -120,19 +128,19 @@
 					{
 						"id": "row_2",
 						"cells": {
-							"col_item": [
+							"col_1": [
 								{
-									"text": "Second item"
+									"text": "Linen"
 								}
 							],
-							"col_when": [
+							"col_2": [
 								{
-									"text": "Wednesdays"
+									"text": "Gentle cycle"
 								}
 							],
-							"col_price": [
+							"col_3": [
 								{
-									"text": "$20"
+									"text": "Line dry"
 								}
 							]
 						}
@@ -140,31 +148,105 @@
 					{
 						"id": "row_3",
 						"cells": {
-							"col_item": [
+							"col_1": [
 								{
-									"text": "Third item"
+									"text": "Wool"
 								}
 							],
-							"col_when": [
+							"col_2": [
 								{
-									"text": "Saturdays"
+									"text": "By hand"
 								}
 							],
-							"col_price": [
+							"col_3": [
 								{
-									"text": "$40"
+									"text": "Reshape and dry flat"
 								}
 							]
 						}
 					}
 				]
 			},
-			"sampleDefault": true
+			"sampleDefault": true,
+			"description": "In Marked grid, make the whole value bold to show a dot and keep its name for screen readers. Italic text in a row heading sits on a second line."
 		},
 		"rowHeaders": {
 			"type": "boolean",
 			"label": "Use the first column as row headings",
 			"default": false
+		},
+		"units": {
+			"type": "enum",
+			"label": "Measurements in the table",
+			"default": "none",
+			"options": [
+				{
+					"value": "none",
+					"label": "No conversion"
+				},
+				{
+					"value": "cm",
+					"label": "Centimetres"
+				},
+				{
+					"value": "in",
+					"label": "Inches"
+				}
+			],
+			"description": "Use the first column for names. Enter the measurements as plain numbers, with a decimal point if needed. Keep units out of the caption and labels. Ranges, groups or mixed text keep the original sheet. Converted figures round to one decimal place.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "run"
+					}
+				}
+			]
+		},
+		"cmLabel": {
+			"type": "string",
+			"label": "Centimetres label",
+			"default": "Centimetres",
+			"maxLength": 32,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "run"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "units",
+						"equals": "none"
+					}
+				}
+			]
+		},
+		"inLabel": {
+			"type": "string",
+			"label": "Inches label",
+			"default": "Inches",
+			"maxLength": 32,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "run"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "units",
+						"equals": "none"
+					}
+				}
+			]
 		}
 	},
 	"parts": {
@@ -176,7 +258,8 @@
 				"background",
 				"color",
 				"hidden",
-				"minHeight"
+				"minHeight",
+				"paddingInline"
 			]
 		},
 		"container": {
@@ -286,6 +369,30 @@
 				"paddingBlock",
 				"paddingInline"
 			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"table": {
+			"nodeId": "table",
+			"label": "Table",
+			"styleControls": [
+				"background",
+				"color"
+			]
+		},
+		"units": {
+			"nodeId": "units",
+			"label": "Unit switch",
+			"styleControls": [
+				"gap"
+			]
 		}
 	},
 	"variantAxes": {
@@ -317,12 +424,16 @@
 					"label": "Reference sheet"
 				},
 				"run": {
-					"label": "Large column headings"
+					"label": "Large headings and size chart"
 				},
 				"marks": {
-					"label": "Marked grid, bold cells as discs"
+					"label": "Marked grid"
 				}
 			}
 		}
-	}
+	},
+	"copyFields": [
+		"eyebrow",
+		"lead"
+	]
 }

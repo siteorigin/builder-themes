@@ -1,18 +1,19 @@
 {
 	"componentId": "hero.screenshot",
 	"contractVersion": 1,
-	"name": "Screenshot hero",
-	"description": "An opening for a page built on one wide picture: a centred masthead (an eyebrow, a heading, supporting text and up to two actions) over a photograph of the table or the room, on a paper mat with a plate line (Mat with plate line) or bare (Edge to edge), with a caption under it. Without a picture the masthead stands alone and closes on a double rule.",
+	"name": "Wide picture hero",
+	"description": "A menu heading above or below a wide photograph. Add a plate line on a paper mat, or take the picture to the edges. Keep visiting details on the page or set them in the service colour.",
 	"category": "hero",
 	"tags": [
 		"hero",
 		"banner",
-		"screenshot",
 		"preview",
 		"intro",
 		"landing",
 		"photo",
-		"restaurant"
+		"restaurant",
+		"counter",
+		"wide photograph"
 	],
 	"icon": "app-window",
 	"properties": {
@@ -83,7 +84,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Share plates and a short wine list in a room that smells of bread, Tuesday to Sunday from five. Come with friends or come alone; there is always a seat at the long table.",
+			"default": "Share a few plates and a bottle of wine. There’s always a seat at the long table, Tuesday to Sunday from five.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -92,7 +93,8 @@
 			"type": "string",
 			"label": "Primary button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"maxLength": 90
 		},
 		"primaryLink": {
 			"type": "link",
@@ -101,13 +103,15 @@
 				"type": "none",
 				"target": ""
 			},
-			"group": "Actions"
+			"group": "Actions",
+			"description": "Choose a destination and add a label to show this action."
 		},
 		"secondaryLabel": {
 			"type": "string",
 			"label": "Secondary button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"maxLength": 90
 		},
 		"secondaryLink": {
 			"type": "link",
@@ -116,7 +120,8 @@
 				"type": "none",
 				"target": ""
 			},
-			"group": "Actions"
+			"group": "Actions",
+			"description": "Choose a destination and add a label to show this action."
 		},
 		"note": {
 			"type": "string",
@@ -129,19 +134,22 @@
 			"type": "list",
 			"label": "Service strip",
 			"itemLabel": "Fact",
-			"description": "Up to three practical facts (the hours, the address, a phone number) set as one line that closes the opening, with the buttons at its end. Leave the list empty and the buttons stay under the text.",
+			"description": "Up to three practical details such as hours, address and phone. Labels and links are optional.",
 			"group": "Service strip",
 			"fields": {
 				"label": {
 					"type": "string",
 					"label": "Label",
-					"default": "Open"
+					"default": "Open",
+					"maxLength": 52
 				},
 				"text": {
 					"type": "string",
 					"label": "Fact",
 					"default": "Tuesday to Sunday, from 5 pm",
-					"multiline": true
+					"multiline": true,
+					"maxLength": 200,
+					"description": "The detail guests need. Leave this blank to omit the whole fact."
 				},
 				"link": {
 					"type": "link",
@@ -154,7 +162,31 @@
 			},
 			"default": [],
 			"max": 3,
-			"titleField": "label"
+			"titleField": "text"
+		},
+		"actionPosition": {
+			"type": "enum",
+			"label": "Actions with a service strip",
+			"default": "strip",
+			"group": "Service strip",
+			"description": "Without a strip, the actions always follow the introduction.",
+			"options": [
+				{
+					"value": "strip",
+					"label": "With the facts"
+				},
+				{
+					"value": "copy",
+					"label": "Under the introduction"
+				}
+			]
+		},
+		"highlightFacts": {
+			"type": "boolean",
+			"label": "Use the service color",
+			"group": "Service strip",
+			"default": false,
+			"description": "A full-width band in the same colour as the visiting hours."
 		},
 		"image": {
 			"type": "image",
@@ -166,21 +198,54 @@
 			"description": "A wide natural-light photograph of the table, the room or the counter. It shows at 2:1 on wide screens and taller on a phone, around its Image focus. Left empty, the picture, its plate line and its caption are left out and the masthead closes on a double rule.",
 			"group": "Picture"
 		},
+		"phoneCrop": {
+			"type": "enum",
+			"label": "Picture on phones",
+			"group": "Picture",
+			"description": "Keep the focal point when cropping. Original shows the entire picture.",
+			"default": "auto",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Layout default"
+				},
+				{
+					"value": "wide",
+					"label": "Wide (16:9)"
+				},
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "natural",
+					"label": "Original"
+				}
+			]
+		},
 		"frameTitle": {
 			"type": "string",
 			"label": "Plate line",
-			"default": "The long table, Friday at seven",
+			"default": "",
 			"description": "Shown above the picture on its mat when the frame is Mat with plate line, such as the room or the occasion. Shown only with a picture. Leave it empty for none.",
 			"group": "Picture",
-			"sampleDefault": true
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "frame",
+						"equals": "window"
+					}
+				}
+			],
+			"maxLength": 155
 		},
 		"caption": {
 			"type": "string",
 			"label": "Caption",
-			"default": "The long table by the window, laid for Friday supper.",
+			"default": "",
 			"description": "A short line under the picture, such as when the photograph was taken or which dish it shows. Shown only with a picture.",
-			"group": "Picture",
-			"sampleDefault": true
+			"group": "Picture"
 		}
 	},
 	"copyFields": [
@@ -213,99 +278,115 @@
 							"tag": "div",
 							"children": [
 								{
-									"kind": "text",
-									"id": "eyebrow",
-									"tag": "p",
-									"text": {
-										"$prop": "eyebrow"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "heading",
-									"tag": {
-										"$prop": "headingLevel"
-									},
-									"text": {
-										"$prop": "heading"
-									},
-									"when": {
-										"$prop": "heading"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "lead",
-									"tag": "p",
-									"text": {
-										"$prop": "lead"
-									}
-								},
-								{
 									"kind": "element",
-									"id": "actions",
+									"id": "title",
 									"tag": "div",
 									"children": [
 										{
-											"kind": "link",
-											"id": "action",
-											"link": {
-												"$prop": "primaryLink"
-											},
-											"label": {
-												"$prop": "primaryLabel"
-											},
-											"appearance": "primary",
-											"when": {
-												"$prop": "primaryLabel"
+											"kind": "text",
+											"id": "eyebrow",
+											"tag": "p",
+											"text": {
+												"$prop": "eyebrow"
 											}
 										},
 										{
-											"kind": "link",
-											"id": "secondaryAction",
-											"link": {
-												"$prop": "secondaryLink"
+											"kind": "text",
+											"id": "heading",
+											"tag": {
+												"$prop": "headingLevel"
 											},
-											"label": {
-												"$prop": "secondaryLabel"
+											"text": {
+												"$prop": "heading"
 											},
-											"appearance": "secondary",
 											"when": {
-												"$prop": "secondaryLabel"
+												"$prop": "heading"
 											}
 										}
 									]
 								},
 								{
-									"kind": "text",
-									"id": "note",
-									"tag": "p",
-									"text": {
-										"$prop": "note"
-									},
-									"when": {
-										"$prop": "note"
-									}
+									"kind": "element",
+									"id": "copy",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "lead",
+											"tag": "p",
+											"text": {
+												"$prop": "lead"
+											}
+										},
+										{
+											"kind": "element",
+											"id": "actions",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "element",
+													"id": "md-action",
+													"tag": "div",
+													"when": {
+														"$prop": "primaryLink"
+													},
+													"children": [
+														{
+															"kind": "link",
+															"id": "action",
+															"link": {
+																"$prop": "primaryLink"
+															},
+															"label": {
+																"$prop": "primaryLabel"
+															},
+															"appearance": "primary",
+															"when": {
+																"$prop": "primaryLabel"
+															}
+														}
+													]
+												},
+												{
+													"kind": "element",
+													"id": "md-secondaryAction",
+													"tag": "div",
+													"when": {
+														"$prop": "secondaryLink"
+													},
+													"children": [
+														{
+															"kind": "link",
+															"id": "secondaryAction",
+															"link": {
+																"$prop": "secondaryLink"
+															},
+															"label": {
+																"$prop": "secondaryLabel"
+															},
+															"appearance": "secondary",
+															"when": {
+																"$prop": "secondaryLabel"
+															}
+														}
+													]
+												}
+											]
+										},
+										{
+											"kind": "text",
+											"id": "note",
+											"tag": "p",
+											"text": {
+												"$prop": "note"
+											},
+											"when": {
+												"$prop": "note"
+											}
+										}
+									]
 								}
 							]
-						},
-						{
-							"kind": "element",
-							"id": "figure",
-							"tag": "figure",
-							"children": [
-								{
-									"kind": "text",
-									"id": "caption",
-									"tag": "figcaption",
-									"text": {
-										"$prop": "caption"
-									}
-								}
-							],
-							"when": {
-								"$prop": "image"
-							}
 						}
 					]
 				},
@@ -318,33 +399,64 @@
 					},
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-fact",
-							"list": "facts",
+							"kind": "element",
+							"id": "md-facts",
+							"tag": "ul",
 							"children": [
 								{
-									"kind": "element",
-									"id": "fact",
-									"tag": "div",
+									"kind": "repeat",
+									"id": "md-fact",
+									"list": "facts",
 									"children": [
 										{
-											"kind": "text",
-											"id": "md-fact-label",
-											"tag": "dt",
-											"text": {
-												"$item": "label"
-											},
-											"when": {
-												"$item": "label"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "md-fact-text",
-											"tag": "dd",
-											"text": {
-												"$item": "text"
-											},
+											"kind": "element",
+											"id": "fact",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "text",
+													"id": "factLabel",
+													"tag": "p",
+													"text": {
+														"$item": "label"
+													},
+													"when": {
+														"$item": "label"
+													}
+												},
+												{
+													"kind": "element",
+													"tag": "p",
+													"id": "factText",
+													"children": [
+														{
+															"kind": "link",
+															"id": "md-linked",
+															"link": {
+																"$item": "link"
+															},
+															"label": {
+																"$item": "text"
+															},
+															"appearance": "plain",
+															"when": {
+																"$item": "link"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-plain",
+															"tag": "span",
+															"text": {
+																"$item": "text"
+															},
+															"unless": {
+																"$item": "link"
+															}
+														}
+													]
+												}
+											],
 											"when": {
 												"$item": "text"
 											}
@@ -352,6 +464,49 @@
 									]
 								}
 							]
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"id": "stage",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "figure",
+							"tag": "figure",
+							"children": [
+								{
+									"kind": "element",
+									"id": "frame",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "frameTitle",
+											"tag": "p",
+											"text": {
+												"$prop": "frameTitle"
+											},
+											"when": {
+												"$prop": "frameTitle"
+											}
+										}
+									]
+								},
+								{
+									"kind": "text",
+									"id": "caption",
+									"tag": "figcaption",
+									"text": {
+										"$prop": "caption"
+									}
+								}
+							],
+							"when": {
+								"$prop": "image"
+							}
 						}
 					]
 				}
@@ -539,12 +694,24 @@
 				"paddingInline"
 			]
 		},
+		"frameTitle": {
+			"nodeId": "frameTitle",
+			"label": "Plate line",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"media": {
 			"nodeId": "media",
 			"label": "Picture",
 			"styleControls": [
 				"aspectRatio",
-				"objectPosition"
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			]
 		},
 		"caption": {
@@ -568,6 +735,24 @@
 			"label": "Service fact",
 			"styleControls": [
 				"paddingInline"
+			],
+			"list": "facts"
+		},
+		"factLabel": {
+			"nodeId": "factLabel",
+			"label": "Fact label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "facts"
+		},
+		"factText": {
+			"nodeId": "factText",
+			"label": "Fact text",
+			"styleControls": [
+				"textStyle",
+				"color"
 			],
 			"list": "facts"
 		}
@@ -632,5 +817,52 @@
 				}
 			}
 		}
-	}
+	},
+	"shownWhen": {
+		"primaryLabel": {
+			"has": [
+				"primaryLink"
+			],
+			"parts": [
+				[
+					"actions",
+					"action"
+				]
+			]
+		},
+		"secondaryLabel": {
+			"has": [
+				"secondaryLink"
+			],
+			"parts": [
+				[
+					"actions",
+					"secondaryAction"
+				]
+			]
+		},
+		"facts.label": {
+			"has": [
+				"facts.text"
+			]
+		},
+		"frameTitle": {
+			"variant": {
+				"frame": [
+					"window"
+				]
+			},
+			"has": [
+				"image"
+			]
+		},
+		"caption": {
+			"has": [
+				"image"
+			]
+		}
+	},
+	"clippedPictures": [
+		"media"
+	]
 }

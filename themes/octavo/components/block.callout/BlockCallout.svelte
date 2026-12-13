@@ -10,6 +10,7 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
+		showIcon = true,
 		icon = 'info',
 		eyebrow = '',
 		heading = 'A note on corrections',
@@ -17,7 +18,9 @@
 		text = 'If we get something wrong, we say so in the next issue and add a dated line to the essay itself.',
 		actionLabel = '',
 		actionLink = null,
+		actionStyle = 'primary',
 		variant_tone = 'default',
+		so_editing,
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -28,25 +31,30 @@
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t  ]*[–—-][ \t  ]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
+	const action = $derived(has(actionLabel) && (has(actionLink) || so_editing));
 </script>
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
-<div class={['callout', `callout--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	{#if has(icon)}<SoIcon name={icon} class={['callout__icon', so_o?.icon]} />{/if}
-	{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="callout__eyebrow">{eyebrow}</p>{/if}
-	{#if has(heading) || has(text) || has(actionLabel)}
-		<div class={['callout__content', so_o?.content]}>
-			{#if has(heading)}
-				<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['callout__heading', so_o?.heading]}>{heading}</svelte:element>
-			{/if}
-			{#if has(text)}<p data-so-text={so_text?.('text')} class={['callout__text', so_o?.text]}>{@render prose(text)}</p>{/if}
-			{#if has(actionLabel)}
-				<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['callout__action', so_o?.action]}>{actionLabel}</SoLink>
-			{/if}
-		</div>
-	{/if}
-</div>
+{#if has(eyebrow) || has(heading) || has(text) || action || so_editing}
+	<div class={['callout', `callout--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+		{#if showIcon && has(icon)}<SoIcon name={icon} class={['callout__icon', so_o?.icon]} />{/if}
+		{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['callout__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+		{#if has(heading) || has(text) || action}
+			<div class={['callout__content', so_o?.content]}>
+				{#if has(heading)}
+					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['callout__heading', so_o?.heading]}>{heading}</svelte:element>
+				{/if}
+				{#if has(text)}<p data-so-text={so_text?.('text')} class={['callout__text', so_o?.text]}>{@render prose(text)}</p>{/if}
+				{#if action}
+					<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance={actionStyle} class={['callout__action', so_o?.action]}>{actionLabel}</SoLink>
+				{/if}
+			</div>
+		{/if}
+	</div>
+{:else if so_id}
+	<span id={so_id}></span>
+{/if}
 
 <style>
 	/*
@@ -67,6 +75,7 @@
 	}
 
 	.callout {
+		overflow-wrap: anywhere;
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
@@ -109,11 +118,13 @@
 	.callout__text {
 		max-inline-size: 36em;
 		font-family: var(--so-text-body-family);
-		font-size: calc(var(--so-text-body-size) * 0.9);
+		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
 		font-weight: var(--so-text-body-weight);
 	}
-	.callout__action {
+	:where(.callout__content) :global(.callout__action) {
+		max-inline-size: 100%;
+		min-block-size: 2.75rem;
 		margin-block-start: var(--so-space-xs);
 	}
 </style>

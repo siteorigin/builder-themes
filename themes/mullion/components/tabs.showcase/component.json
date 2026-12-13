@@ -2,7 +2,7 @@
 	"componentId": "tabs.showcase",
 	"contractVersion": 1,
 	"name": "Tabbed showcase",
-	"description": "Two to six tabs, each opening an image, a heading, rich text and an optional action.",
+	"description": "Compare projects, services or stages in up to six tabs. Give each a title, words, an optional action and a picture, cropped or whole.",
 	"category": "content",
 	"tags": [
 		"tabs",
@@ -20,6 +20,7 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
+			"maxLength": 80,
 			"default": "Services",
 			"group": "Text",
 			"sampleDefault": true
@@ -27,6 +28,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
+			"maxLength": 144,
 			"default": "Three ways to work with us",
 			"group": "Text",
 			"sampleDefault": true
@@ -61,13 +63,14 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"description": "Item titles sit one level below this heading. If you leave it blank and the items follow the page title directly, choose Heading 1 to give each item a Heading 2. The type size stays the same.",
 			"group": "Text"
 		},
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Choose the one that fits where you are; they can lead into each other.",
+			"maxLength": 440,
+			"default": "Start with a whole building, a single room or an hour at the drawing table.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -83,11 +86,12 @@
 			"label": "Tabs",
 			"itemLabel": "Tab",
 			"titleField": "label",
-			"description": "Two to six. The first tab is open when the page loads.",
+			"description": "The first filled panel opens when the page loads. Clear a panel to leave it out of the row.",
 			"fields": {
 				"label": {
 					"type": "string",
 					"label": "Tab label",
+					"maxLength": 150,
 					"default": "Tab",
 					"sampleDefault": true
 				},
@@ -100,6 +104,7 @@
 				"heading": {
 					"type": "string",
 					"label": "Heading",
+					"maxLength": 144,
 					"default": "What this tab covers",
 					"sampleDefault": true
 				},
@@ -122,6 +127,7 @@
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
+					"maxLength": 90,
 					"default": ""
 				},
 				"actionLink": {
@@ -138,7 +144,8 @@
 					"default": {
 						"assetId": null,
 						"alt": ""
-					}
+					},
+					"description": "Choose Whole picture to keep all four edges visible in the frame."
 				}
 			},
 			"default": [
@@ -218,7 +225,6 @@
 					}
 				}
 			],
-			"min": 2,
 			"max": 6,
 			"sampleDefault": true
 		}
@@ -233,6 +239,20 @@
 		"tabs.actionLabel",
 		"tabs.image"
 	],
+	"shownWhen": {
+		"tabs.actionLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"panels",
+					"panel",
+					"panelCopy",
+					"panelAction"
+				]
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -374,6 +394,15 @@
 				"gap"
 			]
 		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -424,7 +453,7 @@
 					"css": "--tabs-split",
 					"kind": "number",
 					"label": "Copy width",
-					"description": "How many of twelve columns each panel's copy takes beside its picture, from tablet up; the picture takes the rest.",
+					"description": "How many twelfths of the space go to the words on a desktop. The picture takes the rest.",
 					"min": 4,
 					"max": 8,
 					"step": 1,
@@ -466,6 +495,16 @@
 				"rowGap"
 			]
 		},
+		"panelHeading": {
+			"nodeId": "panelHeading",
+			"label": "Panel heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "tabs"
+		},
 		"panelText": {
 			"nodeId": "panelText",
 			"label": "Panel text",
@@ -493,15 +532,22 @@
 				"shadow",
 				"paddingBlock",
 				"paddingInline"
-			]
+			],
+			"list": "tabs"
 		},
 		"image": {
 			"nodeId": "image",
 			"label": "Image",
 			"styleControls": [
 				"aspectRatio",
-				"radius"
-			]
+				"radius",
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "tabs"
 		}
 	},
 	"variantAxes": {
@@ -511,7 +557,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -520,7 +566,23 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"fit": {
+			"label": "Picture fit",
+			"prop": "variant_fit",
+			"default": "cover",
+			"options": {
+				"cover": {
+					"label": "Fill the frame"
+				},
+				"contain": {
+					"label": "Whole picture"
+				}
+			}
 		}
 	},
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"clippedPictures": [
+		"image"
+	]
 }

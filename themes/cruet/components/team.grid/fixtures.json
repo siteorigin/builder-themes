@@ -4,48 +4,9 @@
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
 			"lead": "A longer passage that runs to three or four sentences, to show how the roll holds more words than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about a real business.",
 			"people": [
-				{
-					"id": "item-1",
-					"portrait": {
-						"assetId": null,
-						"alt": ""
-					},
-					"name": "A much longer name that runs over two or three lines on a phone, to show how the roll holds it",
-					"role": "A longer role that runs onto a second line",
-					"bio": "A longer passage that runs to three or four sentences, to show how the roll holds more words than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about a real business.",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-2",
-					"portrait": {
-						"assetId": null,
-						"alt": ""
-					},
-					"name": "Tomas Ferreira",
-					"role": "Bread and pastry",
-					"bio": "Add a sentence about what they bake.",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-3",
-					"portrait": {
-						"assetId": null,
-						"alt": ""
-					},
-					"name": "Wren Okafor",
-					"role": "Front of house",
-					"bio": "Add a sentence about the room.",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				}
+				{"id": "item-1", "portrait": {"assetId": null, "alt": ""}, "name": "A much longer name that runs over two or three lines on a phone, to show how the roll holds it", "role": "A longer role that runs onto a second line", "bio": "A longer passage that runs to three or four sentences, to show how the roll holds more words than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about a real business.", "link": {"type": "none", "target": ""}},
+				{"id": "item-2", "portrait": {"assetId": null, "alt": ""}, "name": "Tomas Ferreira", "role": "Bread and pastry", "bio": "Add a sentence about what they bake.", "link": {"type": "none", "target": ""}},
+				{"id": "item-3", "portrait": {"assetId": null, "alt": ""}, "name": "Wren Okafor", "role": "Front of house", "bio": "Add a sentence about the room.", "link": {"type": "none", "target": ""}}
 			]
 		}
 	},
@@ -296,7 +257,7 @@
 					"id": "item-1",
 					"portrait": {
 						"assetId": "@media:kitchen-pass",
-						"alt": "A cook at the pass"
+						"alt": "A cook adding herbs to a plate under the lamp at the kitchen pass"
 					},
 					"name": "Inés Calloway",
 					"role": "Head chef",
@@ -344,7 +305,7 @@
 					"id": "item-1",
 					"portrait": {
 						"assetId": "@media:kitchen-pass",
-						"alt": "A cook at the pass"
+						"alt": "A cook adding herbs to a plate under the lamp at the kitchen pass"
 					},
 					"name": "Inés Calloway",
 					"role": "Head chef",
@@ -411,6 +372,273 @@
 					"gap": "32px"
 				}
 			}
+		}
+	},
+	"full-list": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"people": [
+				{"id": "person-0", "name": "Inés Calloway", "role": "Sous chef", "link": {"type": "none", "target": ""}},
+				{"id": "person-1", "name": "Tomás Ferreira", "role": "Baker", "link": {"type": "url", "target": "https://example.com/team/1"}},
+				{"id": "person-2", "name": "Wren Okafor", "role": "Host", "link": {"type": "none", "target": ""}},
+				{"id": "person-3", "name": "Alessandro Di Martino", "role": "Server", "link": {"type": "url", "target": "https://example.com/team/3"}},
+				{"id": "person-4", "name": "Inez Chan", "role": "Barista", "link": {"type": "none", "target": ""}},
+				{"id": "person-5", "name": "李安", "role": "Cook", "link": {"type": "url", "target": "https://example.com/team/5"}},
+				{"id": "person-6", "name": "Lara Singh", "role": "Sous chef", "link": {"type": "none", "target": ""}},
+				{"id": "person-7", "name": "Adi Meyer", "role": "Baker", "link": {"type": "url", "target": "https://example.com/team/7"}},
+				{"id": "person-8", "name": "Céline Ali", "role": "Host", "link": {"type": "none", "target": ""}},
+				{"id": "person-9", "name": "Robin van der Merwe", "role": "Server", "link": {"type": "url", "target": "https://example.com/team/9"}},
+				{"id": "person-10", "name": "Noé Louw", "role": "Barista", "link": {"type": "none", "target": ""}},
+				{"id": "person-11", "name": "Amira Saleh", "role": "Cook", "link": {"type": "url", "target": "https://example.com/team/11"}},
+				{"id": "person-12", "name": "Kopano Peters", "role": "Sous chef", "link": {"type": "none", "target": ""}},
+				{"id": "person-13", "name": "王家明", "role": "Baker", "link": {"type": "url", "target": "https://example.com/team/13"}},
+				{"id": "person-14", "name": "Sam Nkosi", "role": "Host", "link": {"type": "none", "target": ""}},
+				{"id": "person-15", "name": "Jules Smith", "role": "Server", "link": {"type": "url", "target": "https://example.com/team/15"}}
+			]
+		}
+	},
+	"mixed-pairs": {
+		"variants": {
+			"layout": "pairs",
+			"tone": "muted"
+		},
+		"props": {
+			"people": [
+				{"id": "item-1", "portrait": {"assetId": "@media:kitchen-pass", "alt": "A cook adding herbs to a plate under the lamp at the kitchen pass"}, "name": "Inés Calloway", "role": "Head chef", "bio": "Inés starts at the market each morning and writes the lunch menu on the walk back.", "link": {"type": "url", "target": "https://example.com/team/0"}},
+				{"id": "item-2", "portrait": {"assetId": null, "alt": ""}, "name": "Tomás Ferreira", "role": "Bread and pastry", "bio": "Tomás looks after the sourdough starter. His second batch of rolls comes out just before lunch.", "link": {"type": "none", "target": ""}},
+				{"id": "item-3", "portrait": {"assetId": "@media:laid-linen", "alt": "A hand laying a fork on a striped linen runner"}, "name": "Wren Okafor", "role": "Front of house", "bio": "Wren knows where the afternoon light falls. Ask for a window table when you book.", "link": {"type": "url", "target": "https://example.com/team/2"}},
+				{"id": "person-7", "name": "Adi Meyer", "role": "Baker", "link": {"type": "url", "target": "https://example.com/team/7"}}
+			]
+		}
+	},
+	"long-rows": {
+		"variants": {
+			"layout": "rows",
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the roll holds more words than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about a real business.",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "A much longer name that runs over two or three lines on a phone, to show how the roll holds it",
+					"role": "A longer role that runs onto a second line",
+					"bio": "A longer passage that runs to three or four sentences, to show how the roll holds more words than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about a real business.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Tomas Ferreira",
+					"role": "Bread and pastry",
+					"bio": "Add a sentence about what they bake.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Wren Okafor",
+					"role": "Front of house",
+					"bio": "Add a sentence about the room.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"large-pictures": {
+		"props": {
+			"people": [
+				{"id": "item-1", "portrait": {"assetId": "@media:kitchen-pass", "alt": "A cook adding herbs to a plate under the lamp at the kitchen pass"}, "name": "Inés Calloway", "role": "Head chef", "bio": "Inés starts at the market each morning and writes the lunch menu on the walk back.", "link": {"type": "url", "target": "https://example.com/team/0"}},
+				{"id": "item-2", "portrait": {"assetId": "@media:dough-hands", "alt": "Hands shaping dough on a floured wooden bench"}, "name": "Tomás Ferreira", "role": "Bread and pastry", "bio": "Tomás looks after the sourdough starter. His second batch of rolls comes out just before lunch.", "link": {"type": "url", "target": "https://example.com/team/1"}},
+				{"id": "item-3", "portrait": {"assetId": "@media:laid-linen", "alt": "A hand laying a fork on a striped linen runner"}, "name": "Wren Okafor", "role": "Front of house", "bio": "Wren knows where the afternoon light falls. Ask for a window table when you book.", "link": {"type": "url", "target": "https://example.com/team/2"}}
+			]
+		},
+		"overrides": {
+			"portrait": {
+				"base": {
+					"width": "280px",
+					"aspectRatio": "3/4"
+				}
+			}
+		}
+	},
+	"no-intro": {
+		"variants": {
+			"layout": "rows"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"people": [
+				{"id": "item-1", "portrait": {"assetId": "@media:kitchen-pass", "alt": "A cook adding herbs to a plate under the lamp at the kitchen pass"}, "name": "Inés Calloway", "role": "Head chef", "bio": "Inés starts at the market each morning and writes the lunch menu on the walk back.", "link": {"type": "url", "target": "https://example.com/team/0"}},
+				{"id": "item-2", "portrait": {"assetId": "@media:dough-hands", "alt": "Hands shaping dough on a floured wooden bench"}, "name": "Tomás Ferreira", "role": "Bread and pastry", "bio": "Tomás looks after the sourdough starter. His second batch of rolls comes out just before lunch.", "link": {"type": "url", "target": "https://example.com/team/1"}},
+				{"id": "item-3", "portrait": {"assetId": "@media:laid-linen", "alt": "A hand laying a fork on a striped linen runner"}, "name": "Wren Okafor", "role": "Front of house", "bio": "Wren knows where the afternoon light falls. Ask for a window table when you book.", "link": {"type": "url", "target": "https://example.com/team/2"}}
+			]
+		}
+	},
+	"incomplete": {
+		"props": {
+			"people": [
+				{"id": "item-1", "portrait": {"assetId": "@media:kitchen-pass", "alt": "A cook adding herbs to a plate under the lamp at the kitchen pass"}, "name": "  ", "role": "Head chef", "bio": "Inés starts at the market each morning and writes the lunch menu on the walk back.", "link": {"type": "url", "target": "https://example.com/team/0"}},
+				{"id": "person-3", "name": "Alessandro Di Martino", "role": "Server", "link": {"type": "url", "target": "https://example.com/team/3"}}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "في المطبخ",
+			"heading": "فريقنا",
+			"lead": "",
+			"people": [
+				{
+					"id": "p-0",
+					"name": "ليلى سمير",
+					"role": "فريق المطبخ",
+					"bio": "نخبز الخبز كل صباح.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/0"
+					}
+				},
+				{
+					"id": "p-1",
+					"name": "سارة إبراهيم",
+					"role": "فريق المطبخ",
+					"bio": "نخبز الخبز كل صباح.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/1"
+					}
+				},
+				{
+					"id": "p-2",
+					"name": "أمينة",
+					"role": "فريق المطبخ",
+					"bio": "نخبز الخبز كل صباح.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/2"
+					}
+				}
+			]
+		}
+	},
+	"pictures-above": {
+		"variants": {
+			"layout": "portraits",
+			"tone": "muted"
+		},
+		"props": {
+			"people": [
+				{"id": "item-1", "portrait": {"assetId": "@media:kitchen-pass", "alt": "A cook adding herbs to a plate under the lamp at the kitchen pass"}, "name": "Inés Calloway", "role": "Head chef", "bio": "Inés starts at the market each morning and writes the lunch menu on the walk back.", "link": {"type": "url", "target": "https://example.com/team/0"}},
+				{"id": "item-2", "portrait": {"assetId": "@media:dough-hands", "alt": "Hands shaping dough on a floured wooden bench"}, "name": "Tomás Ferreira", "role": "Bread and pastry", "bio": "Tomás looks after the sourdough starter. His second batch of rolls comes out just before lunch.", "link": {"type": "url", "target": "https://example.com/team/1"}},
+				{"id": "item-3", "portrait": {"assetId": "@media:laid-linen", "alt": "A hand laying a fork on a striped linen runner"}, "name": "Wren Okafor", "role": "Front of house", "bio": "Wren knows where the afternoon light falls. Ask for a window table when you book.", "link": {"type": "url", "target": "https://example.com/team/2"}}
+			],
+			"pictures": "photos"
+		}
+	},
+	"names-and-roles": {
+		"variants": {
+			"layout": "rows"
+		},
+		"props": {
+			"pictures": "none",
+			"people": [
+				{"id": "item-1", "portrait": {"assetId": "@media:kitchen-pass", "alt": "A cook adding herbs to a plate under the lamp at the kitchen pass"}, "name": "Inés Calloway", "role": "Head chef", "bio": "Inés starts at the market each morning and writes the lunch menu on the walk back.", "link": {"type": "url", "target": "https://example.com/team/0"}},
+				{"id": "item-2", "portrait": {"assetId": "@media:dough-hands", "alt": "Hands shaping dough on a floured wooden bench"}, "name": "Tomás Ferreira", "role": "Bread and pastry", "bio": "Tomás looks after the sourdough starter. His second batch of rolls comes out just before lunch.", "link": {"type": "url", "target": "https://example.com/team/1"}},
+				{"id": "item-3", "portrait": {"assetId": "@media:laid-linen", "alt": "A hand laying a fork on a striped linen runner"}, "name": "Wren Okafor", "role": "Front of house", "bio": "Wren knows where the afternoon light falls. Ask for a window table when you book.", "link": {"type": "url", "target": "https://example.com/team/2"}}
+			]
+		}
+	},
+	"initials": {
+		"props": {
+			"people": [
+				{
+					"id": "p-0",
+					"name": "Émilie Ríos",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/0"
+					}
+				},
+				{
+					"id": "p-1",
+					"name": "Å",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/1"
+					}
+				},
+				{
+					"id": "p-2",
+					"name": "アンナ",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/2"
+					}
+				},
+				{
+					"id": "p-3",
+					"name": "👩🏾‍🍳 Jane",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/3"
+					}
+				},
+				{
+					"id": "p-4",
+					"name": "श्रेया पटेल",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/4"
+					}
+				},
+				{
+					"id": "p-5",
+					"name": "Zoë d’Oliveira",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/5"
+					}
+				}
+			]
+		}
+	},
+	"photos-optional": {
+		"props": {
+			"pictures": "photos",
+			"people": [
+				{"id": "item-2", "portrait": {"assetId": "@media:dough-hands", "alt": "Hands shaping dough on a floured wooden bench"}, "name": "Tomás Ferreira", "role": "Bread and pastry", "bio": "Tomás looks after the sourdough starter. His second batch of rolls comes out just before lunch.", "link": {"type": "url", "target": "https://example.com/team/1"}},
+				{"id": "person-7", "name": "Adi Meyer", "role": "Baker", "link": {"type": "url", "target": "https://example.com/team/7"}},
+				{"id": "item-1", "portrait": {"assetId": "@media:kitchen-pass", "alt": "A cook adding herbs to a plate under the lamp at the kitchen pass"}, "name": "Inés Calloway", "role": "Head chef", "bio": "Inés starts at the market each morning and writes the lunch menu on the walk back.", "link": {"type": "url", "target": "https://example.com/team/0"}}
+			]
 		}
 	}
 }

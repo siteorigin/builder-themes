@@ -2,7 +2,7 @@
 	"componentId": "shell.header",
 	"contractVersion": 1,
 	"name": "Header",
-	"description": "The site’s header on every page, set as a culinary masthead: the site name or logo, the navigation links (a link can hold a submenu), one action, an optional link to the site’s search page (also opened with Cmd+K or Ctrl+K), an optional notice shown with it (a closure, holiday hours or an announcement) and a menu that opens on a phone. A double rule runs beneath it.",
+	"description": "A masthead with the site name or logo, navigation, a call link, search and one action. Add a notice for a closure or holiday hours. On a phone the links fold into a menu, with the phone and search icons still in reach.",
 	"category": "shell",
 	"tags": [
 		"header",
@@ -12,7 +12,9 @@
 		"logo",
 		"notice",
 		"announcement",
-		"search"
+		"search",
+		"phone",
+		"call"
 	],
 	"icon": "panel-top",
 	"properties": {
@@ -118,6 +120,24 @@
 				}
 			],
 			"group": "Action"
+		},
+		"phoneLabel": {
+			"type": "string",
+			"label": "Phone number",
+			"default": "",
+			"maxLength": 60,
+			"description": "The number or short label for the call link. On small screens the handset keeps this accessible name.",
+			"group": "Phone"
+		},
+		"phoneLink": {
+			"type": "link",
+			"label": "Phone link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"description": "Choose Phone and enter the number to dial. Both the number above and this link are needed.",
+			"group": "Phone"
 		},
 		"showSearch": {
 			"type": "boolean",
@@ -279,6 +299,15 @@
 				"background"
 			]
 		},
+		"phone": {
+			"nodeId": "phone",
+			"label": "Phone link",
+			"styleControls": [
+				"color",
+				"background",
+				"hidden"
+			]
+		},
 		"action": {
 			"nodeId": "action",
 			"label": "Action button",
@@ -294,6 +323,45 @@
 				"paddingBlock",
 				"paddingInline",
 				"minHeight"
+			]
+		}
+	},
+	"shownWhen": {
+		"phoneLabel": {
+			"has": [
+				"phoneLink"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"phone"
+				]
+			]
+		},
+		"noticeLabel": {
+			"has": [
+				"notice",
+				"noticeLink"
+			]
+		},
+		"ctaLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"action"
+				]
+			]
+		},
+		"links.label": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"navList",
+					"link"
+				]
 			]
 		}
 	}

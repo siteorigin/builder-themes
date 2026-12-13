@@ -47,7 +47,7 @@
 		"tagline": {
 			"type": "string",
 			"label": "Tagline",
-			"default": "Thoughtful design for homes and small workplaces.",
+			"default": "We plan how a room will be lit, furnished and used.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -118,7 +118,7 @@
 			"default": [],
 			"max": 32,
 			"titleField": "label",
-			"description": "Up to four columns of page links, each link in the column its Column names, in list order."
+			"description": "Choose a page and a short label for each link. The full footer groups links by column. One row uses the list order and hides the contact details."
 		},
 		"contactHeading": {
 			"type": "string",
@@ -172,13 +172,14 @@
 			],
 			"max": 8,
 			"titleField": "label",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"description": "Give each item the text to display. Choose an email or phone link for one-tap contact, or leave the address as plain text."
 		},
 		"copyright": {
 			"type": "string",
 			"label": "Copyright",
 			"default": "© {year} Studio. All rights reserved.",
-			"description": "{year} after the © shows the year the site is built in.",
+			"description": "Use {year} for the year the site is built. Clear this line to leave just your policy links.",
 			"sampleDefault": true
 		},
 		"legal": {
@@ -203,7 +204,7 @@
 			"default": [],
 			"max": 6,
 			"titleField": "label",
-			"description": "Privacy, terms, cookies and the like, in the small print beside the copyright."
+			"description": "Choose a label and a destination for each policy, such as Privacy, Terms or Accessibility."
 		},
 		"social": {
 			"type": "list",

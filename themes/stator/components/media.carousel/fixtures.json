@@ -668,5 +668,816 @@
 				}
 			}
 		}
+	},
+	"screen-tour": {
+		"props": {
+			"heading": "On your phone",
+			"slides": [
+				{
+					"id": "phone-0",
+					"image": {
+						"assetId": "@media:trailnote-offline",
+						"alt": "Saved maps with their file sizes and download status"
+					},
+					"caption": "Save a map",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "phone-1",
+					"image": {
+						"assetId": "@media:trailnote-walking",
+						"alt": "Live position on the Heron Hill loop"
+					},
+					"caption": "Start the walk",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "phone-2",
+					"image": {
+						"assetId": "@media:trailnote-new",
+						"alt": "Photo and caption pinned at a stile"
+					},
+					"caption": "Write a note",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "phone-3",
+					"image": {
+						"assetId": "@media:trailnote-map",
+						"alt": "Four numbered notes along the route"
+					},
+					"caption": "See the route",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "phone-4",
+					"image": {
+						"assetId": "@media:trailnote-note",
+						"alt": "Field note with a photo of wild garlic"
+					},
+					"caption": "Read the note again",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "phone-5",
+					"image": {
+						"assetId": "@media:trailnote-walks",
+						"alt": "Saved walks with distances and note counts"
+					},
+					"caption": "Find a walk",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "phone-6",
+					"image": {
+						"assetId": "@media:trailnote-share",
+						"alt": "Options to share a link, a PDF or a route file"
+					},
+					"caption": "Share the route",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "phone-7",
+					"image": {
+						"assetId": "@media:trailnote-pdf",
+						"alt": "A printable map of Heron Hill"
+					},
+					"caption": "Print a copy",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"pictureShape": "screen",
+			"numberCaptions": true
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"inverse-screen": {
+		"props": {
+			"slides": [
+				{
+					"id": "phone-0",
+					"image": {
+						"assetId": "@media:trailnote-offline",
+						"alt": "Saved maps with their file sizes and download status"
+					},
+					"caption": "Save a map",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "phone-1",
+					"image": {
+						"assetId": "@media:trailnote-walking",
+						"alt": "Live position on the Heron Hill loop"
+					},
+					"caption": "Start the walk",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "phone-2",
+					"image": {
+						"assetId": "@media:trailnote-new",
+						"alt": "Photo and caption pinned at a stile"
+					},
+					"caption": "Write a note",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"pictureShape": "screen",
+			"showCaptions": false,
+			"heading": "Trail previews"
+		},
+		"variants": {
+			"layout": "two-columns",
+			"tone": "inverse"
+		}
+	},
+	"pair": {
+		"props": {
+			"slides": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "A Taskline board with four columns of tasks"
+					},
+					"caption": "The board view",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:taskline-timeline",
+						"alt": "Tasks laid out as bars on a timeline"
+					},
+					"caption": "The timeline view",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"pictureShape": "wide",
+			"pictureFit": "contain"
+		}
+	},
+	"image-holes": {
+		"props": {
+			"heading": "Selected views",
+			"slides": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "The board view",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:taskline-timeline",
+						"alt": "Tasks laid out as bars on a timeline"
+					},
+					"caption": "The timeline view",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "A task, opened",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:taskline-review",
+						"alt": "The review queue with work waiting"
+					},
+					"caption": "The review queue",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "The weekly summary",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "A Taskline board filtered to one person"
+					},
+					"caption": "A board filtered to one person",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"pictureShape": "square",
+			"numberCaptions": true
+		}
+	},
+	"one-shown": {
+		"props": {
+			"heading": "Task detail",
+			"slides": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "The board view",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:taskline-task",
+						"alt": "A task open with its notes and due date"
+					},
+					"caption": "A task, opened",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"pictureShape": "landscape",
+			"pictureFit": "contain"
+		}
+	},
+	"link-rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "لقطات من التطبيق",
+			"slides": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "A Taskline board with four columns of tasks"
+					},
+					"caption": "عرض",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/view/0"
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:taskline-timeline",
+						"alt": "Tasks laid out as bars on a timeline"
+					},
+					"caption": "عرض",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/view/1"
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:taskline-task",
+						"alt": "A task open with its notes and due date"
+					},
+					"caption": "عرض",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/view/2"
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:taskline-review",
+						"alt": "The review queue with work waiting"
+					},
+					"caption": "عرض",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/view/3"
+					}
+				}
+			],
+			"numberCaptions": true
+		},
+		"variants": {
+			"layout": "one-column",
+			"tone": "inverse"
+		}
+	},
+	"empty-page": {
+		"props": {
+			"heading": "Our work",
+			"headingLevel": "h1",
+			"slides": [
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "A task, opened",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"missing-alt": {
+		"props": {
+			"slides": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "",
+						"decorative": true
+					},
+					"caption": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/hidden"
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:taskline-timeline",
+						"alt": "Tasks laid out as bars on a timeline"
+					},
+					"caption": "The timeline view",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:taskline-task",
+						"alt": "A task open with its notes and due date"
+					},
+					"caption": "A task, opened",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:taskline-review",
+						"alt": "The review queue with work waiting"
+					},
+					"caption": "The review queue",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"all-slides": {
+		"props": {
+			"heading": "One project from start to finish",
+			"slides": [
+				{
+					"id": "picture-0",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "A Taskline board with four columns of tasks"
+					},
+					"caption": "View 1 · The board view",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/screens/0"
+					}
+				},
+				{
+					"id": "picture-1",
+					"image": {
+						"assetId": "@media:taskline-timeline",
+						"alt": "Tasks laid out as bars on a timeline"
+					},
+					"caption": "View 2 · The timeline view",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/screens/1"
+					}
+				},
+				{
+					"id": "picture-2",
+					"image": {
+						"assetId": "@media:taskline-task",
+						"alt": "A task open with its notes and due date"
+					},
+					"caption": "View 3 · A task, opened",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/screens/2"
+					}
+				},
+				{
+					"id": "picture-3",
+					"image": {
+						"assetId": "@media:taskline-review",
+						"alt": "The review queue with work waiting"
+					},
+					"caption": "View 4 · The review queue",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/screens/3"
+					}
+				},
+				{
+					"id": "picture-4",
+					"image": {
+						"assetId": "@media:taskline-weekly",
+						"alt": "A weekly summary of finished and blocked tasks"
+					},
+					"caption": "View 5 · The weekly summary",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/screens/4"
+					}
+				},
+				{
+					"id": "picture-5",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "A Taskline board filtered to one person"
+					},
+					"caption": "View 6 · A board filtered to one person",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/screens/5"
+					}
+				},
+				{
+					"id": "picture-6",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "A Taskline board with four columns of tasks"
+					},
+					"caption": "View 7 · The board view",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/screens/6"
+					}
+				},
+				{
+					"id": "picture-7",
+					"image": {
+						"assetId": "@media:taskline-timeline",
+						"alt": "Tasks laid out as bars on a timeline"
+					},
+					"caption": "View 8 · The timeline view",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/screens/7"
+					}
+				},
+				{
+					"id": "picture-8",
+					"image": {
+						"assetId": "@media:taskline-task",
+						"alt": "A task open with its notes and due date"
+					},
+					"caption": "View 9 · A task, opened",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/screens/8"
+					}
+				},
+				{
+					"id": "picture-9",
+					"image": {
+						"assetId": "@media:taskline-review",
+						"alt": "The review queue with work waiting"
+					},
+					"caption": "View 10 · The review queue",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/screens/9"
+					}
+				},
+				{
+					"id": "picture-10",
+					"image": {
+						"assetId": "@media:taskline-weekly",
+						"alt": "A weekly summary of finished and blocked tasks"
+					},
+					"caption": "View 11 · The weekly summary",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/screens/10"
+					}
+				},
+				{
+					"id": "picture-11",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "A Taskline board filtered to one person"
+					},
+					"caption": "View 12 · A board filtered to one person",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/screens/11"
+					}
+				},
+				{
+					"id": "picture-12",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "A Taskline board with four columns of tasks"
+					},
+					"caption": "View 13 · The board view",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/screens/12"
+					}
+				},
+				{
+					"id": "picture-13",
+					"image": {
+						"assetId": "@media:taskline-timeline",
+						"alt": "Tasks laid out as bars on a timeline"
+					},
+					"caption": "View 14 · The timeline view",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/screens/13"
+					}
+				},
+				{
+					"id": "picture-14",
+					"image": {
+						"assetId": "@media:taskline-task",
+						"alt": "A task open with its notes and due date"
+					},
+					"caption": "View 15 · A task, opened",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/screens/14"
+					}
+				},
+				{
+					"id": "picture-15",
+					"image": {
+						"assetId": "@media:taskline-review",
+						"alt": "The review queue with work waiting"
+					},
+					"caption": "View 16 · The review queue",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/screens/15"
+					}
+				},
+				{
+					"id": "picture-16",
+					"image": {
+						"assetId": "@media:taskline-weekly",
+						"alt": "A weekly summary of finished and blocked tasks"
+					},
+					"caption": "View 17 · The weekly summary",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/screens/16"
+					}
+				},
+				{
+					"id": "picture-17",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "A Taskline board filtered to one person"
+					},
+					"caption": "View 18 · A board filtered to one person",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/screens/17"
+					}
+				},
+				{
+					"id": "picture-18",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "A Taskline board with four columns of tasks"
+					},
+					"caption": "View 19 · The board view",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/screens/18"
+					}
+				},
+				{
+					"id": "picture-19",
+					"image": {
+						"assetId": "@media:taskline-timeline",
+						"alt": "Tasks laid out as bars on a timeline"
+					},
+					"caption": "View 20 · The timeline view",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/screens/19"
+					}
+				},
+				{
+					"id": "picture-20",
+					"image": {
+						"assetId": "@media:taskline-task",
+						"alt": "A task open with its notes and due date"
+					},
+					"caption": "View 21 · A task, opened",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/screens/20"
+					}
+				},
+				{
+					"id": "picture-21",
+					"image": {
+						"assetId": "@media:taskline-review",
+						"alt": "The review queue with work waiting"
+					},
+					"caption": "View 22 · The review queue",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/screens/21"
+					}
+				},
+				{
+					"id": "picture-22",
+					"image": {
+						"assetId": "@media:taskline-weekly",
+						"alt": "A weekly summary of finished and blocked tasks"
+					},
+					"caption": "View 23 · The weekly summary",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/screens/22"
+					}
+				},
+				{
+					"id": "picture-23",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "A Taskline board filtered to one person"
+					},
+					"caption": "View 24 · A board filtered to one person",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/screens/23"
+					}
+				}
+			],
+			"numberCaptions": true,
+			"pictureFit": "contain"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:pictureHeight": 56
+				}
+			}
+		}
+	},
+	"capped-wide": {
+		"props": {
+			"eyebrow": "Screens",
+			"heading": "Taskline, view by view",
+			"slides": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "A Taskline board with four columns of tasks"
+					},
+					"caption": "The board view",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:taskline-timeline",
+						"alt": "Tasks laid out as bars on a timeline"
+					},
+					"caption": "The timeline view",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:taskline-task",
+						"alt": "A task open with its notes and due date"
+					},
+					"caption": "A task, opened",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:taskline-review",
+						"alt": "The review queue with work waiting"
+					},
+					"caption": "The review queue",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"pictureFit": "contain",
+			"showCaptions": false
+		},
+		"variants": {
+			"layout": "one-column"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:pictureHeight": 16
+				}
+			}
+		}
 	}
 }

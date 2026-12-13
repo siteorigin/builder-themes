@@ -1,8 +1,8 @@
 {
 	"componentId": "team.grid",
 	"contractVersion": 1,
-	"name": "Team",
-	"description": "People with portraits, names, roles and a short bio.",
+	"name": "Shop team",
+	"description": "Put the people behind the shop on a portrait shelf or in a compact directory. Link a name to a profile or add a link to each person’s work.",
 	"category": "social-proof",
 	"tags": [
 		"team",
@@ -10,20 +10,26 @@
 		"staff",
 		"about",
 		"founders",
-		"employees"
+		"employees",
+		"makers",
+		"portraits",
+		"directory",
+		"profiles"
 	],
 	"icon": "users",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 60
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
-			"sampleDefault": true
+			"default": "Behind the counter",
+			"sampleDefault": true,
+			"maxLength": 158
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -60,9 +66,10 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "Who works on the floor, at the bench and in the stockroom.",
 			"multiline": true,
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 440
 		},
 		"people": {
 			"type": "list",
@@ -80,78 +87,105 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Name",
+					"default": "Kit Hall",
 					"required": true,
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 120
 				},
 				"role": {
 					"type": "string",
 					"label": "Role",
-					"default": ""
+					"default": "",
+					"maxLength": 120
 				},
 				"bio": {
 					"type": "string",
 					"label": "Bio",
 					"default": "",
-					"multiline": true
+					"multiline": true,
+					"maxLength": 620
 				},
 				"link": {
 					"type": "link",
-					"label": "Profile link",
+					"label": "Profile or work",
 					"default": {
 						"type": "none",
 						"target": ""
 					},
-					"description": "Where the name goes when it is clicked: a profile page, a mailto: address or a professional profile. Leave it empty for a name that is not a link."
+					"description": "Link the name to a profile, an email address or a page. Add link text to put a separate link below the bio instead."
+				},
+				"linkLabel": {
+					"type": "string",
+					"label": "Link text",
+					"default": "",
+					"maxLength": 80
 				}
 			},
 			"default": [
 				{
 					"id": "item-1",
+					"name": "Mina Bloom",
+					"role": "On the floor",
+					"bio": "Mina helps with sizes. Bring the measurements of something you like wearing.",
 					"portrait": {
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "First person",
-					"role": "Their role",
-					"bio": "A sentence or two about the first person.",
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"linkLabel": ""
 				},
 				{
 					"id": "item-2",
+					"name": "Rafael Hart",
+					"role": "At the bench",
+					"bio": "Rafael adjusts a hem, replaces a zip or mends the piece you can’t do without.",
 					"portrait": {
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "Second person",
-					"role": "Their role",
-					"bio": "A sentence or two about the second person.",
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"linkLabel": ""
 				},
 				{
 					"id": "item-3",
+					"name": "Kit Hall",
+					"role": "In the stockroom",
+					"bio": "Kit knows which colours are coming in and puts your order together.",
 					"portrait": {
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "Third person",
-					"role": "Their role",
-					"bio": "A sentence or two about the third person.",
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"linkLabel": ""
 				}
 			],
 			"max": 16,
 			"titleField": "name",
 			"sampleDefault": true
+		},
+		"initials": {
+			"type": "boolean",
+			"label": "Fill missing portraits with initials",
+			"default": true,
+			"description": "Keep portraits aligned when only some people have pictures. A team without pictures uses plain names.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "crop",
+						"equals": "none"
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -161,7 +195,8 @@
 		"people.name",
 		"people.role",
 		"people.bio",
-		"people.portrait"
+		"people.portrait",
+		"people.linkLabel"
 	],
 	"outline": {
 		"root": {
@@ -243,25 +278,50 @@
 															"itemHeading": true
 														},
 														{
-															"kind": "link",
-															"id": "md-name-link",
-															"link": {
-																"$item": "link"
-															},
-															"label": {
-																"$item": "name"
-															},
-															"appearance": "plain",
+															"kind": "element",
+															"tag": "div",
+															"id": "md-linked",
 															"when": {
 																"$item": "link"
 															},
-															"itemHeading": true
+															"children": [
+																{
+																	"kind": "link",
+																	"id": "md-name-link",
+																	"link": {
+																		"$item": "link"
+																	},
+																	"label": {
+																		"$item": "name"
+																	},
+																	"appearance": "plain",
+																	"itemHeading": true,
+																	"unless": {
+																		"$item": "linkLabel"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-profile",
+																	"tag": "h3",
+																	"text": {
+																		"$item": "name"
+																	},
+																	"itemHeading": true,
+																	"when": {
+																		"$item": "linkLabel"
+																	}
+																}
+															]
 														}
-													]
+													],
+													"when": {
+														"$item": "name"
+													}
 												},
 												{
 													"kind": "text",
-													"id": "md-role",
+													"id": "role",
 													"tag": "p",
 													"text": {
 														"$item": "role"
@@ -269,10 +329,24 @@
 												},
 												{
 													"kind": "text",
-													"id": "md-bio",
+													"id": "bio",
 													"tag": "p",
 													"text": {
 														"$item": "bio"
+													}
+												},
+												{
+													"kind": "link",
+													"id": "profile",
+													"link": {
+														"$item": "link"
+													},
+													"label": {
+														"$item": "linkLabel"
+													},
+													"appearance": "text",
+													"when": {
+														"$item": "link"
 													}
 												}
 											]
@@ -293,7 +367,9 @@
 			"styleControls": [
 				"paddingBlock",
 				"background",
-				"minHeight"
+				"minHeight",
+				"color",
+				"hidden"
 			]
 		},
 		"container": {
@@ -340,7 +416,33 @@
 				"gridAutoRows",
 				"gridAutoColumns",
 				"gap"
-			]
+			],
+			"variables": {
+				"thumb": {
+					"css": "--team-thumb",
+					"kind": "number",
+					"label": "Directory portrait",
+					"min": 4,
+					"max": 14,
+					"step": 1,
+					"default": 8,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Small"
+						},
+						{
+							"value": 8,
+							"label": "Medium"
+						},
+						{
+							"value": 12,
+							"label": "Large"
+						}
+					],
+					"description": "Width in rem in the directory. On small screens the picture leaves room for the name."
+				}
+			}
 		},
 		"card": {
 			"nodeId": "card",
@@ -366,9 +468,8 @@
 			"nodeId": "portrait",
 			"label": "Portrait",
 			"styleControls": [
-				"aspectRatio",
-				"width",
-				"radius",
+				"objectPosition",
+				"objectFit",
 				"scale",
 				"transition",
 				"transitionDuration",
@@ -382,6 +483,54 @@
 			"styleControls": [
 				"textStyle",
 				"color"
+			],
+			"list": "people"
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"frame": {
+			"nodeId": "frame",
+			"label": "Picture frame",
+			"styleControls": [
+				"aspectRatio",
+				"radius"
+			],
+			"list": "people"
+		},
+		"role": {
+			"nodeId": "role",
+			"label": "Role",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "people"
+		},
+		"bio": {
+			"nodeId": "bio",
+			"label": "Bio",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "people"
+		},
+		"profile": {
+			"nodeId": "profile",
+			"label": "Link to work",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
 			],
 			"list": "people"
 		}
@@ -402,6 +551,252 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Arrangement",
+			"prop": "variant_layout",
+			"default": "shelf",
+			"options": {
+				"shelf": {
+					"label": "Portrait shelf"
+				},
+				"pair": {
+					"label": "Two across"
+				},
+				"directory": {
+					"label": "Directory"
+				}
+			}
+		},
+		"crop": {
+			"label": "Portraits",
+			"prop": "variant_crop",
+			"default": "portrait",
+			"options": {
+				"portrait": {
+					"label": "Tall (4:5)"
+				},
+				"square": {
+					"label": "Square"
+				},
+				"none": {
+					"label": "Names only"
+				}
+			}
 		}
+	},
+	"shownWhen": {
+		"people.linkLabel": {
+			"has": [
+				"people.link"
+			]
+		}
+	},
+	"clippedPictures": [
+		"portrait"
+	],
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"team",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"color": {
+					"token": "color.text"
+				},
+				"background": {
+					"token": "color.background"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"color": {
+					"token": "color.on-inverse"
+				},
+				"background": {
+					"token": "color.inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"team__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"team__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"team__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"team__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"team__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.84
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "ul",
+						"classes": [
+							"team__grid"
+						],
+						"part": "grid",
+						"children": [
+							{
+								"tag": "li",
+								"classes": [
+									"team__member"
+								],
+								"part": "card",
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"team__copy"
+										],
+										"children": [
+											{
+												"tag": "h3",
+												"classes": [
+													"team__name"
+												],
+												"part": "name",
+												"rules": {
+													"base": {
+														"textStyle": "text.h3"
+													}
+												},
+												"text": {
+													"field": "name",
+													"itemHeading": true
+												}
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"team__role"
+												],
+												"part": "role",
+												"rules": {
+													"base": {
+														"textStyle": "text.eyebrow",
+														"color": {
+															"token": "color.brand"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.on-inverse"
+														}
+													}
+												},
+												"text": {
+													"field": "role"
+												}
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"team__bio"
+												],
+												"part": "bio",
+												"rules": {
+													"base": {
+														"textStyle": "text.body",
+														"color": {
+															"token": "color.muted"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.on-inverse"
+														},
+														"opacity": 0.84
+													}
+												},
+												"text": {
+													"field": "bio"
+												}
+											}
+										]
+									}
+								]
+							}
+						],
+						"each": "people"
+					}
+				]
+			}
+		]
 	}
 }

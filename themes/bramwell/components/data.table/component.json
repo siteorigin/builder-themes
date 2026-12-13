@@ -2,7 +2,7 @@
 	"componentId": "data.table",
 	"contractVersion": 1,
 	"name": "Data table",
-	"description": "A ruled table with named columns, on a heading rail: schedules, comparisons, price lists, capability limits and specifications. Every cell keeps its column header, figures are tabular, the first column can name each row and stay pinned, and a wide table scrolls sideways on a phone.",
+	"description": "A ruled table of dates, figures or specifications. Place the introduction beside or above it, group related rows, keep names visible on small screens and cite a source below.",
 	"category": "content",
 	"tags": [
 		"table",
@@ -24,13 +24,17 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "Engagements",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 80,
+			"group": "Text"
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "How engagements are structured",
-			"sampleDefault": true
+			"default": "Time and scope",
+			"sampleDefault": true,
+			"maxLength": 200,
+			"group": "Text"
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -62,20 +66,25 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
 		},
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
 			"default": "",
-			"multiline": true
+			"multiline": true,
+			"maxLength": 620,
+			"group": "Text"
 		},
 		"caption": {
 			"type": "string",
 			"label": "Caption",
-			"default": "Engagement options",
-			"description": "A short title for the table, read out before it and shown above it. It also names the table’s scrolling area.",
-			"sampleDefault": true
+			"default": "What each engagement covers",
+			"description": "Name the table for readers. Omit this to use the section heading as its accessible name.",
+			"sampleDefault": true,
+			"maxLength": 240,
+			"group": "Table"
 		},
 		"table": {
 			"type": "table",
@@ -143,7 +152,7 @@
 						"cells": {
 							"col_engagement": [
 								{
-									"text": "Finance function support"
+									"text": "Finance support"
 								}
 							],
 							"col_receive": [
@@ -160,13 +169,86 @@
 					}
 				]
 			},
-			"sampleDefault": true
+			"sampleDefault": true,
+			"group": "Table"
 		},
 		"rowHeaders": {
 			"type": "boolean",
 			"label": "Use the first column as row headings",
 			"default": true,
-			"description": "Names each row by its first column, and keeps that column in view while the others scroll sideways on a narrow screen."
+			"description": "Names each row by its first column, and keeps that column in view while the others scroll sideways on a narrow screen.",
+			"group": "Table"
+		},
+		"rowWidth": {
+			"type": "enum",
+			"label": "Row heading width",
+			"group": "Table",
+			"default": "standard",
+			"description": "Allow more space for long names or questions. The first column takes at most two fifths of the table window.",
+			"options": [
+				{
+					"value": "compact",
+					"label": "Short codes"
+				},
+				{
+					"value": "standard",
+					"label": "Standard"
+				},
+				{
+					"value": "wide",
+					"label": "Long names"
+				}
+			],
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "rowHeaders",
+						"equals": true
+					}
+				}
+			]
+		},
+		"fold": {
+			"type": "boolean",
+			"label": "Fold three columns on small screens",
+			"group": "Table",
+			"default": true,
+			"description": "Set the row name above two values. Turn off for a side-scrolling table with pinned names.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "rowHeaders",
+						"equals": true
+					}
+				}
+			]
+		},
+		"note": {
+			"type": "string",
+			"label": "Note",
+			"default": "",
+			"maxLength": 500,
+			"group": "Below the table",
+			"multiline": true,
+			"description": "Give units, assumptions or a date of revision."
+		},
+		"source": {
+			"type": "string",
+			"label": "Source",
+			"default": "",
+			"maxLength": 160,
+			"group": "Below the table"
+		},
+		"sourceLink": {
+			"type": "link",
+			"label": "Source link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Below the table"
 		}
 	},
 	"parts": {
@@ -178,7 +260,8 @@
 				"background",
 				"color",
 				"hidden",
-				"minHeight"
+				"minHeight",
+				"paddingInline"
 			]
 		},
 		"container": {
@@ -193,7 +276,7 @@
 					"css": "--data-table-split",
 					"kind": "number",
 					"label": "Heading width",
-					"description": "How many of twelve columns the heading rail takes beside the table, from desktop up; the table takes the rest.",
+					"description": "Desktop share of a twelve-column row. Five or more columns of data always have the full page width.",
 					"min": 3,
 					"max": 6,
 					"step": 1,
@@ -222,6 +305,14 @@
 				"gap"
 			]
 		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -243,7 +334,33 @@
 		"body": {
 			"nodeId": "body",
 			"label": "Table",
-			"styleControls": []
+			"styleControls": [],
+			"variables": {
+				"spacing": {
+					"kind": "number",
+					"css": "--data-table-space",
+					"label": "Row spacing",
+					"description": "Multiply the usual space above and below each value.",
+					"min": 0.5,
+					"max": 1.5,
+					"step": 0.25,
+					"default": 1,
+					"presets": [
+						{
+							"value": 0.5,
+							"label": "Compact"
+						},
+						{
+							"value": 1,
+							"label": "Standard"
+						},
+						{
+							"value": 1.5,
+							"label": "Roomy"
+						}
+					]
+				}
+			}
 		},
 		"columnHead": {
 			"nodeId": "columnHead",
@@ -268,6 +385,25 @@
 				"paddingBlock",
 				"paddingInline"
 			]
+		},
+		"groupHead": {
+			"nodeId": "groupHead",
+			"label": "Group heading",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"textStyle",
+				"color"
+			]
+		},
+		"notes": {
+			"nodeId": "notes",
+			"label": "Note and source",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"gap"
+			]
 		}
 	},
 	"handles": [
@@ -285,6 +421,19 @@
 		}
 	],
 	"variantAxes": {
+		"layout": {
+			"label": "Introduction",
+			"prop": "variant_layout",
+			"default": "rail",
+			"options": {
+				"rail": {
+					"label": "Beside the table"
+				},
+				"stacked": {
+					"label": "Above the table"
+				}
+			}
+		},
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",
@@ -482,5 +631,167 @@
 				}
 			}
 		}
-	]
+	],
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"data-table",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"data-table__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"data-table__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"data-table__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"data-table__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"data-table__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"data-table__body"
+						],
+						"part": "body",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"data-table__notes"
+								],
+								"part": "notes",
+								"children": [
+									{
+										"tag": "p",
+										"text": {
+											"prop": "note"
+										},
+										"classes": [
+											"data-table__note"
+										]
+									},
+									{
+										"tag": "p",
+										"text": {
+											"prop": "source"
+										},
+										"classes": [
+											"data-table__source"
+										]
+									}
+								],
+								"rules": {
+									"base": {
+										"textStyle": "text.small",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								}
+							}
+						]
+					}
+				]
+			}
+		]
+	}
 }

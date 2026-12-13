@@ -10,16 +10,17 @@
 	let {
 		heading = 'New here? Hands up.',
 		headingLevel = 'h1',
-		lead = 'Say what this page helps with.',
+		lead = 'Have a look at what happens on a first visit, for you or your child.',
 		large = '40 minutes',
 		largeText = 'for your first visit',
 		small = '20 minutes',
-		smallText = 'for a child’s',
+		smallText = 'for a child’s visit',
 		note = '',
 		primaryLabel = '',
 		primaryLink = null,
 		variant_tone = 'opening',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -28,12 +29,15 @@
 	} = $props();
 </script>
 
+{#if has(heading) || has(lead) || has(large) || has(largeText) || has(small) || has(smallText) || has(note) || (has(primaryLabel) && has(primaryLink)) || so_editing}
 <section class={['hands', 'so-section', `hands--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['hands__inner', 'so-container', so_o?.container]}>
-		<div class="hands__words">
-			{#if has(heading)}<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['hands__heading', so_o?.heading]}>{heading}</svelte:element>{/if}
-			{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hands__lead', so_o?.lead]}>{lead}</p>{/if}
-		</div>
+		{#if has(heading) || has(lead)}
+			<div class="hands__words">
+				{#if has(heading)}<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['hands__heading', so_o?.heading]}>{heading}</svelte:element>{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hands__lead', so_o?.lead]}>{lead}</p>{/if}
+			</div>
+		{/if}
 		<div class="hands__one hands__one--large">
 			<svg class={['hands__drawing', so_o?.drawing]} viewBox="0 0 220 296" fill="none" aria-hidden="true">
 				<g stroke="currentColor" stroke-linecap="round" stroke-width="33">
@@ -46,10 +50,12 @@
 				<path d="M52.5 160H192L186 214Q180 252 154 262V300H82V264Q58 248 55 214Z" fill="currentColor" />
 				<path class="hands__crease" d="M76 196Q112 172 160 186M78 218Q108 204 116 250" stroke-width="4" stroke-linecap="round" />
 			</svg>
-			<div class={['hands__label', so_o?.label]}>
-				{#if has(large)}<p data-so-text={so_text?.('large')} class="hands__length">{large}</p>{/if}
-				{#if has(largeText)}<p data-so-text={so_text?.('largeText')}>{largeText}</p>{/if}
-			</div>
+			{#if has(large) || has(largeText)}
+				<div class={['hands__label', so_o?.label]}>
+					{#if has(large)}<p data-so-text={so_text?.('large')} class="hands__length">{large}</p>{/if}
+					{#if has(largeText)}<p data-so-text={so_text?.('largeText')}>{largeText}</p>{/if}
+				</div>
+			{/if}
 		</div>
 		<div class="hands__one hands__one--small">
 			<svg class={['hands__drawing', so_o?.drawing]} viewBox="0 0 220 296" fill="none" aria-hidden="true">
@@ -63,10 +69,12 @@
 				<path d="M52.5 160H192L186 214Q180 252 154 262V300H82V264Q58 248 55 214Z" fill="currentColor" />
 				<path class="hands__crease" d="M76 196Q112 172 160 186M78 218Q108 204 116 250" stroke-width="4" stroke-linecap="round" />
 			</svg>
-			<div class={['hands__label', so_o?.label]}>
-				{#if has(small)}<p data-so-text={so_text?.('small')} class="hands__length">{small}</p>{/if}
-				{#if has(smallText)}<p data-so-text={so_text?.('smallText')}>{smallText}</p>{/if}
-			</div>
+			{#if has(small) || has(smallText)}
+				<div class={['hands__label', so_o?.label]}>
+					{#if has(small)}<p data-so-text={so_text?.('small')} class="hands__length">{small}</p>{/if}
+					{#if has(smallText)}<p data-so-text={so_text?.('smallText')}>{smallText}</p>{/if}
+				</div>
+			{/if}
 		</div>
 		{#if (has(primaryLabel) && has(primaryLink)) || has(note)}
 			<div class="hands__actions">
@@ -76,14 +84,22 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	.hands {
+		--hands-figure: var(--so-color-brand);
+		--hands-on-figure: var(--so-color-on-brand);
 		container-type: inline-size;
+		align-content: center;
 		padding-block: var(--so-space-xl);
-		background: var(--so-color-opening, color-mix(in srgb, var(--so-color-brand) 16%, var(--so-color-surface-alt)));
+		background: var(--so-color-opening, var(--so-color-surface-alt));
 		color: var(--so-color-on-opening, var(--so-color-text));
 		overflow: clip;
+	}
+	.hands:where(.hands--tone-opening) {
+		--hands-figure: var(--so-color-opening-figure, var(--so-color-brand));
+		--hands-on-figure: var(--so-color-on-opening-figure, var(--so-color-on-brand));
 	}
 	.hands:where(.hands--tone-default) {
 		background: var(--so-color-background);
@@ -118,7 +134,7 @@
 		text-wrap: balance;
 	}
 	.hands__lead {
-		max-width: 28em;
+		max-width: 27em;
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
 	}
@@ -135,24 +151,28 @@
 		max-width: 100%;
 		height: auto;
 		margin-block-start: var(--so-space-md);
-		color: var(--so-color-brand);
+		color: var(--hands-figure);
 	}
 	.hands__drawing:where(.hands__one--small *) {
 		width: 34cqi;
 	}
 	.hands__crease {
-		stroke: var(--so-color-on-brand);
+		stroke: var(--hands-on-figure);
 	}
 	.hands__label {
 		padding-block-start: var(--so-space-sm);
 		color: var(--so-color-text);
 	}
 	.hands__length {
+		font-variant-numeric: tabular-nums;
 		font-family: var(--so-text-h2-family);
 		font-size: min(var(--so-text-h2-size), 7cqi);
 		line-height: var(--so-text-h2-line-height);
 		font-weight: var(--so-text-h2-weight);
 		letter-spacing: var(--so-text-h2-tracking);
+	}
+	.hands__note {
+		max-inline-size: 27em;
 	}
 	.hands__actions {
 		--so-surface-ink: initial;
@@ -171,7 +191,8 @@
 	}
 	@container (min-width: 768px) {
 		.hands__inner {
-			grid-template-columns: minmax(0, 1fr) auto auto;
+			/* Limit each caption’s share so a long duration leaves room for the question. */
+			grid-template-columns: minmax(0, 1fr) fit-content(32%) fit-content(23%);
 			grid-template-rows: auto auto;
 			column-gap: min(4cqi, 3rem);
 		}
@@ -188,6 +209,12 @@
 		}
 		.hands__one {
 			grid-row: 1 / 3;
+		}
+		.hands__one:where(.hands__one--large) {
+			grid-column: 2;
+		}
+		.hands__one:where(.hands__one--small) {
+			grid-column: 3;
 		}
 		.hands__drawing {
 			width: min(29cqi, 25rem);

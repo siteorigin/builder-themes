@@ -390,5 +390,207 @@
 				}
 			}
 		}
+	},
+	"full-list": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"plans": [
+				{"id": "menu-0", "name": "Morning buns", "badge": "For an early start", "description": "Coffee and two pastries.", "price": "$8", "period": "per guest", "actionLabel": "Ask about morning buns", "actionLink": {"type": "url", "target": "https://example.com/catering"}, "features": []},
+				{"id": "menu-1", "name": "Lunch boxes", "badge": "Most popular", "description": "A sandwich, side salad and a cookie.", "price": "$16", "period": "per guest", "actionLabel": "Ask about lunch boxes", "actionLink": {"type": "url", "target": "https://example.com/catering"}, "features": []},
+				{"id": "menu-2", "name": "Afternoon tea", "badge": "", "description": "A tier of little cakes and a pot of tea.", "price": "$22", "period": "per guest", "actionLabel": "Ask about afternoon tea", "actionLink": {"type": "url", "target": "https://example.com/catering"}, "features": []},
+				{"id": "menu-3", "name": "Family supper", "badge": "", "description": "A main, two sides and dessert, all to share.", "price": "$32", "period": "per guest", "actionLabel": "Ask about family supper", "actionLink": {"type": "url", "target": "https://example.com/catering"}, "features": []},
+				{"id": "menu-4", "name": "Garden buffet", "badge": "", "description": "Two mains and three salads, with bread and butter.", "price": "$38", "period": "per guest", "actionLabel": "Ask about garden buffet", "actionLink": {"type": "url", "target": "https://example.com/catering"}, "features": []},
+				{"id": "menu-5", "name": "Tasting menu", "badge": "", "description": "Six courses served at the table.", "price": "$56", "period": "per guest", "actionLabel": "Ask about tasting menu", "actionLink": {"type": "url", "target": "https://example.com/catering"}, "features": []}
+			]
+		}
+	},
+	"four-packages": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"plans": [
+				{"id": "item-1", "name": "Lunch boxes", "pricePrefix": "From", "price": "$16", "period": "per guest", "priceNote": "Ten guests or more", "description": "A sandwich or salad, a side and something sweet, packed and delivered for a working lunch.", "badge": "", "features": [{"type": "check", "items": [[{"text": "Choice of two mains"}],[{"text": "Individually packed"}],[{"text": "Delivery within 15 miles"}]]}], "actionLabel": "Ask about lunch boxes", "actionLink": {"type": "email", "target": "hello@example.com"}},
+				{"id": "item-2", "name": "Seated dinner", "pricePrefix": "From", "price": "$48", "period": "per guest", "priceNote": "Eight guests or more", "description": "Three courses from the seasonal menu, served at the table by our own staff.", "badge": "Recommended", "features": [{"type": "check", "items": [[{"text": "A starter, a main and a sweet"}],[{"text": "Servers and table setting included"}],[{"text": "One tasting visit for 20 guests or more"}],[{"text": "Dietary needs planned with you in advance"}]]}], "actionLabel": "Ask about a seated dinner", "actionLink": {"type": "email", "target": "hello@example.com"}},
+				{"id": "item-3", "name": "Weddings and large events", "pricePrefix": "", "price": "By quote", "period": "", "priceNote": "", "description": "A menu written around your day, the place and your guests.", "badge": "", "features": [{"type": "check", "items": [[{"text": "A tasting for two"}],[{"text": "Staff, rentals and clean-up"}],[{"text": "One person to plan with from start to finish"}]]}], "actionLabel": "Tell us about your event", "actionLink": {"type": "email", "target": "hello@example.com"}},
+				{"id": "menu-5", "name": "Tasting menu", "badge": "", "description": "Six courses served at the table.", "price": "$56", "period": "per guest", "actionLabel": "Ask about tasting menu", "actionLink": {"type": "url", "target": "https://example.com/catering"}, "features": [{"type": "check", "items": [[{"text": "Choice of two mains"}],[{"text": "Individually packed"}],[{"text": "Delivery within 15 miles"}]]}]}
+			]
+		}
+	},
+	"in-pairs": {
+		"variants": {
+			"layout": "pairs"
+		},
+		"props": {
+			"plans": [
+				{"id": "item-1", "name": "Lunch boxes", "pricePrefix": "From", "price": "$16", "period": "per guest", "priceNote": "Ten guests or more", "description": "A sandwich or salad, a side and something sweet, packed and delivered for a working lunch.", "badge": "", "features": [{"type": "check", "items": [[{"text": "Choice of two mains"}],[{"text": "Individually packed"}],[{"text": "Delivery within 15 miles"}]]}], "actionLabel": "Ask about lunch boxes", "actionLink": {"type": "email", "target": "hello@example.com"}},
+				{"id": "item-2", "name": "Seated dinner", "pricePrefix": "From", "price": "$48", "period": "per guest", "priceNote": "Eight guests or more", "description": "Three courses from the seasonal menu, served at the table by our own staff.", "badge": "Recommended", "features": [{"type": "check", "items": [[{"text": "A starter, a main and a sweet"}],[{"text": "Servers and table setting included"}],[{"text": "One tasting visit for 20 guests or more"}],[{"text": "Dietary needs planned with you in advance"}]]}], "actionLabel": "Ask about a seated dinner", "actionLink": {"type": "email", "target": "hello@example.com"}},
+				{"id": "item-3", "name": "Weddings and large events", "pricePrefix": "", "price": "By quote", "period": "", "priceNote": "", "description": "A menu written around your day, the place and your guests.", "badge": "", "features": [{"type": "check", "items": [[{"text": "A tasting for two"}],[{"text": "Staff, rentals and clean-up"}],[{"text": "One person to plan with from start to finish"}]]}], "actionLabel": "Tell us about your event", "actionLink": {"type": "email", "target": "hello@example.com"}},
+				{"id": "menu-5", "name": "Tasting menu", "badge": "", "description": "Six courses served at the table.", "price": "$56", "period": "per guest", "actionLabel": "Ask about tasting menu", "actionLink": {"type": "url", "target": "https://example.com/catering"}, "features": []}
+			],
+			"wideButtons": true
+		}
+	},
+	"long-rows": {
+		"variants": {
+			"layout": "rows",
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "Catering for every kind of day",
+			"heading": "Set menus and packages for offices, birthdays, weddings and everything between them",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give: the menu is built around what is in season, so the dishes change a little with every booking, and a tasting is always offered first.",
+			"plans": [
+				{
+					"id": "a",
+					"name": "Buffet for a very large office party with a longer name than the others",
+					"pricePrefix": "From",
+					"price": "$1,250",
+					"period": "per event",
+					"priceNote": "plus tax and delivery within the city, quoted on the day",
+					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give: the menu is built around what is in season, so the dishes change a little with every booking, and a tasting is always offered first.",
+					"badge": "",
+					"features": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give: the menu is built around what is in season, so the dishes change a little with every booking, and a tasting is always offered first."
+								}
+							]
+						},
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A longer inclusion that runs over two or three lines on a phone, to show how the list holds it"
+									}
+								],
+								[
+									{
+										"text": "A short one"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about this package",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "b",
+					"name": "Seated dinner",
+					"pricePrefix": "",
+					"price": "$48",
+					"period": "per guest",
+					"priceNote": "",
+					"description": "Three courses.",
+					"badge": "Recommended for parties of twenty or more",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A starter, a main and a sweet"
+									}
+								],
+								[
+									{
+										"text": "Servers included"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about this package",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "c",
+					"name": "Canapés",
+					"pricePrefix": "",
+					"price": "By quote",
+					"period": "",
+					"priceNote": "",
+					"description": "",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Six pieces a guest"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			],
+			"wideButtons": true
+		}
+	},
+	"missing-prices": {
+		"props": {
+			"plans": [
+				{"id": "item-1", "name": "Lunch boxes", "pricePrefix": "From", "price": "", "period": "per guest", "priceNote": "Tell us the number of guests for a quote.", "description": "A sandwich or salad, a side and something sweet, packed and delivered for a working lunch.", "badge": "", "features": [{"type": "check", "items": [[{"text": "Choice of two mains"}],[{"text": "Individually packed"}],[{"text": "Delivery within 15 miles"}]]}], "actionLabel": "Ask about lunch boxes", "actionLink": {"type": "email", "target": "hello@example.com"}},
+				{"id": "item-2", "name": "Seated dinner", "pricePrefix": "From", "price": "", "period": "per guest", "priceNote": "Eight guests or more", "description": "Three courses from the seasonal menu, served at the table by our own staff.", "badge": "Recommended", "features": [{"type": "check", "items": [[{"text": "A starter, a main and a sweet"}],[{"text": "Servers and table setting included"}],[{"text": "One tasting visit for 20 guests or more"}],[{"text": "Dietary needs planned with you in advance"}]]}], "actionLabel": "Ask about a seated dinner", "actionLink": {"type": "email", "target": "hello@example.com"}},
+				{"id": "item-3", "name": "Weddings and large events", "pricePrefix": "", "price": "By quote", "period": "", "priceNote": "", "description": "A menu written around your day, the place and your guests.", "badge": "", "features": [{"type": "check", "items": [[{"text": "A tasting for two"}],[{"text": "Staff, rentals and clean-up"}],[{"text": "One person to plan with from start to finish"}]]}], "actionLabel": "Tell us about your event", "actionLink": {"type": "none", "target": ""}}
+			]
+		}
+	},
+	"no-destinations": {
+		"props": {
+			"plans": [
+				{"id": "item-1", "name": "Lunch boxes", "pricePrefix": "From", "price": "$16", "period": "per guest", "priceNote": "Ten guests or more", "description": "A sandwich or salad, a side and something sweet, packed and delivered for a working lunch.", "badge": "", "features": [{"type": "check", "items": [[{"text": "Choice of two mains"}],[{"text": "Individually packed"}],[{"text": "Delivery within 15 miles"}]]}], "actionLabel": "Ask about lunch boxes", "actionLink": {"type": "none", "target": ""}},
+				{"id": "item-2", "name": "Seated dinner", "pricePrefix": "From", "price": "$48", "period": "per guest", "priceNote": "Eight guests or more", "description": "Three courses from the seasonal menu, served at the table by our own staff.", "badge": "Recommended", "features": [{"type": "check", "items": [[{"text": "A starter, a main and a sweet"}],[{"text": "Servers and table setting included"}],[{"text": "One tasting visit for 20 guests or more"}],[{"text": "Dietary needs planned with you in advance"}]]}], "actionLabel": "Ask about a seated dinner", "actionLink": {"type": "none", "target": ""}},
+				{"id": "item-3", "name": "Weddings and large events", "pricePrefix": "", "price": "By quote", "period": "", "priceNote": "", "description": "A menu written around your day, the place and your guests.", "badge": "", "features": [{"type": "check", "items": [[{"text": "A tasting for two"}],[{"text": "Staff, rentals and clean-up"}],[{"text": "One person to plan with from start to finish"}]]}], "actionLabel": "Tell us about your event", "actionLink": {"type": "none", "target": ""}}
+			]
+		}
+	},
+	"no-intro": {
+		"variants": {
+			"layout": "rows"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"plans": [
+				{"id": "none", "name": "", "features": []},
+				{"id": "item-3", "name": "Weddings and large events", "pricePrefix": "", "price": "By quote", "period": "", "priceNote": "", "description": "A menu written around your day, the place and your guests.", "badge": "", "features": [{"type": "check", "items": [[{"text": "A tasting for two"}],[{"text": "Staff, rentals and clean-up"}],[{"text": "One person to plan with from start to finish"}]]}], "actionLabel": "Tell us about your event", "actionLink": {"type": "email", "target": "hello@example.com"}}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"eyebrow": "الضيافة",
+			"heading": "قوائم الطعام",
+			"lead": "اختر قائمة لضيوفك.",
+			"plans": [
+				{"id": "menu-0", "name": "الغداء", "description": "من الساعة ١٢:٠٠–١٥:٠٠", "badge": "", "pricePrefix": "من", "period": "للشخص", "price": "$٢٠", "actionLabel": "احجز طاولة", "actionLink": {"type": "url", "target": "https://example.com/book"}, "features": []},
+				{"id": "menu-1", "name": "العشاء", "description": "من الساعة ١٢:٠٠–١٥:٠٠", "badge": "اختيارنا", "pricePrefix": "من", "period": "للشخص", "price": "$٢٠", "actionLabel": "احجز طاولة", "actionLink": {"type": "url", "target": "https://example.com/book"}, "features": []}
+			]
+		}
 	}
 }

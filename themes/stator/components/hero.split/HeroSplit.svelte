@@ -25,7 +25,7 @@
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
-		so_editing = undefined,
+		so_editing,
 		so_o = undefined,
 		so_px = undefined,
 		so_id = undefined,
@@ -35,8 +35,14 @@
 		class: className = ''
 	} = $props();
 
-	const overPicture = $derived(secondaryPlace === 'picture' && has(secondaryLabel) && (has(image) || so_editing));
-	const hasActions = $derived(has(primaryLabel) || (has(secondaryLabel) && !overPicture));
+	const primary = $derived(has(primaryLabel) && (so_editing || has(primaryLink)));
+	const secondary = $derived(has(secondaryLabel) && (so_editing || has(secondaryLink)));
+	const paired = $derived(has(image) && has(imagePhone));
+	const screen = $derived(has(image) || !has(imagePhone) ? image : imagePhone);
+	const framed = $derived(has(screen) || !!so_editing);
+	const overPicture = $derived(secondaryPlace === 'picture' && secondary && framed);
+	const hasActions = $derived(primary || (secondary && !overPicture));
+	const copy = $derived(has(eyebrow) || has(heading) || has(lead) || hasActions);
 </script>
 
 <!-- The second action: a button beside the first, or a link where the picture begins. -->
@@ -46,11 +52,11 @@
 
 <!-- No picture: a published hero is its copy alone; the empty frame stays in Edit, to be filled. -->
 {#snippet picture()}
-	{#if has(image) || so_editing}
+	{#if framed}
 		<figure class={['hero__figure', so_o?.figure]}>
 			{#if overPicture}<p class="hero__into">{@render second()}</p>{/if}
-			<SoImage {image} eager={so_eager && !has(imagePhone)} sizes="(min-width: 1024px) 60vw, 100vw" frame={so_px?.media} class={['hero__media', has(imagePhone) && 'hero__media--wide', so_o?.media]} />
-				{#if has(imagePhone)}<SoImage image={imagePhone} sizes="100vw" class={['hero__media', 'hero__media--phone', so_o?.media]} />{/if}
+			<SoImage image={screen} eager={so_eager && !paired} sizes="(min-width: 1024px) 60vw, 100vw" frame={so_px?.media} class={['hero__media', paired && 'hero__media--wide', so_o?.media]} />
+			{#if paired}<SoImage image={imagePhone} sizes="100vw" class={['hero__media', 'hero__media--phone', so_o?.media]} />{/if}
 		</figure>
 	{/if}
 {/snippet}
@@ -61,15 +67,16 @@
 		'so-section',
 		`hero--tone-${variant_tone}`,
 		`hero--layout-${variant_layout}`,
-		has(image) || so_editing ? 'hero--ends-on-stage' : 'hero--bare',
+		!framed && 'hero--bare',
+		framed && !copy && 'hero--picture',
+		framed && variant_layout !== 'above' && 'hero--ends-on-stage',
 		so_o?.root,
 		className
 	]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['hero__container', so_o?.container]}>
-		{#if variant_layout === 'media-start'}{@render picture()}{/if}
-		{#if has(eyebrow) || has(heading) || has(lead) || hasActions}
+		{#if copy}
 			<div class={['hero__content', so_o?.content]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
@@ -83,17 +90,17 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
 				{#if hasActions}
 					<div class={['hero__actions', so_o?.actions]}>
-						{#if has(primaryLabel)}
+						{#if primary}
 							<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
 						{/if}
-						{#if has(secondaryLabel) && !overPicture}
+						{#if secondary && !overPicture}
 							{@render second()}
 						{/if}
 					</div>
 				{/if}
 			</div>
 		{/if}
-		{#if variant_layout !== 'media-start'}{@render picture()}{/if}
+		{@render picture()}
 	</div>
 </section>
 
@@ -114,7 +121,7 @@
 		align-content: center;
 		/* How far the frame runs past the container's edge to the page's own: the page gutter plus the margin the
 		   content width leaves. The section clips what is beyond, so the viewport crops the picture. */
-		--hero-bleed: calc((100vw - min(100vw, var(--so-container-content))) / 2 + var(--so-container-gutter));
+		--hero-bleed: max(var(--so-container-gutter), calc((100vw - var(--so-container-content)) / 2));
 		padding-block-start: min(var(--so-space-section), var(--so-space-3xl));
 		overflow-x: clip;
 	}
@@ -177,6 +184,7 @@
 		margin-block-end: 0;
 	}
 	.hero__actions {
+		max-width: 100%;
 		display: flex;
 		flex-wrap: wrap;
 		gap: var(--so-space-sm);
@@ -185,6 +193,8 @@
 	/* A second action that is a link: a fingertip tall, its words on the buttons' middle. */
 	:where(.hero) :global(.hero__second) {
 		display: inline-block;
+		min-height: 44px;
+		max-width: 100%;
 		align-self: center;
 		padding-block: max(0.2em, calc((2.75rem - 1lh) / 2));
 	}
@@ -198,6 +208,8 @@
 	.hero__figure {
 		--hero-frame-inset: 100;
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		align-content: center;
 		align-items: center;
 		min-width: 0;
 		margin: 0;
@@ -211,6 +223,13 @@
 			var(--so-color-stage-line, transparent) calc(var(--so-space-stage-ring, 72px) - 1px) var(--so-space-stage-ring, 72px)
 		);
 		color: var(--so-color-on-stage, var(--so-color-on-brand));
+	}
+	/* A link above the product stands on the stage even when the words stand on the page. */
+	:where(.hero:not(.hero--layout-above)) .hero__figure {
+		--so-surface-link: var(--so-color-on-stage, var(--so-color-on-brand));
+		--so-surface-ink: var(--so-color-stage-action, var(--so-color-on-brand));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
 	}
 	@media (max-width: 479.98px) {
 		.hero__figure {
@@ -272,6 +291,13 @@
 			align-items: stretch;
 			min-height: 46rem;
 		}
+		/* A dragged column can be narrower than the display size expects. Allow room for a whole word. */
+		.hero__content:where(:not(.hero--layout-above *)) {
+			container-type: inline-size;
+		}
+		.hero__heading:where(:not(.hero--layout-above *)) {
+			font-size: clamp(calc(var(--so-text-h2-size) * 0.8), 13cqi, var(--so-text-display-size));
+		}
 		.hero__content {
 			grid-row: 1;
 			grid-column: 1 / var(--hero-line);
@@ -311,10 +337,10 @@
 	}
 
 	/* Phone: stacked, the frame held to the gutters, the actions at the full width. */
-	@media (max-width: 767px) {
+	@media (max-width: 767.98px) {
 		/* Two buttons share a row where their words fit, else each takes one. */
 		:where(.hero__actions) :global(.hero__action) {
-			flex: 1 0 auto;
+			flex: 1 1 auto;
 			padding-inline: var(--so-space-sm);
 		}
 		.hero__content {
@@ -330,7 +356,7 @@
 			gap: var(--so-space-lg);
 		}
 		.hero__heading {
-			margin-block-end: var(--so-space-2xs);
+			margin-block-end: var(--so-space-xs);
 		}
 		.hero__lead {
 			margin-block-end: var(--so-space-sm);
@@ -344,7 +370,7 @@
 		}
 		:where(.hero__figure) :global(.hero__media--phone) {
 			height: auto;
-			max-height: none;
+			max-height: 52rem;
 		}
 	}
 	@media (min-width: 768px) {
@@ -377,10 +403,11 @@
 		grid-row: auto;
 		margin: 0;
 		padding: 0;
+		color: inherit;
 		background: none;
 	}
 	:where(.hero--layout-above .hero__figure) :global(.hero__media) {
-		max-height: none;
+		max-height: 52rem;
 		border-block-end: 0;
 		border-end-start-radius: 0;
 		border-end-end-radius: 0;
@@ -391,7 +418,7 @@
 			flex-flow: row wrap;
 			align-items: center;
 			justify-content: center;
-			gap: var(--so-space-md) var(--so-space-xl);
+			gap: var(--so-space-sm) var(--so-space-xl);
 			text-align: center;
 		}
 		.hero__heading:where(.hero--layout-above *) {
@@ -412,6 +439,19 @@
 	.hero__lead:where(.hero--layout-above *):where(:last-child) {
 		text-align: center;
 	}
+	/* With no copy the product uses the full measure, regardless of which side it started on. */
+	.hero:where(.hero--picture:not(.hero--layout-above)) {
+		padding-block: 0;
+	}
+	.hero__container:where(.hero--picture *) {
+		min-height: 0;
+	}
+	.hero__figure:where(.hero--picture:not(.hero--layout-above) *) {
+		grid-column: 1 / -1;
+		margin-inline: calc(-1 * var(--hero-bleed));
+		padding-inline: var(--hero-bleed);
+	}
+
 	/* No picture: the stage ends under the words, so it keeps a full section's room above and below them. */
 	.hero:where(.hero--bare) {
 		padding-block: var(--so-space-section);

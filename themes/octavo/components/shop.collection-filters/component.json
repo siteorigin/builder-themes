@@ -2,7 +2,7 @@
 	"componentId": "shop.collection-filters",
 	"contractVersion": 1,
 	"name": "Collection filters",
-	"description": "Sorting and Shopify’s own filters, with their counts, for the Product grid section it is in.",
+	"description": "Sort a Shopify collection and filter by the options its store offers. Place inside a collection’s product grid.",
 	"category": "commerce",
 	"tags": [
 		"shop",
@@ -25,6 +25,13 @@
 			"type": "boolean",
 			"label": "Show filters",
 			"default": true
+		},
+		"label": {
+			"type": "string",
+			"label": "Kicker",
+			"default": "",
+			"description": "Above the controls, for example “Find an edition”.",
+			"maxLength": 90
 		}
 	},
 	"parts": {
@@ -92,6 +99,57 @@
 				"paddingInline",
 				"minHeight"
 			]
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Kicker",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
 		}
+	},
+	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "row",
+			"options": {
+				"row": {
+					"label": "Groups side by side"
+				},
+				"stacked": {
+					"label": "Groups stacked"
+				}
+			}
+		}
+	},
+	"copyFields": [
+		"label"
+	],
+	"paint": {
+		"tag": "div",
+		"classes": [
+			"collection-filters"
+		],
+		"part": "root",
+		"children": [
+			{
+				"tag": "p",
+				"classes": [
+					"collection-filters__label"
+				],
+				"part": "label",
+				"rules": {
+					"base": {
+						"textStyle": "text.eyebrow"
+					}
+				},
+				"text": {
+					"prop": "label"
+				}
+			}
+		]
 	}
 }

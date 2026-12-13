@@ -5,7 +5,11 @@
 			"primaryLink": {
 				"type": "url",
 				"target": "https://example.com/"
-			}
+			},
+			"heading": "Three of these are yours."
+		},
+		"variants": {
+			"tone": "inverse"
 		}
 	},
 	"long-words": {
@@ -100,6 +104,303 @@
 					"text": "Help with the forms"
 				}
 			],
+			"note": ""
+		}
+	},
+	"one-job": {
+		"variants": {
+			"tone": "default"
+		},
+		"props": {
+			"heading": "Where to start",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"text": "Call us",
+					"yours": true
+				}
+			],
+			"showBreadcrumbs": false,
+			"note": "",
+			"primaryLabel": "Call the office",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		}
+	},
+	"maximum": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"text": "Call us",
+					"yours": true
+				},
+				{
+					"id": "item-2",
+					"text": "Check the policy"
+				},
+				{
+					"id": "item-3",
+					"text": "Explain the cover"
+				},
+				{
+					"id": "item-4",
+					"text": "List the papers"
+				},
+				{
+					"id": "item-5",
+					"text": "Send the papers",
+					"yours": true
+				},
+				{
+					"id": "item-6",
+					"text": "Help with the forms"
+				},
+				{
+					"id": "item-7",
+					"text": "Check the details",
+					"yours": true
+				},
+				{
+					"id": "item-8",
+					"text": "Submit the claim"
+				},
+				{
+					"id": "item-9",
+					"text": "Follow it up"
+				},
+				{
+					"id": "item-10",
+					"text": "Explain the decision"
+				},
+				{
+					"id": "item-11",
+					"text": "Review your cover"
+				},
+				{
+					"id": "item-12",
+					"text": "File copies",
+					"yours": false
+				},
+				{
+					"id": "item-13",
+					"text": "Check in",
+					"yours": false
+				},
+				{
+					"id": "item-14",
+					"text": "Keep records",
+					"yours": true
+				}
+			],
+			"primaryLabel": "Arrange a conversation",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:barHeight": 1.5,
+					"var:dropDepth": 1.5
+				}
+			}
+		}
+	},
+	"steps": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "Getting the paperwork together",
+			"items": [
+				{
+					"id": "item-1",
+					"text": "Call us",
+					"yours": true
+				},
+				{
+					"id": "item-2",
+					"text": "Check the policy"
+				},
+				{
+					"id": "item-3",
+					"text": "Explain the cover"
+				},
+				{
+					"id": "item-4",
+					"text": "List the papers"
+				},
+				{
+					"id": "item-5",
+					"text": "Send the papers",
+					"yours": true
+				},
+				{
+					"id": "item-6",
+					"text": "Help with the forms"
+				}
+			],
+			"arrangement": "list",
+			"theirLabel": "Policyholder",
+			"ourLabel": "Broker",
+			"note": "",
+			"showBreadcrumbs": false
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:barHeight": 0.7,
+					"var:dropDepth": 0.4
+				}
+			}
+		}
+	},
+	"one-side": {
+		"props": {
+			"heading": "Preparing for the meeting",
+			"items": [
+				{
+					"id": "item-1",
+					"text": "Find your insurance schedule",
+					"yours": true
+				},
+				{
+					"id": "item-2",
+					"text": "Choose a date to meet",
+					"yours": true
+				},
+				{
+					"id": "item-3",
+					"text": "Bring the correspondence",
+					"yours": true
+				}
+			],
+			"lead": "",
+			"note": ""
+		}
+	},
+	"missing-steps": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"text": ""
+				},
+				{
+					"id": "item-2",
+					"text": "Meet us",
+					"yours": true
+				},
+				{
+					"id": "item-3",
+					"text": "Talk through the next steps"
+				},
+				{
+					"id": "item-4",
+					"text": "  ",
+					"yours": true
+				}
+			],
+			"theirLabel": "",
+			"ourLabel": "",
+			"lead": "",
+			"primaryLabel": "Arrange a meeting",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"note": ""
+		}
+	},
+	"long-instructions": {
+		"variants": {
+			"tone": "default"
+		},
+		"props": {
+			"heading": "What to expect when you call",
+			"lead": "Call when you have a quiet moment.",
+			"items": [
+				{
+					"id": "item-1",
+					"text": "Find your most recent insurance schedule or policy document.",
+					"yours": true
+				},
+				{
+					"id": "item-2",
+					"text": "Look up the terms of the policy as they were written on the day it took effect."
+				},
+				{
+					"id": "item-3",
+					"text": "Explain which documents the insurer has asked for."
+				}
+			],
+			"primaryLabel": "Talk through a new claim with your usual contact at the practice",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "من يتولى كل خطوة؟",
+			"lead": "اتصل بنا لنوضح لك الخطوة الأولى.",
+			"theirLabel": "أنت",
+			"ourLabel": "نحن",
+			"note": "تتخذ شركة التأمين القرار النهائي.",
+			"items": [
+				{
+					"id": "item-1",
+					"text": "تتصل بالمكتب",
+					"yours": true
+				},
+				{
+					"id": "item-2",
+					"text": "نراجع وثيقة التأمين"
+				},
+				{
+					"id": "item-3",
+					"text": "نشرح التغطية"
+				},
+				{
+					"id": "item-4",
+					"text": "ترسل المستندات",
+					"yours": true
+				},
+				{
+					"id": "item-5",
+					"text": "نقدّم الطلب"
+				},
+				{
+					"id": "item-6",
+					"text": "نتابع الرد"
+				}
+			],
+			"primaryLabel": "تحدث مع الفريق",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"items": [],
+			"showBreadcrumbs": false,
+			"lead": "",
 			"note": ""
 		}
 	}

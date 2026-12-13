@@ -3,5 +3,21 @@
 		"props": {
 			"showCompareAt": false
 		}
+	},
+	"unit": {
+		"props": {
+			"unit": "per set of six"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"unit": "per delegate for both sessions, including the workshop handbook"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"unit": "لكل مجموعة"
+		}
 	}
 }

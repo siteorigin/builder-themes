@@ -57,6 +57,10 @@
 					}
 				}
 			]
+		},
+		"variants": {
+			"layout": "wrap",
+			"tone": "default"
 		}
 	},
 	"five-items": {
@@ -785,6 +789,786 @@
 					"var:headingShare": 6
 				}
 			}
+		}
+	},
+	"directory": {
+		"variants": {
+			"layout": "directory",
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "Working environments",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "On the workshop floor",
+					"detail": "Site visits",
+					"logo": {
+						"assetId": "@media:workshop-table",
+						"alt": "Workshop table"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "In the boardroom",
+					"detail": "Planning sessions",
+					"logo": {
+						"assetId": "@media:meeting-room",
+						"alt": "Meeting room"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "At the client’s premises",
+					"detail": "One-to-one meetings",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			],
+			"showNames": true,
+			"pictureStyle": "colour"
+		},
+		"overrides": {
+			"itemsColumn": {
+				"base": {
+					"var:pictureHeight": 56
+				}
+			}
+		}
+	},
+	"linked-directory": {
+		"variants": {
+			"layout": "directory",
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "Working environments",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "On the workshop floor",
+					"detail": "Site visits",
+					"logo": {
+						"assetId": "@media:workshop-table",
+						"alt": "Workshop table"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/0"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "In the boardroom",
+					"detail": "Planning sessions",
+					"logo": {
+						"assetId": "@media:meeting-room",
+						"alt": "Meeting room"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/1"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "At the client’s premises",
+					"detail": "One-to-one meetings",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/2"
+					}
+				}
+			]
+		}
+	},
+	"linked-ticker": {
+		"variants": {
+			"layout": "ticker",
+			"tone": "default"
+		},
+		"props": {
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "On the workshop floor",
+					"detail": "Site visits",
+					"logo": {
+						"assetId": "@media:workshop-table",
+						"alt": "Workshop table"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/0"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "In the boardroom",
+					"detail": "Planning sessions",
+					"logo": {
+						"assetId": "@media:meeting-room",
+						"alt": "Meeting room"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/1"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "At the client’s premises",
+					"detail": "One-to-one meetings",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/2"
+					}
+				}
+			],
+			"direction": "end"
+		}
+	},
+	"linked-wrap": {
+		"variants": {
+			"layout": "wrap",
+			"tone": "muted"
+		},
+		"props": {
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Professional services",
+					"detail": "Accountants, solicitors and architects",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/0"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Independent retail",
+					"detail": "Shops with one to five sites",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/1"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Hospitality",
+					"detail": "Restaurants, cafes and small hotels",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/2"
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Construction trades",
+					"detail": "Contractors and specialist trades",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/3"
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Health practices",
+					"detail": "Dental, physiotherapy and veterinary",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/4"
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "Light manufacturing",
+					"detail": "Workshops and small production",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/5"
+					}
+				}
+			]
+		}
+	},
+	"reverse-slow": {
+		"variants": {
+			"layout": "ticker",
+			"tone": "muted"
+		},
+		"props": {
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Sector number 1",
+					"detail": "A short line about who is in it, number 1",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Sector number 2",
+					"detail": "A short line about who is in it, number 2",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Sector number 3",
+					"detail": "A short line about who is in it, number 3",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Sector number 4",
+					"detail": "A short line about who is in it, number 4",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Sector number 5",
+					"detail": "A short line about who is in it, number 5",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "Sector number 6",
+					"detail": "A short line about who is in it, number 6",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"name": "Sector number 7",
+					"detail": "A short line about who is in it, number 7",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-8",
+					"name": "Sector number 8",
+					"detail": "A short line about who is in it, number 8",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-9",
+					"name": "Sector number 9",
+					"detail": "A short line about who is in it, number 9",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-10",
+					"name": "Sector number 10",
+					"detail": "A short line about who is in it, number 10",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-11",
+					"name": "Sector number 11",
+					"detail": "A short line about who is in it, number 11",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-12",
+					"name": "Sector number 12",
+					"detail": "A short line about who is in it, number 12",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			],
+			"direction": "end",
+			"speed": "slow"
+		}
+	},
+	"ticker-images": {
+		"variants": {
+			"layout": "ticker",
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "Working environments",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "On the workshop floor",
+					"detail": "Site visits",
+					"logo": {
+						"assetId": "@media:workshop-table",
+						"alt": "Workshop table"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "In the boardroom",
+					"detail": "Planning sessions",
+					"logo": {
+						"assetId": "@media:meeting-room",
+						"alt": "Meeting room"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "At the client’s premises",
+					"detail": "One-to-one meetings",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "t0",
+					"name": "Professional services",
+					"detail": "Accountants, solicitors and architects",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t1",
+					"name": "Independent retail",
+					"detail": "Shops with one to five sites",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t2",
+					"name": "Hospitality",
+					"detail": "Restaurants, cafes and small hotels",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t3",
+					"name": "Construction trades",
+					"detail": "Contractors and specialist trades",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t4",
+					"name": "Health practices",
+					"detail": "Dental, physiotherapy and veterinary",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t5",
+					"name": "Light manufacturing",
+					"detail": "Workshops and small production",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"showNames": true,
+			"pictureStyle": "colour"
+		}
+	},
+	"ticker-one": {
+		"variants": {
+			"layout": "ticker",
+			"tone": "muted"
+		},
+		"props": {
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Professional services",
+					"detail": "Accountants, solicitors and architects",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"ticker-long": {
+		"variants": {
+			"layout": "ticker",
+			"tone": "default"
+		},
+		"props": {
+			"heading": "Sectors and specialisms across which we have advised owner-managed businesses in the last decade",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Independent professional services firms and the practices that support them",
+					"detail": "Accountants, solicitors, architects, surveyors and consultants of every size from sole practitioner upwards",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Retail and hospitality businesses with a small number of sites",
+					"detail": "Shops, cafes, restaurants and small hotels",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Construction and the specialist trades that serve it",
+					"detail": "",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Supercalifragilisticexpialidocious-length-sector-name-without-spaces",
+					"detail": "",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Health practices",
+					"detail": "Dental, physiotherapy and veterinary",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"all-pictures": {
+		"variants": {
+			"layout": "wrap",
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "Working environments",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "On the workshop floor",
+					"detail": "Site visits",
+					"logo": {
+						"assetId": "@media:workshop-table",
+						"alt": "Workshop table"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "In the boardroom",
+					"detail": "Planning sessions",
+					"logo": {
+						"assetId": "@media:meeting-room",
+						"alt": "Meeting room"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "At the client’s premises",
+					"detail": "One-to-one meetings",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			],
+			"showNames": false
+		},
+		"overrides": {
+			"itemsColumn": {
+				"base": {
+					"var:pictureHeight": 80
+				}
+			}
+		}
+	},
+	"linked-rtl": {
+		"props": {
+			"heading": "القطاعات التي نعمل فيها",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "الخدمات المهنية",
+					"detail": "محاسبون ومحامون ومعماريون",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/0"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "التجزئة المستقلة",
+					"detail": "متاجر من موقع إلى خمسة مواقع",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/1"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "الضيافة",
+					"detail": "مطاعم ومقاهٍ وفنادق صغيرة",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/2"
+					}
+				}
+			]
+		},
+		"lang": "ar",
+		"variants": {
+			"layout": "directory",
+			"tone": "inverse"
+		}
+	},
+	"ticker-rtl": {
+		"props": {
+			"heading": "القطاعات التي نعمل فيها",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "الخدمات المهنية",
+					"detail": "محاسبون ومحامون ومعماريون",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "التجزئة المستقلة",
+					"detail": "متاجر من موقع إلى خمسة مواقع",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "الضيافة",
+					"detail": "مطاعم ومقاهٍ وفنادق صغيرة",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "r0",
+					"name": "الخدمات المهنية",
+					"detail": "محاسبون ومحامون ومعماريون",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "r1",
+					"name": "التجزئة المستقلة",
+					"detail": "متاجر من موقع إلى خمسة مواقع",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "r2",
+					"name": "الضيافة",
+					"detail": "مطاعم ومقاهٍ وفنادق صغيرة",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			],
+			"speed": "slow"
+		},
+		"lang": "ar",
+		"variants": {
+			"layout": "ticker",
+			"tone": "muted"
+		}
+	},
+	"ticker-end-rtl": {
+		"props": {
+			"heading": "القطاعات التي نعمل فيها",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "الخدمات المهنية",
+					"detail": "محاسبون ومحامون ومعماريون",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "التجزئة المستقلة",
+					"detail": "متاجر من موقع إلى خمسة مواقع",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "الضيافة",
+					"detail": "مطاعم ومقاهٍ وفنادق صغيرة",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "r0",
+					"name": "الخدمات المهنية",
+					"detail": "محاسبون ومحامون ومعماريون",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "r1",
+					"name": "التجزئة المستقلة",
+					"detail": "متاجر من موقع إلى خمسة مواقع",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "r2",
+					"name": "الضيافة",
+					"detail": "مطاعم ومقاهٍ وفنادق صغيرة",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			],
+			"speed": "slow",
+			"direction": "end"
+		},
+		"lang": "ar",
+		"variants": {
+			"layout": "ticker",
+			"tone": "muted"
 		}
 	}
 }

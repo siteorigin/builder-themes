@@ -4,11 +4,13 @@
  */
 import type { Pattern } from '@catalogue/content';
 import { pattern } from '@catalogue/content-dsl';
+import { floorPlan } from './floor-plan';
 import { bookends, concertina, dovetail, fullStop, intercom, letterSlot, nested, sunrise } from './drawn';
 import { awning, bubble, marks, patch, ribbons, shafts, uTurn, weave } from './drawn-people';
 
 export const FOUNDATION_PATTERNS: Pattern[] = [
   // Openings.
+  pattern({ id: 'floor-plan', name: 'Floor plan', description: 'An opening beside a house drawn from above. Move the walls, turn a chair or change the color of the quilt.', category: 'hero', tags: ['interiors', 'architecture', 'services', 'plan'] }, floorPlan),
   pattern({ id: 'hero-with-logos', name: 'Hero with logos', description: 'A shopfront: a striped awning, the headline under it, and the names of people you work with.', category: 'hero', tags: ['hero', 'logos', 'opening'] }, awning),
   pattern({ id: 'hero-with-numbers', name: 'Hero with numbers', description: 'An opening over a morning sun, with what it costs set in the ground beneath it.', category: 'hero', tags: ['hero', 'stats', 'numbers'] }, sunrise),
 
@@ -22,7 +24,7 @@ export const FOUNDATION_PATTERNS: Pattern[] = [
   // Proof.
   pattern({ id: 'testimonial-band', name: 'Testimonial band', description: 'One thing a client said, under a pair of quotation marks as large as a door.', category: 'social-proof', tags: ['testimonials', 'reviews', 'quotes'] }, marks),
   pattern({ id: 'team-and-story', name: 'Team and story', description: 'The people who do the work as lengths of cloth, woven together.', category: 'social-proof', tags: ['team', 'people', 'about'] }, weave),
-  pattern({ id: 'numbers-and-logos', name: 'Numbers and logos', description: 'An arrow out and back: what clients came for, their names in the bend, and what they came back for.', category: 'social-proof', tags: ['stats', 'logos', 'proof'] }, uTurn),
+  pattern({ id: 'numbers-and-logos', name: 'Numbers and logos', description: 'Two milestones on a returning arrow, with space for client names in the bend.', category: 'social-proof', tags: ['stats', 'logos', 'proof'] }, uTurn),
 
   // Conversion.
   pattern({ id: 'pricing-and-questions', name: 'Pricing and questions', description: 'Each package drawn inside the larger one that contains it, then the questions people ask about them.', category: 'conversion', tags: ['pricing', 'plans', 'faq'] }, nested),

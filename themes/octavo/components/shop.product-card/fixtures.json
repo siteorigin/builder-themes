@@ -4,7 +4,7 @@
 			"showVendor": true,
 			"showBadge": true,
 			"quickAdd": true,
-			"quickAddLabel": "A quick add label"
+			"quickAddLabel": "Add to basket"
 		}
 	},
 	"featured-in-full": {
@@ -12,7 +12,7 @@
 			"showVendor": true,
 			"showBadge": true,
 			"quickAdd": true,
-			"quickAddLabel": "A quick add label",
+			"quickAddLabel": "Add to basket",
 			"headingLevel": "h2"
 		},
 		"variants": {
@@ -26,10 +26,78 @@
 	},
 	"own-messages": {
 		"props": {
-			"loadingMessage": "A loading message of your own",
-			"emptyMessage": "A message for when nothing is found",
-			"errorMessage": "A message for when the store cannot be reached",
-			"retryLabel": "Try once more"
+			"loadingMessage": "Opening the catalogue…",
+			"emptyMessage": "There are no books to show here yet.",
+			"errorMessage": "The catalogue could not be opened.",
+			"retryLabel": "Try again"
+		}
+	},
+	"shape-portrait": {
+		"props": {
+			"imageShape": "portrait"
+		}
+	},
+	"shape-landscape": {
+		"props": {
+			"imageShape": "landscape"
+		}
+	},
+	"shape-book": {
+		"props": {
+			"imageShape": "book"
+		}
+	},
+	"shape-square": {
+		"props": {
+			"imageShape": "square"
+		}
+	},
+	"shape-text": {
+		"props": {
+			"imageShape": "text"
+		}
+	},
+	"empty": {
+		"props": {
+			"quickAddLabel": "",
+			"emptyMessage": "",
+			"loadingMessage": "",
+			"errorMessage": "",
+			"retryLabel": ""
+		}
+	},
+	"long-copy": {
+		"props": {
+			"showVendor": true,
+			"showBadge": true,
+			"quickAdd": true,
+			"quickAddLabel": "Reserve a numbered copy with a signed bookplate"
+		}
+	},
+	"missing-image": {
+		"props": {
+			"product": {
+				"kind": "product",
+				"id": "gid://shopify/Product/4",
+				"connectionId": "press",
+				"handle": "volume-4"
+			}
+		},
+		"variants": {
+			"layout": "featured"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"showVendor": true,
+			"showBadge": true,
+			"quickAdd": true,
+			"quickAddLabel": "أضف إلى السلة"
+		},
+		"variants": {
+			"layout": "featured",
+			"tone": "inverse"
 		}
 	}
 }

@@ -1,0 +1,1103 @@
+{
+	"componentId": "features.integrations",
+	"contractVersion": 1,
+	"name": "Integrations directory",
+	"description": "Search a list of connected tools by name, plan or category. Show what moves between them and link to setup guides. Choose rows for a directory or a grid for a shorter list.",
+	"category": "content",
+	"tags": [
+		"integrations",
+		"connections",
+		"apps",
+		"directory",
+		"search",
+		"filters",
+		"plugins",
+		"partners"
+	],
+	"icon": "plug",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "",
+			"maxLength": 80
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Integrations",
+			"maxLength": 160,
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Find out what you can bring into Taskline and where you can send work.",
+			"maxLength": 400,
+			"multiline": true,
+			"sampleDefault": true
+		},
+		"items": {
+			"type": "list",
+			"label": "Integrations",
+			"itemLabel": "Integration",
+			"titleField": "name",
+			"max": 48,
+			"fields": {
+				"name": {
+					"type": "string",
+					"label": "Name",
+					"default": "Integration",
+					"maxLength": 96,
+					"sampleDefault": true
+				},
+				"category": {
+					"type": "string",
+					"label": "Category",
+					"default": "",
+					"maxLength": 56,
+					"description": "Use the same category on related entries. It becomes a filter automatically."
+				},
+				"description": {
+					"type": "string",
+					"label": "What it does",
+					"default": "Explain what moves between the two tools.",
+					"maxLength": 320,
+					"multiline": true,
+					"sampleDefault": true
+				},
+				"image": {
+					"type": "image",
+					"label": "Logo",
+					"description": "Replaces the icon. The complete logo fits the same space, whatever its shape.",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				"icon": {
+					"type": "icon",
+					"label": "Icon",
+					"default": "plug"
+				},
+				"availability": {
+					"type": "string",
+					"label": "Available on",
+					"default": "",
+					"maxLength": 80,
+					"description": "For example, the plan that includes it or the version it needs."
+				},
+				"linkLabel": {
+					"type": "string",
+					"label": "Guide link label",
+					"default": "",
+					"maxLength": 80
+				},
+				"link": {
+					"type": "link",
+					"label": "Guide link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"name": "Calendar feed",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "calendar-days",
+					"category": "Planning",
+					"description": "See your deadlines alongside meetings in any calendar that accepts a subscription.",
+					"availability": "All plans",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Email to task",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "mail",
+					"category": "Messages",
+					"description": "Forward a request to the project address. Its subject becomes the task title.",
+					"availability": "All plans",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Spreadsheet import",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "file-text",
+					"category": "Data",
+					"description": "Bring in a CSV and match each column to a field on the board.",
+					"availability": "All plans",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Team chat",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "message-square",
+					"category": "Messages",
+					"description": "Send a note to a project channel when work is ready for review.",
+					"availability": "Team and Business",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Time tracking",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "clock",
+					"category": "Planning",
+					"description": "Start a timer from a task and send the total back to your timesheet.",
+					"availability": "Team and Business",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "Webhooks",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "plug",
+					"category": "Data",
+					"description": "Notify another service when a task changes owner or a review closes.",
+					"availability": "Business",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"sampleDefault": true
+		},
+		"showMarks": {
+			"type": "boolean",
+			"label": "Show logos and icons",
+			"default": true
+		},
+		"showAvailability": {
+			"type": "boolean",
+			"label": "Show availability",
+			"default": true
+		},
+		"controls": {
+			"type": "enum",
+			"label": "Find an integration",
+			"default": "both",
+			"options": [
+				{
+					"value": "both",
+					"label": "Search and categories"
+				},
+				{
+					"value": "search",
+					"label": "Search only"
+				},
+				{
+					"value": "categories",
+					"label": "Categories only"
+				},
+				{
+					"value": "off",
+					"label": "No filters"
+				}
+			],
+			"group": "Search and filters",
+			"description": "Search names, descriptions, categories and visible plan names. Only useful controls appear. Printed copies always show the full list.",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "grid"
+					},
+					"value": "categories"
+				}
+			]
+		},
+		"filterStyle": {
+			"type": "enum",
+			"label": "Category controls",
+			"default": "auto",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Buttons, then menu after five"
+				},
+				{
+					"value": "menu",
+					"label": "Menu"
+				},
+				{
+					"value": "buttons",
+					"label": "Buttons"
+				}
+			],
+			"group": "Search and filters",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "controls",
+						"equals": "both"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"prop": "controls",
+						"equals": "categories"
+					}
+				}
+			]
+		},
+		"searchLabel": {
+			"type": "string",
+			"label": "Search label",
+			"default": "Find an integration",
+			"maxLength": 80,
+			"group": "Search and filters",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "controls",
+						"equals": "both"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"prop": "controls",
+						"equals": "search"
+					}
+				}
+			]
+		},
+		"placeholder": {
+			"type": "string",
+			"label": "Search hint",
+			"default": "",
+			"maxLength": 120,
+			"group": "Search and filters",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "controls",
+						"equals": "both"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"prop": "controls",
+						"equals": "search"
+					}
+				}
+			],
+			"description": "Leave blank to show the search label."
+		},
+		"filterLabel": {
+			"type": "string",
+			"label": "Category label",
+			"default": "",
+			"maxLength": 80,
+			"group": "Search and filters",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "controls",
+						"equals": "both"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"prop": "controls",
+						"equals": "categories"
+					}
+				}
+			]
+		},
+		"allLabel": {
+			"type": "string",
+			"label": "All categories label",
+			"default": "",
+			"maxLength": 64,
+			"group": "Search and filters",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "controls",
+						"equals": "both"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"prop": "controls",
+						"equals": "categories"
+					}
+				}
+			]
+		},
+		"emptyMessage": {
+			"type": "string",
+			"label": "No results message",
+			"default": "",
+			"maxLength": 220,
+			"group": "Search and filters",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "controls",
+						"equals": "both"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"prop": "controls",
+						"equals": "search"
+					}
+				}
+			]
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Closing button label",
+			"default": "",
+			"maxLength": 80
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Closing button",
+			"default": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"items.image",
+		"items.linkLabel",
+		"actionLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "eyebrow",
+					"tag": "p",
+					"text": {
+						"$prop": "eyebrow"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "lead",
+					"tag": "p",
+					"text": {
+						"$prop": "lead"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "list",
+					"tag": "ul",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-items",
+							"list": "items",
+							"children": [
+								{
+									"kind": "element",
+									"id": "entry",
+									"tag": "li",
+									"children": [
+										{
+											"kind": "text",
+											"id": "category",
+											"tag": "p",
+											"text": {
+												"$item": "category"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "name",
+											"tag": "h3",
+											"text": {
+												"$item": "name"
+											},
+											"itemHeading": true
+										},
+										{
+											"kind": "text",
+											"id": "description",
+											"tag": "p",
+											"text": {
+												"$item": "description"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "availability",
+											"tag": "p",
+											"text": {
+												"$item": "availability"
+											},
+											"when": {
+												"$prop": "showAvailability"
+											}
+										},
+										{
+											"kind": "link",
+											"id": "entryLink",
+											"link": {
+												"$item": "link"
+											},
+											"label": {
+												"$item": "linkLabel"
+											},
+											"appearance": "text",
+											"when": {
+												"$item": "linkLabel"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "link",
+					"id": "action",
+					"link": {
+						"$prop": "actionLink"
+					},
+					"label": {
+						"$prop": "actionLabel"
+					},
+					"appearance": "secondary",
+					"when": {
+						"$prop": "actionLabel"
+					}
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"controls": {
+			"nodeId": "controls",
+			"label": "Search and filters",
+			"styleControls": [
+				"rowGap",
+				"columnGap"
+			]
+		},
+		"input": {
+			"nodeId": "input",
+			"label": "Search box",
+			"styleControls": [
+				"background",
+				"color",
+				"border",
+				"radius"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Directory",
+			"styleControls": [
+				"columnGap"
+			],
+			"variables": {
+				"markSize": {
+					"css": "--integrations-mark",
+					"kind": "number",
+					"label": "Logo size",
+					"description": "Width of the square reserved for each mark, in pixels at the standard text size.",
+					"min": 24,
+					"max": 64,
+					"step": 4,
+					"default": 40,
+					"presets": [
+						{
+							"label": "Small",
+							"value": 24
+						},
+						{
+							"label": "Regular",
+							"value": 40
+						},
+						{
+							"label": "Large",
+							"value": 64
+						}
+					]
+				},
+				"rowSpace": {
+					"css": "--integrations-space",
+					"kind": "number",
+					"label": "Row spacing",
+					"description": "Space above and below each entry as a percentage of the usual space.",
+					"min": 60,
+					"max": 140,
+					"step": 10,
+					"default": 100,
+					"presets": [
+						{
+							"label": "Compact",
+							"value": 60
+						},
+						{
+							"label": "Regular",
+							"value": 100
+						},
+						{
+							"label": "Roomy",
+							"value": 140
+						}
+					]
+				}
+			}
+		},
+		"entry": {
+			"nodeId": "entry",
+			"label": "Integration",
+			"styleControls": [
+				"background",
+				"paddingBlock",
+				"paddingInline",
+				"border",
+				"columnGap",
+				"rowGap"
+			],
+			"list": "items"
+		},
+		"mark": {
+			"nodeId": "mark",
+			"label": "Logo or icon",
+			"styleControls": [
+				"color"
+			],
+			"list": "items"
+		},
+		"category": {
+			"nodeId": "category",
+			"label": "Category",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"description": {
+			"nodeId": "description",
+			"label": "What it does",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"availability": {
+			"nodeId": "availability",
+			"label": "Availability",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"entryLink": {
+			"nodeId": "entryLink",
+			"label": "Guide link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Closing button",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"radius",
+				"paddingBlock",
+				"paddingInline"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "directory",
+			"options": {
+				"directory": {
+					"label": "Directory"
+				},
+				"grid": {
+					"label": "Grid"
+				}
+			}
+		}
+	},
+	"shownWhen": {
+		"items.linkLabel": {
+			"has": [
+				"items.link"
+			]
+		},
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"integrations",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"integrations__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"integrations__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"integrations__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.76
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"integrations__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"integrations__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.76
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "ul",
+						"classes": [
+							"integrations__list"
+						],
+						"part": "list",
+						"children": [
+							{
+								"tag": "li",
+								"classes": [
+									"integrations__item"
+								],
+								"part": "entry",
+								"each": "items",
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"integrations__identity"
+										],
+										"children": [
+											{
+												"tag": "div",
+												"classes": [
+													"integrations__words"
+												],
+												"children": [
+													{
+														"tag": "p",
+														"classes": [
+															"integrations__category"
+														],
+														"part": "category",
+														"rules": {
+															"base": {
+																"textStyle": "text.eyebrow",
+																"color": {
+																	"token": "color.muted"
+																}
+															},
+															"tone-inverse": {
+																"color": {
+																	"token": "color.on-inverse"
+																},
+																"opacity": 0.76
+															}
+														},
+														"text": {
+															"field": "category"
+														}
+													},
+													{
+														"tag": "h3",
+														"classes": [
+															"integrations__name"
+														],
+														"part": "name",
+														"rules": {
+															"base": {
+																"textStyle": "text.h3"
+															}
+														},
+														"text": {
+															"field": "name",
+															"itemHeading": true
+														}
+													}
+												]
+											}
+										]
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"integrations__description"
+										],
+										"part": "description",
+										"rules": {
+											"base": {
+												"textStyle": "text.body",
+												"color": {
+													"token": "color.muted"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												},
+												"opacity": 0.76
+											}
+										},
+										"text": {
+											"field": "description"
+										}
+									},
+									{
+										"tag": "div",
+										"classes": [
+											"integrations__access"
+										],
+										"children": [
+											{
+												"tag": "p",
+												"classes": [
+													"integrations__availability"
+												],
+												"part": "availability",
+												"rules": {
+													"base": {
+														"textStyle": "text.eyebrow",
+														"color": {
+															"token": "color.muted"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.on-inverse"
+														},
+														"opacity": 0.76
+													}
+												},
+												"text": {
+													"field": "availability"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
+	},
+	"examples": [
+		{
+			"description": "Places to send a report from a time tracker",
+			"props": {
+				"heading": "Send the week’s hours",
+				"lead": "Choose the format your bookkeeper uses.",
+				"items": [
+					{
+						"name": "Invoice draft",
+						"category": "Billing",
+						"icon": "file-text",
+						"description": "Add the billable entries to a new invoice, grouped by project."
+					},
+					{
+						"name": "Timesheet",
+						"category": "Exports",
+						"icon": "clock",
+						"description": "Download a CSV of all approved hours, one row per person."
+					}
+				]
+			}
+		}
+	]
+}

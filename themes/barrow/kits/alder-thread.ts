@@ -11,6 +11,7 @@
  *   /products/field-overshirt/     Product: the sample product page (other handles come from the store's template)
  *   /about/                        The label: how the clothes are made and what they are made of
  *   /size-and-care/                Size and care: the size chart, then how to look after each fibre
+ *   /repairs/                    Repairs: what to photograph or measure before writing to the workshop
  *   /delivery-and-returns/         Delivery and returns: how it works; the store's own policy supplies the figures
  *   /contact/                      Contact
  *   /search/                       Search: the product search, at the storefront's own address for it
@@ -39,9 +40,9 @@ import {
   shelf,
   shopFooter,
   searchKitPage,
-  shopHeader,
-  table
+  shopHeader
 } from './shared';
+import { sizeChart } from '../defaults';
 import type { ProductLook } from './shared';
 
 const img = (id: string, alt: string) => ({ assetId: sampleRef(id), alt });
@@ -79,10 +80,10 @@ const WORN: Record<string, { picture: readonly [string, string]; heading: string
   'merino-crew': { picture: PULLED, heading: 'Fine enough to wear under', lead: 'Here it is under the lambswool scarf, with the ribbed beanie.', others: [['See the scarf', 'lambswool-scarf'], ['See the beanie', 'ribbed-beanie']] }
 };
 
-/** The overshirt tried on: buttoned, from behind and open, side by side on a screen and one after another under a thumb. */
+/** The overshirt tried on: buttoned, from behind and open, in one shelf with a full-size view of each. */
 const triedOn = (b: ContentBuilder): string[] => [
   b.el('tried-on', 'section', { name: 'Tried on', styles: { base: { background: tok('color.background'), customCss: 'padding-block-start: var(--so-space-section)' } } }, [
-    b.el('tried-on-top', 'div', { name: 'Words', styles: { base: { maxWidth: 'calc(var(--so-container-content) + 2 * var(--so-container-gutter))', marginInline: 'auto', layout: 'row', wrap: true, width: 'fill', align: 'end', justify: 'space-between', columnGap: tok('space.xl'), rowGap: tok('space.md'), paddingInline: tok('container.gutter'), customCss: 'padding-block-end: 2rem' } } }, [
+    b.el('tried-on-top', 'div', { name: 'Words', styles: { base: { maxWidth: 'calc(var(--so-container-content) + 2 * var(--so-container-gutter))', marginInline: 'auto', layout: 'row', wrap: true, width: 'fill', align: 'end', justify: 'space-between', columnGap: tok('space.xl'), rowGap: tok('space.md'), paddingInline: tok('container.gutter'), customCss: 'padding-block-end: var(--so-space-xl)' } } }, [
       b.text('tried-on-heading', 'h2', 'Buttoned up, reaching, open', { name: 'Heading', styles: { textStyle: tok('text.h1'), maxWidth: '9em' } }),
       b.el('tried-on-more', 'div', { name: 'What is with it', styles: { base: { layout: 'stack', gap: tok('space.sm'), align: 'start', maxWidth: '24rem' } } }, [
         b.text('tried-on-fit', 'p', 'Room across the shoulders to move, and through the body for a knit.', { name: 'The fit', styles: { textStyle: tok('text.lead') } }),
@@ -92,11 +93,16 @@ const triedOn = (b: ContentBuilder): string[] => [
         ])
       ])
     ]),
-    b.el('tried-on-row', 'div', { name: 'Three pictures', styles: { base: { layout: 'row', gap: '0px', customCss: 'flex-wrap: nowrap' }, phone: { customCss: 'overflow-x: auto' } } }, ([
-      ['buttoned', 'The olive field overshirt buttoned to the collar over sand chinos, from the front'],
-      ['behind', 'The olive field overshirt from behind, both arms reaching forward'],
-      ['open', 'The olive field overshirt worn open over an oat merino crew, one hand in a chino pocket']
-    ] as const).map(([id, alt]) => b.image(`tried-${id}`, sampleImage(`alder-${id}`, alt), { name: alt, styles: { base: { aspectRatio: '1/2', objectFit: 'cover', objectPosition: '50% 0%', customCss: 'flex: 1 1 0%; min-width: 0; max-height: 60rem' }, phone: { customCss: 'flex: 0 0 68%' } } })))
+    b.place('media.gallery', {
+      images: ['buttoned', 'behind', 'open'].map((id) => ({ image: sampleImage(`alder-${id}`), action: 'image' }))
+    }, {
+      name: 'Three views of the overshirt',
+      variant: { layout: 'shelf', shape: 'portrait', width: 'edge' },
+      overrides: {
+        root: { base: { paddingBlock: '0px' } },
+        image: { base: { aspectRatio: '1/2', objectPosition: '50% 0%' } }
+      }
+    })
   ])
 ];
 
@@ -155,6 +161,7 @@ export const ALDER_THREAD_KIT: SiteKit = siteKit(
     description: 'A clothing and accessories shop for a small fashion label: a campaign over a shelf of priced clothes, then departments, a size chart, care for each fibre and a delivery and returns page, for a connected Shopify store.',
     siteTypes: ['shop', 'business'],
     tags: ['clothing', 'fashion', 'apparel', 'accessories', 'boutique', 'size guide', 'online store', 'ecommerce', 'shopify'],
+    sampleSiteName: 'Alder Thread',
     siteDescription: '{siteName}: everyday clothes and accessories in natural fibres, cut for use.',
     variation: 'neutral',
     shopSamples: ALDER_THREAD_SHOP,
@@ -244,7 +251,7 @@ export const ALDER_THREAD_KIT: SiteKit = siteKit(
           heading: 'We start with the cloth and work out',
           body: [
             'Each piece begins as a roll of cloth on the cutting table. We choose it for how it wears and how it washes, then draw the garment around it.',
-            'Because we make in small runs, we can fix a pocket or a cuff between one run and the next. We repeat what works instead of chasing the next shape.'
+            'Because we make in small runs, we can fix a pocket or a cuff between one run and the next. The next run keeps the changes that wear well.'
           ]
         }),
         // What the label makes, in its own words: the clothes themselves, edge to edge.
@@ -252,15 +259,7 @@ export const ALDER_THREAD_KIT: SiteKit = siteKit(
       ]),
       kitPage({ key: 'size-and-care', title: 'Size and care', route: '/size-and-care/', description: 'Sizing and care for {siteName} clothes.' }, (b) => [
         // The chart is the page: the sizes stand across it as its largest type, each with its own measurements under it.
-        b.place('data.table', {
-          eyebrow: '',
-          heading: 'Size and care',
-          headingLevel: 'h1',
-          lead: 'Overshirts and shirts, in centimetres, measured flat across the garment.',
-          caption: 'Chest, length and sleeve by size, in centimetres',
-          table: table(['Size', 'XS', 'S', 'M', 'L', 'XL'], [['Chest', '56', '58', '61', '64', '67'], ['Length', '70', '71', '73', '75', '77'], ['Sleeve', '60', '61', '62', '63', '64']]),
-          rowHeaders: true
-        }, { variant: { layout: 'run' } }),
+        b.place('data.table', { ...sizeChart(), heading: 'Size and care', headingLevel: 'h1' }, { variant: { layout: 'run' } }),
         // How the first row is taken, on the overshirt itself.
         b.place('intro.page', { eyebrow: '', heading: 'Measure one you already like', headingLevel: 'h2', lead: 'Button it, lay it flat and pull the tape straight across under the arms. Between sizes, take the larger for layering.', image: sampleImage('alder-measure', 'Two hands holding a cloth measuring tape straight across the chest of an olive overshirt laid flat') }, { variant: { layout: 'panorama' }, overrides: { figure: { base: { aspectRatio: '2/1' }, phone: { aspectRatio: '4/3' } }, media: { base: { objectPosition: '50% 42%' } } } }),
         // Care, by the cloth in your hands: each up close, edge to edge.
@@ -277,13 +276,37 @@ export const ALDER_THREAD_KIT: SiteKit = siteKit(
         b.place('faq.list', {
           eyebrow: '',
           heading: 'Fit questions',
-          lead: '',
+          lead: '', initial: 'first',
           items: [
             { question: 'Does the overshirt shrink?', answer: para('Wash it cool and dry it flat the first time to keep the fit as measured. Tumble drying can tighten twill slightly.') },
             { question: 'Which size should I take?', answer: para('Measure a similar garment laid flat and compare it with the chart. The overshirt is cut to layer, so most people stay with their usual size.') },
             { question: 'Can I send back something that does not fit?', answer: para('Yes. Email us with your order number, and we will reply with how to send it back. Our returns policy, shown at checkout, says how long you have.') }
           ]
-        })
+        }, { variant: { layout: 'default', spacing: 'compact' } })
+      ]),
+      kitPage({ key: 'repairs', title: 'Repairs', route: '/repairs/', description: 'How to ask {siteName} about mending a pocket, replacing a button or altering a shirt.' }, (b) => [
+        b.place('intro.page', {
+          eyebrow: 'Repairs and alterations', heading: 'Another season in it',
+          lead: 'A worn pocket, a loose button or a cuff that sits too low. Show us where the trouble is before you send anything in.',
+          image: sampleImage('alder-twill'), backLabel: 'Size and care', backLink: pageLink('size-and-care')
+        }, { variant: { layout: 'media-start', tone: 'campaign' } }),
+        b.place('pricing.menu', {
+          heading: 'What to show us', lead: 'Start with a photo of the whole piece. Then take a close-up in daylight.',
+          items: [
+            { category: 'Mending', name: 'Missing button', price: 'Send a photo', description: 'Include the buttonhole and one of the remaining buttons. Check the care label for a spare.', image: sampleImage('alder-mend') },
+            { category: 'Mending', name: 'Worn pocket', price: 'Send a photo', description: 'Turn it inside out so we can see the seam. Tell us if you’d like the patch to show.', image: sampleImage('alder-overshirt') },
+            { category: 'Mending', name: 'Hole in a knit', price: 'Send a photo', description: 'Lay the knit flat without stretching it. Put a ruler beside the hole for scale.', image: sampleImage('alder-knit') },
+            { category: 'Alterations', name: 'Shorten a sleeve', price: 'Take a measurement', description: 'Fold the cuff up to the length you want. Measure from the shoulder seam to the fold.', image: sampleImage('alder-shirt') },
+            { category: 'Alterations', name: 'Raise a hem', price: 'Take a measurement', description: 'Try the trousers on with your usual shoes. Turn up one leg and measure the depth of the fold.', image: sampleImage('alder-chino') }
+          ],
+          note: 'We’ll reply with the options, a quote and where to send the piece. Wait for that reply before posting it.'
+        }, { variant: { layout: 'default', leader: 'line' } }),
+        b.place('cta.banner', {
+          eyebrow: 'At the cutting table', heading: 'Send the photos',
+          lead: 'Attach both views and include the name of the garment. If you have the order number, add that too.',
+          primaryLabel: 'Email the workshop', primaryLink: email('hello@alderthread.example'),
+          secondaryLabel: 'Another question?', secondaryLink: pageLink('contact')
+        }, { variant: { layout: 'line', tone: 'inverse', width: 'full' } })
       ]),
       kitPage({ key: 'delivery-and-returns', title: 'Delivery and returns', route: '/delivery-and-returns/', description: 'How delivery and returns work at {siteName}.' }, (b) => [
         // One overshirt, followed from the rail to the door and back: the shop's own edge-to-edge shelf, telling a story.
@@ -302,13 +325,13 @@ export const ALDER_THREAD_KIT: SiteKit = siteKit(
         b.place('faq.list', {
           eyebrow: '',
           heading: 'Before you send it back',
-          lead: '',
+          lead: '', exclusive: true,
           items: [
-            { question: 'Where do you deliver?', answer: para('Every place we deliver to is listed at checkout: enter your address there to see the options.') },
+            { question: 'Where do you deliver?', answer: para('Enter your address at checkout to see the delivery options for your area.') },
             { question: 'Can I swap it for another size?', answer: para('Ask us first, with the size you want. The size guide shows how to measure a garment you already like.') },
-            { question: 'Who pays for returns?', answer: para('Our returns policy says, and it is shown at checkout. If you are unsure, ask us before you send anything.') }
+            { question: 'Who pays for returns?', answer: para('Check the returns policy at checkout. If you are unsure about the cost of sending something back, ask us before you post it.') }
           ]
-        }, muted)
+        }, { variant: { tone: 'muted', layout: 'default' } })
       ]),
       ...sampleProductPages(ALDER_THREAD_SHOP, ['field-overshirt'], {
         'linen-shirt': {
@@ -391,7 +414,7 @@ export const ALDER_THREAD_KIT: SiteKit = siteKit(
           items: [
             { icon: 'ruler', image: { assetId: null, alt: '' }, title: 'Which size am I?', description: 'Chest, length and sleeve for each size, and how to measure.', linkLabel: 'Size guide', link: pageLink('size-and-care') },
             { icon: 'refresh-cw', image: { assetId: null, alt: '' }, title: 'It does not fit', description: 'How to send something back, step by step.', linkLabel: 'Delivery and returns', link: pageLink('delivery-and-returns') },
-            { icon: 'scissors', image: { assetId: null, alt: '' }, title: 'It needs a repair', description: 'Send us a photograph of the seam or the button, with your order number.', linkLabel: 'Email us', link: email('hello@alderthread.example') }
+            { icon: 'scissors', image: { assetId: null, alt: '' }, title: 'It needs a repair', description: 'What to photograph before you send a piece back to the workshop.', linkLabel: 'Ask about a repair', link: pageLink('repairs') }
           ]
         }, { variant: { layout: 'routes', tone: 'inverse' }, overrides: { root: { base: { paddingBlock: { token: 'space.lg' } } } } }),
         messageForm(b, { direct: 'hello@alderthread.example', heading: 'Something else?', lead: 'Write to us and we will reply by email, on working days.' }, { tone: 'muted' })
@@ -418,6 +441,7 @@ export const ALDER_THREAD_KIT: SiteKit = siteKit(
         ],
         help: [
           { label: 'Size and care', link: pageLink('size-and-care') },
+          { label: 'Repairs', link: pageLink('repairs') },
           { label: 'Delivery and returns', link: pageLink('delivery-and-returns') },
           { label: 'Contact', link: pageLink('contact') }
         ],

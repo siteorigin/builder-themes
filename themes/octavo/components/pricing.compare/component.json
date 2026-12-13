@@ -2,7 +2,7 @@
 	"componentId": "pricing.compare",
 	"contractVersion": 1,
 	"name": "Ruled comparison",
-	"description": "A hairline table comparing two to four plans feature by feature, the recommended plan named in words and marked by a heavier rule over its column. On a phone it scrolls sideways inside its own region. Prices are examples to replace.",
+	"description": "Compare up to four membership levels. A heavy rule marks the featured plan. On a phone each feature lists the named plans with their answers.",
 	"category": "conversion",
 	"tags": [
 		"pricing",
@@ -20,10 +20,11 @@
 	"properties": {
 		"eyebrow": {
 			"type": "string",
-			"label": "Eyebrow",
+			"label": "Kicker",
 			"default": "Membership",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 96
 		},
 		"heading": {
 			"type": "string",
@@ -67,8 +68,8 @@
 		},
 		"lead": {
 			"type": "string",
-			"label": "Supporting text",
-			"default": "Every level reads the whole magazine online. The sample prices here are examples only.",
+			"label": "Deck",
+			"default": "Read the magazine online with any plan. Members and patrons also get a copy in the post.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -81,23 +82,29 @@
 					"type": "string",
 					"label": "Name",
 					"default": "Reader",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 96
 				},
 				"price": {
 					"type": "string",
 					"label": "Price",
 					"default": "Free",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 64
 				},
 				"period": {
 					"type": "string",
 					"label": "Period",
-					"default": ""
+					"default": "",
+					"maxLength": 90,
+					"description": "Shown with a price."
 				},
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": ""
+					"default": "",
+					"maxLength": 96,
+					"description": "Add a label and destination to show this button."
 				},
 				"actionLink": {
 					"type": "link",
@@ -118,7 +125,7 @@
 					"target": ""
 				}
 			},
-			"description": "Always shown.",
+			"description": "Name this plan to show it. Its answers stay with this column if another plan is left blank.",
 			"group": "Plans"
 		},
 		"planTwo": {
@@ -129,23 +136,29 @@
 					"type": "string",
 					"label": "Name",
 					"default": "Member",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 96
 				},
 				"price": {
 					"type": "string",
 					"label": "Price",
 					"default": "$6",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 64
 				},
 				"period": {
 					"type": "string",
 					"label": "Period",
-					"default": "per month"
+					"default": "per month",
+					"maxLength": 90,
+					"description": "Shown with a price."
 				},
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": ""
+					"default": "",
+					"maxLength": 96,
+					"description": "Add a label and destination to show this button."
 				},
 				"actionLink": {
 					"type": "link",
@@ -166,7 +179,7 @@
 					"target": ""
 				}
 			},
-			"description": "Always shown.",
+			"description": "Name this plan to show it. Its answers stay with this column if another plan is left blank.",
 			"group": "Plans"
 		},
 		"planThree": {
@@ -177,23 +190,29 @@
 					"type": "string",
 					"label": "Name",
 					"default": "Patron",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 96
 				},
 				"price": {
 					"type": "string",
 					"label": "Price",
-					"default": "$18"
+					"default": "$18",
+					"maxLength": 64
 				},
 				"period": {
 					"type": "string",
 					"label": "Period",
 					"default": "per month",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 90,
+					"description": "Shown with a price."
 				},
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": ""
+					"default": "",
+					"maxLength": 96,
+					"description": "Add a label and destination to show this button."
 				},
 				"actionLink": {
 					"type": "link",
@@ -214,7 +233,7 @@
 					"target": ""
 				}
 			},
-			"description": "Shown while it has a name. Enter a name to show this plan; clear it to hide the plan.",
+			"description": "Name this plan to show it. Its answers stay with this column if another plan is left blank.",
 			"group": "Plans"
 		},
 		"planFour": {
@@ -224,22 +243,28 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": ""
+					"default": "",
+					"maxLength": 96
 				},
 				"price": {
 					"type": "string",
 					"label": "Price",
-					"default": ""
+					"default": "",
+					"maxLength": 64
 				},
 				"period": {
 					"type": "string",
 					"label": "Period",
-					"default": ""
+					"default": "",
+					"maxLength": 90,
+					"description": "Shown with a price."
 				},
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": ""
+					"default": "",
+					"maxLength": 96,
+					"description": "Add a label and destination to show this button."
 				},
 				"actionLink": {
 					"type": "link",
@@ -260,15 +285,25 @@
 					"target": ""
 				}
 			},
-			"description": "Shown while it has a name. Enter a name to show this plan; clear it to hide the plan.",
+			"description": "Name this plan to show it. Its answers stay with this column if another plan is left blank.",
 			"group": "Plans"
 		},
 		"highlightLabel": {
 			"type": "string",
 			"label": "Recommended label",
 			"default": "Recommended",
-			"description": "Shown above the recommended plan’s name. Choose the plan in the Recommended plan option. Keep it factual: not a popularity claim you cannot support.",
-			"group": "Plans"
+			"description": "The label appears above the plan name. Choose the plan in Recommended plan.",
+			"group": "Plans",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "highlight",
+						"equals": "none"
+					}
+				}
+			],
+			"maxLength": 80
 		},
 		"features": {
 			"type": "list",
@@ -279,8 +314,8 @@
 					"type": "string",
 					"label": "Feature",
 					"default": "Feature",
-					"required": true,
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 160
 				},
 				"detail": {
 					"type": "string",
@@ -309,7 +344,8 @@
 				"oneNote": {
 					"type": "string",
 					"label": "First plan note",
-					"default": ""
+					"default": "",
+					"description": "Add a detail to the answer, or choose Note only for text in place of a symbol."
 				},
 				"two": {
 					"type": "enum",
@@ -333,7 +369,8 @@
 				"twoNote": {
 					"type": "string",
 					"label": "Second plan note",
-					"default": ""
+					"default": "",
+					"description": "Add a detail to the answer, or choose Note only for text in place of a symbol."
 				},
 				"three": {
 					"type": "enum",
@@ -357,7 +394,8 @@
 				"threeNote": {
 					"type": "string",
 					"label": "Third plan note",
-					"default": ""
+					"default": "",
+					"description": "Add a detail to the answer, or choose Note only for text in place of a symbol."
 				},
 				"four": {
 					"type": "enum",
@@ -381,7 +419,8 @@
 				"fourNote": {
 					"type": "string",
 					"label": "Fourth plan note",
-					"default": ""
+					"default": "",
+					"description": "Add a detail to the answer, or choose Note only for text in place of a symbol."
 				}
 			},
 			"default": [
@@ -459,20 +498,38 @@
 			"type": "string",
 			"label": "Included, for screen readers",
 			"default": "Included",
-			"description": "What screen readers say for a check.",
-			"group": "Labels"
+			"description": "Spoken by screen readers and used when answers are shown as words.",
+			"group": "Labels",
+			"maxLength": 80
 		},
 		"excludedLabel": {
 			"type": "string",
 			"label": "Not included, for screen readers",
 			"default": "Not included",
-			"description": "What screen readers say for a dash.",
-			"group": "Labels"
+			"description": "Spoken by screen readers and used when answers are shown as words.",
+			"group": "Labels",
+			"maxLength": 80
+		},
+		"emptyLabel": {
+			"type": "string",
+			"label": "Empty answer",
+			"default": "Not listed",
+			"group": "Labels",
+			"description": "Used for “Note only” with no note. Clear to leave the cell blank.",
+			"maxLength": 64
+		},
+		"tableLabel": {
+			"type": "string",
+			"label": "Table name",
+			"default": "Plan comparison",
+			"group": "Labels",
+			"description": "For screen readers when the heading is blank.",
+			"maxLength": 110
 		},
 		"note": {
 			"type": "string",
 			"label": "Note under the comparison",
-			"default": "Prices are samples. Postage is included in every printed issue.",
+			"default": "Sample prices include postage for all four issues.",
 			"multiline": true,
 			"description": "A short line under the comparison, such as what the prices include.",
 			"group": "Labels",
@@ -483,7 +540,13 @@
 		"eyebrow",
 		"heading",
 		"lead",
-		"note"
+		"note",
+		"features.oneNote",
+		"features.twoNote",
+		"features.threeNote",
+		"features.fourNote",
+		"features.feature",
+		"features.detail"
 	],
 	"outline": {
 		"buttonsOnly": true,
@@ -519,7 +582,11 @@
 										"field": "actionLabel"
 									}
 								}
-							]
+							],
+							"when": {
+								"$prop": "planOne",
+								"field": "name"
+							}
 						},
 						{
 							"kind": "element",
@@ -543,7 +610,11 @@
 										"field": "actionLabel"
 									}
 								}
-							]
+							],
+							"when": {
+								"$prop": "planTwo",
+								"field": "name"
+							}
 						},
 						{
 							"kind": "element",
@@ -622,7 +693,33 @@
 			"styleControls": [
 				"maxWidth",
 				"gap"
-			]
+			],
+			"variables": {
+				"density": {
+					"css": "--compare-density",
+					"kind": "number",
+					"label": "Row spacing (%)",
+					"description": "Vertical padding on each feature.",
+					"min": 50,
+					"max": 180,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 60,
+							"label": "Tight"
+						},
+						{
+							"value": 100,
+							"label": "Standard"
+						},
+						{
+							"value": 150,
+							"label": "Open"
+						}
+					]
+				}
+			}
 		},
 		"intro": {
 			"nodeId": "intro",
@@ -643,7 +740,7 @@
 		},
 		"lead": {
 			"nodeId": "lead",
-			"label": "Supporting text",
+			"label": "Deck",
 			"styleControls": [
 				"textStyle",
 				"color",
@@ -707,6 +804,55 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Plan names",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"period": {
+			"nodeId": "period",
+			"label": "Periods",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"flag": {
+			"nodeId": "flag",
+			"label": "Recommendation",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"valueNote": {
+			"nodeId": "valueNote",
+			"label": "Plan answer note",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"detail": {
+			"nodeId": "detail",
+			"label": "Feature detail",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "features"
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Kicker",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"variantAxes": {
@@ -747,7 +893,431 @@
 					"label": "Fourth plan"
 				}
 			}
+		},
+		"marks": {
+			"label": "Answers",
+			"prop": "variant_marks",
+			"default": "symbols",
+			"options": {
+				"symbols": {
+					"label": "Check or dash"
+				},
+				"words": {
+					"label": "Words"
+				},
+				"both": {
+					"label": "Symbol and words"
+				}
+			}
 		}
 	},
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"compare",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"compare__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"compare__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"compare__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"compare__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"compare__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead"
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "table",
+						"classes": [
+							"compare__table"
+						],
+						"children": [
+							{
+								"tag": "thead",
+								"children": [
+									{
+										"tag": "tr",
+										"classes": [
+											"compare__plans"
+										],
+										"part": "plans",
+										"children": [
+											{
+												"tag": "th",
+												"classes": [
+													"compare__plan"
+												],
+												"part": "plan",
+												"children": [
+													{
+														"tag": "p",
+														"classes": [
+															"compare__flag"
+														],
+														"part": "flag",
+														"rules": {
+															"base": {
+																"textStyle": "text.eyebrow",
+																"color": {
+																	"token": "color.brand"
+																}
+															},
+															"tone-inverse": {
+																"color": {
+																	"token": "color.accent"
+																}
+															}
+														},
+														"text": {
+															"prop": "highlightLabel"
+														}
+													}
+												]
+											}
+										]
+									}
+								],
+								"classes": [
+									"compare__thead"
+								]
+							},
+							{
+								"tag": "tbody",
+								"children": [
+									{
+										"tag": "tr",
+										"classes": [
+											"compare__row"
+										],
+										"children": [
+											{
+												"tag": "th",
+												"classes": [
+													"compare__feature"
+												],
+												"children": [
+													{
+														"tag": "p",
+														"classes": [
+															"compare__feature-name"
+														],
+														"part": "feature",
+														"rules": {
+															"base": {
+																"textStyle": "text.small"
+															}
+														},
+														"text": {
+															"field": "feature"
+														}
+													},
+													{
+														"tag": "p",
+														"classes": [
+															"compare__detail"
+														],
+														"part": "detail",
+														"rules": {
+															"base": {
+																"textStyle": "text.small",
+																"color": {
+																	"token": "color.muted"
+																}
+															},
+															"tone-inverse": {
+																"color": {
+																	"token": "color.on-inverse"
+																}
+															}
+														},
+														"text": {
+															"field": "detail"
+														}
+													}
+												]
+											},
+											{
+												"tag": "td",
+												"classes": [
+													"compare__cell"
+												],
+												"part": "cell",
+												"children": [
+													{
+														"tag": "div",
+														"classes": [
+															"compare__value"
+														],
+														"children": [
+															{
+																"tag": "span",
+																"classes": [
+																	"compare__value-note"
+																],
+																"part": "valueNote",
+																"rules": {
+																	"base": {
+																		"textStyle": "text.small",
+																		"color": {
+																			"token": "color.muted"
+																		}
+																	},
+																	"tone-inverse": {
+																		"color": {
+																			"token": "color.on-inverse"
+																		}
+																	}
+																},
+																"text": {
+																	"field": "oneNote"
+																}
+															}
+														]
+													}
+												]
+											},
+											{
+												"tag": "td",
+												"classes": [
+													"compare__cell"
+												],
+												"part": "cell",
+												"children": [
+													{
+														"tag": "div",
+														"classes": [
+															"compare__value"
+														],
+														"children": [
+															{
+																"tag": "span",
+																"classes": [
+																	"compare__value-note"
+																],
+																"part": "valueNote",
+																"rules": {
+																	"base": {
+																		"textStyle": "text.small",
+																		"color": {
+																			"token": "color.muted"
+																		}
+																	},
+																	"tone-inverse": {
+																		"color": {
+																			"token": "color.on-inverse"
+																		}
+																	}
+																},
+																"text": {
+																	"field": "twoNote"
+																}
+															}
+														]
+													}
+												]
+											},
+											{
+												"tag": "td",
+												"classes": [
+													"compare__cell"
+												],
+												"part": "cell",
+												"children": [
+													{
+														"tag": "div",
+														"classes": [
+															"compare__value"
+														],
+														"children": [
+															{
+																"tag": "span",
+																"classes": [
+																	"compare__value-note"
+																],
+																"part": "valueNote",
+																"rules": {
+																	"base": {
+																		"textStyle": "text.small",
+																		"color": {
+																			"token": "color.muted"
+																		}
+																	},
+																	"tone-inverse": {
+																		"color": {
+																			"token": "color.on-inverse"
+																		}
+																	}
+																},
+																"text": {
+																	"field": "threeNote"
+																}
+															}
+														]
+													}
+												]
+											},
+											{
+												"tag": "td",
+												"classes": [
+													"compare__cell"
+												],
+												"part": "cell",
+												"children": [
+													{
+														"tag": "div",
+														"classes": [
+															"compare__value"
+														],
+														"children": [
+															{
+																"tag": "span",
+																"classes": [
+																	"compare__value-note"
+																],
+																"part": "valueNote",
+																"rules": {
+																	"base": {
+																		"textStyle": "text.small",
+																		"color": {
+																			"token": "color.muted"
+																		}
+																	},
+																	"tone-inverse": {
+																		"color": {
+																			"token": "color.on-inverse"
+																		}
+																	}
+																},
+																"text": {
+																	"field": "fourNote"
+																}
+															}
+														]
+													}
+												]
+											}
+										],
+										"each": "features"
+									}
+								],
+								"classes": [
+									"compare__tbody"
+								]
+							}
+						]
+					},
+					{
+						"tag": "p",
+						"classes": [
+							"compare__note"
+						],
+						"part": "note",
+						"rules": {
+							"base": {
+								"textStyle": "text.small",
+								"color": {
+									"token": "color.muted"
+								}
+							},
+							"tone-inverse": {
+								"color": {
+									"token": "color.on-inverse"
+								}
+							}
+						},
+						"text": {
+							"prop": "note"
+						}
+					}
+				]
+			}
+		]
+	}
 }

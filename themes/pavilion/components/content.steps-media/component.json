@@ -2,7 +2,7 @@
 	"componentId": "content.steps-media",
 	"contractVersion": 1,
 	"name": "Steps with pictures",
-	"description": "A list of steps with a picture: choosing a step opens its description and shows its own picture. Use for a process, how it works, or a product tour.",
+	"description": "Show how a visit or lesson unfolds, one step at a time or all at once. A selected photograph sits beside the steps on a wide screen and with its own step on a phone.",
 	"category": "content",
 	"tags": [
 		"steps",
@@ -22,7 +22,8 @@
 			"label": "Eyebrow",
 			"default": "A typical session",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
@@ -67,10 +68,34 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Choose a step to see where it happens. Every step is described in text as well.",
+			"default": "From your first hello to the end of the session, here’s what to expect at the hall.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
+		},
+		"startStep": {
+			"type": "number",
+			"label": "Open first",
+			"default": 1,
+			"min": 1,
+			"max": 8,
+			"description": "Count the steps with details or a photo. A shorter list opens its last available step.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "display",
+						"equals": "tour"
+					}
+				}
+			]
+		},
+		"stepLabel": {
+			"type": "string",
+			"label": "Fallback step label",
+			"default": "Step",
+			"maxLength": 32,
+			"description": "Before the step number when a title is missing."
 		},
 		"steps": {
 			"type": "list",
@@ -80,13 +105,13 @@
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "Step title",
+					"default": "Meet at the door",
 					"sampleDefault": true
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
-					"default": "A sentence on what happens at this step.",
+					"default": "Someone will meet you outside and walk in with you.",
 					"multiline": true,
 					"sampleDefault": true
 				},
@@ -253,6 +278,14 @@
 				"gap"
 			]
 		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"color",
+				"textStyle"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -275,7 +308,10 @@
 			"nodeId": "layout",
 			"label": "Steps and picture",
 			"styleControls": [
-				"rowGap"
+				"rowGap",
+				"border",
+				"radius",
+				"background"
 			],
 			"variables": {
 				"stepsShare": {
@@ -308,9 +344,7 @@
 			"nodeId": "list",
 			"label": "Steps",
 			"styleControls": [
-				"background",
-				"border",
-				"radius"
+				"background"
 			]
 		},
 		"step": {
@@ -330,7 +364,8 @@
 				"textStyle",
 				"color",
 				"paddingBlock"
-			]
+			],
+			"list": "steps"
 		},
 		"stepText": {
 			"nodeId": "stepText",
@@ -356,8 +391,14 @@
 			"styleControls": [
 				"aspectRatio",
 				"radius",
-				"shadow"
-			]
+				"shadow",
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "steps"
 		}
 	},
 	"handles": [
@@ -403,6 +444,19 @@
 					"label": "Picture first"
 				}
 			}
+		},
+		"display": {
+			"label": "Details",
+			"prop": "variant_display",
+			"default": "tour",
+			"options": {
+				"tour": {
+					"label": "One step open"
+				},
+				"all": {
+					"label": "All steps open"
+				}
+			}
 		}
 	},
 	"fullListingOnly": true,
@@ -444,5 +498,8 @@
 				]
 			}
 		}
+	],
+	"clippedPictures": [
+		"picture"
 	]
 }

@@ -1,7 +1,8 @@
 {
 	"no-thumbnails": {
 		"props": {
-			"showThumbnails": false
+			"showThumbnails": false,
+			"caption": "The finished piece in natural light."
 		}
 	},
 	"beside-without-thumbnails": {
@@ -10,6 +11,49 @@
 		},
 		"variants": {
 			"thumbnails": "beside"
+		}
+	},
+	"drawing": {
+		"variants": {
+			"thumbnails": "below"
+		},
+		"props": {
+			"caption": "Open the dimensioned drawing",
+			"captionLink": {
+				"type": "url",
+				"target": "https://example.com/drawing.pdf"
+			}
+		}
+	},
+	"crop": {
+		"variants": {
+			"thumbnails": "beside"
+		},
+		"props": {
+			"fitImage": false,
+			"caption": "Detail of the finish, photographed in daylight."
+		}
+	},
+	"long-copy": {
+		"props": {
+			"caption": "Download the full set of drawings with the dimensions of the assembly, each individual housing and all the fixing positions marked.",
+			"captionLink": {
+				"type": "url",
+				"target": "https://example.com/drawing.pdf"
+			}
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"variants": {
+			"thumbnails": "beside"
+		},
+		"props": {
+			"caption": "عرض الرسم التفصيلي",
+			"captionLink": {
+				"type": "url",
+				"target": "https://example.com/drawing.pdf"
+			}
 		}
 	}
 }

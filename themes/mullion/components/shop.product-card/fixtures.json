@@ -26,10 +26,96 @@
 	},
 	"own-messages": {
 		"props": {
-			"loadingMessage": "A loading message of your own",
-			"emptyMessage": "A message for when nothing is found",
-			"errorMessage": "A message for when the store cannot be reached",
-			"retryLabel": "Try once more"
+			"loadingMessage": "Opening the catalogue…",
+			"emptyMessage": "No editions here yet.",
+			"errorMessage": "The catalogue couldn’t load. Please try again.",
+			"retryLabel": "Reload catalogue"
+		}
+	},
+	"framed": {
+		"variants": {
+			"layout": "featured",
+			"tone": "muted",
+			"fit": "contain"
+		},
+		"props": {
+			"showVendor": true,
+			"quickAdd": true,
+			"pictureShape": "landscape",
+			"quickAddLabel": "Choose the dimensions and the finish for this print"
+		}
+	},
+	"square": {
+		"variants": {
+			"layout": "card",
+			"tone": "inverse"
+		},
+		"props": {
+			"showVendor": true,
+			"quickAdd": true,
+			"pictureShape": "square"
+		}
+	},
+	"sold-out": {
+		"variants": {
+			"layout": "featured"
+		},
+		"props": {
+			"product": {
+				"kind": "product",
+				"connectionId": "sample-store",
+				"id": "gid://shopify/Product/9003",
+				"handle": "print-3"
+			},
+			"quickAdd": true,
+			"showBadge": true
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"variants": {
+			"layout": "featured",
+			"tone": "inverse"
+		},
+		"props": {
+			"showVendor": true,
+			"quickAdd": true,
+			"quickAddLabel": "اختر المقاس"
+		}
+	},
+	"empty": {
+		"props": {
+			"product": null,
+			"showVendor": false,
+			"showBadge": false,
+			"quickAdd": false
+		}
+	},
+	"before-opening": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"storeNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Prints return in March. In the meantime, "
+						},
+						{
+							"text": "write to the studio",
+							"link": {
+								"type": "email",
+								"target": "studio@example.com"
+							}
+						},
+						{
+							"text": " for a list of editions."
+						}
+					]
+				}
+			]
 		}
 	}
 }

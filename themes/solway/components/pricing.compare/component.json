@@ -64,7 +64,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "The same classes and the same teachers; what changes is how you pay and how far ahead you can book.",
+			"default": "Choose how often you pay and how far ahead you can book. The classes and teachers are the same.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -115,7 +115,7 @@
 					"target": ""
 				}
 			},
-			"description": "Always shown.",
+			"description": "Clear the plan’s name, price, period and button to remove this column.",
 			"group": "Plans"
 		},
 		"planTwo": {
@@ -163,7 +163,7 @@
 					"target": ""
 				}
 			},
-			"description": "Always shown.",
+			"description": "Clear the plan’s name, price, period and button to remove this column.",
 			"group": "Plans"
 		},
 		"planThree": {
@@ -469,18 +469,28 @@
 		"note": {
 			"type": "string",
 			"label": "Note under the comparison",
-			"default": "Passes are not refundable. Memberships can be paused or cancelled with 14 days’ notice.",
+			"default": "If you’re unsure which pass to choose, tell us how often you’d like to come.",
 			"multiline": true,
 			"description": "A short line under the comparison, such as what the prices include.",
 			"group": "Labels",
 			"sampleDefault": true
+		},
+		"scrollHint": {
+			"type": "string",
+			"label": "Scrolling hint",
+			"description": "Shown when the table is wider than the screen. Leave blank for no hint.",
+			"default": "Scroll sideways to compare the plans.",
+			"maxLength": 120,
+			"sampleDefault": true,
+			"group": "Labels"
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
 		"lead",
-		"note"
+		"note",
+		"scrollHint"
 	],
 	"outline": {
 		"buttonsOnly": true,
@@ -738,7 +748,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"

@@ -8,5 +8,15 @@
 		"props": {
 			"showSort": false
 		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {}
+	},
+	"hidden": {
+		"props": {
+			"showSort": false,
+			"showFilters": false
+		}
 	}
 }

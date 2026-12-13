@@ -18,6 +18,7 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
+			"maxLength": 80,
 			"default": "Recent project",
 			"group": "Text",
 			"sampleDefault": true
@@ -25,6 +26,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
+			"maxLength": 144,
 			"default": "Corner House, a family home opened to its garden",
 			"group": "Text",
 			"sampleDefault": true
@@ -82,6 +84,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
+			"maxLength": 440,
 			"default": "A brick terrace with a timber garden room added to the south.",
 			"multiline": true,
 			"group": "Text",
@@ -90,8 +93,10 @@
 		"primaryLabel": {
 			"type": "string",
 			"label": "Primary button label",
+			"maxLength": 90,
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"description": "The button appears when it has both a label and a destination."
 		},
 		"primaryLink": {
 			"type": "link",
@@ -105,8 +110,10 @@
 		"secondaryLabel": {
 			"type": "string",
 			"label": "Secondary button label",
+			"maxLength": 90,
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"description": "The button appears when it has both a label and a destination."
 		},
 		"secondaryLink": {
 			"type": "link",
@@ -129,6 +136,7 @@
 		"captionTitle": {
 			"type": "string",
 			"label": "Work title",
+			"maxLength": 144,
 			"default": "",
 			"description": "The name of the pictured work, at the start of its caption.",
 			"group": "Media"
@@ -146,7 +154,8 @@
 		"caption": {
 			"type": "string",
 			"label": "Caption",
-			"default": "Project title, place, year.",
+			"maxLength": 300,
+			"default": "Corner House, garden elevation.",
 			"description": "Shown under the picture: what it shows, where and when.",
 			"group": "Media",
 			"sampleDefault": true,
@@ -160,14 +169,47 @@
 				"alt": ""
 			},
 			"description": "Optional. A closer view or a companion picture, hung smaller beside the first. Shown only with Picture last or Picture first.",
-			"group": "Media"
+			"group": "Media",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "media-start"
+					}
+				}
+			]
 		},
 		"detailCaption": {
 			"type": "string",
 			"label": "Second caption",
+			"maxLength": 300,
 			"default": "",
 			"description": "Shown under the second picture, with Picture last or Picture first.",
-			"group": "Media"
+			"group": "Media",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "media-start"
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -182,6 +224,83 @@
 		"detail",
 		"detailCaption"
 	],
+	"shownWhen": {
+		"primaryLabel": {
+			"parts": [
+				[
+					"root",
+					"measure",
+					"container",
+					"content",
+					"actions",
+					"action"
+				]
+			]
+		},
+		"secondaryLabel": {
+			"parts": [
+				[
+					"root",
+					"measure",
+					"container",
+					"content",
+					"actions",
+					"secondaryAction"
+				]
+			]
+		},
+		"captionTitle": {
+			"has": [
+				"image"
+			],
+			"parts": [
+				[
+					"root",
+					"measure",
+					"container",
+					"plate",
+					"label",
+					"captionTitle"
+				]
+			]
+		},
+		"caption": {
+			"has": [
+				"image"
+			],
+			"parts": [
+				[
+					"root",
+					"measure",
+					"container",
+					"plate",
+					"label",
+					"caption"
+				]
+			]
+		},
+		"detailCaption": {
+			"variant": {
+				"layout": [
+					"default",
+					"media-start"
+				]
+			},
+			"has": [
+				"detail",
+				"image"
+			],
+			"parts": [
+				[
+					"root",
+					"measure",
+					"container",
+					"plate",
+					"detailCaption"
+				]
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -190,132 +309,153 @@
 			"children": [
 				{
 					"kind": "element",
-					"id": "container",
+					"id": "measure",
 					"tag": "div",
 					"children": [
 						{
 							"kind": "element",
-							"id": "content",
+							"id": "container",
 							"tag": "div",
 							"children": [
 								{
-									"kind": "text",
-									"id": "eyebrow",
-									"tag": "p",
-									"text": {
-										"$prop": "eyebrow"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "heading",
-									"tag": {
-										"$prop": "headingLevel"
-									},
-									"text": {
-										"$prop": "heading"
-									},
-									"when": {
-										"$prop": "heading"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "lead",
-									"tag": "p",
-									"text": {
-										"$prop": "lead"
-									}
-								},
-								{
 									"kind": "element",
-									"id": "actions",
+									"id": "content",
 									"tag": "div",
 									"children": [
 										{
-											"kind": "link",
-											"id": "action",
-											"link": {
-												"$prop": "primaryLink"
-											},
-											"label": {
-												"$prop": "primaryLabel"
-											},
-											"appearance": "primary",
-											"when": {
-												"$prop": "primaryLabel"
-											}
-										},
-										{
-											"kind": "link",
-											"id": "secondaryAction",
-											"link": {
-												"$prop": "secondaryLink"
-											},
-											"label": {
-												"$prop": "secondaryLabel"
-											},
-											"appearance": "text",
-											"when": {
-												"$prop": "secondaryLabel"
-											}
-										}
-									]
-								}
-							]
-						},
-						{
-							"kind": "element",
-							"id": "figure",
-							"tag": "figure",
-							"children": [
-								{
-									"kind": "element",
-									"id": "label",
-									"tag": "figcaption",
-									"children": [
-										{
-											"kind": "link",
-											"id": "captionTitle",
-											"link": {
-												"$prop": "captionLink"
-											},
-											"label": {
-												"$prop": "captionTitle"
-											},
-											"appearance": "plain",
-											"when": {
-												"$prop": "captionTitle"
+											"kind": "text",
+											"id": "eyebrow",
+											"tag": "p",
+											"text": {
+												"$prop": "eyebrow"
 											}
 										},
 										{
 											"kind": "text",
-											"id": "caption",
-											"tag": "span",
+											"id": "heading",
+											"tag": {
+												"$prop": "headingLevel"
+											},
 											"text": {
-												"$prop": "caption"
+												"$prop": "heading"
 											},
 											"when": {
-												"$prop": "caption"
+												"$prop": "heading"
 											}
+										},
+										{
+											"kind": "text",
+											"id": "lead",
+											"tag": "p",
+											"text": {
+												"$prop": "lead"
+											}
+										},
+										{
+											"kind": "element",
+											"id": "actions",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "link",
+													"id": "action",
+													"link": {
+														"$prop": "primaryLink"
+													},
+													"label": {
+														"$prop": "primaryLabel"
+													},
+													"appearance": "primary",
+													"when": {
+														"$prop": "primaryLabel"
+													}
+												},
+												{
+													"kind": "link",
+													"id": "secondaryAction",
+													"link": {
+														"$prop": "secondaryLink"
+													},
+													"label": {
+														"$prop": "secondaryLabel"
+													},
+													"appearance": "text",
+													"when": {
+														"$prop": "secondaryLabel"
+													}
+												}
+											]
 										}
 									]
 								},
 								{
 									"kind": "element",
-									"id": "detailFigure",
+									"id": "plate",
 									"tag": "div",
-									"children": []
-								},
-								{
-									"kind": "text",
-									"id": "detailCaption",
-									"tag": "p",
-									"text": {
-										"$prop": "detailCaption"
-									},
+									"children": [
+										{
+											"kind": "element",
+											"id": "md-print",
+											"tag": "figure",
+											"children": [
+												{
+													"kind": "element",
+													"id": "label",
+													"tag": "figcaption",
+													"children": [
+														{
+															"kind": "link",
+															"id": "captionTitle",
+															"link": {
+																"$prop": "captionLink"
+															},
+															"label": {
+																"$prop": "captionTitle"
+															},
+															"appearance": "plain",
+															"when": {
+																"$prop": "captionTitle"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "caption",
+															"tag": "span",
+															"text": {
+																"$prop": "caption"
+															},
+															"when": {
+																"$prop": "caption"
+															}
+														}
+													]
+												}
+											]
+										},
+										{
+											"kind": "element",
+											"id": "md-detail",
+											"tag": "figure",
+											"children": [
+												{
+													"kind": "text",
+													"id": "detailCaption",
+													"tag": "figcaption",
+													"text": {
+														"$prop": "detailCaption"
+													},
+													"when": {
+														"$prop": "detailCaption"
+													}
+												}
+											],
+											"when": {
+												"$prop": "detail"
+											}
+										}
+									],
 									"when": {
-										"$prop": "detailCaption"
+										"$prop": "image"
 									}
 								}
 							]
@@ -336,11 +476,17 @@
 				"minHeight"
 			]
 		},
+		"measure": {
+			"nodeId": "measure",
+			"label": "Opening width",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
 		"container": {
 			"nodeId": "container",
-			"label": "Container",
+			"label": "Copy and picture",
 			"styleControls": [
-				"maxWidth",
 				"align"
 			],
 			"variables": {
@@ -348,7 +494,7 @@
 					"css": "--hero-split",
 					"kind": "number",
 					"label": "Copy width",
-					"description": "How many of twelve columns the copy takes beside the picture from tablet up. The picture takes the rest.",
+					"description": "How many of twelve columns the copy takes beside the picture on a wide screen. The picture takes the rest.",
 					"min": 3,
 					"max": 8,
 					"step": 1,
@@ -372,7 +518,7 @@
 					"css": "--hero-cover-panel",
 					"kind": "number",
 					"label": "Cover panel width",
-					"description": "How wide the words cut into the picture are, in rem, in the Cut into the picture layout from tablet up.",
+					"description": "Width of the text panel in rem for Cut into the picture. The panel leaves at least a third of the page for the photograph.",
 					"min": 18,
 					"max": 34,
 					"step": 1,

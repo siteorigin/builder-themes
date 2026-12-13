@@ -155,6 +155,7 @@ export const STONEWATER_KIT: SiteKit = siteKit(
     description: 'For a new-build residential development or property developer: it opens on the building with one home’s plan laid into it, then every home at one scale, with floorplans and labelled renderings, the masterplan, the location, a dated construction progress log and a brochure enquiry page.',
     siteTypes: ['business'],
     tags: ['property developer', 'new build', 'residential development', 'apartments', 'off-plan', 'floorplans', 'real estate', 'construction updates'],
+    sampleSiteName: 'Stonewater Residences',
     siteDescription: '{siteName} is a waterfront residential development. See the homes, the location and how building is going.',
     variation: 'slate',
     pages: [
@@ -349,7 +350,8 @@ export const STONEWATER_KIT: SiteKit = siteKit(
             { id: 'n2', title: 'Visit when you like', text: 'The sales suite is open Thursday to Sunday. An enquiry does not hold a home.' }
           ],
           optionalLabel: 'optional',
-          setupNote: 'Until it is, please call or email:',
+          setupNote: 'You can call or email us directly.',
+          privacyNotice: ['The sales team will use these details to answer your enquiry about Stonewater. Please leave financial details out of your message.'],
           fields: [
             { id: 'f4', label: 'I would like', name: 'request', type: 'select', required: true, placeholder: 'Choose one', hint: '', options: [{ id: 'r1', label: 'Current details of a home' }, { id: 'r2', label: 'The brochure' }, { id: 'r3', label: 'To talk to someone' }, { id: 'r4', label: 'Something else' }] },
             { id: 'f1', label: 'Home', name: 'home', type: 'select', required: false, placeholder: 'No home in mind yet', hint: '', options: [{ id: 'o1', label: 'Quay One' }, { id: 'o2', label: 'Quay Two' }, { id: 'o3', label: 'Terrace Three' }, { id: 'o4', label: 'Roof Four' }] },

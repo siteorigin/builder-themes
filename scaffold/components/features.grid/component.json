@@ -2,7 +2,7 @@
 	"componentId": "features.grid",
 	"contractVersion": 1,
 	"name": "Services grid",
-	"description": "A heading followed by repeatable cards, each with an icon or its own picture (a full-colour logo, app icon or thumbnail), a title, description and optional link. Use for services, features, benefits or products.",
+	"description": "Services and benefits in open columns, ruled rows or beside a pinned heading. Use icons, a shared photo crop, small logos or type on its own.",
 	"category": "content",
 	"tags": [
 		"services",
@@ -18,13 +18,15 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
 			"default": "A heading for this section",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 180
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -63,7 +65,8 @@
 			"label": "Supporting text",
 			"default": "A sentence or two that introduces this section and says who it is for.",
 			"multiline": true,
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 520
 		},
 		"items": {
 			"type": "list",
@@ -82,25 +85,29 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"description": "A full-colour logo, app icon or thumbnail shown in place of the icon. A picture of a photo’s shape runs across the card; a logo, icon or wordmark shows as a mark."
+					"description": "A photograph normally fills the column. Choose Small marks for logos or artwork that should keep its whole shape."
 				},
 				"title": {
 					"type": "string",
 					"label": "Title",
 					"default": "Service",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 150
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
 					"default": "Describe what this service includes and who it is for.",
 					"multiline": true,
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 600
 				},
 				"linkLabel": {
 					"type": "string",
 					"label": "Link label",
-					"default": ""
+					"default": "",
+					"maxLength": 80,
+					"description": "Name the page or action. The link appears once it has a label and destination."
 				},
 				"link": {
 					"type": "link",
@@ -206,6 +213,104 @@
 			"max": 12,
 			"titleField": "title",
 			"sampleDefault": true
+		},
+		"visual": {
+			"type": "enum",
+			"label": "Card pictures",
+			"default": "default",
+			"options": [
+				{
+					"value": "default",
+					"label": "Picture or icon"
+				},
+				{
+					"value": "pictures",
+					"label": "Pictures only"
+				},
+				{
+					"value": "marks",
+					"label": "Small marks"
+				},
+				{
+					"value": "icons",
+					"label": "Icons only"
+				},
+				{
+					"value": "none",
+					"label": "Text only"
+				}
+			],
+			"description": "Picture or icon uses the icon wherever a picture is missing. Small marks fit the whole picture at a common height."
+		},
+		"imageShape": {
+			"type": "enum",
+			"label": "Picture shape",
+			"default": "default",
+			"options": [
+				{
+					"value": "default",
+					"label": "Landscape 4∶3"
+				},
+				{
+					"value": "wide",
+					"label": "Wide 16∶9"
+				},
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "portrait",
+					"label": "Portrait 4∶5"
+				}
+			],
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "visual",
+						"equals": "default"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"prop": "visual",
+						"equals": "pictures"
+					}
+				}
+			],
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "ledger"
+					},
+					"value": "square"
+				},
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "four-columns"
+					},
+					"value": "square"
+				}
+			]
+		},
+		"linkStyle": {
+			"type": "enum",
+			"label": "Action style",
+			"default": "text",
+			"options": [
+				{
+					"value": "text",
+					"label": "Text with arrow"
+				},
+				{
+					"value": "secondary",
+					"label": "Outline button"
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -307,7 +412,7 @@
 										},
 										{
 											"kind": "link",
-											"id": "md-link",
+											"id": "cardLink",
 											"link": {
 												"$item": "link"
 											},
@@ -350,7 +455,7 @@
 					"css": "--features-split",
 					"kind": "number",
 					"label": "Heading width",
-					"description": "How many of twelve columns the pinned heading takes beside the cards in the Heading pinned beside cards layout, from tablet up; the cards take the rest.",
+					"description": "Width out of twelve columns for a pinned heading or the start of a ruled row. A single service also uses these proportions.",
 					"min": 3,
 					"max": 7,
 					"step": 1,
@@ -493,7 +598,12 @@
 			"nodeId": "cardImage",
 			"label": "Card picture",
 			"styleControls": [
-				"height"
+				"aspectRatio",
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			],
 			"list": "items"
 		},
@@ -506,6 +616,23 @@
 				"width",
 				"height"
 			]
+		},
+		"cardFrame": {
+			"nodeId": "cardFrame",
+			"label": "Card picture frame",
+			"styleControls": [
+				"radius"
+			],
+			"list": "items"
+		},
+		"cardLink": {
+			"nodeId": "cardLink",
+			"label": "Card action",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
 		}
 	},
 	"handles": [
@@ -568,6 +695,9 @@
 				"sticky-split": {
 					"label": "Heading pinned beside cards",
 					"fullListingOnly": true
+				},
+				"ledger": {
+					"label": "Ruled list"
 				}
 			}
 		}

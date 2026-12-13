@@ -2,7 +2,7 @@
 	"componentId": "media.audio",
 	"contractVersion": 1,
 	"name": "Audio player",
-	"description": "One recording in the browser’s own audio player, labelled with its title and show, with its transcript beside it as an open-and-close text and an optional download link. Choose an MP3, M4A, Ogg, Opus or WAV recording from Assets, or paste the address of one. With no recording there is no player: the title and transcript stand on their own. Use for a podcast episode, a reading, a sermon or a pronunciation sample.",
+	"description": "A labelled recording with artwork, an optional transcript and a download for library audio. If the recording is missing, the transcript opens for reading. Set the introduction beside or above the player.",
 	"category": "media",
 	"tags": [
 		"audio",
@@ -26,13 +26,14 @@
 	"properties": {
 		"eyebrow": {
 			"type": "string",
-			"label": "Eyebrow",
-			"default": ""
+			"label": "Kicker",
+			"default": "",
+			"maxLength": 96
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Listen"
+			"default": "From the show"
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -68,14 +69,14 @@
 		},
 		"lead": {
 			"type": "string",
-			"label": "Supporting text",
+			"label": "Deck",
 			"default": "",
 			"multiline": true
 		},
 		"title": {
 			"type": "string",
 			"label": "Title",
-			"default": "Episode 12: The notebook that outlived its owner",
+			"default": "6. The notebook that outlived three apps",
 			"maxLength": 200,
 			"description": "What the recording is, such as an episode’s or a song’s title. Screen readers name the player with it.",
 			"sampleDefault": true
@@ -88,6 +89,35 @@
 			"description": "Who made it, or a line about it, such as the show’s or the album’s name.",
 			"sampleDefault": true
 		},
+		"artwork": {
+			"type": "image",
+			"label": "Recording artwork",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"description": "Episode art, an album sleeve or a book cover. Leave empty for a type-only caption."
+		},
+		"artworkShape": {
+			"type": "enum",
+			"label": "Artwork shape",
+			"default": "square",
+			"options": [
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "book",
+					"label": "Book cover (2:3)"
+				},
+				{
+					"value": "original",
+					"label": "Original proportions"
+				}
+			],
+			"group": "Media"
+		},
 		"audio": {
 			"type": "audio",
 			"label": "Recording",
@@ -95,6 +125,13 @@
 				"url": ""
 			},
 			"description": "A recording from Assets (MP3, M4A, Ogg, Opus or WAV), or the https:// address of one on the web. The player loads only its length until a visitor presses Play."
+		},
+		"unavailableLabel": {
+			"type": "string",
+			"label": "Recording unavailable",
+			"default": "This recording could not be loaded.",
+			"group": "Labels",
+			"maxLength": 130
 		},
 		"transcript": {
 			"type": "richtext",
@@ -104,7 +141,11 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "Host: This week we start with a single notebook, found in a drawer, and the walks it records. Nothing in it was written to be read by anyone else."
+							"text": "Ellis Marlow",
+							"strong": true
+						},
+						{
+							"text": " — What is the first thing you write in a new notebook?"
 						}
 					]
 				},
@@ -112,13 +153,17 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "Guest: That is what I liked about it. Every page is a street, a date and a few lines about what was there."
+							"text": "Ada Renner",
+							"strong": true
+						},
+						{
+							"text": " — The date, and a sentence about why I started it. Not a plan, just a sentence."
 						}
 					]
 				}
 			],
 			"codeForm": "blocks",
-			"description": "What is said in the recording, for visitors who can’t listen or would rather read. It opens under the player; with no recording it is open to begin with.",
+			"description": "What visitors hear, in reading order. Include speakers and meaningful sounds.",
 			"sampleDefault": true
 		},
 		"transcriptLabel": {
@@ -126,6 +171,27 @@
 			"label": "Transcript button",
 			"default": "Transcript",
 			"maxLength": 60
+		},
+		"transcriptDisplay": {
+			"type": "enum",
+			"label": "Transcript on arrival",
+			"default": "auto",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Open without audio"
+				},
+				{
+					"value": "open",
+					"label": "Open"
+				},
+				{
+					"value": "closed",
+					"label": "Closed"
+				}
+			],
+			"group": "Layout",
+			"description": "A failed recording always opens the transcript. Readers can close or reopen it."
 		},
 		"showDownload": {
 			"type": "boolean",
@@ -137,7 +203,16 @@
 			"type": "string",
 			"label": "Download link",
 			"default": "Download",
-			"maxLength": 60
+			"maxLength": 60,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showDownload",
+						"equals": true
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -145,7 +220,9 @@
 		"heading",
 		"lead",
 		"artist",
-		"transcript"
+		"transcript",
+		"title",
+		"artwork"
 	],
 	"parts": {
 		"root": {
@@ -202,7 +279,7 @@
 		},
 		"eyebrow": {
 			"nodeId": "eyebrow",
-			"label": "Eyebrow",
+			"label": "Kicker",
 			"styleControls": [
 				"textStyle",
 				"color"
@@ -219,7 +296,7 @@
 		},
 		"lead": {
 			"nodeId": "lead",
-			"label": "Lead",
+			"label": "Deck",
 			"styleControls": [
 				"textStyle",
 				"color",
@@ -294,6 +371,26 @@
 				"paddingInline",
 				"minHeight"
 			]
+		},
+		"artwork": {
+			"nodeId": "artwork",
+			"label": "Recording artwork",
+			"styleControls": [
+				"aspectRatio",
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			]
+		},
+		"warning": {
+			"nodeId": "warning",
+			"label": "Recording unavailable",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"fullListingOnly": true,
@@ -327,6 +424,276 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "rail",
+			"options": {
+				"rail": {
+					"label": "Introduction beside"
+				},
+				"stack": {
+					"label": "Reading column"
+				}
+			}
 		}
+	},
+	"shownWhen": {
+		"transcriptLabel": {
+			"has": [
+				"transcript"
+			]
+		}
+	},
+	"clippedPictures": [
+		"artwork"
+	],
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"audio",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"audio__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"audio__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"audio__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"audio__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"audio__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "figure",
+						"classes": [
+							"audio__recording"
+						],
+						"part": "card",
+						"children": [
+							{
+								"tag": "figcaption",
+								"classes": [
+									"audio__caption"
+								],
+								"part": "recordingCaption",
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"audio__credits"
+										],
+										"children": [
+											{
+												"tag": "p",
+												"classes": [
+													"audio__title"
+												],
+												"part": "title",
+												"rules": {
+													"base": {
+														"textStyle": "text.h3"
+													}
+												},
+												"text": {
+													"prop": "title"
+												}
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"audio__artist"
+												],
+												"part": "artist",
+												"rules": {
+													"base": {
+														"textStyle": "text.small",
+														"color": {
+															"token": "color.muted"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.on-inverse"
+														}
+													}
+												},
+												"text": {
+													"prop": "artist"
+												}
+											}
+										]
+									}
+								]
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"audio__warning"
+								],
+								"part": "warning",
+								"rules": {
+									"base": {
+										"textStyle": "text.small"
+									}
+								},
+								"text": {
+									"prop": "unavailableLabel"
+								}
+							},
+							{
+								"tag": "details",
+								"classes": [
+									"audio__transcript"
+								],
+								"children": [
+									{
+										"tag": "summary",
+										"classes": [
+											"audio__summary"
+										],
+										"part": "transcriptLabel",
+										"rules": {
+											"base": {
+												"textStyle": "text.button",
+												"color": {
+													"token": "color.brand"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												}
+											}
+										},
+										"children": [
+											{
+												"tag": "span",
+												"classes": [
+													"audio__label"
+												],
+												"text": {
+													"prop": "transcriptLabel"
+												}
+											}
+										]
+									},
+									{
+										"tag": "div",
+										"classes": [
+											"audio__transcript-text"
+										],
+										"part": "transcript",
+										"rules": {
+											"base": {
+												"textStyle": "text.body"
+											}
+										},
+										"text": {
+											"prop": "transcript",
+											"rich": true
+										}
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }

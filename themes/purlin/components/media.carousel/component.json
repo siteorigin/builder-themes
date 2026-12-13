@@ -2,7 +2,7 @@
 	"componentId": "media.carousel",
 	"contractVersion": 1,
 	"name": "Carousel",
-	"description": "Images with optional captions in a row that scrolls sideways a slide at a time, by swiping or with Previous and Next buttons. Each slide can link to a page, such as a case study. Shows one, two or three slides at once on a desktop. Use for a portfolio, a product tour or the photos of one project.",
+	"description": "A strip of one, two or three pictures at a time. Number the slides, choose the shape and link each one to a job. Visitors move at their own pace.",
 	"category": "media",
 	"tags": [
 		"carousel",
@@ -23,12 +23,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 90
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": ""
+			"default": "",
+			"maxLength": 180
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -60,13 +62,14 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+			"description": "Choose Heading 1 for the page title. It uses the larger title style. Other levels keep the section style and set the order for screen readers."
 		},
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
 			"default": "",
-			"multiline": true
+			"multiline": true,
+			"maxLength": 440
 		},
 		"slides": {
 			"type": "list",
@@ -84,7 +87,8 @@
 				"caption": {
 					"type": "string",
 					"label": "Caption",
-					"default": ""
+					"default": "",
+					"maxLength": 400
 				},
 				"link": {
 					"type": "link",
@@ -98,11 +102,28 @@
 			"default": [],
 			"max": 24,
 			"titleField": "caption"
+		},
+		"showWhole": {
+			"type": "boolean",
+			"label": "Fit whole pictures",
+			"default": false,
+			"group": "Pictures",
+			"description": "Keep the whole photo, including tall or unusually wide images, inside the chosen shape."
+		},
+		"numbered": {
+			"type": "boolean",
+			"label": "Number the pictures",
+			"default": false,
+			"group": "Pictures",
+			"description": "Show a two-digit number beside each caption. Missing pictures do not interrupt the count."
 		}
 	},
 	"copyFields": [
 		"eyebrow",
-		"lead"
+		"heading",
+		"lead",
+		"slides.image",
+		"slides.caption"
 	],
 	"outline": {
 		"root": {
@@ -111,64 +132,85 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "md-track",
-					"tag": "ul",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-slides",
-							"list": "slides",
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "element",
-									"id": "md-item",
-									"tag": "li",
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "md-track",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-slides",
+									"list": "slides",
 									"children": [
 										{
 											"kind": "element",
-											"id": "slide",
-											"tag": "div",
-											"link": {
-												"$item": "link"
-											},
+											"id": "md-item",
+											"tag": "li",
 											"children": [
 												{
-													"kind": "text",
-													"id": "caption",
-													"tag": "figcaption",
-													"text": {
-														"$item": "caption"
-													}
+													"kind": "element",
+													"id": "slide",
+													"tag": "div",
+													"link": {
+														"$item": "link"
+													},
+													"children": [
+														{
+															"kind": "element",
+															"id": "figure",
+															"tag": "figure",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "caption",
+																	"tag": "figcaption",
+																	"text": {
+																		"$item": "caption"
+																	}
+																}
+															]
+														}
+													]
 												}
 											]
 										}
@@ -267,14 +309,16 @@
 				"transition",
 				"transitionDuration",
 				"transitionEasing"
-			]
+			],
+			"list": "slides"
 		},
 		"figure": {
 			"nodeId": "figure",
 			"label": "Slide and caption",
 			"styleControls": [
 				"rowGap"
-			]
+			],
+			"list": "slides"
 		},
 		"image": {
 			"nodeId": "image",
@@ -295,6 +339,15 @@
 			"styleControls": [
 				"textStyle",
 				"color"
+			],
+			"list": "slides"
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"color",
+				"textStyle"
 			]
 		}
 	},
@@ -330,6 +383,28 @@
 					"label": "One at a time"
 				}
 			}
+		},
+		"shape": {
+			"label": "Picture shape",
+			"prop": "variant_shape",
+			"default": "landscape",
+			"options": {
+				"landscape": {
+					"label": "Landscape (3 to 2)"
+				},
+				"square": {
+					"label": "Square"
+				},
+				"portrait": {
+					"label": "Portrait (4 to 5)"
+				},
+				"wide": {
+					"label": "Wide (16 to 9)"
+				}
+			}
 		}
-	}
+	},
+	"clippedPictures": [
+		"image"
+	]
 }

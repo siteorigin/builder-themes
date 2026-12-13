@@ -1,31 +1,8 @@
 <script>
 	/**
-	 * A ruled table: an eyebrow, a serif heading and a sentence, then the table under a one-pixel ink rule with a hairline
-	 * under each row, its figures in tabular numerals and its row headings in the serif, and a notes line beneath for
-	 * the disclaimer a table of investments or fees needs.
-	 *
-	 * One column can show a level: name it (its heading, as written) and the words for one, two and three steps
-	 * ("Lower, Medium, Higher"), and each cell holding one of those words draws that many filled bars before it. The
-	 * word stays, so the bars are never the only signal; a cell with another word shows only its word. The runtime Table
-	 * draws the table (scopes, a scrolling region named by the caption or heading, print); the level is marked on the
-	 * cell's own words (one step emphasised, two strong, three both), which this component sets back to plain type.
-	 *
-	 * On phones a table scrolls sideways, or, with "Rows", each row becomes a ruled entry: its first cell as the title,
-	 * then each other column's name above its value (the level with its bars), the caption and note kept. When the last
-	 * column is aligned to the end (an amount), its value stands at the end of the title's line, as on a printed bill. Only one of the
-	 * two is shown at a time, so a screen reader meets the table once.
-	 *
-	 * A charge made in parts can be drawn as steps: each part a band across the page, as long as its amount is beside the
-	 * largest, with its rate very large; the totals follow under them.
-	 *
-	 * A comparison of two (a name and two columns) can be drawn as two facing sheets, a pale one and a taller deep one,
-	 * the same point answered on each, the first answer in display type since it is the one that decides. The sheets
-	 * stay side by side on a phone, with each point's name over its pair.
-	 *
-	 * A short table (a worked example of a fee, a few rows and an amount) can keep to the reading width, so each amount
-	 * sits a glance from its row's name rather than across the page. A group heading ("In all") stands over the rows
-	 * after it on an ink rule, like the column headings, so a bill's totals read apart from its lines. With no caption,
-	 * the heading names the table for a screen reader.
+	 * A ruled table with optional level marks. Narrow pages can read it as entries.
+	 * A pair of answers can face each other on two sheets. A fee schedule can show
+	 * the relative sizes of the charges in bands, followed by the written totals.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoTable from '../runtime/Table.svelte';
@@ -35,17 +12,22 @@
 		eyebrow = '',
 		heading = 'Three portfolios, three levels of risk',
 		headingLevel = 'h2',
-		lead = 'Each is a long-term mix of shares and bonds. We recommend one only once we understand your plans and how you would feel if its value fell.',
+		lead = 'These examples show how three portfolios differ in their mix of shares and bonds.',
 		caption = '',
 		table,
 		rowHeaders = true,
 		totals = false,
 		levelColumn = 'Risk',
 		levelWords = 'Lower, Medium, Higher',
-		note = 'The value of investments can fall as well as rise, and you may get back less than you put in. The ranges are a guide, not a promise.',
+		note = 'These are illustrations. The value of investments can fall as well as rise.',
 		variant_tone = 'default',
-		variant_narrow = 'scroll',
+		variant_narrow = 'rows',
 		variant_measure = 'full',
+		variant_density = 'default',
+		firstAnswer = true,
+		noteLabel = '',
+		emptyText = '',
+		so_editing,
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -55,70 +37,86 @@
 	} = $props();
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	const asRows = $derived((variant_narrow === 'rows' || variant_narrow === 'brief'));
-	/** A word or two, which the facing sheets can set very large. */
-	const isShort = (cell) => Array.isArray(cell) && cell.map((part) => part?.text ?? '').join('').trim().length <= 10;
-	/** Two facing sheets: only for a comparison of two, so a table of any other shape stays a table. */
-	const facing = $derived(variant_measure === 'facing' && columns.length === 3 && rowList.length > 0 && !rowList.some((row) => row?.groupColumnId));
-	/** The table's name for a screen reader: its caption, else the section's heading (then not shown twice). */
-	const captionFromHeading = $derived(!has(caption) && has(heading));
-
-	const fold = (value) => (typeof value === 'string' ? value.trim().toLowerCase() : '');
-	const steps = $derived(
-		(typeof levelWords === 'string' ? levelWords : '')
-			.split(',')
-			.map(fold)
-			.filter(Boolean)
-			.slice(0, 3)
-	);
 	const columns = $derived(Array.isArray(table?.columns) ? table.columns : []);
-	/** The level column's place, counted from one; levels are drawn in the first eight columns. */
-	const levelAt = $derived(has(levelColumn) && steps.length ? columns.findIndex((column) => fold(column?.label) === fold(levelColumn)) + 1 : 0);
-	const words = (cell) => (Array.isArray(cell) ? cell.map((span) => (typeof span?.text === 'string' ? span.text : '')).join('') : typeof cell === 'string' || typeof cell === 'number' ? String(cell) : '');
-	/** The steps: only where the last column holds amounts. */
-	const stepped = $derived(variant_measure === 'steps' && amountColumn !== null && rowList.length > 0);
-	/** An amount's number, whichever of "," and "." its thousands are parted by; 0 for one written in words. */
-	const numberOf = (cell) => {
-		const found = words(cell).match(/\d[\d.,\s]*/)?.[0].replace(/\s/g, '').replace(/[.,]$/, '') ?? '';
-		return Number(found.replace(/[.,](?=\d{3}(\D|$))/g, '').replace(',', '.')) || 0;
-	};
-	/** A part's length beside the longest part; every part is full length when any amount is written in words. */
-	const parts = $derived(stepped ? segments.slice(0, totalsFrom >= 0 ? -1 : undefined).flatMap((run) => run.rows.map(({ row }) => numberOf(row.cells?.[amountColumn.id]))) : []);
-	const shareOf = (row) => (parts.every((amount) => amount > 0) ? numberOf(row.cells?.[amountColumn.id]) / Math.max(...parts) : 1);
-	/** A cell's spans, for the phone's rows: a plain string or number reads as its words. */
-	const spansOf = (cell) => (Array.isArray(cell) ? cell : typeof cell === 'string' || typeof cell === 'number' ? [{ text: String(cell) }] : []);
-	const labelOf = (column) => (typeof column?.label === 'string' ? column.label : words(column?.label));
-	/** A level cell's step, counted from one, or 0 when the cell holds another word. */
-	const stepOf = (cell, at) => (at === levelAt ? steps.indexOf(fold(words(cell).trim())) + 1 : 0);
 	const rowList = $derived(Array.isArray(table?.rows) ? table.rows : []);
-	/** An amount column (the last, aligned to the end) is read on the title's line in the phone's rows. */
-	const amountColumn = $derived(columns.length > 1 && columns.at(-1)?.align === 'end' && levelAt !== columns.length ? columns.at(-1) : null);
-	const pairColumns = $derived(amountColumn ? columns.slice(1, -1) : columns.slice(1));
-	/** The phone's rows in runs: those before any group heading, then each group's heading with its own rows, a list named by it. */
+	const populated = $derived(columns.length > 0 && rowList.length > 0);
+	const empty = $derived(!hasIntro && !populated && !has(emptyText) && !has(note) && !so_editing);
+	const asRows = $derived(variant_narrow === 'rows' || variant_narrow === 'brief');
+	const captionFromHeading = $derived(!has(caption) && has(heading));
+	const words = (cell) => Array.isArray(cell) ? cell.map((part) => part?.text ?? '').join('') : String(cell ?? '');
+	const labelOf = (column) => words(column?.label);
+	const spansOf = (cell) => Array.isArray(cell) ? cell : [{ text: words(cell) }];
+	const isShort = (cell) => words(cell).trim().length <= 10;
+	const figures = (cell) => /\p{Nd}/u.test(words(cell)) && !/\p{L}/u.test(words(cell));
+	const fold = (value) => words(value).trim().toLowerCase();
+
+	// Respect the editor's formatting. Only unformatted, unlinked values can use
+	// the table helper's three emphasis combinations as hooks for the level bars.
+	const steps = $derived(words(levelWords).split(/[,،，、]/).map(fold).slice(0, 3));
+	const levelAt = $derived.by(() => {
+		if (!has(levelColumn) || !steps.every(Boolean) || new Set(steps).size !== steps.length) return 0;
+		const matches = columns.filter((column) => fold(column.label) === fold(levelColumn));
+		if (matches.length !== 1) return 0;
+		const column = matches[0];
+		if (rowList.some((row) => spansOf(row.cells?.[column.id]).some((part) => part.link || part.strong || part.em))) return 0;
+		return columns.indexOf(column) + 1;
+	});
+	const stepOf = (cell, at) => at === levelAt ? steps.indexOf(fold(cell)) + 1 : 0;
+	const shown = $derived.by(() => {
+		if (!levelAt) return table;
+		const id = columns[levelAt - 1].id;
+		return {
+			...table,
+			rows: rowList.map((row) => {
+				const text = words(row.cells?.[id]).trim();
+				const step = stepOf(text, levelAt);
+				if (!step || row.groupColumnId) return row;
+				return { ...row, cells: { ...row.cells, [id]: [{ text, em: step !== 2, strong: step > 1 }] } };
+			})
+		};
+	});
+
+	// A row with another cell filled in is data, even if a group heading was left on it.
+	const groupOf = (row) => row.groupColumnId && columns.some((column) => column.id === row.groupColumnId)
+		&& !columns.some((column) => column.id !== row.groupColumnId && words(row.cells?.[column.id]).trim());
 	const segments = $derived.by(() => {
-		const runs = [{ key: 'rows', head: null, rows: [] }];
+		const runs = [{ key: 'start', head: null, rows: [] }];
 		rowList.forEach((row, r) => {
-			if (row?.groupColumnId) runs.push({ key: row.id, head: words(row.cells?.[row.groupColumnId]), rows: [] });
+			if (groupOf(row)) runs.push({ key: `group-${row.id}`, head: row.cells?.[row.groupColumnId] ?? [], rows: [] });
 			else runs.at(-1).rows.push({ row, r });
 		});
 		return runs;
 	});
-	/** With "totals", the rows under the last group heading ("In all") are the bill's totals: their amounts stand out. */
-	const totalsFrom = $derived(totals ? rowList.findLastIndex((row) => row?.groupColumnId) : -1);
-	/** The table as given, with each level cell's word marked by its step. */
-	const shown = $derived.by(() => {
-		if (levelAt < 1 || levelAt > 8 || !Array.isArray(table?.rows)) return table;
-		const id = columns[levelAt - 1].id;
-		return {
-			...table,
-			rows: table.rows.map((row) => {
-				const text = words(row?.cells?.[id]).trim();
-				const step = steps.indexOf(fold(text));
-				if (step < 0) return row;
-				return { ...row, cells: { ...row.cells, [id]: [{ text, em: step !== 1, strong: step > 0 }] } };
-			})
-		};
-	});
+	const totalsFrom = $derived(totals ? rowList.findLastIndex(groupOf) : -1);
+	const facing = $derived(variant_measure === 'facing' && columns.length === 3 && populated && segments.length === 1);
+	const amountColumn = $derived(columns.length > 1 && columns.at(-1)?.align === 'end' && levelAt !== columns.length ? columns.at(-1) : null);
+	const pairColumns = $derived(amountColumn ? columns.slice(1, -1) : columns.slice(1));
+
+	// Only scale comparable, positive amounts. A range, a credit or a mix of
+	// currencies stays a table. Accept both decimal conventions and Arabic digits.
+	const money = (cell) => {
+		const value = words(cell).trim().replace(/[٠-٩۰-۹]/g, (digit) => String(digit.charCodeAt(0) % 16))
+			.replaceAll('٬', ',').replaceAll('٫', '.');
+		const match = /^(\p{Sc}|[A-Z]{3})?\s*(\d[\d.,\s]*)\s*(\p{Sc}|[A-Z]{3})?$/u.exec(value);
+		if (!match || (match[1] && match[3])) return null;
+		const digits = match[2].trim();
+		if (!/^(?:\d+|\d{1,3}([.,\s])\d{3}(?:\1\d{3})*)(?:[.,]\d{1,2})?$/.test(digits)) return null;
+		if (/([.,])\d{3}\1\d{1,2}$/.test(digits)) return null;
+		const amount = Number(digits.replace(/[.,\s](?=\d{3}(\D|$))/g, '').replace(',', '.'));
+		return Number.isFinite(amount) && amount > 0 ? { amount, unit: match[1] ?? match[3] ?? '' } : null;
+	};
+	const parts = $derived(variant_measure === 'steps' && amountColumn
+		? segments.slice(0, totalsFrom >= 0 ? -1 : undefined).flatMap((run) => run.rows.map(({ row }) => money(row.cells?.[amountColumn.id])))
+		: []);
+	const stepped = $derived(
+		parts.length > 0 && parts.every((part) => part && part.unit === parts[0].unit)
+			&& !segments.some((run) => run.head && !run.rows.length)
+	);
+	const peak = $derived(stepped ? Math.max(...parts.map((part) => part.amount)) : 0);
+	const shareOf = (row) => money(row.cells?.[amountColumn.id]).amount / peak;
+	const smallBands = $derived(stepped && parts.some((part) => part.amount < peak * 0.38));
+
+
 	// A cell's spans in runs, as the table draws them: the words of one link stay one link, however they are marked.
 	const sameLink = (a, b) => !!a && !!b && JSON.stringify(a) === JSON.stringify(b);
 	const linkRuns = (list) => {
@@ -132,48 +130,73 @@
 	};
 </script>
 
-{#snippet marked(span)}{#if span?.strong && span?.em}<strong><em>{span.text}</em></strong>{:else if span?.strong}<strong>{span.text}</strong>{:else if span?.em}<em>{span.text}</em>{:else}{span?.text ?? ''}{/if}{/snippet}
-{#snippet spans(cell)}{#each linkRuns(spansOf(cell)) as run, k (k)}{#if run.link}<SoLink link={run.link} appearance="link">{#each run.spans as span, j (j)}{@render marked(span)}{/each}</SoLink>{:else}{#each run.spans as span, j (j)}{@render marked(span)}{/each}{/if}{/each}{/snippet}
+{#snippet marked(span)}
+	{#if span?.strong && span?.em}<strong><em>{span.text}</em></strong>{:else if span?.strong}<strong>{span.text}</strong>{:else if span?.em}<em>{span.text}</em>{:else}{span?.text ?? ''}{/if}
+{/snippet}
+
+{#snippet spans(cell)}
+	{@const runs = linkRuns(spansOf(cell))}
+	<bdi dir={figures(cell) ? 'ltr' : 'auto'}>{#each runs as run, k (k)}{#if run.link}<SoLink link={run.link} class={runs.length === 1 ? 'data-table__link' : ''} appearance="link">{#each run.spans as span, j (j)}{@render marked(span)}{/each}</SoLink>{:else}{#each run.spans as span, j (j)}{@render marked(span)}{/each}{/if}{/each}</bdi>
+{/snippet}
 
 {#snippet entry(row, r)}
+	{@const first = row.cells?.[columns[0].id]}
+	{@const firstStep = stepOf(first, 1)}
 	{@const amount = amountColumn ? row.cells?.[amountColumn.id] : undefined}
+	{@const level = levelAt > 1 ? columns[levelAt - 1] : null}
+	{@const marker = level && stepOf(row.cells?.[level.id], levelAt)}
+	{@const beside = variant_narrow === 'brief' && marker && !words(amount).trim()}
+	{@const pairs = pairColumns.filter((column) => !(beside && column === level) && words(row.cells?.[column.id]).trim())}
 	<li class={['data-table__entry', totalsFrom >= 0 && r > totalsFrom && 'data-table__entry--total']}>
-		<div class="data-table__entry-head">
-			<p class="data-table__entry-title">{#if !rowHeaders}<span class="so-visually-hidden">{labelOf(columns[0])}: </span>{/if}{@render spans(row.cells?.[columns[0].id])}</p>
-			{#if amountColumn && words(amount).trim()}
-				<p class="data-table__entry-amount"><span class="so-visually-hidden">{labelOf(amountColumn)}: </span>{@render spans(amount)}</p>
-			{/if}
-		</div>
-		{#if pairColumns.length}<dl class="data-table__pairs">
-			{#each pairColumns as column, c (column.id)}
-				{@const cell = row.cells?.[column.id]}
-				{@const step = stepOf(cell, c + 2)}
-				{#if words(cell).trim()}
+		{#if words(first).trim() || words(amount).trim() || beside}
+			<div class="data-table__entry-head">
+				<p class={['data-table__entry-title', firstStep && 'data-table__level', firstStep && `data-table__level--${firstStep}`, so_o?.entryTitle]}>
+					{#if !rowHeaders}<span class="so-visually-hidden">{labelOf(columns[0])} </span>{/if}{@render spans(first)}
+				</p>
+				{#if amountColumn && words(amount).trim()}
+					<p class={['data-table__entry-amount', so_o?.entryAmount]}>
+						<span class="so-visually-hidden">{labelOf(amountColumn)} </span>{@render spans(amount)}
+					</p>
+				{:else if beside}
+					<p class={['data-table__entry-amount', 'data-table__level', `data-table__level--${marker}`]}>
+						<span class="so-visually-hidden">{labelOf(level)} </span>{@render spans(row.cells[level.id])}
+					</p>
+				{/if}
+			</div>
+		{/if}
+		{#if pairs.length}
+			<dl class="data-table__pairs">
+				{#each pairs as column (column.id)}
+					{@const cell = row.cells[column.id]}
+					{@const step = stepOf(cell, columns.indexOf(column) + 1)}
 					<div class="data-table__pair">
 						<dt class="data-table__key">{labelOf(column)}</dt>
-						{#if step > 0}<dd class={['data-table__value', 'data-table__level', `data-table__level--${step}`]}>{words(cell).trim()}</dd>
-						{:else}<dd class="data-table__value">{@render spans(cell)}</dd>{/if}
+						<dd class={['data-table__value', step && 'data-table__level', step && `data-table__level--${step}`]}>{@render spans(cell)}</dd>
 					</div>
-				{/if}
-			{/each}
-		</dl>{/if}
+				{/each}
+			</dl>
+		{/if}
 	</li>
 {/snippet}
 
 <section
 	class={[
 		'data-table',
-		'so-section',
+		!empty && 'so-section',
+		variant_density === 'compact' && 'data-table--compact',
+		firstAnswer && 'data-table--emphasis',
+		smallBands && 'data-table--small-bands',
 		`data-table--tone-${variant_tone}`,
-		`data-table--narrow-${asRows && columns.length && rowList.length ? 'rows' : 'scroll'}`,
+		`data-table--narrow-${asRows && populated ? 'rows' : 'scroll'}`,
 		`data-table--measure-${(variant_measure === 'facing' && !facing) || (variant_measure === 'steps' && !stepped) ? 'full' : variant_measure}`,
 		variant_narrow === 'brief' && 'data-table--brief',
 		captionFromHeading && 'data-table--caption-from-heading',
 		totalsFrom >= 0 && 'data-table--totals',
-		levelAt > 0 && levelAt <= 8 && `data-table--level-${levelAt}`,
+		levelAt > 0 && `data-table--level-${levelAt}`,
 		so_o?.root,
 		className
 	]}
+	hidden={empty}
 	id={so_id}
 	data-appear={so_appear}
 	data-appear-stagger={so_stagger}
@@ -181,93 +204,110 @@
 	<div class={['data-table__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['data-table__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="data-table__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['data-table__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['data-table__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['data-table__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<div class="data-table__body">
-			{#if !facing && !stepped}<div class="data-table__table">
-				<SoTable
-					table={shown}
-					caption={captionFromHeading ? heading.trim() : caption}
-					label={has(heading) ? heading.trim() : ''}
-					{rowHeaders}
-					class="data-table__scroll"
-					columnHeadClass={so_o?.columnHead}
-					rowHeadClass={so_o?.rowHead}
-					cellClass={so_o?.cell}
-				/>
-			</div>{/if}
-			{#if facing}
-				<div class="data-table__facing">
-					{#if has(caption)}<p class="data-table__rows-caption">{caption}</p>{/if}
-					<!-- The sheets' titles: each value's own term says the same to a screen reader, so they are drawn only. -->
-					<div class="data-table__sides" aria-hidden="true">
-						<p class="data-table__side">{labelOf(columns[1])}</p>
-						<p class="data-table__side data-table__side--deep">{labelOf(columns[2])}</p>
+		{#if populated || so_editing || has(emptyText) || has(note)}
+			<div class={['data-table__body', so_o?.body]}>
+				{#if !populated && !so_editing}
+					{#if has(emptyText)}
+						<p data-so-text={so_text?.('emptyText')} class={['data-table__empty', so_o?.message]}>{emptyText}</p>
+					{/if}
+				{:else if !facing && !stepped}
+					<div class="data-table__table">
+						<SoTable
+							table={shown}
+							caption={captionFromHeading ? heading.trim() : caption}
+							label={has(heading) ? heading.trim() : ''}
+							{rowHeaders}
+							class="data-table__scroll"
+							tableClass={so_o?.table}
+							groupHeadClass={so_o?.groupHead}
+							columnHeadClass={so_o?.columnHead}
+							rowHeadClass={so_o?.rowHead}
+							cellClass={so_o?.cell}
+						/>
 					</div>
-					<ul class="data-table__matches" role="list">
-						{#each rowList as row (row.id)}
-							<li class="data-table__match">
-								<p class="data-table__match-name">{@render spans(row.cells?.[columns[0].id])}</p>
-								<dl class="data-table__match-pair">
-									{#each columns.slice(1) as column, c (column.id)}
-										<div class={['data-table__answer', c === 1 && 'data-table__answer--deep', c === 1 && isShort(row.cells?.[column.id]) && 'data-table__answer--short']}>
-											<dt class="so-visually-hidden">{labelOf(column)}</dt>
-											<dd class="data-table__answer-words">{@render spans(row.cells?.[column.id])}</dd>
-										</div>
-									{/each}
-								</dl>
-							</li>
-						{/each}
-					</ul>
-				</div>
-			{:else if stepped}
-				<div class="data-table__bands">
-					{#if has(caption)}<p class="data-table__rows-caption">{caption}</p>{/if}
-					{#each segments as segment, s (segment.key)}
-						{#if segment.rows.length}
-							{@const sums = totalsFrom >= 0 && s === segments.length - 1}
-							{#if segment.head !== null}<p class={sums ? 'so-visually-hidden' : 'data-table__band-head'}>{segment.head}</p>{/if}
-							<ul class={sums ? 'data-table__sums' : 'data-table__steps'} role="list" aria-label={segment.head ?? undefined}>
-								{#each segment.rows as { row } (row.id)}
-									<li class={sums ? 'data-table__sum' : 'data-table__step'} style:--step-share={sums ? undefined : shareOf(row)}>
-										<p class="data-table__step-title">{@render spans(row.cells?.[columns[0].id])}</p>
-										{#each pairColumns as column (column.id)}
-											{@const cell = row.cells?.[column.id]}
-											{#if words(cell).trim()}<p class={['data-table__step-detail', !sums && words(cell).trim().length < 8 && 'data-table__step-detail--figure']}><span class="so-visually-hidden">{labelOf(column)}: </span>{@render spans(cell)}</p>{/if}
+				{/if}
+				{#if facing}
+					<div class="data-table__facing">
+						{#if has(caption)}<p data-so-text={so_text?.('caption')} class="data-table__rows-caption">{caption}</p>{/if}
+						<!-- The sheets' titles: each value's own term says the same to a screen reader, so they are drawn only. -->
+						<div class="data-table__sides" aria-hidden="true">
+							<p class="data-table__side">{labelOf(columns[1])}</p>
+							<p class="data-table__side data-table__side--deep">{labelOf(columns[2])}</p>
+						</div>
+						<ul class="data-table__matches" role="list">
+							{#each rowList as row (row.id)}
+								<li class="data-table__match">
+									<p class={['data-table__match-name', so_o?.point]}>{@render spans(row.cells?.[columns[0].id])}</p>
+									<dl class="data-table__match-pair">
+										{#each columns.slice(1) as column, c (column.id)}
+											<div class={['data-table__answer', c === 1 && 'data-table__answer--deep', c === 1 && isShort(row.cells?.[column.id]) && 'data-table__answer--short']}>
+												<dt class="so-visually-hidden">{labelOf(column)}</dt>
+												<dd class="data-table__answer-words">{@render spans(row.cells?.[column.id])}</dd>
+											</div>
 										{/each}
-										<p class="data-table__step-amount"><span class="so-visually-hidden">{labelOf(amountColumn)}: </span>{@render spans(row.cells?.[amountColumn.id])}</p>
-									</li>
-								{/each}
-							</ul>
-						{/if}
-					{/each}
-				</div>
-			{:else if asRows && columns.length && rowList.length}
-				<div class="data-table__rows">
-					{#if has(caption)}<p class="data-table__rows-caption">{caption}</p>{/if}
-					<ul class="data-table__entries" role="list">
-						{#each segments as segment (segment.key)}
-							{#if segment.head === null}
-								{#each segment.rows as item (item.row.id)}{@render entry(item.row, item.r)}{/each}
-							{:else}
-								<li class="data-table__segment">
-									<p class="data-table__group">{segment.head}</p>
-									<ul class={['data-table__entries', 'data-table__entries--grouped']} role="list" aria-label={segment.head}>
-										{#each segment.rows as item (item.row.id)}{@render entry(item.row, item.r)}{/each}
-									</ul>
+									</dl>
 								</li>
+							{/each}
+						</ul>
+					</div>
+				{:else if stepped}
+					<div class="data-table__bands">
+						{#if has(caption)}<p data-so-text={so_text?.('caption')} class="data-table__rows-caption">{caption}</p>{/if}
+						{#each segments as segment, s (segment.key)}
+							{#if segment.rows.length}
+								{@const sums = totalsFrom >= 0 && s === segments.length - 1}
+								{#if segment.head !== null}<p class="data-table__band-head">{@render spans(segment.head)}</p>{/if}
+								<ul class={sums ? 'data-table__sums' : 'data-table__steps'} role="list" aria-label={words(segment.head) || undefined}>
+									{#each segment.rows as { row } (row.id)}
+										<li class={sums ? 'data-table__sum' : 'data-table__step'} style:--step-share={sums ? undefined : shareOf(row)}>
+											<p class={['data-table__step-title', so_o?.bandTitle]}>{@render spans(row.cells?.[columns[0].id])}</p>
+											{#each pairColumns as column (column.id)}
+												{@const cell = row.cells?.[column.id]}
+												{#if words(cell).trim()}<p class={['data-table__step-detail', !sums && words(cell).trim().length < 8 && /\p{Nd}/u.test(words(cell)) && 'data-table__step-detail--figure']}><span class="so-visually-hidden">{labelOf(column)} </span>{@render spans(cell)}</p>{/if}
+											{/each}
+											<p class={['data-table__step-amount', so_o?.bandAmount]}><span class="so-visually-hidden">{labelOf(amountColumn)} </span>{@render spans(row.cells?.[amountColumn.id])}</p>
+										</li>
+									{/each}
+								</ul>
 							{/if}
 						{/each}
-					</ul>
-				</div>
-			{/if}
-			{#if has(note)}<p data-so-text={so_text?.('note')} class={['data-table__note', so_o?.note]}>{note}</p>{/if}
-		</div>
+					</div>
+				{:else if populated && (asRows || columns.length > 5)}
+					<div class="data-table__rows">
+						{#if has(caption)}<p data-so-text={so_text?.('caption')} class="data-table__rows-caption">{caption}</p>{/if}
+						<ul class="data-table__entries" role="list">
+							{#each segments as segment (segment.key)}
+								{#if segment.head === null}
+									{#each segment.rows as item (item.row.id)}{@render entry(item.row, item.r)}{/each}
+								{:else}
+									<li class="data-table__segment">
+										<p class="data-table__group">{@render spans(segment.head)}</p>
+										<ul class={['data-table__entries', 'data-table__entries--grouped']} role="list" aria-label={words(segment.head) || undefined}>
+											{#each segment.rows as item (item.row.id)}{@render entry(item.row, item.r)}{/each}
+										</ul>
+									</li>
+								{/if}
+							{/each}
+						</ul>
+					</div>
+				{/if}
+				{#if has(note)}
+					<div class="data-table__foot">
+						{#if has(noteLabel)}
+							<p data-so-text={so_text?.('noteLabel')} class={['data-table__label', so_o?.noteLabel]}>{noteLabel}</p>
+						{/if}
+						<p data-so-text={so_text?.('note')} class={['data-table__note', so_o?.note]}>{note}</p>
+					</div>
+				{/if}
+			</div>
+		{/if}
 	</div>
 </section>
 
@@ -286,6 +326,8 @@
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 		align-content: center;
+		overflow-wrap: anywhere;
+		container: data / inline-size;
 	}
 	:where(.data-table--tone-default) {
 		background-color: var(--so-color-background);
@@ -324,9 +366,10 @@
 	}
 
 	.data-table__inner {
+		--data-intro: 4;
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-2xl);
+		gap: var(--so-space-xl);
 		max-width: var(--so-container-content);
 		margin-inline: auto;
 	}
@@ -347,6 +390,7 @@
 	}
 	.data-table__heading {
 		max-width: 20em;
+		text-wrap: balance;
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		font-weight: var(--so-text-h2-weight);
@@ -355,7 +399,6 @@
 	}
 	.data-table__lead {
 		max-width: 34em;
-		margin-block-start: var(--so-space-md);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		font-weight: var(--so-text-lead-weight);
@@ -363,7 +406,22 @@
 		letter-spacing: var(--so-text-lead-tracking);
 	}
 
+	.data-table__lead:where(:not(:first-child)) {
+		margin-block-start: var(--so-space-md);
+	}
+	:where(.data-table__body) :global(.data-table__link) {
+		display: inline-block;
+		align-content: center;
+		min-height: 44px;
+		min-width: min(44px, 100%);
+		max-width: 100%;
+	}
+	:where(.data-table__answer, .data-table__step) :global(.so-link) {
+		color: inherit;
+	}
+
 	.data-table__body {
+		container: entries / inline-size;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-lg);
@@ -385,25 +443,12 @@
 	 * The runtime Table's own rules weigh two classes (its stylesheet is scoped), so these name the region's class and
 	 * the cell's element too. None of them sets padding, the only control the cell parts offer.
 	 */
-	/* A table scrolling on a phone keeps its prose columns readable (never a strip a word wide) and its caption on screen. */
-	@media (max-width: 639.98px) {
-		/* design-lint-allow selector-weight: the runtime Table's scoped rules weigh two classes; its cells are restyled at one step more */
-		:where(.data-table--narrow-scroll .data-table__body) :global(.so-table__scroll td.so-table__cell) {
-			min-inline-size: 10em;
-		}
-		/* A name and its amount fit a phone as they are: the name has what the amount leaves. */
-		/* design-lint-allow selector-weight: the runtime Table's scoped rules weigh two classes; its cells are restyled at one step more */
-		:where(.data-table--narrow-scroll .data-table__body) :global(.so-table__scroll th.so-table__row-head:where(:has(+ td:last-child))) {
-			inline-size: 72%;
-			max-inline-size: none;
-		}
-		/* design-lint-allow selector-weight: the runtime Table's scoped rules weigh two classes; its cells are restyled at one step more */
-		:where(.data-table--narrow-scroll .data-table__body) :global(.so-table__scroll th.so-table__row-head + td.so-table__cell:where(:last-child)) {
-			min-inline-size: 0;
-		}
-		/* design-lint-allow selector-weight: the runtime Table's scoped rules weigh two classes; its cells are restyled at one step more */
-		:where(.data-table--narrow-scroll .data-table__body) :global(.so-table__scroll caption.so-table__caption) {
-			max-inline-size: 80vw;
+	/* Keep the runtime's forty per cent limit for pinned names. Any prose
+	   beside them must fit into the space the pinned column leaves. */
+	@container entries (width < 42rem) {
+		/* design-lint-allow selector-weight: the runtime Table's scoped rules weigh two classes */
+		:where(.data-table--narrow-scroll .data-table__body) :global(.so-table__scroll td.so-table__cell:where(:not(:first-child):not(:nth-child(2):last-child))) {
+			min-inline-size: min(10em, 56cqi);
 		}
 	}
 	/* design-lint-allow selector-weight: the runtime Table's scoped rules weigh two classes; its cells are restyled at one step more */
@@ -472,16 +517,16 @@
 	}
 
 	/* From tablets up the column of names keeps room for a short name on one line, and a long one on two. */
-	@media (min-width: 768px) {
+	@container entries (min-width: 45rem) {
 		/* design-lint-allow selector-weight: the runtime Table's scoped rules weigh two classes; its cells are restyled at one step more */
 		:where(.data-table__body) :global(.so-table__scroll th.so-table__row-head) {
 			min-inline-size: 11.5rem;
 		}
 	}
-	@media (min-width: 1024px) {
+	@container entries (min-width: 62rem) {
 		/* design-lint-allow selector-weight: the runtime Table's scoped rules weigh two classes; its cells are restyled at one step more */
 		:where(.data-table--measure-full .data-table__body) :global(.so-table__scroll th.so-table__row-head) {
-			min-inline-size: 20rem;
+			min-inline-size: min(20rem, 28cqi);
 		}
 	}
 
@@ -499,25 +544,33 @@
 	:where(.data-table__body) :global(.so-table__cell:where(:has(> strong > em))) {
 		--data-table-bar-3: var(--data-table-mark);
 	}
-	:where(.data-table--level-1) :global(.so-table__cell:where(:nth-child(1):has(> :is(em, strong))) :is(em, strong)),
-	:where(.data-table--level-2) :global(.so-table__cell:where(:nth-child(2):has(> :is(em, strong))) :is(em, strong)),
-	:where(.data-table--level-3) :global(.so-table__cell:where(:nth-child(3):has(> :is(em, strong))) :is(em, strong)),
-	:where(.data-table--level-4) :global(.so-table__cell:where(:nth-child(4):has(> :is(em, strong))) :is(em, strong)),
-	:where(.data-table--level-5) :global(.so-table__cell:where(:nth-child(5):has(> :is(em, strong))) :is(em, strong)),
-	:where(.data-table--level-6) :global(.so-table__cell:where(:nth-child(6):has(> :is(em, strong))) :is(em, strong)),
-	:where(.data-table--level-7) :global(.so-table__cell:where(:nth-child(7):has(> :is(em, strong))) :is(em, strong)),
-	:where(.data-table--level-8) :global(.so-table__cell:where(:nth-child(8):has(> :is(em, strong))) :is(em, strong)) {
+	:where(.data-table--level-1) :global(.so-table__cell:where(:not(.so-table__group-head):nth-child(1):has(> :is(em, strong))) :is(em, strong)),
+	:where(.data-table--level-2) :global(.so-table__cell:where(:not(.so-table__group-head):nth-child(2):has(> :is(em, strong))) :is(em, strong)),
+	:where(.data-table--level-3) :global(.so-table__cell:where(:not(.so-table__group-head):nth-child(3):has(> :is(em, strong))) :is(em, strong)),
+	:where(.data-table--level-4) :global(.so-table__cell:where(:not(.so-table__group-head):nth-child(4):has(> :is(em, strong))) :is(em, strong)),
+	:where(.data-table--level-5) :global(.so-table__cell:where(:not(.so-table__group-head):nth-child(5):has(> :is(em, strong))) :is(em, strong)),
+	:where(.data-table--level-6) :global(.so-table__cell:where(:not(.so-table__group-head):nth-child(6):has(> :is(em, strong))) :is(em, strong)),
+	:where(.data-table--level-7) :global(.so-table__cell:where(:not(.so-table__group-head):nth-child(7):has(> :is(em, strong))) :is(em, strong)),
+	:where(.data-table--level-8) :global(.so-table__cell:where(:not(.so-table__group-head):nth-child(8):has(> :is(em, strong))) :is(em, strong)),
+	:where(.data-table--level-9) :global(.so-table__cell:where(:not(.so-table__group-head):nth-child(9):has(> :is(em, strong))) :is(em, strong)),
+	:where(.data-table--level-10) :global(.so-table__cell:where(:not(.so-table__group-head):nth-child(10):has(> :is(em, strong))) :is(em, strong)),
+	:where(.data-table--level-11) :global(.so-table__cell:where(:not(.so-table__group-head):nth-child(11):has(> :is(em, strong))) :is(em, strong)),
+	:where(.data-table--level-12) :global(.so-table__cell:where(:not(.so-table__group-head):nth-child(12):has(> :is(em, strong))) :is(em, strong)) {
 		font-style: inherit;
 		font-weight: inherit;
 	}
-	:where(.data-table--level-1) :global(.so-table__cell:where(:nth-child(1):has(> :is(em, strong)))::before),
-	:where(.data-table--level-2) :global(.so-table__cell:where(:nth-child(2):has(> :is(em, strong)))::before),
-	:where(.data-table--level-3) :global(.so-table__cell:where(:nth-child(3):has(> :is(em, strong)))::before),
-	:where(.data-table--level-4) :global(.so-table__cell:where(:nth-child(4):has(> :is(em, strong)))::before),
-	:where(.data-table--level-5) :global(.so-table__cell:where(:nth-child(5):has(> :is(em, strong)))::before),
-	:where(.data-table--level-6) :global(.so-table__cell:where(:nth-child(6):has(> :is(em, strong)))::before),
-	:where(.data-table--level-7) :global(.so-table__cell:where(:nth-child(7):has(> :is(em, strong)))::before),
-	:where(.data-table--level-8) :global(.so-table__cell:where(:nth-child(8):has(> :is(em, strong)))::before) {
+	:where(.data-table--level-1) :global(.so-table__cell:where(:not(.so-table__group-head):nth-child(1):has(> :is(em, strong)))::before),
+	:where(.data-table--level-2) :global(.so-table__cell:where(:not(.so-table__group-head):nth-child(2):has(> :is(em, strong)))::before),
+	:where(.data-table--level-3) :global(.so-table__cell:where(:not(.so-table__group-head):nth-child(3):has(> :is(em, strong)))::before),
+	:where(.data-table--level-4) :global(.so-table__cell:where(:not(.so-table__group-head):nth-child(4):has(> :is(em, strong)))::before),
+	:where(.data-table--level-5) :global(.so-table__cell:where(:not(.so-table__group-head):nth-child(5):has(> :is(em, strong)))::before),
+	:where(.data-table--level-6) :global(.so-table__cell:where(:not(.so-table__group-head):nth-child(6):has(> :is(em, strong)))::before),
+	:where(.data-table--level-7) :global(.so-table__cell:where(:not(.so-table__group-head):nth-child(7):has(> :is(em, strong)))::before),
+	:where(.data-table--level-8) :global(.so-table__cell:where(:not(.so-table__group-head):nth-child(8):has(> :is(em, strong)))::before),
+	:where(.data-table--level-9) :global(.so-table__cell:where(:not(.so-table__group-head):nth-child(9):has(> :is(em, strong)))::before),
+	:where(.data-table--level-10) :global(.so-table__cell:where(:not(.so-table__group-head):nth-child(10):has(> :is(em, strong)))::before),
+	:where(.data-table--level-11) :global(.so-table__cell:where(:not(.so-table__group-head):nth-child(11):has(> :is(em, strong)))::before),
+	:where(.data-table--level-12) :global(.so-table__cell:where(:not(.so-table__group-head):nth-child(12):has(> :is(em, strong)))::before) {
 		content: '';
 		display: inline-block;
 		inline-size: 1.25rem;
@@ -535,9 +588,18 @@
 	}
 
 	/* The note is the table's disclaimer: in the ink, right under the table's last rule, which it qualifies. */
+	.data-table__foot:where(:not(:first-child)) {
+		margin-block-start: calc(var(--so-space-sm) - var(--so-space-lg));
+	}
+	.data-table__label {
+		color: var(--data-table-mark);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+	}
 	.data-table__note {
 		max-width: 48em;
-		margin-block-start: calc(var(--so-space-sm) - var(--so-space-lg));
+		white-space: pre-line;
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		font-weight: var(--so-text-small-weight);
@@ -550,11 +612,11 @@
 		max-width: var(--so-container-reading);
 	}
 	/* Wide screens: what the example shows at the start, the bill itself beside it, so the pair fills the page. */
-	@media (min-width: 1024px) {
-		.data-table__inner:where(.data-table--measure-reading .data-table__inner:has(.data-table__intro)) {
+	@container data (min-width: 62rem) {
+		.data-table__inner:where(.data-table--measure-reading .data-table__inner:has(.data-table__intro + .data-table__body)) {
 			display: grid;
-			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-			column-gap: calc(2 * var(--so-grid-gutter));
+			grid-template-columns: calc((100% - var(--so-grid-gutter)) * var(--data-intro) / 12) minmax(0, 1fr);
+			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
 		:where(.data-table--measure-reading .data-table__intro) + .data-table__body {
@@ -563,7 +625,7 @@
 		/* The bill's lines have room to keep their names to a line or two. */
 		/* design-lint-allow selector-weight: the runtime Table's scoped rules weigh two classes; its cells are restyled at one step more */
 		:where(.data-table--measure-reading .data-table__intro + .data-table__body) :global(.so-table__scroll th.so-table__row-head) {
-			min-width: clamp(10.5rem, 28vw - 7.4rem, 15rem);
+			min-width: min(15rem, 32cqi);
 			font-size: calc(var(--so-text-h3-size) * 0.8);
 		}
 	}
@@ -572,11 +634,11 @@
 	.data-table__table {
 		min-width: 0;
 	}
-	/* Rows, on phones: one ruled entry per row, the table hidden; from 640px the table, the entries hidden. */
+	/* The measure of the table, including a narrow column beside an introduction, decides when it becomes entries. */
 	.data-table__rows {
 		display: none;
 	}
-	@media (max-width: 639.98px) {
+	@container entries (width < 42rem) {
 		:where(.data-table--narrow-rows) .data-table__rows {
 			display: grid;
 			gap: var(--so-space-sm);
@@ -627,6 +689,7 @@
 		font-variant-numeric: tabular-nums;
 	}
 	.data-table__entry-title {
+		min-width: 0;
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
 		font-weight: var(--so-text-h3-weight);
@@ -751,7 +814,7 @@
 		overflow-wrap: anywhere;
 	}
 	/* The answer that decides, in display type. */
-	.data-table__answer-words:where(.data-table__match:first-child .data-table__answer-words) {
+	.data-table__answer-words:where(.data-table--emphasis .data-table__match:first-child .data-table__answer-words) {
 		font-family: var(--so-text-display-family);
 		font-size: calc(var(--so-text-h2-size) * var(--facing-answer, 0.9));
 		font-weight: var(--so-text-display-weight);
@@ -763,19 +826,19 @@
 		--facing-answer: 1.5;
 	}
 	/* Two sizes of type on one line: each box ends at its letters' foot, so they share a baseline. */
-	.data-table__answer:where(.data-table__match:first-child .data-table__answer) {
+	.data-table__answer:where(.data-table--emphasis .data-table__match:first-child .data-table__answer) {
 		align-items: end;
 	}
-	:where(.data-table__match:first-child .data-table__answer) > .data-table__answer-words {
+	:where(.data-table--emphasis .data-table__match:first-child .data-table__answer) > .data-table__answer-words {
 		text-box: trim-end cap alphabetic;
 		padding-block-end: var(--so-space-xs);
 	}
-	@media (min-width: 768px) {
+	@container entries (min-width: 45rem) {
 		.data-table__answer--short {
 			--facing-answer: 1.9;
 		}
 		:where(.data-table--measure-facing) {
-			--facing-step: var(--so-space-2xl);
+			--facing-step: var(--so-space-xl);
 			--facing-columns: minmax(0, 4fr) minmax(0, 5fr);
 		}
 		.data-table__facing {
@@ -816,7 +879,7 @@
 			background-repeat: no-repeat;
 			font-size: calc(var(--so-text-body-size) * 1.1);
 		}
-		.data-table__answer-words:where(.data-table__match:first-child .data-table__answer-words) {
+		.data-table__answer-words:where(.data-table--emphasis .data-table__match:first-child .data-table__answer-words) {
 			padding-block: var(--so-space-lg);
 			font-size: calc(var(--so-text-display-size) * var(--facing-answer, 0.9));
 		}
@@ -875,11 +938,11 @@
 	}
 	.data-table__step {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) auto;
+		grid-template-columns: minmax(0, 1fr) fit-content(48%);
 		align-items: baseline;
 		gap: 0 var(--so-space-md);
 		width: calc(100% * var(--step-share, 1));
-		min-width: min(13rem, 100%);
+		min-width: 0;
 		padding-block: var(--so-space-md);
 		padding-inline: var(--so-container-gutter) var(--so-space-md);
 		background-color: var(--step-ground);
@@ -919,7 +982,7 @@
 	.data-table__sum {
 		display: grid;
 		align-content: start;
-		gap: var(--so-space-2xs);
+		gap: var(--so-space-xs);
 	}
 	.data-table__step-amount:where(.data-table__sum .data-table__step-amount) {
 		grid-column: auto;
@@ -934,16 +997,16 @@
 		font-weight: var(--so-text-h3-weight);
 		line-height: var(--so-text-h3-line-height);
 	}
-	@media (min-width: 768px) {
+	@container entries (min-width: 45rem) {
 		.data-table__bands {
 			gap: var(--so-space-xl);
 		}
 		.data-table__step {
 			padding-block: var(--so-space-lg);
-			padding-inline: max(var(--so-container-gutter), calc(50vw - var(--so-container-content) / 2)) var(--so-space-lg);
+			padding-inline: min(12vw, max(var(--so-container-gutter), calc(50vw - var(--so-container-content) / 2))) var(--so-space-lg);
 		}
 		.data-table__step-detail--figure {
-			font-size: calc(var(--so-text-display-size) * 1.5);
+			font-size: min(calc(var(--so-text-display-size) * 1.5), 10cqi);
 			line-height: 1;
 		}
 		.data-table__step-amount {
@@ -963,36 +1026,87 @@
 		}
 	}
 
-	@media (max-width: 639.98px) {
-		/* Brief: the values run on under the name as one line, their columns named to a screen reader only, and a level
-		   stands at the end of the name's line. */
-		.data-table__entry:where(.data-table--brief .data-table__entry) {
-			position: relative;
+	/* On a narrow page a long level name has its own width in the heading line.
+	   The other values read together, with their field names retained for speech. */
+	:where(.data-table--brief) .data-table__pairs {
+		display: block;
+	}
+	:where(.data-table--brief) .data-table__pair,
+	:where(.data-table--brief) .data-table__value {
+		display: inline;
+	}
+	:where(.data-table--brief .data-table__pair + .data-table__pair)::before {
+		content: ' · ';
+	}
+	:where(.data-table--brief) .data-table__key {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+
+	/* Keep a real scale even for small shares. When there is too little room
+	   inside a band, its length is drawn under the figures instead. */
+	@container entries (width < 36rem) {
+		.data-table__step {
+			width: 100%;
+			--band-line: block;
 		}
-		.data-table__pairs:where(.data-table--brief .data-table__pairs) {
-			display: block;
+	}
+	:where(.data-table--small-bands) .data-table__step {
+		width: 100%;
+		--band-line: block;
+	}
+	.data-table__step::after {
+		content: '';
+		grid-column: 1 / -1;
+		display: var(--band-line, none);
+		margin-block-start: var(--so-space-md);
+		height: var(--so-space-xs);
+		width: calc(100% * var(--step-share));
+		background-color: var(--step-mark);
+	}
+	:where(.data-table--compact) :global(.data-table__scroll) {
+		--so-table-cell-padding-block: var(--so-space-sm);
+		--so-table-cell-padding-inline: var(--so-space-md);
+	}
+	:where(.data-table--compact) .data-table__entry {
+		padding-block: var(--so-space-sm);
+	}
+	:where(.data-table--compact) .data-table__answer {
+		padding-block: var(--so-space-sm);
+	}
+	@media print {
+		.data-table__table:where(:has(+ .data-table__rows)) {
+			display: none;
 		}
-		.data-table__pair:where(.data-table--brief .data-table__pair),
-		.data-table__value:where(.data-table--brief .data-table__value) {
-			display: inline;
+		.data-table__rows {
+			display: grid;
+			gap: var(--so-space-sm);
 		}
-		:where(.data-table--brief .data-table__pair:not(:has(.data-table__level)) ~ .data-table__pair:not(:has(.data-table__level)))::before {
-			content: ' · ';
+		.data-table__step,
+		.data-table__sum,
+		.data-table__entry,
+		.data-table__match {
+			break-inside: avoid;
 		}
-		.data-table__key:where(.data-table--brief .data-table__key) {
-			position: absolute;
-			width: 1px;
-			height: 1px;
-			overflow: hidden;
-			clip-path: inset(50%);
+		.data-table__answer,
+		.data-table__side,
+		.data-table__step {
+			border: 1px solid;
 		}
-		.data-table__level:where(.data-table--brief .data-table__level) {
-			position: absolute;
-			inset-block-start: var(--so-space-md);
-			inset-inline-end: 0;
+		.data-table__steps {
+			margin-inline: 0;
 		}
-		.data-table__entry-title:where(.data-table--brief .data-table__entry:has(.data-table__level) .data-table__entry-title) {
-			padding-inline-end: 7rem;
-		}
+	}
+
+	/* A link on its own takes the same target on a tablet as on a phone.
+	   Links within a sentence stay on the line with their surrounding words. */
+	:where(.data-table__body) :global(.so-table__cell-link) {
+		display: inline-block;
+		align-content: center;
+		min-block-size: 44px;
+		min-inline-size: 44px;
 	}
 </style>

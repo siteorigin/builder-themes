@@ -82,7 +82,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"description": "A thumbnail of the interface, shown in place of the icon, in a frame under the index."
+					"description": "Replaces the icon with a picture. Choose Picture fit for the whole grid, then adjust an individual crop in Styles."
 				},
 				"title": {
 					"type": "string",
@@ -93,7 +93,7 @@
 				"description": {
 					"type": "string",
 					"label": "Description",
-					"default": "Say what this does and who it is for, in a sentence or two.",
+					"default": "Explain what people can do with this feature.",
 					"multiline": true,
 					"sampleDefault": true
 				},
@@ -206,6 +206,28 @@
 			"max": 12,
 			"titleField": "title",
 			"sampleDefault": true
+		},
+		"numbered": {
+			"type": "boolean",
+			"default": true,
+			"label": "Number the features",
+			"description": "Keep the small index on each feature, or turn it off when there is no set order."
+		},
+		"pictureFit": {
+			"type": "enum",
+			"default": "cover",
+			"label": "Picture fit",
+			"options": [
+				{
+					"value": "cover",
+					"label": "Fill the frame"
+				},
+				{
+					"value": "contain",
+					"label": "Show the whole picture"
+				}
+			],
+			"description": "Fit each picture inside the same frame. Use the whole picture for screenshots or diagrams."
 		}
 	},
 	"copyFields": [
@@ -412,7 +434,37 @@
 				"gridAutoRows",
 				"gridAutoColumns",
 				"columnGap"
-			]
+			],
+			"variables": {
+				"pictureRatio": {
+					"kind": "number",
+					"css": "--features-ratio",
+					"label": "Picture shape",
+					"description": "Width divided by height for each frame. You can also change the shape of one picture in Styles.",
+					"min": 1,
+					"max": 2,
+					"default": 1.6,
+					"step": 0.05,
+					"presets": [
+						{
+							"label": "Square",
+							"value": 1
+						},
+						{
+							"label": "Classic",
+							"value": 1.35
+						},
+						{
+							"label": "Screen",
+							"value": 1.6
+						},
+						{
+							"label": "Wide",
+							"value": 2
+						}
+					]
+				}
+			}
 		},
 		"card": {
 			"nodeId": "card",
@@ -455,7 +507,8 @@
 			"nodeId": "cardImage",
 			"label": "Card picture",
 			"styleControls": [
-				"height"
+				"aspectRatio",
+				"objectPosition"
 			],
 			"list": "items"
 		},
@@ -478,6 +531,23 @@
 			"nodeId": "leadColumn",
 			"label": "Lead column",
 			"styleControls": []
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"cardLink": {
+			"nodeId": "cardLink",
+			"label": "Feature link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
 		}
 	},
 	"handles": [
@@ -543,5 +613,204 @@
 				}
 			}
 		}
+	},
+	"shownWhen": {
+		"items.linkLabel": {
+			"has": [
+				"items.link"
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"features",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"features__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"features__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"features__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.72
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"features__title-column"
+								],
+								"part": "titleColumn",
+								"children": [
+									{
+										"tag": "h2",
+										"classes": [
+											"features__heading"
+										],
+										"part": "heading",
+										"rules": {
+											"base": {
+												"textStyle": "text.h2"
+											}
+										},
+										"text": {
+											"prop": "heading",
+											"tagProp": "headingLevel"
+										}
+									}
+								]
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"features__lead-column"
+								],
+								"part": "leadColumn",
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"features__lead"
+										],
+										"part": "lead",
+										"rules": {
+											"base": {
+												"textStyle": "text.lead",
+												"color": {
+													"token": "color.muted"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												},
+												"opacity": 0.72
+											}
+										},
+										"text": {
+											"prop": "lead"
+										}
+									}
+								]
+							}
+						]
+					},
+					{
+						"tag": "ul",
+						"classes": [
+							"features__grid"
+						],
+						"part": "grid",
+						"children": [
+							{
+								"tag": "li",
+								"classes": [
+									"features__card"
+								],
+								"part": "card",
+								"each": "items",
+								"children": [
+									{
+										"tag": "h3",
+										"classes": [
+											"features__title"
+										],
+										"part": "cardTitle",
+										"rules": {
+											"base": {
+												"textStyle": "text.h3"
+											}
+										},
+										"text": {
+											"field": "title",
+											"itemHeading": true
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"features__text"
+										],
+										"part": "cardText",
+										"rules": {
+											"base": {
+												"textStyle": "text.body",
+												"color": {
+													"token": "color.muted"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												},
+												"opacity": 0.72
+											}
+										},
+										"text": {
+											"field": "description"
+										}
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }

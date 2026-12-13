@@ -2,7 +2,7 @@
 	"componentId": "media.video",
 	"contractVersion": 1,
 	"name": "Video",
-	"description": "One video in a widescreen frame that fits every screen, hung from a rail heading and one strong rule, with an optional caption line: a YouTube or Vimeo video, whose player loads only when a visitor presses Play, or an MP4 or WebM file from Assets or the web. Use for a firm introduction, a demo or a talk.",
+	"description": "A video next to or below an introduction, with an optional transcript and related link. YouTube and Vimeo players load after the visitor presses Play.",
 	"category": "media",
 	"tags": [
 		"video",
@@ -27,13 +27,15 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "Meet the firm",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 90
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
 			"default": "How Northline works with a client",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 200
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -71,7 +73,8 @@
 			"type": "string",
 			"label": "Supporting text",
 			"default": "",
-			"multiline": true
+			"multiline": true,
+			"maxLength": 640
 		},
 		"title": {
 			"type": "string",
@@ -118,14 +121,53 @@
 			"type": "string",
 			"label": "Caption",
 			"default": "",
-			"description": "A short line under the video, such as its length or where it was recorded. Leave it empty to show none."
+			"description": "A short line under the video, such as its length or where it was recorded. Leave it empty to show none.",
+			"maxLength": 360
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Alternative link label",
+			"default": "",
+			"maxLength": 100,
+			"group": "Action",
+			"description": "An optional next step, such as contacting you by email. Include the destination to publish the link."
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Alternative link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Action"
+		},
+		"transcript": {
+			"type": "richtext",
+			"label": "Transcript",
+			"default": [],
+			"codeForm": "blocks",
+			"description": "Write out what is said in the video. Visitors can read it below the player. It opens automatically when there is no video."
+		},
+		"transcriptLabel": {
+			"type": "string",
+			"label": "Transcript label",
+			"default": "Transcript",
+			"maxLength": 60
+		},
+		"transcriptOpen": {
+			"type": "boolean",
+			"label": "Open transcript initially",
+			"default": false,
+			"description": "Show the transcript in full when the page loads."
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
 		"lead",
-		"caption"
+		"actionLabel",
+		"caption",
+		"transcript"
 	],
 	"parts": {
 		"root": {
@@ -136,7 +178,8 @@
 				"background",
 				"color",
 				"hidden",
-				"minHeight"
+				"minHeight",
+				"paddingInline"
 			]
 		},
 		"container": {
@@ -208,7 +251,11 @@
 		},
 		"media": {
 			"nodeId": "media",
-			"label": "Video column"
+			"label": "Video column",
+			"styleControls": [
+				"gap",
+				"paddingBlock"
+			]
 		},
 		"player": {
 			"nodeId": "player",
@@ -224,6 +271,31 @@
 				"textStyle",
 				"color"
 			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Alternative link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"transcript": {
+			"nodeId": "transcript",
+			"label": "Transcript",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"transcriptLabel": {
+			"nodeId": "transcriptLabel",
+			"label": "Transcript label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"examples": [
@@ -233,7 +305,14 @@
 				"eyebrow": "The works",
 				"heading": "A walk through the machine shop",
 				"lead": "Four minutes from goods-in to final inspection.",
-				"caption": "Filmed on the shopfloor; no commentary."
+				"caption": "A silent tour of the workshop.",
+				"title": "The journey of a part",
+				"url": {
+					"url": "https://example.com/workshop-tour.mp4"
+				}
+			},
+			"variants": {
+				"layout": "stacked"
 			}
 		},
 		{
@@ -241,7 +320,21 @@
 			"props": {
 				"eyebrow": "Before you call",
 				"heading": "What to expect from a first meeting",
-				"caption": "A short film; a written summary is on this page."
+				"caption": "Two minutes with our family law team.",
+				"title": "Meeting your solicitor",
+				"url": {
+					"url": "https://example.com/meeting.mp4"
+				},
+				"transcript": [
+					{
+						"type": "p",
+						"spans": [
+							{
+								"text": "We start with what you want to discuss. Please bring any papers you’d like us to look at."
+							}
+						]
+					}
+				]
 			}
 		}
 	],
@@ -260,6 +353,19 @@
 		}
 	],
 	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "rail",
+			"options": {
+				"rail": {
+					"label": "Introduction beside video"
+				},
+				"stacked": {
+					"label": "Introduction above"
+				}
+			}
+		},
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",
@@ -275,6 +381,294 @@
 					"label": "Dark"
 				}
 			}
+		}
+	},
+	"shownWhen": {
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		},
+		"transcriptLabel": {
+			"has": [
+				"transcript"
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"video",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"video__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"video__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"video__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"video__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"video__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.body",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"video__main"
+						],
+						"part": "media",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"video__caption"
+								],
+								"part": "caption",
+								"rules": {
+									"base": {
+										"textStyle": "text.small",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "caption"
+								}
+							},
+							{
+								"tag": "span",
+								"classes": [
+									"video__summary"
+								],
+								"part": "transcriptLabel",
+								"rules": {
+									"base": {
+										"textStyle": "text.body"
+									}
+								},
+								"text": {
+									"prop": "transcriptLabel"
+								}
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"video__transcript-text"
+								],
+								"part": "transcript",
+								"rules": {
+									"base": {
+										"textStyle": "text.body"
+									}
+								},
+								"text": {
+									"prop": "transcript",
+									"rich": true
+								}
+							}
+						]
+					}
+				]
+			}
+		]
+	},
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									},
+									"when": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								},
+								{
+									"kind": "link",
+									"id": "action",
+									"link": {
+										"$prop": "actionLink"
+									},
+									"label": {
+										"$prop": "actionLabel"
+									},
+									"appearance": "link",
+									"when": {
+										"$prop": "actionLabel"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "media",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "caption",
+									"tag": "p",
+									"text": {
+										"$prop": "caption"
+									},
+									"when": {
+										"$prop": "caption"
+									}
+								},
+								{
+									"kind": "rich",
+									"id": "transcript",
+									"text": {
+										"$prop": "transcript"
+									},
+									"when": {
+										"$prop": "transcript"
+									}
+								}
+							]
+						}
+					]
+				}
+			]
 		}
 	}
 }

@@ -21,7 +21,8 @@
 					"details": "A sentence or two about the second item.",
 					"place": ""
 				}
-			]
+			],
+			"headingLevel": "h1"
 		}
 	},
 	"one-item": {
@@ -360,6 +361,326 @@
 					"title": "Item 40",
 					"details": "",
 					"place": ""
+				},
+				{
+					"id": "item-41",
+					"day": "Third day",
+					"time": "8:00",
+					"title": "Visit 41",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-42",
+					"day": "Third day",
+					"time": "8:30",
+					"title": "Visit 42",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-43",
+					"day": "Third day",
+					"time": "9:00",
+					"title": "Visit 43",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-44",
+					"day": "Third day",
+					"time": "9:30",
+					"title": "Visit 44",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-45",
+					"day": "Third day",
+					"time": "10:00",
+					"title": "Visit 45",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-46",
+					"day": "Third day",
+					"time": "10:30",
+					"title": "Visit 46",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-47",
+					"day": "Third day",
+					"time": "11:00",
+					"title": "Visit 47",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-48",
+					"day": "Third day",
+					"time": "11:30",
+					"title": "Visit 48",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-49",
+					"day": "Third day",
+					"time": "12:00",
+					"title": "Visit 49",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-50",
+					"day": "Third day",
+					"time": "12:30",
+					"title": "Visit 50",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-51",
+					"day": "Third day",
+					"time": "13:00",
+					"title": "Visit 51",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-52",
+					"day": "Third day",
+					"time": "13:30",
+					"title": "Visit 52",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-53",
+					"day": "Third day",
+					"time": "14:00",
+					"title": "Visit 53",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-54",
+					"day": "Third day",
+					"time": "14:30",
+					"title": "Visit 54",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-55",
+					"day": "Third day",
+					"time": "15:00",
+					"title": "Visit 55",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-56",
+					"day": "Third day",
+					"time": "15:30",
+					"title": "Visit 56",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-57",
+					"day": "Third day",
+					"time": "16:00",
+					"title": "Visit 57",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-58",
+					"day": "Third day",
+					"time": "16:30",
+					"title": "Visit 58",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-59",
+					"day": "Third day",
+					"time": "17:00",
+					"title": "Visit 59",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-60",
+					"day": "Third day",
+					"time": "17:30",
+					"title": "Visit 60",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-61",
+					"day": "Fourth day",
+					"time": "8:00",
+					"title": "Visit 61",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-62",
+					"day": "Fourth day",
+					"time": "8:30",
+					"title": "Visit 62",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-63",
+					"day": "Fourth day",
+					"time": "9:00",
+					"title": "Visit 63",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-64",
+					"day": "Fourth day",
+					"time": "9:30",
+					"title": "Visit 64",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-65",
+					"day": "Fourth day",
+					"time": "10:00",
+					"title": "Visit 65",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-66",
+					"day": "Fourth day",
+					"time": "10:30",
+					"title": "Visit 66",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-67",
+					"day": "Fourth day",
+					"time": "11:00",
+					"title": "Visit 67",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-68",
+					"day": "Fourth day",
+					"time": "11:30",
+					"title": "Visit 68",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-69",
+					"day": "Fourth day",
+					"time": "12:00",
+					"title": "Visit 69",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-70",
+					"day": "Fourth day",
+					"time": "12:30",
+					"title": "Visit 70",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-71",
+					"day": "Fourth day",
+					"time": "13:00",
+					"title": "Visit 71",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-72",
+					"day": "Fourth day",
+					"time": "13:30",
+					"title": "Visit 72",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-73",
+					"day": "Fourth day",
+					"time": "14:00",
+					"title": "Visit 73",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-74",
+					"day": "Fourth day",
+					"time": "14:30",
+					"title": "Visit 74",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-75",
+					"day": "Fourth day",
+					"time": "15:00",
+					"title": "Visit 75",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-76",
+					"day": "Fourth day",
+					"time": "15:30",
+					"title": "Visit 76",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-77",
+					"day": "Fourth day",
+					"time": "16:00",
+					"title": "Visit 77",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-78",
+					"day": "Fourth day",
+					"time": "16:30",
+					"title": "Visit 78",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-79",
+					"day": "Fourth day",
+					"time": "17:00",
+					"title": "Visit 79",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-80",
+					"day": "Fourth day",
+					"time": "17:30",
+					"title": "Visit 80",
+					"details": "",
+					"place": ""
 				}
 			]
 		}
@@ -369,6 +690,431 @@
 			"eyebrow": "",
 			"lead": "",
 			"items": []
+		}
+	},
+	"office-hours": {
+		"props": {
+			"actionLabel": "Call (555) 010-0142",
+			"actionLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			}
+		},
+		"variants": {
+			"layout": "hours",
+			"tone": "muted"
+		}
+	},
+	"visit-windows": {
+		"props": {
+			"actionLabel": "Call (555) 010-0142",
+			"actionLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"day": "Wednesday",
+					"time": "8:00–10:00",
+					"title": "Bathroom fittings",
+					"details": "Leave room around the bath and basin.",
+					"place": "Millbrook",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/bathroom"
+					}
+				},
+				{
+					"id": "item-2",
+					"day": "wednesday ",
+					"time": "10:30–12:00",
+					"title": "Kitchen plumbing",
+					"details": "Keep the cupboard under the sink clear.",
+					"place": "Harbour Bay",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/kitchen"
+					}
+				},
+				{
+					"id": "item-3",
+					"day": "Thursday",
+					"time": "13:00–15:00",
+					"title": "Leak inspection",
+					"details": "",
+					"place": "Eastside"
+				},
+				{
+					"id": "item-4",
+					"day": "Friday",
+					"time": "By arrangement",
+					"title": "Maintenance checks",
+					"details": "",
+					"place": "North Quay"
+				}
+			],
+			"heading": "This week’s visits",
+			"eyebrow": "By arrangement",
+			"lead": "Check the day and area before calling."
+		},
+		"variants": {
+			"layout": "split",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"body": {
+				"base": {
+					"var:timeWidth": 8
+				}
+			}
+		}
+	},
+	"times-only": {
+		"props": {
+			"heading": "Opening hours",
+			"eyebrow": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"day": "Monday to Friday",
+					"time": "7:30–17:00",
+					"title": "",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-2",
+					"day": "Saturday",
+					"time": "8:00–12:00",
+					"title": "",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-3",
+					"day": "Sunday",
+					"time": "Closed",
+					"title": "",
+					"details": "",
+					"place": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "hours",
+			"tone": "inverse"
+		}
+	},
+	"no-time": {
+		"props": {
+			"heading": "Before the visit",
+			"eyebrow": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"day": "",
+					"time": "",
+					"title": "Clear the doorway",
+					"details": "Keep a clear path to the fitting.",
+					"place": ""
+				},
+				{
+					"id": "item-2",
+					"day": "",
+					"time": "",
+					"title": "Arrange access",
+					"details": "Let us know who can open the door.",
+					"place": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "split"
+		}
+	},
+	"no-intro": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"day": "Wednesday",
+					"time": "8:00–10:00",
+					"title": "Bathroom fittings",
+					"details": "Leave room around the bath and basin.",
+					"place": "Millbrook"
+				},
+				{
+					"id": "item-2",
+					"day": "wednesday ",
+					"time": "10:30–12:00",
+					"title": "Kitchen plumbing",
+					"details": "Keep the cupboard under the sink clear.",
+					"place": "Harbour Bay"
+				},
+				{
+					"id": "item-3",
+					"day": "Thursday",
+					"time": "13:00–15:00",
+					"title": "Leak inspection",
+					"details": "",
+					"place": "Eastside"
+				},
+				{
+					"id": "item-4",
+					"day": "Friday",
+					"time": "By arrangement",
+					"title": "Maintenance checks",
+					"details": "",
+					"place": "North Quay"
+				}
+			],
+			"actionLabel": "Request a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			}
+		},
+		"variants": {
+			"layout": "split"
+		}
+	},
+	"partial": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"day": "Tuesday",
+					"time": "",
+					"title": "",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-2",
+					"day": "Tuesday",
+					"time": "",
+					"title": "",
+					"details": "Please use the side gate.",
+					"place": ""
+				},
+				{
+					"id": "item-3",
+					"day": "Wednesday",
+					"time": "9:30–10:30",
+					"title": "",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-4",
+					"day": "Tuesday",
+					"time": "By arrangement",
+					"title": "Water heater inspection",
+					"details": "",
+					"place": ""
+				}
+			],
+			"actionLabel": "Request a visit",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"long-time": {
+		"props": {
+			"actionLabel": "Call (555) 010-0142",
+			"actionLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"day": "Monday, Wednesday and Friday",
+					"time": "After the morning inspection round",
+					"title": "Meter readings",
+					"details": "Please arrange access to the meter cupboard.",
+					"place": "Eastside and North Quay"
+				},
+				{
+					"id": "item-2",
+					"day": "Monday, Wednesday and Friday",
+					"time": "13:00–16:00",
+					"title": "Home visits",
+					"details": "",
+					"place": ""
+				}
+			]
+		},
+		"overrides": {
+			"body": {
+				"base": {
+					"var:timeWidth": 16
+				}
+			}
+		}
+	},
+	"narrow-slot": {
+		"props": {
+			"actionLabel": "Call (555) 010-0142",
+			"actionLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"day": "Wednesday",
+					"time": "8:00–10:00",
+					"title": "Bathroom fittings",
+					"details": "Leave room around the bath and basin.",
+					"place": "Millbrook"
+				},
+				{
+					"id": "item-2",
+					"day": "wednesday ",
+					"time": "10:30–12:00",
+					"title": "Kitchen plumbing",
+					"details": "Keep the cupboard under the sink clear.",
+					"place": "Harbour Bay"
+				},
+				{
+					"id": "item-3",
+					"day": "Thursday",
+					"time": "13:00–15:00",
+					"title": "Leak inspection",
+					"details": "",
+					"place": "Eastside"
+				},
+				{
+					"id": "item-4",
+					"day": "Friday",
+					"time": "By arrangement",
+					"title": "Maintenance checks",
+					"details": "",
+					"place": "North Quay"
+				}
+			]
+		},
+		"variants": {
+			"layout": "hours"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "455px"
+				}
+			}
+		}
+	},
+	"right-to-left": {
+		"props": {
+			"eyebrow": "ساعات العمل",
+			"heading": "متى يمكنك الاتصال بنا؟",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"day": "من الاثنين إلى الجمعة",
+					"time": "7:30–17:00",
+					"title": "مواعيد الزيارة",
+					"details": "أخبرنا عن المشكلة وموقع المنزل.",
+					"place": "",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "item-2",
+					"day": "السبت والأحد",
+					"time": "مغلق",
+					"title": "",
+					"details": "",
+					"place": ""
+				}
+			]
+		},
+		"lang": "ar",
+		"variants": {
+			"layout": "hours"
+		}
+	},
+	"linked-hours": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"day": "Monday to Friday",
+					"time": "7:30–17:00",
+					"title": "Call (555) 010-0142",
+					"details": "Call to arrange a visit or ask about a quote.",
+					"place": "",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "item-2",
+					"day": "Saturday and Sunday",
+					"time": "Closed",
+					"title": "Email the office",
+					"details": "Include a number so we can call you back.",
+					"place": "",
+					"link": {
+						"type": "email",
+						"target": "hello@harbourplumbing.example"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "hours"
+		}
+	},
+	"unlinked-title": {
+		"props": {
+			"items": [
+				{
+					"id": "info",
+					"title": "Book at the office",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"day": "Thursday",
+					"time": "From 12:00"
+				},
+				{
+					"id": "label",
+					"title": "",
+					"time": "Closed",
+					"day": "Friday",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/unreachable"
+					}
+				},
+				{
+					"id": "absent",
+					"day": "Friday",
+					"title": "",
+					"time": "",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				}
+			]
 		}
 	}
 }

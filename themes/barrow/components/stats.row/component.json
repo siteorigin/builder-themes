@@ -1,8 +1,8 @@
 {
 	"componentId": "stats.row",
 	"contractVersion": 1,
-	"name": "Statistics",
-	"description": "A row of large figures, each with what it measures and an optional line saying when or how, under an optional heading, with an optional note on where the figures come from.",
+	"name": "Shop figures",
+	"description": "Show sizes, quantities or a recipe. Compare like units with bars that share a scale, and put a source or an explanation below.",
 	"category": "social-proof",
 	"tags": [
 		"stats",
@@ -10,21 +10,29 @@
 		"figures",
 		"metrics",
 		"results",
-		"facts"
+		"facts",
+		"recipe",
+		"measures",
+		"specifications",
+		"comparison",
+		"bar chart",
+		"dimensions"
 	],
 	"icon": "chart-line",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Short label",
-			"sampleDefault": true
+			"default": "Field shirt",
+			"sampleDefault": true,
+			"maxLength": 60
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A few figures worth knowing",
-			"sampleDefault": true
+			"default": "A medium, laid flat",
+			"sampleDefault": true,
+			"maxLength": 158
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -62,7 +70,8 @@
 			"type": "string",
 			"label": "Supporting text",
 			"default": "",
-			"multiline": true
+			"multiline": true,
+			"maxLength": 440
 		},
 		"items": {
 			"type": "list",
@@ -72,54 +81,52 @@
 				"value": {
 					"type": "string",
 					"label": "Value",
-					"default": "100",
-					"sampleDefault": true
+					"default": "61",
+					"sampleDefault": true,
+					"maxLength": 52,
+					"description": "Use a single number, with a decimal point if needed, to show a comparison bar."
 				},
 				"unit": {
 					"type": "string",
 					"label": "Unit",
-					"default": ""
+					"default": "",
+					"maxLength": 36
 				},
 				"label": {
 					"type": "string",
 					"label": "Label",
-					"default": "What this figure counts",
-					"sampleDefault": true
+					"default": "Chest width",
+					"sampleDefault": true,
+					"maxLength": 132
 				},
 				"context": {
 					"type": "string",
-					"label": "Context",
-					"default": ""
+					"label": "How it was measured",
+					"default": "",
+					"maxLength": 270
 				}
 			},
 			"default": [
 				{
-					"id": "item-1",
-					"value": "1",
-					"unit": "",
-					"label": "First figure",
-					"context": "When or how it was measured"
+					"label": "Chest width",
+					"value": "61",
+					"unit": "cm",
+					"context": "Measured under the arms",
+					"id": "row-1"
 				},
 				{
-					"id": "item-2",
-					"value": "2",
-					"unit": "",
-					"label": "Second figure",
-					"context": "When or how it was measured"
+					"label": "Back length",
+					"value": "73",
+					"unit": "cm",
+					"context": "Collar seam to hem",
+					"id": "row-2"
 				},
 				{
-					"id": "item-3",
-					"value": "3",
-					"unit": "",
-					"label": "Third figure",
-					"context": "When or how it was measured"
-				},
-				{
-					"id": "item-4",
-					"value": "4",
-					"unit": "",
-					"label": "Fourth figure",
-					"context": "When or how it was measured"
+					"label": "Sleeve",
+					"value": "62",
+					"unit": "cm",
+					"context": "Shoulder seam to cuff",
+					"id": "row-3"
 				}
 			],
 			"max": 8,
@@ -129,9 +136,41 @@
 		"note": {
 			"type": "string",
 			"label": "Source note",
-			"default": "A short note, such as where these figures come from or what they leave out.",
+			"default": "Use the same points on a shirt you already wear.",
 			"multiline": true,
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 260
+		},
+		"maximum": {
+			"type": "number",
+			"label": "Full bar",
+			"min": 0,
+			"max": 1000000000,
+			"default": 0,
+			"description": "Leave at zero to compare with the largest value (100 for %). Use plain non-negative numbers and the same unit. A range, a mixed unit or a value over the limit hides all bars.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "mark",
+						"equals": "bar"
+					}
+				}
+			]
+		},
+		"sourceLabel": {
+			"type": "string",
+			"label": "Source or guide",
+			"default": "",
+			"maxLength": 90
+		},
+		"sourceLink": {
+			"type": "link",
+			"label": "Source or guide link",
+			"default": {
+				"type": "none",
+				"target": ""
+			}
 		}
 	},
 	"copyFields": [
@@ -142,7 +181,8 @@
 		"items.value",
 		"items.unit",
 		"items.label",
-		"items.context"
+		"items.context",
+		"sourceLabel"
 	],
 	"outline": {
 		"root": {
@@ -241,7 +281,7 @@
 																},
 																{
 																	"kind": "text",
-																	"id": "md-unit",
+																	"id": "unit",
 																	"tag": "span",
 																	"text": {
 																		"$item": "unit"
@@ -251,13 +291,16 @@
 														},
 														{
 															"kind": "text",
-															"id": "md-context",
+															"id": "context",
 															"tag": "dd",
 															"text": {
 																"$item": "context"
 															}
 														}
-													]
+													],
+													"when": {
+														"$item": "value"
+													}
 												}
 											]
 										}
@@ -269,6 +312,20 @@
 									"tag": "p",
 									"text": {
 										"$prop": "note"
+									}
+								},
+								{
+									"kind": "link",
+									"id": "source",
+									"appearance": "text",
+									"link": {
+										"$prop": "sourceLink"
+									},
+									"label": {
+										"$prop": "sourceLabel"
+									},
+									"when": {
+										"$prop": "sourceLink"
 									}
 								}
 							]
@@ -285,7 +342,9 @@
 			"styleControls": [
 				"paddingBlock",
 				"background",
-				"minHeight"
+				"minHeight",
+				"color",
+				"hidden"
 			]
 		},
 		"container": {
@@ -300,7 +359,7 @@
 					"css": "--stats-split",
 					"kind": "number",
 					"label": "Heading width",
-					"description": "How many of twelve columns the heading takes beside the figures in the split layout, from desktop up; the figures take the rest.",
+					"description": "Columns for the heading when it sits beside the figures, out of twelve.",
 					"min": 3,
 					"max": 6,
 					"step": 1,
@@ -400,6 +459,43 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"unit": {
+			"nodeId": "unit",
+			"label": "Unit",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"context": {
+			"nodeId": "context",
+			"label": "How it was measured",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"source": {
+			"nodeId": "source",
+			"label": "Source link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"handles": [
@@ -439,13 +535,45 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Four across"
+					"label": "Up to four across"
 				},
 				"three-columns": {
 					"label": "Three across"
 				},
 				"split": {
 					"label": "Heading beside figures"
+				},
+				"two-columns": {
+					"label": "Two across"
+				}
+			}
+		},
+		"mark": {
+			"label": "Measure",
+			"prop": "variant_mark",
+			"default": "rule",
+			"options": {
+				"rule": {
+					"label": "Hairline"
+				},
+				"bar": {
+					"label": "Comparison bar"
+				},
+				"plain": {
+					"label": "Figures only"
+				}
+			}
+		},
+		"size": {
+			"label": "Figure size",
+			"prop": "variant_size",
+			"default": "display",
+			"options": {
+				"display": {
+					"label": "Large"
+				},
+				"compact": {
+					"label": "Compact"
 				}
 			}
 		}
@@ -479,5 +607,263 @@
 				"note": "Counted from our distribution log, January to December 2025."
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"sourceLabel": {
+			"has": [
+				"sourceLink"
+			]
+		},
+		"items.unit": {
+			"has": [
+				"items.value"
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"stats",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"color": {
+					"token": "color.text"
+				},
+				"background": {
+					"token": "color.background"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"color": {
+					"token": "color.on-inverse"
+				},
+				"background": {
+					"token": "color.inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"stats__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"stats__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"stats__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"stats__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"stats__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.84
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"stats__body"
+						],
+						"part": "body",
+						"children": [
+							{
+								"tag": "dl",
+								"classes": [
+									"stats__grid"
+								],
+								"part": "grid",
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"stats__figure"
+										],
+										"part": "figure",
+										"children": [
+											{
+												"tag": "dt",
+												"classes": [
+													"stats__label"
+												],
+												"part": "label",
+												"rules": {
+													"base": {
+														"textStyle": "text.body"
+													}
+												},
+												"text": {
+													"field": "label"
+												}
+											},
+											{
+												"tag": "dd",
+												"classes": [
+													"stats__reading"
+												],
+												"children": [
+													{
+														"tag": "span",
+														"classes": [
+															"stats__value"
+														],
+														"part": "value",
+														"rules": {
+															"base": {
+																"textStyle": "text.stat"
+															},
+															"size-compact": {
+																"textStyle": "text.h2"
+															}
+														},
+														"text": {
+															"field": "value"
+														}
+													},
+													{
+														"tag": "span",
+														"classes": [
+															"stats__unit"
+														],
+														"part": "unit",
+														"rules": {
+															"base": {
+																"textStyle": "text.lead"
+															}
+														},
+														"text": {
+															"field": "unit"
+														}
+													}
+												]
+											},
+											{
+												"tag": "dd",
+												"classes": [
+													"stats__context"
+												],
+												"part": "context",
+												"rules": {
+													"base": {
+														"textStyle": "text.small",
+														"color": {
+															"token": "color.muted"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.on-inverse"
+														},
+														"opacity": 0.84
+													}
+												},
+												"text": {
+													"field": "context"
+												}
+											}
+										]
+									}
+								],
+								"each": "items"
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"stats__note"
+								],
+								"part": "note",
+								"rules": {
+									"base": {
+										"textStyle": "text.small",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.84
+									}
+								},
+								"text": {
+									"prop": "note"
+								}
+							}
+						]
+					}
+				]
+			}
+		]
+	}
 }

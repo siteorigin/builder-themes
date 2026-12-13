@@ -1,0 +1,26 @@
+{
+  "empty": {
+    "props": { "buttonLabel": "", "quantityLabel": "" }
+  },
+  "short": {
+    "props": { "buttonLabel": "Add", "quantityLabel": "Pieces" }
+  },
+  "long-labels": {
+    "props": { "buttonLabel": "Add this piece to my shopping basket", "quantityLabel": "Number of pieces in this finish" }
+  },
+  "one": {
+    "props": { "showQuantity": false, "buttonLabel": "Add to bag" }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": { "buttonLabel": "أضف إلى السلة", "quantityLabel": "عدد القطع" }
+  },
+  "narrow": {
+    "props": { "quantityLabel": "How many?" },
+    "overrides": { "root": { "base": { "paddingInline": { "token": "space.lg" } } } }
+  },
+  "long-stacked": {
+    "props": { "buttonLabel": "Add this piece to my shopping basket" },
+    "variants": { "layout": "stacked" }
+  }
+}

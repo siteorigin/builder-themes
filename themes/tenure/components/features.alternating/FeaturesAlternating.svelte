@@ -3,7 +3,7 @@
 	 * Numbered rows, each hung from an ink rule: a serif numeral and the row's eyebrow on the rule, the title, a few
 	 * sentences and a link on one side, and the picture on the other, mounted in a linen mat inside a hairline with its
 	 * corners square, the way a print is framed. Rows alternate their picture's side as each one asks; on phones the
-	 * picture follows the words. The shape option sets every picture's proportions.
+	 * picture follows the words. A row without a picture reads as a ledger, with the label in the margin.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -14,6 +14,7 @@
 		heading = 'Three things most families ask us to plan',
 		headingLevel = 'h2',
 		lead = 'Each starts with a conversation about what you want your money to do, and ends with a plan you can read.',
+		showNumbers = true,
 		items,
 		variant_tone = 'default',
 		variant_shape = 'default',
@@ -26,7 +27,6 @@
 		class: className = ''
 	} = $props();
 
-	/** Each row's title sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	/** One level below the section's heading, or its level when the section shows none, so the outline skips none. */
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) ? 1 : 0), 6)}`);
@@ -52,26 +52,29 @@
 			</div>
 		{/if}
 		{#if has(items)}
-			<ul class={['alternating__rows', so_o?.rows]}>
+			<ul role="list" class={['alternating__rows', so_o?.rows]}>
 				{#each items as item, index (item.id)}
-					{@const pictureFirst = item.side === 'start'}
-					<li class={['alternating__row', `alternating__row--side-${pictureFirst ? 'start' : 'end'}`, so_o?.row, so_oi?.[item.id]?.row]}>
-						{#if pictureFirst}
-							<div class={['alternating__mount', so_o?.mount]}><SoImage image={item.image} sizes="(min-width: 768px) 55vw, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} /></div>
-						{/if}
+					{@const pictured = has(item.image)}
+					<li class={['alternating__row', pictured ? `alternating__row--side-${item.side === 'start' ? 'start' : 'end'}` : 'alternating__row--plain', so_o?.row, so_oi?.[item.id]?.row]}>
 						<div class={['alternating__copy', so_o?.rowCopy, so_oi?.[item.id]?.rowCopy]}>
-							<p class="alternating__row-eyebrow">
-								<span class="alternating__numeral" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-								{#if has(item.eyebrow)}<span data-so-text={so_text?.('items.eyebrow', item.id)}>{item.eyebrow}</span>{/if}
-							</p>
-							<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['alternating__title', so_o?.rowTitle, so_oi?.[item.id]?.rowTitle]}>{item.title}</svelte:element>
+							{#if showNumbers || has(item.eyebrow)}
+								<p class="alternating__row-eyebrow">
+									{#if showNumbers}<span class="alternating__numeral" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>{/if}
+									{#if has(item.eyebrow)}<span data-so-text={so_text?.('items.eyebrow', item.id)}>{item.eyebrow}</span>{/if}
+								</p>
+							{/if}
+							{#if has(item.title)}<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['alternating__title', so_o?.rowTitle, so_oi?.[item.id]?.rowTitle]}>{item.title}</svelte:element>{/if}
 							{#if has(item.text)}<p data-so-text={so_text?.('items.text', item.id)} class={['alternating__text', so_o?.rowText, so_oi?.[item.id]?.rowText]}>{@render prose(item.text)}</p>{/if}
 							{#if has(item.linkLabel)}
 								<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="alternating__link">{item.linkLabel}</SoLink>
 							{/if}
 						</div>
-						{#if !pictureFirst}
-							<div class={['alternating__mount', so_o?.mount]}><SoImage image={item.image} sizes="(min-width: 768px) 55vw, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} /></div>
+						{#if pictured}
+							<div class={['alternating__mount', so_o?.mount]}>
+								<div class="alternating__frame">
+									<SoImage image={item.image} sizes="(min-width: 768px) 55vw, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
+								</div>
+							</div>
 						{/if}
 					</li>
 				{/each}
@@ -83,7 +86,9 @@
 <style>
 	.alternating {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		align-content: center;
+		overflow-wrap: anywhere;
 		padding-block: var(--so-space-section);
 	}
 	/* The colours the parts draw with, at no specificity, so each tone below sets its own. */
@@ -111,6 +116,7 @@
 
 	.alternating__inner {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-2xl);
 		width: 100%;
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
@@ -152,6 +158,7 @@
 	.alternating__rows {
 		--alternating-split: 5;
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-2xl);
 	}
 	/* A row hangs from an ink rule; its words and its mounted picture sit under it. */
@@ -211,6 +218,10 @@
 		margin-block-start: var(--so-space-lg);
 	}
 
+	:where(.alternating__copy) > :is(.alternating__title, .alternating__text):where(:first-child) {
+		margin-block-start: 0;
+	}
+
 	/* The mount: a linen mat inside a hairline, the picture square-cornered within it. */
 	.alternating__mount {
 		min-width: 0;
@@ -218,6 +229,9 @@
 		border: 1px solid var(--alternating-rule);
 		border-radius: var(--so-radius-sm);
 		background-color: var(--alternating-mat);
+	}
+	.alternating__frame {
+		overflow: hidden;
 	}
 	:where(.alternating__mount) :global(.alternating__picture) {
 		width: 100%;
@@ -233,13 +247,23 @@
 		aspect-ratio: 16 / 9;
 	}
 
-	/* On phones the picture always follows the words. */
-	@media (max-width: 767.98px) {
-		:where(.alternating__row--side-start) .alternating__mount {
-			order: 1;
-		}
-	}
+	/* Reading order stays the same. Only a wide row can put the picture first. */
 	@media (min-width: 768px) {
+		:where(.alternating__row--side-start) .alternating__mount {
+			order: -1;
+		}
+		:where(.alternating__row--plain) .alternating__copy:where(:has(.alternating__row-eyebrow)) {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+			column-gap: var(--so-grid-gutter);
+			justify-items: start;
+		}
+		:where(.alternating__row--plain .alternating__copy:has(.alternating__row-eyebrow)) > :where(:not(.alternating__row-eyebrow)) {
+			grid-column: 2;
+		}
+		:where(.alternating__row--plain .alternating__row-eyebrow) + .alternating__title {
+			margin-block-start: 0;
+		}
 		.alternating__row {
 			flex-direction: row;
 			align-items: flex-start;

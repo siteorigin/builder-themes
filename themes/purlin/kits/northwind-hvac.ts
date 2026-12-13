@@ -1,7 +1,7 @@
 /**
  * Northwind Heating & Cooling: a Purlin site kit for a local heating and cooling business (fictional, in the fictional
  * town of Northfield). Home, Installation, Repairs and maintenance, Systems (a page that lists the system types, each
- * with a detail page of its own), Service areas and Request an estimate.
+ * with a detail page of its own), Aftercare, Service areas and Request an estimate.
  *
  * Everything the business "says about itself" here is sample data for the owner to replace: the phone number is a 555
  * number, the hours and address are invented, and there are no prices, licences, response times or guarantees.
@@ -32,7 +32,6 @@ const PLACES = [
   { name: 'Hartley', note: 'Hartley village and the farms and cottages around it.' }
 ];
 
-
 /** Every service page's call card and steps: this business's phone, price basis, place and hours, and how a job runs. */
 const SHEET = serviceSheet(
   [
@@ -53,9 +52,10 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
   {
     id: 'northwind-hvac',
     name: 'Northwind Heating & Cooling',
-    description: 'A heating and cooling installer’s website: it opens on a large thermostat, with new systems and repairs under it, then installation, repair and maintenance pages, a page for each system (heat pump, boiler, air conditioning, ventilation), service areas and an estimate request form.',
+    description: 'A heating and cooling site with a thermostat for a sign, a survey drawn on a living room wall and a guide to handover and aftercare. Compare four systems and request an estimate or service visit.',
     siteTypes: ['business'],
-    tags: ['hvac', 'heating', 'cooling', 'heat pump', 'boiler', 'air conditioning', 'ventilation', 'installer', 'maintenance', 'trades'],
+    tags: ['hvac', 'heating', 'cooling', 'heat pump', 'boiler', 'air conditioning', 'ventilation', 'installer', 'maintenance', 'aftercare', 'trades'],
+    sampleSiteName: 'Northwind Heating & Cooling',
     siteDescription: DESCRIPTION,
     variation: 'blue-service',
     pages: [
@@ -64,7 +64,7 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
         b.place('hero.split', {
           eyebrow: '',
           heading: 'Heating and cooling in Northfield',
-          lead: 'Heat pumps, boilers and air conditioning: installed, repaired and serviced.',
+          lead: 'We install and look after heat pumps, boilers and air conditioning in local homes.',
           primaryLabel: 'Request an estimate',
           primaryLink: page('contact'),
           secondaryLabel: '',
@@ -84,13 +84,13 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
           image: sampleImage('northwind-tech'),
           actionLabel: 'Repairs and maintenance',
           actionLink: page('repairs'),
-          linkLabel: '',
-          link: { type: 'none', target: '' }
+          linkLabel: 'After installation',
+          link: page('aftercare')
         }, { variant: { layout: 'default' } }),
         b.place('blog.posts', {
           eyebrow: 'Systems',
           heading: 'Thinking of a new system?',
-          lead: 'Two of the four we fit. Systems compares them all.',
+          lead: 'Two ways to heat a home. Open either to see what we check on a survey.',
           collection: SYSTEMS,
           count: 2,
           columns: '2',
@@ -101,7 +101,7 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
           readMoreLabel: 'What we check'
         }, { variant: { layout: 'image-right' } }),
         areasStrip(b, {
-          intro: { eyebrow: 'Where we work', heading: 'Four areas around Northfield', lead: 'Heat pumps, boilers, air conditioning and ventilation, in homes in each of them.' },
+          intro: { eyebrow: 'Where we work', heading: 'Four areas around Northfield', lead: 'Installation, repairs and service visits for homes across the district.' },
           areas: PLACES,
           edge: { heading: 'Just beyond the list?', text: 'Tell us your town and we will confirm whether we can come.', linkLabel: 'See the service areas', link: page('areas') },
           tone: 'muted'
@@ -137,8 +137,8 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
           eyebrow: '',
           heading: 'We look before we quote',
           body: [
-            'Every house heats and cools differently. A survey lets us size the system to the rooms, not to a guess. We tell you what we would fit, why, and what else we considered.',
-            'You then have a written estimate: the system, the work and the cost, before anything starts.',
+            'Every house heats and cools differently. We measure the rooms and look at insulation and windows, then explain what we would fit and why.',
+            'The written estimate lists the equipment, the work and the cost before anything starts.',
             'We fit the equipment, test it and tidy up. Then we walk you through the controls and leave the paperwork with you.'
           ],
           points: [],
@@ -150,6 +150,8 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
           eyebrow: '',
           heading: 'What people ask first',
           lead: '',
+          actionLabel: 'What happens after installation',
+          actionLink: page('aftercare'),
           items: [
             { question: 'Can you replace an old boiler with a heat pump?', answer: 'Often, but not always. The survey tells us whether the house suits one and what else would need to change.' },
             { question: 'Will the work make a mess?', answer: 'Some of it is unavoidable. We protect floors, keep the work area tidy and clear up when we finish.' },
@@ -175,18 +177,18 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
           headingLevel: 'h1',
           lead: 'Tell us what it is doing and we will find out why, then explain the options. If yours is not listed, ask.',
           items: [
-            { icon: 'thermometer', title: 'Heating that does not heat', description: 'Boilers, heat pumps and radiators that stay cold or run out of hot water.', linkLabel: '', link: NO_LINK },
-            { icon: 'snowflake', title: 'Cooling that does not cool', description: 'Air conditioning that runs but does not bring the room down.', linkLabel: '', link: NO_LINK },
+            { icon: 'thermometer', title: 'Cold rooms or no hot water', description: 'Boilers, heat pumps and radiators that stay cold or run out of hot water.', linkLabel: '', link: NO_LINK },
+            { icon: 'snowflake', title: 'Rooms that stay hot', description: 'Air conditioning that runs without cooling the room.', linkLabel: '', link: NO_LINK },
             { icon: 'activity', title: 'Pressure, leaks and noise', description: 'Pressure that keeps dropping, drips at the unit, banging or whining.', linkLabel: '', link: NO_LINK },
             { icon: 'settings', title: 'Thermostats and controls', description: 'Timers and thermostats that do not do what you set.', linkLabel: '', link: NO_LINK },
             { icon: 'wind', title: 'Ventilation faults', description: 'Extract fans and heat recovery units that are loud, weak or stopped.', linkLabel: '', link: NO_LINK },
-            { icon: 'search', title: 'Faults that come and go', description: 'It works, then it does not. We trace the cause instead of guessing.', linkLabel: '', link: NO_LINK }
+            { icon: 'search', title: 'Faults that come and go', description: 'Tell us what was running when you heard the noise or noticed the change.', linkLabel: '', link: NO_LINK }
           ]
         }, { variant: { tone: 'brand', layout: 'unit' } }),
         b.place('pricing.menu', {
           eyebrow: 'Maintenance',
-          heading: 'Maintenance options',
-          lead: 'A yearly visit finds small problems before they become a breakdown. Each is quoted for your system.',
+          heading: 'Choose a service visit',
+          lead: 'Ask about a yearly check before the season when you use the system most.',
           items: [
             { category: 'Yearly visits', name: 'Heating service', price: '', description: 'We check the boiler or heat pump, controls and radiators, and report what we find.', tags: 'Before winter' },
             { category: 'Yearly visits', name: 'Cooling check', price: '', description: 'We clean and inspect the indoor and outdoor units and test the system before summer.', tags: 'Before summer' },
@@ -196,14 +198,14 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
         }, { variant: { tone: 'muted' } }),
         b.place('content.media', {
           eyebrow: 'Repair or replace',
-          heading: 'We will tell you if it is time to replace it',
+          heading: 'What is worth repairing?',
           body: [
             'Not every fault is worth fixing. If a repair would be a poor use of your money, we say so and explain the alternative.',
             'You decide. We write down the options so you can compare them.'
           ],
           image: sampleImage('northwind-tech'),
-          actionLabel: 'Request a service visit',
-          actionLink: page('contact'),
+          actionLabel: 'Keeping a service record',
+          actionLink: page('aftercare'),
           points: []
         }, { variant: { layout: 'media-end' } }),
         b.place('cta.banner', {
@@ -215,6 +217,40 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
           secondaryLabel: `Call ${PHONE}`,
           secondaryLink: PHONE_LINK
         })
+      ]),
+
+      kitPage({ key: 'aftercare', title: 'Aftercare', route: '/aftercare/', description: 'What {siteName} covers at handover, the details to keep and how to ask for a follow-up visit.' }, (b) => [
+        b.place('content.scope', {
+          eyebrow: 'Aftercare', heading: 'After installation', headingLevel: 'h1',
+          lead: 'Before the van leaves, we walk through the system with you. Bring the questions you want to ask about your rooms.',
+          includedHeading: 'At handover',
+          included: [
+            { text: 'A demonstration of your controls' },
+            { text: 'The make, model and installation date' },
+            { text: 'The manuals and a note of the work done' }
+          ],
+          excludedHeading: 'Arranged separately',
+          excluded: [
+            { text: 'An annual service or seasonal check' },
+            { text: 'Extra controls or changes to another room' }
+          ],
+          image: sampleImage('northwind-living'),
+          actionLabel: 'Compare service visits', actionLink: page('repairs')
+        }, { variant: { layout: 'warmth', tone: 'sign' } }),
+        b.place('content.steps-media', {
+          eyebrow: 'Your system record', heading: 'What to keep together',
+          lead: 'A few notes make it easier to answer a question later, even if someone else makes the call.',
+          steps: [
+            { title: 'The handover notes', description: 'Keep the system name and installation date with your estimate. If there is more than one unit, note the room each one serves.', image: sampleImage('northwind-visit') },
+            { title: 'How the rooms feel', description: 'Tell us which room, what time of day and what feels different. A note of when it started helps us plan the visit.', image: sampleImage('northwind-indoor') },
+            { title: 'The last service', description: 'Keep the technician’s report with the handover notes. Give us the date and the name on the report when you call.', image: sampleImage('northwind-hero') }
+          ]
+        }, { variant: { layout: 'media-first' } }),
+        b.place('contact.callout', {
+          heading: 'A question after the visit?', lead: 'Call with the address and the date we came. We can look up the work while we talk.',
+          phone: PHONE, phoneLink: PHONE_LINK, hours: HOURS, area: 'Northfield and nearby',
+          actionLabel: 'Send a service request', actionLink: page('contact')
+        }, { variant: { tone: 'brand', layout: 'line' } })
       ]),
 
       kitPage({ key: 'systems', title: 'Systems', route: '/systems/', description: 'The heating, cooling and ventilation systems Northwind installs and services, and what each one suits.' }, (b) => [
@@ -284,16 +320,16 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
         [
         ...requestPage(b, {
           intro: {
-            eyebrow: 'Request an estimate',
+            eyebrow: '',
             heading: 'Request an estimate or a visit',
-            lead: 'Tell us about the property and what you need. We will use these details to get back to you.'
+            lead: 'Choose the type of visit and tell us about your home. If you already have a system, include its make and age if you know them.'
           },
           call: {
             heading: 'Rather call?',
             items: [
               { icon: 'phone', label: 'Phone', value: PHONE, link: PHONE_LINK },
               { icon: 'clock', label: 'Hours', value: HOURS, link: NO_LINK },
-              { icon: 'map-pin', label: 'Service area', value: AREAS, link: NO_LINK },
+              { icon: 'map-pin', label: 'Service area', value: AREAS, link: page('areas') },
               { icon: 'mail', label: 'Email', value: EMAIL, link: { type: 'email', target: EMAIL } }
             ]
           },
@@ -355,7 +391,8 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
         }),
         b.place('faq.list', {
           eyebrow: 'Questions',
-          heading: 'Before you ask us',
+          heading: 'About your request',
+          actionLabel: 'See what to keep after a visit', actionLink: page('aftercare'),
           lead: '',
           items: [
             { question: 'Do you install and repair?', answer: 'Both. We fit new systems and we repair and service the ones you already have.' },
@@ -363,7 +400,7 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
             { question: 'What if I do not know what system I have?', answer: 'Say so in the request. We will find out what it is when we visit.' },
             { question: 'Do you work on every make?', answer: 'Most common makes. Put the make and model in your request and we will tell you if we can help.' },
             { question: 'Do you service air conditioning?', answer: 'Yes. We check cooling systems as well as heating, and can do both in one visit.' },
-            { question: 'What is in a maintenance visit?', answer: 'It depends on the system. The options are listed on the repairs and maintenance page.' }
+            { question: 'What is in a maintenance visit?', answer: 'We check and test your heating, cooling or both, then leave a report. We agree the cost of the visit with you first.' }
           ]
         })
       ])
@@ -473,6 +510,13 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
       b.place('shell.header', {
         siteName: '{siteName}',
         arrangement: 'below',
+        links: [
+          { label: 'Installation', link: page('installation') },
+          { label: 'Repairs', link: page('repairs') },
+          { label: 'Aftercare', link: page('aftercare') },
+          { label: 'Systems', link: page('systems') },
+          { label: 'Service areas', link: page('areas') }
+        ],
         ctaLabel: 'Request an estimate',
         ctaLink: page('contact'),
         ctaStyle: 'home-secondary',
@@ -490,7 +534,7 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
           { label: PHONE, link: PHONE_LINK },
           { label: EMAIL, link: { type: 'email', target: EMAIL } },
           { label: HOURS, link: NO_LINK },
-          { label: `Serving ${AREAS}`, link: NO_LINK },
+          { label: AREAS, link: page('areas') },
           { label: 'Request an estimate', link: pageLink('contact') }
         ]
       })

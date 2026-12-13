@@ -6,6 +6,7 @@
 	 * name, a role, where it was given and, if there is one, a square portrait.
 	 */
 	import { has } from '../runtime/util.js';
+	import SoLink from '../runtime/Link.svelte';
 	import SoImage from '../runtime/Image.svelte';
 
 	let {
@@ -14,8 +15,11 @@
 		headingLevel = 'h2',
 		lead = 'Sample quotes, not from real guests.',
 		items,
+		showPortraits = true,
+		variant_layout = 'rail',
 		variant_tone = 'muted',
 		so_text,
+		so_editing,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -26,64 +30,88 @@
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	const quotes = $derived((items ?? []).filter((item) => has(item.quote)));
+	const rail = $derived(variant_layout === 'rail' && hasIntro && quotes.length);
 </script>
 
-<section class={['testimonials', 'so-section', `testimonials--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<div class={['testimonials__inner', so_o?.container]}>
-		{#if hasIntro}
-			<div class={['testimonials__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="testimonials__eyebrow">{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['testimonials__heading', so_o?.heading]}>{heading}</svelte:element>
+{#if hasIntro || quotes.length || so_editing}
+	<section class={['testimonials', 'so-section', `testimonials--tone-${variant_tone}`, rail && 'testimonials--rail', variant_layout === 'letters' && 'testimonials--letters', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+		<div class={['testimonials__wrap', so_o?.wrap]}>
+			<div class={['testimonials__inner', so_o?.container]}>
+				{#if hasIntro}
+					<div class={['testimonials__intro', so_o?.intro]}>
+						{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['testimonials__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+						{#if has(heading)}
+							<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['testimonials__heading', so_o?.heading]}>{heading}</svelte:element>
+						{/if}
+						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['testimonials__lead', so_o?.lead]}>{lead}</p>{/if}
+					</div>
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['testimonials__lead', so_o?.lead]}>{lead}</p>{/if}
-			</div>
-		{/if}
-		{#if quotes.length > 0}
-			<ul class={['testimonials__grid', !hasIntro && 'testimonials__grid--alone', so_o?.grid]}>
-				{#each items ?? [] as item (item.id)}
-					{#if quotes.includes(item)}
-						<li
-							class={[
-								'testimonials__card',
-								item.featured && 'testimonials__card--featured',
-								item.featured ? so_o?.featuredCard : so_o?.card,
-								item.featured ? so_oi?.[item.id]?.featuredCard : so_oi?.[item.id]?.card
-							]}
-						>
-							<blockquote class="testimonials__blockquote">
-								<p
-									data-so-text={so_text?.('items.quote', item.id)}
+				{#if quotes.length > 0}
+					<ul class={['testimonials__grid', quotes.length === 1 && 'testimonials__grid--one', so_o?.grid]} role="list">
+						{#each items ?? [] as item (item.id)}
+							{#if has(item.quote)}
+								{@const portrait = showPortraits && has(item.portrait)}
+								{@const signature = has(item.name) || has(item.role) || has(item.source)}
+								<li
 									class={[
-										'testimonials__quote',
-										item.featured ? so_o?.featuredQuote : so_o?.quote,
-										item.featured ? so_oi?.[item.id]?.featuredQuote : so_oi?.[item.id]?.quote
+										'testimonials__card',
+										item.featured && 'testimonials__card--featured',
+										item.featured ? so_o?.featuredCard : so_o?.card,
+										item.featured ? so_oi?.[item.id]?.featuredCard : so_oi?.[item.id]?.card
 									]}
-								>{item.quote}</p>
-							</blockquote>
-							{#if has(item.portrait) || has(item.name) || has(item.role) || has(item.source)}
-								<div class={['testimonials__person', so_o?.person, so_oi?.[item.id]?.person]}>
-									{#if has(item.portrait)}<SoImage image={item.portrait} sizes="auto, 64px" class={['testimonials__portrait', so_o?.portrait, so_oi?.[item.id]?.portrait]} />{/if}
-									<div class="testimonials__who">
-										{#if has(item.name)}<cite data-so-text={so_text?.('items.name', item.id)} class="testimonials__name">{item.name}</cite>{/if}
-										{#if has(item.role)}<span data-so-text={so_text?.('items.role', item.id)} class="testimonials__role">{item.role}</span>{/if}
-										{#if has(item.source)}<span data-so-text={so_text?.('items.source', item.id)} class="testimonials__source">{item.source}</span>{/if}
-									</div>
-								</div>
+								>
+									<figure class="testimonials__passage">
+										<blockquote class="testimonials__blockquote">
+											<p
+												data-so-text={so_text?.('items.quote', item.id)}
+												class={[
+													'testimonials__quote',
+													item.featured ? so_o?.featuredQuote : so_o?.quote,
+													item.featured ? so_oi?.[item.id]?.featuredQuote : so_oi?.[item.id]?.quote
+												]}
+											>{item.quote}</p>
+										</blockquote>
+										{#if portrait || signature}
+											<figcaption class={['testimonials__person', so_o?.person, so_oi?.[item.id]?.person]}>
+												{#if portrait}
+													<div class={['testimonials__frame', so_o?.portraitFrame, so_oi?.[item.id]?.portraitFrame]}>
+														<SoImage image={item.portrait} sizes="auto, 80px" class={['testimonials__portrait', so_o?.portrait, so_oi?.[item.id]?.portrait]} />
+													</div>
+												{/if}
+												{#if signature}
+													<div class="testimonials__who">
+														{#if has(item.name)}<span data-so-text={so_text?.('items.name', item.id)} class={['testimonials__name', so_o?.name, so_oi?.[item.id]?.name]}>{item.name}</span>{/if}
+														{#if has(item.role)}<span data-so-text={so_text?.('items.role', item.id)} class="testimonials__role">{item.role}</span>{/if}
+														{#if has(item.source)}
+															{#if has(item.sourceLink)}
+																<SoLink data-so-text={so_text?.('items.source', item.id)} link={item.sourceLink} appearance="link" class={['testimonials__link', so_o?.source, so_oi?.[item.id]?.source]}>{item.source}</SoLink>
+															{:else}
+																<span data-so-text={so_text?.('items.source', item.id)} class={['testimonials__source', so_o?.source, so_oi?.[item.id]?.source]}>{item.source}</span>
+															{/if}
+														{/if}
+													</div>
+												{/if}
+											</figcaption>
+										{/if}
+									</figure>
+								</li>
 							{/if}
-						</li>
-					{/if}
-				{/each}
-			</ul>
-		{/if}
-	</div>
-</section>
+						{/each}
+					</ul>
+				{/if}
+			</div>
+		</div>
+	</section>
+{:else if so_id}
+	<span id={so_id}></span>
+{/if}
 
 <style>
 	.testimonials {
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 		align-content: center;
+		overflow-wrap: anywhere;
 	}
 	:where(.testimonials--tone-default) {
 		background-color: var(--so-color-background);
@@ -113,14 +141,20 @@
 		--tm-ground: color-mix(in srgb, var(--so-color-on-inverse) 9%, var(--so-color-inverse));
 	}
 
+	.testimonials__wrap {
+		container-type: inline-size;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+	:where(.testimonials--letters) .testimonials__wrap {
+		max-width: var(--so-container-reading);
+	}
 	.testimonials__inner {
 		--tm-split: 4;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-2xl);
 		width: 100%;
-		max-width: var(--so-container-content);
-		margin-inline: auto;
 	}
 	.testimonials__intro {
 		display: flex;
@@ -174,6 +208,14 @@
 		padding-block: var(--so-space-lg) var(--so-space-xl);
 		border-block-start: 1px solid var(--tm-hair);
 	}
+	.testimonials__passage {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		gap: inherit;
+		justify-content: space-between;
+		margin: 0;
+	}
 	.testimonials__blockquote {
 		margin: 0;
 	}
@@ -184,7 +226,8 @@
 		line-height: var(--so-text-lead-line-height);
 		font-weight: var(--so-text-lead-weight);
 		letter-spacing: var(--so-text-lead-tracking);
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
+		white-space: pre-line;
 	}
 	/* The large quote: the display face, between the card heading's size and the section heading's, across both columns. */
 	:where(.testimonials__card--featured) .testimonials__quote {
@@ -205,14 +248,19 @@
 		align-items: center;
 		gap: var(--so-space-md);
 	}
-	:where(.testimonials__person) :global(.testimonials__portrait) {
-		display: block;
+	.testimonials__frame {
 		flex: none;
 		width: 3.5rem;
+		max-width: 34%;
+		overflow: clip;
+		border-radius: var(--so-radius-sm);
+	}
+	:where(.testimonials__frame) :global(.testimonials__portrait) {
+		display: block;
+		width: 100%;
 		aspect-ratio: 1;
 		height: auto;
 		object-fit: cover;
-		border-radius: var(--so-radius-sm);
 	}
 	.testimonials__who {
 		display: flex;
@@ -238,8 +286,17 @@
 		color: var(--tm-muted);
 	}
 
-	@media (min-width: 768px) {
-		.testimonials__grid {
+	:where(.testimonials__who) :global(.testimonials__link) {
+		display: flex;
+		align-items: center;
+		min-block-size: 44px;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+
+	@container (min-width: 38rem) {
+		.testimonials__grid:where(:not(.testimonials__grid--one, .testimonials--letters *)) {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 		:where(.testimonials__card--featured) {
@@ -247,8 +304,8 @@
 		}
 	}
 	/* The heading rail at the start, the quotes beside it on the site grid. */
-	@media (min-width: 1024px) {
-		.testimonials__inner {
+	@container (min-width: 58rem) {
+		:where(.testimonials--rail) .testimonials__inner {
 			--tm-columns: max(2, var(--so-grid-columns));
 			--tm-rail: round(max(1, min(var(--tm-columns) - 1, var(--tm-columns) * var(--tm-split) / 12)), 1);
 			display: grid;
@@ -256,16 +313,12 @@
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
-		.testimonials__intro {
+		:where(.testimonials--rail) .testimonials__intro {
 			grid-column: 1 / span var(--tm-rail);
 			padding-inline-end: var(--so-space-lg);
 		}
-		.testimonials__grid {
+		:where(.testimonials--rail) .testimonials__grid {
 			grid-column: calc(var(--tm-rail) + 1) / -1;
-		}
-		/* No heading: the quotes take the whole width. */
-		.testimonials__grid--alone {
-			grid-column: 1 / -1;
 		}
 	}
 </style>

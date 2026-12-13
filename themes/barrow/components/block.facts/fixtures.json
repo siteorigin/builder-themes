@@ -65,5 +65,331 @@
 				}
 			}
 		}
+	},
+	"technical": {
+		"props": {
+			"items": [
+				{
+					"label": "Fit",
+					"value": "Over the ear"
+				},
+				{
+					"label": "Cable",
+					"value": "1.2 m or 3 m",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/cable"
+					}
+				},
+				{
+					"label": "Cushions",
+					"value": "Replaceable velour",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/pads"
+					}
+				},
+				{
+					"label": "Plug",
+					"value": "3.5 mm stereo"
+				}
+			]
+		},
+		"variants": {
+			"layout": "grid",
+			"tone": "default",
+			"finish": "plain"
+		}
+	},
+	"hours": {
+		"props": {
+			"heading": "Opening hours",
+			"items": [
+				{
+					"label": "Wednesday to Friday",
+					"value": "10:00–17:30"
+				},
+				{
+					"label": "Saturday",
+					"value": "10:00–14:00"
+				},
+				{
+					"label": "Sunday to Tuesday",
+					"value": "Closed"
+				}
+			]
+		},
+		"variants": {
+			"layout": "end",
+			"tone": "inverse",
+			"finish": "ruled"
+		}
+	},
+	"materials": {
+		"props": {
+			"items": [
+				{
+					"label": "Top",
+					"value": "Oak"
+				},
+				{
+					"label": "Legs",
+					"value": "Turned oak, oiled by hand"
+				},
+				{
+					"label": "Aftercare",
+					"value": "How to look after the finish",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/care"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "stacked",
+			"tone": "muted",
+			"finish": "plain"
+		}
+	},
+	"right-to-left": {
+		"props": {
+			"items": [
+				{
+					"label": "نوع التوصيل",
+					"value": "3.5 mm"
+				},
+				{
+					"label": "لون السلك",
+					"value": "برتقالي"
+				},
+				{
+					"label": "الطول",
+					"value": "١٫٢ متر أو ٣ أمتار",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/cable"
+					}
+				},
+				{
+					"label": "السماعات المناسبة",
+					"value": "Monitor 2026",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/monitor"
+					}
+				}
+			],
+			"heading": "المواصفات"
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "inverse",
+			"finish": "ruled"
+		},
+		"lang": "ar"
+	},
+	"sixteen": {
+		"props": {
+			"items": [
+				{
+					"label": "Fit",
+					"value": "Over the ear"
+				},
+				{
+					"label": "Cup",
+					"value": "Closed"
+				},
+				{
+					"label": "Finish",
+					"value": "Brushed aluminium"
+				},
+				{
+					"label": "Headband",
+					"value": "Fabric"
+				},
+				{
+					"label": "Cushion",
+					"value": "Velour"
+				},
+				{
+					"label": "Rim",
+					"value": "Oval"
+				},
+				{
+					"label": "Colour",
+					"value": "Powder blue"
+				},
+				{
+					"label": "Channels",
+					"value": "Stereo"
+				},
+				{
+					"label": "Connection",
+					"value": "Wired"
+				},
+				{
+					"label": "Plug",
+					"value": "3.5 mm"
+				},
+				{
+					"label": "Lead",
+					"value": "Detachable"
+				},
+				{
+					"label": "Length",
+					"value": "1.2 or 3 m"
+				},
+				{
+					"label": "Cable cover",
+					"value": "Braided fabric"
+				},
+				{
+					"label": "Power",
+					"value": "Passive"
+				},
+				{
+					"label": "Spare pads",
+					"value": "Available in pairs"
+				},
+				{
+					"label": "Care",
+					"value": "Cleaning guide",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/guide"
+					}
+				}
+			],
+			"heading": "Monitor specifications"
+		},
+		"variants": {
+			"layout": "grid",
+			"tone": "muted",
+			"finish": "ruled"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"var:across": 4
+				}
+			}
+		}
+	},
+	"without-values": {
+		"props": {
+			"heading": " ",
+			"hideMissing": true,
+			"items": [
+				{
+					"label": "On the counter",
+					"value": " "
+				},
+				{
+					"label": "In the box",
+					"value": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/missing"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "default",
+			"finish": "plain"
+		}
+	},
+	"long-label": {
+		"props": {
+			"items": [
+				{
+					"label": "Alternative connections for older players and portable radios",
+					"value": "ThreeContactStereoHeadphonePlugWithABraidedCableAndReinforcedSleeve",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/lead"
+					}
+				},
+				{
+					"label": "Other options",
+					"value": "Ask the shop for help choosing a cable",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shop"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "default",
+			"finish": "ruled"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"var:labelShare": 48
+				}
+			}
+		}
+	},
+	"narrow-labels": {
+		"props": {
+			"items": [
+				{
+					"label": "Fit",
+					"value": "Over the ear"
+				},
+				{
+					"label": "Cable",
+					"value": "1.2 m or 3 m",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/cable"
+					}
+				},
+				{
+					"label": "Cushions",
+					"value": "Replaceable velour",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/pads"
+					}
+				},
+				{
+					"label": "Plug",
+					"value": "3.5 mm stereo"
+				}
+			]
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "default",
+			"finish": "ruled"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"var:labelShare": 20
+				}
+			}
+		}
+	},
+	"one-wide": {
+		"props": {
+			"items": [
+				{
+					"label": "Care",
+					"value": "A cool hand wash, then dry flat on a clean towel."
+				}
+			]
+		},
+		"variants": {
+			"layout": "grid",
+			"tone": "default",
+			"finish": "plain"
+		}
 	}
 }

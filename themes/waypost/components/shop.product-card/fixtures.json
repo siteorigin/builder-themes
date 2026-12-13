@@ -31,5 +31,50 @@
 			"errorMessage": "A message for when the store cannot be reached",
 			"retryLabel": "Try once more"
 		}
+	},
+	"aligned-start": {
+		"props": {
+			"align": "start",
+			"shape": "square",
+			"quickAdd": true,
+			"showVendor": true
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "card"
+		}
+	},
+	"aligned-end": {
+		"props": {
+			"align": "end",
+			"shape": "landscape",
+			"fitPictures": true
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "card"
+		}
+	},
+	"long-action": {
+		"props": {
+			"quickAdd": true,
+			"quickAddLabel": "AddTheSelectedItemToMyBasketForCollection"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "featured"
+		}
+	},
+	"rtl": {
+		"props": {
+			"quickAdd": true,
+			"quickAddLabel": "أضف إلى السلة",
+			"showVendor": true
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "featured"
+		},
+		"lang": "ar"
 	}
 }

@@ -1,21 +1,20 @@
 <script>
 	/**
-	 * Arrival and location in text first. A sand panel holds the address and a ruled list of ways to arrive (by road, by
-	 * rail, on foot), with a directions link, and beside it a picture with its caption. Without a picture nothing stands
-	 * in for one (an empty frame would read as a map that failed to load): the panel spans the band, the address at its
-	 * start and the ways to arrive beside it, and the map note follows the panel. A map is never needed to read the
-	 * arrival information: the map is the optional Compact map elsewhere on the page.
+	 * The written directions stand on their own. Split pairs the panel with a photograph,
+	 * Stacked steps the address up over its foot, and Map brings a drawing out to the edge.
+	 * Keep a drawing whole, including on a narrow screen and beside long directions.
 	 */
+	import SoAction from '../runtime/Action.svelte';
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
 		eyebrow = '',
-		heading = 'Finding Alder House',
+		heading = 'How to find us',
 		headingLevel = 'h2',
 		lead = 'The house stands beside the river bridge, with parking in the walled courtyard.',
-		address = 'Alder House\nRiver Lane\nThe Valley',
+		address = 'The Gatehouse\nRiver Lane\nThe Valley',
 		items,
 		directionsLabel = '',
 		directionsLink = null,
@@ -24,6 +23,10 @@
 		caption = '',
 		variant_layout = 'split',
 		variant_tone = 'default',
+		showWhole = variant_layout === 'map',
+		enlarge = variant_layout === 'map',
+		matchHeight = true,
+		so_eager = false,
 		so_text,
 		so_editing,
 		so_oi,
@@ -34,90 +37,107 @@
 		class: className = ''
 	} = $props();
 
+	const uid = $props.id();
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	/** A way of arriving needs its words; one with a label alone says nothing. */
 	const ways = $derived((items ?? []).filter((item) => has(item.text)));
-	const showDirections = $derived(has(directionsLink) && has(directionsLabel));
-	const hasPanel = $derived(has(address) || ways.length > 0 || showDirections);
+	const showDirections = $derived(has(directionsLabel) && (has(directionsLink) || so_editing));
+	const contact = $derived(has(address) || showDirections);
+	const hasPanel = $derived(contact || ways.length > 0);
 	/** The picture, with its caption, only when there is one: no artwork stands in for a missing picture. */
 	const showMedia = $derived(has(image));
-	const mapSplit = $derived(variant_layout === 'map' && showMedia && hasPanel);
+	const mapSplit = $derived(variant_layout === 'map' && showMedia && (hasPanel || hasIntro));
 	const pictureSplit = $derived(variant_layout === 'split' && showMedia && hasPanel);
 	const hasBody = $derived(hasPanel || showMedia || has(mapNote));
 	/** A label longer than a couple of short words would stack into a column of capitals beside its directions: it takes its own line above them. */
 	const longLabel = (label) => has(label) && label.trim().length > 20;
 
-	// The canvas also supplies a class for picking an unstyled part.
-	const styled = (classes) => typeof classes === 'string' && classes.split(/\s+/).some((c) => c && !c.startsWith('so-part--'));
+	const raised = $derived(variant_layout === 'stacked' && showMedia && !showWhole);
+	const shortCaption = $derived(raised && !enlarge && has(caption) && caption.trim().length <= 45);
+	const stretch = $derived(pictureSplit && matchHeight && !showWhole);
 </script>
 
 {#if hasIntro || hasBody || so_editing}
 	<section
-		class={['arrival', 'so-section', `arrival--tone-${variant_tone}`, `arrival--layout-${variant_layout}`, !showMedia && 'arrival--no-media', so_o?.root, className]}
+		class={[
+			'arrival', 'so-section', `arrival--tone-${variant_tone}`, `arrival--layout-${variant_layout}`,
+			mapSplit && 'arrival--sheet', pictureSplit && 'arrival--pair', raised && 'arrival--raised',
+			stretch && 'arrival--stretch', showWhole && 'arrival--whole', !showMedia && 'arrival--no-media',
+			hasIntro && 'arrival--intro', so_o?.root, className
+		]}
 		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 	>
 		<div class={['arrival__inner', so_o?.container]}>
-			{#if hasIntro}
-				<div class="arrival__intro-cell">
-					<div class={['arrival__intro', so_o?.intro]}>
-						{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['arrival__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-						{#if has(heading)}
-							<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['arrival__heading', so_o?.heading]}>{heading}</svelte:element>
-						{/if}
-						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['arrival__lead', so_o?.lead]}>{lead}</p>{/if}
+			<div class={['arrival__body', so_o?.body]}>
+				{#if hasIntro}
+					<div class="arrival__intro-cell">
+						<div class={['arrival__intro', so_o?.intro]}>
+							{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['arrival__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+							{#if has(heading)}
+								<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['arrival__heading', so_o?.heading]}>{heading}</svelte:element>
+							{/if}
+							{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['arrival__lead', so_o?.lead]}>{lead}</p>{/if}
+						</div>
 					</div>
-				</div>
-			{/if}
-			{#if hasBody}
-				<div class={['arrival__body', so_o?.body]}>
-					{#if hasPanel}
-						<div class={['arrival__panel-cell', mapSplit && so_o?.mapPanel, pictureSplit && so_o?.picturePanel]}>
-							<div class={['arrival__panel', 'so-surface', so_o?.panel]}>
-								{#if has(address)}<address data-so-text={so_text?.('address')} class={['arrival__address', so_o?.address]}>{address}</address>{/if}
-								{#if ways.length > 0}
-									<div class="arrival__list-cell">
-										<dl class={['arrival__list', so_o?.list, variant_layout === 'map' && so_o?.mapList]}>
-											{#each items ?? [] as way (way.id)}
-												{#if ways.includes(way)}
-													<div class={['arrival__item', longLabel(way.label) && 'arrival__item--label-above', so_o?.item, so_oi?.[way.id]?.item]}>
-														{#if has(way.label)}<dt data-so-text={so_text?.('items.label', way.id)} class={['arrival__label', so_o?.label]}>{way.label}</dt>{/if}
-														<dd class="arrival__definition"><div data-so-text={so_text?.('items.text', way.id)} class={['arrival__text', so_o?.text]}>{way.text}</div></dd>
-													</div>
-												{/if}
-											{/each}
-										</dl>
-									</div>
-								{/if}
-								{#if showDirections}
-									<SoLink link={directionsLink} appearance="secondary" class={['arrival__directions', so_o?.directions]}>{directionsLabel}</SoLink>
-								{/if}
-							</div>
+				{/if}
+				{#if hasPanel}
+					<div class={['arrival__panel-cell', mapSplit && so_o?.mapPanel, pictureSplit && so_o?.picturePanel]}>
+						<div class={['arrival__panel', variant_layout !== 'map' && 'so-surface', contact && ways.length > 0 && 'arrival__panel--both', so_o?.panel]}>
+							{#if contact}
+								<div class="arrival__where">
+									{#if has(address)}<address data-so-text={so_text?.('address')} class={['arrival__address', so_o?.address]}>{address}</address>{/if}
+									{#if showDirections}
+										<SoLink data-so-text={so_text?.('directionsLabel')} link={directionsLink} appearance="secondary" class={['arrival__directions', so_o?.directions]}>{directionsLabel}</SoLink>
+									{/if}
+								</div>
+							{/if}
+							{#if ways.length > 0}
+								<ul class={['arrival__list', so_o?.list, variant_layout === 'map' && so_o?.mapList]} role="list">
+									{#each items ?? [] as way (way.id)}
+										{#if ways.includes(way)}
+											<li class={['arrival__item', (!has(way.label) || longLabel(way.label)) && 'arrival__item--above', so_o?.item, so_oi?.[way.id]?.item]}>
+												{#if has(way.label)}<p data-so-text={so_text?.('items.label', way.id)} class={['arrival__label', so_o?.label, so_oi?.[way.id]?.label]}>{way.label}</p>{/if}
+												<div class="arrival__definition">
+													<p data-so-text={so_text?.('items.text', way.id)} class={['arrival__text', so_o?.text, so_oi?.[way.id]?.text]}>{way.text}</p>
+													{#if has(way.linkLabel) && (has(way.link) || so_editing)}
+														<SoLink link={way.link} appearance="text" data-so-text={so_text?.('items.linkLabel', way.id)} class={['arrival__link', so_o?.link, so_oi?.[way.id]?.link]}>{way.linkLabel}</SoLink>
+													{/if}
+												</div>
+											</li>
+										{/if}
+									{/each}
+								</ul>
+							{/if}
 						</div>
-					{/if}
-					{#if showMedia || has(mapNote)}
-						<div class={['arrival__aside-cell', mapSplit && so_o?.mapSide, pictureSplit && so_o?.pictureSide]}>
-							<div class="arrival__aside">
-								{#if showMedia}
-									<figure class="arrival__figure">
+					</div>
+				{/if}
+				{#if showMedia || has(mapNote)}
+					<div class={['arrival__aside', mapSplit && so_o?.mapSide, pictureSplit && so_o?.pictureSide]}>
+						{#if showMedia}
+							<figure class="arrival__figure">
+								<div class={['arrival__media', so_o?.media]}>
+									<SoAction mode={enlarge ? 'image' : 'none'} {image} group={[uid, 'arrival']}>
 										<div class="arrival__crop">
-											<div class={['arrival__media', styled(so_o?.media) && 'arrival__media--sized', so_o?.media]}>
-												<SoImage {image} sizes={variant_layout === 'map' ? '(min-width: 1536px) 768px, (min-width: 768px) 50vw, 100vw' : variant_layout === 'stacked' ? '(min-width: 1280px) 1200px, 100vw' : '(min-width: 1280px) 500px, (min-width: 768px) 45vw, 100vw'} class={['arrival__image', so_o?.image]} />
-											</div>
+											<SoImage {image} eager={so_eager} sizes={variant_layout === 'stacked' || !hasPanel ? '(min-width: 1280px) 1200px, 100vw' : '(min-width: 1536px) 800px, (min-width: 768px) 56vw, 100vw'} class={['arrival__image', so_o?.image]} />
 										</div>
-										{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['arrival__caption', so_o?.caption]}>{caption}</figcaption>{/if}
-									</figure>
+									</SoAction>
+								</div>
+								{#if has(caption)}
+									<figcaption data-so-text={so_text?.('caption')} class={['arrival__caption', shortCaption && 'arrival__caption--tab', so_o?.caption]}>{caption}</figcaption>
 								{/if}
-								{#if has(mapNote)}<p data-so-text={so_text?.('mapNote')} class={['arrival__map-note', so_o?.mapNote]}>{mapNote}</p>{/if}
-							</div>
-						</div>
-					{/if}
-				</div>
-			{:else if !hasIntro}
-				<!-- In Edit only: a section with nothing in it yet keeps a place to click, so the arrival details can be added. -->
-				<p class="arrival__empty">Add a heading, an address or ways to arrive to show this section.</p>
-			{/if}
+							</figure>
+						{/if}
+						{#if has(mapNote)}<p data-so-text={so_text?.('mapNote')} class={['arrival__map-note', so_o?.mapNote]}>{mapNote}</p>{/if}
+					</div>
+				{/if}
+				{#if !hasBody && !hasIntro}
+					<p class="arrival__empty">Add a heading, an address or ways to arrive to show this section.</p>
+				{/if}
+			</div>
 		</div>
 	</section>
+{:else if so_id}
+	<span id={so_id}></span>
 {/if}
 
 <style>
@@ -152,21 +172,17 @@
 	}
 
 	.arrival__inner {
-		--arrival-map-width-scale: 100;
-		display: flex;
-		flex-direction: column;
-		gap: var(--so-space-2xl);
+		container: arrival / inline-size;
 		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
 	}
-	.arrival__intro-cell,
-	.arrival__panel-cell,
-	.arrival__aside-cell,
-	.arrival__list-cell,
-	.arrival__crop {
-		display: contents;
+	.arrival__intro-cell {
+		min-inline-size: 0;
+		grid-column: 1 / -1;
+		order: -2;
 	}
+
 	.arrival__intro {
 		display: flex;
 		flex-direction: column;
@@ -207,11 +223,14 @@
 		--arrival-map-split: 6;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
-		gap: var(--so-space-xl);
+		row-gap: var(--so-space-xl);
 		align-items: start;
 	}
 
 	/* The sand panel: the practical text, on a ground of its own whatever the section's tone. */
+	.arrival__panel-cell {
+		min-inline-size: 0;
+	}
 	.arrival__panel {
 		min-inline-size: 0;
 		display: flex;
@@ -222,6 +241,14 @@
 		background: var(--so-color-sand, var(--so-color-surface-alt));
 		color: var(--so-color-text);
 		--arrival-rule: color-mix(in srgb, var(--so-color-text) 26%, transparent);
+	}
+	.arrival__where {
+		min-inline-size: 0;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--so-space-md);
+		background: inherit;
 	}
 	.arrival__address {
 		--arrival-address-lift: 100;
@@ -236,7 +263,11 @@
 	}
 	.arrival__list {
 		align-self: stretch;
+		container: ways / inline-size;
+		min-inline-size: 0;
+		list-style: none;
 		margin: 0;
+		padding: 0;
 		border-block-start: 1px solid var(--arrival-rule);
 	}
 	.arrival__item {
@@ -261,6 +292,7 @@
 	.arrival__text {
 		max-width: 38em;
 		margin: 0;
+		white-space: pre-line;
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
@@ -268,36 +300,50 @@
 		letter-spacing: var(--so-text-body-tracking);
 	}
 
-	/* Without a picture the map note belongs to the panel above it, so it sits closer than a picture would. */
+	:where(.arrival__definition) :global(.arrival__link) {
+		min-height: 44px;
+	}
+	@container ways (min-width: 26rem) {
+		.arrival__item:where(:not(.arrival__item--above)) {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+			align-items: baseline;
+			column-gap: var(--so-space-lg);
+		}
+	}
 	:where(.arrival--no-media) .arrival__body {
-		gap: var(--so-space-md);
+		row-gap: var(--so-space-md);
 	}
 
-	.arrival__aside {
-		display: flex;
-		flex-direction: column;
-		gap: var(--so-space-md);
-		min-width: 0;
-	}
+	.arrival__aside,
 	.arrival__figure {
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xs);
+		min-width: 0;
 		margin: 0;
 	}
 	.arrival__media {
-		position: relative;
+		display: grid;
+		grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+		width: 100%;
 		aspect-ratio: 4 / 3;
-		background: color-mix(in srgb, currentColor 7%, transparent);
-		color: var(--arrival-muted);
+		min-width: 0;
 	}
-	:where(.arrival__media) :global(.arrival__image) {
-		position: absolute;
-		inset: 0;
+	.arrival__crop {
+		height: 100%;
+		overflow: clip;
+	}
+	:where(.arrival__crop) :global(.arrival__image) {
 		display: block;
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
+	}
+	:where(.arrival--whole) .arrival__media {
+		aspect-ratio: auto;
+	}
+	:where(.arrival--whole) :global(.arrival__image) {
+		object-fit: contain;
 	}
 	.arrival__caption,
 	.arrival__map-note {
@@ -310,142 +356,100 @@
 		color: var(--arrival-muted);
 	}
 
-	/* Stacked with a picture: the opening's own shape again. The picture runs the width of the content and the panel joins
-	   its foot with no gap, the address stepping up over it. The picture's caption is a small solid tab in its top end
-	   corner; a map note follows the panel. */
-	.arrival:where(.arrival--layout-stacked:not(.arrival--no-media)) {
-		--arrival-lift: 2.75rem;
-		--arrival-inset: var(--so-space-lg);
-	}
-	:where(.arrival--layout-stacked:not(.arrival--no-media)) .arrival__body {
-		row-gap: 0;
-	}
-	:where(.arrival--layout-stacked:not(.arrival--no-media)) .arrival__aside {
+	/* Set the address into the foot of a photograph. Maps and long captions keep clear of the overlap. */
+	:where(.arrival--layout-stacked) .arrival__aside {
 		display: contents;
 	}
-	:where(.arrival--layout-stacked:not(.arrival--no-media)) .arrival__figure {
-		position: relative;
+	:where(.arrival--layout-stacked) .arrival__figure {
 		order: -1;
 	}
-	:where(.arrival--layout-stacked:not(.arrival--no-media)) .arrival__caption {
-		position: absolute;
-		inset-block-start: 0;
-		inset-inline-end: 0;
-		padding: var(--so-space-2xs) var(--so-space-sm);
+	:where(.arrival--layout-stacked) .arrival__caption {
+		order: -1;
+	}
+	:where(.arrival--layout-stacked) .arrival__map-note {
+		order: 1;
+	}
+	:where(.arrival--raised) .arrival__body {
+		--arrival-lift: 2.75rem;
+		--arrival-inset: var(--so-space-lg);
+		row-gap: 0;
+	}
+	:where(.arrival--raised) .arrival__intro-cell {
+		margin-block-end: var(--so-space-xl);
+	}
+	:where(.arrival--raised) .arrival__map-note {
+		margin-block-start: var(--so-space-md);
+	}
+	:where(.arrival--raised) .arrival__figure:where(:has(.arrival__caption--tab)) {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+	}
+	:where(.arrival--raised) .arrival__media {
+		grid-area: 1 / 1;
+	}
+	.arrival__caption--tab {
+		grid-area: 1 / 1;
+		z-index: 1;
+		justify-self: end;
+		align-self: start;
+		max-width: 100%;
+		padding: var(--so-space-xs) var(--so-space-md);
+		margin-block-end: calc(var(--arrival-lift) * 1.25);
 		background: var(--so-color-sand, var(--so-color-surface-alt));
 		color: var(--so-color-text);
 	}
-	:where(.arrival--layout-stacked:not(.arrival--no-media)) .arrival__map-note {
-		order: 1;
-		margin-block-start: var(--so-space-md);
+	:where(.arrival--raised) .arrival__panel {
+		isolation: isolate;
 	}
-	:where(.arrival--layout-stacked:not(.arrival--no-media)) .arrival__panel {
+	:where(.arrival--raised) .arrival__address {
 		position: relative;
-		z-index: 1;
-	}
-	.arrival__address:where(.arrival--layout-stacked:not(.arrival--no-media) *) {
-		position: relative;
+		background: inherit;
 		margin-block-start: calc(-1 * var(--arrival-lift) * var(--arrival-address-lift) / 100);
 	}
-	.arrival__address:where(.arrival--layout-stacked:not(.arrival--no-media) *)::before {
+	:where(.arrival--raised) .arrival__address::before {
 		content: '';
 		position: absolute;
 		z-index: -1;
 		inset-block: calc(-1 * var(--arrival-inset)) 0;
 		inset-inline: calc(-1 * var(--arrival-inset));
-		background: var(--so-color-sand, var(--so-color-surface-alt));
+		background: inherit;
 	}
 
-	@media (min-width: 768px) {
-		.arrival:where(.arrival--layout-stacked:not(.arrival--no-media)) {
+	@container arrival (min-width: 44rem) {
+		:where(.arrival--raised) .arrival__body {
 			--arrival-lift: var(--so-space-panel-lift, 4rem);
 			--arrival-inset: var(--so-space-xl);
+		}
+		:where(.arrival--raised) .arrival__media {
+			aspect-ratio: 21 / 9;
 		}
 		.arrival__panel {
 			padding: var(--so-space-xl);
 		}
-		.arrival__item {
-			grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
-			align-items: baseline;
-			column-gap: var(--so-space-lg);
-		}
-		/* A long label reads as a line of its own over its directions, not a stack of capitals beside them. */
-		.arrival__item:where(.arrival__item--label-above) {
-			grid-template-columns: minmax(0, 1fr);
-		}
 	}
-	@media (min-width: 1024px) {
-		:where(.arrival--layout-split) .arrival__body {
+	@container arrival (min-width: 58rem) {
+		:where(.arrival--pair) .arrival__body {
 			grid-template-columns: minmax(0, calc((100% - var(--so-space-2xl)) * var(--arrival-split) / 12)) minmax(0, 1fr);
 			column-gap: var(--so-space-2xl);
-		}
-		/* Beside the panel the picture takes the panel's height, so the two read as one block. */
-		:where(.arrival--layout-split) .arrival__body {
 			align-items: stretch;
 		}
-		:where(.arrival--layout-split) :is(.arrival__panel-cell, .arrival__aside-cell) {
-			display: grid;
-			grid-template-columns: minmax(0, 1fr);
-			grid-template-rows: subgrid;
-			min-inline-size: 0;
+		:where(.arrival--pair) .arrival__panel {
+			height: 100%;
 		}
-		:where(.arrival--layout-split) .arrival__figure {
+		:where(.arrival--stretch) .arrival__figure,
+		:where(.arrival--stretch) .arrival__media {
 			flex: 1 1 auto;
 		}
-		:where(.arrival--layout-split) .arrival__crop {
-			display: grid;
-			grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-		}
-		/* The paired composition stretches the crop shell. A crop with its own shape sizes within it. */
-		:where(.arrival--layout-split) .arrival__crop:where(:not(:has(.arrival__media--sized))) {
-			flex: 1 1 auto;
-			aspect-ratio: 4 / 3;
-		}
-		:where(.arrival--layout-split) .arrival__media:where(:not(.arrival__media--sized)) {
-			aspect-ratio: auto;
-			inline-size: 100%;
-			min-block-size: 0;
-		}
-		/* With no picture beside it the panel takes the band, the map note under it. */
-		:where(.arrival--layout-split.arrival--no-media) .arrival__body {
-			grid-template-columns: minmax(0, 1fr);
-		}
-		/* Stacked, or with the band to itself: the address sits at the start of the panel and the ways to arrive beside it. */
-		:where(.arrival--layout-stacked, .arrival--no-media) .arrival__panel {
+		/* When the panel has the width to itself the ways to arrive run beside the address. */
+		:where(.arrival--layout-stacked, .arrival--layout-split.arrival--no-media) .arrival__panel:where(.arrival__panel--both) {
 			display: grid;
 			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-			/* The directions button stays under the address, however long the list beside them runs. */
-			grid-template-rows: auto 1fr;
 			column-gap: var(--so-space-2xl);
 			align-items: start;
 		}
-		:where(.arrival--layout-stacked, .arrival--no-media) .arrival__address {
-			grid-column: 1;
-			grid-row: 1;
-		}
-		/* The list keeps the height of the address and its button beside it, as they share rows. */
-		:where(.arrival--layout-stacked, .arrival--no-media) .arrival__list-cell {
-			display: flex;
-			flex-direction: column;
-			align-self: stretch;
-			min-inline-size: 0;
-			grid-column: 2;
-			grid-row: 1 / span 2;
-		}
-		:where(.arrival--layout-stacked, .arrival--no-media) .arrival__list:where(.arrival__list-cell > *) {
-			flex: 1 0 auto;
-		}
-		:where(.arrival--layout-stacked, .arrival--no-media) :global(.arrival__directions) {
-			grid-column: 1;
-			grid-row: 2;
-		}
-		:where(.arrival--layout-stacked) .arrival__media {
-			aspect-ratio: 21 / 9;
-		}
 	}
 
-	/* Map: a tall sheet (4:5, so a map drawn to that shape is never cropped) to the edge of the window and the directions
-	   beside it on one ground. On a phone the heading, then the map across the window, then the address and the ways to arrive. */
+	/* One grid for both columns of a map at every width. The same divider moves on tablet and desktop. */
 	.arrival:where(.arrival--layout-map) {
 		padding: 0;
 	}
@@ -453,14 +457,16 @@
 		background: var(--so-color-sand, var(--so-color-surface-alt));
 		--arrival-muted: color-mix(in srgb, var(--so-color-text) 84%, var(--so-color-sand, var(--so-color-surface-alt)));
 	}
-	.arrival__inner:where(.arrival--layout-map *) {
-		gap: 0;
-		max-width: none;
+	:where(.arrival--layout-map) .arrival__inner {
+		max-width: 96rem;
 	}
-	.arrival__intro:where(.arrival--layout-map *) {
+	:where(.arrival--layout-map) .arrival__body {
+		gap: 0;
+	}
+	:where(.arrival--layout-map) .arrival__intro {
 		padding: var(--so-space-xl) var(--so-container-gutter) var(--so-space-lg);
 	}
-	.arrival__heading:where(.arrival--layout-map *) {
+	:where(.arrival--layout-map) .arrival__heading {
 		max-width: 12em;
 		font-family: var(--so-text-h1-family);
 		font-size: var(--so-text-h1-size);
@@ -469,41 +475,40 @@
 		letter-spacing: var(--so-text-h1-tracking);
 		text-wrap: balance;
 	}
-	.arrival__body:where(.arrival--layout-map *) {
-		gap: 0;
-	}
-	.arrival__aside:where(.arrival--layout-map *) {
+	:where(.arrival--sheet) .arrival__aside {
 		order: -1;
-		gap: 0;
 	}
-	.arrival__media:where(.arrival--layout-map *) {
+	:where(.arrival--layout-map:not(.arrival--whole)) .arrival__media {
 		aspect-ratio: 4 / 5;
 	}
-	:is(.arrival__caption, .arrival__map-note):where(.arrival--layout-map *) {
-		padding: var(--so-space-2xs) var(--so-container-gutter);
+	:where(.arrival--layout-map) .arrival__caption,
+	:where(.arrival--layout-map) .arrival__map-note {
+		padding: var(--so-space-xs) var(--so-container-gutter);
 	}
-	.arrival__panel:where(.arrival--layout-map *) {
+	:where(.arrival--layout-map) .arrival__panel {
+		background: transparent;
+		color: inherit;
 		padding: var(--so-space-lg) var(--so-container-gutter) var(--so-space-2xl);
 	}
-	.arrival__address:where(.arrival--layout-map *) {
+	:where(.arrival--layout-map) .arrival__address {
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);
 		font-weight: var(--so-text-h2-weight);
 		letter-spacing: var(--so-text-h2-tracking);
 	}
-	.arrival__list:where(.arrival--layout-map *) {
+	:where(.arrival--layout-map) .arrival__list {
 		display: grid;
 		gap: var(--so-space-md);
 		border-block-start: 0;
 	}
-	.arrival__item:where(.arrival--layout-map *) {
+	:where(.arrival--layout-map) .arrival__item {
 		grid-template-columns: minmax(0, 1fr);
 		gap: 0;
 		padding-block: 0;
 		border-block-end: 0;
 	}
-	.arrival__label:where(.arrival--layout-map *) {
+	:where(.arrival--layout-map) .arrival__label {
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
@@ -511,96 +516,48 @@
 		letter-spacing: 0;
 		text-transform: none;
 	}
-	@media (min-width: 768px) and (max-width: 1199px) {
-		/* Between the two, the map stands beside the address and the ways to arrive, under the heading. */
-		.arrival__body:where(.arrival--layout-map:not(.arrival--no-media) *):where(:nth-child(n)) {
-			display: grid;
-			grid-template-columns: minmax(0, calc(100% * (12 - var(--arrival-map-split)) / 12)) minmax(0, 1fr);
-			align-items: start;
+	@container arrival (min-width: 48rem) {
+		:where(.arrival--sheet) .arrival__body {
+			grid-template-columns: minmax(0, 1fr) minmax(0, calc(100% * var(--arrival-map-split) / 12));
 		}
-		.arrival__panel-cell:where(.arrival--layout-map:not(.arrival--no-media) *) {
-			display: block;
-			min-inline-size: 0;
+		:where(.arrival--sheet) .arrival__panel-cell {
+			grid-column: 2;
 		}
-		.arrival__aside-cell:where(.arrival--layout-map:not(.arrival--no-media) *) {
-			display: block;
-			min-inline-size: 0;
-			order: -1;
+		:where(.arrival--sheet) .arrival__aside {
+			grid-column: 1;
 		}
-		.arrival__panel:where(.arrival--layout-map *) {
+		:where(.arrival--sheet.arrival--intro) .arrival__panel {
 			padding-block-start: 0;
 		}
 	}
-	@media (min-width: 1200px) {
-		/* The intro and the panel share the second half; the map stands beside them both. */
-		.arrival__inner:where(.arrival--layout-map:not(.arrival--no-media) *) {
-			display: grid;
-			grid-template-columns: minmax(0, calc(min(50%, 48rem) * var(--arrival-map-width-scale) / 100)) minmax(0, 1fr);
+	@container arrival (min-width: 75rem) {
+		:where(.arrival--sheet) .arrival__body {
 			grid-template-rows: auto 1fr;
 		}
-		.arrival__body:where(.arrival--layout-map:not(.arrival--no-media) *) {
-			display: contents;
-		}
-		.arrival__aside:where(.arrival--layout-map *) {
-			grid-column: 1;
+		:where(.arrival--sheet) .arrival__aside {
 			grid-row: 1 / span 2;
 		}
-		.arrival__figure:where(.arrival--layout-map *) {
-			flex: 1;
-			gap: 0;
-		}
-		.arrival__crop:where(.arrival--layout-map *) {
-			display: grid;
-			grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-		}
-		.arrival__crop:where(.arrival--layout-map *):where(:not(:has(.arrival__media--sized))) {
-			flex: 1 0 auto;
-			aspect-ratio: 4 / 5;
-		}
-		.arrival__media:where(.arrival--layout-map *):where(:not(.arrival__media--sized)) {
-			aspect-ratio: auto;
-			inline-size: 100%;
-			min-block-size: 0;
-		}
-		.arrival__intro-cell:where(.arrival--layout-map *) {
-			display: block;
-			min-inline-size: 0;
+		:where(.arrival--sheet) .arrival__intro-cell {
 			grid-column: 2;
 		}
-		.arrival__intro:where(.arrival--layout-map *) {
-			max-width: calc(var(--so-container-content) / 2 + var(--so-container-gutter));
+		:where(.arrival--sheet) .arrival__intro {
 			padding-block: var(--so-space-2xl) var(--so-space-xl);
 			padding-inline: var(--so-space-2xl) var(--so-container-gutter);
 		}
-		.arrival__panel:where(.arrival--layout-map *):where(:nth-child(n)) {
-			display: flex;
-			grid-column: 2;
-			max-width: calc(var(--so-container-content) / 2 + var(--so-container-gutter));
-			padding-block: 0 var(--so-space-2xl);
+		:where(.arrival--sheet) .arrival__panel {
 			padding-inline: var(--so-space-2xl) var(--so-container-gutter);
 		}
-		.arrival__list-cell:where(.arrival--layout-map *) {
-			display: contents;
+		:where(.arrival--layout-map.arrival--no-media.arrival--intro) .arrival__body:where(:has(.arrival__panel)) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
-		/* With no picture the heading stands where it would be, and the directions beside it. */
-		.arrival__inner:where(.arrival--layout-map.arrival--no-media *) {
-			display: grid;
-			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-			align-items: start;
-			max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
-		}
-		.arrival__intro-cell:where(.arrival--layout-map.arrival--no-media *) {
+		:where(.arrival--layout-map.arrival--no-media) .arrival__intro-cell {
 			grid-column: 1;
 		}
-		.arrival__intro:where(.arrival--layout-map.arrival--no-media *) {
-			padding-inline: var(--so-container-gutter);
+		:where(.arrival--layout-map.arrival--no-media) .arrival__panel {
+			padding-block-start: var(--so-space-xl);
 		}
-		.arrival__body:where(.arrival--layout-map.arrival--no-media *):where(:nth-child(n)) {
-			display: block;
-			grid-column: 2;
-		}
-		.arrival__panel:where(.arrival--layout-map.arrival--no-media *):where(:nth-child(n)) {
-			padding-block-start: var(--so-space-2xl);
+		:where(.arrival--layout-map.arrival--no-media.arrival--intro) .arrival__aside {
+			grid-column: -2;
 		}
 	}
 </style>

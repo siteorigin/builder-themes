@@ -59,9 +59,9 @@ export const investmentTable = () =>
     [{ label: 'Portfolio' }, { label: 'Level of risk' }, { label: 'Who it is for' }, { label: 'Mostly held in' }],
     [
       ['Preserve', 'Lower', 'Money needed within a few years', 'Cash and high-quality bonds'],
-      ['Steady', 'Lower', 'Income in retirement, with some growth', 'Bonds, with a share of shares'],
+      ['Steady', 'Lower', 'Income in retirement, with some growth', 'Bonds, with a smaller holding in shares'],
       ['Balanced', 'Medium', 'Long-term saving with room for ups and downs', 'Shares and bonds in balance'],
-      ['Growth', 'Higher', 'Ten years or more, and a steady head', 'Mostly shares, worldwide'],
+      ['Growth', 'Higher', 'Long-term growth, with larger changes in value', 'Mostly shares, worldwide'],
       ['Long horizon', 'Higher', 'Money for the next generation', 'Shares, worldwide']
     ]
   );

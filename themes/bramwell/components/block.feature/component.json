@@ -2,7 +2,7 @@
 	"componentId": "block.feature",
 	"contractVersion": 1,
 	"name": "Feature card",
-	"description": "A ruled feature: a picture or icon, a title with an optional badge, a short description and an optional link, hung from one hairline. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "A service or benefit with a picture, icon or reference number and an optional badge. Add a destination to link the whole card from its title or a separate label.",
 	"category": "content",
 	"tags": [
 		"feature",
@@ -17,24 +17,13 @@
 	],
 	"icon": "square-star",
 	"properties": {
-		"icon": {
-			"type": "icon",
-			"label": "Icon",
-			"default": "file-text"
-		},
-		"image": {
-			"type": "image",
-			"label": "Picture",
-			"default": {
-				"assetId": null,
-				"alt": ""
-			}
-		},
 		"title": {
 			"type": "string",
 			"label": "Title",
-			"default": "Written scope and fixed fee",
-			"sampleDefault": true
+			"default": "A written scope",
+			"sampleDefault": true,
+			"maxLength": 180,
+			"group": "Text"
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -66,25 +55,33 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
 		},
 		"badge": {
 			"type": "string",
 			"label": "Badge",
 			"default": "Fixed fee",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 54,
+			"group": "Text"
 		},
 		"description": {
 			"type": "string",
 			"label": "Description",
-			"default": "After the first conversation we send a one-page scope, the fee and the timetable, so you know what you are agreeing to before work starts.",
+			"default": "Before work starts, we send you one page setting out the work, the fee and the timetable.",
 			"multiline": true,
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 750,
+			"group": "Text"
 		},
 		"linkLabel": {
 			"type": "string",
 			"label": "Link label",
-			"default": ""
+			"default": "",
+			"description": "Leave blank to use the title. Set the link to include a separate label on the published page.",
+			"maxLength": 100,
+			"group": "Link"
 		},
 		"link": {
 			"type": "link",
@@ -92,7 +89,136 @@
 			"default": {
 				"type": "none",
 				"target": ""
-			}
+			},
+			"description": "Make the entire card one link. Give it a title or a link label.",
+			"group": "Link"
+		},
+		"media": {
+			"type": "enum",
+			"label": "Show",
+			"group": "Illustration",
+			"default": "auto",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Picture with icon fallback"
+				},
+				{
+					"value": "icon",
+					"label": "Icon only"
+				},
+				{
+					"value": "number",
+					"label": "Reference number"
+				},
+				{
+					"value": "none",
+					"label": "Text only"
+				}
+			]
+		},
+		"image": {
+			"type": "image",
+			"label": "Picture",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"group": "Illustration",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "media",
+						"equals": "auto"
+					}
+				}
+			]
+		},
+		"imageShape": {
+			"type": "enum",
+			"label": "Image shape",
+			"default": "auto",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Automatic"
+				},
+				{
+					"value": "16/9",
+					"label": "Wide (16:9)"
+				},
+				{
+					"value": "3/2",
+					"label": "Landscape (3:2)"
+				},
+				{
+					"value": "4/3",
+					"label": "Classic (4:3)"
+				},
+				{
+					"value": "1/1",
+					"label": "Square (1:1)"
+				},
+				{
+					"value": "3/4",
+					"label": "Portrait (3:4)"
+				},
+				{
+					"value": "original",
+					"label": "Whole picture"
+				}
+			],
+			"description": "Automatic adapts to the column. Keep the original proportions for diagrams and documents.",
+			"group": "Illustration",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "media",
+						"equals": "auto"
+					}
+				}
+			]
+		},
+		"icon": {
+			"type": "icon",
+			"label": "Icon",
+			"default": "file-text",
+			"group": "Illustration",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "media",
+						"equals": "auto"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"prop": "media",
+						"equals": "icon"
+					}
+				}
+			]
+		},
+		"number": {
+			"type": "string",
+			"label": "Number",
+			"default": "01",
+			"maxLength": 14,
+			"sampleDefault": true,
+			"group": "Illustration",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "media",
+						"equals": "number"
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -189,7 +315,6 @@
 				"transition",
 				"transitionDuration",
 				"transitionEasing",
-				"gap",
 				"maxWidth"
 			]
 		},
@@ -245,22 +370,94 @@
 		"link": {
 			"nodeId": "link",
 			"label": "Link"
+		},
+		"row": {
+			"nodeId": "row",
+			"label": "Illustration and text",
+			"styleControls": [
+				"rowGap"
+			],
+			"variables": {
+				"pictureShare": {
+					"kind": "number",
+					"css": "--feature-share",
+					"label": "Picture width",
+					"description": "Width out of twelve when the picture sits beside the text.",
+					"min": 3,
+					"max": 7,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Quarter"
+						},
+						{
+							"value": 4,
+							"label": "Third"
+						},
+						{
+							"value": 6,
+							"label": "Half"
+						}
+					]
+				}
+			}
+		},
+		"body": {
+			"nodeId": "body",
+			"label": "Text and link",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"number": {
+			"nodeId": "number",
+			"label": "Reference number",
+			"styleControls": [
+				"color",
+				"textStyle"
+			]
+		},
+		"media": {
+			"label": "Picture frame",
+			"nodeId": "media",
+			"styleControls": [
+				"radius",
+				"background"
+			]
 		}
 	},
 	"variantAxes": {
+		"layout": {
+			"label": "Illustration",
+			"prop": "variant_layout",
+			"default": "stacked",
+			"options": {
+				"stacked": {
+					"label": "Above the text"
+				},
+				"beside": {
+					"label": "Beside the text"
+				}
+			}
+		},
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",
 			"default": "default",
 			"options": {
 				"default": {
+					"label": "Open"
+				},
+				"card": {
 					"label": "Card"
 				},
 				"muted": {
-					"label": "Soft background"
+					"label": "Muted"
 				},
 				"inverse": {
-					"label": "Dark"
+					"label": "Inverse"
 				}
 			}
 		}
@@ -287,6 +484,198 @@
 			"variants": {
 				"tone": "muted"
 			}
+		}
+	],
+	"shownWhen": {
+		"linkLabel": {
+			"has": [
+				"link"
+			]
+		}
+	},
+	"clippedPictures": [
+		"image"
+	],
+	"paint": {
+		"tag": "div",
+		"classes": [
+			"feature"
+		],
+		"part": "root",
+		"rules": {
+			"tone-card": {
+				"background": {
+					"token": "color.surface"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"feature__row"
+				],
+				"part": "row",
+				"children": [
+					{
+						"tag": "p",
+						"classes": [
+							"feature__number"
+						],
+						"part": "number",
+						"rules": {
+							"base": {
+								"textStyle": "text.h3"
+							},
+							"tone-card": {
+								"color": {
+									"token": "color.brand"
+								}
+							},
+							"tone-muted": {
+								"color": {
+									"token": "color.brand"
+								}
+							},
+							"tone-inverse": {
+								"color": {
+									"token": "color.accent"
+								}
+							}
+						},
+						"text": {
+							"prop": "number"
+						}
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"feature__body"
+						],
+						"part": "body",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"feature__head"
+								],
+								"children": [
+									{
+										"tag": "h3",
+										"classes": [
+											"feature__title"
+										],
+										"part": "title",
+										"rules": {
+											"base": {
+												"textStyle": "text.h3"
+											}
+										},
+										"text": {
+											"prop": "title",
+											"tagProp": "headingLevel"
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"feature__badge"
+										],
+										"part": "badge",
+										"rules": {
+											"base": {
+												"textStyle": "text.eyebrow"
+											},
+											"tone-card": {
+												"color": {
+													"token": "color.brand"
+												}
+											},
+											"tone-muted": {
+												"color": {
+													"token": "color.brand"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.accent"
+												}
+											}
+										},
+										"text": {
+											"prop": "badge"
+										}
+									}
+								]
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"feature__description"
+								],
+								"part": "description",
+								"rules": {
+									"base": {
+										"textStyle": "text.body"
+									},
+									"tone-card": {
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-muted": {
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.82
+									}
+								},
+								"text": {
+									"prop": "description"
+								}
+							}
+						]
+					}
+				]
+			}
+		]
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Picture and text",
+			"part": "row",
+			"variable": "pictureShare",
+			"between": [
+				"media",
+				"body"
+			],
+			"of": 12,
+			"sizing": "space"
 		}
 	]
 }

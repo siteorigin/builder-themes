@@ -1,0 +1,1780 @@
+{
+	"componentId": "listing.compare",
+	"contractVersion": 1,
+	"name": "Compare listings",
+	"description": "A register of homes, rooms or tours with a shortlist for visitors. Line up the facts in two or three columns or start from a compact index. A photograph or an uncropped plan can follow each entry.",
+	"category": "content",
+	"tags": [
+		"compare",
+		"comparison",
+		"shortlist",
+		"homes",
+		"listings",
+		"availability",
+		"apartments",
+		"property",
+		"units",
+		"rooms",
+		"tour",
+		"prices",
+		"plans",
+		"schedule",
+		"register"
+	],
+	"icon": "columns-2",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "",
+			"maxLength": 100,
+			"group": "Text"
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Compare homes",
+			"group": "Text"
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "See how the bedrooms, floor area and outside space differ from one home to the next.",
+			"multiline": true,
+			"sampleDefault": true,
+			"group": "Text"
+		},
+		"items": {
+			"type": "list",
+			"label": "Listings",
+			"itemLabel": "Listing",
+			"titleField": "title",
+			"fields": {
+				"image": {
+					"type": "image",
+					"label": "Picture",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				"plan": {
+					"type": "image",
+					"label": "Plan",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					},
+					"description": "An optional drawing for the plan view. The whole plan shows on white paper."
+				},
+				"title": {
+					"type": "string",
+					"label": "Title",
+					"default": "Home name",
+					"required": true,
+					"sampleDefault": true,
+					"maxLength": 140
+				},
+				"kicker": {
+					"type": "string",
+					"label": "Kind",
+					"default": "",
+					"description": "A short label above the title: the type of room, the area, the length of the tour.",
+					"maxLength": 90
+				},
+				"summary": {
+					"type": "string",
+					"label": "Summary",
+					"default": "",
+					"multiline": true
+				},
+				"fact1": {
+					"type": "string",
+					"label": "Fact 1",
+					"default": "",
+					"description": "Appears when the fact has a label.",
+					"maxLength": 120
+				},
+				"fact2": {
+					"type": "string",
+					"label": "Fact 2",
+					"default": "",
+					"maxLength": 120,
+					"description": "Appears when the fact has a label."
+				},
+				"fact3": {
+					"type": "string",
+					"label": "Fact 3",
+					"default": "",
+					"maxLength": 120,
+					"description": "Appears when the fact has a label."
+				},
+				"fact4": {
+					"type": "string",
+					"label": "Fact 4",
+					"default": "",
+					"maxLength": 120,
+					"description": "Appears when the fact has a label."
+				},
+				"price": {
+					"type": "string",
+					"label": "Price",
+					"default": "",
+					"description": "Include the basis, such as “From £175 a night”. Leave blank to omit the price and its note.",
+					"maxLength": 96
+				},
+				"priceNote": {
+					"type": "string",
+					"label": "Price note",
+					"default": "",
+					"description": "A small line under the price, such as “Illustrative rate” or “Per person”."
+				},
+				"status": {
+					"type": "string",
+					"label": "Status",
+					"default": "",
+					"description": "Always shown as words, including terms such as “Under offer” or “Under construction”.",
+					"maxLength": 92
+				},
+				"statusKind": {
+					"type": "enum",
+					"label": "Availability mark",
+					"default": "auto",
+					"options": [
+						{
+							"value": "auto",
+							"label": "Automatic (English)"
+						},
+						{
+							"value": "open",
+							"label": "Available (solid square)"
+						},
+						{
+							"value": "pending",
+							"label": "Pending (half square)"
+						},
+						{
+							"value": "closed",
+							"label": "Closed (outline)"
+						},
+						{
+							"value": "stage",
+							"label": "No mark"
+						}
+					],
+					"description": "Recognises common English phrases automatically. Only “Available”, “For sale” and “To let” get a solid mark. Choose a mark for other languages."
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "Turns the title into a link to the detail page."
+				}
+			},
+			"max": 24,
+			"sampleDefault": true,
+			"default": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"plan": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "The Courtyard",
+					"kicker": "Apartment",
+					"summary": "The bedroom and the living room look into the same small garden.",
+					"fact1": "1",
+					"fact2": "54 m²",
+					"fact3": "Patio",
+					"fact4": "",
+					"price": "Price on request",
+					"priceNote": "",
+					"status": "",
+					"statusKind": "auto",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"plan": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "The Terrace",
+					"kicker": "Townhouse",
+					"summary": "A two-storey home with a south-facing terrace just off the kitchen.",
+					"fact1": "3",
+					"fact2": "106 m²",
+					"fact3": "Terrace",
+					"fact4": "",
+					"price": "Price on request",
+					"priceNote": "",
+					"status": "",
+					"statusKind": "auto",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"plan": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "The Mews",
+					"kicker": "Townhouse",
+					"summary": "The front door opens onto a lane with no through traffic.",
+					"fact1": "2",
+					"fact2": "91 m²",
+					"fact3": "Courtyard",
+					"fact4": "",
+					"price": "Price on request",
+					"priceNote": "",
+					"status": "",
+					"statusKind": "auto",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"plan": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "The Loft",
+					"kicker": "Penthouse",
+					"summary": "An open kitchen and living room face the water.",
+					"fact1": "2",
+					"fact2": "82 m²",
+					"fact3": "Balcony",
+					"fact4": "",
+					"price": "Price on request",
+					"priceNote": "",
+					"status": "",
+					"statusKind": "auto",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"factLabel1": {
+			"type": "string",
+			"label": "Fact 1 label",
+			"default": "Bedrooms",
+			"maxLength": 86,
+			"group": "Facts"
+		},
+		"factLabel2": {
+			"type": "string",
+			"label": "Fact 2 label",
+			"default": "Floor area",
+			"maxLength": 86,
+			"group": "Facts"
+		},
+		"factLabel3": {
+			"type": "string",
+			"label": "Fact 3 label",
+			"default": "Outside",
+			"maxLength": 86,
+			"group": "Facts"
+		},
+		"factLabel4": {
+			"type": "string",
+			"label": "Fact 4 label",
+			"default": "",
+			"maxLength": 86,
+			"group": "Facts"
+		},
+		"enableShortlist": {
+			"type": "boolean",
+			"label": "Let visitors choose listings",
+			"default": true,
+			"group": "Layout",
+			"description": "Choose by title. The index switches to columns when a visitor makes a shortlist."
+		},
+		"chooseLabel": {
+			"type": "string",
+			"label": "Shortlist prompt",
+			"default": "Choose homes to compare",
+			"maxLength": 86,
+			"group": "Text",
+			"rules": [
+				{
+					"when": {
+						"prop": "enableShortlist",
+						"equals": true
+					},
+					"effect": "show"
+				}
+			]
+		},
+		"note": {
+			"type": "string",
+			"label": "Note",
+			"default": "",
+			"multiline": true,
+			"group": "Text"
+		},
+		"pictures": {
+			"type": "enum",
+			"label": "Show below each listing",
+			"default": "plans",
+			"options": [
+				{
+					"value": "plans",
+					"label": "Whole floorplans"
+				},
+				{
+					"value": "photos",
+					"label": "Photographs"
+				},
+				{
+					"value": "none",
+					"label": "No pictures"
+				}
+			],
+			"group": "Layout",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "index"
+					},
+					"value": "none"
+				}
+			]
+		},
+		"planLabel": {
+			"type": "string",
+			"label": "Plan caption",
+			"default": "",
+			"maxLength": 160,
+			"group": "Text",
+			"rules": [
+				{
+					"when": {
+						"prop": "pictures",
+						"equals": "plans"
+					},
+					"effect": "show"
+				}
+			]
+		},
+		"imageLabel": {
+			"type": "string",
+			"label": "Photograph caption",
+			"default": "",
+			"maxLength": 160,
+			"group": "Text",
+			"rules": [
+				{
+					"when": {
+						"prop": "pictures",
+						"equals": "photos"
+					},
+					"effect": "show"
+				}
+			]
+		},
+		"openPictures": {
+			"type": "boolean",
+			"label": "Open pictures at full size",
+			"default": true,
+			"group": "Layout",
+			"rules": [
+				{
+					"when": {
+						"prop": "pictures",
+						"equals": "none"
+					},
+					"effect": "hide"
+				}
+			]
+		},
+		"showSummary": {
+			"type": "boolean",
+			"label": "Show the summary",
+			"default": true,
+			"group": "Layout",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "three"
+					},
+					"value": false
+				},
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "index"
+					},
+					"value": false
+				}
+			]
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"factLabel1",
+		"factLabel2",
+		"factLabel3",
+		"factLabel4",
+		"note",
+		"items.kicker",
+		"items.summary",
+		"items.fact1",
+		"items.fact2",
+		"items.fact3",
+		"items.fact4",
+		"items.price",
+		"items.priceNote"
+	],
+	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "sheets",
+			"options": {
+				"sheets": {
+					"label": "In pairs"
+				},
+				"three": {
+					"label": "Up to three across"
+				},
+				"index": {
+					"label": "Index, then compare"
+				}
+			}
+		},
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Page background"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction",
+			"styleControls": [
+				"rowGap",
+				"maxWidth"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"choose": {
+			"nodeId": "choose",
+			"label": "Shortlist",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"prompt": {
+			"nodeId": "prompt",
+			"label": "Shortlist prompt",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Comparison",
+			"styleControls": [],
+			"variables": {
+				"titleShare": {
+					"css": "--register-share",
+					"kind": "number",
+					"label": "Listing width",
+					"description": "How many of twelve columns for the name and summary on a wide index or one listing.",
+					"min": 3,
+					"max": 5,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"label": "Narrow",
+							"value": 3
+						},
+						{
+							"label": "One third",
+							"value": 4
+						},
+						{
+							"label": "Wide",
+							"value": 5
+						}
+					]
+				}
+			}
+		},
+		"entry": {
+			"nodeId": "entry",
+			"label": "Listing",
+			"styleControls": [
+				"paddingBlock"
+			],
+			"list": "items"
+		},
+		"about": {
+			"nodeId": "about",
+			"label": "Heading and description",
+			"styleControls": [
+				"gap"
+			],
+			"list": "items"
+		},
+		"kicker": {
+			"nodeId": "kicker",
+			"label": "Kind",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Title",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"status": {
+			"nodeId": "status",
+			"label": "Status",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"summary": {
+			"nodeId": "summary",
+			"label": "Summary",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"facts": {
+			"nodeId": "facts",
+			"label": "Facts",
+			"styleControls": [],
+			"list": "items"
+		},
+		"fact": {
+			"nodeId": "fact",
+			"label": "Single fact",
+			"styleControls": [
+				"paddingBlock",
+				"gap"
+			]
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Fact labels",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"value": {
+			"nodeId": "value",
+			"label": "Values",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"amount": {
+			"nodeId": "amount",
+			"label": "Price and note",
+			"styleControls": [
+				"gap"
+			],
+			"list": "items"
+		},
+		"price": {
+			"nodeId": "price",
+			"label": "Price",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"basis": {
+			"nodeId": "basis",
+			"label": "Price note",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"figure": {
+			"nodeId": "figure",
+			"label": "Picture and caption",
+			"styleControls": [
+				"gap"
+			],
+			"list": "items"
+		},
+		"image": {
+			"nodeId": "image",
+			"label": "Picture",
+			"styleControls": [
+				"radius"
+			],
+			"list": "items"
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Caption",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		}
+	},
+	"shownWhen": {
+		"items.kicker": {
+			"has": [
+				"items.title"
+			]
+		},
+		"items.summary": {
+			"has": [
+				"items.title"
+			]
+		},
+		"items.status": {
+			"has": [
+				"items.title"
+			]
+		},
+		"items.price": {
+			"has": [
+				"items.title"
+			]
+		},
+		"items.priceNote": {
+			"has": [
+				"items.title",
+				"items.price"
+			]
+		},
+		"items.fact1": {
+			"has": [
+				"items.title",
+				"factLabel1"
+			]
+		},
+		"items.fact2": {
+			"has": [
+				"items.title",
+				"factLabel2"
+			]
+		},
+		"items.fact3": {
+			"has": [
+				"items.title",
+				"factLabel3"
+			]
+		},
+		"items.fact4": {
+			"has": [
+				"items.title",
+				"factLabel4"
+			]
+		}
+	},
+	"examples": [
+		{
+			"description": "Compare four homes on one street",
+			"props": {
+				"heading": "Which home?",
+				"lead": "",
+				"items": [
+					{
+						"title": "The Courtyard",
+						"kicker": "Apartment",
+						"summary": "The bedroom and the living room look into the same small garden.",
+						"fact1": "1",
+						"fact2": "54 m²",
+						"fact3": "Patio",
+						"price": "Price on request"
+					},
+					{
+						"title": "The Terrace",
+						"kicker": "Townhouse",
+						"summary": "A two-storey home with a south-facing terrace just off the kitchen.",
+						"fact1": "3",
+						"fact2": "106 m²",
+						"fact3": "Terrace",
+						"price": "Price on request"
+					},
+					{
+						"title": "The Mews",
+						"kicker": "Townhouse",
+						"summary": "The front door opens onto a lane with no through traffic.",
+						"fact1": "2",
+						"fact2": "91 m²",
+						"fact3": "Courtyard",
+						"price": "Price on request"
+					},
+					{
+						"title": "The Loft",
+						"kicker": "Penthouse",
+						"summary": "An open kitchen and living room face the water.",
+						"fact1": "2",
+						"fact2": "82 m²",
+						"fact3": "Balcony",
+						"price": "Price on request"
+					}
+				]
+			}
+		},
+		{
+			"description": "Two rooms by bed and sleeping capacity",
+			"props": {
+				"heading": "Compare the rooms",
+				"lead": "",
+				"factLabel1": "Bed",
+				"factLabel2": "Sleeps",
+				"factLabel3": "",
+				"pictures": "photos",
+				"chooseLabel": "Choose rooms to compare",
+				"items": [
+					{
+						"title": "The Loft",
+						"fact1": "Twin",
+						"fact2": "2"
+					},
+					{
+						"title": "The Garden Room",
+						"fact1": "Double",
+						"fact2": "2"
+					}
+				]
+			}
+		}
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "intro",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "eyebrow",
+							"tag": "p",
+							"text": {
+								"$prop": "eyebrow"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "lead",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							}
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"id": "list",
+					"tag": "ul",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-items",
+							"list": "items",
+							"children": [
+								{
+									"kind": "element",
+									"id": "entry",
+									"tag": "li",
+									"when": {
+										"$item": "title"
+									},
+									"children": [
+										{
+											"kind": "text",
+											"id": "kicker",
+											"tag": "p",
+											"text": {
+												"$item": "kicker"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "md-title",
+											"tag": "h3",
+											"text": {
+												"$item": "title"
+											},
+											"unless": {
+												"$item": "link"
+											},
+											"itemHeading": true
+										},
+										{
+											"kind": "link",
+											"id": "md-title-link",
+											"link": {
+												"$item": "link"
+											},
+											"label": {
+												"$item": "title"
+											},
+											"appearance": "plain",
+											"when": {
+												"$item": "link"
+											},
+											"itemHeading": true
+										},
+										{
+											"kind": "text",
+											"id": "status",
+											"tag": "p",
+											"text": {
+												"$item": "status"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "summary",
+											"tag": "p",
+											"text": {
+												"$item": "summary"
+											},
+											"when": {
+												"$prop": "showSummary"
+											}
+										},
+										{
+											"kind": "element",
+											"id": "facts",
+											"tag": "dl",
+											"children": [
+												{
+													"kind": "element",
+													"id": "fact",
+													"tag": "div",
+													"when": {
+														"$prop": "factLabel1"
+													},
+													"children": [
+														{
+															"kind": "element",
+															"id": "md-fact-pair1",
+															"tag": "div",
+															"when": {
+																"$item": "fact1"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-fact-label1",
+																	"tag": "dt",
+																	"text": {
+																		"$prop": "factLabel1"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-fact1",
+																	"tag": "dd",
+																	"text": {
+																		"$item": "fact1"
+																	}
+																}
+															]
+														}
+													]
+												},
+												{
+													"kind": "element",
+													"id": "md-fact-2",
+													"tag": "div",
+													"when": {
+														"$prop": "factLabel2"
+													},
+													"children": [
+														{
+															"kind": "element",
+															"id": "md-fact-pair2",
+															"tag": "div",
+															"when": {
+																"$item": "fact2"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-fact-label2",
+																	"tag": "dt",
+																	"text": {
+																		"$prop": "factLabel2"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-fact2",
+																	"tag": "dd",
+																	"text": {
+																		"$item": "fact2"
+																	}
+																}
+															]
+														}
+													]
+												},
+												{
+													"kind": "element",
+													"id": "md-fact-3",
+													"tag": "div",
+													"when": {
+														"$prop": "factLabel3"
+													},
+													"children": [
+														{
+															"kind": "element",
+															"id": "md-fact-pair3",
+															"tag": "div",
+															"when": {
+																"$item": "fact3"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-fact-label3",
+																	"tag": "dt",
+																	"text": {
+																		"$prop": "factLabel3"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-fact3",
+																	"tag": "dd",
+																	"text": {
+																		"$item": "fact3"
+																	}
+																}
+															]
+														}
+													]
+												},
+												{
+													"kind": "element",
+													"id": "md-fact-4",
+													"tag": "div",
+													"when": {
+														"$prop": "factLabel4"
+													},
+													"children": [
+														{
+															"kind": "element",
+															"id": "md-fact-pair4",
+															"tag": "div",
+															"when": {
+																"$item": "fact4"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-fact-label4",
+																	"tag": "dt",
+																	"text": {
+																		"$prop": "factLabel4"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-fact4",
+																	"tag": "dd",
+																	"text": {
+																		"$item": "fact4"
+																	}
+																}
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"kind": "element",
+											"tag": "div",
+											"id": "amount",
+											"when": {
+												"$item": "price"
+											},
+											"children": [
+												{
+													"kind": "text",
+													"id": "price",
+													"tag": "p",
+													"text": {
+														"$item": "price"
+													},
+													"when": {
+														"$item": "price"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "basis",
+													"tag": "p",
+													"text": {
+														"$item": "priceNote"
+													},
+													"when": {
+														"$item": "priceNote"
+													}
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"id": "note",
+					"tag": "p",
+					"text": {
+						"$prop": "note"
+					},
+					"when": {
+						"$prop": "note"
+					}
+				}
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"register",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"register__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"register__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"register__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"color": {
+											"token": "color.brand"
+										},
+										"textStyle": "text.eyebrow"
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"register__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"register__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"color": {
+											"token": "color.muted"
+										},
+										"textStyle": "text.lead"
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"register__choose"
+						],
+						"part": "choose",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"register__prompt"
+								],
+								"part": "prompt",
+								"rules": {
+									"base": {
+										"textStyle": "text.body"
+									}
+								},
+								"text": {
+									"prop": "chooseLabel"
+								}
+							}
+						]
+					},
+					{
+						"tag": "ul",
+						"classes": [
+							"register__list"
+						],
+						"part": "list",
+						"children": [
+							{
+								"tag": "li",
+								"classes": [
+									"register__entry"
+								],
+								"part": "entry",
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"register__about"
+										],
+										"part": "about",
+										"children": [
+											{
+												"tag": "p",
+												"classes": [
+													"register__kicker"
+												],
+												"part": "kicker",
+												"rules": {
+													"base": {
+														"color": {
+															"token": "color.brand"
+														},
+														"textStyle": "text.eyebrow"
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.accent"
+														}
+													}
+												},
+												"text": {
+													"field": "kicker"
+												}
+											},
+											{
+												"tag": "h3",
+												"classes": [
+													"register__title"
+												],
+												"part": "title",
+												"rules": {
+													"base": {
+														"textStyle": "text.h3"
+													}
+												},
+												"text": {
+													"field": "title",
+													"itemHeading": true
+												}
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"register__status"
+												],
+												"part": "status",
+												"rules": {
+													"base": {
+														"textStyle": "text.small"
+													}
+												},
+												"text": {
+													"field": "status"
+												}
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"register__summary"
+												],
+												"part": "summary",
+												"rules": {
+													"base": {
+														"color": {
+															"token": "color.muted"
+														},
+														"textStyle": "text.small"
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.on-inverse"
+														}
+													}
+												},
+												"text": {
+													"field": "summary"
+												}
+											}
+										]
+									},
+									{
+										"tag": "dl",
+										"classes": [
+											"register__facts"
+										],
+										"part": "facts",
+										"children": [
+											{
+												"tag": "div",
+												"classes": [
+													"register__fact"
+												],
+												"part": "fact",
+												"children": [
+													{
+														"tag": "dt",
+														"classes": [
+															"register__label"
+														],
+														"part": "label",
+														"rules": {
+															"base": {
+																"color": {
+																	"token": "color.muted"
+																},
+																"textStyle": "text.small"
+															},
+															"tone-inverse": {
+																"color": {
+																	"token": "color.on-inverse"
+																}
+															}
+														},
+														"text": {
+															"prop": "factLabel1"
+														}
+													},
+													{
+														"tag": "dd",
+														"classes": [
+															"register__value"
+														],
+														"part": "value",
+														"rules": {
+															"base": {
+																"textStyle": "text.body"
+															}
+														},
+														"text": {
+															"field": "fact1"
+														}
+													}
+												]
+											},
+											{
+												"tag": "div",
+												"classes": [
+													"register__fact"
+												],
+												"part": "fact",
+												"children": [
+													{
+														"tag": "dt",
+														"classes": [
+															"register__label"
+														],
+														"part": "label",
+														"rules": {
+															"base": {
+																"color": {
+																	"token": "color.muted"
+																},
+																"textStyle": "text.small"
+															},
+															"tone-inverse": {
+																"color": {
+																	"token": "color.on-inverse"
+																}
+															}
+														},
+														"text": {
+															"prop": "factLabel2"
+														}
+													},
+													{
+														"tag": "dd",
+														"classes": [
+															"register__value"
+														],
+														"part": "value",
+														"rules": {
+															"base": {
+																"textStyle": "text.body"
+															}
+														},
+														"text": {
+															"field": "fact2"
+														}
+													}
+												]
+											},
+											{
+												"tag": "div",
+												"classes": [
+													"register__fact"
+												],
+												"part": "fact",
+												"children": [
+													{
+														"tag": "dt",
+														"classes": [
+															"register__label"
+														],
+														"part": "label",
+														"rules": {
+															"base": {
+																"color": {
+																	"token": "color.muted"
+																},
+																"textStyle": "text.small"
+															},
+															"tone-inverse": {
+																"color": {
+																	"token": "color.on-inverse"
+																}
+															}
+														},
+														"text": {
+															"prop": "factLabel3"
+														}
+													},
+													{
+														"tag": "dd",
+														"classes": [
+															"register__value"
+														],
+														"part": "value",
+														"rules": {
+															"base": {
+																"textStyle": "text.body"
+															}
+														},
+														"text": {
+															"field": "fact3"
+														}
+													}
+												]
+											},
+											{
+												"tag": "div",
+												"classes": [
+													"register__fact"
+												],
+												"part": "fact",
+												"children": [
+													{
+														"tag": "dt",
+														"classes": [
+															"register__label"
+														],
+														"part": "label",
+														"rules": {
+															"base": {
+																"color": {
+																	"token": "color.muted"
+																},
+																"textStyle": "text.small"
+															},
+															"tone-inverse": {
+																"color": {
+																	"token": "color.on-inverse"
+																}
+															}
+														},
+														"text": {
+															"prop": "factLabel4"
+														}
+													},
+													{
+														"tag": "dd",
+														"classes": [
+															"register__value"
+														],
+														"part": "value",
+														"rules": {
+															"base": {
+																"textStyle": "text.body"
+															}
+														},
+														"text": {
+															"field": "fact4"
+														}
+													}
+												]
+											}
+										]
+									},
+									{
+										"tag": "div",
+										"classes": [
+											"register__amount"
+										],
+										"part": "amount",
+										"children": [
+											{
+												"tag": "p",
+												"classes": [
+													"register__price"
+												],
+												"part": "price",
+												"rules": {
+													"base": {
+														"color": {
+															"token": "color.brand"
+														},
+														"textStyle": "text.h3"
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.accent"
+														}
+													}
+												},
+												"text": {
+													"field": "price"
+												}
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"register__basis"
+												],
+												"part": "basis",
+												"rules": {
+													"base": {
+														"color": {
+															"token": "color.muted"
+														},
+														"textStyle": "text.small"
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.on-inverse"
+														}
+													}
+												},
+												"text": {
+													"field": "priceNote"
+												}
+											}
+										]
+									},
+									{
+										"tag": "figure",
+										"classes": [
+											"register__figure"
+										],
+										"part": "figure",
+										"children": [
+											{
+												"tag": "figcaption",
+												"classes": [
+													"register__caption"
+												],
+												"part": "caption",
+												"rules": {
+													"base": {
+														"color": {
+															"token": "color.muted"
+														},
+														"textStyle": "text.small"
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.on-inverse"
+														}
+													}
+												},
+												"text": {
+													"prop": "imageLabel"
+												}
+											},
+											{
+												"tag": "figcaption",
+												"classes": [
+													"register__caption"
+												],
+												"part": "caption",
+												"rules": {
+													"base": {
+														"color": {
+															"token": "color.muted"
+														},
+														"textStyle": "text.small"
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.on-inverse"
+														}
+													}
+												},
+												"text": {
+													"prop": "planLabel"
+												}
+											}
+										]
+									}
+								],
+								"each": "items"
+							}
+						]
+					},
+					{
+						"tag": "p",
+						"classes": [
+							"register__note"
+						],
+						"part": "note",
+						"rules": {
+							"base": {
+								"color": {
+									"token": "color.muted"
+								},
+								"textStyle": "text.small"
+							},
+							"tone-inverse": {
+								"color": {
+									"token": "color.on-inverse"
+								}
+							}
+						},
+						"text": {
+							"prop": "note"
+						}
+					}
+				]
+			}
+		]
+	}
+}

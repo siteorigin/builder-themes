@@ -24,9 +24,10 @@
 	"properties": {
 		"eyebrow": {
 			"type": "string",
-			"label": "Eyebrow",
+			"label": "Kicker",
 			"default": "",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 96
 		},
 		"heading": {
 			"type": "string",
@@ -69,7 +70,7 @@
 		},
 		"lead": {
 			"type": "string",
-			"label": "Supporting text",
+			"label": "Deck",
 			"default": "Readings, talks and signings, listed as they are confirmed.",
 			"multiline": true,
 			"group": "Text",
@@ -84,7 +85,8 @@
 					"type": "string",
 					"label": "Day",
 					"default": "",
-					"description": "Each run of items in a row with the same day is listed under it as a heading, in the order the items are in. Items without one are listed without a heading."
+					"description": "Each run of items in a row with the same day is listed under it as a heading, in the order the items are in. Items without one are listed without a heading.",
+					"maxLength": 160
 				},
 				"date": {
 					"type": "string",
@@ -98,7 +100,8 @@
 					"label": "Time or time range",
 					"default": "",
 					"description": "As visitors should read it, such as 7:00 pm, 10:30–11:15 or Evening. With a date, it sits beside the place; without one, it takes the start of the row.",
-					"required": false
+					"required": false,
+					"maxLength": 120
 				},
 				"title": {
 					"type": "string",
@@ -147,7 +150,8 @@
 					"type": "string",
 					"label": "Link label",
 					"default": "",
-					"description": "A link at the end of the row, such as “Details” or “Register”. It shows only with a destination."
+					"description": "A link at the end of the row, such as “Details” or “Register”. It shows only with a destination.",
+					"maxLength": 96
 				},
 				"link": {
 					"type": "link",
@@ -239,23 +243,61 @@
 			"titleField": "title",
 			"sampleDefault": true
 		},
+		"showYear": {
+			"type": "boolean",
+			"label": "Show the year",
+			"default": true,
+			"group": "Dates",
+			"description": "Include the year even on a single poster. Turn off when the group heading already gives it."
+		},
+		"showWeekday": {
+			"type": "boolean",
+			"label": "Include day of the week",
+			"default": false,
+			"group": "Dates",
+			"description": "Use the page language to name the weekday of a calendar date."
+		},
+		"hidePast": {
+			"type": "boolean",
+			"label": "Hide past events",
+			"default": false,
+			"group": "Dates",
+			"description": "Skip events you have marked Past. Dates alone never hide a listing."
+		},
+		"emptyText": {
+			"type": "string",
+			"label": "When there are no events",
+			"default": "",
+			"group": "Dates",
+			"description": "A line such as “New reading dates in September.” Leave blank to omit it.",
+			"maxLength": 220
+		},
 		"upcomingLabel": {
 			"type": "string",
-			"label": "Upcoming word",
+			"label": "Upcoming label",
 			"default": "Upcoming",
 			"maxLength": 40,
 			"group": "Status words"
 		},
 		"pastLabel": {
 			"type": "string",
-			"label": "Past word",
+			"label": "Past label",
 			"default": "Past",
 			"maxLength": 40,
-			"group": "Status words"
+			"group": "Status words",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "hidePast",
+						"equals": false
+					}
+				}
+			]
 		},
 		"soldOutLabel": {
 			"type": "string",
-			"label": "Sold out word",
+			"label": "Sold out label",
 			"default": "Sold out",
 			"maxLength": 40,
 			"group": "Status words"
@@ -264,7 +306,8 @@
 			"type": "string",
 			"label": "Action label",
 			"default": "",
-			"group": "Action"
+			"group": "Action",
+			"maxLength": 96
 		},
 		"actionLink": {
 			"type": "link",
@@ -288,7 +331,8 @@
 		"upcomingLabel",
 		"pastLabel",
 		"soldOutLabel",
-		"actionLabel"
+		"actionLabel",
+		"emptyText"
 	],
 	"outline": {
 		"buttonsOnly": true,
@@ -411,7 +455,7 @@
 		},
 		"lead": {
 			"nodeId": "lead",
-			"label": "Supporting text",
+			"label": "Deck",
 			"styleControls": [
 				"textStyle",
 				"color",
@@ -451,7 +495,7 @@
 					"css": "--schedule-date",
 					"kind": "number",
 					"label": "Date size",
-					"description": "In the layout with the date across the page, how much of the page’s width the date takes, as a percentage. Narrow letters can go past 100 and still fit.",
+					"description": "Poster date size, as a percentage of the usual setting. The date still fits the page.",
 					"min": 40,
 					"max": 125,
 					"step": 5,
@@ -538,6 +582,30 @@
 				"paddingInline",
 				"minHeight"
 			]
+		},
+		"empty": {
+			"nodeId": "empty",
+			"label": "No events message",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"place": {
+			"nodeId": "place",
+			"label": "Venue",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Kicker",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"handles": [
@@ -583,6 +651,287 @@
 					"label": "The date across the page"
 				}
 			}
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"schedule",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"schedule__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"schedule__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"schedule__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"schedule__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"schedule__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"schedule__body"
+						],
+						"part": "body",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"schedule__empty"
+								],
+								"part": "empty",
+								"rules": {
+									"base": {
+										"textStyle": "text.body"
+									}
+								},
+								"text": {
+									"prop": "emptyText"
+								}
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"schedule__day"
+								],
+								"part": "dayGroup",
+								"children": [
+									{
+										"tag": "ol",
+										"classes": [
+											"schedule__items"
+										],
+										"children": [
+											{
+												"tag": "li",
+												"classes": [
+													"schedule__item"
+												],
+												"part": "item",
+												"children": [
+													{
+														"tag": "p",
+														"classes": [
+															"schedule__time"
+														],
+														"part": "time",
+														"rules": {
+															"base": {
+																"textStyle": "text.small",
+																"color": {
+																	"token": "color.muted"
+																}
+															},
+															"tone-inverse": {
+																"color": {
+																	"token": "color.on-inverse"
+																}
+															}
+														},
+														"text": {
+															"field": "time"
+														}
+													},
+													{
+														"tag": "div",
+														"classes": [
+															"schedule__main"
+														],
+														"children": [
+															{
+																"tag": "p",
+																"classes": [
+																	"schedule__title"
+																],
+																"part": "title",
+																"rules": {
+																	"base": {
+																		"textStyle": "text.h3"
+																	}
+																},
+																"text": {
+																	"field": "title"
+																}
+															},
+															{
+																"tag": "p",
+																"classes": [
+																	"schedule__meta"
+																],
+																"rules": {
+																	"base": {
+																		"textStyle": "text.small",
+																		"color": {
+																			"token": "color.muted"
+																		}
+																	},
+																	"tone-inverse": {
+																		"color": {
+																			"token": "color.on-inverse"
+																		}
+																	}
+																},
+																"children": [
+																	{
+																		"tag": "span",
+																		"classes": [
+																			"schedule__place"
+																		],
+																		"part": "place",
+																		"rules": {
+																			"base": {
+																				"textStyle": "text.small"
+																			}
+																		},
+																		"text": {
+																			"field": "place"
+																		}
+																	}
+																]
+															},
+															{
+																"tag": "p",
+																"classes": [
+																	"schedule__details"
+																],
+																"part": "itemDetails",
+																"rules": {
+																	"base": {
+																		"textStyle": "text.body",
+																		"color": {
+																			"token": "color.muted"
+																		}
+																	},
+																	"tone-inverse": {
+																		"color": {
+																			"token": "color.on-inverse"
+																		}
+																	}
+																},
+																"text": {
+																	"field": "details"
+																}
+															}
+														]
+													}
+												],
+												"each": "items"
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
+	},
+	"shownWhen": {
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		},
+		"items.linkLabel": {
+			"has": [
+				"items.link"
+			]
 		}
 	}
 }

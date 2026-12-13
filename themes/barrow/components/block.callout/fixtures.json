@@ -38,5 +38,113 @@
 				}
 			}
 		}
+	},
+	"strip": {
+		"props": {
+			"eyebrow": "Delivery",
+			"heading": "A narrow staircase?",
+			"text": "Check the turn on the landing as well as the width of the door.",
+			"actionLabel": "See the measurements",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/delivery"
+			}
+		},
+		"variants": {
+			"layout": "strip",
+			"tone": "inverse"
+		}
+	},
+	"no-button": {
+		"props": {
+			"eyebrow": "Delivery",
+			"heading": "A narrow staircase?",
+			"text": "Check the turn on the landing as well as the width of the door.",
+			"actionLabel": "See the measurements",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"layout": "line",
+			"tone": "muted"
+		}
+	},
+	"button-only": {
+		"props": {
+			"heading": "",
+			"text": "",
+			"actionLabel": "Ask us",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"layout": "strip",
+			"tone": "default"
+		}
+	},
+	"long-action": {
+		"props": {
+			"eyebrow": "Delivery",
+			"heading": "A narrow staircase?",
+			"text": "Check the turn on the landing as well as the width of the door.",
+			"actionLabel": "Ask the workshop about measuring a doorway or a turn in the hall",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/delivery"
+			}
+		},
+		"variants": {
+			"layout": "strip",
+			"tone": "muted"
+		}
+	},
+	"link": {
+		"props": {
+			"eyebrow": "Delivery",
+			"heading": "A narrow staircase?",
+			"text": "Check the turn on the landing as well as the width of the door.",
+			"actionLabel": "See the measurements",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/delivery"
+			},
+			"appearance": "text"
+		},
+		"variants": {
+			"layout": "note",
+			"tone": "default"
+		}
+	},
+	"right-to-left": {
+		"props": {
+			"eyebrow": "المتجر",
+			"heading": "استلام طلبك",
+			"text": "من السبت إلى الخميس ١٠:٠٠–١٧:٣٠",
+			"actionLabel": "اتصل بنا",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/hours"
+			}
+		},
+		"variants": {
+			"layout": "note",
+			"tone": "inverse"
+		},
+		"lang": "ar"
+	},
+	"cleared": {
+		"props": {
+			"heading": "  ",
+			"text": "",
+			"actionLabel": "Unused"
+		},
+		"variants": {
+			"layout": "note",
+			"tone": "default"
+		}
 	}
 }

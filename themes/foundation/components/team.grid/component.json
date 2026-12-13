@@ -2,7 +2,7 @@
 	"componentId": "team.grid",
 	"contractVersion": 1,
 	"name": "Team",
-	"description": "People with portraits, names, roles and a short bio.",
+	"description": "A staff directory or a grid of profiles, with portraits, roles, biographies and links.",
 	"category": "social-proof",
 	"tags": [
 		"team",
@@ -60,9 +60,42 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A small, experienced team who care about getting the details right.",
+			"default": "From the first measurements to the last delivery, here’s who to call at each stage.",
 			"multiline": true,
 			"sampleDefault": true
+		},
+		"portraitShape": {
+			"type": "enum",
+			"label": "Portrait shape",
+			"default": "portrait",
+			"options": [
+				{
+					"value": "portrait",
+					"label": "Portrait"
+				},
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "round",
+					"label": "Round"
+				},
+				{
+					"value": "original",
+					"label": "Original proportions"
+				}
+			],
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "directory"
+					},
+					"value": "square"
+				}
+			],
+			"description": "Applies to all photos. The directory starts with squares. Choose Original proportions for uncropped portraits."
 		},
 		"people": {
 			"type": "list",
@@ -75,19 +108,22 @@
 					"default": {
 						"assetId": null,
 						"alt": ""
-					}
+					},
+					"description": "Use the same framing for each person. Set a focal point near their eyes if the photograph is going to be cropped."
 				},
 				"name": {
 					"type": "string",
 					"label": "Name",
 					"default": "Name",
 					"required": true,
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 128
 				},
 				"role": {
 					"type": "string",
 					"label": "Role",
-					"default": ""
+					"default": "",
+					"maxLength": 160
 				},
 				"bio": {
 					"type": "string",
@@ -151,7 +187,8 @@
 			],
 			"max": 16,
 			"titleField": "name",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"description": "Add a portrait for each person, or leave them all out for a text directory. Balanced grid switches to rows if only some have portraits."
 		}
 	},
 	"copyFields": [
@@ -261,7 +298,7 @@
 												},
 												{
 													"kind": "text",
-													"id": "md-role",
+													"id": "role",
 													"tag": "p",
 													"text": {
 														"$item": "role"
@@ -269,7 +306,7 @@
 												},
 												{
 													"kind": "text",
-													"id": "md-bio",
+													"id": "bio",
 													"tag": "p",
 													"text": {
 														"$item": "bio"
@@ -384,6 +421,24 @@
 				"color"
 			],
 			"list": "people"
+		},
+		"role": {
+			"nodeId": "role",
+			"label": "Role",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "people"
+		},
+		"bio": {
+			"nodeId": "bio",
+			"label": "Biography",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "people"
 		}
 	},
 	"variantAxes": {
@@ -400,6 +455,25 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Balanced grid"
+				},
+				"two-columns": {
+					"label": "Two columns"
+				},
+				"four-columns": {
+					"label": "Four columns"
+				},
+				"directory": {
+					"label": "Ruled directory"
 				}
 			}
 		}

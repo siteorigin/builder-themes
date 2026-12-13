@@ -8,6 +8,7 @@
 	 * show no map.
 	 */
 	import { has } from '../runtime/util.js';
+	import { readMap } from '../runtime/map.js';
 	import MapFrame from '../runtime/MapFrame.svelte';
 
 	let {
@@ -20,6 +21,8 @@
 		latitude = '',
 		longitude = '',
 		title = '',
+		introPosition = 'top',
+		variant_layout = 'default',
 		variant_tone = 'default',
 		so_text,
 		so_editing,
@@ -29,13 +32,17 @@
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+	const place = $derived(readMap({ provider, address, latitude, longitude }));
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 </script>
 
-<!-- With no place to show the section leaves a published page, unless its heading is the page’s title. -->
-{#if so_editing || headingLevel === 'h1' || has(address) || (has(latitude) && has(longitude))}
+{#if so_editing || place || (headingLevel === 'h1' && has(heading))}
 <section
-	class={['map-section', 'so-section', `map-section--tone-${variant_tone}`, so_o?.root, className]}
+	class={[
+		'map-section', 'so-section', `map-section--tone-${variant_tone}`,
+		`map-section--layout-${variant_layout}`, `map-section--intro-${introPosition}`,
+		so_o?.root, className
+	]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['map-section__inner', so_o?.container]}>
@@ -48,9 +55,12 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['map-section__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<div class={['map-section__main', so_o?.media]}>
-			<MapFrame {provider} {address} {latitude} {longitude} {title} class={['map-section__map', so_o?.frame]} />
-		</div>
+		{#if so_editing || place}
+			<div class={['map-section__main', so_o?.media]}>
+				{#if has(title) && title !== address}<p class="map-section__place">{title}</p>{/if}
+				<MapFrame {provider} {address} {latitude} {longitude} {title} class={['map-section__map', so_o?.frame]} />
+			</div>
+		{/if}
 	</div>
 </section>
 {/if}
@@ -72,15 +82,11 @@
 		align-content: center;
 		padding-block: var(--so-space-section);
 	}
-	.map-section__main {
-		min-width: 0;
-	}
-	.map-section__main:where(:empty) {
-		display: none;
-	}
 	.map-section__inner {
 		--map-section-split: 4;
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		container-type: inline-size;
 		gap: var(--so-space-2xl);
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
 		margin-inline: auto;
@@ -88,6 +94,7 @@
 	}
 	.map-section__intro {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		align-content: start;
 		justify-items: start;
 		gap: var(--so-space-sm);
@@ -125,15 +132,6 @@
 	:where(.map-section--tone-inverse) .map-section__lead {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 74%, var(--so-color-inverse));
 	}
-	:where(.map-section) {
-		--map-section-muted: var(--so-color-muted);
-		--map-section-rule: color-mix(in srgb, currentColor 14%, transparent);
-		--map-section-edge: color-mix(in srgb, var(--so-color-text) 14%, transparent);
-	}
-	:where(.map-section--tone-inverse) {
-		--map-section-muted: color-mix(in srgb, var(--so-color-on-inverse) 74%, var(--so-color-inverse));
-		--map-section-edge: color-mix(in srgb, var(--so-color-on-inverse) 20%, transparent);
-	}
 	/* The runtime draws its own street plan; the theme adds the one shadow and sets its words in mono. */
 	:where(.map-section__inner) :global(.so-map__frame) {
 		box-shadow: var(--so-shadow-md);
@@ -153,19 +151,65 @@
 	:where(.map-section__inner) :global(.so-map__label) {
 		text-transform: uppercase;
 	}
+	.map-section__place {
+		display: none;
+	}
+	/* The address and directions work without scripts. Leave the title
+	   in reach when it is the only name for a pair of coordinates. */
+	@media screen {
+		:where(:global(:root:not(.so-js))) .map-section :global(:where(.so-map__frame)) {
+			display: none;
+		}
+		:where(:global(:root:not(.so-js))) .map-section__place {
+			display: block;
+			font-weight: var(--so-text-h3-weight);
+		}
+	}
+	:where(.map-section--layout-above) .map-section__intro {
+		justify-items: center;
+		text-align: center;
+	}
+	.map-section__intro,
+	.map-section__main {
+		grid-column: 1 / -1;
+		min-width: 0;
+	}
+	/* A placement can be much narrower than the site. The two sides share
+	   one row only when the container has room and both have content. */
 	@media (min-width: 1024px) {
-		.map-section__inner:where(:has(> .map-section__intro)) {
+		:where(.map-section--layout-default, .map-section--layout-media-start) .map-section__inner:where(:has(> .map-section__intro):has(> .map-section__main)) {
 			--map-section-columns: max(2, var(--so-grid-columns));
 			--map-section-rail: round(max(1, min(var(--map-section-columns) - 1, var(--map-section-columns) * var(--map-section-split) / 12)), 1);
 			grid-template-columns: repeat(var(--map-section-columns), minmax(0, 1fr));
-			column-gap: var(--so-grid-gutter);
+			column-gap: min(var(--so-grid-gutter), 3%);
 			align-items: start;
 		}
-		.map-section__intro {
-			grid-column: 1 / span var(--map-section-rail);
+		@container (min-width: 46rem) {
+			:where(.map-section--layout-default) .map-section__intro:where(:not(:only-child)) {
+				grid-column: 1 / span var(--map-section-rail);
+			}
+			:where(.map-section--layout-default) .map-section__main:where(:not(:only-child)) {
+				grid-column: calc(var(--map-section-rail) + 1) / -1;
+			}
+			:where(.map-section--layout-media-start) .map-section__intro:where(:not(:only-child)) {
+				grid-column: calc(var(--map-section-columns) - var(--map-section-rail) + 1) / -1;
+				grid-row: 1;
+			}
+			:where(.map-section--layout-media-start) .map-section__main:where(:not(:only-child)) {
+				grid-column: 1 / span calc(var(--map-section-columns) - var(--map-section-rail));
+				grid-row: 1;
+			}
+			:where(.map-section--intro-center:not(.map-section--layout-above)) .map-section__intro {
+				align-self: center;
+			}
 		}
-		:where(.map-section__inner:has(> .map-section__intro)) .map-section__main {
-			grid-column: calc(var(--map-section-rail) + 1) / -1;
+	}
+	@media screen and (min-width: 1024px) and (min-height: 480px) {
+		@container (min-width: 46rem) {
+			:where(.map-section--intro-sticky:not(.map-section--layout-above)) .map-section__intro:where(:not(:only-child)) {
+				position: sticky;
+				top: calc(var(--so-header-offset, 0px) + var(--so-space-lg));
+			}
 		}
 	}
 </style>

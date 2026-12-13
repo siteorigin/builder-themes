@@ -78,9 +78,12 @@
 	},
 	"empty": {
 		"props": {
-			"eyebrow": "",
+			"heading": "",
 			"lead": "",
-			"stages": []
+			"eyebrow": "",
+			"stages": [],
+			"returnLabel": "",
+			"actionLabel": ""
 		}
 	},
 	"annual-review": {
@@ -201,6 +204,425 @@
 					"var:headingShare": 8
 				}
 			}
+		}
+	},
+	"one-item": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"stages": [
+				{
+					"id": "item-1",
+					"title": "Review",
+					"timing": "Once a year",
+					"description": "Bring your questions and any news about your family, home or work.",
+					"record": "Before the meeting",
+					"recordLink": {
+						"type": "url",
+						"target": "https://example.com/dates/0"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"untimed": {
+		"props": {
+			"stages": [
+				{
+					"id": "item-1",
+					"title": "Review",
+					"timing": "",
+					"description": "Bring your questions and any news about your family, home or work.",
+					"record": "",
+					"recordLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Revise",
+					"timing": "",
+					"description": "We write down the changes we suggest and the reasons for each.",
+					"record": "",
+					"recordLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Confirm",
+					"timing": "",
+					"description": "We make the changes and send you a copy of the revised plan.",
+					"record": "",
+					"recordLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "sheet"
+		}
+	},
+	"mixed": {
+		"props": {
+			"stages": [
+				{
+					"id": "item-1",
+					"title": "Plan",
+					"description": "We agree the work and write down its cost."
+				},
+				{
+					"id": "item-2",
+					"timing": "In spring",
+					"description": "Check who needs a copy of the report."
+				},
+				{
+					"id": "item-3",
+					"timing": "Every quarter",
+					"title": "Write"
+				},
+				{
+					"id": "item-4",
+					"timing": " ",
+					"title": "",
+					"description": " "
+				},
+				{
+					"id": "item-5",
+					"description": "We agree a date for the coming year."
+				},
+				{
+					"id": "item-6",
+					"record": "Keep a copy for your records"
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"journal": {
+		"props": {
+			"stages": [
+				{
+					"id": "item-1",
+					"title": "Review",
+					"timing": "Once a year",
+					"description": "Bring your questions and any news about your family, home or work.",
+					"record": "Before the meeting",
+					"recordLink": {
+						"type": "url",
+						"target": "https://example.com/dates/0"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Revise",
+					"timing": "If the plan needs to change",
+					"description": "We write down the changes we suggest and the reasons for each.",
+					"record": "A letter with your options",
+					"recordLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Confirm",
+					"timing": "Once you agree",
+					"description": "We make the changes and send you a copy of the revised plan.",
+					"record": "Our next appointment",
+					"recordLink": {
+						"type": "url",
+						"target": "https://example.com/dates/2"
+					}
+				}
+			],
+			"note": "Only the public notes are linked here.",
+			"actionLabel": "Speak to the office",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"tone": "sheet",
+			"layout": "journal"
+		}
+	},
+	"six-stages": {
+		"props": {
+			"stages": [
+				{
+					"id": "item-1",
+					"title": "Review",
+					"timing": "Once a year",
+					"description": "Bring your questions and any news about your family, home or work.",
+					"record": "Before the meeting",
+					"recordLink": {
+						"type": "url",
+						"target": "https://example.com/dates/0"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Revise",
+					"timing": "If the plan needs to change",
+					"description": "We write down the changes we suggest and the reasons for each.",
+					"record": "A letter with your options",
+					"recordLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Confirm",
+					"timing": "Once you agree",
+					"description": "We make the changes and send you a copy of the revised plan.",
+					"record": "Our next appointment",
+					"recordLink": {
+						"type": "url",
+						"target": "https://example.com/dates/2"
+					}
+				},
+				{
+					"id": "more-0",
+					"timing": "As often as you need",
+					"title": "Call",
+					"description": "Bring any news of a change."
+				},
+				{
+					"id": "more-1",
+					"timing": "In autumn",
+					"title": "Report",
+					"description": "We send a letter about the costs you have paid."
+				},
+				{
+					"id": "more-2",
+					"timing": "Before the year ends",
+					"title": "Arrange a meeting",
+					"description": "We agree a date to meet again."
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "journal"
+		}
+	},
+	"sparse-journal": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"stages": [
+				{
+					"id": "item-1",
+					"title": "Plan",
+					"description": "We agree the work and write down its cost."
+				},
+				{
+					"id": "item-2",
+					"timing": "In spring",
+					"description": "Check who needs a copy of the report."
+				},
+				{
+					"id": "item-3",
+					"timing": "Every quarter",
+					"title": "Write"
+				},
+				{
+					"id": "item-4",
+					"timing": " ",
+					"title": "",
+					"description": " "
+				},
+				{
+					"id": "item-5",
+					"description": "We agree a date for the coming year."
+				},
+				{
+					"id": "item-6",
+					"record": "Keep a copy for your records"
+				}
+			]
+		},
+		"variants": {
+			"layout": "journal",
+			"tone": "default"
+		}
+	},
+	"end-only": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"stages": [],
+			"note": "If something changes before we meet, let the office know.",
+			"actionLabel": "Speak to the office",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"intro-only": {
+		"props": {
+			"stages": [],
+			"returnLabel": "",
+			"actionLabel": "Get in touch",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"long-words": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"stages": [
+				{
+					"id": "item-1",
+					"title": "FileReferenceFileReferenceFileReferenceFileReferenceFileReferenceFileReferenceFileReferenceFileReferenceFileReferenceFileReference",
+					"timing": "TermTermTermTermTermTermTermTermTermTermTermTermTermTermTermTermTermTermTermTermTermTermTerm",
+					"description": "UninterruptedUninterruptedUninterruptedUninterruptedUninterruptedUninterruptedUninterruptedUninterruptedUninterruptedUninterruptedUninterruptedUninterruptedUninterruptedUninterrupted",
+					"record": "ContactOfficeContactOfficeContactOfficeContactOfficeContactOfficeContactOfficeContactOfficeContactOfficeContactOffice",
+					"recordLink": {
+						"type": "url",
+						"target": "https://example.com/dates/0"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "FileReferenceFileReferenceFileReferenceFileReferenceFileReferenceFileReferenceFileReferenceFileReferenceFileReferenceFileReference",
+					"timing": "TermTermTermTermTermTermTermTermTermTermTermTermTermTermTermTermTermTermTermTermTermTermTerm",
+					"description": "UninterruptedUninterruptedUninterruptedUninterruptedUninterruptedUninterruptedUninterruptedUninterruptedUninterruptedUninterruptedUninterruptedUninterruptedUninterruptedUninterrupted",
+					"record": "ContactOfficeContactOfficeContactOfficeContactOfficeContactOfficeContactOfficeContactOfficeContactOfficeContactOffice",
+					"recordLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "FileReferenceFileReferenceFileReferenceFileReferenceFileReferenceFileReferenceFileReferenceFileReferenceFileReferenceFileReference",
+					"timing": "TermTermTermTermTermTermTermTermTermTermTermTermTermTermTermTermTermTermTermTermTermTermTerm",
+					"description": "UninterruptedUninterruptedUninterruptedUninterruptedUninterruptedUninterruptedUninterruptedUninterruptedUninterruptedUninterruptedUninterruptedUninterruptedUninterruptedUninterrupted",
+					"record": "ContactOfficeContactOfficeContactOfficeContactOfficeContactOfficeContactOfficeContactOfficeContactOfficeContactOffice",
+					"recordLink": {
+						"type": "url",
+						"target": "https://example.com/dates/2"
+					}
+				}
+			],
+			"actionLabel": "ContactOfficeContactOfficeContactOfficeContactOfficeContactOfficeContactOfficeContactOffice",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"tone": "sheet",
+			"layout": "journal"
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "موعدنا القادم",
+			"heading": "كيف نراجع خطتك كل سنة؟",
+			"lead": "نجتمع مرة كل سنة على الأقل، ويمكنك طلب مراجعة الخطة متى تغيرت ظروفك.",
+			"stages": [
+				{
+					"id": "item-1",
+					"title": "لقاء العائلة",
+					"timing": "كل ربيع",
+					"description": "نراجع معاً التغييرات ونضع خطة للعام المقبل.",
+					"record": "أسئلة اللقاء الأول",
+					"recordLink": {
+						"type": "url",
+						"target": "https://example.com/questions"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "تقرير",
+					"timing": "كل ثلاثة أشهر",
+					"description": "نرسل كشفاً مفصلاً بالمصاريف."
+				},
+				{
+					"id": "item-3",
+					"title": "موعد آخر",
+					"description": "نراجع الخطة من جديد."
+				}
+			],
+			"returnLabel": "في الربيع نبدأ من جديد.",
+			"actionLabel": "احجز لقاء",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "inverse"
+		}
+	},
+	"arabic-journal": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "موعدنا القادم",
+			"heading": "كيف نراجع خطتك كل سنة؟",
+			"lead": "نجتمع مرة كل سنة على الأقل، ويمكنك طلب مراجعة الخطة متى تغيرت ظروفك.",
+			"stages": [
+				{
+					"id": "item-1",
+					"title": "لقاء العائلة",
+					"timing": "كل ربيع",
+					"description": "نراجع معاً التغييرات ونضع خطة للعام المقبل.",
+					"record": "أسئلة اللقاء الأول",
+					"recordLink": {
+						"type": "url",
+						"target": "https://example.com/questions"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "تقرير",
+					"timing": "كل ثلاثة أشهر",
+					"description": "نرسل كشفاً مفصلاً بالمصاريف."
+				},
+				{
+					"id": "item-3",
+					"title": "موعد آخر",
+					"description": "نراجع الخطة من جديد."
+				}
+			],
+			"returnLabel": "في الربيع نبدأ من جديد.",
+			"actionLabel": "احجز لقاء",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"layout": "journal",
+			"tone": "muted"
 		}
 	}
 }

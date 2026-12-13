@@ -2,7 +2,7 @@
 	"componentId": "block.stores",
 	"contractVersion": 1,
 	"name": "App store buttons",
-	"description": "A row of equal, neutral buttons for the stores or downloads where an app is available, with an optional note under them, such as the versions it needs. Only stores that have a link are shown, in the order given, and with none linked nothing shows. The buttons are drawn by the theme and are not vendor badges: if a store requires its official badge artwork, the site owner has to supply it under that store’s guidelines.",
+	"description": "A row or stack of download buttons that follows the colours of the section. Add a short requirement for each platform. Only linked stores appear. The buttons use the site’s type and a neutral icon.",
 	"category": "content",
 	"tags": [
 		"app",
@@ -54,7 +54,15 @@
 					"default": "App Store",
 					"required": true,
 					"description": "The words on the button, such as the store’s name.",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 80
+				},
+				"hint": {
+					"type": "string",
+					"label": "Short detail",
+					"description": "A version, platform or file size under this store name.",
+					"default": "",
+					"maxLength": 64
 				},
 				"link": {
 					"type": "link",
@@ -97,9 +105,17 @@
 			"group": "Stores",
 			"description": "A small line under the buttons, such as the versions or devices the app needs.",
 			"sampleDefault": true
+		},
+		"showIcon": {
+			"type": "boolean",
+			"label": "Show download icons",
+			"default": true,
+			"group": "Stores"
 		}
 	},
 	"copyFields": [
+		"stores.label",
+		"stores.hint",
 		"note"
 	],
 	"outline": {
@@ -197,6 +213,15 @@
 			],
 			"list": "stores"
 		},
+		"hint": {
+			"nodeId": "hint",
+			"label": "Store detail",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "stores"
+		},
 		"note": {
 			"nodeId": "note",
 			"label": "Note",
@@ -210,8 +235,11 @@
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",
-			"default": "default",
+			"default": "auto",
 			"options": {
+				"auto": {
+					"label": "Follow section"
+				},
 				"default": {
 					"label": "For light backgrounds"
 				},
@@ -220,6 +248,22 @@
 				},
 				"stage": {
 					"label": "For the product stage"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Row"
+				},
+				"centered": {
+					"label": "Centred row"
+				},
+				"stacked": {
+					"label": "Stacked"
 				}
 			}
 		}
@@ -265,5 +309,17 @@
 				"note": "Available for Android 10 and later. An iPhone version is planned."
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"stores.label": {
+			"has": [
+				"stores.link"
+			]
+		},
+		"stores.hint": {
+			"has": [
+				"stores.link"
+			]
+		}
+	}
 }

@@ -12,6 +12,8 @@ type Props = Record<string, unknown>;
 /** The ways to reach the business on the page, which the form's not-connected notice links back to. */
 const CALL = 'call-us';
 
+export const PRIVACY = 'We use these details to reply to your request. Please leave out payment details and access codes.';
+
 export interface RequestPage {
   /** The page's title: eyebrow, heading and lead. */
   intro: { eyebrow: string; heading: string; lead: string };
@@ -34,7 +36,7 @@ export function requestPage(b: ContentBuilder, page: RequestPage): string[] {
   const { frame, tone = 'brand', details = 'inverse', sign } = page.object;
   const { heading, items } = page.call;
   return [
-    b.place('contact.form', { endpoint: '', accessKey: '', ...fallbackOf(items), ...page.form, ...page.intro, headingLevel: 'h1' }, { variant: { tone, frame } }),
+    b.place('contact.form', { privacyNotice: [PRIVACY], endpoint: '', accessKey: '', ...fallbackOf(items), ...page.form, ...page.intro, headingLevel: 'h1' }, { variant: { tone, frame } }),
     sign
       ? b.place('contact.details', { eyebrow: '', heading, headingLevel: 'h2', lead: '', items }, { variant: { tone: details, layout: 'sign' }, anchor: CALL })
       : b.place('block.facts', { heading, headingLevel: 'h2', items: items.map(({ label, value, link }) => ({ label, value, link })) }, { variant: { tone: details, layout: 'grid' }, anchor: CALL })
@@ -58,7 +60,7 @@ export function requestDesk(b: ContentBuilder, page: RequestDesk): string[] {
       slots: {
         primary: [
           b.place('content.text', { eyebrow, heading, headingLevel: 'h1', body: [lead] }, { variant: { tone: 'default', layout: 'stacked' } }),
-          b.place('contact.form', { eyebrow: '', lead: '', endpoint: '', accessKey: '', ...fallbackOf(page.call.items), ...page.form }, { variant: { tone: 'default', frame: 'sheet' } })
+          b.place('contact.form', { eyebrow: '', lead: '', privacyNotice: [PRIVACY], endpoint: '', accessKey: '', ...fallbackOf(page.call.items), ...page.form }, { variant: { tone: 'default', frame: 'sheet' } })
         ],
         secondary: [
           b.place('contact.details', { eyebrow: '', lead: '', ...page.call }, { variant: { tone: 'accent', layout: 'desk' }, anchor: CALL }),

@@ -33,6 +33,10 @@
 				"type": "url",
 				"target": "https://example.com/fees"
 			}
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "default"
 		}
 	},
 	"deep": {
@@ -349,6 +353,188 @@
 					"var:copyShare": 9
 				}
 			}
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		},
+		"props": {
+			"eyebrow": "لقاء التعارف",
+			"heading": "لنتحدث عن خطوتكم المقبلة",
+			"lead": "نرحّب بكم في المكتب أو عبر الهاتف.",
+			"primaryLabel": "طلب موعد",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"contacts": [
+				{
+					"id": "item-1",
+					"label": "الهاتف",
+					"value": "+44 20 7946 0321",
+					"link": {
+						"type": "tel",
+						"target": "+442079460321"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "البريد الإلكتروني",
+					"value": "hello@harrowlane.example",
+					"link": {
+						"type": "email",
+						"target": "hello@harrowlane.example"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "أيام العمل",
+					"value": "من الاثنين إلى الجمعة"
+				}
+			]
+		}
+	},
+	"all-five-ways": {
+		"variants": {
+			"tone": "default",
+			"layout": "compact"
+		},
+		"props": {
+			"primaryLabel": "Arrange a first conversation",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "How we are paid",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/fees"
+			},
+			"signName": "Eleanor Harrow",
+			"signRole": "Your first point of contact",
+			"contacts": [
+				{
+					"id": "row-1",
+					"label": "Telephone",
+					"value": "+44 20 7946 0321",
+					"link": {
+						"type": "tel",
+						"target": "+442079460321"
+					}
+				},
+				{
+					"id": "row-2",
+					"label": "Email",
+					"value": "hello@harrowlane.example",
+					"link": {
+						"type": "email",
+						"target": "hello@harrowlane.example"
+					}
+				},
+				{
+					"id": "row-3",
+					"label": "Office hours",
+					"value": "Monday to Friday, 9am to 5.30pm",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Appointments",
+					"value": "Tuesday and Thursday evenings by arrangement"
+				},
+				{
+					"id": "item-5",
+					"label": "Step-free entrance",
+					"value": "The garden door on Merrion Lane"
+				}
+			]
+		}
+	},
+	"one-long-address": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "default"
+		},
+		"props": {
+			"contacts": [
+				{
+					"id": "item-1",
+					"label": "Email",
+					"value": "first.appointments@harrowlaneplanning.example",
+					"link": {
+						"type": "email",
+						"target": "first.appointments@harrowlaneplanning.example"
+					}
+				}
+			]
+		}
+	},
+	"unlinked-signature": {
+		"variants": {
+			"tone": "sheet",
+			"layout": "letter"
+		},
+		"props": {
+			"primaryLabel": "Write to Eleanor",
+			"secondaryLabel": "Directions",
+			"signName": "Eleanor Harrow",
+			"contacts": []
+		}
+	},
+	"ledger-only": {
+		"variants": {
+			"tone": "muted",
+			"layout": "start"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"contacts": [
+				{
+					"id": "item-1",
+					"label": "",
+					"value": ""
+				},
+				{
+					"id": "item-2",
+					"label": "Call the office",
+					"value": "+44 20 7946 0321",
+					"link": {
+						"type": "tel",
+						"target": "+442079460321"
+					}
+				}
+			]
+		}
+	},
+	"letter-on-deep": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "letter"
+		},
+		"props": {
+			"eyebrow": "An introduction",
+			"heading": "Start with a conversation",
+			"lead": "Most families come to us through someone they trust. Call the office, or ask for an introduction and a principal will reply. The first meeting carries no charge.",
+			"signName": "Fiona Calder",
+			"signRole": "Founding principal",
+			"portrait": {
+				"assetId": "@media:principal-at-window",
+				"alt": "The principal beside the office window"
+			},
+			"primaryLabel": "Request an introduction",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"contacts": []
 		}
 	}
 }

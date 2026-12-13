@@ -3,20 +3,21 @@
 		"props": {
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
 			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
-			"featured": {
-				"title": "A much longer title for the large cell that runs over several lines",
-				"description": "A longer passage that runs to three or four sentences, to show how the large cell holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
-				"image": {
-					"assetId": null,
-					"alt": ""
-				},
-				"linkLabel": "A text link",
-				"link": {
-					"type": "url",
-					"target": "https://example.com/link"
-				}
-			},
 			"items": [
+				{
+					"title": "A much longer title for the large cell that runs over several lines",
+					"description": "A longer passage that runs to three or four sentences, to show how the large cell holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					},
+					"id": "lead"
+				},
 				{
 					"id": "item-1",
 					"title": "A much longer cell title that runs over two or three lines on a phone",
@@ -80,6 +81,20 @@
 		"props": {
 			"items": [
 				{
+					"title": "Written on location",
+					"description": "Contributors go to the place they write about and say how long they stayed. Every piece in the magazine begins that way, and the time spent is printed under the headline.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "lead"
+				},
+				{
 					"id": "item-1",
 					"title": "Cell number 1",
 					"description": "A sentence or two about this cell, long enough to wrap onto a second line in a narrow cell.",
@@ -113,6 +128,20 @@
 	"max-cells": {
 		"props": {
 			"items": [
+				{
+					"title": "Written on location",
+					"description": "Contributors go to the place they write about and say how long they stayed. Every piece in the magazine begins that way, and the time spent is printed under the headline.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "lead"
+				},
 				{
 					"id": "item-1",
 					"title": "Cell number 1",
@@ -230,27 +259,28 @@
 	},
 	"with-pictures": {
 		"props": {
-			"featured": {
-				"title": "The shelter on Marsh Road",
-				"description": "A winter of watching one stop showed how a small piece of street furniture holds a neighbourhood together.",
-				"image": {
-					"assetId": "@media:bus-shelter",
-					"alt": ""
-				},
-				"linkLabel": "Read the story",
-				"link": {
-					"type": "url",
-					"target": "https://example.com/story"
-				}
-			},
 			"items": [
+				{
+					"title": "The shelter on Marsh Road",
+					"description": "A winter of watching one stop showed how a small piece of street furniture holds a neighbourhood together.",
+					"image": {
+						"assetId": "@media:bus-shelter",
+						"alt": "A passenger waiting at a red bus shelter at dusk"
+					},
+					"linkLabel": "Read the story",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/story"
+					},
+					"id": "lead"
+				},
 				{
 					"id": "item-1",
 					"title": "Door handles",
 					"description": "A sentence or two about this cell.",
 					"image": {
 						"assetId": "@media:door-handles",
-						"alt": ""
+						"alt": "A brass door handle and a row of different keys"
 					},
 					"linkLabel": "",
 					"link": {
@@ -264,7 +294,7 @@
 					"description": "A sentence or two about this cell.",
 					"image": {
 						"assetId": "@media:map-desk",
-						"alt": ""
+						"alt": "A folded map laid across a desk"
 					},
 					"linkLabel": "",
 					"link": {
@@ -278,7 +308,7 @@
 					"description": "A sentence or two about this cell.",
 					"image": {
 						"assetId": "@media:market-morning",
-						"alt": ""
+						"alt": "An open-air market under striped awnings"
 					},
 					"linkLabel": "",
 					"link": {
@@ -319,19 +349,92 @@
 	},
 	"featured-end-pictures": {
 		"props": {
-			"featured": {
-				"title": "The shelter on Marsh Road",
-				"description": "A winter of watching one stop.",
-				"image": {
-					"assetId": "@media:bus-shelter",
-					"alt": ""
+			"items": [
+				{
+					"title": "The shelter on Marsh Road",
+					"description": "A winter of watching one stop.",
+					"image": {
+						"assetId": "@media:bus-shelter",
+						"alt": "A passenger waiting at a red bus shelter at dusk"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "lead"
 				},
-				"linkLabel": "",
-				"link": {
-					"type": "none",
-					"target": ""
+				{
+					"id": "item-1",
+					"title": "Four issues a year",
+					"description": "Each issue is planned for about ten weeks and printed in a short run.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "One editor per piece",
+					"description": "Every piece is edited by a person who reads it twice and says what they changed.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Corrections on the page",
+					"description": "A correction is printed on the page it applies to, with its date.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "An open archive",
+					"description": "Every piece stays free to read after its issue has gone out.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"title": "The Friday letter",
+					"description": "A short email each week, with one new note and a link worth following.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				}
-			}
+			]
 		},
 		"variants": {
 			"layout": "featured-end"
@@ -341,7 +444,93 @@
 		"props": {
 			"eyebrow": "",
 			"heading": "",
-			"lead": ""
+			"lead": "",
+			"items": [
+				{
+					"title": "Written on location",
+					"description": "Contributors go to the place they write about and say how long they stayed. Every piece in the magazine begins that way, and the time spent is printed under the headline.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "lead"
+				},
+				{
+					"id": "item-1",
+					"title": "Four issues a year",
+					"description": "Each issue is planned for about ten weeks and printed in a short run.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "One editor per piece",
+					"description": "Every piece is edited by a person who reads it twice and says what they changed.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Corrections on the page",
+					"description": "A correction is printed on the page it applies to, with its date.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "An open archive",
+					"description": "Every piece stays free to read after its issue has gone out.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"title": "The Friday letter",
+					"description": "A short email each week, with one new note and a link worth following.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
 		}
 	},
 	"rtl": {
@@ -350,20 +539,21 @@
 			"eyebrow": "كيف نعمل",
 			"heading": "مجلة صغيرة تُصنع ببطء",
 			"lead": "أربعة أعداد في السنة، يكتبها أناس ذهبوا إلى المكان الذي يصفونه.",
-			"featured": {
-				"title": "مكتوبة في الموقع",
-				"description": "يذهب الكتّاب إلى المكان الذي يكتبون عنه ويذكرون المدة التي قضوها فيه.",
-				"image": {
-					"assetId": null,
-					"alt": ""
-				},
-				"linkLabel": "",
-				"link": {
-					"type": "none",
-					"target": ""
-				}
-			},
 			"items": [
+				{
+					"title": "مكتوبة في الموقع",
+					"description": "يذهب الكتّاب إلى المكان الذي يكتبون عنه ويذكرون المدة التي قضوها فيه.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "lead"
+				},
 				{
 					"id": "item-1",
 					"title": "أربعة أعداد في السنة",
@@ -407,6 +597,843 @@
 					}
 				}
 			]
+		}
+	},
+	"lead-only": {
+		"props": {
+			"items": [
+				{
+					"title": "The shelter on Marsh Road",
+					"description": "A winter of watching one stop showed how a small piece of street furniture holds a neighbourhood together.",
+					"image": {
+						"assetId": "@media:bus-shelter",
+						"alt": "A passenger waiting at a red bus shelter at dusk"
+					},
+					"linkLabel": "Read the story",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/story"
+					},
+					"id": "lead"
+				}
+			]
+		}
+	},
+	"one-note": {
+		"props": {
+			"items": [
+				{
+					"title": "Written on location",
+					"description": "Contributors go to the place they write about and say how long they stayed. Every piece in the magazine begins that way, and the time spent is printed under the headline.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "lead"
+				}
+			]
+		},
+		"variants": {
+			"layout": "equal"
+		}
+	},
+	"pair": {
+		"props": {
+			"items": [
+				{
+					"title": "Written on location",
+					"description": "Contributors go to the place they write about and say how long they stayed. Every piece in the magazine begins that way, and the time spent is printed under the headline.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "lead"
+				},
+				{
+					"id": "item-1",
+					"title": "Four issues a year",
+					"description": "Each issue is planned for about ten weeks and printed in a short run.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"pair-picture": {
+		"props": {
+			"items": [
+				{
+					"title": "Written on location",
+					"description": "Contributors go to the place they write about and say how long they stayed. Every piece in the magazine begins that way, and the time spent is printed under the headline.",
+					"image": {
+						"assetId": "@media:bus-shelter",
+						"alt": "A passenger waiting at a red bus shelter at dusk"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "lead"
+				},
+				{
+					"id": "item-1",
+					"title": "Four issues a year",
+					"description": "Each issue is planned for about ten weeks and printed in a short run.",
+					"image": {
+						"assetId": "@media:door-handles",
+						"alt": "A brass door handle and a row of different keys"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "featured-end"
+		}
+	},
+	"three-pictures": {
+		"props": {
+			"items": [
+				{
+					"title": "Written on location",
+					"description": "Contributors go to the place they write about and say how long they stayed. Every piece in the magazine begins that way, and the time spent is printed under the headline.",
+					"image": {
+						"assetId": "@media:bus-shelter",
+						"alt": "A passenger waiting at a red bus shelter at dusk"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "lead"
+				},
+				{
+					"id": "item-1",
+					"title": "Four issues a year",
+					"description": "Each issue is planned for about ten weeks and printed in a short run.",
+					"image": {
+						"assetId": "@media:door-handles",
+						"alt": "A brass door handle and a row of different keys"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "One editor per piece",
+					"description": "Every piece is edited by a person who reads it twice and says what they changed.",
+					"image": {
+						"assetId": "@media:map-desk",
+						"alt": "A folded map laid across a desk"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"imageShape": "square"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"four-pictures": {
+		"props": {
+			"items": [
+				{
+					"title": "Written on location",
+					"description": "Contributors go to the place they write about and say how long they stayed. Every piece in the magazine begins that way, and the time spent is printed under the headline.",
+					"image": {
+						"assetId": "@media:bus-shelter",
+						"alt": "A passenger waiting at a red bus shelter at dusk"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "lead"
+				},
+				{
+					"id": "item-1",
+					"title": "Four issues a year",
+					"description": "Each issue is planned for about ten weeks and printed in a short run.",
+					"image": {
+						"assetId": "@media:door-handles",
+						"alt": "A brass door handle and a row of different keys"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "One editor per piece",
+					"description": "Every piece is edited by a person who reads it twice and says what they changed.",
+					"image": {
+						"assetId": "@media:map-desk",
+						"alt": "A folded map laid across a desk"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Corrections on the page",
+					"description": "A correction is printed on the page it applies to, with its date.",
+					"image": {
+						"assetId": "@media:market-morning",
+						"alt": "An open-air market under striped awnings"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"imageShape": "wide"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"five-notes": {
+		"props": {
+			"items": [
+				{
+					"title": "Written on location",
+					"description": "Contributors go to the place they write about and say how long they stayed. Every piece in the magazine begins that way, and the time spent is printed under the headline.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "lead"
+				},
+				{
+					"id": "item-1",
+					"title": "Four issues a year",
+					"description": "Each issue is planned for about ten weeks and printed in a short run.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "One editor per piece",
+					"description": "Every piece is edited by a person who reads it twice and says what they changed.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Corrections on the page",
+					"description": "A correction is printed on the page it applies to, with its date.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "An open archive",
+					"description": "Every piece stays free to read after its issue has gone out.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "equal"
+		}
+	},
+	"compact": {
+		"props": {
+			"items": [
+				{
+					"title": "Written on location",
+					"description": "Contributors go to the place they write about and say how long they stayed. Every piece in the magazine begins that way, and the time spent is printed under the headline.",
+					"image": {
+						"assetId": "@media:bus-shelter",
+						"alt": "A passenger waiting at a red bus shelter at dusk"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "lead"
+				},
+				{
+					"id": "item-1",
+					"title": "Four issues a year",
+					"description": "Each issue is planned for about ten weeks and printed in a short run.",
+					"image": {
+						"assetId": "@media:door-handles",
+						"alt": "A brass door handle and a row of different keys"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "One editor per piece",
+					"description": "Every piece is edited by a person who reads it twice and says what they changed.",
+					"image": {
+						"assetId": "@media:map-desk",
+						"alt": "A folded map laid across a desk"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Corrections on the page",
+					"description": "A correction is printed on the page it applies to, with its date.",
+					"image": {
+						"assetId": "@media:market-morning",
+						"alt": "An open-air market under striped awnings"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"showWholeImage": true,
+			"imageShape": "portrait"
+		},
+		"variants": {
+			"layout": "equal"
+		}
+	},
+	"seven-cells": {
+		"props": {
+			"items": [
+				{
+					"title": "Written on location",
+					"description": "Contributors go to the place they write about and say how long they stayed. Every piece in the magazine begins that way, and the time spent is printed under the headline.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "lead"
+				},
+				{
+					"id": "item-1",
+					"title": "Cell number 1",
+					"description": "A sentence or two about this cell, long enough to wrap onto a second line in a narrow cell.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Cell number 2",
+					"description": "A sentence or two about this cell, long enough to wrap onto a second line in a narrow cell.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Cell number 3",
+					"description": "A sentence or two about this cell, long enough to wrap onto a second line in a narrow cell.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Cell number 4",
+					"description": "A sentence or two about this cell, long enough to wrap onto a second line in a narrow cell.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"title": "Cell number 5",
+					"description": "A sentence or two about this cell, long enough to wrap onto a second line in a narrow cell.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"title": "Cell number 6",
+					"description": "A sentence or two about this cell, long enough to wrap onto a second line in a narrow cell.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "featured-end"
+		}
+	},
+	"eight-cells": {
+		"props": {
+			"items": [
+				{
+					"title": "Written on location",
+					"description": "Contributors go to the place they write about and say how long they stayed. Every piece in the magazine begins that way, and the time spent is printed under the headline.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "lead"
+				},
+				{
+					"id": "item-1",
+					"title": "Cell number 1",
+					"description": "A sentence or two about this cell, long enough to wrap onto a second line in a narrow cell.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Cell number 2",
+					"description": "A sentence or two about this cell, long enough to wrap onto a second line in a narrow cell.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Cell number 3",
+					"description": "A sentence or two about this cell, long enough to wrap onto a second line in a narrow cell.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Cell number 4",
+					"description": "A sentence or two about this cell, long enough to wrap onto a second line in a narrow cell.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"title": "Cell number 5",
+					"description": "A sentence or two about this cell, long enough to wrap onto a second line in a narrow cell.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"title": "Cell number 6",
+					"description": "A sentence or two about this cell, long enough to wrap onto a second line in a narrow cell.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"title": "Cell number 7",
+					"description": "A sentence or two about this cell, long enough to wrap onto a second line in a narrow cell.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "equal"
+		}
+	},
+	"no-title": {
+		"props": {
+			"items": [
+				{
+					"id": "empty",
+					"title": "",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read more",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "",
+					"description": "A winter of watching one stop showed how a small piece of street furniture holds a neighbourhood together.",
+					"image": {
+						"assetId": "@media:bus-shelter",
+						"alt": "A passenger waiting at a red bus shelter at dusk"
+					},
+					"linkLabel": "Read the story",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/story"
+					},
+					"id": "lead"
+				},
+				{
+					"id": "item-1",
+					"title": "Four issues a year",
+					"description": "Each issue is planned for about ten weeks and printed in a short run.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "One editor per piece",
+					"description": "Every piece is edited by a person who reads it twice and says what they changed.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"unlinked": {
+		"props": {
+			"items": [
+				{
+					"title": "Written on location",
+					"description": "Contributors go to the place they write about and say how long they stayed. Every piece in the magazine begins that way, and the time spent is printed under the headline.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read the report",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "lead"
+				},
+				{
+					"id": "item-1",
+					"title": "Four issues a year",
+					"description": "Each issue is planned for about ten weeks and printed in a short run.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "One editor per piece",
+					"description": "Every piece is edited by a person who reads it twice and says what they changed.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Corrections on the page",
+					"description": "A correction is printed on the page it applies to, with its date.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "An open archive",
+					"description": "Every piece stays free to read after its issue has gone out.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"title": "The Friday letter",
+					"description": "A short email each week, with one new note and a link worth following.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"art-only": {
+		"props": {
+			"items": [
+				{
+					"id": "empty",
+					"title": "",
+					"description": "",
+					"image": {
+						"assetId": "@media:map-desk",
+						"alt": "A folded map laid across a desk"
+					},
+					"linkLabel": "Read more",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-1",
+					"title": "Four issues a year",
+					"description": "Each issue is planned for about ten weeks and printed in a short run.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "One editor per piece",
+					"description": "Every piece is edited by a person who reads it twice and says what they changed.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "featured-end"
+		}
+	},
+	"empty-cells": {
+		"props": {
+			"items": [
+				{
+					"id": "empty",
+					"title": "",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read more",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": []
 		}
 	}
 }

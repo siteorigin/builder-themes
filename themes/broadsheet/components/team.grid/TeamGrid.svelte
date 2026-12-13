@@ -20,6 +20,9 @@
 		headingLevel = 'h2',
 		lead = 'We work from two rooms above a hardware store, and from wherever our writers happen to be that season.',
 		people,
+		showPortraits = true,
+		joinPortraits = true,
+		so_eager = false,
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
@@ -33,12 +36,17 @@
 
 	/** In Sentences a name runs straight into the line about them, and the role closes it. */
 	const sentences = $derived(variant_layout === 'sentences');
-	/** A line that starts with a capital is a sentence of its own, so the name before it takes a full stop (a linked name has its arrow). */
-	const stopped = (person) => sentences && !has(person.link) && has(person.bio) && /^\p{Lu}/u.test(person.bio);
+	/** An unlinked name needs a stop before a new sentence, unless it already has one. */
+	const stopped = (person) => sentences && !has(person.link) && has(person.bio) && /^\p{Lu}/u.test(person.bio.trim()) && !/[.!?…。！？]$/u.test(person.name.trim());
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	const portraits = $derived(Boolean(people?.some((person) => has(person.portrait))));
+	const illustrated = (person) => showPortraits && has(person.portrait);
+	const filled = (person) => has(person.name) || has(person.role) || has(person.bio) || has(person.contact) || illustrated(person);
+	const members = $derived(people?.filter(filled) ?? []);
+	const portraits = $derived(members.some(illustrated));
+	/* A continuous row of pictures needs a picture for everyone. A lone portrait stays beside its sentence. */
+	const plates = $derived(sentences && joinPortraits && members.length > 1 && members.every(illustrated));
 	/** Each person's name sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) ? 1 : 0), 6)}`);
 </script>
 
 <section class={['team', 'so-section', `team--tone-${variant_tone}`, `team--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
@@ -52,41 +60,55 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['team__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#if has(people)}
-			<ul class={['team__grid', portraits && 'team__grid--portraits', so_o?.grid]}>
+		{#if members.length}
+			<ul role="list" class={['team__grid', portraits && 'team__grid--portraits', plates && 'team__grid--plates', so_o?.grid]}>
 				{#each people as person (person.id)}
-					<li class={['team__member', has(person.portrait) && 'team__member--portrait', so_o?.card, so_oi?.[person.id]?.card]}>
-						{#if has(person.portrait)}
-							<SoImage image={person.portrait} sizes={sentences ? "auto, (min-width: 768px) 16rem, 8rem" : "auto, (min-width: 1024px) 10rem, 6rem"} class={['team__portrait', so_o?.portrait, so_oi?.[person.id]?.portrait]} />
-						{/if}
-						{#if has(person.name) || (has(person.role) && !sentences)}
-							<div class="team__head">
-								{#if has(person.name)}
-								<svelte:element this={itemHeading} class={['team__name', so_o?.name, so_oi?.[person.id]?.name]}>
-									{#if has(person.link)}
-										<SoLink link={person.link} appearance="plain" class="team__link"><span data-so-text={so_text?.('people.name', person.id)}>{person.name}</span><SoIcon name="arrow-right" class="team__arrow" /></SoLink>
-									{:else}
-										<span data-so-text={so_text?.('people.name', person.id)}>{person.name}</span>{#if stopped(person)}.{/if}
+					{#if filled(person)}
+						<li class={['team__member', illustrated(person) && 'team__member--portrait', so_o?.card, so_oi?.[person.id]?.card]}>
+							{#if illustrated(person)}
+								<div class={['team__frame', so_o?.frame, so_oi?.[person.id]?.frame]}>
+									<SoImage image={person.portrait} eager={so_eager} sizes={plates ? "auto, (min-width: 768px) 20rem, 8rem" : "auto, (min-width: 1024px) 10rem, 6rem"} class={['team__portrait', so_o?.portrait, so_oi?.[person.id]?.portrait]} />
+								</div>
+							{/if}
+							{#if has(person.name) || (has(person.role) && !sentences)}
+								<div class="team__head">
+									{#if has(person.name)}
+										<svelte:element this={itemHeading} class={['team__name', so_o?.name, so_oi?.[person.id]?.name]}>
+											<SoLink link={person.link} appearance="plain" class="team__link">
+												<span data-so-text={so_text?.('people.name', person.id)}>{person.name}</span>{#if has(person.link)}<SoIcon name="arrow-right" class="team__arrow" />{/if}
+											</SoLink>{#if stopped(person)}.{/if}
+										</svelte:element>
 									{/if}
-								</svelte:element>
-								{/if}
-								{#if !sentences}{@render role(person)}{/if}
-							</div>
-						{/if}
-						{#if has(person.bio)}<p data-so-text={so_text?.('people.bio', person.id)} class="team__bio">{person.bio}</p>{/if}
-						{#if sentences}{@render role(person)}{/if}
-					</li>
+									{#if !sentences && has(person.role)}
+										<p data-so-text={so_text?.('people.role', person.id)} class={['team__role', so_o?.role, so_oi?.[person.id]?.role]}>{person.role}</p>
+									{/if}
+								</div>
+							{/if}
+							{#if has(person.bio) || (sentences && has(person.role)) || has(person.contact)}
+								<div class="team__details">
+									{#if has(person.bio)}<p data-so-text={so_text?.('people.bio', person.id)} class={['team__bio', so_o?.bio, so_oi?.[person.id]?.bio]}>{person.bio}</p>{/if}
+									{#if sentences && has(person.role)}
+										<p data-so-text={so_text?.('people.role', person.id)} class={['team__role', so_o?.role, so_oi?.[person.id]?.role]}>{person.role}</p>
+									{/if}
+									{#if has(person.contact)}
+										<p class={['team__contact', so_o?.contact, so_oi?.[person.id]?.contact]}>
+											<SoLink link={person.contactLink} appearance="link" class="team__address" data-so-text={so_text?.('people.contact', person.id)}>{person.contact}</SoLink>
+										</p>
+									{/if}
+								</div>
+							{/if}
+						</li>
+					{/if}
 				{/each}
 			</ul>
 		{/if}
 	</div>
 </section>
 
-{#snippet role(person)}{#if has(person.role)}<p data-so-text={so_text?.('people.role', person.id)} class="team__role">{person.role}</p>{/if}{/snippet}
-
 <style>
 	.team {
 		align-content: center;
+		overflow-wrap: anywhere;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 		background-color: var(--so-color-background);
@@ -102,6 +124,7 @@
 
 	/* On a phone the opening sits closer to the people than they sit to each other (REVIEW.md D1). */
 	.team__inner {
+		container-type: inline-size;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: var(--so-space-xl);
@@ -112,8 +135,10 @@
 
 	/* The opening's label `space.lg` over its heading and the heading `space.md` over its standfirst, so the gaps open
 	   up going down and the label reads at a glance, not stuck to the heading (REVIEW.md D19). */
-	.team__eyebrow {
+	.team__eyebrow:where(:not(:last-child)) {
 		margin-block-end: var(--so-space-lg);
+	}
+	.team__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -145,9 +170,11 @@
 		text-transform: var(--so-text-h1-transform, none);
 	}
 	/* The standfirst on the reading measure (REVIEW.md D4). */
+	.team__lead:where(.team__heading + *) {
+		margin-block-start: var(--so-space-md);
+	}
 	.team__lead {
 		max-width: var(--so-container-reading);
-		margin-block-start: var(--so-space-md);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -185,21 +212,29 @@
 		grid-template-areas: 'portrait head' 'bio bio';
 		column-gap: var(--so-space-md);
 	}
-	:where(.team__member) :global(.team__portrait) {
+	.team__frame {
 		grid-area: portrait;
 		align-self: start;
 		width: 100%;
 		height: auto;
 		aspect-ratio: 4 / 5;
-		object-fit: cover;
 		border-radius: var(--so-radius-sm);
+		overflow: hidden;
+	}
+	:where(.team__frame) > :global(.team__portrait) {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
 	}
 	.team__head {
 		grid-area: head;
 		min-width: 0;
 	}
-	.team__role {
+	.team__role:where(.team__name + *) {
 		margin-block-start: var(--so-space-2xs);
+	}
+	.team__role {
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -218,10 +253,14 @@
 		text-wrap: balance;
 	}
 	/* A linked name reads as the name: the headline face and the ink, turning red under the pointer (the theme's own
-	 * hover of a plain link). It stands alone, so it is at least 24 px tall, and 44 px on a touch screen. */
-	:where(.team__name) :global(.team__link) {
-		display: inline-block;
-		min-block-size: 24px;
+	 * hover of a plain link). The arrow stays with the name when it wraps. */
+	:where(.team__name) :global(a.team__link) {
+		display: inline-flex;
+		align-items: baseline;
+		max-width: 100%;
+		min-width: min(44px, 100%);
+		min-height: 44px;
+		padding-block: max(0px, calc((44px - 1lh) / 2));
 		color: inherit;
 		font: inherit;
 		letter-spacing: inherit;
@@ -229,6 +268,7 @@
 	}
 	/* A linked name carries a small arrow after it, at rest, inside the link's own focus ring and touch target. */
 	:where(.team__name) :global(.team__arrow) {
+		flex: none;
 		display: inline-block;
 		inline-size: 0.6em;
 		block-size: 0.6em;
@@ -247,16 +287,15 @@
 			color: inherit;
 		}
 	}
-	@media (any-pointer: coarse) {
-		:where(.team__name) :global(.team__link) {
-			min-block-size: 44px;
-			align-content: center;
-		}
-	}
-	/* The bio is a sentence the reader reads: body text in full ink, taking its column (REVIEW.md D4, D8). */
-	.team__bio {
+	.team__details {
 		grid-area: bio;
+		min-width: 0;
+	}
+	.team__details:where(.team__head + *) {
 		margin-block-start: var(--so-space-xs);
+	}
+	.team__bio {
+		white-space: pre-line;
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
@@ -265,6 +304,27 @@
 		text-transform: var(--so-text-body-transform, none);
 		text-wrap: pretty;
 	}
+	.team__contact {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
+	}
+	.team__contact:where(:not(:first-child)) {
+		margin-block-start: var(--so-space-xs);
+	}
+	:where(.team__contact) :global(a.team__address) {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		min-width: min(44px, 100%);
+		max-width: 100%;
+	}
+	:where(.team--tone-inverse .team__contact) :global(a.team__address) {
+		color: var(--so-color-on-inverse);
+	}
 	:where(.team--tone-inverse) .team__role {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
@@ -272,7 +332,7 @@
 	.team__head:where(.team__member--portrait *) {
 		align-self: center;
 	}
-	.team__bio:where(.team__member--portrait *) {
+	.team__details:where(.team__member--portrait .team__head + *) {
 		margin-block-start: var(--so-space-md);
 	}
 
@@ -332,7 +392,7 @@
 		.team__head:where(.team__member--portrait *) {
 			align-self: start;
 		}
-		.team__bio:where(.team__member--portrait *) {
+		.team__details:where(.team__member--portrait .team__head + *) {
 			margin-block-start: var(--so-space-xs);
 		}
 	}
@@ -384,7 +444,7 @@
 	.team__member:where(.team--layout-directory *):where(:last-child) {
 		border-block-end: 1px solid color-mix(in srgb, currentColor 20%, transparent);
 	}
-	.team__member:where(.team--layout-directory .team__grid:not(.team__grid--portraits) > *)::after {
+	.team__member:where(.team--layout-directory *)::after {
 		content: none;
 	}
 	@media (min-width: 768px) {
@@ -395,7 +455,7 @@
 			column-gap: var(--so-grid-gutter);
 			align-items: baseline;
 		}
-		.team__bio:where(.team--layout-directory .team__member:not(.team__member--portrait) *) {
+		.team__details:where(.team--layout-directory .team__member:not(.team__member--portrait) *) {
 			margin-block-start: 0;
 		}
 		/* The names are what the page is read by, so they are its largest type under the title. */
@@ -420,12 +480,13 @@
 		font-family: var(--so-text-h2-family);
 		font-size: var(--team-sentence-size);
 		line-height: 1.25;
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 		text-wrap: pretty;
 	}
 	.team__member:where(.team--layout-sentences .team__grid > *)::after {
 		content: none;
 	}
+	.team__details:where(.team--layout-sentences *),
 	.team__head:where(.team--layout-sentences *),
 	.team__name:where(.team--layout-sentences *),
 	.team__bio:where(.team--layout-sentences *) {
@@ -452,9 +513,6 @@
 			margin-inline-start: 0.25em;
 		}
 	}
-	:where(.team--layout-sentences .team__name) :global(.team__link) {
-		display: inline;
-	}
 	/* With portraits the staff is a row of pictures, edge to edge along one line, each over its sentence at a reading size.
 	 * On a phone the pictures run down the start side with the sentences beside them. */
 	.team__grid:where(.team--layout-sentences .team__grid--portraits) {
@@ -473,41 +531,102 @@
 		margin-block-start: var(--so-space-xs);
 		margin-inline-start: 0;
 	}
-	:where(.team--layout-sentences .team__member) :global(.team__portrait) {
+	.team__frame:where(.team--layout-sentences *) {
 		position: absolute;
-		inset-block: 0;
+		inset-block-start: 0;
 		inset-inline-start: 0;
 		width: calc(7.6rem * var(--team-portrait-scale) / 100);
-		height: 100%;
-		object-fit: cover;
 	}
+	.team__frame:where(.team__grid--plates *) {
+		height: 100%;
+		/* Keep a long biography from turning a headshot into a sliver. */
+		max-height: calc(14rem * var(--team-portrait-scale) / 100);
+	}
+	.team__grid:where(.team--layout-sentences .team__grid--portraits:not(.team__grid--plates)) {
+		row-gap: var(--so-space-lg);
+	}
+	/* Standalone staff entries use the reading measure. Mixed runs keep images beside their own
+	   sentences. Missing images leave room for the writing, never an empty place on a strip. */
+	.team__grid:where(.team--layout-default *:has(> :only-child)) {
+		grid-template-columns: minmax(0, var(--so-container-reading));
+		justify-content: center;
+	}
+	@media (min-width: 1024px) {
+		.team__grid:where(.team--layout-default .team__grid:has(> :nth-child(2):last-child)) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	.team__member:where(.team--layout-sentences .team__grid--portraits:not(.team__grid--plates) > :not(.team__member--portrait)) {
+		padding-inline-start: 0;
+		min-height: 0;
+		padding-block: 0;
+	}
+
 	@media (min-width: 768px) {
-		.team__grid:where(.team--layout-sentences .team__grid--portraits) {
+		.team__grid:where(.team--layout-sentences .team__grid--plates) {
 			display: grid;
 			grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(14rem * var(--team-portrait-scale) / 100)), 1fr));
 			gap: var(--so-space-2xl) 0;
 		}
-		.team__member:where(.team--layout-sentences .team__grid--portraits > *) {
+		.team__member:where(.team--layout-sentences .team__grid--plates > *) {
 			min-height: 0;
 			padding-block: 0;
 			padding-inline: 0 var(--so-space-md);
 		}
-		.team__member:where(.team--layout-sentences .team__grid--portraits > :not(.team__member--portrait)) {
-			padding-inline-start: var(--so-space-md);
-		}
-		:where(.team--layout-sentences .team__member) :global(.team__portrait) {
+		.team__frame:where(.team__grid--plates *) {
 			position: static;
 			display: block;
 			width: calc(100% + var(--so-space-md));
 			max-width: none;
 			height: auto;
+			max-height: none;
 			aspect-ratio: 4 / 5;
 			margin-block-end: var(--so-space-md);
 		}
 	}
 	@media (min-width: 1024px) {
-		.team__grid:where(.team--layout-sentences .team__grid--portraits) {
+		.team__grid:where(.team--layout-sentences .team__grid--plates) {
 			grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(11rem * var(--team-portrait-scale) / 100)), 1fr));
+		}
+	}
+
+	/* A narrow column, including one narrowed by text zoom, takes the staff in reading order. */
+	@container (width < 35rem) {
+		.team__grid:where(.team--layout-default *) {
+			grid-template-columns: minmax(0, 1fr);
+			row-gap: var(--so-space-2xl);
+		}
+		.team__member:where(.team--layout-default *, .team--layout-directory *) {
+			grid-template-rows: auto;
+			grid-row: auto;
+			margin-block-start: 0;
+		}
+		.team__member:where(.team--layout-default *)::after {
+			content: none;
+		}
+		.team__member:where(.team--layout-directory .team__grid > :not(.team__member--portrait)) {
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-areas: 'head' 'bio';
+		}
+		.team__details:where(.team--layout-directory .team__head + *) {
+			margin-block-start: var(--so-space-xs);
+		}
+	}
+	@container (width < 18rem) {
+		.team__member:where(.team__member--portrait) {
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-areas: 'portrait' 'head' 'bio';
+		}
+		.team__member:where(.team--layout-sentences .team__grid > .team__member--portrait) {
+			padding-inline-start: 0;
+		}
+		.team__frame:where(.team__member *) {
+			display: block;
+			position: static;
+			width: min(100%, 8rem);
+			height: auto;
+			max-height: none;
+			margin-block-end: var(--so-space-md);
 		}
 	}
 </style>

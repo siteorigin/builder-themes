@@ -2,7 +2,7 @@
 	"componentId": "demo.example",
 	"contractVersion": 1,
 	"name": "Static example",
-	"description": "One worked example in a labelled frame: an input beside its output, under a mono “Example” tab and a visible line saying where it came from. It is a static example and never a live demonstration: there is nothing to type into and nothing that looks like a conversation. Input and output are real text, never pictures. A very long output is capped with a fade and a link to the full example.",
+	"description": "A worked example with selectable text. Pair the input with the result, show a command with its terminal output or mark the words a reader should check. Use the caption to explain where the example came from.",
 	"category": "content",
 	"tags": [
 		"example",
@@ -14,7 +14,10 @@
 		"prompt",
 		"before and after",
 		"static",
-		"illustration"
+		"illustration",
+		"terminal",
+		"command",
+		"review"
 	],
 	"icon": "arrow-right-left",
 	"properties": {
@@ -67,7 +70,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "One worked example, so you can see the shape of the result before you try it.",
+			"default": "Three lines from the project board become an update the team can read before stand-up.",
 			"group": "Text",
 			"multiline": true,
 			"sampleDefault": true
@@ -82,7 +85,7 @@
 		"provenance": {
 			"type": "string",
 			"label": "Where it came from",
-			"default": "A static example written by hand. Not a live result.",
+			"default": "Written by hand to show the format.",
 			"group": "Frame",
 			"description": "A visible line beside the tab saying how the example was made. Keep it true: for instance “Written by the team, not generated live” or “Output from version 2.3, shortened”.",
 			"sampleDefault": true
@@ -108,13 +111,21 @@
 			"default": "Output",
 			"group": "Output"
 		},
+		"transcript": {
+			"type": "string",
+			"default": "",
+			"group": "Output",
+			"label": "Plain text output",
+			"multiline": true,
+			"description": "Paste terminal output or other text with its original spacing. Clear this field to use the formatted output below."
+		},
 		"output": {
 			"type": "richtext",
-			"label": "Output",
+			"label": "Formatted output",
 			"codeForm": "blocks",
 			"group": "Output",
 			"sampleDefault": true,
-			"description": "What came out, as text: paragraphs, headings and lists are kept.",
+			"description": "Used when Plain text output is empty. In prose with a review panel, bold the words to highlight.",
 			"default": [
 				{
 					"type": "p",
@@ -155,7 +166,23 @@
 			"max": 80,
 			"step": 1,
 			"group": "Output",
-			"description": "The tallest the output grows, in rem (about 16 pixels each), before it fades out where it is cut. 0 never cuts it. Applies to the live page, not while editing."
+			"description": "Height in rem. Use 0 for no limit. Prose fades from 5 rem up, only with a working full example link and no links inside the output. Terminal output scrolls from 3 rem up."
+		},
+		"wrapOutput": {
+			"type": "boolean",
+			"label": "Wrap long lines",
+			"default": false,
+			"description": "Let long terminal lines continue below. Leave off for output aligned in columns.",
+			"group": "Output",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "format",
+						"equals": "code"
+					}
+				}
+			]
 		},
 		"moreLabel": {
 			"type": "string",
@@ -201,6 +228,45 @@
 			"default": "",
 			"group": "Frame",
 			"description": "A small line under the frame, such as what the example leaves out."
+		},
+		"stageRings": {
+			"type": "enum",
+			"label": "Stage rings",
+			"description": "Place the rings above the example, or switch them off for a solid background.",
+			"group": "Stage",
+			"default": "end",
+			"options": [
+				{
+					"value": "center",
+					"label": "Centred"
+				},
+				{
+					"value": "end",
+					"label": "At the end"
+				},
+				{
+					"value": "off",
+					"label": "Off"
+				}
+			],
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "tone",
+						"equals": "stage"
+					}
+				}
+			],
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "stacked"
+					},
+					"value": "center"
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -211,7 +277,8 @@
 		"output",
 		"note",
 		"checkQuote",
-		"check"
+		"check",
+		"transcript"
 	],
 	"outline": {
 		"root": {
@@ -312,10 +379,24 @@
 							}
 						},
 						{
+							"kind": "text",
+							"id": "transcript",
+							"tag": "p",
+							"text": {
+								"$prop": "transcript"
+							},
+							"when": {
+								"$prop": "transcript"
+							}
+						},
+						{
 							"kind": "rich",
 							"id": "output",
 							"text": {
 								"$prop": "output"
+							},
+							"unless": {
+								"$prop": "transcript"
 							}
 						},
 						{
@@ -330,6 +411,28 @@
 							"appearance": "text",
 							"when": {
 								"$prop": "moreLabel"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "quote",
+							"tag": "p",
+							"text": {
+								"$prop": "checkQuote"
+							},
+							"when": {
+								"$prop": "checkQuote"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "checkAdvice",
+							"tag": "p",
+							"text": {
+								"$prop": "check"
+							},
+							"when": {
+								"$prop": "check"
 							}
 						}
 					]
@@ -589,6 +692,22 @@
 			"nodeId": "checkAdvice",
 			"label": "Check advice",
 			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"checkLabel": {
+			"nodeId": "checkLabel",
+			"label": "Review label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"quote": {
+			"nodeId": "quote",
+			"label": "Words to check",
+			"styleControls": [
+				"textStyle",
 				"maxWidth"
 			]
 		}
@@ -915,10 +1034,86 @@
 																	"prop": "output",
 																	"rich": true
 																}
+															},
+															{
+																"tag": "p",
+																"classes": [
+																	"example__output-text",
+																	"example__transcript"
+																],
+																"part": "output",
+																"rules": {
+																	"base": {
+																		"textStyle": "text.body"
+																	}
+																},
+																"text": {
+																	"prop": "transcript"
+																}
 															}
 														]
 													}
 												]
+											}
+										]
+									},
+									{
+										"tag": "div",
+										"classes": [
+											"example__check"
+										],
+										"part": "checkPanel",
+										"children": [
+											{
+												"tag": "p",
+												"classes": [
+													"example__label"
+												],
+												"part": "checkLabel",
+												"rules": {
+													"base": {
+														"textStyle": "text.eyebrow",
+														"color": {
+															"token": "color.muted"
+														}
+													}
+												},
+												"text": {
+													"prop": "checkLabel"
+												}
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"example__quote"
+												],
+												"part": "quote",
+												"rules": {
+													"base": {
+														"textStyle": "text.h3"
+													}
+												},
+												"text": {
+													"prop": "checkQuote"
+												}
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"example__advice"
+												],
+												"part": "checkAdvice",
+												"rules": {
+													"base": {
+														"textStyle": "text.body",
+														"color": {
+															"token": "color.muted"
+														}
+													}
+												},
+												"text": {
+													"prop": "check"
+												}
 											}
 										]
 									}
@@ -986,6 +1181,20 @@
 					"target": "https://example.com/examples/pantry"
 				}
 			}
+		},
+		{
+			"description": "A command with sample results, for the terminal output format",
+			"props": {
+				"heading": "See the tasks still open",
+				"lead": "The list groups open tasks by project.",
+				"exampleLabel": "Sample run",
+				"provenance": "Example data from a three-person team.",
+				"inputLabel": "Command",
+				"input": "example-cli list --open",
+				"outputLabel": "Result",
+				"output": [],
+				"transcript": "Website    Check the footer\nEvents     Send arrival times"
+			}
 		}
 	],
 	"handles": [
@@ -1001,5 +1210,46 @@
 			"of": 12,
 			"sizing": "space"
 		}
-	]
+	],
+	"shownWhen": {
+		"moreLabel": {
+			"has": [
+				"moreLink"
+			]
+		},
+		"inputLabel": {
+			"has": [
+				"input"
+			]
+		},
+		"outputLabel": [
+			{
+				"has": [
+					"output"
+				]
+			},
+			{
+				"has": [
+					"transcript"
+				]
+			}
+		],
+		"checkLabel": [
+			{
+				"has": [
+					"check"
+				]
+			},
+			{
+				"has": [
+					"checkQuote"
+				]
+			}
+		],
+		"output": {
+			"lacks": [
+				"transcript"
+			]
+		}
+	}
 }

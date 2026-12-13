@@ -11,6 +11,9 @@
 				"type": "url",
 				"target": "https://example.com/guide"
 			}
+		},
+		"variants": {
+			"tone": "inverse"
 		}
 	},
 	"primary-only": {
@@ -23,24 +26,6 @@
 		},
 		"variants": {
 			"tone": "muted"
-		}
-	},
-	"centred-brand": {
-		"props": {
-			"primaryLabel": "Start a project",
-			"primaryLink": {
-				"type": "url",
-				"target": "https://example.com/start"
-			},
-			"secondaryLabel": "Read the guide",
-			"secondaryLink": {
-				"type": "url",
-				"target": "https://example.com/guide"
-			}
-		},
-		"variants": {
-			"tone": "default",
-			"layout": "default"
 		}
 	},
 	"long-copy": {
@@ -57,12 +42,18 @@
 				"type": "url",
 				"target": "https://example.com/secondary"
 			}
+		},
+		"variants": {
+			"tone": "inverse"
 		}
 	},
 	"empty": {
 		"props": {
 			"eyebrow": "",
 			"lead": ""
+		},
+		"variants": {
+			"tone": "inverse"
 		}
 	},
 	"heading-and-button": {
@@ -75,6 +66,9 @@
 				"type": "url",
 				"target": "https://example.com/start"
 			}
+		},
+		"variants": {
+			"tone": "inverse"
 		}
 	},
 	"second-copy": {
@@ -90,6 +84,389 @@
 				"target": "https://example.com/guide"
 			},
 			"secondaryPlace": "copy"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"full-stage": {
+		"variants": {
+			"tone": "stage",
+			"frame": "band"
+		},
+		"props": {
+			"primaryLabel": "Start a project",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/start"
+			},
+			"secondaryLabel": "Read the guide",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/guide"
+			},
+			"secondaryPlace": "copy",
+			"heading": "Start with one project",
+			"lead": "Add a task and choose who should review it."
+		}
+	},
+	"soft-panel": {
+		"props": {
+			"primaryLabel": "Start a project",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/start"
+			},
+			"secondaryLabel": "Read the guide",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/guide"
+			}
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "centered"
+		}
+	},
+	"rtl": {
+		"props": {
+			"eyebrow": "للفرق الصغيرة",
+			"heading": "خطّط مع فريقك للأسبوع القادم",
+			"lead": "اجمع المهام ومواعيدها في لوحة واحدة، وحدد من يراجع كل مهمة.",
+			"primaryLabel": "أنشئ مشروعًا",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/start"
+			},
+			"secondaryLabel": "تعرف على الخطط",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/plans"
+			},
+			"secondaryPlace": "copy"
+		},
+		"variants": {
+			"tone": "stage"
+		},
+		"lang": "ar"
+	},
+	"wide-actions": {
+		"props": {
+			"primaryLabel": "Create a shared workspace for the whole review team",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/start"
+			},
+			"secondaryLabel": "Read the complete guide to inviting people to an existing workspace",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/guide"
+			},
+			"heading": "Plan the next product review"
+		},
+		"variants": {
+			"tone": "stage",
+			"frame": "band"
+		}
+	},
+	"only-actions": {
+		"props": {
+			"primaryLabel": "Start a project",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/start"
+			},
+			"secondaryLabel": "Read the guide",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/guide"
+			},
+			"heading": "",
+			"eyebrow": "",
+			"lead": ""
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"no-rings": {
+		"variants": {
+			"tone": "stage",
+			"layout": "centered",
+			"frame": "band"
+		},
+		"props": {
+			"primaryLabel": "Start a project",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/start"
+			},
+			"secondaryLabel": "Read the guide",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/guide"
+			},
+			"stageRings": "off"
+		}
+	},
+	"links-unset": {
+		"props": {
+			"primaryLabel": "Start a project",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLabel": "Read the guide",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryPlace": "copy"
+		},
+		"variants": {
+			"tone": "stage",
+			"frame": "band"
+		}
+	},
+	"unbroken": {
+		"props": {
+			"primaryLabel": "SetUpMyProductDevelopmentWorkspaceForTheWholeTeam",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/start"
+			},
+			"secondaryLabel": "OpenTheProjectCoordinationGuideInANewWindow",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/guide"
+			},
+			"heading": "Share a workspace with your team"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"centred-stage": {
+		"props": {
+			"primaryLabel": "Start a project",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/start"
+			},
+			"secondaryLabel": "Read the guide",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/guide"
+			}
+		},
+		"variants": {
+			"tone": "stage",
+			"layout": "centered"
+		}
+	},
+	"opening-offer": {
+		"props": {
+			"primaryLabel": "Start a project",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/start"
+			},
+			"secondaryLabel": "Read the guide",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/guide"
+			},
+			"note": "No credit card needed."
+		},
+		"variants": {
+			"tone": "stage",
+			"frame": "panel",
+			"layout": "start"
+		}
+	},
+	"plain-panel": {
+		"props": {
+			"primaryLabel": "Start a project",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/start"
+			},
+			"secondaryLabel": "Read the guide",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/guide"
+			},
+			"stageRings": "off",
+			"note": "You can invite up to five members on the free plan."
+		},
+		"variants": {
+			"tone": "default",
+			"frame": "panel",
+			"layout": "centered"
+		}
+	},
+	"plain-band": {
+		"props": {
+			"primaryLabel": "Start a project",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/start"
+			},
+			"secondaryLabel": "Read the guide",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/guide"
+			},
+			"note": "We reply within two working days.",
+			"secondaryPlace": "copy"
+		},
+		"variants": {
+			"tone": "default",
+			"frame": "band"
+		}
+	},
+	"soft-band": {
+		"props": {
+			"primaryLabel": "Start a project",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/start"
+			},
+			"secondaryLabel": "Read the guide",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/guide"
+			},
+			"heading": "Start with your team’s weekly review",
+			"note": "Your first five team members are included."
+		},
+		"variants": {
+			"tone": "muted",
+			"frame": "band"
+		}
+	},
+	"dark-band": {
+		"props": {
+			"primaryLabel": "Start a project",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/start"
+			},
+			"secondaryLabel": "Read the guide",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/guide"
+			},
+			"secondaryPlace": "copy",
+			"note": "Available on desktop and mobile."
+		},
+		"variants": {
+			"tone": "inverse",
+			"frame": "band",
+			"layout": "centered"
+		}
+	},
+	"wide-note": {
+		"props": {
+			"primaryLabel": "Create a shared workspace for the whole review team",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/start"
+			},
+			"secondaryLabel": "Read the complete guide to inviting people to an existing workspace",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/guide"
+			},
+			"heading": "Plan the next product review",
+			"stageRings": "end",
+			"note": "The first project includes access for everyone on your team. We’ll email a reminder two days before the trial ends."
+		},
+		"variants": {
+			"tone": "stage",
+			"frame": "panel"
+		},
+		"overrides": {
+			"panel": {
+				"base": {
+					"var:actionWidth": 54
+				}
+			}
+		}
+	},
+	"narrow-actions": {
+		"props": {
+			"primaryLabel": "Create a shared workspace for the whole review team",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/start"
+			},
+			"secondaryLabel": "Read the complete guide to inviting people to an existing workspace",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/guide"
+			},
+			"heading": "Plan the next product review",
+			"stageRings": "center",
+			"note": "Start with any team."
+		},
+		"variants": {
+			"tone": "stage",
+			"frame": "panel"
+		},
+		"overrides": {
+			"panel": {
+				"base": {
+					"var:actionWidth": 32
+				}
+			}
+		}
+	},
+	"rtl-band": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "للفرق الصغيرة",
+			"heading": "خطّط مع فريقك للأسبوع القادم",
+			"lead": "اجمع المهام ومواعيدها في لوحة واحدة، وحدد من يراجع كل مهمة.",
+			"primaryLabel": "أنشئ مشروعًا",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/start"
+			},
+			"secondaryLabel": "تعرف على الخطط",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/plans"
+			},
+			"secondaryPlace": "copy",
+			"note": "لا حاجة إلى بطاقة ائتمان."
+		},
+		"variants": {
+			"frame": "band",
+			"tone": "stage"
+		}
+	},
+	"note-without-button": {
+		"props": {
+			"primaryLabel": "Open the guide",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"note": "Ask your administrator for access."
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"all-empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": " ",
+			"lead": "",
+			"primaryLabel": "",
+			"secondaryLabel": "",
+			"note": ""
 		}
 	}
 }

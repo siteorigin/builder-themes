@@ -2,7 +2,7 @@
 	"componentId": "shell.header",
 	"contractVersion": 1,
 	"name": "Header",
-	"description": "The site’s header on every page: the site name or logo, the navigation links (a link can hold a submenu), an optional action, an optional link to the site’s search page (also opened with Cmd+K or Ctrl+K), an optional notice shown with it (a closure, holiday hours or an announcement) and a menu that opens on a phone.",
+	"description": "A trade sign with a service line above or below the menu, or a phone number in the bar. Add a logo, a quote button, search and links with submenus.",
 	"category": "shell",
 	"tags": [
 		"header",
@@ -12,7 +12,10 @@
 		"logo",
 		"notice",
 		"announcement",
-		"search"
+		"search",
+		"phone",
+		"service area",
+		"opening hours"
 	],
 	"icon": "panel-top",
 	"properties": {
@@ -54,7 +57,7 @@
 					"label": "Large"
 				}
 			],
-			"description": "How tall the logo shows: small for a wide wordmark, large for a compact mark."
+			"description": "Try small for a wide wordmark or large for a compact mark."
 		},
 		"links": {
 			"type": "list",
@@ -120,7 +123,7 @@
 					"label": "Outlined on the home page"
 				}
 			],
-			"description": "Outlined on the home page leaves the hero's button the one filled action on the first screen there.",
+			"description": "Choose an outline on Home to give the first filled button to the page. The button also shows an outline on its own destination.",
 			"group": "Action"
 		},
 		"showSearch": {
@@ -134,7 +137,7 @@
 			"label": "Notice text",
 			"default": "",
 			"maxLength": 160,
-			"description": "A sentence or two, shown in a line with the header on every page that shows it. Clear it to remove the line. Where the arrangement puts the link in the bar itself, the link stays until its label or its link is cleared.",
+			"description": "Service area, hours or a change of plan. The two notice lines disappear when you clear this field. The other arrangements keep the link in the bar.",
 			"group": "Notice"
 		},
 		"noticeLabel": {
@@ -142,7 +145,8 @@
 			"label": "Notice link label",
 			"default": "",
 			"maxLength": 40,
-			"group": "Notice"
+			"group": "Notice",
+			"description": "A short label such as “Call (555) 010-0142”. Choose a phone link for a handset on small screens."
 		},
 		"noticeLink": {
 			"type": "link",
@@ -191,7 +195,7 @@
 					"label": "Name centered over the links"
 				}
 			],
-			"description": "How the header is built. The last four put the notice’s link, such as a phone number, in the bar itself, and need no notice text."
+			"description": "Put the number on the notice line or in the main bar. In the bar it works even with the notice text cleared."
 		},
 		"surface": {
 			"type": "enum",
@@ -224,7 +228,7 @@
 			"type": "boolean",
 			"label": "Stick to top while scrolling",
 			"default": true,
-			"description": "With the line below the bar the header is two rows, so on a phone it scrolls away with the page."
+			"description": "On short screens or with a tall header the bar scrolls away, as it does on a phone with the notice below."
 		}
 	},
 	"parts": {

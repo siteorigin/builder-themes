@@ -17,6 +17,7 @@
 		table,
 		rowHeaders = true,
 		variant_tone = 'default',
+		variant_density = 'default',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -29,20 +30,20 @@
 </script>
 
 <section
-	class={['data-table', 'so-section', `data-table--tone-${variant_tone}`, so_o?.root, className]}
+	class={['data-table', 'so-section', `data-table--tone-${variant_tone}`, `data-table--density-${variant_density}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['data-table__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['data-table__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="data-table__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['data-table__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['data-table__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['data-table__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<SoTable {table} {caption} label={has(heading) ? heading.trim() : ''} {rowHeaders} columnHeadClass={['data-table__head', so_o?.columnHead]} rowHeadClass={['data-table__row-head', so_o?.rowHead]} cellClass={['data-table__cell', so_o?.cell]} />
+		<SoTable {table} {caption} label={has(heading) ? heading.trim() : ''} {rowHeaders} tableClass={so_o?.table} groupHeadClass={so_o?.groupHead} columnHeadClass={['data-table__head', so_o?.columnHead]} rowHeadClass={['data-table__row-head', so_o?.rowHead]} cellClass={['data-table__cell', so_o?.cell]} />
 	</div>
 </section>
 
@@ -69,6 +70,7 @@
 	}
 
 	.data-table__inner {
+		container: figures / inline-size;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-2xl);
@@ -110,7 +112,7 @@
 		letter-spacing: var(--so-text-lead-tracking);
 		color: var(--data-table-muted);
 	}
-	@media (min-width: 768px) {
+	@container figures (width >= 40rem) {
 		.data-table__intro {
 			grid-template-columns: repeat(12, minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
@@ -141,8 +143,13 @@
 		--so-table-pin-fill: var(--so-color-inverse);
 		--so-table-pin-text: var(--so-color-on-inverse);
 	}
-	.data-table__inner {
-		min-width: 0;
+	.data-table:where(.data-table--density-compact) {
+		--so-table-cell-padding-block: var(--so-space-xs);
+		--so-table-cell-padding-inline: var(--so-space-sm);
+	}
+	:where(.data-table--density-compact) :global(.so-table__table) {
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
 	}
 
 	/* The caption, the header row and every row on one hairline each: the header in small medium type, the rows in body
@@ -174,5 +181,31 @@
 	:global(.data-table__row-head.data-table__row-head) {
 		font-weight: var(--so-text-eyebrow-weight);
 		border-block-end-color: var(--data-table-rule);
+	}
+
+	/* Measure the caption against the visible region even when the table itself scrolls. */
+	@media screen {
+		:where(.data-table) :global(.so-table__scroll) {
+			container: table-window / inline-size;
+		}
+		:where(.data-table) :global(.so-table__caption) {
+			position: sticky;
+			inset-inline: 0;
+			max-inline-size: 100cqi;
+			overflow-wrap: anywhere;
+		}
+		:where(.data-table) :global(.so-table__cell-link) {
+			display: inline-block;
+			min-inline-size: 44px;
+			min-block-size: 44px;
+			align-content: center;
+		}
+		/* Give the pinned names the same type as the column headings in a narrow rail. */
+		@container table-window (width < 16rem) {
+			.data-table :global(:where(.so-table__row-head)) {
+				font-size: var(--so-text-small-size);
+				line-height: var(--so-text-small-line-height);
+			}
+		}
 	}
 </style>

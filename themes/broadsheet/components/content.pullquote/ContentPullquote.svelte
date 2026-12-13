@@ -1,16 +1,13 @@
 <script>
-	/**
-	 * Broadsheet's pull quote: a line lifted from the article and set between its paragraphs in the Heading 3 style in
-	 * italic, its opening quotation mark hung outside the text so the words keep their edge, and the source under it
-	 * in the label face, a plain sentence on the article's start edge. It stays in the article's column at every width, as Text section
-	 * sets it (from desktop the middle of its start rail, reading measure and end margin); only the mark hangs into the
-	 * margin (REVIEW.md D15).
-	 */
+	/** A line from the article, the mark hanging outside the reading edge (D15). */
+	import SoLink from '../runtime/Link.svelte';
 	import { has } from '../runtime/util.js';
 
 	let {
 		quote = 'The bank does not care who paid for it. It only knows whether somebody came back after the last flood.',
 		source = 'Ruth Ainsley, What the river keeps',
+		sourceLink = null,
+		marks = 'auto',
 		variant_tone = 'default',
 		so_text,
 		so_o = undefined,
@@ -22,18 +19,25 @@
 
 	/** A long excerpt wraps for its last line rather than evenly. */
 	const long = $derived(has(quote) && String(quote).length > 140);
+	// Preserve punctuation in pasted excerpts. The author can still quote a line of dialogue.
+	const quoted = /^[“‘"'«‹「『„‚»《][\s\S]*[”’"'»›」』“‘«》]$/u;
+	const marked = $derived(marks === 'always' || (marks === 'auto' && !quoted.test(String(quote).trim())));
 </script>
 
 <section
-	class={['pullquote', 'so-section', `pullquote--tone-${variant_tone}`, long && 'pullquote--long', so_o?.root, className]}
+	class={['pullquote', 'so-section', `pullquote--tone-${variant_tone}`, long && 'pullquote--long', marked && 'pullquote--marked', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	{#if has(quote)}
-		<figure class="pullquote__figure">
+		<figure class={['pullquote__figure', so_o?.figure]}>
 			<blockquote class="pullquote__blockquote">
 				<p data-so-text={so_text?.('quote')} class={['pullquote__quote', so_o?.quote]}>{quote}</p>
 			</blockquote>
-			{#if has(source)}<figcaption data-so-text={so_text?.('source')} class={['pullquote__source', so_o?.source]}>{source}</figcaption>{/if}
+			{#if has(source)}
+				<figcaption class={['pullquote__source', so_o?.source]}>
+					<SoLink data-so-text={so_text?.('source')} link={sourceLink} appearance="link" class="pullquote__credit">{source}</SoLink>
+				</figcaption>
+			{/if}
 		</figure>
 	{/if}
 </section>
@@ -42,6 +46,7 @@
 	/* The article's measure, as Text section sets it, so the quote lines up with the text around it. */
 	.pullquote {
 		align-content: center;
+		overflow-wrap: anywhere;
 		--pullquote-measure: var(--so-container-reading);
 		padding-block: var(--so-space-section);
 		padding-inline: max(var(--so-container-gutter), calc((100% - var(--so-container-content)) / 2));
@@ -58,7 +63,7 @@
 
 	.pullquote__figure {
 		max-width: var(--pullquote-measure);
-		margin: 0;
+		margin: 0 auto;
 	}
 	.pullquote__blockquote {
 		margin: 0;
@@ -87,20 +92,26 @@
 		text-wrap: balance;
 	}
 	/* Japanese has no italic: the quote stands upright, in corner brackets, the opening one still hanging. */
-	.pullquote__quote:where(:lang(ja)) {
+	.pullquote__quote:where(:lang(ja), :lang(zh), :lang(ko)) {
 		font-style: normal;
+	}
+	.pullquote__quote:where(:lang(ja)) {
 		quotes: '「' '」' '『' '』';
+	}
+	.pullquote__quote:where(:not(.pullquote--marked *)) {
+		hanging-punctuation: first;
 	}
 	.pullquote__quote:where(.pullquote--long *) {
 		text-wrap: pretty;
 	}
-	.pullquote__quote::before {
+	:where(.pullquote--marked) .pullquote__quote::before {
 		content: open-quote;
+		white-space: nowrap;
 		position: absolute;
 		inset-block-start: 0;
 		inset-inline-end: 100%;
 	}
-	.pullquote__quote::after {
+	:where(.pullquote--marked) .pullquote__quote::after {
 		content: close-quote;
 	}
 
@@ -117,23 +128,14 @@
 		text-wrap: pretty;
 	}
 
-	/* On a tablet the article's column stands on the axis, as Text section centres it. */
-	@media (min-width: 768px) and (max-width: 1023.98px) {
-		.pullquote__figure {
-			margin-inline: auto;
-		}
+	:where(.pullquote__source) :global(.pullquote__credit) {
+		color: inherit;
 	}
-	/* From desktop, Text section's three columns: the quote and its source keep to the reading column. */
-	@media (min-width: 1024px) {
-		.pullquote__figure {
-			display: grid;
-			grid-template-columns: minmax(0, 1fr) minmax(0, var(--pullquote-measure)) minmax(0, 1fr);
-			column-gap: var(--so-space-2xl);
-			max-width: none;
-		}
-		.pullquote__blockquote,
-		.pullquote__source {
-			grid-column: 2;
-		}
+	:where(.pullquote__source) :global(a.pullquote__credit) {
+		display: inline-flex;
+		align-items: center;
+		min-inline-size: min(44px, 100%);
+		min-block-size: 44px;
+		max-inline-size: 100%;
 	}
 </style>

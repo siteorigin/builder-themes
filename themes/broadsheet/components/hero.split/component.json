@@ -2,7 +2,7 @@
 	"componentId": "hero.split",
 	"contractVersion": 1,
 	"name": "Split hero",
-	"description": "An opening for a page with a large image: an eyebrow, a heading, supporting copy and up to two actions, the image placed first or last.",
+	"description": "A lead story beside a picture, or a headline over a wide plate. Keep the picture’s colours or print it in two inks. Without a picture the headline takes the full width.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -59,7 +59,7 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"description": "Use Heading 1 once, for the page title. The level sets the page outline.",
 			"group": "Text"
 		},
 		"headingEntrance": {
@@ -76,7 +76,7 @@
 					"label": "Words"
 				}
 			],
-			"description": "Words brings the heading's words in one after another the first time the hero scrolls into view. Without scripts, in print and for visitors who ask for less motion, the heading simply shows.",
+			"description": "Reveal one word at a time when the heading comes into view. The whole heading appears at once with reduced motion.",
 			"group": "Text"
 		},
 		"lead": {
@@ -91,7 +91,8 @@
 			"type": "string",
 			"label": "Primary button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"description": "Add a destination to show this button to visitors."
 		},
 		"primaryLink": {
 			"type": "link",
@@ -106,7 +107,8 @@
 			"type": "string",
 			"label": "Secondary button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"description": "Add a destination to show this button to visitors."
 		},
 		"secondaryLink": {
 			"type": "link",
@@ -119,18 +121,57 @@
 		},
 		"image": {
 			"type": "image",
-			"label": "Image",
+			"label": "Picture",
 			"default": {
 				"assetId": null,
-				"alt": "Volunteers laying willow along a riverbank at low water"
+				"alt": ""
 			},
 			"group": "Media"
 		},
+		"fit": {
+			"type": "enum",
+			"label": "Picture fit",
+			"default": "crop",
+			"options": [
+				{
+					"value": "crop",
+					"label": "Fill the frame"
+				},
+				{
+					"value": "whole",
+					"label": "Show the whole picture"
+				},
+				{
+					"value": "original",
+					"label": "Original proportions"
+				}
+			],
+			"group": "Media",
+			"description": "Keep the frame and crop to the focal point, fit the whole picture inside it, or let the picture set its own height.",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "wide"
+					},
+					"value": "original"
+				}
+			]
+		},
+		"caption": {
+			"type": "string",
+			"label": "Picture caption",
+			"default": "",
+			"group": "Media",
+			"multiline": true,
+			"description": "A credit or context for the picture. Hidden when the picture is missing."
+		},
 		"printed": {
 			"type": "boolean",
-			"label": "Print the picture in the site’s colors",
+			"label": "Print in two inks",
 			"default": false,
-			"description": "Shows the picture in two of the site’s colors: the dark section color and the text color used on it. On the dark tone a print on a dark ground has no edge."
+			"description": "Use the site’s dark ground and its lettering as the two inks. A print blends into a matching dark section.",
+			"group": "Media"
 		}
 	},
 	"copyFields": [
@@ -139,7 +180,8 @@
 		"lead",
 		"primaryLabel",
 		"secondaryLabel",
-		"image"
+		"image",
+		"caption"
 	],
 	"outline": {
 		"root": {
@@ -222,6 +264,24 @@
 									]
 								}
 							]
+						},
+						{
+							"kind": "element",
+							"tag": "figure",
+							"id": "figure",
+							"when": {
+								"$prop": "image"
+							},
+							"children": [
+								{
+									"kind": "text",
+									"id": "caption",
+									"tag": "figcaption",
+									"text": {
+										"$prop": "caption"
+									}
+								}
+							]
 						}
 					]
 				}
@@ -252,7 +312,7 @@
 					"css": "--hero-split",
 					"kind": "number",
 					"label": "Copy width",
-					"description": "How many of twelve columns the copy takes beside the picture, from desktop up; the picture takes the rest.",
+					"description": "Share of the twelve columns for words beside a picture on wide screens. With the picture below, the words span the page.",
 					"min": 4,
 					"max": 8,
 					"step": 1,
@@ -363,6 +423,7 @@
 			"label": "Image",
 			"styleControls": [
 				"aspectRatio",
+				"objectPosition",
 				"parallax",
 				"radius",
 				"shadow"
@@ -373,6 +434,16 @@
 			"label": "Picture side",
 			"styleControls": [
 				"marginBlockStart"
+			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Caption",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth",
+				"textAlign"
 			]
 		}
 	},
@@ -417,8 +488,35 @@
 				},
 				"media-start": {
 					"label": "Image first on wide screens"
+				},
+				"wide": {
+					"label": "Wide picture below"
 				}
 			}
+		}
+	},
+	"shownWhen": {
+		"primaryLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"content",
+					"actions",
+					"action"
+				]
+			]
+		},
+		"secondaryLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"content",
+					"actions",
+					"secondaryAction"
+				]
+			]
 		}
 	}
 }

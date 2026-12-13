@@ -70,16 +70,17 @@ function schemaShape(schema: Record<string, unknown>): Record<string, unknown> {
  * them out.
  */
 /**
- * A template's stylesheet as its top-level rules (one line each) and the rules of its tablet-up split row, the only
- * media block a template has.
+ * A template's top-level rules, tablet-up split row and the screen-only behaviour of a comparison slider.
  */
-function splitIn(css: string): { rules: string[]; split: string[] } {
+function splitIn(css: string): { rules: string[]; split: string[]; screen: string[] } {
   const line = (r: string) => r.replace(/\s+/g, ' ').trim();
   const media = /@media \(min-width: 768px\) \{((?:[^{}]+\{[^{}]*\})*)\s*\}/g;
   const split = [...css.matchAll(media)].flatMap((m) => (m[1].match(/[^{}]+\{[^{}]*\}/g) ?? []).map(line));
-  const rest = css.replace(media, '');
+  const screenMedia = /@media screen \{((?:[^{}]+\{[^{}]*\})*)\s*\}/g;
+  const screen = [...css.matchAll(screenMedia)].flatMap((m) => (m[1].match(/[^{}]+\{[^{}]*\}/g) ?? []).map(line));
+  const rest = css.replace(media, '').replace(screenMedia, '');
   expect(rest.replace(/[^{}]+\{[^{}]*\}/g, '').trim(), 'nothing but rules').toEqual('');
-  return { rules: (rest.match(/[^{}]+\{[^{}]*\}/g) ?? []).map(line), split };
+  return { rules: (rest.match(/[^{}]+\{[^{}]*\}/g) ?? []).map(line), split, screen };
 }
 
 /** Whether a selector weighs nothing: every class in it inside `:where()`, a `:global()` wrapping only that. */
@@ -101,7 +102,7 @@ function contractShape(m: Manifest) {
 }
 
 /** The settings: a template starts each where Foundation does. The rest (text, pictures, icons, links) is sample content. */
-const SETTING_TYPES = ['enum', 'boolean', 'number', 'shopify'];
+const SETTING_TYPES = ['token', 'enum', 'boolean', 'number', 'shopify'];
 const words = (v: unknown) => (typeof v === 'string' ? v.trim().split(/\s+/).filter(Boolean).length : 0);
 
 /**
@@ -278,12 +279,10 @@ describe('a new theme', () => {
     it("renders plainly, with none of Foundation's layout or copy, and compiles cleanly", () => {
       const c = def(componentId);
       const source = c.source!;
-      // Its only styles are the grounds its tone options paint (every tone class takes its ground's link and button
-      // colours from the base stylesheet), one rule each, from the core tokens, at no specificity; and, for a split the
-      // contract declares, its variable's default and, from tablet up, a plain row of the two parts sharing what the
-      // gap leaves (`splitIn`).
+      // One ground per tone from the core tokens at no specificity, the exact rules for a native comparison,
+      // and, for each split the contract declares, the variable's default and a plain row on tablet and above.
       const css = [...source.matchAll(/<style>([\s\S]*?)<\/style>/g)].map((m) => m[1].replace(/\/\*[\s\S]*?\*\//g, '')).join('');
-      const { rules, split } = splitIn(css);
+      const { rules, split, screen } = splitIn(css);
       const block = /`([a-z-]+)--tone-\$\{variant_tone\}`/.exec(source)?.[1];
       const ground = (o: string) => `:where(.${block}--tone-${o}) { background-color: var(--so-color-${GROUNDS[o][0]}); color: var(--so-color-${GROUNDS[o][1]}); }`;
       // A block with nothing to load (a map, a video, an embed) marks its root empty, and shows nothing outside Edit.
@@ -320,7 +319,21 @@ describe('a new theme', () => {
       // And the row is laid out as its sizing says.
       if (variables.length) expect(split.some((r) => r.includes(sizing.has('tracks') ? 'display: grid;' : 'display: flex;')), 'the row').toBe(true);
       for (const rule of split) for (const decl of rule.slice(rule.indexOf('{') + 1, -1).split(/(?<=;)/).map((d) => d.trim()).filter(Boolean)) expect(allowed.has(decl), `${rule}: ${decl}`).toBe(true);
-      expect(rules.filter((r) => !defaults.includes(r)), 'a ground for each tone option, and nothing else').toEqual([...Object.keys(c.variantAxes?.tone?.options ?? {}).map(ground), ...empty]);
+      // A native comparison needs just the two pictures in the same cell, clipped at the range value.
+      // Keep the slider out of print and the document in reading order without scripts.
+      const compare = componentId === 'media.compare';
+      const hidden = compare ? [':where(.compare__range) { display: none; }'] : [];
+      expect(rules.filter((r) => !defaults.includes(r)), 'exact grounds and visibility rules').toEqual([...Object.keys(c.variantAxes?.tone?.options ?? {}).map(ground), ...empty, ...hidden]);
+      const scripted = ':global(:where(.so-js))';
+      expect([...css.matchAll(/@media screen/g)]).toHaveLength(compare ? 1 : 0);
+      expect(screen).toEqual(compare ? [
+        `${scripted} :where(.compare__pair[data-reveal]) { display: grid; }`,
+        `${scripted} :where(.compare__pair[data-reveal] .compare__item) { display: contents; }`,
+        `${scripted} :where(.compare__pair[data-reveal] .compare__frame) { grid-area: 1 / 1; }`,
+        `${scripted} :where(.compare__pair[data-reveal] .compare__frame--first) { z-index: 1; clip-path: inset(0 calc(100% - var(--compare-position)) 0 0); }`,
+        `${scripted} :where(.compare__pair[data-reveal] .compare__frame--first:dir(rtl)) { clip-path: inset(0 0 0 calc(100% - var(--compare-position))); }`,
+        `${scripted} :where(.compare__range) { display: block; }`
+      ] : []);
       for (const rule of split) expect(unspecific(rule.slice(0, rule.indexOf('{'))), `${rule}: at no specificity`).toBe(true);
       for (const [, v] of variables) expect(split.some((r) => r.includes(`var(${v})`)), `${v} is read`).toBe(true);
       expect(split.length > 0, 'a row only where the contract declares a split').toBe(variables.length > 0);

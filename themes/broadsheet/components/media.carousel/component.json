@@ -2,7 +2,7 @@
 	"componentId": "media.carousel",
 	"contractVersion": 1,
 	"name": "Carousel",
-	"description": "Images with optional captions in a row that scrolls sideways a slide at a time, by swiping or with Previous and Next buttons. Each slide can link to a page, such as a case study. Shows one, two or three slides at once on a desktop. Use for a portfolio, a product tour or the photos of one project.",
+	"description": "A sideways run of photographs with captions and credits. Show whole pictures at their own widths, or two or three matched frames. Readers can swipe, use the keyboard, open pictures full size and follow links.",
 	"category": "media",
 	"tags": [
 		"carousel",
@@ -23,13 +23,15 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 96
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
 			"default": "Six rooms behind the winter issue",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 192
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -68,7 +70,8 @@
 			"label": "Supporting text",
 			"default": "We asked each writer for a picture of the place where their essay was finished. Most of them were not desks.",
 			"sampleDefault": true,
-			"multiline": true
+			"multiline": true,
+			"maxLength": 500
 		},
 		"slides": {
 			"type": "list",
@@ -86,7 +89,16 @@
 				"caption": {
 					"type": "string",
 					"label": "Caption",
-					"default": ""
+					"default": "",
+					"multiline": true,
+					"maxLength": 600
+				},
+				"credit": {
+					"type": "string",
+					"label": "Credit",
+					"default": "",
+					"maxLength": 160,
+					"description": "A photographer, artist or source. Follows the caption into the viewer."
 				},
 				"link": {
 					"type": "link",
@@ -94,7 +106,8 @@
 					"default": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"description": "If supplied, open this page instead of the full-size picture."
 				}
 			},
 			"default": [
@@ -108,7 +121,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"credit": ""
 				},
 				{
 					"id": "slide-2",
@@ -120,7 +134,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"credit": ""
 				},
 				{
 					"id": "slide-3",
@@ -132,7 +147,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"credit": ""
 				},
 				{
 					"id": "slide-4",
@@ -144,7 +160,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"credit": ""
 				},
 				{
 					"id": "slide-5",
@@ -156,7 +173,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"credit": ""
 				},
 				{
 					"id": "slide-6",
@@ -168,17 +186,87 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"credit": ""
 				}
 			],
 			"sampleDefault": true,
 			"max": 24,
 			"titleField": "caption"
+		},
+		"openImages": {
+			"type": "boolean",
+			"label": "Open pictures full size",
+			"default": true,
+			"description": "Add unlinked pictures to a single viewer. Readers can move through the set without leaving the page.",
+			"group": "Pictures"
+		},
+		"imageShape": {
+			"type": "enum",
+			"label": "Frame shape",
+			"default": "landscape",
+			"options": [
+				{
+					"value": "landscape",
+					"label": "Landscape (3:2)"
+				},
+				{
+					"value": "wide",
+					"label": "Wide (16:9)"
+				},
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "portrait",
+					"label": "Portrait (4:5)"
+				}
+			],
+			"group": "Pictures",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "one-column"
+					}
+				}
+			]
+		},
+		"fit": {
+			"type": "enum",
+			"label": "Fit",
+			"default": "crop",
+			"options": [
+				{
+					"value": "crop",
+					"label": "Crop to frame"
+				},
+				{
+					"value": "whole",
+					"label": "Show whole picture"
+				}
+			],
+			"group": "Pictures",
+			"description": "Applies to matched frames. The single-picture layout always shows the whole image.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "one-column"
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
 		"eyebrow",
-		"lead"
+		"heading",
+		"lead",
+		"slides.caption",
+		"slides.credit"
 	],
 	"outline": {
 		"root": {
@@ -283,22 +371,15 @@
 				"background",
 				"border",
 				"radius",
-				"shadow",
-				"paddingBlock",
-				"paddingInline",
-				"translateX",
-				"translateY",
-				"scale",
-				"transition",
-				"transitionDuration",
-				"transitionEasing"
-			]
+				"rowGap"
+			],
+			"list": "slides"
 		},
 		"image": {
 			"nodeId": "image",
 			"label": "Image",
 			"styleControls": [
-				"aspectRatio",
+				"objectPosition",
 				"radius",
 				"scale",
 				"transition",
@@ -313,14 +394,41 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "slides"
 		},
 		"container": {
 			"nodeId": "container",
 			"label": "Container",
 			"styleControls": [
 				"maxWidth"
-			]
+			],
+			"variables": {
+				"height": {
+					"css": "--carousel-scale",
+					"kind": "number",
+					"label": "Picture height",
+					"description": "Height of a single picture relative to its usual height. The next slide stays visible.",
+					"min": 75,
+					"max": 125,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 75,
+							"label": "Small"
+						},
+						{
+							"value": 100,
+							"label": "Original"
+						},
+						{
+							"value": 125,
+							"label": "Large"
+						}
+					]
+				}
+			}
 		},
 		"eyebrow": {
 			"nodeId": "eyebrow",
@@ -338,6 +446,15 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"credit": {
+			"nodeId": "credit",
+			"label": "Credit",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "slides"
 		}
 	},
 	"variantAxes": {
@@ -373,5 +490,8 @@
 				}
 			}
 		}
-	}
+	},
+	"clippedPictures": [
+		"image"
+	]
 }

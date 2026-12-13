@@ -2,7 +2,7 @@
 	"componentId": "shop.collection-grid",
 	"contractVersion": 1,
 	"name": "Collection grid",
-	"description": "Collections from your Shopify store as a directory of routes into the shop, each a small picture, its name and what is in it: ones you choose, or the store’s own list.",
+	"description": "Link to Shopify collections with a ruled directory, a large store board, a list or a row of names. Choose collections in order or use the store’s own list.",
 	"category": "commerce",
 	"tags": [
 		"shop",
@@ -81,13 +81,56 @@
 			"default": 6,
 			"min": 1,
 			"max": 48,
-			"description": "When none is chosen."
+			"description": "How many collections to show when the list is empty."
+		},
+		"showPictures": {
+			"type": "boolean",
+			"label": "Show collection pictures",
+			"default": true,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "directory"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "board"
+					}
+				}
+			]
+		},
+		"showDescriptions": {
+			"type": "boolean",
+			"label": "Show collection descriptions",
+			"default": true,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "directory"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "board"
+					}
+				}
+			]
 		},
 		"navLabel": {
 			"type": "string",
 			"label": "Name for screen readers",
 			"default": "Shop categories",
-			"description": "What screen readers call this list of collections when it has no heading; with one, the heading names it."
+			"description": "Used when the section has no heading. A visible heading names the navigation for screen readers.",
+			"maxLength": 140
 		},
 		"emptyMessage": {
 			"type": "string",
@@ -115,7 +158,8 @@
 			"label": "Try again button",
 			"default": "",
 			"group": "Messages",
-			"description": "Empty: the site’s own wording."
+			"description": "Empty: the site’s own wording.",
+			"maxLength": 120
 		}
 	},
 	"copyFields": [

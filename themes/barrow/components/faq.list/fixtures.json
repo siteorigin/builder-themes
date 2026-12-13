@@ -1,27 +1,19 @@
 {
 	"long-copy": {
 		"props": {
-			"eyebrow": "Short label",
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"eyebrow": "Before you order",
+			"heading": "Help with a gift for somebody who usually wears another size",
+			"lead": "How to find a size, ask about the fit and make sure the parcel goes to the right address.",
 			"items": [
 				{
-					"id": "item-1",
-					"question": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"id": "one",
+					"question": "What if I cannot measure a shirt they already own and I do not know which size would be the best fit?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
-								}
-							]
-						},
-						{
-							"type": "h3",
-							"spans": [
-								{
-									"text": "A subheading inside the text"
+									"text": "Lay a shirt of your own on the table and follow the size guide. Compare the fit with a shared item such as a raincoat."
 								}
 							]
 						},
@@ -30,24 +22,12 @@
 							"items": [
 								[
 									{
-										"text": "A first point in a list"
+										"text": "Measure the chest and shoulders."
 									}
 								],
 								[
 									{
-										"text": "A second point, a little longer than the first"
-									}
-								],
-								[
-									{
-										"text": "A third point with "
-									},
-									{
-										"text": "a link",
-										"link": {
-											"type": "url",
-											"target": "https://example.com/"
-										}
+										"text": "Check the sleeve length."
 									}
 								]
 							]
@@ -55,119 +35,48 @@
 					]
 				},
 				{
-					"id": "item-2",
-					"question": "Second question?",
+					"id": "two",
+					"question": "Bekleidungsgrößenumrechnungstabelle",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two that answers the second question."
-								}
-							]
-						}
-					]
-				},
-				{
-					"id": "item-3",
-					"question": "Third question?",
-					"answer": [
-						{
-							"type": "p",
-							"spans": [
-								{
-									"text": "A sentence or two that answers the third question."
-								}
-							]
-						}
-					]
-				},
-				{
-					"id": "item-4",
-					"question": "Fourth question?",
-					"answer": [
-						{
-							"type": "p",
-							"spans": [
-								{
-									"text": "A sentence or two that answers the fourth question."
-								}
-							]
-						}
-					]
-				},
-				{
-					"id": "item-5",
-					"question": "Fifth question?",
-					"answer": [
-						{
-							"type": "p",
-							"spans": [
-								{
-									"text": "A sentence or two that answers the fifth question."
-								}
-							]
-						}
-					]
-				},
-				{
-					"id": "item-6",
-					"question": "Sixth question?",
-					"answer": [
-						{
-							"type": "p",
-							"spans": [
-								{
-									"text": "A sentence or two that answers the sixth question."
-								}
-							]
-						}
-					]
-				},
-				{
-					"id": "item-7",
-					"question": "Seventh question?",
-					"answer": [
-						{
-							"type": "p",
-							"spans": [
-								{
-									"text": "A sentence or two that answers the seventh question."
-								}
-							]
-						}
-					]
-				},
-				{
-					"id": "item-8",
-					"question": "Eighth question?",
-					"answer": [
-						{
-							"type": "p",
-							"spans": [
-								{
-									"text": "A sentence or two that answers the eighth question."
+									"text": "Contact the shop with a picture of the size label."
 								}
 							]
 						}
 					]
 				}
-			]
+			],
+			"initial": "first"
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
 		}
 	},
 	"not-questions": {
 		"props": {
+			"heading": "What to bring to the workroom",
 			"structuredData": false,
 			"items": [
 				{
-					"id": "item-1",
-					"question": "First part",
+					"id": "mend",
+					"question": "A loose button",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two on what the first part covers."
+									"text": "Bring the button with the shirt."
 								}
 							]
 						},
@@ -176,12 +85,12 @@
 							"items": [
 								[
 									{
-										"text": "A first point"
+										"text": "The spare, if you have it"
 									}
 								],
 								[
 									{
-										"text": "A second point"
+										"text": "A photo of the cuff"
 									}
 								]
 							]
@@ -189,93 +98,24 @@
 					]
 				},
 				{
-					"id": "item-2",
-					"question": "Second part",
+					"id": "seam",
+					"question": "An open seam",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two on what the second part covers."
+									"text": "Mark the loose end of the thread with a piece of paper."
 								}
-							]
-						},
-						{
-							"type": "ul",
-							"items": [
-								[
-									{
-										"text": "A first point"
-									}
-								],
-								[
-									{
-										"text": "A second point"
-									}
-								]
-							]
-						}
-					]
-				},
-				{
-					"id": "item-3",
-					"question": "Third part",
-					"answer": [
-						{
-							"type": "p",
-							"spans": [
-								{
-									"text": "A sentence or two on what the third part covers."
-								}
-							]
-						},
-						{
-							"type": "ul",
-							"items": [
-								[
-									{
-										"text": "A first point"
-									}
-								],
-								[
-									{
-										"text": "A second point"
-									}
-								]
-							]
-						}
-					]
-				},
-				{
-					"id": "item-4",
-					"question": "Fourth part",
-					"answer": [
-						{
-							"type": "p",
-							"spans": [
-								{
-									"text": "A sentence or two on what the fourth part covers."
-								}
-							]
-						},
-						{
-							"type": "ul",
-							"items": [
-								[
-									{
-										"text": "A first point"
-									}
-								],
-								[
-									{
-										"text": "A second point"
-									}
-								]
 							]
 						}
 					]
 				}
 			]
+		},
+		"variants": {
+			"layout": "directory",
+			"tone": "muted"
 		}
 	},
 	"one-item": {
@@ -283,26 +123,704 @@
 			"items": [
 				{
 					"id": "item-1",
-					"question": "First question?",
+					"question": "Where can I see the delivery cost?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two that answers the first question."
+									"text": "Enter your address at checkout to see the delivery options and prices before you pay."
+								}
+							]
+						}
+					]
+				}
+			],
+			"heading": "Delivery",
+			"initial": "first"
+		},
+		"variants": {
+			"layout": "directory",
+			"tone": "muted"
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"items": []
+		}
+	},
+	"all-questions": {
+		"props": {
+			"heading": "Help with an order",
+			"lead": "Look up a product, a material or part of your order.",
+			"items": [
+				{
+					"id": "item-1",
+					"question": "Where can I see the delivery cost?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Enter your address at checkout to see the delivery options and prices before you pay."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "Can I change my order?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Write to us with the order number and the change you need. We’ll check whether your parcel is still here."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3",
+					"question": "How do I choose a size?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Measure a similar piece you wear often. Compare it with the measurements on the product page, or send us the numbers."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-4",
+					"question": "Can I send a gift straight to someone?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Use their name and address for delivery and your own details for billing."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-5",
+					"question": "How do I send something back?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Contact us with your order number and the name of the item. We’ll send the return address and packing instructions."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-6",
+					"question": "How do I find my order number?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Look near the top of your confirmation email. A gift recipient can ask the sender for it."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-7",
+					"question": "Where do I put a discount code?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "If your order has a code, enter it at checkout and check the total before you pay."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-8",
+					"question": "Can I order from abroad?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Enter the destination at checkout. If no delivery option is listed, send us the country and the item name."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-9",
+					"question": "Which way do I measure the chest?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Button your shirt, lay it flat and smooth it out. Measure straight across, from one underarm to the other."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-10",
+					"question": "How do I care for wool?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Follow the label for the yarn and finish of your piece. Reshape the knit while it is damp."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-11",
+					"question": "Can I try a piece on?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Write to us with the sizes you want to compare so we can check the rail."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-12",
+					"question": "What if a button comes off?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Keep the button and any loose thread. Send us a picture of the fastening."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-13",
+					"question": "Can I buy a spare button?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Show us the fabric and the other buttons. We can look for a match among the spares."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-14",
+					"question": "Is the shoulder meant to sit low?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Our relaxed cut has a shoulder seam that falls just past the edge of your shoulder."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-15",
+					"question": "What is a flat measurement?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "It is the width of a garment measured on a table, from seam to seam."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-16",
+					"question": "Where can I see the colour in daylight?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Look for the pictures taken outside. If you are matching a particular fabric, ask us for a closer view."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-17",
+					"question": "How is the sleeve measured?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Measure from the shoulder seam to the end of the cuff with the sleeve straight."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-18",
+					"question": "How heavy is the cloth?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Have a look under Materials on the product page or send us the name of the cloth."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-19",
+					"question": "Can I collect an order?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Check the choices at checkout. Wait for a collection message before coming to the counter."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-20",
+					"question": "What if part of my order is missing?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Tell us what you received and what was missing. Include the order number."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-21",
+					"question": "How do I check a gift size?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Compare the size on the label with a piece the recipient already wears from our shop."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-22",
+					"question": "Can I send several items back together?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "List the order numbers and pieces in one message. We’ll check the return addresses before you pack them."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-23",
+					"question": "Should I keep the original parcel?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Keep it until you have tried the piece on. It may come in handy for sending the piece back."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-24",
+					"question": "Where is my receipt?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Look for the confirmation email at the address you gave at checkout."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-25",
+					"question": "Can I visit the workroom?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Send a note before travelling. The shop and cutting table have different hours."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-26",
+					"question": "Which pockets fit a phone?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Compare the depth and width of your phone with the opening and depth of the pocket."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-27",
+					"question": "What is the difference between twill and canvas?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Look for a diagonal line across the twill. The canvas has a plain weave."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-28",
+					"question": "Does the tote have a lining?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Check inside the bag in the second picture. The inside seam shows the back of the cloth."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-29",
+					"question": "Where are the care instructions?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Look for a small sewn label on the inside seam, usually at the waist."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-30",
+					"question": "How do I contact the shop?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Open Contact from the menu, choose the subject and tell us which piece you mean."
+								}
+							]
+						}
+					]
+				}
+			],
+			"initial": "first",
+			"exclusive": true,
+			"searchLabel": "Find an answer"
+		},
+		"variants": {
+			"layout": "directory",
+			"tone": "default",
+			"spacing": "compact"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 3
+				}
+			}
+		}
+	},
+	"no-title": {
+		"props": {
+			"heading": "",
+			"items": [
+				{
+					"id": "item-2",
+					"question": "Can I change my order?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Write to us with the order number and the change you need. We’ll check whether your parcel is still here."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3",
+					"question": "How do I choose a size?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Measure a similar piece you wear often. Compare it with the measurements on the product page, or send us the numbers."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-4",
+					"question": "Can I send a gift straight to someone?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Use their name and address for delivery and your own details for billing."
+								}
+							]
+						}
+					]
+				}
+			],
+			"exclusive": true
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "default",
+			"spacing": "default"
+		}
+	},
+	"repair": {
+		"props": {
+			"heading": "What to bring to the workroom",
+			"structuredData": false,
+			"items": [
+				{
+					"id": "mend",
+					"question": "A loose button",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Bring the button with the shirt."
+								}
+							]
+						},
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "The spare, if you have it"
+									}
+								],
+								[
+									{
+										"text": "A photo of the cuff"
+									}
+								]
+							]
+						}
+					]
+				},
+				{
+					"id": "seam",
+					"question": "An open seam",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Mark the loose end of the thread with a piece of paper."
+								}
+							]
+						}
+					]
+				}
+			],
+			"initial": "all"
+		},
+		"variants": {
+			"layout": "stacked",
+			"tone": "inverse",
+			"spacing": "compact"
+		}
+	},
+	"search": {
+		"props": {
+			"searchLabel": "Search help",
+			"noMatch": "No answers yet. Try the name of the item.",
+			"initial": "closed",
+			"exclusive": true
+		},
+		"variants": {
+			"layout": "directory",
+			"tone": "inverse"
+		}
+	},
+	"formatted": {
+		"props": {
+			"heading": "Cloth and colour",
+			"items": [
+				{
+					"id": "one",
+					"question": "Where are the swatches?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "At the ca"
+								},
+								{
+									"text": "fé",
+									"bold": true
+								},
+								{
+									"text": " beside the workroom."
+								}
+							]
+						},
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "Velvet"
+									}
+								],
+								[
+									{
+										"text": "Linen"
+									}
+								]
+							]
+						}
+					]
+				},
+				{
+					"id": "two",
+					"question": "What is in the box?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A piece of cloth and a button."
 								}
 							]
 						}
 					]
 				}
 			]
+		},
+		"variants": {
+			"layout": "directory",
+			"tone": "default"
 		}
 	},
-	"empty": {
+	"arabic": {
+		"lang": "ar",
 		"props": {
-			"eyebrow": "",
-			"lead": "",
-			"items": []
+			"heading": "الطلبات والتوصيل",
+			"lead": "كيف نساعدك اليوم؟",
+			"items": [
+				{
+					"id": "a",
+					"question": "كيف أجد رقم الطلب؟",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "ستجده في رسالة تأكيد الطلب."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "b",
+					"question": "كيف أختار المقاس المناسب؟",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "قارن مقاسات قميصك بجدول المقاسات."
+								}
+							]
+						}
+					]
+				}
+			],
+			"searchLabel": "ابحث عن إجابة",
+			"noMatch": "لا توجد نتائج. جرّب كلمة أخرى.",
+			"initial": "first"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "directory",
+			"spacing": "compact"
 		}
 	}
 }

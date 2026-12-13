@@ -1,8 +1,8 @@
 {
 	"componentId": "media.gallery",
 	"contractVersion": 1,
-	"name": "Gallery",
-	"description": "A responsive grid of images with optional captions. Each image can do nothing when clicked, open full size, or link to a page such as a case study, and the images can settle in as they scroll into view.",
+	"name": "Photo gallery",
+	"description": "Arrange pictures in an even grid, a portrait shelf or groups of three with one large detail. Pictures can open full size or lead to a product or page.",
 	"category": "media",
 	"tags": [
 		"gallery",
@@ -10,19 +10,26 @@
 		"photos",
 		"portfolio",
 		"work",
-		"grid"
+		"grid",
+		"lookbook",
+		"detail",
+		"range",
+		"shelf",
+		"shop"
 	],
 	"icon": "images",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 60
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": ""
+			"default": "",
+			"maxLength": 158
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -60,7 +67,8 @@
 			"type": "string",
 			"label": "Supporting text",
 			"default": "",
-			"multiline": true
+			"multiline": true,
+			"maxLength": 440
 		},
 		"images": {
 			"type": "list",
@@ -78,7 +86,8 @@
 				"caption": {
 					"type": "string",
 					"label": "Caption",
-					"default": ""
+					"default": "",
+					"maxLength": 260
 				},
 				"action": {
 					"type": "enum",
@@ -106,6 +115,13 @@
 						"type": "none",
 						"target": ""
 					}
+				},
+				"linkLabel": {
+					"type": "string",
+					"label": "Link label",
+					"default": "",
+					"maxLength": 72,
+					"description": "A visible link below the picture. Leave empty to use the caption or the picture’s alternative text."
 				}
 			},
 			"default": [],
@@ -127,12 +143,82 @@
 				}
 			],
 			"description": "How the images come in the first time they scroll into view. Settle in fades each one in while it eases to its size inside its frame, one after another when several come into view together. Images already on screen when the page opens simply show."
+		},
+		"columns": {
+			"type": "enum",
+			"label": "Maximum columns",
+			"default": "3",
+			"options": [
+				{
+					"value": "2",
+					"label": "Two"
+				},
+				{
+					"value": "3",
+					"label": "Three"
+				},
+				{
+					"value": "4",
+					"label": "Four"
+				}
+			],
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "window"
+					}
+				}
+			]
+		},
+		"wholePicture": {
+			"type": "boolean",
+			"label": "Show the whole picture",
+			"group": "Picture",
+			"default": false,
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "shape",
+						"equals": "original"
+					}
+				}
+			]
+		},
+		"mat": {
+			"type": "token",
+			"tokenGroup": "color",
+			"label": "Picture ground",
+			"default": {
+				"token": "color.surface-alt"
+			},
+			"description": "The space around a picture that fits inside the frame.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "wholePicture",
+						"equals": true
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "shape",
+						"equals": "original"
+					}
+				}
+			],
+			"group": "Picture"
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead"
+		"lead",
+		"images.caption"
 	],
 	"outline": {
 		"root": {
@@ -217,7 +303,10 @@
 														}
 													]
 												}
-											]
+											],
+											"when": {
+												"$item": "image"
+											}
 										}
 									]
 								}
@@ -235,7 +324,9 @@
 			"styleControls": [
 				"paddingBlock",
 				"background",
-				"minHeight"
+				"minHeight",
+				"color",
+				"hidden"
 			]
 		},
 		"container": {
@@ -276,12 +367,8 @@
 			"nodeId": "grid",
 			"label": "Grid",
 			"styleControls": [
-				"columns",
-				"gridTemplateRows",
-				"gridAutoFlow",
-				"gridAutoRows",
-				"gridAutoColumns",
-				"gap"
+				"gap",
+				"paddingInline"
 			]
 		},
 		"item": {
@@ -311,7 +398,9 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"objectPosition",
+				"objectFit"
 			],
 			"list": "images"
 		},
@@ -321,7 +410,27 @@
 			"styleControls": [
 				"textStyle",
 				"color"
+			],
+			"list": "images"
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
 			]
+		},
+		"linkLabel": {
+			"nodeId": "linkLabel",
+			"label": "Photo link",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "images"
 		}
 	},
 	"variantAxes": {
@@ -340,6 +449,232 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "grid",
+			"options": {
+				"grid": {
+					"label": "Grid"
+				},
+				"window": {
+					"label": "Large detail with two views"
+				},
+				"shelf": {
+					"label": "Portrait shelf"
+				}
+			}
+		},
+		"shape": {
+			"label": "Picture shape",
+			"prop": "variant_shape",
+			"default": "auto",
+			"options": {
+				"auto": {
+					"label": "Layout default"
+				},
+				"portrait": {
+					"label": "Portrait"
+				},
+				"square": {
+					"label": "Square"
+				},
+				"wide": {
+					"label": "Wide"
+				},
+				"original": {
+					"label": "Original proportions in a grid"
+				}
+			}
+		},
+		"width": {
+			"label": "Width",
+			"prop": "variant_width",
+			"default": "inset",
+			"options": {
+				"inset": {
+					"label": "Content width"
+				},
+				"edge": {
+					"label": "Page edges"
+				}
+			}
 		}
+	},
+	"clippedPictures": [
+		"image"
+	],
+	"shownWhen": {
+		"images.caption": {
+			"has": [
+				"images.image"
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"gallery",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"color": {
+					"token": "color.text"
+				},
+				"background": {
+					"token": "color.background"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"color": {
+					"token": "color.on-inverse"
+				},
+				"background": {
+					"token": "color.inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"gallery__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"gallery__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"gallery__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"gallery__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"gallery__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.84
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "ul",
+						"classes": [
+							"gallery__grid"
+						],
+						"part": "grid",
+						"children": [
+							{
+								"tag": "li",
+								"classes": [
+									"gallery__item"
+								],
+								"children": [
+									{
+										"tag": "figure",
+										"classes": [
+											"gallery__figure"
+										],
+										"part": "item",
+										"children": [
+											{
+												"tag": "figcaption",
+												"classes": [
+													"gallery__caption"
+												],
+												"part": "caption",
+												"rules": {
+													"base": {
+														"textStyle": "text.small",
+														"color": {
+															"token": "color.muted"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.on-inverse"
+														},
+														"opacity": 0.84
+													}
+												},
+												"text": {
+													"field": "caption"
+												}
+											}
+										]
+									}
+								],
+								"each": "images"
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }

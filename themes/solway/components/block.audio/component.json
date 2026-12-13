@@ -2,7 +2,7 @@
 	"componentId": "block.audio",
 	"contractVersion": 1,
 	"name": "Compact audio",
-	"description": "One recording in the browser’s own audio player that fills the width it is given, with its title, an artist or subtitle, an optional transcript and an optional download link. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "A compact player for a recording or a transcript. Add the speaker, a title and a download for a file in Assets.",
 	"category": "media",
 	"tags": [
 		"audio",
@@ -47,7 +47,7 @@
 			"default": {
 				"url": ""
 			},
-			"description": "A recording from Assets (MP3, M4A, Ogg, Opus or WAV), or the https:// address of one on the web. The player loads only its length until a visitor presses Play."
+			"description": "Choose MP3, M4A, Ogg, Opus or WAV in Assets, or paste an HTTPS recording address. For an external recording, the player asks the browser to wait for Play before loading it."
 		},
 		"transcript": {
 			"type": "richtext",
@@ -72,10 +72,26 @@
 			"type": "string",
 			"label": "Download link",
 			"default": "Download",
-			"maxLength": 60
+			"maxLength": 60,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showDownload",
+						"equals": true
+					}
+				}
+			]
+		},
+		"transcriptOpen": {
+			"type": "boolean",
+			"label": "Start with the transcript open",
+			"default": false,
+			"description": "Visitors can open or close the transcript at any time."
 		}
 	},
 	"copyFields": [
+		"title",
 		"artist",
 		"transcript"
 	],
@@ -160,6 +176,19 @@
 					"label": "Dark"
 				}
 			}
+		}
+	},
+	"shownWhen": {
+		"downloadLabel": {
+			"has": [
+				"showDownload",
+				"audio"
+			]
+		},
+		"transcriptLabel": {
+			"has": [
+				"transcript"
+			]
 		}
 	}
 }

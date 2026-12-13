@@ -66,7 +66,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Four steps, in the order they happen. Nothing is booked until we have agreed the details together.",
+			"default": "We will check your dates and agree the details with you before confirming a stay.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -80,18 +80,19 @@
 					"type": "icon",
 					"label": "Icon",
 					"default": "",
-					"description": "Optional. A small icon beside the step's number."
+					"description": "Show an icon with or in place of the number. Steps without an icon keep their number."
 				},
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "A step",
-					"sampleDefault": true
+					"default": "Send your dates",
+					"sampleDefault": true,
+					"maxLength": 130
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
-					"default": "Say what happens at this step.",
+					"default": "Send two or three dates and the number of people in your party.",
 					"multiline": true,
 					"sampleDefault": true
 				}
@@ -126,6 +127,51 @@
 			"titleField": "title",
 			"min": 2,
 			"sampleDefault": true
+		},
+		"markers": {
+			"type": "enum",
+			"label": "Step markers",
+			"default": "both",
+			"options": [
+				{
+					"value": "both",
+					"label": "Numbers and icons"
+				},
+				{
+					"value": "numbers",
+					"label": "Numbers only"
+				},
+				{
+					"value": "icons",
+					"label": "Icons where available"
+				}
+			],
+			"group": "Display"
+		},
+		"startAt": {
+			"type": "number",
+			"label": "First number",
+			"min": 1,
+			"max": 94,
+			"step": 1,
+			"default": 1,
+			"group": "Display",
+			"description": "Continue a sequence that starts in another section."
+		},
+		"stickyIntro": {
+			"type": "boolean",
+			"label": "Keep the introduction in view",
+			"default": true,
+			"group": "Display",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "split"
+					}
+				}
+			]
 		},
 		"actionLabel": {
 			"type": "string",
@@ -281,12 +327,17 @@
 				"minHeight"
 			]
 		},
-		"container": {
-			"nodeId": "container",
+		"wrap": {
+			"nodeId": "wrap",
 			"label": "Container",
 			"styleControls": [
 				"maxWidth"
-			],
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Heading and steps",
+			"styleControls": [],
 			"variables": {
 				"headingShare": {
 					"css": "--steps-split",
@@ -413,7 +464,9 @@
 		"stepsColumn": {
 			"nodeId": "stepsColumn",
 			"label": "Steps column",
-			"styleControls": []
+			"styleControls": [
+				"gap"
+			]
 		}
 	},
 	"variantAxes": {
@@ -423,7 +476,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -443,6 +496,9 @@
 				},
 				"split": {
 					"label": "Heading beside steps"
+				},
+				"rows": {
+					"label": "Steps in rows"
 				}
 			}
 		}
@@ -486,5 +542,12 @@
 				]
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		}
+	}
 }

@@ -2,7 +2,7 @@
 	"componentId": "cta.banner",
 	"contractVersion": 1,
 	"name": "Call to action",
-	"description": "A closing section with a large heading, a short line of copy, one button and an optional text link.",
+	"description": "Close a page with a next step. Choose an inset panel or an edge-to-edge band, then its colour and alignment. Add a short note about a trial, a cost or what happens after the click.",
 	"category": "conversion",
 	"tags": [
 		"cta",
@@ -75,7 +75,8 @@
 			"type": "string",
 			"label": "Button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"maxLength": 80
 		},
 		"primaryLink": {
 			"type": "link",
@@ -91,7 +92,8 @@
 			"label": "Text link label",
 			"default": "",
 			"description": "A quieter second action, shown as a text link with an arrow.",
-			"group": "Actions"
+			"group": "Actions",
+			"maxLength": 80
 		},
 		"secondaryLink": {
 			"type": "link",
@@ -118,6 +120,60 @@
 			],
 			"description": "Where the second action stands.",
 			"group": "Actions"
+		},
+		"note": {
+			"type": "string",
+			"label": "Note",
+			"description": "A practical detail under the actions, or under the text if there are no actions.",
+			"default": "",
+			"group": "Actions",
+			"maxLength": 160
+		},
+		"stageRings": {
+			"type": "enum",
+			"label": "Stage rings",
+			"description": "Place the centre of the rings under the copy or towards the end of the section. Turn them off for a solid background.",
+			"group": "Stage",
+			"default": "end",
+			"options": [
+				{
+					"value": "center",
+					"label": "Centred"
+				},
+				{
+					"value": "end",
+					"label": "At the end"
+				},
+				{
+					"value": "off",
+					"label": "Off"
+				}
+			],
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "tone",
+						"equals": "stage"
+					}
+				}
+			],
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "centered"
+					},
+					"value": "center"
+				},
+				{
+					"when": {
+						"axis": "frame",
+						"equals": "band"
+					},
+					"value": "center"
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -125,7 +181,8 @@
 		"heading",
 		"lead",
 		"primaryLabel",
-		"secondaryLabel"
+		"secondaryLabel",
+		"note"
 	],
 	"outline": {
 		"root": {
@@ -176,7 +233,7 @@
 							"label": {
 								"$prop": "primaryLabel"
 							},
-							"appearance": "light",
+							"appearance": "primary",
 							"when": {
 								"$prop": "primaryLabel"
 							}
@@ -193,6 +250,17 @@
 							"appearance": "text",
 							"when": {
 								"$prop": "secondaryLabel"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "note",
+							"tag": "p",
+							"text": {
+								"$prop": "note"
+							},
+							"when": {
+								"$prop": "note"
 							}
 						}
 					]
@@ -230,7 +298,33 @@
 				"paddingInline",
 				"minHeight",
 				"gap"
-			]
+			],
+			"variables": {
+				"actionWidth": {
+					"kind": "number",
+					"css": "--cta-action-width",
+					"label": "Maximum action width",
+					"description": "The most space the buttons and note can take beside the copy on a wide, start-aligned panel, as a percentage.",
+					"min": 32,
+					"max": 56,
+					"default": 44,
+					"step": 2,
+					"presets": [
+						{
+							"label": "Narrow",
+							"value": 34
+						},
+						{
+							"label": "Balanced",
+							"value": 44
+						},
+						{
+							"label": "Wide",
+							"value": 54
+						}
+					]
+				}
+			}
 		},
 		"content": {
 			"nodeId": "content",
@@ -238,6 +332,14 @@
 			"styleControls": [
 				"maxWidth",
 				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		},
 		"heading": {
@@ -262,7 +364,8 @@
 			"nodeId": "actions",
 			"label": "Buttons",
 			"styleControls": [
-				"gap"
+				"gap",
+				"justify"
 			]
 		},
 		"action": {
@@ -293,7 +396,20 @@
 				"fontWeight",
 				"letterSpacing",
 				"textTransform",
-				"color"
+				"color",
+				"underlineReveal",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
 			]
 		}
 	},
@@ -301,16 +417,19 @@
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",
-			"default": "inverse",
+			"default": "stage",
 			"options": {
 				"default": {
-					"label": "Brand panel"
+					"label": "Default"
 				},
 				"muted": {
-					"label": "Soft panel"
+					"label": "Soft background"
 				},
 				"inverse": {
-					"label": "Dark panel"
+					"label": "Dark"
+				},
+				"stage": {
+					"label": "Product stage"
 				}
 			}
 		},
@@ -319,13 +438,38 @@
 			"prop": "variant_layout",
 			"default": "start",
 			"options": {
-				"default": {
-					"label": "Centred"
-				},
 				"start": {
 					"label": "Start-aligned"
+				},
+				"centered": {
+					"label": "Centred"
 				}
 			}
+		},
+		"frame": {
+			"label": "Width",
+			"prop": "variant_frame",
+			"default": "panel",
+			"options": {
+				"panel": {
+					"label": "Inset panel"
+				},
+				"band": {
+					"label": "Full width"
+				}
+			}
+		}
+	},
+	"shownWhen": {
+		"primaryLabel": {
+			"has": [
+				"primaryLink"
+			]
+		},
+		"secondaryLabel": {
+			"has": [
+				"secondaryLink"
+			]
 		}
 	}
 }

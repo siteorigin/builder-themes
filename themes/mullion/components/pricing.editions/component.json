@@ -1,0 +1,788 @@
+{
+	"componentId": "pricing.editions",
+	"contractVersion": 1,
+	"name": "Print sizes and editions",
+	"description": "Compare up to six sheets of paper or whole prints at the same scale. Add a title, dimensions, price, availability and enquiry link to each. A list with missing sizes keeps its pictures without comparing the scale.",
+	"category": "conversion",
+	"tags": [
+		"sizes",
+		"dimensions",
+		"price",
+		"pricing",
+		"editions",
+		"prints",
+		"art",
+		"store",
+		"availability",
+		"commissions",
+		"paper",
+		"guide",
+		"wall",
+		"portfolio"
+	],
+	"icon": "ruler",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "",
+			"maxLength": 64,
+			"group": "Introduction"
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Paper sizes",
+			"maxLength": 144,
+			"sampleDefault": true,
+			"group": "Introduction"
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Item titles sit one level below this heading. If you leave it blank and the items follow the page title directly, choose Heading 1 to give each item a Heading 2. The type size stays the same.",
+			"group": "Introduction"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Choose a sheet for a single print or a pair to hang together.",
+			"maxLength": 440,
+			"multiline": true,
+			"sampleDefault": true,
+			"group": "Introduction"
+		},
+		"unit": {
+			"type": "enum",
+			"label": "Unit",
+			"default": "cm",
+			"options": [
+				{
+					"value": "cm",
+					"label": "Centimetres"
+				},
+				{
+					"value": "mm",
+					"label": "Millimetres"
+				},
+				{
+					"value": "in",
+					"label": "Inches"
+				}
+			],
+			"description": "Choose one unit for every sheet. Changing the unit keeps your numbers.",
+			"group": "Scale"
+		},
+		"together": {
+			"type": "boolean",
+			"label": "Keep prints together on phones",
+			"default": true,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "compare"
+					}
+				}
+			],
+			"group": "Scale",
+			"description": "Hang up to four sheets in a single row above numbered captions. Larger sets use a row per sheet."
+		},
+		"preview": {
+			"type": "enum",
+			"label": "Show",
+			"default": "prints",
+			"options": [
+				{
+					"value": "prints",
+					"label": "Prints on paper"
+				},
+				{
+					"value": "paper",
+					"label": "Paper sizes only"
+				},
+				{
+					"value": "none",
+					"label": "Words and prices only"
+				}
+			],
+			"group": "Scale",
+			"description": "Enter width and height for every sheet to compare sizes. Each print fits inside its sheet without cropping."
+		},
+		"margin": {
+			"type": "enum",
+			"label": "Paper margin",
+			"default": "narrow",
+			"options": [
+				{
+					"value": "narrow",
+					"label": "Narrow"
+				},
+				{
+					"value": "wide",
+					"label": "Wide"
+				},
+				{
+					"value": "none",
+					"label": "No margin"
+				}
+			],
+			"description": "A margin inside the paper, measured from the shorter edge.",
+			"group": "Scale",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "preview",
+						"equals": "prints"
+					}
+				}
+			],
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "rows"
+					},
+					"value": "none"
+				}
+			]
+		},
+		"paperColor": {
+			"type": "token",
+			"tokenGroup": "color",
+			"default": {
+				"token": "color.surface"
+			},
+			"group": "Scale",
+			"label": "Paper colour",
+			"description": "The background inside each measured sheet. The captions stay on the section background.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "preview",
+						"equals": "none"
+					}
+				}
+			]
+		},
+		"editions": {
+			"type": "list",
+			"label": "Sheets",
+			"itemLabel": "Sheet",
+			"titleField": "title",
+			"max": 6,
+			"fields": {
+				"title": {
+					"type": "string",
+					"label": "Title",
+					"default": "",
+					"maxLength": 112
+				},
+				"width": {
+					"type": "number",
+					"label": "Paper width",
+					"default": 0,
+					"min": 0,
+					"max": 10000,
+					"description": "Use the unit above. Leave at zero when unknown."
+				},
+				"height": {
+					"type": "number",
+					"label": "Paper height",
+					"default": 0,
+					"min": 0,
+					"max": 10000,
+					"description": "Use the unit above. Leave at zero when unknown."
+				},
+				"image": {
+					"type": "image",
+					"label": "Print",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					},
+					"description": "Choose the whole picture. Leave empty for a plain sheet of paper."
+				},
+				"detail": {
+					"type": "string",
+					"label": "Medium or availability",
+					"default": "",
+					"maxLength": 300,
+					"multiline": true
+				},
+				"price": {
+					"type": "string",
+					"label": "Price",
+					"default": "",
+					"maxLength": 72
+				},
+				"actionLabel": {
+					"type": "string",
+					"label": "Enquiry label",
+					"default": "",
+					"maxLength": 88
+				},
+				"actionLink": {
+					"type": "link",
+					"label": "Enquiry link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "edition-1",
+					"title": "A5",
+					"width": 14.8,
+					"height": 21,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"detail": "For a shelf or a small frame.",
+					"price": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none"
+					}
+				},
+				{
+					"id": "edition-2",
+					"title": "A4",
+					"width": 21,
+					"height": 29.7,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"detail": "A pair fits above a desk.",
+					"price": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none"
+					}
+				},
+				{
+					"id": "edition-3",
+					"title": "A3",
+					"width": 29.7,
+					"height": 42,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"detail": "A larger print for the wall.",
+					"price": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none"
+					}
+				}
+			],
+			"sampleDefault": true
+		},
+		"scaleNote": {
+			"type": "string",
+			"label": "Scale note",
+			"default": "Paper sizes shown at the same scale.",
+			"maxLength": 180,
+			"description": "Appears when two or more sheets are shown with complete measurements.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "preview",
+						"equals": "none"
+					}
+				}
+			]
+		},
+		"note": {
+			"type": "string",
+			"label": "Note after the list",
+			"default": "",
+			"maxLength": 280,
+			"multiline": true
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"editions.title",
+		"editions.detail",
+		"editions.price",
+		"editions.actionLabel",
+		"scaleNote",
+		"note"
+	],
+	"shownWhen": {
+		"editions.actionLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"list",
+					"item",
+					"label",
+					"action"
+				]
+			]
+		}
+	},
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									},
+									"when": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "list",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-sheets",
+									"list": "editions",
+									"children": [
+										{
+											"kind": "element",
+											"id": "item",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "element",
+													"id": "label",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "text",
+															"id": "title",
+															"tag": "h3",
+															"text": {
+																"$item": "title"
+															},
+															"when": {
+																"$item": "title"
+															},
+															"itemHeading": true
+														},
+														{
+															"kind": "text",
+															"id": "detail",
+															"tag": "p",
+															"text": {
+																"$item": "detail"
+															},
+															"when": {
+																"$item": "detail"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "price",
+															"tag": "p",
+															"text": {
+																"$item": "price"
+															},
+															"when": {
+																"$item": "price"
+															}
+														},
+														{
+															"kind": "link",
+															"id": "action",
+															"link": {
+																"$item": "actionLink"
+															},
+															"label": {
+																"$item": "actionLabel"
+															},
+															"appearance": "text",
+															"when": {
+																"$item": "actionLabel"
+															}
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "foot",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "scale",
+									"tag": "p",
+									"text": {
+										"$prop": "scaleNote"
+									},
+									"when": {
+										"$prop": "scaleNote"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "note",
+									"tag": "p",
+									"text": {
+										"$prop": "note"
+									},
+									"when": {
+										"$prop": "note"
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"color",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Sheets",
+			"styleControls": [],
+			"variables": {
+				"sheetScale": {
+					"css": "--editions-fill",
+					"kind": "number",
+					"label": "Sheet scale",
+					"description": "Adjust all the measured sheets together, as a percentage of the space available.",
+					"min": 50,
+					"max": 100,
+					"step": 5,
+					"default": 90,
+					"presets": [
+						{
+							"value": 65,
+							"label": "More space"
+						},
+						{
+							"value": 90,
+							"label": "Original"
+						},
+						{
+							"value": 100,
+							"label": "Full width"
+						}
+					]
+				}
+			}
+		},
+		"item": {
+			"nodeId": "item",
+			"label": "Edition",
+			"styleControls": [],
+			"list": "editions"
+		},
+		"picture": {
+			"nodeId": "picture",
+			"label": "Print",
+			"styleControls": [
+				"objectPosition"
+			],
+			"list": "editions"
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Wall label",
+			"styleControls": [
+				"rowGap",
+				"paddingBlock"
+			],
+			"list": "editions"
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Title",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "editions"
+		},
+		"size": {
+			"nodeId": "size",
+			"label": "Size",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "editions"
+		},
+		"detail": {
+			"nodeId": "detail",
+			"label": "Details",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "editions"
+		},
+		"price": {
+			"nodeId": "price",
+			"label": "Price",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "editions"
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Enquiry link",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"minHeight"
+			],
+			"list": "editions"
+		},
+		"foot": {
+			"nodeId": "foot",
+			"label": "Notes",
+			"styleControls": [
+				"rowGap",
+				"columnGap",
+				"paddingBlock"
+			]
+		},
+		"scale": {
+			"nodeId": "scale",
+			"label": "Scale note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		}
+	},
+	"examples": [
+		{
+			"description": "Standard sizes for photographic prints",
+			"props": {
+				"heading": "Photographic prints",
+				"unit": "in",
+				"editions": [
+					{
+						"id": "edition-1",
+						"title": "Small",
+						"width": 8,
+						"height": 10,
+						"image": {
+							"assetId": null,
+							"alt": ""
+						},
+						"detail": "",
+						"price": "",
+						"actionLabel": "",
+						"actionLink": {
+							"type": "none"
+						}
+					},
+					{
+						"id": "edition-2",
+						"title": "Large",
+						"width": 16,
+						"height": 20,
+						"image": {
+							"assetId": null,
+							"alt": ""
+						},
+						"detail": "",
+						"price": "",
+						"actionLabel": "",
+						"actionLink": {
+							"type": "none"
+						}
+					}
+				]
+			}
+		}
+	],
+	"variantAxes": {
+		"layout": {
+			"label": "Arrangement",
+			"prop": "variant_layout",
+			"default": "compare",
+			"options": {
+				"compare": {
+					"label": "Side by side"
+				},
+				"rows": {
+					"label": "In rows"
+				}
+			}
+		},
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Page background"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	}
+}

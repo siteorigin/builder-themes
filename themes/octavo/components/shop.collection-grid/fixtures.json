@@ -1,8 +1,8 @@
 {
 	"long-copy": {
 		"props": {
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+			"heading": "New paperbacks, signed first editions and the last few copies from our shelves",
+			"lead": "Our books travel from the little building at the end of Salt Lane. We pack orders on Tuesdays and Fridays. If you are in town, you can collect your order at the blue door during the week."
 		}
 	},
 	"two-collections": {
@@ -12,16 +12,574 @@
 	},
 	"own-messages": {
 		"props": {
-			"loadingMessage": "A loading message of your own",
-			"emptyMessage": "A message for when nothing is found",
-			"errorMessage": "A message for when the store cannot be reached",
-			"retryLabel": "Try once more"
+			"loadingMessage": "Opening the catalogue…",
+			"emptyMessage": "There are no books to show here yet.",
+			"errorMessage": "The catalogue could not be opened.",
+			"retryLabel": "Try again"
 		}
 	},
 	"no-heading": {
 		"props": {
 			"heading": "",
 			"lead": ""
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "كتب وأعداد سابقة",
+			"lead": "تصفّحوا جميع الأعداد واختاروا ما تريدون قراءته.",
+			"mobileColumns": "one"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"single-column": {
+		"props": {
+			"mobileColumns": "one"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"collections": [],
+			"emptyMessage": "",
+			"loadingMessage": "",
+			"errorMessage": "",
+			"retryLabel": ""
+		}
+	},
+	"shape-portrait": {
+		"props": {
+			"imageShape": "portrait"
+		}
+	},
+	"shape-landscape": {
+		"props": {
+			"imageShape": "landscape"
+		}
+	},
+	"shape-book": {
+		"props": {
+			"imageShape": "book"
+		}
+	},
+	"shape-square": {
+		"props": {
+			"imageShape": "square"
+		}
+	},
+	"shape-text": {
+		"props": {
+			"imageShape": "text"
+		}
+	},
+	"no-folios": {
+		"props": {
+			"showNumbers": false
+		},
+		"variants": {
+			"layout": "catalogue"
+		}
+	},
+	"text-index": {
+		"props": {
+			"imageShape": "text"
+		},
+		"variants": {
+			"layout": "catalogue",
+			"tone": "inverse"
+		}
+	},
+	"maximum": {
+		"props": {
+			"count": 48
+		},
+		"variants": {
+			"layout": "four-columns"
+		}
+	},
+	"one-item": {
+		"props": {
+			"count": 1
+		}
+	},
+	"handpicked": {
+		"props": {
+			"collections": [
+				{
+					"id": "binding-1",
+					"collection": {
+						"kind": "collection",
+						"id": "gid://shopify/Collection/1",
+						"connectionId": "press",
+						"handle": "backlist-1"
+					}
+				},
+				{
+					"id": "binding-2",
+					"collection": {
+						"kind": "collection",
+						"id": "gid://shopify/Collection/2",
+						"connectionId": "press",
+						"handle": "backlist-2"
+					}
+				},
+				{
+					"id": "binding-3",
+					"collection": {
+						"kind": "collection",
+						"id": "gid://shopify/Collection/3",
+						"connectionId": "press",
+						"handle": "backlist-3"
+					}
+				}
+			],
+			"imageShape": "landscape"
+		}
+	},
+	"manual-maximum": {
+		"props": {
+			"collections": [
+				{
+					"id": "binding-1",
+					"collection": {
+						"kind": "collection",
+						"id": "gid://shopify/Collection/1",
+						"connectionId": "press",
+						"handle": "backlist-1"
+					}
+				},
+				{
+					"id": "binding-2",
+					"collection": {
+						"kind": "collection",
+						"id": "gid://shopify/Collection/2",
+						"connectionId": "press",
+						"handle": "backlist-2"
+					}
+				},
+				{
+					"id": "binding-3",
+					"collection": {
+						"kind": "collection",
+						"id": "gid://shopify/Collection/3",
+						"connectionId": "press",
+						"handle": "backlist-3"
+					}
+				},
+				{
+					"id": "binding-4",
+					"collection": {
+						"kind": "collection",
+						"id": "gid://shopify/Collection/4",
+						"connectionId": "press",
+						"handle": "backlist-4"
+					}
+				},
+				{
+					"id": "binding-5",
+					"collection": {
+						"kind": "collection",
+						"id": "gid://shopify/Collection/5",
+						"connectionId": "press",
+						"handle": "backlist-5"
+					}
+				},
+				{
+					"id": "binding-6",
+					"collection": {
+						"kind": "collection",
+						"id": "gid://shopify/Collection/6",
+						"connectionId": "press",
+						"handle": "backlist-6"
+					}
+				},
+				{
+					"id": "binding-7",
+					"collection": {
+						"kind": "collection",
+						"id": "gid://shopify/Collection/7",
+						"connectionId": "press",
+						"handle": "backlist-7"
+					}
+				},
+				{
+					"id": "binding-8",
+					"collection": {
+						"kind": "collection",
+						"id": "gid://shopify/Collection/8",
+						"connectionId": "press",
+						"handle": "backlist-8"
+					}
+				},
+				{
+					"id": "binding-9",
+					"collection": {
+						"kind": "collection",
+						"id": "gid://shopify/Collection/9",
+						"connectionId": "press",
+						"handle": "backlist-9"
+					}
+				},
+				{
+					"id": "binding-10",
+					"collection": {
+						"kind": "collection",
+						"id": "gid://shopify/Collection/10",
+						"connectionId": "press",
+						"handle": "backlist-10"
+					}
+				},
+				{
+					"id": "binding-11",
+					"collection": {
+						"kind": "collection",
+						"id": "gid://shopify/Collection/11",
+						"connectionId": "press",
+						"handle": "backlist-11"
+					}
+				},
+				{
+					"id": "binding-12",
+					"collection": {
+						"kind": "collection",
+						"id": "gid://shopify/Collection/12",
+						"connectionId": "press",
+						"handle": "backlist-12"
+					}
+				},
+				{
+					"id": "binding-13",
+					"collection": {
+						"kind": "collection",
+						"id": "gid://shopify/Collection/13",
+						"connectionId": "press",
+						"handle": "backlist-13"
+					}
+				},
+				{
+					"id": "binding-14",
+					"collection": {
+						"kind": "collection",
+						"id": "gid://shopify/Collection/14",
+						"connectionId": "press",
+						"handle": "backlist-14"
+					}
+				},
+				{
+					"id": "binding-15",
+					"collection": {
+						"kind": "collection",
+						"id": "gid://shopify/Collection/15",
+						"connectionId": "press",
+						"handle": "backlist-15"
+					}
+				},
+				{
+					"id": "binding-16",
+					"collection": {
+						"kind": "collection",
+						"id": "gid://shopify/Collection/16",
+						"connectionId": "press",
+						"handle": "backlist-16"
+					}
+				},
+				{
+					"id": "binding-17",
+					"collection": {
+						"kind": "collection",
+						"id": "gid://shopify/Collection/17",
+						"connectionId": "press",
+						"handle": "backlist-17"
+					}
+				},
+				{
+					"id": "binding-18",
+					"collection": {
+						"kind": "collection",
+						"id": "gid://shopify/Collection/18",
+						"connectionId": "press",
+						"handle": "backlist-18"
+					}
+				},
+				{
+					"id": "binding-19",
+					"collection": {
+						"kind": "collection",
+						"id": "gid://shopify/Collection/19",
+						"connectionId": "press",
+						"handle": "backlist-19"
+					}
+				},
+				{
+					"id": "binding-20",
+					"collection": {
+						"kind": "collection",
+						"id": "gid://shopify/Collection/20",
+						"connectionId": "press",
+						"handle": "backlist-20"
+					}
+				},
+				{
+					"id": "binding-21",
+					"collection": {
+						"kind": "collection",
+						"id": "gid://shopify/Collection/21",
+						"connectionId": "press",
+						"handle": "backlist-21"
+					}
+				},
+				{
+					"id": "binding-22",
+					"collection": {
+						"kind": "collection",
+						"id": "gid://shopify/Collection/22",
+						"connectionId": "press",
+						"handle": "backlist-22"
+					}
+				},
+				{
+					"id": "binding-23",
+					"collection": {
+						"kind": "collection",
+						"id": "gid://shopify/Collection/23",
+						"connectionId": "press",
+						"handle": "backlist-23"
+					}
+				},
+				{
+					"id": "binding-24",
+					"collection": {
+						"kind": "collection",
+						"id": "gid://shopify/Collection/24",
+						"connectionId": "press",
+						"handle": "backlist-24"
+					}
+				},
+				{
+					"id": "binding-25",
+					"collection": {
+						"kind": "collection",
+						"id": "gid://shopify/Collection/25",
+						"connectionId": "press",
+						"handle": "backlist-25"
+					}
+				},
+				{
+					"id": "binding-26",
+					"collection": {
+						"kind": "collection",
+						"id": "gid://shopify/Collection/26",
+						"connectionId": "press",
+						"handle": "backlist-26"
+					}
+				},
+				{
+					"id": "binding-27",
+					"collection": {
+						"kind": "collection",
+						"id": "gid://shopify/Collection/27",
+						"connectionId": "press",
+						"handle": "backlist-27"
+					}
+				},
+				{
+					"id": "binding-28",
+					"collection": {
+						"kind": "collection",
+						"id": "gid://shopify/Collection/28",
+						"connectionId": "press",
+						"handle": "backlist-28"
+					}
+				},
+				{
+					"id": "binding-29",
+					"collection": {
+						"kind": "collection",
+						"id": "gid://shopify/Collection/29",
+						"connectionId": "press",
+						"handle": "backlist-29"
+					}
+				},
+				{
+					"id": "binding-30",
+					"collection": {
+						"kind": "collection",
+						"id": "gid://shopify/Collection/30",
+						"connectionId": "press",
+						"handle": "backlist-30"
+					}
+				},
+				{
+					"id": "binding-31",
+					"collection": {
+						"kind": "collection",
+						"id": "gid://shopify/Collection/31",
+						"connectionId": "press",
+						"handle": "backlist-31"
+					}
+				},
+				{
+					"id": "binding-32",
+					"collection": {
+						"kind": "collection",
+						"id": "gid://shopify/Collection/32",
+						"connectionId": "press",
+						"handle": "backlist-32"
+					}
+				},
+				{
+					"id": "binding-33",
+					"collection": {
+						"kind": "collection",
+						"id": "gid://shopify/Collection/33",
+						"connectionId": "press",
+						"handle": "backlist-33"
+					}
+				},
+				{
+					"id": "binding-34",
+					"collection": {
+						"kind": "collection",
+						"id": "gid://shopify/Collection/34",
+						"connectionId": "press",
+						"handle": "backlist-34"
+					}
+				},
+				{
+					"id": "binding-35",
+					"collection": {
+						"kind": "collection",
+						"id": "gid://shopify/Collection/35",
+						"connectionId": "press",
+						"handle": "backlist-35"
+					}
+				},
+				{
+					"id": "binding-36",
+					"collection": {
+						"kind": "collection",
+						"id": "gid://shopify/Collection/36",
+						"connectionId": "press",
+						"handle": "backlist-36"
+					}
+				},
+				{
+					"id": "binding-37",
+					"collection": {
+						"kind": "collection",
+						"id": "gid://shopify/Collection/37",
+						"connectionId": "press",
+						"handle": "backlist-37"
+					}
+				},
+				{
+					"id": "binding-38",
+					"collection": {
+						"kind": "collection",
+						"id": "gid://shopify/Collection/38",
+						"connectionId": "press",
+						"handle": "backlist-38"
+					}
+				},
+				{
+					"id": "binding-39",
+					"collection": {
+						"kind": "collection",
+						"id": "gid://shopify/Collection/39",
+						"connectionId": "press",
+						"handle": "backlist-39"
+					}
+				},
+				{
+					"id": "binding-40",
+					"collection": {
+						"kind": "collection",
+						"id": "gid://shopify/Collection/40",
+						"connectionId": "press",
+						"handle": "backlist-40"
+					}
+				},
+				{
+					"id": "binding-41",
+					"collection": {
+						"kind": "collection",
+						"id": "gid://shopify/Collection/41",
+						"connectionId": "press",
+						"handle": "backlist-41"
+					}
+				},
+				{
+					"id": "binding-42",
+					"collection": {
+						"kind": "collection",
+						"id": "gid://shopify/Collection/42",
+						"connectionId": "press",
+						"handle": "backlist-42"
+					}
+				},
+				{
+					"id": "binding-43",
+					"collection": {
+						"kind": "collection",
+						"id": "gid://shopify/Collection/43",
+						"connectionId": "press",
+						"handle": "backlist-43"
+					}
+				},
+				{
+					"id": "binding-44",
+					"collection": {
+						"kind": "collection",
+						"id": "gid://shopify/Collection/44",
+						"connectionId": "press",
+						"handle": "backlist-44"
+					}
+				},
+				{
+					"id": "binding-45",
+					"collection": {
+						"kind": "collection",
+						"id": "gid://shopify/Collection/45",
+						"connectionId": "press",
+						"handle": "backlist-45"
+					}
+				},
+				{
+					"id": "binding-46",
+					"collection": {
+						"kind": "collection",
+						"id": "gid://shopify/Collection/46",
+						"connectionId": "press",
+						"handle": "backlist-46"
+					}
+				},
+				{
+					"id": "binding-47",
+					"collection": {
+						"kind": "collection",
+						"id": "gid://shopify/Collection/47",
+						"connectionId": "press",
+						"handle": "backlist-47"
+					}
+				},
+				{
+					"id": "binding-48",
+					"collection": {
+						"kind": "collection",
+						"id": "gid://shopify/Collection/48",
+						"connectionId": "press",
+						"handle": "backlist-48"
+					}
+				}
+			],
+			"imageShape": "text"
 		}
 	}
 }

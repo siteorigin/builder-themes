@@ -1,55 +1,238 @@
 {
-	"long-copy": {
+	"film-club": {
 		"props": {
-			"eyebrow": "Short label",
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-			"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it"
+			"eyebrow": "Friday film club",
+			"heading": "Watch with us",
+			"lead": "Pull up a chair at the hall or join the conversation from home.",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"title": "Big Buck Bunny",
+			"caption": "A short film by the Blender Foundation. Stay for the discussion after the screening.",
+			"poster": {
+				"assetId": "@media:charity-hall",
+				"alt": "",
+				"decorative": true
+			}
+		},
+		"variants": {
+			"layout": "beside"
 		}
 	},
 	"video-file": {
 		"props": {
-			"heading": "A heading for this section",
-			"lead": "A sentence or two that introduces this section.",
-			"title": "A short video",
+			"eyebrow": "Garden group",
+			"heading": "Look for pollinators",
+			"lead": "Watch the flower for a few seconds. What comes to visit?",
 			"url": {
 				"url": "https://developer.mozilla.org/shared-assets/videos/flower.mp4"
-			}
+			},
+			"title": "A closer look at a flower",
+			"caption": "From the garden group’s nature diary. No sound.",
+			"transcriptLabel": "What happens in the clip",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A bee lands on a white flower. It moves from one flower to another, then flies out of view."
+						}
+					]
+				}
+			]
 		}
 	},
 	"muted-loop": {
 		"props": {
-			"heading": "A heading for this section",
-			"lead": "A sentence or two that introduces this section.",
-			"title": "A short video",
+			"eyebrow": "Garden group",
+			"heading": "Look for pollinators",
+			"lead": "Watch the flower for a few seconds. What comes to visit?",
 			"url": {
 				"url": "https://developer.mozilla.org/shared-assets/videos/flower.mp4"
 			},
-			"playback": "loop"
+			"title": "A closer look at a flower",
+			"caption": "From the garden group’s nature diary. No sound.",
+			"transcriptLabel": "What happens in the clip",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A bee lands on a white flower. It moves from one flower to another, then flies out of view."
+						}
+					]
+				}
+			],
+			"playback": "loop",
+			"openTranscript": true
+		},
+		"variants": {
+			"layout": "centered",
+			"tone": "inverse"
+		}
+	},
+	"without-title": {
+		"props": {
+			"eyebrow": "Garden group",
+			"heading": "Look for pollinators",
+			"lead": "Watch the flower for a few seconds. What comes to visit?",
+			"url": {
+				"url": "https://developer.mozilla.org/shared-assets/videos/flower.mp4"
+			},
+			"title": "",
+			"caption": "From the garden group’s nature diary. No sound.",
+			"transcriptLabel": "",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A bee lands on a white flower. It moves from one flower to another, then flies out of view."
+						}
+					]
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "Friday film club",
+			"heading": "A long evening of short films made by independent animators from all over the world",
+			"lead": "Pull up a chair at the hall or join the conversation from home.",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"title": "Friday film club at Millbrook Community Hall · A special screening of Big Buck Bunny and a conversation about how independent animated films get made",
+			"caption": "The screening starts at six. If you’re watching at home, cue up the film in advance and press play when the clock strikes six. Afterwards, tell us which moment you’d like to see on a big screen."
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "beside"
+		}
+	},
+	"transcript-only": {
+		"props": {
+			"eyebrow": "Garden group",
+			"heading": "Look for pollinators",
+			"lead": "Watch the flower for a few seconds. What comes to visit?",
+			"url": {
+				"url": ""
+			},
+			"title": "A closer look at a flower",
+			"caption": "From the garden group’s nature diary. No sound.",
+			"transcriptLabel": "What happens in the clip",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A bee lands on a white flower. It moves from one flower to another, then flies out of view."
+						}
+					]
+				}
+			],
+			"openTranscript": true
+		}
+	},
+	"rtl": {
+		"props": {
+			"heading": "فريق الحديقة",
+			"lead": "ماذا تشاهد في المقطع؟",
+			"url": {
+				"url": "https://developer.mozilla.org/shared-assets/videos/flower.mp4"
+			},
+			"title": "لقطة من الحديقة",
+			"caption": "فيلم قصير من دون صوت",
+			"transcriptLabel": "وصف المقطع",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "تنتقل نحلة بين الزهور ثم تطير بعيداً."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "beside"
 		}
 	},
 	"no-video": {
 		"props": {
-			"heading": "A heading for this section",
-			"lead": "A sentence or two that introduces this section.",
+			"eyebrow": "Friday film club",
+			"heading": "Watch with us",
+			"lead": "Pull up a chair at the hall or join the conversation from home.",
+			"title": "A video to come",
+			"caption": "Friday film club"
+		}
+	},
+	"no-introduction": {
+		"props": {
 			"url": {
-				"url": ""
-			}
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"title": "Big Buck Bunny",
+			"caption": "A short film by the Blender Foundation. Stay for the discussion after the screening."
+		},
+		"variants": {
+			"layout": "beside"
+		}
+	},
+	"centered": {
+		"props": {
+			"eyebrow": "Friday film club",
+			"heading": "Watch with us",
+			"lead": "Pull up a chair at the hall or join the conversation from home.",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"title": "Big Buck Bunny",
+			"caption": "A short film by the Blender Foundation. Stay for the discussion after the screening."
+		},
+		"variants": {
+			"layout": "centered",
+			"tone": "muted"
 		}
 	},
 	"every-control": {
 		"props": {
-			"heading": "A heading for this section",
-			"lead": "A sentence or two that introduces this section.",
-			"title": "A short video",
+			"eyebrow": "Garden group",
+			"heading": "Look for pollinators",
+			"lead": "Watch the flower for a few seconds. What comes to visit?",
 			"url": {
 				"url": "https://developer.mozilla.org/shared-assets/videos/flower.mp4"
-			}
+			},
+			"title": "A closer look at a flower",
+			"caption": "From the garden group’s nature diary. No sound.",
+			"transcriptLabel": "What happens in the clip",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A bee lands on a white flower. It moves from one flower to another, then flies out of view."
+						}
+					]
+				}
+			],
+			"openTranscript": true
+		},
+		"variants": {
+			"layout": "beside",
+			"tone": "inverse"
 		},
 		"overrides": {
 			"player": {
 				"base": {
 					"aspectRatio": "21 / 9"
+				}
+			},
+			"container": {
+				"base": {
+					"var:introShare": 3
 				}
 			}
 		}

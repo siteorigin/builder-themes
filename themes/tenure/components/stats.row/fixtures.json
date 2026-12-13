@@ -68,18 +68,26 @@
 		"props": {
 			"items": [
 				{
-					"id": "item-1",
-					"value": "1",
-					"unit": "",
-					"label": "First figure",
-					"context": "When or how it was measured"
+					"id": "item-2",
+					"value": "60",
+					"unit": "minutes",
+					"label": "to talk through your priorities",
+					"linkLabel": "Before we start",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
 				}
 			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
 		}
 	},
 	"units-and-context": {
 		"props": {
-			"lead": "Owner-supplied figures that describe the service rather than its results.",
+			"lead": "Who you meet, how often and how much time to allow.",
 			"items": [
 				{
 					"id": "item-1",
@@ -105,7 +113,7 @@
 				},
 				{
 					"id": "item-3",
-					"value": "[Year]",
+					"value": "2004",
 					"unit": "",
 					"label": "the year the practice was founded",
 					"context": "Replace with your own",
@@ -172,6 +180,10 @@
 				}
 			],
 			"note": ""
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "default"
 		}
 	},
 	"deep": {
@@ -217,7 +229,8 @@
 			"note": ""
 		},
 		"variants": {
-			"tone": "inverse"
+			"tone": "inverse",
+			"layout": "three-columns"
 		}
 	},
 	"mixed": {
@@ -284,6 +297,941 @@
 		},
 		"variants": {
 			"layout": "split"
+		}
+	},
+	"two": {
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "1",
+					"unit": "planner",
+					"label": "by name, from the first conversation",
+					"linkLabel": "Meet the planners",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people"
+					}
+				},
+				{
+					"id": "item-2",
+					"value": "60",
+					"unit": "minutes",
+					"label": "to talk through your priorities",
+					"linkLabel": "Before we start",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			],
+			"note": ""
+		}
+	},
+	"two-with-measure": {
+		"variants": {
+			"tone": "muted",
+			"layout": "split"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "1",
+					"unit": "planner",
+					"label": "by name, from the first conversation",
+					"linkLabel": "Meet the planners",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people"
+					}
+				},
+				{
+					"id": "item-2",
+					"value": "60",
+					"unit": "minutes",
+					"label": "to talk through your priorities",
+					"linkLabel": "Before we start",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			],
+			"heading": "Our first meeting",
+			"note": "",
+			"eyebrow": "Before you visit"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
+		}
+	},
+	"five": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "default"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "1",
+					"unit": "planner",
+					"label": "by name, from the first conversation",
+					"linkLabel": "Meet the planners",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people"
+					}
+				},
+				{
+					"id": "item-2",
+					"value": "60",
+					"unit": "minutes",
+					"label": "to talk through your priorities",
+					"linkLabel": "Before we start",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				},
+				{
+					"id": "item-3",
+					"value": "2",
+					"unit": "visits",
+					"label": "before the plan is ready",
+					"linkLabel": "How we work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/approach"
+					}
+				},
+				{
+					"id": "item-4",
+					"value": "1",
+					"unit": "report",
+					"label": "with our recommendations",
+					"linkLabel": "What you receive",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/your-plan"
+					}
+				},
+				{
+					"id": "item-5",
+					"value": "4",
+					"unit": "dates",
+					"label": "in the diary this year",
+					"linkLabel": "The year ahead",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/dates"
+					}
+				}
+			],
+			"stackUnits": true
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:figureScale": 1.2
+				}
+			}
+		}
+	},
+	"six": {
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "1",
+					"unit": "planner",
+					"label": "by name, from the first conversation",
+					"linkLabel": "Meet the planners",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people"
+					}
+				},
+				{
+					"id": "item-2",
+					"value": "60",
+					"unit": "minutes",
+					"label": "to talk through your priorities",
+					"linkLabel": "Before we start",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				},
+				{
+					"id": "item-3",
+					"value": "2",
+					"unit": "visits",
+					"label": "before the plan is ready",
+					"linkLabel": "How we work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/approach"
+					}
+				},
+				{
+					"id": "item-4",
+					"value": "1",
+					"unit": "report",
+					"label": "with our recommendations",
+					"linkLabel": "What you receive",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/your-plan"
+					}
+				},
+				{
+					"id": "item-5",
+					"value": "4",
+					"unit": "dates",
+					"label": "in the diary this year",
+					"linkLabel": "The year ahead",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/dates"
+					}
+				},
+				{
+					"id": "item-6",
+					"value": "1",
+					"unit": "page",
+					"label": "with your fees in writing",
+					"linkLabel": "View fees",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fees"
+					}
+				}
+			],
+			"heading": "Our work together"
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:figureScale": 0.7
+				}
+			}
+		}
+	},
+	"seven": {
+		"variants": {
+			"tone": "muted",
+			"layout": "default"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "1",
+					"unit": "planner",
+					"label": "by name, from the first conversation",
+					"linkLabel": "Meet the planners",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people"
+					}
+				},
+				{
+					"id": "item-2",
+					"value": "60",
+					"unit": "minutes",
+					"label": "to talk through your priorities",
+					"linkLabel": "Before we start",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				},
+				{
+					"id": "item-3",
+					"value": "2",
+					"unit": "visits",
+					"label": "before the plan is ready",
+					"linkLabel": "How we work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/approach"
+					}
+				},
+				{
+					"id": "item-4",
+					"value": "1",
+					"unit": "report",
+					"label": "with our recommendations",
+					"linkLabel": "What you receive",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/your-plan"
+					}
+				},
+				{
+					"id": "item-5",
+					"value": "4",
+					"unit": "dates",
+					"label": "in the diary this year",
+					"linkLabel": "The year ahead",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/dates"
+					}
+				},
+				{
+					"id": "item-6",
+					"value": "1",
+					"unit": "page",
+					"label": "with your fees in writing",
+					"linkLabel": "View fees",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fees"
+					}
+				},
+				{
+					"id": "item-7",
+					"value": "3",
+					"unit": "ways",
+					"label": "to get in touch",
+					"linkLabel": "Our office",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			],
+			"heading": "Working with us",
+			"note": ""
+		}
+	},
+	"seven-in-threes": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "three-columns"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "1",
+					"unit": "planner",
+					"label": "by name, from the first conversation",
+					"linkLabel": "Meet the planners",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people"
+					}
+				},
+				{
+					"id": "item-2",
+					"value": "60",
+					"unit": "minutes",
+					"label": "to talk through your priorities",
+					"linkLabel": "Before we start",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				},
+				{
+					"id": "item-3",
+					"value": "2",
+					"unit": "visits",
+					"label": "before the plan is ready",
+					"linkLabel": "How we work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/approach"
+					}
+				},
+				{
+					"id": "item-4",
+					"value": "1",
+					"unit": "report",
+					"label": "with our recommendations",
+					"linkLabel": "What you receive",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/your-plan"
+					}
+				},
+				{
+					"id": "item-5",
+					"value": "4",
+					"unit": "dates",
+					"label": "in the diary this year",
+					"linkLabel": "The year ahead",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/dates"
+					}
+				},
+				{
+					"id": "item-6",
+					"value": "1",
+					"unit": "page",
+					"label": "with your fees in writing",
+					"linkLabel": "View fees",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fees"
+					}
+				},
+				{
+					"id": "item-7",
+					"value": "3",
+					"unit": "ways",
+					"label": "to get in touch",
+					"linkLabel": "Our office",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			],
+			"note": ""
+		}
+	},
+	"eight-figures": {
+		"variants": {
+			"tone": "default",
+			"layout": "three-columns"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "1",
+					"unit": "planner",
+					"label": "by name, from the first conversation",
+					"linkLabel": "Meet the planners",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people"
+					}
+				},
+				{
+					"id": "item-2",
+					"value": "60",
+					"unit": "minutes",
+					"label": "to talk through your priorities",
+					"linkLabel": "Before we start",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				},
+				{
+					"id": "item-3",
+					"value": "2",
+					"unit": "visits",
+					"label": "before the plan is ready",
+					"linkLabel": "How we work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/approach"
+					}
+				},
+				{
+					"id": "item-4",
+					"value": "1",
+					"unit": "report",
+					"label": "with our recommendations",
+					"linkLabel": "What you receive",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/your-plan"
+					}
+				},
+				{
+					"id": "item-5",
+					"value": "4",
+					"unit": "dates",
+					"label": "in the diary this year",
+					"linkLabel": "The year ahead",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/dates"
+					}
+				},
+				{
+					"id": "item-6",
+					"value": "1",
+					"unit": "page",
+					"label": "with your fees in writing",
+					"linkLabel": "View fees",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fees"
+					}
+				},
+				{
+					"id": "item-7",
+					"value": "3",
+					"unit": "ways",
+					"label": "to get in touch",
+					"linkLabel": "Our office",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				},
+				{
+					"id": "item-8",
+					"value": "12",
+					"unit": "months",
+					"label": "between reviews",
+					"linkLabel": "What we review",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/review"
+					}
+				}
+			],
+			"heading": "The year ahead",
+			"lead": "The dates and conversations we put in the diary."
+		}
+	},
+	"eight-in-pairs": {
+		"variants": {
+			"tone": "muted",
+			"layout": "split"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "1",
+					"unit": "planner",
+					"label": "by name, from the first conversation",
+					"linkLabel": "Meet the planners",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people"
+					},
+					"wide": false
+				},
+				{
+					"id": "item-2",
+					"value": "60",
+					"unit": "minutes",
+					"label": "to talk through your priorities",
+					"linkLabel": "Before we start",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"wide": false
+				},
+				{
+					"id": "item-3",
+					"value": "2",
+					"unit": "visits",
+					"label": "before the plan is ready",
+					"linkLabel": "How we work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/approach"
+					},
+					"wide": false
+				},
+				{
+					"id": "item-4",
+					"value": "1",
+					"unit": "report",
+					"label": "with our recommendations",
+					"linkLabel": "What you receive",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/your-plan"
+					},
+					"wide": true
+				},
+				{
+					"id": "item-5",
+					"value": "4",
+					"unit": "dates",
+					"label": "in the diary this year",
+					"linkLabel": "The year ahead",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/dates"
+					},
+					"wide": false
+				},
+				{
+					"id": "item-6",
+					"value": "1",
+					"unit": "page",
+					"label": "with your fees in writing",
+					"linkLabel": "View fees",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fees"
+					},
+					"wide": true
+				},
+				{
+					"id": "item-7",
+					"value": "3",
+					"unit": "ways",
+					"label": "to get in touch",
+					"linkLabel": "Our office",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					},
+					"wide": false
+				},
+				{
+					"id": "item-8",
+					"value": "12",
+					"unit": "months",
+					"label": "between reviews",
+					"linkLabel": "What we review",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/review"
+					},
+					"wide": false
+				}
+			],
+			"heading": "A year at our practice"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 3
+				}
+			}
+		}
+	},
+	"long-amounts": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "default"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "£1,250,000",
+					"unit": "",
+					"label": "the agreed price for a sale",
+					"context": "An illustration for two shareholders."
+				},
+				{
+					"id": "item-2",
+					"value": "£625,000",
+					"label": "for each shareholder, before costs",
+					"context": "The shares are held equally."
+				},
+				{
+					"id": "item-3",
+					"value": "£125,000",
+					"label": "put aside by each owner",
+					"linkLabel": "The full example",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/example"
+					}
+				}
+			],
+			"heading": "Selling a business",
+			"note": "Illustrative figures before fees and taxes."
+		}
+	},
+	"ledger": {
+		"variants": {
+			"tone": "default",
+			"layout": "ledger"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "£1,250,000",
+					"unit": "",
+					"label": "the agreed price for a sale",
+					"context": "An illustration for two shareholders."
+				},
+				{
+					"id": "item-2",
+					"value": "£625,000",
+					"label": "for each shareholder, before costs",
+					"context": "The shares are held equally."
+				},
+				{
+					"id": "item-3",
+					"value": "£125,000",
+					"label": "put aside by each owner",
+					"linkLabel": "The full example",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/example"
+					}
+				}
+			],
+			"heading": "One sale, two shareholders",
+			"note": "Example figures only."
+		}
+	},
+	"with-units": {
+		"variants": {
+			"tone": "muted",
+			"layout": "ledger"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "1",
+					"unit": "planner",
+					"label": "by name, from the first conversation",
+					"linkLabel": "Meet the planners",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people"
+					}
+				},
+				{
+					"id": "item-2",
+					"value": "60",
+					"unit": "minutes",
+					"label": "to talk through your priorities",
+					"linkLabel": "Before we start",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				},
+				{
+					"id": "item-3",
+					"value": "2",
+					"unit": "visits",
+					"label": "before the plan is ready",
+					"linkLabel": "How we work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/approach"
+					}
+				},
+				{
+					"id": "item-4",
+					"value": "1",
+					"unit": "report",
+					"label": "with our recommendations",
+					"linkLabel": "What you receive",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/your-plan"
+					}
+				}
+			],
+			"note": "",
+			"heading": "An outline of the work",
+			"stackUnits": true
+		}
+	},
+	"without-detail": {
+		"variants": {
+			"tone": "default",
+			"layout": "split"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "£1,250,000",
+					"unit": "",
+					"label": "the agreed price for a sale",
+					"context": "An illustration for two shareholders."
+				},
+				{
+					"id": "item-2",
+					"value": "£625,000",
+					"label": "for each shareholder, before costs",
+					"context": "The shares are held equally."
+				},
+				{
+					"id": "item-3",
+					"value": "£125,000",
+					"label": "put aside by each owner",
+					"linkLabel": "The full example",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/example"
+					}
+				}
+			],
+			"heading": "Selling a business",
+			"showContext": false,
+			"note": ""
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
+		}
+	},
+	"unfinished": {
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "4",
+					"unit": "times",
+					"label": "",
+					"context": "Draft"
+				},
+				{
+					"id": "item-2",
+					"value": "",
+					"unit": "months",
+					"label": "until the review"
+				},
+				{
+					"id": "item-1",
+					"value": "1",
+					"unit": "planner",
+					"label": "by name, from the first meeting to every review",
+					"context": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": "Meet the planners"
+				},
+				{
+					"id": "item-2",
+					"value": "2",
+					"unit": "meetings",
+					"label": "before we recommend anything at all",
+					"context": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": "How we work"
+				},
+				{
+					"id": "item-3",
+					"value": "12",
+					"unit": "months",
+					"label": "at most between full reviews of your plan",
+					"context": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": "The yearly review"
+				}
+			],
+			"note": ""
+		}
+	},
+	"offices": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "default"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "9:00",
+					"label": "the office opens",
+					"unit": "am"
+				},
+				{
+					"id": "item-2",
+					"value": "12:30",
+					"label": "the last morning appointment",
+					"unit": "pm"
+				},
+				{
+					"id": "item-3",
+					"value": "5:30",
+					"label": "the office closes",
+					"unit": "pm"
+				}
+			],
+			"note": ""
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"variants": {
+			"tone": "inverse",
+			"layout": "three-columns"
+		},
+		"props": {
+			"heading": "لقاؤنا الأول",
+			"note": "",
+			"items": [
+				{
+					"id": "item-1",
+					"value": "١",
+					"unit": "مستشار",
+					"label": "من أول اتصال إلى مراجعة الخطة",
+					"linkLabel": "تعرّف على الفريق",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people"
+					}
+				},
+				{
+					"id": "item-2",
+					"value": "٦٠",
+					"unit": "دقيقة",
+					"label": "لنتحدث عن أولوياتكم",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					},
+					"linkLabel": "احجز موعداً"
+				},
+				{
+					"id": "item-3",
+					"value": "٢",
+					"unit": "لقاءان",
+					"label": "قبل تقديم الخطة",
+					"context": "في البيت أو في المكتب"
+				}
+			]
+		}
+	},
+	"only-text": {
+		"variants": {
+			"tone": "default",
+			"layout": "split"
+		},
+		"props": {
+			"items": [],
+			"heading": "Important dates",
+			"note": "We confirm each appointment in writing."
 		}
 	}
 }

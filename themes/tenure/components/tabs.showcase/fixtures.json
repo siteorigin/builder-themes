@@ -67,7 +67,7 @@
 				{
 					"id": "item-2",
 					"label": "Second tab",
-					"icon": "hammer",
+					"icon": "calendar-days",
 					"heading": "What the second tab covers",
 					"copy": [
 						{
@@ -142,7 +142,7 @@
 				{
 					"id": "item-5",
 					"label": "Fifth tab",
-					"icon": "hammer",
+					"icon": "calendar-days",
 					"heading": "What the fifth tab covers",
 					"copy": [
 						{
@@ -286,6 +286,8 @@
 	},
 	"empty": {
 		"props": {
+			"heading": "",
+			"eyebrow": "",
 			"lead": "",
 			"tabs": []
 		}
@@ -297,13 +299,13 @@
 					"id": "item-1",
 					"label": "Building up",
 					"icon": "pen-tool",
-					"heading": "Saving with a purpose",
+					"heading": "What should we set aside first?",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "For people in the middle of their careers: pensions, savings and protection arranged around the life you want in twenty years, not the next product."
+									"text": "A family can be paying a mortgage, looking after parents and saving for later life at the same time. We set out those commitments on one page so you can see what is left each month."
 								}
 							]
 						}
@@ -315,20 +317,20 @@
 					},
 					"image": {
 						"assetId": "@media:kitchen-table",
-						"alt": ""
+						"alt": "Two people at a kitchen table reading through papers over cups of tea"
 					}
 				},
 				{
 					"id": "item-2",
 					"label": "Nearing retirement",
-					"icon": "hammer",
-					"heading": "Deciding when, and how",
+					"icon": "calendar-days",
+					"heading": "Could we take Fridays off?",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "How much you need, which pots to draw on first, and what to do with a pension you have not looked at in years."
+									"text": "Bring a date and a figure for the change in your pay. We can put a four-day week beside a full one and look at the difference over the next five years."
 								}
 							]
 						}
@@ -340,20 +342,20 @@
 					},
 					"image": {
 						"assetId": "@media:garden-bench",
-						"alt": ""
+						"alt": "A weathered bench under an apple tree in a walled garden in late afternoon light"
 					}
 				},
 				{
 					"id": "item-3",
 					"label": "In retirement",
 					"icon": "shield-check",
-					"heading": "Making it last, and passing it on",
+					"heading": "Can we help with a deposit?",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A steady income, a plan for care if it is ever needed, and gifts made while you can see them used."
+									"text": "We can draw up two versions of the plan, one with the gift and one without. You will see where they differ, including the years when you might need help at home."
 								}
 							]
 						}
@@ -365,10 +367,14 @@
 					},
 					"image": {
 						"assetId": "@media:harbour-dawn",
-						"alt": ""
+						"alt": "Wooden boats moored in a still harbour under an orange dawn sky"
 					}
 				}
 			]
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "default"
 		}
 	},
 	"pictures-deep": {
@@ -378,13 +384,13 @@
 					"id": "item-1",
 					"label": "Building up",
 					"icon": "pen-tool",
-					"heading": "Saving with a purpose",
+					"heading": "What should we set aside first?",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "For people in the middle of their careers: pensions, savings and protection arranged around the life you want in twenty years, not the next product."
+									"text": "A family can be paying a mortgage, looking after parents and saving for later life at the same time. We set out those commitments on one page so you can see what is left each month."
 								}
 							]
 						}
@@ -396,20 +402,20 @@
 					},
 					"image": {
 						"assetId": "@media:kitchen-table",
-						"alt": ""
+						"alt": "Two people at a kitchen table reading through papers over cups of tea"
 					}
 				},
 				{
 					"id": "item-2",
 					"label": "Nearing retirement",
-					"icon": "hammer",
-					"heading": "Deciding when, and how",
+					"icon": "calendar-days",
+					"heading": "Could we take Fridays off?",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "How much you need, which pots to draw on first, and what to do with a pension you have not looked at in years."
+									"text": "Bring a date and a figure for the change in your pay. We can put a four-day week beside a full one and look at the difference over the next five years."
 								}
 							]
 						}
@@ -421,20 +427,20 @@
 					},
 					"image": {
 						"assetId": "@media:garden-bench",
-						"alt": ""
+						"alt": "A weathered bench under an apple tree in a walled garden in late afternoon light"
 					}
 				},
 				{
 					"id": "item-3",
 					"label": "In retirement",
 					"icon": "shield-check",
-					"heading": "Making it last, and passing it on",
+					"heading": "Can we help with a deposit?",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A steady income, a plan for care if it is ever needed, and gifts made while you can see them used."
+									"text": "We can draw up two versions of the plan, one with the gift and one without. You will see where they differ, including the years when you might need help at home."
 								}
 							]
 						}
@@ -446,7 +452,7 @@
 					},
 					"image": {
 						"assetId": "@media:harbour-dawn",
-						"alt": ""
+						"alt": "Wooden boats moored in a still harbour under an orange dawn sky"
 					}
 				}
 			],
@@ -454,6 +460,716 @@
 		},
 		"variants": {
 			"tone": "inverse"
+		}
+	},
+	"heading-only": {
+		"props": {
+			"lead": "",
+			"tabs": []
+		}
+	},
+	"by-topic": {
+		"props": {
+			"tabIcons": true,
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Building up",
+					"icon": "pen-tool",
+					"heading": "What should we set aside first?",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A family can be paying a mortgage, looking after parents and saving for later life at the same time. We set out those commitments on one page so you can see what is left each month."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:kitchen-table",
+						"alt": "Two people at a kitchen table reading through papers over cups of tea"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Nearing retirement",
+					"icon": "calendar-days",
+					"heading": "Could we take Fridays off?",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Bring a date and a figure for the change in your pay. We can put a four-day week beside a full one and look at the difference over the next five years."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:parents-shares",
+						"alt": "An old share certificate opened out on dark cloth, creased and worn through where it was folded, with a green engraved border and a small harbour with a sailing barge"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "In retirement",
+					"icon": "shield-check",
+					"heading": "Can we help with a deposit?",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We can draw up two versions of the plan, one with the gift and one without. You will see where they differ, including the years when you might need help at home."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:violin-for-ruth",
+						"alt": "An old violin, its varnish worn pale by its player, lying on the purple lining of its case; a paper label tied to the scroll reads “For Ruth” in pen"
+					}
+				}
+			],
+			"startAt": 2
+		},
+		"variants": {
+			"tone": "sheet",
+			"layout": "index"
+		}
+	},
+	"text-index": {
+		"props": {
+			"tabIcons": false,
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Building up",
+					"icon": "pen-tool",
+					"heading": "What should we set aside first?",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A family can be paying a mortgage, looking after parents and saving for later life at the same time. We set out those commitments on one page so you can see what is left each month."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Nearing retirement",
+					"icon": "calendar-days",
+					"heading": "Could we take Fridays off?",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Bring a date and a figure for the change in your pay. We can put a four-day week beside a full one and look at the difference over the next five years."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "In retirement",
+					"icon": "shield-check",
+					"heading": "Can we help with a deposit?",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We can draw up two versions of the plan, one with the gift and one without. You will see where they differ, including the years when you might need help at home."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			],
+			"startAt": 6
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "index"
+		}
+	},
+	"all-pictures": {
+		"props": {
+			"pictureFirst": true,
+			"showFrame": false,
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Building up",
+					"icon": "pen-tool",
+					"heading": "What should we set aside first?",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A family can be paying a mortgage, looking after parents and saving for later life at the same time. We set out those commitments on one page so you can see what is left each month."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:kitchen-table",
+						"alt": "Two people at a kitchen table reading through papers over cups of tea"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Nearing retirement",
+					"icon": "calendar-days",
+					"heading": "Could we take Fridays off?",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Bring a date and a figure for the change in your pay. We can put a four-day week beside a full one and look at the difference over the next five years."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:parents-shares",
+						"alt": "An old share certificate opened out on dark cloth, creased and worn through where it was folded, with a green engraved border and a small harbour with a sailing barge"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "In retirement",
+					"icon": "shield-check",
+					"heading": "Can we help with a deposit?",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We can draw up two versions of the plan, one with the gift and one without. You will see where they differ, including the years when you might need help at home."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:violin-for-ruth",
+						"alt": "An old violin, its varnish worn pale by its player, lying on the purple lining of its case; a paper label tied to the scroll reads “For Ruth” in pen"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "all"
+		}
+	},
+	"all-words": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Building up",
+					"icon": "pen-tool",
+					"heading": "What should we set aside first?",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A family can be paying a mortgage, looking after parents and saving for later life at the same time. We set out those commitments on one page so you can see what is left each month."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Nearing retirement",
+					"icon": "calendar-days",
+					"heading": "Could we take Fridays off?",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Bring a date and a figure for the change in your pay. We can put a four-day week beside a full one and look at the difference over the next five years."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "In retirement",
+					"icon": "shield-check",
+					"heading": "Can we help with a deposit?",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We can draw up two versions of the plan, one with the gift and one without. You will see where they differ, including the years when you might need help at home."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "all"
+		}
+	},
+	"missing-labels": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"indexLabel": "Help from the office",
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Empty"
+				},
+				{
+					"id": "item-2",
+					"label": "",
+					"heading": "Before you call",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Have your questions ready."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "At the meeting, we write down what you need."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-4",
+					"label": "The sitting room",
+					"image": {
+						"assetId": "@media:kitchen-table",
+						"alt": "Two people at a kitchen table reading through papers over cups of tea"
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Write to the practice",
+					"actionLabel": "Contact us",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			]
+		}
+	},
+	"long-labels": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "One question about the decision to retire or carry on for five years or more",
+					"icon": "pen-tool",
+					"heading": "What should we set aside first?",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A family can be paying a mortgage, looking after parents and saving for later life at the same time. We set out those commitments on one page so you can see what is left each month."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Whenaretirementdatechangesunexpectedlyandthebudgetchangeswithit",
+					"icon": "calendar-days",
+					"heading": "Could we take Fridays off?",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Bring a date and a figure for the change in your pay. We can put a four-day week beside a full one and look at the difference over the next five years."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Families and gifts",
+					"icon": "shield-check",
+					"heading": "Can we help with a deposit?",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We can draw up two versions of the plan, one with the gift and one without. You will see where they differ, including the years when you might need help at home."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			],
+			"tabIcons": true
+		}
+	},
+	"unlinked": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Fees",
+					"heading": "A fee in writing",
+					"actionLabel": "Read the agreement",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Review",
+					"actionLabel": "Set a date",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"narrow-portrait": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Planner",
+					"image": {
+						"assetId": "@media:p-mira-desai",
+						"alt": "Portrait of Mira Desai"
+					},
+					"heading": "Mira Desai",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Mira will meet you first and write your plan."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"label": "Nearing retirement",
+					"icon": "calendar-days",
+					"heading": "Could we take Fridays off?",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Bring a date and a figure for the change in your pay. We can put a four-day week beside a full one and look at the difference over the next five years."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:parents-shares",
+						"alt": "An old share certificate opened out on dark cloth, creased and worn through where it was folded, with a green engraved border and a small harbour with a sailing barge"
+					}
+				}
+			],
+			"pictureFirst": true
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "مكتب استشارات عائلية",
+			"heading": "قبل الجلسة وبعدها",
+			"lead": "تعرّف على المراحل الثلاث.",
+			"startAt": 2,
+			"tabIcons": true,
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "الاتصال",
+					"heading": "مكالمة قصيرة",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "نتحدث معك لترتيب موعد في مكتبنا."
+								}
+							]
+						}
+					],
+					"icon": "phone"
+				},
+				{
+					"id": "item-2",
+					"label": "الاجتماع",
+					"heading": "لقاء في المكتب",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "نستمع إلى أسئلتك ونسجّل ما اتفقنا عليه."
+								}
+							]
+						}
+					],
+					"image": {
+						"assetId": "@media:kitchen-table",
+						"alt": "شخصان يراجعان الأوراق على الطاولة"
+					},
+					"actionLabel": "حدد موعداً معنا",
+					"actionLink": {
+						"type": "email",
+						"target": "office@example.com"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "المتابعة",
+					"heading": "رسالة من المستشار",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "نرسل لك محضر الاجتماع قبل موعدنا التالي."
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"arabic-index": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "مكتب استشارات عائلية",
+			"heading": "قبل الجلسة وبعدها",
+			"lead": "تعرّف على المراحل الثلاث.",
+			"startAt": 2,
+			"tabIcons": true,
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "الاتصال",
+					"heading": "مكالمة قصيرة",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "نتحدث معك لترتيب موعد في مكتبنا."
+								}
+							]
+						}
+					],
+					"icon": "phone"
+				},
+				{
+					"id": "item-2",
+					"label": "الاجتماع",
+					"heading": "لقاء في المكتب",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "نستمع إلى أسئلتك ونسجّل ما اتفقنا عليه."
+								}
+							]
+						}
+					],
+					"image": {
+						"assetId": "@media:kitchen-table",
+						"alt": "شخصان يراجعان الأوراق على الطاولة"
+					},
+					"actionLabel": "حدد موعداً معنا",
+					"actionLink": {
+						"type": "email",
+						"target": "office@example.com"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "المتابعة",
+					"heading": "رسالة من المستشار",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "نرسل لك محضر الاجتماع قبل موعدنا التالي."
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "sheet",
+			"layout": "index"
 		}
 	}
 }

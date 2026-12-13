@@ -1,4 +1,15 @@
 {
+	"directory": {
+		"props": {
+			"heading": "Find something in the shop",
+			"label": "Search the shop",
+			"lead": "Start with the name of an item or a collection.",
+			"placeholder": "Try “print”"
+		},
+		"variants": {
+			"layout": "suggestions"
+		}
+	},
 	"long-copy": {
 		"props": {
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
@@ -7,8 +18,10 @@
 	},
 	"own-labels": {
 		"props": {
-			"label": "A search box label",
-			"placeholder": "A placeholder"
+			"label": "Item or collection",
+			"placeholder": "Try “garden”",
+			"buttonLabel": "Find",
+			"clearLabel": "Clear the search box"
 		}
 	},
 	"cards-in-full": {
@@ -16,22 +29,90 @@
 			"showVendor": true,
 			"showBadge": true,
 			"quickAdd": true,
-			"quickAddLabel": "A quick add label",
+			"quickAddLabel": "Add to basket",
 			"pageSize": 4
 		}
 	},
 	"own-messages": {
 		"props": {
-			"loadingMessage": "A loading message of your own",
-			"emptyMessage": "A message for when nothing is found",
-			"errorMessage": "A message for when the store cannot be reached",
-			"retryLabel": "Try once more"
+			"loadingMessage": "Checking the shop…",
+			"emptyMessage": "Nothing in the shop matches those words. Try a shorter name.",
+			"errorMessage": "The shop could not load. Please try again.",
+			"retryLabel": "Try again"
 		}
 	},
 	"no-heading": {
 		"props": {
 			"heading": "",
 			"lead": ""
+		}
+	},
+	"long-labels": {
+		"props": {
+			"buttonLabel": "Search the full product catalogue",
+			"clearLabel": "Clear the words in this search box",
+			"label": "Name of an item from the workshop",
+			"shape": "wide",
+			"fit": "cover",
+			"phoneColumns": "one"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"one": {
+		"props": {
+			"pageSize": 1,
+			"shape": "square",
+			"showBadge": false
+		}
+	},
+	"many": {
+		"props": {
+			"pageSize": 48,
+			"quickAdd": true,
+			"quickAddLabel": "Add to my shopping basket",
+			"showVendor": true
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"use-site-labels": {
+		"props": {
+			"label": " ",
+			"buttonLabel": "  ",
+			"clearLabel": " ",
+			"quickAddLabel": " ",
+			"quickAdd": true
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"label": "اسم المنتج",
+			"heading": "البحث في المتجر",
+			"placeholder": "اكتب اسم المنتج",
+			"buttonLabel": "بحث",
+			"clearLabel": "مسح",
+			"quickAdd": true,
+			"quickAddLabel": "أضف إلى السلة"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"rtl-suggestions": {
+		"lang": "ar",
+		"props": {
+			"heading": "ابحث عن منتج أو مجموعة",
+			"buttonLabel": "ابحث",
+			"clearLabel": "مسح",
+			"label": "المنتج أو المجموعة"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "suggestions"
 		}
 	}
 }

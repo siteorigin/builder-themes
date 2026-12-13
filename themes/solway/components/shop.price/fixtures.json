@@ -3,5 +3,20 @@
 		"props": {
 			"showCompareAt": false
 		}
+	},
+	"rtl": {
+		"props": {},
+		"variants": {
+			"layout": "large"
+		},
+		"lang": "ar"
+	},
+	"big": {
+		"props": {
+			"showCompareAt": false
+		},
+		"variants": {
+			"layout": "large"
+		}
 	}
 }

@@ -1,1 +1,31 @@
-{}
+{
+	"options": {
+		"props": {}
+	},
+	"small-column": {
+		"variants": {
+			"presentation": "dropdowns"
+		},
+		"props": {},
+		"overrides": {
+			"root": {
+				"base": {
+					"maxWidth": "13rem"
+				}
+			}
+		}
+	},
+	"swatches": {
+		"variants": {
+			"presentation": "swatches"
+		},
+		"props": {}
+	},
+	"rtl": {
+		"lang": "ar",
+		"variants": {
+			"presentation": "buttons"
+		},
+		"props": {}
+	}
+}

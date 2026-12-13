@@ -67,7 +67,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Every plan includes projects, tasks and shared timelines. The switch changes the amounts below to the billing period you choose.",
+			"default": "Every plan includes projects, tasks and a shared timeline. Compare the monthly rate for each billing period.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -98,6 +98,22 @@
 			"description": "What the other billing period saves, in your own terms, such as “Billed yearly, paid plans cost a quarter less.” Leave empty for none.",
 			"group": "Billing switch"
 		},
+		"initialPeriod": {
+			"type": "enum",
+			"label": "Show first",
+			"group": "Billing switch",
+			"default": "monthly",
+			"options": [
+				{
+					"value": "monthly",
+					"label": "Monthly"
+				},
+				{
+					"value": "annual",
+					"label": "Annual"
+				}
+			]
+		},
 		"initialMembers": {
 			"type": "number",
 			"label": "Starting member count",
@@ -105,8 +121,91 @@
 			"min": 0,
 			"max": 9999,
 			"step": 1,
-			"group": "Billing switch",
-			"description": "Set a positive count to show a team size control and compare totals. Enter both prices as monthly rates per member, such as $12 monthly and $9 when paid yearly. Use 0 for standard plan cards."
+			"group": "Team pricing",
+			"description": "Use 0 for standard plans. A positive number shows a member count and totals. Enter both rates per member and choose how to read the annual price."
+		},
+		"annualUnit": {
+			"type": "enum",
+			"label": "Annual rate unit",
+			"group": "Team pricing",
+			"default": "month",
+			"description": "Only used for member totals. Choose whether the annual price is a monthly rate paid yearly or the full yearly amount per member.",
+			"options": [
+				{
+					"value": "month",
+					"label": "Per month, billed yearly"
+				},
+				{
+					"value": "year",
+					"label": "Per year"
+				}
+			]
+		},
+		"memberLabels": {
+			"type": "object",
+			"label": "Calculator labels",
+			"group": "Team pricing",
+			"description": "Translate or rename the units and team-size labels in the member calculator.",
+			"default": {
+				"size": "Team size",
+				"member": "member",
+				"members": "members",
+				"upTo": "Up to",
+				"over": "Limit exceeded",
+				"monthly": "/ mo",
+				"eachYear": "each per year",
+				"yearly": "billed yearly"
+			},
+			"fields": {
+				"size": {
+					"type": "string",
+					"label": "Slider name",
+					"default": "Team size",
+					"maxLength": 64
+				},
+				"member": {
+					"type": "string",
+					"label": "One member",
+					"default": "member",
+					"maxLength": 64
+				},
+				"members": {
+					"type": "string",
+					"label": "More than one",
+					"default": "members",
+					"maxLength": 64
+				},
+				"upTo": {
+					"type": "string",
+					"label": "Limit prefix",
+					"default": "Up to",
+					"maxLength": 64
+				},
+				"over": {
+					"type": "string",
+					"label": "Over the limit",
+					"default": "Limit exceeded",
+					"maxLength": 64
+				},
+				"monthly": {
+					"type": "string",
+					"label": "After the monthly total",
+					"default": "/ mo",
+					"maxLength": 64
+				},
+				"eachYear": {
+					"type": "string",
+					"label": "After the yearly rate",
+					"default": "each per year",
+					"maxLength": 64
+				},
+				"yearly": {
+					"type": "string",
+					"label": "After the yearly invoice",
+					"default": "billed yearly",
+					"maxLength": 64
+				}
+			}
 		},
 		"plans": {
 			"type": "list",
@@ -129,7 +228,7 @@
 					"type": "string",
 					"label": "Badge",
 					"default": "",
-					"description": "A short label such as Recommended. The plan with one is the recommended one and gets the primary button: give it to one plan."
+					"description": "A short label, such as Recommended. The first plan with a label gets the primary button."
 				},
 				"memberLimit": {
 					"type": "number",
@@ -142,22 +241,24 @@
 				"monthlyPrice": {
 					"type": "string",
 					"label": "Monthly price",
-					"default": ""
+					"default": "",
+					"description": "Use a rate per member per month for the calculator. Enter $12 or $9.50 to calculate a total, or text such as Custom to skip it."
 				},
 				"monthlyNote": {
 					"type": "string",
 					"label": "Monthly billing note",
-					"default": "per member, per month"
+					"default": "per member per month"
 				},
 				"annualPrice": {
 					"type": "string",
 					"label": "Annual price",
-					"default": ""
+					"default": "",
+					"description": "For the calculator, use the monthly rate paid annually, or change Annual rate unit to enter a full year. With no calculator, this price shows as written."
 				},
 				"annualNote": {
 					"type": "string",
 					"label": "Annual billing note",
-					"default": "per member, per year"
+					"default": "per member per month, billed yearly"
 				},
 				"features": {
 					"type": "richtext",
@@ -199,9 +300,9 @@
 					"description": "For a small team getting its first projects in order.",
 					"badge": "",
 					"monthlyPrice": "$0",
-					"monthlyNote": "per member, per month",
+					"monthlyNote": "per member per month",
 					"annualPrice": "$0",
-					"annualNote": "per member, per year",
+					"annualNote": "per member per month",
 					"features": [
 						{
 							"type": "check",
@@ -241,9 +342,9 @@
 					"description": "For teams that plan together and review work before it ships.",
 					"badge": "Recommended",
 					"monthlyPrice": "$9",
-					"monthlyNote": "per member, per month, billed monthly",
-					"annualPrice": "$90",
-					"annualNote": "per member, per year, billed annually",
+					"monthlyNote": "per member per month, billed monthly",
+					"annualPrice": "$7.50",
+					"annualNote": "per member per month, billed yearly",
 					"features": [
 						{
 							"type": "check",
@@ -288,9 +389,9 @@
 					"description": "For larger teams with several departments and admin needs.",
 					"badge": "",
 					"monthlyPrice": "$18",
-					"monthlyNote": "per member, per month, billed monthly",
-					"annualPrice": "$180",
-					"annualNote": "per member, per year, billed annually",
+					"monthlyNote": "per member per month, billed monthly",
+					"annualPrice": "$15",
+					"annualNote": "per member per month, billed yearly",
 					"features": [
 						{
 							"type": "check",
@@ -530,6 +631,14 @@
 				"gap"
 			]
 		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -641,6 +750,65 @@
 				"maxWidth"
 			],
 			"list": "plans"
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Plan name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
+		},
+		"badge": {
+			"nodeId": "badge",
+			"label": "Plan label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
+		},
+		"features": {
+			"nodeId": "features",
+			"label": "Features",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
+		},
+		"switchNote": {
+			"nodeId": "switchNote",
+			"label": "Billing note",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"price": {
+			"nodeId": "price",
+			"label": "Plan price",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"priceNote": {
+			"nodeId": "priceNote",
+			"label": "Price note",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"total": {
+			"nodeId": "total",
+			"label": "Member total",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"variantAxes": {
@@ -664,5 +832,12 @@
 			}
 		}
 	},
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"shownWhen": {
+		"plans.actionLabel": {
+			"has": [
+				"plans.actionLink"
+			]
+		}
+	}
 }

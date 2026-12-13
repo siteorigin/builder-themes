@@ -5,7 +5,7 @@
 			"lead": "A line under the title that says what it covers.",
 			"image": {
 				"assetId": "@media:form-gap",
-				"alt": ""
+				"alt": "The space between a linen sofa and a low oak coffee table, with room for a person’s knees"
 			},
 			"body": [
 				{
@@ -86,7 +86,7 @@
 			"lead": "A line under the title that says what it covers.",
 			"image": {
 				"assetId": "@media:kindred-two",
-				"alt": ""
+				"alt": "A pale green bottle of cleanser and an open jar of cream on a wet glass shelf"
 			},
 			"body": [
 				{
@@ -167,7 +167,7 @@
 			"lead": "A line under the title that says what it covers.",
 			"image": {
 				"assetId": "@media:ember-bloom",
-				"alt": ""
+				"alt": "Wet coffee grounds blooming in a paper filter, seen from straight above"
 			},
 			"body": [
 				{
@@ -259,7 +259,7 @@
 			"lead": "A line under the title that says what it covers.",
 			"image": {
 				"assetId": "@media:ember-station",
-				"alt": ""
+				"alt": "Long raised beds of drying coffee at a washing station among green hills"
 			},
 			"body": [
 				{
@@ -623,7 +623,7 @@
 			"lead": "A line under the title that says what it covers.",
 			"image": {
 				"assetId": "@media:form-gap",
-				"alt": ""
+				"alt": "The space between a linen sofa and a low oak coffee table, with room for a person’s knees"
 			},
 			"body": [
 				{
@@ -704,7 +704,7 @@
 			"lead": "A line under the title that says what it covers.",
 			"image": {
 				"assetId": "@media:kindred-two",
-				"alt": ""
+				"alt": "A pale green bottle of cleanser and an open jar of cream on a wet glass shelf"
 			},
 			"body": [
 				{
@@ -785,7 +785,7 @@
 			"lead": "A line under the title that says what it covers.",
 			"image": {
 				"assetId": "@media:ember-bloom",
-				"alt": ""
+				"alt": "Wet coffee grounds blooming in a paper filter, seen from straight above"
 			},
 			"body": [
 				{
@@ -877,7 +877,7 @@
 			"lead": "A line under the title that says what it covers.",
 			"image": {
 				"assetId": "@media:ember-station",
-				"alt": ""
+				"alt": "Long raised beds of drying coffee at a washing station among green hills"
 			},
 			"body": [
 				{
@@ -932,7 +932,7 @@
 			"lead": "A line under the title that says what it covers.",
 			"image": {
 				"assetId": "@media:form-gap",
-				"alt": ""
+				"alt": "The space between a linen sofa and a low oak coffee table, with room for a person’s knees"
 			},
 			"body": [
 				{
@@ -1026,7 +1026,7 @@
 			"lead": "A line under the title that says what it covers.",
 			"image": {
 				"assetId": "@media:form-gap",
-				"alt": ""
+				"alt": "The space between a linen sofa and a low oak coffee table, with room for a person’s knees"
 			},
 			"body": [
 				{
@@ -1120,7 +1120,7 @@
 			"lead": "A line under the title that says what it covers.",
 			"image": {
 				"assetId": "@media:kindred-two",
-				"alt": ""
+				"alt": "A pale green bottle of cleanser and an open jar of cream on a wet glass shelf"
 			},
 			"body": [
 				{
@@ -1209,7 +1209,7 @@
 			"lead": "A line under the title that says what it covers.",
 			"image": {
 				"assetId": "@media:kindred-two",
-				"alt": ""
+				"alt": "A pale green bottle of cleanser and an open jar of cream on a wet glass shelf"
 			},
 			"body": [
 				{
@@ -1298,7 +1298,7 @@
 			"lead": "A line under the title that says what it covers.",
 			"image": {
 				"assetId": "@media:ember-bloom",
-				"alt": ""
+				"alt": "Wet coffee grounds blooming in a paper filter, seen from straight above"
 			},
 			"body": [
 				{
@@ -1397,7 +1397,7 @@
 			"lead": "A line under the title that says what it covers.",
 			"image": {
 				"assetId": "@media:ember-bloom",
-				"alt": ""
+				"alt": "Wet coffee grounds blooming in a paper filter, seen from straight above"
 			},
 			"body": [
 				{
@@ -1496,7 +1496,7 @@
 			"lead": "A line under the title that says what it covers.",
 			"image": {
 				"assetId": "@media:ember-station",
-				"alt": ""
+				"alt": "Long raised beds of drying coffee at a washing station among green hills"
 			},
 			"body": [
 				{
@@ -1558,7 +1558,7 @@
 			"lead": "A line under the title that says what it covers.",
 			"image": {
 				"assetId": "@media:ember-station",
-				"alt": ""
+				"alt": "Long raised beds of drying coffee at a washing station among green hills"
 			},
 			"body": [
 				{
@@ -1620,7 +1620,7 @@
 			"lead": "A line under the title that says what it covers.",
 			"image": {
 				"assetId": "@media:kindred-two",
-				"alt": ""
+				"alt": "A pale green bottle of cleanser and an open jar of cream on a wet glass shelf"
 			},
 			"body": [
 				{
@@ -1742,6 +1742,1003 @@
 					"maxWidth": "320px"
 				}
 			}
+		}
+	},
+	"plain-rtl": {
+		"props": {
+			"heading": "اختيار المقاس المناسب",
+			"lead": "اتبع هذه الخطوات البسيطة قبل طلب قميص جديد.",
+			"eyebrow": "دليل المتجر",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "اختر قميصاً ترتديه كثيراً. أغلق الأزرار ثم ضعه على سطح مستوٍ دون شد القماش."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "عرض الصدر"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "خذ القياس من تحت الإبط الأيمن إلى الإبط الأيسر."
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "الكم",
+								"strong": true
+							},
+							{
+								"text": " قم بالقياس من الكتف إلى نهاية الكم."
+							}
+						],
+						[
+							{
+								"text": "الطول",
+								"strong": true
+							},
+							{
+								"text": " قم بالقياس من أعلى الكتف إلى أسفل القميص."
+							}
+						]
+					]
+				}
+			],
+			"linkLabel": "افتح جدول المقاسات",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/sizes"
+			},
+			"caption": "من الورشة",
+			"image": {
+				"assetId": "@media:kindred-two",
+				"alt": "A pale green bottle of cleanser and an open jar of cream on a wet glass shelf"
+			}
+		},
+		"variants": {
+			"layout": "plain"
+		},
+		"lang": "ar"
+	},
+	"room-rtl": {
+		"props": {
+			"heading": "اختيار المقاس المناسب",
+			"lead": "اتبع هذه الخطوات البسيطة قبل طلب قميص جديد.",
+			"eyebrow": "دليل المتجر",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "اختر قميصاً ترتديه كثيراً. أغلق الأزرار ثم ضعه على سطح مستوٍ دون شد القماش."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "عرض الصدر"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "خذ القياس من تحت الإبط الأيمن إلى الإبط الأيسر."
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "الكم",
+								"strong": true
+							},
+							{
+								"text": " قم بالقياس من الكتف إلى نهاية الكم."
+							}
+						],
+						[
+							{
+								"text": "الطول",
+								"strong": true
+							},
+							{
+								"text": " قم بالقياس من أعلى الكتف إلى أسفل القميص."
+							}
+						]
+					]
+				}
+			],
+			"linkLabel": "افتح جدول المقاسات",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/sizes"
+			},
+			"caption": "من الورشة",
+			"image": {
+				"assetId": "@media:form-gap",
+				"alt": "The space between a linen sofa and a low oak coffee table, with room for a person’s knees"
+			}
+		},
+		"variants": {
+			"layout": "room"
+		},
+		"lang": "ar"
+	},
+	"counter-rtl": {
+		"props": {
+			"heading": "اختيار المقاس المناسب",
+			"lead": "اتبع هذه الخطوات البسيطة قبل طلب قميص جديد.",
+			"eyebrow": "دليل المتجر",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "اختر قميصاً ترتديه كثيراً. أغلق الأزرار ثم ضعه على سطح مستوٍ دون شد القماش."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "عرض الصدر"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "خذ القياس من تحت الإبط الأيمن إلى الإبط الأيسر."
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "الكم",
+								"strong": true
+							},
+							{
+								"text": " قم بالقياس من الكتف إلى نهاية الكم."
+							}
+						],
+						[
+							{
+								"text": "الطول",
+								"strong": true
+							},
+							{
+								"text": " قم بالقياس من أعلى الكتف إلى أسفل القميص."
+							}
+						]
+					]
+				}
+			],
+			"linkLabel": "افتح جدول المقاسات",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/sizes"
+			},
+			"caption": "من الورشة",
+			"image": {
+				"assetId": "@media:ember-bloom",
+				"alt": "Wet coffee grounds blooming in a paper filter, seen from straight above"
+			}
+		},
+		"variants": {
+			"layout": "counter"
+		},
+		"lang": "ar"
+	},
+	"landscape-rtl": {
+		"props": {
+			"heading": "اختيار المقاس المناسب",
+			"lead": "اتبع هذه الخطوات البسيطة قبل طلب قميص جديد.",
+			"eyebrow": "دليل المتجر",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "اختر قميصاً ترتديه كثيراً. أغلق الأزرار ثم ضعه على سطح مستوٍ دون شد القماش."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "عرض الصدر"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "خذ القياس من تحت الإبط الأيمن إلى الإبط الأيسر."
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "الكم",
+								"strong": true
+							},
+							{
+								"text": " قم بالقياس من الكتف إلى نهاية الكم."
+							}
+						],
+						[
+							{
+								"text": "الطول",
+								"strong": true
+							},
+							{
+								"text": " قم بالقياس من أعلى الكتف إلى أسفل القميص."
+							}
+						]
+					]
+				}
+			],
+			"linkLabel": "افتح جدول المقاسات",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/sizes"
+			},
+			"caption": "من الورشة",
+			"image": {
+				"assetId": "@media:ember-station",
+				"alt": "Long raised beds of drying coffee at a washing station among green hills"
+			}
+		},
+		"variants": {
+			"layout": "landscape"
+		},
+		"lang": "ar"
+	},
+	"label-rtl": {
+		"props": {
+			"heading": "اختيار المقاس المناسب",
+			"lead": "اتبع هذه الخطوات البسيطة قبل طلب قميص جديد.",
+			"eyebrow": "دليل المتجر",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "اختر قميصاً ترتديه كثيراً. أغلق الأزرار ثم ضعه على سطح مستوٍ دون شد القماش."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "عرض الصدر"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "خذ القياس من تحت الإبط الأيمن إلى الإبط الأيسر."
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "الكم",
+								"strong": true
+							},
+							{
+								"text": " قم بالقياس من الكتف إلى نهاية الكم."
+							}
+						],
+						[
+							{
+								"text": "الطول",
+								"strong": true
+							},
+							{
+								"text": " قم بالقياس من أعلى الكتف إلى أسفل القميص."
+							}
+						]
+					]
+				}
+			],
+			"linkLabel": "افتح جدول المقاسات",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/sizes"
+			},
+			"caption": "من الورشة",
+			"image": {
+				"assetId": "@media:alder-shirt-worn",
+				"alt": "The pale blue linen shirt worn with its sleeves rolled, tucked into sand chinos, against an olive green wall"
+			}
+		},
+		"variants": {
+			"layout": "label"
+		},
+		"lang": "ar"
+	},
+	"label": {
+		"props": {
+			"eyebrow": "The workroom",
+			"heading": "How to dry linen",
+			"lead": "For a softer crease, start while the fabric is still wet.",
+			"image": {
+				"assetId": "@media:alder-shirt-worn",
+				"alt": "The pale blue linen shirt worn with its sleeves rolled, tucked into sand chinos, against an olive green wall"
+			},
+			"caption": "The linen shirt with the cuffs rolled.",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Check the label before washing."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "At the line"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Shake the shirt out once before hanging. Smooth the collar, cuffs and hem with your hands."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "At the iron"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "For a crisp finish, press the inside while the cloth is still a little damp. For a softer finish, let it dry on the hanger."
+						}
+					]
+				}
+			],
+			"linkLabel": "See the linen shirt",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/linen-shirt"
+			}
+		},
+		"variants": {
+			"layout": "label"
+		}
+	},
+	"label-whole": {
+		"props": {
+			"eyebrow": "The workroom",
+			"heading": "How to dry linen",
+			"lead": "For a softer crease, start while the fabric is still wet.",
+			"image": {
+				"assetId": "@media:alder-shirt",
+				"alt": "A pale blue-grey linen button-up shirt, laid flat on a neutral ground"
+			},
+			"caption": "A linen shirt with a long tail.",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Check the label before washing."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "At the line"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Shake the shirt out once before hanging. Smooth the collar, cuffs and hem with your hands."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "At the iron"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "For a crisp finish, press the inside while the cloth is still a little damp. For a softer finish, let it dry on the hanger."
+						}
+					]
+				}
+			],
+			"linkLabel": "See the linen shirt",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/linen-shirt"
+			},
+			"wholePicture": true,
+			"mat": {
+				"token": "color.surface-alt"
+			}
+		},
+		"variants": {
+			"layout": "label"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:pictureShare": 6
+				}
+			}
+		}
+	},
+	"label-no-picture": {
+		"props": {
+			"eyebrow": "The workroom",
+			"heading": "How to dry linen",
+			"lead": "For a softer crease, start while the fabric is still wet.",
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"caption": "The linen shirt with the cuffs rolled.",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Check the label before washing."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "At the line"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Shake the shirt out once before hanging. Smooth the collar, cuffs and hem with your hands."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "At the iron"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "For a crisp finish, press the inside while the cloth is still a little damp. For a softer finish, let it dry on the hanger."
+						}
+					]
+				}
+			],
+			"linkLabel": "See the linen shirt",
+			"link": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"layout": "label"
+		}
+	},
+	"label-least": {
+		"props": {
+			"eyebrow": "The workroom",
+			"heading": "How to dry linen",
+			"lead": "",
+			"image": {
+				"assetId": "@media:alder-shirt-worn",
+				"alt": "The pale blue linen shirt worn with its sleeves rolled, tucked into sand chinos, against an olive green wall"
+			},
+			"caption": "",
+			"body": [],
+			"linkLabel": "See the linen shirt",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/linen-shirt"
+			}
+		},
+		"variants": {
+			"layout": "label"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:pictureShare": 3
+				}
+			}
+		}
+	},
+	"room-link": {
+		"props": {
+			"heading": "A short title for the guide",
+			"lead": "A line under the title that says what it covers.",
+			"image": {
+				"assetId": "@media:form-gap",
+				"alt": "The space between a linen sofa and a low oak coffee table, with room for a person’s knees"
+			},
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A sentence that says what the words below are for."
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "40 cm",
+								"strong": true
+							},
+							{
+								"text": " What it means, in a sentence."
+							}
+						],
+						[
+							{
+								"text": "Two thirds",
+								"strong": true
+							},
+							{
+								"text": " A longer explanation that runs over a line or two, so the row below it starts lower than the one above."
+							}
+						],
+						[
+							{
+								"text": "Behind your shoulder",
+								"strong": true
+							},
+							{
+								"text": " What it means, in a sentence."
+							}
+						]
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "A heading"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A paragraph under the heading, with "
+						},
+						{
+							"text": "a link",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/"
+							}
+						},
+						{
+							"text": "."
+						}
+					]
+				}
+			],
+			"caption": "A useful gap for your knees.",
+			"linkLabel": "Shop the room",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/room"
+			}
+		},
+		"variants": {
+			"layout": "room"
+		}
+	},
+	"plain-terms": {
+		"props": {
+			"image": {
+				"assetId": "@media:alder-behind",
+				"alt": "The olive field overshirt from behind, both arms reaching forward"
+			},
+			"caption": "The back yoke runs from shoulder to shoulder.",
+			"linkLabel": "See the linen shirt",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/linen-shirt"
+			}
+		},
+		"variants": {
+			"layout": "plain"
+		}
+	},
+	"landscape-caption": {
+		"props": {
+			"heading": "A short title for the guide",
+			"lead": "A line under the title that says what it covers.",
+			"image": {
+				"assetId": "@media:ember-station",
+				"alt": "Long raised beds of drying coffee at a washing station among green hills"
+			},
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "An opening sentence about the place, long enough to run over two or three lines of the page at its large size."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "What happens here"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A paragraph about the work, a few sentences long. It says who does it and when."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "What comes of it"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A closing paragraph."
+						}
+					]
+				}
+			],
+			"caption": "The drying beds at the edge of the farm.",
+			"linkLabel": "Shop the harvest",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/harvest"
+			}
+		},
+		"variants": {
+			"layout": "landscape"
+		}
+	},
+	"counter-whole": {
+		"props": {
+			"heading": "A short title for the guide",
+			"lead": "A line under the title that says what it covers.",
+			"image": {
+				"assetId": "@media:ember-bloom",
+				"alt": "Wet coffee grounds blooming in a paper filter, seen from straight above"
+			},
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A sentence about what to have ready."
+						}
+					]
+				},
+				{
+					"type": "ol",
+					"items": [
+						[
+							{
+								"text": "Add "
+							},
+							{
+								"text": "30 g of the first thing",
+								"strong": true
+							},
+							{
+								"text": "."
+							}
+						],
+						[
+							{
+								"text": "Pour in "
+							},
+							{
+								"text": "500 g of the second",
+								"strong": true
+							},
+							{
+								"text": " and wait "
+							},
+							{
+								"text": "four minutes",
+								"strong": true
+							},
+							{
+								"text": "."
+							}
+						]
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "Then"
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "Too strong? Use "
+							},
+							{
+								"text": "less",
+								"strong": true
+							},
+							{
+								"text": "."
+							}
+						]
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A closing sentence."
+						}
+					]
+				}
+			],
+			"wholePicture": true,
+			"caption": "A layer of foam over the grounds.",
+			"linkLabel": "Choose a grind",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/grind"
+			}
+		},
+		"variants": {
+			"layout": "counter"
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "  "
+						}
+					]
+				}
+			],
+			"caption": "Hidden without a photo",
+			"linkLabel": "No destination"
+		},
+		"variants": {
+			"layout": "label"
+		}
+	},
+	"just-notes": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Two details worth checking before you choose a shirt."
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "Yoke",
+								"strong": true
+							},
+							{
+								"text": " The panel running across the top of the back. Check that its ends sit at your shoulders."
+							}
+						],
+						[
+							{
+								"text": "Pleat",
+								"strong": true
+							},
+							{
+								"text": " The fold just below the yoke. Reach forward to see how much extra room it gives you."
+							}
+						]
+					]
+				}
+			]
+		},
+		"variants": {
+			"layout": "room"
+		}
+	},
+	"title-only": {
+		"props": {
+			"heading": "A work shirt in linen",
+			"body": []
+		},
+		"variants": {
+			"layout": "label"
+		}
+	},
+	"counter-words": {
+		"props": {
+			"heading": "Stoffzusammensetzungskennzeichnung",
+			"lead": "A line under the title that says what it covers.",
+			"image": {
+				"assetId": "@media:ember-bloom",
+				"alt": "Wet coffee grounds blooming in a paper filter, seen from straight above"
+			},
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Stoffzusammensetzungskennzeichnung"
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "Stoffzusammensetzungskennzeichnung",
+								"strong": true
+							},
+							{
+								"text": " Stoffzusammensetzungskennzeichnung"
+							}
+						],
+						[
+							{
+								"text": "Stoffzusammensetzungskennzeichnung",
+								"strong": true
+							},
+							{
+								"text": " Stoffzusammensetzungskennzeichnung"
+							}
+						]
+					]
+				}
+			]
+		},
+		"variants": {
+			"layout": "counter"
+		}
+	},
+	"plain-words": {
+		"props": {
+			"heading": "Stoffzusammensetzungskennzeichnung",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Stoffzusammensetzungskennzeichnung"
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "Stoffzusammensetzungskennzeichnung",
+								"strong": true
+							},
+							{
+								"text": " Stoffzusammensetzungskennzeichnung"
+							}
+						],
+						[
+							{
+								"text": "Stoffzusammensetzungskennzeichnung",
+								"strong": true
+							},
+							{
+								"text": " Stoffzusammensetzungskennzeichnung"
+							}
+						]
+					]
+				}
+			]
+		},
+		"variants": {
+			"layout": "plain"
 		}
 	}
 }

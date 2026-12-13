@@ -2,7 +2,7 @@
 	"componentId": "block.audio",
 	"contractVersion": 1,
 	"name": "Compact audio",
-	"description": "One recording in the browser’s own audio player that fills the width it is given, with its title, an artist or subtitle, an optional transcript and an optional download link. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "A recording or a written transcript for a column or a panel. Add a speaker, a title and an optional download for a file in Assets.",
 	"category": "media",
 	"tags": [
 		"audio",
@@ -54,13 +54,14 @@
 			"label": "Transcript",
 			"default": [],
 			"codeForm": "blocks",
-			"description": "What is said in the recording, for visitors who can’t listen or would rather read. It opens under the player."
+			"description": "Add the words of the recording or a description of its sounds. A transcript can stand on its own without an audio file."
 		},
 		"transcriptLabel": {
 			"type": "string",
 			"label": "Transcript button",
 			"default": "Transcript",
-			"maxLength": 60
+			"maxLength": 60,
+			"description": "Clear the label to show the full transcript without a button."
 		},
 		"showDownload": {
 			"type": "boolean",
@@ -72,13 +73,199 @@
 			"type": "string",
 			"label": "Download link",
 			"default": "Download",
-			"maxLength": 60
+			"maxLength": 60,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showDownload",
+						"equals": true
+					}
+				}
+			],
+			"description": "Use a short invitation, such as Download the talk. A blank label hides the link."
+		},
+		"openTranscript": {
+			"type": "boolean",
+			"label": "Start with transcript open",
+			"default": false,
+			"description": "Visitors can still close it."
 		}
 	},
 	"copyFields": [
 		"artist",
 		"transcript"
 	],
+	"shownWhen": {
+		"transcriptLabel": {
+			"has": [
+				"transcript"
+			]
+		},
+		"artist": {
+			"parts": [
+				[
+					"root",
+					"main",
+					"artist"
+				]
+			]
+		},
+		"transcript": {
+			"parts": [
+				[
+					"root",
+					"transcript"
+				]
+			]
+		},
+		"downloadLabel": {
+			"has": [
+				"showDownload",
+				"audio"
+			],
+			"parts": [
+				[
+					"root",
+					"download"
+				]
+			]
+		}
+	},
+	"paint": {
+		"tag": "figure",
+		"classes": [
+			"audio-block"
+		],
+		"part": "root",
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"audio-block__main"
+				],
+				"part": "main",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"audio-block__caption"
+						],
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"audio-block__title"
+								],
+								"part": "title",
+								"text": {
+									"prop": "title"
+								},
+								"rules": {
+									"base": {
+										"textStyle": "text.h3"
+									}
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"audio-block__artist"
+								],
+								"part": "artist",
+								"text": {
+									"prop": "artist"
+								},
+								"rules": {
+									"base": {
+										"fontSize": "var(--so-text-small-size)",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"tag": "details",
+				"classes": [
+					"audio-block__transcript"
+				],
+				"children": [
+					{
+						"tag": "summary",
+						"classes": [
+							"audio-block__summary"
+						],
+						"part": "transcriptLabel",
+						"children": [
+							{
+								"tag": "span",
+								"classes": [
+									"audio-block__label"
+								],
+								"text": {
+									"prop": "transcriptLabel"
+								}
+							}
+						],
+						"rules": {
+							"base": {
+								"textStyle": "text.button"
+							}
+						}
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"audio-block__transcript-text"
+						],
+						"part": "transcript",
+						"text": {
+							"prop": "transcript",
+							"rich": true
+						},
+						"rules": {
+							"base": {
+								"fontSize": "var(--so-text-small-size)"
+							}
+						}
+					}
+				]
+			}
+		],
+		"rules": {
+			"tone-default": {
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-card": {
+				"background": {
+					"token": "color.surface"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		}
+	},
 	"parts": {
 		"root": {
 			"nodeId": "root",

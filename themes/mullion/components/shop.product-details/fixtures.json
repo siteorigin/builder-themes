@@ -3,7 +3,7 @@
 		"props": {
 			"showVendor": true,
 			"optionStyle": "swatches",
-			"buttonLabel": "A button label"
+			"buttonLabel": "Add to bag"
 		}
 	},
 	"dropdowns-and-no-extras": {
@@ -20,21 +20,23 @@
 				{
 					"kind": "text",
 					"tag": "p",
-					"text": "A sentence of your own after the built-in controls, such as how an order is sent."
+					"text": "Unframed prints leave the studio on Wednesdays. Allow an extra fortnight for framing."
 				}
 			]
 		}
 	},
 	"own-gallery": {
 		"variants": {
-			"content": "own-gallery"
+			"content": "own-gallery",
+			"tone": "inverse"
 		},
 		"slots": {
 			"gallery": [
 				{
 					"component": "shop.product-gallery",
 					"variants": {
-						"thumbnails": "beside"
+						"thumbnails": "beside",
+						"fit": "contain"
 					}
 				}
 			]
@@ -63,7 +65,7 @@
 				{
 					"component": "shop.purchase",
 					"props": {
-						"buttonLabel": "A button label"
+						"buttonLabel": "Add print to bag"
 					}
 				}
 			]
@@ -71,10 +73,10 @@
 	},
 	"own-messages": {
 		"props": {
-			"loadingMessage": "A loading message of your own",
-			"emptyMessage": "A message for when nothing is found",
-			"errorMessage": "A message for when the store cannot be reached",
-			"retryLabel": "Try once more",
+			"loadingMessage": "Getting the edition details…",
+			"emptyMessage": "This edition has been withdrawn.",
+			"errorMessage": "The catalogue couldn’t load. Try again in a moment.",
+			"retryLabel": "Retry",
 			"headingLevel": "h2"
 		}
 	},
@@ -82,7 +84,7 @@
 		"props": {
 			"showVendor": true,
 			"optionStyle": "swatches",
-			"buttonLabel": "A button label"
+			"buttonLabel": "Add to bag"
 		},
 		"overrides": {
 			"thumbnails": {
@@ -90,6 +92,214 @@
 					"gap": "24px"
 				}
 			}
+		}
+	},
+	"stacked": {
+		"variants": {
+			"layout": "stacked",
+			"tone": "muted"
+		},
+		"props": {
+			"showVendor": true,
+			"showCompareAt": false,
+			"quantityLabel": "Copies",
+			"buttonLabel": "Add selected print to the basket"
+		}
+	},
+	"edition": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"pictureFit": "contain",
+			"thumbnailPosition": "beside",
+			"pictureShape": "square",
+			"optionStyle": "swatches"
+		}
+	},
+	"sold-out": {
+		"props": {
+			"product": {
+				"kind": "product",
+				"connectionId": "sample-store",
+				"id": "gid://shopify/Product/9003",
+				"handle": "print-3"
+			},
+			"showVendor": true
+		}
+	},
+	"no-gallery": {
+		"variants": {
+			"content": "own-gallery"
+		},
+		"props": {
+			"showVendor": true,
+			"buttonLabel": "Order this edition",
+			"showThumbnails": false
+		}
+	},
+	"missing": {
+		"props": {
+			"product": {
+				"kind": "product",
+				"connectionId": "sample-store",
+				"id": "gid://shopify/Product/9059",
+				"handle": "print-59"
+			},
+			"emptyMessage": "This edition is no longer listed."
+		}
+	},
+	"after-switch": {
+		"variants": {
+			"content": "blocks"
+		},
+		"slots": {
+			"gallery": [
+				{
+					"component": "shop.product-gallery"
+				}
+			],
+			"details": [
+				{
+					"component": "shop.price"
+				},
+				{
+					"component": "shop.variant-selector",
+					"variants": {
+						"presentation": "dropdowns"
+					}
+				},
+				{
+					"component": "shop.purchase",
+					"props": {
+						"buttonLabel": "Add print to bag"
+					}
+				}
+			]
+		},
+		"props": {
+			"showThumbnails": false,
+			"optionStyle": "swatches",
+			"buttonLabel": "Stored label",
+			"showQuantity": false,
+			"showCompareAt": false,
+			"thumbnailPosition": "beside",
+			"pictureShape": "square"
+		}
+	},
+	"own-price": {
+		"variants": {
+			"content": "blocks",
+			"tone": "inverse"
+		},
+		"slots": {
+			"gallery": [
+				{
+					"component": "shop.product-gallery"
+				}
+			],
+			"details": [
+				{
+					"component": "shop.price",
+					"variants": {
+						"size": "compact"
+					}
+				},
+				{
+					"component": "shop.variant-selector",
+					"variants": {
+						"presentation": "dropdowns"
+					}
+				},
+				{
+					"component": "shop.purchase",
+					"props": {
+						"buttonLabel": "Add print to bag"
+					},
+					"variants": {
+						"layout": "stacked"
+					}
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"quantityLabel": "عدد النسخ",
+			"buttonLabel": "إضافة إلى السلة",
+			"pictureShape": "landscape",
+			"thumbnailPosition": "beside"
+		}
+	},
+	"thin-gallery": {
+		"props": {
+			"thumbnailPosition": "beside",
+			"pictureFit": "contain"
+		},
+		"overrides": {
+			"columns": {
+				"base": {
+					"var:galleryShare": 4
+				}
+			}
+		}
+	},
+	"wide-gallery": {
+		"props": {
+			"showVendor": true,
+			"optionStyle": "dropdowns"
+		},
+		"overrides": {
+			"columns": {
+				"base": {
+					"var:galleryShare": 8
+				}
+			}
+		}
+	},
+	"narrow": {
+		"props": {
+			"showVendor": true,
+			"pictureShape": "square",
+			"buttonLabel": "Add this edition to the basket"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "18rem"
+				}
+			}
+		}
+	},
+	"before-opening": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"storeNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Prints return in March. In the meantime, "
+						},
+						{
+							"text": "write to the studio",
+							"link": {
+								"type": "email",
+								"target": "studio@example.com"
+							}
+						},
+						{
+							"text": " for a list of editions."
+						}
+					]
+				}
+			]
 		}
 	}
 }

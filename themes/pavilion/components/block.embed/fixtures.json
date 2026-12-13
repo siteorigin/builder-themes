@@ -1,51 +1,116 @@
 {
 	"idle-plain": {
 		"props": {
-			"url": "https://calendar.example.com/open-hands/visit",
-			"title": "Book a visit",
-			"caption": "Pick a time that suits you; the calendar belongs to our scheduling provider.",
-			"size": "4:3"
+			"url": "https://calendar.example.org/open-hands/visit",
+			"title": "Book a visit to Millbrook Community Hall",
+			"caption": "If you can’t find a time that works, call the hall on +1 555 0134."
 		}
 	},
 	"card": {
+		"props": {
+			"url": "https://calendar.example.org/open-hands/visit",
+			"title": "Book a visit to Millbrook Community Hall",
+			"caption": "If you can’t find a time that works, call the hall on +1 555 0134.",
+			"size": "4:3"
+		},
 		"variants": {
 			"tone": "card"
-		},
-		"props": {
-			"url": "https://calendar.example.com/open-hands/visit",
-			"title": "Book a visit",
-			"caption": "Pick a time that suits you.",
-			"size": "16:9"
 		}
 	},
 	"dark": {
+		"props": {
+			"url": "https://calendar.example.org/open-hands/visit",
+			"title": "Book a visit to Millbrook Community Hall",
+			"caption": "If you can’t find a time that works, call the hall on +1 555 0134."
+		},
 		"variants": {
 			"tone": "inverse"
-		},
+		}
+	},
+	"fixed-height": {
 		"props": {
-			"url": "https://forms.example.com/signup",
-			"title": "Newsletter sign-up",
+			"url": "https://calendar.example.org/open-hands/visit",
+			"title": "Book a visit to Millbrook Community Hall",
+			"caption": "If you can’t find a time that works, call the hall on +1 555 0134.",
 			"size": "fixed",
-			"height": 320,
-			"caption": "Loaded from our form provider."
+			"height": 640
+		}
+	},
+	"compact-player": {
+		"props": {
+			"url": "https://radio.example.org/episodes/15",
+			"title": "Notes from the garden",
+			"caption": "Episode 15 · Sowing in trays",
+			"size": "fixed",
+			"height": 152
+		}
+	},
+	"square": {
+		"props": {
+			"url": "https://calendar.example.org/open-hands/visit",
+			"title": "Book a visit to Millbrook Community Hall",
+			"caption": "If you can’t find a time that works, call the hall on +1 555 0134.",
+			"size": "1:1"
+		}
+	},
+	"no-title": {
+		"props": {
+			"url": "https://example.org/"
+		}
+	},
+	"load-at-once": {
+		"props": {
+			"url": "https://example.org/",
+			"title": "Example Domain",
+			"clickToLoad": false,
+			"size": "4:3"
+		}
+	},
+	"no-address": {
+		"props": {
+			"title": "Book a visit to Millbrook Community Hall",
+			"caption": "If you can’t find a time that works, call the hall on +1 555 0134."
+		}
+	},
+	"rtl": {
+		"props": {
+			"url": "https://calendar.example.org/open-hands/visit",
+			"title": "احجز زيارة إلى القاعة",
+			"caption": "يمكنك اصطحاب صديق."
+		},
+		"variants": {
+			"tone": "inverse"
 		}
 	},
 	"long-copy": {
+		"props": {
+			"url": "https://calendar.example.org/open-hands/visit",
+			"title": "A guided tour for new volunteers and families who want to find out about the different ways to take part in our shared meals, repair workshops and Saturday garden sessions",
+			"caption": "If you can’t find a time that works, call the hall on +1 555 0134.",
+			"size": "fixed",
+			"height": 100
+		},
+		"variants": {
+			"tone": "card"
+		}
+	},
+	"every-control": {
+		"props": {
+			"url": "https://calendar.example.org/open-hands/visit",
+			"title": "Book a visit to Millbrook Community Hall",
+			"caption": "If you can’t find a time that works, call the hall on +1 555 0134.",
+			"size": "fixed",
+			"height": 660
+		},
 		"variants": {
 			"tone": "card"
 		},
-		"props": {
-			"url": "https://calendar.example.com/a/very/long/path/to/an/embedded/booking/calendar/page",
-			"title": "A much longer title that runs over two or three lines on a phone, to show how the frame holds it without cutting a word",
-			"caption": "A longer passage that runs to three or four sentences, to show how the block holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
-			"size": "fixed",
-			"height": 240
-		}
-	},
-	"empty-in-edit": {
-		"props": {
-			"title": "No address yet",
-			"caption": "A caption that says what the content is."
+		"overrides": {
+			"frame": {
+				"base": {
+					"maxWidth": "32rem"
+				}
+			}
 		}
 	}
 }

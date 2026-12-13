@@ -300,7 +300,8 @@
 					"required": true,
 					"placeholder": ""
 				}
-			]
+			],
+			"privacyNotice": []
 		}
 	},
 	"two-fields-one-name": {
@@ -381,7 +382,8 @@
 					"required": true,
 					"placeholder": ""
 				}
-			]
+			],
+			"privacyNotice": []
 		}
 	},
 	"narrow-intro": {
@@ -1080,32 +1082,32 @@
 					"hint": "Choose one. Questions marked * need an answer.",
 					"options": [
 						{
-							"id": "choice-1",
+							"id": "garden-design",
 							"label": "Garden design",
 							"value": "Garden design"
 						},
 						{
-							"id": "choice-2",
+							"id": "garden-patio",
 							"label": "Patio, wall or paving",
 							"value": "Patio, wall or paving"
 						},
 						{
-							"id": "choice-3",
+							"id": "garden-lawn",
 							"label": "Lawn and planting",
 							"value": "Lawn and planting"
 						},
 						{
-							"id": "choice-4",
+							"id": "garden-maintenance",
 							"label": "Regular maintenance",
 							"value": "Regular maintenance"
 						},
 						{
-							"id": "choice-5",
+							"id": "garden-seasonal",
 							"label": "Seasonal clear-up",
 							"value": "Seasonal clear-up"
 						},
 						{
-							"id": "choice-6",
+							"id": "garden-other",
 							"label": "Not sure yet",
 							"value": "Not sure yet"
 						}
@@ -1630,27 +1632,27 @@
 					"placeholder": "",
 					"options": [
 						{
-							"id": "o0",
+							"id": "clean-once",
 							"label": "One-off",
 							"value": "One-off"
 						},
 						{
-							"id": "o1",
+							"id": "clean-weekly",
 							"label": "Every week",
 							"value": "Every week"
 						},
 						{
-							"id": "o2",
+							"id": "clean-fortnightly",
 							"label": "Every two weeks",
 							"value": "Every two weeks"
 						},
 						{
-							"id": "o3",
+							"id": "clean-monthly",
 							"label": "Every month",
 							"value": "Every month"
 						},
 						{
-							"id": "o4",
+							"id": "clean-other",
 							"label": "Not sure yet",
 							"value": "Not sure yet"
 						}
@@ -1830,27 +1832,27 @@
 					"placeholder": "",
 					"options": [
 						{
-							"id": "o0",
+							"id": "clean-once",
 							"label": "One-off",
 							"value": "One-off"
 						},
 						{
-							"id": "o1",
+							"id": "clean-weekly",
 							"label": "Every week",
 							"value": "Every week"
 						},
 						{
-							"id": "o2",
+							"id": "clean-fortnightly",
 							"label": "Every two weeks",
 							"value": "Every two weeks"
 						},
 						{
-							"id": "o3",
+							"id": "clean-monthly",
 							"label": "Every month",
 							"value": "Every month"
 						},
 						{
-							"id": "o4",
+							"id": "clean-other",
 							"label": "Not sure yet",
 							"value": "Not sure yet"
 						}
@@ -1942,27 +1944,27 @@
 					"placeholder": "",
 					"options": [
 						{
-							"id": "o0",
+							"id": "clean-once",
 							"label": "One-off",
 							"value": "One-off"
 						},
 						{
-							"id": "o1",
+							"id": "clean-weekly",
 							"label": "Every week",
 							"value": "Every week"
 						},
 						{
-							"id": "o2",
+							"id": "clean-fortnightly",
 							"label": "Every two weeks",
 							"value": "Every two weeks"
 						},
 						{
-							"id": "o3",
+							"id": "clean-monthly",
 							"label": "Every month",
 							"value": "Every month"
 						},
 						{
-							"id": "o4",
+							"id": "clean-other",
 							"label": "Not sure yet",
 							"value": "Not sure yet"
 						}
@@ -2054,22 +2056,22 @@
 					"placeholder": "",
 					"options": [
 						{
-							"id": "o0",
+							"id": "dog-small",
 							"label": "Small, up to about 10 kg",
 							"value": "Small, up to about 10 kg"
 						},
 						{
-							"id": "o1",
+							"id": "dog-medium",
 							"label": "Medium, about 10 to 25 kg",
 							"value": "Medium, about 10 to 25 kg"
 						},
 						{
-							"id": "o2",
+							"id": "dog-large",
 							"label": "Large, over about 25 kg",
 							"value": "Large, over about 25 kg"
 						},
 						{
-							"id": "o3",
+							"id": "dog-unsure",
 							"label": "Not sure",
 							"value": "Not sure"
 						}
@@ -2154,22 +2156,22 @@
 					"placeholder": "",
 					"options": [
 						{
-							"id": "o0",
+							"id": "dog-small",
 							"label": "Small, up to about 10 kg",
 							"value": "Small, up to about 10 kg"
 						},
 						{
-							"id": "o1",
+							"id": "dog-medium",
 							"label": "Medium, about 10 to 25 kg",
 							"value": "Medium, about 10 to 25 kg"
 						},
 						{
-							"id": "o2",
+							"id": "dog-large",
 							"label": "Large, over about 25 kg",
 							"value": "Large, over about 25 kg"
 						},
 						{
-							"id": "o3",
+							"id": "dog-unsure",
 							"label": "Not sure",
 							"value": "Not sure"
 						},
@@ -2264,22 +2266,22 @@
 					"placeholder": "",
 					"options": [
 						{
-							"id": "o0",
+							"id": "dog-small",
 							"label": "Small, up to about 10 kg",
 							"value": "Small, up to about 10 kg"
 						},
 						{
-							"id": "o1",
+							"id": "dog-medium",
 							"label": "Medium, about 10 to 25 kg",
 							"value": "Medium, about 10 to 25 kg"
 						},
 						{
-							"id": "o2",
+							"id": "dog-large",
 							"label": "Large, over about 25 kg",
 							"value": "Large, over about 25 kg"
 						},
 						{
-							"id": "o3",
+							"id": "dog-unsure",
 							"label": "Not sure",
 							"value": "Not sure"
 						}
@@ -2371,22 +2373,22 @@
 					"placeholder": "",
 					"options": [
 						{
-							"id": "o0",
+							"id": "dog-small",
 							"label": "Small, up to about 10 kg",
 							"value": "Small, up to about 10 kg"
 						},
 						{
-							"id": "o1",
+							"id": "dog-medium",
 							"label": "Medium, about 10 to 25 kg",
 							"value": "Medium, about 10 to 25 kg"
 						},
 						{
-							"id": "o2",
+							"id": "dog-large",
 							"label": "Large, over about 25 kg",
 							"value": "Large, over about 25 kg"
 						},
 						{
-							"id": "o3",
+							"id": "dog-unsure",
 							"label": "Not sure",
 							"value": "Not sure"
 						}
@@ -2479,32 +2481,32 @@
 					"hint": "Choose one. Questions marked * need an answer.",
 					"options": [
 						{
-							"id": "choice-1",
+							"id": "garden-design",
 							"label": "Garden design",
 							"value": "Garden design"
 						},
 						{
-							"id": "choice-2",
+							"id": "garden-patio",
 							"label": "Patio, retaining wall or replacement paving",
 							"value": "Patio, wall or paving"
 						},
 						{
-							"id": "choice-3",
+							"id": "garden-lawn",
 							"label": "Lawn and planting",
 							"value": "Lawn and planting"
 						},
 						{
-							"id": "choice-4",
+							"id": "garden-maintenance",
 							"label": "Regular maintenance",
 							"value": "Regular maintenance"
 						},
 						{
-							"id": "choice-5",
+							"id": "garden-seasonal",
 							"label": "Seasonal clear-up",
 							"value": "Seasonal clear-up"
 						},
 						{
-							"id": "choice-6",
+							"id": "garden-other",
 							"label": "Not sure yet",
 							"value": "Not sure yet"
 						}
@@ -2566,32 +2568,32 @@
 					"hint": "Choose one. Questions marked * need an answer.",
 					"options": [
 						{
-							"id": "choice-1",
+							"id": "garden-design",
 							"label": "Garden design",
 							"value": "Garden design"
 						},
 						{
-							"id": "choice-2",
+							"id": "garden-patio",
 							"label": "Patio, retaining wall or replacement paving",
 							"value": "Patio, wall or paving"
 						},
 						{
-							"id": "choice-3",
+							"id": "garden-lawn",
 							"label": "Lawn and planting",
 							"value": "Lawn and planting"
 						},
 						{
-							"id": "choice-4",
+							"id": "garden-maintenance",
 							"label": "Regular maintenance",
 							"value": "Regular maintenance"
 						},
 						{
-							"id": "choice-5",
+							"id": "garden-seasonal",
 							"label": "Seasonal clear-up",
 							"value": "Seasonal clear-up"
 						},
 						{
-							"id": "choice-6",
+							"id": "garden-other",
 							"label": "Not sure yet",
 							"value": "Not sure yet"
 						}
@@ -2632,6 +2634,1692 @@
 					"var:planShare": 9
 				}
 			}
+		}
+	},
+	"drawing-reordered": {
+		"description": "Moved the first answer to the end and the third to the start. Each answer keeps its illustration.",
+		"props": {
+			"fields": [
+				{
+					"id": "project",
+					"label": "Project type",
+					"name": "project-type",
+					"type": "choice",
+					"required": true,
+					"hint": "Choose one. Questions marked * need an answer.",
+					"options": [
+						{
+							"id": "type-kitchen",
+							"label": "Kitchen renovation",
+							"value": "kitchen"
+						},
+						{
+							"id": "type-loft",
+							"label": "Loft conversion",
+							"value": "loft"
+						},
+						{
+							"id": "type-bathroom",
+							"label": "Bathroom renovation",
+							"value": "bathroom"
+						},
+						{
+							"id": "type-refurb",
+							"label": "General refurbishment",
+							"value": "refurbishment"
+						},
+						{
+							"id": "type-other",
+							"label": "Something else",
+							"value": "other"
+						},
+						{
+							"id": "type-extension",
+							"label": "House extension",
+							"value": "extension"
+						}
+					]
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample",
+			"heading": "Choose one",
+			"lead": ""
+		},
+		"variants": {
+			"frame": "drawing",
+			"tone": "muted"
+		}
+	},
+	"plan-reordered": {
+		"description": "Moved the first answer to the end and the third to the start. Each answer keeps its illustration.",
+		"props": {
+			"fields": [
+				{
+					"id": "service",
+					"label": "What does the garden need?",
+					"name": "service",
+					"type": "choice",
+					"required": true,
+					"hint": "Choose one. Questions marked * need an answer.",
+					"options": [
+						{
+							"id": "garden-lawn",
+							"label": "Lawn and planting",
+							"value": "Lawn and planting"
+						},
+						{
+							"id": "garden-patio",
+							"label": "Patio, wall or paving",
+							"value": "Patio, wall or paving"
+						},
+						{
+							"id": "garden-maintenance",
+							"label": "Regular maintenance",
+							"value": "Regular maintenance"
+						},
+						{
+							"id": "garden-seasonal",
+							"label": "Seasonal clear-up",
+							"value": "Seasonal clear-up"
+						},
+						{
+							"id": "garden-other",
+							"label": "Not sure yet",
+							"value": "Not sure yet"
+						},
+						{
+							"id": "garden-design",
+							"label": "Garden design",
+							"value": "Garden design"
+						}
+					]
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample",
+			"heading": "Choose one",
+			"lead": ""
+		},
+		"variants": {
+			"frame": "plan"
+		}
+	},
+	"rota-reordered": {
+		"description": "Moved the first answer to the end and the third to the start. Each answer keeps its illustration.",
+		"props": {
+			"fields": [
+				{
+					"id": "item-1",
+					"label": "How often?",
+					"name": "choice",
+					"type": "choice",
+					"required": true,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "clean-fortnightly",
+							"label": "Every two weeks",
+							"value": "Every two weeks"
+						},
+						{
+							"id": "clean-weekly",
+							"label": "Every week",
+							"value": "Every week"
+						},
+						{
+							"id": "clean-monthly",
+							"label": "Every month",
+							"value": "Every month"
+						},
+						{
+							"id": "clean-other",
+							"label": "Not sure yet",
+							"value": "Not sure yet"
+						},
+						{
+							"id": "clean-once",
+							"label": "One-off",
+							"value": "One-off"
+						}
+					],
+					"hint": "Choose one. Questions marked * need an answer."
+				}
+			],
+			"endpoint": "https://forms.example.com/send",
+			"heading": "Choose one",
+			"lead": ""
+		},
+		"variants": {
+			"tone": "brand",
+			"frame": "rota"
+		}
+	},
+	"dogs-reordered": {
+		"description": "Moved the first answer to the end and the third to the start. Each answer keeps its illustration.",
+		"props": {
+			"fields": [
+				{
+					"id": "item-1",
+					"label": "How big is your dog?",
+					"name": "choice",
+					"type": "choice",
+					"required": true,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "dog-large",
+							"label": "Large, over about 25 kg",
+							"value": "Large, over about 25 kg"
+						},
+						{
+							"id": "dog-medium",
+							"label": "Medium, about 10 to 25 kg",
+							"value": "Medium, about 10 to 25 kg"
+						},
+						{
+							"id": "dog-unsure",
+							"label": "Not sure",
+							"value": "Not sure"
+						},
+						{
+							"id": "dog-small",
+							"label": "Small, up to about 10 kg",
+							"value": "Small, up to about 10 kg"
+						}
+					],
+					"hint": "Choose one. Questions marked * need an answer."
+				}
+			],
+			"endpoint": "https://forms.example.com/send",
+			"heading": "Choose one",
+			"lead": ""
+		},
+		"variants": {
+			"tone": "brand",
+			"frame": "dogs"
+		}
+	},
+	"custom-house": {
+		"props": {
+			"houseAnswers": "order",
+			"fields": [
+				{
+					"id": "field1",
+					"type": "choice",
+					"label": "Which room?",
+					"name": "work",
+					"required": true,
+					"options": [
+						{
+							"id": "a0",
+							"label": "Rear addition",
+							"value": "Rear addition"
+						},
+						{
+							"id": "a1",
+							"label": "Roof space",
+							"value": "Roof space"
+						},
+						{
+							"id": "a2",
+							"label": "Kitchen",
+							"value": "Kitchen"
+						},
+						{
+							"id": "a3",
+							"label": "Bathroom",
+							"value": "Bathroom"
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"frame": "drawing",
+			"tone": "muted"
+		}
+	},
+	"custom-garden": {
+		"props": {
+			"gardenAnswers": "order",
+			"fields": [
+				{
+					"id": "field1",
+					"type": "choice",
+					"label": "Job type",
+					"name": "work",
+					"required": true,
+					"options": [
+						{
+							"id": "a0",
+							"label": "Design",
+							"value": "Design"
+						},
+						{
+							"id": "a1",
+							"label": "Paving",
+							"value": "Paving"
+						},
+						{
+							"id": "a2",
+							"label": "Planting",
+							"value": "Planting"
+						},
+						{
+							"id": "a3",
+							"label": "Hedges",
+							"value": "Hedges"
+						},
+						{
+							"id": "a4",
+							"label": "Trees",
+							"value": "Trees"
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"frame": "plan",
+			"tone": "brand"
+		}
+	},
+	"dogs-plain": {
+		"props": {
+			"dogAnswers": "off",
+			"fields": [
+				{
+					"id": "item-1",
+					"label": "How big is your dog?",
+					"name": "choice",
+					"type": "choice",
+					"required": true,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "dog-small",
+							"label": "Small, up to about 10 kg",
+							"value": "Small, up to about 10 kg"
+						},
+						{
+							"id": "dog-medium",
+							"label": "Medium, about 10 to 25 kg",
+							"value": "Medium, about 10 to 25 kg"
+						},
+						{
+							"id": "dog-large",
+							"label": "Large, over about 25 kg",
+							"value": "Large, over about 25 kg"
+						},
+						{
+							"id": "dog-unsure",
+							"label": "Not sure",
+							"value": "Not sure"
+						}
+					],
+					"hint": "Choose one. Questions marked * need an answer."
+				}
+			]
+		},
+		"variants": {
+			"frame": "dogs",
+			"tone": "muted"
+		}
+	},
+	"custom-size": {
+		"props": {
+			"dogAnswers": "order",
+			"fields": [
+				{
+					"id": "field1",
+					"type": "choice",
+					"name": "size",
+					"label": "Choose a size",
+					"options": [
+						{
+							"id": "a0",
+							"label": "Under 8 kg",
+							"value": "Under 8 kg"
+						},
+						{
+							"id": "a1",
+							"label": "8–20 kg",
+							"value": "8–20 kg"
+						},
+						{
+							"id": "a2",
+							"label": "Over 20 kg",
+							"value": "Over 20 kg"
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"frame": "dogs",
+			"tone": "inverse"
+		}
+	},
+	"custom-rota": {
+		"props": {
+			"rotaAnswers": "order",
+			"fields": [
+				{
+					"id": "field1",
+					"type": "choice",
+					"name": "frequency",
+					"label": "Visits",
+					"options": [
+						{
+							"id": "a0",
+							"label": "Once",
+							"value": "Once"
+						},
+						{
+							"id": "a1",
+							"label": "Weekly",
+							"value": "Weekly"
+						},
+						{
+							"id": "a2",
+							"label": "Fortnightly",
+							"value": "Fortnightly"
+						},
+						{
+							"id": "a3",
+							"label": "Monthly",
+							"value": "Monthly"
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"frame": "rota",
+			"tone": "default"
+		}
+	},
+	"netlify": {
+		"props": {
+			"provider": "netlify",
+			"formName": "repair-enquiries",
+			"fields": [
+				{
+					"id": "item-1",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-2",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-3",
+					"label": "Phone",
+					"name": "phone",
+					"type": "tel",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"id": "item-4",
+					"label": "Message",
+					"name": "message",
+					"type": "textarea",
+					"required": true,
+					"placeholder": ""
+				}
+			],
+			"successMessage": "Thank you. We have your details."
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"service-setup": {
+		"props": {
+			"provider": "web3forms",
+			"fallbackLabel": "Call (555) 010-0142",
+			"fallbackLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"full-form": {
+		"props": {
+			"eyebrow": "Booking enquiries",
+			"heading": "Tell us what needs fixing",
+			"lead": "Include your suburb and a number where we can reach you.",
+			"fallbackLabel": "Call (555) 010-0142",
+			"fallbackLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We use these details to arrange a call or a visit. Leave out payment details and access codes."
+						}
+					]
+				}
+			],
+			"headingLevel": "h1",
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{
+					"id": "item-1",
+					"name": "field-1",
+					"label": "Which job describes the work you need?",
+					"type": "choice",
+					"placeholder": "",
+					"required": true,
+					"options": [
+						{
+							"id": "o0",
+							"label": "A leak in a kitchen, bathroom or outside tap",
+							"value": "v0"
+						},
+						{
+							"id": "o1",
+							"label": "Replacing a fitting with one you supply",
+							"value": "v1"
+						},
+						{
+							"id": "o2",
+							"label": "Repairs to pipework inside a wall or ceiling",
+							"value": "v2"
+						},
+						{
+							"id": "o3",
+							"label": "A new bathroom and hot water cylinder",
+							"value": "v3"
+						},
+						{
+							"id": "o4",
+							"label": "A boiler and all the radiators in a three-storey home",
+							"value": "v4"
+						},
+						{
+							"id": "o5",
+							"label": "A new kitchen",
+							"value": "v5"
+						},
+						{
+							"id": "o6",
+							"label": "A routine visit",
+							"value": "v6"
+						},
+						{
+							"id": "o7",
+							"label": "Checking a noisy pump",
+							"value": "v7"
+						},
+						{
+							"id": "o8",
+							"label": "An inspection after a home purchase",
+							"value": "v8"
+						},
+						{
+							"id": "o9",
+							"label": "A replacement part",
+							"value": "v9"
+						},
+						{
+							"id": "o10",
+							"label": "A water tank",
+							"value": "v10"
+						},
+						{
+							"id": "o11",
+							"label": "I am not sure",
+							"value": "v11"
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"name": "field-2",
+					"label": "Describe the problem and when you first noticed it.",
+					"type": "textarea",
+					"placeholder": "",
+					"required": true,
+					"hint": "Please leave out any access codes and payment details."
+				},
+				{
+					"id": "item-3",
+					"name": "field-3",
+					"label": "Supporting photos (optional)",
+					"type": "file",
+					"placeholder": "",
+					"required": false,
+					"accept": "image/*"
+				},
+				{
+					"id": "item-4",
+					"name": "field-4",
+					"label": "How many rooms?",
+					"type": "number",
+					"placeholder": "",
+					"required": true,
+					"minNumber": "1",
+					"maxNumber": "16"
+				},
+				{
+					"id": "item-5",
+					"name": "field-5",
+					"label": "Which day is best?",
+					"type": "date",
+					"placeholder": "",
+					"required": true,
+					"minDate": "today"
+				},
+				{
+					"id": "item-6",
+					"name": "field-6",
+					"label": "Time to call",
+					"type": "time",
+					"placeholder": "",
+					"required": true
+				},
+				{
+					"id": "item-7",
+					"name": "field-7",
+					"label": "Link to a plan or photograph",
+					"type": "url",
+					"placeholder": "",
+					"required": false
+				},
+				{
+					"id": "item-8",
+					"name": "field-8",
+					"label": "Who can authorise the work?",
+					"type": "select",
+					"placeholder": "",
+					"required": true,
+					"options": [
+						{
+							"id": "o0",
+							"label": "Owner",
+							"value": "v0"
+						},
+						{
+							"id": "o1",
+							"label": "Agent",
+							"value": "v1"
+						},
+						{
+							"id": "o2",
+							"label": "Tenant",
+							"value": "v2"
+						}
+					]
+				},
+				{
+					"id": "item-9",
+					"name": "field-9",
+					"label": "First line of the address",
+					"type": "text",
+					"placeholder": "",
+					"required": true
+				},
+				{
+					"id": "item-10",
+					"name": "name",
+					"label": "Name",
+					"type": "text",
+					"placeholder": "",
+					"required": true
+				},
+				{
+					"id": "item-11",
+					"name": "field-11",
+					"label": "Phone",
+					"type": "tel",
+					"placeholder": "",
+					"required": true
+				},
+				{
+					"id": "item-12",
+					"name": "field-12",
+					"label": "Email",
+					"type": "email",
+					"placeholder": "",
+					"required": true
+				}
+			],
+			"submitLabel": "Send a repair request to the workshop"
+		},
+		"variants": {
+			"frame": "control",
+			"tone": "default"
+		}
+	},
+	"dial-no-choice": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"fallbackLabel": "Call (555) 010-0142",
+			"fallbackLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We use these details to arrange a call or a visit. Leave out payment details and access codes."
+						}
+					]
+				}
+			],
+			"headingLevel": "h1",
+			"fields": [
+				{
+					"id": "item-4",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-5",
+					"label": "Phone",
+					"name": "phone",
+					"type": "tel",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-6",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": false,
+					"placeholder": "",
+					"hint": "Optional"
+				}
+			]
+		},
+		"variants": {
+			"frame": "control",
+			"tone": "muted"
+		}
+	},
+	"one-valve": {
+		"props": {
+			"eyebrow": "Booking enquiries",
+			"heading": "Tell us what needs fixing",
+			"lead": "Include your suburb and a number where we can reach you.",
+			"fallbackLabel": "Call (555) 010-0142",
+			"fallbackLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We use these details to arrange a call or a visit. Leave out payment details and access codes."
+						}
+					]
+				}
+			],
+			"headingLevel": "h1",
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{
+					"id": "item-1",
+					"label": "Type of job",
+					"name": "job",
+					"type": "choice",
+					"required": true,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "o0",
+							"label": "A leak in a kitchen, bathroom or outside tap",
+							"value": "v0"
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"frame": "valves",
+			"tone": "brand"
+		}
+	},
+	"other-question-first": {
+		"props": {
+			"fields": [
+				{
+					"id": "different",
+					"name": "field-1",
+					"label": "Which job describes the work you need?",
+					"type": "choice",
+					"placeholder": "",
+					"required": true,
+					"options": [
+						{
+							"id": "o0",
+							"label": "A leak in a kitchen, bathroom or outside tap",
+							"value": "v0"
+						},
+						{
+							"id": "o1",
+							"label": "Replacing a fitting with one you supply",
+							"value": "v1"
+						},
+						{
+							"id": "o2",
+							"label": "Repairs to pipework inside a wall or ceiling",
+							"value": "v2"
+						},
+						{
+							"id": "o3",
+							"label": "A new bathroom and hot water cylinder",
+							"value": "v3"
+						},
+						{
+							"id": "o4",
+							"label": "A boiler and all the radiators in a three-storey home",
+							"value": "v4"
+						},
+						{
+							"id": "o5",
+							"label": "A new kitchen",
+							"value": "v5"
+						},
+						{
+							"id": "o6",
+							"label": "A routine visit",
+							"value": "v6"
+						},
+						{
+							"id": "o7",
+							"label": "Checking a noisy pump",
+							"value": "v7"
+						},
+						{
+							"id": "o8",
+							"label": "An inspection after a home purchase",
+							"value": "v8"
+						},
+						{
+							"id": "o9",
+							"label": "A replacement part",
+							"value": "v9"
+						},
+						{
+							"id": "o10",
+							"label": "A water tank",
+							"value": "v10"
+						},
+						{
+							"id": "o11",
+							"label": "I am not sure",
+							"value": "v11"
+						}
+					]
+				},
+				{
+					"id": "service",
+					"label": "What does the garden need?",
+					"name": "service",
+					"type": "choice",
+					"required": true,
+					"hint": "Choose one. Questions marked * need an answer.",
+					"options": [
+						{
+							"id": "garden-design",
+							"label": "Garden design",
+							"value": "Garden design"
+						},
+						{
+							"id": "garden-patio",
+							"label": "Patio, wall or paving",
+							"value": "Patio, wall or paving"
+						},
+						{
+							"id": "garden-lawn",
+							"label": "Lawn and planting",
+							"value": "Lawn and planting"
+						},
+						{
+							"id": "garden-maintenance",
+							"label": "Regular maintenance",
+							"value": "Regular maintenance"
+						},
+						{
+							"id": "garden-seasonal",
+							"label": "Seasonal clear-up",
+							"value": "Seasonal clear-up"
+						},
+						{
+							"id": "garden-other",
+							"label": "Not sure yet",
+							"value": "Not sure yet"
+						}
+					]
+				},
+				{
+					"id": "item-4",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-5",
+					"label": "Phone",
+					"name": "phone",
+					"type": "tel",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-6",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": false,
+					"placeholder": "",
+					"hint": "Optional"
+				}
+			],
+			"fallbackLabel": "Call (555) 010-0142",
+			"fallbackLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			}
+		},
+		"variants": {
+			"frame": "plan",
+			"tone": "brand"
+		}
+	},
+	"right-to-left-valves": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "زيارة منزلية",
+			"heading": "طلب موعد",
+			"headingLevel": "h1",
+			"lead": "سنستخدم التفاصيل لترتيب موعد غير مؤكد.",
+			"fields": [
+				{
+					"id": "item-1",
+					"name": "field-1",
+					"label": "ما نوع العمل الذي تحتاجه؟",
+					"type": "choice",
+					"placeholder": "",
+					"required": true,
+					"options": [
+						{
+							"id": "o0",
+							"label": "إصلاح تسرب في المطبخ",
+							"value": "v0"
+						},
+						{
+							"id": "o1",
+							"label": "استبدال وصلة قديمة في الحمام",
+							"value": "v1"
+						},
+						{
+							"id": "o2",
+							"label": "تركيب صنبور جديد",
+							"value": "v2"
+						},
+						{
+							"id": "o3",
+							"label": "فحص أنابيب المياه في المنزل",
+							"value": "v3"
+						},
+						{
+							"id": "o4",
+							"label": "غير ذلك",
+							"value": "v4"
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"name": "field-2",
+					"label": "أخبرنا عن المشكلة",
+					"type": "textarea",
+					"placeholder": "",
+					"required": true
+				},
+				{
+					"id": "item-3",
+					"name": "name",
+					"label": "الاسم",
+					"type": "text",
+					"placeholder": "",
+					"required": true
+				},
+				{
+					"id": "item-4",
+					"name": "field-4",
+					"label": "الهاتف",
+					"type": "tel",
+					"placeholder": "",
+					"required": true
+				},
+				{
+					"id": "item-5",
+					"name": "field-5",
+					"label": "البريد الإلكتروني",
+					"type": "email",
+					"placeholder": "",
+					"required": true
+				}
+			],
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "نستخدم المعلومات للرد على طلبك وترتيب الزيارة."
+						}
+					]
+				}
+			],
+			"fallbackLabel": "اتصل بنا",
+			"fallbackLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"submitLabel": "إرسال الطلب"
+		},
+		"variants": {
+			"frame": "valves",
+			"tone": "inverse"
+		}
+	},
+	"alternative": {
+		"props": {
+			"eyebrow": "Booking enquiries",
+			"heading": "Tell us what needs fixing",
+			"lead": "Include your suburb and a number where we can reach you.",
+			"fallbackLabel": "Call (555) 010-0142",
+			"fallbackLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We use these details to arrange a call or a visit. Leave out payment details and access codes."
+						}
+					]
+				}
+			],
+			"headingLevel": "h1",
+			"fields": [
+				{
+					"id": "item-4",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-5",
+					"label": "Phone",
+					"name": "phone",
+					"type": "tel",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-6",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": false,
+					"placeholder": "",
+					"hint": "Optional"
+				}
+			]
+		},
+		"variants": {
+			"frame": "sheet",
+			"tone": "brand"
+		}
+	},
+	"hidden-first": {
+		"props": {
+			"fallbackLabel": "Call (555) 010-0142",
+			"fallbackLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"fields": [
+				{
+					"id": "ref",
+					"name": "source",
+					"type": "hidden",
+					"label": "Sent from",
+					"value": ""
+				},
+				{
+					"id": "item-1",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-2",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-3",
+					"label": "Phone",
+					"name": "phone",
+					"type": "tel",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"id": "item-4",
+					"label": "Message",
+					"name": "message",
+					"type": "textarea",
+					"required": true,
+					"placeholder": ""
+				}
+			]
+		},
+		"variants": {
+			"frame": "open",
+			"tone": "muted"
+		}
+	},
+	"no-fallback": {
+		"props": {
+			"fallbackLabel": "Call us",
+			"fallbackLink": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"frame": "open",
+			"tone": "brand"
+		}
+	},
+	"plain-title": {
+		"props": {
+			"heading": "Request a plumbing visit",
+			"headingLevel": "h1",
+			"fallbackLabel": "Call (555) 010-0142",
+			"fallbackLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			}
+		},
+		"variants": {
+			"frame": "open"
+		}
+	},
+	"sheet-title": {
+		"props": {
+			"heading": "Tell us about a job for your kitchen, bathroom or utility room",
+			"headingLevel": "h1",
+			"fallbackLabel": "Call (555) 010-0142",
+			"fallbackLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			}
+		},
+		"variants": {
+			"frame": "sheet",
+			"tone": "muted"
+		}
+	},
+	"ticket-handover": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Request a booking",
+			"headingLevel": "h1",
+			"lead": "This card asks for a day. We ring to agree it.",
+			"endpoint": "https://forms.example.com/send",
+			"submitLabel": "Send request",
+			"fields": [
+				{
+					"id": "item-1",
+					"label": "Registration number",
+					"name": "registration",
+					"type": "text",
+					"required": false,
+					"placeholder": "",
+					"hint": "Only if you have it to hand"
+				},
+				{
+					"id": "item-2",
+					"label": "Car make and model",
+					"name": "vehicle",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-3",
+					"label": "Preferred day",
+					"name": "day",
+					"type": "date",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"id": "item-4",
+					"label": "What does it need?",
+					"name": "service",
+					"type": "choice",
+					"required": true,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "o0",
+							"label": "Car servicing",
+							"value": "Car servicing"
+						},
+						{
+							"id": "o1",
+							"label": "Brakes",
+							"value": "Brakes"
+						},
+						{
+							"id": "o2",
+							"label": "Tyres and wheels",
+							"value": "Tyres and wheels"
+						},
+						{
+							"id": "o3",
+							"label": "Not sure",
+							"value": "Not sure"
+						}
+					]
+				},
+				{
+					"id": "handover",
+					"name": "handover",
+					"label": "Leaving the car",
+					"type": "select",
+					"required": false,
+					"placeholder": "Decide later",
+					"options": [
+						{
+							"id": "desk",
+							"label": "At reception",
+							"value": "At reception"
+						},
+						{
+							"id": "drop",
+							"label": "Key drop",
+							"value": "Key drop"
+						}
+					],
+					"hint": "We’ll confirm how to leave the keys when we call."
+				},
+				{
+					"id": "item-5",
+					"label": "Anything we should know",
+					"name": "message",
+					"type": "textarea",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"id": "item-6",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-7",
+					"label": "Phone",
+					"name": "phone",
+					"type": "tel",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-8",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": false,
+					"placeholder": "",
+					"hint": "Optional"
+				}
+			]
+		},
+		"variants": {
+			"frame": "ticket",
+			"tone": "brand"
+		}
+	},
+	"ticket-handover-rtl": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Request a booking",
+			"headingLevel": "h1",
+			"lead": "",
+			"endpoint": "https://forms.example.com/send",
+			"submitLabel": "Send request",
+			"fields": [
+				{
+					"id": "item-1",
+					"label": "What does it need?",
+					"name": "service",
+					"type": "checkboxes",
+					"required": false,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "o0",
+							"label": "Car servicing",
+							"value": "Car servicing"
+						},
+						{
+							"id": "o1",
+							"label": "Brakes",
+							"value": "Brakes"
+						}
+					]
+				},
+				{
+					"id": "handover",
+					"name": "handover",
+					"label": "Leaving the car",
+					"type": "select",
+					"required": false,
+					"placeholder": "Decide later",
+					"options": [
+						{
+							"id": "desk",
+							"label": "At reception",
+							"value": "At reception"
+						},
+						{
+							"id": "drop",
+							"label": "Key drop",
+							"value": "Key drop"
+						}
+					],
+					"hint": "We’ll confirm how to leave the keys when we call."
+				},
+				{
+					"id": "item-2",
+					"label": "Anything we should know",
+					"name": "message",
+					"type": "textarea",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"id": "item-3",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-4",
+					"label": "Phone",
+					"name": "phone",
+					"type": "tel",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-5",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": false,
+					"placeholder": "",
+					"hint": "Optional"
+				}
+			]
+		},
+		"variants": {
+			"frame": "ticket",
+			"tone": "inverse"
+		},
+		"lang": "ar"
+	},
+	"drawing-unlit": {
+		"variants": {
+			"frame": "drawing",
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "Tell us about your project",
+			"headingLevel": "h1",
+			"eyebrow": "Request a quote",
+			"lead": "We’ll talk it through and arrange a visit before we write your quote.",
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{
+					"id": "project",
+					"label": "Project type",
+					"name": "project-type",
+					"type": "choice",
+					"required": true,
+					"hint": "Choose one. Questions marked * need an answer.",
+					"options": [
+						{
+							"id": "type-extension",
+							"label": "House extension",
+							"value": "extension"
+						},
+						{
+							"id": "type-loft",
+							"label": "Loft conversion",
+							"value": "loft"
+						},
+						{
+							"id": "type-kitchen",
+							"label": "Kitchen renovation",
+							"value": "kitchen"
+						},
+						{
+							"id": "type-bathroom",
+							"label": "Bathroom renovation",
+							"value": "bathroom"
+						},
+						{
+							"id": "type-refurb",
+							"label": "General refurbishment",
+							"value": "refurbishment"
+						},
+						{
+							"id": "type-other",
+							"label": "Something else",
+							"value": "other"
+						}
+					]
+				},
+				{
+					"id": "description",
+					"label": "About the project",
+					"name": "description",
+					"type": "textarea",
+					"required": true
+				},
+				{
+					"id": "location",
+					"label": "Where is the property?",
+					"name": "location",
+					"type": "text",
+					"required": true
+				},
+				{
+					"id": "timeframe",
+					"label": "When would you like to start?",
+					"name": "timeframe",
+					"type": "text"
+				},
+				{
+					"id": "size",
+					"label": "Size of the project",
+					"name": "size",
+					"type": "text"
+				},
+				{
+					"id": "name",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true
+				},
+				{
+					"id": "phone",
+					"label": "Phone",
+					"name": "phone",
+					"type": "tel",
+					"required": true
+				},
+				{
+					"id": "email",
+					"label": "Email",
+					"name": "email",
+					"type": "email"
+				}
+			],
+			"houseAnswers": "off"
+		},
+		"overrides": {
+			"form": {
+				"base": {
+					"var:drawingShare": 45
+				}
+			}
+		}
+	},
+	"plan-unlit": {
+		"variants": {
+			"frame": "plan"
+		},
+		"props": {
+			"heading": "Request a site visit",
+			"headingLevel": "h1",
+			"lead": "We’ll come and look at the garden with you, then quote for design and maintenance separately.",
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{
+					"id": "service",
+					"label": "What does the garden need?",
+					"name": "service",
+					"type": "choice",
+					"required": true,
+					"hint": "Choose one. Questions marked * need an answer.",
+					"options": [
+						{
+							"id": "garden-design",
+							"label": "Garden design",
+							"value": "Garden design"
+						},
+						{
+							"id": "garden-patio",
+							"label": "Patio, wall or paving",
+							"value": "Patio, wall or paving"
+						},
+						{
+							"id": "garden-lawn",
+							"label": "Lawn and planting",
+							"value": "Lawn and planting"
+						},
+						{
+							"id": "garden-maintenance",
+							"label": "Regular maintenance",
+							"value": "Regular maintenance"
+						},
+						{
+							"id": "garden-seasonal",
+							"label": "Seasonal clear-up",
+							"value": "Seasonal clear-up"
+						},
+						{
+							"id": "garden-other",
+							"label": "Not sure yet",
+							"value": "Not sure yet"
+						}
+					]
+				},
+				{
+					"id": "message",
+					"label": "What would you like done?",
+					"name": "message",
+					"type": "textarea",
+					"required": true
+				},
+				{
+					"id": "name",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true
+				},
+				{
+					"id": "phone",
+					"label": "Phone",
+					"name": "phone",
+					"type": "tel",
+					"required": true
+				},
+				{
+					"id": "email",
+					"label": "Email",
+					"name": "email",
+					"type": "email"
+				}
+			],
+			"gardenAnswers": "off"
+		}
+	},
+	"rota-unlit": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Tell us about the job",
+			"headingLevel": "h1",
+			"lead": "A sentence on what happens once you have sent it.",
+			"endpoint": "https://forms.example.com/send",
+			"submitLabel": "Send request",
+			"fields": [
+				{
+					"id": "item-1",
+					"label": "How often?",
+					"name": "choice",
+					"type": "choice",
+					"required": true,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "clean-once",
+							"label": "One-off",
+							"value": "One-off"
+						},
+						{
+							"id": "clean-weekly",
+							"label": "Every week",
+							"value": "Every week"
+						},
+						{
+							"id": "clean-fortnightly",
+							"label": "Every two weeks",
+							"value": "Every two weeks"
+						},
+						{
+							"id": "clean-monthly",
+							"label": "Every month",
+							"value": "Every month"
+						},
+						{
+							"id": "clean-other",
+							"label": "Not sure yet",
+							"value": "Not sure yet"
+						}
+					],
+					"hint": "Choose one. Questions marked * need an answer."
+				},
+				{
+					"id": "item-2",
+					"label": "What needs doing?",
+					"name": "message",
+					"type": "textarea",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-3",
+					"label": "Area",
+					"name": "area",
+					"type": "select",
+					"required": true,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "o0",
+							"label": "Harbour Bay",
+							"value": "Harbour Bay"
+						},
+						{
+							"id": "o1",
+							"label": "Millbrook",
+							"value": "Millbrook"
+						}
+					]
+				},
+				{
+					"id": "item-4",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-5",
+					"label": "Phone",
+					"name": "phone",
+					"type": "tel",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-6",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": false,
+					"placeholder": "",
+					"hint": "Optional"
+				}
+			],
+			"rotaAnswers": "off"
+		},
+		"variants": {
+			"tone": "brand",
+			"frame": "rota"
+		}
+	},
+	"no-fields": {
+		"props": {
+			"fields": [],
+			"heading": "Ask about your visit",
+			"lead": "Please phone the office while we update the form."
 		}
 	}
 }

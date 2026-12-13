@@ -1,48 +1,55 @@
 <script>
-	/**
-	 * Split layout, plain: two content areas, Primary then Secondary, for an author's own headings, text, pictures and
-	 * components, Primary taking the share of twelve columns its split sets beside Secondary. Its options (tone, a
-	 * divider between them, a Secondary that stays in view, and which side Primary takes on wider screens while phones
-	 * keep it on top) are modifier classes on the section for the theme to design. It keeps the contract and carries no
-	 * design: redesign it in the theme's own language.
-	 */
 	let {
+		reserveSpace = false,
+		variant_spacing = 'default',
 		variant_tone = 'default',
 		variant_divider = 'none',
 		variant_sticky = 'flow',
 		variant_side = 'start',
 		slot_primary = undefined,
 		slot_secondary = undefined,
+		so_editing = false,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+	const pair = $derived(slot_primary && slot_secondary);
+	const divided = $derived(variant_divider === 'line' && (pair || so_editing));
 </script>
 
-<section
-	class={[
-		'split',
-		'so-section',
-		`split--tone-${variant_tone}`,
-		`split--divider-${variant_divider}`,
-		`split--sticky-${variant_sticky}`,
-		`split--side-${variant_side}`,
-		so_o?.root,
-		className
-	]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
->
-	<div class={['split__container', so_o?.container]}>
-		<div class={['split__primary', so_o?.primary]}>
-			{@render slot_primary?.()}
+{#if slot_primary || slot_secondary || so_editing}
+	<section
+		class={[
+			'split',
+			'so-section',
+			`split--tone-${variant_tone}`,
+			`split--spacing-${variant_spacing}`,
+			`split--sticky-${variant_sticky}`,
+			`split--side-${variant_side}`,
+			so_o?.root,
+			className
+		]}
+		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	>
+		<div class={['split__container', (pair || reserveSpace || so_editing) && 'split__container--pair', so_o?.container]}>
+			{#if slot_primary || so_editing}
+				<div class={['split__primary', so_o?.primary]}>
+					{@render slot_primary?.()}
+				</div>
+			{/if}
+			{#if divided}<span class="split__rule" aria-hidden="true"></span>{/if}
+			{#if slot_secondary || so_editing}
+				<div class={['split__secondary', so_o?.secondary]}>
+					{@render slot_secondary?.()}
+				</div>
+			{/if}
 		</div>
-		<div class={['split__secondary', so_o?.secondary]}>
-			{@render slot_secondary?.()}
-		</div>
-	</div>
-</section>
+	</section>
+{:else if so_id}
+	<span id={so_id}></span>
+{/if}
 
 <style>
 	.split {
@@ -52,6 +59,7 @@
 		align-content: center;
 		background: var(--so-color-background);
 		color: var(--so-color-text);
+		overflow-wrap: anywhere;
 	}
 	.split:where(.split--tone-muted) {
 		background: var(--so-color-surface-alt);
@@ -61,118 +69,107 @@
 		color: var(--so-color-on-inverse);
 	}
 
+	.split:where(.split--tone-brand) {
+		background: var(--so-color-brand);
+		color: var(--so-color-on-brand);
+	}
+
+	.split:where(.split--spacing-compact) {
+		padding-block: max(var(--so-space-2xl), calc(var(--so-space-section) * 0.66));
+	}
+	.split:where(.split--spacing-spacious) {
+		padding-block: calc(var(--so-space-section) * 1.33);
+	}
+	.split:where(.split--spacing-none) {
+		padding-block: 0;
+	}
+
 	/* What an author places in a column reads in the theme's own type: titles in the display face. */
-	:where(.split__primary, .split__secondary) :global(h1) {
+	:where(.split__primary, .split__secondary) > :global(h1) {
 		font: var(--so-text-h1-weight) var(--so-text-h1-size) / var(--so-text-h1-line-height) var(--so-text-h1-family);
 		letter-spacing: var(--so-text-h1-tracking);
 	}
-	:where(.split__primary, .split__secondary) :global(h2) {
+	:where(.split__primary, .split__secondary) > :global(h2) {
 		font: var(--so-text-h2-weight) var(--so-text-h2-size) / var(--so-text-h2-line-height) var(--so-text-h2-family);
 		letter-spacing: var(--so-text-h2-tracking);
 	}
-	:where(.split__primary, .split__secondary) :global(h3) {
+	:where(.split__primary, .split__secondary) > :global(h3) {
 		font: var(--so-text-h3-weight) var(--so-text-h3-size) / var(--so-text-h3-line-height) var(--so-text-h3-family);
 		letter-spacing: var(--so-text-h3-tracking);
 	}
 
-	/* The Container part: its row gap spaces the columns stacked on a phone; from tablet up its column gap is the site
-	   grid's gutter. Its split is how many of twelve columns Primary takes beside Secondary from tablet up: the owner
-	   drags it between the two. */
+	/* Keep the actual grid tracks for the canvas divider. Even a one-column site can split in halves.
+	   A very large site gutter must still fit inside a narrow column or a custom container width. */
 	.split__container {
 		--split-share: 6;
+		--split-columns: max(2, var(--so-grid-columns));
+		--split-span: round(max(1, min(var(--split-columns) - 1, var(--split-columns) * var(--split-share) / 12)), 1);
+		--split-start: var(--split-span);
+		--split-line: calc(var(--split-start) + 1);
+		--split-gap: min(var(--so-grid-gutter), 80% / var(--split-columns));
+		container: columns / inline-size;
+		position: relative;
 		display: grid;
-		grid-template-columns: minmax(0, 1fr);
+		grid-template-columns: repeat(var(--split-columns), minmax(0, 1fr));
 		align-items: start;
-		gap: var(--so-space-xl) var(--so-space-2xl);
+		gap: var(--so-space-lg) var(--split-gap);
 		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
 	}
-
+	:where(.split--side-end) > .split__container {
+		--split-start: calc(var(--split-columns) - var(--split-span));
+	}
 	.split__primary,
 	.split__secondary {
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-md);
 		min-width: 0;
+		grid-column: 1 / -1;
+	}
+	.split__rule {
+		grid-column: 1 / -1;
+		width: 100%;
+		height: 1px;
+		background: color-mix(in srgb, currentColor 28%, transparent);
 	}
 
-	/* Stacked on a phone, a column left empty takes no gap. From tablet up it keeps its place, so what is in the other
-	   column keeps its side. (The editor's own copy puts a drop target in an empty column.) */
-	@media (max-width: 767.98px) {
-		.split__primary:where(:empty),
-		.split__secondary:where(:empty) {
-			display: none;
-		}
-		:where(.split--divider-line) > .split__container {
-			row-gap: var(--so-space-lg);
-		}
-		:where(.split--divider-line > .split__container) > .split__primary {
-			padding-block-end: var(--so-space-lg);
-			border-block-end: 1px solid color-mix(in srgb, currentColor 24%, transparent);
-		}
-	}
-
-	/* From tablet the two columns lie on the site's grid, a grid gutter apart, so their edges fall on the page's grid
-	   lines. Primary's share of twelve is scaled to the site's column count and rounded once to whole columns, never all
-	   of them, and Secondary takes the rest, after it or, with Primary on the end side, before it, so on any column
-	   count the two fill one row (a one-column site splits in halves). */
-	@media (min-width: 768px) {
-		.split__container {
-			--split-columns: max(2, var(--so-grid-columns));
-			--split-span: round(max(1, min(var(--split-columns) - 1, var(--split-columns) * var(--split-share) / 12)), 1);
-			--split-line: calc(var(--split-span) + 1);
-			grid-template-columns: repeat(var(--split-columns), minmax(0, 1fr));
-			column-gap: var(--so-grid-gutter);
-		}
-		:where(.split--side-end) > .split__container {
-			--split-line: calc(var(--split-columns) - var(--split-span) + 1);
-		}
-		.split__primary {
+	/* Only use two columns when there is room in this placement, including inside another layout. */
+	@container columns (min-width: 42rem) {
+		:where(.split__container--pair) > .split__primary {
 			grid-column: 1 / var(--split-line);
+			grid-row: 1;
 		}
-		.split__secondary {
+		:where(.split__container--pair) > .split__secondary {
+			grid-column: var(--split-line) / -1;
+			grid-row: 1;
+		}
+		:where(.split--side-end > .split__container--pair) > .split__primary {
 			grid-column: var(--split-line) / -1;
 		}
-
-		/* A hairline the full height of the taller column, down the middle of the gutter between the two: Primary
-		   reaches half a gutter into it and draws the line on that edge, so both columns' content keeps to its grid
-		   lines. */
-		:where(.split--divider-line) > .split__container {
-			align-items: stretch;
-		}
-		:where(.split--divider-line:not(.split--side-end) > .split__container) > .split__primary {
-			margin-inline-end: calc(var(--so-grid-gutter) / -2);
-			padding-inline-end: calc(var(--so-grid-gutter) / 2 - 1px);
-			border-inline-end: 1px solid color-mix(in srgb, currentColor 24%, transparent);
-		}
-
-		/* Primary on the end side: Secondary takes the first column, Primary keeping its share on the other side, and
-		   the hairline moves to Primary's other edge, still between the two. The markup keeps Primary first, so
-		   phones still stack it on top. */
-		:where(.split--side-end > .split__container) > .split__primary {
-			order: 1;
-			grid-column: var(--split-line) / -1;
-		}
-		:where(.split--side-end > .split__container) > .split__secondary {
+		:where(.split--side-end > .split__container--pair) > .split__secondary {
 			grid-column: 1 / var(--split-line);
 		}
-		:where(.split--divider-line.split--side-end > .split__container) > .split__primary {
-			margin-inline-start: calc(var(--so-grid-gutter) / -2);
-			padding-inline-start: calc(var(--so-grid-gutter) / 2 - 1px);
-			border-inline-start: 1px solid color-mix(in srgb, currentColor 24%, transparent);
-		}
 
-		:where(.split--sticky-pin-secondary > .split__container) > .split__secondary {
+		/* The rule runs the full height of the longer column, independent of padding and pinning. */
+		.split__rule {
+			position: absolute;
+			inset-block: 0;
+			inset-inline-start: calc((100% + var(--split-gap)) * var(--split-start) / var(--split-columns) - (var(--split-gap) + 1px) / 2);
+			width: 1px;
+			height: auto;
+		}
+		:where(.split--sticky-pin-primary > .split__container--pair) > .split__primary,
+		:where(.split--sticky-pin-secondary > .split__container--pair) > .split__secondary {
 			position: sticky;
-			inset-block-start: calc(var(--so-header-offset, 4.5rem) + 1.5rem);
+			inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg));
 			align-self: start;
 		}
 	}
-
-	/* Printed, the pinned column takes its place after the other. */
 	@media print {
-		:where(.split--sticky-pin-secondary > .split__container) > .split__secondary {
+		.split__primary,
+		.split__secondary {
 			position: static;
 		}
 	}

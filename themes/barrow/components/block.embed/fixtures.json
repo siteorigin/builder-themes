@@ -10,6 +10,10 @@
 			"url": "https://example.com/embed",
 			"title": "A short title for the embedded content",
 			"caption": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "default"
 		}
 	},
 	"fixed-height": {
@@ -18,6 +22,101 @@
 			"title": "A short title for the embedded content",
 			"size": "fixed",
 			"height": 320
+		}
+	},
+	"with-contact": {
+		"variants": {
+			"layout": "beside",
+			"tone": "card"
+		},
+		"props": {
+			"url": "https://example.com/booking",
+			"title": "Choose a fitting time",
+			"size": "4:3",
+			"clickToLoad": true,
+			"linkLabel": "Arrange a fitting by email",
+			"link": {
+				"type": "email",
+				"target": "fittings@example.com"
+			},
+			"label": "Book a fitting",
+			"caption": "Bring the shoes you’ll wear with the trousers so we can mark the hem."
+		}
+	},
+	"above": {
+		"variants": {
+			"layout": "above",
+			"tone": "inverse"
+		},
+		"props": {
+			"url": "https://example.com/booking",
+			"title": "Choose a fitting time",
+			"size": "fixed",
+			"clickToLoad": true,
+			"height": 160,
+			"label": "Book a fitting",
+			"caption": "Bring the shoes you’ll wear with the trousers so we can mark the hem."
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"variants": {
+			"tone": "campaign",
+			"layout": "beside"
+		},
+		"props": {
+			"url": "https://example.com/appointments",
+			"title": "اختيار موعد للقياس",
+			"size": "1:1",
+			"linkLabel": "احجز بالبريد الإلكتروني",
+			"link": {
+				"type": "email",
+				"target": "fittings@example.com"
+			},
+			"label": "احجز موعدًا",
+			"caption": "أحضر الحذاء الذي سترتديه مع البنطال."
+		}
+	},
+	"just-frame": {
+		"variants": {
+			"layout": "beside",
+			"tone": "card"
+		},
+		"props": {
+			"url": "https://example.com/booking",
+			"title": "Choose a fitting time",
+			"size": "4:3",
+			"clickToLoad": true,
+			"linkLabel": "Email the shop"
+		}
+	},
+	"alternative-only": {
+		"variants": {
+			"layout": "beside",
+			"tone": "campaign"
+		},
+		"props": {
+			"linkLabel": "Arrange a fitting by email",
+			"link": {
+				"type": "email",
+				"target": "fittings@example.com"
+			},
+			"label": "Book a fitting",
+			"caption": "Bring the shoes you’ll wear with the trousers so we can mark the hem."
+		}
+	},
+	"square": {
+		"variants": {
+			"tone": "default",
+			"layout": "above"
+		},
+		"props": {
+			"url": "https://example.com/booking",
+			"title": "Workshop sign-up",
+			"size": "1:1",
+			"clickToLoad": true,
+			"label": "Join the workshop",
+			"caption": "The table seats six. Use the booking calendar to pick a day."
 		}
 	}
 }

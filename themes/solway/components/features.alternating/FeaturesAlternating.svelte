@@ -4,8 +4,7 @@
 	 * name and what the service is, and the visit card again, crossing one column onto the picture's lower edge with the
 	 * practical details (who it suits, how long, what format) and one action. A row with a picture and no details keeps
 	 * its action under the words, and a row without a picture keeps its copy in a reading column of its own, so no empty half is left behind. A row with
-	 * nothing to show is left out, and a section with none is left out of the page; the editor's Edit (so_editing) keeps
-	 * them, to be filled.
+	 * nothing to show is left out. An empty list keeps the page title.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -21,6 +20,7 @@
 		items,
 		variant_tone = 'default',
 		variant_shape = 'default',
+		variant_details = 'card',
 		so_text,
 		so_editing,
 		so_oi,
@@ -32,17 +32,19 @@
 	} = $props();
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	/** Each row's title sits one level below the section's heading (Heading 6 at most); with the section's heading
-	 * cleared it takes that heading's level itself, so the outline skips none either way. */
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) ? 1 : 0), 6)}`);
+	// With no section heading, keep its level for the items. Reserve Heading 1 for the page title.
+	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) || headingLevel === 'h1' ? 1 : 0), 6)}`);
 	/** A row with something to show: a name, words, a picture, a detail or an action. */
 	const usable = (item) =>
 		has(item?.eyebrow) || has(item?.title) || has(item?.text) || has(item?.suits) || has(item?.duration) ||
-		has(item?.format) || has(item?.image) || (has(item?.linkLabel) && has(item?.link));
+		has(item?.format) || has(item?.fee) || has(item?.image) || (has(item?.linkLabel) && has(item?.link));
 	/** The rows a visitor sees; in the editor's Edit every entry stays, so an empty one can be filled. */
 	const shown = $derived((Array.isArray(items) ? items : []).filter((item) => so_editing || usable(item)));
-	/** The visit card gathers a pictured row's details; without a picture or a detail they stay under the words. */
-	const carded = (item) => (has(item.suits) || has(item.duration) || has(item.format));
+	const hasDetails = (item) => has(item.suits) || has(item.duration) || has(item.format) || has(item.fee);
+	const tells = (item) => has(item.eyebrow) || has(item.title) || has(item.text);
+	const acts = (item) => has(item.linkLabel) && has(item.link);
+	/** A service can carry its own side. Automatic rows alternate in the order visitors see. */
+	const starts = (item) => has(item.image) && (item.side === 'start' || (item.side !== 'end' && shown.indexOf(item) % 2 === 1));
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t  ]*[–—-][ \t  ]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
@@ -51,26 +53,26 @@
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
 {#snippet visit(item)}
-	{#if has(item.suits) || has(item.duration) || has(item.format)}
+	{#if hasDetails(item)}
 		<div class={['alternating__details', so_o?.rowDetails]}>
 			{#if has(item.suits)}
-				<p class="alternating__suits"><span class="alternating__suits-label">{suitsLabel}</span> <span data-so-text={so_text?.('items.suits', item.id)}>{@render prose(item.suits)}</span></p>
+				<p class="alternating__suits">{#if has(suitsLabel)}<span data-so-text={so_text?.('suitsLabel')} class="alternating__suits-label">{suitsLabel}</span> {/if}<span data-so-text={so_text?.('items.suits', item.id)}>{@render prose(item.suits)}</span></p>
 			{/if}
-			{#if has(item.duration) || has(item.format)}
-				<ul class="alternating__facts">
+			{#if has(item.duration) || has(item.format) || has(item.fee)}
+				<ul role="list" class="alternating__facts">
 					{#if has(item.duration)}<li class="alternating__fact"><SoIcon name="clock" class="alternating__fact-icon" /><span data-so-text={so_text?.('items.duration', item.id)} class="alternating__fact-label"><bdi>{@render prose(item.duration)}</bdi></span></li>{/if}
 					{#if has(item.format)}<li class="alternating__fact"><SoIcon name="layers" class="alternating__fact-icon" /><span data-so-text={so_text?.('items.format', item.id)} class="alternating__fact-label"><bdi>{@render prose(item.format)}</bdi></span></li>{/if}
+					{#if has(item.fee)}<li class="alternating__fact"><SoIcon name="tag" class="alternating__fact-icon" /><span data-so-text={so_text?.('items.fee', item.id)} class="alternating__fact-label"><bdi>{@render prose(item.fee)}</bdi></span></li>{/if}
 				</ul>
 			{/if}
 		</div>
 	{/if}
-	{#if has(item.linkLabel)}
+	{#if acts(item)}
 		<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="alternating__link">{item.linkLabel}</SoLink>
 	{/if}
 {/snippet}
 
-<!-- A section with no row to show is left out of the page, introduction and all; in Edit it stays to be filled. -->
-{#if shown.length || so_editing}
+{#if shown.length || so_editing || (headingLevel === 'h1' && has(heading))}
 <section
 	class={['alternating', 'so-section', `alternating--tone-${variant_tone}`, `alternating--shape-${variant_shape}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -86,22 +88,37 @@
 			</div>
 		{/if}
 		{#if shown.length}
-			<ul class={['alternating__rows', so_o?.rows]}>
+			<ul role="list" class={['alternating__rows', so_o?.rows]}>
 				{#each items ?? [] as item (item.id)}
 					{#if shown.includes(item)}
-						{@const pictureStart = item.side === 'start' && has(item.image)}
+						{@const pictureStart = starts(item)}
+						{@const carded = variant_details === 'card' && hasDetails(item) && tells(item)}
 						<!-- A row with the visit card keeps its words first in the page, whichever side they stand: the card follows the picture it crosses. -->
-						{@const pictureFirst = pictureStart && !carded(item)}
-						<li class={['alternating__row', `alternating__row--side-${pictureStart ? 'start' : 'end'}`, !has(item.image) && 'alternating__row--text', carded(item) && 'alternating__row--carded', so_o?.row, so_oi?.[item.id]?.row]}>
-							{#if pictureFirst}<SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />{/if}
-							<div class={['alternating__copy', so_o?.rowCopy, so_oi?.[item.id]?.rowCopy]}>
-								{#if has(item.eyebrow)}<p data-so-text={so_text?.('items.eyebrow', item.id)} class="alternating__row-eyebrow">{item.eyebrow}</p>{/if}
-								<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['alternating__title', so_o?.rowTitle, so_oi?.[item.id]?.rowTitle]}>{item.title}</svelte:element>
-								{#if has(item.text)}<p data-so-text={so_text?.('items.text', item.id)} class={['alternating__text', so_o?.rowText, so_oi?.[item.id]?.rowText]}>{@render prose(item.text)}</p>{/if}
-								{#if !carded(item)}{@render visit(item)}{/if}
-							</div>
-							{#if has(item.image) && !pictureFirst}<SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />{/if}
-							{#if carded(item)}<div class={['alternating__card', 'so-surface', so_o?.rowCard, so_oi?.[item.id]?.rowCard]}>{@render visit(item)}</div>{/if}
+						{@const pictureFirst = pictureStart && !carded}
+						<li class={['alternating__row', `alternating__row--side-${pictureStart ? 'start' : 'end'}`, !has(item.image) && 'alternating__row--text', carded && 'alternating__row--carded', so_o?.row, so_oi?.[item.id]?.row]}>
+							{#if pictureFirst}
+								<div class={['alternating__frame', so_o?.rowFrame, so_oi?.[item.id]?.rowFrame]}>
+									<SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
+								</div>
+							{/if}
+							{#if tells(item) || hasDetails(item) || acts(item) || so_editing}
+								<div class={['alternating__copy', so_o?.rowCopy, so_oi?.[item.id]?.rowCopy]}>
+									{#if has(item.eyebrow)}<p data-so-text={so_text?.('items.eyebrow', item.id)} class="alternating__row-eyebrow">{item.eyebrow}</p>{/if}
+									{#if has(item.title) || so_editing}<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['alternating__title', so_o?.rowTitle, so_oi?.[item.id]?.rowTitle]}>{item.title}</svelte:element>{/if}
+									{#if has(item.text)}<p data-so-text={so_text?.('items.text', item.id)} class={['alternating__text', so_o?.rowText, so_oi?.[item.id]?.rowText]}>{@render prose(item.text)}</p>{/if}
+									{#if !carded}{@render visit(item)}{/if}
+								</div>
+							{/if}
+							{#if has(item.image) && !pictureFirst}
+								<div class={['alternating__frame', so_o?.rowFrame, so_oi?.[item.id]?.rowFrame]}>
+									<SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
+								</div>
+							{/if}
+							{#if carded}
+								<div class={['alternating__card', 'so-surface', so_o?.rowCard, so_oi?.[item.id]?.rowCard]}>
+									{@render visit(item)}
+								</div>
+							{/if}
 						</li>
 					{/if}
 				{/each}
@@ -112,7 +129,7 @@
 {/if}
 
 <style>
-/* The section: Solway's section rhythm on a quiet ground; a minimum height set on it leaves room, the content sits in the middle. */
+	/* The section: Solway's section rhythm on a quiet ground; a minimum height set on it leaves room, the content sits in the middle. */
 	.alternating {
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
@@ -128,6 +145,7 @@
 		color: var(--so-color-on-inverse);
 	}
 	.alternating__inner {
+		container: services / inline-size;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-2xl);
@@ -135,7 +153,7 @@
 		max-width: var(--so-container-content);
 		margin-inline: auto;
 	}
-/* The introduction: a sentence-case eyebrow on the heading, a lead a step away. */
+	/* The introduction: a sentence-case eyebrow on the heading, a lead a step away. */
 	.alternating__intro {
 		display: flex;
 		flex-direction: column;
@@ -169,7 +187,7 @@
 		font-weight: var(--so-text-lead-weight);
 		letter-spacing: var(--so-text-lead-tracking);
 		text-transform: var(--so-text-lead-transform, none);
-		max-width: 34em;
+		max-width: 27em;
 		margin-block-start: var(--so-space-xs);
 		color: var(--so-color-muted);
 	}
@@ -191,13 +209,20 @@
 		flex-direction: column;
 		gap: var(--so-space-lg);
 	}
-	:where(.alternating__row) :global(.alternating__picture) {
+	.alternating__frame {
 		order: -1;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		overflow: hidden;
+		border-radius: var(--so-radius-lg);
+	}
+	:where(.alternating__frame) :global(.alternating__picture) {
+		display: block;
+		min-height: 100%;
 		width: 100%;
 		aspect-ratio: 3 / 2;
 		object-fit: cover;
 		object-position: 50% 25%;
-		border-radius: var(--so-radius-lg);
 	}
 	:where(.alternating--shape-portrait) :global(.alternating__picture) {
 		aspect-ratio: 4 / 5;
@@ -208,10 +233,7 @@
 	:where(.alternating--shape-wide) :global(.alternating__picture) {
 		aspect-ratio: 16 / 9;
 	}
-	@media (min-width: 768px) {
-		.alternating__rows {
-			gap: var(--so-space-3xl);
-		}
+	@container services (width >= 42rem) {
 		.alternating__row:where(:not(.alternating__row--carded)) {
 			flex-direction: row;
 			align-items: center;
@@ -221,7 +243,7 @@
 			flex: var(--alternating-split) 1 0;
 			min-width: 0;
 		}
-		:where(.alternating__row:not(.alternating__row--carded)) :global(.alternating__picture) {
+		:where(.alternating__row:not(.alternating__row--carded)) .alternating__frame {
 			order: 0;
 			flex: calc(12 - var(--alternating-split)) 1 0;
 			min-width: 0;
@@ -235,7 +257,7 @@
 	/* A row with the visit card. Stacked, the words lead, then the picture with the card crossing its foot. From desktop
 	   the words and the card share the copy's side of the site's grid, and the card takes one column more, onto the
 	   picture, standing out into the margin by its own inset when it is at the page's start. */
-	:where(.alternating__row--carded) :global(.alternating__picture) {
+	:where(.alternating__row--carded) .alternating__frame {
 		order: 0;
 	}
 	.alternating__card {
@@ -243,7 +265,7 @@
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
-		gap: var(--so-space-sm);
+		gap: var(--so-space-xs);
 		margin-block-start: calc(-1 * var(--so-space-lg) - var(--so-space-2xl) * var(--alternating-overlap-scale));
 		margin-inline: var(--so-space-md);
 		padding: var(--so-space-card-inset, var(--so-space-lg));
@@ -253,7 +275,7 @@
 		color: var(--so-color-text);
 		box-shadow: var(--so-shadow-card, var(--so-shadow-md));
 	}
-	@media (min-width: 1024px) {
+	@container services (width >= 58rem) {
 		.alternating__row:where(.alternating__row--carded) {
 			--alternating-columns: max(3, var(--so-grid-columns));
 			--alternating-span: round(max(1, min(var(--alternating-columns) - 2, var(--alternating-columns) * var(--alternating-split) / 12)), 1);
@@ -270,30 +292,30 @@
 			padding-block-start: var(--so-space-lg);
 			padding-inline-end: var(--so-space-lg);
 		}
-		:where(.alternating__row--carded) :global(.alternating__picture) {
+		:where(.alternating__row--carded) .alternating__frame {
 			grid-row: 1 / span 2;
 			grid-column: calc(var(--alternating-span) + 1) / -1;
-			align-self: start;
-			height: auto;
-			min-height: calc(100% - var(--so-space-xl));
-			margin-block-end: var(--so-space-xl);
+			align-self: stretch;
+			margin-block-end: var(--so-space-lg);
 		}
 		.alternating__card {
 			grid-row: 2;
-			grid-column: 1 / span calc(var(--alternating-span) + round(var(--alternating-overlap-scale), 1));
+			grid-column: 1 / span var(--alternating-span);
+			/* Express one extra track against the width of the copy, so the slider works between whole tracks too. */
+			--cross: calc(-1 * (100% + var(--so-grid-gutter)) * var(--alternating-overlap-scale) / var(--alternating-span));
 			margin-block: 0;
-			margin-inline: calc(-1 * var(--so-space-card-inset, var(--so-space-lg))) 0;
+			margin-inline: calc(-1 * min(var(--so-container-gutter), var(--so-space-card-inset, var(--so-space-lg)))) var(--cross);
 		}
 		.alternating__copy:where(.alternating__row--carded.alternating__row--side-start .alternating__copy) {
 			grid-column: calc(var(--alternating-columns) - var(--alternating-span) + 1) / -1;
 			padding-inline: var(--so-space-lg) 0;
 		}
-		:where(.alternating__row--carded.alternating__row--side-start) :global(.alternating__picture) {
+		:where(.alternating__row--carded.alternating__row--side-start) .alternating__frame {
 			grid-column: 1 / calc(var(--alternating-columns) - var(--alternating-span) + 1);
 		}
 		.alternating__card:where(.alternating__row--side-start .alternating__card) {
-			grid-column: calc(var(--alternating-columns) - var(--alternating-span) + 1 - round(var(--alternating-overlap-scale), 1)) / -1;
-			margin: 0;
+			grid-column: calc(var(--alternating-columns) - var(--alternating-span) + 1) / -1;
+			margin-inline: var(--cross) 0;
 		}
 	}
 
@@ -301,10 +323,10 @@
 	.alternating__card:where(.alternating__row--text .alternating__card) {
 		margin: 0;
 	}
-	@media (min-width: 768px) {
+	@container services (width >= 42rem) {
 		.alternating__row:where(.alternating__row--text.alternating__row--carded) {
 			display: grid;
-			grid-template-columns: calc((100% - var(--so-space-2xl)) * (var(--alternating-split) + 2) / 12) minmax(0, 1fr);
+			grid-template-columns: min(calc((100% - var(--so-space-2xl)) * (var(--alternating-split) + 2) / 12), 100% - 18rem - var(--so-space-2xl)) minmax(0, 1fr);
 			grid-template-rows: auto;
 			column-gap: var(--so-space-2xl);
 			align-items: center;
@@ -349,7 +371,7 @@
 		text-transform: var(--so-text-h3-transform, none);
 	}
 	.alternating__text {
-		max-width: 30em;
+		max-width: 27em;
 		color: var(--so-color-muted);
 	}
 	:where(.alternating--tone-inverse) .alternating__text {
@@ -360,7 +382,7 @@
 		flex-direction: column;
 		gap: var(--so-space-md);
 		align-self: stretch;
-		max-width: 30em;
+		max-width: 27em;
 		margin-block: var(--so-space-md);
 		padding-block-start: var(--so-space-md);
 		border-block-start: 1px solid color-mix(in srgb, currentColor 16%, transparent);
@@ -425,13 +447,38 @@
 	:where(.alternating__copy) :global(.alternating__link) {
 		display: inline-flex;
 		align-items: center;
-		min-height: 2.75rem;
-		margin-block: calc(var(--so-space-md) * -1) 0;
+		min-height: 44px;
+		min-inline-size: min(100%, 44px);
+		max-inline-size: 100%;
+		margin-block: 0;
 	}
 	:where(.alternating__card) :global(.alternating__link) {
 		display: inline-flex;
 		align-items: center;
-		min-height: 2.75rem;
-		margin-block-end: calc(-1 * var(--so-space-sm));
+		min-height: 44px;
+		min-inline-size: min(100%, 44px);
+		max-inline-size: 100%;
+		margin-block-end: calc(-1 * var(--so-space-xs));
+	}
+	.alternating:where(.alternating--tone-opening) {
+		background: var(--so-color-opening, var(--so-color-surface-alt));
+		color: var(--so-color-on-opening, var(--so-color-text));
+	}
+	:where(.alternating--tone-opening) :is(.alternating__eyebrow, .alternating__row-eyebrow),
+	:where(.alternating--tone-opening .alternating__copy) .alternating__suits-label,
+	:where(.alternating--tone-opening .alternating__copy) :global(.alternating__fact-icon) {
+		color: var(--so-color-opening-label, var(--so-color-brand));
+	}
+	:where(.alternating--tone-opening) :is(.alternating__lead, .alternating__text),
+	:where(.alternating--tone-opening .alternating__copy) .alternating__facts {
+		color: var(--so-color-on-opening-muted, var(--so-color-muted));
+	}
+	.alternating__details:where(:first-child) {
+		margin-block-start: 0;
+		border: 0;
+		padding-block-start: 0;
+	}
+	.alternating__details:where(:last-child) {
+		margin-block-end: 0;
 	}
 </style>

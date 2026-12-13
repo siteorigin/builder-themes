@@ -23,7 +23,7 @@
 	import { fill, visitorText } from '../runtime/visitor-text.js';
 
 	let {
-		heading = 'Shop our products',
+		heading = 'Shop the collection',
 		headingLevel = 'h2',
 		lead = '',
 		linkLabel = '',
@@ -63,7 +63,8 @@
 	// link, or with filters (a catalogue), it pages as usual, so the products are never out of reach.
 	const shelf = $derived(variant_layout === 'shelf' || variant_layout === 'tag' || variant_layout === 'bays');
 	// A shelf is a window on the shop, never a catalogue, so it always shows its one page and no Show more.
-	const preview = $derived(shelf || (fullRows && !slot_filters && has(linkLabel) && has(link)));
+	const linked = $derived(has(linkLabel) && has(link));
+	const preview = $derived(shelf || (fullRows && !slot_filters && linked));
 	// The listing with filters: how many match, said and announced once the list has settled; with more to show, the
 	// number shown would be less than the number that match, so the line waits for the last page.
 	const filtered = $derived(!!slot_filters && grid.canSort);
@@ -100,8 +101,8 @@
 		return variant_layout === 'bays' && has(picture) && named.length === 3 && count === 3 && named.every((handle, i) => grid.products[i]?.handle === handle);
 	});
 	const staged = (product, i) => has(picture) && product.handle === pictureProduct.trim() && (variant_layout === 'shelf' || (variant_layout === 'bays' && i % 3 === 0) || (variant_layout === 'lead' && i === 0));
-	// The pictured product is not among the Shelf's: the others share its room, so the row has no hole.
-	const unstaged = $derived(variant_layout === 'shelf' && has(picture) && !grid.products.some(staged));
+	// Count extra places only when the shelf actually shows its campaign picture.
+	const wide = $derived(variant_layout === 'shelf' && grid.products.some(staged));
 	// One first: after the first, the rest stand in threes; the two or four left over stand in halves, so no row ends
 	// short. On a phone they stand in twos, and one left over lies across the row.
 	const leading = (i) => {
@@ -110,7 +111,7 @@
 		const halves = rest % 3 === 2 ? 2 : rest % 3 === 1 && rest > 1 ? 4 : 0;
 		return [i > 0 && i >= count - halves && 'product-grid__item--half', i > 0 && i === count - 1 && rest % 2 === 1 && 'product-grid__item--alone-2'];
 	};
-	let body;
+	let body = $state();
 	/** Clear all through the filters' own button, which also forgets a price range it refused. */
 	async function clearFilters() {
 		const own = body?.querySelector('.collection-filters__runtime-clear');
@@ -129,15 +130,15 @@
 {#if shopOn}
 <section class={['product-grid', 'so-section', `product-grid--tone-${variant_tone}`, `product-grid--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-shop-bays={variant_layout === 'bays' ? '' : undefined} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['product-grid__inner', so_o?.container]}>
-		{#if has(heading) || has(lead) || has(linkLabel)}
-			<div class={['product-grid__head', has(linkLabel) && 'product-grid__head--linked']}>
+		{#if has(heading) || has(lead) || linked}
+			<div class={['product-grid__head', linked && 'product-grid__head--linked']}>
 				{#if has(heading) || has(lead)}
 					<div class="product-grid__intro">
 						{#if has(heading)}<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['product-grid__heading', so_o?.heading]}>{heading}</svelte:element>{/if}
 						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['product-grid__lead', so_o?.lead]}>{lead}</p>{/if}
 					</div>
 				{/if}
-				{#if has(linkLabel)}<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class="product-grid__link">{linkLabel}</SoLink>{/if}
+				{#if linked}<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class="product-grid__link">{linkLabel}</SoLink>{/if}
 			</div>
 		{/if}
 		<div class={['product-grid__body', !!slot_filters && 'product-grid__body--listing', filtered && 'product-grid__body--filtered', small && 'product-grid__body--small']} bind:this={body}>
@@ -151,14 +152,14 @@
 				{/if}
 				<ShopNote status={grid.status} empty={!grid.products.length && !narrowed} sampled={grid.unreached} retry={grid.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
 				{#if grid.products.length}
-					<ul class={['product-grid__grid', preview && !shelf && 'product-grid__grid--full-rows', few && 'product-grid__grid--few', !preview && whole === 2 && 'product-grid__grid--pair', !preview && whole === 4 && 'product-grid__grid--four', unstaged && 'product-grid__grid--unstaged', windowed && 'product-grid__grid--window', so_o?.grid]} aria-busy={grid.status === 'loading'}>
+					<ul role="list" style:--shelf-count={count} class={['product-grid__grid', preview && !shelf && 'product-grid__grid--full-rows', few && 'product-grid__grid--few', !preview && whole === 2 && 'product-grid__grid--pair', !preview && whole === 4 && 'product-grid__grid--four', wide && 'product-grid__grid--wide', windowed && 'product-grid__grid--window', so_o?.grid]} aria-busy={grid.status === 'loading'}>
 						{#each grid.products as product, i (product.id)}
-							<li class={['product-grid__item', alone(i, 2) && 'product-grid__item--alone-2', alone(i, 3) && 'product-grid__item--alone-3', alone(i, 4) && 'product-grid__item--alone-4', variant_layout === 'shelf' && staged(product, i) && 'product-grid__item--staged', leading(i)]}><ShopCard {product} heading={cardLevel} sample={grid.sampled} {showVendor} {showBadge} quickAddOn={quickAdd} {quickAddLabel} cardClass={so_o?.card} imageClass={so_o?.cardImage} titleClass={so_o?.cardTitle} vendorClass={so_o?.cardVendor} priceClass={so_o?.cardPrice} badgeClass={so_o?.cardBadge} actionClass={so_o?.cardAction} />{#if staged(product, i) || (windowed && i === 0)}<div class="product-grid__staged"><SoImage image={picture} sizes={windowed ? '100vw' : '(min-width: 768px) 60vw, 100vw'} class={['product-grid__picture', so_o?.picture]} /></div>{/if}</li>
+							<li class={['product-grid__item', alone(i, 2) && 'product-grid__item--alone-2', alone(i, 3) && 'product-grid__item--alone-3', alone(i, 4) && 'product-grid__item--alone-4', variant_layout === 'shelf' && staged(product, i) && 'product-grid__item--staged', leading(i)]}><ShopCard {product} heading={cardLevel} sample={grid.sampled} {showVendor} {showBadge} quickAddOn={quickAdd} quickAddLabel={quickAddLabel.trim()} cardClass={so_o?.card} imageClass={so_o?.cardImage} titleClass={so_o?.cardTitle} vendorClass={so_o?.cardVendor} priceClass={so_o?.cardPrice} badgeClass={so_o?.cardBadge} actionClass={so_o?.cardAction} />{#if staged(product, i) || (windowed && i === 0)}<div class="product-grid__staged"><SoImage image={picture} sizes={windowed ? '100vw' : '(min-width: 768px) 60vw, 100vw'} class={['product-grid__picture', so_o?.picture]} /></div>{/if}</li>
 						{/each}
 					</ul>
 				{/if}
 				{#if grid.hasMore && !preview}
-					<button type="button" class={['so-btn', 'so-btn--secondary', 'product-grid__more', so_o?.more]} disabled={grid.more === 'loading' || grid.status !== 'ready'} onclick={grid.showMore}>{moreLabel || text().browseMore}</button>
+					<button type="button" class={['so-btn', 'so-btn--secondary', 'product-grid__more', so_o?.more]} disabled={grid.more === 'loading' || grid.status !== 'ready'} onclick={grid.showMore}>{moreLabel.trim() || text().browseMore}</button>
 					<p class="product-grid__status" role="status">{grid.more === 'loading' ? loadingMessage || text().browseLoading : grid.more === 'error' ? errorMessage || text().browseFailed : ''}</p>
 				{/if}
 			</div>
@@ -334,6 +335,7 @@
 	   the headline and the shop's name. */
 	.product-grid:where(.product-grid--layout-shelf) {
 		/* Its tiles fill the height an opening gives it. */
+		container: shelf / inline-size;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		padding: 0;
@@ -357,22 +359,22 @@
 		grid-template-columns: none;
 		grid-auto-flow: column;
 		/* Two whole products on a phone and a third of the next, enough of it to read as more to come. */
-		grid-auto-columns: minmax(min((100% - 2 * var(--so-space-shelf-gap, 2px)) / 2.34, 13rem), 1fr);
+		grid-auto-columns: minmax(min(100%, clamp(8rem, (100% - 2 * var(--so-space-shelf-gap, 2px)) / 2.34, 13rem)), 1fr);
 		gap: var(--so-space-shelf-gap, 2px);
 		overflow-x: auto;
 		overscroll-behavior-x: contain;
 		scroll-snap-type: x proximity;
 		scrollbar-width: none;
 	}
-	/* Four whole products on a tablet, and the same third of the fifth. */
-	@media (min-width: 768px) {
+	/* Count the room on the shelf, including one placed beneath a narrow title. */
+	@container shelf (min-width: 42rem) {
 		.product-grid__grid:where(.product-grid--layout-shelf *) {
 			grid-auto-columns: minmax(calc((100% - 4 * var(--so-space-shelf-gap, 2px)) / 4.34), 1fr);
 		}
 	}
-	/* Three are the whole shelf on a phone too: side by side, nothing to scroll for. */
+	/* Three fit together on most phones. Keep enough room for a price at larger text sizes. */
 	.product-grid__grid:where(.product-grid--layout-shelf *):where(:has(> .product-grid__item:nth-child(3):last-child)) {
-		grid-auto-columns: minmax(0, 1fr);
+		grid-auto-columns: minmax(min(100%, 7rem), 1fr);
 	}
 	.product-grid__item:where(.product-grid--layout-shelf *) {
 		display: grid;
@@ -393,22 +395,23 @@
 		.product-grid__grid:where(.product-grid--layout-shelf *) {
 			grid-auto-flow: row;
 			grid-auto-columns: auto;
-			grid-template-columns: repeat(var(--product-shelf), minmax(0, 1fr));
-			overflow: visible;
+			/* Share remaining room. When a narrow slot cannot take the requested count, keep the shelf scrollable. */
+			--shelf-places: var(--shelf-count);
+			grid-template-columns: repeat(min(var(--product-shelf), var(--shelf-places)), minmax(min(100%, 9rem), 1fr));
 		}
 		:where(.product-grid--layout-shelf .product-grid__item) > :global(.shop-card) {
 			--shop-card-inset: var(--so-space-md);
 		}
 		:where(.product-grid--layout-shelf > .product-grid__inner .product-grid__item) > :global(.shop-card) {
-			--shop-card-inset: var(--so-container-gutter);
+			--shop-card-inset: min(4cqi, var(--so-container-gutter));
 		}
-	}
-
-	@media (min-width: 1024px) {
-		.product-grid__grid:where(.product-grid__grid--unstaged) {
-			grid-auto-flow: column;
-			grid-auto-columns: minmax(0, 1fr);
-			grid-template-columns: none;
+		.product-grid__grid:where(.product-grid__grid--wide) {
+			--shelf-places: calc(var(--shelf-count) + var(--product-staged) - 1);
+		}
+		/* A single upright picture keeps its proportions and leaves room for the price. */
+		.product-grid__grid:where(.product-grid--layout-shelf *):where(:has(> :only-child)):where(:not(.product-grid__grid--wide)) {
+			width: min(100%, 28rem);
+			justify-self: center;
 		}
 	}
 	/* The product in the campaign picture takes the room of two or three, its picture at the height of its neighbours'. */
@@ -642,10 +645,8 @@
 			padding: 0;
 		}
 		.product-grid__grid:where(.product-grid--layout-tag *) {
-			grid-template-columns: none;
-			grid-auto-flow: column;
+			grid-template-columns: repeat(auto-fit, min(100%, clamp(8rem, 14.5vw, 13rem)));
 			gap: var(--so-space-sm);
-			grid-auto-columns: clamp(8rem, 14.5vw, 13rem);
 		}
 	}
 

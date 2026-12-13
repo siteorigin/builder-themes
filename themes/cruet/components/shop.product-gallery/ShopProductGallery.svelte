@@ -1,16 +1,15 @@
 <script>
 	/**
-	 * Product gallery, Cruet's 4:3 plate: the pictures of the product in the Product details section around it, the main one
-	 * (4:3, on a thin paper mat) following the options chosen, then its thumbnails (unless they are turned off) to show
-	 * another. Where the thumbnails sit (below or beside) is a modifier class. Outside that section it tells the editor
-	 * where it belongs and shows visitors nothing.
+	 * A framed product picture, followed by a row of thumbnails or a short rail beside it.
+	 * When a variant changes the runtime shows its own picture again. Omit the mat if there is no picture.
 	 */
 	import ShopGallery from '../runtime/ShopGallery.svelte';
 	import ShopHint from '../runtime/ShopHint.svelte';
-	import { productAround } from '../runtime/shop.svelte.js';
+	import { picture, productAround } from '../runtime/shop.svelte.js';
 
 	let {
 		showThumbnails = true,
+		pictureShape = 'landscape',
 		variant_thumbnails = 'below',
 		so_o = undefined,
 		so_id = undefined,
@@ -18,32 +17,80 @@
 	} = $props();
 
 	const shop = productAround();
+	const images = $derived([shop?.variant?.image, ...(shop?.product?.images.nodes ?? []), shop?.product?.featuredImage]);
 </script>
 
-<div class={['product-gallery', `product-gallery--thumbnails-${variant_thumbnails}`, so_o?.root, className]} id={so_id}>
-	{#if shop}
-		<ShopGallery {showThumbnails} beside={variant_thumbnails === 'beside'} rootClass={so_o?.gallery} imageClass={so_o?.image} thumbnailsClass={so_o?.thumbnails} thumbnailClass={so_o?.thumbnail} />
-	{:else}
-		<ShopHint needs="Product details" />
-	{/if}
-</div>
+{#if !shop}
+	<ShopHint needs="Product details" />
+{:else if images.some((image) => picture(image))}
+	<div class={['product-gallery', `product-gallery--${pictureShape}`, so_o?.root, className]} id={so_id}>
+		<ShopGallery
+			{showThumbnails}
+			beside={variant_thumbnails === 'beside'}
+			rootClass={so_o?.gallery}
+			imageClass={so_o?.image}
+			thumbnailsClass={so_o?.thumbnails}
+			thumbnailClass={so_o?.thumbnail}
+		/>
+	</div>
+{/if}
 
 <style>
-	/* The runtime gallery reads its picture's ratio from this: the theme's one shape. */
+	/* design-lint-allow-component selector-weight: the runtime scopes these controls, so the block class leads */
 	.product-gallery {
+		min-inline-size: 0;
+		max-inline-size: 100%;
+		container-type: inline-size;
 		--so-shop-gallery-ratio: 4 / 3;
 	}
-	/* design-lint-allow selector-weight: the runtime gallery's rules weigh two classes, so these repeat the class to match */
-	:where(.product-gallery) :global(.shop-gallery__image.shop-gallery__image) {
+	.product-gallery--square { --so-shop-gallery-ratio: 1; }
+	.product-gallery--portrait { --so-shop-gallery-ratio: 4 / 5; }
+	.product-gallery--wide { --so-shop-gallery-ratio: 16 / 9; }
+	.product-gallery--whole :global(.shop-gallery__image) {
+		object-fit: contain;
+	}
+	.product-gallery :global(.shop-gallery__image) {
+		box-sizing: border-box;
 		padding: min(var(--so-space-2xs), var(--so-space-mat, var(--so-space-2xs)));
 		border: min(1px, var(--so-space-mat, 1px)) solid var(--so-color-border);
 		border-radius: var(--so-radius-sm);
 		background-color: var(--so-color-surface);
 	}
-	/* design-lint-allow selector-weight: matches the runtime gallery's weight */
-	:where(.product-gallery) :global(.shop-gallery__thumbnail.shop-gallery__thumbnail) {
+	.product-gallery :global(.shop-gallery__thumbnail) {
 		inline-size: 4.5rem;
 		block-size: 3.375rem;
 		border-radius: var(--so-radius-sm);
+	}
+	.product-gallery :global(.shop-gallery__thumbnail:focus-visible) {
+		outline: 2px dashed currentColor;
+		outline-offset: var(--so-space-2xs);
+	}
+	/* A long rail could grow far past the picture. Let it wrap below on a narrow mat or from six prints. */
+	.product-gallery :global(.shop-gallery--beside) {
+		flex-direction: column;
+		align-items: stretch;
+	}
+	.product-gallery :global(.shop-gallery--beside .shop-gallery__frame) {
+		flex: auto;
+	}
+	.product-gallery :global(.shop-gallery--beside .shop-gallery__thumbnails) {
+		flex-direction: row;
+	}
+	@container (min-width: 27rem) {
+		.product-gallery :global(.shop-gallery--beside:not(:has(li:nth-child(6)))) {
+			flex-direction: row-reverse;
+			align-items: flex-start;
+		}
+		.product-gallery :global(.shop-gallery--beside:not(:has(li:nth-child(6))) .shop-gallery__frame) {
+			flex: 1;
+		}
+		.product-gallery :global(.shop-gallery--beside:not(:has(li:nth-child(6))) .shop-gallery__thumbnails) {
+			flex-direction: column;
+		}
+	}
+	@media (scripting: none), print {
+		.product-gallery :global(.shop-gallery__thumbnails) {
+			display: none;
+		}
 	}
 </style>

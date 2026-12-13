@@ -2,7 +2,7 @@
 	"componentId": "facts.band",
 	"contractVersion": 1,
 	"name": "Facts band",
-	"description": "A ruled band of three to five labelled facts about a place or an offer, such as rooms, check-in, setting and arrival, label over value with hairlines between. It can rise onto the lower edge of the section above it. For hotels, rentals, tours and property.",
+	"description": "A ruled band or list of facts, with optional icons and links to the details. Join it to a panorama, or use it on its own for room features, arrival times or terms.",
 	"category": "content",
 	"tags": [
 		"facts",
@@ -48,6 +48,15 @@
 					"label": "Icon",
 					"default": "",
 					"description": "Optional. A small icon above the label, decorative only."
+				},
+				"link": {
+					"type": "link",
+					"label": "Link on the value",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "For a related page, such as directions or the full access guide."
 				}
 			},
 			"default": [
@@ -87,6 +96,11 @@
 			"label": "Note",
 			"default": "",
 			"description": "One small line under the facts, such as: Details are supplied by the owner."
+		},
+		"showIcons": {
+			"type": "boolean",
+			"label": "Show icons",
+			"default": true
 		}
 	},
 	"copyFields": [
@@ -136,7 +150,10 @@
 														"$item": "value"
 													}
 												}
-											]
+											],
+											"link": {
+												"$item": "link"
+											}
 										}
 									]
 								}
@@ -187,7 +204,33 @@
 			"label": "Facts",
 			"styleControls": [
 				"border"
-			]
+			],
+			"variables": {
+				"valueSize": {
+					"css": "--fact-value",
+					"kind": "number",
+					"label": "Value size",
+					"description": "Percentage of the usual value size. Labels keep their size.",
+					"min": 85,
+					"max": 135,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"label": "Compact",
+							"value": 85
+						},
+						{
+							"label": "Original",
+							"value": 100
+						},
+						{
+							"label": "Large",
+							"value": 120
+						}
+					]
+				}
+			}
 		},
 		"item": {
 			"nodeId": "item",
@@ -231,7 +274,8 @@
 			"styleControls": [
 				"color",
 				"width"
-			]
+			],
+			"list": "items"
 		},
 		"note": {
 			"nodeId": "note",
@@ -250,7 +294,13 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Stone"
+					"label": "Page background"
+				},
+				"panel": {
+					"label": "Title panel"
+				},
+				"muted": {
+					"label": "Soft background"
 				},
 				"sand": {
 					"label": "Sand"
@@ -269,7 +319,10 @@
 					"label": "Ruled band"
 				},
 				"overlap": {
-					"label": "Rising onto the section above"
+					"label": "Join a panorama"
+				},
+				"ledger": {
+					"label": "One fact per row"
 				}
 			}
 		}
@@ -334,5 +387,17 @@
 				]
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"items.label": {
+			"has": [
+				"items.value"
+			]
+		},
+		"items.value": {
+			"has": [
+				"items.label"
+			]
+		}
+	}
 }

@@ -259,5 +259,219 @@
         ]
       }
     }
+  },
+  "materials": {
+    "props": {
+      "caption": "Care by fabric",
+      "rowHeaders": true
+    },
+    "variants": {
+      "density": "default"
+    }
+  },
+  "wide": {
+    "props": {
+      "table": {
+        "columns": [
+          {
+            "id": "col_1",
+            "label": "Size"
+          },
+          {
+            "id": "col_2",
+            "label": "Fit 1"
+          },
+          {
+            "id": "col_3",
+            "label": "Fit 2"
+          },
+          {
+            "id": "col_4",
+            "label": "Fit 3"
+          },
+          {
+            "id": "col_5",
+            "label": "Fit 4"
+          },
+          {
+            "id": "col_6",
+            "label": "Fit 5"
+          },
+          {
+            "id": "col_7",
+            "label": "Fit 6"
+          },
+          {
+            "id": "col_8",
+            "label": "Fit 7"
+          },
+          {
+            "id": "col_9",
+            "label": "Fit 8"
+          },
+          {
+            "id": "col_10",
+            "label": "Fit 9"
+          },
+          {
+            "id": "col_11",
+            "label": "Fit 10"
+          },
+          {
+            "id": "col_12",
+            "label": "Fit 11"
+          }
+        ],
+        "rows": [
+          {
+            "id": "row_1",
+            "cells": {
+              "col_1": [
+                {
+                  "text": "Shoulder"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "33.5"
+                }
+              ],
+              "col_3": [
+                {
+                  "text": "34.5"
+                }
+              ],
+              "col_4": [
+                {
+                  "text": "35.5"
+                }
+              ],
+              "col_5": [
+                {
+                  "text": "36.5"
+                }
+              ],
+              "col_6": [
+                {
+                  "text": "37.5"
+                }
+              ],
+              "col_7": [
+                {
+                  "text": "38.5"
+                }
+              ],
+              "col_8": [
+                {
+                  "text": "39.5"
+                }
+              ],
+              "col_9": [
+                {
+                  "text": "40.5"
+                }
+              ],
+              "col_10": [
+                {
+                  "text": "41.5"
+                }
+              ],
+              "col_11": [
+                {
+                  "text": "42.5"
+                }
+              ],
+              "col_12": [
+                {
+                  "text": "43.5"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_2",
+            "cells": {
+              "col_1": [
+                {
+                  "text": "Chest"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "54"
+                }
+              ],
+              "col_3": [
+                {
+                  "text": "55"
+                }
+              ],
+              "col_4": [
+                {
+                  "text": "56"
+                }
+              ],
+              "col_5": [
+                {
+                  "text": "57"
+                }
+              ],
+              "col_6": [
+                {
+                  "text": "58"
+                }
+              ],
+              "col_7": [
+                {
+                  "text": "59"
+                }
+              ],
+              "col_8": [
+                {
+                  "text": "60"
+                }
+              ],
+              "col_9": [
+                {
+                  "text": "61"
+                }
+              ],
+              "col_10": [
+                {
+                  "text": "62"
+                }
+              ],
+              "col_11": [
+                {
+                  "text": "63"
+                }
+              ],
+              "col_12": [
+                {
+                  "text": "64"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "caption": "Chest and shoulder by fit",
+      "rowHeaders": true
+    },
+    "variants": {
+      "density": "compact"
+    }
+  },
+  "zero": {
+    "props": {
+      "caption": "",
+      "table": {
+        "columns": [],
+        "rows": []
+      }
+    },
+    "variants": {
+      "density": "compact"
+    }
   }
 }

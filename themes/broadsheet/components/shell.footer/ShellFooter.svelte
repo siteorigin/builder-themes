@@ -18,11 +18,15 @@
 	 */
 	import { page } from '$app/state';
 	import { has } from '../runtime/util.js';
+	import SoImage from '../runtime/Image.svelte';
 	import SoIcon from '../runtime/Icon.svelte';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
 		siteName = 'The Lantern Review',
+		showLogo = false,
+		logo = { src: null, alt: '' },
+		showSiteName = true,
 		tagline = 'A quarterly of essays on work, place and public life.',
 		linksHeading = 'Explore',
 		links2Heading = '',
@@ -47,10 +51,14 @@
 	/** Whether a link goes to the page being shown. */
 	const isCurrent = (link) => !!link?.href?.startsWith('/') && !link.href.includes('#') && (link.href.length > 1 && link.href.endsWith('/') ? link.href.slice(0, -1) : link.href) === current;
 
+	// The Builder supplies the header's mark when the footer has none of its own. Without either, keep the name.
+	const logoShown = $derived(showLogo && !!logo?.src);
+	const named = $derived(has(siteName));
 	const oneRow = $derived(variant_layout === 'minimal');
 	const closing = $derived(variant_layout === 'statement' || variant_layout === 'signoff');
 	// A link has to have words to be named, so one whose label is blank is left out, and a group left empty goes too.
 	const contactShown = $derived((Array.isArray(contact) ? contact : []).filter((item) => has(item?.label)));
+	const socialShown = $derived((Array.isArray(social) ? social : []).filter((item) => has(item?.link) && has(item.icon) && has(item.label)));
 	const legalShown = $derived((Array.isArray(legal) ? legal : []).filter((item) => has(item?.label)));
 	/**
 	 * The columns of page links: each one that has links, in order, under its heading and named by it for screen
@@ -76,7 +84,7 @@
 	<div class={['footer__inner', so_o?.container]}>
 		{#if oneRow}
 			{@render name()}
-		{:else}
+		{:else if named || logoShown || has(tagline) || socialShown.length}
 			<div class={['footer__lead', so_o?.lead]}>
 				{#if !closing}{@render name()}{/if}
 				{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class={['footer__tagline', so_o?.tagline]}>{tagline}</p>{/if}
@@ -114,34 +122,45 @@
 			</div>
 		{/if}
 		{#if oneRow}{@render socialLinks()}{/if}
-		<div class="footer__imprint">
-			<p data-so-text={so_text?.('copyright')} class={['footer__copyright', so_o?.copyright]}>{copyright}</p>
-			{#if legalShown.length}
-				<ul class="footer__legal">
-					{#each legalShown as item (item.id)}
-						<li><SoLink data-so-text={so_text?.('legal.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
-					{/each}
-				</ul>
-			{/if}
-		</div>
+		{#if has(copyright) || legalShown.length}
+			<div class="footer__imprint">
+				{#if has(copyright)}<p data-so-text={so_text?.('copyright')} class={['footer__copyright', so_o?.copyright]}>{copyright}</p>{/if}
+				{#if legalShown.length}
+					<ul class="footer__legal">
+						{#each legalShown as item (item.id)}
+							<li><SoLink data-so-text={so_text?.('legal.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
+						{/each}
+					</ul>
+				{/if}
+			</div>
+		{/if}
 	</div>
 </footer>
 
 {#snippet name()}
-	<p data-so-text={so_text?.('siteName')} class={['footer__name', so_o?.brand]}>{siteName}</p>
+	{#if logoShown}
+		<div class="footer__mark">
+			<SoImage image={named ? { ...logo, decorative: true } : logo} class={['footer__logo', so_o?.logo]} sizes="220px" />
+			{#if named}{@render siteTitle(!showSiteName)}{/if}
+		</div>
+	{:else if named}
+		{@render siteTitle(false)}
+	{/if}
+{/snippet}
+
+{#snippet siteTitle(hidden)}
+	<p data-so-text={so_text?.('siteName')} class={['footer__name', hidden && 'so-visually-hidden', so_o?.brand]}>{siteName}</p>
 {/snippet}
 
 {#snippet socialLinks()}
-	{#if has(social)}
+	{#if socialShown.length}
 		<ul class="footer__social">
-			{#each social as item (item.id)}
-				{#if has(item.link)}
-					<li>
-						<SoLink link={item.link} card="span" class="footer__social-link" aria-label={has(item.label) ? item.label : undefined}>
-							<SoIcon name={item.icon} />
-						</SoLink>
-					</li>
-				{/if}
+			{#each socialShown as item (item.id)}
+				<li>
+					<SoLink link={item.link} card="span" class="footer__social-link" aria-label={item.label}>
+						<SoIcon name={item.icon} />
+					</SoLink>
+				</li>
 			{/each}
 		</ul>
 	{/if}
@@ -150,15 +169,10 @@
 <style>
 	/*
 	 * Each tone paints its ground. Dark (the default) is ink, with the dark ground's link and button colours, which the
-	 * base stylesheet gives only to section tones; Light is the alternate paper. --footer-ground is the ground the
-	 * quieter text is mixed towards.
+	 * base stylesheet gives only to section tones; Light is the alternate paper. The site layout keeps
+	 * this band at the foot of short pages. A border image filling the band would cover the author's own background.
 	 */
 	.footer {
-		--footer-ground: var(--so-color-inverse);
-		/* On a page shorter than the window its ground runs on below it to the window's foot, so the page never shows a
-		 * strip of paper under the colophon: the ground drawn again as a border image set out 100vh below its bottom
-		 * edge, which takes no room, changes no layout and adds nothing to scroll. */
-		border-image: conic-gradient(var(--footer-ground) 0 0) fill 0 / 0 / 0 0 100vh 0;
 		--so-surface-ink: var(--so-color-on-inverse);
 		--so-surface-ink-text: var(--so-color-inverse);
 		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
@@ -174,18 +188,22 @@
 		 * which is also its touch target (REVIEW.md D3). */
 		--footer-row: 44px;
 		/* The ink of everything under the name and the headings: the tagline, the links and the small print. */
-		--footer-quiet: color-mix(in srgb, currentColor 76%, var(--footer-ground));
+		--footer-quiet: color-mix(in srgb, currentColor 76%, transparent);
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
 	.footer:where(.footer--tone-light) {
-		--footer-ground: var(--so-color-surface-alt);
 		--so-surface-ink: initial;
 		--so-surface-ink-text: initial;
 		--so-surface-ink-hover: initial;
 		--so-surface-link-hover: initial;
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
+	}
+
+	/* On a custom ground the chosen ink is the reliable one. Leave the fine print at its full strength. */
+	.footer:where([class*='so-o-']) {
+		--footer-quiet: currentColor;
 	}
 
 	/* The colophon: the name and tagline, the index, then the small print. */
@@ -326,6 +344,31 @@
 		font-weight: var(--so-text-eyebrow-weight);
 	}
 
+	/* Keep a wide wordmark whole. A long title can start a fresh line below the mark. */
+	.footer__mark {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: var(--so-space-md);
+		max-width: 100%;
+	}
+	:where(.footer__mark) :global(.footer__logo) {
+		width: auto;
+		max-width: min(100%, 14rem);
+		height: 2.75rem;
+		object-fit: contain;
+		object-position: left center;
+	}
+	:where(.footer__mark:dir(rtl)) :global(.footer__logo) {
+		object-position: right center;
+	}
+	.footer__mark:where(.footer--layout-signoff *) {
+		justify-content: center;
+	}
+	:where(.footer--layout-signoff) :global(.footer__logo) {
+		object-position: center;
+	}
+
 	/* The name as a sign-off, smaller than the masthead's nameplate: the display face at text.lead's size (REVIEW.md
 	 * D3), so the footer closes the page rather than opening a second masthead. */
 	.footer__name {
@@ -419,9 +462,6 @@
 			grid-column: calc(var(--footer-brand-split) + 1) / -1;
 			grid-template-columns: subgrid;
 		}
-		:where(.footer__list) :global(.footer__link) {
-			overflow-wrap: break-word;
-		}
 		/* A last policy shorter than its 44 px target still ends on the page's edge. */
 		:where(.footer__legal > li:last-child) :global(.footer__link) {
 			text-align: end;
@@ -429,8 +469,9 @@
 	}
 
 	/* One row: the name, every link on one line, the social marks, then the small print. */
-	.footer__name:where(.footer--layout-minimal *) {
-		margin: 0 0 var(--so-space-md);
+	.footer__mark:where(.footer--layout-minimal *),
+	.footer__name:where(.footer--layout-minimal .footer__inner > *) {
+		margin-block-end: var(--so-space-md);
 	}
 	.footer__columns:where(.footer--layout-minimal *) {
 		display: block;
@@ -508,5 +549,11 @@
 			justify-content: space-between;
 			column-gap: var(--so-space-2xl);
 		}
+	}
+	/* With only the small print, a dividing rule would have nothing to divide. */
+	.footer__imprint:where(:only-child) {
+		margin-block-start: 0;
+		padding-block-start: 0;
+		border-block-start: 0;
 	}
 </style>

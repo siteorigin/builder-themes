@@ -2,7 +2,7 @@
 	"componentId": "pricing.compare",
 	"contractVersion": 1,
 	"name": "Pricing comparison",
-	"description": "A ruled comparison table of up to four plans: each plan’s name, price and period over a row for each feature (a check, a dash or a short note), the plans’ actions underneath and a note after it. The recommended plan’s column is set on the dark ground. On a phone the table stacks.",
+	"description": "Compare up to four engagements with a price, terms and action for each. Use ticks and dashes or spell out what is included. The comparison stacks when space is tight. Four plans always take the full width.",
 	"category": "conversion",
 	"tags": [
 		"pricing",
@@ -267,8 +267,17 @@
 			"type": "string",
 			"label": "Recommended label",
 			"default": "Recommended",
-			"description": "Shown above the recommended plan’s name. Choose the plan in the Recommended plan option. Keep it factual: not a popularity claim you cannot support.",
-			"group": "Plans"
+			"description": "A short reason for recommending the selected plan. Use a factual label, such as For ongoing work.",
+			"group": "Plans",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "highlight",
+						"equals": "none"
+					}
+				}
+			]
 		},
 		"features": {
 			"type": "list",
@@ -470,16 +479,16 @@
 		},
 		"includedLabel": {
 			"type": "string",
-			"label": "Included, for screen readers",
+			"label": "Included label",
 			"default": "Included",
-			"description": "What screen readers say for a check.",
+			"description": "Text for a tick, read aloud in both layouts and displayed when you choose Words.",
 			"group": "Labels"
 		},
 		"excludedLabel": {
 			"type": "string",
-			"label": "Not included, for screen readers",
+			"label": "Not included label",
 			"default": "Not included",
-			"description": "What screen readers say for a dash.",
+			"description": "Text for a dash, read aloud in both layouts and displayed when you choose Words.",
 			"group": "Labels"
 		},
 		"note": {
@@ -771,6 +780,23 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"planName": {
+			"nodeId": "planName",
+			"label": "Plan name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"detail": {
+			"nodeId": "detail",
+			"label": "Feature detail",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "features"
 		}
 	},
 	"handles": [
@@ -823,6 +849,32 @@
 				},
 				"four": {
 					"label": "Fourth plan"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Heading beside"
+				},
+				"wide": {
+					"label": "Full-width comparison"
+				}
+			}
+		},
+		"values": {
+			"label": "Inclusions",
+			"prop": "variant_values",
+			"default": "icons",
+			"options": {
+				"icons": {
+					"label": "Ticks and dashes"
+				},
+				"words": {
+					"label": "Words"
 				}
 			}
 		}
@@ -1027,5 +1079,37 @@
 				"note": ""
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"highlightLabel": [
+			{
+				"variant": {
+					"highlight": [
+						"one",
+						"two"
+					]
+				}
+			},
+			{
+				"variant": {
+					"highlight": [
+						"three"
+					]
+				},
+				"has": [
+					"planThree.name"
+				]
+			},
+			{
+				"variant": {
+					"highlight": [
+						"four"
+					]
+				},
+				"has": [
+					"planFour.name"
+				]
+			}
+		]
+	}
 }

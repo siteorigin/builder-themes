@@ -2,7 +2,7 @@
 	"componentId": "media.sequel",
 	"contractVersion": 1,
 	"name": "Two moments",
-	"description": "Two pictures from one story side by side on one line, whole and at one height: the one everybody sat still for and the one just after, with the story’s name over them and what was happening under each. Several under each other make an index of stories.",
+	"description": "Two whole pictures at one height with a single link to their story. On a phone the first can run smaller, or both can fill the column for before and after views.",
 	"category": "media",
 	"tags": [
 		"photographer",
@@ -26,12 +26,13 @@
 		},
 		"firstNote": {
 			"type": "string",
-			"label": "Words under the first",
+			"label": "First caption",
+			"maxLength": 220,
 			"default": ""
 		},
 		"nextImage": {
 			"type": "image",
-			"label": "The one after",
+			"label": "Second picture",
 			"default": {
 				"assetId": null,
 				"alt": ""
@@ -39,13 +40,15 @@
 		},
 		"nextNote": {
 			"type": "string",
-			"label": "Words under the one after",
+			"label": "Second caption",
+			"maxLength": 220,
 			"default": ""
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "The name of the story",
+			"maxLength": 144,
+			"default": "Cold Water",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -83,6 +86,7 @@
 		"note": {
 			"type": "string",
 			"label": "Note",
+			"maxLength": 240,
 			"default": "",
 			"description": "A quiet line beside the name, such as the place."
 		},
@@ -92,7 +96,8 @@
 			"default": {
 				"type": "none",
 				"target": ""
-			}
+			},
+			"description": "The title links the picture and its label. Leave the link empty for a label only."
 		}
 	},
 	"parts": {
@@ -100,6 +105,8 @@
 			"nodeId": "root",
 			"label": "Story",
 			"styleControls": [
+				"background",
+				"color",
 				"rowGap"
 			]
 		},
@@ -184,6 +191,68 @@
 			]
 		}
 	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Surrounding background"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Together, small first frame on phones"
+				},
+				"match": {
+					"label": "Together, full frames on phones"
+				},
+				"stack": {
+					"label": "One above the other"
+				}
+			}
+		}
+	},
+	"shownWhen": {
+		"firstNote": {
+			"has": [
+				"image"
+			],
+			"parts": [
+				[
+					"root",
+					"pair",
+					"moment",
+					"words"
+				]
+			]
+		},
+		"nextNote": {
+			"has": [
+				"nextImage"
+			],
+			"parts": [
+				[
+					"root",
+					"pair",
+					"moment",
+					"words"
+				]
+			]
+		}
+	},
 	"copyFields": [
 		"heading",
 		"note",
@@ -200,28 +269,84 @@
 			},
 			"children": [
 				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
+					"kind": "element",
+					"id": "label",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "note",
+							"tag": "p",
+							"text": {
+								"$prop": "note"
+							},
+							"when": {
+								"$prop": "note"
+							}
+						}
+					]
 				},
 				{
-					"kind": "text",
-					"id": "note",
-					"tag": "p",
-					"text": {
-						"$prop": "note"
-					},
-					"when": {
-						"$prop": "note"
-					}
+					"kind": "element",
+					"id": "pair",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "moment",
+							"tag": "figure",
+							"children": [
+								{
+									"kind": "text",
+									"id": "words",
+									"tag": "figcaption",
+									"text": {
+										"$prop": "firstNote"
+									},
+									"when": {
+										"$prop": "firstNote"
+									}
+								}
+							],
+							"when": {
+								"$prop": "image"
+							}
+						},
+						{
+							"kind": "element",
+							"id": "second",
+							"tag": "figure",
+							"children": [
+								{
+									"kind": "text",
+									"id": "nextNote",
+									"tag": "figcaption",
+									"text": {
+										"$prop": "nextNote"
+									},
+									"when": {
+										"$prop": "nextNote"
+									}
+								}
+							],
+							"when": {
+								"$prop": "nextImage"
+							}
+						}
+					]
 				}
 			]
 		}

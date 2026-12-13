@@ -1,0 +1,196 @@
+{
+  "empty": {
+    "props": { "caption": "" }
+  },
+  "empty-with-text": {
+    "props": { "caption": "A coat of oil brings out the grain in the top." },
+    "variants": { "tone": "inverse" }
+  },
+  "connected": {
+    "props": {
+      "url": { "url": "https://www.youtube.com/watch?v=example1234" },
+      "title": "How we prepare the room for a visit",
+      "caption": "A coat of oil brings out the grain in the top."
+    }
+  },
+  "with-title": {
+    "props": {
+      "url": { "url": "https://www.youtube.com/watch?v=example1234" },
+      "title": "How we prepare the room for a visit",
+      "caption": ""
+    }
+  },
+  "no-title": {
+    "props": {
+      "url": { "url": "https://www.youtube.com/watch?v=example1234" },
+      "title": "",
+      "caption": "A coat of oil brings out the grain in the top."
+    },
+    "variants": { "tone": "card" }
+  },
+  "long-copy": {
+    "props": {
+      "url": { "url": "https://www.youtube.com/watch?v=example1234" },
+      "title": "A hands-on session about the things to check before you order furniture, from the width of the open door to the height of the windowsill and the space a chair takes up when you pull it out.",
+      "caption": "Bring the width and depth of the room and a quick sketch of the doors and windows. A photo of the corner where you read is useful too. It helps us see where the light falls and how much of the floor it reaches."
+    },
+    "variants": { "tone": "card" }
+  },
+  "unbroken": {
+    "props": {
+      "url": { "url": "https://www.youtube.com/watch?v=example1234" },
+      "title": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+      "caption": "A coat of oil brings out the grain in the top."
+    }
+  },
+  "inverse": {
+    "props": {
+      "url": { "url": "https://www.youtube.com/watch?v=example1234" },
+      "title": "How we prepare the room for a visit",
+      "caption": "A coat of oil brings out the grain in the top."
+    },
+    "variants": { "tone": "inverse" }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "url": { "url": "https://www.youtube.com/watch?v=example1234" },
+      "title": "كيف نعمل في الاستوديو",
+      "caption": "يمكنكم الدخول من الباب الأخضر بجانب المكتبة."
+    },
+    "variants": { "tone": "inverse" }
+  },
+  "narrow": {
+    "props": {
+      "url": { "url": "https://www.youtube.com/watch?v=example1234" },
+      "title": "How we prepare the room for a visit",
+      "caption": "A coat of oil brings out the grain in the top."
+    },
+    "variants": { "tone": "card" },
+    "overrides": { "root": { "base": { "maxWidth": "18rem" } } }
+  },
+  "narrow-frame": {
+    "props": {
+      "url": { "url": "https://www.youtube.com/watch?v=example1234" },
+      "title": "How we prepare the room for a visit",
+      "caption": "A coat of oil brings out the grain in the top."
+    },
+    "overrides": { "player": { "base": { "maxWidth": "20rem" } } }
+  },
+  "youtube-short": {
+    "props": {
+      "url": { "url": "https://youtu.be/example1234" },
+      "title": "How we prepare the room for a visit",
+      "caption": "A coat of oil brings out the grain in the top."
+    }
+  },
+  "vimeo": {
+    "props": {
+      "url": { "url": "https://vimeo.com/123456789" },
+      "title": "How we prepare the room for a visit",
+      "caption": "A coat of oil brings out the grain in the top."
+    },
+    "variants": { "tone": "card" }
+  },
+  "poster": {
+    "props": {
+      "url": { "url": "https://www.youtube.com/watch?v=example1234" },
+      "title": "How we prepare the room for a visit",
+      "caption": "A coat of oil brings out the grain in the top.",
+      "poster": { "assetId": "@media:kitchen", "alt": "A calm kitchen with timber cabinets and a stone worktop" }
+    }
+  },
+  "poster-only": {
+    "props": {
+      "caption": "A coat of oil brings out the grain in the top.",
+      "poster": { "assetId": "@media:kitchen", "alt": "A calm kitchen with timber cabinets and a stone worktop" }
+    }
+  },
+  "portrait-poster": {
+    "props": {
+      "url": { "url": "https://www.youtube.com/watch?v=example1234" },
+      "title": "How we prepare the room for a visit",
+      "caption": "A coat of oil brings out the grain in the top.",
+      "poster": { "assetId": "@media:reading", "alt": "A reading corner with an armchair and shelves of books" }
+    },
+    "variants": { "tone": "inverse" }
+  },
+  "missing-poster": {
+    "props": {
+      "url": { "url": "https://www.youtube.com/watch?v=example1234" },
+      "title": "How we prepare the room for a visit",
+      "caption": "A coat of oil brings out the grain in the top.",
+      "poster": { "assetId": null, "alt": "" }
+    }
+  },
+  "invalid": {
+    "props": {
+      "url": { "url": "https://example.com/not-a-film" },
+      "title": "How we prepare the room for a visit",
+      "caption": "A coat of oil brings out the grain in the top."
+    }
+  },
+  "video-file": {
+    "props": {
+      "url": { "url": "https://example.com/room.mp4" },
+      "title": "How we prepare the room for a visit",
+      "caption": "A coat of oil brings out the grain in the top.",
+      "poster": { "assetId": "@media:kitchen", "alt": "A calm kitchen with timber cabinets and a stone worktop" }
+    }
+  },
+  "muted-loop": {
+    "props": {
+      "url": { "url": "https://example.com/bench.webm" },
+      "title": "How we prepare the room for a visit",
+      "caption": "A coat of oil brings out the grain in the top.",
+      "playback": "loop",
+      "poster": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" }
+    }
+  },
+  "untitled-file": {
+    "props": { "caption": "A coat of oil brings out the grain in the top.", "url": { "url": "https://example.com/room.mp4" } }
+  },
+  "above": {
+    "props": {
+      "url": { "url": "https://www.youtube.com/watch?v=example1234" },
+      "title": "How we prepare the room for a visit",
+      "caption": "A coat of oil brings out the grain in the top.",
+      "captionAlign": "center"
+    },
+    "variants": { "layout": "above", "tone": "card" }
+  },
+  "beside": {
+    "props": {
+      "url": { "url": "https://www.youtube.com/watch?v=example1234" },
+      "title": "A hands-on session about the things to check before you order furniture, from the width of the open door to the height of the windowsill and the space a chair takes up when you pull it out.",
+      "caption": "Bring the width and depth of the room and a quick sketch of the doors and windows. A photo of the corner where you read is useful too. It helps us see where the light falls and how much of the floor it reaches."
+    },
+    "variants": { "layout": "beside" }
+  },
+  "beside-dark": {
+    "props": {
+      "url": { "url": "https://www.youtube.com/watch?v=example1234" },
+      "title": "How we prepare the room for a visit",
+      "caption": "A coat of oil brings out the grain in the top."
+    },
+    "variants": { "layout": "beside", "tone": "inverse" }
+  },
+  "beside-only": {
+    "props": {
+      "url": { "url": "https://www.youtube.com/watch?v=example1234" },
+      "title": "How we prepare the room for a visit",
+      "caption": ""
+    },
+    "variants": { "layout": "beside" }
+  },
+  "beside-rtl": {
+    "lang": "ar",
+    "props": {
+      "url": { "url": "https://www.youtube.com/watch?v=example1234" },
+      "title": "كيف نعمل في الاستوديو",
+      "caption": "يمكنكم الدخول من الباب الأخضر بجانب المكتبة.",
+      "captionAlign": "end"
+    },
+    "variants": { "layout": "beside", "tone": "card" }
+  }
+}

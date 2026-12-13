@@ -57,7 +57,7 @@
 		"title": {
 			"type": "string",
 			"label": "Who you are",
-			"default": "Say who you are and what you do",
+			"default": "Counselling in Redland and online",
 			"sampleDefault": true
 		},
 		"lead": {
@@ -262,7 +262,9 @@
 			"label": "Portrait",
 			"styleControls": [
 				"objectFit",
-				"objectPosition"
+				"objectPosition",
+				"scale",
+				"transition"
 			]
 		},
 		"title": {
@@ -325,7 +327,7 @@
 			"default": "opening",
 			"options": {
 				"opening": {
-					"label": "Opening"
+					"label": "Opening ground"
 				},
 				"default": {
 					"label": "Page background"
@@ -342,5 +344,8 @@
 			}
 		}
 	],
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"clippedPictures": [
+		"media"
+	]
 }

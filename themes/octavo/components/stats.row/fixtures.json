@@ -173,13 +173,6 @@
 			"note": ""
 		}
 	},
-	"empty": {
-		"props": {
-			"eyebrow": "",
-			"items": [],
-			"note": ""
-		}
-	},
 	"rtl": {
 		"lang": "ar",
 		"props": {
@@ -209,6 +202,304 @@
 					"context": ""
 				}
 			]
+		}
+	},
+	"intro-only": {
+		"props": {
+			"eyebrow": "",
+			"items": [],
+			"note": ""
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [],
+			"note": ""
+		}
+	},
+	"maximum": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "4",
+					"unit": "",
+					"label": "Issues a year",
+					"context": "Spring, summer, autumn and winter"
+				},
+				{
+					"id": "item-2",
+					"value": "96",
+					"unit": "pages",
+					"label": "In each printed issue",
+					"context": "Stitched, on uncoated paper"
+				},
+				{
+					"id": "item-3",
+					"value": "1",
+					"unit": "email",
+					"label": "A week, on Fridays",
+					"context": "Sent in the morning, never twice"
+				},
+				{
+					"id": "item-4",
+					"value": "0",
+					"unit": "",
+					"label": "Ads inside articles",
+					"context": "The magazine is paid for by its members"
+				},
+				{
+					"id": "issues",
+					"value": "10",
+					"unit": "weeks",
+					"label": "For one issue",
+					"unitPosition": "below",
+					"context": "From pitch to press"
+				},
+				{
+					"id": "price",
+					"value": "12",
+					"unit": "£",
+					"unitPosition": "before",
+					"label": "Price per copy",
+					"context": "Including postage"
+				},
+				{
+					"id": "binding",
+					"value": "3",
+					"unit": "sections",
+					"label": "In each binding",
+					"context": "Of 32 pages each"
+				},
+				{
+					"id": "pages",
+					"value": "90",
+					"unit": "g/m²",
+					"label": "Weight of the paper",
+					"context": "Uncoated stock"
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"pair": {
+		"props": {
+			"items": [
+				{
+					"id": "issues",
+					"value": "10",
+					"unit": "weeks",
+					"label": "For one issue",
+					"unitPosition": "below",
+					"context": "From pitch to press"
+				},
+				{
+					"id": "price",
+					"value": "12",
+					"unit": "£",
+					"unitPosition": "before",
+					"label": "Price per copy",
+					"context": "Including postage"
+				}
+			],
+			"labelsFirst": true,
+			"note": ""
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"three": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "4",
+					"unit": "",
+					"label": "Issues a year",
+					"context": "Spring, summer, autumn and winter"
+				},
+				{
+					"id": "item-2",
+					"value": "96",
+					"unit": "pages",
+					"label": "In each printed issue",
+					"context": "Stitched, on uncoated paper"
+				},
+				{
+					"id": "item-3",
+					"value": "1",
+					"unit": "email",
+					"label": "A week, on Fridays",
+					"context": "Sent in the morning, never twice"
+				}
+			]
+		}
+	},
+	"gaps": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "4",
+					"unit": "",
+					"label": "Issues a year",
+					"context": "Spring, summer, autumn and winter"
+				},
+				{
+					"id": "item-2",
+					"value": "",
+					"unit": "pages",
+					"label": "In each printed issue",
+					"context": "Stitched, on uncoated paper"
+				},
+				{
+					"id": "item-3",
+					"value": "1",
+					"unit": "email",
+					"label": "A week, on Fridays",
+					"context": "Sent in the morning, never twice"
+				}
+			]
+		}
+	},
+	"figures-only": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "4",
+					"unit": "",
+					"label": "",
+					"context": ""
+				},
+				{
+					"id": "item-2",
+					"value": "96",
+					"unit": "pages",
+					"label": "",
+					"context": ""
+				},
+				{
+					"id": "item-3",
+					"value": "1",
+					"unit": "email",
+					"label": "",
+					"context": ""
+				},
+				{
+					"id": "item-4",
+					"value": "0",
+					"unit": "",
+					"label": "",
+					"context": ""
+				}
+			],
+			"note": "",
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"layout": "split"
+		}
+	},
+	"notes-only": {
+		"props": {
+			"items": [],
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
+	},
+	"split-narrow": {
+		"props": {
+			"labelsFirst": true,
+			"items": [
+				{
+					"id": "issues",
+					"value": "10",
+					"unit": "weeks",
+					"label": "For one issue",
+					"unitPosition": "below",
+					"context": "From pitch to press"
+				},
+				{
+					"id": "price",
+					"value": "12",
+					"unit": "£",
+					"unitPosition": "before",
+					"label": "Price per copy",
+					"context": "Including postage"
+				},
+				{
+					"id": "binding",
+					"value": "3",
+					"unit": "sections",
+					"label": "In each binding",
+					"context": "Of 32 pages each"
+				},
+				{
+					"id": "pages",
+					"value": "90",
+					"unit": "g/m²",
+					"label": "Weight of the paper",
+					"context": "Uncoated stock"
+				}
+			]
+		},
+		"variants": {
+			"layout": "split",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 3
+				}
+			}
+		}
+	},
+	"limits": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "123456789,00",
+					"unit": "",
+					"label": "Issues a year",
+					"context": "Uninterruptedwordsinthetextshouldwrapcorrectly"
+				},
+				{
+					"id": "item-2",
+					"value": "123456789,00",
+					"unit": "pages",
+					"label": "In each printed issue",
+					"context": "Uninterruptedwordsinthetextshouldwrapcorrectly"
+				},
+				{
+					"id": "item-3",
+					"value": "123456789,00",
+					"unit": "email",
+					"label": "A week, on Fridays",
+					"context": "Uninterruptedwordsinthetextshouldwrapcorrectly"
+				},
+				{
+					"id": "item-4",
+					"value": "123456789,00",
+					"unit": "",
+					"label": "Ads inside articles",
+					"context": "Uninterruptedwordsinthetextshouldwrapcorrectly"
+				}
+			]
+		},
+		"variants": {
+			"layout": "three-columns"
 		}
 	}
 }

@@ -1,0 +1,980 @@
+{
+	"componentId": "issue.contents",
+	"contractVersion": 1,
+	"name": "Issue contents",
+	"description": "An illustrated contents page for a magazine issue, reading list or short series. Choose the order, print page numbers and credits, link any title and tuck an editor’s note beside it.",
+	"category": "content",
+	"tags": [
+		"magazine",
+		"issue",
+		"contents",
+		"index",
+		"publication",
+		"folio",
+		"reading-list",
+		"stories",
+		"archive",
+		"curation",
+		"collection",
+		"bylines"
+	],
+	"icon": "list-ordered",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Issue label",
+			"default": "Issue 12",
+			"sampleDefault": true,
+			"maxLength": 72
+		},
+		"date": {
+			"type": "string",
+			"label": "Date or season",
+			"default": "Winter",
+			"sampleDefault": true,
+			"maxLength": 72
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "In this issue"
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Deck",
+			"default": "Four stories about how we find our way home.",
+			"multiline": true,
+			"sampleDefault": true
+		},
+		"image": {
+			"type": "image",
+			"label": "Cover illustration",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"description": "Optional. A single drawing sets the subject for the whole list."
+		},
+		"showWholeImage": {
+			"type": "boolean",
+			"label": "Show the whole cover",
+			"default": true,
+			"description": "Fit a lettered cover or an unusual shape. Turn off for a cropped landscape."
+		},
+		"items": {
+			"type": "list",
+			"label": "Contents",
+			"itemLabel": "Entry",
+			"titleField": "title",
+			"fields": {
+				"department": {
+					"type": "string",
+					"label": "Section",
+					"default": "",
+					"description": "An optional label such as Essays, Books or Field notes.",
+					"maxLength": 60
+				},
+				"title": {
+					"type": "string",
+					"label": "Title",
+					"default": "Story title",
+					"sampleDefault": true,
+					"required": true
+				},
+				"link": {
+					"type": "link",
+					"label": "Destination",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "A story, page or website. Leave blank to list a piece that is only in print."
+				},
+				"credit": {
+					"type": "string",
+					"label": "Credit",
+					"default": "",
+					"description": "A byline, a guest’s name or the date of an edition."
+				},
+				"summary": {
+					"type": "string",
+					"label": "Annotation",
+					"default": "",
+					"multiline": true
+				},
+				"folio": {
+					"type": "string",
+					"label": "Page reference",
+					"default": "",
+					"description": "A printed page number or range, shown under Print pages.",
+					"maxLength": 12
+				}
+			},
+			"default": [
+				{
+					"id": "story-1",
+					"title": "The quiet argument for benches",
+					"department": "Essay",
+					"credit": "Tomas Reyes",
+					"folio": "04",
+					"summary": "What a seat on the way home tells us about who can use a street.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "story-2",
+					"title": "A map you are allowed to write on",
+					"department": "Field notes",
+					"credit": "Dara Quill",
+					"folio": "12",
+					"summary": "A pencil on a string changes the way a household plans the weekend.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "story-3",
+					"title": "How a street decides it is evening",
+					"department": "Photo essay",
+					"credit": "Nell Okafor",
+					"folio": "18",
+					"summary": "A walk at dusk, from the rattle of a shutter to the first light in a kitchen.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "story-4",
+					"title": "Where the keys go when you come home",
+					"department": "Objects",
+					"credit": "Dara Quill",
+					"folio": "26",
+					"summary": "A shallow dish, a hook by the door and the pockets of yesterday’s coat.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"max": 24,
+			"sampleDefault": true,
+			"description": "Order the stories as they appear in the issue or in the order you want them read. Each needs a title."
+		},
+		"showCredits": {
+			"type": "boolean",
+			"label": "Show credits",
+			"default": true,
+			"group": "Entries"
+		},
+		"showSummaries": {
+			"type": "boolean",
+			"label": "Show annotations",
+			"default": true,
+			"group": "Entries",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "columns"
+					},
+					"value": false
+				}
+			],
+			"description": "Two-column lists start with just titles and credits. Turn this on for longer notes."
+		},
+		"folioLabel": {
+			"type": "string",
+			"label": "Page label",
+			"default": "Page",
+			"description": "Read with a printed page reference by screen readers.",
+			"group": "Entries",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "marker",
+						"equals": "pages"
+					}
+				}
+			],
+			"maxLength": 36
+		},
+		"ruleColor": {
+			"type": "token",
+			"label": "Top rule colour",
+			"default": {
+				"token": "color.brand"
+			},
+			"tokenGroup": "color",
+			"group": "Entries",
+			"description": "A site colour for the heavy rule above the list. It leaves the type on the page in the usual ink."
+		},
+		"pinCover": {
+			"type": "boolean",
+			"label": "Keep the cover in view",
+			"default": false,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "spread"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "rail"
+					}
+				}
+			],
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "spread"
+					},
+					"value": true
+				}
+			],
+			"description": "Hold the opening beside a longer list on a wide screen. A note in the side column scrolls with the page."
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"date",
+		"heading",
+		"lead",
+		"image",
+		"items.department",
+		"items.title",
+		"items.credit",
+		"items.summary",
+		"items.folio"
+	],
+	"shownWhen": {
+		"items.department": {
+			"has": [
+				"items.title"
+			]
+		},
+		"items.credit": {
+			"has": [
+				"items.title",
+				"showCredits"
+			]
+		},
+		"items.summary": {
+			"has": [
+				"items.title",
+				"showSummaries"
+			]
+		},
+		"items.folio": {
+			"has": [
+				"items.title"
+			],
+			"variant": {
+				"marker": [
+					"pages"
+				]
+			}
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"background",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Contents",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			],
+			"variables": {
+				"sideShare": {
+					"css": "--contents-share",
+					"kind": "number",
+					"label": "Side column width",
+					"description": "Width of the opening in the twelve-column grid.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Narrow"
+						},
+						{
+							"value": 4,
+							"label": "One third"
+						},
+						{
+							"value": 5,
+							"label": "Wide cover"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
+		},
+		"side": {
+			"nodeId": "side",
+			"label": "Side column",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Opening",
+			"styleControls": [
+				"background",
+				"paddingBlock",
+				"paddingInline",
+				"rowGap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Issue label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"date": {
+			"nodeId": "date",
+			"label": "Date or season",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Deck",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"image": {
+			"nodeId": "image",
+			"label": "Illustration",
+			"styleControls": [
+				"aspectRatio",
+				"objectPosition",
+				"maxWidth"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Additional blocks",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Contents list",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"item": {
+			"nodeId": "item",
+			"label": "Entry",
+			"styleControls": [
+				"background",
+				"paddingBlock",
+				"paddingInline",
+				"columnGap"
+			],
+			"list": "items"
+		},
+		"folio": {
+			"nodeId": "folio",
+			"label": "Page or number",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"department": {
+			"nodeId": "department",
+			"label": "Section label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Entry title",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"credit": {
+			"nodeId": "credit",
+			"label": "Credit",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"summary": {
+			"nodeId": "summary",
+			"label": "Annotation",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Opening and contents",
+			"part": "container",
+			"variable": "sideShare",
+			"between": [
+				"side",
+				"list"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
+	"slots": {
+		"note": {
+			"label": "Editor’s note",
+			"description": "A short note, signup form or other small block beneath the cover.",
+			"primitives": [
+				"text",
+				"link",
+				"image",
+				"divider",
+				"element"
+			],
+			"componentIds": [
+				"block.byline",
+				"block.callout",
+				"block.audio",
+				"block.signup",
+				"block.download",
+				"block.facts",
+				"block.feature"
+			],
+			"max": 3
+		}
+	},
+	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "spread",
+			"options": {
+				"spread": {
+					"label": "Illustrated spread"
+				},
+				"rail": {
+					"label": "Plain opening beside the list"
+				},
+				"columns": {
+					"label": "Two columns below the opening"
+				}
+			}
+		},
+		"marker": {
+			"label": "Entry markers",
+			"prop": "variant_marker",
+			"default": "pages",
+			"options": {
+				"pages": {
+					"label": "Print pages"
+				},
+				"numbers": {
+					"label": "Automatic numbers"
+				},
+				"none": {
+					"label": "No numbers"
+				}
+			}
+		},
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"ink": {
+			"label": "Spread ink",
+			"prop": "variant_ink",
+			"default": "second",
+			"options": {
+				"first": {
+					"label": "Cover ink 1"
+				},
+				"second": {
+					"label": "Cover ink 2"
+				},
+				"third": {
+					"label": "Cover ink 3"
+				}
+			}
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"contents",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"contents__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"contents__side"
+						],
+						"part": "side",
+						"children": [
+							{
+								"tag": "header",
+								"classes": [
+									"contents__intro"
+								],
+								"part": "intro",
+								"rules": {
+									"layout-spread+ink-first": {
+										"background": {
+											"token": "color.cover"
+										},
+										"color": {
+											"token": "color.on-cover"
+										}
+									},
+									"layout-spread+ink-second": {
+										"background": {
+											"token": "color.cover-2"
+										},
+										"color": {
+											"token": "color.on-cover-2"
+										}
+									},
+									"layout-spread+ink-third": {
+										"background": {
+											"token": "color.cover-3"
+										},
+										"color": {
+											"token": "color.on-cover-3"
+										}
+									}
+								},
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"contents__opening"
+										],
+										"children": [
+											{
+												"tag": "div",
+												"classes": [
+													"contents__issue"
+												],
+												"children": [
+													{
+														"tag": "p",
+														"classes": [
+															"contents__eyebrow"
+														],
+														"part": "eyebrow",
+														"rules": {
+															"base": {
+																"textStyle": "text.eyebrow"
+															}
+														},
+														"text": {
+															"prop": "eyebrow"
+														}
+													},
+													{
+														"tag": "p",
+														"classes": [
+															"contents__date"
+														],
+														"part": "date",
+														"rules": {
+															"base": {
+																"textStyle": "text.small"
+															}
+														},
+														"text": {
+															"prop": "date"
+														}
+													}
+												]
+											},
+											{
+												"tag": "h2",
+												"classes": [
+													"contents__heading"
+												],
+												"part": "heading",
+												"rules": {
+													"base": {
+														"textStyle": "text.h2"
+													},
+													"layout-spread": {
+														"textStyle": "text.h1"
+													},
+													"layout-columns": {
+														"textStyle": "text.h1"
+													}
+												},
+												"text": {
+													"prop": "heading",
+													"tagProp": "headingLevel"
+												}
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"contents__lead"
+												],
+												"part": "lead",
+												"rules": {
+													"base": {
+														"textStyle": "text.lead"
+													}
+												},
+												"text": {
+													"prop": "lead"
+												}
+											}
+										]
+									}
+								]
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"contents__note"
+								],
+								"part": "note",
+								"slot": "note"
+							}
+						]
+					},
+					{
+						"tag": "ol",
+						"classes": [
+							"contents__list"
+						],
+						"part": "list",
+						"children": [
+							{
+								"tag": "li",
+								"classes": [
+									"contents__entry"
+								],
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"contents__item"
+										],
+										"part": "item",
+										"children": [
+											{
+												"tag": "span",
+												"classes": [
+													"contents__folio"
+												],
+												"part": "folio",
+												"rules": {
+													"base": {
+														"textStyle": "text.h2",
+														"color": {
+															"token": "color.brand"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.accent"
+														}
+													}
+												},
+												"text": {
+													"field": "folio"
+												}
+											},
+											{
+												"tag": "div",
+												"classes": [
+													"contents__copy"
+												],
+												"children": [
+													{
+														"tag": "p",
+														"classes": [
+															"contents__department"
+														],
+														"part": "department",
+														"rules": {
+															"base": {
+																"textStyle": "text.eyebrow",
+																"color": {
+																	"token": "color.brand"
+																}
+															},
+															"tone-inverse": {
+																"color": {
+																	"token": "color.accent"
+																}
+															}
+														},
+														"text": {
+															"field": "department"
+														}
+													},
+													{
+														"tag": "h3",
+														"classes": [
+															"contents__title"
+														],
+														"part": "title",
+														"rules": {
+															"base": {
+																"textStyle": "text.h3"
+															}
+														},
+														"text": {
+															"field": "title",
+															"itemHeading": true
+														}
+													},
+													{
+														"tag": "p",
+														"classes": [
+															"contents__credit"
+														],
+														"part": "credit",
+														"rules": {
+															"base": {
+																"textStyle": "text.small",
+																"color": {
+																	"token": "color.muted"
+																}
+															},
+															"tone-inverse": {
+																"color": {
+																	"token": "color.on-inverse"
+																}
+															}
+														},
+														"text": {
+															"field": "credit"
+														}
+													},
+													{
+														"tag": "p",
+														"classes": [
+															"contents__summary"
+														],
+														"part": "summary",
+														"rules": {
+															"base": {
+																"textStyle": "text.body"
+															}
+														},
+														"text": {
+															"field": "summary"
+														}
+													}
+												]
+											}
+										]
+									}
+								],
+								"each": "items"
+							}
+						]
+					}
+				]
+			}
+		]
+	},
+	"examples": [
+		{
+			"description": "A printed issue that opens on the streets of a neighbourhood after dark.",
+			"props": {
+				"eyebrow": "Issue 12",
+				"date": "Winter",
+				"heading": "In this issue",
+				"lead": "Four stories about how we find our way home.",
+				"items": [
+					{
+						"id": "story-1",
+						"title": "The quiet argument for benches",
+						"department": "Essay",
+						"credit": "Tomas Reyes",
+						"folio": "04",
+						"summary": "What a seat on the way home tells us about who can use a street.",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"id": "story-2",
+						"title": "A map you are allowed to write on",
+						"department": "Field notes",
+						"credit": "Dara Quill",
+						"folio": "12",
+						"summary": "A pencil on a string changes the way a household plans the weekend.",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"id": "story-3",
+						"title": "How a street decides it is evening",
+						"department": "Photo essay",
+						"credit": "Nell Okafor",
+						"folio": "18",
+						"summary": "A walk at dusk, from the rattle of a shutter to the first light in a kitchen.",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"id": "story-4",
+						"title": "Where the keys go when you come home",
+						"department": "Objects",
+						"credit": "Dara Quill",
+						"folio": "26",
+						"summary": "A shallow dish, a hook by the door and the pockets of yesterday’s coat.",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					}
+				]
+			}
+		}
+	]
+}

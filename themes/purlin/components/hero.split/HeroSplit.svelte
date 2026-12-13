@@ -9,11 +9,11 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = 'Plumbers in Harbour Bay',
-		heading = 'Plumbing repairs and installs in Harbour Bay',
+		eyebrow = 'Harbour Plumbing',
+		heading = 'Plumbing repairs in Harbour Bay',
 		headingLevel = 'h1',
 		headingEntrance = 'none',
-		lead = 'Leaks, blocked drains, hot water and bathroom pipework for homes in Harbour Bay and Millbrook. Tell us what is wrong and we will tell you what happens next.',
+		lead = 'Leaks, blocked drains and bathroom pipework. Tell us what needs fixing and which suburb you’re in.',
 		primaryLabel = '',
 		primaryLink = null,
 		secondaryLabel = '',
@@ -23,6 +23,7 @@
 		variant_tone = 'brand',
 		variant_layout = 'default',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_oi = undefined,
 		so_px = undefined,
@@ -35,12 +36,20 @@
 
 	const uid = $props.id();
 
-	/** The lift and the columns hold six services: more than that are listed under a wide picture instead. */
-	const layout = $derived(['lift', 'under', 'columns'].includes(variant_layout) && services?.length > 6 ? 'stacked' : variant_layout);
-	/** The car seen from under the lift keeps its words together in the same way. */
-	const lifted = $derived(layout === 'lift' || layout === 'under');
-	// Four columns are too thin on a phone, so there each service carries its own quarter of the picture, two by two.
-	const quartered = $derived(layout === 'columns' && services?.length === 4 && !!image?.src);
+	const primary = $derived(has(primaryLabel) && (has(primaryLink?.href) || so_editing));
+	const secondary = $derived(has(secondaryLabel) && (has(secondaryLink?.href) || so_editing));
+	const wordsShown = $derived(has(lead) || primary || secondary);
+	const pictured = $derived(!!image?.src || so_editing);
+	// Keep the original list for the editor's per-item styles. A detail can stand in for an unfinished name.
+	const named = (item) => so_editing || has(item.label) || has(item.note);
+	const count = $derived((services ?? []).filter(named).length);
+
+	// The illustrated rows have a limited number of attachment points. Keep every service on a longer list.
+	const fixed = ['lift', 'under', 'columns', 'pipes', 'breakers', 'wall', 'survey'];
+	const layout = $derived(fixed.includes(variant_layout) && count > 6 ? 'stacked' : variant_layout);
+	const aside = $derived((layout === 'lift' || layout === 'under') && pictured && wordsShown);
+	// Four columns are too thin on a phone, so each service gets a quarter of the picture, two by two.
+	const quartered = $derived(layout === 'columns' && count === 4 && !!image?.src);
 	// A pipe, a switch, a line to the car or a strip of the picture runs through these rows, which keep the size it needs.
 	const tiled = $derived(!['pipes', 'breakers', 'lift', 'under', 'columns'].includes(layout));
 	// On the lift, in the strips, behind the wipe, under the cables and inside the survey marks the names and lines follow the picture's own shape, so it takes no other.
@@ -50,7 +59,7 @@
 </script>
 
 {#snippet picture()}
-	{#if image?.src || so_text}
+	{#if pictured}
 	<figure class={['hero__figure', shaped && styled(so_o?.figure) && 'hero__figure--sized', shaped && so_o?.figure]}>
 		<SoImage {image} eager={so_eager} sizes={['stacked', 'photo-first', 'plate', 'centered', 'pipes', 'portrait', 'breakers', 'lift', 'under', 'columns', 'wipe', 'wall', 'survey', 'swept', 'rise'].includes(variant_layout) ? (quartered || ['under', 'wall', 'survey', 'swept', 'rise'].includes(variant_layout) ? '(max-width: 599.98px) 200vw, 100vw' : '100vw') : '(min-width: 1024px) 50vw, 100vw'} frame={so_px?.media} class={['hero__media', so_o?.media]} />
 		{#if layout === 'survey'}
@@ -84,12 +93,12 @@
 <!-- The supporting line and the actions. -->
 {#snippet words()}
 	{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
-	{#if has(primaryLabel) || has(secondaryLabel)}
+	{#if primary || secondary}
 		<div class={['hero__actions', so_o?.actions]}>
-			{#if has(primaryLabel)}
+			{#if primary}
 				<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
 			{/if}
-			{#if has(secondaryLabel)}
+			{#if secondary}
 				<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="secondary" class={['hero__action', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
 			{/if}
 		</div>
@@ -99,6 +108,7 @@
 <section
 	class={[
 		'hero',
+		!pictured && !has(eyebrow) && !has(heading) && !wordsShown && !count && 'hero--empty',
 		'so-section',
 		`hero--tone-${variant_tone}`,
 		`hero--layout-${layout}`,
@@ -108,7 +118,7 @@
 	]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	{#if layout === 'breakers' && has(services)}
+	{#if layout === 'breakers' && count > 0}
 		<!-- One moulded breaker: its terminals' screws top and bottom, the raised face with I and O, and the slot its lever moves in. -->
 		<svg class="hero__breaker-parts" aria-hidden="true" width="0" height="0">
 			<symbol id={uid + '-breaker'} viewBox="0 0 72 176">
@@ -126,8 +136,8 @@
 	{/if}
 	<div class={['hero__container', so_o?.container]}>
 		<!-- The cables come down the page and go on behind the photograph's plaster. -->
-		{#if layout === 'wall' && (image?.src || so_text)}<span class="hero__cables" aria-hidden="true"><span class="hero__cable"></span><span class="hero__cable"></span></span>{/if}
-		{#if has(eyebrow) || has(heading) || has(lead) || has(primaryLabel) || has(secondaryLabel)}
+		{#if layout === 'wall' && pictured}<span class="hero__cables" aria-hidden="true"><span class="hero__cable"></span><span class="hero__cable"></span></span>{/if}
+		{#if has(eyebrow) || has(heading) || (!aside && wordsShown) || so_editing}
 			<div class={['hero__content', so_o?.content]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
@@ -138,26 +148,33 @@
 						class={['hero__heading', so_o?.heading]}
 					>{heading}</svelte:element>
 				{/if}
-				<!-- The car on its lift leaves a strip beside it, where these two stand together. -->
-				{#if lifted}<div class="hero__aside">{@render words()}</div>{:else}{@render words()}{/if}
+				{#if !aside}{@render words()}{/if}
 			</div>
 		{/if}
+		<!-- On a wide screen the car leaves the details a place beside or beneath it. Keep them in flow as they grow. -->
+		{#if aside}<div class="hero__aside">{@render words()}</div>{/if}
 		<!-- The picture always follows the copy in the document, so a phone reads the proposition first; the layout options
 		     place it on wide screens only. -->
 		{@render picture()}
-		{#if has(services)}
-			<ul class={['hero__services', so_o?.services]} style:--hero-count={services.length}>
+		{#if count > 0}
+			<ul class={['hero__services', so_o?.services]} style:--hero-count={count}>
 				{#each services as item, n (item.id)}
-					<li class={['hero__service', has(item.image) && 'hero__service--pictured', tiled && so_o?.service, tiled && so_oi?.[item.id]?.service]}>
-						{#if quartered}<span class="hero__service-quarter" aria-hidden="true"><SoImage image={{ ...image, alt: '' }} eager={so_eager} sizes="200vw" /></span>{/if}
-						{#if has(item.image)}<span class={['hero__service-picture', so_o?.servicePicture, so_oi?.[item.id]?.servicePicture]}><SoImage image={item.image} eager={so_eager} sizes="(min-width: 1024px) 25vw, 50vw" class={['hero__service-image', so_o?.serviceImage]} /></span>{/if}
-						{#if layout === 'breakers'}{@render breaker(n > 0)}{/if}
-						<span class="hero__service-copy">
-							<SoLink data-so-text={so_text?.('services.label', item.id)} link={item.link} appearance="plain" class={['hero__service-name', so_o?.serviceName]}>{item.label}</SoLink>
-							{#if has(item.note)}<span data-so-text={so_text?.('services.note', item.id)} class={['hero__service-note', so_o?.serviceNote]}>{item.note}</span>{/if}
-						</span>
-						{#if has(item.link)}<SoIcon name="arrow-right" class="hero__service-arrow" />{/if}
-					</li>
+					{#if named(item)}
+						<li class={['hero__service', has(item.image) && 'hero__service--pictured', tiled && so_o?.service, tiled && so_oi?.[item.id]?.service]}>
+							{#if quartered}<span class="hero__service-quarter" aria-hidden="true"><SoImage image={{ ...image, alt: '' }} eager={so_eager} sizes="200vw" /></span>{/if}
+							{#if has(item.image)}<span class={['hero__service-picture', so_o?.servicePicture, so_oi?.[item.id]?.servicePicture]}><SoImage image={item.image} eager={so_eager} sizes="(min-width: 1024px) 25vw, 50vw" class={['hero__service-image', so_o?.serviceImage]} /></span>{/if}
+							{#if layout === 'breakers'}{@render breaker(n > 0)}{/if}
+							<span class="hero__service-copy">
+								{#if has(item.label) || so_editing}
+									<SoLink data-so-text={so_text?.('services.label', item.id)} link={item.link} appearance="plain" class={['hero__service-name', so_o?.serviceName]}>{item.label}</SoLink>
+									{#if has(item.note)}<span data-so-text={so_text?.('services.note', item.id)} class={['hero__service-note', so_o?.serviceNote]}>{item.note}</span>{/if}
+								{:else}
+									<SoLink data-so-text={so_text?.('services.note', item.id)} link={item.link} appearance="plain" class={['hero__service-name', so_o?.serviceName]}>{item.note}</SoLink>
+								{/if}
+							</span>
+							{#if has(item.link)}<SoIcon name="arrow-right" class="hero__service-arrow" />{/if}
+						</li>
+					{/if}
 				{/each}
 			</ul>
 		{/if}
@@ -180,9 +197,9 @@
 		color: var(--so-color-on-sign, var(--so-color-on-brand));
 		--so-surface-ink: var(--so-color-sign-action, var(--so-color-on-brand));
 		--so-surface-ink-text: var(--so-color-on-sign-action, var(--so-color-brand-strong));
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-surface-ink) 88%, var(--so-surface-ink-text));
 		--so-surface-ink-secondary: currentColor;
 		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 72%, transparent);
-		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-sign-action, var(--so-color-on-brand)) 86%, var(--so-color-on-sign, var(--so-color-brand)));
 		--so-eyebrow-mark: var(--so-color-sign-mark, var(--so-color-accent));
 	}
 
@@ -199,6 +216,7 @@
 	}
 
 	.hero { --hero-reach: 100; --hero-stroke: 55; --hero-rise: 41; container-type: inline-size; align-content: center; }
+	.hero:where(.hero--empty) { display: none; }
 	.hero__container {
 		--hero-split: 7;
 		--hero-car-scale: 100;
@@ -298,12 +316,12 @@
 	:where(.hero__service) :global(a.hero__service-name:where(:focus-visible)) { outline: none; }
 	:where(.hero__service) :global(a.hero__service-name:where(:focus-visible))::after { outline: 2px solid currentColor; outline-offset: -3px; }
 	@media (hover: hover) {
-		:where(.hero__service:has(a:hover)) :global(.hero__service-name) { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+		:where(.hero__service:has(:global(a:hover))) :global(.hero__service-name) { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 	}
 	@media (hover: hover) and (prefers-reduced-motion: no-preference) {
 		:where(.hero__service) :global(.hero__service-arrow) { transition: translate 150ms cubic-bezier(0.2, 0, 0, 1); }
-		:where(.hero__service:has(a:hover)) :global(.hero__service-arrow) { translate: 4px 0; }
-		:where(.hero__service:has(a:hover)) :global(.hero__service-arrow:where(:dir(rtl))) { translate: -4px 0; }
+		:where(.hero__service:has(:global(a:hover))) :global(.hero__service-arrow) { translate: 4px 0; }
+		:where(.hero__service:has(:global(a:hover))) :global(.hero__service-arrow:where(:dir(rtl))) { translate: -4px 0; }
 	}
 
 	/* Under a picture the marker and the arrow keep to the name's first line, however many lines it takes. */
@@ -313,6 +331,8 @@
 	.hero__service-picture { position: relative; grid-column: 1 / -1; aspect-ratio: 4 / 3; margin-block-end: var(--so-space-sm); overflow: hidden; border-radius: var(--so-radius-lg); background: var(--so-color-surface-alt); }
 	:where(.hero__service-picture) :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
+	:where(.hero--layout-pictures) .hero__service-copy::before { background: var(--so-eyebrow-mark, var(--so-color-brand)); }
+
 	/* The photograph first: over the copy at every size. */
 	:where(.hero--layout-photo-first, .hero--layout-plate, .hero--layout-media-start, .hero--layout-framed) .hero__figure { grid-row: 1; }
 	@media (max-width: 1023.98px) {
@@ -320,7 +340,7 @@
 		:where(.hero--layout-centered) .hero__content { justify-items: center; text-align: center; }
 		/* Choices in pictures keep to a short board of two by two, close enough to the sign to be part of it. */
 		:where(.hero--layout-pictures) .hero__services { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--so-space-md) var(--so-space-sm); padding-block-end: var(--so-space-lg); background: none; color: inherit; }
-		:where(.hero--layout-pictures) .hero__service { align-content: start; min-height: 0; padding: 0; border: 0; }
+		:where(.hero--layout-pictures) .hero__service { align-content: start; min-height: 44px; padding: 0; border: 0; }
 		:where(.hero--layout-pictures) .hero__service-picture { margin-block-end: var(--so-space-xs); }
 		/* The sign on the photograph keeps clear wall beside the work for the sign; with the sign under it, the picture
 		   closes in on its end side, where the work is. */
@@ -478,7 +498,7 @@
 		:where(.hero--layout-pictures) .hero__content { grid-column: 1 / -1; max-width: none; justify-items: center; text-align: center; padding-block: var(--so-space-xl); }
 		:where(.hero--layout-pictures) .hero__actions { justify-content: center; }
 		:where(.hero--layout-pictures) .hero__services { background: none; color: inherit; padding-block-end: var(--so-space-xl); }
-		:where(.hero--layout-pictures) .hero__service { align-content: start; min-height: 0; margin: 0; padding: 0; border: 0; }
+		:where(.hero--layout-pictures) .hero__service { align-content: start; min-height: 44px; margin: 0; padding: 0; border: 0; }
 		/* Four choices lead with the first: its picture runs twice as wide, all four on one line. */
 		:where(.hero--layout-pictures) .hero__services:where(:has(> :nth-child(4):last-child)) { grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); column-gap: var(--so-space-sm); }
 		.hero__service-picture:where(.hero__services:has(> :nth-child(4):last-child) *) { aspect-ratio: auto; height: 15rem; }
@@ -609,14 +629,14 @@
 		content: '';
 		position: absolute;
 		inset: 0;
-		border-radius: 50%;
+		border-radius: var(--so-radius-pill);
 		background: conic-gradient(from 224.4deg, color-mix(in srgb, currentColor 38%, transparent), currentColor 45deg 110deg, var(--so-eyebrow-mark, var(--so-color-accent)) 190deg 271.2deg, transparent 0);
 		mask: repeating-conic-gradient(from 224.4deg, currentColor 0 1.2deg, transparent 0 4.5deg), radial-gradient(closest-side, transparent 90%, currentColor 90.2% 99.4%, transparent 99.6%);
 		mask-composite: intersect;
 	}
 	/* The setting: one long pointer across the ring, on the warm side. */
 	.hero__figure:where(.hero--layout-dial *)::after { content: ''; position: absolute; inset-block-start: -1%; inset-inline-start: calc(50% - 1.2%); width: 2.4%; height: 51%; background: linear-gradient(var(--so-eyebrow-mark, var(--so-color-accent)) 24%, transparent 0); transform-origin: 50% 100%; rotate: 54deg; }
-	:where(.hero--layout-dial .hero__figure) :global(:is(img, .so-img--placeholder)) { inset: 7.5%; width: 85%; height: 85%; border-radius: 50%; overflow: hidden; }
+	:where(.hero--layout-dial .hero__figure) :global(:is(img, .so-img--placeholder)) { inset: 7.5%; width: 85%; height: 85%; border-radius: var(--so-radius-pill); overflow: hidden; }
 	.hero__services:where(.hero--layout-dial *) { background: none; color: inherit; }
 	.hero__service-copy:where(.hero--layout-dial *)::before { background: var(--so-eyebrow-mark, var(--so-color-accent)); }
 	@media (max-width: 1023.98px) {
@@ -648,7 +668,7 @@
 	.hero__service-note:where(.hero--layout-portrait *) { grid-column: 1; }
 	.hero__heading:where(.hero--layout-portrait *) { line-height: 0.94; }
 	@media (max-width: 1023.98px) {
-		.hero__figure:where(.hero--layout-portrait *) { grid-row: 1; aspect-ratio: 1; mask: linear-gradient(currentColor 66%, transparent); }
+		.hero__figure:where(.hero--layout-portrait *) { grid-row: 1; aspect-ratio: 1; mask: linear-gradient(currentColor 46%, transparent calc(100% - var(--so-space-2xl))); }
 		.hero__content:where(.hero--layout-portrait .hero__figure ~ *, .hero--layout-portrait :has(~ .hero__figure)) { position: relative; z-index: 1; margin-block-start: calc(-1 * var(--so-space-2xl)); padding-block-start: 0; }
 		.hero__heading:where(.hero--layout-portrait *) { font-size: clamp(var(--so-text-display-size), 13cqi, 1.7 * var(--so-text-display-size)); }
 	}
@@ -656,7 +676,10 @@
 		.hero__figure:where(.hero--layout-portrait *) { aspect-ratio: 3 / 2; }
 	}
 	@media (min-width: 1024px) {
-		.hero__figure:where(.hero--layout-portrait *) { 
+		.hero__figure:where(.hero--layout-portrait *) {
+			/* Start the fade at the text column, even after a change of grid or portrait size. */
+			--hero-opposite: calc((100cqi - 2 * var(--hero-edge)) * (var(--hero-columns) - var(--hero-span)) / var(--hero-columns));
+			--hero-clear: calc(100% - var(--hero-opposite) - min(var(--hero-edge), 8 * var(--so-space-lg)));
 			grid-row: 1 / -1;
 			grid-column: 1 / -1;
 			align-self: end;
@@ -664,9 +687,9 @@
 			width: calc(var(--hero-portrait-scale) / 100 * min(80cqi, 1.5 * var(--so-opening-height, 42.4375rem)));
 			aspect-ratio: 3 / 2;
 			margin-inline: 0 calc(-1 * min(var(--hero-edge), 8 * var(--so-space-lg)));
-			mask: linear-gradient(to right, transparent 28%, currentColor 40%);
+			mask: linear-gradient(to right, transparent var(--hero-clear), currentColor calc(var(--hero-clear) + 9%));
 		}
-		.hero__figure:where(.hero--layout-portrait :dir(rtl)) { mask: linear-gradient(to left, transparent 28%, currentColor 40%); }
+		.hero__figure:where(.hero--layout-portrait :dir(rtl)) { mask: linear-gradient(to left, transparent var(--hero-clear), currentColor calc(var(--hero-clear) + 9%)); }
 		.hero__content:where(.hero--layout-portrait *) { position: relative; z-index: 1; align-content: end; padding-block: var(--so-space-xl) var(--so-space-lg); }
 		.hero__heading:where(.hero--layout-portrait *, .hero--layout-portrait .hero__container:has(> .hero__figure) *) { font-size: min(calc(var(--so-text-display-size) * 1.4), 8.4 / 100 * min(100cqi, var(--so-container-content) + 2 * var(--so-container-gutter))); }
 		.hero__services:where(.hero--layout-portrait *) { position: relative; z-index: 1; grid-column: 1 / var(--hero-line); grid-template-columns: repeat(2, minmax(0, 1fr)); margin-inline: 0; padding-inline: 0; padding-block-end: var(--so-space-lg); }
@@ -701,7 +724,7 @@
 		margin-inline: 0;
 		margin-block-end: var(--so-space-lg);
 		padding: var(--so-space-sm) var(--so-space-sm) calc(var(--so-space-sm) + 0.5rem);
-		border-radius: 0.5rem;
+		border-radius: var(--so-radius-lg);
 		background: var(--breaker-cover);
 		box-shadow: inset 0 0 0 2px var(--breaker-face), inset 0 -0.5rem 0 var(--breaker-edge), 0 0 0 1px var(--breaker-edge);
 		color: inherit;
@@ -736,8 +759,8 @@
 	:where(.hero--layout-breakers .hero__service) :global(a.hero__service-name:where(:focus-visible))::after { outline: 3px solid var(--breaker-ink); outline-offset: 2px; }
 	@media (hover: hover) {
 		/* Pointing at the tripped one puts it back up. */
-		:where(.hero--layout-breakers .hero__service:has(a:hover) .hero__breaker:not(.hero__breaker--on)) .hero__lever { transform: scaleY(-1); }
-		:where(.hero--layout-breakers .hero__service:has(a:hover)) .hero__breaker-light { fill: var(--breaker-lever); }
+		:where(.hero--layout-breakers .hero__service:has(:global(a:hover)) .hero__breaker:not(.hero__breaker--on)) .hero__lever { transform: scaleY(-1); }
+		:where(.hero--layout-breakers .hero__service:has(:global(a:hover))) .hero__breaker-light { fill: var(--breaker-lever); }
 	}
 	@media (forced-colors: active) { .hero__breaker { forced-color-adjust: none; } .hero__services:where(.hero--layout-breakers *) { border: 1px solid CanvasText; } }
 	@media (max-width: 1023.98px) {
@@ -777,14 +800,20 @@
 	.hero__container:where(.hero--layout-lift .hero__container) { --hero-car: 100cqi; }
 	/* The posts run down into the floor and stop short of the headline. */
 	.hero:where(.hero--layout-lift) { overflow: clip; }
-	.hero__aside { display: contents; }
-	.hero__heading:where(.hero--layout-lift *) { background: var(--hero-ground); }
+	.hero__aside { position: relative; z-index: 1; display: grid; align-content: start; min-width: 0; gap: var(--so-space-sm); }
+	:where(.hero--layout-lift, .hero--layout-under) .hero__service-copy:where(:dir(rtl)) { direction: rtl; }
+	@media (max-width: 1023.98px) {
+		.hero__aside { grid-area: 2 / 1; padding-block-end: var(--so-space-md); }
+		:where(.hero--layout-lift) .hero__aside { padding-block-end: var(--so-space-2xl); }
+	}
+	:where(.hero--layout-lift) :is(.hero__eyebrow, .hero__heading) { background: var(--hero-ground); }
 	.hero__figure:where(.hero--layout-lift *) { grid-area: 2 / 1; align-self: center; margin-block-end: var(--so-space-lg); aspect-ratio: 1536 / 573; overflow: visible; background: none; }
 	:where(.hero--layout-lift .hero__figure) :global(:is(img, .so-img--placeholder)) { inset: -35.7% 0 auto; width: 100%; height: auto; aspect-ratio: 3 / 2; }
 	.hero__services:where(.hero--layout-lift *) { position: relative; z-index: 2; direction: ltr; grid-area: 2 / 1; grid-template-rows: 1fr calc(573 / 1536 * var(--hero-car)) 1fr; grid-template-columns: 33.3% 41.7% 25%; column-gap: 0; background: none; color: inherit; padding-block-end: var(--so-space-lg); }
 	.hero__services:where(.hero--layout-lift .hero__container:not(:has(> .hero__figure)) > *) { grid-template-rows: auto auto; row-gap: var(--so-space-lg); }
 	.hero__service:where(.hero--layout-lift *, .hero--layout-lift :not(:first-child)) { grid-template-columns: minmax(0, 1fr); align-items: start; align-self: end; min-height: 0; margin: 0; padding-block: 0 var(--so-space-2xs); padding-inline: 0 var(--so-space-2xs); border: 0; }
 	.hero__service-copy:where(.hero--layout-lift *) { grid-template-columns: minmax(0, 1fr); justify-self: start; width: fit-content; padding-block: 0.15em; background: var(--hero-ground); }
+	.hero__service-picture:where(.hero--layout-lift *, .hero--layout-under *) { width: min(100%, 6rem); margin-block-end: var(--so-space-2xs); }
 	.hero__service-copy:where(.hero--layout-lift *)::before { display: none; }
 	.hero__service-note:where(.hero--layout-lift *) { grid-column: 1; }
 	:where(.hero--layout-lift .hero__service) :global(.hero__service-arrow) { display: none; }
@@ -802,7 +831,7 @@
 	/* A line, and the dot it ends in, measured along the picture: how far across it stands and how far into the car it goes. */
 	:where(.hero--layout-lift .hero__figure ~ .hero__services) > .hero__service::before, :where(.hero--layout-lift .hero__figure ~ .hero__services) > .hero__service::after { content: ''; position: absolute; pointer-events: none; inset-block-start: 100%; inset-inline-start: calc((var(--hero-x) - var(--hero-from)) * var(--hero-car)); }
 	:where(.hero--layout-lift .hero__figure ~ .hero__services) > .hero__service::before { width: 2px; height: calc(var(--hero-drop) * var(--hero-car)); background: currentColor; box-shadow: 0 0 0 1px color-mix(in srgb, var(--hero-ground) 55%, transparent); }
-	:where(.hero--layout-lift .hero__figure ~ .hero__services) > .hero__service::after { width: 0.875rem; height: 0.875rem; margin-block: calc(var(--hero-drop) * var(--hero-car)) 0; margin-inline: calc(1px - 0.4375rem) 0; border: 3px solid currentColor; border-radius: 50%; background: var(--hero-ground); }
+	:where(.hero--layout-lift .hero__figure ~ .hero__services) > .hero__service::after { width: 0.875rem; height: 0.875rem; margin-block: calc(var(--hero-drop) * var(--hero-car)) 0; margin-inline: calc(1px - 0.4375rem) 0; border: 3px solid currentColor; border-radius: var(--so-radius-pill); background: var(--hero-ground); }
 	:where(.hero--layout-lift .hero__figure ~ .hero__services) > .hero__service:where(:is(:nth-child(2), :nth-child(3), :nth-child(5)))::before { inset-block: auto 100%; }
 	:where(.hero--layout-lift .hero__figure ~ .hero__services) > .hero__service:where(:is(:nth-child(2), :nth-child(3), :nth-child(5)))::after { inset-block: auto 100%; margin-block: 0 calc(var(--hero-drop) * var(--hero-car)); }
 	/* The tyre's line turns the corner to reach the tread. */
@@ -811,7 +840,7 @@
 	@media (max-width: 599.98px) {
 		.hero__services:where(.hero--layout-lift *) { margin-inline: calc(-1 * var(--hero-edge)); padding-inline: 0; }
 		.hero__service-note:where(.hero--layout-lift *) { display: none; }
-		:where(.hero--layout-lift .hero__service) :global(.hero__service-name) { font-size: clamp(0.76 * var(--so-text-body-size), 4cqi, var(--so-text-h3-size)); overflow-wrap: break-word; hyphens: auto; }
+		:where(.hero--layout-lift .hero__service) :global(.hero__service-name) { font-size: clamp(0.76 * var(--so-text-body-size), 4cqi, var(--so-text-h3-size)); overflow-wrap: anywhere; hyphens: auto; }
 	}
 	@media (max-width: 1023.98px) {
 		.hero__service:where(.hero--layout-lift .hero__services > *) { display: block; }
@@ -820,20 +849,25 @@
 		.hero__service:where(.hero--layout-lift .hero__services > :is(:nth-child(1), :nth-child(2))) { padding-inline-start: var(--so-container-gutter); }
 		.hero__container:where(.hero--layout-lift .hero__container) { grid-template-rows: auto auto; }
 		.hero__content:where(.hero--layout-lift *) { padding-block-end: var(--so-space-2xl); }
+		.hero__content:where(.hero--layout-lift :has(~ .hero__aside)) { padding-block-end: var(--so-space-sm); }
 	}
 	@media (min-width: 1024px) {
 		.hero__container:where(.hero--layout-lift .hero__container, .hero--layout-lift .hero__container:not(:has(> .hero__figure))) {
 			grid-template-columns: minmax(0, 1fr);
 			position: relative;
 			grid-template-rows: auto auto;
-			--hero-car: calc(0.0077 * var(--hero-car-scale) * (min(100cqi, var(--so-container-content) + 2 * var(--so-container-gutter)) - 2 * var(--so-container-gutter)));
+			--hero-car: min(min(100cqi, var(--so-container-content) + 2 * var(--so-container-gutter)) - 2 * var(--so-container-gutter) - 16rem, 0.0077 * var(--hero-car-scale) * (min(100cqi, var(--so-container-content) + 2 * var(--so-container-gutter)) - 2 * var(--so-container-gutter)));
 		}
 		/* The headline runs across the top, and the words and the button stand at the foot of the space the car leaves beside it. */
 		.hero__content:where(.hero--layout-lift *, .hero--layout-lift :not(:has(~ .hero__figure))) { z-index: 1; grid-area: 1 / 1; max-width: none; grid-template-columns: minmax(0, 1fr); gap: var(--so-space-xs); padding: var(--so-space-lg) 0 var(--so-space-sm); }
 		.hero__heading:where(.hero--layout-lift *) { justify-self: start; font-size: min(calc(var(--so-text-display-size) * 1.2), 6.3 / 100 * min(100cqi, var(--so-container-content) + 2 * var(--so-container-gutter))); line-height: 0.96; }
-		:where(.hero--layout-lift) .hero__aside { position: absolute; inset-block-end: var(--so-space-lg); inset-inline-end: var(--so-container-gutter); display: grid; gap: var(--so-space-sm); width: calc(100% - 2 * var(--so-container-gutter) - var(--hero-car) - var(--so-space-md)); }
-		/* With no car there is no strip: they follow the headline. */
-		:where(.hero--layout-lift .hero__container:not(:has(> .hero__figure))) .hero__aside { position: static; width: auto; max-width: 38em; }
+		:where(.hero--layout-lift) .hero__aside {
+			grid-area: 2 / 1;
+			align-self: end;
+			justify-self: end;
+			width: calc(100% - var(--hero-car) - var(--so-space-md));
+			padding-block-end: var(--so-space-lg);
+		}
 		.hero__lead:where(.hero--layout-lift *) { font-size: var(--so-text-body-size); }
 		.hero__actions:where(.hero--layout-lift *) { margin: 0; }
 		:where(.hero--layout-lift .hero__actions) :global(.so-btn) { width: 100%; }
@@ -855,16 +889,12 @@
 	.hero__service-note:where(.hero--layout-columns *) { grid-column: 1; }
 	:where(.hero--layout-columns .hero__service) :global(.hero__service-arrow) { display: none; }
 	@media (max-width: 599.98px) {
-		.hero__service:where(.hero--layout-columns *) { align-content: start; padding-block: var(--so-space-sm); padding-inline: var(--so-space-xs) var(--so-space-2xs); background: var(--so-color-sheet, var(--so-color-surface)); }
-		.hero__service:where(.hero--layout-columns .hero__figure ~ .hero__services > *) { padding-block-start: calc(100cqi / 1.5 + var(--so-space-sm)); background: linear-gradient(transparent calc(100cqi / 1.5), var(--so-color-sheet, var(--so-color-surface)) 0); }
-		.hero__service:where(.hero--layout-columns .hero__service:not(:first-child)) { border-inline-start: 1px solid var(--hero-sheet-rule); }
-		.hero__service-note:where(.hero--layout-columns *) { display: none; }
-		:where(.hero--layout-columns .hero__service) :global(.hero__service-name) { font-size: var(--so-text-body-size); overflow-wrap: anywhere; }
 		/* Two by two: each cell shows its quarter of the picture's width, at the height where the planting is. */
-		.hero__figure:where(.hero--quartered *) { display: none; }
+		/* The four crops are decorative. Keep the original picture's description available once. */
+		.hero__figure:where(.hero--quartered *) { position: absolute; width: 1px; height: 1px; margin: 0; clip-path: inset(50%); }
 		.hero__services:where(.hero--quartered *) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; background: var(--hero-sheet-rule); }
 		.hero__service:where(.hero--quartered .hero__services > *, .hero--quartered .hero__service:not(:first-child)) { align-content: start; padding: 0; border: 0; background: var(--so-color-sheet, var(--so-color-surface)); }
-		:where(.hero--quartered) .hero__service-quarter { display: block; position: relative; overflow: hidden; aspect-ratio: 4 / 5; }
+		:where(.hero--quartered) .hero__service-quarter { display: block; direction: ltr; position: relative; overflow: hidden; aspect-ratio: 4 / 5; }
 		:where(.hero--quartered .hero__service-quarter) :global(img) { position: absolute; inset-block-start: -62%; inset-inline-start: 0; width: 400%; max-width: none; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
 		:where(.hero--quartered .hero__service:nth-child(2) .hero__service-quarter) :global(img) { inset-inline-start: -100%; }
 		:where(.hero--quartered .hero__service:nth-child(3) .hero__service-quarter) :global(img) { inset-inline-start: -200%; }
@@ -873,17 +903,69 @@
 		.hero__service-copy:where(.hero--quartered .hero__service:nth-child(even) *) { padding-inline: var(--so-space-sm) var(--so-space-xs); }
 		.hero__service-note:where(.hero--quartered *) { display: block; }
 		:where(.hero--quartered .hero__service) :global(.hero__service-name) { font-size: var(--so-text-h3-size); }
-		/* More than four names need the room of a list under the picture. */
-		.hero__services:where(.hero--layout-columns :has(> :nth-child(5))) { grid-row: 3; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-		.hero__service:where(.hero--layout-columns :has(> :nth-child(5)) > *) { padding: var(--so-space-sm) var(--so-container-gutter); background: var(--so-color-sheet, var(--so-color-surface)); border-block-end: 1px solid var(--hero-sheet-rule); }
+		/* Other counts share the panorama and keep each note on the sheet below it. */
+		.hero__services:where(.hero--layout-columns:not(.hero--quartered) *) { grid-row: 3; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		.hero__service:where(.hero--layout-columns:not(.hero--quartered) *) {
+			align-content: start;
+			padding: var(--so-space-sm) var(--so-container-gutter);
+			background: var(--so-color-sheet, var(--so-color-surface));
+			border-block-end: 1px solid var(--hero-sheet-rule);
+		}
+		.hero__service:where(.hero--layout-columns:not(.hero--quartered) .hero__service:nth-child(even)) { border-inline-start: 1px solid var(--hero-sheet-rule); }
+		.hero__service:where(.hero--layout-columns .hero__service:nth-child(odd):last-child) { grid-column: 1 / -1; }
+		:where(.hero--layout-columns:not(.hero--quartered) .hero__service) :global(.hero__service-name) { font-size: var(--so-text-body-size); }
 	}
 	@media (min-width: 600px) {
 		:where(.hero--quartered) .hero__service-quarter { display: none; }
-		.hero__service:where(.hero--layout-columns .hero__figure ~ .hero__services > *) { background: linear-gradient(transparent 58%, color-mix(in srgb, var(--so-color-sheet, var(--so-color-surface)) 84%, transparent) 80%, var(--so-color-sheet, var(--so-color-surface))); }
-		.hero__service:where(.hero--layout-columns .hero__services > *) { padding: var(--so-space-md); }
-		.hero__service:where(.hero--layout-columns .hero__services > :first-child) { padding-inline-start: min(var(--hero-edge), 4rem); }
-		:where(.hero--layout-columns .hero__service) :global(.hero__service-name) { font-size: clamp(var(--so-text-h3-size), 2.6cqi, 1.7 * var(--so-text-h3-size)); }
+		.hero__services:where(.hero--quartered *) { direction: ltr; }
+		.hero__service-copy:where(.hero--quartered :dir(rtl)) { direction: rtl; }
+		/* Keep an optional second picture out of the row shared by the names. */
+		.hero__service-picture:where(.hero--layout-columns .hero__figure ~ .hero__services *) {
+			grid-area: 1 / 1;
+			place-self: end center;
+			width: min(60%, 10rem);
+		}
+		/* The fade ends where the longest label starts, however many lines any one service needs. */
+		.hero__services:where(.hero--layout-columns .hero__figure ~ *) {
+			--hero-paper: var(--so-color-sheet, var(--so-color-surface));
+			--hero-fade: color-mix(in srgb, var(--hero-paper) 92%, transparent);
+			grid-template-rows: minmax(11rem, 1fr) auto;
+		}
+		.hero__service:where(.hero--layout-columns .hero__figure ~ .hero__services > *) {
+			grid-row: span 2;
+			grid-template-rows: subgrid;
+			padding: 0;
+		}
+		.hero__service:where(.hero--layout-columns .hero__figure ~ .hero__services > *)::before {
+			content: '';
+			grid-area: 1 / 1;
+			align-self: end;
+			height: min(100%, 8rem);
+			background: linear-gradient(transparent, var(--hero-fade));
+		}
+		.hero__service-copy:where(.hero--layout-columns .hero__figure ~ .hero__services *) {
+			grid-area: 2 / 1;
+			align-self: stretch;
+			align-content: end;
+			padding: var(--so-space-md);
+			background: linear-gradient(var(--hero-fade), var(--hero-paper));
+		}
+		.hero__service-copy:where(.hero--layout-columns .hero__figure ~ .hero__services > :first-child *) { padding-inline-start: min(var(--hero-edge), 4rem); }
+		:where(.hero--layout-columns .hero__service:has(:global(a:focus-visible))) .hero__service-copy { outline: 2px solid currentColor; outline-offset: -4px; }
+		:where(.hero--layout-columns .hero__service) :global(.hero__service-name) { font-size: clamp(var(--so-text-h3-size), 2.6cqi, 1.7 * var(--so-text-h3-size)); hyphens: auto; }
 		:where(.hero--layout-columns .hero__services:has(> :nth-child(5))) :global(.hero__service-name) { font-size: var(--so-text-h3-size); }
+	}
+	@media (min-width: 600px) and (max-width: 1023.98px) {
+		.hero__service-copy:where(.hero--layout-columns .hero__figure ~ .hero__services *) { padding-inline: var(--so-space-sm); }
+		.hero__services:where(.hero--layout-columns .hero__services:has(> :nth-child(5))) {
+			grid-row: 3;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			grid-template-rows: auto;
+			background: var(--so-color-sheet, var(--so-color-surface));
+		}
+		.hero__service:where(.hero--layout-columns .hero__services:has(> :nth-child(5)) > *) { grid-row: auto; grid-template-rows: auto; align-content: start; border-block-end: 1px solid var(--hero-sheet-rule); }
+		.hero__service:where(.hero--layout-columns .hero__services:has(> :nth-child(5)) > *)::before { display: none; }
+		.hero__service-copy:where(.hero--layout-columns .hero__services:has(> :nth-child(5)) *) { grid-row: 1; }
 	}
 	@media (min-width: 1024px) {
 		.hero__container:where(.hero--layout-columns .hero__container) { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(27rem, 1fr); }
@@ -898,7 +980,7 @@
 		.hero__services:where(.hero--layout-columns *, .hero--layout-columns :has(> :nth-child(5))) { grid-row: 2; grid-column: 1; grid-template-columns: repeat(var(--hero-count), minmax(0, 1fr)); }
 	}
 	@media (hover: hover) and (min-width: 600px) {
-		:where(.hero--layout-columns .hero__figure ~ .hero__services) > .hero__service:where(:has(a:hover)) { background: linear-gradient(transparent 40%, var(--so-color-sheet, var(--so-color-surface)) 82%); }
+		:where(.hero--layout-columns .hero__figure ~ .hero__services) > .hero__service:where(:has(:global(a:hover))) { --hero-fade: var(--hero-paper); }
 	}
 
 	/* One pass across the pane. Keep the copy and the links in the cleared two thirds.
@@ -1105,7 +1187,7 @@
 			height: 1.75rem;
 			margin: 0;
 			border: 2px solid currentColor;
-			border-radius: 50%;
+			border-radius: var(--so-radius-pill);
 			background: none;
 			box-shadow: none;
 			font-family: var(--so-text-h3-family);
@@ -1120,7 +1202,23 @@
 		.hero__service:where(.hero--layout-lift .hero__figure ~ .hero__services > :nth-child(4)) { --hero-x: 0.39; --hero-y: 0.345; }
 		.hero__service:where(.hero--layout-lift .hero__figure ~ .hero__services > :nth-child(5)) { --hero-x: 0.204; --hero-y: 0.49; }
 		.hero__service:where(.hero--layout-lift .hero__figure ~ .hero__services > :nth-child(6)) { --hero-x: 0.05; --hero-y: 0.467; }
-		.hero__service-copy:where(.hero--layout-lift .hero__figure ~ .hero__services > :nth-child(n) *) { margin: 0; padding: 0; background: none; }
+		:where(.hero--layout-lift) .hero__aside { padding-block-end: var(--so-space-md); }
+		.hero__service-picture:where(.hero--layout-lift .hero__figure ~ .hero__services *) { grid-column: 2; grid-row: 1; }
+		/* The numbered pin is positioned against the entire list. Give each stretched link its own local target. */
+		.hero__service-copy:where(.hero--layout-lift .hero__figure ~ .hero__services > :nth-child(n) *) {
+			position: relative;
+			grid-column: 2;
+			align-self: stretch;
+			justify-self: stretch;
+			width: auto;
+			min-height: 44px;
+			margin: 0;
+			padding: 0;
+			background: none;
+		}
+		:where(.hero--layout-lift .hero__figure ~ .hero__services) :global(a.hero__service-name)::after { inset-inline-start: calc(-1.75rem - var(--so-space-xs)); }
+		:where(.hero--layout-lift .hero__figure ~ .hero__services) :global(a.hero__service-name:where(:dir(rtl)))::after { inset-inline: 0 calc(-1.75rem - var(--so-space-xs)); }
+		.hero__service:where(.hero--layout-lift .hero__container:not(:has(> .hero__figure)) .hero__services > *) { min-height: 44px; }
 		:where(.hero--layout-lift .hero__figure ~ .hero__services) :global(.hero__service-name) { font-size: calc(1.08 * var(--so-text-body-size)); }
 	}
 
@@ -1134,9 +1232,10 @@
 	:where(.hero--layout-reach .hero__figure) :global(img) { object-fit: contain; }
 	.hero__content:where(.hero--layout-reach :has(~ .hero__figure)) { padding-block-end: var(--so-space-md); }
 	@media (min-width: 768px) {
-		.hero__figure:where(.hero--layout-reach *) { --hero-arm: calc(min(0.65cqi, 0.64rem) * var(--hero-reach)); position: relative; z-index: 0; grid-area: 1 / 1 / auto / -1; align-self: center; justify-self: end; margin-inline: 0 calc(-1 * var(--hero-edge)); margin-block: var(--so-space-md); }
-		.hero__content:where(.hero--layout-reach :has(~ .hero__figure)) { position: relative; z-index: 1; grid-area: 1 / 1 / auto / -1; align-self: center; width: calc(100% + var(--hero-edge) - min(0.63cqi, 0.62rem) * var(--hero-reach)); min-width: 30%; max-width: none; padding-block: var(--so-space-lg); padding-inline-end: 0; }
-		.hero__heading:where(.hero--layout-reach *) { --hero-room: calc((50cqi + min(50cqi, var(--so-container-content) / 2) - var(--so-space-md) - min(0.63cqi, 0.62rem) * var(--hero-reach)) / 6.2); font-size: min(var(--so-text-display-size), 5.3cqi, var(--hero-room)); }
+		.hero__figure:where(.hero--layout-reach *) { --hero-arm: calc(min(0.65cqi, 0.64rem) * var(--hero-reach)); position: relative; z-index: 0; grid-area: 1 / 1 / auto / -1; align-self: center; justify-self: end; margin-inline: 0 calc(-1 * var(--hero-edge)); margin-block: var(--so-space-md); mask: linear-gradient(to right, transparent 1%, currentColor 5%); }
+		.hero__figure:where(.hero--layout-reach :dir(rtl)) { mask: linear-gradient(to left, transparent 1%, currentColor 5%); }
+		.hero__content:where(.hero--layout-reach :has(~ .hero__figure)) { position: relative; z-index: 1; grid-area: 1 / 1 / auto / -1; align-self: center; width: calc(100% + var(--hero-edge) - min(0.65cqi, 0.64rem) * var(--hero-reach)); min-width: 30%; max-width: none; padding-block: var(--so-space-lg); padding-inline-end: 0; }
+		.hero__heading:where(.hero--layout-reach *) { --hero-room: calc((50cqi + min(50cqi, var(--so-container-content) / 2) - var(--so-space-md) - min(0.65cqi, 0.64rem) * var(--hero-reach)) / 6.2); font-size: min(var(--so-text-display-size), 5.3cqi, var(--hero-room)); }
 		.hero__services:where(.hero--layout-reach *) { grid-row: 2; }
 	}
 
@@ -1147,10 +1246,10 @@
 	 */
 	.hero:where(.hero--layout-under) { overflow: clip; }
 	.hero__container:where(.hero--layout-under *) { --hero-car: min(1.04cqi * var(--hero-car-scale), 1rem * var(--hero-car-scale)); --hero-car-in: calc((100cqi - var(--hero-car)) / 2); position: relative; grid-template-columns: minmax(0, 1fr); }
-	.hero__content:where(.hero--layout-under *) { max-width: none; padding-block: var(--so-space-lg) var(--so-space-sm); gap: var(--so-space-sm); }
+	.hero__content:where(.hero--layout-under *) { grid-column: 1; max-width: none; padding-block: var(--so-space-lg) var(--so-space-sm); gap: var(--so-space-sm); }
 	.hero__heading:where(.hero--layout-under *) { max-width: none; }
 	.hero__figure:where(.hero--layout-under *) { direction: ltr; aspect-ratio: auto; overflow: visible; background: none; }
-	:where(.hero--layout-under .hero__figure) :global(:is(img, .so-img--placeholder)) { inset-block: calc(-0.087 * var(--hero-car)) auto; inset-inline: 0 auto; width: var(--hero-car); height: calc(var(--hero-car) / 1.5); }
+	:where(.hero--layout-under .hero__figure) :global(:is(img, .so-img--placeholder)) { inset-block: calc(-0.087 * var(--hero-car)) auto; inset-inline: 0 auto; width: var(--hero-car); height: calc(var(--hero-car) / 1.5); clip-path: inset(13% 0); }
 	.hero__services:where(.hero--layout-under *) { position: relative; z-index: 1; background: none; color: inherit; }
 	.hero__service:where(.hero--layout-under *) { display: block; min-height: 0; margin: 0; padding: var(--so-space-xs) 0; border: 0; border-block-start: 1px solid color-mix(in srgb, currentColor 34%, transparent); }
 	.hero__service-copy:where(.hero--layout-under *) { display: block; }
@@ -1159,7 +1258,7 @@
 	:where(.hero--layout-under .hero__service) :global(.hero__service-arrow) { display: none; }
 	:where(.hero--layout-under .hero__service:nth-child(-n + 3)) :global(.hero__service-name) { font-family: var(--so-text-h2-family); font-size: clamp(1.15 * var(--so-text-h3-size), 3.2cqi, 0.95 * var(--so-text-h2-size)); hyphens: auto; font-weight: var(--so-text-h2-weight); line-height: 1.05; letter-spacing: var(--so-text-h2-tracking); text-transform: var(--so-text-h2-transform, none); font-stretch: var(--so-container-display-lettering, normal); }
 	:where(.hero--layout-under .hero__figure ~ .hero__services) > .hero__service:where(:nth-child(-n + 3))::before, :where(.hero--layout-under .hero__figure ~ .hero__services) > .hero__service:where(:nth-child(-n + 3))::after { content: ''; position: absolute; box-sizing: border-box; background: currentColor; pointer-events: none; }
-	:where(.hero--layout-under .hero__figure ~ .hero__services) > .hero__service:where(:nth-child(-n + 3))::after { width: 1.1rem; height: 1.1rem; border: 3px solid currentColor; border-radius: 50%; background: var(--so-color-accent); }
+	:where(.hero--layout-under .hero__figure ~ .hero__services) > .hero__service:where(:nth-child(-n + 3))::after { width: 1.1rem; height: 1.1rem; border: 3px solid currentColor; border-radius: var(--so-radius-pill); background: var(--so-color-accent); }
 	.hero__service:where(.hero--layout-under .hero__services > :nth-child(1)) { --hero-x: 0.18; --hero-y: 0.165; --hero-from: 0; }
 	.hero__service:where(.hero--layout-under .hero__services > :nth-child(2)) { --hero-x: 0.275; --hero-y: 0.324; --hero-from: 0.255; }
 	.hero__service:where(.hero--layout-under .hero__services > :nth-child(3)) { --hero-x: 0.78; --hero-y: 0.118; --hero-from: 0.745; }
@@ -1168,34 +1267,66 @@
 		.hero__services:where(.hero--layout-under *) { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--so-space-lg); padding-block-end: var(--so-space-lg); }
 		.hero__container:where(.hero--layout-under .hero__container:has(> .hero__figure)) { grid-template-rows: auto auto; }
 		.hero__figure:where(.hero--layout-under *) { grid-area: 2 / 1; align-self: center; width: var(--hero-car); height: calc(0.4935 * var(--hero-car)); margin-inline: calc(var(--hero-car-in) - var(--hero-edge)) 0; }
-		.hero__services:where(.hero--layout-under .hero__figure ~ *) { direction: ltr; grid-area: 2 / 1; grid-template-rows: 1fr calc(0.4935 * var(--hero-car)) 1fr; grid-template-columns: 25.5% 49% 25.5%; column-gap: 0; width: var(--hero-car); margin-inline: calc(var(--hero-car-in) - var(--hero-edge)) 0; padding: 0; }
+		.hero__services:where(.hero--layout-under .hero__figure ~ *) { direction: ltr; grid-area: 2 / 1; grid-template-rows: 1fr calc(0.4935 * var(--hero-car)) 1fr; grid-template-columns: minmax(0, 1fr) calc(0.49 * var(--hero-car)) minmax(0, 1fr); column-gap: 0; margin: 0; padding: 0; }
 		.hero__service:where(.hero--layout-under .hero__figure ~ .hero__services > *) { grid-row: 3; align-self: start; padding-block: var(--so-space-sm) var(--so-space-lg); padding-inline: 0 var(--so-space-sm); border: 0; }
-		.hero__service:where(.hero--layout-under .hero__figure ~ .hero__services > :nth-child(-n + 3)) { grid-row: 1; align-self: end; padding-block: var(--so-space-sm) var(--so-space-2xs); padding-inline-end: 0; }
-		.hero__service:where(.hero--layout-under .hero__figure ~ .hero__services > :nth-child(3n + 1)) { padding-inline-start: max(var(--so-space-sm), var(--hero-edge) - var(--hero-car-in)); }
-		:where(.hero--layout-under .hero__figure ~ .hero__services) > .hero__service:where(:nth-child(-n + 3))::before { width: 2px; height: calc((var(--hero-y) - 0.087) * var(--hero-car)); inset-block: 100% auto; inset-inline: calc((var(--hero-x) - var(--hero-from)) * var(--hero-car)) auto; }
-		:where(.hero--layout-under .hero__figure ~ .hero__services) > .hero__service:where(:nth-child(-n + 3))::after { inset-block: calc(100% + (var(--hero-y) - 0.087) * var(--hero-car)) auto; inset-inline: calc((var(--hero-x) - var(--hero-from)) * var(--hero-car) + 1px - 0.55rem) auto; }
+		.hero__service:where(.hero--layout-under .hero__figure ~ .hero__services > :nth-child(-n + 3)) { grid-row: 1; align-self: end; padding-block: var(--so-space-sm) var(--so-space-2xs); padding-inline-end: var(--so-space-sm); }
+		/* The picture can run off the screen. The names stay inside the gutter and the pins follow the picture. */
+		.hero__service:where(.hero--layout-under .hero__figure ~ .hero__services > :nth-child(3n)) { padding-inline-end: 0; }
+		.hero__service:where(.hero--layout-under .hero__figure ~ .hero__services > :first-child) { --hero-start: calc(var(--hero-car-in) - var(--hero-edge)); }
+		:where(.hero--layout-under .hero__figure ~ .hero__services) > .hero__service:where(:nth-child(-n + 3))::before { width: 2px; height: calc((var(--hero-y) - 0.087) * var(--hero-car)); inset-block: 100% auto; inset-inline: calc((var(--hero-x) - var(--hero-from)) * var(--hero-car) + var(--hero-start, 0px)) auto; }
+		:where(.hero--layout-under .hero__figure ~ .hero__services) > .hero__service:where(:nth-child(-n + 3))::after { inset-block: calc(100% + (var(--hero-y) - 0.087) * var(--hero-car)) auto; inset-inline: calc((var(--hero-x) - var(--hero-from)) * var(--hero-car) + var(--hero-start, 0px) + 1px - 0.55rem) auto; }
 	}
 	@media (min-width: 1024px) {
-		.hero__container:where(.hero--layout-under .hero__container:has(> .hero__figure)) { padding-block-end: 6.5rem; }
-		:where(.hero--layout-under) .hero__aside { display: flex; align-items: center; justify-content: space-between; gap: var(--so-space-xl); }
-		:where(.hero--layout-under .hero__container:has(> .hero__figure)) .hero__aside { position: absolute; inset-block-end: var(--so-space-lg); inset-inline: var(--so-container-gutter); }
-		.hero__actions:where(.hero--layout-under *) { flex: none; margin: 0; }
-		.hero__lead:where(.hero--layout-under *) { max-width: 46em; }
+		:where(.hero--layout-under) .hero__aside {
+			grid-area: 3 / 1;
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			justify-content: space-between;
+			gap: var(--so-space-md) var(--so-space-xl);
+			padding-block: var(--so-space-sm) var(--so-space-lg);
+		}
+		:where(.hero--layout-under .hero__aside) .hero__actions { max-width: 100%; margin: 0; }
+		:where(.hero--layout-under .hero__aside) .hero__lead { flex: 1 1 22rem; max-width: 46em; }
 	}
 	@media (max-width: 599.98px) {
 		.hero__container:where(.hero--layout-under *) { --hero-car: calc(1.28cqi * var(--hero-car-scale)); }
 		.hero__figure:where(.hero--layout-under *) { grid-area: 2 / 1; height: calc(0.93 * var(--hero-car)); }
 		:where(.hero--layout-under .hero__figure) :global(:is(img, .so-img--placeholder)) { inset-block: calc(-0.035 * var(--hero-car)) auto; inset-inline: 0 auto; transform-origin: 0 0; transform: translateX(calc(54cqi + 0.087 * var(--hero-car))) rotate(90deg); }
-		.hero__services:where(.hero--layout-under .hero__figure ~ *) { direction: ltr; grid-area: 2 / 1; padding-block: calc(0.95 * var(--hero-car)) var(--so-space-md); }
-		.hero__service:where(.hero--layout-under .hero__figure ~ .hero__services > :nth-child(-n + 3)) { position: absolute; inset-block-start: calc((var(--hero-x) - 0.035) * var(--hero-car) - 0.6 * var(--so-text-h2-size)); inset-inline: 59cqi 0; padding: 0; border: 0; }
+		/* The first labels meet the two close-set pins. A long name adds to its own row, so labels never collide. */
+		.hero__services:where(.hero--layout-under .hero__figure ~ *) {
+			--hero-half-target: 22px;
+			direction: ltr;
+			grid-area: 2 / 1;
+			grid-template-rows: minmax(calc(0.145 * var(--hero-car) + var(--hero-half-target)), auto)
+				minmax(calc(0.60 * var(--hero-car) - 2 * var(--hero-half-target)), auto)
+				minmax(calc(0.205 * var(--hero-car) + var(--hero-half-target)), auto);
+			padding-block-end: var(--so-space-md);
+		}
+		.hero__service:where(.hero--layout-under .hero__figure ~ .hero__services > :nth-child(-n + 3)) {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr);
+			align-self: start;
+			min-height: calc(2 * var(--hero-half-target));
+			margin-inline-start: 59cqi;
+			padding: 0;
+			border: 0;
+		}
+		.hero__service:where(.hero--layout-under .hero__figure ~ .hero__services > :first-child) { align-self: end; }
+		.hero__service:where(.hero--layout-under .hero__figure ~ .hero__services > :nth-child(2)) { margin-block-start: max(0px, 0.095 * var(--hero-car) - 2 * var(--hero-half-target)); }
 		.hero__service-note:where(.hero--layout-under .hero__figure ~ .hero__services > :nth-child(-n + 3) *) { display: none; }
 		:where(.hero--layout-under .hero__figure ~ .hero__services) :global(.hero__service-name) { line-height: 1.2; }
-		:where(.hero--layout-under .hero__figure ~ .hero__services) > .hero__service:where(:nth-child(-n + 3))::before { width: calc(3.5cqi + (var(--hero-y) - 0.087) * var(--hero-car)); height: 2px; inset-block: calc(0.6 * var(--so-text-h2-size) - 1px) auto; inset-inline: auto calc(100% + 1.5cqi); }
-		:where(.hero--layout-under .hero__figure ~ .hero__services) > .hero__service:where(:nth-child(-n + 3))::after { inset-block: calc(0.6 * var(--so-text-h2-size) - 0.55rem) auto; inset-inline: auto calc(100% + 5cqi + (var(--hero-y) - 0.087) * var(--hero-car) - 0.55rem); }
-		/* A long first name grows upward, away from the second. */
-		.hero__service:where(.hero--layout-under .hero__figure ~ .hero__services > :first-child) { translate: 0 calc(1.2 * var(--so-text-h2-size) - 100%); }
-		:where(.hero--layout-under .hero__figure ~ .hero__services) > .hero__service:where(:first-child)::before { inset-block: auto calc(0.6 * var(--so-text-h2-size) - 1px); }
-		:where(.hero--layout-under .hero__figure ~ .hero__services) > .hero__service:where(:first-child)::after { inset-block: auto calc(0.6 * var(--so-text-h2-size) - 0.55rem); }
+		:where(.hero--layout-under .hero__figure ~ .hero__services) > .hero__service:where(:nth-child(-n + 3))::before { width: calc(3.5cqi + (var(--hero-y) - 0.087) * var(--hero-car)); height: 2px; inset-block: calc(var(--hero-half-target) - 1px) auto; inset-inline: auto calc(100% + 1.5cqi); }
+		:where(.hero--layout-under .hero__figure ~ .hero__services) > .hero__service:where(:nth-child(-n + 3))::after { inset-block: calc(var(--hero-half-target) - 0.55rem) auto; inset-inline: auto calc(100% + 5cqi + (var(--hero-y) - 0.087) * var(--hero-car) - 0.55rem); }
+		:where(.hero--layout-under .hero__figure ~ .hero__services) > .hero__service:where(:first-child)::before { inset-block: auto calc(var(--hero-half-target) - 1px); }
+		:where(.hero--layout-under .hero__figure ~ .hero__services) > .hero__service:where(:first-child)::after { inset-block: auto calc(var(--hero-half-target) - 0.55rem); }
+	}
+
+	@media (max-width: 1023.98px) {
+		.hero__figure:where(.hero__aside ~ *), .hero__services:where(.hero__aside ~ *) { grid-row: 3; }
+	}
+	@media (max-width: 599.98px) {
+		.hero__services:where(.hero--layout-lift .hero__aside ~ *) { grid-row: 4; }
 	}
 
 	/*
@@ -1208,6 +1339,7 @@
 		color: var(--so-color-text);
 		--so-surface-ink: var(--so-color-brand);
 		--so-surface-ink-text: var(--so-color-on-brand);
+		--so-surface-ink-hover: var(--so-color-brand-strong);
 		--so-surface-ink-secondary: currentColor;
 		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 72%, transparent);
 	}
@@ -1216,17 +1348,29 @@
 	.hero__content:where(.hero--layout-swept :has(~ .hero__figure)) > * { position: relative; z-index: 1; }
 	.hero__eyebrow:where(.hero--layout-swept *) { color: inherit; }
 	.hero__heading:where(.hero--layout-swept :has(~ .hero__figure) *) { grid-area: 1 / 1; align-self: end; max-width: 60cqi; padding-block: var(--so-space-md) 31cqi; font-size: min(var(--so-text-display-size), 12cqi); line-height: 0.98; hyphens: auto; }
-	.hero__figure:where(.hero--layout-swept *) { grid-area: 1 / 1; min-height: 112cqi; aspect-ratio: auto; background: none; }
+	.hero__figure:where(.hero--layout-swept *) { grid-area: 1 / 1; min-height: 112cqi; aspect-ratio: auto; background: none; isolation: isolate; }
+	/* The window's clear stroke is already bright. Lighten any dark patches that a new photograph puts behind the ink. */
+	.hero__figure:where(.hero--layout-swept *)::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(to right, color-mix(in srgb, var(--so-color-accent) 84%, black) 65%, transparent 76%);
+		mix-blend-mode: lighten;
+		pointer-events: none;
+	}
+	.hero__figure:where(.hero--layout-swept :dir(rtl))::after { scale: -1 1; }
+	.hero__heading:where(.hero--layout-swept :has(~ .hero__figure) *) { color: var(--so-color-on-accent, var(--so-color-text)); }
 	:where(.hero--layout-swept .hero__figure) :global(img) { object-position: 71% 50%; }
 	.hero__lead:where(.hero--layout-swept :has(~ .hero__figure) *) { padding-block-start: var(--so-space-md); }
 	.hero__actions:where(.hero--layout-swept :has(~ .hero__figure) *) { margin: 0; padding-block: var(--so-space-md) var(--so-space-lg); }
 	@media (min-width: 768px) {
 		.hero__container:where(.hero--layout-swept *) { --hero-pane: min(1cqi * var(--hero-stroke), 1rem * var(--hero-stroke)); }
-		.hero__content:where(.hero--layout-swept :has(~ .hero__figure)) { display: grid; grid-area: 1 / 1; align-self: end; gap: var(--so-space-sm); width: 52cqi; max-width: none; padding-block: var(--so-space-lg) max(var(--so-space-md), 0.45 * var(--hero-pane) - 14cqi); }
+		.hero__content:where(.hero--layout-swept :has(~ .hero__figure)) { display: grid; grid-area: 1 / 1; align-self: end; gap: var(--so-space-sm); width: min(52cqi, max(26rem, 65cqi - var(--hero-edge))); max-width: none; padding-block: var(--so-space-lg) max(var(--so-space-md), 0.45 * var(--hero-pane) - 14cqi); }
 		.hero__figure:where(.hero--layout-swept *) { margin-inline: calc(-1 * var(--hero-edge)); min-height: var(--hero-pane); }
 		:where(.hero--layout-swept .hero__figure) :global(img) { object-position: 50% 55%; }
 		.hero__heading:where(.hero--layout-swept :has(~ .hero__figure) *) { grid-area: auto; max-width: none; padding: 0; font-size: min(calc(1.45 * var(--so-text-display-size)), 7.4cqi); }
-		.hero__lead:where(.hero--layout-swept :has(~ .hero__figure) *) { padding: 0; }
+		.hero__content:where(.hero--layout-swept :has(~ .hero__figure)) { color: var(--so-color-on-accent, var(--so-color-text)); --so-eyebrow-mark: currentColor; }
+		.hero__lead:where(.hero--layout-swept :has(~ .hero__figure) *) { padding: 0; color: inherit; }
 		.hero__actions:where(.hero--layout-swept :has(~ .hero__figure) *) { padding: 0; }
 	}
 
@@ -1246,6 +1390,13 @@
 		.hero__content:where(.hero--layout-rise :has(~ .hero__figure)) { grid-area: 1 / 1; padding-block-end: calc(var(--hero-dial) - min(8cqi, 4rem)); }
 		.hero__heading:where(.hero--layout-rise *) { font-size: min(var(--so-text-display-size), 5.6cqi); }
 		.hero__lead:where(.hero--layout-rise *) { max-width: min(36cqi, 30em); }
+		/* Leave the upper edge under the copy clear, even for an uncut photograph. */
+		.hero__figure:where(.hero--layout-rise *) {
+			mask: linear-gradient(transparent min(8cqi, 4rem), currentColor min(13cqi, 7rem)), linear-gradient(to right, transparent 42%, currentColor 55%);
+		}
+		.hero__figure:where(.hero--layout-rise :dir(rtl)) {
+			mask: linear-gradient(transparent min(8cqi, 4rem), currentColor min(13cqi, 7rem)), linear-gradient(to left, transparent 42%, currentColor 55%);
+		}
 		.hero__figure:where(.hero--layout-rise *) { grid-area: 1 / 1; align-self: end; margin-inline: calc(-1 * var(--hero-edge)); height: var(--hero-dial); }
 		:where(.hero--layout-rise .hero__figure) :global(:is(img, .so-img--placeholder)) { inset-block: -15.5cqi auto; inset-inline: 0 auto; width: 100cqi; height: 66.67cqi; }
 	}

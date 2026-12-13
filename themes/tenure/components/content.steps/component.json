@@ -2,7 +2,7 @@
 	"componentId": "content.steps",
 	"contractVersion": 1,
 	"name": "Process steps",
-	"description": "A numbered ledger of stages: an ink rule at its head, each stage a serif numeral, a serif title, when it happens and a sentence, side by side or as ruled rows beside the heading. Use for how a first engagement works, a process or what happens next. A sequence that comes round again is the cycle.",
+	"description": "What happens from the first enquiry to the end of an engagement. Set the stages side by side, put the heading next to them or bring the first step forward on a plaque. Use Review cycle for work that repeats.",
 	"category": "content",
 	"tags": [
 		"steps",
@@ -21,14 +21,16 @@
 			"label": "Eyebrow",
 			"default": "How we work",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 96
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
 			"default": "What happens after you get in touch",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 220
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -66,70 +68,62 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Taken at your pace, one stage at a time. Nothing moves on until you are ready for it.",
+			"default": "Start with a conversation. We agree the work and the fee with you before we prepare anything.",
 			"multiline": true,
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 720
 		},
 		"steps": {
 			"type": "list",
 			"label": "Stages",
 			"itemLabel": "Stage",
 			"fields": {
-				"icon": {
-					"type": "icon",
-					"label": "Icon",
-					"default": "circle-check",
-					"description": "Not shown in this design: its stages are numbered. Kept for designs that mark each step with an icon."
-				},
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "Step",
-					"sampleDefault": true
+					"default": "",
+					"maxLength": 180
 				},
 				"timing": {
 					"type": "string",
 					"label": "When",
 					"default": "",
-					"description": "A short note of when it happens, such as First meeting or Once you decide to go ahead. Leave empty when it has no set time; it is not drawn."
+					"description": "A short note of when it happens, such as First meeting or Once you decide to go ahead. Leave empty when it has no set time; it is not drawn.",
+					"maxLength": 160
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
-					"default": "One sentence on what happens at this stage and what the client has at the end of it.",
+					"default": "",
 					"multiline": true,
-					"sampleDefault": true
+					"maxLength": 740
 				}
 			},
 			"default": [
 				{
 					"id": "item-1",
-					"icon": "circle-check",
 					"title": "A first conversation",
-					"description": "An hour at our office or at your home, to hear what matters to you and explain exactly how we are paid.",
-					"timing": "The first meeting"
+					"description": "We ask what brings you here and explain the work and what it costs.",
+					"timing": "At the first meeting"
 				},
 				{
 					"id": "item-2",
-					"icon": "circle-check",
-					"title": "Gathering the detail",
-					"description": "We collect your pensions, savings, policies and wishes, and ask the questions that are easy to put off.",
-					"timing": "Once you decide to go ahead"
+					"title": "Gather the details",
+					"description": "We list what you own and what you owe. We also ask what you want to keep, change or pass on.",
+					"timing": "When you decide to proceed"
 				},
 				{
 					"id": "item-3",
-					"icon": "circle-check",
-					"title": "Your written plan",
-					"description": "A plan in plain English: what we recommend, what it costs, and what we would leave as it is.",
-					"timing": "When we have the detail"
+					"title": "Read the plan",
+					"description": "We give you a written plan and explain what we recommend changing and what can stay as it is.",
+					"timing": "At the next meeting"
 				},
 				{
 					"id": "item-4",
-					"icon": "circle-check",
-					"title": "Putting it in place",
-					"description": "We arrange what you agree to, handle the paperwork and tell you when each part is done.",
-					"timing": "When you are ready"
+					"title": "Put it in place",
+					"description": "We handle the paperwork and let you know as each part is complete.",
+					"timing": "Once you agree"
 				}
 			],
 			"max": 6,
@@ -143,13 +137,15 @@
 			"default": "",
 			"multiline": true,
 			"description": "A qualification that belongs to the whole sequence (who decides, what is not promised), set in the ink under a hairline right below the stages. Leave empty for none.",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 980
 		},
 		"actionLabel": {
 			"type": "string",
 			"label": "Action label",
 			"default": "",
-			"group": "Action"
+			"group": "Action",
+			"maxLength": 96
 		},
 		"actionLink": {
 			"type": "link",
@@ -158,7 +154,8 @@
 				"type": "none",
 				"target": ""
 			},
-			"group": "Action"
+			"group": "Action",
+			"description": "Give the link a label too. Both are needed on the page."
 		}
 	},
 	"copyFields": [
@@ -246,7 +243,10 @@
 													"text": {
 														"$item": "title"
 													},
-													"itemHeading": true
+													"itemHeading": true,
+													"when": {
+														"$item": "title"
+													}
 												},
 												{
 													"kind": "text",
@@ -341,6 +341,10 @@
 						{
 							"value": 6,
 							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide heading"
 						}
 					]
 				}
@@ -399,8 +403,16 @@
 					"default": 5,
 					"presets": [
 						{
+							"value": 5,
+							"label": "More room for later steps"
+						},
+						{
 							"value": 6,
 							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide first step"
 						}
 					]
 				}
@@ -413,7 +425,8 @@
 				"paddingBlock",
 				"paddingInline",
 				"minHeight"
-			]
+			],
+			"list": "steps"
 		},
 		"marker": {
 			"nodeId": "marker",
@@ -479,6 +492,15 @@
 				"paddingInline",
 				"minHeight"
 			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
 		}
 	},
 	"handles": [
@@ -502,13 +524,13 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Paper"
 				},
 				"muted": {
-					"label": "Soft background"
+					"label": "Linen"
 				},
 				"inverse": {
-					"label": "Dark"
+					"label": "Deep"
 				},
 				"sheet": {
 					"label": "Light sheet"
@@ -537,12 +559,262 @@
 			"default": "numbered",
 			"options": {
 				"numbered": {
-					"label": "Numbered, for a sequence"
+					"label": "Numbers (01, 02, 03)"
+				},
+				"roman": {
+					"label": "Roman numerals (I, II, III)"
 				},
 				"plain": {
-					"label": "Plain, for a list of things"
+					"label": "No numbers"
 				}
 			}
 		}
+	},
+	"shownWhen": {
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"steps",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"tone-default": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			},
+			"tone-sheet": {
+				"background": {
+					"token": "color.on-inverse"
+				},
+				"color": {
+					"token": "color.inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"steps__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"steps__rail"
+						],
+						"part": "headingRail",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"steps__intro"
+								],
+								"part": "intro",
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"steps__eyebrow"
+										],
+										"part": "eyebrow",
+										"rules": {
+											"base": {
+												"textStyle": "text.eyebrow",
+												"color": {
+													"token": "color.brand"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.accent"
+												}
+											},
+											"tone-sheet": {
+												"color": {
+													"token": "color.inverse"
+												}
+											}
+										},
+										"text": {
+											"prop": "eyebrow"
+										}
+									},
+									{
+										"tag": "h2",
+										"classes": [
+											"steps__heading"
+										],
+										"part": "heading",
+										"rules": {
+											"base": {
+												"textStyle": "text.h2"
+											}
+										},
+										"text": {
+											"prop": "heading",
+											"tagProp": "headingLevel"
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"steps__lead"
+										],
+										"part": "lead",
+										"rules": {
+											"base": {
+												"textStyle": "text.lead"
+											}
+										},
+										"text": {
+											"prop": "lead"
+										}
+									}
+								]
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"steps__body"
+						],
+						"part": "body",
+						"children": [
+							{
+								"tag": "ol",
+								"classes": [
+									"steps__list"
+								],
+								"part": "list",
+								"children": [
+									{
+										"tag": "li",
+										"classes": [
+											"steps__step"
+										],
+										"part": "step",
+										"each": "steps",
+										"children": [
+											{
+												"tag": "div",
+												"classes": [
+													"steps__words"
+												],
+												"children": [
+													{
+														"tag": "h3",
+														"classes": [
+															"steps__title"
+														],
+														"part": "stepTitle",
+														"rules": {
+															"base": {
+																"textStyle": "text.h3"
+															}
+														},
+														"text": {
+															"field": "title",
+															"itemHeading": true
+														}
+													},
+													{
+														"tag": "p",
+														"classes": [
+															"steps__timing"
+														],
+														"part": "stepTiming",
+														"rules": {
+															"base": {
+																"textStyle": "text.small",
+																"color": {
+																	"token": "color.muted"
+																}
+															},
+															"tone-inverse": {
+																"color": {
+																	"token": "color.on-inverse"
+																}
+															},
+															"tone-sheet": {
+																"color": {
+																	"token": "color.inverse"
+																}
+															}
+														},
+														"text": {
+															"field": "timing"
+														}
+													},
+													{
+														"tag": "p",
+														"classes": [
+															"steps__text"
+														],
+														"part": "stepText",
+														"rules": {
+															"base": {
+																"textStyle": "text.body"
+															}
+														},
+														"text": {
+															"field": "description"
+														}
+													}
+												]
+											}
+										]
+									}
+								]
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"steps__note"
+								],
+								"part": "note",
+								"rules": {
+									"base": {
+										"textStyle": "text.body"
+									}
+								},
+								"text": {
+									"prop": "note"
+								}
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }

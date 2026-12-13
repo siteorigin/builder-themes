@@ -1,4 +1,113 @@
 {
+	"garden-gate": {
+		"props": {
+			"eyebrow": "Meeting point",
+			"heading": "Use the garden gate",
+			"text": "Go past the hall entrance and turn left at the bike racks. We meet by the shed at ten.",
+			"actionLabel": "Find the hall",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.org/visit"
+			}
+		}
+	},
+	"newcomer": {
+		"props": {
+			"eyebrow": "Your first visit",
+			"heading": "Meet someone at the door",
+			"text": "Send a message with the time you expect to arrive. We can show you around before lunch.",
+			"actionLabel": "Email the hall",
+			"actionLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			},
+			"edgeColor": {
+				"token": "color.accent"
+			}
+		},
+		"variants": {
+			"layout": "marked",
+			"tone": "inverse"
+		}
+	},
+	"short-note": {
+		"props": {
+			"icon": "",
+			"heading": "",
+			"text": "Tea is in the kitchen. Help yourself.",
+			"edgeColor": {
+				"token": "color.brand"
+			}
+		},
+		"variants": {
+			"layout": "marked",
+			"tone": "muted"
+		}
+	},
+	"without-a-destination": {
+		"props": {
+			"heading": "Borrow what you need",
+			"text": "We keep spare gloves and trowels in the shed.",
+			"actionLabel": "Borrow tools",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"cleared": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"text": "",
+			"actionLabel": "A label left behind",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"arabic-hours": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "مواعيد الزيارة",
+			"heading": "الحديقة مفتوحة للجميع",
+			"text": "نستقبلكم يوم السبت من 10:00–13:00 عند بوابة الحديقة.",
+			"edgeColor": {
+				"token": "color.accent"
+			},
+			"actionLabel": "راسلنا",
+			"actionLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			}
+		},
+		"variants": {
+			"layout": "marked",
+			"tone": "inverse"
+		}
+	},
+	"narrow-column": {
+		"props": {
+			"heading": "Where to meet",
+			"text": "Ask for the workshop at the welcome desk.",
+			"actionLabel": "Check arrangements for your first visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.org/visit"
+			}
+		},
+		"variants": {
+			"layout": "stacked"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"maxWidth": "18rem"
+				}
+			}
+		}
+	},
 	"long-copy": {
 		"props": {
 			"eyebrow": "Short label",
@@ -20,6 +129,18 @@
 	"empty": {
 		"props": {
 			"text": ""
+		}
+	},
+	"thursday-evening": {
+		"props": {
+			"icon": "clock",
+			"eyebrow": "Repair workshop",
+			"heading": "Every Thursday evening",
+			"text": "Bring one item to the hall between 18:00 and 20:30."
+		},
+		"variants": {
+			"layout": "stacked",
+			"tone": "tinted"
 		}
 	}
 }

@@ -14,9 +14,10 @@
 		rightStep = 4,
 		exposure = 3,
 		caption = '',
-		heading = 'Who you are',
+		heading = 'Mira Field',
 		headingLevel = 'h1',
 		lead = '',
+		variant_tone = 'default',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -29,14 +30,15 @@
 
 	const count = $derived(Math.min(9, Math.max(3, Math.round(Number(steps) || 7))));
 	const right = $derived(Math.min(count, Math.max(1, Math.round(Number(rightStep) || 1))));
-	// How many steps each one stands from the right one: below nothing is too pale, above it too dark.
+	// A negative offset is paler, a positive one darker. Keep the furthest step within the tonal
+	// range of the seven-step proof, even with the original frame at one end.
 	const exposures = $derived(Array.from({ length: count }, (_, i) => i + 1 - right));
 	// The seconds written under each step, adding up as they do under the enlarger. None: no scale.
-	const seconds = $derived(Math.max(0, Math.round(Number(exposure) || 0)));
+	const seconds = $derived(Math.min(10, Math.max(0, Math.round(Number(exposure) || 0))));
 	const pictured = $derived(has(image) || so_editing === true);
 </script>
 
-<section class={['strip', 'so-section', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['strip', 'so-section', `strip--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	{#if pictured}
 		<figure class={['strip__figure', so_o?.figure]}>
 			<div class={['strip__picture', so_o?.picture]}>
@@ -44,20 +46,23 @@
 				{#if has(image)}
 					<div class="strip__steps" aria-hidden="true">
 						{#each exposures as away, i (i)}
-							<span class={['strip__step', away < 0 && 'strip__step--pale', away > 0 && 'strip__step--dark']} style:--strip-away={Math.abs(away)}></span>
+							{@const stepsToEdge = away < 0 ? right - 1 : count - right}
+							<span class={['strip__step', away < 0 && 'strip__step--pale', away > 0 && 'strip__step--dark']} style:--strip-away={Math.abs(away) * 3 / Math.max(3, stepsToEdge)}></span>
 						{/each}
 					</div>
 				{/if}
 			</div>
 			{#if has(image) && seconds > 0}
-				<!-- The caption says it in words. -->
+				<!-- Proof marks. The caption describes the print. -->
 				<div class={['strip__scale', so_o?.scale]} aria-hidden="true">
 					{#each exposures as away, i (i)}
-						<span class={['strip__second', away === 0 && 'strip__second--right']}><span class="strip__figures">{(i + 1) * seconds} s</span></span>
+						<span class={['strip__second', away === 0 && 'strip__second--right']}>
+							<bdi class="strip__figures" dir="ltr">{(i + 1) * seconds} <span>s</span></bdi>
+						</span>
 					{/each}
 				</div>
 			{/if}
-			{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['strip__caption', so_o?.caption]}>{caption}</figcaption>{/if}
+			{#if has(image) && has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['strip__caption', so_o?.caption]}>{caption}</figcaption>{/if}
 		</figure>
 	{/if}
 	{#if has(heading) || has(lead)}
@@ -78,12 +83,28 @@
 
 <style>
 	.strip {
+		--strip-paper: var(--so-color-background);
+		--strip-muted: var(--so-color-muted);
+		--strip-ink: var(--so-color-text);
+		container: strip / inline-size;
 		display: flex;
 		flex-direction: column;
 		row-gap: var(--so-space-xl);
 		padding-block: 0 var(--so-space-2xl);
-		background-color: var(--so-color-background);
+		background-color: var(--strip-paper);
 		color: var(--so-color-text);
+	}
+	.strip:where(.strip--tone-muted) {
+		--strip-paper: var(--so-color-surface-alt);
+	}
+	.strip:where(.strip--tone-inverse) {
+		--strip-paper: var(--so-color-inverse);
+		--strip-ink: var(--so-color-on-inverse);
+		--strip-muted: color-mix(in srgb, var(--so-color-on-inverse) 72%, var(--so-color-inverse));
+		color: var(--so-color-on-inverse);
+	}
+	.strip:where(:not(:has(> :global(*)))) {
+		display: none;
 	}
 	.strip__figure {
 		display: flex;
@@ -93,6 +114,7 @@
 	}
 	.strip__picture {
 		--strip-step: 0.21;
+		--strip-line: 2;
 		position: relative;
 		min-height: 0;
 		aspect-ratio: 1 / 1;
@@ -118,10 +140,11 @@
 		pointer-events: none;
 	}
 	.strip__step {
-		flex: 1 1 0;
+		flex: 1 1 100%;
+		min-width: 0;
 	}
 	.strip__step:where(:not(:first-child)) {
-		border-inline-start: 2px solid var(--so-color-background);
+		border-inline-start: calc(var(--strip-line) * 1px) solid var(--strip-paper);
 	}
 	.strip__step:where(.strip__step--pale) {
 		backdrop-filter: brightness(calc(1 + var(--strip-away) * var(--strip-step) * 2.6));
@@ -137,24 +160,36 @@
 		line-height: var(--so-text-small-line-height);
 		letter-spacing: var(--so-text-small-tracking);
 		font-variant-numeric: tabular-nums;
-		color: var(--so-color-muted);
+		color: var(--strip-muted);
 	}
 	.strip__second {
+		container: second / inline-size;
 		flex: 1 1 0;
 		display: flex;
 		justify-content: center;
 		min-width: 0;
-		white-space: nowrap;
+		text-align: center;
 	}
 	.strip__figures {
-		padding: 0.2em 0.1em;
+		align-content: center;
+		width: min(3.45em, 96%);
+		min-height: 2em;
+		line-height: 1.15;
+	}
+	/* Keep the units level when two digits and their unit will no longer fit on one line. */
+	@container second (width < 2.2em) {
+		.strip__figures {
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+		}
 	}
 	.strip__figures:where(.strip__second--right *) {
-		padding-inline: 0.7em;
 		border: 1.5px solid currentColor;
+		/* design-lint-allow literal-radius: the pencil line is an ellipse about the chosen exposure */
 		border-radius: 50%;
 		font-weight: var(--so-text-button-weight);
-		color: var(--so-color-text);
+		color: var(--strip-ink);
 	}
 	.strip__caption,
 	.strip__words {
@@ -169,13 +204,16 @@
 		line-height: var(--so-text-small-line-height);
 		font-weight: var(--so-text-small-weight);
 		letter-spacing: var(--so-text-small-tracking);
-		color: var(--so-color-muted);
+		color: var(--strip-muted);
 	}
 	.strip__words {
 		--strip-heading-split: 5;
 		display: grid;
 		column-gap: var(--so-grid-gutter);
 		row-gap: var(--so-space-sm);
+	}
+	.strip__words:where(:first-child) {
+		padding-block-start: var(--so-space-2xl);
 	}
 	.strip__title,
 	.strip__text {
@@ -197,7 +235,7 @@
 		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-h3-tracking);
 	}
-	@media (min-width: 768px) {
+	@container strip (min-width: 44rem) {
 		.strip__picture {
 			aspect-ratio: auto;
 		}
@@ -208,14 +246,16 @@
 			height: clamp(22rem, 45vw, 70vh);
 		}
 		.strip__words {
-			grid-template-columns: repeat(12, minmax(0, 1fr));
+			--strip-columns: max(2, var(--so-grid-columns));
+			--strip-span: round(max(1, min(var(--strip-columns) - 1, var(--strip-columns) * var(--strip-heading-split) / 12)), 1);
+			grid-template-columns: repeat(var(--strip-columns), minmax(0, 1fr));
 		}
 		.strip__title {
-			grid-column: span var(--strip-heading-split);
+			grid-column: span var(--strip-span);
 		}
 		/* The words take the columns the title leaves; alone, either starts the row and has all of it. */
 		.strip__text {
-			grid-column: calc(var(--strip-heading-split) + 1) / -1;
+			grid-column: calc(var(--strip-span) + 1) / -1;
 		}
 		.strip__title:where(:only-child),
 		.strip__text:where(:only-child) {

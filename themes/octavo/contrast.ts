@@ -2,20 +2,10 @@
 import type { ContrastPair } from '@shared/contrast';
 
 /**
- * The colours Octavo's stylesheet and components set against each other, checked against base.css.ts:
- * a primary button is Text on brand on Brand (Brand (strong) on hover); a light button, used on brand
- * panels, reverses them and hovers to a mix of the two; brand-coloured links and text buttons sit straight
- * on the page, cards and alternate sections; text sits on the same three; dark sections set Text on dark
- * sections and the accent on Dark sections. The keyboard focus outline is drawn in the focus colour on the three
- * light grounds; on dark and brand ones it takes their text colour instead, as do links, text buttons and check
- * marks there, and a primary button there reverses: Dark sections on Text on dark sections, hovering to a mix of
- * the two. Its fill lands on the section, not the page, hence the varying ground. A form's error messages, and the
- * edges of the fields to put right, are drawn in Errors on the three light grounds and in Errors on dark sections
- * in dark ones; an edge needs 3:1, as a focus outline does.
+ * Measure text, links, focus and controls on the page and both reading surfaces. An inked
+ * band reverses its buttons and uses the surrounding type colour for links and focus.
+ * Measure the actual tints used for outlines and quieter captions on those grounds.
  */
-/** The Callout box's tinted ground: a few percent of the brand colour in the card surface (components/block.callout). */
-const calloutTint = { mix: ['color.brand', 6, 'color.surface'] as [string, number, string] };
-
 const grounds: Array<[token: string, label: string]> = [
   ['color.background', 'the page'],
   ['color.surface', 'cards and panels'],
@@ -49,10 +39,16 @@ export const OCTAVO_CONTRAST_PAIRS: ContrastPair[] = [
   { id: 'dark-button', use: 'Button text in dark sections', fg: 'color.inverse', bg: 'color.on-inverse', state: 'rest', group: 'dark-button', fixable: false, varyingGround: true },
   { id: 'dark-button-hover', use: 'Button text in dark sections on hover', fg: 'color.inverse', bg: { mix: ['color.on-inverse', 88, 'color.inverse'] }, state: 'hover', group: 'dark-button', fixable: false, varyingGround: true },
   { id: 'dark-accent', use: 'Accent labels in dark sections', fg: 'color.accent', bg: 'color.inverse', state: 'rest', group: 'dark-accent', fixable: false },
+  // The quieter lines on dark paper are 74–76% ink. Test the lighter application.
+  { id: 'dark-muted', use: 'Decks and credits in dark sections', fg: 'color.on-inverse', opacity: 0.74, bg: 'color.inverse', state: 'rest', group: 'dark-text', fixable: false },
+  { id: 'dark-field', use: 'Field edges in dark sections', fg: 'color.on-inverse', opacity: 0.64, bg: 'color.inverse', state: 'rest', group: 'dark-field', fixable: false, min: 3 },
+  { id: 'dark-secondary-edge', use: 'Outline buttons in dark sections', fg: 'color.on-inverse', opacity: 0.52, bg: 'color.inverse', state: 'rest', group: 'dark-edge', fixable: false, min: 3 },
+  { id: 'brand-secondary-edge', use: 'Outline buttons on the brand colour', fg: 'color.on-brand', opacity: 0.64, bg: 'color.brand', state: 'rest', group: 'brand-edge', fixable: false, min: 3 },
   ...covers.map(([id, label]): ContrastPair => ({ id: `${id}-text`, use: `Text on ${label}`, fg: `color.on-${id}`, bg: `color.${id}`, state: 'rest', group: 'cover-text' })),
+  // The resting button reverses the two cover inks. Outline buttons and signup fields use the same edge on a cover.
+  ...covers.map(([id, label]): ContrastPair => ({ id: `${id}-button`, use: `Button text on ${label}`, fg: `color.${id}`, bg: `color.on-${id}`, state: 'rest', group: 'cover-button', fixable: false, varyingGround: true })),
   ...covers.map(([id, label]): ContrastPair => ({ id: `${id}-button-hover`, use: `Button text on ${label} on hover`, fg: `color.${id}`, bg: { mix: [`color.on-${id}`, 86, `color.${id}`] }, state: 'hover', group: 'cover-button', fixable: false, varyingGround: true })),
-  { id: 'callout-text', use: 'Text in callout boxes', fg: 'color.text', bg: calloutTint, state: 'rest', group: 'text' },
-  { id: 'callout-muted', use: 'Muted text in callout boxes', fg: 'color.muted', bg: calloutTint, state: 'rest', group: 'muted' },
-  { id: 'callout-brand', use: 'Brand-colored icons and eyebrows in callout boxes', fg: 'color.brand', bg: calloutTint, state: 'rest', group: 'brand-text', fixable: false },
-  { id: 'callout-focus', use: 'Keyboard focus outline in callout boxes', fg: 'color.focus', bg: calloutTint, state: 'rest', group: 'focus', fixable: false, min: 3 }
+  ...covers.map(([id, label]): ContrastPair => ({ id: `${id}-edge`, use: `Outline buttons and signup fields on ${label}`, fg: `color.on-${id}`, opacity: 0.64, bg: `color.${id}`, state: 'rest', group: 'cover-edge', fixable: false, min: 3 })),
+  // On the reading grounds muted ink also defines input edges. Filter and carousel controls use a tint of the text.
+  ...grounds.map(([bg, label]): ContrastPair => ({ id: `control-edge-${bg.slice(6)}`, use: `Filters and carousel controls on ${label}`, fg: 'color.text', opacity: 0.56, bg, state: 'rest', group: 'control-edge', fixable: false, min: 3 }))
 ];

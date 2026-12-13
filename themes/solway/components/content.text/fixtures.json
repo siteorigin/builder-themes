@@ -79,7 +79,8 @@
 						}
 					]
 				}
-			]
+			],
+			"heading": "How we handle your information"
 		}
 	},
 	"stacked": {
@@ -165,7 +166,8 @@
 						}
 					]
 				}
-			]
+			],
+			"heading": "How we handle your information"
 		}
 	},
 	"no-eyebrow-short": {
@@ -422,7 +424,8 @@
 						}
 					]
 				}
-			]
+			],
+			"heading": "How we handle your information"
 		}
 	},
 	"on-dark": {
@@ -507,7 +510,8 @@
 						}
 					]
 				}
-			]
+			],
+			"heading": "How we handle your information"
 		}
 	},
 	"rtl": {
@@ -539,5 +543,340 @@
 			"heading": "",
 			"body": []
 		}
+	},
+	"introduction": {
+		"props": {
+			"lead": "If you can’t make it, please let us know as soon as you can.",
+			"eyebrow": "Your visit"
+		},
+		"variants": {
+			"layout": "stacked",
+			"tone": "muted"
+		}
+	},
+	"clean": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "If you would rather talk this through, ask us to call you."
+						}
+					]
+				}
+			]
+		}
+	},
+	"lead-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "Take a moment to write down any questions you want to ask.",
+			"body": []
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"empty-blocks": {
+		"props": {
+			"heading": "",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "   "
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "  "
+							}
+						]
+					]
+				}
+			]
+		}
+	},
+	"heading-only": {
+		"props": {
+			"eyebrow": "Our approach",
+			"heading": "We start by listening to you",
+			"body": []
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"centred": {
+		"props": {
+			"eyebrow": "Appointments",
+			"lead": "Call us to arrange a new time. We’ll go through the options together."
+		},
+		"variants": {
+			"layout": "centered",
+			"tone": "inverse"
+		}
+	},
+	"list-only": {
+		"props": {
+			"heading": "What to bring",
+			"body": [
+				{
+					"type": "check",
+					"items": [
+						[
+							{
+								"text": "A list of questions"
+							}
+						],
+						[
+							{
+								"text": "Your appointment letter"
+							}
+						]
+					]
+				}
+			]
+		}
+	},
+	"narrow": {
+		"props": {
+			"heading": "A very long heading that names the policy, the people it applies to and when it takes effect, to see how it wraps",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We keep only what we need to look after you: your contact details, the reason you came and our notes from each visit."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "What we collect"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Your name, phone number and email, the date of each appointment, and notes about your care. We do not collect anything we do not use."
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "Contact details, so we can confirm bookings"
+							}
+						],
+						[
+							{
+								"text": "Notes from each visit, so your care carries on from where it left off"
+							}
+						],
+						[
+							{
+								"text": "A payment record, for our accounts"
+							}
+						]
+					]
+				},
+				{
+					"type": "h4",
+					"spans": [
+						{
+							"text": "How long we keep it"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We keep notes for as long as the law asks us to, and then we delete them. You can ask us to explain this at any time."
+						}
+					]
+				},
+				{
+					"type": "blockquote",
+					"spans": [
+						{
+							"text": "Your notes are yours: we will always show you what we have written."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "If you have a question, ask us at your next visit or send a message."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "22rem"
+				}
+			}
+		}
+	},
+	"short-lines": {
+		"props": {
+			"eyebrow": "Privacy",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We keep only what we need to look after you: your contact details, the reason you came and our notes from each visit."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "What we collect"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Your name, phone number and email, the date of each appointment, and notes about your care. We do not collect anything we do not use."
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "Contact details, so we can confirm bookings"
+							}
+						],
+						[
+							{
+								"text": "Notes from each visit, so your care carries on from where it left off"
+							}
+						],
+						[
+							{
+								"text": "A payment record, for our accounts"
+							}
+						]
+					]
+				},
+				{
+					"type": "h4",
+					"spans": [
+						{
+							"text": "How long we keep it"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We keep notes for as long as the law asks us to, and then we delete them. You can ask us to explain this at any time."
+						}
+					]
+				},
+				{
+					"type": "blockquote",
+					"spans": [
+						{
+							"text": "Your notes are yours: we will always show you what we have written."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "If you have a question, ask us at your next visit or send a message."
+						}
+					]
+				}
+			],
+			"heading": "How we handle your information"
+		},
+		"variants": {
+			"layout": "centered"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:lineLength": 22
+				}
+			}
+		}
+	},
+	"wide-lines": {
+		"props": {
+			"eyebrow": "Before your visit"
+		},
+		"variants": {
+			"layout": "stacked"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:lineLength": 38
+				}
+			}
+		}
+	},
+	"rtl-stacked": {
+		"props": {
+			"heading": "كيف نتعامل مع معلوماتك",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "نحتفظ فقط بما نحتاجه للعناية بك: بيانات الاتصال وسبب زيارتك وملاحظاتنا."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "يمكنك طلب الاطلاع على ملاحظاتك في أي وقت."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"layout": "stacked",
+			"tone": "inverse"
+		},
+		"lang": "ar"
 	}
 }

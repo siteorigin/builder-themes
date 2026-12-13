@@ -83,6 +83,11 @@
 					]
 				}
 			]
+		},
+		"variants": {
+			"opening": "first",
+			"layout": "default",
+			"tone": "default"
 		}
 	},
 	"long-copy": {
@@ -414,7 +419,8 @@
 					]
 				}
 			]
-		}
+		},
+		"lang": "ja"
 	},
 	"rtl": {
 		"props": {
@@ -451,7 +457,8 @@
 					]
 				}
 			]
-		}
+		},
+		"lang": "ar"
 	},
 	"register-page": {
 		"props": {
@@ -461,7 +468,819 @@
 			"lead": "What people usually ask before they get in touch."
 		},
 		"variants": {
-			"layout": "register"
+			"layout": "register",
+			"tone": "field"
+		}
+	},
+	"one-at-a-time": {
+		"props": {
+			"oneAtATime": true
+		},
+		"variants": {
+			"opening": "closed",
+			"tone": "inverse"
+		}
+	},
+	"all-open": {
+		"props": {
+			"items": [
+				{
+					"id": "a",
+					"question": "What does a scope include?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We scope each engagement in writing. The scope names:"
+								}
+							]
+						},
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "the questions we will answer"
+									}
+								],
+								[
+									{
+										"text": "what we need from you, and by when"
+									}
+								],
+								[
+									{
+										"text": "the fee, and what is outside it"
+									}
+								]
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Read the "
+								},
+								{
+									"text": "engagement terms",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/terms"
+									}
+								},
+								{
+									"text": " before you decide."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "b",
+					"question": "How is the work priced?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Each engagement is scoped in writing before it starts, with a fixed fee or a day rate agreed up front."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "c",
+					"question": "Who do you work with?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Owner-managed businesses that are growing and need senior advice without hiring full time."
+								}
+							]
+						}
+					]
+				}
+			],
+			"oneAtATime": true
+		},
+		"variants": {
+			"opening": "all",
+			"tone": "inverse"
+		}
+	},
+	"first-register": {
+		"variants": {
+			"layout": "register",
+			"opening": "first",
+			"tone": "field"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "a",
+					"question": "What does a scope include?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We scope each engagement in writing. The scope names:"
+								}
+							]
+						},
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "the questions we will answer"
+									}
+								],
+								[
+									{
+										"text": "what we need from you, and by when"
+									}
+								],
+								[
+									{
+										"text": "the fee, and what is outside it"
+									}
+								]
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Read the "
+								},
+								{
+									"text": "engagement terms",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/terms"
+									}
+								},
+								{
+									"text": " before you decide."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "b",
+					"question": "How is the work priced?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Each engagement is scoped in writing before it starts, with a fixed fee or a day rate agreed up front."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "c",
+					"question": "Who do you work with?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Owner-managed businesses that are growing and need senior advice without hiring full time."
+								}
+							]
+						}
+					]
+				}
+			],
+			"oneAtATime": true
+		}
+	},
+	"open-rtl": {
+		"props": {
+			"eyebrow": "أسئلة",
+			"heading": "قبل أن تتواصل معنا",
+			"lead": "إجابات مباشرة عن طريقة عملنا وما نحتاجه منك وكيف تُسعَّر الأعمال.",
+			"items": [
+				{
+					"id": "r1",
+					"question": "كيف يبدأ الارتباط؟",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "يبدأ بمحادثة تمهيدية قصيرة دون مقابل نسأل فيها عن النشاط وما يعيقه وما النتيجة المرجوّة."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "r2",
+					"question": "كيف تُحسب الأتعاب؟",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "يُحدَّد نطاق كل ارتباط كتابةً قبل أن يبدأ، مع أتعاب ثابتة أو أجر يومي متفق عليه مسبقًا."
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"opening": "all",
+			"tone": "muted"
+		},
+		"lang": "ar"
+	},
+	"no-items": {
+		"props": {
+			"items": []
+		}
+	},
+	"full-list": {
+		"variants": {
+			"opening": "first",
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "Planning a workshop",
+			"lead": "Practical questions from the first conversation through to the review.",
+			"items": [
+				{
+					"id": "topic-1",
+					"question": "How do we choose a topic?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Start with a decision that has been on the agenda twice. Bring the most recent version of the proposal."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "topic-2",
+					"question": "Is a workshop right for us?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "It helps when several people have different parts of the answer. If the decision sits with one person, start with a conversation."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "topic-3",
+					"question": "Who sets the agenda?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We draft it after a call with the person responsible for the decision. The group can add questions before the day."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "topic-4",
+					"question": "How many people should come?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Invite the people who will make the decision and the people who will carry it out. We plan the room around that group."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "topic-5",
+					"question": "Can an external adviser join?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Tell us which part of the discussion needs their input so we can arrange a time for them to join."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "topic-6",
+					"question": "What if the owners disagree?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We ask each owner to send the question in their own words before the meeting. We start with the differences."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "topic-7",
+					"question": "Do we need a presentation?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "No. A working document with the options and the numbers behind them is enough."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "topic-8",
+					"question": "What should we bring?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Bring a recent example, such as a quote, a handover note or a rota, with personal details removed."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "topic-9",
+					"question": "Will there be any reading?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We send a short brief outlining the decision, the options already considered and the questions still open."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "topic-10",
+					"question": "Can we change the date?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Contact the organiser with some alternative dates. We will confirm the room and any changes to the fee before moving it."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "topic-11",
+					"question": "Where do we meet?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We agree the venue with you and include directions in the invitation."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "topic-12",
+					"question": "Can the day run online?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. For a remote group we use shorter sessions and a shared document for the notes."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "topic-13",
+					"question": "Can someone join by phone?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Let the organiser know in advance so that we can include a dial-in and circulate the material separately."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "topic-14",
+					"question": "What about access to the venue?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Tell us what you need when we choose the room. We can confirm the route, seating and facilities before you book."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "topic-15",
+					"question": "Can we have large-print notes?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Tell us the format you prefer when we send the draft agenda."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "topic-16",
+					"question": "When does the first session start?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The invitation gives the arrival time and the time we begin. Leave enough time to sign in at reception."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "topic-17",
+					"question": "How often do we take a break?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We build a pause into each session and leave time at lunch to check in with colleagues."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "topic-18",
+					"question": "Who will chair the discussion?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The adviser who prepared the agenda chairs the session. Your team makes the decision."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "topic-19",
+					"question": "How will quieter colleagues contribute?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We collect written notes before the first discussion and give everyone time to add an example."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "topic-20",
+					"question": "Who keeps the notes?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We agree who will record decisions at the start. The notes distinguish decisions from ideas still under discussion."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "topic-21",
+					"question": "Do we need to agree on every point?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "No. We identify which decisions can wait and name the person who will bring the missing information."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "topic-22",
+					"question": "How do we handle a new issue?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We write it down separately and return to it at the end if the main decision is complete."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "topic-23",
+					"question": "What will we leave with?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short record of the decision, a list of outstanding questions and a named owner for each action."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "topic-24",
+					"question": "Can we review the notes?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We circulate a draft to the participants and correct any errors before the record is shared more widely."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "topic-25",
+					"question": "Are the working files included?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The proposal lists the editable documents we will hand over and the format for each."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "topic-26",
+					"question": "How do we brief the rest of the team?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Use the decision record to explain what changes, when it starts and who can answer questions."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "topic-27",
+					"question": "What if an action slips?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The person responsible flags the delay and suggests a revised date at the next team meeting."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "topic-28",
+					"question": "Can you facilitate a review?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. We can agree a follow-up session once the team has tried the changes."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "topic-29",
+					"question": "What happens if the work grows?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We set out the new work and its cost in a separate note for approval."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "topic-30",
+					"question": "How should we get in touch?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Send a short description of the decision and the people involved. We will suggest a time to talk."
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
+		}
+	},
+	"incomplete": {
+		"props": {
+			"items": [
+				{
+					"id": "a",
+					"question": "",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We scope each engagement in writing. The scope names:"
+								}
+							]
+						},
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "the questions we will answer"
+									}
+								],
+								[
+									{
+										"text": "what we need from you, and by when"
+									}
+								],
+								[
+									{
+										"text": "the fee, and what is outside it"
+									}
+								]
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Read the "
+								},
+								{
+									"text": "engagement terms",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/terms"
+									}
+								},
+								{
+									"text": " before you decide."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "b",
+					"question": "How is the work priced?",
+					"answer": []
+				},
+				{
+					"id": "c",
+					"question": "Who do you work with?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Owner-managed businesses that are growing and need senior advice without hiring full time."
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"opening": "first"
+		}
+	},
+	"large-default": {
+		"variants": {
+			"layout": "register",
+			"tone": "default",
+			"opening": "first"
+		}
+	},
+	"large-muted": {
+		"variants": {
+			"layout": "register",
+			"tone": "muted",
+			"opening": "first"
+		},
+		"props": {
+			"heading": "Joining the practice",
+			"eyebrow": "",
+			"lead": ""
+		}
+	},
+	"large-inverse": {
+		"variants": {
+			"layout": "register",
+			"tone": "inverse",
+			"opening": "first"
+		},
+		"props": {
+			"heading": "A question about fees",
+			"lead": "",
+			"items": [
+				{
+					"id": "work",
+					"question": "What happens if the work changes?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We agree a new scope and a fee with you before starting on the extra work."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"small-on-field": {
+		"variants": {
+			"layout": "default",
+			"tone": "field",
+			"opening": "all"
 		}
 	}
 }

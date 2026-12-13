@@ -1,13 +1,21 @@
 {
 	"long-copy": {
 		"props": {
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"heading": "How the field shirt is cut, worn and repaired",
 			"body": [
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "At the cutting table"
+						}
+					]
+				},
 				{
 					"type": "p",
 					"spans": [
 						{
-							"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+							"text": "We cut the collar on the same line as the back, so the grain sits straight down the spine."
 						}
 					]
 				},
@@ -15,7 +23,7 @@
 					"type": "h3",
 					"spans": [
 						{
-							"text": "A subheading inside the text"
+							"text": "What goes in the pocket"
 						}
 					]
 				},
@@ -24,35 +32,325 @@
 					"items": [
 						[
 							{
-								"text": "A first point in a list"
+								"text": "A slim pencil and a notebook"
 							}
 						],
 						[
 							{
-								"text": "A second point, a little longer than the first"
+								"text": "A handful of change"
 							}
 						],
 						[
 							{
-								"text": "A third point with "
-							},
-							{
-								"text": "a link",
-								"link": {
-									"type": "url",
-									"target": "https://example.com/"
-								}
+								"text": "A folded receipt for the cloth"
 							}
 						]
 					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "After a few months"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The twill softens with wear. If a stitch comes loose, bring it back to the workroom with the spare thread tucked inside the cuff."
+						}
+					]
 				}
-			]
+			],
+			"pinTitle": true,
+			"linkLabel": "Talk to the workroom",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "default",
+			"size": "default"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 3
+				}
+			}
 		}
 	},
 	"empty": {
 		"props": {
 			"eyebrow": "",
-			"heading": ""
+			"heading": "",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "   "
+						}
+					]
+				}
+			]
+		}
+	},
+	"notice": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Collect at the counter",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Bring your order number with you. We’ll have the parcel under your name."
+						}
+					]
+				}
+			],
+			"linkLabel": "Find the shop",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			}
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "notice"
+		}
+	},
+	"statement": {
+		"props": {
+			"heading": "The table comes first",
+			"eyebrow": "Our approach",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We make the top from boards with similar grain, then choose a finish that lets you feel the wood."
+						}
+					]
+				}
+			],
+			"linkLabel": "Explore the collection",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/shop"
+			}
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "stacked",
+			"size": "lead"
+		}
+	},
+	"title-only": {
+		"props": {
+			"eyebrow": "Shop help",
+			"heading": "Returns",
+			"body": [],
+			"linkLabel": "No page"
+		}
+	},
+	"body-only": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Gifts arrive wrapped in paper, with a handwritten copy of your note."
+						}
+					]
+				}
+			],
+			"ruled": true
+		}
+	},
+	"link-only": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"body": [],
+			"linkLabel": "Return to the shop",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/shop"
+			}
+		},
+		"variants": {
+			"layout": "notice",
+			"tone": "inverse"
+		}
+	},
+	"word": {
+		"props": {
+			"eyebrow": "Guide",
+			"heading": "Bekleidungsgrößenumrechnungstabelle",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Appendix – autumnwintercollectionmeasurementguide"
+						}
+					]
+				}
+			],
+			"linkLabel": "The full guide to choosing a size for every style in the collection",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"layout": "notice",
+			"tone": "muted",
+			"size": "lead"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "دليل المتجر",
+			"heading": "اختيار المقاس المناسب",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "اختر قميصاً ترتديه كثيراً. أغلق الأزرار ثم ضعه على سطح مستوٍ دون شد القماش."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "عرض الصدر"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "خذ القياس من تحت الإبط الأيمن إلى الإبط الأيسر."
+						}
+					]
+				}
+			],
+			"linkLabel": "افتح جدول المقاسات",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/sizes"
+			},
+			"pinTitle": true
+		},
+		"variants": {
+			"tone": "inverse",
+			"size": "lead"
+		}
+	},
+	"fine-print": {
+		"props": {
+			"eyebrow": "Orders",
+			"heading": "Before you collect",
+			"body": [
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "At the cutting table"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We cut the collar on the same line as the back, so the grain sits straight down the spine."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "What goes in the pocket"
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "A slim pencil and a notebook"
+							}
+						],
+						[
+							{
+								"text": "A handful of change"
+							}
+						],
+						[
+							{
+								"text": "A folded receipt for the cloth"
+							}
+						]
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "After a few months"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The twill softens with wear. If a stitch comes loose, bring it back to the workroom with the spare thread tucked inside the cuff."
+						}
+					]
+				}
+			],
+			"ruled": false
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "stacked"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "32rem"
+				}
+			},
+			"body": {
+				"base": {
+					"textStyle": "text.small"
+				}
+			}
 		}
 	}
 }

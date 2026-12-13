@@ -2,7 +2,7 @@
 	"componentId": "block.testimonial",
 	"contractVersion": 1,
 	"name": "Testimonial card",
-	"description": "One quote from a client with their name, what they had done and a portrait or their initials, plus an optional link to where the quote first appeared and a disclosure. Set as a card for a grid or as a large featured quote. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "One quotation with a portrait or initials, a source link and a disclosure line. Place it beside the job it describes.",
 	"category": "social-proof",
 	"tags": [
 		"testimonial",
@@ -20,19 +20,22 @@
 			"label": "Quote",
 			"default": "A short quote from a client, in their own words.",
 			"multiline": true,
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 1400
 		},
 		"name": {
 			"type": "string",
 			"label": "Name",
 			"default": "Client name",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 120
 		},
 		"role": {
 			"type": "string",
 			"label": "Role or project",
 			"default": "What they had done",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 150
 		},
 		"portrait": {
 			"type": "image",
@@ -45,15 +48,16 @@
 		"initials": {
 			"type": "string",
 			"label": "Initials",
-			"default": "CN",
-			"description": "Shown in place of the portrait when there is none.",
-			"sampleDefault": true
+			"default": "",
+			"description": "Up to four letters. Shown when there is no portrait.",
+			"maxLength": 4
 		},
 		"sourceLabel": {
 			"type": "string",
 			"label": "Source link label",
 			"default": "",
-			"description": "Where the quote first appeared, such as a review or a case study."
+			"description": "Where the quote first appeared, such as a review or a case study.",
+			"maxLength": 120
 		},
 		"sourceLink": {
 			"type": "link",
@@ -66,9 +70,10 @@
 		"disclosure": {
 			"type": "string",
 			"label": "Disclosure",
-			"default": "A sample quote: replace it with a client’s own words, used with their permission.",
+			"default": "Sample wording. Publish a customer’s own words only with permission.",
 			"multiline": true,
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 320
 		}
 	},
 	"copyFields": [
@@ -108,7 +113,7 @@
 					"children": [
 						{
 							"kind": "text",
-							"id": "md-name",
+							"id": "name",
 							"tag": "p",
 							"text": {
 								"$prop": "name"
@@ -116,7 +121,7 @@
 						},
 						{
 							"kind": "text",
-							"id": "md-role",
+							"id": "role",
 							"tag": "p",
 							"text": {
 								"$prop": "role"
@@ -138,7 +143,7 @@
 						},
 						{
 							"kind": "text",
-							"id": "md-disclosure",
+							"id": "disclosure",
 							"tag": "p",
 							"text": {
 								"$prop": "disclosure"
@@ -202,6 +207,31 @@
 		"source": {
 			"nodeId": "source",
 			"label": "Source link"
+		},
+		"disclosure": {
+			"nodeId": "disclosure",
+			"label": "Disclosure",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"role": {
+			"nodeId": "role",
+			"label": "Job or role",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"variantAxes": {
@@ -235,5 +265,8 @@
 			}
 		}
 	},
-	"insertAs": "element"
+	"insertAs": "element",
+	"clippedPictures": [
+		"portrait"
+	]
 }

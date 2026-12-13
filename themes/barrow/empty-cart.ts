@@ -1,7 +1,7 @@
 /**
  * What stands under the words of an empty cart (base.css.ts), drawn for each shop: the thing its goods come in or stand
  * on, with nothing in it. Each is as tall as its token says, 0 for none. The colours are the drawings' own, for the
- * light campaign grounds they are used on.
+ * campaign grounds they are used on.
  */
 import { drawn } from './not-found';
 
@@ -22,3 +22,14 @@ export const EMPTY_JAR = svg(`<g stroke='#0f4252' stroke-width='5' stroke-linejo
 
 /** Coffee: the bag standing open with nothing left in it. */
 export const EMPTY_BAG = svg(`<g stroke='#2b140b' stroke-width='5' stroke-linejoin='round' stroke-linecap='round'><path fill='#2b140b' d='M1362 70L1396 34 1598 34 1636 70 1590 96 1404 96z'/><path fill='#fff1dc' d='M1362 70C1392 92 1418 78 1448 92 1482 108 1524 80 1562 92 1590 100 1614 84 1636 70L1650 408C1600 420 1400 420 1350 408z'/><path fill='none' d='M1362 70C1376 190 1372 300 1350 408M1636 70C1622 190 1628 300 1650 408' stroke-width='3'/><path fill='#2b140b' d='M1420 190h160v140h-160z'/><circle cx='1500' cy='260' r='42' fill='#f4692b'/></g>`);
+
+/** Equipment: a shipping carton with all four flaps folded out. */
+export const EMPTY_BOX = svg(`<g transform='translate(1500 216)' stroke='#0b1a2e' stroke-width='6' stroke-linejoin='round'>
+<path fill='#1f3d61' d='M-184-48 0-135 184-48 0 40z'/>
+<path fill='#142944' d='M-184-48 0-135V40z'/>
+<path fill='#b2e5ff' d='M-184-48l-86-56 184-87 86 56zM184-48l86-56-184-87-86 56z'/>
+<path fill='#f1f7fc' d='M-184-48 0 40v159l-184-88z'/>
+<path fill='#b2e5ff' d='M184-48 0 40v159l184-88z'/>
+<path fill='#f1f7fc' d='M-184-48l-86 67 184 88 86-67zM184-48l86 67-184 88-86-67z'/>
+<path d='M-151 115V88m-9 5 9-5 9 14M-126 127v-27m-9 5 9-5 9 14' fill='none' stroke-width='5'/>
+</g>`);

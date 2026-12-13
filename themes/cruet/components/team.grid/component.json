@@ -2,7 +2,7 @@
 	"componentId": "team.grid",
 	"contractVersion": 1,
 	"name": "Team",
-	"description": "A ruled roll of the people behind the food: a small portrait on a paper mat (or a monogram when there is no picture), name, role, a short bio and an optional profile link.",
+	"description": "Introduce the cooks, bakers and hosts. Set a portrait above or beside each name, use initials for missing pictures or keep a list of names and roles.",
 	"category": "social-proof",
 	"tags": [
 		"team",
@@ -18,13 +18,15 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"group": "Text"
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
 			"default": "The people behind the counter",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"group": "Text"
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -56,14 +58,36 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
 		},
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Sample copy: introduce the people guests meet, in a sentence or two.",
+			"default": "Meet the people who bake the bread, cook lunch and find you a table.",
 			"multiline": true,
-			"sampleDefault": true
+			"sampleDefault": true,
+			"group": "Text"
+		},
+		"pictures": {
+			"type": "enum",
+			"label": "Portraits",
+			"default": "initials",
+			"group": "Team",
+			"options": [
+				{
+					"value": "initials",
+					"label": "Use initials for missing pictures"
+				},
+				{
+					"value": "photos",
+					"label": "Pictures only"
+				},
+				{
+					"value": "none",
+					"label": "Hide all pictures"
+				}
+			]
 		},
 		"people": {
 			"type": "list",
@@ -76,7 +100,8 @@
 					"default": {
 						"assetId": null,
 						"alt": ""
-					}
+					},
+					"description": "A headshot or a picture of their work. Use the crop setting to keep the subject in view."
 				},
 				"name": {
 					"type": "string",
@@ -103,7 +128,7 @@
 						"type": "none",
 						"target": ""
 					},
-					"description": "Where the name goes when it is clicked: a profile page, a mailto: address or a professional profile. Leave it empty for a name that is not a link."
+					"description": "A profile page or an email address. Clear the link to show just the name."
 				}
 			},
 			"default": [
@@ -115,7 +140,7 @@
 					},
 					"name": "Inés Calloway",
 					"role": "Head chef",
-					"bio": "Add a sentence about their cooking and where it comes from.",
+					"bio": "Inés starts at the market each morning and writes the lunch menu on the walk back.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -127,9 +152,9 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "Tomas Ferreira",
+					"name": "Tomás Ferreira",
 					"role": "Bread and pastry",
-					"bio": "Add a sentence about what they bake and when it comes out.",
+					"bio": "Tomás looks after the sourdough starter. His second batch of rolls comes out just before lunch.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -143,7 +168,7 @@
 					},
 					"name": "Wren Okafor",
 					"role": "Front of house",
-					"bio": "Add a sentence about how they look after the room.",
+					"bio": "Wren knows where the afternoon light falls. Ask for a window table when you book.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -152,7 +177,9 @@
 			],
 			"max": 16,
 			"titleField": "name",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"group": "Team",
+			"description": "Add a name to put someone on the page. The name becomes a link when you add a profile or email address."
 		}
 	},
 	"copyFields": [
@@ -171,98 +198,112 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "grid",
-					"tag": "ul",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-people",
-							"list": "people",
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "element",
-									"id": "card",
-									"tag": "li",
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "grid",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-people",
+									"list": "people",
 									"children": [
 										{
 											"kind": "element",
-											"id": "name",
-											"tag": "div",
+											"id": "card",
+											"tag": "li",
 											"children": [
 												{
-													"kind": "text",
-													"id": "md-name",
-													"tag": "h3",
-													"text": {
-														"$item": "name"
-													},
-													"unless": {
-														"$item": "link"
-													},
-													"itemHeading": true
+													"kind": "element",
+													"id": "name",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-name",
+															"tag": "h3",
+															"text": {
+																"$item": "name"
+															},
+															"unless": {
+																"$item": "link"
+															},
+															"itemHeading": true
+														},
+														{
+															"kind": "link",
+															"id": "md-name-link",
+															"link": {
+																"$item": "link"
+															},
+															"label": {
+																"$item": "name"
+															},
+															"appearance": "plain",
+															"when": {
+																"$item": "link"
+															},
+															"itemHeading": true
+														}
+													]
 												},
 												{
-													"kind": "link",
-													"id": "md-name-link",
-													"link": {
-														"$item": "link"
-													},
-													"label": {
-														"$item": "name"
-													},
-													"appearance": "plain",
-													"when": {
-														"$item": "link"
-													},
-													"itemHeading": true
+													"kind": "text",
+													"id": "role",
+													"tag": "p",
+													"text": {
+														"$item": "role"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "bio",
+													"tag": "p",
+													"text": {
+														"$item": "bio"
+													}
 												}
 											]
-										},
-										{
-											"kind": "text",
-											"id": "md-role",
-											"tag": "p",
-											"text": {
-												"$item": "role"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "md-bio",
-											"tag": "p",
-											"text": {
-												"$item": "bio"
-											}
 										}
 									]
 								}
@@ -296,6 +337,14 @@
 			"styleControls": [
 				"maxWidth",
 				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		},
 		"heading": {
@@ -370,9 +419,47 @@
 				"color"
 			],
 			"list": "people"
+		},
+		"role": {
+			"nodeId": "role",
+			"label": "Role",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "people"
+		},
+		"bio": {
+			"nodeId": "bio",
+			"label": "Biography",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "people"
 		}
 	},
 	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Name cards"
+				},
+				"pairs": {
+					"label": "Pairs"
+				},
+				"portraits": {
+					"label": "Portrait above name"
+				},
+				"rows": {
+					"label": "One person per row"
+				}
+			}
+		},
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",
@@ -388,6 +475,19 @@
 					"label": "Dark"
 				}
 			}
+		}
+	},
+	"shownWhen": {
+		"people.name": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"grid",
+					"card",
+					"name"
+				]
+			]
 		}
 	}
 }

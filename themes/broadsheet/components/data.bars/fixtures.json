@@ -39,8 +39,8 @@
 	"long": {
 		"props": {
 			"eyebrow": "From the report",
-			"lead": "The main reason riders on four night routes gave for traveling after midnight.",
-			"heading": "Most people on a night bus are on their way to a shift or on their way home from one",
+			"lead": "The main reason passengers gave for traveling after midnight.",
+			"heading": "Most people on the N4 night bus are on their way to a shift or on their way home from one",
 			"items": [
 				{
 					"id": "a",
@@ -52,25 +52,26 @@
 				{
 					"id": "b",
 					"label": "Visiting family or friends",
-					"value": 17,
-					"display": "17 percent",
+					"value": 19,
+					"display": "19 percent",
 					"highlight": false
 				},
 				{
 					"id": "c",
 					"label": "A hospital or an all-night pharmacy",
-					"value": 7,
+					"value": 5,
 					"display": "",
 					"highlight": false
 				},
 				{
 					"id": "d",
 					"label": "Something else",
-					"value": 0,
-					"display": "None",
+					"value": 12,
+					"display": "12 percent",
 					"highlight": false
 				}
-			]
+			],
+			"note": "Interviews with N4 passengers in October 2026."
 		},
 		"variants": {
 			"tone": "muted"
@@ -213,6 +214,823 @@
 		},
 		"variants": {
 			"layout": "lead"
+		}
+	},
+	"one": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Reading copies sent",
+					"value": 120,
+					"display": "",
+					"highlight": false
+				}
+			],
+			"heading": "Before publication",
+			"note": "As of Friday."
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"one-zero": {
+		"props": {
+			"heading": "Unfilled places",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Monday",
+					"value": 0,
+					"display": "None",
+					"highlight": true
+				}
+			],
+			"note": ""
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "lead"
+		}
+	},
+	"empty": {
+		"props": {
+			"items": [],
+			"note": "",
+			"lead": "The accounts will be published here in June."
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "lead"
+		}
+	},
+	"maximum": {
+		"props": {
+			"heading": "Letters by issue",
+			"items": [
+				{
+					"id": "item-5",
+					"label": "Issue 5",
+					"value": 19,
+					"display": "",
+					"highlight": false
+				},
+				{
+					"id": "item-6",
+					"label": "Issue 6",
+					"value": 22,
+					"display": "",
+					"highlight": false
+				},
+				{
+					"id": "item-7",
+					"label": "Issue 7",
+					"value": 25,
+					"display": "",
+					"highlight": false
+				},
+				{
+					"id": "item-8",
+					"label": "Issue 8",
+					"value": 28,
+					"display": "",
+					"highlight": false
+				},
+				{
+					"id": "item-9",
+					"label": "Issue 9",
+					"value": 31,
+					"display": "",
+					"highlight": false
+				},
+				{
+					"id": "item-10",
+					"label": "Issue 10",
+					"value": 34,
+					"display": "",
+					"highlight": false
+				},
+				{
+					"id": "item-11",
+					"label": "Issue 11",
+					"value": 37,
+					"display": "",
+					"highlight": true
+				},
+				{
+					"id": "item-12",
+					"label": "Issue 12",
+					"value": 40,
+					"display": "",
+					"highlight": false
+				},
+				{
+					"id": "item-13",
+					"label": "Issue 13",
+					"value": 43,
+					"display": "",
+					"highlight": false
+				},
+				{
+					"id": "item-14",
+					"label": "Issue 14",
+					"value": 46,
+					"display": "",
+					"highlight": false
+				}
+			],
+			"note": "Published letters only."
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"all-zero": {
+		"props": {
+			"heading": "Remaining seats",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Reading 1",
+					"value": 0,
+					"display": "",
+					"highlight": false
+				},
+				{
+					"id": "item-2",
+					"label": "Reading 2",
+					"value": 0,
+					"display": "",
+					"highlight": true
+				},
+				{
+					"id": "item-3",
+					"label": "Reading 3",
+					"value": 0,
+					"display": "",
+					"highlight": false
+				},
+				{
+					"id": "item-4",
+					"label": "Reading 4",
+					"value": 0,
+					"display": "",
+					"highlight": false
+				}
+			],
+			"note": "All readings are full."
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "default"
+		}
+	},
+	"scale": {
+		"props": {
+			"heading": "Why passengers take the N9",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Working or returning home",
+					"value": 69,
+					"display": "69%",
+					"highlight": true
+				},
+				{
+					"id": "item-2",
+					"label": "Visiting family or friends",
+					"value": 12,
+					"display": "12%",
+					"highlight": false
+				},
+				{
+					"id": "item-3",
+					"label": "Hospital or pharmacy",
+					"value": 9,
+					"display": "9%",
+					"highlight": false
+				},
+				{
+					"id": "item-4",
+					"label": "Another reason",
+					"value": 10,
+					"display": "10%",
+					"highlight": false
+				}
+			],
+			"note": "Night bus survey, October 2026. Each rider gave one main reason.",
+			"scaleMax": 100,
+			"chiefLabel": "of N9 passengers were on their way to or from work"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"larger-than-scale": {
+		"props": {
+			"heading": "Why passengers take the N9",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Working or returning home",
+					"value": 69,
+					"display": "69%",
+					"highlight": true
+				},
+				{
+					"id": "item-2",
+					"label": "Visiting family or friends",
+					"value": 12,
+					"display": "12%",
+					"highlight": false
+				},
+				{
+					"id": "item-3",
+					"label": "Hospital or pharmacy",
+					"value": 9,
+					"display": "9%",
+					"highlight": false
+				},
+				{
+					"id": "item-4",
+					"label": "Another reason",
+					"value": 10,
+					"display": "10%",
+					"highlight": false
+				}
+			],
+			"note": "Night bus survey, October 2026. Each rider gave one main reason.",
+			"scaleMax": 50,
+			"chiefLabel": "of N9 passengers were on their way to or from work"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "lead"
+		}
+	},
+	"token": {
+		"props": {
+			"heading": "Why passengers take the N9",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Working or returning home",
+					"value": 69,
+					"display": "69%",
+					"highlight": true
+				},
+				{
+					"id": "item-2",
+					"label": "Visiting family or friends",
+					"value": 12,
+					"display": "12%",
+					"highlight": false
+				},
+				{
+					"id": "item-3",
+					"label": "Hospital or pharmacy",
+					"value": 9,
+					"display": "9%",
+					"highlight": false
+				},
+				{
+					"id": "item-4",
+					"label": "Another reason",
+					"value": 10,
+					"display": "10%",
+					"highlight": false
+				}
+			],
+			"note": "Night bus survey, October 2026. Each rider gave one main reason.",
+			"scaleMax": 100,
+			"chiefLabel": "of N9 passengers were on their way to or from work",
+			"customHighlight": true,
+			"highlightColor": {
+				"token": "color.brand-strong"
+			}
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "default"
+		}
+	},
+	"token-on-ground": {
+		"props": {
+			"heading": "Why passengers take the N9",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Working or returning home",
+					"value": 69,
+					"display": "69%",
+					"highlight": true
+				},
+				{
+					"id": "item-2",
+					"label": "Visiting family or friends",
+					"value": 12,
+					"display": "12%",
+					"highlight": false
+				},
+				{
+					"id": "item-3",
+					"label": "Hospital or pharmacy",
+					"value": 9,
+					"display": "9%",
+					"highlight": false
+				},
+				{
+					"id": "item-4",
+					"label": "Another reason",
+					"value": 10,
+					"display": "10%",
+					"highlight": false
+				}
+			],
+			"note": "Night bus survey, October 2026. Each rider gave one main reason.",
+			"scaleMax": 100,
+			"chiefLabel": "of N9 passengers were on their way to or from work",
+			"customHighlight": true,
+			"highlightColor": {
+				"token": "color.background"
+			}
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"token-on-dark": {
+		"props": {
+			"heading": "Why passengers take the N9",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Working or returning home",
+					"value": 69,
+					"display": "69%",
+					"highlight": true
+				},
+				{
+					"id": "item-2",
+					"label": "Visiting family or friends",
+					"value": 12,
+					"display": "12%",
+					"highlight": false
+				},
+				{
+					"id": "item-3",
+					"label": "Hospital or pharmacy",
+					"value": 9,
+					"display": "9%",
+					"highlight": false
+				},
+				{
+					"id": "item-4",
+					"label": "Another reason",
+					"value": 10,
+					"display": "10%",
+					"highlight": false
+				}
+			],
+			"note": "Night bus survey, October 2026. Each rider gave one main reason.",
+			"scaleMax": 100,
+			"chiefLabel": "of N9 passengers were on their way to or from work",
+			"customHighlight": true,
+			"highlightColor": {
+				"token": "color.inverse"
+			}
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "lead"
+		}
+	},
+	"above": {
+		"props": {
+			"heading": "Why passengers take the N9",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Working or returning home",
+					"value": 69,
+					"display": "69%",
+					"highlight": true
+				},
+				{
+					"id": "item-2",
+					"label": "Visiting family or friends",
+					"value": 12,
+					"display": "12%",
+					"highlight": false
+				},
+				{
+					"id": "item-3",
+					"label": "Hospital or pharmacy",
+					"value": 9,
+					"display": "9%",
+					"highlight": false
+				},
+				{
+					"id": "item-4",
+					"label": "Another reason",
+					"value": 10,
+					"display": "10%",
+					"highlight": false
+				}
+			],
+			"note": "Night bus survey, October 2026. Each rider gave one main reason.",
+			"scaleMax": 100,
+			"chiefLabel": "of N9 passengers were on their way to or from work",
+			"valuePosition": "above"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "default"
+		}
+	},
+	"above-lead": {
+		"props": {
+			"heading": "Why passengers take the N9",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Working or returning home",
+					"value": 69,
+					"display": "69%",
+					"highlight": true
+				},
+				{
+					"id": "item-2",
+					"label": "Visiting family or friends",
+					"value": 12,
+					"display": "12%",
+					"highlight": false
+				},
+				{
+					"id": "item-3",
+					"label": "Hospital or pharmacy",
+					"value": 9,
+					"display": "9%",
+					"highlight": false
+				},
+				{
+					"id": "item-4",
+					"label": "Another reason",
+					"value": 10,
+					"display": "10%",
+					"highlight": false
+				}
+			],
+			"note": "Night bus survey, October 2026. Each rider gave one main reason.",
+			"scaleMax": 100,
+			"chiefLabel": "of N9 passengers were on their way to or from work",
+			"valuePosition": "above"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "lead"
+		}
+	},
+	"lead-no-highlight": {
+		"props": {
+			"heading": "Why passengers take the N9",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Working or returning home",
+					"value": 69,
+					"display": "69%",
+					"highlight": false
+				},
+				{
+					"id": "item-2",
+					"label": "Visiting family or friends",
+					"value": 12,
+					"display": "12%",
+					"highlight": false
+				},
+				{
+					"id": "item-3",
+					"label": "Hospital or pharmacy",
+					"value": 9,
+					"display": "9%",
+					"highlight": false
+				},
+				{
+					"id": "item-4",
+					"label": "Another reason",
+					"value": 10,
+					"display": "10%",
+					"highlight": false
+				}
+			],
+			"note": "Night bus survey, October 2026. Each rider gave one main reason.",
+			"scaleMax": 100,
+			"chiefLabel": ""
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "lead"
+		}
+	},
+	"two-amounts": {
+		"props": {
+			"heading": "",
+			"note": "",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Taxes",
+					"value": 34,
+					"display": "$34",
+					"highlight": true
+				},
+				{
+					"id": "item-2",
+					"label": "Other charges",
+					"value": 34,
+					"display": "$34",
+					"highlight": true
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"unbroken": {
+		"props": {
+			"heading": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+			"note": "UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+					"value": 12,
+					"display": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+					"highlight": true
+				},
+				{
+					"id": "item-2",
+					"label": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+					"value": 1,
+					"display": "1",
+					"highlight": false
+				}
+			],
+			"chiefLabel": "IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "lead"
+		}
+	},
+	"long-units": {
+		"props": {
+			"heading": "The time between ferries",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Through the working week",
+					"value": 11,
+					"display": "11 minutes",
+					"highlight": true
+				},
+				{
+					"id": "item-2",
+					"label": "Saturday and Sunday",
+					"value": 34,
+					"display": "34 minutes",
+					"highlight": false
+				}
+			],
+			"note": "",
+			"chiefLabel": "between weekday sailings"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "lead"
+		}
+	},
+	"decimals": {
+		"props": {
+			"heading": "Millimeters of rain",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Monday",
+					"value": 0.2,
+					"display": "",
+					"highlight": false
+				},
+				{
+					"id": "item-2",
+					"label": "Tuesday",
+					"value": 15.7,
+					"display": "",
+					"highlight": false
+				},
+				{
+					"id": "item-3",
+					"label": "Wednesday",
+					"value": 0,
+					"display": "",
+					"highlight": false
+				}
+			],
+			"note": "In the rain gauge at six each evening."
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"rtl": {
+		"props": {
+			"heading": "إيجارات الشقق بالقرب من الميناء",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "بجوار المحطة",
+					"value": 1860,
+					"display": "$1,860",
+					"highlight": true
+				},
+				{
+					"id": "item-2",
+					"label": "في بقية المدينة",
+					"value": 1580,
+					"display": "$1,580",
+					"highlight": false
+				}
+			],
+			"chiefLabel": "إيجار شقة بجوار المحطة",
+			"note": "الإيجار الشهري في يناير ٢٠٢٦"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "lead"
+		},
+		"lang": "ar"
+	},
+	"rtl-percent": {
+		"props": {
+			"heading": "مواعيد العمل",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "قبل منتصف الليل",
+					"value": 35,
+					"display": "٣٥٪",
+					"highlight": false
+				},
+				{
+					"id": "item-2",
+					"label": "بعد منتصف الليل",
+					"value": 65,
+					"display": "٦٥٪",
+					"highlight": true
+				}
+			],
+			"scaleMax": 100,
+			"note": "المصدر هو الاستبيان السنوي في المدينة."
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		},
+		"lang": "ar"
+	},
+	"japanese": {
+		"props": {
+			"heading": "港の家賃",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "旅客ターミナルまで徒歩５分",
+					"value": 1860,
+					"display": "1,860ドル",
+					"highlight": true
+				},
+				{
+					"id": "item-2",
+					"label": "市内のその他の地域",
+					"value": 1580,
+					"display": "1,580ドル",
+					"highlight": false
+				}
+			],
+			"note": "２０２６年１月の家賃"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "lead"
+		},
+		"lang": "ja"
+	},
+	"large-type": {
+		"props": {
+			"heading": "Why passengers take the N9",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Working or returning home",
+					"value": 69,
+					"display": "69%",
+					"highlight": true
+				},
+				{
+					"id": "item-2",
+					"label": "Visiting family or friends",
+					"value": 12,
+					"display": "12%",
+					"highlight": false
+				},
+				{
+					"id": "item-3",
+					"label": "Hospital or pharmacy",
+					"value": 9,
+					"display": "9%",
+					"highlight": false
+				},
+				{
+					"id": "item-4",
+					"label": "Another reason",
+					"value": 10,
+					"display": "10%",
+					"highlight": false
+				}
+			],
+			"note": "Night bus survey, October 2026. Each rider gave one main reason.",
+			"scaleMax": 100,
+			"chiefLabel": "of N9 passengers were on their way to or from work"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		},
+		"overrides": {
+			"amount": {
+				"base": {
+					"textStyle": {
+						"token": "text.h2"
+					}
+				}
+			}
+		}
+	},
+	"narrow-chart": {
+		"props": {
+			"heading": "Why passengers take the N9",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Working or returning home",
+					"value": 69,
+					"display": "69 percent of the people we interviewed",
+					"highlight": true
+				},
+				{
+					"id": "item-2",
+					"label": "Visiting family or friends",
+					"value": 12,
+					"display": "12%",
+					"highlight": false
+				},
+				{
+					"id": "item-3",
+					"label": "Hospital or pharmacy",
+					"value": 9,
+					"display": "9%",
+					"highlight": false
+				},
+				{
+					"id": "item-4",
+					"label": "Another reason",
+					"value": 10,
+					"display": "10%",
+					"highlight": false
+				}
+			],
+			"note": "Night bus survey, October 2026. Each rider gave one main reason.",
+			"scaleMax": 100,
+			"chiefLabel": "of N9 passengers were on their way to or from work"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "lead"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:figureShare": 7
+				}
+			}
 		}
 	}
 }

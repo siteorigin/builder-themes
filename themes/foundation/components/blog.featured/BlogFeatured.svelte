@@ -17,10 +17,21 @@
 		category = '',
 		tag = '',
 		entry = '',
+		imageShape = 'auto',
+		framed = true,
+		showExcerpt = true,
+		showDate = true,
+		showAuthor = true,
+		showCategories = true,
+		showReadMore = false,
+		readMoreLabel = 'Read more',
+		showEmpty = false,
+		emptyMessage = 'There are no posts here yet.',
 		items = [],
 		variant_tone = 'default',
 		variant_layout = 'image-left',
 		so_text,
+		so_editing = false,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -29,42 +40,71 @@
 	} = $props();
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	const entries = $derived(items.filter((item) => has(item.pageLink)));
+	const entries = $derived((items ?? []).filter((item) => has(item?.pageLink) && has(item.title)));
+	const empty = $derived(!entries.length && showEmpty);
+	const shown = $derived(so_editing || entries.length || (empty && (hasIntro || has(emptyMessage))));
+	const itemHeading = $derived(has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}` : headingLevel);
+	const beside = $derived(variant_layout === 'image-left' || variant_layout === 'image-right');
+	const shape = $derived(imageShape === 'auto' ? (beside ? '3/2' : '16/9') : imageShape);
 </script>
 
-<section class={['featured-post', 'so-section', `featured-post--tone-${variant_tone}`, `featured-post--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<div class={['featured-post__inner', so_o?.container]}>
-		{#if hasIntro}
-			<div class={['featured-post__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="featured-post__eyebrow">{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['featured-post__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['featured-post__lead', so_o?.lead]}>{lead}</p>{/if}
-			</div>
-		{/if}
-		{#each entries as item (item.id)}
-			<article class={['featured-post__card', 'so-surface', so_o?.card]}>
-				{#if has(item.image)}
-					<SoImage image={item.image} sizes={variant_layout === 'image-left' ? '(min-width: 1280px) 584px, (min-width: 768px) 45vw, 100vw' : '(min-width: 1280px) 1200px, 100vw'} class={['featured-post__image', so_o?.cardImage]} />
-				{/if}
-				<div class={['featured-post__body', so_o?.cardBody]}>
-					{#if has(item.category)}<p class={['featured-post__category', so_o?.cardCategory]}>{item.category}</p>{/if}
-					<SoLink link={item.pageLink} appearance="plain" class={['featured-post__title', 'so-stretched-link', so_o?.cardTitle]}>{item.title}</SoLink>
-					{#if has(item.dateLabel) || has(item.byline)}
-						<p class={['featured-post__meta', so_o?.cardMeta]}>
-							{#if has(item.dateLabel)}
-								<span>{#if isDate(item.date)}<time datetime={item.date}>{item.dateLabel}</time>{:else}{item.dateLabel}{/if}</span>
-							{/if}
-							{#if has(item.byline)}<span>{item.byline}</span>{/if}
-						</p>
+{#if shown}
+	<section
+		class={[
+			'featured-post', 'so-section',
+			`featured-post--tone-${variant_tone}`,
+			`featured-post--layout-${variant_layout}`,
+			`featured-post--shape-${shape.replace('/', '-')}`,
+			beside && 'featured-post--beside',
+			!framed && 'featured-post--plain',
+			so_o?.root,
+			className
+		]}
+		id={so_id}
+		data-appear={so_appear}
+		data-appear-stagger={so_stagger}
+	>
+		<div class={['featured-post__inner', so_o?.container]}>
+			{#if hasIntro}
+				<div class={['featured-post__intro', so_o?.intro]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="featured-post__eyebrow">{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['featured-post__heading', so_o?.heading]}>{heading}</svelte:element>
 					{/if}
-					{#if has(item.excerpt)}<p class={['featured-post__text', so_o?.cardText]}>{item.excerpt}</p>{/if}
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['featured-post__lead', so_o?.lead]}>{lead}</p>{/if}
 				</div>
-			</article>
-		{/each}
-	</div>
-</section>
+			{/if}
+			{#each entries as item (item.id)}
+				<article class={['featured-post__card', framed && 'so-surface', item.title.length > 68 && 'featured-post__card--long', so_o?.card]}>
+					{#if variant_layout !== 'text' && has(item.image)}
+						<SoImage image={item.image} sizes={beside ? '(min-width: 1280px) 780px, (min-width: 860px) 60vw, 100vw' : '(min-width: 1280px) 1200px, 100vw'} class={['featured-post__image', so_o?.cardImage]} />
+					{/if}
+					<div class={['featured-post__body', so_o?.cardBody]}>
+						{#if showCategories && has(item.category)}<p class={['featured-post__category', so_o?.cardCategory]}>{item.category}</p>{/if}
+						<svelte:element class="featured-post__title-heading" this={itemHeading}>
+							<SoLink link={item.pageLink} appearance="plain" class={['featured-post__title', 'so-stretched-link', so_o?.cardTitle]}>{item.title}</SoLink>
+						</svelte:element>
+						{#if (showDate && has(item.dateLabel)) || (showAuthor && has(item.byline))}
+							<p class={['featured-post__meta', so_o?.cardMeta]}>
+								{#if showDate && has(item.dateLabel)}
+									<span>{#if isDate(item.date)}<time datetime={item.date}>{item.dateLabel}</time>{:else}{item.dateLabel}{/if}</span>
+								{/if}
+								{#if showAuthor && has(item.byline)}<span>{item.byline}</span>{/if}
+							</p>
+						{/if}
+						{#if showExcerpt && has(item.excerpt)}<p class={['featured-post__text', so_o?.cardText]}>{item.excerpt}</p>{/if}
+						{#if showReadMore && has(readMoreLabel)}
+							<span aria-hidden="true" class={['featured-post__more', so_o?.cardReadMore]}>{readMoreLabel}</span>
+						{/if}
+					</div>
+				</article>
+			{/each}
+			{#if empty && has(emptyMessage)}
+				<p data-so-text={so_text?.('emptyMessage')} class={['featured-post__notice', so_o?.notice]}>{emptyMessage}</p>
+			{/if}
+		</div>
+	</section>
+{/if}
 
 <style>
 	.featured-post {
@@ -84,6 +124,7 @@
 	}
 
 	.featured-post__inner {
+		container: story / inline-size;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-2xl);
@@ -96,7 +137,7 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xs);
-		max-width: 760px;
+		max-width: var(--so-container-reading);
 	}
 	.featured-post__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
@@ -117,7 +158,7 @@
 	}
 	.featured-post__lead {
 		margin-block-start: var(--so-space-xs);
-		max-width: 620px;
+		max-width: 32em;
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -127,11 +168,13 @@
 		color: var(--so-color-muted);
 	}
 
-	/* The picture above the text, and beside it from tablets up in Image left (see the end). */
-	/* The Card part. Its split is how many of twelve columns the picture takes beside the text in the image-left
-	   layout. */
+	/* A card with a split set on it keeps that value even when the layout
+	   reverts to the picture above the text. */
 	.featured-post__card {
 		--featured-split: 6;
+		--story-gap: var(--so-space-mat, var(--so-space-xl));
+		position: relative;
+		isolation: isolate;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-lg);
@@ -147,6 +190,22 @@
 		aspect-ratio: 3/2;
 		object-fit: cover;
 		border-radius: var(--so-radius-picture, var(--so-radius-sm));
+	}
+	:where(.featured-post--shape-16-9 .featured-post__card) :global(.featured-post__image) {
+		aspect-ratio: 16/9;
+	}
+	:where(.featured-post--shape-4-3 .featured-post__card) :global(.featured-post__image) {
+		aspect-ratio: 4/3;
+	}
+	:where(.featured-post--shape-1-1 .featured-post__card) :global(.featured-post__image) {
+		aspect-ratio: 1;
+	}
+	:where(.featured-post--shape-3-4 .featured-post__card) :global(.featured-post__image) {
+		aspect-ratio: 3/4;
+	}
+	:where(.featured-post--shape-original .featured-post__card) :global(.featured-post__image) {
+		aspect-ratio: auto;
+		height: auto;
 	}
 	.featured-post__body {
 		display: flex;
@@ -169,6 +228,13 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--so-color-brand);
 	}
+	.featured-post__title-heading {
+		font: inherit;
+		color: inherit;
+		letter-spacing: inherit;
+		text-transform: none;
+		text-wrap: balance;
+	}
 	:where(.featured-post__body) :global(.featured-post__title) {
 		font-family: var(--so-text-h1-family);
 		font-size: var(--so-text-h1-size);
@@ -176,6 +242,17 @@
 		font-weight: var(--so-text-h1-weight);
 		letter-spacing: var(--so-text-h1-tracking);
 		text-transform: var(--so-text-h1-transform, none);
+	}
+	:where(.featured-post__card--long) :global(.featured-post__title) {
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	.featured-post__more {
+		font-weight: var(--so-text-button-weight);
+		color: var(--so-color-brand);
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
 	}
 	.featured-post__meta {
 		display: flex;
@@ -190,6 +267,7 @@
 		color: var(--so-color-muted);
 	}
 	.featured-post__text {
+		max-width: 40em;
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -212,34 +290,69 @@
 		opacity: 0.78;
 	}
 
-	/*
-	 * Image left: side by side from tablets up, each half the card, the picture on the left whichever way the text runs;
-	 * an entry without a picture has its text across the whole card.
-	 */
-	@media (min-width: 768px) {
-		:where(.featured-post--layout-image-left) .featured-post__card {
+	/* The titles and their pictures stay in the same reading order. Image
+	   left and Image right name a physical side even for right-to-left text. */
+	@container story (min-width: 46rem) {
+		:where(.featured-post--beside) .featured-post__card {
 			flex-direction: row;
-			align-items: stretch;
-			gap: var(--so-space-mat, var(--so-space-xl));
+			align-items: center;
+			gap: var(--story-gap);
 		}
-		:where(.featured-post--layout-image-left) .featured-post__card:where(:dir(rtl)) {
+		:where(.featured-post--layout-image-left) .featured-post__card:where(:dir(rtl)),
+		:where(.featured-post--layout-image-right) .featured-post__card:where(:dir(ltr)) {
 			flex-direction: row-reverse;
 		}
-		/* The picture takes exactly its share of what the card's gap leaves, and the text the rest, whatever padding the
-		   text is given. */
-		:where(.featured-post--layout-image-left .featured-post__card) :global(.featured-post__image) {
-			flex: 0 0 calc((100% - var(--so-space-mat, var(--so-space-xl))) * var(--featured-split) / 12);
+		/* Leave enough for a title even with a wide picture and a narrow container. */
+		:where(.featured-post--beside .featured-post__card) :global(.featured-post__image) {
+			flex: 0 0 min(calc(100% - var(--story-gap) - 22rem), calc((100% - var(--story-gap)) * var(--featured-split) / 12));
 			min-width: 0;
 		}
-		:where(.featured-post--layout-image-left) .featured-post__body {
+		:where(.featured-post--beside) .featured-post__body {
 			flex: 1 1 0;
 			min-width: 0;
 			padding-block: max(var(--so-space-xs), calc(var(--so-space-xl) - var(--so-space-mat, 100vw)));
 		}
-		/* The words end at the picture's foot. */
-		:where(.featured-post--layout-image-left) .featured-post__text {
-			margin-block-start: auto;
+	}
+	/* A long headline gets the full line sooner than a short one. */
+	@container story (46rem <= width < 58rem) {
+		:where(.featured-post--beside) .featured-post__card--long {
+			flex-direction: column;
+			gap: var(--so-space-lg);
 		}
+		:where(.featured-post__card--long) :global(.featured-post__image),
+		:where(.featured-post__card--long) .featured-post__body {
+			flex: none;
+		}
+	}
+	@container story (width < 46rem) {
+		:where(.featured-post__body) :global(.featured-post__title) {
+			font-size: min(var(--so-text-h1-size), max(var(--so-text-h2-size), 6cqi));
+		}
+	}
+	:where(.featured-post--plain) .featured-post__card {
+		--story-gap: var(--so-space-xl);
+		padding: 0;
+		background: none;
+		color: inherit;
+		border: 0;
+		border-radius: 0;
+		box-shadow: none;
+	}
+	:where(.featured-post--plain) .featured-post__body {
+		padding: 0;
+	}
+	:where(.featured-post--plain) .featured-post__meta,
+	:where(.featured-post--plain) .featured-post__text {
+		color: var(--so-color-muted);
+	}
+	:where(.featured-post--plain.featured-post--tone-inverse) .featured-post__category,
+	:where(.featured-post--plain.featured-post--tone-inverse) .featured-post__more {
+		color: var(--so-color-accent);
+	}
+	:where(.featured-post--plain.featured-post--tone-inverse) .featured-post__meta,
+	:where(.featured-post--plain.featured-post--tone-inverse) .featured-post__text {
+		color: var(--so-color-on-inverse);
+		opacity: 0.78;
 	}
 	@media (min-width: 1024px) {
 		.featured-post__lead {
@@ -255,17 +368,23 @@
 			align-content: center;
 		}
 	}
-	/* Wherever a finger can tap, the whole card follows its title's link; under a mouse alone its picture and text stay their own. */
-	@media (any-pointer: coarse) {
-		.featured-post__card {
-			position: relative;
-			isolation: isolate;
+	/* One destination and one keyboard stop for the picture, title and cue. */
+	:where(.featured-post__card) :global(a.featured-post__title:where(.so-stretched-link))::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+	}
+	@media (hover: hover) {
+		:where(.featured-post__card:hover) :global(a.featured-post__title) {
+			text-decoration: underline;
+			text-underline-offset: 0.12em;
 		}
-		:where(.featured-post__card) :global(a.featured-post__title:where(.so-stretched-link))::after {
-			content: '';
-			position: absolute;
-			inset: 0;
-			z-index: 1;
-		}
+	}
+
+	.featured-post__notice {
+		max-width: var(--so-container-reading);
+		padding-block-start: var(--so-space-md);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 22%, transparent);
 	}
 </style>

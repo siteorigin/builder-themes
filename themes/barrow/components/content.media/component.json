@@ -1,8 +1,8 @@
 {
 	"componentId": "content.media",
 	"contractVersion": 1,
-	"name": "Content with image",
-	"description": "A large framed image beside a heading, text, an optional list of check-marked points and up to two actions. The image side can be swapped.",
+	"name": "Picture story",
+	"description": "Show the piece beside its story or run its picture to the edge. Add a checklist, a ruled list of materials with close-ups or a pair of links.",
 	"category": "content",
 	"tags": [
 		"image",
@@ -13,7 +13,12 @@
 		"split",
 		"feature",
 		"spotlight",
-		"checklist"
+		"checklist",
+		"material",
+		"swatches",
+		"details",
+		"editorial",
+		"product"
 	],
 	"icon": "panel-left",
 	"properties": {
@@ -21,14 +26,16 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 60
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "A closer look at the field shirt",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 158
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -71,15 +78,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "A paragraph or two on the subject of this section. Say what matters most first, then the detail."
-						}
-					]
-				},
-				{
-					"type": "p",
-					"spans": [
-						{
-							"text": "A second paragraph, with a link or a short list where it helps."
+							"text": "Run your hand across the cloth and you’ll feel fine ridges. That diagonal weave gives the cotton its name, twill."
 						}
 					]
 				}
@@ -90,28 +89,59 @@
 		},
 		"points": {
 			"type": "list",
-			"label": "Points",
-			"itemLabel": "Point",
+			"label": "Details",
+			"itemLabel": "Detail",
 			"fields": {
+				"image": {
+					"type": "image",
+					"label": "Sample picture",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					},
+					"description": "An optional close-up of the material or finish."
+				},
+				"label": {
+					"type": "string",
+					"label": "Short name",
+					"default": "",
+					"maxLength": 56
+				},
 				"text": {
 					"type": "string",
-					"label": "Point",
-					"default": "A short detail worth checking off",
+					"label": "Detail",
+					"default": "Cotton twill",
+					"maxLength": 200,
 					"sampleDefault": true
 				}
 			},
 			"default": [
 				{
-					"id": "item-1",
-					"text": "First point worth checking off"
+					"id": "a",
+					"label": "",
+					"text": "A close weave for the collar",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
 				},
 				{
-					"id": "item-2",
-					"text": "Second point worth checking off"
+					"id": "b",
+					"label": "",
+					"text": "Room to turn the cuffs back",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
 				},
 				{
-					"id": "item-3",
-					"text": "Third point worth checking off"
+					"id": "c",
+					"label": "",
+					"text": "A deep pocket at the chest",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
 				}
 			],
 			"max": 6,
@@ -121,18 +151,19 @@
 		},
 		"image": {
 			"type": "image",
-			"label": "Image",
+			"label": "Main picture",
 			"default": {
 				"assetId": null,
 				"alt": ""
 			},
-			"group": "Media"
+			"group": "Picture"
 		},
 		"actionLabel": {
 			"type": "string",
 			"label": "Button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"maxLength": 72
 		},
 		"actionLink": {
 			"type": "link",
@@ -147,7 +178,8 @@
 			"type": "string",
 			"label": "Text link label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"maxLength": 72
 		},
 		"link": {
 			"type": "link",
@@ -157,6 +189,63 @@
 				"target": ""
 			},
 			"group": "Actions"
+		},
+		"wholePicture": {
+			"type": "boolean",
+			"label": "Show the whole picture",
+			"group": "Picture",
+			"default": false
+		},
+		"mat": {
+			"type": "token",
+			"tokenGroup": "color",
+			"label": "Picture ground",
+			"default": {
+				"token": "color.surface-alt"
+			},
+			"description": "The space around a picture that fits inside the frame.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "wholePicture",
+						"equals": true
+					}
+				}
+			],
+			"group": "Picture"
+		},
+		"caption": {
+			"type": "string",
+			"label": "Caption",
+			"default": "",
+			"maxLength": 230,
+			"group": "Picture"
+		},
+		"phoneOrder": {
+			"type": "enum",
+			"label": "First on a phone",
+			"group": "Picture",
+			"default": "copy",
+			"options": [
+				{
+					"value": "copy",
+					"label": "Words"
+				},
+				{
+					"value": "image",
+					"label": "Picture"
+				}
+			],
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "width",
+						"equals": "edge"
+					},
+					"value": "image"
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -166,7 +255,10 @@
 		"image",
 		"points.text",
 		"actionLabel",
-		"linkLabel"
+		"linkLabel",
+		"caption",
+		"points.label",
+		"points.image"
 	],
 	"outline": {
 		"root": {
@@ -228,12 +320,27 @@
 													"tag": "li",
 													"children": [
 														{
-															"kind": "text",
-															"id": "md-point-text",
+															"kind": "element",
+															"id": "md-description",
 															"tag": "span",
-															"text": {
-																"$item": "text"
-															}
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "label",
+																	"tag": "span",
+																	"text": {
+																		"$item": "label"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "detail",
+																	"tag": "span",
+																	"text": {
+																		"$item": "text"
+																	}
+																}
+															]
 														}
 													]
 												}
@@ -277,6 +384,24 @@
 									]
 								}
 							]
+						},
+						{
+							"kind": "element",
+							"id": "frame",
+							"tag": "figure",
+							"when": {
+								"$prop": "image"
+							},
+							"children": [
+								{
+									"kind": "text",
+									"tag": "figcaption",
+									"id": "caption",
+									"text": {
+										"$prop": "caption"
+									}
+								}
+							]
 						}
 					]
 				}
@@ -290,7 +415,9 @@
 			"styleControls": [
 				"paddingBlock",
 				"background",
-				"minHeight"
+				"minHeight",
+				"color",
+				"hidden"
 			]
 		},
 		"container": {
@@ -311,6 +438,10 @@
 					"step": 1,
 					"default": 7,
 					"presets": [
+						{
+							"label": "Small picture",
+							"value": 4
+						},
 						{
 							"value": 5,
 							"label": "Wide copy"
@@ -388,17 +519,20 @@
 				"background",
 				"border",
 				"radius",
-				"shadow",
 				"paddingBlock",
 				"paddingInline"
 			]
 		},
 		"media": {
 			"nodeId": "media",
-			"label": "Image",
+			"label": "Main picture",
 			"styleControls": [
-				"aspectRatio",
-				"radius"
+				"objectPosition",
+				"objectFit",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			]
 		},
 		"action": {
@@ -431,6 +565,62 @@
 				"textTransform",
 				"color"
 			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"well": {
+			"nodeId": "well",
+			"label": "Picture shape",
+			"styleControls": [
+				"aspectRatio",
+				"radius"
+			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Picture caption",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"sample": {
+			"nodeId": "sample",
+			"label": "Sample picture",
+			"styleControls": [
+				"objectPosition",
+				"objectFit",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "points"
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Short name",
+			"styleControls": [
+				"color",
+				"textStyle"
+			],
+			"list": "points"
+		},
+		"detail": {
+			"nodeId": "detail",
+			"label": "Detail",
+			"styleControls": [
+				"color",
+				"textStyle"
+			],
+			"list": "points"
 		}
 	},
 	"handles": [
@@ -476,29 +666,267 @@
 					"label": "Image last"
 				}
 			}
+		},
+		"width": {
+			"label": "Picture frame",
+			"prop": "variant_width",
+			"default": "inset",
+			"options": {
+				"inset": {
+					"label": "Inset"
+				},
+				"edge": {
+					"label": "To the edge"
+				}
+			}
+		},
+		"points": {
+			"label": "Details",
+			"prop": "variant_points",
+			"default": "checks",
+			"options": {
+				"checks": {
+					"label": "Checklist"
+				},
+				"rows": {
+					"label": "Ruled rows"
+				}
+			}
 		}
 	},
 	"examples": [
 		{
-			"description": "A bakery explaining its overnight bread",
+			"description": "Show the leathers, wools and cottons of a collection. Add a picture of each fabric.",
 			"props": {
-				"eyebrow": "Hartley’s Bakery",
-				"heading": "Bread that takes its time, ready by seven",
-				"body": "Every loaf is shaped the evening before and proved overnight, so the shop smells of it by the time we open.",
+				"eyebrow": "From the workroom",
+				"heading": "The autumn materials",
+				"body": "See the texture of each material up close.",
 				"points": [
 					{
-						"text": "Sourdough, rye and a seeded tin every day"
+						"label": "Twill",
+						"text": "Cotton with a fine diagonal rib."
 					},
 					{
-						"text": "Orders taken until 4pm for the next morning"
+						"label": "Merino",
+						"text": "Soft wool in a close knit."
 					},
 					{
-						"text": "Day-old loaves half price after 3pm"
+						"label": "Leather",
+						"text": "A full-grain strip for the belt."
 					}
-				],
-				"actionLabel": "Order for tomorrow",
-				"linkLabel": "See this week’s bakes"
+				]
 			}
 		}
-	]
+	],
+	"clippedPictures": [
+		"media",
+		"sample"
+	],
+	"shownWhen": {
+		"caption": {
+			"has": [
+				"image"
+			]
+		},
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		},
+		"linkLabel": {
+			"has": [
+				"link"
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"media",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"color": {
+					"token": "color.text"
+				},
+				"background": {
+					"token": "color.background"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"color": {
+					"token": "color.on-inverse"
+				},
+				"background": {
+					"token": "color.inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"media__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"media__content"
+						],
+						"part": "content",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"media__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"media__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"media__body"
+								],
+								"part": "body",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.85
+									}
+								},
+								"text": {
+									"prop": "body",
+									"rich": true
+								}
+							},
+							{
+								"tag": "ul",
+								"classes": [
+									"media__points"
+								],
+								"part": "points",
+								"rules": {
+									"base": {
+										"textStyle": "text.body"
+									}
+								},
+								"children": [
+									{
+										"tag": "li",
+										"classes": [
+											"media__point"
+										],
+										"children": [
+											{
+												"tag": "span",
+												"classes": [
+													"media__description"
+												],
+												"children": [
+													{
+														"tag": "span",
+														"classes": [
+															"media__label"
+														],
+														"part": "label",
+														"text": {
+															"field": "label"
+														}
+													},
+													{
+														"tag": "span",
+														"classes": [
+															"media__point-text"
+														],
+														"part": "detail",
+														"text": {
+															"field": "text"
+														}
+													}
+												]
+											}
+										],
+										"each": "points"
+									}
+								]
+							}
+						]
+					},
+					{
+						"tag": "figure",
+						"classes": [
+							"media__frame"
+						],
+						"part": "frame",
+						"children": [
+							{
+								"tag": "figcaption",
+								"classes": [
+									"media__caption"
+								],
+								"part": "caption",
+								"rules": {
+									"base": {
+										"textStyle": "text.small"
+									}
+								},
+								"text": {
+									"prop": "caption"
+								}
+							}
+						]
+					}
+				]
+			}
+		]
+	}
 }

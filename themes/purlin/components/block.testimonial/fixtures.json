@@ -22,5 +22,87 @@
 			"role": "",
 			"disclosure": ""
 		}
+	},
+	"full-source": {
+		"props": {
+			"sourceLabel": "View the original review",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/original-review"
+			},
+			"portrait": {
+				"assetId": "@media:oakline-team-2",
+				"alt": ""
+			}
+		},
+		"variants": {
+			"tone": "inverse",
+			"size": "featured"
+		}
+	},
+	"no-link": {
+		"props": {
+			"name": "",
+			"role": "",
+			"initials": "",
+			"sourceLabel": "Original survey",
+			"sourceLink": {
+				"type": "none",
+				"target": ""
+			},
+			"disclosure": ""
+		},
+		"variants": {
+			"size": "featured",
+			"tone": "muted"
+		}
+	},
+	"no-words": {
+		"props": {
+			"quote": "",
+			"name": "Anonymous",
+			"role": "",
+			"sourceLabel": "Survey",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/original-review"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"long-name": {
+		"props": {
+			"name": "A customer with a long double-barrelled surname and business name",
+			"role": "Maintenance visit and a follow-up repair at a second address",
+			"initials": "WMKM",
+			"sourceLabel": "See the full customer survey response and original photos",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/original-review"
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"quote": "مكان لاقتباس من العميل، بعد الحصول على إذن لنشره.",
+			"name": "اسم العميل",
+			"role": "نوع الخدمة",
+			"initials": "س",
+			"sourceLabel": "المصدر",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/original-review"
+			},
+			"disclosure": "نموذج توضيحي."
+		},
+		"variants": {
+			"tone": "inverse"
+		}
 	}
 }

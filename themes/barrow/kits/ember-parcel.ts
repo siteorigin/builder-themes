@@ -9,13 +9,14 @@
  *   /shop/                              Shop: every category, then the filtered catalogue
  *   /collections/single-origin|blends-and-decaf|brewing-gear/   Collection pages: the sample categories
  *   /products/lantern-honey/            Product: origin, process, roast, notes, grind by brew method
- *   /brewing/                           Preparation guide: ratios and steps by method
+ *   /brewing/                           Preparation guide: grind sizes and an adjustable recipe by method
  *   /brew-guides/                       Local editorial collection "Brew guides" (index); /brew-guides/<slug>/ its three entries
  *   /producers/                         Local editorial collection "Producers" (index); /producers/<slug>/ its two entries
  *   /about/                             The roastery
  *   /delivery-and-returns/  /contact/  /search/
  * The cart is a storefront page that needs a connected store, so the kit leaves it out.
  */
+import { defaultItems } from '../defaults';
 import type { SiteKit } from '@catalogue/content';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import { tok } from '@catalogue/dsl';
@@ -39,8 +40,7 @@ import {
   signupBand,
   shelf,
   shopFooter,
-  shopHeader,
-  table
+  shopHeader
 } from './shared';
 import type { ProductLook } from './shared';
 
@@ -77,7 +77,7 @@ const recipe = (b: ContentBuilder, handle: string): string[] => {
       eyebrow: '',
       heading: espresso ? '18\u00a0g in, 36\u00a0g\u00a0out' : '15\u00a0g of coffee, 240\u00a0g of water',
       headingLevel: 'h2',
-      lead: espresso ? 'Ground very fine, in 25 to 30 seconds. Change the grind, never the weights.' : handle === 'stoneware-mug' ? 'Ground medium, poured over in three minutes. It fills the mug and leaves room for milk.' : 'Ground medium, poured over in three minutes. That is one good mug.',
+      lead: espresso ? 'Grind very fine. Aim for 25 to 30 seconds, adjusting the grind while you keep both weights steady.' : handle === 'stoneware-mug' ? 'Ground medium, poured over in three minutes. It fills the mug and leaves room for milk.' : 'Ground medium, poured over in three minutes. That is one good mug.',
       primaryLabel: espresso ? 'Brewing by method' : 'Pour-over and the rest',
       primaryLink: pageLink('brewing'),
       secondaryLabel: '',
@@ -136,6 +136,7 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
     description: 'A coffee roaster’s online shop: a wall of priced coffees first, then tasting notes and origin on every coffee, brewing gear, a brew ratios page, and brew guides and producer stories as blogs, for a connected Shopify store.',
     siteTypes: ['shop', 'business'],
     tags: ['coffee', 'coffee roaster', 'specialty coffee', 'food and drink', 'packaged goods', 'brewing', 'online store', 'ecommerce', 'shopify'],
+    sampleSiteName: 'Ember Parcel Coffee',
     siteDescription: '{siteName}: small-batch coffee, roasted to order, with its origin on every page.',
     variation: 'bright-goods',
     shopSamples: EMBER_PARCEL_SHOP,
@@ -145,18 +146,20 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
         b.place('hero.split', {
           eyebrow: '',
           heading: 'Coffee for how you brew',
+          phoneOrder: 'products',
           lead: 'Choose by origin, roast and tasting notes. Whole bean, or ground for your brewer.',
           primaryLabel: 'Shop single origins',
           primaryLink: collectionRoute('single-origin'),
           secondaryLabel: '',
           secondaryLink: NO_LINK,
           image: sampleImage('ember-hero', 'Coffee dripping from a fluted ceramic dripper into a glass server, with an orange coffee bag behind it in the dark')
-        }, { variant: { tone: 'muted', layout: 'wall', height: 'screen' }, overrides: { container: { base: { 'var:copyShare': 5 } }, figure: { phone: { 'var:pictureLast': 1 } }, media: { base: { objectPosition: '50% 60%' } } }, slots: { products: [shelf(b, 3, 6, { showBadge: true })] } }),
+        }, { variant: { tone: 'muted', layout: 'wall', height: 'screen' }, overrides: { container: { base: { 'var:copyShare': 5 } }, media: { base: { objectPosition: '50% 60%' } } }, slots: { products: [shelf(b, 3, 6, { showBadge: true })] } }),
         // Shopping starts from how you brew: each method is a picture and a route to the coffee for it.
         b.place('features.grid', {
           eyebrow: '',
           heading: 'How do you brew?',
           lead: '',
+          wholeCard: true,
           items: [
             { icon: 'coffee', image: sampleImage('ember-dripper', 'A white ceramic pour-over dripper on a glass server'), title: 'Pour-over and filter', description: 'Single origins such as Ridge and Lantern, roasted to show where they grew.', linkLabel: 'Single origins', link: collectionRoute('single-origin') },
             { icon: 'flame', image: sampleImage('ember-pull', 'Two streams of espresso falling into a speckled stoneware cup'), title: 'Espresso and moka pot', description: 'House espresso, roasted for the machine and for milk.', linkLabel: 'Blends and decaf', link: collectionRoute('blends-and-decaf') },
@@ -188,8 +191,22 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
       kitPage({ key: 'shop', title: 'Shop', route: '/shop/', description: 'Every coffee and tool at {siteName}.' }, (b) => wallListing(b, { title: 'The whole shelf', lead: 'Six coffees, and the three things to brew them with.', all: true, after: HELP })),
       collectionKitPage('single-origin', 'Single origin', 'Single-origin coffee from {siteName}.', (b) => wallListing(b, { title: 'Single origin', lead: 'One farm or region, roasted to show it. Origin, process and notes are on every page.', after: HELP })),
       collectionKitPage('blends-and-decaf', 'Blends and decaf', 'Blends and decaf from {siteName}.', (b) => wallListing(b, { title: 'Blends and decaf', lead: 'Everyday coffees for the espresso machine and the filter, and one for the evening.', after: HELP })),
-// The tools open their own page, in use and at full size, where the coffees open on their name.
-      collectionKitPage('brewing-gear', 'Brewing gear', 'Brewing gear from {siteName}.', (b) => toolListing(b, { title: 'Brewing gear', lead: 'A dripper, a grinder and a mug: the few things worth having.', image: sampleImage('ember-grind', 'Two hands turning a steel and walnut coffee grinder against burnt orange'), after: HELP })),
+      // The gear on the counter first, then the same tools in a working recipe.
+      collectionKitPage('brewing-gear', 'Brewing gear', 'Brewing gear from {siteName}.', (b) => [
+        ...toolListing(b, {
+          title: 'Brewing gear', lead: 'A dripper, a grinder and a mug for the morning pour.',
+          image: sampleImage('ember-grind', 'Two hands turning a steel and walnut coffee grinder against burnt orange')
+        }),
+        b.place('content.steps-media', {
+          eyebrow: 'At the counter',
+          steps: defaultItems('content.steps-media', 'steps', (_, i) => ({
+            image: sampleImage(['ember-dripper', 'ember-grind-medium', 'ember-bloom', 'ember-last-drop'][i]),
+            linkLabel: ['Ceramic dripper', 'Hand grinder', 'Choose a coffee', 'Stoneware mug'][i],
+            link: [productRoute('ceramic-dripper'), productRoute('hand-grinder'), collectionRoute('single-origin'), productRoute('stoneware-mug')][i]
+          }))
+        }, { variant: { layout: 'media-first', frame: 'square', tone: 'muted' } }),
+        HELP(b)
+      ]),
       kitPage({ key: 'product-lantern-honey', title: 'Lantern, honey process', route: '/products/lantern-honey/', description: 'Lantern, a Colombian honey-process coffee from {siteName}.', inMenu: false }, (b) =>
         productBody(b, {
           product: EMBER_PARCEL_SHOP.products.find((p) => p.handle === 'lantern-honey')!,
@@ -210,7 +227,7 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
       ),
       kitPage({ key: 'brewing', title: 'Brewing', route: '/brewing/', description: 'How to brew coffee at home, from {siteName}.' }, (b) => [
         // What each method needs, seen before it is read: the same coffee at four settings, coarse to powder, on one sheet.
-        b.place('intro.page', { eyebrow: '', heading: 'Start with the grind', lead: 'Coarse for a French press, close to powder for espresso. Then weigh the coffee and the water.' }, { variant: { layout: 'wide' } }),
+        b.place('intro.page', { eyebrow: '', heading: 'Start with the grind', lead: 'Coarse for a French press, close to powder for espresso. Match the grind to the brewer, then weigh out a recipe.' }, { variant: { layout: 'wide' } }),
         b.place('features.grid', {
           eyebrow: '',
           heading: '',
@@ -223,6 +240,16 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
             { image: sampleImage('ember-grind-powder', 'Very finely ground coffee, close to powder, on orange paper'), title: 'Espresso', description: 'Very fine. 1\u00a0:\u00a02, coffee to espresso. 25\u00a0to\u00a030\u00a0seconds.', linkLabel: '', link: NO_LINK }
           ]
         }, { variant: { tone: 'inverse', cards: 'frames', layout: 'four-columns' }, overrides: { cardFrame: { base: { aspectRatio: '1/1' } }, cardTitle: { base: { textStyle: { token: 'text.h2' } } } } }),
+        b.place('content.ratio', {
+          eyebrow: 'Brewing by weight',
+          heading: 'How much coffee?',
+          instructions: 'Set either weight to adjust the other. Use the weight in the cup for espresso.',
+          methods: defaultItems('content.ratio', 'methods', (method) => {
+            if (method.name === 'Espresso') return { actionLabel: 'House espresso', actionLink: productRoute('house-espresso') };
+            if (method.name === 'French press') return { actionLabel: 'Lantern, honey process', actionLink: productRoute('lantern-honey') };
+            return { actionLabel: 'House filter', actionLink: productRoute('house-filter') };
+          })
+        }),
         b.place('content.guide', {
           heading: 'Change one thing at a time',
           headingLevel: 'h2',
@@ -233,6 +260,18 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
             [{ text: 'Slow, heavy or bitter? Grind ' }, { text: 'coarser', strong: true }, { text: '.' }]
           ] }]
         }, { variant: { layout: 'counter' } }),
+        b.place('stats.row', {
+          eyebrow: 'Filter coffee',
+          heading: 'How many pots in a bag?',
+          lead: 'Our pour-over recipe uses 20 g of coffee and 320 g of water.',
+          items: [
+            { value: '12', unit: 'pots', label: '250 g bag', context: 'With 10 g left for the next pot.' },
+            { value: '50', unit: 'pots', label: '1 kg bag', context: 'Fifty measures of 20 g.' }
+          ],
+          note: 'These are full pots. Allow a little extra if you’re adjusting your grinder.',
+          sourceLabel: 'Choose a coffee',
+          sourceLink: collectionRoute('single-origin')
+        }, { variant: { layout: 'split', mark: 'bar', tone: 'muted' } }),
         HELP(b)
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'The roastery behind {siteName}.' }, (b) => [
@@ -248,7 +287,17 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
             { icon: 'package', title: 'Bag', description: 'With the roast date printed on it.' }
           ],
           actionLabel: ''
-        }),
+        }, { variant: { marker: 'icons' } }),
+        b.place('team.grid', {
+          eyebrow: '',
+          heading: 'At the tasting table',
+          lead: '',
+          people: [
+            { name: 'Nia Moss', role: 'Green coffee buyer', portrait: sampleImage('ember-buyer'), bio: 'Nia tastes the first samples of each harvest and chooses the lots we buy.', linkLabel: 'Meet the producers', link: collectionLink('producers') },
+            { name: 'Tomás Lopes', role: 'Roaster', portrait: sampleImage('ember-roaster'), bio: 'Tomás keeps a notebook by the drum. Ask him which coffee came out of it this morning.', linkLabel: 'This season’s shelf', link: SHOP_LINK },
+            { name: 'Jo Lin', role: 'Brewer', portrait: sampleImage('ember-brewer'), bio: 'Jo writes each recipe, then takes it home to try it with a kettle from the kitchen.', linkLabel: 'Brew with Jo', link: pageLink('brewing') }
+          ]
+        }, { variant: { tone: 'inverse' } }),
         b.place('hero.split', {
           eyebrow: '',
           heading: 'A short list, kept fresh',
@@ -266,14 +315,14 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
         b.place('faq.list', {
           eyebrow: '',
           heading: 'Delivery and returns',
-          lead: '',
+          lead: '', searchLabel: 'Search delivery and returns', exclusive: true,
           items: [
             DELIVERY_COST,
             { question: 'How is coffee delivered?', answer: para('Choose a delivery option at checkout. The roast date is printed on each bag.') },
             { question: 'Can I return coffee?', answer: para('Coffee is food, so our returns policy, shown at checkout, says what we can take back. If something is wrong with your order, email us and we will reply with what to do.') },
             { question: 'What if my bag arrives damaged?', answer: para('Email us a photograph and your order number, and we will reply with what to do next.') }
           ]
-        })
+        }, { variant: { layout: 'directory' } })
       ]),
       ...sampleProductPages(EMBER_PARCEL_SHOP, ['lantern-honey'], {
         'ridge-washed': {
@@ -380,7 +429,7 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
           slots: {
             under: [
               b.el('contact-ways', 'div', { name: 'Ways to ask', styles: { base: { layout: 'stack', gap: tok('space.lg'), align: 'start', paddingBlock: tok('space.sm') } } }, [
-                b.link('contact-email', email('hello@emberparcel.example') as never, 'hello@emberparcel.example', 'plain', { name: 'Email', styles: { textStyle: tok('text.h3'), color: 'inherit', customCss: 'text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em' } }),
+                b.link('contact-email', email('hello@emberparcel.example') as never, 'hello@emberparcel.example', 'plain', { name: 'Email', styles: { textStyle: tok('text.h3'), color: 'inherit', minHeight: '44px', customCss: 'display: inline-block; align-content: center; max-width: 100%; overflow-wrap: anywhere; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em' } }),
                 b.link('contact-ratio', pageLink('brewing') as never, 'Not sure of the ratio? Start here', 'text', { name: 'Ratio link', icon: 'arrow-right', iconPosition: 'end', styles: { color: 'inherit' } })
               ])
             ]

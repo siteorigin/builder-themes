@@ -3,5 +3,9 @@
 		"props": {
 			"showCompareAt": false
 		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {}
 	}
 }

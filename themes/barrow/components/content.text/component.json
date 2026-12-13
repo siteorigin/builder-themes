@@ -1,8 +1,8 @@
 {
 	"componentId": "content.text",
 	"contractVersion": 1,
-	"name": "Text section",
-	"description": "A heading beside (or above) rich text at a comfortable reading width: paragraphs, subheadings, lists, quotes and links. For longer copy, policies and stories.",
+	"name": "Story or shop note",
+	"description": "Set shop news, a policy or a longer story at a reading width. Put the title above the text, keep it in view alongside or run a short note across the page.",
 	"category": "content",
 	"tags": [
 		"text",
@@ -12,21 +12,27 @@
 		"story",
 		"prose",
 		"policy",
-		"terms"
+		"terms",
+		"announcement",
+		"notice",
+		"delivery",
+		"returns"
 	],
 	"icon": "type",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Short label",
-			"sampleDefault": true
+			"default": "In the workroom",
+			"sampleDefault": true,
+			"maxLength": 60
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
-			"sampleDefault": true
+			"default": "A pocket you can use",
+			"sampleDefault": true,
+			"maxLength": 158
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -68,7 +74,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "A paragraph or two on the subject of this section. Say what matters most first, then the detail."
+							"text": "A pocket should take a whole hand. When we cut the first field shirt, we pinned a paper pattern to the front and tried it with a phone, a pencil and a folding rule."
 						}
 					]
 				},
@@ -76,19 +82,65 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "A second paragraph, with a link or a short list where it helps."
+							"text": "We moved the pocket down a little and stitched it on twice around the top corners."
 						}
 					]
 				}
 			],
 			"codeForm": "blocks",
 			"sampleDefault": true
+		},
+		"linkLabel": {
+			"type": "string",
+			"label": "Closing link label",
+			"default": "",
+			"maxLength": 72,
+			"group": "Next step"
+		},
+		"link": {
+			"type": "link",
+			"label": "Link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Next step"
+		},
+		"pinTitle": {
+			"type": "boolean",
+			"label": "Keep the heading in view",
+			"description": "Pin the heading next to a long passage while it scrolls past on wide screens.",
+			"default": false,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				}
+			]
+		},
+		"ruled": {
+			"type": "boolean",
+			"label": "Rule above",
+			"default": false,
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "notice"
+					},
+					"value": true
+				}
+			]
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"body"
+		"body",
+		"linkLabel"
 	],
 	"outline": {
 		"root": {
@@ -133,15 +185,26 @@
 							"kind": "element",
 							"id": "content",
 							"tag": "div",
-							"when": {
-								"$prop": "body"
-							},
 							"children": [
 								{
 									"kind": "rich",
 									"id": "body",
 									"text": {
 										"$prop": "body"
+									}
+								},
+								{
+									"kind": "link",
+									"id": "link",
+									"link": {
+										"$prop": "link"
+									},
+									"label": {
+										"$prop": "linkLabel"
+									},
+									"appearance": "text",
+									"when": {
+										"$prop": "linkLabel"
 									}
 								}
 							]
@@ -158,7 +221,9 @@
 			"styleControls": [
 				"paddingBlock",
 				"background",
-				"minHeight"
+				"minHeight",
+				"color",
+				"hidden"
 			]
 		},
 		"container": {
@@ -190,6 +255,10 @@
 						{
 							"value": 5,
 							"label": "Text a little wider"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
 						}
 					]
 				}
@@ -216,7 +285,8 @@
 			"label": "Text column",
 			"styleControls": [
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"gap"
 			]
 		},
 		"body": {
@@ -226,6 +296,22 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"link": {
+			"nodeId": "link",
+			"label": "Closing link",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		}
 	},
@@ -270,6 +356,22 @@
 				},
 				"stacked": {
 					"label": "Heading above text"
+				},
+				"notice": {
+					"label": "Short shop note"
+				}
+			}
+		},
+		"size": {
+			"label": "Text size",
+			"prop": "variant_size",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Body"
+				},
+				"lead": {
+					"label": "Large"
 				}
 			}
 		}
@@ -339,7 +441,8 @@
 								},
 								"text": {
 									"prop": "eyebrow"
-								}
+								},
+								"part": "eyebrow"
 							},
 							{
 								"tag": "h2",
@@ -350,6 +453,9 @@
 								"rules": {
 									"base": {
 										"textStyle": "text.h2"
+									},
+									"layout-notice": {
+										"textStyle": "text.h3"
 									}
 								},
 								"text": {
@@ -375,6 +481,9 @@
 								"rules": {
 									"base": {
 										"textStyle": "text.body"
+									},
+									"size-lead": {
+										"textStyle": "text.lead"
 									}
 								},
 								"text": {
@@ -390,11 +499,20 @@
 	},
 	"examples": [
 		{
-			"description": "A charity explaining where donations go",
+			"description": "A short collection notice for customers picking up an order.",
 			"props": {
-				"eyebrow": "Riverside Food Bank",
-				"heading": "Where your money goes",
-				"body": "Every pound buys food at wholesale prices from two local suppliers.\n\nOur rent and vans are covered by a grant from the council, so **nothing you give** pays for them."
+				"eyebrow": "Pick up in person",
+				"heading": "Your order at the counter",
+				"body": [
+					{
+						"type": "p",
+						"spans": [
+							{
+								"text": "Wait for the collection email before coming in. Bring the order number so we can find your parcel."
+							}
+						]
+					}
+				]
 			}
 		}
 	]

@@ -1,47 +1,180 @@
 {
 	"long-copy": {
 		"props": {
-			"quote": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-			"name": "A longer name for the person quoted",
+			"quote": "An extract from a longer letter. Include enough of the passage to make clear what was being discussed when it was written. Keep a reference to the original letter with the extract so a reader can understand the context of the remark.",
+			"name": "[A longer name for the author of this letter]",
 			"role": "A longer line on what they had done, running onto a second line on a phone",
 			"sourceLabel": "Where the quote first appeared",
 			"sourceLink": {
 				"type": "url",
 				"target": "https://example.com/source"
 			},
-			"disclosure": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+			"disclosure": "An extract from a longer letter. Include enough of the passage to make clear what was being discussed when it was written. Keep a reference to the original letter with the extract so a reader can understand the context of the remark."
 		}
 	},
 	"no-initials": {
 		"props": {
-			"initials": ""
+			"name": "",
+			"role": "",
+			"initials": "",
+			"showMarks": false,
+			"disclosure": ""
+		},
+		"variants": {
+			"size": "default",
+			"tone": "default"
 		}
 	},
 	"empty": {
 		"props": {
-			"role": "",
-			"disclosure": ""
+			"quote": "",
+			"name": "[Signature]",
+			"sourceLabel": "Letter",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/letter"
+			}
 		}
 	},
 	"featured-with-portrait": {
 		"props": {
 			"portrait": {
 				"assetId": "@media:p-grace-adeyemi",
-				"alt": ""
+				"alt": "Portrait of Grace Adeyemi"
 			},
-			"name": "Sample client",
-			"role": "Retirement plan, sample text",
-			"quote": "A sample of how a longer quotation sits when it is featured: a client’s own words about what changed, set large in the serif.",
-			"disclosure": "A sample quotation, not a real client: replace it with a client’s own words, used with their written permission."
+			"quote": "An extract from a longer letter. Include enough of the passage to make clear what was being discussed when it was written. Keep a reference to the original letter with the extract so a reader can understand the context of the remark.",
+			"name": "[Signature]",
+			"role": "First conversation",
+			"sourceLabel": "A letter to the practice",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/letter"
+			}
 		},
 		"variants": {
 			"size": "featured"
 		}
 	},
 	"deep": {
-		"props": {},
+		"props": {
+			"name": "",
+			"role": "",
+			"initials": "CW",
+			"sourceLabel": "A personal letter"
+		},
 		"variants": {
+			"size": "featured",
 			"tone": "inverse"
+		}
+	},
+	"initials": {
+		"props": {
+			"initials": "MWW",
+			"role": ""
+		},
+		"variants": {
+			"size": "default",
+			"tone": "muted"
+		}
+	},
+	"portrait": {
+		"props": {
+			"role": "",
+			"portrait": {
+				"assetId": "@media:four-mandates",
+				"alt": "Four cloth-bound volumes, each thicker than the last, between brass bookends on a dark wooden shelf with a pair of folded spectacles"
+			},
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/letter"
+			}
+		},
+		"variants": {
+			"size": "featured",
+			"tone": "muted"
+		}
+	},
+	"source": {
+		"props": {
+			"name": "",
+			"role": "",
+			"initials": "",
+			"sourceLabel": "An extract from a letter",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/letter"
+			},
+			"disclosure": ""
+		},
+		"variants": {
+			"size": "default",
+			"tone": "inverse"
+		}
+	},
+	"source-only": {
+		"props": {
+			"name": "",
+			"role": "",
+			"initials": "",
+			"sourceLabel": "Autumn correspondence",
+			"sourceLink": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"long-words": {
+		"props": {
+			"quote": "FirstMeetingFirstMeetingFirstMeetingFirstMeetingFirstMeetingFirstMeetingFirstMeetingFirstMeetingFirstMeetingFirstMeetingFirstMeetingFirstMeetingFirstMeetingFirstMeetingFirstMeetingFirstMeeting",
+			"sourceLabel": "ExtractsExtractsExtractsExtractsExtractsExtractsExtractsExtractsExtractsExtractsExtractsExtractsExtractsExtractsExtractsExtractsExtractsExtractsExtractsExtracts",
+			"name": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/letter"
+			},
+			"initials": "AJ"
+		},
+		"variants": {
+			"tone": "inverse",
+			"size": "featured"
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"props": {
+			"quote": "مقتطف من رسالة أحد العملاء عن لقاء العائلة في المكتب والأسئلة التي ناقشوها مع الفريق.",
+			"name": "[اسم صاحب الرسالة]",
+			"role": "اللقاء الأول",
+			"sourceLabel": "من رسالة إلى المكتب",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/letter-ar"
+			},
+			"portrait": {
+				"assetId": "@media:p-mira-desai",
+				"alt": "صورة توضيحية"
+			},
+			"disclosure": "[أضف الإفصاح الذي يصاحب رسائل العملاء هنا.]"
+		},
+		"variants": {
+			"tone": "inverse",
+			"size": "featured"
+		}
+	},
+	"arabic-initials": {
+		"lang": "ar",
+		"props": {
+			"quote": "مقتطف من رسالة أحد العملاء عن لقاء العائلة في المكتب والأسئلة التي ناقشوها مع الفريق.",
+			"name": "[اسم صاحب الرسالة]",
+			"role": "اللقاء الأول",
+			"initials": "ن م",
+			"disclosure": "[أضف الإفصاح الذي يصاحب رسائل العملاء هنا.]"
+		},
+		"variants": {
+			"tone": "muted"
 		}
 	}
 }

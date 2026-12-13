@@ -279,5 +279,885 @@
 				}
 			}
 		}
+	},
+	"reading": {
+		"props": {
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A task moves from the board to a reviewer when its owner is ready for a second pair of eyes."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "Request a review"
+						}
+					]
+				},
+				{
+					"type": "ol",
+					"items": [
+						[
+							{
+								"text": "Open the task and add a link to the work."
+							}
+						],
+						[
+							{
+								"text": "Choose the teammate who will review it."
+							}
+						],
+						[
+							{
+								"text": "Write a note that says which part of the work to check."
+							}
+						]
+					]
+				},
+				{
+					"type": "h4",
+					"spans": [
+						{
+							"text": "Example note"
+						}
+					]
+				},
+				{
+					"type": "blockquote",
+					"spans": [
+						{
+							"text": "Please check that the prices match the new plan before I update the home page."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "After the review"
+						}
+					]
+				},
+				{
+					"type": "check",
+					"items": [
+						[
+							{
+								"text": "Read the reply on the task."
+							}
+						],
+						[
+							{
+								"text": "Make any changes and send it back to the same person."
+							}
+						]
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Open the "
+						},
+						{
+							"text": "guide to reviews",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/guides/reviews"
+							}
+						},
+						{
+							"text": " to see the same task from the reviewer’s side."
+						}
+					]
+				}
+			],
+			"eyebrow": "Taskline guide",
+			"heading": "Send a task for review"
+		},
+		"variants": {
+			"layout": "reading",
+			"tone": "default"
+		}
+	},
+	"reading-dark": {
+		"props": {
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A task moves from the board to a reviewer when its owner is ready for a second pair of eyes."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "Request a review"
+						}
+					]
+				},
+				{
+					"type": "ol",
+					"items": [
+						[
+							{
+								"text": "Open the task and add a link to the work."
+							}
+						],
+						[
+							{
+								"text": "Choose the teammate who will review it."
+							}
+						],
+						[
+							{
+								"text": "Write a note that says which part of the work to check."
+							}
+						]
+					]
+				},
+				{
+					"type": "h4",
+					"spans": [
+						{
+							"text": "Example note"
+						}
+					]
+				},
+				{
+					"type": "blockquote",
+					"spans": [
+						{
+							"text": "Please check that the prices match the new plan before I update the home page."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "After the review"
+						}
+					]
+				},
+				{
+					"type": "check",
+					"items": [
+						[
+							{
+								"text": "Read the reply on the task."
+							}
+						],
+						[
+							{
+								"text": "Make any changes and send it back to the same person."
+							}
+						]
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Open the "
+						},
+						{
+							"text": "guide to reviews",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/guides/reviews"
+							}
+						},
+						{
+							"text": " to see the same task from the reviewer’s side."
+						}
+					]
+				}
+			],
+			"leadParagraph": false
+		},
+		"variants": {
+			"layout": "reading",
+			"tone": "inverse"
+		}
+	},
+	"reading-no-heading": {
+		"props": {
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A task moves from the board to a reviewer when its owner is ready for a second pair of eyes."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "Request a review"
+						}
+					]
+				},
+				{
+					"type": "ol",
+					"items": [
+						[
+							{
+								"text": "Open the task and add a link to the work."
+							}
+						],
+						[
+							{
+								"text": "Choose the teammate who will review it."
+							}
+						],
+						[
+							{
+								"text": "Write a note that says which part of the work to check."
+							}
+						]
+					]
+				},
+				{
+					"type": "h4",
+					"spans": [
+						{
+							"text": "Example note"
+						}
+					]
+				},
+				{
+					"type": "blockquote",
+					"spans": [
+						{
+							"text": "Please check that the prices match the new plan before I update the home page."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "After the review"
+						}
+					]
+				},
+				{
+					"type": "check",
+					"items": [
+						[
+							{
+								"text": "Read the reply on the task."
+							}
+						],
+						[
+							{
+								"text": "Make any changes and send it back to the same person."
+							}
+						]
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Open the "
+						},
+						{
+							"text": "guide to reviews",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/guides/reviews"
+							}
+						},
+						{
+							"text": " to see the same task from the reviewer’s side."
+						}
+					]
+				}
+			],
+			"eyebrow": "",
+			"heading": ""
+		},
+		"variants": {
+			"layout": "reading",
+			"tone": "muted"
+		}
+	},
+	"unpinned": {
+		"props": {
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A task moves from the board to a reviewer when its owner is ready for a second pair of eyes."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "Request a review"
+						}
+					]
+				},
+				{
+					"type": "ol",
+					"items": [
+						[
+							{
+								"text": "Open the task and add a link to the work."
+							}
+						],
+						[
+							{
+								"text": "Choose the teammate who will review it."
+							}
+						],
+						[
+							{
+								"text": "Write a note that says which part of the work to check."
+							}
+						]
+					]
+				},
+				{
+					"type": "h4",
+					"spans": [
+						{
+							"text": "Example note"
+						}
+					]
+				},
+				{
+					"type": "blockquote",
+					"spans": [
+						{
+							"text": "Please check that the prices match the new plan before I update the home page."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "After the review"
+						}
+					]
+				},
+				{
+					"type": "check",
+					"items": [
+						[
+							{
+								"text": "Read the reply on the task."
+							}
+						],
+						[
+							{
+								"text": "Make any changes and send it back to the same person."
+							}
+						]
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Open the "
+						},
+						{
+							"text": "guide to reviews",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/guides/reviews"
+							}
+						},
+						{
+							"text": " to see the same task from the reviewer’s side."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A task moves from the board to a reviewer when its owner is ready for a second pair of eyes."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "Request a review"
+						}
+					]
+				},
+				{
+					"type": "ol",
+					"items": [
+						[
+							{
+								"text": "Open the task and add a link to the work."
+							}
+						],
+						[
+							{
+								"text": "Choose the teammate who will review it."
+							}
+						],
+						[
+							{
+								"text": "Write a note that says which part of the work to check."
+							}
+						]
+					]
+				},
+				{
+					"type": "h4",
+					"spans": [
+						{
+							"text": "Example note"
+						}
+					]
+				},
+				{
+					"type": "blockquote",
+					"spans": [
+						{
+							"text": "Please check that the prices match the new plan before I update the home page."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "After the review"
+						}
+					]
+				},
+				{
+					"type": "check",
+					"items": [
+						[
+							{
+								"text": "Read the reply on the task."
+							}
+						],
+						[
+							{
+								"text": "Make any changes and send it back to the same person."
+							}
+						]
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Open the "
+						},
+						{
+							"text": "guide to reviews",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/guides/reviews"
+							}
+						},
+						{
+							"text": " to see the same task from the reviewer’s side."
+						}
+					]
+				}
+			],
+			"pinHeading": false,
+			"leadParagraph": true
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"sticky": {
+		"props": {
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A task moves from the board to a reviewer when its owner is ready for a second pair of eyes."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "Request a review"
+						}
+					]
+				},
+				{
+					"type": "ol",
+					"items": [
+						[
+							{
+								"text": "Open the task and add a link to the work."
+							}
+						],
+						[
+							{
+								"text": "Choose the teammate who will review it."
+							}
+						],
+						[
+							{
+								"text": "Write a note that says which part of the work to check."
+							}
+						]
+					]
+				},
+				{
+					"type": "h4",
+					"spans": [
+						{
+							"text": "Example note"
+						}
+					]
+				},
+				{
+					"type": "blockquote",
+					"spans": [
+						{
+							"text": "Please check that the prices match the new plan before I update the home page."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "After the review"
+						}
+					]
+				},
+				{
+					"type": "check",
+					"items": [
+						[
+							{
+								"text": "Read the reply on the task."
+							}
+						],
+						[
+							{
+								"text": "Make any changes and send it back to the same person."
+							}
+						]
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Open the "
+						},
+						{
+							"text": "guide to reviews",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/guides/reviews"
+							}
+						},
+						{
+							"text": " to see the same task from the reviewer’s side."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A task moves from the board to a reviewer when its owner is ready for a second pair of eyes."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "Request a review"
+						}
+					]
+				},
+				{
+					"type": "ol",
+					"items": [
+						[
+							{
+								"text": "Open the task and add a link to the work."
+							}
+						],
+						[
+							{
+								"text": "Choose the teammate who will review it."
+							}
+						],
+						[
+							{
+								"text": "Write a note that says which part of the work to check."
+							}
+						]
+					]
+				},
+				{
+					"type": "h4",
+					"spans": [
+						{
+							"text": "Example note"
+						}
+					]
+				},
+				{
+					"type": "blockquote",
+					"spans": [
+						{
+							"text": "Please check that the prices match the new plan before I update the home page."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "After the review"
+						}
+					]
+				},
+				{
+					"type": "check",
+					"items": [
+						[
+							{
+								"text": "Read the reply on the task."
+							}
+						],
+						[
+							{
+								"text": "Make any changes and send it back to the same person."
+							}
+						]
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Open the "
+						},
+						{
+							"text": "guide to reviews",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/guides/reviews"
+							}
+						},
+						{
+							"text": " to see the same task from the reviewer’s side."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"long-address": {
+		"props": {
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The complete guide is at "
+						},
+						{
+							"text": "example.com/documentation/reviewing-a-first-draft-with-the-entire-product-design-team",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/guide"
+							}
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"heading-only": {
+		"props": {
+			"body": []
+		}
+	},
+	"empty-everything": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"body": []
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "دليل الفريق",
+			"heading": "اطلب مراجعة المهمة",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "اختر زميلاً لمراجعة العمل. أضف رابطاً واذكر الجزء الذي يحتاج إلى المراجعة."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "قبل إرسال الطلب"
+						}
+					]
+				},
+				{
+					"type": "check",
+					"items": [
+						[
+							{
+								"text": "أرفق نسخة من العمل."
+							}
+						],
+						[
+							{
+								"text": "أضف ملاحظة قصيرة."
+							}
+						]
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "يبقى الرد مع المهمة في مكان واحد."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"rtl-reading": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "دليل الفريق",
+			"heading": "اطلب مراجعة المهمة",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "اختر زميلاً لمراجعة العمل. أضف رابطاً واذكر الجزء الذي يحتاج إلى المراجعة."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "قبل إرسال الطلب"
+						}
+					]
+				},
+				{
+					"type": "check",
+					"items": [
+						[
+							{
+								"text": "أرفق نسخة من العمل."
+							}
+						],
+						[
+							{
+								"text": "أضف ملاحظة قصيرة."
+							}
+						]
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "يبقى الرد مع المهمة في مكان واحد."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "reading"
+		}
+	},
+	"japanese": {
+		"lang": "ja",
+		"props": {
+			"heading": "レビューを依頼する",
+			"eyebrow": "チームガイド",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "作業が終わったら、チームメンバーに確認を依頼します。"
+						}
+					]
+				},
+				{
+					"type": "check",
+					"items": [
+						[
+							{
+								"text": "タスクを開いてリンクを追加します。"
+							}
+						],
+						[
+							{
+								"text": "確認してほしい点を書きます。"
+							}
+						]
+					]
+				}
+			]
+		},
+		"variants": {
+			"layout": "stacked"
+		}
 	}
 }

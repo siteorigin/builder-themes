@@ -2,7 +2,7 @@
 	"componentId": "faq.list",
 	"contractVersion": 1,
 	"name": "FAQ",
-	"description": "Expandable rows, each a heading that opens to formatted text: frequently asked questions, a syllabus, an itinerary or specifications. The section heading sits beside the rows on wide screens.",
+	"description": "Questions, a course outline or an itinerary. Readers can open one answer at a time or compare several. Rows also work with the keyboard and without JavaScript.",
 	"category": "conversion",
 	"tags": [
 		"faq",
@@ -21,13 +21,15 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Questions"
+			"default": "Questions",
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
 			"default": "What clients ask before we start",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 180
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -66,7 +68,8 @@
 			"label": "Supporting text",
 			"default": "If yours is not here, email the studio and we will reply within two working days.",
 			"multiline": true,
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 520
 		},
 		"items": {
 			"type": "list",
@@ -75,14 +78,15 @@
 			"fields": {
 				"question": {
 					"type": "string",
-					"label": "Heading",
+					"label": "Question or title",
 					"default": "Question?",
 					"required": true,
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 260
 				},
 				"answer": {
 					"type": "richtext",
-					"label": "Content",
+					"label": "Answer or description",
 					"default": [
 						{
 							"type": "p",
@@ -107,7 +111,7 @@
 							"type": "p",
 							"spans": [
 								{
-									"text": "After a free first call, we spend two hours in your home, looking at the space and how you use it. Within the week you get a written summary and guidance on budget, for a fixed $350."
+									"text": "We start with a free fifteen-minute call. A two-hour visit to your home costs $350. Within a week we send our notes, with an order for the work and a first estimate."
 								}
 							]
 						}
@@ -121,7 +125,7 @@
 							"type": "p",
 							"spans": [
 								{
-									"text": "Most design projects take six to ten weeks from the first meeting to final drawings. We agree a schedule with you at the start."
+									"text": "Allow three weeks for one room or six to ten weeks for a whole house, from the first meeting to the final drawings. Building work takes longer. We agree on dates before we start."
 								}
 							]
 						}
@@ -135,7 +139,7 @@
 							"type": "p",
 							"spans": [
 								{
-									"text": "We quote a fixed fee for each stage once we understand the scope, so you always know the cost before work begins."
+									"text": "We give you a fixed price for each stage of the design. The estimate shows the costs of materials, furniture and building work separately."
 								}
 							]
 						}
@@ -149,7 +153,7 @@
 							"type": "p",
 							"spans": [
 								{
-									"text": "Yes. We regularly work across the region and can arrange remote consultations for early planning."
+									"text": "We travel from Millbrook and let you know about travel costs on the first call. We can also walk through a room with you by video."
 								}
 							]
 						}
@@ -163,7 +167,7 @@
 							"type": "p",
 							"spans": [
 								{
-									"text": "We work with a small group of trusted contractors and are happy to introduce them, or to work with your own builder."
+									"text": "Yes. Tell us what you want to change and we can introduce you to a builder who has done similar work. We can also work with someone you know."
 								}
 							]
 						}
@@ -173,6 +177,83 @@
 			"max": 30,
 			"titleField": "question",
 			"sampleDefault": true
+		},
+		"startOpen": {
+			"type": "enum",
+			"label": "Open on arrival",
+			"default": "none",
+			"options": [
+				{
+					"value": "none",
+					"label": "None"
+				},
+				{
+					"value": "first",
+					"label": "First item"
+				},
+				{
+					"value": "all",
+					"label": "All items"
+				}
+			]
+		},
+		"oneAtATime": {
+			"type": "boolean",
+			"label": "Open one at a time",
+			"default": false,
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "startOpen",
+						"equals": "all"
+					}
+				}
+			],
+			"description": "Opening an item closes the previous one in this section."
+		},
+		"marker": {
+			"type": "enum",
+			"label": "Indicator",
+			"default": "plus",
+			"options": [
+				{
+					"value": "plus",
+					"label": "Plus"
+				},
+				{
+					"value": "chevron",
+					"label": "Chevron"
+				}
+			]
+		},
+		"density": {
+			"type": "enum",
+			"label": "Row spacing",
+			"default": "default",
+			"options": [
+				{
+					"value": "default",
+					"label": "Regular"
+				},
+				{
+					"value": "compact",
+					"label": "Compact"
+				},
+				{
+					"value": "roomy",
+					"label": "Roomy"
+				}
+			],
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "columns"
+					},
+					"value": "compact"
+				}
+			]
 		},
 		"structuredData": {
 			"type": "boolean",
@@ -305,7 +386,7 @@
 					"css": "--faq-split",
 					"kind": "number",
 					"label": "Heading width",
-					"description": "How many of twelve columns the heading takes beside the questions, from desktop up; the questions take the rest.",
+					"description": "Width out of twelve columns in Heading beside. The heading moves above the rows when space is tight.",
 					"min": 3,
 					"max": 6,
 					"step": 1,
@@ -428,6 +509,28 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Heading beside"
+				},
+				"reading": {
+					"label": "Reading width"
+				},
+				"centered": {
+					"label": "Centred heading"
+				},
+				"columns": {
+					"label": "Two columns"
+				},
+				"headlines": {
+					"label": "Headline questions"
 				}
 			}
 		}

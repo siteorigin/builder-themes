@@ -4,42 +4,42 @@
 			"steps": [
 				{
 					"id": "item-1",
-					"title": "Stage 1",
-					"description": "Say what happens at this step, in a sentence or two.",
-					"note": "Allow about an hour.",
+					"title": "Arrive and settle",
+					"description": "Give your name at the desk and take a seat. We’ll come out to meet you.",
+					"note": "Leave a few minutes to fill in a short form.",
 					"image": {
 						"assetId": "@media:physio-reception",
-						"alt": "A bright, quiet reception area"
+						"alt": "A reception desk straight ahead, with a wooden bench on the right"
 					}
 				},
 				{
 					"id": "item-2",
-					"title": "Stage 2",
-					"description": "Say what happens at this step, in a sentence or two.",
+					"title": "Tell us what has changed",
+					"description": "We start with what matters to you, from climbing the stairs to getting back on your bike.",
 					"note": "",
 					"image": {
-						"assetId": "@media:physio-hero",
-						"alt": "A physiotherapist talking with a patient"
+						"assetId": "@media:physio-conversation",
+						"alt": "A physiotherapist listening to a patient seated on a treatment couch"
 					}
 				},
 				{
 					"id": "item-3",
-					"title": "Stage 3",
-					"description": "Say what happens at this step, in a sentence or two.",
-					"note": "Allow about an hour.",
+					"title": "Look at how you move",
+					"description": "We talk you through each movement before you try it. You can pause at any time.",
+					"note": "Wear something comfortable.",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					}
 				},
 				{
 					"id": "item-4",
-					"title": "Stage 4",
-					"description": "Say what happens at this step, in a sentence or two.",
-					"note": "Allow about an hour.",
+					"title": "Try a movement together",
+					"description": "We’ll take time to practise, so you know what to do when you get home.",
+					"note": "",
 					"image": {
 						"assetId": "@media:physio-exercise",
-						"alt": "A patient doing a supported leg exercise"
+						"alt": "An older woman using a resistance band with a physiotherapist beside her"
 					}
 				}
 			]
@@ -53,32 +53,32 @@
 			"steps": [
 				{
 					"id": "item-1",
-					"title": "Stage 1",
-					"description": "Say what happens at this step, in a sentence or two.",
-					"note": "Allow about an hour.",
+					"title": "Arrive and settle",
+					"description": "Give your name at the desk and take a seat. We’ll come out to meet you.",
+					"note": "Leave a few minutes to fill in a short form.",
 					"image": {
 						"assetId": "@media:physio-reception",
-						"alt": "A bright, quiet reception area"
+						"alt": "A reception desk straight ahead, with a wooden bench on the right"
 					}
 				},
 				{
 					"id": "item-2",
-					"title": "Stage 2",
-					"description": "Say what happens at this step, in a sentence or two.",
+					"title": "Tell us what has changed",
+					"description": "We start with what matters to you, from climbing the stairs to getting back on your bike.",
 					"note": "",
 					"image": {
-						"assetId": "@media:physio-hero",
-						"alt": "A physiotherapist talking with a patient"
+						"assetId": "@media:physio-conversation",
+						"alt": "A physiotherapist listening to a patient seated on a treatment couch"
 					}
 				},
 				{
 					"id": "item-3",
-					"title": "Stage 3",
-					"description": "Say what happens at this step, in a sentence or two.",
-					"note": "Allow about an hour.",
+					"title": "Look at how you move",
+					"description": "We talk you through each movement before you try it. You can pause at any time.",
+					"note": "Wear something comfortable.",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					}
 				}
 			]
@@ -89,9 +89,9 @@
 			"steps": [
 				{
 					"id": "item-1",
-					"title": "Stage 1",
-					"description": "Say what happens at this step, in a sentence or two.",
-					"note": "Allow about an hour.",
+					"title": "Arrive and settle",
+					"description": "Give your name at the desk and take a seat. We’ll come out to meet you.",
+					"note": "Leave a few minutes to fill in a short form.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -99,8 +99,8 @@
 				},
 				{
 					"id": "item-2",
-					"title": "Stage 2",
-					"description": "Say what happens at this step, in a sentence or two.",
+					"title": "Tell us what has changed",
+					"description": "We start with what matters to you, from climbing the stairs to getting back on your bike.",
 					"note": "",
 					"image": {
 						"assetId": null,
@@ -109,9 +109,9 @@
 				},
 				{
 					"id": "item-3",
-					"title": "Stage 3",
-					"description": "Say what happens at this step, in a sentence or two.",
-					"note": "Allow about an hour.",
+					"title": "Look at how you move",
+					"description": "We talk you through each movement before you try it. You can pause at any time.",
+					"note": "Wear something comfortable.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -125,18 +125,18 @@
 			"steps": [
 				{
 					"id": "item-1",
-					"title": "Stage 1",
-					"description": "Say what happens at this step, in a sentence or two.",
-					"note": "Allow about an hour.",
+					"title": "Arrive and settle",
+					"description": "Give your name at the desk and take a seat. We’ll come out to meet you.",
+					"note": "Leave a few minutes to fill in a short form.",
 					"image": {
 						"assetId": "@media:physio-reception",
-						"alt": "A bright, quiet reception area"
+						"alt": "A reception desk straight ahead, with a wooden bench on the right"
 					}
 				},
 				{
 					"id": "item-2",
-					"title": "Stage 2",
-					"description": "Say what happens at this step, in a sentence or two.",
+					"title": "Tell us what has changed",
+					"description": "We start with what matters to you, from climbing the stairs to getting back on your bike.",
 					"note": "",
 					"image": {
 						"assetId": null,
@@ -145,12 +145,12 @@
 				},
 				{
 					"id": "item-3",
-					"title": "Stage 3",
-					"description": "Say what happens at this step, in a sentence or two.",
-					"note": "Allow about an hour.",
+					"title": "Look at how you move",
+					"description": "We talk you through each movement before you try it. You can pause at any time.",
+					"note": "Wear something comfortable.",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					}
 				}
 			]
@@ -166,27 +166,27 @@
 					"note": "Bring any referral letters, scan results or reports, and wear loose clothing.",
 					"image": {
 						"assetId": "@media:physio-reception",
-						"alt": "A bright, quiet reception area"
+						"alt": "A reception desk straight ahead, with a wooden bench on the right"
 					}
 				},
 				{
 					"id": "item-2",
-					"title": "Stage 2",
-					"description": "Say what happens at this step, in a sentence or two.",
+					"title": "Tell us what has changed",
+					"description": "We start with what matters to you, from climbing the stairs to getting back on your bike.",
 					"note": "",
 					"image": {
-						"assetId": "@media:physio-hero",
-						"alt": "A physiotherapist talking with a patient"
+						"assetId": "@media:physio-conversation",
+						"alt": "A physiotherapist listening to a patient seated on a treatment couch"
 					}
 				},
 				{
 					"id": "item-3",
-					"title": "Stage 3",
-					"description": "Say what happens at this step, in a sentence or two.",
-					"note": "Allow about an hour.",
+					"title": "Look at how you move",
+					"description": "We talk you through each movement before you try it. You can pause at any time.",
+					"note": "Wear something comfortable.",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					}
 				}
 			]
@@ -200,32 +200,32 @@
 			"steps": [
 				{
 					"id": "item-1",
-					"title": "Stage 1",
-					"description": "Say what happens at this step, in a sentence or two.",
-					"note": "Allow about an hour.",
+					"title": "Arrive and settle",
+					"description": "Give your name at the desk and take a seat. We’ll come out to meet you.",
+					"note": "Leave a few minutes to fill in a short form.",
 					"image": {
 						"assetId": "@media:physio-reception",
-						"alt": "A bright, quiet reception area"
+						"alt": "A reception desk straight ahead, with a wooden bench on the right"
 					}
 				},
 				{
 					"id": "item-2",
-					"title": "Stage 2",
-					"description": "Say what happens at this step, in a sentence or two.",
+					"title": "Tell us what has changed",
+					"description": "We start with what matters to you, from climbing the stairs to getting back on your bike.",
 					"note": "",
 					"image": {
-						"assetId": "@media:physio-hero",
-						"alt": "A physiotherapist talking with a patient"
+						"assetId": "@media:physio-conversation",
+						"alt": "A physiotherapist listening to a patient seated on a treatment couch"
 					}
 				},
 				{
 					"id": "item-3",
-					"title": "Stage 3",
-					"description": "Say what happens at this step, in a sentence or two.",
-					"note": "Allow about an hour.",
+					"title": "Look at how you move",
+					"description": "We talk you through each movement before you try it. You can pause at any time.",
+					"note": "Wear something comfortable.",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					}
 				}
 			]
@@ -239,32 +239,32 @@
 			"steps": [
 				{
 					"id": "item-1",
-					"title": "Stage 1",
-					"description": "Say what happens at this step, in a sentence or two.",
-					"note": "Allow about an hour.",
+					"title": "Arrive and settle",
+					"description": "Give your name at the desk and take a seat. We’ll come out to meet you.",
+					"note": "Leave a few minutes to fill in a short form.",
 					"image": {
 						"assetId": "@media:physio-reception",
-						"alt": "A bright, quiet reception area"
+						"alt": "A reception desk straight ahead, with a wooden bench on the right"
 					}
 				},
 				{
 					"id": "item-2",
-					"title": "Stage 2",
-					"description": "Say what happens at this step, in a sentence or two.",
+					"title": "Tell us what has changed",
+					"description": "We start with what matters to you, from climbing the stairs to getting back on your bike.",
 					"note": "",
 					"image": {
-						"assetId": "@media:physio-hero",
-						"alt": "A physiotherapist talking with a patient"
+						"assetId": "@media:physio-conversation",
+						"alt": "A physiotherapist listening to a patient seated on a treatment couch"
 					}
 				},
 				{
 					"id": "item-3",
-					"title": "Stage 3",
-					"description": "Say what happens at this step, in a sentence or two.",
-					"note": "Allow about an hour.",
+					"title": "Look at how you move",
+					"description": "We talk you through each movement before you try it. You can pause at any time.",
+					"note": "Wear something comfortable.",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					}
 				}
 			]
@@ -283,7 +283,7 @@
 					"note": "خصص بضع دقائق.",
 					"image": {
 						"assetId": "@media:physio-reception",
-						"alt": "A bright, quiet reception area"
+						"alt": "مكتب الاستقبال"
 					}
 				},
 				{
@@ -292,8 +292,8 @@
 					"description": "نجلس معًا.",
 					"note": "",
 					"image": {
-						"assetId": "@media:physio-hero",
-						"alt": "A physiotherapist talking with a patient"
+						"assetId": "@media:physio-conversation",
+						"alt": "المعالجة تستمع لزائر"
 					}
 				},
 				{
@@ -303,7 +303,7 @@
 					"note": "Allow about an hour.",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "فحص حركة الركبة"
 					}
 				}
 			]
@@ -320,42 +320,42 @@
 			"steps": [
 				{
 					"id": "item-1",
-					"title": "Stage 1",
-					"description": "Say what happens at this step, in a sentence or two.",
-					"note": "Allow about an hour.",
+					"title": "Arrive and settle",
+					"description": "Give your name at the desk and take a seat. We’ll come out to meet you.",
+					"note": "Leave a few minutes to fill in a short form.",
 					"image": {
 						"assetId": "@media:physio-reception",
-						"alt": "A bright, quiet reception area"
+						"alt": "A reception desk straight ahead, with a wooden bench on the right"
 					}
 				},
 				{
 					"id": "item-2",
-					"title": "Stage 2",
-					"description": "Say what happens at this step, in a sentence or two.",
+					"title": "Tell us what has changed",
+					"description": "We start with what matters to you, from climbing the stairs to getting back on your bike.",
 					"note": "",
 					"image": {
-						"assetId": "@media:physio-hero",
-						"alt": "A physiotherapist talking with a patient"
+						"assetId": "@media:physio-conversation",
+						"alt": "A physiotherapist listening to a patient seated on a treatment couch"
 					}
 				},
 				{
 					"id": "item-3",
-					"title": "Stage 3",
-					"description": "Say what happens at this step, in a sentence or two.",
-					"note": "Allow about an hour.",
+					"title": "Look at how you move",
+					"description": "We talk you through each movement before you try it. You can pause at any time.",
+					"note": "Wear something comfortable.",
 					"image": {
 						"assetId": "@media:physio-treatment",
-						"alt": "A physiotherapist gently supporting a patient’s elbow"
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
 					}
 				},
 				{
 					"id": "item-4",
-					"title": "Stage 4",
-					"description": "Say what happens at this step, in a sentence or two.",
-					"note": "Allow about an hour.",
+					"title": "Try a movement together",
+					"description": "We’ll take time to practise, so you know what to do when you get home.",
+					"note": "",
 					"image": {
 						"assetId": "@media:physio-exercise",
-						"alt": "A patient doing a supported leg exercise"
+						"alt": "An older woman using a resistance band with a physiotherapist beside her"
 					}
 				}
 			]
@@ -378,6 +378,782 @@
 					"maxWidth": "18rem"
 				}
 			}
+		}
+	},
+	"all-open": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Arrive and settle",
+					"description": "Give your name at the desk and take a seat. We’ll come out to meet you.",
+					"note": "Leave a few minutes to fill in a short form.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "A reception desk straight ahead, with a wooden bench on the right"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Tell us what has changed",
+					"description": "We start with what matters to you, from climbing the stairs to getting back on your bike.",
+					"note": "",
+					"image": {
+						"assetId": "@media:physio-conversation",
+						"alt": "A physiotherapist listening to a patient seated on a treatment couch"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Look at how you move",
+					"description": "We talk you through each movement before you try it. You can pause at any time.",
+					"note": "Wear something comfortable.",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Try a movement together",
+					"description": "We’ll take time to practise, so you know what to do when you get home.",
+					"note": "",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "An older woman using a resistance band with a physiotherapist beside her"
+					}
+				}
+			]
+		},
+		"variants": {
+			"display": "all",
+			"tone": "muted"
+		}
+	},
+	"one": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Arrive and settle",
+					"description": "Give your name at the desk and take a seat. We’ll come out to meet you.",
+					"note": "Leave a few minutes to fill in a short form.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "A reception desk straight ahead, with a wooden bench on the right"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "media-first",
+			"tone": "opening"
+		}
+	},
+	"one-plain": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Arrive and settle",
+					"description": "Give your name at the desk and take a seat. We’ll come out to meet you.",
+					"note": "Leave a few minutes to fill in a short form.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"no-intro": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Arrive and settle",
+					"description": "Give your name at the desk and take a seat. We’ll come out to meet you.",
+					"note": "Leave a few minutes to fill in a short form.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "A reception desk straight ahead, with a wooden bench on the right"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Tell us what has changed",
+					"description": "We start with what matters to you, from climbing the stairs to getting back on your bike.",
+					"note": "",
+					"image": {
+						"assetId": "@media:physio-conversation",
+						"alt": "A physiotherapist listening to a patient seated on a treatment couch"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Look at how you move",
+					"description": "We talk you through each movement before you try it. You can pause at any time.",
+					"note": "Wear something comfortable.",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Try a movement together",
+					"description": "We’ll take time to practise, so you know what to do when you get home.",
+					"note": "",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "An older woman using a resistance band with a physiotherapist beside her"
+					}
+				},
+				{
+					"id": "item-5",
+					"title": "Take home a plan",
+					"description": "We draw out what you’ll try between appointments and write down any questions you have.",
+					"note": "",
+					"image": {
+						"assetId": "@media:physio-plan",
+						"alt": "Three exercises sketched on paper"
+					}
+				},
+				{
+					"id": "item-6",
+					"title": "Decide about a return visit",
+					"description": "If another appointment would help, you can book it before you leave or call us later.",
+					"note": "Allow an hour for the first visit.",
+					"image": {
+						"assetId": "@media:physio-mill",
+						"alt": "A paved slope leading to glass doors at the mill"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "opening"
+		}
+	},
+	"no-title": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "",
+					"description": "Give your name at the desk and take a seat. We’ll come out to meet you.",
+					"note": "Leave a few minutes to fill in a short form.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "A reception desk straight ahead, with a wooden bench on the right"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Tell us what has changed",
+					"description": "We start with what matters to you, from climbing the stairs to getting back on your bike.",
+					"note": "",
+					"image": {
+						"assetId": "@media:physio-conversation",
+						"alt": "A physiotherapist listening to a patient seated on a treatment couch"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Look at how you move",
+					"description": "We talk you through each movement before you try it. You can pause at any time.",
+					"note": "Wear something comfortable.",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "opening",
+			"layout": "media-first"
+		}
+	},
+	"all-six": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Arrive and settle",
+					"description": "Give your name at the desk and take a seat. We’ll come out to meet you.",
+					"note": "Leave a few minutes to fill in a short form.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "A reception desk straight ahead, with a wooden bench on the right"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Tell us what has changed",
+					"description": "We start with what matters to you, from climbing the stairs to getting back on your bike.",
+					"note": "",
+					"image": {
+						"assetId": "@media:physio-conversation",
+						"alt": "A physiotherapist listening to a patient seated on a treatment couch"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Look at how you move",
+					"description": "We talk you through each movement before you try it. You can pause at any time.",
+					"note": "Wear something comfortable.",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Try a movement together",
+					"description": "We’ll take time to practise, so you know what to do when you get home.",
+					"note": "",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "An older woman using a resistance band with a physiotherapist beside her"
+					}
+				},
+				{
+					"id": "item-5",
+					"title": "Take home a plan",
+					"description": "We draw out what you’ll try between appointments and write down any questions you have.",
+					"note": "",
+					"image": {
+						"assetId": "@media:physio-plan",
+						"alt": "Three exercises sketched on paper"
+					}
+				},
+				{
+					"id": "item-6",
+					"title": "Decide about a return visit",
+					"description": "If another appointment would help, you can book it before you leave or call us later.",
+					"note": "Allow an hour for the first visit.",
+					"image": {
+						"assetId": "@media:physio-mill",
+						"alt": "A paved slope leading to glass doors at the mill"
+					}
+				}
+			],
+			"showWholePictures": true
+		},
+		"variants": {
+			"tone": "inverse",
+			"display": "all",
+			"layout": "media-first"
+		}
+	},
+	"titles": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Arrive and settle",
+					"description": "",
+					"note": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Tell us what has changed",
+					"description": "",
+					"note": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Look at how you move",
+					"description": "",
+					"note": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Try a movement together",
+					"description": "",
+					"note": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"title": "Take home a plan",
+					"description": "",
+					"note": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"title": "Decide about a return visit",
+					"description": "",
+					"note": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"picture-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"steps": [
+				{
+					"id": "nothing",
+					"title": "",
+					"note": "",
+					"description": " ",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "A reception desk straight ahead, with a wooden bench on the right"
+					}
+				}
+			]
+		}
+	},
+	"opening": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Arrive and settle",
+					"description": "Give your name at the desk and take a seat. We’ll come out to meet you.",
+					"note": "Leave a few minutes to fill in a short form.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "A reception desk straight ahead, with a wooden bench on the right"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Tell us what has changed",
+					"description": "We start with what matters to you, from climbing the stairs to getting back on your bike.",
+					"note": "",
+					"image": {
+						"assetId": "@media:physio-conversation",
+						"alt": "A physiotherapist listening to a patient seated on a treatment couch"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Look at how you move",
+					"description": "We talk you through each movement before you try it. You can pause at any time.",
+					"note": "Wear something comfortable.",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Try a movement together",
+					"description": "We’ll take time to practise, so you know what to do when you get home.",
+					"note": "",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "An older woman using a resistance band with a physiotherapist beside her"
+					}
+				},
+				{
+					"id": "item-5",
+					"title": "Take home a plan",
+					"description": "We draw out what you’ll try between appointments and write down any questions you have.",
+					"note": "",
+					"image": {
+						"assetId": "@media:physio-plan",
+						"alt": "Three exercises sketched on paper"
+					}
+				},
+				{
+					"id": "item-6",
+					"title": "Decide about a return visit",
+					"description": "If another appointment would help, you can book it before you leave or call us later.",
+					"note": "Allow an hour for the first visit.",
+					"image": {
+						"assetId": "@media:physio-mill",
+						"alt": "A paved slope leading to glass doors at the mill"
+					}
+				}
+			],
+			"eyebrow": "Physiotherapy"
+		},
+		"variants": {
+			"tone": "opening"
+		}
+	},
+	"notes": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Arrive and settle",
+					"description": "",
+					"note": "Leave time to ask questions.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Tell us what has changed",
+					"description": "",
+					"note": "Leave time to ask questions.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Look at how you move",
+					"description": "",
+					"note": "Leave time to ask questions.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"blank-row": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Arrive and settle",
+					"description": "Give your name at the desk and take a seat. We’ll come out to meet you.",
+					"note": "Leave a few minutes to fill in a short form.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "A reception desk straight ahead, with a wooden bench on the right"
+					}
+				},
+				{
+					"id": "nothing",
+					"title": "",
+					"note": "",
+					"description": " ",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Tell us what has changed",
+					"description": "We start with what matters to you, from climbing the stairs to getting back on your bike.",
+					"note": "",
+					"image": {
+						"assetId": "@media:physio-conversation",
+						"alt": "A physiotherapist listening to a patient seated on a treatment couch"
+					}
+				}
+			]
+		}
+	},
+	"cleared": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"steps": [
+				{
+					"id": "nothing",
+					"title": "",
+					"note": "",
+					"description": " ",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"first-missing": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Arrive and settle",
+					"description": "Give your name at the desk and take a seat. We’ll come out to meet you.",
+					"note": "Leave a few minutes to fill in a short form.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Tell us what has changed",
+					"description": "We start with what matters to you, from climbing the stairs to getting back on your bike.",
+					"note": "",
+					"image": {
+						"assetId": "@media:physio-conversation",
+						"alt": "A physiotherapist listening to a patient seated on a treatment couch"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Look at how you move",
+					"description": "We talk you through each movement before you try it. You can pause at any time.",
+					"note": "Wear something comfortable.",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "opening",
+			"layout": "media-first"
+		}
+	},
+	"narrow": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Arrive and settle",
+					"description": "Give your name at the desk and take a seat. We’ll come out to meet you.",
+					"note": "Leave a few minutes to fill in a short form.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "A reception desk straight ahead, with a wooden bench on the right"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Tell us what has changed",
+					"description": "We start with what matters to you, from climbing the stairs to getting back on your bike.",
+					"note": "",
+					"image": {
+						"assetId": "@media:physio-conversation",
+						"alt": "A physiotherapist listening to a patient seated on a treatment couch"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Look at how you move",
+					"description": "We talk you through each movement before you try it. You can pause at any time.",
+					"note": "Wear something comfortable.",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Try a movement together",
+					"description": "We’ll take time to practise, so you know what to do when you get home.",
+					"note": "",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "An older woman using a resistance band with a physiotherapist beside her"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "media-first",
+			"tone": "opening"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "24rem"
+				}
+			}
+		}
+	},
+	"narrow-steps": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "A comprehensive first assessment with a full history, movement testing and a written plan",
+					"description": "A longer passage that runs to several sentences, to show how a stage holds more text than its defaults give. Long words such as physiotherapeutic wrap as they should.",
+					"note": "Bring any referral letters, scan results or reports, and wear loose clothing.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "A reception desk straight ahead, with a wooden bench on the right"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Tell us what has changed",
+					"description": "We start with what matters to you, from climbing the stairs to getting back on your bike.",
+					"note": "",
+					"image": {
+						"assetId": "@media:physio-conversation",
+						"alt": "A physiotherapist listening to a patient seated on a treatment couch"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Look at how you move",
+					"description": "We talk you through each movement before you try it. You can pause at any time.",
+					"note": "Wear something comfortable.",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		},
+		"overrides": {
+			"layout": {
+				"base": {
+					"var:stepsShare": 4
+				}
+			}
+		}
+	},
+	"narrow-photo": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Arrive and settle",
+					"description": "Give your name at the desk and take a seat. We’ll come out to meet you.",
+					"note": "Leave a few minutes to fill in a short form.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "A reception desk straight ahead, with a wooden bench on the right"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Tell us what has changed",
+					"description": "We start with what matters to you, from climbing the stairs to getting back on your bike.",
+					"note": "",
+					"image": {
+						"assetId": "@media:physio-conversation",
+						"alt": "A physiotherapist listening to a patient seated on a treatment couch"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Look at how you move",
+					"description": "We talk you through each movement before you try it. You can pause at any time.",
+					"note": "Wear something comfortable.",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist supporting a seated patient’s knee and heel"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Try a movement together",
+					"description": "We’ll take time to practise, so you know what to do when you get home.",
+					"note": "",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "An older woman using a resistance band with a physiotherapist beside her"
+					}
+				}
+			],
+			"showWholePictures": true
+		},
+		"variants": {
+			"layout": "media-first",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"layout": {
+				"base": {
+					"var:stepsShare": 8
+				}
+			}
+		}
+	},
+	"rtl-all": {
+		"props": {
+			"heading": "جولة في زيارتك الأولى",
+			"lead": "اختر مرحلة لترى ما يحدث.",
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "الوصول",
+					"description": "تفضل بالدخول وخذ مقعدًا.",
+					"note": "خصص بضع دقائق.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "مكتب الاستقبال"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "نتحدث",
+					"description": "نجلس معًا.",
+					"note": "",
+					"image": {
+						"assetId": "@media:physio-conversation",
+						"alt": "المعالجة تستمع لزائر"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "نبدأ الخطة",
+					"description": "نتفق على ما نجربه أولًا.",
+					"note": "Allow about an hour.",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "فحص حركة الركبة"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "opening",
+			"layout": "media-first",
+			"display": "all"
+		},
+		"lang": "ar"
+	},
+	"cleared-page-title": {
+		"props": {
+			"heading": "",
+			"headingLevel": "h1"
 		}
 	}
 }

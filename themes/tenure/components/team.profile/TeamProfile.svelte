@@ -42,6 +42,7 @@
 		secondaryLink = null,
 		bodyLabel = 'Background',
 		body = [],
+		showCredentials = true,
 		registrationLabel = 'Qualifications and registration',
 		qualifications = 'Example: a diploma in financial planning, kept up to date every year',
 		registration = 'Example: registered with the firm’s regulator as a financial adviser, with an individual reference number.',
@@ -52,6 +53,7 @@
 		variant_tone = 'default',
 		so_text,
 		so_eager = false,
+		so_editing,
 		so_o = undefined,
 		so_oi = undefined,
 		so_id = undefined,
@@ -72,12 +74,22 @@
 	const groupHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 1) + 1, 6)}`);
 	const rows = $derived((Array.isArray(contacts) ? contacts : []).filter((row) => has(row?.value)));
 	const pictured = $derived(has(portrait));
-	const primary = $derived(has(primaryLabel) && has(primaryLink));
-	const secondary = $derived(has(secondaryLabel) && has(secondaryLink));
+	const primary = $derived(has(primaryLabel) && (so_editing || has(primaryLink)));
+	const secondary = $derived(has(secondaryLabel) && (so_editing || has(secondaryLink)));
 	const hasContact = $derived(rows.length > 0 || primary || secondary);
-	const verifies = $derived(has(verifyLabel) && has(verifyLink));
-	const firmLinked = $derived(has(firmLabel) && has(firmLink));
-	const hasCredentials = $derived(has(qualifications) || has(registration) || verifies || firmLinked);
+	const verifies = $derived(has(verifyLabel) && (so_editing || has(verifyLink)));
+	const firmLinked = $derived(has(firmLabel) && (so_editing || has(firmLink)));
+	const hasCredentials = $derived(showCredentials && (has(qualifications) || has(registration) || verifies || firmLinked));
+	const identified = $derived(has(heading) || has(eyebrow));
+	const introduced = $derived(has(lead) || has(quote));
+	const aside = $derived(hasContact || (!pictured && hasCredentials));
+	const present = $derived(pictured || identified || introduced || hasContact || hasCredentials || has(body) || steps.length);
+	// A portrait or the contact column spans the rows of copy. Give the last row the spare space,
+	// so a missing introduction or ledger never leaves an empty row and two gutters.
+	const wideRows = $derived.by(() => {
+		const count = [identified, introduced, pictured && hasContact, has(body)].filter(Boolean).length;
+		return 'auto '.repeat(Math.max(0, count - 1)) + '1fr';
+	});
 
 	/** A telephone number or an email address, set large in the serif. */
 	const direct = (link) => link?.type === 'tel' || link?.type === 'email' || /^(tel|mailto):/i.test(String(link?.href ?? ''));
@@ -116,7 +128,7 @@
 {/snippet}
 
 <section
-	class={['profile', 'so-section', `profile--tone-${variant_tone}`, pictured ? 'profile--pictured' : 'profile--plate', so_o?.root, className]}
+	class={['profile', 'so-section', !present && 'profile--empty', `profile--tone-${variant_tone}`, pictured ? 'profile--pictured' : 'profile--plate', so_o?.root, className]}
 	id={so_id}
 	data-appear={so_appear}
 	data-appear-stagger={so_stagger}
@@ -140,15 +152,17 @@
 			</nav>
 		{/if}
 
-		<div class={['profile__grid', so_o?.grid]}>
-			<div class={['profile__identity', so_o?.identity]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['profile__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['profile__name', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-			</div>
+		<div class={['profile__grid', so_o?.grid]} style:--profile-rows={wideRows}>
+			{#if identified}
+				<div class={['profile__identity', so_o?.identity]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['profile__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['profile__name', so_o?.heading]}>{heading}</svelte:element>
+					{/if}
+				</div>
+			{/if}
 
-			{#if has(lead) || has(quote)}
+			{#if introduced}
 				<div class={['profile__intro', so_o?.intro]}>
 					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['profile__lead', so_o?.lead]}>{lead}</p>{/if}
 					{#if has(quote)}<p data-so-text={so_text?.('quote')} class={['profile__quote', so_o?.quote]}>{quote}</p>{/if}
@@ -157,44 +171,46 @@
 
 			<!-- How to reach them, then (without a portrait) their credentials: the end column on a wide screen. On a phone
 			     this is not a box of its own. -->
-			<div class={['profile__aside', so_o?.aside]}>
-				{#if hasContact}
-					<div class={['profile__contact', so_o?.contact]}>
-						{#if rows.length}
-							{#if has(contactLabel)}
-								<svelte:element this={groupHeading} data-so-text={so_text?.('contactLabel')} class="profile__label">{contactLabel}</svelte:element>
+			{#if aside}
+				<div class={['profile__aside', so_o?.aside]}>
+					{#if hasContact}
+						<div class={['profile__contact', so_o?.contact]}>
+							{#if rows.length}
+								{#if has(contactLabel)}
+									<svelte:element this={groupHeading} data-so-text={so_text?.('contactLabel')} class="profile__label">{contactLabel}</svelte:element>
+								{/if}
+								<dl class={['profile__ledger', so_o?.ledger]}>
+									{#each contacts ?? [] as row (row.id)}
+										{#if rows.includes(row)}
+											<div class={['profile__row', so_o?.ledgerRow, so_oi?.[row.id]?.ledgerRow]}>
+												{#if has(row.label)}<dt data-so-text={so_text?.('contacts.label', row.id)} class="profile__term">{row.label}</dt>{:else}<dt class="so-visually-hidden">{contactLabel}</dt>{/if}
+												<dd class={['profile__value', has(row.link) && direct(row.link) && 'profile__value--direct', so_o?.ledgerValue, so_oi?.[row.id]?.ledgerValue]}>
+													{#if has(row.link)}
+														<SoLink data-so-text={so_text?.('contacts.value', row.id)} link={row.link} appearance="plain" class="profile__value-link" dir="auto">{row.value}</SoLink>
+													{:else}
+														<span data-so-text={so_text?.('contacts.value', row.id)} dir="auto">{row.value}</span>
+													{/if}
+												</dd>
+											</div>
+										{/if}
+									{/each}
+								</dl>
 							{/if}
-							<dl class={['profile__ledger', so_o?.ledger]}>
-								{#each contacts ?? [] as row (row.id)}
-									{#if rows.includes(row)}
-										<div class={['profile__row', so_o?.ledgerRow, so_oi?.[row.id]?.ledgerRow]}>
-											{#if has(row.label)}<dt data-so-text={so_text?.('contacts.label', row.id)} class="profile__term">{row.label}</dt>{/if}
-											<dd class={['profile__value', has(row.link) && direct(row.link) && 'profile__value--direct', so_o?.ledgerValue, so_oi?.[row.id]?.ledgerValue]}>
-												{#if has(row.link)}
-													<SoLink data-so-text={so_text?.('contacts.value', row.id)} link={row.link} appearance="plain" class="profile__value-link" dir="auto">{row.value}</SoLink>
-												{:else}
-													<span data-so-text={so_text?.('contacts.value', row.id)} dir="auto">{row.value}</span>
-												{/if}
-											</dd>
-										</div>
+							{#if primary || secondary}
+								<div class={['profile__actions', so_o?.actions]}>
+									{#if primary}
+										<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['profile__action', so_o?.action]}>{primaryLabel}</SoLink>
 									{/if}
-								{/each}
-							</dl>
-						{/if}
-						{#if primary || secondary}
-							<div class={['profile__actions', so_o?.actions]}>
-								{#if primary}
-									<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['profile__action', so_o?.action]}>{primaryLabel}</SoLink>
-								{/if}
-								{#if secondary}
-									<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="text" class={['profile__link', so_o?.link]}>{secondaryLabel}</SoLink>
-								{/if}
-							</div>
-						{/if}
-					</div>
-				{/if}
-				{#if !pictured}{@render credentials()}{/if}
-			</div>
+									{#if secondary}
+										<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="text" class={['profile__link', so_o?.link]}>{secondaryLabel}</SoLink>
+									{/if}
+								</div>
+							{/if}
+						</div>
+					{/if}
+					{#if !pictured}{@render credentials()}{/if}
+				</div>
+			{/if}
 
 			<!-- The portrait, and the credentials under it: one column at the start from a tablet up; on a phone each in its
 			     own place. Either way the page reads name, contact, credentials, background, in the source as on the screen;
@@ -302,6 +318,9 @@
 	/* A phone: the plate beside the role and name; everything else beneath, full width, in reading order. The side
 	   and end columns are not boxes of their own here, so the portrait, the contact and the credentials each take
 	   their own place. */
+	.profile:where(.profile--empty) {
+		padding-block: 0;
+	}
 	.profile__side,
 	.profile__aside {
 		display: contents;
@@ -311,12 +330,6 @@
 		--profile-contact-share: 4;
 		display: grid;
 		grid-template-columns: 6rem minmax(0, 1fr);
-		grid-template-areas:
-			'plate identity'
-			'intro intro'
-			'contact contact'
-			'registration registration'
-			'story story';
 		column-gap: var(--so-space-md);
 		row-gap: var(--so-space-lg);
 	}
@@ -325,7 +338,7 @@
 	}
 
 	:where(.profile__grid) :global(.profile__portrait) {
-		grid-area: plate;
+		grid-area: 1 / 1;
 		align-self: start;
 		display: block;
 		width: 100%;
@@ -351,9 +364,12 @@
 	}
 
 	.profile__identity {
-		grid-area: identity;
+		grid-column: 2;
 		align-self: center;
 		min-width: 0;
+	}
+	.profile__identity:where(.profile--plate .profile__grid:not(:has(.profile__initials)) .profile__identity) {
+		grid-column: 1 / -1;
 	}
 	.profile__eyebrow {
 		color: var(--profile-mark);
@@ -378,7 +394,7 @@
 	}
 
 	.profile__intro {
-		grid-area: intro;
+		grid-column: 1 / -1;
 		display: grid;
 		gap: var(--so-space-md);
 		max-width: 34em;
@@ -416,7 +432,7 @@
 	/* How to reach them: the ledger (an ink rule, hairlines between rows, a telephone number and an email address
 	   large in the serif), then the action that names them. */
 	.profile__contact {
-		grid-area: contact;
+		grid-column: 1 / -1;
 		container-type: inline-size;
 		display: grid;
 		align-content: start;
@@ -463,20 +479,16 @@
 	/* A fingertip-sized target around the value, drawn past its lines so the row never moves and a value that wraps (a
 	   long address) keeps its own lines clear of the label above; a hairline under it says it acts. */
 	:where(.profile__value) :global(.profile__value-link) {
-		position: relative;
-		display: inline-block;
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
+		margin-block: min(0px, calc((1lh - 2.75rem) / 2));
 		color: inherit;
 		text-decoration: underline;
 		text-decoration-color: var(--profile-quiet);
 		text-decoration-thickness: 1px;
 		text-underline-offset: 0.22em;
 		transition: color 150ms cubic-bezier(0.2, 0, 0, 1), text-decoration-color 150ms cubic-bezier(0.2, 0, 0, 1);
-	}
-	:where(.profile__value) :global(.profile__value-link::before) {
-		content: '';
-		position: absolute;
-		inset-inline: 0;
-		inset-block: min(0px, calc((100% - 2.75rem) / 2));
 	}
 	@media (hover: hover) {
 		:where(.profile__value) :global(.profile__value-link:where(:hover)) {
@@ -506,7 +518,7 @@
 		padding-block: max(0.2em, calc((2.75rem - 1lh) / 2));
 	}
 	:where(.profile__actions) :global(.profile__link) {
-		margin-block: min(-0px, calc((1lh - 2.75rem) / 2 + 0.2em));
+		margin-block: min(0px, calc((1lh - 2.75rem) / 2 + 0.2em));
 	}
 	/* With no ledger above it, the button starts the group, level with the name. */
 	.profile__actions:where(:first-child) {
@@ -522,7 +534,7 @@
 	}
 
 	.profile__story {
-		grid-area: story;
+		grid-column: 1 / -1;
 		display: grid;
 		align-content: start;
 		gap: var(--so-space-sm);
@@ -535,7 +547,7 @@
 
 	/* Credentials: quiet, under a hairline, never louder than the person. */
 	.profile__registration {
-		grid-area: registration;
+		grid-column: 1 / -1;
 		display: grid;
 		align-content: start;
 		gap: var(--so-space-xs);
@@ -567,17 +579,15 @@
 	@container (min-width: 40rem) {
 		:where(.profile--pictured) .profile__grid {
 			grid-template-columns: calc((100% - var(--so-grid-gutter)) * 0.4 * var(--profile-rail-scale) / 100) minmax(0, 1fr);
-			grid-template-rows: auto auto auto 1fr;
-			grid-template-areas:
-				'side identity'
-				'side intro'
-				'side contact'
-				'side story';
+			grid-template-rows: var(--profile-rows);
 			column-gap: var(--so-grid-gutter);
 			row-gap: var(--so-space-xl);
 		}
+		:where(.profile--pictured) :is(.profile__intro, .profile__contact, .profile__story) {
+			grid-column: 2;
+		}
 		:where(.profile--pictured) .profile__side {
-			grid-area: side;
+			grid-area: 1 / 1 / -1 / 2;
 			display: flex;
 			flex-direction: column;
 			gap: var(--so-space-xl);
@@ -591,19 +601,24 @@
 		   name's edge, and how to reach them and their credentials stack in the end column from the top. */
 		:where(.profile--plate) .profile__grid {
 			grid-template-columns: 7.5rem minmax(0, 1fr) calc((100% - 7.5rem - 2 * var(--so-space-xl)) * var(--profile-contact-share) / (6 + var(--profile-contact-share)));
-			grid-template-rows: auto auto 1fr;
-			grid-template-areas:
-				'plate identity aside'
-				'plate intro aside'
-				'. story aside';
+			grid-template-rows: var(--profile-rows);
 			column-gap: var(--so-space-xl);
 			row-gap: var(--so-space-xl);
+		}
+		:where(.profile--plate) .profile__grid:where(:not(:has(.profile__aside))) {
+			grid-template-columns: 7.5rem minmax(0, 1fr);
+		}
+		:where(.profile--plate) :is(.profile__intro, .profile__story, .profile__identity) {
+			grid-column: 2;
+		}
+		:where(.profile--plate) .profile__initials {
+			grid-row: 1 / -1;
 		}
 		:where(.profile--plate) .profile__identity {
 			align-self: start;
 		}
 		:where(.profile--plate) .profile__aside {
-			grid-area: aside;
+			grid-area: 1 / 3 / -1 / 4;
 			display: flex;
 			flex-direction: column;
 			gap: var(--so-space-xl);

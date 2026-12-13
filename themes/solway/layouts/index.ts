@@ -42,14 +42,23 @@ export const SOLWAY_LAYOUTS: PageLayout[] = [
     intro(b),
     b.place('contact.details', { eyebrow: '' }),
     // Not connected to any form service until the owner connects it: the form says so rather than pretending.
-    b.place('contact.form', { eyebrow: '', endpoint: '', accessKey: '', submitLabel: 'Send enquiry' }, muted)
+    b.place('contact.form', { eyebrow: '', endpoint: '', accessKey: '', privacyNotice: 'We use your details to reply to your enquiry.', submitLabel: 'Send enquiry' }, muted)
   ]),
   pageLayout({ id: 'pricing', name: 'Pricing', description: 'An introduction, the fee for each kind of appointment with its length kept beside it, and the questions people ask about paying.', category: 'pricing', tags: ['pricing', 'prices', 'fees', 'passes', 'memberships'] }, (b) => [
     intro(b),
     b.place('pricing.menu', { eyebrow: '' }),
-    b.place('faq.list', { eyebrow: '', heading: 'Questions about fees and payment' }, muted)
+    b.place('faq.list', {
+      eyebrow: '',
+      heading: 'Questions about fees and payment',
+      startingState: 'first',
+      items: [
+        { question: 'When do I pay?', answer: ['You can pay at reception at the end of your visit.'] },
+        { question: 'Can I have a receipt?', answer: ['Yes. We can print a copy for you or send it by email.'] },
+        { question: 'How do I check the fee before I book?', answer: ['Ask the team which visit to choose. We will confirm the length and cost before you decide.'] }
+      ]
+    }, muted)
   ]),
-  pageLayout({ id: 'faq', name: 'Questions', description: 'An introduction and the questions people ask before a first visit, each answered in a plain line or two.', category: 'faq', tags: ['faq', 'questions', 'answers', 'before you come'] }, (b) => [intro(b), b.place('faq.list', { eyebrow: '' })]),
+  pageLayout({ id: 'faq', name: 'Questions', description: 'An introduction and the questions people ask before a first visit, each answered in a plain line or two.', category: 'faq', tags: ['faq', 'questions', 'answers', 'before you come'] }, (b) => [intro(b), b.place('faq.list', { eyebrow: '', startingState: 'first' }, { variant: { layout: 'column' } })]),
 
   // Home pages, one for each kind of business: each is a service proposition and its visit card, then who, then how.
   pageLayout({ id: 'home-clinic', name: 'Home: clinic', description: 'For a practice with several practitioners: a hero with where, how long and how, the services, the team, the first visit, questions and an appointment panel.', category: 'home', tags: ['home', 'clinic', 'physiotherapy', 'dental', 'practice', 'team'] }, (b) => [
@@ -114,7 +123,7 @@ export const SOLWAY_LAYOUTS: PageLayout[] = [
       image: sampleImage('studio-mat')
     }, { variant: { layout: 'media-end', tone: 'muted' } }),
     b.place('features.grid', { eyebrow: '', heading: 'Our classes', lead: 'Each class says what it is, who it suits and how long it lasts.', items: studioClasses() }),
-    b.place('content.schedule', { actionLabel: 'Ask about booking', actionLink: pageLink('contact'), actionStyle: 'primary' }, muted),
+    b.place('content.schedule', { filterBy: 'level', allLabel: 'All classes', actionLabel: 'Ask about booking', actionLink: pageLink('contact'), actionStyle: 'primary' }, muted),
     b.place('team.grid', { eyebrow: '', heading: 'Your teachers', people: studioTeam() }),
     b.place('pricing.plans', { eyebrow: '', plans: passes }, muted),
     b.place('cta.banner', { ...enquiryLinks, primaryLabel: 'Ask about classes', eyebrow: 'Come and try one', heading: 'Ask us anything before your first class', lead: 'Tell us what you have done before, if anything, and we will suggest a class to start with.', secondaryLabel: '' })
@@ -172,9 +181,9 @@ export const SOLWAY_LAYOUTS: PageLayout[] = [
       b.place('cta.banner', { ...enquiryLinks, secondaryLabel: '' })
     ];
   }),
-  pageLayout({ id: 'timetable', name: 'Timetable', description: 'The week of classes as an informational timetable (a day-by-day list on a phone), how booking works, and the passes. It shows no places left: booking happens where the studio takes it.', category: 'services', tags: ['timetable', 'schedule', 'classes', 'week', 'sessions'] }, (b) => [
+  pageLayout({ id: 'timetable', name: 'Timetable', description: 'A weekly timetable with a day filter, passes and common questions about booking. The studio confirms availability.', category: 'services', tags: ['timetable', 'schedule', 'classes', 'week', 'sessions'] }, (b) => [
     intro(b),
-    b.place('content.schedule', { eyebrow: '', actionLabel: 'Ask about booking', actionLink: pageLink('contact'), actionStyle: 'primary' }),
+    b.place('content.schedule', { eyebrow: '', filterBy: 'day', allLabel: 'Whole week', actionLabel: 'Ask about booking', actionLink: pageLink('contact'), actionStyle: 'primary' }),
     b.place('pricing.plans', { eyebrow: '', plans: passes }, muted),
     b.place('faq.list', { eyebrow: '', heading: 'Questions about classes' }),
     b.place('cta.banner', { ...enquiryLinks, primaryLabel: 'Ask about classes', secondaryLabel: '' }, muted)
@@ -184,7 +193,7 @@ export const SOLWAY_LAYOUTS: PageLayout[] = [
     return [
       intro(b),
       b.place('layout.section', {}, { slots: { content: [facts] }, variant: { spacing: 'compact' } }),
-      b.place('contact.form', { eyebrow: '', endpoint: '', accessKey: '', submitLabel: 'Send request' }),
+      b.place('contact.form', { eyebrow: '', endpoint: '', accessKey: '', privacyNotice: 'We use your details to reply to your enquiry.', submitLabel: 'Send request' }),
       b.place('contact.details', { eyebrow: '', heading: 'Prefer to talk?' }, muted)
     ];
   }),

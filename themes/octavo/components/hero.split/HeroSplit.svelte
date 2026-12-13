@@ -23,9 +23,12 @@
 		secondaryLabel = '',
 		secondaryLink = null,
 		image = { src: null, alt: '' },
+		showWholeImage = false,
 		caption = '',
+		sceneOverlay = true,
 		variant_tone = 'default',
 		variant_layout = 'default',
+		so_editing,
 		so_text,
 		so_o = undefined,
 		so_px = undefined,
@@ -36,7 +39,22 @@
 		class: className = ''
 	} = $props();
 
+	// Edit keeps unfinished buttons visible so the owner can give them a destination.
+	const primary = $derived(has(primaryLabel) && (has(primaryLink) || so_editing));
+	const secondary = $derived(has(secondaryLabel) && (has(secondaryLink) || so_editing));
+	const hasActions = $derived(primary || secondary);
+	const hasCopy = $derived(has(eyebrow) || has(heading) || has(lead) || hasActions);
 	const hasPicture = $derived(has(image));
+
+	// A short line can share a cut-out illustration’s clear margin. Give a longer story its own space,
+	// including when two actions, a long caption or very little sky would crowd the picture.
+	const scene = $derived(variant_layout === 'scene');
+	const titleLength = $derived((heading ?? '').trim().length);
+	const overPicture = $derived(
+		scene && sceneOverlay && hasPicture && has(heading) && titleLength <= 30 &&
+		(eyebrow ?? '').length <= 32 && (lead ?? '').length <= 160 && (caption ?? '').length <= 26 &&
+		!(primary && secondary) && (!primary || primaryLabel.length <= 24) && (!secondary || secondaryLabel.length <= 24)
+	);
 </script>
 
 {#snippet picture()}
@@ -48,49 +66,55 @@
 	{/if}
 {/snippet}
 
-<section
-	class={[
-		'hero',
-		'so-section',
-		`hero--tone-${variant_tone}`,
-		`hero--layout-${variant_layout}`,
-		!hasPicture && 'hero--bare',
-		variant_layout === 'scene' && String(heading ?? '').length <= 14 && 'hero--brief',
-		variant_layout === 'scene' && String(heading ?? '').length > 30 && 'hero--told',
-		so_o?.root,
-		className
-	]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
->
-	<div class={['hero__container', so_o?.container]}>
-		{#if variant_layout === 'media-start'}{@render picture()}{/if}
-		{#if has(eyebrow) || has(heading) || has(lead) || has(primaryLabel) || has(secondaryLabel)}
-			<div class={['hero__content', so_o?.content]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element
-						this={headingLevel}
-						data-so-text={so_text?.('heading')}
-						data-appear={headingEntrance === 'words' ? 'words' : undefined}
-						class={['hero__heading', so_o?.heading]}
-					>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
-				{#if has(primaryLabel) || has(secondaryLabel)}
-					<div class={['hero__actions', so_o?.actions]}>
-						{#if has(primaryLabel)}
-							<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
-						{/if}
-						{#if has(secondaryLabel)}
-							<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="text" class={['hero__action', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
-						{/if}
-					</div>
-				{/if}
-			</div>
-		{/if}
-		{#if variant_layout !== 'media-start'}{@render picture()}{/if}
-	</div>
-</section>
+{#if hasCopy || hasPicture || so_editing}
+	<section
+		class={[
+			'hero',
+			'so-section',
+			`hero--tone-${variant_tone}`,
+			`hero--layout-${variant_layout}`,
+			!hasPicture && 'hero--bare',
+			showWholeImage && !scene && 'hero--whole',
+			overPicture && titleLength <= 14 && 'hero--brief',
+			scene && !overPicture && 'hero--separate',
+			scene && titleLength > 30 && 'hero--told',
+			so_o?.root,
+			className
+		]}
+		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	>
+		<div class={['hero__container', so_o?.container]}>
+			{#if variant_layout === 'media-start'}{@render picture()}{/if}
+			{#if hasCopy}
+				<div class={['hero__content', so_o?.content]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element
+							this={headingLevel}
+							data-so-text={so_text?.('heading')}
+							data-appear={headingEntrance === 'words' ? 'words' : undefined}
+							class={['hero__heading', so_o?.heading]}
+						>{heading}</svelte:element>
+					{/if}
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
+					{#if hasActions}
+						<div class={['hero__actions', so_o?.actions]}>
+							{#if primary}
+								<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
+							{/if}
+							{#if secondary}
+								<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="text" class={['hero__action', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
+							{/if}
+						</div>
+					{/if}
+				</div>
+			{/if}
+			{#if variant_layout !== 'media-start'}{@render picture()}{/if}
+		</div>
+	</section>
+{:else if so_id}
+	<span id={so_id}></span>
+{/if}
 
 <style>
 	:where(.hero--tone-default) {
@@ -108,7 +132,7 @@
 	:where(.hero--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
-		--hero-muted: color-mix(in srgb, var(--so-color-on-inverse) 74%, var(--so-color-inverse));
+		--hero-muted: var(--so-color-on-inverse);
 		--hero-kicker: var(--so-color-accent);
 	}
 
@@ -135,7 +159,7 @@
 		--so-surface-ink-text: var(--hero-field);
 		--so-surface-ink-hover: color-mix(in srgb, var(--hero-on-field) 86%, var(--hero-field));
 		--so-surface-ink-secondary: currentColor;
-		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 64%, transparent);
 		--hero-muted: var(--hero-on-field);
 		--hero-kicker: var(--hero-on-field);
 	}
@@ -152,6 +176,7 @@
 	.hero__container {
 		--hero-split: 5;
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		row-gap: var(--so-space-xl);
 		width: 100%;
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
@@ -168,6 +193,7 @@
 	.hero__content {
 		--hero-sky: 21;
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		justify-items: start;
 		align-content: start;
 	}
@@ -183,6 +209,7 @@
 	}
 	.hero__heading {
 		max-width: 20em;
+		overflow-wrap: anywhere;
 		font-family: var(--so-text-display-family);
 		font-size: var(--so-text-display-size);
 		line-height: var(--so-text-display-line-height);
@@ -204,6 +231,7 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-items: baseline;
+		max-inline-size: 100%;
 		gap: var(--so-space-md) var(--so-space-lg);
 		margin-block-start: var(--so-space-lg);
 	}
@@ -211,14 +239,19 @@
 	:where(.hero__actions) :global(.hero__action:where(.so-btn--text)) {
 		display: inline-flex;
 		align-items: center;
-		min-height: 2.75rem;
+		min-height: 44px;
+	}
+	.hero__actions:where(:first-child),
+	.hero__lead:where(:first-child, .hero__eyebrow + .hero__lead) {
+		margin-block-start: 0;
 	}
 	/* A 3:2 cover: the figure's own box is the shape, the picture fills it. */
 	.hero__figure {
 		--hero-focus: 50;
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		align-content: start;
-		row-gap: var(--so-space-sm);
+		row-gap: var(--so-space-xs);
 	}
 	:where(.hero__figure) :global(.hero__media) {
 		width: 100%;
@@ -226,6 +259,12 @@
 		aspect-ratio: 3 / 2;
 		object-fit: cover;
 		border-radius: var(--so-radius-sm);
+	}
+	/* Jackets and diagrams need their edges. The full picture stays within a comfortable reading height. */
+	:where(.hero--whole .hero__figure) :global(.hero__media) {
+		aspect-ratio: auto;
+		max-height: min(75svh, 40rem);
+		object-fit: contain;
 	}
 	.hero__caption {
 		font-family: var(--so-text-small-family);
@@ -251,16 +290,24 @@
 	}
 	:where(.hero--tone-cover, .hero--tone-cover-2, .hero--tone-cover-3) .hero__figure {
 		order: -1;
+		row-gap: 0;
 		margin-inline: calc(-1 * var(--so-container-gutter));
 	}
 	:where(.hero--tone-cover, .hero--tone-cover-2, .hero--tone-cover-3) .hero__caption {
-		padding-inline: var(--so-container-gutter);
+		padding: var(--so-space-xs) var(--so-container-gutter) var(--so-space-md);
 	}
 	:where(:is(.hero--tone-cover, .hero--tone-cover-2, .hero--tone-cover-3) .hero__figure) :global(.hero__media) {
 		border-radius: 0;
 	}
 
-	@media (min-width: 1024px) {
+	:where(.hero--whole:is(.hero--tone-cover, .hero--tone-cover-2, .hero--tone-cover-3)) .hero__figure {
+		margin-inline: 0;
+		padding-block-start: var(--so-space-lg);
+	}
+	:where(.hero--whole) .hero__caption {
+		text-align: center;
+	}
+	@container (min-width: 64rem) {
 		.hero__container {
 			--hero-columns: max(2, var(--so-grid-columns));
 			--hero-span: round(max(1, min(var(--hero-columns) - 1, var(--hero-columns) * var(--hero-split) / 12)), 1);
@@ -302,9 +349,25 @@
 		:where(:is(.hero--tone-cover, .hero--tone-cover-2, .hero--tone-cover-3).hero--layout-media-start) .hero__figure {
 			margin-inline: calc(-1 * (var(--so-container-gutter) + max(0px, (100cqi - var(--so-container-content) - 2 * var(--so-container-gutter)) / 2))) 0;
 		}
-		:where(:is(.hero--tone-cover, .hero--tone-cover-2, .hero--tone-cover-3) .hero__figure) :global(.hero__media) {
+		/* Let the field and the copy set the height, even with a very tall original. */
+		:where(:is(.hero--tone-cover, .hero--tone-cover-2, .hero--tone-cover-3):not(.hero--layout-scene) .hero__figure) :global(.hero__media) {
+			contain: size;
 			height: 100%;
 			aspect-ratio: auto;
+		}
+		:where(.hero--whole:is(.hero--tone-cover, .hero--tone-cover-2, .hero--tone-cover-3) .hero__figure) :global(.hero__media) {
+			max-height: none;
+		}
+		/* A picture on its own can use the full spread. */
+		.hero__figure:where(:only-child) {
+			grid-column: 1 / -1;
+		}
+		:where(.hero--tone-cover, .hero--tone-cover-2, .hero--tone-cover-3) .hero__figure:where(:only-child) {
+			margin-inline: calc(50% - 50cqi);
+		}
+		:where(.hero--whole:is(.hero--tone-cover, .hero--tone-cover-2, .hero--tone-cover-3)) .hero__figure {
+			margin-inline: 0;
+			padding-block-end: var(--so-space-lg);
 		}
 		/* No picture: the statement stands alone across the first eight columns. */
 		:where(.hero--bare) .hero__content {
@@ -313,7 +376,7 @@
 	}
 
 	/* A cover with no picture is the statement alone: larger, on a field as deep as its words need. */
-	@media (min-width: 1024px) {
+	@container (min-width: 64rem) {
 		.hero__container:where(.hero--bare:is(.hero--tone-cover, .hero--tone-cover-2, .hero--tone-cover-3) .hero__container) {
 			min-block-size: 26rem;
 		}
@@ -350,7 +413,7 @@
 	.hero__heading:where(.hero--layout-scene .hero__heading) {
 		max-width: none;
 		font-size: min(calc(var(--so-text-display-size) * 1.9), 14cqi);
-		line-height: 0.95;
+		line-height: calc(var(--so-text-display-line-height) * 0.95);
 	}
 	.hero__figure:where(.hero--layout-scene .hero__figure) {
 		position: relative;
@@ -362,6 +425,7 @@
 		border-block-start: 0;
 	}
 	:where(.hero--layout-scene .hero__figure) :global(.hero__media) {
+		height: auto;
 		aspect-ratio: 3 / 2;
 		object-fit: cover;
 		object-position: calc(var(--hero-focus) * 1%) 0;
@@ -372,7 +436,7 @@
 		inset-block-end: 35%;
 		inset-inline-start: max(var(--so-container-gutter), (100cqi - var(--so-container-content)) / 2);
 		max-width: 18cqi;
-		padding-inline: 0;
+		padding: 0;
 		font-family: var(--so-text-body-family);
 		font-style: italic;
 		color: inherit;
@@ -426,31 +490,38 @@
 			margin-block-start: var(--so-space-xs);
 		}
 		.hero__actions:where(.hero--brief .hero__actions) {
-			margin-block-start: var(--so-space-sm);
+			margin-block-start: var(--so-space-md);
 		}
 	}
-	/* A whole sentence needs the sky to itself: it stands over the scene at every width, and the scene under it. */
+	/* Long copy and pictures without a clear margin get a separate caption and two rows. */
+	.hero__caption:where(.hero--separate .hero__caption) {
+		position: static;
+		max-width: none;
+		padding-block: var(--so-space-xs) var(--so-space-md);
+		padding-inline: max(var(--so-container-gutter), (100cqi - var(--so-container-content)) / 2);
+		font-size: var(--so-text-small-size);
+	}
 	.hero__heading:where(.hero--told .hero__heading) {
 		font-size: min(calc(var(--so-text-display-size) * 1.6), 10.5cqi);
-		line-height: 1;
+		line-height: var(--so-text-display-line-height);
 		text-wrap: balance;
 	}
 	@container (min-width: 56rem) {
 		.hero__heading:where(.hero--told .hero__heading) {
 			font-size: min(calc(var(--so-text-display-size) * 1.6), 6.4cqi);
 		}
-		.hero__content:where(.hero--told .hero__content) {
+		.hero__content:where(.hero--separate .hero__content) {
 			grid-area: auto;
 			padding-block: var(--so-space-xl) var(--so-space-lg);
 		}
-		.hero__lead:where(.hero--told .hero__lead) {
+		.hero__lead:where(.hero--separate .hero__lead) {
 			max-width: 34em;
 			margin-block-start: var(--so-space-md);
 		}
-		.hero__actions:where(.hero--told .hero__actions) {
-			margin-block-start: var(--so-space-sm);
+		.hero__actions:where(.hero--separate .hero__actions) {
+			margin-block-start: var(--so-space-md);
 		}
-		.hero__figure:where(.hero--told .hero__figure) {
+		.hero__figure:where(.hero--separate .hero__figure) {
 			grid-area: auto;
 			padding-block-start: 0;
 		}

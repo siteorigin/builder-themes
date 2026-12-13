@@ -1,10 +1,10 @@
 <script>
-	/**
-	 * Section: an empty band with one content area for an author's own headings, text, pictures and components, on
-	 * paper, linen, the deep ground or the brand colour, with the section's usual air (or less, more or none), the content or
-	 * reading width or the full width, and a height that leaves the content at the top, middle or bottom.
+	/** The general-purpose content slot. A background, minimum height or
+	 * intentional band of space can be the entire design, even without text.
 	 */
 	let {
+		ink = 'var(--so-color-accent)',
+		variant_frame = 'plain',
 		variant_tone = 'default',
 		variant_spacing = 'default',
 		variant_width = 'default',
@@ -24,6 +24,7 @@
 	class={[
 		'section',
 		'so-section',
+		'section--frame-' + variant_frame,
 		`section--tone-${variant_tone}`,
 		`section--spacing-${variant_spacing}`,
 		`section--width-${variant_width}`,
@@ -33,6 +34,7 @@
 		so_o?.root,
 		className
 	]}
+	style:--section-ink={ink}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	{#if so_px?.root}<span class="so-px-layer" aria-hidden="true"></span>{/if}
@@ -45,6 +47,8 @@
 	.section {
 		position: relative;
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		overflow-wrap: anywhere;
 		align-content: start;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
@@ -102,7 +106,7 @@
 		min-height: 40rem;
 	}
 	:where(.section--height-screen) {
-		min-height: 100svh;
+		min-height: max(0px, calc(100svh - var(--so-header-offset, 0px)));
 	}
 	.section:where(.section--position-center) {
 		align-content: center;
@@ -112,6 +116,7 @@
 	}
 
 	.section__container {
+		--section-frame-padding: 100;
 		position: relative;
 		display: flex;
 		flex-direction: column;
@@ -121,7 +126,7 @@
 		max-width: var(--so-container-content);
 		margin-inline: auto;
 	}
-	:where(.section--width-reading) .section__container {
+	:where(.section--width-reading, .section--width-aligned) .section__container {
 		max-width: var(--so-container-reading);
 	}
 	:where(.section--width-full) .section__container {
@@ -129,5 +134,37 @@
 	}
 	.section:where(.section--width-full) {
 		padding-inline: 0;
+	}
+	.section:where(.section--width-aligned) {
+		grid-template-columns: minmax(0, var(--so-container-content));
+		justify-content: center;
+	}
+	:where(.section--width-aligned) .section__container {
+		margin-inline-start: 0;
+	}
+
+	/* The extra line is decorative. The ink rule follows the words even
+	   when an owner changes the fine rule to the colour of the paper. */
+	:where(.section--frame-rules) .section__container {
+		padding-block: calc(var(--so-space-lg) * var(--section-frame-padding) / 100);
+		border-block: 1px solid currentColor;
+	}
+	:where(.section--frame-rules) .section__container::before {
+		content: '';
+		position: absolute;
+		pointer-events: none;
+		inset-inline: 0;
+		inset-block: var(--so-space-2xs);
+		border-block: 1px solid var(--section-ink);
+	}
+	:where(.section--frame-inset) .section__container {
+		padding: min(8%, calc(var(--so-space-xl) * var(--section-frame-padding) / 100));
+		border: 1px solid currentColor;
+		border-radius: var(--so-radius-sm);
+	}
+	@media print {
+		.section {
+			min-height: auto;
+		}
 	}
 </style>

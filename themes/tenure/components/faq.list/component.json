@@ -1,8 +1,8 @@
 {
 	"componentId": "faq.list",
 	"contractVersion": 1,
-	"name": "FAQ",
-	"description": "Questions in a ledger: the heading in a rail beside questions hung from an ink rule, each a serif question with a thin plus that opens to its answer, or every answer in view, in columns. For questions and answers, or any rows that open to their text.",
+	"name": "Questions and answers",
+	"description": "Visitors can open answers with the keyboard, even with scripts off. For a short list, show all answers from the start, in columns or paired with their questions across the page.",
 	"category": "conversion",
 	"tags": [
 		"faq",
@@ -22,13 +22,15 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "Questions",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 96
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
 			"default": "What people ask before a first meeting",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 220
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -65,50 +67,40 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "If yours is not here, ring us. A partner will answer it, usually the same day.",
+			"default": "Can’t find your question? Call the office and ask to speak to a planner.",
 			"multiline": true,
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 720
 		},
 		"items": {
 			"type": "list",
-			"label": "Items",
-			"itemLabel": "Item",
+			"label": "Questions and answers",
+			"itemLabel": "Question",
 			"fields": {
 				"question": {
 					"type": "string",
-					"label": "Heading",
-					"default": "Question?",
-					"required": true,
-					"sampleDefault": true
+					"label": "Question",
+					"default": "",
+					"multiline": true,
+					"maxLength": 360
 				},
 				"answer": {
 					"type": "richtext",
-					"label": "Content",
-					"default": [
-						{
-							"type": "p",
-							"spans": [
-								{
-									"text": "Answer."
-								}
-							]
-						}
-					],
-					"codeForm": "blocks",
-					"required": true,
-					"sampleDefault": true
+					"label": "Answer",
+					"default": [],
+					"codeForm": "blocks"
 				}
 			},
 			"default": [
 				{
 					"id": "item-1",
-					"question": "How are you paid?",
+					"question": "What are we agreeing to by meeting you?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A fixed fee for your plan, agreed in writing before we begin, then a yearly fee for ongoing advice if you want it. We take no commission from the providers we recommend."
+									"text": "Only a conversation. We will set out what we could do, who would do it and what it would cost. You can decide in your own time."
 								}
 							]
 						}
@@ -116,13 +108,13 @@
 				},
 				{
 					"id": "item-2",
-					"question": "Is there a minimum amount to work with you?",
+					"question": "Can we bring someone along?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "No. At the first conversation we will tell you plainly whether our advice is worth its cost to you, and if it is not, who might help instead."
+									"text": "Yes. Tell us when you book so we can set a place for them or include them on the call."
 								}
 							]
 						}
@@ -130,13 +122,13 @@
 				},
 				{
 					"id": "item-3",
-					"question": "What should I bring to a first meeting?",
+					"question": "What papers do we need?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "Nothing is required. Recent pension and savings statements help if you have them, and so does a list of the questions on your mind."
+									"text": "Bring the letter or statement that prompted your question, if you have it. We can ask for the rest later."
 								}
 							]
 						}
@@ -144,13 +136,13 @@
 				},
 				{
 					"id": "item-4",
-					"question": "Will I always see the same person?",
+					"question": "Who would write our plan?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "Yes. One partner is responsible for your plan from start to finish, with a planner and a paraplanner you will come to know as well."
+									"text": "The planner you meet first will write it. A colleague will check the figures before we go through the plan together."
 								}
 							]
 						}
@@ -158,13 +150,13 @@
 				},
 				{
 					"id": "item-5",
-					"question": "How often will we meet?",
+					"question": "How do we pay?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "At least once a year to review your plan, and whenever something important changes for you or in the rules."
+									"text": "We agree a fixed fee with you before we start. If you want us to review the plan every year, we will quote for that separately."
 								}
 							]
 						}
@@ -173,13 +165,77 @@
 			],
 			"max": 30,
 			"titleField": "question",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"description": "Each row needs both a question and an answer. Leave either blank to set it aside."
+		},
+		"openFirst": {
+			"label": "Start with the first answer open",
+			"group": "Answers",
+			"type": "boolean",
+			"default": false,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				}
+			]
+		},
+		"oneAtATime": {
+			"label": "Open one answer at a time",
+			"group": "Answers",
+			"type": "boolean",
+			"default": false,
+			"description": "Opening a question closes the previous one. Leave off so visitors can compare answers.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				}
+			]
+		},
+		"pinHeading": {
+			"label": "Keep heading in view",
+			"group": "Answers",
+			"type": "boolean",
+			"default": true,
+			"description": "On a wide screen, keep the heading beside the questions as you read.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				}
+			]
+		},
+		"numbered": {
+			"label": "Number the questions",
+			"group": "Answers",
+			"type": "boolean",
+			"default": false,
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "ledger"
+					},
+					"value": true
+				}
+			]
 		},
 		"structuredData": {
 			"type": "boolean",
-			"label": "Include in FAQ structured data",
+			"label": "Mark as questions and answers",
 			"default": true,
-			"description": "Tells search engines the items are questions and answers. Turn it off when they hold something else, such as a syllabus, an itinerary or specifications."
+			"description": "Identifies a list for FAQ structured data in supported exports. Turn off for an agenda, itinerary or specification.",
+			"group": "Answers"
 		}
 	},
 	"copyFields": [
@@ -270,23 +326,25 @@
 																"$item": "question"
 															}
 														}
-													]
+													],
+													"when": {
+														"$item": "answer"
+													}
 												},
 												{
-													"kind": "element",
+													"kind": "rich",
 													"id": "answer",
-													"tag": "div",
-													"children": [
-														{
-															"kind": "rich",
-															"id": "md-answer",
-															"text": {
-																"$item": "answer"
-															}
-														}
-													]
+													"text": {
+														"$item": "answer"
+													},
+													"when": {
+														"$item": "answer"
+													}
 												}
-											]
+											],
+											"when": {
+												"$item": "question"
+											}
 										}
 									]
 								}
@@ -336,6 +394,10 @@
 						{
 							"value": 5,
 							"label": "Questions a little wider"
+						},
+						{
+							"value": 6,
+							"label": "Equal widths"
 						}
 					]
 				}
@@ -373,7 +435,7 @@
 		},
 		"item": {
 			"nodeId": "item",
-			"label": "Item",
+			"label": "Question and answer",
 			"styleControls": [
 				"background",
 				"border",
@@ -393,7 +455,7 @@
 		},
 		"question": {
 			"nodeId": "question",
-			"label": "Item heading",
+			"label": "Question",
 			"styleControls": [
 				"textStyle",
 				"color",
@@ -403,7 +465,7 @@
 		},
 		"answer": {
 			"nodeId": "answer",
-			"label": "Item content",
+			"label": "Answer",
 			"styleControls": [
 				"textStyle",
 				"color",
@@ -411,6 +473,15 @@
 				"paddingBlock"
 			],
 			"list": "items"
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
 		}
 	},
 	"handles": [
@@ -424,7 +495,7 @@
 				"list"
 			],
 			"of": 12,
-			"sizing": "space"
+			"sizing": "tracks"
 		}
 	],
 	"variantAxes": {
@@ -456,9 +527,204 @@
 					"label": "Questions that open"
 				},
 				"open": {
-					"label": "Answers in view"
+					"label": "All answers in columns"
+				},
+				"ledger": {
+					"label": "All answers in rows"
 				}
 			}
 		}
+	},
+	"shownWhen": {
+		"items.question": {
+			"has": [
+				"items.answer"
+			]
+		},
+		"items.answer": {
+			"has": [
+				"items.question"
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"faq",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"tone-default": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			},
+			"tone-sheet": {
+				"background": {
+					"token": "color.on-inverse"
+				},
+				"color": {
+					"token": "color.inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"faq__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"faq__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"faq__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									},
+									"tone-sheet": {
+										"color": {
+											"token": "color.inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"faq__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"faq__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead"
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"faq__list"
+						],
+						"part": "list",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"faq__item"
+								],
+								"part": "item",
+								"each": "items",
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"faq__summary"
+										],
+										"part": "summary",
+										"children": [
+											{
+												"tag": "span",
+												"classes": [
+													"faq__question"
+												],
+												"part": "question",
+												"rules": {
+													"base": {
+														"textStyle": "text.h3"
+													}
+												},
+												"text": {
+													"field": "question"
+												}
+											}
+										]
+									},
+									{
+										"tag": "div",
+										"classes": [
+											"faq__answer"
+										],
+										"part": "answer",
+										"rules": {
+											"base": {
+												"textStyle": "text.body"
+											}
+										},
+										"text": {
+											"field": "answer",
+											"rich": true
+										}
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }

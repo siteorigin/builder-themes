@@ -2,7 +2,7 @@
 	"componentId": "site.search",
 	"contractVersion": 1,
 	"name": "Site search",
-	"description": "A search box that finds pages of this site by their title and the words they show, and lists them as links with a passage of each page. Works in the exported website on any static host. Pages set to Hide from site search are never listed.",
+	"description": "Search the site by title or content. Display a short passage from each matching page or just its title.",
 	"category": "content",
 	"tags": [
 		"search",
@@ -21,12 +21,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
+			"maxLength": 80,
 			"default": "",
 			"group": "Text"
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
+			"maxLength": 144,
 			"default": "Search this site",
 			"group": "Text"
 		},
@@ -66,6 +68,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
+			"maxLength": 440,
 			"default": "Find a page by its title, or by words you remember from it.",
 			"multiline": true,
 			"group": "Text"
@@ -73,45 +76,57 @@
 		"label": {
 			"type": "string",
 			"label": "Search box label",
+			"maxLength": 150,
 			"default": "",
-			"description": "Empty: the search box label of the site’s visitor text, in the page’s language.",
+			"description": "Name the box or use the site’s search label.",
 			"group": "Search box"
 		},
 		"placeholder": {
 			"type": "string",
 			"label": "Placeholder",
 			"default": "",
-			"group": "Search box"
+			"group": "Search box",
+			"maxLength": 100
 		},
 		"buttonLabel": {
 			"type": "string",
 			"label": "Button label",
 			"default": "",
-			"description": "The words on the button that sends the search. Empty: the search button of the site’s visitor text, in the page’s language.",
-			"group": "Search box"
+			"description": "Choose a short action or use the site’s search button.",
+			"group": "Search box",
+			"maxLength": 48
 		},
 		"clearLabel": {
 			"type": "string",
 			"label": "Clear button name",
 			"default": "",
-			"description": "What screen readers call the button that empties the box once something is typed. Empty: the clear search button of the site’s visitor text, in the page’s language.",
-			"group": "Search box"
+			"description": "Name the clear button for screen readers. Leave blank for the site’s wording.",
+			"group": "Search box",
+			"maxLength": 120
 		},
 		"emptyMessage": {
 			"type": "string",
 			"label": "Message for an empty search",
+			"maxLength": 280,
 			"default": "",
 			"multiline": true,
-			"description": "Empty: the empty-search message of the site’s visitor text, in the page’s language.",
+			"description": "Shown when someone submits a blank search. Leave blank for the site’s wording.",
 			"group": "Messages"
 		},
 		"noResultsMessage": {
 			"type": "string",
 			"label": "Advice when nothing matches",
+			"maxLength": 280,
 			"default": "",
 			"multiline": true,
-			"description": "Empty: the no-results advice of the site’s visitor text, in the page’s language.",
+			"description": "Suggest another term or use the site’s advice.",
 			"group": "Messages"
+		},
+		"showExcerpts": {
+			"type": "boolean",
+			"label": "Show an excerpt from each page",
+			"default": true,
+			"group": "Results"
 		}
 	},
 	"copyFields": [
@@ -281,6 +296,15 @@
 				"minHeight"
 			]
 		},
+		"status": {
+			"nodeId": "status",
+			"label": "Search messages",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
 		"result": {
 			"nodeId": "result",
 			"label": "Result",
@@ -289,10 +313,21 @@
 				"paddingInline"
 			]
 		},
+		"resultTitle": {
+			"nodeId": "resultTitle",
+			"label": "Page title",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
 		"excerpt": {
 			"nodeId": "excerpt",
 			"label": "Result text",
 			"styleControls": [
+				"textStyle",
+				"color",
 				"maxWidth"
 			]
 		}
@@ -319,13 +354,26 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Heading beside the search"
+				},
+				"stack": {
+					"label": "Single reading column"
 				}
 			}
 		}

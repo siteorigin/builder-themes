@@ -1,3 +1,15 @@
 {
-	"outside-product-details": {}
+	"outside-product-details": {},
+	"rtl": {
+		"lang": "ar",
+		"props": {},
+		"variants": {
+			"presentation": "swatches"
+		}
+	},
+	"dropdowns": {
+		"variants": {
+			"presentation": "dropdowns"
+		}
+	}
 }

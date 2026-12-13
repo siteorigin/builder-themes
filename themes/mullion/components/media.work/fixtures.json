@@ -52,7 +52,7 @@
 			"heading": "Small Cloud, Field",
 			"image": {
 				"assetId": "@media:ac-weather-1",
-				"alt": "A cloud"
+				"alt": "A single acacia tree beneath a low cloud"
 			},
 			"width": 12,
 			"height": 12,
@@ -188,6 +188,374 @@
 					"var:wallWidth": 320,
 					"var:phoneWallWidth": 160
 				}
+			}
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"unit": "",
+			"series": "",
+			"width": 0,
+			"height": 0
+		}
+	},
+	"large-on-dark": {
+		"variants": {
+			"size": "fit",
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "Wading Birds, Low Tide",
+			"image": {
+				"assetId": "@media:ac-tide-1",
+				"alt": "Wading birds"
+			},
+			"width": 0,
+			"height": 0,
+			"series": "Tide Lines",
+			"link": {
+				"type": "none"
+			}
+		}
+	},
+	"height-only": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "Wading Birds, Low Tide",
+			"image": {
+				"assetId": "@media:ac-tide-1",
+				"alt": "Wading birds"
+			},
+			"width": 0,
+			"height": 1000,
+			"series": "Tide Lines",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		}
+	},
+	"frame-and-print": {
+		"props": {
+			"heading": "Wading Birds, Low Tide",
+			"image": {
+				"assetId": "@media:ac-tide-1",
+				"alt": "Waders in the shallows at low tide"
+			},
+			"width": 1,
+			"height": 1000,
+			"series": "Tide Lines",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		}
+	},
+	"wrong-shape": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "A",
+			"image": {
+				"assetId": "@media:ac-tide-1",
+				"alt": "Wading birds"
+			},
+			"width": 1000,
+			"height": 1,
+			"series": "Tide Lines",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		}
+	},
+	"details-link": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "Wading Birds, Low Tide",
+			"image": {
+				"assetId": "@media:ac-tide-1",
+				"alt": "Wading birds"
+			},
+			"width": 42,
+			"height": 40,
+			"series": "Tide Lines",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		},
+		"slots": {
+			"details": [
+				{
+					"kind": "link",
+					"appearance": "text",
+					"label": "Ask about a print",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/prints"
+					}
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "طيور عند الجزر",
+			"image": {
+				"assetId": "@media:ac-tide-1",
+				"alt": "طيور تخوض المياه الضحلة"
+			},
+			"width": 42,
+			"height": 40,
+			"series": "خطوط المد والجزر",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"unit": "سم"
+		}
+	},
+	"row": {
+		"props": {
+			"heading": "Wading Birds, Low Tide",
+			"image": {
+				"assetId": "@media:ac-tide-1",
+				"alt": "Wading birds"
+			},
+			"width": 42,
+			"height": 40,
+			"series": "Tide Lines",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"price": "£175"
+		},
+		"variants": {
+			"layout": "row",
+			"size": "fit"
+		}
+	},
+	"row-tall": {
+		"props": {
+			"heading": "Strata",
+			"image": {
+				"assetId": "@media:ac-tide-2",
+				"alt": "A sea cliff"
+			},
+			"width": 28,
+			"height": 60,
+			"series": "Tide Lines",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"price": "£180"
+		},
+		"variants": {
+			"layout": "row",
+			"size": "fit"
+		}
+	},
+	"row-wide": {
+		"props": {
+			"heading": "Long Shore",
+			"image": {
+				"assetId": "@media:ac-tide-3",
+				"alt": "A long shoreline"
+			},
+			"width": 90,
+			"height": 30,
+			"series": "Tide Lines",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"price": "£240"
+		},
+		"variants": {
+			"layout": "row",
+			"size": "fit"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"var:pictureShare": 4
+				}
+			}
+		}
+	},
+	"row-rtl": {
+		"lang": "ar",
+		"variants": {
+			"tone": "muted",
+			"layout": "row",
+			"size": "fit"
+		},
+		"props": {
+			"heading": "طيور عند الجزر",
+			"image": {
+				"assetId": "@media:ac-tide-1",
+				"alt": "طيور تخوض المياه الضحلة"
+			},
+			"width": 42,
+			"height": 40,
+			"series": "خطوط المد والجزر",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"unit": "سم",
+			"price": "١٢٠ جنيه"
+		}
+	},
+	"row-text": {
+		"props": {
+			"heading": "Wading Birds, Low Tide",
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"width": 42,
+			"height": 40,
+			"series": "Tide Lines",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"price": "£175"
+		},
+		"variants": {
+			"layout": "row",
+			"size": "fit"
+		}
+	},
+	"row-extra": {
+		"variants": {
+			"tone": "muted",
+			"layout": "row",
+			"size": "fit"
+		},
+		"props": {
+			"heading": "Wading Birds, Low Tide",
+			"image": {
+				"assetId": "@media:ac-tide-1",
+				"alt": "Wading birds"
+			},
+			"width": 42,
+			"height": 40,
+			"series": "Tide Lines",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"price": "Ask for the current price"
+		},
+		"slots": {
+			"details": [
+				{
+					"kind": "link",
+					"appearance": "text",
+					"label": "Ask about a print",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/prints"
+					}
+				}
+			]
+		}
+	},
+	"row-long": {
+		"props": {
+			"heading": "The Uninterrupted Shoreline Between the Harbour and the Lighthouse, Seen in November",
+			"image": {
+				"assetId": "@media:ac-tide-1",
+				"alt": "Wading birds"
+			},
+			"width": 20,
+			"height": 20,
+			"series": "Tide Lines and other shores",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"price": "Framed and unframed editions on request, plus delivery"
+		},
+		"variants": {
+			"layout": "row",
+			"size": "fit",
+			"tone": "inverse"
+		}
+	},
+	"row-scaled": {
+		"props": {
+			"heading": "Small Cloud, Field",
+			"image": {
+				"assetId": "@media:ac-weather-1",
+				"alt": "A single acacia tree beneath a low cloud"
+			},
+			"width": 12,
+			"height": 12,
+			"series": "Small Weather",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		},
+		"variants": {
+			"layout": "row"
+		}
+	},
+	"price-only": {
+		"variants": {
+			"layout": "row"
+		},
+		"props": {
+			"price": "Price on request",
+			"heading": ""
+		}
+	},
+	"price-on-wall": {
+		"props": {
+			"heading": "Wading Birds, Low Tide",
+			"image": {
+				"assetId": "@media:ac-tide-1",
+				"alt": "Wading birds"
+			},
+			"width": 42,
+			"height": 40,
+			"series": "Tide Lines",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"price": "£175"
+		}
+	},
+	"row-unlabelled": {
+		"variants": {
+			"layout": "row"
+		},
+		"props": {
+			"heading": "",
+			"image": {
+				"assetId": "@media:ac-tide-1",
+				"alt": "Wading birds"
 			}
 		}
 	}

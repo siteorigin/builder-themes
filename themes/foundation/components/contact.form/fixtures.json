@@ -260,5 +260,980 @@
         }
       }
     }
+  },
+  "empty": {
+    "props": { "eyebrow": "", "heading": "", "lead": "", "fields": [], "submitLabel": "" }
+  },
+  "no-intro": {
+    "props": { "eyebrow": "", "heading": "", "lead": "", "endpoint": "https://example.com/test" }
+  },
+  "one-item": {
+    "props": {
+      "endpoint": "https://example.com/test",
+      "fields": [
+        {
+          "id": "f-email",
+          "label": "Email address",
+          "name": "email",
+          "type": "email",
+          "required": true,
+          "placeholder": "you@example.com",
+          "hint": "We’ll send a confirmation link here."
+        }
+      ]
+    }
+  },
+  "max-items": {
+    "props": {
+      "endpoint": "https://example.com/test",
+      "fields": [
+        {
+          "id": "f-name",
+          "label": "First name",
+          "name": "name",
+          "type": "text",
+          "required": true,
+          "hint": "How should we address you?"
+        },
+        {
+          "id": "f-email",
+          "label": "Email address",
+          "name": "email",
+          "type": "email",
+          "required": true,
+          "placeholder": "you@example.com",
+          "hint": "We’ll send a confirmation link here."
+        },
+        { "id": "f-phone", "label": "Phone", "name": "phone", "type": "tel", "required": false, "hint": "Include your area code." },
+        { "id": "f-count", "label": "Number of places", "name": "count", "type": "number", "required": true },
+        {
+          "id": "f-visit",
+          "label": "Your preferred date",
+          "name": "visit",
+          "type": "date",
+          "required": true,
+          "hint": "Weekdays are best."
+        },
+        { "id": "f-time", "label": "Time", "name": "time", "type": "time", "required": true },
+        {
+          "id": "f-hours",
+          "label": "Best time for a call",
+          "name": "hours",
+          "type": "select",
+          "required": false,
+          "options": [
+            { "id": "option-1", "label": "Before work", "value": "Before work" },
+            { "id": "option-2", "label": "Lunchtime", "value": "Lunchtime" },
+            { "id": "option-3", "label": "After 6 pm", "value": "After 6 pm" }
+          ],
+          "hint": "Your local time."
+        },
+        {
+          "id": "f-help",
+          "label": "Where should we start?",
+          "name": "help",
+          "type": "choice",
+          "required": true,
+          "options": [
+            { "id": "option-1", "label": "A change to one room", "value": "A change to one room" },
+            { "id": "option-2", "label": "A larger renovation", "value": "A larger renovation" },
+            { "id": "option-3", "label": "An accessibility review", "value": "An accessibility review" }
+          ],
+          "hint": "Choose one for the first visit."
+        },
+        {
+          "id": "f-letters",
+          "label": "What do you want to read about?",
+          "name": "letters",
+          "type": "checkboxes",
+          "required": true,
+          "options": [
+            { "id": "option-1", "label": "Notes on materials", "value": "Notes on materials" },
+            { "id": "option-2", "label": "Course dates and open days", "value": "Course dates and open days" },
+            { "id": "option-3", "label": "Behind the scenes at the workshop", "value": "Behind the scenes at the workshop" }
+          ],
+          "hint": "You can choose more than one."
+        },
+        {
+          "id": "f-about",
+          "label": "What would make the room easier to use?",
+          "name": "about",
+          "type": "textarea",
+          "required": true,
+          "hint": "A sentence or two is fine."
+        },
+        {
+          "id": "f-plan",
+          "label": "Upload a drawing or a photo of the room",
+          "name": "plan",
+          "type": "file",
+          "required": false,
+          "accept": ".pdf,image/*",
+          "hint": "Choose one PDF or image. A sketch is fine."
+        },
+        {
+          "id": "f-ok",
+          "label": "I would like a copy by email.",
+          "name": "ok",
+          "type": "checkbox",
+          "required": false,
+          "hint": "Sent to the address you gave above."
+        }
+      ],
+      "privacyNotice": [
+        {
+          "type": "p",
+          "spans": [
+            { "text": "We use these details to reply to your message. Read our " },
+            { "text": "privacy policy", "link": { "type": "url", "target": "https://example.com/privacy" } },
+            { "text": "." }
+          ]
+        }
+      ],
+      "heading": "Plan your first workshop",
+      "lead": "Tell us about the room and who will be using it.",
+      "submitLabel": "Request a place"
+    },
+    "variants": { "tone": "muted" }
+  },
+  "privacy-notice": {
+    "props": {
+      "endpoint": "https://example.com/test",
+      "privacyNotice": [
+        {
+          "type": "p",
+          "spans": [
+            { "text": "We use these details to reply to your message. Read our " },
+            { "text": "privacy policy", "link": { "type": "url", "target": "https://example.com/privacy" } },
+            { "text": "." }
+          ]
+        }
+      ]
+    }
+  },
+  "inverse-privacy": {
+    "props": {
+      "endpoint": "https://example.com/test",
+      "privacyNotice": [
+        {
+          "type": "p",
+          "spans": [
+            { "text": "We use these details to reply to your message. Read our " },
+            { "text": "privacy policy", "link": { "type": "url", "target": "https://example.com/privacy" } },
+            { "text": "." }
+          ]
+        }
+      ],
+      "headingLevel": "h1"
+    },
+    "variants": { "tone": "inverse" }
+  },
+  "long-labels": {
+    "props": {
+      "endpoint": "https://example.com/test",
+      "fields": [
+        {
+          "id": "f-name",
+          "label": "First and last name of the person we should contact about this project",
+          "name": "name",
+          "type": "text",
+          "required": true,
+          "hint": "Add a title here if you like."
+        },
+        {
+          "id": "f-email",
+          "label": "Your preferred email address for delivery of the completed plans",
+          "name": "email",
+          "type": "email",
+          "required": true,
+          "hint": "We use this to confirm your booking, too."
+        },
+        {
+          "id": "f-ok",
+          "label": "Please send me the next set of workshop dates, including classes that run over two Saturdays",
+          "name": "ok",
+          "type": "checkbox",
+          "required": false
+        }
+      ],
+      "submitLabel": "Please send me the next set of workshop dates, including classes that run over two Saturdays"
+    },
+    "variants": { "tone": "muted" }
+  },
+  "long-button": {
+    "props": {
+      "endpoint": "https://example.com/test",
+      "submitLabel": "Please send me the next set of workshop dates, including classes that run over two Saturdays.",
+      "successMessage": "Thank you for signing up. We have sent a confirmation link to the address you gave us. Please follow it to finish signing up.",
+      "errorMessage": "We could not send this. Your answers are still here. Check your connection and try again."
+    }
+  },
+  "choices-and-files": {
+    "props": {
+      "endpoint": "https://example.com/test",
+      "fields": [
+        {
+          "id": "f-email",
+          "label": "Email address",
+          "name": "email",
+          "type": "email",
+          "required": true,
+          "placeholder": "you@example.com",
+          "hint": "We’ll send a confirmation link here."
+        },
+        {
+          "id": "f-help",
+          "label": "Where should we start?",
+          "name": "help",
+          "type": "choice",
+          "required": true,
+          "options": [
+            { "id": "option-1", "label": "A change to one room", "value": "A change to one room" },
+            { "id": "option-2", "label": "A larger renovation", "value": "A larger renovation" },
+            { "id": "option-3", "label": "An accessibility review", "value": "An accessibility review" }
+          ],
+          "hint": "Choose one for the first visit."
+        },
+        {
+          "id": "f-hours",
+          "label": "Best time for a call",
+          "name": "hours",
+          "type": "select",
+          "required": false,
+          "options": [
+            { "id": "option-1", "label": "Before work", "value": "Before work" },
+            { "id": "option-2", "label": "Lunchtime", "value": "Lunchtime" },
+            { "id": "option-3", "label": "After 6 pm", "value": "After 6 pm" }
+          ],
+          "hint": "Your local time."
+        },
+        {
+          "id": "f-letters",
+          "label": "What do you want to read about?",
+          "name": "letters",
+          "type": "checkboxes",
+          "required": true,
+          "options": [
+            { "id": "option-1", "label": "Notes on materials", "value": "Notes on materials" },
+            { "id": "option-2", "label": "Course dates and open days", "value": "Course dates and open days" },
+            { "id": "option-3", "label": "Behind the scenes at the workshop", "value": "Behind the scenes at the workshop" }
+          ],
+          "hint": "You can choose more than one."
+        },
+        {
+          "id": "f-plan",
+          "label": "Upload a drawing or a photo of the room",
+          "name": "plan",
+          "type": "file",
+          "required": false,
+          "accept": ".pdf,image/*",
+          "hint": "Choose one PDF or image. A sketch is fine."
+        },
+        {
+          "id": "f-ok",
+          "label": "I would like a copy by email.",
+          "name": "ok",
+          "type": "checkbox",
+          "required": false,
+          "hint": "Sent to the address you gave above."
+        }
+      ],
+      "privacyNotice": [
+        {
+          "type": "p",
+          "spans": [
+            { "text": "We use these details to reply to your message. Read our " },
+            { "text": "privacy policy", "link": { "type": "url", "target": "https://example.com/privacy" } },
+            { "text": "." }
+          ]
+        }
+      ]
+    },
+    "variants": { "tone": "inverse" }
+  },
+  "choice-without-options": {
+    "props": {
+      "endpoint": "https://example.com/test",
+      "fields": [ { "id": "f-size", "label": "Choose a size", "name": "size", "type": "select", "required": true, "options": [] } ]
+    }
+  },
+  "file-only": {
+    "props": {
+      "endpoint": "https://example.com/test",
+      "fields": [
+        {
+          "id": "f-plan",
+          "label": "Upload a drawing or a photo of the room",
+          "name": "plan",
+          "type": "file",
+          "required": false,
+          "accept": ".pdf,image/*",
+          "hint": "Choose one PDF or image. A sketch is fine."
+        }
+      ]
+    }
+  },
+  "hidden-source": {
+    "props": {
+      "endpoint": "https://example.com/test",
+      "fields": [
+        { "id": "f-source", "label": "", "name": "source", "type": "hidden", "required": false, "value": "roof-terrace" },
+        {
+          "id": "f-email",
+          "label": "Email address",
+          "name": "email",
+          "type": "email",
+          "required": true,
+          "placeholder": "you@example.com",
+          "hint": "We’ll send a confirmation link here."
+        }
+      ]
+    }
+  },
+  "duplicate-names": {
+    "props": {
+      "endpoint": "https://example.com/test",
+      "fields": [
+        {
+          "id": "f-name",
+          "label": "First name",
+          "name": "name",
+          "type": "text",
+          "required": true,
+          "hint": "How should we address you?"
+        },
+        {
+          "id": "f-second",
+          "label": "Family name",
+          "name": "name",
+          "type": "text",
+          "required": true,
+          "hint": "How should we address you?"
+        }
+      ]
+    }
+  },
+  "blank-labels": {
+    "lang": "ar",
+    "props": {
+      "endpoint": "https://example.com/test",
+      "fields": [
+        { "id": "f-name", "label": "", "name": "name", "type": "text", "required": true },
+        { "id": "f-address", "label": "  ", "name": "address", "type": "email", "required": true },
+        { "id": "f-hour", "label": "", "name": "hour", "type": "time", "required": true },
+        { "id": "f-info", "label": "", "name": "info", "type": "url", "required": true },
+        { "id": "f-file", "label": "", "name": "file", "type": "file", "required": true },
+        { "id": "f-qty", "label": "", "name": "qty", "type": "number", "required": true },
+        { "id": "f-call", "label": "", "name": "call", "type": "tel", "required": true },
+        { "id": "f-date", "label": "", "name": "date", "type": "date", "required": true },
+        {
+          "id": "f-area",
+          "label": "",
+          "name": "area",
+          "type": "select",
+          "required": true,
+          "options": [
+            { "id": "option-1", "label": "A change to one room", "value": "A change to one room" },
+            { "id": "option-2", "label": "A larger renovation", "value": "A larger renovation" },
+            { "id": "option-3", "label": "An accessibility review", "value": "An accessibility review" }
+          ]
+        },
+        { "id": "f-message", "label": "", "name": "message", "type": "textarea", "required": true }
+      ],
+      "submitLabel": "  ",
+      "heading": " ",
+      "eyebrow": " ",
+      "lead": " "
+    }
+  },
+  "consent-without-label": {
+    "props": {
+      "endpoint": "https://example.com/test",
+      "fields": [
+        {
+          "id": "f-email",
+          "label": "Email address",
+          "name": "email",
+          "type": "email",
+          "required": true,
+          "placeholder": "you@example.com",
+          "hint": "We’ll send a confirmation link here."
+        },
+        { "id": "f-approval", "label": "  ", "name": "approval", "type": "checkbox", "required": true }
+      ]
+    }
+  },
+  "required-group": {
+    "props": {
+      "endpoint": "https://example.com/test",
+      "fields": [
+        {
+          "id": "f-letters",
+          "label": "What do you want to read about?",
+          "name": "letters",
+          "type": "checkboxes",
+          "required": true,
+          "options": [
+            { "id": "option-1", "label": "Notes on materials", "value": "Notes on materials" },
+            { "id": "option-2", "label": "Course dates and open days", "value": "Course dates and open days" },
+            { "id": "option-3", "label": "Behind the scenes at the workshop", "value": "Behind the scenes at the workshop" }
+          ],
+          "hint": "You can choose more than one."
+        }
+      ]
+    }
+  },
+  "radio-only": {
+    "props": {
+      "endpoint": "https://example.com/test",
+      "fields": [
+        {
+          "id": "f-help",
+          "label": "Where should we start?",
+          "name": "help",
+          "type": "choice",
+          "required": true,
+          "options": [
+            { "id": "option-1", "label": "A change to one room", "value": "A change to one room" },
+            { "id": "option-2", "label": "A larger renovation", "value": "A larger renovation" },
+            { "id": "option-3", "label": "An accessibility review", "value": "An accessibility review" }
+          ],
+          "hint": "Choose one for the first visit."
+        }
+      ]
+    }
+  },
+  "url-and-dates": {
+    "props": {
+      "endpoint": "https://example.com/test",
+      "fields": [
+        { "id": "f-source", "label": "", "name": "source", "type": "hidden", "required": false, "value": "roof-terrace" },
+        {
+          "id": "f-visit",
+          "label": "Your preferred date",
+          "name": "visit",
+          "type": "date",
+          "required": true,
+          "hint": "Weekdays are best."
+        },
+        { "id": "f-time", "label": "Time", "name": "time", "type": "time", "required": true },
+        {
+          "id": "f-web",
+          "label": "A link to a reference, if you have one",
+          "name": "web",
+          "type": "url",
+          "required": false,
+          "placeholder": "https://",
+          "hint": "A picture or a page is fine."
+        }
+      ]
+    }
+  },
+  "unbroken": {
+    "props": {
+      "endpoint": "https://example.com/test",
+      "fields": [
+        {
+          "id": "f-name",
+          "label": "InteriorDesignOpenStudioEnquiriesAndReservations",
+          "name": "name",
+          "type": "text",
+          "required": true,
+          "hint": "design-and-enquiries-in-our-studio@example.com"
+        }
+      ],
+      "submitLabel": "InteriorDesignOpenStudioEnquiriesAndReservations"
+    }
+  },
+  "netlify": {
+    "props": {
+      "provider": "netlify",
+      "formName": "studio-visits",
+      "fields": [
+        {
+          "id": "f-name",
+          "label": "First name",
+          "name": "name",
+          "type": "text",
+          "required": true,
+          "hint": "How should we address you?"
+        },
+        {
+          "id": "f-email",
+          "label": "Email address",
+          "name": "email",
+          "type": "email",
+          "required": true,
+          "placeholder": "you@example.com",
+          "hint": "We’ll send a confirmation link here."
+        },
+        {
+          "id": "f-letters",
+          "label": "What do you want to read about?",
+          "name": "letters",
+          "type": "checkboxes",
+          "required": true,
+          "options": [
+            { "id": "option-1", "label": "Notes on materials", "value": "Notes on materials" },
+            { "id": "option-2", "label": "Course dates and open days", "value": "Course dates and open days" },
+            { "id": "option-3", "label": "Behind the scenes at the workshop", "value": "Behind the scenes at the workshop" }
+          ],
+          "hint": "You can choose more than one."
+        },
+        { "id": "f-source", "label": "", "name": "source", "type": "hidden", "required": false, "value": "roof-terrace" }
+      ],
+      "privacyNotice": [
+        {
+          "type": "p",
+          "spans": [
+            { "text": "We use these details to reply to your message. Read our " },
+            { "text": "privacy policy", "link": { "type": "url", "target": "https://example.com/privacy" } },
+            { "text": "." }
+          ]
+        }
+      ],
+      "successMessage": "We have your request. Thank you."
+    }
+  },
+  "rtl-privacy": {
+    "lang": "ar",
+    "props": {
+      "endpoint": "https://example.com/test",
+      "fields": [
+        {
+          "id": "f-email",
+          "label": "البريد الإلكتروني",
+          "name": "email",
+          "type": "email",
+          "required": true,
+          "hint": "سنرسل لك رسالة تأكيد."
+        },
+        { "id": "f-news", "label": "أرغب في تلقي الأخبار.", "name": "news", "type": "checkbox", "required": false }
+      ],
+      "eyebrow": "الاستوديو",
+      "heading": "تواصل معنا",
+      "lead": "",
+      "submitLabel": "إرسال",
+      "privacyNotice": [
+        {
+          "type": "p",
+          "spans": [
+            { "text": "نستخدم البريد الإلكتروني للرد على الرسائل فقط. اقرأ " },
+            { "text": "سياسة الخصوصية", "link": { "type": "url", "target": "https://example.com/privacy" } },
+            { "text": "." }
+          ]
+        }
+      ]
+    },
+    "variants": { "tone": "inverse" }
+  },
+  "narrow": {
+    "props": {
+      "endpoint": "https://example.com/test",
+      "fields": [
+        {
+          "id": "f-name",
+          "label": "First name",
+          "name": "name",
+          "type": "text",
+          "required": true,
+          "hint": "How should we address you?"
+        },
+        {
+          "id": "f-email",
+          "label": "Email address",
+          "name": "email",
+          "type": "email",
+          "required": true,
+          "placeholder": "you@example.com",
+          "hint": "We’ll send a confirmation link here."
+        },
+        {
+          "id": "f-visit",
+          "label": "Your preferred date",
+          "name": "visit",
+          "type": "date",
+          "required": true,
+          "hint": "Weekdays are best."
+        },
+        { "id": "f-time", "label": "Time", "name": "time", "type": "time", "required": true },
+        {
+          "id": "f-hours",
+          "label": "Best time for a call",
+          "name": "hours",
+          "type": "select",
+          "required": false,
+          "options": [
+            { "id": "option-1", "label": "Before work", "value": "Before work" },
+            { "id": "option-2", "label": "Lunchtime", "value": "Lunchtime" },
+            { "id": "option-3", "label": "After 6 pm", "value": "After 6 pm" }
+          ],
+          "hint": "Your local time."
+        }
+      ]
+    },
+    "overrides": { "container": { "base": { "maxWidth": "24rem" } } }
+  },
+  "missing-choice-image": {
+    "props": {
+      "endpoint": "https://example.com/test",
+      "fields": [
+        {
+          "id": "f-help",
+          "label": "Where should we start?",
+          "name": "help",
+          "type": "choice",
+          "required": true,
+          "options": [
+            { "id": "option-1", "label": "A change to one room", "value": "A change to one room" },
+            { "id": "option-2", "label": "A larger renovation", "value": "A larger renovation" },
+            { "id": "option-3", "label": "An accessibility review", "value": "An accessibility review" }
+          ],
+          "hint": "Choose one for the first visit.",
+          "choiceImage": { "assetId": null, "alt": "" }
+        }
+      ]
+    }
+  },
+  "two-pictures": {
+    "props": {
+      "endpoint": "https://example.com/test",
+      "fields": [
+        {
+          "id": "f-letters",
+          "label": "What do you want to read about?",
+          "name": "letters",
+          "type": "checkboxes",
+          "required": true,
+          "options": [
+            { "id": "option-1", "label": "Daylight", "value": "Daylight" },
+            { "id": "option-2", "label": "Lamplight", "value": "Lamplight" }
+          ],
+          "hint": "You can choose more than one.",
+          "choiceImage": {
+            "assetId": "@media:hours",
+            "alt": "One green dining room in four strips: at dawn, at noon, in late sun and after dark under a lamp"
+          }
+        }
+      ]
+    },
+    "variants": { "tone": "inverse" }
+  },
+  "rtl-picture-choices": {
+    "lang": "ar",
+    "props": {
+      "endpoint": "https://example.com/test",
+      "fields": [
+        {
+          "id": "f-hour",
+          "label": "متى تفضل زيارة المنزل؟",
+          "name": "hour",
+          "type": "choice",
+          "required": true,
+          "options": [
+            { "id": "option-1", "label": "الصباح", "value": "الصباح" },
+            { "id": "option-2", "label": "الظهر", "value": "الظهر" },
+            { "id": "option-3", "label": "المساء", "value": "المساء" }
+          ],
+          "choiceImage": { "assetId": "@media:hours", "alt": "غرفة طعام في أوقات مختلفة من النهار" }
+        }
+      ],
+      "heading": "التخطيط للزيارة",
+      "lead": "",
+      "eyebrow": "",
+      "submitLabel": "إرسال"
+    }
+  },
+  "stacked": {
+    "props": {
+      "endpoint": "https://example.com/test",
+      "privacyNotice": [
+        {
+          "type": "p",
+          "spans": [
+            { "text": "We use these details to reply to your message. Read our " },
+            { "text": "privacy policy", "link": { "type": "url", "target": "https://example.com/privacy" } },
+            { "text": "." }
+          ]
+        }
+      ],
+      "messageRows": 2,
+      "pairFields": false
+    },
+    "variants": { "layout": "stacked", "tone": "muted" }
+  },
+  "centered": {
+    "props": {
+      "endpoint": "https://example.com/test",
+      "privacyNotice": [
+        {
+          "type": "p",
+          "spans": [
+            { "text": "We use these details to reply to your message. Read our " },
+            { "text": "privacy policy", "link": { "type": "url", "target": "https://example.com/privacy" } },
+            { "text": "." }
+          ]
+        }
+      ],
+      "fieldStyle": "underline"
+    },
+    "variants": { "layout": "centered" }
+  },
+  "centered-inverse": {
+    "props": {
+      "endpoint": "https://example.com/test",
+      "fields": [
+        {
+          "id": "f-email",
+          "label": "Email address",
+          "name": "email",
+          "type": "email",
+          "required": true,
+          "placeholder": "you@example.com",
+          "hint": "We’ll send a confirmation link here."
+        },
+        {
+          "id": "f-help",
+          "label": "Where should we start?",
+          "name": "help",
+          "type": "choice",
+          "required": true,
+          "options": [
+            { "id": "option-1", "label": "A change to one room", "value": "A change to one room" },
+            { "id": "option-2", "label": "A larger renovation", "value": "A larger renovation" },
+            { "id": "option-3", "label": "An accessibility review", "value": "An accessibility review" }
+          ],
+          "hint": "Choose one for the first visit."
+        },
+        {
+          "id": "f-hours",
+          "label": "Best time for a call",
+          "name": "hours",
+          "type": "select",
+          "required": false,
+          "options": [
+            { "id": "option-1", "label": "Before work", "value": "Before work" },
+            { "id": "option-2", "label": "Lunchtime", "value": "Lunchtime" },
+            { "id": "option-3", "label": "After 6 pm", "value": "After 6 pm" }
+          ],
+          "hint": "Your local time."
+        },
+        {
+          "id": "f-letters",
+          "label": "What do you want to read about?",
+          "name": "letters",
+          "type": "checkboxes",
+          "required": true,
+          "options": [
+            { "id": "option-1", "label": "Notes on materials", "value": "Notes on materials" },
+            { "id": "option-2", "label": "Course dates and open days", "value": "Course dates and open days" },
+            { "id": "option-3", "label": "Behind the scenes at the workshop", "value": "Behind the scenes at the workshop" }
+          ],
+          "hint": "You can choose more than one."
+        },
+        {
+          "id": "f-plan",
+          "label": "Upload a drawing or a photo of the room",
+          "name": "plan",
+          "type": "file",
+          "required": false,
+          "accept": ".pdf,image/*",
+          "hint": "Choose one PDF or image. A sketch is fine."
+        },
+        {
+          "id": "f-ok",
+          "label": "I would like a copy by email.",
+          "name": "ok",
+          "type": "checkbox",
+          "required": false,
+          "hint": "Sent to the address you gave above."
+        }
+      ],
+      "privacyNotice": [
+        {
+          "type": "p",
+          "spans": [
+            { "text": "We use these details to reply to your message. Read our " },
+            { "text": "privacy policy", "link": { "type": "url", "target": "https://example.com/privacy" } },
+            { "text": "." }
+          ]
+        }
+      ],
+      "fieldStyle": "underline",
+      "buttonAlign": "fill"
+    },
+    "variants": { "layout": "centered", "tone": "inverse" }
+  },
+  "paired": {
+    "props": {
+      "endpoint": "https://formspree.io/f/example",
+      "fields": [
+        { "id": "item-1", "label": "Name", "name": "name", "type": "text", "required": true, "placeholder": "" },
+        { "id": "item-2", "label": "Email", "name": "email", "type": "email", "required": true, "placeholder": "" }
+      ]
+    },
+    "variants": { "layout": "stacked" }
+  },
+  "single-column": {
+    "props": {
+      "endpoint": "https://formspree.io/f/example",
+      "fields": [
+        { "id": "item-1", "label": "Name", "name": "name", "type": "text", "required": true, "placeholder": "" },
+        { "id": "item-2", "label": "Email", "name": "email", "type": "email", "required": true, "placeholder": "" },
+        { "id": "item-3", "label": "Phone", "name": "phone", "type": "tel", "required": false, "placeholder": "" },
+        { "id": "item-4", "label": "Message", "name": "message", "type": "textarea", "required": true, "placeholder": "" }
+      ],
+      "buttonAlign": "end",
+      "messageRows": 12,
+      "pairFields": false
+    }
+  },
+  "underline": {
+    "props": { "endpoint": "https://formspree.io/f/example", "fieldStyle": "underline" },
+    "variants": { "tone": "inverse" }
+  },
+  "rtl-stack": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "تواصل معنا",
+      "heading": "أرسل لنا رسالة",
+      "lead": "أخبرنا قليلًا عمّا تحتاجه وسنرد عليك خلال يومي عمل.",
+      "endpoint": "https://formspree.io/f/example",
+      "fields": [
+        { "label": "الاسم", "name": "name", "type": "text", "required": true, "placeholder": "" },
+        { "label": "البريد الإلكتروني", "name": "email", "type": "email", "required": true, "placeholder": "name@example.com" },
+        { "label": "الهاتف", "name": "phone", "type": "tel", "required": false, "placeholder": "" },
+        {
+          "label": "كيف تفضّل أن نتواصل معك؟",
+          "name": "contact-method",
+          "type": "choice",
+          "required": true,
+          "placeholder": "",
+          "options": [
+            { "id": "r1", "label": "بالبريد الإلكتروني", "value": "email" },
+            { "id": "r2", "label": "بمكالمة هاتفية في المساء", "value": "phone" }
+          ]
+        },
+        { "label": "الرسالة", "name": "message", "type": "textarea", "required": true, "placeholder": "" },
+        {
+          "label": "أوافق على أن يحتفظ الاستوديو ببياناتي للرد على رسالتي فقط",
+          "name": "consent",
+          "type": "checkbox",
+          "required": true,
+          "placeholder": ""
+        }
+      ],
+      "submitLabel": "إرسال الرسالة",
+      "buttonAlign": "end",
+      "fieldStyle": "underline"
+    },
+    "variants": { "layout": "stacked" }
+  },
+  "wide-button": {
+    "props": { "endpoint": "https://formspree.io/f/example", "buttonAlign": "fill" },
+    "variants": { "tone": "muted" }
+  },
+  "privacy-style": {
+    "props": {
+      "endpoint": "https://example.com/test",
+      "privacyNotice": [
+        {
+          "type": "p",
+          "spans": [
+            { "text": "We use these details to reply to your message. Read our " },
+            { "text": "privacy policy", "link": { "type": "url", "target": "https://example.com/privacy" } },
+            { "text": "." }
+          ]
+        }
+      ]
+    },
+    "overrides": { "privacy": { "base": { "maxWidth": "24em" } } }
+  },
+  "form-first": {
+    "props": {
+      "endpoint": "https://example.com/test",
+      "privacyNotice": [
+        {
+          "type": "p",
+          "spans": [
+            { "text": "We use these details to reply to your message. Read our " },
+            { "text": "privacy policy", "link": { "type": "url", "target": "https://example.com/privacy" } },
+            { "text": "." }
+          ]
+        }
+      ]
+    },
+    "variants": { "layout": "form-first" }
+  },
+  "form-first-rtl": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "تواصل معنا",
+      "heading": "أرسل لنا رسالة",
+      "lead": "أخبرنا قليلًا عمّا تحتاجه وسنرد عليك خلال يومي عمل.",
+      "endpoint": "https://formspree.io/f/example",
+      "fields": [
+        { "label": "الاسم", "name": "name", "type": "text", "required": true, "placeholder": "" },
+        { "label": "البريد الإلكتروني", "name": "email", "type": "email", "required": true, "placeholder": "name@example.com" },
+        { "label": "الهاتف", "name": "phone", "type": "tel", "required": false, "placeholder": "" },
+        {
+          "label": "كيف تفضّل أن نتواصل معك؟",
+          "name": "contact-method",
+          "type": "choice",
+          "required": true,
+          "placeholder": "",
+          "options": [
+            { "id": "r1", "label": "بالبريد الإلكتروني", "value": "email" },
+            { "id": "r2", "label": "بمكالمة هاتفية في المساء", "value": "phone" }
+          ]
+        },
+        { "label": "الرسالة", "name": "message", "type": "textarea", "required": true, "placeholder": "" },
+        {
+          "label": "أوافق على أن يحتفظ الاستوديو ببياناتي للرد على رسالتي فقط",
+          "name": "consent",
+          "type": "checkbox",
+          "required": true,
+          "placeholder": ""
+        }
+      ],
+      "submitLabel": "إرسال الرسالة",
+      "messageRows": 3
+    },
+    "variants": { "layout": "form-first", "tone": "inverse" }
+  },
+  "form-first-no-intro": {
+    "props": { "eyebrow": "", "heading": "", "lead": "", "endpoint": "https://example.com/test" },
+    "variants": { "layout": "form-first" }
+  },
+  "wide": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "fields": [
+        {
+          "label": "When would you like us to see the room?",
+          "name": "hour",
+          "type": "choice",
+          "choiceImage": { "assetId": "@media:hours", "alt": "A dining room from first light to after dark" },
+          "options": [
+            { "id": "dawn", "label": "First light through the upstairs window", "value": "First light" },
+            { "id": "noon", "label": "Midday in the kitchen", "value": "Midday" },
+            { "id": "four", "label": "Late afternoon after everyone gets home", "value": "Late afternoon" },
+            { "id": "dark", "label": "After dark with just the table lamp on", "value": "After dark" }
+          ],
+          "hint": "We’ll come to your home at the hour you choose."
+        },
+        { "label": "Your name", "name": "name", "type": "text", "required": true },
+        { "label": "The email address where we can reach you about the visit", "name": "email", "type": "email", "required": true }
+      ],
+      "buttonAlign": "center",
+      "fieldStyle": "underline"
+    },
+    "variants": { "layout": "wide" }
+  },
+  "start-button": {
+    "props": { "buttonAlign": "start" },
+    "variants": { "layout": "centered" }
   }
 }

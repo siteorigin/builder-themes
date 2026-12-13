@@ -60,5 +60,187 @@
 		"variants": {
 			"tone": "muted"
 		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"url": "",
+			"title": "",
+			"caption": ""
+		}
+	},
+	"standard": {
+		"props": {
+			"title": "Choose a time",
+			"url": "https://example.com/book",
+			"caption": "If a time does not suit, phone us for a later appointment.",
+			"heading": "Book a class",
+			"lead": "Choose a day and a teacher. We’ll send a note with the door code.",
+			"size": "4:3"
+		}
+	},
+	"square-booking": {
+		"props": {
+			"title": "Choose a time",
+			"url": "https://example.com/book",
+			"caption": "If a time does not suit, phone us for a later appointment.",
+			"heading": "Book a class",
+			"lead": "Choose a day and a teacher. We’ll send a note with the door code.",
+			"size": "1:1"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"short-frame": {
+		"props": {
+			"title": "Choose a time",
+			"url": "https://example.com/book",
+			"caption": "If a time does not suit, phone us for a later appointment.",
+			"heading": "Book a class",
+			"lead": "Choose a day and a teacher. We’ll send a note with the door code.",
+			"size": "fixed",
+			"height": 100
+		}
+	},
+	"maximum-height": {
+		"props": {
+			"title": "Choose a time",
+			"url": "https://example.com/book",
+			"caption": "If a time does not suit, phone us for a later appointment.",
+			"heading": "Book a class",
+			"lead": "Choose a day and a teacher. We’ll send a note with the door code.",
+			"size": "fixed",
+			"height": 1600
+		}
+	},
+	"invalid": {
+		"props": {
+			"title": "Book now",
+			"url": "not an address",
+			"caption": "This should stay hidden."
+		}
+	},
+	"automatic": {
+		"props": {
+			"title": "Choose a time",
+			"url": "https://example.com/book",
+			"caption": "If a time does not suit, phone us for a later appointment.",
+			"heading": "Book a class",
+			"lead": "Choose a day and a teacher. We’ll send a note with the door code.",
+			"clickToLoad": false
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"rtl": {
+		"props": {
+			"title": "احجز موعدًا",
+			"url": "https://example.com/book",
+			"caption": "يمكنك أيضًا حجز موعد عبر الهاتف.",
+			"heading": "أوقات الدروس"
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"lang": "ar"
+	},
+	"narrow": {
+		"props": {
+			"title": "Select a class with one of the teachers who run our weekly evening courses in the town centre",
+			"url": "https://example.com/book",
+			"caption": "If a time does not suit, phone us for a later appointment.",
+			"heading": "Book a class",
+			"lead": "Choose a day and a teacher. We’ll send a note with the door code.",
+			"size": "fixed",
+			"height": 100
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "17rem"
+				}
+			}
+		}
+	},
+	"booking": {
+		"props": {
+			"title": "Choose a time",
+			"url": "https://example.com/book",
+			"caption": "If a time does not suit, phone us for a later appointment.",
+			"heading": "Book a class",
+			"lead": "Choose a day and a teacher. We’ll send a note with the door code.",
+			"eyebrow": "Reserve a mat",
+			"size": "fixed",
+			"height": 640
+		},
+		"variants": {
+			"tone": "opening"
+		}
+	},
+	"title-only": {
+		"props": {
+			"headingLevel": "h1",
+			"heading": "Book an appointment",
+			"url": ""
+		}
+	},
+	"column": {
+		"props": {
+			"title": "Choose a time",
+			"url": "https://example.com/book",
+			"caption": "If a time does not suit, phone us for a later appointment.",
+			"heading": "Book a class",
+			"lead": "Choose a day and a teacher. We’ll send a note with the door code."
+		},
+		"variants": {
+			"layout": "column"
+		}
+	},
+	"wide": {
+		"props": {
+			"title": "Choose a time",
+			"url": "https://example.com/book",
+			"caption": "If a time does not suit, phone us for a later appointment.",
+			"heading": "Book a class",
+			"lead": "Choose a day and a teacher. We’ll send a note with the door code."
+		},
+		"variants": {
+			"layout": "wide",
+			"tone": "opening"
+		}
+	},
+	"wide-words": {
+		"props": {
+			"title": "Choose a time",
+			"url": "https://example.com/book",
+			"caption": "If a time does not suit, phone us for a later appointment.",
+			"heading": "Book a class",
+			"lead": "Choose a day and a teacher. We’ll send a note with the door code."
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
+		}
+	},
+	"long-name": {
+		"props": {
+			"title": "The complete calendar for our classes and private lessons for the coming month, including weekend workshops and day passes",
+			"url": "https://example.com/book",
+			"caption": "If a time does not suit, phone us for a later appointment.",
+			"heading": "Book a class",
+			"lead": "Choose a day and a teacher. We’ll send a note with the door code.",
+			"size": "16:9",
+			"height": 100
+		}
 	}
 }

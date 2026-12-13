@@ -16,6 +16,9 @@
 		area = '54 m²',
 		plans = [],
 		details = [],
+		planLabel = 'Plan',
+		openPlans = true,
+		showDownloads = true,
 		planNote = 'Plans are illustrative, not to scale, and may change.',
 		downloadLabel = 'Download plan',
 		status = 'Under construction',
@@ -24,12 +27,19 @@
 		priceNote = '',
 		actionLabel = '',
 		actionLink = null,
+		secondaryLabel = '',
+		secondaryLink = null,
 		note = '',
 		images = [],
 		body = [],
 		facts = [],
 		items = [],
+		openPhotos = true,
+		fitPhotos = false,
+		variant_layout = 'detail',
+		variant_tone = 'default',
 		so_text,
+		so_editing,
 		so_eager = false,
 		so_o,
 		so_oi,
@@ -45,19 +55,25 @@
 	const level = $derived(has(heading) ? `h${Math.min(6, Number(headingLevel.slice(1)) + 1)}` : headingLevel);
 	const title = $derived(has(heading) || has(kind) || has(area));
 	const pictures = $derived((images ?? []).filter((item) => has(item.image)));
+	const sheet = $derived(variant_layout === 'sheet');
+	const downloads = $derived(showDownloads && has(downloadLabel));
 	const drawings = $derived((plans ?? []).filter((plan) => has(plan.image)));
+	const key = $derived(drawings.length && (has(planNote) || (downloads && drawings.length === 1)));
 	const factList = $derived((facts ?? []).filter((fact) => has(fact.label) && has(fact.value)));
 	const groupOf = (item) => item.group?.trim() || '';
 	const groups = $derived([...new Set((items ?? []).filter((item) => has(item.title)).map(groupOf))]);
 	const copy = $derived(has(body) || drawings.some((plan) => has(plan.caption)) || factList.length || groups.length);
-	const action = $derived(has(actionLabel) && has(actionLink));
+	const primary = $derived(has(actionLabel) && (has(actionLink) || so_editing));
+	const secondary = $derived(has(secondaryLabel) && (has(secondaryLink) || so_editing));
+	const action = $derived(primary || secondary);
 	const offer = $derived(has(status) || has(price) || action);
+	const CLOSED = /^(?:(?:sold|withdrawn|fully booked|unavailable|not available|no availability)\b|let$)/i;
+	const PENDING = /^(?:(?:under offer|sold subject to contract|sold stc|sstc|let agreed)\b|(?:reserved|pending)$)/i;
+	const OPEN = /^(available|for sale|to let)$/i;
 	const availability = $derived.by(() => {
-		if (statusKind !== 'auto') return statusKind;
+		if (['open', 'pending', 'closed', 'stage'].includes(statusKind)) return statusKind;
 		const words = String(status ?? '').trim();
-		if (/^(under offer|sold subject to contract|sold stc|sstc|reserved)\b/i.test(words)) return 'pending';
-		if (/^(sold|withdrawn|unavailable|not available|no availability)\b/i.test(words)) return 'closed';
-		return /^(available|for sale)$/i.test(words) ? 'open' : 'stage';
+		return PENDING.test(words) ? 'pending' : CLOSED.test(words) ? 'closed' : OPEN.test(words) ? 'open' : 'stage';
 	});
 
 	// Plan numbers count even empty rows. Removing a picture must never move its detail to another drawing.
@@ -68,12 +84,19 @@
 	let chosen = $state({});
 	const tabId = (detail) => `${uid}-tab-${itemKey(detail.id)}`;
 	const panelId = (detail) => `${uid}-panel-${itemKey(detail.id)}`;
-	const planName = (plan, index) => has(plan.label) ? plan.label : `Plan ${index + 1}`;
+	const planName = (plan, index) => has(plan.label) ? plan.label : `${has(planLabel) ? planLabel : 'Plan'} ${index + 1}`;
 	const download = (src) => ({ href: src, download: src.split(/[?#]/)[0].split('/').pop() });
 </script>
 
-{#if title || drawings.length || offer || pictures.length || copy}
-	<section class={['unit', 'so-section', 'unit--tone-default', so_o?.root, className]} id={so_id}>
+{#snippet planLink(plan, name)}
+	<SoLink link={download(plan.image.src)} appearance="link" class={['unit__download', so_o?.download]}>
+		<span data-so-text={so_text?.('downloadLabel')}>{downloadLabel}</span>
+		<span class={drawings.length === 1 ? 'so-visually-hidden' : undefined}> ({name})</span>
+	</SoLink>
+{/snippet}
+
+{#if title || drawings.length || offer || pictures.length || copy || so_editing}
+	<section class={['unit', 'so-section', !steps.length && 'unit--no-trail', sheet && 'unit--sheet', `unit--tone-${variant_tone}`, fitPhotos && 'unit--fit', so_o?.root, className]} id={so_id}>
 		<div class={['unit__inner', so_o?.container]}>
 			{#if steps.length}
 				<nav class="unit__trail" aria-labelledby={`${uid}-crumbs`}>
@@ -112,28 +135,32 @@
 				{#if has(plan.image)}
 					{@const ratio = plan.image.width / plan.image.height}
 					{@const views = ratio > 0 && Number.isFinite(ratio) ? windows(i) : []}
+					{@const tabs = !sheet && views.length > 1}
 					{@const open = activeItem(views, chosen[plan.id], 0)}
 					{@const name = planName(plan, i)}
 					{@const eager = so_eager && plan === drawings[0]}
 					<!-- Both sizes use the same original. A thumbnail chosen for the window would lose the fine dimensions. -->
 					{@const original = { ...plan.image, srcset: undefined, sources: [], fallbackAlt: name }}
-					<div class={['unit__paper', 'so-surface', views.length && 'unit__paper--detail']} style:--unit-ratio={ratio}>
+					<div class={['unit__paper', 'so-surface', views.length && !sheet && 'unit__paper--detail']} style:--unit-ratio={ratio > 0 && Number.isFinite(ratio) ? ratio : 1}>
 						<div class="unit__whole">
-							<SoAction mode="image" image={original} group={[uid, 'plans']}>
+							<SoAction mode={openPlans ? 'image' : 'none'} image={original} group={[uid, 'plans']}>
 								<div class="unit__name" data-so-text={so_text?.('plans.label', plan.id)}>{name}</div>
 								<div class="unit__drawing" dir="ltr">
 									<SoImage image={original} {eager} fallbackAlt={name} class="unit__plan" />
 									{#each views as d (d.id)}
-										<span class={['unit__mark', d.id !== open && 'so-state-off']} aria-hidden="true"
+										<span class={['unit__mark', tabs && d.id !== open && 'so-state-off']} aria-hidden="true"
 											style:inset-inline-start={d.x + '%'} style:inset-block-start={d.y + '%'}
 											style:inline-size={d.width + '%'} style:block-size={d.height + '%'}></span>
 									{/each}
 								</div>
 							</SoAction>
+							{#if downloads && drawings.length > 1}
+								<div class="unit__key">{@render planLink(plan, name)}</div>
+							{/if}
 						</div>
 						{#if views.length}
 							<div class="unit__details">
-								{#if views.length > 1}
+								{#if tabs}
 									<div class="unit__tabs so-tablist" role="tablist" aria-label={name}>
 										{#each views as d (d.id)}
 											<SoLink appearance="plain" so_control class="unit__tab" role="tab"
@@ -147,10 +174,10 @@
 									{#if views.includes(d)}
 										<!-- The active tab panel has no focusable content of its own. -->
 										<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-										<div class={['unit__detail', open !== d.id && 'so-state-off']}
+										<div class={['unit__detail', tabs && open !== d.id && 'so-state-off']}
 											style:--unit-x={d.x} style:--unit-y={d.y} style:--unit-w={d.width} style:--unit-h={d.height}
-											id={panelId(d)} role={views.length > 1 ? 'tabpanel' : undefined}
-											aria-labelledby={views.length > 1 ? tabId(d) : undefined} tabindex={views.length > 1 ? 0 : undefined}>
+											id={panelId(d)} role={tabs ? 'tabpanel' : undefined}
+											aria-labelledby={tabs ? tabId(d) : undefined} tabindex={tabs ? 0 : undefined}>
 											<!-- Insets here are fractions of the window. The drawing's own axes stay fixed in every language. -->
 											<div class="unit__window" dir="ltr" aria-hidden="true">
 												<SoImage image={original} {eager} class="unit__enlargement" />
@@ -170,18 +197,13 @@
 				{/if}
 			{/each}
 
-			{#if offer || (drawings.length && (has(planNote) || has(downloadLabel)))}
+			{#if offer || key}
 				<div class={['unit__decision', so_o?.decision]}>
-					{#if drawings.length && (has(planNote) || has(downloadLabel))}
+					{#if key}
 						<div class="unit__key">
 							{#if has(planNote)}<p class={['unit__note', so_o?.planNote]} data-so-text={so_text?.('planNote')}>{planNote}</p>{/if}
-							{#if has(downloadLabel)}
-								{#each drawings as plan, i (plan.id)}
-									<SoLink link={download(plan.image.src)} appearance="link" class={['unit__download', so_o?.download]}>
-										<span data-so-text={so_text?.('downloadLabel')}>{downloadLabel}</span>
-										<span class={drawings.length === 1 ? 'so-visually-hidden' : undefined}> ({planName(plan, i)})</span>
-									</SoLink>
-								{/each}
+							{#if downloads && drawings.length === 1}
+								{@render planLink(drawings[0], planName(drawings[0], plans.indexOf(drawings[0])))}
 							{/if}
 						</div>
 					{/if}
@@ -196,7 +218,14 @@
 					{/if}
 					{#if action}
 						<div class="unit__ask">
-							<SoLink link={actionLink} appearance="primary" class={['unit__action', so_o?.action]} data-so-text={so_text?.('actionLabel')}>{actionLabel}</SoLink>
+							<div class="unit__actions">
+								{#if primary}
+									<SoLink link={actionLink} appearance="primary" class={['unit__action', so_o?.action]} data-so-text={so_text?.('actionLabel')}>{actionLabel}</SoLink>
+								{/if}
+								{#if secondary}
+									<SoLink link={secondaryLink} appearance={primary ? 'secondary' : 'primary'} class={['unit__action', so_o?.secondaryAction]} data-so-text={so_text?.('secondaryLabel')}>{secondaryLabel}</SoLink>
+								{/if}
+							</div>
 							{#if has(note)}<p class={['unit__note', so_o?.note]} data-so-text={so_text?.('note')}>{note}</p>{/if}
 						</div>
 					{/if}
@@ -204,15 +233,17 @@
 			{/if}
 
 			{#if pictures.length || copy}
-				<div class={['unit__account', so_o?.account]}>
+				<div class={['unit__account', pictures.length > 2 && 'unit__account--gallery', so_o?.account]}>
 					{#if pictures.length}
 						<div class={['unit__gallery', so_o?.gallery]}>
 							{#each images as item (item.id)}
 								{#if has(item.image)}
-									<SoAction mode="image" image={item.image} group={[uid, 'renderings']}>
+									<SoAction mode={openPhotos ? 'image' : 'none'} image={item.image} group={[uid, 'renderings']}>
 										<figure>
-											<SoImage image={item.image} eager={!drawings.length && so_eager && item === pictures[0]}
-												sizes="(min-width: 1024px) 67vw, 100vw" class={['unit__picture', so_o?.picture, so_oi?.[item.id]?.picture]} />
+											<div class="unit__frame">
+												<SoImage image={item.image} eager={!drawings.length && so_eager && item === pictures[0]}
+													sizes="auto, (min-width: 1024px) 67vw, 100vw" class={['unit__picture', so_o?.picture, so_oi?.[item.id]?.picture]} />
+											</div>
 											{#if has(item.caption)}
 												<figcaption class={['unit__caption', so_o?.caption, so_oi?.[item.id]?.caption]} data-so-text={so_text?.('images.caption', item.id)}>{item.caption}</figcaption>
 											{/if}
@@ -227,7 +258,7 @@
 							{#if has(body)}<SoRichText value={body} class={['unit__body', so_o?.body]} data-so-text={so_text?.('body')} />{/if}
 							{#each plans ?? [] as plan (plan.id)}
 								{#if has(plan.image) && has(plan.caption)}
-									<p class={['unit__description', so_o?.description]} data-so-text={so_text?.('plans.caption', plan.id)}>{plan.caption}</p>
+									<p class={['unit__description', so_o?.description, so_oi?.[plan.id]?.description]} data-so-text={so_text?.('plans.caption', plan.id)}>{plan.caption}</p>
 								{/if}
 							{/each}
 							{#if factList.length}
@@ -263,6 +294,8 @@
 			{/if}
 		</div>
 	</section>
+{:else if so_id}
+	<span id={so_id}></span>
 {/if}
 
 <style>
@@ -274,7 +307,20 @@
 		color: var(--so-color-text);
 		overflow-wrap: anywhere;
 	}
+	.unit:where(.unit--tone-muted) {
+		background: var(--so-color-surface-alt);
+	}
+	.unit:where(.unit--tone-inverse) {
+		background: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+		--unit-muted: var(--so-color-on-inverse);
+		--unit-strong: var(--so-color-accent);
+	}
+	.unit:where(.unit--no-trail) {
+		padding-block-start: var(--so-space-2xl);
+	}
 	.unit__inner {
+		--unit-detail-height: 21;
 		max-inline-size: var(--so-container-content);
 		margin-inline: auto;
 	}
@@ -290,12 +336,13 @@
 		min-block-size: 2.75rem;
 	}
 	.unit__parent {
-		color: var(--so-color-muted);
+		min-inline-size: 44px;
+		color: var(--unit-muted, var(--so-color-muted));
 		text-underline-offset: 0.2em;
 		text-decoration-thickness: 1px;
 	}
 	@media (hover: hover) {
-		.unit__parent:where(:hover) { color: var(--so-color-brand); }
+		.unit__parent:where(:hover) { color: var(--unit-strong, var(--so-color-brand)); }
 	}
 	.unit__title {
 		display: flex;
@@ -325,7 +372,7 @@
 	.unit__area {
 		display: inline-block;
 		max-inline-size: 100%;
-		color: var(--so-color-brand);
+		color: var(--unit-strong, var(--so-color-brand));
 		font-variant-numeric: tabular-nums;
 	}
 
@@ -361,6 +408,7 @@
 	}
 	.unit__drawing {
 		position: relative;
+		max-inline-size: calc(58rem * var(--unit-ratio));
 		margin-inline: auto;
 	}
 	:where(.unit__drawing) :global(.unit__plan) {
@@ -386,6 +434,8 @@
 	}
 	.unit__window {
 		position: relative;
+		max-inline-size: calc(var(--unit-detail-height) * 1rem * var(--unit-shape));
+		margin-inline: auto;
 		overflow: hidden;
 		aspect-ratio: var(--unit-shape);
 	}
@@ -430,7 +480,7 @@
 	.unit__tabs {
 		display: flex;
 		flex-wrap: wrap;
-		order: 1;
+		margin-block-end: var(--so-space-xs);
 		padding-inline: var(--so-space-xs);
 	}
 	:where(.unit__tabs) :global(.unit__tab) {
@@ -447,13 +497,19 @@
 	}
 	.unit__key {
 		display: flex;
+		min-inline-size: 0;
+		max-inline-size: 100%;
 		align-items: center;
 		flex-wrap: wrap;
 		column-gap: var(--so-space-md);
 	}
+	:where(.unit__whole) .unit__key {
+		padding-inline: var(--so-space-md);
+	}
 	:where(.unit__key) .unit__note { flex: 1 1 10rem; }
 	.unit__terms, .unit__ask {
 		display: grid;
+		grid-template-columns: minmax(0, auto);
 		justify-items: start;
 		gap: var(--so-space-xs);
 		min-inline-size: 0;
@@ -466,7 +522,7 @@
 		line-height: var(--so-text-small-line-height);
 		letter-spacing: var(--so-text-small-tracking);
 	}
-	.unit__note, .unit__caption, .unit__label { color: var(--so-color-muted); }
+	.unit__note, .unit__caption, .unit__label { color: var(--unit-muted, var(--so-color-muted)); }
 	.unit__note, .unit__caption { max-inline-size: 33em; }
 	:where(.unit__key) :global(.unit__download) {
 		display: inline-block;
@@ -477,7 +533,7 @@
 		font-weight: var(--so-text-button-weight);
 	}
 	.unit__status {
-		color: var(--so-color-brand);
+		color: var(--unit-strong, var(--so-color-brand));
 		font-weight: var(--so-text-button-weight);
 	}
 	.unit__status:where(:not(.unit__status--stage))::before {
@@ -490,7 +546,7 @@
 	}
 	.unit__status:where(.unit__status--open)::before { background: currentColor; }
 	.unit__status:where(.unit__status--pending)::before { background: linear-gradient(currentColor 50%, transparent 50%); }
-	.unit__status:where(.unit__status--closed) { color: var(--so-color-muted); }
+	.unit__status:where(.unit__status--closed) { color: var(--unit-muted, var(--so-color-muted)); }
 	:where(.unit__ask) :global(.unit__action) {
 		max-inline-size: 100%;
 		min-block-size: 3rem;
@@ -533,7 +589,7 @@
 			flex-wrap: wrap;
 			column-gap: var(--so-space-md);
 		}
-		.unit__ask { inline-size: 100%; }
+		.unit__ask, .unit__actions { inline-size: 100%; }
 		:where(.unit__ask) :global(.unit__action) { inline-size: 100%; }
 	}
 	@media (min-width: 768px) {
@@ -545,11 +601,12 @@
 		.unit__whole { padding-block-end: var(--so-space-md); }
 		/* Cap the picture by reducing its actual width, never letterbox it inside
 		   the rectangle the percentage marks are positioned against. */
-		:where(.unit__paper--detail) .unit__whole {
+		:where(.unit__paper--detail) .unit__drawing {
 			inline-size: 100%;
 			max-inline-size: calc(clamp(27rem, 100svh - 21rem, 39rem) * var(--unit-ratio));
 			margin-inline: auto;
 		}
+		:where(.unit__paper--detail .unit__whole) .unit__key,
 		:where(.unit__paper--detail) .unit__name { padding-inline-start: 0; }
 		.unit__details {
 			padding-block: var(--so-space-lg);
@@ -557,7 +614,7 @@
 		}
 		.unit__detail {
 			inline-size: 100%;
-			max-inline-size: calc(21rem * var(--unit-shape));
+			max-inline-size: max(14rem, calc(var(--unit-detail-height) * 1rem * var(--unit-shape)));
 			margin-inline: auto;
 		}
 		.unit__words { padding: var(--so-space-md) 0 0; }
@@ -570,14 +627,18 @@
 		.unit__key { flex: 1 1 14rem; }
 		.unit__terms, .unit__ask { flex: 0 1 auto; }
 		.unit__ask { justify-items: end; text-align: end; }
-		.unit__account { flex-direction: row; }
-		.unit__gallery { flex: var(--unit-split) 1 0; }
-		.unit__copy { flex: calc(12 - var(--unit-split)) 1 0; }
-		.unit__copy:where(:only-child) {
+		.unit__account:where(:not(.unit__account--gallery)) { flex-direction: row; }
+		:where(.unit__account:not(.unit__account--gallery)) .unit__gallery { flex: var(--unit-split) 1 0; }
+		:where(.unit__account:not(.unit__account--gallery)) .unit__copy {
+			flex: calc(12 - var(--unit-split)) 1 0;
+			min-inline-size: min(16rem, 46%);
+		}
+		.unit__actions { justify-content: end; }
+		.unit__copy:where(:only-child, .unit__account--gallery *) {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 			column-gap: var(--so-space-2xl);
 		}
-		:where(.unit__copy:only-child) .unit__facts { grid-column: 1 / -1; }
+		:where(.unit__copy:only-child, .unit__account--gallery) .unit__facts { grid-column: 1 / -1; }
 	}
 	@media (min-width: 1024px) {
 		.unit__paper--detail {
@@ -586,5 +647,47 @@
 		}
 		.unit__decision, .unit__account { column-gap: var(--so-space-2xl); }
 		.unit__key { align-self: start; }
+	}
+	.unit__frame {
+		overflow: clip;
+	}
+	:where(.unit--fit) :global(.unit__picture) {
+		aspect-ratio: auto;
+		max-block-size: 52rem;
+		object-fit: contain;
+	}
+	:where(.unit__account--gallery) .unit__gallery {
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+	}
+	:where(.unit--sheet) .unit__details,
+	:global(:where(html:not(.so-js))) :where(.unit) .unit__details {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+		gap: var(--so-space-lg);
+		padding: var(--so-space-md);
+		align-items: start;
+	}
+	:global(:where(html:not(.so-js))) .unit__paper {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	@media print {
+		.unit__paper {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.unit__details {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+			gap: var(--so-space-md);
+		}
+		.unit__detail {
+			break-inside: avoid;
+		}
+	}
+	.unit__actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--so-space-xs);
+		max-inline-size: 100%;
 	}
 </style>

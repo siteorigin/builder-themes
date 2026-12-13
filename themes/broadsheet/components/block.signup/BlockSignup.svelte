@@ -1,53 +1,12 @@
 <script>
 	/**
-	 * Broadsheet's signup is one column at a reading measure, the field and its button as one object: a heading
-	 * in the headline face and an italic standfirst, with no kicker over them (REVIEW.md D25), then, with one short field, the
-	 * field and the button joined in one square-cornered row edged in the ink, on a phone too (only a column narrower
-	 * than 18rem puts the button under the field); with more fields, labels above square fields and the button under
-	 * them. On its start edge (the default, as in a column beside other content) all of it keeps one start edge, however
-	 * wide the block. Centred, it is a section's opening (a newsletter's lead, a closing sign-up on the reading measure):
-	 * from tablet width the column stands on the page's axis, the heading and standfirst centred over the form,
-	 * whose own lines keep their start edge; on a phone it keeps one start edge. No box on the page's own ground (it
-	 * shares the column's start edge); the soft and dark tones paint a ground and hold the form inside it.
+	 * An invitation at reading width (REVIEW.md D25). One field joins its button along a square ink edge.
+	 * A wider spread can pair a signed letter with a two-ink print. The form measures its own column.
 	 *
-	 * It sends messages to an external form service: an HTTPS form endpoint (Formspree, Basin, Getform and similar),
-	 * Web3Forms or Netlify Forms.
-	 *
-	 * Without JavaScript it is an ordinary form post, checked by the browser. With JavaScript it checks the fields
-	 * itself, shows what is wrong under each one and moves to the first, then sends in the background and reports
-	 * the result in place. A hidden honeypot field catches most spam bots. Until the form is connected to a
-	 * service it says so and cannot be sent: it never pretends to send. The same goes for two fields that share
-	 * a name, whose answers the service could not tell apart, and for a single-choice question or dropdown with
-	 * nothing to choose from.
-	 *
-	 * With a Cloudflare Turnstile site key, a form that sends to a form service's endpoint or Web3Forms shows Turnstile's
-	 * check and sends its token, which the service verifies with the secret key in its own settings. Without a token
-	 * nothing is sent, and the check says why. Netlify Forms and the site's own API endpoints take no check.
-	 *
-	 * A single-choice field is a group of radio buttons, each sent as the value its choice was given when it was
-	 * first named. A checkbox is sent as "yes" when ticked and not at all otherwise; a required one must be ticked.
-	 * A dropdown asks the same question in one control: until the visitor picks, it shows its placeholder or the
-	 * site's words for choosing, and sends an empty answer. A date or a time is the browser's own picker, sent as the
-	 * browser gives it (2026-03-14, 09:30). A number and a web address are the browser's own inputs for them, checked by
-	 * the browser. A group of checkboxes asks a question with any number of answers: each ticked answer is sent under the
-	 * question's name (as one list for Netlify Forms, and as one line for Web3Forms, which take a question once), and a
-	 * required one needs at least one ticked once the page is live. A file is the browser's own chooser, offering the
-	 * kinds of file the field accepts, and sends the whole form as parts, the way files travel. A hidden field is never
-	 * shown: it is sent with the answers as its value, or without one as the path of the page the form was sent from,
-	 * which tells the forms on a collection's pages apart.
-	 *
-	 * The privacy notice is a line of text, with links, above the send button: how the answers are used, and where the
-	 * privacy policy is. Once a message is sent the form can take the visitor to another page (a thank-you page, which
-	 * analytics can count) instead of saying so in place: a page of the site or a web address, in the same tab, and only
-	 * from the page it was sent on.
-	 *
-	 * data-keep-draft and data-draft-field let the site's layout keep a message the visitor has not sent with
-	 * its place in the tab's history (src/lib/siteorigin/runtime/drafts.js), so Back brings it back. The form tells
-	 * it when a send starts (draftsendstart) and when it fails (draftsendfailed), and shows a message it gives back as sending while that message's
-	 * first send is still on its way (draftsendstate), so the visitor cannot send it twice.
-	 *
-	 * Once a service has taken a message, a siteorigin:form-submitted event on the document tells the site's analytics,
-	 * with the form's name (formName, which also names a Netlify form) and never an answer.
+	 * Standard form submission works before hydration unless the service needs a visitor check.
+	 * After hydration the service response, focus, redirect and announcements belong to this page visit.
+	 * Draft events coordinate Back navigation with an in-flight submission. The analytics event carries
+	 * the form name only. Never put answers in the event or the redirect.
 	 */
 	import SoImage from '../runtime/Image.svelte';
 	import { tick } from 'svelte';
@@ -141,7 +100,9 @@
 	const ready = $derived(connected && !ambiguous && !unchoosable);
 	const noChoices = (field) => ['choice', 'select', 'checkboxes'].includes(field?.type) && !choicesOf(field).length;
 	const pictured = $derived(has(image));
-	const intro = $derived(has(heading) || has(lead) || pictured);
+	// A short credit fits the corner of a two-ink print. A longer one gets the full column under the image.
+	const signedPrint = $derived(pictured && printed && String(imageCaption ?? '').length <= 52 && String(signature ?? '').length <= 32);
+	const intro = $derived(has(heading) || has(lead) || has(signature) || pictured);
 
 	// Short answers (a name, an email address, a phone number) pair up side by side on a wide form. In a run of an odd
 	// number of them the first takes the whole row, so no field is left alone in half of one.
@@ -189,9 +150,9 @@
 	// One short field: it and the button are one control, side by side once the block is wide enough.
 	// A hidden field is no control of its own: one short field beside it still makes one row.
 	const shown = $derived((fields ?? []).filter((field) => !isHidden(field)));
-	// A privacy notice speaks of the button, and Turnstile's check comes before it, so either stacks them.
+	// Put the notice before a joined field and button. A separate Turnstile control needs a row of its own.
 	const oneShort = $derived(shown.length === 1 && isShort(shown[0]));
-	const oneRow = $derived(oneShort && !has(privacyNotice) && !siteKey);
+	const oneRow = $derived(oneShort && !siteKey);
 
 	// Why the form cannot send yet sits right above its fields, and describes the form; a question with nothing to
 	// choose says so under its own name. The line under the form says how sending went.
@@ -516,6 +477,10 @@
 	{/if}
 {/snippet}
 
+{#snippet privacy()}
+	{#if has(privacyNotice)}<SoRichText id={uid + '-privacy'} data-so-text={so_text?.('privacyNotice')} value={privacyNotice} class="so-form__privacy" />{/if}
+{/snippet}
+
 <!-- While a message sends the button keeps its place and its focus; both labels share one cell, so it keeps its width. -->
 {#snippet send()}
 	<button class={['so-btn', 'so-btn--primary', 'so-form__send', so_o?.submit]} type="submit" disabled={!ready || unchecked} aria-disabled={status === 'sending' ? 'true' : undefined}>
@@ -524,11 +489,24 @@
 	</button>
 {/snippet}
 
-<div class={['so-form', `so-form--tone-${variant_tone}`, align === 'center' && 'so-form--align-center', align === 'spread' && 'so-form--align-spread', pictured && 'so-form--pictured', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<div
+	class={[
+		'so-form',
+		`so-form--tone-${variant_tone}`,
+		align === 'center' && 'so-form--align-center',
+		align === 'spread' && (has(heading) || has(signature) || pictured) && 'so-form--align-spread',
+		pictured && 'so-form--pictured',
+		signedPrint && 'so-form--signed-print',
+		so_o?.root,
+		className
+	]}
+	id={so_id}
+	data-appear={so_appear}
+	data-appear-stagger={so_stagger}
+>
 	<div class={['so-form__inner', so_o?.inner]}>
 		{#if intro}
 			<div class={['so-form__intro', so_o?.intro]}>
-				<!-- The heading's level is the placement's choice; a literal tag for each, as the assistant's code check requires. -->
 				{#if has(heading)}
 					{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h1>
 					{:else if headingLevel === 'h2'}<h2 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h2>
@@ -540,7 +518,9 @@
 				{/if}
 				{#if pictured}
 					<figure class="so-form__figure">
-						<div class={['so-form__print', printed && 'so-form__print--inked', so_o?.print]}><SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 50vw, 100vw" class={['so-form__image', so_o?.image]} /></div>
+						<div class="so-form__plate">
+							<div class={['so-form__print', printed && 'so-form__print--inked', so_o?.print]}><SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 50vw, 100vw" class={['so-form__image', so_o?.image]} /></div>
+						</div>
 						{#if has(imageCaption)}<figcaption data-so-text={so_text?.('imageCaption')} class={['so-form__caption', so_o?.imageCaption]}>{imageCaption}</figcaption>{/if}
 					</figure>
 				{/if}
@@ -561,7 +541,7 @@
 				data-netlify={provider === 'netlify' ? 'true' : undefined}
 				netlify-honeypot={provider === 'netlify' ? honeypot : undefined}
 				aria-labelledby={has(heading) ? uid + '-heading' : undefined}
-				aria-describedby={setup ? uid + '-setup' : undefined}
+				aria-describedby={[setup && uid + '-setup', has(privacyNotice) && uid + '-privacy'].filter(Boolean).join(' ') || undefined}
 				aria-busy={status === 'sending'}
 				novalidate={live || undefined}
 				data-keep-draft
@@ -572,6 +552,7 @@
 				{#if provider === 'web3forms'}<input type="hidden" name="access_key" value={key} />{/if}
 				{#if nativeRedirect}<input type="hidden" name="redirect" value={nativeRedirect} />{/if}
 				{#if setup && !oneRow}{@render setupNote(uid + '-setup', setup)}{/if}
+				{#if oneRow}{@render privacy()}{/if}
 				{#each fields as field, i (field.id)}
 					{#if field.type === 'choice' || field.type === 'checkboxes'}
 						<!-- Disabled while a message sends, as the text fields are read-only: its answers were already taken. -->
@@ -670,7 +651,7 @@
 						<label>{text().formHoneypot} <input class="so-form__bait" type="text" name={honeypot} tabindex="-1" autocomplete="off" /></label>
 					{/if}
 				</div>
-				{#if has(privacyNotice)}<SoRichText data-so-text={so_text?.('privacyNotice')} value={privacyNotice} class="so-form__privacy" />{/if}
+				{#if !oneRow}{@render privacy()}{/if}
 				{#if siteKey}<SoTurnstile bind:this={check} {siteKey} />{/if}
 				{#if !oneRow}
 					<div class="so-form__actions">{@render send()}</div>
@@ -679,7 +660,7 @@
 				{#if setup && oneRow}<div class="so-form__after">{@render setupNote(uid + '-setup', setup)}</div>{/if}
 			</form>
 			<!-- Until a service takes the form, the way to reach the writer that does work. -->
-			{#if !connected && has(alternativeLabel)}
+			{#if !connected && has(alternativeLabel) && has(alternativeLink)}
 				<p class="so-form__alternative"><SoLink data-so-text={so_text?.('alternativeLabel')} link={alternativeLink} class={['so-link', so_o?.alternative]}>{alternativeLabel}</SoLink></p>
 			{/if}
 			<!-- Live regions stay in the page, outside the busy form, so their changes are announced. Empty, they take no room. -->
@@ -693,35 +674,29 @@
 
 
 <style>
-	/*
-	 * The colours a form draws its controls in, each from the theme's tokens, so another theme (or a dark ground)
-	 * retones every field by setting these on .so-form. A control's edge is the ink at 64%, which clears 3:1 against the
-	 * field and the ground on every tone and on any host.
-	 */
+	/* The fields share a local palette so a change of ground also changes their focus and error states. */
 	.so-form {
 		--so-form-ink: var(--so-color-text);
 		--so-form-muted: var(--so-color-muted);
 		--so-form-field: var(--so-color-background);
 		--so-form-edge: color-mix(in srgb, var(--so-form-ink) 64%, transparent);
 		--so-form-edge-hover: var(--so-form-ink);
-		/* One step raised: a field that is read-only while its message sends. */
 		--so-form-raised: color-mix(in srgb, var(--so-color-text) 6%, var(--so-color-background));
 		--so-form-tick: var(--so-color-text);
 		--so-form-on-tick: var(--so-color-background);
-		/* What is wrong: the words, their mark and the edges of what to put right. */
 		--so-form-error: var(--so-color-error);
-		/* Measured by the block, not the screen: a block is as narrow as the column it sits in. */
+		/* Measure the block, which may only have part of a column. */
 		container: so-form / inline-size;
 		width: 100%;
 		min-width: 0;
 		color: var(--so-form-ink);
 	}
-	/* Plain paints nothing: the form takes its column's ground, and on a dark or brand column that column's ink, which
-	   the fields' edges (64% of it, 3:1 or more on every ground), their focus and the button follow. */
+	/* Plain inherits its ink. Keep edges legible on dark and brand sections. */
 	.so-form:where(.so-form--tone-default) {
 		--so-surface-ink: inherit;
 		--so-surface-ink-text: inherit;
 		--so-surface-ink-hover: inherit;
+		--so-surface-link-hover: inherit;
 		--so-table-pin-fill: inherit;
 		--so-form-ink: var(--so-surface-ink, var(--so-color-text));
 		--so-form-muted: var(--so-surface-ink, var(--so-color-muted));
@@ -731,8 +706,7 @@
 		--so-form-on-tick: var(--so-surface-ink-text, var(--so-color-background));
 		--so-form-error: var(--so-surface-ink, var(--so-color-error));
 	}
-	/* The dark ground: the fields a step above it rather than paper holes in it, and the browser draws its own parts of
-	   them (the caret, autofill) for a dark page. */
+	/* Dark raises the fields one step from the ground. */
 	.so-form:where(.so-form--tone-inverse) {
 		--so-form-ink: var(--so-color-on-inverse);
 		--so-form-muted: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
@@ -744,21 +718,16 @@
 		color-scheme: dark;
 	}
 
-	/* One column at a reading measure, whatever the block's width: the offer and the form on one start
-	   edge, the form `space.xl` under the standfirst, at least as far as the standfirst sits under its heading, so the
-	   standfirst reads with the heading and the form as the next step (REVIEW.md D19). */
+	/* Keep the invitation and the form on one reading measure. */
 	.so-form__inner {
 		--signup-copy-balance: 0;
 		display: grid;
-		/* Made taller, it keeps the sign-up on its middle. */
 		align-content: center;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-xl);
 		max-inline-size: var(--so-container-reading);
 		box-sizing: content-box;
 	}
-	/* On the page's own ground the form has no edge or padding and shares the column's start edge; a painted ground
-	   is the reading column's own, not the block's, and holds it a step inside. */
 	.so-form__inner:where(.so-form--tone-muted *, .so-form--tone-inverse *) {
 		padding: var(--so-space-lg);
 	}
@@ -768,7 +737,6 @@
 	.so-form__inner:where(.so-form--tone-inverse *) {
 		background-color: var(--so-color-inverse);
 	}
-	/* The opening's parts open up going down (REVIEW.md D19): the heading `space.md` over the standfirst. */
 	.so-form__intro {
 		display: flex;
 		flex-direction: column;
@@ -782,8 +750,7 @@
 		text-transform: var(--so-text-h3-transform, none);
 		text-wrap: balance;
 	}
-	/* A sign-up that leads its page (a newsletter's Home, REVIEW.md D11) is that page's h1 and takes Heading 1, as a
-	   heading at the second level takes Heading 2: the title's size follows the level the author gives it. */
+	/* When the invitation is the page title it takes Heading 1 (REVIEW.md D11). */
 	.so-form__heading:where(h1) {
 		font-family: var(--so-text-h1-family);
 		font-size: var(--so-text-h1-size);
@@ -800,9 +767,7 @@
 		line-height: var(--so-text-h2-line-height);
 		text-transform: var(--so-text-h2-transform, none);
 	}
-	/* The standfirst: the reading face in italic at `text.lead`, a step over the body as every standfirst is, on the
-	   form's reading measure and no narrower of its own (REVIEW.md D4), `space.md` under its heading (D19), in the
-	   ground's own ink, not the small print's grey (D8). */
+	/* An italic standfirst, as in the page opening. */
 	.so-form__lead {
 		margin-block-start: var(--so-space-md);
 		font-family: var(--so-text-lead-family);
@@ -815,8 +780,6 @@
 		color: var(--so-form-ink);
 		text-wrap: pretty;
 	}
-	/* Leading its page on the page's axis it is a statement hero, so it takes the statement's size, and with room either
-	   side its lines run up to 1.2 times the standfirst's measure, as every stacked opening's may (REVIEW.md D5, D6). */
 	.so-form__heading:where(h1):where(.so-form--align-center *) {
 		font-family: var(--so-text-display-family);
 		font-size: var(--so-text-display-size);
@@ -827,13 +790,11 @@
 	}
 	@container so-form (min-width: 52rem) {
 		.so-form__heading:where(h1):where(.so-form--align-center *) {
-			inline-size: calc(var(--so-container-reading) * 1.2);
-			margin-inline: calc(var(--so-container-reading) * -0.1);
+			inline-size: min(100cqi, var(--so-container-reading) * 1.2);
+			margin-inline: min(0px, max((100% - 100cqi) / 2, var(--so-container-reading) * -0.1));
 		}
 	}
-	/* Centred, from tablet width: a section's opening on the page's axis (REVIEW.md D11). The reading column stands in
-	   the middle of the block, the heading and standfirst centred in it, the standfirst balanced, and the form
-	   under them across the same column, its own lines on its start edge. On a phone, one start edge. */
+	/* Centre the opening from tablet width. Keep field labels on the start edge. */
 	@media (min-width: 768px) {
 		.so-form__inner:where(.so-form--align-center *) {
 			margin-inline: auto;
@@ -846,9 +807,7 @@
 			text-wrap: balance;
 		}
 	}
-	/* Spread, with room for two columns: a personal invitation. The heading stands in the start column at the statement's
-	   size, and across the gutter, level with it, the standfirst runs as the writer's own letter (its line breaks kept)
-	   with the form under it. Narrower, and on a phone, the three stack on the start edge. */
+	/* Put the opening beside the letter once both can keep a comfortable measure. */
 	.so-form__heading:where(h1):where(.so-form--align-spread *) {
 		font-family: var(--so-text-display-family);
 		font-size: var(--so-text-display-size);
@@ -857,7 +816,6 @@
 		line-height: var(--so-text-display-line-height);
 		text-transform: var(--so-text-display-transform, none);
 	}
-	/* The writer's name, signed: the reading face's italic, set large, in the ground's second ink. */
 	.so-form__signature {
 		margin-block-start: var(--so-space-lg);
 		font-family: var(--so-text-lead-family);
@@ -892,6 +850,9 @@
 		.so-form__heading:where(.so-form--align-spread *) {
 			grid-area: 1 / 1 / span 2;
 		}
+		.so-form__inner:where(.so-form--align-spread *):where(:not(:has(.so-form__lead))) {
+			row-gap: 0;
+		}
 		.so-form__lead:where(.so-form--align-spread *) {
 			grid-area: 1 / 2;
 			margin-block-start: var(--so-space-2xs);
@@ -899,8 +860,7 @@
 		.so-form__body:where(.so-form--align-spread *) {
 			grid-area: 2 / 2;
 		}
-		/* Signed, the start column is the whole letter, from its first line to the writer's name, and the field stands
-		 * on its own opposite, level with the letter's middle. */
+		/* A signed letter stays together from the greeting to the name. */
 		.so-form__inner:where(.so-form--align-spread *):where(:has(.so-form__signature)) {
 			grid-template-rows: auto;
 			align-items: center;
@@ -918,16 +878,14 @@
 		}
 		.so-form__signature:where(.so-form--align-spread *) {
 			margin-block-start: var(--so-space-xl);
-			/* As large as the name's length lets it stand on one line; a longer one keeps Heading 1's size and wraps. */
+			/* Let longer names wrap. */
 			font-size: min(calc(var(--so-text-display-size) * 1.65), max(calc(45cqi / (var(--so-form-letters, 12) * 0.46)), var(--so-text-h1-size)));
 		}
 	}
-	/* Wide, the letter and its field take the larger share, on the reading measure, so the heading stacks beside them. */
 	@container so-form (min-width: 68rem) {
 		.so-form__inner:where(.so-form--align-spread *) {
 			grid-template-columns: minmax(0, calc((100% - var(--so-grid-gutter)) * (5 + var(--signup-copy-balance)) / 12)) minmax(0, 1fr);
 		}
-		/* Signed, the letter and the field have half the page each. */
 		.so-form__inner:where(.so-form--align-spread *):where(:has(.so-form__signature)) {
 			grid-template-columns: minmax(0, calc((100% - var(--so-grid-gutter)) * (6 + var(--signup-copy-balance)) / 12)) minmax(0, 1fr);
 		}
@@ -936,12 +894,9 @@
 			max-inline-size: var(--so-container-reading);
 		}
 	}
-	/* A picture that goes with the letter. Printed, it takes the site's own two inks: its darks the dark ground and its
-	 * lights the ink on it, so a sun print or any other picture belongs to the page it stands on, and on the dark ground
-	 * its own ground is the section's. */
+	/* The print uses the site’s two inks, with the dark tones merging into the inverse ground. */
 	.so-form__figure {
 		min-inline-size: 0;
-		/* Over the letter it stays small enough that the greeting and the invitation are seen together. */
 		max-inline-size: 26rem;
 		margin: 0;
 		margin-block: var(--so-space-lg);
@@ -982,20 +937,18 @@
 		line-height: var(--so-text-small-line-height);
 		text-wrap: balance;
 	}
-	/* In a narrow column a pictured sign-up fits one screen of a phone: the greeting, the picture whole and from edge to
-	 * edge of the screen, then what comes and the field. The invitation and the name follow, as a letter's own words do. */
+	/* Put ink behind a caption even on a pale print. */
 	.so-form__figure:where(.so-form--align-spread *) {
-		position: relative;
 		max-inline-size: none;
 		margin-block: 0;
 	}
 	.so-form__caption:where(.so-form--align-spread *) {
-		position: absolute;
-		inset-block-end: 0;
-		inset-inline-end: var(--so-container-gutter);
-		max-inline-size: 9rem;
-		margin: 0;
 		text-align: end;
+	}
+	.so-form__caption:where(.so-form--align-spread.so-form--signed-print *) {
+		padding-inline: var(--so-space-2xs);
+		background-color: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
 	}
 	@container so-form (max-width: 57.99rem) {
 		.so-form__inner:where(.so-form--align-spread.so-form--pictured *) {
@@ -1012,7 +965,25 @@
 		.so-form__figure:where(.so-form--align-spread *) {
 			order: 0;
 			margin-block: var(--so-space-lg) 0;
-			margin-inline: calc(-1 * var(--so-container-gutter));
+			--edge: min(var(--signup-gutter, 0px), max(0px, (100vi - 100cqi) / 2));
+			margin-inline: calc(-1 * var(--edge));
+		}
+		.so-form__figure:where(.so-form--align-spread.so-form--signed-print *) {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.so-form__plate:where(.so-form--align-spread.so-form--signed-print *) {
+			grid-area: 1 / 1;
+		}
+		.so-form__caption:where(.so-form--align-spread *) {
+			margin-inline: var(--edge);
+		}
+		.so-form__caption:where(.so-form--align-spread.so-form--signed-print *) {
+			grid-area: 1 / 1;
+			place-self: end;
+			z-index: 1;
+			max-inline-size: min(11rem, 100cqi);
+			margin-block-start: 0;
 		}
 		.so-form__body:where(.so-form--align-spread.so-form--pictured *) {
 			order: -1;
@@ -1021,18 +992,12 @@
 		.so-form__lead:where(.so-form--align-spread.so-form--pictured *) {
 			margin-block-start: var(--so-space-xl);
 		}
-		/* The letter's last line, in a section that keeps less space under it for the picture's sake (below). */
-		.so-form__signature:where(.so-form--align-spread.so-form--pictured *) {
-			margin-block-end: var(--so-space-xl);
-		}
 	}
-	/* Beside the heading, with a picture: the letter runs down the start column, from its greeting to the field, and the
-	 * picture stands at the end as large as the letter is tall, its foot `space.xl` below the letter: on the
-	 * section's own edge where the section keeps that much space, so a plant grows out of it. The writer signs the picture, in its end corner, as a print is signed. */
+	/* Match the print to the height of the invitation, with a short extension to the edge of the section. */
 	@container so-form (min-width: 58rem) {
 		.so-form__inner:where(.so-form--align-spread.so-form--pictured *) {
 			grid-template-columns: minmax(0, calc((100% - var(--so-grid-gutter)) * (6 + var(--signup-copy-balance)) / 11)) minmax(0, 1fr);
-			grid-template-rows: auto auto 1fr auto;
+			grid-template-rows: auto auto 1fr auto auto;
 			align-items: start;
 			row-gap: 0;
 		}
@@ -1048,35 +1013,54 @@
 			text-wrap: pretty;
 		}
 		.so-form__body:where(.so-form--align-spread.so-form--pictured *) {
-			grid-area: 3 / 1 / span 2;
+			grid-area: 3 / 1 / span 3;
 			margin-block-start: var(--so-space-lg);
 		}
+		/* The credit and the signature can both wrap. Give each its own row. */
 		.so-form__figure:where(.so-form--align-spread *) {
-			grid-area: 1 / 2 / span 4;
-			align-self: stretch;
-			margin-block-end: calc(-1 * var(--so-space-xl));
-			container-type: size;
+			display: contents;
 		}
-		/* Square, and as large as its column and the letter's height allow, a step past each into the gutter and the
-		 * section's own space. */
+		.so-form__plate:where(.so-form--align-spread *) {
+			grid-area: 1 / 2 / span 3;
+			align-self: stretch;
+			position: relative;
+			container-type: size;
+			min-block-size: 12rem;
+		}
+		.so-form__plate:where(.so-form--align-spread.so-form--signed-print *) {
+			grid-row: 1 / span 5;
+			margin-block-end: calc(-1 * var(--signup-foot, 0px));
+		}
 		.so-form__print:where(.so-form--align-spread *) {
+			--margin: var(--signup-gutter, 0px);
+			--edge: min(var(--margin), min(var(--margin), var(--so-space-lg)) + var(--signup-print-bleed) * 1rem);
 			position: absolute;
 			inset-block-end: 0;
-			inset-inline-end: calc(-1 * var(--so-space-lg) - var(--signup-print-bleed) * 1rem);
+			inset-inline-end: calc(-1 * var(--edge));
 			max-inline-size: none;
-			inline-size: min(100cqi + var(--so-space-2xl) + var(--so-space-lg), 100cqb + var(--so-space-md));
+			inline-size: min(100cqi + var(--so-grid-gutter) + var(--edge), 100cqb + var(--so-space-md));
+		}
+		:where(.so-form--align-spread .so-form__print) :global(.so-form__image) {
+			max-block-size: calc(100cqb + var(--so-space-md));
 		}
 		.so-form__caption:where(.so-form--align-spread *) {
-			inset-block-end: var(--so-space-xl);
-			inset-inline-end: 0;
-			max-inline-size: none;
+			grid-area: 5 / 2;
+			place-self: end;
+			z-index: 1;
+			margin-block-start: var(--so-space-2xs);
 		}
 		.so-form__signature:where(.so-form--align-spread.so-form--pictured *) {
 			grid-area: 4 / 2;
-			justify-self: end;
+			place-self: end;
 			z-index: 1;
-			margin-block: 0 var(--so-space-lg);
-			font-size: min(var(--so-text-h2-size), calc(21cqi / (var(--so-form-letters, 12) * 0.4)));
+			margin-block: var(--so-space-sm) 0;
+			text-align: end;
+			font-size: clamp(var(--so-text-lead-size), 21cqi / (var(--so-form-letters, 12) * 0.4), var(--so-text-h2-size));
+		}
+		.so-form__signature:where(.so-form--align-spread.so-form--signed-print *) {
+			background-color: var(--so-color-inverse);
+			color: var(--so-color-on-inverse);
+			padding-inline: var(--so-space-2xs);
 		}
 	}
 	@container so-form (min-width: 68rem) {
@@ -1084,7 +1068,6 @@
 			grid-template-columns: minmax(0, calc((100% - var(--so-grid-gutter)) * (5 + var(--signup-copy-balance)) / 11)) minmax(0, 1fr);
 		}
 	}
-	/* Beside its picture the promise is one line over the field. */
 	.so-form__promise:where(.so-form--pictured *) {
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
@@ -1094,10 +1077,9 @@
 	}
 	.so-form__body {
 		min-width: 0;
-		/* Measured on its own, so two short fields pair by the column's width, not the block's. */
+		/* Pair short fields by the space available to the form. */
 		container: signup-body / inline-size;
 	}
-	/* What signing up brings, said over the field in the headline face, with its small print in the label face under it. */
 	.so-form__promise {
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
@@ -1120,7 +1102,6 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
 	}
-	/* On one line over the field in a narrow column too, so the field keeps its place in a phone's first screen. */
 	@container so-form (max-width: 57.99rem) {
 		.so-form__promise:where(.so-form--align-spread.so-form--pictured *) {
 			font-size: var(--so-text-h3-size);
@@ -1136,11 +1117,7 @@
 		column-gap: var(--so-space-lg);
 	}
 
-	/*
-	 * Label to control 8px, the error 4px under the control, and fields 24px apart (the 8px gap before the error's
-	 * line and 16px under it), so each control groups with its own label. Every field takes three rows of the form
-	 * (label, control, error), and one column whatever the screen.
-	 */
+	/* Each field spans three tracks for the label, control and feedback. The tighter gap belongs to the feedback. */
 	.so-form__field {
 		display: grid;
 		grid-template-rows: subgrid;
@@ -1150,24 +1127,19 @@
 		min-width: 0;
 		margin-block-end: var(--so-space-md);
 	}
-	/* Two short fields in a run (a first and last name) share a line once the form has room for both, a gutter apart;
-	   narrower, each takes the whole width. */
+	/* Only pair consecutive short answers. */
 	@container signup-body (min-width: 36rem) {
 		.so-form__field:where(.so-form__field--paired) {
 			grid-column: auto;
 		}
 	}
-	/* A checkbox's row carries its own padding too, so its field keeps the same 24px to what follows as a text field. */
 	.so-form__field:where(:has(> .so-form__check)) {
 		margin-block-end: var(--so-space-xs);
 	}
-	/* The one-row field ends the form, so the line under it sits close: 16px from the row, not a field's 24px and more. */
 	.so-form__field:where(:has(> .so-form__row)) {
 		margin-block-end: 0;
 	}
-	/* Labels in the label face at `text.label`, the input's x-height, at 600 and in sentence case, over square fields:
-	   the reader reads the question at the size they type the answer; hints, notes and errors stay `text.small`
-	   (REVIEW.md D20). */
+	/* Use the label face in sentence case, aligned with the input. */
 	.so-form__label {
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-label-size, var(--so-text-small-size));
@@ -1184,7 +1156,6 @@
 		margin-inline-start: 0.2em;
 		color: var(--so-form-muted);
 	}
-	/* In Edit, a field with no label of its own says so under the words that stand in for one. */
 	.so-form__flag {
 		display: block;
 		max-width: 40em;
@@ -1209,7 +1180,7 @@
 		border-radius: var(--so-radius-sm);
 		background: var(--so-form-field);
 		color: var(--so-form-ink);
-		/* Typed into in the reading face, never under 16px, so phones keep their zoom. */
+		/* Keep typed text at least 16px to avoid zoom on focus. */
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
@@ -1219,23 +1190,20 @@
 		transition:
 			border-color 150ms cubic-bezier(0.2, 0, 0, 1),
 			background-color 150ms cubic-bezier(0.2, 0, 0, 1);
-		/* Jumped to when it is the first one wrong, a field keeps its label in view under the masthead. */
+		/* Keep the label in view when the form focuses the first error. */
 		scroll-margin-block-start: calc(var(--so-header-offset, 4.5rem) + 3.5rem);
 	}
 	.so-form__control::placeholder {
 		color: var(--so-form-muted);
 		opacity: 1;
 	}
-	/* Opens five lines tall and is never dragged shorter than that (the lines, the padding and the edge); longer text
-	   scrolls under a scrollbar in the muted tone rather than the browser's grey. */
+	/* Reserve five lines even when the visitor resizes the field. */
 	.so-form__control:where(textarea) {
 		min-height: calc(5lh + 2 * var(--so-space-xs) + 2px);
 		resize: vertical;
 		scrollbar-color: color-mix(in srgb, var(--so-form-muted) 70%, transparent) transparent;
 	}
-	/* A dropdown draws its own chevron in the muted ink, at the end the page's text runs to, with room kept for it. */
-	/* The dropdown's list is drawn by the browser on its own paper, so a plain form on a dark or brand column keeps the
-	   list's words in the page's ink rather than the column's. */
+	/* Browsers may give the options their own light ground. */
 	.so-form__choice:where(.so-form--tone-default *) {
 		color: var(--so-color-text);
 		background-color: var(--so-color-background);
@@ -1249,7 +1217,6 @@
 			right var(--so-space-md) center;
 		background-size: 5px 5px;
 		background-repeat: no-repeat;
-		/* Disabled while its message sends, it keeps its words at full strength, as a read-only field does. */
 		opacity: 1;
 	}
 	.so-form__control:where(select:dir(rtl)) {
@@ -1257,51 +1224,43 @@
 			left var(--so-space-md) center,
 			left calc(var(--so-space-md) + 5px) center;
 	}
-	/* Forced colours drop the drawn chevron, so the browser draws its own arrow. */
+	/* Restore the native arrow in forced colours. */
 	@media (forced-colors: active) {
 		.so-form__control:where(select) {
 			appearance: auto;
 			background-image: none;
 		}
 	}
-	/* Hover only where typing is possible: the edge one step darker. */
 	@media (hover: hover) {
 		.so-form__control:where(:is(.so-form__field, .so-form__upload, .so-form__row) > :hover:not([readonly], :disabled, [aria-invalid='true'])) {
 			border-color: var(--so-form-edge-hover);
 		}
 	}
-	/* The theme's focus ring, following the field's corners. */
 	.so-form__control:where(:focus-visible) {
 		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
 		outline-offset: 2px;
 	}
-	/* Read-only (a dropdown disabled) while its message sends: a raised fill, the words still at full strength. (The
-	   one-row field is clear inside its row, which takes these states itself.) */
+	/* Retain the ink on read-only and disabled fields during a send. */
 	.so-form__control:where(:is(.so-form__field, .so-form__upload, .so-form__row) > :is([readonly], :disabled)) {
 		background-color: var(--so-form-raised);
 		opacity: 1;
 	}
-	/* Wrong: a two-pixel edge in the error colour (the second pixel inset, so nothing moves), with the words and a mark
-	   below, so it never rests on colour alone. */
+	/* An inset second line keeps the error edge from changing the field size. */
 	.so-form__control:where([aria-invalid='true']) {
 		border-color: var(--so-form-error);
 		box-shadow: inset 0 0 0 1px var(--so-form-error);
 	}
-	/* The browser's autofill keeps the field's own fill and ink. */
 	.so-form__control:where(:autofill) {
 		-webkit-text-fill-color: var(--so-form-ink);
 		box-shadow: inset 0 0 0 100vmax color-mix(in srgb, var(--so-form-tick) 6%, var(--so-form-on-tick));
 	}
-	/* Email addresses and phone numbers are typed left to right, whichever way the page runs, and start at the side
-	   the page's text does. */
+	/* Addresses and numbers read from the left in either page direction. */
 	.so-form__control:where([type='email'], [type='tel'], [type='url']) {
 		direction: ltr;
 	}
 	:where(.so-form__field:dir(rtl)) .so-form__control:where([type='email'], [type='tel'], [type='url']) {
-		/* The control's own direction is left to right, so its end is the right, where the page's text starts. */
 		text-align: end;
 	}
-	/* A file chooser: the browser's button in the form's raised tone, then the name of the file chosen. */
 	.so-form__control:where([type='file']) {
 		cursor: pointer;
 	}
@@ -1320,11 +1279,9 @@
 	.so-form__control:where([type='file']:disabled) {
 		cursor: default;
 	}
-	/* A chooser and what it takes share the control's row of the field. */
 	.so-form__upload {
 		min-width: 0;
 	}
-	/* What a file field takes, under its chooser and read with it. */
 	.so-form__hint {
 		margin: 0;
 		margin-block-start: var(--so-space-2xs);
@@ -1334,12 +1291,12 @@
 		color: var(--so-form-muted);
 		overflow-wrap: anywhere;
 	}
-	/* In a row that joins the field and its button, the example takes a whole line over them, under the label. */
+	/* Give long examples the width of the row. */
 	.so-form__hint:where(.so-form__row > *) {
 		flex-basis: 100%;
 		margin-block-start: calc(var(--so-space-2xs) - var(--so-space-xs));
 	}
-	/* The privacy notice, across the form above its button: small and quiet, its links the theme's own. */
+	/* The privacy line belongs above the action and spans both columns. */
 	:where(.so-form__form) > :global(.so-form__privacy) {
 		grid-column: 1 / -1;
 		max-inline-size: min(100%, 50ch);
@@ -1372,7 +1329,6 @@
 		letter-spacing: var(--so-text-small-tracking);
 		color: var(--so-form-error);
 	}
-	/* A mark one line tall, level with the first line of a message that wraps. */
 	.so-form__mark {
 		flex: none;
 		width: 1.05em;
@@ -1380,8 +1336,7 @@
 		margin-block-start: calc((1lh - 1.05em) / 2);
 	}
 
-	/* The options' own rows carry the space under the question, so the group adds none, and its last row's padding
-	   stands in for half the space below it. */
+	/* Account for the padding each choice contributes. */
 	.so-form__choices {
 		min-inline-size: 0;
 		row-gap: 0;
@@ -1389,7 +1344,7 @@
 		padding: 0;
 		border: 0;
 	}
-	/* Floated, the legend lays out as an ordinary first line rather than breaking into the group's edge. */
+	/* A floated legend sits in the first track. */
 	.so-form__label:where(legend) {
 		float: inline-start;
 		width: 100%;
@@ -1399,7 +1354,7 @@
 		display: flex;
 		flex-direction: column;
 	}
-	/* Each choice is a row at least 44px tall, all of it the target; the box sits on the first line of its words. */
+	/* The entire row is a target, including the space beside a short label. */
 	.so-form__option {
 		position: relative;
 		display: flex;
@@ -1432,10 +1387,7 @@
 		min-width: 0;
 	}
 
-	/*
-	 * The drawn box. Its states are listed weakest first, each a single class, so a later one wins where two apply:
-	 * a hovered ticked box over a ticked one, a pressed radio over a hovered one, a wrong box over both.
-	 */
+	/* Order the states from weakest to strongest at the same specificity. */
 	.so-form__box {
 		position: relative;
 		display: grid;
@@ -1459,15 +1411,13 @@
 		border-color: var(--so-form-tick);
 		background: var(--so-form-tick);
 	}
-	/* The chosen radio button: a dot ringed in the colour drawn on the tick, which every tone fills (a plain field has none). */
 	.so-form__box:where(.so-form__toggle:checked + .so-form__box--radio) {
 		box-shadow: inset 0 0 0 0.3rem var(--so-form-on-tick);
 	}
 	.so-form__box:where(.so-form__toggle:disabled:not(:checked) + *) {
 		background: var(--so-form-raised);
 	}
-	/* Hover anywhere on the row: an empty box's edge a step darker and its fill raised, a ticked one's fill a step
-	   lighter, so the pointer always shows what a click would change. In forced colours the system's colours stay. */
+	/* Make hover respond anywhere in the row. */
 	@media (hover: hover) and (forced-colors: none) {
 		.so-form__box:where(.so-form__option:hover .so-form__toggle:not(:checked, :disabled, [aria-invalid='true'], .so-form__choices[aria-invalid='true'] *) + *) {
 			border-color: var(--so-form-edge-hover);
@@ -1478,8 +1428,6 @@
 			border-color: color-mix(in srgb, var(--so-form-tick) 88%, var(--so-form-on-tick));
 		}
 	}
-	/* Pressed: nothing moves (the theme's press moves nothing); an empty radio's edge takes the tick colour it is about
-	   to fill with. */
 	@media (forced-colors: none) {
 		.so-form__box:where(.so-form__option:active .so-form__toggle:not(:checked, :disabled) + .so-form__box--radio) {
 			border-color: var(--so-form-tick);
@@ -1493,7 +1441,6 @@
 		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
 		outline-offset: 2px;
 	}
-	/* The tick appears with its box's fill, without a grow. */
 	.so-form__tick {
 		width: 0.8rem;
 		height: 0.8rem;
@@ -1504,8 +1451,7 @@
 		opacity: 1;
 	}
 
-	/* Forced colours drop fills and shadows: the drawn boxes take the system's colours, and a wrong field keeps a
-	   thicker edge as an outline. */
+	/* Use system colours where forced colours remove fills and shadows. */
 	@media (forced-colors: active) {
 		.so-form__box {
 			forced-color-adjust: none;
@@ -1524,8 +1470,6 @@
 		.so-form__box:where(.so-form__toggle:disabled:not(:checked) + *) {
 			background: var(--so-form-raised);
 		}
-		/* Adjustment is off on the box, so its focus ring needs a system colour of its own, and so does the wrong
-		   box's thicker edge. */
 		.so-form__box:where(.so-form__toggle:focus-visible + *) {
 			outline-color: CanvasText;
 		}
@@ -1540,14 +1484,13 @@
 	}
 
 	.so-form__trap {
-		/* Off the start edge: off the end, a right-to-left page would scroll to it. */
+		/* Keep the trap off the start edge to avoid horizontal scrolling on RTL pages. */
 		position: absolute;
 		inset-inline-start: -10000px;
 		width: 1px;
 		height: 1px;
 		overflow: hidden;
 	}
-	/* No size of its own either, so nothing measures it as a control on the page. */
 	.so-form__bait {
 		width: 0;
 		height: 0;
@@ -1556,7 +1499,6 @@
 		border: 0;
 	}
 
-	/* The action a step further from the last field than the fields are from each other. */
 	.so-form__actions {
 		grid-column: 1 / -1;
 		display: flex;
@@ -1565,7 +1507,6 @@
 		gap: var(--so-space-md);
 		margin-block-start: var(--so-space-xs);
 	}
-	/* Narrow, the button spans the form, under the thumb. */
 	.so-form__send {
 		display: inline-grid;
 		align-items: center;
@@ -1574,14 +1515,13 @@
 	}
 	.so-form__send-label {
 		grid-area: 1 / 1;
+		min-inline-size: 0;
+		overflow-wrap: anywhere;
 	}
 	.so-form__send-label:where(.so-form__send-label--off) {
 		visibility: hidden;
 	}
-	/* Not connected yet: the button keeps a solid fill, so the field and the button stay one object with one edge,
-	   never a faint button edge against the field's (REVIEW.md D10), but the field's edge tone rather than the full ink
-	   a working button takes, so it never reads as the live action; the notice above the fields says in words why it
-	   cannot send. It neither moves nor changes under the pointer (the theme's hover passes a disabled button by). */
+	/* Until connected, use the field edge as the button fill (REVIEW.md D10). The notice explains the inactive state. */
 	.so-form__send:where(:disabled) {
 		--so-btn-bg: color-mix(in srgb, var(--so-form-ink) 78%, transparent);
 		--so-btn-bg-hover: var(--so-btn-bg);
@@ -1591,16 +1531,14 @@
 		transform: none;
 		translate: none;
 	}
-	/* Sending: the button keeps its colours and its focus, and does not answer the pointer. The theme's press is a
-	   heavier rule than a component's, so holding still takes !important. */
+	/* Sending keeps the button in place and focused. */
 	.so-form__send:where([aria-disabled='true']) {
 		cursor: progress;
 		transform: none !important;
 		translate: none;
 	}
 
-	/* Why the form cannot send yet: small and quiet, right above the fields it is about (or under the question with
-	   nothing to choose), a small step from them. */
+	/* Place setup instructions next to the affected field. */
 	.so-form__setup {
 		display: flex;
 		align-items: flex-start;
@@ -1616,26 +1554,25 @@
 		text-transform: var(--so-text-small-transform, none);
 		color: var(--so-form-muted);
 	}
-	/* Under a question's name, or a dropdown, it takes the place its options or its problem would. */
 	.so-form__setup:where(.so-form__options > *) {
 		margin-block: var(--so-space-xs) 0;
 	}
 	.so-form__setup:where(.so-form__field > *) {
 		margin-block: calc(var(--so-space-2xs) - var(--so-space-xs)) 0;
 	}
-	/* Under the one-row field it explains. */
 	.so-form__after {
 		grid-column: 1 / -1;
 		margin-block-start: var(--so-space-sm);
 	}
-	/* The way that works until then: a sentence of the page's own, at reading size. */
-	/* The one way through until the form is connected, so it is a fingertip tall. */
+	/* Give the fallback link a full touch target. */
 	:where(.so-form__alternative) :global(a) {
 		display: inline-flex;
 		align-items: center;
 		min-block-size: 44px;
+		max-inline-size: 100%;
 	}
 	.so-form__alternative {
+		overflow-wrap: anywhere;
 		margin-block-start: var(--so-space-2xs);
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
@@ -1651,7 +1588,6 @@
 	.so-form__status:where(:not(:empty)) {
 		margin-block-start: var(--so-space-xs);
 	}
-	/* Why it cannot send yet, and that it is sending: small and quiet. That it sent, or did not: the visitor's next step. */
 	.so-form__status:where(.so-form__status--sending) {
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
@@ -1673,14 +1609,7 @@
 		color: var(--so-form-error);
 	}
 
-	/*
-	 * The one-field row. The field and the button join in one row, one edge and one height, wherever the row is 18rem
-	 * or wider (a phone's column at 360 px is about 20rem) with a short or middling label (up to 14 characters), the
-	 * field taking what the button's label leaves; a longer label joins once the field keeps 16rem to type in (or room
-	 * for a 34-character email example and its insets), and a label past 32 characters never joins. Narrower (a column
-	 * under 18rem), the field, its problem right under it, and the button full width a small step below. The row's
-	 * field measures it, so the row changes with its own width, not the screen's.
-	 */
+	/* Join short button labels from 18rem. Longer labels need space for the address and its example. Over 32 characters the action keeps its own line. */
 	.so-form__field:where(:has(> .so-form__row)) {
 		container: signup-row / inline-size;
 	}
@@ -1693,17 +1622,14 @@
 		grid-area: hint;
 		margin-block: calc(var(--so-space-2xs) - var(--so-space-xs)) var(--so-space-xs);
 	}
-	/* Joined, the field and the button meet square, their outer corners small; the field's focus ring sits inside it,
-	   over its fill and clear of the invalid edge, so it never meets the button. Stacked, each keeps its own corners
-	   and the ring outside. */
+	/* The joined controls share a square inner edge. */
 	:where(.so-form__row) .so-form__control {
 		grid-area: field;
 		min-width: 0;
 		border-start-end-radius: var(--signup-field-end, var(--so-radius-sm));
 		border-end-end-radius: var(--signup-field-end, var(--so-radius-sm));
 	}
-	/* An email address, phone number or web address is typed left to right in its own direction, so on a right-to-left
-	   page its corners are counted from the other side: the seam with the button is the control's left, its start. */
+	/* The input may be LTR on an RTL page. Base its join on the direction of the row. */
 	:where(.so-form__row:dir(rtl)) .so-form__control:where([type='email'], [type='tel'], [type='url']) {
 		border-start-start-radius: var(--signup-field-end, var(--so-radius-sm));
 		border-end-start-radius: var(--signup-field-end, var(--so-radius-sm));
@@ -1739,7 +1665,7 @@
 	}
 	@container signup-row (min-width: 18rem) {
 		.so-form__row:where(.so-form__row--send-s, .so-form__row--send-m) {
-			--signup-columns: minmax(0, 1fr) auto;
+			--signup-columns: minmax(0, 1fr) fit-content(55%);
 			--signup-areas: 'hint hint' 'field send' 'error error';
 			--signup-field-end: 0px;
 			--signup-send-start: 0px;
@@ -1751,7 +1677,7 @@
 	}
 	@container signup-row (min-width: 34.4rem) {
 		.so-form__row:where(.so-form__row--send-l:not(.so-form__row--example)) {
-			--signup-columns: minmax(0, 1fr) auto;
+			--signup-columns: minmax(0, 1fr) fit-content(55%);
 			--signup-areas: 'hint hint' 'field send' 'error error';
 			--signup-field-end: 0px;
 			--signup-send-start: 0px;
@@ -1763,7 +1689,7 @@
 	}
 	@container signup-row (min-width: 41.4rem) {
 		.so-form__row:where(.so-form__row--send-l.so-form__row--example) {
-			--signup-columns: minmax(0, 1fr) auto;
+			--signup-columns: minmax(0, 1fr) fit-content(55%);
 			--signup-areas: 'hint hint' 'field send' 'error error';
 			--signup-field-end: 0px;
 			--signup-send-start: 0px;
@@ -1775,7 +1701,7 @@
 	}
 	@container signup-row (min-width: 41.4rem) {
 		.so-form__row:where(.so-form__row--send-xl:not(.so-form__row--example)) {
-			--signup-columns: minmax(0, 1fr) auto;
+			--signup-columns: minmax(0, 1fr) fit-content(55%);
 			--signup-areas: 'hint hint' 'field send' 'error error';
 			--signup-field-end: 0px;
 			--signup-send-start: 0px;
@@ -1787,7 +1713,7 @@
 	}
 	@container signup-row (min-width: 48.4rem) {
 		.so-form__row:where(.so-form__row--send-xl.so-form__row--example) {
-			--signup-columns: minmax(0, 1fr) auto;
+			--signup-columns: minmax(0, 1fr) fit-content(55%);
 			--signup-areas: 'hint hint' 'field send' 'error error';
 			--signup-field-end: 0px;
 			--signup-send-start: 0px;
@@ -1797,18 +1723,14 @@
 			--signup-ring: -4px;
 		}
 	}
-	/* Wide, as across a page: the heading and standfirst at the start, as wide as their own measure and no
-	   wider, and the form a gutter beside them, its top level with the heading. */
+	/* Wide sections pair the opening with the form. */
 	@container so-form (min-width: 56rem) {
 		.so-form__inner:where(.so-form--tone-muted *, .so-form--tone-inverse *) {
 			padding: var(--so-space-2xl);
 		}
 	}
 
-	/* A sign-up that opens a page with its picture: the field is as tall as the line it asks for is large and, on a dark
-	 * or brand section, the color of the section's own lettering, so it is the first thing after the title that asks to
-	 * be touched. Its words, hint, edge and focus ring take the section's ground. A gap keeps it apart from a button of
-	 * the same color. */
+	/* On a dark opening the larger field reverses the palette. Leave space before a button with the same fill. */
 	.so-form__row:where(.so-form--align-spread.so-form--pictured *) {
 		column-gap: var(--so-space-xs);
 	}
@@ -1823,7 +1745,6 @@
 	.so-form__control:where(.so-form--align-spread.so-form--pictured .so-form__row > :focus-visible) {
 		outline-color: var(--so-surface-ink-text, var(--so-color-focus));
 	}
-	/* Wrong: its edge stands inside the fill, where the section's ground cannot swallow it. */
 	.so-form__control:where(.so-form--align-spread.so-form--pictured .so-form__row > [aria-invalid='true']) {
 		border-color: var(--so-form-field);
 		box-shadow: inset 0 0 0 3px var(--so-form-field), inset 0 0 0 5px var(--so-form-error);

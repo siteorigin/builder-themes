@@ -1,3 +1,23 @@
 {
-	"with-product-options": {}
+	"choices": {
+		"variants": {
+			"presentation": "buttons"
+		}
+	},
+	"dropdowns": {
+		"variants": {
+			"presentation": "dropdowns"
+		}
+	},
+	"swatches": {
+		"variants": {
+			"presentation": "swatches"
+		}
+	},
+	"rtl": {
+		"variants": {
+			"presentation": "buttons"
+		},
+		"lang": "ar"
+	}
 }

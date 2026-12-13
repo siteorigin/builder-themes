@@ -2,7 +2,7 @@
 	/**
 	 * A ruled index of pages, like the contents of a menu: each entry's title (the link, which covers its whole row), a
 	 * short description and an optional small 4:3 picture on a paper mat, between dotted rules. The Builder fills each
-	 * entry from its page unless the entry has its own. One list, or two columns from desktop up.
+	 * entry from its page unless the entry has its own. The numbered index can leave the pictures and descriptions off for a compact contents page.
 	 *
 	 * A card shows once it links somewhere and has a title. Once the cards name two categories or more, a row of filter
 	 * buttons above them shows one category at a time: the cards of the others stay in the page with `so-state-off`,
@@ -20,6 +20,10 @@
 		headingLevel = 'h2',
 		lead = '',
 		items = [],
+		showFilter = true,
+		showPictures = true,
+		showDescriptions = true,
+		so_editing,
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
@@ -32,12 +36,13 @@
 	} = $props();
 
 	const text = visitorText();
-	const cards = $derived(items.filter((item) => has(item.pageLink) && has(item.title)));
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	const cards = $derived((items ?? []).filter((item) => has(item.pageLink) && has(item.title)));
 
 	// The category filter, shown once the cards name two categories or more.
 	let chosen = $state(null);
 	const categories = $derived(filterCategories(cards, 'group'));
-	const filtering = $derived(categories.length > 1);
+	const filtering = $derived(showFilter && categories.length > 1);
 	const active = $derived(filtering && categories.some((c) => c.key === chosen) ? chosen : null);
 	const shown = $derived(active === null ? cards.length : cards.filter((item) => filterKey(item.group) === active).length);
 	// Back and Forward bring the category back as the visitor left it in that history entry; a fresh visit begins at All.
@@ -62,15 +67,16 @@
 
 <section
 	class={['page-list', 'so-section', `page-list--tone-${variant_tone}`, `page-list--layout-${variant_layout}`, so_o?.root, className]}
+	hidden={!so_editing && !hasIntro && !cards.length}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['page-list__inner', so_o?.container]}>
-		{#if has(eyebrow) || has(heading) || has(lead)}
+		{#if hasIntro}
 			<div class={['page-list__intro', so_o?.intro]}>
-				<div class={['page-list__opening', has(lead) && 'page-list__opening--paired', so_o?.opening]}>
+				<div class={['page-list__opening', has(lead) && (has(eyebrow) || has(heading)) && 'page-list__opening--paired', so_o?.opening]}>
 					{#if has(eyebrow) || has(heading)}
 						<div class={['page-list__titles', so_o?.titleColumn]}>
-							{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="page-list__eyebrow">{eyebrow}</p>{/if}
+							{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['page-list__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 							{#if has(heading)}
 								<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['page-list__heading', so_o?.heading]}>{heading}</svelte:element>
 							{/if}
@@ -95,14 +101,25 @@
 		{/if}
 		{#if cards.length > 0}
 			<ul class={['page-list__cards', so_o?.grid]}>
-				{#each items as item (item.id)}
+				{#each items ?? [] as item (item.id)}
 					{#if has(item.pageLink) && has(item.title)}
-						<li class={['page-list__card', has(item.image) && 'page-list__card--picture', so_o?.card, active !== null && filterKey(item.group) !== active && 'so-state-off']}>
-							{#if has(item.image)}
-								<SoImage image={item.image} sizes="auto, 100vw" class={['page-list__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+						<li class={[
+							'page-list__card',
+							showPictures && has(item.image) && 'page-list__card--picture',
+							so_o?.card, so_oi?.[item.id]?.card,
+							active !== null && filterKey(item.group) !== active && 'so-state-off'
+						]}>
+							{#if showPictures && has(item.image)}
+								<div class={['page-list__mat', so_o?.mat, so_oi?.[item.id]?.mat]}>
+									<div class="page-list__crop">
+										<SoImage image={item.image} sizes="auto, 100vw" class={['page-list__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+									</div>
+								</div>
 							{/if}
-							<SoLink link={item.pageLink} appearance="plain" class={['page-list__title', so_o?.cardTitle]}>{item.title}</SoLink>
-							{#if has(item.description)}<p class={['page-list__text', so_o?.cardText]}>{@render prose(item.description)}</p>{/if}
+							<SoLink link={item.pageLink} appearance="plain" class={['page-list__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</SoLink>
+							{#if showDescriptions && has(item.description)}
+								<p class={['page-list__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>
+							{/if}
 						</li>
 					{/if}
 				{/each}
@@ -129,6 +146,7 @@
 		padding-block: var(--so-space-section);
 	}
 	.page-list__inner {
+		container-type: inline-size;
 		--page-list-rule: color-mix(in srgb, currentColor 40%, transparent);
 		inline-size: 100%;
 		max-inline-size: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
@@ -171,6 +189,7 @@
 	}
 	.page-list__heading {
 		max-inline-size: 18em;
+		text-wrap: balance;
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);
@@ -194,7 +213,7 @@
 			grid-template-columns: calc((100% - var(--so-grid-gutter)) * var(--pages-heading-split) / 12) minmax(0, 1fr);
 			column-gap: var(--so-grid-gutter);
 		}
-		.page-list__note {
+		:where(.page-list__opening--paired) .page-list__note {
 			grid-column: 2;
 			align-self: end;
 		}
@@ -209,20 +228,34 @@
 			padding-block-end: var(--so-space-xs);
 		}
 	}
+	.page-list__intro:where(:last-child) {
+		margin-block-end: 0;
+	}
 	.page-list__filter {
+		display: none;
 		margin-block-end: var(--so-space-lg);
 	}
+	@media screen {
+		:global(:where(.so-js)) .page-list__filter {
+			display: flex;
+		}
+	}
 	:where(.page-list__filter) :global(.so-filter__pill) {
-		min-block-size: 2.75rem;
+		min-block-size: max(44px, 2.75rem);
+		white-space: normal;
+		overflow-wrap: anywhere;
 	}
 
 	/* The index: a dotted rule over every entry, closed by one under the last. */
 	.page-list__cards {
+		counter-reset: entry;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		column-gap: var(--so-space-2xl);
 	}
 	.page-list__card {
+		counter-increment: entry;
+		break-inside: avoid;
 		position: relative;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) auto;
@@ -233,7 +266,7 @@
 		border-block-start: 1px dotted var(--page-list-rule);
 	}
 	.page-list__card--picture {
-		grid-template-columns: clamp(5rem, 24vw, 7rem) minmax(0, 1fr) auto;
+		grid-template-columns: min(26%, 7rem) minmax(0, 1fr) auto;
 	}
 	.page-list__card::after {
 		content: '→';
@@ -257,26 +290,25 @@
 	:where(.page-list__card--picture) > .page-list__text {
 		grid-column: 2;
 	}
-	:where(.page-list__card) :global(.page-list__image) {
+	.page-list__mat {
 		grid-column: 1;
 		grid-row: 1 / span 2;
-		display: block;
-		inline-size: 100%;
-		block-size: auto;
-		aspect-ratio: 4 / 3;
-		object-fit: cover;
+		min-inline-size: 0;
 		padding: min(var(--so-space-2xs), var(--so-space-mat, var(--so-space-2xs)));
 		background: var(--so-color-surface);
 		border: min(1px, var(--so-space-mat, 1px)) solid var(--so-color-border);
 		border-radius: var(--so-radius-sm);
 	}
-	:where(.page-list--tone-inverse .page-list__card) :global(.page-list__image) {
+	:where(.page-list--tone-inverse) .page-list__mat {
 		background: color-mix(in srgb, currentColor 6%, transparent);
 		border-color: color-mix(in srgb, currentColor 22%, transparent);
 	}
 	:where(.page-list__card) > :global(.page-list__title) {
 		grid-row: 1;
 		align-self: end;
+		min-inline-size: min(100%, 2.75rem);
+		max-inline-size: 100%;
+		overflow-wrap: anywhere;
 		justify-self: start;
 		display: inline-flex;
 		align-items: center;
@@ -287,6 +319,16 @@
 		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-h3-tracking);
 		text-decoration: none;
+	}
+	.page-list__crop {
+		overflow: hidden;
+	}
+	:where(.page-list__crop) :global(.page-list__image) {
+		display: block;
+		inline-size: 100%;
+		block-size: auto;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
 	}
 	/* The title's link covers the whole row. */
 	:where(.page-list__card) > :global(.page-list__title::after) {
@@ -358,12 +400,51 @@
 			font-size: var(--so-text-small-size);
 		}
 	}
+	:where(.page-list__card:not(:has(.page-list__text))) > :global(.page-list__title) {
+		align-self: center;
+		grid-row: 1 / span 2;
+		grid-column-end: -2;
+	}
+	:where(.page-list--layout-index) .page-list__card {
+		padding-block: var(--so-space-xs);
+	}
+	:where(.page-list--layout-index .page-list__card) > :global(.page-list__title)::before {
+		content: counter(entry, decimal-leading-zero) / '';
+		flex: none;
+		min-inline-size: 1.35rem;
+		margin-inline-end: var(--so-space-md);
+		font-family: var(--so-text-stat-family);
+		font-size: var(--so-text-small-size);
+		font-variant-numeric: lining-nums tabular-nums;
+		color: var(--so-surface-ink, var(--so-color-brand));
+	}
+	:where(.page-list--layout-index) .page-list__text {
+		margin-inline-start: calc(1.35rem + var(--so-space-md));
+		margin-block-end: var(--so-space-xs);
+	}
+	/* A thumbnail leaves little room for prose on a phone. Give the description the full line below the title. */
+	@container (max-width: 24rem) {
+		.page-list__card--picture {
+			column-gap: var(--so-space-sm);
+			row-gap: var(--so-space-sm);
+		}
+		.page-list__card--picture::after,
+		:where(.page-list__card--picture) .page-list__mat,
+		:where(.page-list__card--picture) > :global(.page-list__title) {
+			grid-row: 1;
+			align-self: center;
+		}
+		:where(.page-list__card--picture) .page-list__text {
+			grid-column: 1 / -1;
+			margin-inline-start: 0;
+		}
+	}
 	/* Two columns: the list flows into two from desktop up. */
 	@media (min-width: 1024px) {
-		:where(.page-list--layout-two-columns) .page-list__cards {
+		:where(.page-list--layout-two-columns, .page-list--layout-index) .page-list__cards {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
-		:where(.page-list--layout-two-columns) .page-list__cards::after {
+		:where(.page-list--layout-two-columns, .page-list--layout-index) .page-list__cards::after {
 			grid-column: 1 / -1;
 		}
 	}

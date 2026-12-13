@@ -2,7 +2,7 @@
 	"componentId": "features.grid",
 	"contractVersion": 1,
 	"name": "Services grid",
-	"description": "Services as a ruled list: an ink rule at its head, hairlines between rows, each row a serif title, one sentence and an \"Advised by\" line naming the people who advise on it. A linked row is one link. Use for services, areas of advice or what a practice offers.",
+	"description": "A ruled list of services. Link each service to its page and the people who advise on it to their own profiles. Use a single ledger, a pinned introduction or a grid of two to four columns.",
 	"category": "content",
 	"tags": [
 		"services",
@@ -19,13 +19,15 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "What we advise on",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"group": "Introduction"
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Six areas of advice, each with a name beside it",
-			"sampleDefault": true
+			"default": "Advice for each stage of family life",
+			"sampleDefault": true,
+			"group": "Introduction"
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -57,35 +59,16 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Introduction"
 		},
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Most families come to us with one question and find the others follow. Each area is led by the people named under it, and you will meet them in person.",
+			"default": "Start with the question that brought you here. If it touches another part of your finances, we’ll bring the right colleague to the meeting.",
 			"multiline": true,
-			"sampleDefault": true
-		},
-		"advisedByLabel": {
-			"type": "string",
-			"label": "Advised by label",
-			"default": "Advised by",
-			"description": "The words before each row's names, such as \"Advised by\" or \"Led by\"."
-		},
-		"advisersLink": {
-			"type": "link",
-			"label": "Advised by link",
-			"default": {
-				"type": "none",
-				"target": ""
-			},
-			"description": "Where every item's Advised by names go when the item gives no link of its own, such as the People page."
-		},
-		"showIcons": {
-			"type": "boolean",
-			"label": "Show marks",
-			"default": false,
-			"description": "Show each service's icon as a small mark beside its title. Off, the rows are words alone."
+			"sampleDefault": true,
+			"group": "Introduction"
 		},
 		"items": {
 			"type": "list",
@@ -95,7 +78,7 @@
 				"icon": {
 					"type": "icon",
 					"label": "Icon",
-					"default": "sparkles",
+					"default": "circle-check",
 					"description": "A small mark beside the title, shown only when Show marks is on: the rows read best as words."
 				},
 				"image": {
@@ -111,20 +94,21 @@
 					"type": "string",
 					"label": "Title",
 					"default": "Service",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 180
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
-					"default": "One sentence on what this covers and who it suits.",
-					"multiline": true,
-					"sampleDefault": true
+					"default": "",
+					"multiline": true
 				},
 				"advisers": {
 					"type": "string",
 					"label": "Advised by",
 					"default": "",
-					"description": "The people who advise on this, by name, such as \"Eleanor Harrow and Samuel Lane\". Leave it empty to leave the line out."
+					"description": "The people who advise on this, by name, such as \"Eleanor Harrow and Samuel Lane\". Leave it empty to leave the line out.",
+					"maxLength": 180
 				},
 				"advisersLink": {
 					"type": "link",
@@ -142,12 +126,14 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"description": "A small portrait beside the adviser’s name, in the ledger layout. Leave it empty for the name alone."
+					"description": "A vertical portrait, shown when the adviser is named. Adjust which layouts use it under Advisers."
 				},
 				"linkLabel": {
 					"type": "string",
 					"label": "Link label",
-					"default": ""
+					"default": "",
+					"description": "An optional arrow link. Leave it blank to put the arrow beside the service name instead.",
+					"maxLength": 96
 				},
 				"link": {
 					"type": "link",
@@ -161,7 +147,7 @@
 			"default": [
 				{
 					"id": "item-1",
-					"icon": "sparkles",
+					"icon": "calendar-days",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -181,12 +167,12 @@
 				},
 				{
 					"id": "item-2",
-					"icon": "sparkles",
+					"icon": "clock",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "Pensions and retirement income",
+					"title": "Pensions from past employers",
 					"description": "Bringing old pensions together and drawing an income from them in a sensible order.",
 					"advisers": "Samuel Lane",
 					"linkLabel": "",
@@ -201,7 +187,7 @@
 				},
 				{
 					"id": "item-3",
-					"icon": "sparkles",
+					"icon": "chart-line",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -221,7 +207,7 @@
 				},
 				{
 					"id": "item-4",
-					"icon": "sparkles",
+					"icon": "shield-check",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -241,13 +227,13 @@
 				},
 				{
 					"id": "item-5",
-					"icon": "sparkles",
+					"icon": "pen-tool",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
 					"title": "Estate and inheritance planning",
-					"description": "Gifts, trusts and wills arranged with your solicitor, so more of what you built is passed on.",
+					"description": "Put your wishes in writing and review gifts, trusts and wills with your solicitor.",
 					"advisers": "Mira Desai",
 					"linkLabel": "",
 					"link": {
@@ -261,7 +247,7 @@
 				},
 				{
 					"id": "item-6",
-					"icon": "sparkles",
+					"icon": "hammer",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -282,7 +268,93 @@
 			],
 			"max": 12,
 			"titleField": "title",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"group": "Services",
+			"description": "Up to twelve services. Add a destination for the whole row and a separate one for the adviser."
+		},
+		"showPictures": {
+			"label": "Show service pictures",
+			"group": "Pictures and marks",
+			"type": "boolean",
+			"default": true
+		},
+		"showIcons": {
+			"type": "boolean",
+			"label": "Show marks",
+			"default": false,
+			"description": "Show each service's icon as a small mark beside its title. Off, the rows are words alone.",
+			"group": "Pictures and marks"
+		},
+		"showAdvisers": {
+			"label": "Name the advisers",
+			"group": "Advisers",
+			"type": "boolean",
+			"default": true
+		},
+		"advisedByLabel": {
+			"type": "string",
+			"label": "Advised by label",
+			"default": "Advised by",
+			"description": "The words before each row's names, such as \"Advised by\" or \"Led by\".",
+			"maxLength": 64,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showAdvisers",
+						"equals": true
+					}
+				}
+			],
+			"group": "Advisers"
+		},
+		"advisersLink": {
+			"type": "link",
+			"label": "Advised by link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"description": "Where every item's Advised by names go when the item gives no link of its own, such as the People page.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showAdvisers",
+						"equals": true
+					}
+				}
+			],
+			"group": "Advisers"
+		},
+		"portraits": {
+			"label": "Adviser portraits",
+			"group": "Advisers",
+			"type": "enum",
+			"default": "ledger",
+			"options": [
+				{
+					"value": "ledger",
+					"label": "In the ledger"
+				},
+				{
+					"value": "always",
+					"label": "In every layout"
+				},
+				{
+					"value": "never",
+					"label": "Names only"
+				}
+			],
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showAdvisers",
+						"equals": true
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -294,7 +366,8 @@
 		"items.title",
 		"items.description",
 		"items.advisers",
-		"items.linkLabel"
+		"items.linkLabel",
+		"items.portrait"
 	],
 	"outline": {
 		"root": {
@@ -402,7 +475,7 @@
 												},
 												{
 													"kind": "element",
-													"id": "md-advisers",
+													"id": "advisers",
 													"tag": "p",
 													"when": {
 														"$item": "advisers"
@@ -476,7 +549,7 @@
 					"css": "--features-split",
 					"kind": "number",
 					"label": "Heading width",
-					"description": "How many of twelve columns the pinned heading takes beside the rows in the Heading pinned beside the rows layout, from tablet up; the rows take the rest.",
+					"description": "How many of twelve columns the pinned introduction takes beside the service list.",
 					"min": 3,
 					"max": 7,
 					"step": 1,
@@ -484,11 +557,11 @@
 					"presets": [
 						{
 							"value": 4,
-							"label": "Wider cards"
+							"label": "Wider services"
 						},
 						{
 							"value": 5,
-							"label": "Wide cards"
+							"label": "Wide services"
 						},
 						{
 							"value": 6,
@@ -525,11 +598,7 @@
 			"nodeId": "grid",
 			"label": "Service list",
 			"styleControls": [
-				"columns",
-				"gridTemplateRows",
-				"gridAutoFlow",
-				"gridAutoRows",
-				"gridAutoColumns"
+				"columns"
 			]
 		},
 		"card": {
@@ -565,6 +634,7 @@
 			"nodeId": "cardText",
 			"label": "Service text",
 			"styleControls": [
+				"textStyle",
 				"color",
 				"maxWidth"
 			],
@@ -574,7 +644,12 @@
 			"nodeId": "cardImage",
 			"label": "Service picture",
 			"styleControls": [
-				"height"
+				"aspectRatio",
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			],
 			"list": "items"
 		},
@@ -593,14 +668,32 @@
 			"label": "Adviser portrait",
 			"styleControls": [
 				"aspectRatio",
-				"width"
+				"width",
+				"objectPosition"
 			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"advisers": {
+			"nodeId": "advisers",
+			"label": "Adviser line",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
 		}
 	},
 	"handles": [
 		{
 			"kind": "split",
-			"label": "Heading and cards",
+			"label": "Introduction and services",
 			"part": "container",
 			"variable": "headingShare",
 			"between": [
@@ -618,13 +711,13 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Paper"
 				},
 				"muted": {
-					"label": "Soft background"
+					"label": "Linen"
 				},
 				"inverse": {
-					"label": "Dark"
+					"label": "Deep"
 				},
 				"sheet": {
 					"label": "Light sheet"
@@ -646,13 +739,254 @@
 					"label": "Four columns"
 				},
 				"sticky-split": {
-					"label": "Heading pinned beside the rows",
+					"label": "Pinned introduction",
 					"fullListingOnly": true
 				},
 				"ledger": {
-					"label": "Ledger, one to a row"
+					"label": "Service ledger"
 				}
 			}
 		}
+	},
+	"shownWhen": {
+		"items.linkLabel": {
+			"has": [
+				"items.link"
+			]
+		},
+		"items.advisers": {
+			"has": [
+				"showAdvisers"
+			]
+		},
+		"advisedByLabel": {
+			"has": [
+				"showAdvisers"
+			]
+		}
+	},
+	"clippedPictures": [
+		"cardImage"
+	],
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"features",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"tone-default": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			},
+			"tone-sheet": {
+				"background": {
+					"token": "color.on-inverse"
+				},
+				"color": {
+					"token": "color.inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"features__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"features__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"features__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									},
+									"tone-sheet": {
+										"color": {
+											"token": "color.inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"features__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"features__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead"
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "ul",
+						"classes": [
+							"features__grid"
+						],
+						"part": "grid",
+						"children": [
+							{
+								"tag": "li",
+								"classes": [
+									"features__card"
+								],
+								"part": "card",
+								"each": "items",
+								"children": [
+									{
+										"tag": "h3",
+										"classes": [
+											"features__title"
+										],
+										"part": "cardTitle",
+										"rules": {
+											"base": {
+												"textStyle": "text.h3"
+											}
+										},
+										"text": {
+											"field": "title",
+											"itemHeading": true
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"features__text"
+										],
+										"part": "cardText",
+										"rules": {
+											"base": {
+												"textStyle": "text.body"
+											}
+										},
+										"text": {
+											"field": "description"
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"features__advisers"
+										],
+										"part": "advisers",
+										"children": [
+											{
+												"tag": "span",
+												"classes": [
+													"features__advisers-label"
+												],
+												"rules": {
+													"base": {
+														"textStyle": "text.small",
+														"color": {
+															"token": "color.brand"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.accent"
+														}
+													},
+													"tone-sheet": {
+														"color": {
+															"token": "color.inverse"
+														}
+													}
+												},
+												"text": {
+													"prop": "advisedByLabel"
+												}
+											},
+											{
+												"tag": "span",
+												"classes": [
+													"features__advisers-names"
+												],
+												"rules": {
+													"base": {
+														"textStyle": "text.small"
+													}
+												},
+												"text": {
+													"field": "advisers"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }

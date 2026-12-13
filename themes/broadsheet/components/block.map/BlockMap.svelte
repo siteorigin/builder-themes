@@ -35,7 +35,9 @@
 </script>
 
 <figure class={['map-block', `map-block--tone-${variant_tone}`, empty && `map-block--empty`, so_editing && 'map-block--editing', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<MapFrame {provider} {address} {latitude} {longitude} {title} class={so_o?.frame} />
+	<div class={['map-block__map', so_o?.frame]}>
+		<MapFrame {provider} {address} {latitude} {longitude} {title} />
+	</div>
 	{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['map-block__caption', so_o?.caption]}>{caption}</figcaption>{/if}
 </figure>
 
@@ -102,11 +104,11 @@
 	:where(.map-block) :global(.so-map__frame.so-map__frame.so-map__frame:has(> .so-map__show)) {
 		border-color: color-mix(in srgb, var(--so-color-text) var(--map-block-edge, 56%), var(--so-color-surface-alt));
 	}
-	/* The frame keeps its 16:10 shape until that would pass a short screenful (24rem, or the reading measure if less):
+	/* The frame keeps its 16:10 shape up to the chosen height (24rem in a column):
 	   wider, it stops growing taller, loaded or not, so the address and directions stay in view under it. */
 	/* design-lint-allow selector-weight: the runtime MapFrame shapes its frame at its own class and scope (two classes, and it loads after the block's styles); the placement sets width on the outer frame */
 	:where(.map-block) :global(.so-map__frame.so-map__frame.so-map__frame)::before {
-		max-block-size: min(24rem, var(--so-container-reading));
+		max-block-size: calc(var(--map-limit) * 1rem);
 	}
 	/*
 	 * Held back until a reader asks (REVIEW.md D55): no pin on the plan, but the place's name, then Show map as a button
@@ -204,7 +206,7 @@
 	/* Directions as the theme's text action: the button face in the brand ink, an arrow after it, underlined on hover. */
 	/* design-lint-allow selector-weight: the runtime MapFrame sets this at its own class and scope (two classes, and it loads after the block's styles); the placement sets width on the outer frame */
 	:where(.map-block) :global(.so-map__directions.so-map__directions.so-map__directions) {
-		min-height: 24px;
+		min-height: 44px;
 		font-family: var(--so-text-button-family);
 		font-size: var(--so-text-button-size);
 		line-height: var(--so-text-button-line-height);
@@ -241,16 +243,28 @@
 			text-underline-offset: 0.2em;
 		}
 	}
-	@media (any-pointer: coarse) {
-		/* design-lint-allow selector-weight: the runtime MapFrame sets this at its own class and scope (two classes, and it loads after the block's styles); the placement sets width on the outer frame */
-		:where(.map-block) :global(.so-map__directions.so-map__directions.so-map__directions) {
-			min-height: 44px;
-		}
-	}
 
 	/* Nothing to show: nothing at all to visitors, where the editor keeps the frame and its note for the author.
 	   Important, since a placement's own layout would otherwise bring the frame back. */
 	.map-block:where(.map-block--empty:not(.map-block--editing)) {
 		display: none !important;
+	}
+	.map-block__map {
+		width: 100%;
+		min-width: 0;
+		--map-limit: 24;
+	}
+	/* Long provider names and translated labels still fit in a narrow column. */
+	:where(.map-block) :global(.so-map__label),
+	:where(.map-block) :global(.so-map__note),
+	:where(.map-block) :global(.so-map__title),
+	:where(.map-block) :global(.so-map__directions) {
+		box-sizing: border-box;
+		min-inline-size: 0;
+		max-inline-size: 100%;
+		overflow-wrap: anywhere;
+	}
+	:where(.map-block) :global(.so-map__directions:where(:focus-visible)) {
+		outline-offset: -2px;
 	}
 </style>

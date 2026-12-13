@@ -5,8 +5,8 @@
 				"title": "One designer, start to finish",
 				"description": "The designer who walks your rooms on the first visit draws the plans, chooses the finishes with you and is there on handover day.",
 				"image": {
-					"assetId": "@media:ar-studio-1",
-					"alt": "A designer's desk with fabric and tile samples"
+					"assetId": "@media:in-materials",
+					"alt": "A piece of oak, blue paint, red cloth, stone and a brass offcut on plaster"
 				},
 				"linkLabel": "Meet the designers",
 				"link": {
@@ -360,8 +360,8 @@
 				"title": "A single designer who stays with your project from the first measured survey to the final snagging visit a year after handover",
 				"description": "You will never be passed between departments. The person who listens to how you live is the person who draws the plans, chooses every material with you, briefs the builders, checks their work every week and comes back a year later to put right anything that has moved, cracked or come loose since.",
 				"image": {
-					"assetId": "@media:ar-studio-1",
-					"alt": "A designer's desk with drawings and samples"
+					"assetId": "@media:in-materials",
+					"alt": "A piece of oak, blue paint, red cloth, stone and a brass offcut on plaster"
 				},
 				"linkLabel": "Read about how a renovation runs, week by week",
 				"link": {
@@ -470,8 +470,8 @@
 				"title": "مصمم واحد من البداية إلى النهاية",
 				"description": "المصمم الذي يزور غرفك في المرة الأولى يرسم المخططات ويختار معك التشطيبات ويكون حاضرًا يوم التسليم.",
 				"image": {
-					"assetId": "@media:ar-studio-1",
-					"alt": "مكتب مصمم عليه عينات الأقمشة والبلاط"
+					"assetId": "@media:in-materials",
+					"alt": "عينات من خشب البلوط والطلاء الأزرق والقماش الأحمر والحجر والنحاس"
 				},
 				"linkLabel": "تعرّف إلى المصممين",
 				"link": {
@@ -558,8 +558,8 @@
 				"title": "最初から最後まで、一人のデザイナー",
 				"description": "初回訪問でお部屋を歩いたデザイナーが図面を描き、仕上げを一緒に選び、お引き渡しの日にも立ち会います。",
 				"image": {
-					"assetId": "@media:ar-studio-1",
-					"alt": "生地やタイルの見本が並ぶデザイナーの机"
+					"assetId": "@media:in-materials",
+					"alt": "漆喰の上に並ぶオーク材、青い塗料、赤い布、石、真鍮のサンプル"
 				},
 				"linkLabel": "",
 				"link": {
@@ -671,8 +671,8 @@
 				"title": "One designer, start to finish",
 				"description": "The designer who walks your rooms on the first visit draws the plans, chooses the finishes with you and is there on handover day.",
 				"image": {
-					"assetId": "@media:ar-studio-1",
-					"alt": "A designer's desk with fabric and tile samples"
+					"assetId": "@media:in-materials",
+					"alt": "A piece of oak, blue paint, red cloth, stone and a brass offcut on plaster"
 				},
 				"linkLabel": "Meet the designers",
 				"link": {
@@ -785,6 +785,347 @@
 					"maxWidth": "14em"
 				}
 			}
+		}
+	},
+	"single-project": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "The studio at work",
+			"eyebrow": "In progress",
+			"lead": "",
+			"featured": {
+				"title": "One designer, start to finish",
+				"description": "The designer who walks your rooms on the first visit draws the plans, chooses the finishes with you and is there on handover day.",
+				"image": {
+					"assetId": "@media:in-materials",
+					"alt": "A piece of oak, blue paint, red cloth, stone and a brass offcut on plaster"
+				},
+				"linkLabel": "Meet the designers",
+				"link": {
+					"type": "url",
+					"target": "https://example.com/about"
+				}
+			},
+			"items": []
+		}
+	},
+	"no-lead": {
+		"variants": {
+			"layout": "featured-end"
+		},
+		"props": {
+			"featured": {
+				"title": "",
+				"description": "",
+				"linkLabel": "",
+				"link": {
+					"type": "none"
+				},
+				"image": {
+					"assetId": null,
+					"alt": ""
+				}
+			},
+			"items": [
+				{
+					"title": "Fixed fees",
+					"description": "Each stage is priced before it starts, so the figure you agree is the figure you pay.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "Drawings any builder can price",
+					"description": "Measured plans and elevations that are yours to keep, whether or not we manage the build.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "Kitchens",
+					"description": "Joinery and worktops drawn to the millimetre.",
+					"image": {
+						"assetId": "@media:in-kitchen-1",
+						"alt": "A kitchen with floor, walls, ceiling, doors and table all in one pale oak, and a long low window over a stone worktop"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "Bedrooms",
+					"description": "Wardrobes built into the awkward corners.",
+					"image": {
+						"assetId": "@media:in-bedroom-1",
+						"alt": "A bed built into a deep alcove painted orange inside, in a bare white room"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "Reading rooms",
+					"description": "Shelving and lighting for the room you read in.",
+					"image": {
+						"assetId": "@media:in-reading-1",
+						"alt": "A small room painted rose pink all over, with one dark green armchair and a wall of books"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"first-picture-missing": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"featured": {
+				"title": "One designer, start to finish",
+				"description": "The designer who walks your rooms on the first visit draws the plans, chooses the finishes with you and is there on handover day.",
+				"image": {
+					"assetId": null,
+					"alt": ""
+				},
+				"linkLabel": "Meet the designers",
+				"link": {
+					"type": "none"
+				}
+			},
+			"items": [
+				{
+					"title": "Fixed fees",
+					"description": "Each stage is priced before it starts, so the figure you agree is the figure you pay.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "Drawings any builder can price",
+					"description": "Measured plans and elevations that are yours to keep, whether or not we manage the build.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "Kitchens",
+					"description": "Joinery and worktops drawn to the millimetre.",
+					"image": {
+						"assetId": "@media:in-kitchen-1",
+						"alt": "A kitchen with floor, walls, ceiling, doors and table all in one pale oak, and a long low window over a stone worktop"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "Bedrooms",
+					"description": "Wardrobes built into the awkward corners.",
+					"image": {
+						"assetId": "@media:in-bedroom-1",
+						"alt": "A bed built into a deep alcove painted orange inside, in a bare white room"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "Reading rooms",
+					"description": "Shelving and lighting for the room you read in.",
+					"image": {
+						"assetId": "@media:in-reading-1",
+						"alt": "A small room painted rose pink all over, with one dark green armchair and a wall of books"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"whole-projects": {
+		"variants": {
+			"fit": "contain",
+			"layout": "featured-end",
+			"tone": "muted"
+		},
+		"props": {
+			"featured": {
+				"title": "One designer, start to finish",
+				"description": "The designer who walks your rooms on the first visit draws the plans, chooses the finishes with you and is there on handover day.",
+				"image": {
+					"assetId": "@media:in-materials",
+					"alt": "A piece of oak, blue paint, red cloth, stone and a brass offcut on plaster"
+				},
+				"linkLabel": "Meet the designers",
+				"link": {
+					"type": "url",
+					"target": "https://example.com/about"
+				}
+			},
+			"items": [
+				{
+					"title": "Fixed fees",
+					"description": "Each stage is priced before it starts, so the figure you agree is the figure you pay.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "Drawings any builder can price",
+					"description": "Measured plans and elevations that are yours to keep, whether or not we manage the build.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "Kitchens",
+					"description": "Joinery and worktops drawn to the millimetre.",
+					"image": {
+						"assetId": "@media:in-kitchen-1",
+						"alt": "A kitchen with floor, walls, ceiling, doors and table all in one pale oak, and a long low window over a stone worktop"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "Bedrooms",
+					"description": "Wardrobes built into the awkward corners.",
+					"image": {
+						"assetId": "@media:in-bedroom-1",
+						"alt": "A bed built into a deep alcove painted orange inside, in a bare white room"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "Reading rooms",
+					"description": "Shelving and lighting for the room you read in.",
+					"image": {
+						"assetId": "@media:in-reading-1",
+						"alt": "A small room painted rose pink all over, with one dark green armchair and a wall of books"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"cleared": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"featured": {
+				"title": "",
+				"description": "",
+				"linkLabel": "",
+				"link": {
+					"type": "none"
+				},
+				"image": {
+					"assetId": null,
+					"alt": ""
+				}
+			},
+			"items": []
+		}
+	},
+	"unlinked": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "A house with a garden",
+			"eyebrow": "",
+			"lead": "",
+			"featured": {
+				"title": "One designer, start to finish",
+				"description": "The designer who walks your rooms on the first visit draws the plans, chooses the finishes with you and is there on handover day.",
+				"image": {
+					"assetId": "@media:in-materials",
+					"alt": "A piece of oak, blue paint, red cloth, stone and a brass offcut on plaster"
+				},
+				"linkLabel": "Meet the designers",
+				"link": {
+					"type": "none"
+				}
+			},
+			"items": [
+				{
+					"title": "Fixed fees",
+					"description": "Each stage is priced before it starts, so the figure you agree is the figure you pay.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read about this place",
+					"link": {
+						"type": "none"
+					}
+				}
+			]
 		}
 	}
 }

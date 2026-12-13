@@ -1,0 +1,1240 @@
+{
+	"componentId": "contact.arrival",
+	"contractVersion": 1,
+	"name": "Getting here",
+	"description": "Show the address on a sign below an entrance photo or a drawn map. Add directions for each way in, with separate links for travel, meeting points or access.",
+	"category": "conversion",
+	"tags": [
+		"location",
+		"venue",
+		"wayfinding",
+		"travel",
+		"directions",
+		"arrival",
+		"access",
+		"address",
+		"map",
+		"visit"
+	],
+	"icon": "map-pin",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "Your first visit",
+			"sampleDefault": true,
+			"maxLength": 100
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Finding the hall",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Choose the heading level for the section. Route headings sit one level below this, even if you clear the main heading.",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "size",
+						"equals": "page"
+					},
+					"value": "h1"
+				}
+			]
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Where to meet for a meal, a repair or a morning in the garden.",
+			"sampleDefault": true,
+			"multiline": true
+		},
+		"venue": {
+			"type": "string",
+			"label": "Venue",
+			"default": "Millbrook Community Hall",
+			"sampleDefault": true,
+			"description": "Name of the building, room or meeting point.",
+			"maxLength": 140
+		},
+		"address": {
+			"type": "string",
+			"label": "Address",
+			"default": "12 Cedar Lane",
+			"sampleDefault": true,
+			"description": "Use a new line for each part of the address.",
+			"multiline": true
+		},
+		"image": {
+			"type": "image",
+			"label": "Entrance picture",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"description": "Show what to look for. A picture takes the place of the drawing.",
+			"group": "Picture"
+		},
+		"caption": {
+			"type": "string",
+			"label": "Caption",
+			"default": "",
+			"description": "An optional clue about the entrance. Only shown with a picture.",
+			"maxLength": 160,
+			"group": "Picture"
+		},
+		"showMap": {
+			"type": "boolean",
+			"label": "Draw a folded map",
+			"default": true,
+			"description": "An illustration above the address when there is no picture. For directions on a real map, add a link.",
+			"group": "Picture",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "stacked"
+					},
+					"value": false
+				}
+			]
+		},
+		"routeColor": {
+			"type": "token",
+			"label": "Route colour",
+			"tokenGroup": "color",
+			"default": {
+				"token": "color.brand"
+			},
+			"description": "The dashed line on the drawing. The pin still marks the destination.",
+			"group": "Picture",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showMap",
+						"equals": true
+					}
+				}
+			]
+		},
+		"showIcons": {
+			"type": "boolean",
+			"label": "Show route icons",
+			"default": true,
+			"description": "An icon sits beside each direction that has one."
+		},
+		"items": {
+			"type": "list",
+			"label": "Directions",
+			"itemLabel": "Direction",
+			"titleField": "title",
+			"max": 8,
+			"sampleDefault": true,
+			"fields": {
+				"icon": {
+					"type": "icon",
+					"label": "Icon",
+					"default": "map-pin"
+				},
+				"title": {
+					"type": "string",
+					"label": "Heading",
+					"default": "New direction",
+					"sampleDefault": true,
+					"description": "A way to get here, an entrance or a meeting point.",
+					"maxLength": 100
+				},
+				"detail": {
+					"type": "string",
+					"label": "Directions",
+					"default": "",
+					"description": "Clearing the directions hides this row, including its link.",
+					"multiline": true
+				},
+				"linkLabel": {
+					"type": "string",
+					"label": "Link text",
+					"default": "",
+					"description": "Add a destination too, for example a bus timetable.",
+					"maxLength": 96
+				},
+				"link": {
+					"type": "link",
+					"label": "Destination",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "route-1",
+					"icon": "map-pin",
+					"title": "The front door",
+					"detail": "Come in from Cedar Lane for the shared table. Lunch is in the main hall.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "route-2",
+					"icon": "sprout",
+					"title": "The garden",
+					"detail": "Meet by the shed behind the hall. The garden team will show you the beds.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "route-3",
+					"icon": "wrench",
+					"title": "The workshop",
+					"detail": "Ask for the repair room when you arrive. Bring the item you want to work on.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Action label",
+			"default": "",
+			"maxLength": 72,
+			"description": "Add a label and a destination to show this button."
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Action link",
+			"default": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"venue",
+		"address",
+		"image",
+		"caption",
+		"items.title",
+		"items.detail",
+		"items.linkLabel",
+		"actionLabel"
+	],
+	"shownWhen": {
+		"eyebrow": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"introColumn",
+					"intro",
+					"eyebrow"
+				]
+			]
+		},
+		"heading": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"introColumn",
+					"intro",
+					"heading"
+				]
+			]
+		},
+		"lead": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"introColumn",
+					"intro",
+					"lead"
+				]
+			]
+		},
+		"venue": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"introColumn",
+					"landmark",
+					"sign",
+					"venue"
+				]
+			]
+		},
+		"address": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"introColumn",
+					"landmark",
+					"sign",
+					"address"
+				]
+			]
+		},
+		"caption": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"introColumn",
+					"landmark",
+					"sign",
+					"caption"
+				]
+			],
+			"has": [
+				"image"
+			]
+		},
+		"items.title": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"ways",
+					"list",
+					"row",
+					"copy",
+					"title"
+				]
+			],
+			"has": [
+				"items.detail"
+			]
+		},
+		"items.detail": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"ways",
+					"list",
+					"row",
+					"copy",
+					"detail"
+				]
+			]
+		},
+		"items.linkLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"ways",
+					"list",
+					"row",
+					"copy",
+					"link"
+				]
+			],
+			"has": [
+				"items.detail",
+				"items.link"
+			]
+		},
+		"actionLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"ways",
+					"action"
+				]
+			]
+		}
+	},
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "introColumn",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "landmark",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "sign",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "venue",
+											"tag": "p",
+											"text": {
+												"$prop": "venue"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "address",
+											"tag": "p",
+											"text": {
+												"$prop": "address"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "caption",
+											"tag": "p",
+											"text": {
+												"$prop": "caption"
+											},
+											"when": {
+												"$prop": "image"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"id": "ways",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "list",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-items",
+									"list": "items",
+									"children": [
+										{
+											"kind": "element",
+											"id": "row",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "element",
+													"id": "copy",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "text",
+															"id": "title",
+															"tag": "h3",
+															"text": {
+																"$item": "title"
+															},
+															"itemHeading": true,
+															"when": {
+																"$item": "title"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "detail",
+															"tag": "p",
+															"text": {
+																"$item": "detail"
+															}
+														},
+														{
+															"kind": "link",
+															"id": "link",
+															"appearance": "link",
+															"link": {
+																"$item": "link"
+															},
+															"label": {
+																"$item": "linkLabel"
+															},
+															"when": {
+																"$item": "linkLabel"
+															}
+														}
+													]
+												}
+											],
+											"when": {
+												"$item": "detail"
+											}
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "link",
+							"id": "action",
+							"appearance": "primary",
+							"label": {
+								"$prop": "actionLabel"
+							},
+							"link": {
+								"$prop": "actionLink"
+							},
+							"when": {
+								"$prop": "actionLabel"
+							}
+						}
+					]
+				}
+			]
+		}
+	},
+	"clippedPictures": [
+		"image"
+	],
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"arrival",
+			"so-section"
+		],
+		"part": "root",
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"arrival__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"arrival__place"
+						],
+						"part": "introColumn",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"arrival__intro"
+								],
+								"part": "intro",
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"arrival__eyebrow"
+										],
+										"part": "eyebrow",
+										"text": {
+											"prop": "eyebrow"
+										},
+										"rules": {
+											"base": {
+												"textStyle": "text.eyebrow",
+												"color": {
+													"token": "color.brand"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												}
+											}
+										}
+									},
+									{
+										"tag": "h2",
+										"classes": [
+											"arrival__heading"
+										],
+										"part": "heading",
+										"text": {
+											"prop": "heading",
+											"tagProp": "headingLevel"
+										},
+										"rules": {
+											"base": {
+												"textStyle": "text.h2"
+											},
+											"size-page": {
+												"textStyle": "text.h1"
+											}
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"arrival__lead"
+										],
+										"part": "lead",
+										"text": {
+											"prop": "lead"
+										},
+										"rules": {
+											"base": {
+												"textStyle": "text.lead"
+											}
+										}
+									}
+								]
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"arrival__landmark"
+								],
+								"part": "landmark",
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"arrival__sign"
+										],
+										"part": "sign",
+										"children": [
+											{
+												"tag": "p",
+												"classes": [
+													"arrival__venue"
+												],
+												"part": "venue",
+												"text": {
+													"prop": "venue"
+												},
+												"rules": {
+													"base": {
+														"textStyle": "text.h3"
+													}
+												}
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"arrival__address"
+												],
+												"part": "address",
+												"text": {
+													"prop": "address"
+												}
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"arrival__caption"
+												],
+												"part": "caption",
+												"text": {
+													"prop": "caption"
+												},
+												"rules": {
+													"base": {
+														"textStyle": "text.small"
+													}
+												}
+											}
+										],
+										"rules": {
+											"base": {
+												"background": {
+													"token": "color.brand"
+												},
+												"color": {
+													"token": "color.on-brand"
+												}
+											}
+										}
+									}
+								]
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"arrival__ways"
+						],
+						"part": "ways",
+						"children": [
+							{
+								"tag": "ul",
+								"classes": [
+									"arrival__list"
+								],
+								"part": "list",
+								"children": [
+									{
+										"tag": "li",
+										"classes": [
+											"arrival__route"
+										],
+										"part": "row",
+										"each": "items",
+										"children": [
+											{
+												"tag": "div",
+												"classes": [
+													"arrival__copy"
+												],
+												"part": "copy",
+												"children": [
+													{
+														"tag": "h3",
+														"classes": [
+															"arrival__title"
+														],
+														"part": "title",
+														"text": {
+															"field": "title",
+															"itemHeading": true
+														},
+														"rules": {
+															"base": {
+																"textStyle": "text.h3"
+															}
+														}
+													},
+													{
+														"tag": "p",
+														"classes": [
+															"arrival__detail"
+														],
+														"part": "detail",
+														"text": {
+															"field": "detail"
+														}
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		],
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			],
+			"variables": {
+				"introShare": {
+					"css": "--arrival-share",
+					"kind": "number",
+					"label": "Venue width",
+					"description": "Share of twelve columns for the venue beside the directions.",
+					"min": 4,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "More room for directions"
+						},
+						{
+							"value": 5,
+							"label": "Standard"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide venue"
+						}
+					]
+				}
+			}
+		},
+		"introColumn": {
+			"nodeId": "introColumn",
+			"label": "Venue column",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"gap",
+				"maxWidth",
+				"paddingBlock"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Action",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"landmark": {
+			"nodeId": "landmark",
+			"label": "Picture and address",
+			"styleControls": [
+				"radius",
+				"border"
+			]
+		},
+		"frame": {
+			"nodeId": "frame",
+			"label": "Entrance frame",
+			"styleControls": [
+				"border"
+			]
+		},
+		"image": {
+			"nodeId": "image",
+			"label": "Entrance picture",
+			"styleControls": [
+				"aspectRatio",
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			]
+		},
+		"drawing": {
+			"nodeId": "drawing",
+			"label": "Drawn map",
+			"styleControls": [],
+			"variables": {
+				"pinSize": {
+					"css": "--arrival-pin",
+					"kind": "number",
+					"label": "Pin size (%)",
+					"description": "The pin on the folded map, measured from its point.",
+					"min": 60,
+					"max": 100,
+					"step": 5,
+					"default": 90,
+					"presets": [
+						{
+							"value": 60,
+							"label": "Small"
+						},
+						{
+							"value": 80,
+							"label": "Medium"
+						},
+						{
+							"value": 90,
+							"label": "Standard"
+						},
+						{
+							"value": 100,
+							"label": "Full"
+						}
+					]
+				}
+			}
+		},
+		"sign": {
+			"nodeId": "sign",
+			"label": "Address sign",
+			"styleControls": [
+				"gap",
+				"background",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"venue": {
+			"nodeId": "venue",
+			"label": "Venue",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"address": {
+			"nodeId": "address",
+			"label": "Address",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Picture caption",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"ways": {
+			"nodeId": "ways",
+			"label": "Directions column",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Route list",
+			"styleControls": [
+				"border"
+			]
+		},
+		"row": {
+			"nodeId": "row",
+			"label": "Direction",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"gap",
+				"background"
+			],
+			"list": "items"
+		},
+		"icon": {
+			"nodeId": "icon",
+			"label": "Icon",
+			"styleControls": [
+				"width",
+				"minHeight",
+				"color",
+				"background"
+			],
+			"list": "items"
+		},
+		"copy": {
+			"nodeId": "copy",
+			"label": "Words",
+			"styleControls": [
+				"gap"
+			],
+			"list": "items"
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Route heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"detail": {
+			"nodeId": "detail",
+			"label": "Directions",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"link": {
+			"nodeId": "link",
+			"label": "Route link",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth",
+				"paddingBlock",
+				"minHeight"
+			],
+			"list": "items"
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Venue and directions",
+			"part": "container",
+			"variable": "introShare",
+			"between": [
+				"introColumn",
+				"ways"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Page"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "beside",
+			"options": {
+				"beside": {
+					"label": "Directions beside the venue"
+				},
+				"stacked": {
+					"label": "Directions below the venue"
+				}
+			}
+		},
+		"size": {
+			"label": "Title size",
+			"prop": "variant_size",
+			"default": "section",
+			"options": {
+				"section": {
+					"label": "Section title"
+				},
+				"page": {
+					"label": "Page title"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "How delegates can reach a venue",
+			"props": {
+				"eyebrow": "Venue",
+				"heading": "From the tram to your seat",
+				"venue": "The Quay Hall",
+				"address": "12 Cedar Lane\nAlder Bridge",
+				"lead": "A short walk from the tram stop to the front door.",
+				"items": [
+					{
+						"id": "route-1",
+						"icon": "map-pin",
+						"title": "Tram",
+						"detail": "Take tram 4 to Cedar Lane. Walk along the lane to the hall.",
+						"linkLabel": "",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"id": "route-6",
+						"icon": "accessibility",
+						"title": "Access",
+						"detail": "Step-free from the street, with lifts and accessible toilets on each floor.",
+						"linkLabel": "Ask the organisers about access",
+						"link": {
+							"type": "email",
+							"target": "hello@commonground.example"
+						}
+					}
+				]
+			}
+		},
+		{
+			"description": "A picture showing a first-time visitor which entrance to look for",
+			"props": {
+				"image": {
+					"assetId": "@media:community-faith-entrance",
+					"alt": "A ramp and double doors at the brick hall"
+				},
+				"caption": "A bench stands beside the entrance.",
+				"heading": "Your first Sunday",
+				"lead": "Come a few minutes before the gathering and say hello.",
+				"venue": "Cedar Hall",
+				"address": "12 Cedar Lane",
+				"items": [
+					{
+						"id": "route-1",
+						"icon": "map-pin",
+						"title": "From the car park",
+						"detail": "Follow the ramp up to the double doors.",
+						"linkLabel": "",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"id": "route-2",
+						"icon": "users",
+						"title": "Meet a welcomer",
+						"detail": "Ask for a quiet seat or a place to sit with your family.",
+						"linkLabel": "",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					}
+				]
+			}
+		}
+	]
+}

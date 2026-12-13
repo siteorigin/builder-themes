@@ -176,12 +176,36 @@
 				"target": ""
 			},
 			"group": "Action"
+		},
+		"pinHeading": {
+			"type": "boolean",
+			"label": "Keep the heading in view",
+			"description": "Pin the heading beside a long programme on wide screens.",
+			"default": false,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "rail"
+					}
+				}
+			]
+		},
+		"timeNote": {
+			"type": "string",
+			"label": "Time zone or arrival note",
+			"default": "",
+			"maxLength": 120,
+			"group": "Text",
+			"description": "Shown once above the days, for example “All times are local to the venue”."
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
 		"lead",
+		"timeNote",
 		"items.time",
 		"items.title",
 		"items.details",
@@ -265,6 +289,10 @@
 						{
 							"value": 5,
 							"label": "Wide intro"
+						},
+						{
+							"value": 6,
+							"label": "Equal columns"
 						}
 					]
 				}
@@ -369,6 +397,22 @@
 				"textStyle",
 				"color"
 			]
+		},
+		"timeNote": {
+			"nodeId": "timeNote",
+			"label": "Time note",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"variantAxes": {
@@ -385,6 +429,19 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "rail",
+			"options": {
+				"rail": {
+					"label": "Heading beside the timetable"
+				},
+				"full": {
+					"label": "Heading above the timetable"
 				}
 			}
 		}
@@ -440,8 +497,7 @@
 						"time": "15:00",
 						"title": "Close"
 					}
-				],
-				"actionLabel": "Register"
+				]
 			}
 		},
 		{
@@ -472,5 +528,17 @@
 				]
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		},
+		"timeNote": {
+			"has": [
+				"items"
+			]
+		}
+	}
 }

@@ -2,7 +2,7 @@
 	"componentId": "shell.header",
 	"contractVersion": 1,
 	"name": "Header",
-	"description": "The site’s header on every page: the site name or logo, the navigation links (a link can hold a submenu), an optional action, an optional link to the site’s search page (also opened with Cmd+K or Ctrl+K), an optional notice shown with it (a closure, holiday hours or an announcement) and a menu that opens on a phone.",
+	"description": "Keep the site name, links and enquiry on one line. The menu folds into a ruled list on small screens or when the links need more room. Add groups, search or a notice above the name.",
 	"category": "shell",
 	"tags": [
 		"header",
@@ -20,7 +20,8 @@
 			"type": "string",
 			"label": "Site name",
 			"default": "Site name",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 160
 		},
 		"logo": {
 			"type": "image",
@@ -56,6 +57,26 @@
 			],
 			"description": "How tall the logo shows: small for a wide wordmark, large for a compact mark."
 		},
+		"menuMode": {
+			"type": "enum",
+			"label": "When to fold the menu",
+			"default": "auto",
+			"options": [
+				{
+					"value": "auto",
+					"label": "As soon as the links need room"
+				},
+				{
+					"value": "tablet",
+					"label": "On phones and tablets"
+				},
+				{
+					"value": "always",
+					"label": "On every screen"
+				}
+			],
+			"description": "Long menus and the navigation on a phone always fold. The short row on a wider screen can stay open or use a Menu button."
+		},
 		"links": {
 			"type": "list",
 			"label": "Navigation",
@@ -65,7 +86,8 @@
 					"type": "string",
 					"label": "Label",
 					"default": "Page",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 100
 				},
 				"link": {
 					"type": "link",
@@ -91,7 +113,8 @@
 			"type": "string",
 			"label": "Action label",
 			"default": "",
-			"group": "Action"
+			"group": "Action",
+			"maxLength": 90
 		},
 		"ctaLink": {
 			"type": "link",
@@ -176,7 +199,7 @@
 				},
 				{
 					"value": "subtle",
-					"label": "Alternate background"
+					"label": "Soft background"
 				},
 				{
 					"value": "inverse",
@@ -219,7 +242,9 @@
 			"label": "Notice",
 			"styleControls": [
 				"paddingBlock",
-				"maxWidth"
+				"maxWidth",
+				"textStyle",
+				"color"
 			]
 		},
 		"logo": {
@@ -283,6 +308,40 @@
 				"paddingBlock",
 				"paddingInline",
 				"minHeight"
+			]
+		},
+		"noticeLink": {
+			"nodeId": "noticeLink",
+			"label": "Notice link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"menuButton": {
+			"nodeId": "menuButton",
+			"label": "Menu button",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"search": {
+			"nodeId": "search",
+			"label": "Search link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"subLinks": {
+			"nodeId": "subLinks",
+			"label": "Submenu links",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"paddingBlock",
+				"paddingInline"
 			]
 		}
 	}

@@ -9,7 +9,6 @@ import { INSTALL_OUTPUT, rows } from '../layouts';
 
 const NO_LINK = { type: 'none', target: '' };
 const muted = { variant: { tone: 'muted' } };
-const dark = { variant: { tone: 'inverse' } };
 /** A plan as a comparison under plan cards names it: no amount of its own, its action to the Contact page. */
 const namesOnly = (name: string, actionLabel: string) => ({ name, price: '', period: '', actionLabel, actionLink: pageLink('contact') });
 
@@ -32,7 +31,7 @@ export const STATOR_PATTERNS: Pattern[] = [
   ]),
   pattern({ id: 'feature-walkthrough', name: 'Feature walkthrough', description: 'Features as alternating rows, each beside the screen it describes, then a call to action.', category: 'content', tags: ['features', 'walkthrough', 'screenshots'] }, (b) => [
     b.place('features.alternating', rows()),
-    b.place('cta.banner', { primaryLink: pageLink('pricing') }, dark)
+    b.place('cta.banner', { primaryLabel: 'See pricing', primaryLink: pageLink('pricing') }, { variant: { tone: 'stage', frame: 'band' } })
   ]),
   pattern({ id: 'labelled-example', name: 'Labelled static example', description: 'A hand-written input and output, labelled as an example, with its source stated.', category: 'content', tags: ['example', 'demo', 'input', 'output', 'ai'] }, (b) => [
     b.place('demo.example', {})

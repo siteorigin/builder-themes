@@ -36,7 +36,7 @@ const downloadBand = (b: ContentBuilder, anchor: string, tone: 'stage' | 'defaul
     slots: {
       content: [
         b.text(`${anchor}-heading`, 'h2', 'Take it on your next walk', { name: 'Heading', styles: { textStyle: tok('text.h1'), marginBlockEnd: tok('space.lg') } }),
-        b.place('block.stores', { stores: STORES, note: 'Needs iOS 16 or Android 10.' }, { variant: { tone } })
+        b.place('block.stores', { stores: STORES, note: 'Needs iOS 16 or Android 10.' })
       ]
     }
   });
@@ -196,6 +196,7 @@ export const MOBILE_APP_KIT: SiteKit = siteKit(
     description: 'For an iPhone and Android app: a deep green, rounded site that opens on two large phones beside the download buttons, then a picture held in a map pin on the features page, one walk in numbered screenshots, support answers, FAQs, release notes and a contact form.',
     siteTypes: ['product', 'other'],
     tags: ['mobile app', 'app landing page', 'ios', 'android', 'iphone', 'app store', 'google play', 'screenshots', 'release notes'],
+    sampleSiteName: 'Trailnote',
     siteDescription: DESCRIPTION,
     variation: 'field',
     pages: [
@@ -307,7 +308,7 @@ export const MOBILE_APP_KIT: SiteKit = siteKit(
             { question: 'How do I report a bug?', answer: linked('Write to us from the ', { text: 'contact page', link: pageLink('contact') }, ' or to the support address below. Tell us your phone, its software version and what you did.') }
           ]
         }, { variant: { tone: 'muted', layout: 'cards' } }),
-        b.place('contact.details', { eyebrow: '', heading: 'Still stuck?', lead: 'Write to support with your phone, its software version and what you did, and a person will reply.', items: [{ icon: 'life-buoy', label: 'Support', value: 'support@trailnote.example', link: { type: 'email', target: 'support@trailnote.example' } }], actionLabel: '', actionLink: NO_LINK }, onStage)
+        b.place('contact.details', { eyebrow: '', heading: 'Still stuck?', showCopy: true, lead: 'Write to support with your phone, its software version and what you did, and a person will reply.', items: [{ icon: 'life-buoy', label: 'Support', value: 'support@trailnote.example', link: { type: 'email', target: 'support@trailnote.example' } }], actionLabel: '', actionLink: NO_LINK }, onStage)
       ]),
       kitPage({ key: 'faq', title: 'FAQs', route: '/faq/', description: 'Questions about {siteName}: platforms, privacy and what is included.' }, (b) => [
         insideThePhone(b),
@@ -333,6 +334,7 @@ export const MOBILE_APP_KIT: SiteKit = siteKit(
           topics: [['Something is not working', 'bug'], ['An idea for the app', 'idea']],
           topicLabel: 'What is it about?',
           first: 'topic',
+          privacy: 'We use your details to reply and investigate the issue. You can leave out your home address and exact route.',
           message: 'What happened, or what would you like it to do?'
         }, { tone: 'default', layout: 'options' })
       ])
@@ -393,7 +395,7 @@ export const MOBILE_APP_KIT: SiteKit = siteKit(
         contactHeading: 'Contact',
         contact: [{ label: 'support@trailnote.example', link: { type: 'email', target: 'support@trailnote.example' } }],
         copyright: '© {year} {siteName}.'
-      }, { variant: { tone: 'dark' } })
+      }, { variant: { tone: 'inverse' } })
     ]
   }
 );

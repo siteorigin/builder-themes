@@ -2,7 +2,7 @@
 	"componentId": "team.grid",
 	"contractVersion": 1,
 	"name": "Team",
-	"description": "The people a client would sit with: principals first, each with a portrait, a role, what they work on and a line in their own words, and colleagues as a ruled roster with small square portraits under a label. Principals are large portraits with a nameplate at the foot, at every width, when every one has a picture; otherwise each is a ruled entry with a small portrait or initials plate beside the name.",
+	"description": "Show the people a client will meet. Give the principals portraits with nameplates and list their colleagues below, or introduce everyone by name or in their own words.",
 	"category": "social-proof",
 	"tags": [
 		"team",
@@ -23,7 +23,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Three partners, and the team behind every plan",
+			"default": "The people behind your plan",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -61,7 +61,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Every household works with one partner from the first conversation onwards. Our planners and paraplanners prepare the detail, and you will meet them too.",
+			"default": "You work with one partner throughout. Meet the planners and colleagues who prepare for each conversation and follow up afterwards.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -242,7 +242,29 @@
 			"label": "Roster label",
 			"default": "Also on the team",
 			"sampleDefault": true,
-			"description": "A short label over the roster, shown when there are principals above it. Leave it empty for none."
+			"description": "A short label over the roster, shown when there are principals above it. Leave it empty for none.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "roster"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "names"
+					}
+				}
+			]
+		},
+		"showBios": {
+			"type": "boolean",
+			"label": "Show biographies",
+			"default": true,
+			"description": "Hide the short biographies for a more compact list. Quotes, names and roles stay in place."
 		}
 	},
 	"copyFields": [
@@ -636,6 +658,7 @@
 			"nodeId": "portrait",
 			"label": "Portrait",
 			"styleControls": [
+				"objectPosition",
 				"aspectRatio",
 				"width",
 				"radius",
@@ -679,13 +702,13 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Paper"
 				},
 				"muted": {
-					"label": "Soft background"
+					"label": "Linen"
 				},
 				"inverse": {
-					"label": "Dark"
+					"label": "Deep"
 				}
 			}
 		},
@@ -704,9 +727,131 @@
 					"label": "In their words"
 				},
 				"names": {
-					"label": "Names, under a group photograph"
+					"label": "Names under a group photograph"
 				}
 			}
 		}
+	},
+	"shownWhen": {
+		"people.bio": {
+			"has": [
+				"showBios"
+			]
+		},
+		"rosterLabel": {
+			"variant": {
+				"layout": [
+					"default",
+					"voices"
+				]
+			}
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"team",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"tone-default": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"team__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"team__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"team__eyebrow"
+								],
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"team__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"team__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead"
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }

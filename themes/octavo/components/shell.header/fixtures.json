@@ -487,6 +487,24 @@
 					}
 				},
 				{
+					"id": "item1",
+					"label": "قصص من المدينة",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/1"
+					},
+					"sub": true
+				},
+				{
+					"id": "item2",
+					"label": "دفاتر السفر",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/2"
+					},
+					"sub": true
+				},
+				{
 					"id": "n3",
 					"label": "الكتّاب",
 					"link": {
@@ -515,8 +533,10 @@
 			"ctaLink": {
 				"type": "url",
 				"target": "https://example.com/subscribe"
-			}
-		}
+			},
+			"showSearch": true
+		},
+		"lang": "ar"
 	},
 	"soft": {
 		"props": {
@@ -696,6 +716,709 @@
 	"brand-only": {
 		"props": {
 			"links": []
+		}
+	},
+	"cover": {
+		"props": {
+			"links": [
+				{
+					"id": "n1",
+					"label": "Latest",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/latest"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Topics",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "Objects",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/objects"
+					},
+					"sub": true
+				},
+				{
+					"id": "n4",
+					"label": "Streets",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/streets"
+					},
+					"sub": true
+				},
+				{
+					"id": "n5",
+					"label": "Interiors",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/interiors"
+					},
+					"sub": true
+				},
+				{
+					"id": "n6",
+					"label": "Contributors",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contributors"
+					}
+				},
+				{
+					"id": "n7",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			],
+			"ctaLabel": "Subscribe",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/subscribe"
+			},
+			"tagline": "Short, careful writing about everyday design and the places we share.",
+			"surface": "cover",
+			"siteName": "Marginalia",
+			"ctaStyle": "secondary"
+		}
+	},
+	"sticky-notice": {
+		"props": {
+			"sticky": true,
+			"showSearch": true,
+			"searchStyle": "icon",
+			"notice": "The next reading group meets on Thursday in the library.",
+			"noticeLabel": "Reading list",
+			"noticeLink": {
+				"type": "url",
+				"target": "https://example.com/reading"
+			},
+			"ctaLabel": "Join us",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/join"
+			},
+			"links": [
+				{
+					"id": "item1",
+					"label": "Archive",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/1"
+					},
+					"sub": false
+				},
+				{
+					"id": "item2",
+					"label": "Reading groups",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/2"
+					},
+					"sub": false
+				},
+				{
+					"id": "item3",
+					"label": "Autumn",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/3"
+					},
+					"sub": true
+				},
+				{
+					"id": "item4",
+					"label": "Winter",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/4"
+					},
+					"sub": true
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"siteName": "",
+			"links": [],
+			"noticeLabel": "Read more",
+			"ctaLabel": "Subscribe"
+		}
+	},
+	"missing-parent": {
+		"props": {
+			"links": [
+				{
+					"id": "item1",
+					"label": "Books",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/1"
+					},
+					"sub": false
+				},
+				{
+					"id": "item2",
+					"label": " ",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/2"
+					},
+					"sub": false
+				},
+				{
+					"id": "item3",
+					"label": "Essays",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/3"
+					},
+					"sub": true
+				},
+				{
+					"id": "item4",
+					"label": "Poetry",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/4"
+					},
+					"sub": true
+				},
+				{
+					"id": "item5",
+					"label": "Index",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"sub": false
+				},
+				{
+					"id": "item6",
+					"label": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/6"
+					},
+					"sub": true
+				}
+			],
+			"ctaLabel": "Subscribe",
+			"ctaLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"logo-alone": {
+		"props": {
+			"logo": {
+				"assetId": "@media:bus-shelter",
+				"alt": "Field Notes Quarterly"
+			},
+			"showSiteName": false,
+			"logoSize": "small",
+			"showSearch": true,
+			"searchStyle": "icon"
+		}
+	},
+	"logo-and-name": {
+		"props": {
+			"links": [
+				{
+					"id": "n1",
+					"label": "Latest",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/latest"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Topics",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "Objects",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/objects"
+					},
+					"sub": true
+				},
+				{
+					"id": "n4",
+					"label": "Streets",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/streets"
+					},
+					"sub": true
+				},
+				{
+					"id": "n5",
+					"label": "Interiors",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/interiors"
+					},
+					"sub": true
+				},
+				{
+					"id": "n6",
+					"label": "Contributors",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contributors"
+					}
+				},
+				{
+					"id": "n7",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			],
+			"ctaLabel": "Subscribe",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/subscribe"
+			},
+			"tagline": "Short, careful writing about everyday design and the places we share.",
+			"logo": {
+				"assetId": "@media:telephone",
+				"alt": "Telephone"
+			},
+			"siteName": "Night Shift",
+			"logoSize": "large",
+			"showSearch": true
+		}
+	},
+	"unbroken": {
+		"props": {
+			"siteName": "LettersFromTheOuterHebridesAndBeyond",
+			"notice": "The library is open.",
+			"noticeLabel": "DirectionsToOurReadingRoomAndCafe",
+			"noticeLink": {
+				"type": "url",
+				"target": "https://example.com/library"
+			},
+			"showSearch": true,
+			"ctaLabel": "SubscribeToOurMonthlyBooksLetter",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/books"
+			},
+			"links": [
+				{
+					"id": "item1",
+					"label": "Averylongnavigationlabelwithoutspacesfortheindex",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"sub": false
+				},
+				{
+					"id": "item2",
+					"label": "TranslationsFromTheSouthernHemisphere",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/2"
+					},
+					"sub": true
+				}
+			]
+		}
+	},
+	"full-menu": {
+		"props": {
+			"siteName": "Mercury",
+			"links": [
+				{
+					"id": "item0",
+					"label": "City",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/0"
+					},
+					"sub": false
+				},
+				{
+					"id": "item1",
+					"label": "Latest",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/1"
+					},
+					"sub": true
+				},
+				{
+					"id": "item2",
+					"label": "Most read",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/2"
+					},
+					"sub": true
+				},
+				{
+					"id": "item3",
+					"label": "From the archive",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/3"
+					},
+					"sub": true
+				},
+				{
+					"id": "item4",
+					"label": "History",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/4"
+					},
+					"sub": false
+				},
+				{
+					"id": "item5",
+					"label": "Latest",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/5"
+					},
+					"sub": true
+				},
+				{
+					"id": "item6",
+					"label": "Most read",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/6"
+					},
+					"sub": true
+				},
+				{
+					"id": "item7",
+					"label": "From the archive",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/7"
+					},
+					"sub": true
+				},
+				{
+					"id": "item8",
+					"label": "Science",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/8"
+					},
+					"sub": false
+				},
+				{
+					"id": "item9",
+					"label": "Latest",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/9"
+					},
+					"sub": true
+				},
+				{
+					"id": "item10",
+					"label": "Most read",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/10"
+					},
+					"sub": true
+				},
+				{
+					"id": "item11",
+					"label": "From the archive",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/11"
+					},
+					"sub": true
+				},
+				{
+					"id": "item12",
+					"label": "Arts",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/12"
+					},
+					"sub": false
+				},
+				{
+					"id": "item13",
+					"label": "Latest",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/13"
+					},
+					"sub": true
+				},
+				{
+					"id": "item14",
+					"label": "Most read",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/14"
+					},
+					"sub": true
+				},
+				{
+					"id": "item15",
+					"label": "From the archive",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/15"
+					},
+					"sub": true
+				},
+				{
+					"id": "item16",
+					"label": "Design",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/16"
+					},
+					"sub": false
+				},
+				{
+					"id": "item17",
+					"label": "Latest",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/17"
+					},
+					"sub": true
+				},
+				{
+					"id": "item18",
+					"label": "Most read",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/18"
+					},
+					"sub": true
+				},
+				{
+					"id": "item19",
+					"label": "From the archive",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/19"
+					},
+					"sub": true
+				},
+				{
+					"id": "item20",
+					"label": "People",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/20"
+					},
+					"sub": false
+				},
+				{
+					"id": "item21",
+					"label": "Latest",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/21"
+					},
+					"sub": true
+				},
+				{
+					"id": "item22",
+					"label": "Most read",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/22"
+					},
+					"sub": true
+				},
+				{
+					"id": "item23",
+					"label": "From the archive",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/23"
+					},
+					"sub": true
+				},
+				{
+					"id": "item24",
+					"label": "Reviews",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/24"
+					},
+					"sub": false
+				},
+				{
+					"id": "item25",
+					"label": "Latest",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/25"
+					},
+					"sub": true
+				},
+				{
+					"id": "item26",
+					"label": "Most read",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/26"
+					},
+					"sub": true
+				},
+				{
+					"id": "item27",
+					"label": "From the archive",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/27"
+					},
+					"sub": true
+				},
+				{
+					"id": "item28",
+					"label": "Books",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/28"
+					},
+					"sub": false
+				},
+				{
+					"id": "item29",
+					"label": "Latest",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/29"
+					},
+					"sub": true
+				},
+				{
+					"id": "item30",
+					"label": "Most read",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/30"
+					},
+					"sub": true
+				},
+				{
+					"id": "item31",
+					"label": "From the archive",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/31"
+					},
+					"sub": true
+				},
+				{
+					"id": "item32",
+					"label": "Letters",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/32"
+					},
+					"sub": false
+				},
+				{
+					"id": "item33",
+					"label": "Latest",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/33"
+					},
+					"sub": true
+				},
+				{
+					"id": "item34",
+					"label": "Most read",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/34"
+					},
+					"sub": true
+				},
+				{
+					"id": "item35",
+					"label": "From the archive",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/35"
+					},
+					"sub": true
+				},
+				{
+					"id": "item36",
+					"label": "Archive",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/36"
+					},
+					"sub": false
+				},
+				{
+					"id": "item37",
+					"label": "Latest",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/37"
+					},
+					"sub": true
+				},
+				{
+					"id": "item38",
+					"label": "Most read",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/38"
+					},
+					"sub": true
+				},
+				{
+					"id": "item39",
+					"label": "From the archive",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/39"
+					},
+					"sub": true
+				}
+			],
+			"showSearch": true,
+			"ctaLabel": "Subscribe",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/subscribe"
+			}
 		}
 	}
 }

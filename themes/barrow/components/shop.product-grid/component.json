@@ -2,7 +2,7 @@
 	"componentId": "shop.product-grid",
 	"contractVersion": 1,
 	"name": "Product grid",
-	"description": "Products from your Shopify store as cards: a collection, or ones you choose. Visitors can show more, and sort and filter a collection with the Collection filters block. On a collection’s own page it shows that collection. A link beside the heading can lead to the rest of the shop, and as a preview it shows one page in whole rows. As a Shelf it runs one continuous row of products edge to edge, for right under an opening or inside one; On the picture, one or two products priced inside an opening that shows them. As a Wall the whole catalogue runs edge to edge in rows.",
+	"description": "A Shopify collection or products you choose. Join a priced shelf to a campaign picture, lead with one piece or use the full grid with sorting and filters. Visitors can open each product or use Quick add.",
 	"category": "commerce",
 	"tags": [
 		"shop",
@@ -19,7 +19,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Shop our products"
+			"default": "Shop the collection"
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -63,7 +63,8 @@
 			"type": "string",
 			"label": "Link label",
 			"default": "",
-			"description": "Optional: a route beside the heading to see the rest, such as “Shop all”."
+			"description": "Optional: a route beside the heading to see the rest, such as “Shop all”.",
+			"maxLength": 140
 		},
 		"link": {
 			"type": "link",
@@ -95,7 +96,16 @@
 			"bindingKind": "collection",
 			"default": null,
 			"group": "Products",
-			"description": "Empty: the collection the page’s address names."
+			"description": "Empty: the collection the page’s address names.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "source",
+						"equals": "collection"
+					}
+				}
+			]
 		},
 		"products": {
 			"type": "list",
@@ -112,7 +122,16 @@
 			"default": [],
 			"max": 48,
 			"min": 0,
-			"group": "Products"
+			"group": "Products",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "source",
+						"equals": "manual"
+					}
+				}
+			]
 		},
 		"pageSize": {
 			"type": "number",
@@ -120,7 +139,8 @@
 			"default": 12,
 			"min": 1,
 			"max": 48,
-			"group": "Products"
+			"group": "Products",
+			"description": "How many to load at a time. A shelf, tall bays and products shown on a picture use the first page only."
 		},
 		"picture": {
 			"type": "image",
@@ -130,20 +150,90 @@
 				"alt": ""
 			},
 			"group": "Campaign picture",
-			"description": "A picture of one product in its setting, shown instead of the store's own: in the wide bay of Tall bays, at the head of One first, or on a Shelf, where that product then takes the room of two."
+			"description": "Show a product in use on a shelf, in the wide bay or at the head of One first. Choose its address below to match the picture to the right product.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "shelf"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "bays"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "lead"
+					}
+				}
+			]
 		},
 		"pictureProduct": {
 			"type": "string",
 			"label": "Product it shows",
 			"default": "",
 			"group": "Campaign picture",
-			"description": "The last part of that product's address, such as oak-stool. The picture shows only while that product stands in that place, so it is never sold under another's name. In Tall bays, three of them with commas between run the picture across all three places, as one shop window."
+			"description": "Enter the product handle, for example oak-stool. For a window across three tall bays, enter the three handles in order, separated by commas. Only matching products use the picture.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "shelf"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "bays"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "lead"
+					}
+				}
+			],
+			"maxLength": 1024
 		},
 		"fullRows": {
 			"type": "boolean",
 			"label": "Preview: whole rows only",
 			"default": false,
-			"description": "A preview, as on a home page: one page of products with no Show more, the link beside the heading leading on, and a last row that would not be full at the screen’s width left out, so it never strands a card. Needs that link (a label and where it goes); without it, or with filters, the grid pages as usual."
+			"description": "Show one page of complete rows. Add a label and link to the rest of the shop. Without a working link, or with filters, visitors can still page through the collection.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "shelf"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "bays"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "tag"
+					}
+				}
+			]
 		},
 		"sort": {
 			"type": "enum",
@@ -180,14 +270,47 @@
 				}
 			],
 			"group": "Products",
-			"description": "The order visitors see first, for a collection."
+			"description": "The order visitors see first, for a collection.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "source",
+						"equals": "collection"
+					}
+				}
+			]
 		},
 		"moreLabel": {
 			"type": "string",
 			"label": "Show more label",
 			"default": "",
 			"group": "Messages",
-			"description": "Empty: the site’s own wording."
+			"description": "Empty: the site’s own wording.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "shelf"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "bays"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "tag"
+					}
+				}
+			],
+			"maxLength": 140
 		},
 		"showVendor": {
 			"type": "boolean",
@@ -206,14 +329,24 @@
 			"label": "Quick add button",
 			"default": false,
 			"group": "Product cards",
-			"description": "Adds a product that has one variant to the cart; one with options opens its page."
+			"description": "Adds a single-variant product to the cart. For a product with options, the shopper chooses on the product page."
 		},
 		"quickAddLabel": {
 			"type": "string",
 			"label": "Quick add label",
 			"default": "",
 			"group": "Product cards",
-			"description": "Empty: the site’s own wording."
+			"description": "Empty: the site’s own wording.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "quickAdd",
+						"equals": true
+					}
+				}
+			],
+			"maxLength": 140
 		},
 		"emptyMessage": {
 			"type": "string",
@@ -248,7 +381,8 @@
 			"label": "Try again button",
 			"default": "",
 			"group": "Messages",
-			"description": "Empty: the site’s own wording."
+			"description": "Empty: the site’s own wording.",
+			"maxLength": 140
 		}
 	},
 	"copyFields": [
@@ -308,7 +442,7 @@
 					"css": "--product-shelf",
 					"kind": "number",
 					"label": "Shelf: products across",
-					"description": "How many products a Shelf sets side by side from desktop up. On a phone and a tablet it scrolls sideways.",
+					"description": "Products per desktop row. The shelf scrolls in narrow spaces to keep the names and prices readable.",
 					"min": 2,
 					"max": 8,
 					"step": 1,

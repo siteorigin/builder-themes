@@ -2,7 +2,7 @@
 	"componentId": "contact.form",
 	"contractVersion": 1,
 	"name": "Contact form",
-	"description": "A real contact form that sends messages to an external form service (a Formspree-style HTTPS endpoint, Web3Forms or Netlify Forms), with spam protection and clear sent and error messages. It cannot send until it is connected to a service. Its fields can be text, numbers, web addresses, dates and times, single and multiple choices, dropdowns, checkboxes, file uploads, and hidden fields that send the page a message came from. A privacy notice with links can sit above its button, and once sent it can take visitors to a thank-you page.",
+	"description": "A job request with an optional telephone fallback. Choose an open form, a sheet or a trade illustration. Add hints, file uploads and a privacy notice. Connect a form service to start taking requests.",
 	"category": "conversion",
 	"tags": [
 		"contact",
@@ -22,13 +22,15 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 90
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
 			"default": "Send us a message",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 185
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -60,16 +62,17 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"description": "Choose Heading 1 only for the page title. The layout sets the size to fit its illustration. Other levels set the order for screen readers.",
 			"group": "Text"
 		},
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence on what to include in a message and how soon you reply.",
+			"default": "Tell us what needs doing, where the job is and how to reach you.",
 			"multiline": true,
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 500
 		},
 		"fields": {
 			"type": "list",
@@ -202,7 +205,7 @@
 					"type": "string",
 					"label": "Hint",
 					"default": "",
-					"description": "Shown under the field and read with it, such as “Weekdays only” or “We’ll text to confirm”. For a file, what it takes, such as “PDF or Word, up to 5 MB”: the form service sets the real limit."
+					"description": "A short note under this field. For a file upload, give the allowed formats and the limit set by your form service."
 				},
 				"value": {
 					"type": "string",
@@ -273,20 +276,38 @@
 			"label": "Form endpoint URL",
 			"default": "",
 			"description": "The HTTPS address your form service gives you, such as https://formspree.io/f/abc123, or one of the site’s own API endpoints, such as /api/contact, on a Node.js server.",
-			"group": "Sending"
+			"group": "Sending",
+			"rules": [
+				{
+					"when": {
+						"prop": "provider",
+						"equals": "endpoint"
+					},
+					"effect": "show"
+				}
+			]
 		},
 		"accessKey": {
 			"type": "string",
 			"label": "Web3Forms access key",
 			"default": "",
 			"description": "Only used with Web3Forms.",
-			"group": "Sending"
+			"group": "Sending",
+			"rules": [
+				{
+					"when": {
+						"prop": "provider",
+						"equals": "web3forms"
+					},
+					"effect": "show"
+				}
+			]
 		},
 		"formName": {
 			"type": "string",
 			"label": "Form name",
 			"default": "contact",
-			"description": "Names the form: the site’s analytics count its submissions by it, and Netlify Forms lists its messages under it. Give each form on the site its own.",
+			"description": "Use a different name for each form. The site counts submissions under this name and Netlify Forms lists the messages under it.",
 			"group": "Sending"
 		},
 		"turnstileSiteKey": {
@@ -295,45 +316,68 @@
 			"maxLength": 32,
 			"default": "",
 			"description": "The public site key of a Cloudflare Turnstile widget, for a form that sends to a form service’s HTTPS endpoint or Web3Forms. Its secret key goes in the form service’s settings, never here. Empty: no check.",
-			"group": "Sending"
+			"group": "Sending",
+			"rules": [
+				{
+					"when": {
+						"prop": "provider",
+						"equals": "netlify"
+					},
+					"effect": "hide"
+				}
+			]
 		},
 		"submitLabel": {
 			"type": "string",
 			"label": "Button label",
 			"default": "",
-			"description": "Empty: the send button of the site’s visitor text, in the page’s language.",
-			"group": "Messages"
+			"description": "Leave blank to use the default send button text in the page’s language.",
+			"group": "Messages",
+			"maxLength": 80
 		},
 		"successMessage": {
 			"type": "string",
 			"label": "Sent message",
 			"default": "",
 			"multiline": true,
-			"description": "Empty: the sent message of the site’s visitor text, in the page’s language.",
-			"group": "Messages"
+			"description": "Leave blank to use the default confirmation in the page’s language.",
+			"group": "Messages",
+			"maxLength": 500
 		},
 		"errorMessage": {
 			"type": "string",
 			"label": "Error message",
 			"default": "",
 			"multiline": true,
-			"description": "Empty: the not-sent message of the site’s visitor text, in the page’s language.",
-			"group": "Messages"
+			"description": "Leave blank to use the default error message in the page’s language.",
+			"group": "Messages",
+			"maxLength": 500
 		},
 		"privacyNotice": {
 			"type": "richtext",
 			"label": "Privacy notice",
-			"default": [],
+			"default": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We use these details to reply to your enquiry. Please leave out access codes and payment details."
+						}
+					]
+				}
+			],
 			"codeForm": "blocks",
-			"description": "Shown above the send button: how the answers are used, with a link to the privacy policy or terms.",
-			"group": "Messages"
+			"description": "Explain how you use these details. Include a link to your privacy policy if you have one.",
+			"group": "Messages",
+			"sampleDefault": true
 		},
 		"fallbackLabel": {
 			"type": "string",
 			"label": "Other way to reach you",
 			"default": "",
 			"description": "Shown under the not-connected notice while the form cannot send, as a link: another way to reach you, such as your phone number on the page.",
-			"group": "Messages"
+			"group": "Messages",
+			"maxLength": 100
 		},
 		"fallbackLink": {
 			"type": "link",
@@ -353,12 +397,133 @@
 			},
 			"description": "A page of the site or a web address visitors go to once their message is sent, such as a thank-you page. It opens in the same tab. None: they stay and read the sent message.",
 			"group": "Messages"
+		},
+		"houseAnswers": {
+			"type": "enum",
+			"label": "House highlights",
+			"default": "kit",
+			"options": [
+				{
+					"value": "kit",
+					"label": "Follow kit answers"
+				},
+				{
+					"value": "order",
+					"label": "Use answer order"
+				},
+				{
+					"value": "off",
+					"label": "Skip answer illustrations"
+				}
+			],
+			"group": "Illustration",
+			"description": "Kit answers keep their illustrations when renamed or moved. To illustrate a custom list, choose “Use answer order” and arrange the first single-choice field’s answers as extension, loft, kitchen, bathroom, whole house, other.",
+			"rules": [
+				{
+					"when": {
+						"axis": "frame",
+						"equals": "drawing"
+					},
+					"effect": "show"
+				}
+			]
+		},
+		"gardenAnswers": {
+			"type": "enum",
+			"label": "Garden highlights",
+			"default": "kit",
+			"options": [
+				{
+					"value": "kit",
+					"label": "Follow kit answers"
+				},
+				{
+					"value": "order",
+					"label": "Use answer order"
+				},
+				{
+					"value": "off",
+					"label": "Skip answer illustrations"
+				}
+			],
+			"group": "Illustration",
+			"description": "Kit answers keep their illustrations when renamed or moved. To illustrate a custom list, choose “Use answer order” and arrange the first single-choice field’s answers as whole garden, patio, lawn, hedge, trees, other.",
+			"rules": [
+				{
+					"when": {
+						"axis": "frame",
+						"equals": "plan"
+					},
+					"effect": "show"
+				}
+			]
+		},
+		"rotaAnswers": {
+			"type": "enum",
+			"label": "Cleaning intervals",
+			"default": "kit",
+			"options": [
+				{
+					"value": "kit",
+					"label": "Follow kit answers"
+				},
+				{
+					"value": "order",
+					"label": "Use answer order"
+				},
+				{
+					"value": "off",
+					"label": "Skip answer illustrations"
+				}
+			],
+			"group": "Illustration",
+			"description": "Kit answers keep their illustrations when renamed or moved. To illustrate a custom list, choose “Use answer order” and arrange the first single-choice field’s answers as once, weekly, fortnightly, monthly, unsure.",
+			"rules": [
+				{
+					"when": {
+						"axis": "frame",
+						"equals": "rota"
+					},
+					"effect": "show"
+				}
+			]
+		},
+		"dogAnswers": {
+			"type": "enum",
+			"label": "Dog sizes",
+			"default": "kit",
+			"options": [
+				{
+					"value": "kit",
+					"label": "Follow kit answers"
+				},
+				{
+					"value": "order",
+					"label": "Use answer order"
+				},
+				{
+					"value": "off",
+					"label": "Skip answer illustrations"
+				}
+			],
+			"group": "Illustration",
+			"description": "Kit answers keep their illustrations when renamed or moved. To illustrate a custom list, choose “Use answer order” and arrange the first single-choice field’s answers as small, medium, large, unsure.",
+			"rules": [
+				{
+					"when": {
+						"axis": "frame",
+						"equals": "dogs"
+					},
+					"effect": "show"
+				}
+			]
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead"
+		"lead",
+		"privacyNotice"
 	],
 	"parts": {
 		"root": {

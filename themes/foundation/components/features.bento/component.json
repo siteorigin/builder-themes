@@ -2,7 +2,7 @@
 	"componentId": "features.bento",
 	"contractVersion": 1,
 	"name": "Feature bento",
-	"description": "A grid of cards in two sizes: a featured card two columns wide and two rows tall with a large picture, and smaller cards around it, each with a title, description and optional picture and link. Two or five cards beside the featured one fill whole rows.",
+	"description": "A lead story and up to eight smaller cards for services, facilities or offers. Choose a featured band, a grid of pairs or a large card beside the others. Each card takes a picture, a description and a link.",
 	"category": "content",
 	"tags": [
 		"bento",
@@ -21,14 +21,16 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "Working with us",
-			"group": "Text"
+			"group": "Introduction",
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
 			"default": "One studio, from first sketch to last cushion",
-			"group": "Text",
-			"sampleDefault": true
+			"group": "Introduction",
+			"sampleDefault": true,
+			"maxLength": 180
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -61,15 +63,16 @@
 				}
 			],
 			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
-			"group": "Text"
+			"group": "Introduction"
 		},
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
 			"default": "What every project with us includes, whichever rooms you start with.",
 			"multiline": true,
-			"group": "Text",
-			"sampleDefault": true
+			"group": "Introduction",
+			"sampleDefault": true,
+			"maxLength": 520
 		},
 		"featured": {
 			"type": "object",
@@ -79,14 +82,16 @@
 					"type": "string",
 					"label": "Title",
 					"default": "One designer, start to finish",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 170
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
 					"default": "The designer who walks your rooms on the first visit draws the plans, chooses the finishes with you and is there on handover day.",
 					"multiline": true,
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 740
 				},
 				"image": {
 					"type": "image",
@@ -99,7 +104,9 @@
 				"linkLabel": {
 					"type": "string",
 					"label": "Link label",
-					"default": ""
+					"default": "",
+					"maxLength": 80,
+					"description": "Add a destination to publish this action."
 				},
 				"link": {
 					"type": "link",
@@ -123,7 +130,7 @@
 					"target": ""
 				}
 			},
-			"description": "Two columns wide and two rows tall, with its picture filling the foot of the card."
+			"description": "Featured card can lead a row or stand alone. Clear all of its fields to show only the other cards."
 		},
 		"items": {
 			"type": "list",
@@ -134,14 +141,16 @@
 					"type": "string",
 					"label": "Title",
 					"default": "Feature",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 170
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
 					"default": "Say what this is and who it is for, in a sentence or two.",
 					"multiline": true,
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 740
 				},
 				"image": {
 					"type": "image",
@@ -154,7 +163,9 @@
 				"linkLabel": {
 					"type": "string",
 					"label": "Link label",
-					"default": ""
+					"default": "",
+					"maxLength": 80,
+					"description": "Add a destination to publish this action."
 				},
 				"link": {
 					"type": "link",
@@ -239,8 +250,127 @@
 			],
 			"max": 8,
 			"titleField": "title",
-			"min": 2,
+			"min": 0,
 			"sampleDefault": true
+		},
+		"featuredTone": {
+			"type": "enum",
+			"label": "Featured background",
+			"default": "default",
+			"options": [
+				{
+					"value": "default",
+					"label": "Match cards"
+				},
+				{
+					"value": "brand",
+					"label": "Brand color"
+				}
+			],
+			"group": "Display",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "banner"
+					},
+					"value": "brand"
+				}
+			]
+		},
+		"picturePosition": {
+			"type": "enum",
+			"label": "Pictures",
+			"default": "after",
+			"options": [
+				{
+					"value": "after",
+					"label": "After the words"
+				},
+				{
+					"value": "before",
+					"label": "Before the words"
+				},
+				{
+					"value": "none",
+					"label": "Hide pictures"
+				}
+			],
+			"group": "Display",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "paired"
+					},
+					"value": "before"
+				}
+			]
+		},
+		"imageShape": {
+			"type": "enum",
+			"label": "Small picture shape",
+			"default": "wide",
+			"options": [
+				{
+					"value": "wide",
+					"label": "Wide 16∶9"
+				},
+				{
+					"value": "landscape",
+					"label": "Landscape 4∶3"
+				},
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "portrait",
+					"label": "Portrait 4∶5"
+				}
+			],
+			"group": "Display",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "picturePosition",
+						"equals": "before"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"prop": "picturePosition",
+						"equals": "after"
+					}
+				}
+			],
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "paired"
+					},
+					"value": "landscape"
+				}
+			]
+		},
+		"linkStyle": {
+			"type": "enum",
+			"label": "Action style",
+			"default": "text",
+			"options": [
+				{
+					"value": "text",
+					"label": "Text with arrow"
+				},
+				{
+					"value": "secondary",
+					"label": "Outline button"
+				}
+			],
+			"group": "Display"
 		}
 	},
 	"copyFields": [
@@ -316,7 +446,7 @@
 											"children": [
 												{
 													"kind": "text",
-													"id": "md-featured-title",
+													"id": "featuredTitle",
 													"tag": "h3",
 													"text": {
 														"$prop": "featured",
@@ -335,7 +465,7 @@
 												},
 												{
 													"kind": "link",
-													"id": "md-featured-link",
+													"id": "featuredLink",
 													"link": {
 														"$prop": "featured",
 														"field": "link"
@@ -388,7 +518,7 @@
 														},
 														{
 															"kind": "link",
-															"id": "md-link",
+															"id": "cardLink",
 															"link": {
 																"$item": "link"
 															},
@@ -461,8 +591,6 @@
 			"nodeId": "grid",
 			"label": "Card grid",
 			"styleControls": [
-				"columns",
-				"gridAutoFlow",
 				"gap"
 			]
 		},
@@ -495,6 +623,7 @@
 			"nodeId": "featuredText",
 			"label": "Featured text",
 			"styleControls": [
+				"textStyle",
 				"color",
 				"maxWidth"
 			]
@@ -515,7 +644,6 @@
 			"nodeId": "card",
 			"label": "Card",
 			"styleControls": [
-				"rowSpan",
 				"background",
 				"border",
 				"radius",
@@ -551,6 +679,7 @@
 			"nodeId": "cardText",
 			"label": "Card text",
 			"styleControls": [
+				"textStyle",
 				"color",
 				"maxWidth"
 			],
@@ -566,6 +695,32 @@
 				"transition",
 				"transitionDuration",
 				"transitionEasing"
+			],
+			"list": "items"
+		},
+		"featuredTitle": {
+			"nodeId": "featuredTitle",
+			"label": "Featured title",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"featuredLink": {
+			"nodeId": "featuredLink",
+			"label": "Featured action",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"cardLink": {
+			"nodeId": "cardLink",
+			"label": "Card action",
+			"styleControls": [
+				"textStyle",
+				"color"
 			],
 			"list": "items"
 		}
@@ -601,6 +756,12 @@
 				},
 				"featured-end": {
 					"label": "Featured card on the end side"
+				},
+				"banner": {
+					"label": "Featured band above"
+				},
+				"paired": {
+					"label": "Equal pairs"
 				}
 			}
 		}

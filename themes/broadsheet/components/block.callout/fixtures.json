@@ -56,5 +56,319 @@
 				}
 			}
 		}
+	},
+	"icon-only": {
+		"props": {
+			"heading": "",
+			"text": "",
+			"actionLabel": "",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"icon": "calendar"
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"text-only": {
+		"props": {
+			"heading": "",
+			"text": "The room is open from 16:30–17:30 on weekdays.\nBring the issue you’d like to discuss.",
+			"actionLabel": "",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"icon": ""
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"label-only": {
+		"props": {
+			"heading": "Office hours",
+			"text": "The room is open from 16:30–17:30 on weekdays.\nBring the issue you’d like to discuss.",
+			"actionLabel": "See the report",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"icon": ""
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"link-only": {
+		"props": {
+			"heading": "Office hours",
+			"text": "The room is open from 16:30–17:30 on weekdays.\nBring the issue you’d like to discuss.",
+			"actionLabel": "",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/read"
+			},
+			"icon": ""
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"short-link": {
+		"props": {
+			"heading": "",
+			"text": "",
+			"actionLabel": "Go",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/read"
+			},
+			"icon": ""
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"action": {
+		"props": {
+			"heading": "Office hours",
+			"text": "The room is open from 16:30–17:30 on weekdays.\nBring the issue you’d like to discuss.",
+			"actionLabel": "Map of the library",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/library"
+			},
+			"icon": "map-pin"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"unbroken": {
+		"props": {
+			"heading": "Maaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+			"text": "Xyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+			"actionLabel": "Readrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/read"
+			},
+			"icon": "book"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"all-blank": {
+		"props": {
+			"heading": "",
+			"text": "",
+			"actionLabel": "",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"icon": ""
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"right-to-left": {
+		"props": {
+			"heading": "ساعات العمل",
+			"text": "تفتح غرفة القراءة أبوابها من ١٦:٣٠–١٧:٣٠ طيلة الأسبوع.",
+			"actionLabel": "اقرأ العدد",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/new"
+			},
+			"icon": "clock"
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"lang": "ar"
+	},
+	"arabic": {
+		"props": {
+			"heading": "ساعات العمل",
+			"text": "تفتح غرفة القراءة أبوابها من ١٦:٣٠–١٧:٣٠ طيلة الأسبوع.",
+			"actionLabel": "اقرأ العدد",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/new"
+			},
+			"icon": ""
+		},
+		"variants": {
+			"tone": "default"
+		},
+		"lang": "ar"
+	},
+	"japanese": {
+		"props": {
+			"heading": "図書館の開館時間",
+			"text": "平日は16:30–17:30まで閲覧室をご利用いただけます。",
+			"actionLabel": "図書館の地図",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/library"
+			},
+			"icon": ""
+		},
+		"variants": {
+			"tone": "muted"
+		},
+		"lang": "ja"
+	},
+	"primary-default": {
+		"props": {
+			"heading": "Office hours",
+			"text": "The room is open from 16:30–17:30 on weekdays.\nBring the issue you’d like to discuss.",
+			"actionLabel": "Map of the library",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/library"
+			},
+			"icon": "map-pin",
+			"actionStyle": "primary"
+		},
+		"variants": {
+			"tone": "default",
+			"size": "notice"
+		}
+	},
+	"primary-inverse": {
+		"props": {
+			"heading": "Office hours",
+			"text": "The room is open from 16:30–17:30 on weekdays.\nBring the issue you’d like to discuss.",
+			"actionLabel": "Map of the library",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/library"
+			},
+			"icon": "map-pin",
+			"actionStyle": "primary"
+		},
+		"variants": {
+			"tone": "inverse",
+			"size": "notice"
+		}
+	},
+	"secondary-default": {
+		"props": {
+			"heading": "Office hours",
+			"text": "The room is open from 16:30–17:30 on weekdays.\nBring the issue you’d like to discuss.",
+			"actionLabel": "Map of the library",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/library"
+			},
+			"icon": "map-pin",
+			"actionStyle": "secondary"
+		},
+		"variants": {
+			"tone": "default",
+			"size": "notice"
+		}
+	},
+	"secondary-inverse": {
+		"props": {
+			"heading": "Office hours",
+			"text": "The room is open from 16:30–17:30 on weekdays.\nBring the issue you’d like to discuss.",
+			"actionLabel": "Map of the library",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/library"
+			},
+			"icon": "map-pin",
+			"actionStyle": "secondary"
+		},
+		"variants": {
+			"tone": "inverse",
+			"size": "notice"
+		}
+	},
+	"text-default": {
+		"props": {
+			"heading": "Office hours",
+			"text": "The room is open from 16:30–17:30 on weekdays.\nBring the issue you’d like to discuss.",
+			"actionLabel": "Map of the library",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/library"
+			},
+			"icon": "map-pin",
+			"actionStyle": "text"
+		},
+		"variants": {
+			"tone": "default",
+			"size": "notice"
+		}
+	},
+	"text-inverse": {
+		"props": {
+			"heading": "Office hours",
+			"text": "The room is open from 16:30–17:30 on weekdays.\nBring the issue you’d like to discuss.",
+			"actionLabel": "Map of the library",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/library"
+			},
+			"icon": "map-pin",
+			"actionStyle": "text"
+		},
+		"variants": {
+			"tone": "inverse",
+			"size": "notice"
+		}
+	},
+	"big-mark": {
+		"props": {
+			"icon": "check",
+			"heading": "We read pitches in January and July",
+			"text": "Send a paragraph on the city you want to write about and why now. We answer every pitch within six weeks."
+		},
+		"variants": {
+			"tone": "muted",
+			"size": "notice"
+		}
+	},
+	"text-narrow": {
+		"props": {
+			"heading": "Maaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+			"text": "Xyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+			"actionLabel": "Readrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/read"
+			},
+			"icon": "book",
+			"actionStyle": "text"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"no-address": {
+		"props": {
+			"heading": "Office hours",
+			"text": "The room is open from 16:30–17:30 on weekdays.\nBring the issue you’d like to discuss.",
+			"actionLabel": "See the report",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"icon": "",
+			"actionStyle": "secondary"
+		},
+		"variants": {
+			"tone": "inverse",
+			"size": "notice"
+		}
 	}
 }

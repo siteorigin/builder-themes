@@ -28,10 +28,12 @@
  *
  * Spelling is British: the business is a UK-flavoured recruitment firm.
  */
+import { privacyNotice, privacyPage } from './privacy';
 import type { SiteKit } from '@catalogue/content';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { tok } from '@catalogue/dsl';
+import { connect } from './entries';
 
 const COLUMN = { layout: 'stack', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' };
 
@@ -118,15 +120,11 @@ function openRoles(b: ContentBuilder, intro: Record<string, string>, limit: numb
   // The list's own item, shown only if the connection is ever removed: the way to every open role, not sample services.
   const fallback = { icon: 'arrow-right', title: 'All open roles', tag: '', description: 'Each role says where it is, how it is worked and how to apply.', linkLabel: '', link: collectionLink('opportunities') };
   const id = b.place('features.grid', { ...intro, items: [fallback], hideEmpty: true }, { variant: { layout: 'index' } });
-  Object.assign(b.nodes[id], {
-    listSources: {
-      items: {
-        query: { collectionId: 'opportunities', where: [{ field: 'field.status', op: 'eq', value: 'open' }], sort: [{ field: 'publishedAt', direction: 'desc' }], limit },
-        fields: { title: 'title', tag: 'categories', description: 'excerpt', link: 'entryLink' }
-      }
-    }
-  });
-  return id;
+  return connect(
+    b, id,
+    { collectionId: 'opportunities', where: [{ field: 'field.status', op: 'eq', value: 'open' }], sort: [{ field: 'publishedAt', direction: 'desc' }], limit },
+    { title: 'title', tag: 'categories', description: 'excerpt', link: 'entryLink' }
+  );
 }
 
 const SECTORS = ['Finance and operations', 'Technology', 'Engineering', 'Healthcare administration'];
@@ -140,6 +138,7 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
     siteTypes: ['business'],
     variation: 'signal',
     tags: ['recruitment agency', 'recruiter', 'staffing agency', 'job listings', 'vacancies', 'jobs', 'careers', 'hiring'],
+    sampleSiteName: 'Bridgefield Talent',
     siteDescription: '{siteName} is a specialist recruitment firm for finance and operations, technology, engineering and healthcare administration roles.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName} recruits for finance and operations, technology, engineering and healthcare administration. Employers register a vacancy; candidates send their details.' }, (b) => [
@@ -233,7 +232,7 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
             secondaryLabel: 'Send your details',
             secondaryLink: CANDIDATES_ROUTE
           },
-          { variant: { tone: 'brand' } }
+          { variant: { tone: 'close' } }
         )
       ]),
 
@@ -269,10 +268,12 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
               { text: 'The terms of our work are agreed and written down before any search begins' }
             ],
             image: sampleImage('advert-corrected'),
+            pictureAction: 'image',
+            caption: 'A job advert in draft. The red pen comes out for any line that could fit a hundred different roles.',
             actionLabel: 'Register a vacancy',
             actionLink: EMPLOYERS_ROUTE
           },
-          { variant: { layout: 'media-end' } }
+          { variant: { layout: 'media-end', ratio: 'original' } }
         ),
         b.place(
           'features.grid',
@@ -311,7 +312,7 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
             secondaryLabel: 'Our specialisms',
             secondaryLink: collectionLink('specialisms')
           },
-          { variant: { tone: 'brand' } }
+          { variant: { tone: 'close' } }
         )
       ]),
 
@@ -347,7 +348,7 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
             secondaryLabel: 'All opportunities',
             secondaryLink: collectionLink('opportunities')
           },
-          { variant: { tone: 'brand' } }
+          { variant: { tone: 'close' } }
         )
       ]),
 
@@ -390,7 +391,7 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
             secondaryLabel: 'Send your details',
             secondaryLink: CANDIDATES_ROUTE
           },
-          { variant: { tone: 'brand' } }
+          { variant: { tone: 'close' } }
         )
       ]),
 
@@ -426,7 +427,7 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
             submitLabel: 'Register a vacancy',
             successMessage: 'Thank you. A consultant will read your vacancy and reply by email.',
             whatNext: 'We reply by email.',
-            privacyNotice: ['We use these details only to reply to you and to take your enquiry forward. We introduce a candidate to an employer only with the candidate’s agreement. Our privacy page, linked in the footer, says more.'],
+            privacyNotice: privacyNotice('We use your details to discuss this vacancy with you.'),
             fields: [
               { group: 'Your details', label: 'Your name', name: 'name', type: 'text', required: true },
               { label: 'Work email', name: 'email', type: 'email', required: true },
@@ -459,7 +460,7 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
             submitLabel: 'Send your details',
             successMessage: 'Thank you. A consultant will read your details and reply by email.',
             whatNext: 'We reply by email.',
-            privacyNotice: ['We use these details only to reply to you and to take your enquiry forward. We introduce a candidate to an employer only with the candidate’s agreement. Our privacy page, linked in the footer, says more.'],
+            privacyNotice: privacyNotice('We use your details to discuss roles with you. We ask before introducing you to an employer.'),
             fields: [
               { group: 'Your details', label: 'Your name', name: 'name', type: 'text', required: true },
               { label: 'Email', name: 'email', type: 'email', required: true },
@@ -476,17 +477,10 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
         )
       ]),
 
-      kitPage({ key: 'privacy', title: 'Privacy', route: '/privacy/', description: 'What {siteName} does with the details sent through its forms.', inMenu: false }, (b) => [
-        b.place('intro.page', { eyebrow: 'Privacy', heading: 'What happens to the details you send', lead: 'A short, plain account of what the two forms on this site collect and why.' }),
-        b.place('content.text', {
-          eyebrow: '',
-          heading: 'Details sent through the forms',
-          body: [
-            'The vacancy form collects your name, work email, company and the details of the role. The candidate form collects your name, email, your last role, what you are looking for and, if you give them, a phone number and a link to a profile.',
-            'We use these details to reply to you and to consider you for roles, or to take a vacancy forward. We introduce a candidate to an employer only with the candidate’s agreement.',
-            'To ask what we hold about you, or to have it corrected or removed, email us at the address on the contact page.'
-          ]
-        })
+      privacyPage(EMAIL, 'How we handle an enquiry about a vacancy or a search for work.', [
+        { title: 'Registering a vacancy', body: ['We use your name, work email, company, sector and the type of hire to reply about the role you describe. You can leave a number if you prefer to speak by phone.'] },
+        { title: 'Looking for work', body: ['We ask for your name, email, sector, current or most recent role and what you are looking for. You can also give us a phone number, a role you have in mind and a link to a profile. We use these details to discuss roles with you.'] },
+        { title: 'Introductions', body: ['We introduce a candidate to an employer only with the candidate’s agreement.'] }
       ])
     ],
     collections: [

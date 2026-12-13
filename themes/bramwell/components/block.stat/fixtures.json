@@ -5,6 +5,9 @@
 			"value": "1,250",
 			"unit": "",
 			"footnote": ""
+		},
+		"variants": {
+			"tone": "muted"
 		}
 	},
 	"long-copy": {
@@ -13,11 +16,19 @@
 			"value": "£1,250,000",
 			"unit": "a very long unit that wraps",
 			"footnote": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should."
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "ledger"
 		}
 	},
 	"no-footnote": {
 		"props": {
 			"footnote": ""
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "row"
 		}
 	},
 	"japanese": {
@@ -36,6 +47,106 @@
 			"value": "٤٥",
 			"unit": "دقيقة",
 			"footnote": "بدون رسوم ودون أي التزام بالمتابعة."
+		}
+	},
+	"source": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "row"
+		},
+		"props": {
+			"value": "10–15",
+			"unit": "working days",
+			"label": "Lead time for prototypes",
+			"footnote": "From sign-off to delivery for a single part in stock material.",
+			"source": "Read the workshop schedule",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			}
+		}
+	},
+	"zero": {
+		"variants": {
+			"tone": "muted",
+			"layout": "ledger"
+		},
+		"props": {
+			"label": "Required site visits",
+			"value": "0",
+			"unit": "",
+			"footnote": "We can conduct the entire review by video call."
+		}
+	},
+	"compact": {
+		"variants": {
+			"tone": "muted",
+			"layout": "row"
+		},
+		"props": {
+			"label": "Review period",
+			"value": "2026–27",
+			"unit": "",
+			"footnote": "",
+			"source": "Planning calendar",
+			"sourceLink": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"overrides": {
+			"value": {
+				"base": {
+					"var:scale": 0.75
+				}
+			}
+		}
+	},
+	"broad": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "ledger"
+		},
+		"props": {
+			"label": "Production run",
+			"value": "1,200,000",
+			"unit": "parts",
+			"footnote": "",
+			"source": "Full specifications",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			}
+		},
+		"overrides": {
+			"value": {
+				"base": {
+					"var:scale": 1.5
+				}
+			}
+		}
+	},
+	"empty": {
+		"props": {
+			"value": ""
+		}
+	},
+	"rtl-time": {
+		"lang": "ar",
+		"variants": {
+			"tone": "muted",
+			"layout": "row"
+		},
+		"props": {
+			"label": "أوقات العمل",
+			"value": "09:00–17:30",
+			"unit": "",
+			"footnote": "من الاثنين إلى الجمعة",
+			"source": "عرض المواعيد",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			}
 		}
 	}
 }

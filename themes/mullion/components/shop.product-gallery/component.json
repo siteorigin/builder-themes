@@ -2,7 +2,7 @@
 	"componentId": "shop.product-gallery",
 	"contractVersion": 1,
 	"name": "Product gallery",
-	"description": "The pictures of the product in the Product details section around it. The main one follows the options chosen.",
+	"description": "The current product’s pictures. Choose a crop or show the whole work. Thumbnails form a strip below the picture in narrow columns.",
 	"category": "commerce",
 	"tags": [
 		"shop",
@@ -14,6 +14,25 @@
 	"icon": "images",
 	"insertAs": "element",
 	"properties": {
+		"pictureShape": {
+			"type": "enum",
+			"label": "Frame shape",
+			"default": "upright",
+			"options": [
+				{
+					"value": "upright",
+					"label": "Upright (4:5)"
+				},
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "landscape",
+					"label": "Landscape (4:3)"
+				}
+			]
+		},
 		"showThumbnails": {
 			"type": "boolean",
 			"label": "Show thumbnails",
@@ -30,7 +49,8 @@
 				"radius",
 				"shadow",
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"maxWidth"
 			]
 		},
 		"gallery": {
@@ -78,6 +98,19 @@
 				},
 				"beside": {
 					"label": "Beside"
+				}
+			}
+		},
+		"fit": {
+			"label": "Picture fit",
+			"prop": "variant_fit",
+			"default": "cover",
+			"options": {
+				"cover": {
+					"label": "Fill the frame"
+				},
+				"contain": {
+					"label": "Whole picture"
 				}
 			}
 		}

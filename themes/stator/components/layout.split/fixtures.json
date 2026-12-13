@@ -163,5 +163,287 @@
 		"variants": {
 			"sticky": "pin-primary"
 		}
+	},
+	"download": {
+		"variants": {
+			"tone": "stage"
+		},
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "Take a walk with Trailnote"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Save the map and open the route before you leave."
+				}
+			],
+			"secondary": [
+				{
+					"component": "block.stores",
+					"props": {
+						"stores": [
+							{
+								"id": "one",
+								"label": "App Store",
+								"platform": "ios",
+								"link": {
+									"type": "url",
+									"target": "https://example.com/ios"
+								}
+							},
+							{
+								"id": "two",
+								"label": "Google Play",
+								"platform": "android",
+								"link": {
+									"type": "url",
+									"target": "https://example.com/android"
+								}
+							}
+						]
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 7
+				}
+			}
+		}
+	},
+	"signup": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"verticalAlign": "center"
+		},
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "Follow the changes to Taskline"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "We send one email when a version ships."
+				}
+			],
+			"secondary": [
+				{
+					"component": "block.signup",
+					"props": {
+						"eyebrow": "",
+						"heading": "",
+						"lead": "",
+						"privacyNotice": [
+							{
+								"type": "p",
+								"spans": [
+									{
+										"text": "We use your email address to send release notes. "
+									},
+									{
+										"text": "Privacy policy",
+										"link": {
+											"type": "url",
+											"target": "https://example.com/privacy"
+										}
+									}
+								]
+							}
+						]
+					}
+				}
+			]
+		}
+	},
+	"empty-primary": {
+		"variants": {
+			"side": "end",
+			"divider": "line"
+		},
+		"slots": {
+			"primary": [],
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "Start on the free plan"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Invite up to five people to a shared board."
+				},
+				{
+					"kind": "link",
+					"appearance": "text",
+					"label": "See the plans",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/start"
+					}
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"variants": {
+			"tone": "stage",
+			"side": "end",
+			"divider": "line"
+		},
+		"props": {
+			"verticalAlign": "end"
+		},
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "ابدأ بمشروع واحد"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "رتّب المهام وحدد من يراجع كل خطوة في فريقك."
+				}
+			],
+			"secondary": [
+				{
+					"kind": "link",
+					"appearance": "primary",
+					"label": "شاهد الخطط",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/start"
+					}
+				}
+			]
+		}
+	},
+	"stage-centered": {
+		"variants": {
+			"tone": "stage"
+		},
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "Take a walk with Trailnote"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Save the map and open the route before you leave."
+				}
+			],
+			"secondary": [
+				{
+					"component": "block.stores",
+					"props": {
+						"stores": [
+							{
+								"id": "one",
+								"label": "App Store",
+								"platform": "ios",
+								"link": {
+									"type": "url",
+									"target": "https://example.com/ios"
+								}
+							},
+							{
+								"id": "two",
+								"label": "Google Play",
+								"platform": "android",
+								"link": {
+									"type": "url",
+									"target": "https://example.com/android"
+								}
+							}
+						]
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 5
+				}
+			}
+		},
+		"props": {
+			"stageRings": "center",
+			"verticalAlign": "start"
+		}
+	},
+	"stage-solid": {
+		"variants": {
+			"tone": "stage",
+			"sticky": "pin-primary",
+			"divider": "line"
+		},
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+				}
+			],
+			"secondary": [
+				{
+					"component": "block.facts"
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 7
+				}
+			}
+		},
+		"props": {
+			"stageRings": "off"
+		}
+	},
+	"both-empty": {
+		"slots": {
+			"primary": [],
+			"secondary": []
+		}
 	}
 }

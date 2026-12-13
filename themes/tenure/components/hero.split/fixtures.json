@@ -26,7 +26,7 @@
 			},
 			"image": {
 				"assetId": "@media:morning-street",
-				"alt": ""
+				"alt": "A tree-lined street of brick terraced houses in early morning autumn light"
 			},
 			"moreImages": [
 				{
@@ -41,7 +41,8 @@
 						"alt": ""
 					}
 				}
-			]
+			],
+			"photographs": "ten"
 		},
 		"variants": {
 			"layout": "plaque-end"
@@ -62,7 +63,10 @@
 			"image": {
 				"assetId": "@media:family-porch",
 				"alt": ""
-			}
+			},
+			"eyebrow": "Personal insurance",
+			"heading": "Cover for the life you have now",
+			"lead": "When your family or work changes, bring us your policies. We will go through them with you."
 		},
 		"variants": {
 			"tone": "muted"
@@ -70,9 +74,9 @@
 	},
 	"long-copy": {
 		"props": {
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"heading": "A family business, three generations and a question about who should take the reins next",
 			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-			"primaryLabel": "An action",
+			"primaryLabel": "Talk to a planner about handing on the business",
 			"primaryLink": {
 				"type": "url",
 				"target": "https://example.com/primary"
@@ -121,7 +125,8 @@
 						"target": "https://example.com/"
 					}
 				}
-			]
+			],
+			"eyebrow": "Wills and estates"
 		},
 		"variants": {
 			"stance": "doors"
@@ -138,21 +143,21 @@
 			"image": null,
 			"routes": [
 				{
-					"id": "r1",
-					"label": "I want to plan ahead",
-					"text": "Wills and powers of attorney",
+					"id": "item-1",
+					"label": "Tell us what has changed",
+					"text": "A note about your family, work or home",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/"
+						"target": "https://example.com/contact"
 					}
 				},
 				{
-					"id": "r2",
-					"label": "Someone has died",
-					"text": "What matters first",
+					"id": "item-2",
+					"label": "Find the right person",
+					"text": "The brokers who help with cover",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/"
+						"target": "https://example.com/people"
 					}
 				}
 			],
@@ -160,7 +165,8 @@
 			"primaryLink": {
 				"type": "url",
 				"target": "https://example.com/review"
-			}
+			},
+			"eyebrow": "Personal insurance"
 		}
 	},
 	"doors-narrow-picture": {
@@ -190,7 +196,8 @@
 						"target": "https://example.com/"
 					}
 				}
-			]
+			],
+			"eyebrow": "Wills and estates"
 		},
 		"variants": {
 			"stance": "doors"
@@ -230,7 +237,8 @@
 						"target": "https://example.com/"
 					}
 				}
-			]
+			],
+			"eyebrow": "Wills and estates"
 		},
 		"variants": {
 			"stance": "doors"
@@ -270,7 +278,8 @@
 						"target": "https://example.com/"
 					}
 				}
-			]
+			],
+			"eyebrow": "Wills and estates"
 		},
 		"variants": {
 			"stance": "laid"
@@ -317,10 +326,718 @@
 			"primaryLink": {
 				"type": "url",
 				"target": "https://example.com/"
-			}
+			},
+			"eyebrow": "Wills and estates"
 		},
 		"variants": {
 			"stance": "laid"
+		}
+	},
+	"standing-at-the-end": {
+		"variants": {
+			"stance": "standing",
+			"layout": "plaque-end",
+			"tone": "inverse"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:meeting-table",
+				"alt": "A round oak table with two chairs, a notebook and a carafe of water by a window onto trees"
+			},
+			"headingEntrance": "words",
+			"primaryLabel": "Tell us about your plans",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "Meet the firm",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/approach"
+			}
+		}
+	},
+	"narrow-column": {
+		"variants": {
+			"stance": "column",
+			"layout": "default",
+			"tone": "default"
+		},
+		"props": {
+			"eyebrow": "The private office",
+			"heading": "A place to sit down together",
+			"lead": "We bring your family and the people who advise you to one table.",
+			"image": {
+				"assetId": "@media:meeting-table",
+				"alt": "A round oak table with two chairs, a notebook and a carafe of water by a window onto trees"
+			},
+			"primaryLabel": "Arrange a conversation",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 4
+				}
+			}
+		}
+	},
+	"long-band": {
+		"variants": {
+			"stance": "band",
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "Planning for retirement",
+			"heading": "The year you leave work, and the years that follow",
+			"image": {
+				"assetId": "@media:coastal-path",
+				"alt": "A wooden boardwalk winding through golden dune grasses towards the sea at dusk"
+			},
+			"primaryLabel": "Request a meeting with the team",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "How we work",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/approach"
+			}
+		}
+	},
+	"above-the-picture": {
+		"variants": {
+			"stance": "statement",
+			"tone": "muted"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "An office for the whole family.",
+			"lead": "From separate questions to one plan, with a seat at the table for everyone.",
+			"image": {
+				"assetId": "@media:family-porch",
+				"alt": "The front porch of a family home with potted plants and children’s bicycles on the path"
+			},
+			"primaryLabel": "Arrange a conversation",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 8
+				}
+			}
+		}
+	},
+	"one-route": {
+		"variants": {
+			"stance": "doors",
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "Before you visit",
+			"lead": "",
+			"routes": [
+				{
+					"id": "item-1",
+					"label": "Meeting us",
+					"text": "How to arrange a first conversation",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:reading-corner",
+				"alt": "A leather wing chair beside a lit standard lamp and a window at dusk"
+			}
+		}
+	},
+	"five-doors": {
+		"variants": {
+			"stance": "doors"
+		},
+		"props": {
+			"eyebrow": "The practice",
+			"heading": "Find your way around the firm",
+			"lead": "",
+			"routes": [
+				{
+					"id": "item-1",
+					"label": "Meeting us",
+					"text": "How to arrange a first conversation",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Our work",
+					"text": "The questions we can help with",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Who advises you",
+					"text": "Meet the people at the practice",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Fees",
+					"text": "How we charge and when",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fees"
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Before we begin",
+					"text": "Read our client documents",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/disclosures"
+					}
+				}
+			]
+		}
+	},
+	"five-across": {
+		"variants": {
+			"stance": "laid"
+		},
+		"props": {
+			"eyebrow": "The practice",
+			"heading": "Find your way around the firm",
+			"lead": "",
+			"routes": [
+				{
+					"id": "item-1",
+					"label": "Meeting us",
+					"text": "How to arrange a first conversation",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Our work",
+					"text": "The questions we can help with",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Who advises you",
+					"text": "Meet the people at the practice",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Fees",
+					"text": "How we charge and when",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fees"
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Before we begin",
+					"text": "Read our client documents",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/disclosures"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:family-photographs",
+				"alt": "A mother and her grown-up daughter looking through a box of family photographs at an oak table"
+			}
+		}
+	},
+	"no-routes": {
+		"variants": {
+			"stance": "doors",
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "Come in and meet us",
+			"lead": "",
+			"image": {
+				"assetId": "@media:two-chairs",
+				"alt": "A burgundy armchair and a tan leather one turned towards each other at a small round table with an open notebook and two cups of tea, in morning light from tall windows"
+			},
+			"routes": [],
+			"primaryLabel": "Arrange a conversation",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		}
+	},
+	"picture-missing": {
+		"variants": {
+			"stance": "band",
+			"tone": "default"
+		},
+		"props": {
+			"eyebrow": "",
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"moreImages": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:private-office",
+						"alt": "A quiet townhouse office with a sash window, an oak desk with papers and a cup of tea, and two armchairs"
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:two-chairs",
+						"alt": "A burgundy armchair and a tan leather one turned towards each other at a small round table with an open notebook and two cups of tea, in morning light from tall windows"
+					}
+				}
+			],
+			"routes": [
+				{
+					"id": "item-1",
+					"label": "Meeting us",
+					"text": "How to arrange a first conversation",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Our work",
+					"text": "The questions we can help with",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				}
+			],
+			"primaryLabel": "Arrange a conversation",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		}
+	},
+	"unlinked": {
+		"variants": {
+			"stance": "standing",
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "Our first meeting",
+			"lead": "",
+			"image": {
+				"assetId": "@media:two-chairs",
+				"alt": "A burgundy armchair and a tan leather one turned towards each other at a small round table with an open notebook and two cups of tea, in morning light from tall windows"
+			},
+			"routes": [
+				{
+					"id": "first",
+					"label": "At the office",
+					"text": "Monday to Friday by appointment",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"primaryLabel": "Ask for a meeting",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLabel": "Read the guide",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"only-the-picture": {
+		"variants": {
+			"stance": "standing"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"image": {
+				"assetId": "@media:private-office",
+				"alt": "A quiet townhouse office with a sash window, an oak desk with papers and a cup of tea, and two armchairs"
+			}
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"variants": {
+			"stance": "column",
+			"layout": "plaque-end",
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "مكتب استشارات عائلية",
+			"heading": "ما الذي تريد أن تبدأ به؟",
+			"lead": "نبدأ بلقاء قصير نتعرّف فيه على الأسرة وعلى ما يشغلكم في السنوات المقبلة.",
+			"image": {
+				"assetId": "@media:family-photographs",
+				"alt": "A mother and her grown-up daughter looking through a box of family photographs at an oak table"
+			},
+			"routes": [
+				{
+					"id": "item-1",
+					"label": "أول لقاء بيننا",
+					"text": "تعرّف على خطوات العمل معنا",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/approach"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "أعضاء الفريق",
+					"text": "اختر من تودّ التحدث إليه",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people"
+					}
+				}
+			],
+			"primaryLabel": "اتصل بالمكتب",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "تعرّف على فريقنا",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/approach"
+			}
+		},
+		"overrides": {
+			"media": {
+				"base": {
+					"objectPosition": "0% 42%"
+				}
+			}
+		}
+	},
+	"arabic-doors": {
+		"lang": "ar",
+		"variants": {
+			"stance": "doors",
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "مكتب استشارات عائلية",
+			"heading": "ما الذي تريد أن تبدأ به؟",
+			"lead": "",
+			"image": {
+				"assetId": "@media:meeting-table",
+				"alt": "A round oak table with two chairs, a notebook and a carafe of water by a window onto trees"
+			},
+			"routes": [
+				{
+					"id": "item-1",
+					"label": "أول لقاء بيننا",
+					"text": "تعرّف على خطوات العمل معنا",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/approach"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "أعضاء الفريق",
+					"text": "اختر من تودّ التحدث إليه",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "كيف نحسب الأتعاب؟",
+					"text": "أمثلة على أتعابنا",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fees"
+					}
+				}
+			]
+		}
+	},
+	"held-picture": {
+		"variants": {
+			"stance": "standing",
+			"tone": "muted"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:morning-street",
+				"alt": "A tree-lined street of brick terraced houses in early morning autumn light"
+			},
+			"moreImages": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:private-office",
+						"alt": "A quiet townhouse office with a sash window, an oak desk with papers and a cup of tea, and two armchairs"
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:two-chairs",
+						"alt": "A burgundy armchair and a tan leather one turned towards each other at a small round table with an open notebook and two cups of tea, in morning light from tall windows"
+					}
+				}
+			],
+			"photographs": "still",
+			"eyebrow": "",
+			"primaryLabel": "Arrange a conversation",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		}
+	},
+	"slow-pictures": {
+		"variants": {
+			"stance": "column",
+			"tone": "inverse"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:morning-street",
+				"alt": "A tree-lined street of brick terraced houses in early morning autumn light"
+			},
+			"moreImages": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:private-office",
+						"alt": "A quiet townhouse office with a sash window, an oak desk with papers and a cup of tea, and two armchairs"
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:two-chairs",
+						"alt": "A burgundy armchair and a tan leather one turned towards each other at a small round table with an open notebook and two cups of tea, in morning light from tall windows"
+					}
+				}
+			],
+			"photographs": "fifteen",
+			"pauseLabel": "",
+			"playLabel": "",
+			"primaryLabel": "Arrange a conversation",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		}
+	},
+	"four-doors": {
+		"variants": {
+			"stance": "doors"
+		},
+		"props": {
+			"heading": "You and your planner",
+			"lead": "What would you like to know?",
+			"routes": [
+				{
+					"id": "item-1",
+					"label": "Meeting us",
+					"text": "How to arrange a first conversation",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Our work",
+					"text": "The questions we can help with",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Who advises you",
+					"text": "Meet the people at the practice",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Fees",
+					"text": "How we charge and when",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fees"
+					}
+				}
+			]
+		}
+	},
+	"a-portrait": {
+		"variants": {
+			"stance": "column",
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "Meet your planner",
+			"heading": "Eleanor Harrow",
+			"lead": "Talk to Eleanor about what comes after the family business.",
+			"image": {
+				"assetId": "@media:p-eleanor-harrow",
+				"alt": "Portrait of Eleanor Harrow"
+			},
+			"primaryLabel": "Arrange a conversation",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		}
+	},
+	"wide-column": {
+		"variants": {
+			"stance": "column",
+			"tone": "default",
+			"layout": "plaque-end"
+		},
+		"props": {
+			"eyebrow": "Meet your planner",
+			"heading": "Eleanor Harrow",
+			"lead": "",
+			"image": {
+				"assetId": "@media:p-eleanor-harrow",
+				"alt": "Portrait of Eleanor Harrow"
+			},
+			"primaryLabel": "Arrange a conversation",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 8
+				}
+			}
+		}
+	},
+	"no-labels": {
+		"variants": {
+			"stance": "column",
+			"tone": "default"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"image": {
+				"assetId": "@media:two-chairs",
+				"alt": "A burgundy armchair and a tan leather one turned towards each other at a small round table with an open notebook and two cups of tea, in morning light from tall windows"
+			},
+			"primaryLabel": "Get in touch",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"end-band": {
+		"variants": {
+			"layout": "plaque-end",
+			"stance": "band",
+			"tone": "default"
+		},
+		"props": {
+			"heading": "Our office",
+			"lead": "We are a short walk from the harbour.",
+			"image": {
+				"assetId": "@media:harbour-dawn",
+				"alt": "Wooden boats moored in a still harbour under an orange dawn sky"
+			},
+			"primaryLabel": "Arrange a visit",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		}
+	},
+	"without-the-violin": {
+		"variants": {
+			"stance": "laid",
+			"tone": "default"
+		},
+		"props": {
+			"eyebrow": "Wills and estates",
+			"heading": "Who should inherit the violin?",
+			"lead": "",
+			"routes": [
+				{
+					"id": "item-1",
+					"label": "Meeting us",
+					"text": "How to arrange a first conversation",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Our work",
+					"text": "The questions we can help with",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				}
+			]
 		}
 	}
 }

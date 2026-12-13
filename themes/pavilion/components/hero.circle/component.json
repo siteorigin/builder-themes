@@ -18,7 +18,8 @@
 			"type": "string",
 			"label": "Back link label",
 			"default": "",
-			"group": "Back link"
+			"group": "Back link",
+			"maxLength": 72
 		},
 		"backLink": {
 			"type": "link",
@@ -79,7 +80,7 @@
 		"place": {
 			"type": "string",
 			"label": "Where",
-			"default": "The quiet room, Cedar Hall",
+			"default": "The quiet room at Millbrook Community Hall",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -120,7 +121,9 @@
 			"type": "string",
 			"label": "Label",
 			"default": "",
-			"group": "Invitation"
+			"group": "Invitation",
+			"description": "Add a label and a destination to show this button.",
+			"maxLength": 72
 		},
 		"actionLink": {
 			"type": "link",
@@ -159,6 +162,30 @@
 		"invitation",
 		"image"
 	],
+	"shownWhen": {
+		"backLabel": {
+			"has": [
+				"backLink"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"back"
+				]
+			]
+		},
+		"actionLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"scene",
+					"action"
+				]
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -181,7 +208,7 @@
 							},
 							"appearance": "plain",
 							"when": {
-								"$prop": "backLabel"
+								"$prop": "backLink"
 							}
 						},
 						{
@@ -237,7 +264,7 @@
 							},
 							"appearance": "primary",
 							"when": {
-								"$prop": "actionLabel"
+								"$prop": "actionLink"
 							}
 						},
 						{
@@ -367,11 +394,30 @@
 				"objectPosition",
 				"parallax",
 				"scale",
-				"transition"
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			]
 		}
 	},
-	"variantAxes": {},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "page",
+			"options": {
+				"page": {
+					"label": "Page"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"surface": {
+					"label": "Light"
+				}
+			}
+		}
+	},
 	"examples": [
 		{
 			"description": "A weekend class at the library",
@@ -381,6 +427,21 @@
 				"place": "Children’s library",
 				"arrangement": "mat",
 				"invitation": "Bring a book to share with the group."
+			}
+		},
+		{
+			"description": "The time and place of a meal, in a ring of place settings",
+			"props": {
+				"heading": "Shared table",
+				"schedule": "Wednesdays, noon to 2 pm",
+				"place": "Millbrook Community Hall, 12 Cedar Lane",
+				"arrangement": "lunch",
+				"actionLabel": "Ask about Wednesday lunch",
+				"actionLink": {
+					"type": "email",
+					"target": "hello@openhands.example"
+				},
+				"invitation": "Come from 10 am if you would like to cook."
 			}
 		}
 	]

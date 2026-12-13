@@ -85,7 +85,8 @@
 						}
 					]
 				}
-			]
+			],
+			"structuredData": false
 		}
 	},
 	"one-item": {
@@ -156,5 +157,300 @@
 				}
 			}
 		}
+	},
+	"partial": {
+		"props": {
+			"startOpen": true,
+			"items": [
+				{
+					"id": "a",
+					"question": "What time does the kitchen open?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": ""
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "b",
+					"question": "",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Ask about the specials."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "c",
+					"question": "Can we book for lunch?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes, call us before noon."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "d",
+					"question": "Do you take walk-ins?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We keep the window tables for walk-ins."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"start-open": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"startOpen": true
+		}
+	},
+	"one-open": {
+		"variants": {
+			"tone": "muted",
+			"layout": "stack"
+		},
+		"props": {
+			"oneAtATime": true,
+			"startOpen": true
+		}
+	},
+	"all-visible": {
+		"variants": {
+			"layout": "reference",
+			"tone": "muted"
+		},
+		"props": {
+			"eyebrow": "Weekend brunch",
+			"heading": "What is on, and when",
+			"lead": "",
+			"items": [
+				{
+					"id": "a",
+					"question": "Saturday",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Pancakes, eggs and the long coffee list, 9 am to 2 pm."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "b",
+					"question": "Sunday",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The roast, from noon."
+								}
+							]
+						}
+					]
+				}
+			],
+			"structuredData": false,
+			"headingLevel": "h1"
+		}
+	},
+	"reference-without-intro": {
+		"variants": {
+			"layout": "reference",
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"items": [
+				{
+					"id": "a",
+					"question": "A much longer question that runs over two or three lines on a phone, to show how a row holds it and keeps its plus where it was?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should."
+								}
+							]
+						},
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "A first point in a list"
+									}
+								],
+								[
+									{
+										"text": "A second point, a little longer than the first"
+									}
+								]
+							]
+						}
+					]
+				},
+				{
+					"id": "b",
+					"question": "A short one?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short answer."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "قبل الزيارة",
+			"eyebrow": "أسئلة",
+			"lead": "اتصل بنا إذا كان لديك سؤال آخر.",
+			"items": [
+				{
+					"id": "a",
+					"question": "هل أحتاج إلى حجز طاولة؟",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "نوصي بالحجز في نهاية الأسبوع."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "b",
+					"question": "هل لديكم قائمة للأطفال؟",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "اسأل فريقنا عن خيارات اليوم."
+								}
+							]
+						}
+					]
+				}
+			],
+			"startOpen": true,
+			"oneAtATime": true
+		}
+	},
+	"full-list": {
+		"variants": {
+			"layout": "stack"
+		},
+		"props": {
+			"oneAtATime": true,
+			"items": [
+				{"id": "q-0-0", "question": "Breakfast · Is there a minimum spend?", "answer": [{"type": "p", "spans": [{"text": "Call the host before you book to discuss the arrangements for breakfast."}]}]},
+				{"id": "q-0-1", "question": "Breakfast · What time does the kitchen close?", "answer": [{"type": "p", "spans": [{"text": "Call the host before you book to discuss the arrangements for breakfast."}]}]},
+				{"id": "q-0-2", "question": "Breakfast · Can we bring a birthday cake?", "answer": [{"type": "p", "spans": [{"text": "Call the host before you book to discuss the arrangements for breakfast."}]}]},
+				{"id": "q-0-3", "question": "Breakfast · Where can I park?", "answer": [{"type": "p", "spans": [{"text": "Call the host before you book to discuss the arrangements for breakfast."}]}]},
+				{"id": "q-0-4", "question": "Breakfast · Is the entrance step-free?", "answer": [{"type": "p", "spans": [{"text": "Call the host before you book to discuss the arrangements for breakfast."}]}]},
+				{"id": "q-0-5", "question": "Breakfast · Do you have a high chair?", "answer": [{"type": "p", "spans": [{"text": "Call the host before you book to discuss the arrangements for breakfast."}]}]},
+				{"id": "q-0-6", "question": "Breakfast · Can I pre-order?", "answer": [{"type": "p", "spans": [{"text": "Call the host before you book to discuss the arrangements for breakfast."}]}]},
+				{"id": "q-0-7", "question": "Breakfast · How do I add a guest?", "answer": [{"type": "p", "spans": [{"text": "Call the host before you book to discuss the arrangements for breakfast."}]}]},
+				{"id": "q-0-8", "question": "Breakfast · Can we sit outside?", "answer": [{"type": "p", "spans": [{"text": "Call the host before you book to discuss the arrangements for breakfast."}]}]},
+				{"id": "q-0-9", "question": "Breakfast · How many people can share a table?", "answer": [{"type": "p", "spans": [{"text": "Call the host before you book to discuss the arrangements for breakfast."}]}]},
+				{"id": "q-1-0", "question": "Lunch · Is there a minimum spend?", "answer": [{"type": "p", "spans": [{"text": "Call the host before you book to discuss the arrangements for lunch."}]}]},
+				{"id": "q-1-1", "question": "Lunch · What time does the kitchen close?", "answer": [{"type": "p", "spans": [{"text": "Call the host before you book to discuss the arrangements for lunch."}]}]},
+				{"id": "q-1-2", "question": "Lunch · Can we bring a birthday cake?", "answer": [{"type": "p", "spans": [{"text": "Call the host before you book to discuss the arrangements for lunch."}]}]},
+				{"id": "q-1-3", "question": "Lunch · Where can I park?", "answer": [{"type": "p", "spans": [{"text": "Call the host before you book to discuss the arrangements for lunch."}]}]},
+				{"id": "q-1-4", "question": "Lunch · Is the entrance step-free?", "answer": [{"type": "p", "spans": [{"text": "Call the host before you book to discuss the arrangements for lunch."}]}]},
+				{"id": "q-1-5", "question": "Lunch · Do you have a high chair?", "answer": [{"type": "p", "spans": [{"text": "Call the host before you book to discuss the arrangements for lunch."}]}]},
+				{"id": "q-1-6", "question": "Lunch · Can I pre-order?", "answer": [{"type": "p", "spans": [{"text": "Call the host before you book to discuss the arrangements for lunch."}]}]},
+				{"id": "q-1-7", "question": "Lunch · How do I add a guest?", "answer": [{"type": "p", "spans": [{"text": "Call the host before you book to discuss the arrangements for lunch."}]}]},
+				{"id": "q-1-8", "question": "Lunch · Can we sit outside?", "answer": [{"type": "p", "spans": [{"text": "Call the host before you book to discuss the arrangements for lunch."}]}]},
+				{"id": "q-1-9", "question": "Lunch · How many people can share a table?", "answer": [{"type": "p", "spans": [{"text": "Call the host before you book to discuss the arrangements for lunch."}]}]},
+				{"id": "q-2-0", "question": "Supper · Is there a minimum spend?", "answer": [{"type": "p", "spans": [{"text": "Call the host before you book to discuss the arrangements for supper."}]}]},
+				{"id": "q-2-1", "question": "Supper · What time does the kitchen close?", "answer": [{"type": "p", "spans": [{"text": "Call the host before you book to discuss the arrangements for supper."}]}]},
+				{"id": "q-2-2", "question": "Supper · Can we bring a birthday cake?", "answer": [{"type": "p", "spans": [{"text": "Call the host before you book to discuss the arrangements for supper."}]}]},
+				{"id": "q-2-3", "question": "Supper · Where can I park?", "answer": [{"type": "p", "spans": [{"text": "Call the host before you book to discuss the arrangements for supper."}]}]},
+				{"id": "q-2-4", "question": "Supper · Is the entrance step-free?", "answer": [{"type": "p", "spans": [{"text": "Call the host before you book to discuss the arrangements for supper."}]}]},
+				{"id": "q-2-5", "question": "Supper · Do you have a high chair?", "answer": [{"type": "p", "spans": [{"text": "Call the host before you book to discuss the arrangements for supper."}]}]},
+				{"id": "q-2-6", "question": "Supper · Can I pre-order?", "answer": [{"type": "p", "spans": [{"text": "Call the host before you book to discuss the arrangements for supper."}]}]},
+				{"id": "q-2-7", "question": "Supper · How do I add a guest?", "answer": [{"type": "p", "spans": [{"text": "Call the host before you book to discuss the arrangements for supper."}]}]},
+				{"id": "q-2-8", "question": "Supper · Can we sit outside?", "answer": [{"type": "p", "spans": [{"text": "Call the host before you book to discuss the arrangements for supper."}]}]},
+				{"id": "q-2-9", "question": "Supper · How many people can share a table?", "answer": [{"type": "p", "spans": [{"text": "Call the host before you book to discuss the arrangements for supper."}]}]}
+			]
+		}
+	},
+	"two-lists": {
+		"props": {
+			"startOpen": true,
+			"oneAtATime": true
+		},
+		"after": [
+			{
+				"component": "faq.list",
+				"props": {
+					"heading": "At the counter",
+					"oneAtATime": true,
+					"startOpen": true,
+					"items": [
+						{
+							"id": "a",
+							"question": "Do I need to book a table?",
+							"answer": [
+								{
+									"type": "p",
+									"spans": [
+										{
+											"text": "Walk-ins are always welcome."
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				"variants": {
+					"tone": "muted"
+				}
+			}
+		]
 	}
 }

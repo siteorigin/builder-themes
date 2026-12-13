@@ -87,7 +87,11 @@
 								]
 							]
 						}
-					]
+					],
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					}
 				},
 				{
 					"id": "b",
@@ -128,7 +132,11 @@
 								]
 							]
 						}
-					]
+					],
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					}
 				}
 			]
 		}
@@ -209,7 +217,11 @@
 								]
 							]
 						}
-					]
+					],
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					}
 				}
 			]
 		}
@@ -258,7 +270,11 @@
 								]
 							]
 						}
-					]
+					],
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					}
 				},
 				{
 					"id": "b",
@@ -299,7 +315,11 @@
 								]
 							]
 						}
-					]
+					],
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					}
 				},
 				{
 					"id": "c",
@@ -328,7 +348,11 @@
 								]
 							]
 						}
-					]
+					],
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					}
 				},
 				{
 					"id": "d",
@@ -369,7 +393,11 @@
 								]
 							]
 						}
-					]
+					],
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					}
 				}
 			]
 		},
@@ -421,7 +449,11 @@
 								]
 							]
 						}
-					]
+					],
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					}
 				},
 				{
 					"id": "b",
@@ -450,7 +482,11 @@
 								]
 							]
 						}
-					]
+					],
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					}
 				},
 				{
 					"id": "c",
@@ -479,7 +515,11 @@
 								]
 							]
 						}
-					]
+					],
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					}
 				},
 				{
 					"id": "d",
@@ -508,7 +548,11 @@
 								]
 							]
 						}
-					]
+					],
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					}
 				}
 			]
 		},
@@ -531,7 +575,11 @@
 						"type": "url",
 						"target": "https://example.com/issues/14"
 					},
-					"contents": []
+					"contents": [],
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					}
 				},
 				{
 					"id": "b",
@@ -542,7 +590,11 @@
 						"type": "url",
 						"target": "https://example.com/issues/13"
 					},
-					"contents": []
+					"contents": [],
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					}
 				},
 				{
 					"id": "c",
@@ -553,7 +605,11 @@
 						"type": "url",
 						"target": "https://example.com/issues/12"
 					},
-					"contents": []
+					"contents": [],
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					}
 				}
 			]
 		}
@@ -581,7 +637,11 @@
 						"type": "url",
 						"target": "https://example.com/issues/q"
 					},
-					"contents": []
+					"contents": [],
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					}
 				},
 				{
 					"id": "b",
@@ -592,7 +652,11 @@
 						"type": "url",
 						"target": "https://example.com/issues/12"
 					},
-					"contents": []
+					"contents": [],
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					}
 				}
 			]
 		}
@@ -641,7 +705,11 @@
 								]
 							]
 						}
-					]
+					],
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					}
 				},
 				{
 					"id": "b",
@@ -670,7 +738,11 @@
 								]
 							]
 						}
-					]
+					],
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					}
 				},
 				{
 					"id": "c",
@@ -699,7 +771,11 @@
 								]
 							]
 						}
-					]
+					],
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					}
 				},
 				{
 					"id": "d",
@@ -728,7 +804,11 @@
 								]
 							]
 						}
-					]
+					],
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					}
 				}
 			]
 		},
@@ -758,7 +838,11 @@
 						"type": "url",
 						"target": "https://example.com/issues/14"
 					},
-					"contents": []
+					"contents": [],
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					}
 				},
 				{
 					"id": "b",
@@ -769,7 +853,11 @@
 						"type": "url",
 						"target": "https://example.com/issues/13"
 					},
-					"contents": []
+					"contents": [],
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					}
 				},
 				{
 					"id": "c",
@@ -780,7 +868,11 @@
 						"type": "url",
 						"target": "https://example.com/issues/12"
 					},
-					"contents": []
+					"contents": [],
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					}
 				}
 			]
 		},
@@ -852,7 +944,11 @@
 								]
 							]
 						}
-					]
+					],
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					}
 				},
 				{
 					"id": "issue-13",
@@ -896,7 +992,11 @@
 								]
 							]
 						}
-					]
+					],
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					}
 				}
 			]
 		}
@@ -1344,7 +1444,11 @@
 								]
 							]
 						}
-					]
+					],
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					}
 				}
 			]
 		},
@@ -1520,7 +1624,11 @@
 								]
 							]
 						}
-					]
+					],
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					}
 				}
 			]
 		},
@@ -1702,7 +1810,11 @@
 								]
 							]
 						}
-					]
+					],
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					}
 				}
 			]
 		},
@@ -1715,6 +1827,3363 @@
 					"var:coverWidth": 20
 				}
 			}
+		}
+	},
+	"index": {
+		"props": {
+			"items": [
+				{
+					"number": "1",
+					"title": "Around the ferry",
+					"date": "Spring 2016",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-1"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "All night at the mill, "
+									},
+									{
+										"text": "Célia Martin",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-1"
+				},
+				{
+					"number": "2",
+					"title": "After the last train",
+					"date": "Summer 2016",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-2"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "The reading room, "
+									},
+									{
+										"text": "Mina Park",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-2"
+				},
+				{
+					"number": "3",
+					"title": "All night at the mill",
+					"date": "Autumn 2016",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-3"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "A letter home, "
+									},
+									{
+										"text": "Daniel Reyes",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-3"
+				},
+				{
+					"number": "4",
+					"title": "The reading room",
+					"date": "Winter 2016",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-4"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "Notes from a night watch, "
+									},
+									{
+										"text": "Priya Natarajan",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-4"
+				},
+				{
+					"number": "5",
+					"title": "A letter home",
+					"date": "Spring 2017",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-5"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "Where the grain goes, "
+									},
+									{
+										"text": "Célia Martin",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-5"
+				},
+				{
+					"number": "6",
+					"title": "Notes from a night watch",
+					"date": "Summer 2017",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-6"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "The last bus, "
+									},
+									{
+										"text": "Mina Park",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-6"
+				},
+				{
+					"number": "7",
+					"title": "Where the grain goes",
+					"date": "Autumn 2017",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-7"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "Counting the bridges, "
+									},
+									{
+										"text": "Daniel Reyes",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-7"
+				},
+				{
+					"number": "8",
+					"title": "The last bus",
+					"date": "Winter 2017",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-8"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "Before the tide turns, "
+									},
+									{
+										"text": "Priya Natarajan",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-8"
+				}
+			],
+			"searchable": true
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "numerals"
+		}
+	},
+	"maximum": {
+		"props": {
+			"items": [
+				{
+					"number": "1",
+					"title": "Around the ferry",
+					"date": "Spring 2016",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-1"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "All night at the mill, "
+									},
+									{
+										"text": "Célia Martin",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-1"
+				},
+				{
+					"number": "2",
+					"title": "After the last train",
+					"date": "Summer 2016",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-2"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "The reading room, "
+									},
+									{
+										"text": "Mina Park",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-2"
+				},
+				{
+					"number": "3",
+					"title": "All night at the mill",
+					"date": "Autumn 2016",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-3"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "A letter home, "
+									},
+									{
+										"text": "Daniel Reyes",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-3"
+				},
+				{
+					"number": "4",
+					"title": "The reading room",
+					"date": "Winter 2016",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-4"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "Notes from a night watch, "
+									},
+									{
+										"text": "Priya Natarajan",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-4"
+				},
+				{
+					"number": "5",
+					"title": "A letter home",
+					"date": "Spring 2017",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-5"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "Where the grain goes, "
+									},
+									{
+										"text": "Célia Martin",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-5"
+				},
+				{
+					"number": "6",
+					"title": "Notes from a night watch",
+					"date": "Summer 2017",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-6"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "The last bus, "
+									},
+									{
+										"text": "Mina Park",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-6"
+				},
+				{
+					"number": "7",
+					"title": "Where the grain goes",
+					"date": "Autumn 2017",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-7"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "Counting the bridges, "
+									},
+									{
+										"text": "Daniel Reyes",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-7"
+				},
+				{
+					"number": "8",
+					"title": "The last bus",
+					"date": "Winter 2017",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-8"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "Before the tide turns, "
+									},
+									{
+										"text": "Priya Natarajan",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-8"
+				},
+				{
+					"number": "9",
+					"title": "Counting the bridges",
+					"date": "Spring 2018",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-9"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "Out on the water, "
+									},
+									{
+										"text": "Célia Martin",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-9"
+				},
+				{
+					"number": "10",
+					"title": "Before the tide turns",
+					"date": "Summer 2018",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-10"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "The Sunday papers, "
+									},
+									{
+										"text": "Mina Park",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-10"
+				},
+				{
+					"number": "11",
+					"title": "Out on the water",
+					"date": "Autumn 2018",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-11"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "Around the ferry, "
+									},
+									{
+										"text": "Daniel Reyes",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-11"
+				},
+				{
+					"number": "12",
+					"title": "The Sunday papers",
+					"date": "Winter 2018",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-12"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "After the last train, "
+									},
+									{
+										"text": "Priya Natarajan",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-12"
+				},
+				{
+					"number": "13",
+					"title": "Around the ferry",
+					"date": "Spring 2019",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-13"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "All night at the mill, "
+									},
+									{
+										"text": "Célia Martin",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-13"
+				},
+				{
+					"number": "14",
+					"title": "After the last train",
+					"date": "Summer 2019",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-14"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "The reading room, "
+									},
+									{
+										"text": "Mina Park",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-14"
+				},
+				{
+					"number": "15",
+					"title": "All night at the mill",
+					"date": "Autumn 2019",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-15"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "A letter home, "
+									},
+									{
+										"text": "Daniel Reyes",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-15"
+				},
+				{
+					"number": "16",
+					"title": "The reading room",
+					"date": "Winter 2019",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-16"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "Notes from a night watch, "
+									},
+									{
+										"text": "Priya Natarajan",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-16"
+				},
+				{
+					"number": "17",
+					"title": "A letter home",
+					"date": "Spring 2020",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-17"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "Where the grain goes, "
+									},
+									{
+										"text": "Célia Martin",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-17"
+				},
+				{
+					"number": "18",
+					"title": "Notes from a night watch",
+					"date": "Summer 2020",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-18"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "The last bus, "
+									},
+									{
+										"text": "Mina Park",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-18"
+				},
+				{
+					"number": "19",
+					"title": "Where the grain goes",
+					"date": "Autumn 2020",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-19"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "Counting the bridges, "
+									},
+									{
+										"text": "Daniel Reyes",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-19"
+				},
+				{
+					"number": "20",
+					"title": "The last bus",
+					"date": "Winter 2020",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-20"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "Before the tide turns, "
+									},
+									{
+										"text": "Priya Natarajan",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-20"
+				},
+				{
+					"number": "21",
+					"title": "Counting the bridges",
+					"date": "Spring 2021",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-21"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "Out on the water, "
+									},
+									{
+										"text": "Célia Martin",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-21"
+				},
+				{
+					"number": "22",
+					"title": "Before the tide turns",
+					"date": "Summer 2021",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-22"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "The Sunday papers, "
+									},
+									{
+										"text": "Mina Park",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-22"
+				},
+				{
+					"number": "23",
+					"title": "Out on the water",
+					"date": "Autumn 2021",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-23"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "Around the ferry, "
+									},
+									{
+										"text": "Daniel Reyes",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-23"
+				},
+				{
+					"number": "24",
+					"title": "The Sunday papers",
+					"date": "Winter 2021",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-24"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "After the last train, "
+									},
+									{
+										"text": "Priya Natarajan",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-24"
+				},
+				{
+					"number": "25",
+					"title": "Around the ferry",
+					"date": "Spring 2022",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-25"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "All night at the mill, "
+									},
+									{
+										"text": "Célia Martin",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-25"
+				},
+				{
+					"number": "26",
+					"title": "After the last train",
+					"date": "Summer 2022",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-26"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "The reading room, "
+									},
+									{
+										"text": "Mina Park",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-26"
+				},
+				{
+					"number": "27",
+					"title": "All night at the mill",
+					"date": "Autumn 2022",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-27"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "A letter home, "
+									},
+									{
+										"text": "Daniel Reyes",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-27"
+				},
+				{
+					"number": "28",
+					"title": "The reading room",
+					"date": "Winter 2022",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-28"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "Notes from a night watch, "
+									},
+									{
+										"text": "Priya Natarajan",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-28"
+				},
+				{
+					"number": "29",
+					"title": "A letter home",
+					"date": "Spring 2023",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-29"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "Where the grain goes, "
+									},
+									{
+										"text": "Célia Martin",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-29"
+				},
+				{
+					"number": "30",
+					"title": "Notes from a night watch",
+					"date": "Summer 2023",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-30"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "The last bus, "
+									},
+									{
+										"text": "Mina Park",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-30"
+				},
+				{
+					"number": "31",
+					"title": "Where the grain goes",
+					"date": "Autumn 2023",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-31"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "Counting the bridges, "
+									},
+									{
+										"text": "Daniel Reyes",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-31"
+				},
+				{
+					"number": "32",
+					"title": "The last bus",
+					"date": "Winter 2023",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-32"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "Before the tide turns, "
+									},
+									{
+										"text": "Priya Natarajan",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-32"
+				},
+				{
+					"number": "33",
+					"title": "Counting the bridges",
+					"date": "Spring 2024",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-33"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "Out on the water, "
+									},
+									{
+										"text": "Célia Martin",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-33"
+				},
+				{
+					"number": "34",
+					"title": "Before the tide turns",
+					"date": "Summer 2024",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-34"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "The Sunday papers, "
+									},
+									{
+										"text": "Mina Park",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-34"
+				},
+				{
+					"number": "35",
+					"title": "Out on the water",
+					"date": "Autumn 2024",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-35"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "Around the ferry, "
+									},
+									{
+										"text": "Daniel Reyes",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-35"
+				},
+				{
+					"number": "36",
+					"title": "The Sunday papers",
+					"date": "Winter 2024",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-36"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "After the last train, "
+									},
+									{
+										"text": "Priya Natarajan",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-36"
+				},
+				{
+					"number": "37",
+					"title": "Around the ferry",
+					"date": "Spring 2025",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-37"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "All night at the mill, "
+									},
+									{
+										"text": "Célia Martin",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-37"
+				},
+				{
+					"number": "38",
+					"title": "After the last train",
+					"date": "Summer 2025",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-38"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "The reading room, "
+									},
+									{
+										"text": "Mina Park",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-38"
+				},
+				{
+					"number": "39",
+					"title": "All night at the mill",
+					"date": "Autumn 2025",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-39"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "A letter home, "
+									},
+									{
+										"text": "Daniel Reyes",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-39"
+				},
+				{
+					"number": "40",
+					"title": "The reading room",
+					"date": "Winter 2025",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-40"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "Notes from a night watch, "
+									},
+									{
+										"text": "Priya Natarajan",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-40"
+				}
+			],
+			"searchable": true
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "columns"
+		}
+	},
+	"search-rows": {
+		"props": {
+			"items": [
+				{
+					"id": "issue-1",
+					"number": "14",
+					"date": "Winter 2026",
+					"title": "Crossings",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/issue-14"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "What the river keeps, "
+									},
+									{
+										"text": "Ruth Ainsley",
+										"em": true
+									}
+								],
+								[
+									{
+										"text": "Eleven nights on the Orchard Street bridge, "
+									},
+									{
+										"text": "Daniel Reyes",
+										"em": true
+									}
+								],
+								[
+									{
+										"text": "Nine Bridges, "
+									},
+									{
+										"text": "Tomas Lindqvist",
+										"em": true
+									}
+								],
+								[
+									{
+										"text": "Reading Rooms, "
+									},
+									{
+										"text": "Priya Natarajan",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"cover": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "The cover of Crossings"
+					}
+				},
+				{
+					"id": "issue-2",
+					"number": "13",
+					"date": "Autumn 2026",
+					"title": "Departures",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/issue-13"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "The Last Ferry, "
+									},
+									{
+										"text": "Hannah Okafor",
+										"em": true
+									}
+								],
+								[
+									{
+										"text": "A signal box at the end of the line, "
+									},
+									{
+										"text": "Tomas Lindqvist",
+										"em": true
+									}
+								],
+								[
+									{
+										"text": "Night buses, "
+									},
+									{
+										"text": "Ruth Ainsley",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"cover": {
+						"assetId": "@media:issue-13-cover",
+						"alt": "The cover of Departures"
+					}
+				},
+				{
+					"id": "issue-3",
+					"number": "12",
+					"date": "Summer 2026",
+					"title": "Common ground",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/issue-12"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "The allotment waiting list, "
+									},
+									{
+										"text": "Mara Quinn",
+										"em": true
+									}
+								],
+								[
+									{
+										"text": "Spring on Market Street, "
+									},
+									{
+										"text": "Hannah Okafor",
+										"em": true
+									}
+								],
+								[
+									{
+										"text": "Who keeps the bandstand, "
+									},
+									{
+										"text": "Daniel Reyes",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"cover": {
+						"assetId": "@media:issue-12-cover",
+						"alt": "The cover of Common ground"
+					}
+				},
+				{
+					"number": "1",
+					"title": "Around the ferry",
+					"date": "Spring 2016",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-1"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "All night at the mill, "
+									},
+									{
+										"text": "Célia Martin",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-4"
+				},
+				{
+					"number": "2",
+					"title": "After the last train",
+					"date": "Summer 2016",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-2"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "The reading room, "
+									},
+									{
+										"text": "Mina Park",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-5"
+				},
+				{
+					"number": "3",
+					"title": "All night at the mill",
+					"date": "Autumn 2016",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-3"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "A letter home, "
+									},
+									{
+										"text": "Daniel Reyes",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-6"
+				}
+			],
+			"searchable": true
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "rows"
+		}
+	},
+	"search-single": {
+		"props": {
+			"items": [
+				{
+					"id": "issue-1",
+					"number": "14",
+					"date": "Winter 2026",
+					"title": "Crossings",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/issue-14"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "What the river keeps, "
+									},
+									{
+										"text": "Ruth Ainsley",
+										"em": true
+									}
+								],
+								[
+									{
+										"text": "Eleven nights on the Orchard Street bridge, "
+									},
+									{
+										"text": "Daniel Reyes",
+										"em": true
+									}
+								],
+								[
+									{
+										"text": "Nine Bridges, "
+									},
+									{
+										"text": "Tomas Lindqvist",
+										"em": true
+									}
+								],
+								[
+									{
+										"text": "Reading Rooms, "
+									},
+									{
+										"text": "Priya Natarajan",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"cover": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "The cover of Crossings"
+					}
+				}
+			],
+			"searchable": true
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "rows"
+		}
+	},
+	"no-label": {
+		"props": {
+			"items": [
+				{
+					"id": "issue-1",
+					"number": "14",
+					"date": "Winter 2026",
+					"title": "Crossings",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "What the river keeps, "
+									},
+									{
+										"text": "Ruth Ainsley",
+										"em": true
+									}
+								],
+								[
+									{
+										"text": "Eleven nights on the Orchard Street bridge, "
+									},
+									{
+										"text": "Daniel Reyes",
+										"em": true
+									}
+								],
+								[
+									{
+										"text": "Nine Bridges, "
+									},
+									{
+										"text": "Tomas Lindqvist",
+										"em": true
+									}
+								],
+								[
+									{
+										"text": "Reading Rooms, "
+									},
+									{
+										"text": "Priya Natarajan",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "issue-2",
+					"number": "13",
+					"date": "Autumn 2026",
+					"title": "Departures",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "The Last Ferry, "
+									},
+									{
+										"text": "Hannah Okafor",
+										"em": true
+									}
+								],
+								[
+									{
+										"text": "A signal box at the end of the line, "
+									},
+									{
+										"text": "Tomas Lindqvist",
+										"em": true
+									}
+								],
+								[
+									{
+										"text": "Night buses, "
+									},
+									{
+										"text": "Ruth Ainsley",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "issue-3",
+					"number": "12",
+					"date": "Summer 2026",
+					"title": "Common ground",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "The allotment waiting list, "
+									},
+									{
+										"text": "Mara Quinn",
+										"em": true
+									}
+								],
+								[
+									{
+										"text": "Spring on Market Street, "
+									},
+									{
+										"text": "Hannah Okafor",
+										"em": true
+									}
+								],
+								[
+									{
+										"text": "Who keeps the bandstand, "
+									},
+									{
+										"text": "Daniel Reyes",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			],
+			"searchable": true,
+			"searchLabel": "",
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "columns"
+		}
+	},
+	"edge-numbers": {
+		"props": {
+			"items": [
+				{
+					"number": "1",
+					"title": "A city after dark",
+					"date": "Winter 2026",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "At the river, "
+									},
+									{
+										"text": "Ruth Ainsley",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-1"
+				},
+				{
+					"number": "01",
+					"title": "A city after dark",
+					"date": "Winter 2026",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "At the river, "
+									},
+									{
+										"text": "Ruth Ainsley",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-2"
+				},
+				{
+					"number": "100",
+					"title": "A city after dark",
+					"date": "Winter 2026",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "At the river, "
+									},
+									{
+										"text": "Ruth Ainsley",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-3"
+				},
+				{
+					"number": "1058",
+					"title": "A city after dark",
+					"date": "Winter 2026",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "At the river, "
+									},
+									{
+										"text": "Ruth Ainsley",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-4"
+				},
+				{
+					"number": "XVIII",
+					"title": "A city after dark",
+					"date": "Winter 2026",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "At the river, "
+									},
+									{
+										"text": "Ruth Ainsley",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-5"
+				},
+				{
+					"number": "Vol. 13, no. 4",
+					"title": "A city after dark",
+					"date": "Winter 2026",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "At the river, "
+									},
+									{
+										"text": "Ruth Ainsley",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-6"
+				},
+				{
+					"number": "Spring/Summer",
+					"title": "A city after dark",
+					"date": "Winter 2026",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "At the river, "
+									},
+									{
+										"text": "Ruth Ainsley",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-7"
+				},
+				{
+					"number": "",
+					"title": "A city after dark",
+					"date": "Winter 2026",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "At the river, "
+									},
+									{
+										"text": "Ruth Ainsley",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-8"
+				}
+			],
+			"searchable": true
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "numerals"
+		}
+	},
+	"no-rail": {
+		"props": {
+			"items": [
+				{
+					"id": "issue-1",
+					"number": "",
+					"date": "",
+					"title": "Crossings",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "What the river keeps, "
+									},
+									{
+										"text": "Ruth Ainsley",
+										"em": true
+									}
+								],
+								[
+									{
+										"text": "Eleven nights on the Orchard Street bridge, "
+									},
+									{
+										"text": "Daniel Reyes",
+										"em": true
+									}
+								],
+								[
+									{
+										"text": "Nine Bridges, "
+									},
+									{
+										"text": "Tomas Lindqvist",
+										"em": true
+									}
+								],
+								[
+									{
+										"text": "Reading Rooms, "
+									},
+									{
+										"text": "Priya Natarajan",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "issue-2",
+					"number": "",
+					"date": "",
+					"title": "Departures",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "The Last Ferry, "
+									},
+									{
+										"text": "Hannah Okafor",
+										"em": true
+									}
+								],
+								[
+									{
+										"text": "A signal box at the end of the line, "
+									},
+									{
+										"text": "Tomas Lindqvist",
+										"em": true
+									}
+								],
+								[
+									{
+										"text": "Night buses, "
+									},
+									{
+										"text": "Ruth Ainsley",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "issue-3",
+					"number": "",
+					"date": "",
+					"title": "Common ground",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "The allotment waiting list, "
+									},
+									{
+										"text": "Mara Quinn",
+										"em": true
+									}
+								],
+								[
+									{
+										"text": "Spring on Market Street, "
+									},
+									{
+										"text": "Hannah Okafor",
+										"em": true
+									}
+								],
+								[
+									{
+										"text": "Who keeps the bandstand, "
+									},
+									{
+										"text": "Daniel Reyes",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			],
+			"searchable": true
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "rows"
+		}
+	},
+	"no-body": {
+		"props": {
+			"items": [
+				{
+					"id": "issue-1",
+					"number": "14",
+					"date": "Winter 2026",
+					"title": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contents": [],
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "issue-2",
+					"number": "13",
+					"date": "Autumn 2026",
+					"title": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contents": [],
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "issue-3",
+					"number": "12",
+					"date": "Summer 2026",
+					"title": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contents": [],
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			],
+			"searchable": true
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "numerals"
+		}
+	},
+	"missing": {
+		"props": {
+			"items": [
+				{
+					"number": "",
+					"title": "",
+					"date": "",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contents": [],
+					"id": "issue-1"
+				},
+				{
+					"number": "1",
+					"title": "Around the ferry",
+					"date": "Spring 2016",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-1"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "All night at the mill, "
+									},
+									{
+										"text": "Célia Martin",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-2"
+				},
+				{
+					"number": "",
+					"title": "",
+					"date": "",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contents": [],
+					"id": "issue-3"
+				},
+				{
+					"number": "3",
+					"title": "All night at the mill",
+					"date": "Autumn 2016",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-3"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "A letter home, "
+									},
+									{
+										"text": "Daniel Reyes",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-4"
+				},
+				{
+					"number": "4",
+					"title": "The reading room",
+					"date": "Winter 2016",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-4"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "Notes from a night watch, "
+									},
+									{
+										"text": "Priya Natarajan",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-5"
+				},
+				{
+					"number": "",
+					"title": "",
+					"date": "",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contents": [],
+					"id": "issue-6"
+				}
+			],
+			"searchable": true
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "columns"
+		}
+	},
+	"just-art": {
+		"props": {
+			"items": [
+				{
+					"number": "",
+					"title": "",
+					"date": "",
+					"cover": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "The cover of Crossings"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contents": [],
+					"id": "issue-1"
+				}
+			],
+			"searchable": false,
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "rows"
+		}
+	},
+	"elongated": {
+		"props": {
+			"items": [
+				{
+					"id": "issue-1",
+					"number": "14",
+					"date": "Winter 2026",
+					"title": "Crossings",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/issue-14"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "What the river keeps, "
+									},
+									{
+										"text": "Ruth Ainsley",
+										"em": true
+									}
+								],
+								[
+									{
+										"text": "Eleven nights on the Orchard Street bridge, "
+									},
+									{
+										"text": "Daniel Reyes",
+										"em": true
+									}
+								],
+								[
+									{
+										"text": "Nine Bridges, "
+									},
+									{
+										"text": "Tomas Lindqvist",
+										"em": true
+									}
+								],
+								[
+									{
+										"text": "Reading Rooms, "
+									},
+									{
+										"text": "Priya Natarajan",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"cover": {
+						"assetId": "@media:hook-keys",
+						"alt": "A ring of keys"
+					}
+				},
+				{
+					"id": "issue-2",
+					"number": "13",
+					"date": "Autumn 2026",
+					"title": "Departures",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/issue-13"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "The Last Ferry, "
+									},
+									{
+										"text": "Hannah Okafor",
+										"em": true
+									}
+								],
+								[
+									{
+										"text": "A signal box at the end of the line, "
+									},
+									{
+										"text": "Tomas Lindqvist",
+										"em": true
+									}
+								],
+								[
+									{
+										"text": "Night buses, "
+									},
+									{
+										"text": "Ruth Ainsley",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"cover": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four copies of the quarterly"
+					}
+				}
+			],
+			"searchable": true
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "rows"
+		}
+	},
+	"small-print": {
+		"props": {
+			"items": [
+				{
+					"number": "208",
+					"title": "The Long Road",
+					"date": "1 December 2026",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/latest"
+					},
+					"contents": [],
+					"id": "issue-1"
+				}
+			],
+			"searchable": false,
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "numerals"
+		}
+	},
+	"unbroken": {
+		"props": {
+			"items": [
+				{
+					"number": "1111111111111111111111111111111",
+					"title": "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+					"date": "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff, "
+									},
+									{
+										"text": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-1"
+				},
+				{
+					"id": "issue-2",
+					"number": "14",
+					"date": "Winter 2026",
+					"title": "Crossings",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/issue-14"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "What the river keeps, "
+									},
+									{
+										"text": "Ruth Ainsley",
+										"em": true
+									}
+								],
+								[
+									{
+										"text": "Eleven nights on the Orchard Street bridge, "
+									},
+									{
+										"text": "Daniel Reyes",
+										"em": true
+									}
+								],
+								[
+									{
+										"text": "Nine Bridges, "
+									},
+									{
+										"text": "Tomas Lindqvist",
+										"em": true
+									}
+								],
+								[
+									{
+										"text": "Reading Rooms, "
+									},
+									{
+										"text": "Priya Natarajan",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"cover": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "The cover of Crossings"
+					}
+				},
+				{
+					"number": "2",
+					"title": "After the last train",
+					"date": "Summer 2016",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-2"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "The reading room, "
+									},
+									{
+										"text": "Mina Park",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-3"
+				}
+			],
+			"searchable": true,
+			"searchLabel": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "numerals"
+		}
+	},
+	"unbroken-rows": {
+		"props": {
+			"items": [
+				{
+					"number": "7777777777777777777777777777",
+					"title": "UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU",
+					"date": "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW, "
+									},
+									{
+										"text": "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-1"
+				},
+				{
+					"number": "3",
+					"title": "All night at the mill",
+					"date": "Autumn 2016",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-3"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "A letter home, "
+									},
+									{
+										"text": "Daniel Reyes",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-2"
+				}
+			],
+			"searchable": true
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "rows"
+		}
+	},
+	"arabic": {
+		"props": {
+			"items": [
+				{
+					"number": "1",
+					"title": "نهاية الخط",
+					"date": "الشتاء ٢٠٢٦",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "ننتظر آخر قطار في محطة المدينة القديمة., "
+									},
+									{
+										"text": "ليلى علي",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-1"
+				},
+				{
+					"number": "2",
+					"title": "على ضفة النهر",
+					"date": "الشتاء ٢٠٢٦",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "تعمل العبارة من ١٦:٣٠–١٧:٣٠ في أيام الشتاء., "
+									},
+									{
+										"text": "ليلى علي",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-2"
+				},
+				{
+					"number": "3",
+					"title": "قاعات القراءة",
+					"date": "الشتاء ٢٠٢٦",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "تغلق المكتبة أبوابها عند العاشرة مساءً., "
+									},
+									{
+										"text": "ليلى علي",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-3"
+				},
+				{
+					"number": "4",
+					"title": "جسر المدينة",
+					"date": "الشتاء ٢٠٢٦",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "رسومات للمدينة قبل إعادة بناء الجسر., "
+									},
+									{
+										"text": "ليلى علي",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-4"
+				}
+			],
+			"searchable": true,
+			"eyebrow": "أرشيف",
+			"heading": "رسائل من المدينة",
+			"lead": "ثلاثة تقارير من العدد الأخير.",
+			"searchLabel": "ابحث عن عدد أو كاتب"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "numerals"
+		},
+		"lang": "ar"
+	},
+	"japanese": {
+		"props": {
+			"items": [
+				{
+					"number": "1",
+					"title": "市立図書館",
+					"date": "冬号",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "平日は午後十時まで開いています。, "
+									},
+									{
+										"text": "青木 文",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-1"
+				},
+				{
+					"number": "2",
+					"title": "最終電車",
+					"date": "冬号",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "終電のあともホームは明るい。, "
+									},
+									{
+										"text": "青木 文",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-2"
+				},
+				{
+					"number": "3",
+					"title": "橋の上から",
+					"date": "冬号",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/read"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "古い橋を渡ってみた。, "
+									},
+									{
+										"text": "青木 文",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-3"
+				}
+			],
+			"searchable": true,
+			"eyebrow": "特集",
+			"heading": "夜の街を歩く",
+			"lead": "冬号より",
+			"searchLabel": "記事・著者を検索"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "columns"
+		},
+		"lang": "ja"
+	},
+	"heading-only": {
+		"props": {
+			"items": [],
+			"searchable": true,
+			"lead": ""
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "rows"
+		}
+	},
+	"odd-columns": {
+		"props": {
+			"items": [
+				{
+					"number": "1",
+					"title": "Around the ferry",
+					"date": "Spring 2016",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-1"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "All night at the mill, "
+									},
+									{
+										"text": "Célia Martin",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-1"
+				},
+				{
+					"number": "2",
+					"title": "After the last train",
+					"date": "Summer 2016",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-2"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "The reading room, "
+									},
+									{
+										"text": "Mina Park",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-2"
+				},
+				{
+					"number": "3",
+					"title": "All night at the mill",
+					"date": "Autumn 2016",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-3"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "A letter home, "
+									},
+									{
+										"text": "Daniel Reyes",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-3"
+				},
+				{
+					"number": "4",
+					"title": "The reading room",
+					"date": "Winter 2016",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-4"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "Notes from a night watch, "
+									},
+									{
+										"text": "Priya Natarajan",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-4"
+				},
+				{
+					"number": "5",
+					"title": "A letter home",
+					"date": "Spring 2017",
+					"cover": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volume-5"
+					},
+					"contents": [
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "Where the grain goes, "
+									},
+									{
+										"text": "Célia Martin",
+										"em": true
+									}
+								]
+							]
+						}
+					],
+					"id": "issue-5"
+				}
+			],
+			"searchable": false
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "columns"
 		}
 	}
 }

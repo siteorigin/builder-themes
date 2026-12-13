@@ -1,10 +1,8 @@
 <script>
 	/**
-	 * Split hero: a display heading, copy and buttons beside one picture that is its whole side of the page, from the
-	 * section's top edge to its bottom and out to the window's. From desktop up the line between them is one of the
-	 * site grid's (five and seven columns of twelve by default, or the split the owner drags), so it meets the sections
-	 * around it; stacked on smaller screens with the picture last, as wide as the screen. The media-start layout puts the
-	 * picture first.
+	 * The split follows the site grid. A photograph can fill its whole side,
+	 * keep to its columns, or run the full width above or below the words.
+	 * With no image the headline and supporting words share those columns.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -21,9 +19,11 @@
 		secondaryLabel = '',
 		secondaryLink = null,
 		image = { src: null, alt: 'A calm, light-filled studio workspace' },
+		pictureFormat = 'edge',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
+		so_editing = false,
 		so_o = undefined,
 		so_px = undefined,
 		so_id = undefined,
@@ -33,14 +33,14 @@
 		class: className = ''
 	} = $props();
 
-	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
-	// The only action on the hero is its primary one, whichever field the owner filled: a primary with no destination
-	// yet is left out of the published site, so it does not count.
-	const secondaryAppearance = $derived(has(primaryLabel) && has(primaryLink) ? 'secondary' : 'primary');
+	// Edit keeps the label selectable while its destination is being chosen. A missing action leaves no row behind.
+	const primary = $derived(has(primaryLabel) && (has(primaryLink) || so_editing));
+	const secondary = $derived(has(secondaryLabel) && (has(secondaryLink) || so_editing));
+	const hasActions = $derived(primary || secondary);
 	/** A sentence for a heading steps down a size, so it holds to three or four lines beside the picture. */
 	const longHeading = $derived(String(heading ?? '').length > 34);
 	// On the site, a picture not chosen yet is left out and the words take its place; the editor keeps its empty frame to fill.
-	const pictured = $derived(Boolean(image?.src || so_text));
+	const pictured = $derived(has(image) || so_editing);
 	const hasContent = $derived(has(eyebrow) || has(heading) || has(lead) || hasActions);
 </script>
 
@@ -50,10 +50,12 @@
 		'so-section',
 		`hero--tone-${variant_tone}`,
 		`hero--layout-${variant_layout}`,
-		!pictured && 'hero--grounded',
+		`hero--format-${pictureFormat}`,
+		`hero--${pictured ? 'pictured' : 'grounded'}`,
 		so_o?.root,
 		className
 	]}
+	hidden={!so_editing && !hasContent && !pictured}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['hero__inner', so_o?.container]}>
@@ -64,18 +66,19 @@
 					<svelte:element
 						data-so-text={so_text?.('heading')}
 						this={headingLevel}
-						class={['hero__heading', longHeading && 'hero__heading--long', so_o?.heading]}
+						class={['hero__heading', so_o?.heading]}
+						data-long={longHeading || undefined}
 						data-appear={headingEntrance === 'words' ? 'words' : undefined}
 					>{heading}</svelte:element>
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
 				{#if hasActions}
 					<div class={['hero__actions', so_o?.actions]}>
-						{#if has(primaryLabel)}
+						{#if primary}
 							<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__primary', so_o?.action]}>{primaryLabel}</SoLink>
 						{/if}
-						{#if has(secondaryLabel)}
-							<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance={secondaryAppearance} class={['hero__secondary', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
+						{#if secondary}
+							<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance={primary ? 'secondary' : 'primary'} class={['hero__secondary', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
 						{/if}
 					</div>
 				{/if}
@@ -83,11 +86,13 @@
 		{/if}
 		{#if pictured}
 			<figure class={['hero__figure', so_o?.figure]}>
-				<!-- How wide the picture shows, for the browser to pick its size: seven of the grid's twelve columns from desktop
-				     up (the default split), out to the window's edge, and the whole width below. Written out as it
-				     is, so the page's head can ask for the same picture first (the Builder preloads it only from plain sizes);
-				     another split and a picture with no copy beside it show within a column or two of it. -->
-				<SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 60vw, 100vw" frame={so_px?.media} class={['hero__media', so_o?.media]} />
+				<SoImage
+					{image}
+					eager={so_eager}
+					sizes={pictureFormat === 'panorama' || !hasContent ? '100vw' : '(min-width: 1024px) 60vw, 100vw'}
+					frame={so_px?.media}
+					class={['hero__media', so_o?.media]}
+				/>
 			</figure>
 		{/if}
 	</div>
@@ -107,14 +112,6 @@
 		background: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	/* Two of these in a row, for a placement that lays one's picture over the other's: each knows whether its neighbour
-	   has a picture, so nothing overlaps, and no room is kept, where one of them is missing. */
-	.hero:where(:global(.hero:has(.hero__figure) + .hero)) {
-		--hero-after-picture: 1;
-	}
-	.hero:where(:global(:has(+ .hero .hero__figure))) {
-		--hero-before-picture: 1;
-	}
 	/* The soft hero stands on the surround's deeper colour. */
 	.hero:where(.hero--tone-muted) {
 		background: var(--so-color-mat, var(--so-color-surface-alt));
@@ -124,13 +121,14 @@
 		color: var(--so-color-on-inverse);
 	}
 
+	/* An image on its own reaches both edges of the section even on a phone. */
+	.hero:where(:has(.hero__figure:only-child)) {
+		padding-block-start: 0;
+	}
+
 	/* The Container part: the copy and the picture, a column on a phone. Its row gap spaces them stacked at every size;
 	   from tablet up its column gap is the site grid's gutter. Its split is how many of twelve columns the copy takes
 	   beside the picture from desktop up: the owner drags it between the two. */
-	.hero__inner:where(:has(> .hero__figure)) {
-		/* For a placement that leaves room only where there is a picture. */
-		--hero-pictured: 1;
-	}
 	.hero__inner {
 		--hero-split: 5;
 		display: flex;
@@ -172,11 +170,11 @@
 		text-transform: var(--so-text-display-transform, none);
 	}
 
-	.hero__heading:where(.hero__heading--long) {
+	.hero__heading:where([data-long]) {
 		font-size: calc(var(--so-text-display-size) * 0.92);
 	}
 	@media (min-width: 1024px) {
-		.hero__heading:where(.hero__heading--long) {
+		.hero__heading:where([data-long]) {
 			font-size: calc(var(--so-text-display-size) * 0.8);
 		}
 	}
@@ -193,7 +191,8 @@
 		color: var(--so-color-muted);
 	}
 	:where(.hero--tone-muted) .hero__lead {
-		color: color-mix(in srgb, var(--so-color-text) 82%, var(--so-color-mat, var(--so-color-surface-alt)));
+		color: var(--so-color-text);
+		opacity: 0.82;
 	}
 	:where(.hero--tone-inverse) .hero__lead {
 		color: var(--so-color-on-inverse);
@@ -215,13 +214,14 @@
 	}
 
 	/* On the surround's deeper colour the second button's edge is drawn a step stronger. */
-	:where(.hero--tone-muted .hero__actions) :global(.hero__secondary) {
+	:where(.hero--tone-muted .hero__actions) :global(.hero__secondary:where(.so-btn--secondary)) {
 		border-color: color-mix(in srgb, currentColor 62%, transparent);
 	}
 
 	/* The Image container part: the picture's side of the page. Stacked, it is as wide as the screen and ends the section. */
 	.hero__figure {
 		display: grid;
+		min-width: 0;
 		grid-template: minmax(0, 1fr) / minmax(0, 1fr);
 		width: calc(100% + 2 * var(--hero-bleed));
 		max-width: none;
@@ -277,6 +277,19 @@
 		}
 	}
 
+	/* At narrow widths the picture can lead or follow. With only a picture
+	   there is no band to pad. */
+	.hero:where(.hero--layout-media-start:has(.hero__content)) {
+		padding-block: 0 var(--hero-room);
+	}
+	:where(.hero--layout-media-start) .hero__figure {
+		order: -1;
+		grid-row: 1;
+	}
+	:where(.hero--layout-media-start) .hero__content {
+		grid-row: 2;
+	}
+
 	/* From desktop the copy and the picture sit side by side across whole columns, the copy's share of twelve scaled to
 	   the site's column count and rounded once, never all of it: five and seven by default, so their outer and inner
 	   edges meet the grid's lines. The media-start layout puts the copy's columns last, the same count. */
@@ -287,6 +300,7 @@
 			--hero-line: calc(var(--hero-span) + 1);
 			grid-template-columns: repeat(var(--hero-columns), minmax(0, 1fr));
 		}
+		:where(.hero--layout-wide-start) .hero__inner,
 		:where(.hero--layout-media-start) .hero__inner {
 			--hero-line: calc(var(--hero-columns) - var(--hero-span) + 1);
 		}
@@ -298,9 +312,11 @@
 			grid-row: 1;
 			grid-column: var(--hero-line) / -1;
 		}
+		:where(.hero--layout-wide-start) .hero__content,
 		:where(.hero--layout-media-start) .hero__content {
 			grid-column: var(--hero-line) / -1;
 		}
+		:where(.hero--layout-wide-start) .hero__figure,
 		:where(.hero--layout-media-start) .hero__figure {
 			grid-column: 1 / var(--hero-line);
 		}
@@ -318,6 +334,7 @@
 			min-height: 100%;
 			margin-inline: 0 calc(-1 * var(--hero-bleed));
 		}
+		:where(.hero--layout-wide-start) .hero__figure,
 		:where(.hero--layout-media-start) .hero__figure {
 			margin-inline: calc(-1 * var(--hero-bleed)) 0;
 		}
@@ -325,6 +342,7 @@
 			padding-block: var(--hero-room);
 			padding-inline-end: var(--so-space-lg);
 		}
+		:where(.hero--layout-wide-start) .hero__content,
 		:where(.hero--layout-media-start) .hero__content {
 			padding-inline: var(--so-space-2xl) 0;
 		}
@@ -336,6 +354,102 @@
 			aspect-ratio: 2 / 1;
 		}
 		.hero__lead {
+			margin-block-start: var(--so-space-sm);
+		}
+	}
+
+	/* An inset picture keeps its own proportions even beside a very long headline.
+	   Image and text still meet along the same grid line as an edge-to-edge split. */
+	.hero:where(.hero--format-inset, .hero--format-portrait, .hero--format-natural) {
+		padding-block: var(--hero-room);
+	}
+	:where(.hero--format-inset, .hero--format-portrait, .hero--format-natural) .hero__figure {
+		width: 100%;
+		margin-inline: 0;
+		min-height: 0;
+		align-self: center;
+		aspect-ratio: 4 / 3;
+	}
+	:where(.hero--format-portrait) .hero__figure {
+		aspect-ratio: 4 / 5;
+		max-width: min(100%, 38rem);
+		justify-self: center;
+	}
+	:where(.hero--format-natural) .hero__figure {
+		aspect-ratio: auto;
+	}
+	:where(.hero--format-natural .hero__figure) :global(.hero__media) {
+		height: auto;
+	}
+	:where(.hero--format-inset .hero__figure, .hero--format-portrait .hero__figure, .hero--format-natural .hero__figure) :global(.hero__media) {
+		border-radius: var(--so-radius-picture, var(--so-radius-lg));
+	}
+	@media (min-width: 1024px) {
+		:where(.hero--format-inset, .hero--format-portrait, .hero--format-natural) .hero__content {
+			padding-block: 0;
+		}
+	}
+
+	/* In the panorama, give the heading the whole measure. A short lead and
+	   the actions can share one line underneath without narrowing the heading. */
+	.hero:where(.hero--format-panorama) {
+		padding-block: 0;
+	}
+	:where(.hero--format-panorama) .hero__inner {
+		display: flex;
+		flex-direction: column;
+		row-gap: var(--so-space-lg);
+	}
+	:where(.hero--format-panorama) .hero__figure {
+		order: 0;
+		align-self: center;
+		margin-inline: calc(-1 * var(--hero-bleed));
+		width: calc(100% + 2 * var(--hero-bleed));
+		min-height: 0;
+		aspect-ratio: 1;
+	}
+	:where(.hero--format-panorama) .hero__content {
+		padding: 0;
+		padding-block-start: var(--hero-room);
+	}
+	:where(.hero--format-panorama.hero--layout-media-start) .hero__figure {
+		order: -1;
+	}
+	:where(.hero--format-panorama.hero--layout-media-start) .hero__content {
+		padding-block: 0 var(--hero-room);
+	}
+	:where(.hero--format-panorama) .hero__lead {
+		max-width: var(--so-container-reading);
+	}
+	@media (min-width: 768px) {
+		:where(.hero--format-panorama) .hero__figure {
+			aspect-ratio: 16 / 9;
+		}
+	}
+	@media (min-width: 1024px) {
+		:where(.hero--format-panorama) .hero__figure {
+			aspect-ratio: 22 / 9;
+			max-height: max(22rem, calc(100svh - 17rem));
+		}
+		:where(.hero--format-panorama.hero--layout-wide-start) .hero__figure {
+			order: -1;
+		}
+		:where(.hero--format-panorama.hero--layout-wide-start) .hero__content {
+			padding-block: 0 var(--hero-room);
+		}
+		:where(.hero--format-panorama:not(.hero--grounded)) .hero__content:where(:has(> .hero__lead):has(> .hero__actions)) {
+			display: grid;
+			grid-template-columns: minmax(42%, 1fr) auto;
+			align-items: center;
+			column-gap: var(--so-space-2xl);
+		}
+		:where(.hero--format-panorama) .hero__heading,
+		:where(.hero--format-panorama) .hero__eyebrow {
+			grid-column: 1 / -1;
+		}
+		:where(.hero--format-panorama) .hero__actions {
+			justify-self: end;
+			min-width: 0;
 			margin-block-start: var(--so-space-sm);
 		}
 	}
@@ -352,6 +466,15 @@
 		}
 	}
 
+	/* All formats give a missing image its space back. */
+	:where(.hero--grounded) .hero__inner {
+		display: grid;
+	}
+	:where(.hero--grounded) .hero__content {
+		grid-row: 1;
+		padding-block: 0;
+	}
+
 	/* With no picture the surround's colour is the whole opening's ground, and from desktop the words spread across it: the
 	   title to the start, what follows it to the end, both resting on one line. */
 	.hero:where(.hero--grounded) {
@@ -363,7 +486,7 @@
 	:where(.hero--grounded.hero--tone-default) .hero__lead {
 		color: color-mix(in srgb, var(--so-color-text) 82%, var(--so-color-mat, var(--so-color-surface-alt)));
 	}
-	:where(.hero--grounded.hero--tone-default .hero__actions) :global(.hero__secondary) {
+	:where(.hero--grounded.hero--tone-default .hero__actions) :global(.hero__secondary:where(.so-btn--secondary)) {
 		border-color: color-mix(in srgb, currentColor 62%, transparent);
 	}
 	@media (min-width: 1024px) {
@@ -395,5 +518,11 @@
 			grid-area: 3 / var(--hero-line) / 4 / -1;
 			margin-block-start: var(--so-space-sm);
 		}
+	}
+
+	/* Keep a single line of copy or a row of actions centred in its own right. */
+	.hero__lead:where(:first-child),
+	.hero__actions:where(:first-child) {
+		margin-block-start: 0;
 	}
 </style>

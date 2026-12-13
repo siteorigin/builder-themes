@@ -65,7 +65,7 @@
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
 			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
 			"url": "https://example.com/embed",
-			"title": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+			"title": "Product and engineering office hours for small teams who want to map their first project, import their milestones, link a repository and bring their whole team into a shared workspace"
 		}
 	},
 	"no-address": {
@@ -100,6 +100,206 @@
 			"container": {
 				"base": {
 					"var:introShare": 6
+				}
+			}
+		}
+	},
+	"standard": {
+		"props": {
+			"eyebrow": "Book a call",
+			"heading": "Pick a time to talk",
+			"lead": "Choose a slot in the calendar and we will confirm by email.",
+			"url": "https://example.com/embed",
+			"title": "The booking calendar",
+			"size": "4:3"
+		}
+	},
+	"short": {
+		"props": {
+			"eyebrow": "Book a call",
+			"heading": "Pick a time to talk",
+			"lead": "Choose a slot in the calendar and we will confirm by email.",
+			"url": "https://example.com/embed",
+			"title": "Introducing the latest changes to Taskline’s review queue and how to use them on a busy release day",
+			"size": "fixed",
+			"height": 100
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"tall": {
+		"props": {
+			"eyebrow": "Book a call",
+			"heading": "Pick a time to talk",
+			"lead": "Choose a slot in the calendar and we will confirm by email.",
+			"url": "https://example.com/embed",
+			"title": "The booking calendar",
+			"size": "fixed",
+			"height": 1600
+		}
+	},
+	"calendar": {
+		"props": {
+			"eyebrow": "Book a call",
+			"heading": "Pick a time to talk",
+			"lead": "Choose a slot in the calendar and we will confirm by email.",
+			"url": "https://example.com/embed",
+			"title": "The booking calendar",
+			"size": "fixed"
+		}
+	},
+	"on-load": {
+		"props": {
+			"eyebrow": "Book a call",
+			"heading": "Pick a time to talk",
+			"lead": "Choose a slot in the calendar and we will confirm by email.",
+			"url": "https://example.com/embed",
+			"title": "",
+			"clickToLoad": false,
+			"size": "fixed",
+			"height": 340
+		}
+	},
+	"no-title": {
+		"props": {
+			"eyebrow": "Book a call",
+			"heading": "Pick a time to talk",
+			"lead": "Choose a slot in the calendar and we will confirm by email.",
+			"url": "https://example.com/embed",
+			"title": ""
+		}
+	},
+	"title-alone": {
+		"props": {
+			"headingLevel": "h1",
+			"heading": "Book a meeting",
+			"url": ""
+		}
+	},
+	"narrow": {
+		"props": {
+			"eyebrow": "Book a call",
+			"heading": "Pick a time to talk",
+			"lead": "Choose a slot in the calendar and we will confirm by email.",
+			"url": "https://example.com/embed",
+			"title": "FirstProjectPlanningAndReviewSessionFirstProjectPlanningAndReviewSessionFirstProjectPlanningAndReviewSessionFirstProjectPlanningAndReviewSessionFirstProjectPlanningAndReviewSession"
+		},
+		"overrides": {
+			"frame": {
+				"base": {
+					"maxWidth": "15rem"
+				}
+			}
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "التواصل",
+			"heading": "احجز موعداً",
+			"lead": "اختر الوقت المناسب للتحدث مع فريقنا.",
+			"url": "https://example.com/embed",
+			"title": "اختر موعداً للمكالمة"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "media-start"
+		}
+	},
+	"rail": {
+		"props": {
+			"eyebrow": "Book a call",
+			"heading": "Pick a time to talk",
+			"lead": "Choose a slot in the calendar and we will confirm by email.",
+			"url": "https://example.com/embed",
+			"title": "The booking calendar"
+		},
+		"variants": {
+			"layout": "default"
+		}
+	},
+	"reversed": {
+		"props": {
+			"eyebrow": "Book a call",
+			"heading": "Pick a time to talk",
+			"lead": "Choose a slot in the calendar and we will confirm by email.",
+			"url": "https://example.com/embed",
+			"title": "The booking calendar",
+			"introPosition": "center"
+		},
+		"variants": {
+			"layout": "media-start",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 5
+				}
+			}
+		}
+	},
+	"above": {
+		"props": {
+			"eyebrow": "Book a call",
+			"heading": "Pick a time to talk",
+			"lead": "Choose a slot in the calendar and we will confirm by email.",
+			"url": "https://example.com/embed",
+			"title": "The booking calendar",
+			"introPosition": "sticky"
+		},
+		"variants": {
+			"layout": "above",
+			"tone": "muted"
+		}
+	},
+	"pinned": {
+		"props": {
+			"eyebrow": "Book a call",
+			"heading": "Pick a time to talk",
+			"lead": "Choose a slot in the calendar and we will confirm by email.",
+			"url": "https://example.com/embed",
+			"title": "The booking calendar",
+			"introPosition": "sticky",
+			"size": "fixed",
+			"height": 920
+		},
+		"variants": {
+			"layout": "default"
+		}
+	},
+	"empty-intro": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"url": "https://example.com/embed",
+			"title": "The booking calendar",
+			"introPosition": "sticky"
+		},
+		"variants": {
+			"layout": "media-start",
+			"tone": "muted"
+		}
+	},
+	"narrow-placement": {
+		"props": {
+			"eyebrow": "Book a call",
+			"heading": "Pick a time to talk",
+			"lead": "Choose a slot in the calendar and we will confirm by email.",
+			"url": "https://example.com/embed",
+			"title": "The booking calendar",
+			"introPosition": "sticky"
+		},
+		"variants": {
+			"layout": "media-start"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "26rem",
+					"var:introShare": 3
 				}
 			}
 		}

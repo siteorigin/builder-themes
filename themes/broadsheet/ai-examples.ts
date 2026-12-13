@@ -128,11 +128,15 @@ export const BROADSHEET_EXAMPLES: AiExample[] = [
     id: 'features-bento-museum',
     componentId: 'features.bento',
     keywords: ['bento', 'features', 'highlights', 'services', 'facilities', 'visit', 'museum', 'mosaic', 'picture', 'photo'],
-    description: 'One offer leading with a large picture, the rest in smaller cards around it',
+    description: 'One leading story or offer with a large picture and shorter pieces below',
     props: {
       heading: 'A morning at the river museum',
       lead: 'Free entry, with the boat sheds open every day but Monday.',
-      featured: { title: 'The boat sheds', description: 'Six working boats under one roof, with the tools that built them laid out on the benches.', image: NO_IMAGE, linkLabel: 'What is in the sheds', link: '/collection/' },
+      featuredTitle: 'The boat sheds',
+      featuredDescription: 'Six working boats under one roof, with the tools that built them laid out on the benches.',
+      featuredImage: NO_IMAGE,
+      featuredLabel: 'What is in the sheds',
+      featuredLink: '/collection/',
       items: [
         { title: 'Guided walks', description: 'Along the towpath at eleven on Saturdays, about an hour.' },
         { title: 'The archive room', description: 'Maps and ledgers to read by appointment.', linkLabel: 'Book a desk', link: '/archive/' },
@@ -145,14 +149,14 @@ export const BROADSHEET_EXAMPLES: AiExample[] = [
     id: 'features-alternating-school',
     componentId: 'features.alternating',
     keywords: ['features', 'services', 'tour', 'alternating', 'zigzag', 'rows', 'image', 'photo', 'what', 'offer', 'how', 'school', 'course'],
-    description: 'A tour of two to six parts of an offer, each a title and text beside a large picture; each row says which side its picture takes ("end" or "start")',
+    description: 'Up to six dispatches or offers with alternating pictures. Use auto for the picture side, or start or end for a deliberate exception.',
     props: {
       heading: 'Three ways to learn an instrument here',
       lead: 'Lessons for children and adults, in the evenings and on Saturdays.',
       items: [
-        { eyebrow: 'One to one', title: 'Weekly lessons', text: 'Thirty or forty-five minutes with the same teacher every week, from your first scale onward.', image: NO_IMAGE, side: 'end' },
-        { eyebrow: 'Together', title: 'Ensembles', text: 'A string group, a wind band and a choir, each meeting once a week in term time.', image: NO_IMAGE, side: 'start' },
-        { eyebrow: 'In the holidays', title: 'Summer courses', text: 'A week of playing every morning, ending with a concert for families.', image: NO_IMAGE, side: 'end', linkLabel: 'See this summer’s dates', link: '/summer/' }
+        { eyebrow: 'One to one', title: 'Weekly lessons', text: 'Thirty or forty-five minutes with the same teacher every week, from your first scale onward.', image: NO_IMAGE, side: 'auto' },
+        { eyebrow: 'Together', title: 'Ensembles', text: 'A string group, a wind band and a choir, each meeting once a week in term time.', image: NO_IMAGE, side: 'auto' },
+        { eyebrow: 'In the holidays', title: 'Summer courses', text: 'A week of playing every morning, ending with a concert for families.', image: NO_IMAGE, side: 'auto', linkLabel: 'See this summer’s dates', link: '/summer/' }
       ]
     }
   },
@@ -165,9 +169,9 @@ export const BROADSHEET_EXAMPLES: AiExample[] = [
       heading: 'Bringing in a bicycle for repair',
       lead: 'Most repairs are done within three working days.',
       steps: [
-        { icon: 'calendar', title: 'Book a drop-off', description: 'Choose a morning online, or call the shop.' },
-        { icon: 'hammer', title: 'We look it over', description: 'We check the whole bike and call before doing anything not on the ticket.' },
-        { icon: 'mail', title: 'Collect it', description: 'An email when it is ready. We keep it safe for two weeks.' }
+        { showIcon: true, icon: 'calendar', title: 'Book a drop-off', description: 'Choose a morning online, or call the shop.' },
+        { showIcon: true, icon: 'hammer', title: 'We look it over', description: 'We check the whole bike and call before doing anything not on the ticket.' },
+        { showIcon: true, icon: 'mail', title: 'Collect it', description: 'An email when it is ready. We keep it safe for two weeks.' }
       ],
       actionLabel: 'Book a drop-off',
       actionLink: '/repairs/'
@@ -192,7 +196,7 @@ export const BROADSHEET_EXAMPLES: AiExample[] = [
     id: 'tabs-showcase-recycling',
     componentId: 'tabs.showcase',
     keywords: ['tabs', 'tabbed', 'showcase', 'services', 'process', 'stages', 'steps', 'compare', 'options', 'features', 'tour'],
-    description: 'Two to six tabs that each open a picture beside a heading, text and an optional action. Each tab: label, icon, heading, copy, actionLabel, actionLink, image',
+    description: 'A set of departments with short tab names, optional icons, a heading, copy, picture and optional action. The firstTab position starts at one.',
     props: {
       heading: 'What goes in which bin',
       tabs: [
@@ -301,6 +305,7 @@ export const BROADSHEET_EXAMPLES: AiExample[] = [
     variants: { highlight: 'two' },
     props: {
       heading: 'What each package includes',
+      allowFiltering: true,
       lead: 'Lessons are online or at our center, with the same tutor each week.',
       planOne: { name: 'Single lesson', price: '$40', period: 'An hour', actionLabel: 'Book a lesson', actionLink: '/book/' },
       planTwo: { name: 'Term', price: '$380', period: 'Ten weekly lessons', actionLabel: 'Book a term', actionLink: '/book/' },
@@ -319,6 +324,7 @@ export const BROADSHEET_EXAMPLES: AiExample[] = [
     description: 'A list of services and prices grouped by category; a restaurant’s menu works the same way, with each dish under its course',
     props: {
       heading: 'Prices for common jobs',
+      filterByCategory: true, filterLabel: 'Type of alteration',
       lead: 'Most alterations are ready in a week.',
       items: [
         { category: 'Trousers', name: 'Shorten hems', price: '$18', description: 'Plain or cuffed.', tags: '' },
@@ -393,9 +399,10 @@ export const BROADSHEET_EXAMPLES: AiExample[] = [
     componentId: 'media.gallery',
     keywords: ['gallery', 'portfolio', 'work', 'photos', 'images', 'projects', 'pictures'],
     description: 'A set of pictures with captions; a picture can open full size (action "image") or lead to its page (action "link")',
+    variants: { layout: 'pairs' },
     props: {
-      heading: 'Two buildings, before and after',
-      lead: 'Each picture opens full size.',
+      heading: 'Two buildings under repair',
+      lead: 'Open the chapel photograph or follow the terrace to the full project.',
       images: [
         { image: NO_IMAGE, caption: 'Mill Street chapel, the roof trusses', action: 'image' },
         { image: NO_IMAGE, caption: 'A terrace on Quarry Lane, the back extension', action: 'link', link: '/projects/' }
@@ -410,11 +417,12 @@ export const BROADSHEET_EXAMPLES: AiExample[] = [
     variants: { layout: 'two-columns' },
     props: {
       heading: 'One garden, four seasons',
-      lead: '',
+      lead: '', imageShape: 'square', openImages: true,
       slides: [
         { image: NO_IMAGE, caption: 'March, the beds cleared and mulched' },
         { image: NO_IMAGE, caption: 'June, the borders full' },
-        { image: NO_IMAGE, caption: 'October, the hedges cut back' }
+        { image: NO_IMAGE, caption: 'October, the hedges cut back' },
+        { image: NO_IMAGE, caption: 'January, frost on the seed heads' }
       ]
     }
   },
@@ -429,8 +437,8 @@ export const BROADSHEET_EXAMPLES: AiExample[] = [
     id: 'audio-talk',
     componentId: 'media.audio',
     keywords: ['audio', 'podcast', 'episode', 'talk', 'lecture', 'sermon', 'interview', 'recording', 'listen'],
-    description: "One recording under a heading, with its title and who made it. The recording is the author's own: choose one from Assets or leave it empty and ask for one. Add a transcript only from words the author gives you",
-    props: { heading: 'Listen to the October talk', lead: 'Recorded in the library hall, with questions from the floor.', title: 'The river trade before the railway', artist: 'Local history society' }
+    description: "One recording under a heading, with its title and who made it. The recording is the author's own: choose one from Assets or leave it empty and ask for one. Use only the author’s words for the transcript. Offer playback speed on long recordings. Add chapter titles and start times (m:ss or h:mm:ss) when supplied",
+    props: { heading: 'Listen to the October talk', lead: 'Recorded in the library hall, with questions from the floor.', title: 'The river trade before the railway', artist: 'Local history society', showSpeed: true }
   },
   {
     id: 'map-visit',
@@ -452,8 +460,9 @@ export const BROADSHEET_EXAMPLES: AiExample[] = [
     keywords: ['cta', 'action', 'call', 'banner', 'closing', 'join', 'volunteer', 'donate', 'subscribe', 'sign'],
     description: 'A closing call to action with one or two buttons',
     props: {
-      heading: 'Two hours a week keeps the Tuesday evening open',
-      lead: 'No experience needed. Come to a Tuesday, meet the team and decide afterward.',
+      heading: 'Help keep the library open on Tuesdays',
+      lead: 'Meet the evening team and try a two-hour shift before you decide.',
+      note: 'No experience needed. We’ll pair you with a regular volunteer.',
       primaryLabel: 'Sign up to volunteer',
       primaryLink: '/volunteer/',
       secondaryLabel: 'Give instead',
@@ -471,7 +480,7 @@ export const BROADSHEET_EXAMPLES: AiExample[] = [
       items: [
         { icon: 'mail', label: 'Office', value: 'office@example.com', link: { type: 'email', target: 'office@example.com' } },
         { icon: 'phone', label: 'Phone', value: '+1 555 0172', link: { type: 'tel', target: '+15550172' } },
-        { icon: 'map-pin', label: 'Address', value: '8 Mercer Street' }
+        { icon: 'map-pin', label: 'Address', value: '8 Mercer Street', note: 'The step-free entrance is on the courtyard side.' }
       ]
     }
   },
@@ -516,15 +525,15 @@ export const BROADSHEET_EXAMPLES: AiExample[] = [
     id: 'site-search-collection',
     componentId: 'site.search',
     keywords: ['search', 'find', 'look up', 'lookup', 'archive', 'directory', 'pages'],
-    description: 'A search box visitors use to find a page by its name or the words on it',
-    props: { heading: 'Search the collection', lead: 'Every object page, by name, place or maker.', label: 'Search the collection', placeholder: 'For example: tide clock' }
+    description: 'Find a page by name or by the words on it. Suggest short searches drawn from the site’s titles or subjects',
+    props: { heading: 'Search the collection', lead: 'Every object page, by name, place or maker.', label: 'Search the collection', placeholder: 'A name, place or maker', suggestions: [{ term: 'Tide clock' }, { term: 'Compass' }] }
   },
   {
     id: 'shop-product-grid-new',
     componentId: 'shop.product-grid',
     keywords: ['shop', 'shopify', 'products', 'grid', 'browse', 'catalogue', 'catalog', 'store'],
-    description: 'A product grid from the connected shop, newest first. Choose a collection in the Inspector.',
-    props: { heading: 'New in the shop', source: 'collection', sort: 'newest', pageSize: 12 }
+    description: 'A product grid from the connected shop. Use the catalogue list for runs of back issues and show printed covers whole. Choose a collection in the Inspector.',
+    props: { heading: 'New in the shop', source: 'collection', sort: 'newest', pageSize: 12, pictureFit: 'whole' }
   },
   {
     id: 'shop-product-card-one',
@@ -537,7 +546,7 @@ export const BROADSHEET_EXAMPLES: AiExample[] = [
     id: 'shop-collection-grid-browse',
     componentId: 'shop.collection-grid',
     keywords: ['shop', 'shopify', 'collections', 'categories', 'browse', 'departments'],
-    description: 'Links to collections from the connected shop. Choose collections in the Inspector to show a particular selection.',
+    description: 'Links to collections from the connected shop. The index layout uses initials when no pictures are needed.',
     props: { heading: 'Browse by department', count: 4 }
   },
   {

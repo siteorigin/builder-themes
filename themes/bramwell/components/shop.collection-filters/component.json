@@ -2,7 +2,7 @@
 	"componentId": "shop.collection-filters",
 	"contractVersion": 1,
 	"name": "Collection filters",
-	"description": "Sorting and Shopify’s own filters, with their counts, for the Product grid section it is in.",
+	"description": "Shopify’s sort order and filters in the Product grid rail. Keep the controls visible or fold them under a label with a count of active filters.",
 	"category": "commerce",
 	"tags": [
 		"shop",
@@ -25,6 +25,36 @@
 			"type": "boolean",
 			"label": "Show filters",
 			"default": true
+		},
+		"label": {
+			"type": "string",
+			"label": "Toggle label",
+			"default": "Refine the list",
+			"maxLength": 100,
+			"description": "Clear the label to keep all controls visible.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "display",
+						"equals": "disclosure"
+					}
+				}
+			]
+		},
+		"startOpen": {
+			"type": "boolean",
+			"label": "Start expanded",
+			"default": false,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "display",
+						"equals": "disclosure"
+					}
+				}
+			]
 		}
 	},
 	"parts": {
@@ -92,6 +122,60 @@
 				"paddingInline",
 				"minHeight"
 			]
+		},
+		"summary": {
+			"nodeId": "summary",
+			"label": "Toggle label",
+			"styleControls": [
+				"color",
+				"textStyle",
+				"maxWidth",
+				"border",
+				"paddingBlock",
+				"minHeight"
+			]
 		}
+	},
+	"variantAxes": {
+		"display": {
+			"label": "Controls",
+			"prop": "variant_display",
+			"default": "list",
+			"options": {
+				"list": {
+					"label": "Always visible"
+				},
+				"disclosure": {
+					"label": "Expandable"
+				}
+			}
+		}
+	},
+	"copyFields": [
+		"label"
+	],
+	"paint": {
+		"tag": "div",
+		"part": "root",
+		"classes": [
+			"collection-filters"
+		],
+		"children": [
+			{
+				"tag": "span",
+				"classes": [
+					"collection-filters__summary"
+				],
+				"part": "summary",
+				"rules": {
+					"base": {
+						"textStyle": "text.button"
+					}
+				},
+				"text": {
+					"prop": "label"
+				}
+			}
+		]
 	}
 }

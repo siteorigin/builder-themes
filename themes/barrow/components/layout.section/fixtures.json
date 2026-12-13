@@ -95,6 +95,14 @@
           ]
         }
       ]
+    },
+    "variants": {
+      "tone": "default",
+      "width": "default",
+      "height": "default",
+      "position": "start",
+      "spacing": "default",
+      "layout": "stack"
     }
   },
   "brand-compact": {
@@ -832,16 +840,32 @@
       "root": {
         "base": {
           "backgroundImage": {
-            "assetId": "@media:form-room",
-            "scrim": "linear-gradient(to top, rgba(20, 33, 29, 0.92) 0%, rgba(20, 33, 29, 0.86) 40%, rgba(20, 33, 29, 0.7) 65%, rgba(20, 33, 29, 0.4) 85%, rgba(20, 33, 29, 0.2) 100%)",
-            "position": "50% 60%"
+            "layers": [
+              {
+                "type": "gradient",
+                "gradient": "linear-gradient(to top, rgba(20, 33, 29, 0.92) 0%, rgba(20, 33, 29, 0.86) 40%, rgba(20, 33, 29, 0.7) 65%, rgba(20, 33, 29, 0.4) 85%, rgba(20, 33, 29, 0.2) 100%)"
+              },
+              {
+                "type": "image",
+                "assetId": "a_vc7j5810ge9zo",
+                "position": "50% 60%"
+              }
+            ]
           }
         },
         "phone": {
           "backgroundImage": {
-            "assetId": "@media:form-room",
-            "scrim": "linear-gradient(to top, rgba(20, 33, 29, 0.92) 0%, rgba(20, 33, 29, 0.86) 55%, rgba(20, 33, 29, 0.72) 80%, rgba(20, 33, 29, 0.5) 100%)",
-            "position": "50% 60%"
+            "layers": [
+              {
+                "type": "gradient",
+                "gradient": "linear-gradient(to top, rgba(20, 33, 29, 0.92) 0%, rgba(20, 33, 29, 0.86) 55%, rgba(20, 33, 29, 0.72) 80%, rgba(20, 33, 29, 0.5) 100%)"
+              },
+              {
+                "type": "image",
+                "assetId": "a_vc7j5810ge9zo",
+                "position": "50% 60%"
+              }
+            ]
           }
         }
       }
@@ -863,7 +887,7 @@
             {
               "kind": "text",
               "tag": "p",
-              "text": "Open studio",
+              "text": "Open showroom",
               "styles": {
                 "base": {
                   "textStyle": {
@@ -878,7 +902,7 @@
             {
               "kind": "text",
               "tag": "h2",
-              "text": "Stand in a finished kitchen before you plan your own",
+              "text": "See how the low table sits beside a sofa",
               "styles": {
                 "base": {
                   "textStyle": {
@@ -893,7 +917,7 @@
         {
           "kind": "text",
           "tag": "p",
-          "text": "The Marlow showroom kitchen is one of ours, fitted in 2024. Open the drawers, try the worktops and ask what it cost.",
+          "text": "Bring the height of your seat. Pull up a chair and see which table puts the cup within reach.",
           "styles": {
             "base": {
               "textStyle": {
@@ -923,7 +947,7 @@
                 "type": "url",
                 "target": "https://example.com/visit"
               },
-              "label": "Book a studio visit",
+              "label": "Arrange a visit",
               "appearance": "primary"
             }
           ]
@@ -931,7 +955,7 @@
       ]
     }
   },
-  "supper-club-screen": {
+  "workshop-screen": {
     "variants": {
       "tone": "inverse",
       "height": "screen",
@@ -941,8 +965,16 @@
       "root": {
         "base": {
           "backgroundImage": {
-            "assetId": "@media:form-story",
-            "scrim": "linear-gradient(to bottom, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.8) 30%, rgba(0, 0, 0, 0.8) 70%, rgba(0, 0, 0, 0.5) 100%)"
+            "layers": [
+              {
+                "type": "gradient",
+                "gradient": "linear-gradient(to bottom, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.8) 30%, rgba(0, 0, 0, 0.8) 70%, rgba(0, 0, 0, 0.5) 100%)"
+              },
+              {
+                "type": "image",
+                "assetId": "a_1cnxols160qhg2"
+              }
+            ]
           }
         }
       }
@@ -964,7 +996,7 @@
             {
               "kind": "text",
               "tag": "p",
-              "text": "The Long Table, Hebden Bridge",
+              "text": "From the bench",
               "styles": {
                 "base": {
                   "textStyle": {
@@ -979,7 +1011,7 @@
             {
               "kind": "text",
               "tag": "h2",
-              "text": "Friday supper club: six courses at one long table",
+              "text": "The hand plane comes out for the last pass",
               "styles": {
                 "base": {
                   "textStyle": {
@@ -994,7 +1026,7 @@
         {
           "kind": "text",
           "tag": "p",
-          "text": "The menu is written on Friday morning from what the farm brought in. Bring a bottle; we will open it.",
+          "text": "At the end of the day we set the machines aside. Come see how we finish an oak tabletop by hand.",
           "styles": {
             "base": {
               "textStyle": {
@@ -1024,16 +1056,16 @@
                 "type": "url",
                 "target": "https://example.com/book"
               },
-              "label": "Book a seat",
+              "label": "Book a visit",
               "appearance": "primary"
             },
             {
               "kind": "link",
               "link": {
                 "type": "url",
-                "target": "https://example.com/menus"
+                "target": "https://example.com/workshop"
               },
-              "label": "See past menus",
+              "label": "Explore the workshop",
               "appearance": "secondary"
             }
           ]
@@ -1051,8 +1083,16 @@
       "root": {
         "base": {
           "backgroundImage": {
-            "assetId": "@media:alder-story",
-            "scrim": "rgba(255, 255, 255, 0.78)"
+            "layers": [
+              {
+                "type": "color",
+                "color": "rgba(255, 255, 255, 0.78)"
+              },
+              {
+                "type": "image",
+                "assetId": "a_1vxttky143i86u"
+              }
+            ]
           }
         }
       }
@@ -1074,7 +1114,7 @@
             {
               "kind": "text",
               "tag": "p",
-              "text": "Westgate Library",
+              "text": "The mending table",
               "styles": {
                 "base": {
                   "textStyle": {
@@ -1089,7 +1129,7 @@
             {
               "kind": "text",
               "tag": "h2",
-              "text": "The reading room is open late on Thursdays",
+              "text": "Bring a loose button or a frayed hem",
               "styles": {
                 "base": {
                   "textStyle": {
@@ -1104,7 +1144,7 @@
         {
           "kind": "text",
           "tag": "p",
-          "text": "Until eight in the evening, with the local history shelves and the quiet desks upstairs.",
+          "text": "Drop in on Thursday evening with a piece that needs mending. We’ll help you find a thread that matches.",
           "styles": {
             "base": {
               "textStyle": {
@@ -1281,14 +1321,30 @@
       "root": {
         "base": {
           "backgroundImage": {
-            "assetId": "@media:form-material",
-            "scrim": "linear-gradient(to top, rgba(20, 33, 29, 0.92) 0%, rgba(20, 33, 29, 0.86) 40%, rgba(20, 33, 29, 0.7) 65%, rgba(20, 33, 29, 0.4) 85%, rgba(20, 33, 29, 0.2) 100%)"
+            "layers": [
+              {
+                "type": "gradient",
+                "gradient": "linear-gradient(to top, rgba(20, 33, 29, 0.92) 0%, rgba(20, 33, 29, 0.86) 40%, rgba(20, 33, 29, 0.7) 65%, rgba(20, 33, 29, 0.4) 85%, rgba(20, 33, 29, 0.2) 100%)"
+              },
+              {
+                "type": "image",
+                "assetId": "a_1lhfk8i1lw6vsa"
+              }
+            ]
           }
         },
         "phone": {
           "backgroundImage": {
-            "assetId": "@media:form-material",
-            "scrim": "linear-gradient(to top, rgba(20, 33, 29, 0.92) 0%, rgba(20, 33, 29, 0.86) 55%, rgba(20, 33, 29, 0.72) 80%, rgba(20, 33, 29, 0.5) 100%)"
+            "layers": [
+              {
+                "type": "gradient",
+                "gradient": "linear-gradient(to top, rgba(20, 33, 29, 0.92) 0%, rgba(20, 33, 29, 0.86) 55%, rgba(20, 33, 29, 0.72) 80%, rgba(20, 33, 29, 0.5) 100%)"
+              },
+              {
+                "type": "image",
+                "assetId": "a_1lhfk8i1lw6vsa"
+              }
+            ]
           }
         }
       }
@@ -1310,7 +1366,7 @@
             {
               "kind": "text",
               "tag": "p",
-              "text": "الاستوديو المفتوح",
+              "text": "زيارة الاستوديو",
               "styles": {
                 "base": {
                   "textStyle": {
@@ -1325,7 +1381,7 @@
             {
               "kind": "text",
               "tag": "h2",
-              "text": "قف في مطبخ مكتمل قبل أن تخطط لمطبخك",
+              "text": "اختر الخشب والقماش معًا",
               "styles": {
                 "base": {
                   "textStyle": {
@@ -1340,7 +1396,7 @@
         {
           "kind": "text",
           "tag": "p",
-          "text": "مطبخ صالة العرض من تنفيذنا. افتح الأدراج وجرّب الأسطح واسأل عن التكلفة.",
+          "text": "أحضر صورة لغرفتك وجرّب الأقمشة مع عينات من خشب البلوط.",
           "styles": {
             "base": {
               "textStyle": {
@@ -1372,6 +1428,335 @@
               },
               "label": "احجز زيارة",
               "appearance": "primary"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "swatch-shelf": {
+    "variants": {
+      "tone": "default",
+      "spacing": "shelf",
+      "layout": "shelf",
+      "width": "full"
+    },
+    "slots": {
+      "content": [
+        {
+          "kind": "image",
+          "image": {
+            "assetId": "@media:alder-folded",
+            "alt": ""
+          },
+          "styles": {
+            "base": {
+              "aspectRatio": "4/5",
+              "objectFit": "cover"
+            }
+          }
+        },
+        {
+          "kind": "image",
+          "image": {
+            "assetId": "@media:alder-buttoned",
+            "alt": ""
+          },
+          "styles": {
+            "base": {
+              "aspectRatio": "4/5",
+              "objectFit": "cover"
+            }
+          }
+        },
+        {
+          "kind": "image",
+          "image": {
+            "assetId": "@media:alder-fabric",
+            "alt": ""
+          },
+          "styles": {
+            "base": {
+              "aspectRatio": "4/5",
+              "objectFit": "cover"
+            }
+          }
+        },
+        {
+          "kind": "image",
+          "image": {
+            "assetId": "@media:alder-belt-hole",
+            "alt": ""
+          },
+          "styles": {
+            "base": {
+              "aspectRatio": "4/5",
+              "objectFit": "cover"
+            }
+          }
+        },
+        {
+          "kind": "image",
+          "image": {
+            "assetId": "@media:alder-knit",
+            "alt": ""
+          },
+          "styles": {
+            "base": {
+              "aspectRatio": "4/5",
+              "objectFit": "cover"
+            }
+          }
+        }
+      ]
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:shelfWidth": 9
+        }
+      }
+    }
+  },
+  "story-shelf": {
+    "variants": {
+      "tone": "muted",
+      "spacing": "compact",
+      "layout": "grid",
+      "width": "inset"
+    },
+    "slots": {
+      "content": [
+        {
+          "component": "block.feature",
+          "props": {
+            "title": "Leather belt",
+            "description": "Five holes and a brushed-metal buckle.",
+            "icon": "",
+            "image": {
+              "assetId": "@media:alder-belt",
+              "alt": ""
+            },
+            "badge": "",
+            "linkLabel": "See the piece",
+            "link": {
+              "type": "url",
+              "target": "https://example.com/alder-belt"
+            }
+          }
+        },
+        {
+          "component": "block.feature",
+          "props": {
+            "title": "Ribbed beanie",
+            "description": "A deep turn-up over the ears.",
+            "icon": "",
+            "image": {
+              "assetId": "@media:alder-beanie",
+              "alt": ""
+            },
+            "badge": "",
+            "linkLabel": "See the piece",
+            "link": {
+              "type": "url",
+              "target": "https://example.com/alder-beanie"
+            }
+          }
+        },
+        {
+          "component": "block.feature",
+          "props": {
+            "title": "Merino crew",
+            "description": "A firm rib at the neck and cuffs.",
+            "icon": "",
+            "image": {
+              "assetId": "@media:alder-knit",
+              "alt": ""
+            },
+            "badge": "",
+            "linkLabel": "See the piece",
+            "link": {
+              "type": "url",
+              "target": "https://example.com/alder-knit"
+            }
+          }
+        }
+      ]
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:shelfWidth": 18
+        }
+      }
+    }
+  },
+  "shelf-of-one": {
+    "variants": {
+      "tone": "muted",
+      "layout": "shelf",
+      "width": "reading"
+    },
+    "slots": {
+      "content": [
+        {
+          "component": "block.signup",
+          "props": {
+            "heading": "New colours in the workshop"
+          }
+        }
+      ]
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:shelfWidth": 32
+        }
+      }
+    }
+  },
+  "rtl-shelf": {
+    "lang": "ar",
+    "variants": {
+      "tone": "brand",
+      "layout": "grid",
+      "spacing": "compact",
+      "width": "inset"
+    },
+    "slots": {
+      "content": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.xs"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "text",
+              "tag": "h3",
+              "text": "في المتجر",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.h3"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "text",
+              "tag": "p",
+              "text": "جرّب القميص مع بنطالك المفضل."
+            }
+          ]
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.xs"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "text",
+              "tag": "h3",
+              "text": "الاستلام",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.h3"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "text",
+              "tag": "p",
+              "text": "أحضر رقم الطلب إلى المتجر."
+            }
+          ]
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.xs"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "text",
+              "tag": "h3",
+              "text": "هل لديك سؤال؟",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.h3"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "text",
+              "tag": "p",
+              "text": "أرسل لنا رقم الطلب وصورة للقطعة."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "inset": {
+    "variants": {
+      "tone": "inverse",
+      "width": "inset",
+      "spacing": "compact"
+    },
+    "slots": {
+      "content": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.xs"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "text",
+              "tag": "h3",
+              "text": "Last orders for collection",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.h3"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "text",
+              "tag": "p",
+              "text": "Come to the side door on Market Lane with your order number."
             }
           ]
         }

@@ -1,8 +1,14 @@
 {
 	"long-copy": {
 		"props": {
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+			"heading": "The shirts, knits and jackets to wear from the first warm days through the end of autumn",
+			"lead": "Each layer is cut to go over the one before it. Start with a light cotton shirt and check the width through the chest against your favourite jacket.",
+			"linkLabel": "Browse the full collection of clothing and accessories",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/clothing"
+			},
+			"fullRows": true
 		}
 	},
 	"cards-in-full": {
@@ -10,9 +16,9 @@
 			"showVendor": true,
 			"showBadge": true,
 			"quickAdd": true,
-			"quickAddLabel": "A quick add label",
+			"quickAddLabel": "Add to bag",
 			"pageSize": 4,
-			"moreLabel": "A show more label"
+			"moreLabel": "More pieces"
 		}
 	},
 	"with-filters": {
@@ -169,6 +175,87 @@
 		},
 		"variants": {
 			"layout": "shelf"
+		}
+	},
+	"orphan-link": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"linkLabel": "All clothing",
+			"fullRows": true
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"shelf-of-four": {
+		"props": {
+			"heading": "Choose your finish",
+			"pageSize": 4
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "shelf"
+		}
+	},
+	"by-hand": {
+		"props": {
+			"source": "manual",
+			"products": [],
+			"heading": "مجموعة الخريف",
+			"quickAdd": true,
+			"quickAddLabel": "أضف إلى السلة"
+		},
+		"lang": "ar",
+		"variants": {
+			"tone": "inverse",
+			"layout": "three-columns"
+		}
+	},
+	"in-the-window": {
+		"props": {
+			"heading": "In the window",
+			"pageSize": 2
+		},
+		"variants": {
+			"tone": "plain",
+			"layout": "tag"
+		}
+	},
+	"all-clothing": {
+		"props": {
+			"heading": "All clothing",
+			"pageSize": 48,
+			"showVendor": true,
+			"source": "manual"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "wall"
+		}
+	},
+	"one-piece": {
+		"props": {
+			"heading": "One piece to start with",
+			"source": "manual",
+			"pageSize": 1,
+			"quickAdd": true
+		},
+		"variants": {
+			"layout": "two-columns",
+			"tone": "muted"
+		}
+	},
+	"one-on-shelf": {
+		"props": {
+			"heading": "In focus",
+			"source": "manual",
+			"pageSize": 1
+		},
+		"variants": {
+			"layout": "shelf",
+			"tone": "default"
 		}
 	}
 }

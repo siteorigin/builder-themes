@@ -2,7 +2,7 @@
   "componentId": "block.callout",
   "contractVersion": 1,
   "name": "Callout box",
-  "description": "A box with an icon, a short heading, a sentence or two and an optional button, for a note, an offer or a next step. A block: it goes inside a column, a grid cell or a component’s slot.",
+  "description": "A short ruled note for corrections, announcements or the next step. Add an icon, a kicker and a button or a quiet text link.",
   "category": "conversion",
   "tags": [
     "callout",
@@ -17,15 +17,32 @@
   ],
   "icon": "badge-info",
   "properties": {
+    "showIcon": {
+      "type": "boolean",
+      "label": "Show an icon",
+      "default": true,
+      "group": "Media"
+    },
     "icon": {
       "type": "icon",
       "label": "Icon",
-      "default": "info"
+      "default": "info",
+      "group": "Media",
+      "rules": [
+        {
+          "effect": "hide",
+          "when": {
+            "prop": "showIcon",
+            "equals": false
+          }
+        }
+      ]
     },
     "eyebrow": {
       "type": "string",
-      "label": "Eyebrow",
-      "default": ""
+      "label": "Kicker",
+      "default": "",
+      "maxLength": 96
     },
     "heading": {
       "type": "string",
@@ -75,7 +92,8 @@
     "actionLabel": {
       "type": "string",
       "label": "Button label",
-      "default": ""
+      "default": "",
+      "maxLength": 96
     },
     "actionLink": {
       "type": "link",
@@ -84,6 +102,26 @@
         "type": "none",
         "target": ""
       }
+    },
+    "actionStyle": {
+      "type": "enum",
+      "label": "Action style",
+      "default": "primary",
+      "options": [
+        {
+          "value": "primary",
+          "label": "Button"
+        },
+        {
+          "value": "secondary",
+          "label": "Outline"
+        },
+        {
+          "value": "text",
+          "label": "Text link"
+        }
+      ],
+      "group": "Layout"
     }
   },
   "copyFields": [
@@ -167,7 +205,7 @@
     },
     "icon": {
       "nodeId": "icon",
-      "label": "Icon and rule",
+      "label": "Icon",
       "styleControls": [
         "color"
       ]
@@ -205,6 +243,14 @@
         "paddingInline",
         "minHeight"
       ]
+    },
+    "eyebrow": {
+      "nodeId": "eyebrow",
+      "label": "Kicker",
+      "styleControls": [
+        "textStyle",
+        "color"
+      ]
     }
   },
   "variantAxes": {
@@ -225,5 +271,107 @@
       }
     }
   },
-  "insertAs": "element"
+  "insertAs": "element",
+  "shownWhen": {
+    "actionLabel": {
+      "has": [
+        "actionLink"
+      ]
+    }
+  },
+  "paint": {
+    "tag": "div",
+    "classes": [
+      "callout"
+    ],
+    "part": "root",
+    "rules": {
+      "base": {
+        "background": {
+          "token": "color.background"
+        },
+        "color": {
+          "token": "color.text"
+        }
+      },
+      "tone-muted": {
+        "background": {
+          "token": "color.surface-alt"
+        }
+      },
+      "tone-inverse": {
+        "background": {
+          "token": "color.inverse"
+        },
+        "color": {
+          "token": "color.on-inverse"
+        }
+      }
+    },
+    "children": [
+      {
+        "tag": "p",
+        "classes": [
+          "callout__eyebrow"
+        ],
+        "part": "eyebrow",
+        "rules": {
+          "base": {
+            "textStyle": "text.eyebrow",
+            "color": {
+              "token": "color.brand"
+            }
+          },
+          "tone-inverse": {
+            "color": {
+              "token": "color.on-inverse"
+            }
+          }
+        },
+        "text": {
+          "prop": "eyebrow"
+        }
+      },
+      {
+        "tag": "div",
+        "classes": [
+          "callout__content"
+        ],
+        "part": "content",
+        "children": [
+          {
+            "tag": "h3",
+            "classes": [
+              "callout__heading"
+            ],
+            "part": "heading",
+            "rules": {
+              "base": {
+                "textStyle": "text.h3"
+              }
+            },
+            "text": {
+              "prop": "heading",
+              "tagProp": "headingLevel"
+            }
+          },
+          {
+            "tag": "p",
+            "classes": [
+              "callout__text"
+            ],
+            "part": "text",
+            "rules": {
+              "base": {
+                "textStyle": "text.body"
+              }
+            },
+            "text": {
+              "prop": "text"
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

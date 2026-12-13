@@ -1,0 +1,338 @@
+{
+	"entrance": {
+		"props": {
+			"directionsLabel": "Get directions",
+			"directionsLink": { "type": "url", "target": "https://example.com/location" },
+			"actionLabel": "Arrange a visit",
+			"actionLink": { "type": "email", "target": "studio@example.com" }
+		},
+		"slots": {
+			"location": [
+				{
+					"kind": "image",
+					"image": { "assetId": "@media:green-door", "alt": "A dark green shopfront on a wet morning, its door half open and its windows lit" },
+					"styles": { "base": { "aspectRatio": "3/2", "objectFit": "cover", "radius": { "token": "radius.picture" } } }
+				}
+			]
+		}
+	},
+	"map": {
+		"props": { "address": "Bristol", "heading": "Find the meeting point", "lead": "", "access": "" },
+		"variants": { "layout": "hours-first" },
+		"slots": {
+			"location": [
+				{
+					"component": "block.map",
+					"props": { "provider": "openstreetmap", "title": "Meeting point", "latitude": "51.4545", "longitude": "-2.5879", "address": "Bristol" }
+				}
+			]
+		}
+	},
+	"map-only": {
+		"props": { "eyebrow": "", "heading": "", "lead": "", "access": "", "address": "", "hours": [] },
+		"slots": {
+			"location": [
+				{
+					"component": "block.map",
+					"props": { "provider": "openstreetmap", "title": "Meeting point", "latitude": "51.4545", "longitude": "-2.5879", "address": "Bristol" }
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": { "eyebrow": "", "heading": "", "lead": "", "access": "", "address": "", "hours": [] }
+	},
+	"blank-rows": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"access": "",
+			"address": "",
+			"hours": [ { "id": "hours-1", "day": "", "time": "", "note": "" } ]
+		}
+	},
+	"no-intro": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"directionsLabel": "Get directions",
+			"directionsLink": { "type": "url", "target": "https://example.com/location" },
+			"notice": "Closed for stocktaking on 6 May. We open again at noon on 7 May."
+		}
+	},
+	"no-hours": {
+		"props": { "hours": [], "actionLabel": "Arrange a visit", "actionLink": { "type": "email", "target": "studio@example.com" } }
+	},
+	"no-address": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"access": "",
+			"address": "",
+			"actionLabel": "Arrange a visit",
+			"actionLink": { "type": "email", "target": "studio@example.com" },
+			"notice": "Closed for stocktaking on 6 May. We open again at noon on 7 May."
+		}
+	},
+	"only-note": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"access": "",
+			"address": "",
+			"hours": [],
+			"notice": "Closed for stocktaking on 6 May. We open again at noon on 7 May."
+		}
+	},
+	"only-arrival": {
+		"props": { "eyebrow": "", "heading": "", "lead": "", "access": "Use the side door after 5pm.", "address": "", "hours": [] }
+	},
+	"notes": {
+		"props": {
+			"hours": [
+				{ "id": "hours-1", "day": "Friday", "time": "", "note": "Evening appointments available." },
+				{ "id": "hours-2", "day": "", "time": "By appointment", "note": "" },
+				{ "id": "hours-3", "day": "", "time": "", "note": "Ask about a school visit." }
+			]
+		},
+		"variants": { "tone": "muted" }
+	},
+	"no-links": {
+		"props": {
+			"directionsLabel": "Get directions",
+			"directionsLink": { "type": "none", "target": "" },
+			"actionLabel": "Arrange a visit",
+			"actionLink": { "type": "none", "target": "" }
+		}
+	},
+	"one-item": {
+		"props": { "hours": [ { "id": "hours-1", "day": "Every day", "time": "10am – 6pm", "note": "" } ] }
+	},
+	"max-items": {
+		"props": {
+			"hours": [
+				{ "id": "hours-0", "day": "Monday", "time": "8am – 11am", "note": "" },
+				{ "id": "hours-1", "day": "Monday", "time": "2pm – 6pm", "note": "" },
+				{ "id": "hours-2", "day": "Tuesday", "time": "8am – 11am", "note": "" },
+				{ "id": "hours-3", "day": "Tuesday", "time": "2pm – 6pm", "note": "" },
+				{ "id": "hours-4", "day": "Wednesday", "time": "8am – 11am", "note": "" },
+				{ "id": "hours-5", "day": "Wednesday", "time": "2pm – 6pm", "note": "" },
+				{ "id": "hours-6", "day": "Thursday", "time": "8am – 11am", "note": "" },
+				{ "id": "hours-7", "day": "Thursday", "time": "2pm – 6pm", "note": "" },
+				{ "id": "hours-8", "day": "Friday", "time": "8am – 11am", "note": "" },
+				{ "id": "hours-9", "day": "Friday", "time": "2pm – 6pm", "note": "" },
+				{ "id": "hours-10", "day": "Saturday", "time": "8am – 11am", "note": "" },
+				{ "id": "hours-11", "day": "Saturday", "time": "2pm – 6pm", "note": "" },
+				{ "id": "hours-12", "day": "Sunday", "time": "8am – 11am", "note": "" },
+				{ "id": "hours-13", "day": "Sunday", "time": "2pm – 6pm", "note": "" }
+			],
+			"density": "compact",
+			"actionLabel": "Arrange a visit",
+			"actionLink": { "type": "email", "target": "studio@example.com" }
+		},
+		"variants": { "layout": "hours-first" },
+		"slots": {
+			"location": [
+				{
+					"kind": "image",
+					"image": { "assetId": "@media:green-door", "alt": "A dark green shopfront on a wet morning, its door half open and its windows lit" },
+					"styles": { "base": { "aspectRatio": "3/2", "objectFit": "cover", "radius": { "token": "radius.picture" } } }
+				}
+			]
+		}
+	},
+	"stacked": {
+		"props": {
+			"directionsLabel": "Get directions",
+			"directionsLink": { "type": "url", "target": "https://example.com/location" },
+			"notice": "Closed for stocktaking on 6 May. We open again at noon on 7 May."
+		},
+		"variants": { "layout": "stack", "tone": "muted" }
+	},
+	"compact": {
+		"props": {
+			"density": "compact",
+			"directionsLabel": "Get directions",
+			"directionsLink": { "type": "url", "target": "https://example.com/location" },
+			"actionLabel": "Arrange a visit",
+			"actionLink": { "type": "email", "target": "studio@example.com" }
+		}
+	},
+	"inverse": {
+		"props": {
+			"directionsLabel": "Get directions",
+			"directionsLink": { "type": "url", "target": "https://example.com/location" },
+			"actionLabel": "Arrange a visit",
+			"actionLink": { "type": "email", "target": "studio@example.com" },
+			"notice": "Closed for stocktaking on 6 May. We open again at noon on 7 May."
+		},
+		"variants": { "tone": "inverse" },
+		"slots": {
+			"location": [
+				{
+					"kind": "image",
+					"image": { "assetId": "@media:green-door", "alt": "A dark green shopfront on a wet morning, its door half open and its windows lit" },
+					"styles": { "base": { "aspectRatio": "3/2", "objectFit": "cover", "radius": { "token": "radius.picture" } } }
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "زيارة",
+			"heading": "تعال إلى المعرض",
+			"lead": "يمكنك الاطلاع على العينات في المعرض.",
+			"address": "شارع النهر\nالطابق الأرضي",
+			"access": "المدخل الجانبي من دون درجات.",
+			"hoursHeading": "ساعات العمل",
+			"directionsLabel": "الاتجاهات",
+			"directionsLink": { "type": "url", "target": "https://example.com/contact" },
+			"actionLabel": "احجز موعدًا",
+			"actionLink": { "type": "email", "target": "studio@example.com" },
+			"hours": [
+				{ "id": "hours-1", "day": "من الأحد إلى الخميس", "time": "من ٩ إلى ٥", "note": "" },
+				{ "id": "hours-2", "day": "الجمعة", "time": "مغلق", "note": "" },
+				{ "id": "hours-3", "day": "السبت", "time": "بموعد", "note": "اتصل بنا يوم الخميس." }
+			],
+			"notice": "نفتح ظهر السبت."
+		}
+	},
+	"rtl-first": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "زيارة",
+			"heading": "تعال إلى المعرض",
+			"lead": "يمكنك الاطلاع على العينات في المعرض.",
+			"address": "شارع النهر\nالطابق الأرضي",
+			"access": "المدخل الجانبي من دون درجات.",
+			"hoursHeading": "ساعات العمل",
+			"directionsLabel": "الاتجاهات",
+			"directionsLink": { "type": "url", "target": "https://example.com/contact" },
+			"actionLabel": "احجز موعدًا",
+			"actionLink": { "type": "email", "target": "studio@example.com" },
+			"hours": [
+				{ "id": "hours-1", "day": "من الأحد إلى الخميس", "time": "من ٩ إلى ٥", "note": "" },
+				{ "id": "hours-2", "day": "الجمعة", "time": "مغلق", "note": "" },
+				{ "id": "hours-3", "day": "السبت", "time": "بموعد", "note": "اتصل بنا يوم الخميس." }
+			],
+			"notice": "نفتح ظهر السبت."
+		},
+		"variants": { "tone": "inverse", "layout": "hours-first" },
+		"slots": {
+			"location": [
+				{
+					"kind": "image",
+					"image": { "assetId": "@media:green-door", "alt": "A dark green shopfront on a wet morning, its door half open and its windows lit" },
+					"styles": { "base": { "aspectRatio": "3/2", "objectFit": "cover", "radius": { "token": "radius.picture" } } }
+				}
+			]
+		}
+	},
+	"cjk": {
+		"lang": "ja",
+		"props": {
+			"eyebrow": "来店のご案内",
+			"heading": "工房への行き方",
+			"lead": "",
+			"address": "一階",
+			"access": "裏口は段差がありません。",
+			"hoursHeading": "営業時間",
+			"hours": [
+				{ "id": "hours-1", "day": "月曜日から金曜日", "time": "午前９時〜午後５時", "note": "" },
+				{ "id": "hours-2", "day": "土日", "time": "定休日", "note": "" }
+			]
+		},
+		"variants": { "layout": "stack" }
+	},
+	"long-copy": {
+		"props": {
+			"hours": [
+				{
+					"id": "hours-1",
+					"day": "Every weekday during the winter school holidays",
+					"time": "10am – 12pm and from half past one until 5pm",
+					"note": "Join the last tour at a quarter past three, or visit the samples room until we close."
+				},
+				{ "id": "hours-2", "day": "Sundays", "time": "AppointmentOnlyForTheSundaysAtTheEndOfEveryMonth", "note": "" }
+			],
+			"heading": "Which way to come if you’re bringing an old cupboard door",
+			"lead": "The workshop and the gallery share one building. If you need to bring a piece of furniture, use the goods lift in the courtyard.",
+			"address": "TheOldSchoolHouseAtTheEndOfTheRoadBeyondTheChurch, Millbrook",
+			"notice": "Send a photograph before you set off and we can make sure we have the right timber in the workshop.",
+			"directionsLink": { "type": "url", "target": "https://example.com/contact" },
+			"directionsLabel": "Walking directions from the station to the side gate by the mill",
+			"actionLabel": "Arrange a visit",
+			"actionLink": { "type": "email", "target": "studio@example.com" }
+		}
+	},
+	"narrow-location": {
+		"props": {
+			"hours": [
+				{
+					"id": "hours-1",
+					"day": "Every weekday during the winter school holidays",
+					"time": "10am – 12pm and from half past one until 5pm",
+					"note": "Join the last tour at a quarter past three, or visit the samples room until we close."
+				},
+				{ "id": "hours-2", "day": "Sundays", "time": "AppointmentOnlyForTheSundaysAtTheEndOfEveryMonth", "note": "" }
+			],
+			"heading": "Which way to come if you’re bringing an old cupboard door",
+			"lead": "The workshop and the gallery share one building. If you need to bring a piece of furniture, use the goods lift in the courtyard.",
+			"address": "TheOldSchoolHouseAtTheEndOfTheRoadBeyondTheChurch, Millbrook",
+			"notice": "Send a photograph before you set off and we can make sure we have the right timber in the workshop.",
+			"directionsLink": { "type": "url", "target": "https://example.com/contact" },
+			"directionsLabel": "Walking directions from the station to the side gate by the mill",
+			"actionLabel": "Arrange a visit",
+			"actionLink": { "type": "email", "target": "studio@example.com" }
+		},
+		"overrides": { "container": { "base": { "var:locationShare": 4 } } }
+	},
+	"wide-location": {
+		"props": {
+			"hours": [
+				{
+					"id": "hours-1",
+					"day": "Every weekday during the winter school holidays",
+					"time": "10am – 12pm and from half past one until 5pm",
+					"note": "Join the last tour at a quarter past three, or visit the samples room until we close."
+				},
+				{ "id": "hours-2", "day": "Sundays", "time": "AppointmentOnlyForTheSundaysAtTheEndOfEveryMonth", "note": "" }
+			],
+			"heading": "Which way to come if you’re bringing an old cupboard door",
+			"lead": "The workshop and the gallery share one building. If you need to bring a piece of furniture, use the goods lift in the courtyard.",
+			"address": "TheOldSchoolHouseAtTheEndOfTheRoadBeyondTheChurch, Millbrook",
+			"notice": "Send a photograph before you set off and we can make sure we have the right timber in the workshop.",
+			"directionsLink": { "type": "url", "target": "https://example.com/contact" },
+			"directionsLabel": "Walking directions from the station to the side gate by the mill",
+			"actionLabel": "Arrange a visit",
+			"actionLink": { "type": "email", "target": "studio@example.com" }
+		},
+		"overrides": { "container": { "base": { "var:locationShare": 8 } } }
+	},
+	"narrow": {
+		"props": {
+			"directionsLabel": "Get directions",
+			"directionsLink": { "type": "url", "target": "https://example.com/location" },
+			"actionLabel": "Arrange a visit",
+			"actionLink": { "type": "email", "target": "studio@example.com" },
+			"notice": "Closed for stocktaking on 6 May. We open again at noon on 7 May."
+		},
+		"variants": { "tone": "inverse" },
+		"overrides": { "container": { "base": { "maxWidth": "22rem" } } }
+	},
+	"outline": {
+		"props": {
+			"directionsLabel": "Get directions",
+			"directionsLink": { "type": "url", "target": "https://example.com/location" },
+			"actionLabel": "Arrange a visit",
+			"actionLink": { "type": "email", "target": "studio@example.com" }
+		},
+		"variants": { "layout": "hours-first", "tone": "muted" },
+		"overrides": { "container": { "base": { "var:locationShare": 7 } } }
+	}
+}

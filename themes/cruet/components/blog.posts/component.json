@@ -2,7 +2,7 @@
 	"componentId": "blog.posts",
 	"contractVersion": 1,
 	"name": "Posts",
-	"description": "The newest entries of a collection (the blog unless you choose another), filled in automatically, in the layout you choose: Standard, Image left, Image right, Alternating, Grid, Masonry, Featured first or Text only. Each entry shows its title (its link) and, as you choose, its featured image, categories, date, author, excerpt and a Read more cue. Choose a category or tag, and how many to show. Use for a “Latest articles” strip, a list of recent posts, a blog index or “Related posts”. Drafts are left out; on a post’s own page that post is left out, so it works as “Related posts”. With no entries to show, the section is left out of the published site, heading included.",
+	"description": "The latest entries from a collection. Choose a date list, rows, a grid, masonry or a wide first story. Each entry opens with one link. Skips drafts and the current post. With no matches, only a page title is kept.",
 	"category": "content",
 	"tags": [
 		"blog",
@@ -37,12 +37,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"group": "Text"
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Latest notes"
+			"default": "Latest notes",
+			"group": "Text"
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -74,13 +76,15 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
 		},
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
 			"default": "",
-			"multiline": true
+			"multiline": true,
+			"group": "Text"
 		},
 		"collection": {
 			"type": "string",
@@ -166,6 +170,31 @@
 			"description": "The shape every featured image is cropped to. Layout default: wide for Standard, landscape for the others. Masonry keeps each picture's own shape, and Text only shows none.",
 			"group": "Layout options"
 		},
+		"phoneLayout": {
+			"type": "enum",
+			"label": "Pictures on phones",
+			"default": "row",
+			"group": "Layout options",
+			"options": [
+				{
+					"value": "row",
+					"label": "Thumbnail beside text"
+				},
+				{
+					"value": "stack",
+					"label": "Large above text"
+				}
+			],
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "grid"
+					}
+				}
+			]
+		},
 		"showExcerpt": {
 			"type": "boolean",
 			"label": "Excerpt",
@@ -194,14 +223,15 @@
 			"type": "boolean",
 			"label": "Read more",
 			"default": false,
-			"description": "A “Read more” link under each entry, to the same page as its title.",
+			"description": "Add a short reading cue at the foot of the entry. The whole entry links to the story.",
 			"group": "Each entry shows"
 		},
 		"readMoreLabel": {
 			"type": "string",
 			"label": "Read more wording",
 			"default": "Read the note",
-			"group": "Each entry shows"
+			"group": "Each entry shows",
+			"maxLength": 76
 		},
 		"items": {
 			"type": "list",
@@ -276,118 +306,140 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "list",
-					"tag": "ul",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-items",
-							"list": "items",
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "element",
-									"id": "md-item",
-									"tag": "li",
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "list",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-items",
+									"list": "items",
 									"children": [
 										{
 											"kind": "element",
-											"id": "card",
-											"tag": "article",
-											"when": {
-												"$item": "pageLink"
-											},
+											"id": "md-item",
+											"tag": "li",
 											"children": [
 												{
-													"kind": "text",
-													"id": "cardCategory",
-													"tag": "p",
-													"text": {
-														"$item": "category"
-													},
+													"kind": "element",
+													"id": "card",
+													"tag": "article",
 													"when": {
-														"$prop": "showCategories"
-													}
-												},
-												{
-													"kind": "link",
-													"id": "cardTitle",
-													"link": {
 														"$item": "pageLink"
 													},
-													"label": {
-														"$item": "title"
-													},
-													"appearance": "plain"
-												},
-												{
-													"kind": "element",
-													"id": "cardMeta",
-													"tag": "p",
 													"children": [
 														{
-															"kind": "text",
-															"id": "cardMeta-date",
-															"tag": "span",
-															"text": {
-																"$item": "dateLabel"
-															},
-															"when": {
-																"$prop": "showDate"
-															}
-														},
-														{
-															"kind": "text",
-															"id": "cardMeta-byline",
-															"tag": "span",
-															"text": {
-																"$item": "byline"
-															},
-															"when": {
-																"$prop": "showAuthor"
-															}
+															"kind": "element",
+															"id": "cardBody",
+															"tag": "div",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "cardCategory",
+																	"tag": "p",
+																	"text": {
+																		"$item": "category"
+																	},
+																	"when": {
+																		"$prop": "showCategories"
+																	}
+																},
+																{
+																	"kind": "link",
+																	"id": "cardTitle",
+																	"link": {
+																		"$item": "pageLink"
+																	},
+																	"label": {
+																		"$item": "title"
+																	},
+																	"appearance": "plain",
+																	"itemHeading": true
+																},
+																{
+																	"kind": "element",
+																	"id": "cardMeta",
+																	"tag": "p",
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "cardMeta-date",
+																			"tag": "span",
+																			"text": {
+																				"$item": "dateLabel"
+																			},
+																			"when": {
+																				"$prop": "showDate"
+																			}
+																		},
+																		{
+																			"kind": "text",
+																			"id": "cardMeta-byline",
+																			"tag": "span",
+																			"text": {
+																				"$item": "byline"
+																			},
+																			"when": {
+																				"$prop": "showAuthor"
+																			}
+																		}
+																	]
+																},
+																{
+																	"kind": "text",
+																	"id": "cardText",
+																	"tag": "p",
+																	"text": {
+																		"$item": "excerpt"
+																	},
+																	"when": {
+																		"$prop": "showExcerpt"
+																	}
+																}
+															]
 														}
 													]
-												},
-												{
-													"kind": "text",
-													"id": "cardText",
-													"tag": "p",
-													"text": {
-														"$item": "excerpt"
-													},
-													"when": {
-														"$prop": "showExcerpt"
-													}
 												}
 											]
 										}
@@ -414,7 +466,23 @@
 			"nodeId": "container",
 			"label": "Container",
 			"styleControls": [
-				"maxWidth"
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		},
 		"heading": {
@@ -515,12 +583,23 @@
 				"transitionEasing"
 			]
 		},
+		"frame": {
+			"nodeId": "frame",
+			"label": "Picture frame",
+			"styleControls": [
+				"background",
+				"border",
+				"paddingBlock",
+				"paddingInline",
+				"radius"
+			]
+		},
 		"cardImage": {
 			"nodeId": "cardImage",
-			"label": "Card image",
+			"label": "Picture",
 			"styleControls": [
 				"aspectRatio",
-				"radius",
+				"objectPosition",
 				"scale",
 				"transition",
 				"transitionDuration",
@@ -604,10 +683,10 @@
 					"label": "Standard"
 				},
 				"image-left": {
-					"label": "Image left"
+					"label": "Picture at start"
 				},
 				"image-right": {
-					"label": "Image right"
+					"label": "Picture at end"
 				},
 				"alternating": {
 					"label": "Alternating"
@@ -626,5 +705,8 @@
 				}
 			}
 		}
-	}
+	},
+	"clippedPictures": [
+		"cardImage"
+	]
 }

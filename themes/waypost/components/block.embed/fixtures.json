@@ -19,5 +19,92 @@
 			"size": "fixed",
 			"height": 320
 		}
+	},
+	"inline": {
+		"props": {
+			"url": "https://example.com/calendar",
+			"title": "Guided walks calendar",
+			"caption": "Contact the guide if you need a different date.",
+			"clickToLoad": false,
+			"size": "fixed",
+			"height": 640
+		}
+	},
+	"standard": {
+		"props": {
+			"url": "https://example.com/calendar",
+			"title": "Guided walks calendar",
+			"caption": "Contact the guide if you need a different date.",
+			"size": "4:3"
+		}
+	},
+	"square": {
+		"props": {
+			"url": "https://example.com/calendar",
+			"title": "Guided walks calendar",
+			"caption": "Contact the guide if you need a different date.",
+			"size": "1:1"
+		}
+	},
+	"smallest": {
+		"props": {
+			"url": "https://example.com/calendar",
+			"title": "Guided walks calendar",
+			"caption": "Contact the guide if you need a different date.",
+			"size": "fixed",
+			"height": 100
+		}
+	},
+	"pasted": {
+		"props": {
+			"url": "<iframe src=\"https://example.com/tours\"></iframe>",
+			"title": "Guided walks calendar",
+			"caption": "Contact the guide if you need a different date."
+		}
+	},
+	"invalid": {
+		"props": {
+			"url": "calendar",
+			"title": "Guided walks calendar",
+			"caption": "Contact the guide if you need a different date."
+		}
+	},
+	"empty": {
+		"props": {}
+	},
+	"long-words": {
+		"props": {
+			"url": "https://example.com/calendar",
+			"title": "FieldNotesFromTheNorthernEndOfThePathAtLowTideAndDuskFieldNotesFromTheNorthernEndOfThePathAtLowTideAndDuskFieldNotesFromTheNorthernEndOfThePathAtLowTideAndDusk",
+			"caption": "Contact the guide if you need a different date."
+		}
+	},
+	"rtl": {
+		"props": {
+			"url": "https://example.com/calendar",
+			"title": "دليل الزيارة قبل الوصول",
+			"caption": "الطريق إلى المرفأ يبدأ عند نهاية الشارع."
+		},
+		"lang": "ar"
+	},
+	"on-card": {
+		"props": {
+			"url": "https://example.com/calendar",
+			"title": "Guided walks calendar",
+			"caption": "Contact the guide if you need a different date."
+		},
+		"variants": {
+			"tone": "card"
+		}
+	},
+	"on-inverse": {
+		"props": {
+			"url": "https://example.com/calendar",
+			"title": "Guided walks calendar",
+			"caption": "Contact the guide if you need a different date."
+		},
+		"variants": {
+			"tone": "inverse"
+		}
 	}
 }

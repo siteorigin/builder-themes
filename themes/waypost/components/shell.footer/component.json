@@ -2,7 +2,7 @@
 	"componentId": "shell.footer",
 	"contractVersion": 1,
 	"name": "Footer",
-	"description": "The site’s footer on every page: its name, tagline and social links, up to four titled columns of page links and one of contact details, and the small print with the copyright and policy links. Each link’s Column says which column shows it. Its Newsletter sign-up slot takes one Signup form, shown above the small print on every page that shows the footer.",
+	"description": "A ruled footer with the site name, logo, social profiles and up to four link groups beside contact details. Choose a compact row for a shorter menu. A newsletter form can sit above the policy links.",
 	"category": "shell",
 	"tags": [
 		"footer",
@@ -42,34 +42,80 @@
 			"type": "boolean",
 			"label": "Show site name",
 			"default": true,
-			"description": "With a logo, turn this off to show the logo alone. Screen readers still read the name."
+			"description": "With a logo, turn this off to show the logo alone. Screen readers still read the name.",
+			"rules": [
+				{
+					"when": {
+						"prop": "showLogo",
+						"equals": true
+					},
+					"effect": "show"
+				}
+			]
+		},
+		"linkHome": {
+			"type": "boolean",
+			"label": "Link the name and logo to Home",
+			"default": true
 		},
 		"tagline": {
 			"type": "string",
 			"label": "Tagline",
 			"default": "A quiet place to stay, beside the river.",
 			"multiline": true,
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 240
 		},
 		"linksHeading": {
 			"type": "string",
 			"label": "Column 1 heading",
-			"default": "Explore"
+			"default": "Explore",
+			"maxLength": 60
 		},
 		"links2Heading": {
 			"type": "string",
 			"label": "Column 2 heading",
-			"default": ""
+			"default": "",
+			"maxLength": 60,
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "minimal"
+					}
+				}
+			]
 		},
 		"links3Heading": {
 			"type": "string",
 			"label": "Column 3 heading",
-			"default": ""
+			"default": "",
+			"maxLength": 60,
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "minimal"
+					}
+				}
+			]
 		},
 		"links4Heading": {
 			"type": "string",
 			"label": "Column 4 heading",
-			"default": ""
+			"default": "",
+			"maxLength": 60,
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "minimal"
+					}
+				}
+			]
 		},
 		"links": {
 			"type": "list",
@@ -123,7 +169,17 @@
 		"contactHeading": {
 			"type": "string",
 			"label": "Contact heading",
-			"default": "Contact"
+			"default": "Contact",
+			"maxLength": 60,
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "minimal"
+					}
+				}
+			]
 		},
 		"contact": {
 			"type": "list",
@@ -172,7 +228,16 @@
 			],
 			"max": 8,
 			"titleField": "label",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "minimal"
+					}
+				}
+			]
 		},
 		"copyright": {
 			"type": "string",
@@ -236,6 +301,11 @@
 			"max": 12,
 			"titleField": "label",
 			"description": "Your profiles, as one-colour marks under the tagline."
+		},
+		"socialNames": {
+			"type": "boolean",
+			"label": "Show social names beside icons",
+			"default": false
 		}
 	},
 	"copyFields": [
@@ -245,7 +315,11 @@
 		"contactHeading",
 		"links.label",
 		"contact.label",
-		"legal.label"
+		"legal.label",
+		"linksHeading",
+		"links2Heading",
+		"links3Heading",
+		"links4Heading"
 	],
 	"parts": {
 		"root": {
@@ -399,6 +473,22 @@
 			"styleControls": [
 				"gap"
 			]
+		},
+		"social": {
+			"nodeId": "social",
+			"label": "Social links",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Column headings",
+			"styleControls": [
+				"fontSize",
+				"fontWeight",
+				"color"
+			]
 		}
 	},
 	"slots": {
@@ -415,13 +505,16 @@
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",
-			"default": "default",
+			"default": "inverse",
 			"options": {
-				"default": {
+				"inverse": {
 					"label": "Dark"
 				},
-				"light": {
-					"label": "Light"
+				"default": {
+					"label": "Page background"
+				},
+				"muted": {
+					"label": "Soft background"
 				}
 			}
 		},
@@ -434,7 +527,7 @@
 					"label": "Columns"
 				},
 				"minimal": {
-					"label": "One row"
+					"label": "Compact row"
 				}
 			}
 		}

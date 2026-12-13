@@ -1,0 +1,1210 @@
+{
+	"componentId": "contact.hours",
+	"contractVersion": 1,
+	"name": "Weekly hours",
+	"category": "content",
+	"icon": "clock",
+	"description": "Show when the office opens, when to drop in or which days are closed. Use a hanging sign or ruled rows, add a note for exceptions and optionally mark today in the venue’s time zone.",
+	"tags": [
+		"opening hours",
+		"business hours",
+		"weekly timetable",
+		"office",
+		"weekly sessions",
+		"time zone",
+		"closed",
+		"today",
+		"visit",
+		"sign"
+	],
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "Millbrook Community Hall",
+			"sampleDefault": true,
+			"maxLength": 100
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "When to come by",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Join us for lunch, bring a repair or spend a morning in the garden.",
+			"sampleDefault": true,
+			"multiline": true
+		},
+		"signTitle": {
+			"type": "string",
+			"label": "Sign heading",
+			"default": "Weekly sessions",
+			"sampleDefault": true,
+			"description": "Optional. Name the service or place these hours belong to.",
+			"maxLength": 100
+		},
+		"items": {
+			"type": "list",
+			"label": "Hours",
+			"itemLabel": "Period",
+			"titleField": "day",
+			"max": 14,
+			"sampleDefault": true,
+			"fields": {
+				"day": {
+					"type": "string",
+					"label": "Day or period",
+					"default": "New day",
+					"sampleDefault": true,
+					"description": "One day, a range of days or a date. Each row needs both a day and hours.",
+					"maxLength": 90
+				},
+				"hours": {
+					"type": "string",
+					"label": "Hours",
+					"default": "",
+					"description": "Give a time range, “Closed” or “By appointment”. Put split shifts on separate lines.",
+					"multiline": true,
+					"maxLength": 132
+				},
+				"note": {
+					"type": "string",
+					"label": "Note",
+					"default": "",
+					"description": "A break, the name of the session or how to book.",
+					"multiline": true
+				},
+				"weekday": {
+					"type": "enum",
+					"label": "Mark on this weekday",
+					"default": "none",
+					"options": [
+						{
+							"value": "none",
+							"label": "Never"
+						},
+						{
+							"value": "monday",
+							"label": "Monday"
+						},
+						{
+							"value": "tuesday",
+							"label": "Tuesday"
+						},
+						{
+							"value": "wednesday",
+							"label": "Wednesday"
+						},
+						{
+							"value": "thursday",
+							"label": "Thursday"
+						},
+						{
+							"value": "friday",
+							"label": "Friday"
+						},
+						{
+							"value": "saturday",
+							"label": "Saturday"
+						},
+						{
+							"value": "sunday",
+							"label": "Sunday"
+						}
+					],
+					"description": "Optional. Choose only for a single day that repeats every week. Leave off for grouped days and one-off dates."
+				}
+			},
+			"default": [
+				{
+					"id": "period-1",
+					"day": "Wednesday",
+					"hours": "12:00–14:00",
+					"note": "Shared lunch. Come at 10:00 to cook.",
+					"weekday": "wednesday"
+				},
+				{
+					"id": "period-2",
+					"day": "Thursday",
+					"hours": "18:00–20:30",
+					"note": "Repair workshop",
+					"weekday": "thursday"
+				},
+				{
+					"id": "period-3",
+					"day": "Saturday",
+					"hours": "10:00–13:00",
+					"note": "Community garden",
+					"weekday": "saturday"
+				}
+			]
+		},
+		"notice": {
+			"type": "string",
+			"label": "Exceptions or reminder",
+			"default": "",
+			"description": "A note under the times, such as changes during the school holidays.",
+			"multiline": true
+		},
+		"showToday": {
+			"type": "boolean",
+			"label": "Mark today",
+			"default": false,
+			"description": "Matches rows with a weekday selected. It marks the day, even when closed. Turn off for a dated schedule.",
+			"group": "Today"
+		},
+		"timeZone": {
+			"type": "string",
+			"label": "Venue time zone",
+			"default": "",
+			"description": "Use a time zone such as Europe/Paris. Without a valid zone the marker stays off.",
+			"maxLength": 80,
+			"group": "Today",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showToday",
+						"equals": true
+					}
+				}
+			]
+		},
+		"todayLabel": {
+			"type": "string",
+			"label": "Marker text",
+			"default": "Today",
+			"description": "A short label next to the current weekday. Clear it to hide the marker.",
+			"maxLength": 32,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showToday",
+						"equals": true
+					}
+				}
+			],
+			"group": "Today"
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Action label",
+			"default": "",
+			"maxLength": 72,
+			"description": "Add a label and a destination to show this button."
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Action link",
+			"default": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"signTitle",
+		"items.day",
+		"items.note",
+		"notice",
+		"actionLabel"
+	],
+	"shownWhen": {
+		"eyebrow": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"introColumn",
+					"intro",
+					"eyebrow"
+				]
+			]
+		},
+		"heading": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"introColumn",
+					"intro",
+					"heading"
+				]
+			]
+		},
+		"lead": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"introColumn",
+					"intro",
+					"lead"
+				]
+			]
+		},
+		"actionLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"introColumn",
+					"intro",
+					"action"
+				]
+			]
+		},
+		"signTitle": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"board",
+					"sign",
+					"signTitle"
+				]
+			],
+			"has": [
+				"items"
+			]
+		},
+		"items.day": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"board",
+					"sign",
+					"list",
+					"row",
+					"day",
+					"label"
+				]
+			],
+			"has": [
+				"items.hours"
+			]
+		},
+		"items.hours": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"board",
+					"sign",
+					"list",
+					"row",
+					"entry",
+					"value"
+				]
+			],
+			"has": [
+				"items.day"
+			]
+		},
+		"items.note": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"board",
+					"sign",
+					"list",
+					"row",
+					"entry",
+					"note"
+				]
+			],
+			"has": [
+				"items.day",
+				"items.hours"
+			]
+		},
+		"notice": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"board",
+					"sign",
+					"notice"
+				]
+			]
+		},
+		"todayLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"board",
+					"sign",
+					"list",
+					"row",
+					"day",
+					"today"
+				]
+			],
+			"has": [
+				"showToday",
+				"timeZone",
+				"items"
+			]
+		}
+	},
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "introColumn",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								},
+								{
+									"kind": "link",
+									"id": "action",
+									"appearance": "primary",
+									"label": {
+										"$prop": "actionLabel"
+									},
+									"link": {
+										"$prop": "actionLink"
+									},
+									"when": {
+										"$prop": "actionLabel"
+									}
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"id": "board",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "sign",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "signTitle",
+									"tag": "p",
+									"text": {
+										"$prop": "signTitle"
+									},
+									"when": {
+										"$prop": "items"
+									}
+								},
+								{
+									"kind": "element",
+									"id": "list",
+									"tag": "dl",
+									"children": [
+										{
+											"kind": "repeat",
+											"id": "md-items",
+											"list": "items",
+											"children": [
+												{
+													"kind": "element",
+													"id": "md-complete",
+													"tag": "div",
+													"when": {
+														"$item": "day"
+													},
+													"children": [
+														{
+															"kind": "element",
+															"id": "row",
+															"tag": "div",
+															"when": {
+																"$item": "hours"
+															},
+															"children": [
+																{
+																	"kind": "element",
+																	"id": "day",
+																	"tag": "dt",
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "label",
+																			"tag": "span",
+																			"text": {
+																				"$item": "day"
+																			}
+																		}
+																	]
+																},
+																{
+																	"kind": "element",
+																	"id": "entry",
+																	"tag": "dd",
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "value",
+																			"tag": "p",
+																			"text": {
+																				"$item": "hours"
+																			}
+																		},
+																		{
+																			"kind": "text",
+																			"id": "note",
+																			"tag": "p",
+																			"text": {
+																				"$item": "note"
+																			}
+																		}
+																	]
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								},
+								{
+									"kind": "text",
+									"id": "notice",
+									"tag": "p",
+									"text": {
+										"$prop": "notice"
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"hours",
+			"so-section"
+		],
+		"part": "root",
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"hours__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"hours__rail"
+						],
+						"part": "introColumn",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"hours__intro"
+								],
+								"part": "intro",
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"hours__eyebrow"
+										],
+										"part": "eyebrow",
+										"text": {
+											"prop": "eyebrow"
+										},
+										"rules": {
+											"base": {
+												"textStyle": "text.eyebrow",
+												"color": {
+													"token": "color.brand"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												}
+											}
+										}
+									},
+									{
+										"tag": "h2",
+										"classes": [
+											"hours__heading"
+										],
+										"part": "heading",
+										"text": {
+											"prop": "heading",
+											"tagProp": "headingLevel"
+										},
+										"rules": {
+											"base": {
+												"textStyle": "text.h2"
+											}
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"hours__lead"
+										],
+										"part": "lead",
+										"text": {
+											"prop": "lead"
+										},
+										"rules": {
+											"base": {
+												"textStyle": "text.lead"
+											}
+										}
+									}
+								]
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"hours__board"
+						],
+						"part": "board",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"hours__sign"
+								],
+								"part": "sign",
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"hours__name"
+										],
+										"part": "signTitle",
+										"text": {
+											"prop": "signTitle"
+										},
+										"rules": {
+											"base": {
+												"textStyle": "text.h3"
+											}
+										}
+									},
+									{
+										"tag": "dl",
+										"classes": [
+											"hours__times"
+										],
+										"part": "list",
+										"children": [
+											{
+												"tag": "div",
+												"classes": [
+													"hours__row"
+												],
+												"part": "row",
+												"each": "items",
+												"children": [
+													{
+														"tag": "dt",
+														"classes": [
+															"hours__day"
+														],
+														"part": "day",
+														"children": [
+															{
+																"tag": "span",
+																"classes": [
+																	"hours__label"
+																],
+																"part": "label",
+																"text": {
+																	"field": "day"
+																},
+																"rules": {
+																	"base": {
+																		"textStyle": "text.eyebrow"
+																	}
+																}
+															},
+															{
+																"tag": "span",
+																"classes": [
+																	"hours__today"
+																],
+																"part": "today",
+																"text": {
+																	"prop": "todayLabel"
+																},
+																"rules": {
+																	"base": {
+																		"textStyle": "text.eyebrow",
+																		"background": {
+																			"token": "color.inverse"
+																		},
+																		"color": {
+																			"token": "color.on-inverse"
+																		}
+																	}
+																}
+															}
+														]
+													},
+													{
+														"tag": "dd",
+														"classes": [
+															"hours__entry"
+														],
+														"part": "entry",
+														"children": [
+															{
+																"tag": "p",
+																"classes": [
+																	"hours__value"
+																],
+																"part": "value",
+																"text": {
+																	"field": "hours"
+																},
+																"rules": {
+																	"base": {
+																		"textStyle": "text.h3"
+																	}
+																}
+															},
+															{
+																"tag": "p",
+																"classes": [
+																	"hours__note"
+																],
+																"part": "note",
+																"text": {
+																	"field": "note"
+																}
+															}
+														]
+													}
+												]
+											}
+										],
+										"rules": {
+											"layout-hanging": {
+												"background": {
+													"token": "color.surface"
+												},
+												"color": {
+													"token": "color.text"
+												}
+											}
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"hours__notice"
+										],
+										"part": "notice",
+										"text": {
+											"prop": "notice"
+										},
+										"rules": {
+											"layout-hanging": {
+												"background": {
+													"token": "color.surface-alt"
+												},
+												"color": {
+													"token": "color.text"
+												}
+											}
+										}
+									}
+								],
+								"rules": {
+									"layout-hanging": {
+										"background": {
+											"token": "color.brand"
+										},
+										"color": {
+											"token": "color.on-brand"
+										}
+									}
+								}
+							}
+						]
+					}
+				]
+			}
+		],
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			],
+			"variables": {
+				"introShare": {
+					"css": "--hours-share",
+					"kind": "number",
+					"label": "Introduction width",
+					"description": "Columns out of twelve for the introduction beside the hours.",
+					"min": 4,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "More room for hours"
+						},
+						{
+							"value": 5,
+							"label": "Standard"
+						},
+						{
+							"value": 6,
+							"label": "Half each"
+						},
+						{
+							"value": 7,
+							"label": "Wide introduction"
+						}
+					]
+				}
+			}
+		},
+		"introColumn": {
+			"nodeId": "introColumn",
+			"label": "Intro column",
+			"styleControls": []
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"gap",
+				"maxWidth",
+				"paddingBlock"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Action",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"board": {
+			"nodeId": "board",
+			"label": "Hours column",
+			"styleControls": []
+		},
+		"sign": {
+			"nodeId": "sign",
+			"label": "Sign",
+			"styleControls": [
+				"radius",
+				"background",
+				"border",
+				"paddingInline",
+				"paddingBlock"
+			]
+		},
+		"signTitle": {
+			"nodeId": "signTitle",
+			"label": "Sign heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"paddingBlock"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Hours",
+			"styleControls": [
+				"rowGap",
+				"background"
+			],
+			"variables": {
+				"dayShare": {
+					"css": "--hours-day-share",
+					"kind": "number",
+					"label": "Day width (%)",
+					"description": "Space for the day when it fits beside the hours.",
+					"min": 30,
+					"max": 60,
+					"step": 1,
+					"default": 42,
+					"presets": [
+						{
+							"value": 30,
+							"label": "Short days"
+						},
+						{
+							"value": 42,
+							"label": "Standard"
+						},
+						{
+							"value": 50,
+							"label": "Half each"
+						},
+						{
+							"value": 60,
+							"label": "Long labels"
+						}
+					]
+				}
+			}
+		},
+		"row": {
+			"nodeId": "row",
+			"label": "Period",
+			"styleControls": [
+				"minHeight",
+				"paddingBlock",
+				"paddingInline",
+				"gap",
+				"background"
+			],
+			"list": "items"
+		},
+		"day": {
+			"nodeId": "day",
+			"label": "Day and marker",
+			"styleControls": [
+				"gap"
+			],
+			"list": "items"
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Day",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"today": {
+			"nodeId": "today",
+			"label": "Today marker",
+			"styleControls": [
+				"color",
+				"textStyle",
+				"background",
+				"radius"
+			]
+		},
+		"entry": {
+			"nodeId": "entry",
+			"label": "Hours and note",
+			"styleControls": [
+				"gap"
+			],
+			"list": "items"
+		},
+		"value": {
+			"nodeId": "value",
+			"label": "Hours",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"notice": {
+			"nodeId": "notice",
+			"label": "Exceptions or reminder",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"paddingBlock",
+				"paddingInline",
+				"background"
+			]
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Introduction and hours",
+			"part": "container",
+			"variable": "introShare",
+			"between": [
+				"introColumn",
+				"board"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Page"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "hanging",
+			"options": {
+				"hanging": {
+					"label": "Hanging sign"
+				},
+				"beside": {
+					"label": "Rows beside heading"
+				},
+				"stacked": {
+					"label": "Rows below heading"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "An office with split hours during term time",
+			"props": {
+				"eyebrow": "Spring term",
+				"heading": "When you can reach us",
+				"lead": "Call during office hours or leave a message.",
+				"notice": "During the school holidays, please email us first.",
+				"items": [
+					{
+						"id": "period-a",
+						"day": "Monday to Friday",
+						"hours": "9 am to noon\n1 pm to 5 pm",
+						"note": "",
+						"weekday": "none"
+					},
+					{
+						"id": "period-b",
+						"day": "Saturday",
+						"hours": "Morning only",
+						"note": "By appointment",
+						"weekday": "none"
+					},
+					{
+						"id": "period-c",
+						"day": "Sunday",
+						"hours": "Closed",
+						"note": "",
+						"weekday": "none"
+					}
+				],
+				"signTitle": "Office hours"
+			}
+		},
+		{
+			"description": "Weekly activities at a community hall",
+			"props": {
+				"heading": "When we meet",
+				"eyebrow": "Millbrook Community Hall",
+				"items": [
+					{
+						"id": "period-1",
+						"day": "Wednesday",
+						"hours": "12:00–14:00",
+						"note": "Shared lunch. Come at 10:00 to cook.",
+						"weekday": "wednesday"
+					},
+					{
+						"id": "period-2",
+						"day": "Thursday",
+						"hours": "18:00–20:30",
+						"note": "Repair workshop",
+						"weekday": "thursday"
+					},
+					{
+						"id": "period-3",
+						"day": "Saturday",
+						"hours": "10:00–13:00",
+						"note": "Community garden",
+						"weekday": "saturday"
+					}
+				]
+			}
+		}
+	]
+}

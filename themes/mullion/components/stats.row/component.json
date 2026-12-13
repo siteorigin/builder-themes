@@ -2,7 +2,7 @@
 	"componentId": "stats.row",
 	"contractVersion": 1,
 	"name": "Statistics",
-	"description": "Large figures, each with what it measures and an optional line saying when or how, under an optional heading, with an optional note on where the figures come from.",
+	"description": "Set out a commission in figures, with a unit, label and short explanation for each. Compare times and dimensions across the page or give each figure a ruled row.",
 	"category": "social-proof",
 	"tags": [
 		"stats",
@@ -17,12 +17,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
+			"maxLength": 80,
 			"default": "Terms",
 			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
+			"maxLength": 144,
 			"default": "What to expect",
 			"sampleDefault": true
 		},
@@ -61,6 +63,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
+			"maxLength": 440,
 			"default": "",
 			"multiline": true
 		},
@@ -72,54 +75,61 @@
 				"value": {
 					"type": "string",
 					"label": "Value",
+					"maxLength": 56,
 					"default": "1",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"description": "A single figure, range or short term."
 				},
 				"unit": {
 					"type": "string",
 					"label": "Unit",
-					"default": ""
+					"maxLength": 32,
+					"default": "",
+					"description": "A unit or short word, such as mm or weeks. Keep it separate from the value so it can sit in smaller type."
 				},
 				"label": {
 					"type": "string",
 					"label": "Label",
+					"maxLength": 150,
 					"default": "What this figure is",
 					"sampleDefault": true
 				},
 				"context": {
 					"type": "string",
 					"label": "Context",
-					"default": ""
+					"maxLength": 200,
+					"default": "",
+					"description": "Optional detail under the label, such as when the estimate starts."
 				}
 			},
 			"default": [
 				{
 					"id": "item-1",
-					"value": "2",
-					"unit": "weeks",
-					"label": "From first visit to a written proposal",
-					"context": "For a single project."
+					"value": "30",
+					"unit": "min",
+					"label": "First conversation",
+					"context": "By phone or in the studio."
 				},
 				{
 					"id": "item-2",
-					"value": "50",
-					"unit": "%",
-					"label": "Deposit to reserve a start date",
-					"context": "Refunded if we cannot begin."
+					"value": "5",
+					"unit": "days",
+					"label": "To send a proposal",
+					"context": "From our first conversation."
 				},
 				{
 					"id": "item-3",
-					"value": "5",
-					"unit": "days",
-					"label": "To reply to an enquiry",
-					"context": "Working days, Monday to Friday."
+					"value": "2",
+					"unit": "weeks",
+					"label": "To review the first drawings",
+					"context": "We collect your notes at one meeting."
 				},
 				{
 					"id": "item-4",
-					"value": "12",
-					"unit": "months",
-					"label": "Aftercare after handover",
-					"context": "Questions and small fixes included."
+					"value": "1",
+					"unit": "visit",
+					"label": "At handover",
+					"context": "We walk through the finished rooms with you."
 				}
 			],
 			"max": 8,
@@ -129,7 +139,8 @@
 		"note": {
 			"type": "string",
 			"label": "Source note",
-			"default": "Terms for a single project; larger commissions are quoted individually.",
+			"maxLength": 440,
+			"default": "These timings are for one project. We agree a schedule for larger commissions before work begins.",
 			"multiline": true,
 			"sampleDefault": true
 		}
@@ -182,7 +193,7 @@
 				{
 					"kind": "element",
 					"id": "grid",
-					"tag": "dl",
+					"tag": "ul",
 					"children": [
 						{
 							"kind": "repeat",
@@ -192,27 +203,12 @@
 								{
 									"kind": "element",
 									"id": "md-figure",
-									"tag": "div",
+									"tag": "li",
 									"children": [
 										{
 											"kind": "element",
-											"id": "label",
-											"tag": "dt",
-											"children": [
-												{
-													"kind": "text",
-													"id": "md-label",
-													"tag": "span",
-													"text": {
-														"$item": "label"
-													}
-												}
-											]
-										},
-										{
-											"kind": "element",
 											"id": "md-value-row",
-											"tag": "dd",
+											"tag": "p",
 											"children": [
 												{
 													"kind": "text",
@@ -233,9 +229,24 @@
 											]
 										},
 										{
+											"kind": "element",
+											"id": "label",
+											"tag": "p",
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-label",
+													"tag": "span",
+													"text": {
+														"$item": "label"
+													}
+												}
+											]
+										},
+										{
 											"kind": "text",
 											"id": "md-context",
-											"tag": "dd",
+											"tag": "p",
 											"text": {
 												"$item": "context"
 											}
@@ -296,6 +307,10 @@
 						{
 							"value": 5,
 							"label": "Figures a little wider"
+						},
+						{
+							"value": 6,
+							"label": "Equal columns"
 						}
 					]
 				}
@@ -306,6 +321,15 @@
 			"label": "Intro",
 			"styleControls": [
 				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
 			]
 		},
 		"heading": {
@@ -353,11 +377,50 @@
 				"rowGap",
 				"paddingInline"
 			],
-			"list": "items"
+			"list": "items",
+			"variables": {
+				"size": {
+					"css": "--stats-size",
+					"kind": "number",
+					"label": "Figure size",
+					"description": "Scale the value relative to the site’s statistic style. Long figures shrink to fit the column.",
+					"min": 1,
+					"max": 1.65,
+					"step": 0.05,
+					"default": 1.45,
+					"presets": [
+						{
+							"value": 1,
+							"label": "Small"
+						},
+						{
+							"value": 1.25,
+							"label": "Medium"
+						},
+						{
+							"value": 1.45,
+							"label": "Large"
+						},
+						{
+							"value": 1.65,
+							"label": "Largest"
+						}
+					]
+				}
+			}
 		},
 		"value": {
 			"nodeId": "value",
 			"label": "Value",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"unit": {
+			"nodeId": "unit",
+			"label": "Unit",
 			"styleControls": [
 				"textStyle",
 				"color"
@@ -378,6 +441,8 @@
 			"label": "Context",
 			"list": "items",
 			"styleControls": [
+				"textStyle",
+				"color",
 				"maxWidth"
 			]
 		},
@@ -412,7 +477,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -435,6 +500,9 @@
 				},
 				"split": {
 					"label": "Heading beside figures"
+				},
+				"rows": {
+					"label": "One per line"
 				}
 			}
 		}

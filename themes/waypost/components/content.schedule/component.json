@@ -2,7 +2,7 @@
 	"componentId": "content.schedule",
 	"contractVersion": 1,
 	"name": "Schedule",
-	"description": "A schedule on a time rail: each day is a heading in a start rail beside its rows, and each row has its time in tabular numerals, a title, optional details and the place at the end of the row. Use it for a weekend at a hotel, a tour day, an open viewing day, an event programme or opening hours.",
+	"description": "A programme of times, activities and meeting places. Group the rows by day, compare days in columns or use a compact agenda for an open house. Each title can link to a page with more details.",
 	"category": "content",
 	"tags": [
 		"schedule",
@@ -37,7 +37,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A weekend at Alder House",
+			"default": "A weekend by the river",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -77,7 +77,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "The shape of a typical Saturday and Sunday: guided, optional and unhurried. Times are illustrative.",
+			"default": "Join us for a river walk on Saturday or try the pottery wheel on Sunday. The rest of the weekend is yours.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -119,6 +119,15 @@
 					"label": "Place",
 					"default": "",
 					"description": "Where it happens, such as a room or a stage. Leave it empty to show none."
+				},
+				"link": {
+					"type": "link",
+					"label": "Activity link",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "An optional link from the activity title to a tour or more information."
 				}
 			},
 			"default": [
@@ -181,6 +190,27 @@
 				"target": ""
 			},
 			"group": "Action"
+		},
+		"compact": {
+			"type": "boolean",
+			"label": "Compact rows",
+			"default": false,
+			"description": "Use less space above and below each activity. The agenda starts compact.",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "agenda"
+					},
+					"value": true
+				}
+			]
+		},
+		"showPlaces": {
+			"type": "boolean",
+			"label": "Show meeting places",
+			"default": true,
+			"description": "Turn off for activities at one address. Each row keeps its place for later."
 		}
 	},
 	"copyFields": [
@@ -337,7 +367,7 @@
 					"css": "--schedule-day-split",
 					"kind": "number",
 					"label": "Day heading width",
-					"description": "How many of twelve columns each day heading takes beside its schedule, from desktop up.",
+					"description": "How many of twelve columns the day heading takes when it stands beside the times on desktop.",
 					"min": 3,
 					"max": 6,
 					"step": 1,
@@ -356,6 +386,30 @@
 							"label": "Equal"
 						}
 					]
+				},
+				"timeWidth": {
+					"css": "--schedule-time-width",
+					"kind": "number",
+					"label": "Time column width",
+					"description": "The space in rem for a time or time range. On narrow rows the time moves above the title.",
+					"min": 6,
+					"max": 14,
+					"step": 1,
+					"default": 9,
+					"presets": [
+						{
+							"label": "Short times",
+							"value": 6
+						},
+						{
+							"label": "Time ranges",
+							"value": 9
+						},
+						{
+							"label": "Long times",
+							"value": 14
+						}
+					]
 				}
 			}
 		},
@@ -364,6 +418,31 @@
 			"label": "Day group",
 			"styleControls": [
 				"rowGap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"details": {
+			"nodeId": "details",
+			"label": "Details",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"place": {
+			"nodeId": "place",
+			"label": "Meeting places",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		}
 	},
@@ -374,13 +453,29 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "rail",
+			"options": {
+				"rail": {
+					"label": "Day beside the times"
+				},
+				"agenda": {
+					"label": "Agenda with full-width rows"
+				},
+				"columns": {
+					"label": "Days side by side"
 				}
 			}
 		}
@@ -428,5 +523,255 @@
 				]
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"items.place": {
+			"has": [
+				"showPlaces"
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"schedule",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"schedule__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"schedule__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"schedule__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"color": {
+											"token": "color.brand"
+										},
+										"textStyle": "text.eyebrow"
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"schedule__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"schedule__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"color": {
+											"token": "color.muted"
+										},
+										"textStyle": "text.lead"
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"schedule__body"
+						],
+						"part": "days",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"schedule__day"
+								],
+								"part": "dayGroup",
+								"children": [
+									{
+										"tag": "h3",
+										"classes": [
+											"schedule__day-heading"
+										],
+										"part": "day",
+										"rules": {
+											"base": {
+												"textStyle": "text.h3"
+											}
+										},
+										"text": {
+											"field": "day",
+											"itemHeading": true
+										}
+									},
+									{
+										"tag": "ol",
+										"classes": [
+											"schedule__items"
+										],
+										"children": [
+											{
+												"tag": "li",
+												"classes": [
+													"schedule__item"
+												],
+												"part": "item",
+												"children": [
+													{
+														"tag": "p",
+														"classes": [
+															"schedule__time"
+														],
+														"part": "time",
+														"rules": {
+															"base": {
+																"color": {
+																	"token": "color.brand"
+																}
+															},
+															"tone-inverse": {
+																"color": {
+																	"token": "color.accent"
+																}
+															}
+														},
+														"text": {
+															"field": "time"
+														}
+													},
+													{
+														"tag": "p",
+														"classes": [
+															"schedule__title"
+														],
+														"part": "title",
+														"text": {
+															"field": "title"
+														}
+													},
+													{
+														"tag": "p",
+														"classes": [
+															"schedule__details"
+														],
+														"part": "details",
+														"rules": {
+															"base": {
+																"color": {
+																	"token": "color.muted"
+																},
+																"textStyle": "text.body"
+															},
+															"tone-inverse": {
+																"color": {
+																	"token": "color.on-inverse"
+																}
+															}
+														},
+														"text": {
+															"field": "details"
+														}
+													},
+													{
+														"tag": "p",
+														"classes": [
+															"schedule__place"
+														],
+														"part": "place",
+														"rules": {
+															"base": {
+																"color": {
+																	"token": "color.muted"
+																},
+																"textStyle": "text.eyebrow"
+															},
+															"tone-inverse": {
+																"color": {
+																	"token": "color.on-inverse"
+																}
+															}
+														},
+														"text": {
+															"field": "place"
+														}
+													}
+												]
+											}
+										]
+									}
+								],
+								"each": "items"
+							}
+						]
+					}
+				]
+			}
+		]
+	}
 }

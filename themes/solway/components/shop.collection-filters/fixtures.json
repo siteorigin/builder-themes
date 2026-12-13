@@ -8,5 +8,39 @@
 		"props": {
 			"showSort": false
 		}
+	},
+	"empty": {
+		"props": {
+			"showFilters": false,
+			"showSort": false
+		}
+	},
+	"rtl": {
+		"props": {},
+		"variants": {
+			"layout": "across"
+		},
+		"lang": "ar"
+	},
+	"stacked": {
+		"props": {},
+		"variants": {
+			"layout": "column"
+		}
+	},
+	"every-spacing": {
+		"props": {},
+		"overrides": {
+			"group": {
+				"base": {
+					"gap": "20px"
+				}
+			},
+			"filters": {
+				"base": {
+					"gap": "28px"
+				}
+			}
+		}
 	}
 }

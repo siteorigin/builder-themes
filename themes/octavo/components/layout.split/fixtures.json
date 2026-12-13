@@ -5,45 +5,92 @@
         {
           "kind": "text",
           "tag": "h2",
-          "text": "What the bus shelter taught the town"
+          "text": "The Sunday bus",
+          "styles": {
+            "base": {
+              "textStyle": "text.h2"
+            }
+          }
         },
         {
           "kind": "text",
           "tag": "p",
-          "text": "The shelter on Mill Road was built in a hurry, from a catalogue, with a bench that slopes forward and a panel for a timetable nobody updated. For eleven years it did very little. Then someone waiting for the 14 wrote the name of the street on the blank panel in chalk."
+          "text": "The shelter on Marsh Road came out of a catalogue. It had a sloping bench and a metal frame for a timetable. For the first eleven years, the frame stayed empty."
         },
         {
           "kind": "text",
           "tag": "p",
-          "text": "The shelter on Mill Road was built in a hurry, from a catalogue, with a bench that slopes forward and a panel for a timetable nobody updated. For eleven years it did very little. Then someone waiting for the 14 wrote the name of the street on the blank panel in chalk."
+          "text": "Then someone waiting for the 14 wrote the name of the street on the board in chalk. Under it, in a smaller hand, somebody else added the times of the first and last buses."
         },
         {
           "kind": "text",
           "tag": "p",
-          "text": "The shelter on Mill Road was built in a hurry, from a catalogue, with a bench that slopes forward and a panel for a timetable nobody updated. For eleven years it did very little. Then someone waiting for the 14 wrote the name of the street on the blank panel in chalk."
+          "text": "By the end of the week there were seven entries. A red line under the first time on Sunday warned passengers that the bus usually arrived five minutes early."
         },
         {
           "kind": "text",
           "tag": "p",
-          "text": "The shelter on Mill Road was built in a hurry, from a catalogue, with a bench that slopes forward and a panel for a timetable nobody updated. For eleven years it did very little. Then someone waiting for the 14 wrote the name of the street on the blank panel in chalk."
+          "text": "The council replaced the chalk with a printed sheet in September. It listed the stops in order and gave a telephone number for enquiries. It left out the red line."
         },
         {
           "kind": "text",
           "tag": "p",
-          "text": "The shelter on Mill Road was built in a hurry, from a catalogue, with a bench that slopes forward and a panel for a timetable nobody updated. For eleven years it did very little. Then someone waiting for the 14 wrote the name of the street on the blank panel in chalk."
+          "text": "On the first Sunday in October we sat there with a flask of tea. The road was quiet. A woman wheeled her shopping trolley through the gate opposite and joined us on the bench."
         },
         {
           "kind": "text",
           "tag": "p",
-          "text": "The shelter on Mill Road was built in a hurry, from a catalogue, with a bench that slopes forward and a panel for a timetable nobody updated. For eleven years it did very little. Then someone waiting for the 14 wrote the name of the street on the blank panel in chalk."
+          "text": "She was right about those five minutes. By the time we found our passes the driver was already opening the doors."
         }
       ],
       "secondary": [
         {
-          "component": "block.facts"
+          "component": "block.facts",
+          "props": {
+            "heading": "At the stop",
+            "items": [
+              {
+                "id": "fact-1",
+                "label": "Route",
+                "value": "14",
+                "link": {
+                  "type": "none",
+                  "target": ""
+                }
+              },
+              {
+                "id": "fact-2",
+                "label": "Street",
+                "value": "Marsh Road",
+                "link": {
+                  "type": "none",
+                  "target": ""
+                }
+              },
+              {
+                "id": "fact-3",
+                "label": "Direction",
+                "value": "City centre",
+                "link": {
+                  "type": "none",
+                  "target": ""
+                }
+              }
+            ]
+          }
         },
         {
-          "component": "block.callout"
+          "component": "block.callout",
+          "props": {
+            "eyebrow": "",
+            "heading": "A note on timetables",
+            "text": "These times come from a notebook kept at the stop. Follow the printed timetable for the current service.",
+            "actionLabel": "Find your bus",
+            "actionLink": {
+              "type": "url",
+              "target": "https://example.com/timetable"
+            }
+          }
         }
       ]
     },
@@ -65,45 +112,92 @@
         {
           "kind": "text",
           "tag": "h2",
-          "text": "What the bus shelter taught the town"
+          "text": "The Sunday bus",
+          "styles": {
+            "base": {
+              "textStyle": "text.h2"
+            }
+          }
         },
         {
           "kind": "text",
           "tag": "p",
-          "text": "The shelter on Mill Road was built in a hurry, from a catalogue, with a bench that slopes forward and a panel for a timetable nobody updated. For eleven years it did very little. Then someone waiting for the 14 wrote the name of the street on the blank panel in chalk."
+          "text": "The shelter on Marsh Road came out of a catalogue. It had a sloping bench and a metal frame for a timetable. For the first eleven years, the frame stayed empty."
         },
         {
           "kind": "text",
           "tag": "p",
-          "text": "The shelter on Mill Road was built in a hurry, from a catalogue, with a bench that slopes forward and a panel for a timetable nobody updated. For eleven years it did very little. Then someone waiting for the 14 wrote the name of the street on the blank panel in chalk."
+          "text": "Then someone waiting for the 14 wrote the name of the street on the board in chalk. Under it, in a smaller hand, somebody else added the times of the first and last buses."
         },
         {
           "kind": "text",
           "tag": "p",
-          "text": "The shelter on Mill Road was built in a hurry, from a catalogue, with a bench that slopes forward and a panel for a timetable nobody updated. For eleven years it did very little. Then someone waiting for the 14 wrote the name of the street on the blank panel in chalk."
+          "text": "By the end of the week there were seven entries. A red line under the first time on Sunday warned passengers that the bus usually arrived five minutes early."
         },
         {
           "kind": "text",
           "tag": "p",
-          "text": "The shelter on Mill Road was built in a hurry, from a catalogue, with a bench that slopes forward and a panel for a timetable nobody updated. For eleven years it did very little. Then someone waiting for the 14 wrote the name of the street on the blank panel in chalk."
+          "text": "The council replaced the chalk with a printed sheet in September. It listed the stops in order and gave a telephone number for enquiries. It left out the red line."
         },
         {
           "kind": "text",
           "tag": "p",
-          "text": "The shelter on Mill Road was built in a hurry, from a catalogue, with a bench that slopes forward and a panel for a timetable nobody updated. For eleven years it did very little. Then someone waiting for the 14 wrote the name of the street on the blank panel in chalk."
+          "text": "On the first Sunday in October we sat there with a flask of tea. The road was quiet. A woman wheeled her shopping trolley through the gate opposite and joined us on the bench."
         },
         {
           "kind": "text",
           "tag": "p",
-          "text": "The shelter on Mill Road was built in a hurry, from a catalogue, with a bench that slopes forward and a panel for a timetable nobody updated. For eleven years it did very little. Then someone waiting for the 14 wrote the name of the street on the blank panel in chalk."
+          "text": "She was right about those five minutes. By the time we found our passes the driver was already opening the doors."
         }
       ],
       "secondary": [
         {
-          "component": "block.facts"
+          "component": "block.facts",
+          "props": {
+            "heading": "At the stop",
+            "items": [
+              {
+                "id": "fact-1",
+                "label": "Route",
+                "value": "14",
+                "link": {
+                  "type": "none",
+                  "target": ""
+                }
+              },
+              {
+                "id": "fact-2",
+                "label": "Street",
+                "value": "Marsh Road",
+                "link": {
+                  "type": "none",
+                  "target": ""
+                }
+              },
+              {
+                "id": "fact-3",
+                "label": "Direction",
+                "value": "City centre",
+                "link": {
+                  "type": "none",
+                  "target": ""
+                }
+              }
+            ]
+          }
         },
         {
-          "component": "block.callout"
+          "component": "block.callout",
+          "props": {
+            "eyebrow": "",
+            "heading": "A note on timetables",
+            "text": "These times come from a notebook kept at the stop. Follow the printed timetable for the current service.",
+            "actionLabel": "Find your bus",
+            "actionLink": {
+              "type": "url",
+              "target": "https://example.com/timetable"
+            }
+          }
         }
       ]
     }
@@ -118,25 +212,72 @@
         {
           "kind": "text",
           "tag": "h2",
-          "text": "What the bus shelter taught the town"
+          "text": "The Sunday bus",
+          "styles": {
+            "base": {
+              "textStyle": "text.h2"
+            }
+          }
         },
         {
           "kind": "text",
           "tag": "p",
-          "text": "The shelter on Mill Road was built in a hurry, from a catalogue, with a bench that slopes forward and a panel for a timetable nobody updated. For eleven years it did very little. Then someone waiting for the 14 wrote the name of the street on the blank panel in chalk."
+          "text": "The shelter on Marsh Road came out of a catalogue. It had a sloping bench and a metal frame for a timetable. For the first eleven years, the frame stayed empty."
         },
         {
           "kind": "text",
           "tag": "p",
-          "text": "The shelter on Mill Road was built in a hurry, from a catalogue, with a bench that slopes forward and a panel for a timetable nobody updated. For eleven years it did very little. Then someone waiting for the 14 wrote the name of the street on the blank panel in chalk."
+          "text": "Then someone waiting for the 14 wrote the name of the street on the board in chalk. Under it, in a smaller hand, somebody else added the times of the first and last buses."
         }
       ],
       "secondary": [
         {
-          "component": "block.facts"
+          "component": "block.facts",
+          "props": {
+            "heading": "At the stop",
+            "items": [
+              {
+                "id": "fact-1",
+                "label": "Route",
+                "value": "14",
+                "link": {
+                  "type": "none",
+                  "target": ""
+                }
+              },
+              {
+                "id": "fact-2",
+                "label": "Street",
+                "value": "Marsh Road",
+                "link": {
+                  "type": "none",
+                  "target": ""
+                }
+              },
+              {
+                "id": "fact-3",
+                "label": "Direction",
+                "value": "City centre",
+                "link": {
+                  "type": "none",
+                  "target": ""
+                }
+              }
+            ]
+          }
         },
         {
-          "component": "block.callout"
+          "component": "block.callout",
+          "props": {
+            "eyebrow": "",
+            "heading": "A note on timetables",
+            "text": "These times come from a notebook kept at the stop. Follow the printed timetable for the current service.",
+            "actionLabel": "Find your bus",
+            "actionLink": {
+              "type": "url",
+              "target": "https://example.com/timetable"
+            }
+          }
         }
       ]
     },
@@ -154,12 +295,17 @@
         {
           "kind": "text",
           "tag": "h2",
-          "text": "What the bus shelter taught the town"
+          "text": "The Sunday bus",
+          "styles": {
+            "base": {
+              "textStyle": "text.h2"
+            }
+          }
         },
         {
           "kind": "text",
           "tag": "p",
-          "text": "The shelter on Mill Road was built in a hurry, from a catalogue, with a bench that slopes forward and a panel for a timetable nobody updated. For eleven years it did very little. Then someone waiting for the 14 wrote the name of the street on the blank panel in chalk."
+          "text": "The shelter on Marsh Road came out of a catalogue. It had a sloping bench and a metal frame for a timetable. For the first eleven years, the frame stayed empty."
         }
       ],
       "secondary": [
@@ -186,22 +332,40 @@
         {
           "kind": "text",
           "tag": "h2",
-          "text": "What the bus shelter taught the town"
+          "text": "The Sunday bus",
+          "styles": {
+            "base": {
+              "textStyle": "text.h2"
+            }
+          }
         },
         {
           "kind": "text",
           "tag": "p",
-          "text": "The shelter on Mill Road was built in a hurry, from a catalogue, with a bench that slopes forward and a panel for a timetable nobody updated. For eleven years it did very little. Then someone waiting for the 14 wrote the name of the street on the blank panel in chalk."
+          "text": "The shelter on Marsh Road came out of a catalogue. It had a sloping bench and a metal frame for a timetable. For the first eleven years, the frame stayed empty."
         },
         {
           "kind": "text",
           "tag": "p",
-          "text": "The shelter on Mill Road was built in a hurry, from a catalogue, with a bench that slopes forward and a panel for a timetable nobody updated. For eleven years it did very little. Then someone waiting for the 14 wrote the name of the street on the blank panel in chalk."
+          "text": "Then someone waiting for the 14 wrote the name of the street on the board in chalk. Under it, in a smaller hand, somebody else added the times of the first and last buses."
         }
       ],
       "secondary": [
         {
-          "component": "block.callout"
+          "component": "block.callout",
+          "props": {
+            "eyebrow": "",
+            "heading": "A note on timetables",
+            "text": "These times come from a notebook kept at the stop. Follow the printed timetable for the current service.",
+            "actionLabel": "Find your bus",
+            "actionLink": {
+              "type": "url",
+              "target": "https://example.com/timetable"
+            }
+          },
+          "variants": {
+            "tone": "inverse"
+          }
         }
       ]
     }
@@ -212,17 +376,541 @@
         {
           "kind": "text",
           "tag": "h2",
-          "text": "What the bus shelter taught the town"
+          "text": "The Sunday bus",
+          "styles": {
+            "base": {
+              "textStyle": "text.h2"
+            }
+          }
         },
         {
           "kind": "text",
           "tag": "p",
-          "text": "The shelter on Mill Road was built in a hurry, from a catalogue, with a bench that slopes forward and a panel for a timetable nobody updated. For eleven years it did very little. Then someone waiting for the 14 wrote the name of the street on the blank panel in chalk."
+          "text": "The shelter on Marsh Road came out of a catalogue. It had a sloping bench and a metal frame for a timetable. For the first eleven years, the frame stayed empty."
         },
         {
           "kind": "text",
           "tag": "p",
-          "text": "The shelter on Mill Road was built in a hurry, from a catalogue, with a bench that slopes forward and a panel for a timetable nobody updated. For eleven years it did very little. Then someone waiting for the 14 wrote the name of the street on the blank panel in chalk."
+          "text": "Then someone waiting for the 14 wrote the name of the street on the board in chalk. Under it, in a smaller hand, somebody else added the times of the first and last buses."
+        }
+      ]
+    }
+  },
+  "empty": {
+    "variants": {
+      "divider": "line",
+      "sticky": "pin-secondary",
+      "tone": "inverse"
+    },
+    "slots": {}
+  },
+  "empty-primary": {
+    "variants": {
+      "divider": "line",
+      "sticky": "pin-secondary",
+      "side": "end"
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:primaryShare": 7
+        }
+      }
+    },
+    "slots": {
+      "secondary": [
+        {
+          "component": "block.facts",
+          "props": {
+            "heading": "At the stop",
+            "items": [
+              {
+                "id": "fact-1",
+                "label": "Route",
+                "value": "14",
+                "link": {
+                  "type": "none",
+                  "target": ""
+                }
+              },
+              {
+                "id": "fact-2",
+                "label": "Street",
+                "value": "Marsh Road",
+                "link": {
+                  "type": "none",
+                  "target": ""
+                }
+              },
+              {
+                "id": "fact-3",
+                "label": "Direction",
+                "value": "City centre",
+                "link": {
+                  "type": "none",
+                  "target": ""
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "primary-only": {
+    "variants": {
+      "divider": "line",
+      "sticky": "pin-secondary",
+      "side": "end",
+      "tone": "muted"
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:primaryShare": 7
+        }
+      }
+    },
+    "slots": {
+      "primary": [
+        {
+          "kind": "text",
+          "tag": "h2",
+          "text": "The Sunday bus",
+          "styles": {
+            "base": {
+              "textStyle": "text.h2"
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "The shelter on Marsh Road came out of a catalogue. It had a sloping bench and a metal frame for a timetable. For the first eleven years, the frame stayed empty."
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "Then someone waiting for the 14 wrote the name of the street on the board in chalk. Under it, in a smaller hand, somebody else added the times of the first and last buses."
+        }
+      ]
+    }
+  },
+  "text-and-callout": {
+    "variants": {
+      "spacing": "compact"
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:primaryShare": 8
+        }
+      }
+    },
+    "slots": {
+      "primary": [
+        {
+          "kind": "text",
+          "tag": "h2",
+          "text": "The Sunday bus",
+          "styles": {
+            "base": {
+              "textStyle": "text.h2"
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "The shelter on Marsh Road came out of a catalogue. It had a sloping bench and a metal frame for a timetable. For the first eleven years, the frame stayed empty."
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "Then someone waiting for the 14 wrote the name of the street on the board in chalk. Under it, in a smaller hand, somebody else added the times of the first and last buses."
+        }
+      ],
+      "secondary": [
+        {
+          "component": "block.callout",
+          "props": {
+            "eyebrow": "",
+            "heading": "A note on timetables",
+            "text": "These times come from a notebook kept at the stop. Follow the printed timetable for the current service.",
+            "actionLabel": "Find your bus",
+            "actionLink": {
+              "type": "url",
+              "target": "https://example.com/timetable"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "long-copy": {
+    "variants": {
+      "divider": "line",
+      "sticky": "pin-secondary"
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:primaryShare": 8
+        }
+      }
+    },
+    "slots": {
+      "primary": [
+        {
+          "kind": "text",
+          "tag": "h2",
+          "text": "The Sunday bus",
+          "styles": {
+            "base": {
+              "textStyle": "text.h2"
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "The shelter on Marsh Road came out of a catalogue. It had a sloping bench and a metal frame for a timetable. For the first eleven years, the frame stayed empty."
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "Then someone waiting for the 14 wrote the name of the street on the board in chalk. Under it, in a smaller hand, somebody else added the times of the first and last buses."
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "By the end of the week there were seven entries. A red line under the first time on Sunday warned passengers that the bus usually arrived five minutes early."
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "The council replaced the chalk with a printed sheet in September. It listed the stops in order and gave a telephone number for enquiries. It left out the red line."
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "On the first Sunday in October we sat there with a flask of tea. The road was quiet. A woman wheeled her shopping trolley through the gate opposite and joined us on the bench."
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "She was right about those five minutes. By the time we found our passes the driver was already opening the doors."
+        },
+        {
+          "kind": "text",
+          "tag": "h3",
+          "text": "From the notebook",
+          "styles": {
+            "base": {
+              "textStyle": "text.h3"
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "One Sunday the board read “Llanfairpwllgwyngyllgogerychwyrndrobwllllantysiliogogogoch” from one side of the frame to the other. The woman with the shopping trolley had been away for the week."
+        }
+      ],
+      "secondary": [
+        {
+          "component": "block.facts",
+          "props": {
+            "heading": "At the stop",
+            "items": [
+              {
+                "id": "fact-1",
+                "label": "Route",
+                "value": "14",
+                "link": {
+                  "type": "none",
+                  "target": ""
+                }
+              },
+              {
+                "id": "fact-2",
+                "label": "Street",
+                "value": "Marsh Road",
+                "link": {
+                  "type": "none",
+                  "target": ""
+                }
+              },
+              {
+                "id": "fact-3",
+                "label": "Direction",
+                "value": "City centre",
+                "link": {
+                  "type": "none",
+                  "target": ""
+                }
+              }
+            ]
+          }
+        },
+        {
+          "component": "block.callout",
+          "props": {
+            "eyebrow": "",
+            "heading": "A note on timetables",
+            "text": "These times come from a notebook kept at the stop. Follow the printed timetable for the current service.",
+            "actionLabel": "Find your bus",
+            "actionLink": {
+              "type": "url",
+              "target": "https://example.com/timetable"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "narrow-aside": {
+    "variants": {
+      "divider": "line",
+      "sticky": "pin-secondary",
+      "spacing": "spacious"
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:primaryShare": 9
+        }
+      }
+    },
+    "slots": {
+      "primary": [
+        {
+          "kind": "text",
+          "tag": "h2",
+          "text": "The Sunday bus",
+          "styles": {
+            "base": {
+              "textStyle": "text.h2"
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "The shelter on Marsh Road came out of a catalogue. It had a sloping bench and a metal frame for a timetable. For the first eleven years, the frame stayed empty."
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "Then someone waiting for the 14 wrote the name of the street on the board in chalk. Under it, in a smaller hand, somebody else added the times of the first and last buses."
+        }
+      ],
+      "secondary": [
+        {
+          "component": "block.callout",
+          "props": {
+            "eyebrow": "",
+            "heading": "A note on timetables",
+            "text": "These times come from a notebook kept at the stop. Follow the printed timetable for the current service.",
+            "actionLabel": "Find your bus",
+            "actionLink": {
+              "type": "url",
+              "target": "https://example.com/timetable"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "narrow-story": {
+    "variants": {
+      "divider": "line",
+      "side": "end",
+      "spacing": "none"
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:primaryShare": 3
+        }
+      }
+    },
+    "slots": {
+      "primary": [
+        {
+          "component": "block.callout",
+          "props": {
+            "eyebrow": "",
+            "heading": "A note on timetables",
+            "text": "These times come from a notebook kept at the stop. Follow the printed timetable for the current service.",
+            "actionLabel": "Find your bus",
+            "actionLink": {
+              "type": "url",
+              "target": "https://example.com/timetable"
+            }
+          }
+        }
+      ],
+      "secondary": [
+        {
+          "kind": "text",
+          "tag": "h2",
+          "text": "The Sunday bus",
+          "styles": {
+            "base": {
+              "textStyle": "text.h2"
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "The shelter on Marsh Road came out of a catalogue. It had a sloping bench and a metal frame for a timetable. For the first eleven years, the frame stayed empty."
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "Then someone waiting for the 14 wrote the name of the street on the board in chalk. Under it, in a smaller hand, somebody else added the times of the first and last buses."
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "By the end of the week there were seven entries. A red line under the first time on Sunday warned passengers that the bus usually arrived five minutes early."
+        }
+      ]
+    }
+  },
+  "narrow-placement": {
+    "variants": {
+      "divider": "line",
+      "sticky": "pin-secondary"
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "maxWidth": "440px"
+        }
+      }
+    },
+    "slots": {
+      "primary": [
+        {
+          "kind": "text",
+          "tag": "h2",
+          "text": "The Sunday bus",
+          "styles": {
+            "base": {
+              "textStyle": "text.h2"
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "The shelter on Marsh Road came out of a catalogue. It had a sloping bench and a metal frame for a timetable. For the first eleven years, the frame stayed empty."
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "Then someone waiting for the 14 wrote the name of the street on the board in chalk. Under it, in a smaller hand, somebody else added the times of the first and last buses."
+        }
+      ],
+      "secondary": [
+        {
+          "component": "block.callout",
+          "props": {
+            "eyebrow": "",
+            "heading": "A note on timetables",
+            "text": "These times come from a notebook kept at the stop. Follow the printed timetable for the current service.",
+            "actionLabel": "Find your bus",
+            "actionLink": {
+              "type": "url",
+              "target": "https://example.com/timetable"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "rtl": {
+    "lang": "ar",
+    "variants": {
+      "divider": "line",
+      "sticky": "pin-secondary",
+      "side": "end"
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:primaryShare": 7
+        }
+      }
+    },
+    "slots": {
+      "primary": [
+        {
+          "kind": "text",
+          "tag": "h2",
+          "text": "حافلة يوم الأحد",
+          "styles": {
+            "base": {
+              "textStyle": "text.h2"
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "كتب أحد الركاب اسم الشارع بالطبشور على اللوحة. وفي الصباح التالي كتب شخص آخر موعد الحافلة الأولى والأخيرة."
+        }
+      ],
+      "secondary": [
+        {
+          "component": "block.callout",
+          "props": {
+            "eyebrow": "",
+            "heading": "ملاحظة على الهامش",
+            "text": "تتغير المواعيد أيام العطل. تحقّق من الجدول قبل المغادرة.",
+            "actionLabel": "عرض الجدول",
+            "actionLink": {
+              "type": "url",
+              "target": "https://example.com/times"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "single-block": {
+    "variants": {
+      "divider": "line",
+      "sticky": "pin-secondary",
+      "spacing": "compact"
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:primaryShare": 7
+        }
+      }
+    },
+    "slots": {
+      "primary": [
+        {
+          "component": "block.callout",
+          "props": {
+            "eyebrow": "",
+            "heading": "A note on timetables",
+            "text": "These times come from a notebook kept at the stop. Follow the printed timetable for the current service.",
+            "actionLabel": "Find your bus",
+            "actionLink": {
+              "type": "url",
+              "target": "https://example.com/timetable"
+            }
+          },
+          "variants": {
+            "tone": "muted"
+          }
         }
       ]
     }

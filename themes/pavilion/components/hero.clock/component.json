@@ -21,7 +21,8 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
@@ -69,7 +70,15 @@
 			"default": "One Saturday morning a month, 09:30 to 13:30",
 			"group": "Text",
 			"sampleDefault": true,
-			"description": "Written out, with a start and an end such as 09:30 to 13:30 or 9:30 am to 1:30 pm. The clock shades the hours between them; without both, or past twelve hours, there is no clock."
+			"description": "Give a start and an end, such as 09:30 to 13:30 or 9:30 am to 1:30 pm. The clock can show a single shift up to twelve hours long. The words stay visible even without a clock.",
+			"maxLength": 120
+		},
+		"showClock": {
+			"type": "boolean",
+			"label": "Draw the clock",
+			"default": true,
+			"description": "The hands and shaded hours come from the time range. Turn this off for a list of shifts or a flexible start.",
+			"group": "Text"
 		},
 		"lead": {
 			"type": "string",
@@ -82,7 +91,9 @@
 			"type": "string",
 			"label": "Button label",
 			"default": "",
-			"group": "Action"
+			"group": "Action",
+			"description": "Pair this with a link to show the button.",
+			"maxLength": 72
 		},
 		"actionLink": {
 			"type": "link",
@@ -101,6 +112,18 @@
 		"lead",
 		"actionLabel"
 	],
+	"shownWhen": {
+		"actionLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"words",
+					"action"
+				]
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -322,7 +345,7 @@
 	],
 	"variantAxes": {
 		"tone": {
-			"label": "Ground",
+			"label": "Tone",
 			"prop": "variant_tone",
 			"default": "opening",
 			"options": {
@@ -330,10 +353,28 @@
 					"label": "Page opening"
 				},
 				"page": {
-					"label": "Page background"
+					"label": "Page"
+				},
+				"muted": {
+					"label": "Soft background"
 				}
 			}
 		}
 	},
-	"examples": []
+	"examples": [
+		{
+			"description": "A volunteer shift with an email enquiry",
+			"props": {
+				"heading": "Garden day host",
+				"eyebrow": "Saturday mornings",
+				"hours": "Once a month, 09:30 to 13:30",
+				"lead": "Open the shed, lay out the tools and welcome new gardeners.",
+				"actionLabel": "Ask about hosting",
+				"actionLink": {
+					"type": "email",
+					"target": "hello@openhands.example"
+				}
+			}
+		}
+	]
 }

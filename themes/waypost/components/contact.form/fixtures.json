@@ -1792,5 +1792,808 @@
 				}
 			}
 		}
+	},
+	"key-one-field": {
+		"props": {
+			"heading": "Ask about the tour",
+			"fields": [
+				{
+					"id": "f1",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample",
+			"nextHeading": "After you write",
+			"routesHeading": "Other ways to reach us",
+			"routes": [
+				{
+					"id": "r1",
+					"icon": "phone",
+					"label": "Phone, 8am to 8pm",
+					"value": "+44 1632 960120",
+					"link": {
+						"type": "tel",
+						"target": "+441632960120"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "key",
+			"tone": "inverse"
+		}
+	},
+	"sheet-one-field": {
+		"props": {
+			"heading": "Ask about the tour",
+			"fields": [
+				{
+					"id": "f1",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample",
+			"nextHeading": "After you write",
+			"routesHeading": "Other ways to reach us",
+			"next": [
+				{
+					"id": "n1",
+					"title": "We reply",
+					"text": "Within a day, with what is free and the rate."
+				}
+			]
+		},
+		"variants": {
+			"layout": "sheet",
+			"tone": "inverse"
+		}
+	},
+	"panel-one-field": {
+		"props": {
+			"heading": "Ask about the tour",
+			"fields": [
+				{
+					"id": "f1",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample",
+			"nextHeading": "After you write",
+			"routesHeading": "Other ways to reach us",
+			"routes": [
+				{
+					"id": "r1",
+					"icon": "phone",
+					"label": "Phone, 8am to 8pm",
+					"value": "+44 1632 960120",
+					"link": {
+						"type": "tel",
+						"target": "+441632960120"
+					}
+				},
+				{
+					"id": "r2",
+					"icon": "mail",
+					"label": "Email, answered within a day",
+					"value": "stay@alderhouse.example",
+					"link": {
+						"type": "email",
+						"target": "stay@alderhouse.example"
+					}
+				},
+				{
+					"id": "r3",
+					"icon": "map-pin",
+					"label": "Address",
+					"value": "Alder House, River Lane, The Valley",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "r4",
+					"label": "Open",
+					"value": "Daily from nine until five.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"next": [
+				{
+					"id": "n1",
+					"title": "We reply",
+					"text": "Within a day, with what is free and the rate."
+				},
+				{
+					"id": "n2",
+					"title": "You decide",
+					"text": "Nothing is held until we agree the details."
+				},
+				{
+					"id": "n3",
+					"title": "We confirm",
+					"text": "In writing, with arrival times."
+				},
+				{
+					"id": "n4",
+					"title": "On the day",
+					"text": "Tell us if your train is delayed."
+				}
+			]
+		},
+		"variants": {
+			"layout": "panel",
+			"tone": "inverse"
+		}
+	},
+	"direct-one-field": {
+		"props": {
+			"heading": "",
+			"fields": [
+				{
+					"id": "f1",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample",
+			"nextHeading": "After you write",
+			"routesHeading": "Other ways to reach us",
+			"next": [
+				{
+					"id": "n1",
+					"title": "We reply",
+					"text": "Within a day, with what is free and the rate."
+				},
+				{
+					"id": "n2",
+					"title": "You decide",
+					"text": "Nothing is held until we agree the details."
+				},
+				{
+					"id": "n3",
+					"title": "We confirm",
+					"text": "In writing, with arrival times."
+				},
+				{
+					"id": "n4",
+					"title": "On the day",
+					"text": "Tell us if your train is delayed."
+				}
+			],
+			"lead": "",
+			"eyebrow": "",
+			"formLabel": "Tour enquiry"
+		},
+		"variants": {
+			"layout": "direct",
+			"tone": "inverse"
+		}
+	},
+	"key-steps": {
+		"props": {
+			"heading": "Ask about the tour",
+			"fields": [
+				{
+					"id": "f1",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample",
+			"nextHeading": "After you write",
+			"routesHeading": "Other ways to reach us",
+			"next": [
+				{
+					"id": "n1",
+					"title": "We reply",
+					"text": "Within a day, with what is free and the rate."
+				},
+				{
+					"id": "n2",
+					"title": "You decide",
+					"text": "Nothing is held until we agree the details."
+				},
+				{
+					"id": "n3",
+					"title": "We confirm",
+					"text": "In writing, with arrival times."
+				},
+				{
+					"id": "n4",
+					"title": "On the day",
+					"text": "Tell us if your train is delayed."
+				}
+			]
+		},
+		"variants": {
+			"layout": "key"
+		}
+	},
+	"direct-contacts": {
+		"props": {
+			"heading": "Ask about the tour",
+			"fields": [],
+			"endpoint": "https://forms.example.com/f/sample",
+			"nextHeading": "After you write",
+			"routesHeading": "Other ways to reach us",
+			"routes": [
+				{
+					"id": "r1",
+					"icon": "phone",
+					"label": "Phone, 8am to 8pm",
+					"value": "+44 1632 960120",
+					"link": {
+						"type": "tel",
+						"target": "+441632960120"
+					}
+				},
+				{
+					"id": "r2",
+					"icon": "mail",
+					"label": "Email, answered within a day",
+					"value": "stay@alderhouse.example",
+					"link": {
+						"type": "email",
+						"target": "stay@alderhouse.example"
+					}
+				},
+				{
+					"id": "r3",
+					"icon": "map-pin",
+					"label": "Address",
+					"value": "Alder House, River Lane, The Valley",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "r4",
+					"label": "Open",
+					"value": "Daily from nine until five.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "direct"
+		}
+	},
+	"sheet-routes": {
+		"props": {
+			"heading": "Ask about the tour",
+			"fields": [
+				{
+					"id": "f1",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample",
+			"nextHeading": "After you write",
+			"routesHeading": "Other ways to reach us",
+			"routes": [
+				{
+					"id": "r1",
+					"icon": "phone",
+					"label": "Phone, 8am to 8pm",
+					"value": "+44 1632 960120",
+					"link": {
+						"type": "tel",
+						"target": "+441632960120"
+					}
+				},
+				{
+					"id": "r2",
+					"icon": "mail",
+					"label": "Email, answered within a day",
+					"value": "stay@alderhouse.example",
+					"link": {
+						"type": "email",
+						"target": "stay@alderhouse.example"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "sheet"
+		}
+	},
+	"direct-blank-row": {
+		"props": {
+			"heading": "Ask about the tour",
+			"fields": [
+				{
+					"id": "f1",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				}
+			],
+			"endpoint": "",
+			"nextHeading": "After you write",
+			"routesHeading": "Other ways to reach us",
+			"routes": [
+				{
+					"id": "r1",
+					"label": "",
+					"value": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				},
+				{
+					"id": "r2",
+					"label": "Ring reception",
+					"value": "",
+					"link": {
+						"type": "tel",
+						"target": "+441632960063"
+					}
+				}
+			],
+			"next": [
+				{
+					"id": "n1",
+					"title": "",
+					"text": ""
+				},
+				{
+					"id": "n2",
+					"title": "",
+					"text": "We will telephone you."
+				}
+			]
+		},
+		"variants": {
+			"layout": "direct"
+		}
+	},
+	"bare": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"fields": []
+		}
+	},
+	"no-pair": {
+		"props": {
+			"pairFields": false,
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{
+					"id": "f1",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "f2",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "f3",
+					"label": "Arrival",
+					"name": "arrival",
+					"type": "date",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "f4",
+					"label": "Departure",
+					"name": "departure",
+					"type": "date",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "f5",
+					"label": "Guests",
+					"name": "guests",
+					"type": "select",
+					"required": false,
+					"placeholder": "Number of guests",
+					"options": [
+						{
+							"id": "c1",
+							"label": "1",
+							"value": "1"
+						},
+						{
+							"id": "c2",
+							"label": "2",
+							"value": "2"
+						},
+						{
+							"id": "c3",
+							"label": "3 or 4",
+							"value": "3-4"
+						}
+					]
+				},
+				{
+					"id": "f6",
+					"label": "Room preference",
+					"name": "room",
+					"type": "choice",
+					"required": false,
+					"options": [
+						{
+							"id": "r1",
+							"label": "Garden room",
+							"value": "garden"
+						},
+						{
+							"id": "r2",
+							"label": "Loft",
+							"value": "loft"
+						},
+						{
+							"id": "r3",
+							"label": "No preference",
+							"value": "any"
+						}
+					]
+				},
+				{
+					"id": "f7",
+					"label": "Anything we should know",
+					"name": "notes",
+					"type": "textarea",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"id": "f8",
+					"label": "Please reply by telephone",
+					"name": "call",
+					"type": "checkbox",
+					"required": false
+				}
+			],
+			"optionalLabel": "",
+			"privacyNotice": []
+		},
+		"variants": {
+			"layout": "desk"
+		}
+	},
+	"all-fields": {
+		"props": {
+			"fields": [
+				{
+					"id": "f1",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "f2",
+					"label": "Your name",
+					"name": "name",
+					"type": "text",
+					"placeholder": "",
+					"required": false
+				},
+				{
+					"id": "f3",
+					"label": "Telephone",
+					"name": "number",
+					"type": "tel",
+					"placeholder": "",
+					"required": false
+				},
+				{
+					"id": "f4",
+					"label": "Group size",
+					"name": "party",
+					"type": "number",
+					"placeholder": "",
+					"required": false
+				},
+				{
+					"id": "f5",
+					"label": "Date",
+					"name": "date",
+					"type": "date",
+					"placeholder": "",
+					"required": false
+				},
+				{
+					"id": "f6",
+					"label": "From",
+					"name": "time",
+					"type": "time",
+					"placeholder": "",
+					"required": false
+				},
+				{
+					"id": "f7",
+					"label": "Time of day",
+					"name": "day",
+					"type": "choice",
+					"placeholder": "",
+					"required": false,
+					"options": [
+						{
+							"id": "a",
+							"label": "Morning"
+						},
+						{
+							"id": "b",
+							"label": "Afternoon"
+						}
+					]
+				},
+				{
+					"id": "f8",
+					"label": "When can we call?",
+					"name": "times",
+					"type": "checkboxes",
+					"placeholder": "",
+					"required": false,
+					"options": [
+						{
+							"id": "a",
+							"label": "Morning"
+						},
+						{
+							"id": "b",
+							"label": "Afternoon"
+						}
+					]
+				},
+				{
+					"id": "f9",
+					"label": "Alternative time",
+					"name": "other",
+					"type": "select",
+					"placeholder": "",
+					"required": false,
+					"options": [
+						{
+							"id": "a",
+							"label": "Morning"
+						},
+						{
+							"id": "b",
+							"label": "Afternoon"
+						}
+					]
+				},
+				{
+					"id": "f10",
+					"label": "Your itinerary",
+					"name": "plan",
+					"type": "file",
+					"placeholder": "",
+					"required": false
+				},
+				{
+					"id": "f11",
+					"label": "Please send me the monthly letter",
+					"name": "subscribe",
+					"type": "checkbox",
+					"placeholder": "",
+					"required": false
+				},
+				{
+					"id": "f12",
+					"label": "Your question",
+					"name": "message",
+					"type": "textarea",
+					"placeholder": "",
+					"required": false
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"netlify": {
+		"props": {
+			"provider": "netlify",
+			"formName": "waiting-list",
+			"fields": [
+				{
+					"id": "f1",
+					"label": "",
+					"name": "",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				}
+			],
+			"submitLabel": "   ",
+			"privacyNotice": []
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"web3forms": {
+		"props": {
+			"provider": "web3forms",
+			"accessKey": "",
+			"fields": [
+				{
+					"id": "f1",
+					"label": "",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				}
+			]
+		}
+	},
+	"one-email-rtl": {
+		"props": {
+			"fields": [
+				{
+					"id": "f1",
+					"label": "البريد الإلكتروني",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				}
+			],
+			"heading": "أخبار من الدار",
+			"eyebrow": "",
+			"lead": "رسالة شهرية عن الحديقة والمطبخ.",
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "نستخدم عنوان بريدك الإلكتروني لإرسال الرسالة."
+						}
+					]
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample",
+			"submitLabel": "اشترك"
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"lang": "ar"
+	},
+	"summer-only": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{
+					"id": "field-1",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "field-2",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "name@example.com"
+				},
+				{
+					"id": "field-3",
+					"label": "Phone",
+					"name": "phone",
+					"type": "tel",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"id": "field-4",
+					"label": "Website",
+					"name": "website",
+					"type": "url",
+					"required": false,
+					"placeholder": "https://"
+				},
+				{
+					"id": "field-5",
+					"label": "A number",
+					"name": "number",
+					"type": "number",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"id": "field-6",
+					"label": "First night",
+					"name": "date",
+					"type": "date",
+					"required": false,
+					"placeholder": "",
+					"minDate": "2028-05-01",
+					"maxDate": "2028-09-30"
+				},
+				{
+					"id": "field-7",
+					"label": "A time",
+					"name": "time",
+					"type": "time",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"id": "field-8",
+					"label": "Message",
+					"name": "message",
+					"type": "textarea",
+					"required": true,
+					"placeholder": "A placeholder in the long text field"
+				},
+				{
+					"id": "context",
+					"type": "hidden",
+					"label": "Enquiry type",
+					"name": "interest",
+					"value": "summer"
+				}
+			],
+			"heading": "Ask about summer dates",
+			"next": [],
+			"routes": [],
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We use these details to reply about your stay."
+						}
+					]
+				}
+			]
+		}
 	}
 }

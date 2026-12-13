@@ -18,7 +18,8 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
@@ -61,7 +62,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Each one says what happens, who it is for and how to join.",
+			"default": "Join us for a meal, meet a weekly group or give a few hours to help at Millbrook Community Hall.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -87,20 +88,22 @@
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "Service",
+					"default": "A place at the Wednesday table",
 					"sampleDefault": true
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
-					"default": "Describe what this service includes and who it is for.",
+					"default": "Join us for a bowl of soup and a loaf to share. We start chopping vegetables at ten if you’d like to cook.",
 					"multiline": true,
 					"sampleDefault": true
 				},
 				"linkLabel": {
 					"type": "string",
 					"label": "Link label",
-					"default": ""
+					"default": "",
+					"description": "Name the destination. Add the label and link together.",
+					"maxLength": 72
 				},
 				"link": {
 					"type": "link",
@@ -195,7 +198,7 @@
 						"alt": ""
 					},
 					"title": "Ways to give",
-					"description": "Give money, time or things we can use, directly and with a clear explanation of what happens to it.",
+					"description": "Our kitchen needs fresh vegetables and our garden needs tools. Ask which donations would help this week.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -217,6 +220,19 @@
 		"items.description",
 		"items.linkLabel"
 	],
+	"shownWhen": {
+		"items.linkLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"grid",
+					"card",
+					"cardLink"
+				]
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -358,6 +374,14 @@
 				"gap"
 			]
 		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -429,7 +453,12 @@
 			"nodeId": "cardImage",
 			"label": "Cell picture",
 			"styleControls": [
-				"height"
+				"height",
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			],
 			"list": "items"
 		},
@@ -474,7 +503,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -531,5 +560,8 @@
 				]
 			}
 		}
+	],
+	"clippedPictures": [
+		"cardImage"
 	]
 }

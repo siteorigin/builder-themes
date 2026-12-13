@@ -17,15 +17,16 @@
 	"with-picture": {
 		"props": {
 			"image": {
-				"assetId": "@media:physio-treatment",
-				"alt": ""
+				"assetId": "@media:dental-surgery",
+				"alt": "A pale green dental chair beside a large window"
 			},
-			"title": "Treatment rooms",
+			"title": "Our treatment rooms",
 			"linkLabel": "See the rooms",
 			"link": {
 				"type": "url",
 				"target": "https://example.com/rooms"
-			}
+			},
+			"description": "The treatment rooms are all on the ground floor."
 		}
 	},
 	"soft": {
@@ -67,10 +68,163 @@
 	},
 	"empty": {
 		"props": {
-			"icon": "",
+			"icon": "accessibility",
 			"title": "",
 			"badge": "",
-			"description": ""
+			"description": "",
+			"showIcon": false
 		}
+	},
+	"badge-and-picture": {
+		"props": {
+			"image": {
+				"assetId": "@media:dental-surgery",
+				"alt": "A pale green dental chair beside a large window"
+			},
+			"title": "Our treatment rooms",
+			"linkLabel": "See the rooms",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"description": "The treatment rooms are all on the ground floor.",
+			"badge": "Ground floor"
+		}
+	},
+	"framed": {
+		"props": {
+			"image": {
+				"assetId": "@media:dental-surgery",
+				"alt": "A pale green dental chair beside a large window"
+			},
+			"title": "Our treatment rooms",
+			"linkLabel": "See the rooms",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"description": "The treatment rooms are all on the ground floor.",
+			"badge": "Ground floor"
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"maxWidth": "25rem",
+					"paddingInline": "12px",
+					"paddingBlock": "12px"
+				}
+			}
+		}
+	},
+	"whole": {
+		"props": {
+			"image": {
+				"assetId": "@media:dental-surgery",
+				"alt": "A pale green dental chair beside a large window"
+			},
+			"title": "Our treatment rooms",
+			"linkLabel": "See the rooms",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"description": "The treatment rooms are all on the ground floor.",
+			"badge": "Ground floor"
+		},
+		"variants": {
+			"tone": "muted",
+			"picture": "whole"
+		},
+		"overrides": {
+			"image": {
+				"base": {
+					"aspectRatio": "1 / 1"
+				}
+			}
+		}
+	},
+	"zoom": {
+		"props": {
+			"image": {
+				"assetId": "@media:dental-surgery",
+				"alt": "A pale green dental chair beside a large window"
+			},
+			"title": "Our treatment rooms",
+			"linkLabel": "See the rooms",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"description": "The treatment rooms are all on the ground floor.",
+			"badge": "Ground floor"
+		},
+		"overrides": {
+			"image": {
+				"base": {
+					"scale": 1.15
+				}
+			}
+		}
+	},
+	"long-badge": {
+		"props": {
+			"image": {
+				"assetId": "@media:dental-surgery",
+				"alt": "A pale green dental chair beside a large window"
+			},
+			"title": "Our treatment rooms",
+			"linkLabel": "See the rooms",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"description": "The treatment rooms are all on the ground floor.",
+			"badge": "A quieter appointment on the ground floor by the side entrance"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"maxWidth": "16rem"
+				}
+			}
+		}
+	},
+	"cleared": {
+		"props": {
+			"title": "",
+			"description": "",
+			"linkLabel": "Read about our rooms"
+		}
+	},
+	"no-image-or-icon": {
+		"props": {
+			"icon": "accessibility",
+			"showIcon": false
+		}
+	},
+	"rtl-card": {
+		"props": {
+			"icon": "accessibility",
+			"title": "مدخل بلا درج",
+			"description": "المدخل وغرف العلاج في الطابق الأرضي مع منحدر من الشارع.",
+			"linkLabel": "اعرف المزيد",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/access"
+			},
+			"image": {
+				"assetId": "@media:dental-surgery",
+				"alt": "A pale green dental chair beside a large window"
+			},
+			"badge": "الطابق الأرضي"
+		},
+		"variants": {
+			"tone": "inverse",
+			"picture": "whole"
+		},
+		"lang": "ar"
 	}
 }

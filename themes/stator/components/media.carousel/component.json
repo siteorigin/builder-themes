@@ -2,7 +2,7 @@
 	"componentId": "media.carousel",
 	"contractVersion": 1,
 	"name": "Carousel",
-	"description": "Images with optional captions in a row that scrolls sideways a slide at a time, by swiping or with Previous and Next buttons. Each slide can link to a page, such as a case study. Shows one, two or three slides at once on a desktop. Use for a portfolio, a product tour or the photos of one project.",
+	"description": "A row of screens or photos with optional captions and links. Visitors can swipe, use the arrow keys or step through one slide at a time with the controls.",
 	"category": "media",
 	"tags": [
 		"carousel",
@@ -98,6 +98,87 @@
 			"default": [],
 			"max": 24,
 			"titleField": "caption"
+		},
+		"pictureShape": {
+			"type": "enum",
+			"label": "Picture shape",
+			"default": "landscape",
+			"group": "Pictures",
+			"options": [
+				{
+					"value": "landscape",
+					"label": "Landscape (3:2)"
+				},
+				{
+					"value": "wide",
+					"label": "Wide (16:9)"
+				},
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "screen",
+					"label": "Phone screen (9:16)"
+				}
+			],
+			"description": "Phone screens always show the entire picture."
+		},
+		"pictureFit": {
+			"type": "enum",
+			"default": "cover",
+			"label": "Picture fit",
+			"options": [
+				{
+					"value": "cover",
+					"label": "Fill the frame"
+				},
+				{
+					"value": "contain",
+					"label": "Show the whole picture"
+				}
+			],
+			"description": "Fit each picture inside the same frame. Use the whole picture for screenshots or diagrams.",
+			"group": "Pictures",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "pictureShape",
+						"equals": "screen"
+					}
+				}
+			],
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "one-column"
+					},
+					"value": "contain"
+				}
+			]
+		},
+		"showCaptions": {
+			"type": "boolean",
+			"label": "Show captions",
+			"default": true,
+			"group": "Captions"
+		},
+		"numberCaptions": {
+			"type": "boolean",
+			"label": "Number the captions",
+			"default": false,
+			"group": "Captions",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showCaptions",
+						"equals": true
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -168,11 +249,17 @@
 													"tag": "figcaption",
 													"text": {
 														"$item": "caption"
+													},
+													"when": {
+														"$prop": "showCaptions"
 													}
 												}
 											]
 										}
-									]
+									],
+									"when": {
+										"$item": "image"
+									}
 								}
 							]
 						}
@@ -197,7 +284,33 @@
 			"styleControls": [
 				"maxWidth",
 				"gap"
-			]
+			],
+			"variables": {
+				"pictureHeight": {
+					"css": "--slide-height",
+					"label": "Maximum picture height",
+					"kind": "number",
+					"description": "Limit tall pictures in all slides to the same height, in rem. Use Show the whole picture to keep every detail visible.",
+					"min": 16,
+					"max": 56,
+					"step": 1,
+					"default": 36,
+					"presets": [
+						{
+							"label": "Short",
+							"value": 24
+						},
+						{
+							"label": "Standard",
+							"value": 36
+						},
+						{
+							"label": "Tall",
+							"value": 48
+						}
+					]
+				}
+			}
 		},
 		"intro": {
 			"nodeId": "intro",
@@ -205,6 +318,14 @@
 			"styleControls": [
 				"maxWidth",
 				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		},
 		"heading": {
@@ -229,9 +350,6 @@
 			"nodeId": "slide",
 			"label": "Slide",
 			"styleControls": [
-				"background",
-				"border",
-				"radius",
 				"shadow",
 				"paddingBlock",
 				"paddingInline",
@@ -241,7 +359,18 @@
 				"transition",
 				"transitionDuration",
 				"transitionEasing"
-			]
+			],
+			"list": "slides"
+		},
+		"figure": {
+			"nodeId": "figure",
+			"label": "Frame",
+			"styleControls": [
+				"border",
+				"radius",
+				"background"
+			],
+			"list": "slides"
 		},
 		"image": {
 			"nodeId": "image",
@@ -264,7 +393,8 @@
 				"color",
 				"paddingBlock",
 				"paddingInline"
-			]
+			],
+			"list": "slides"
 		}
 	},
 	"variantAxes": {
@@ -300,5 +430,8 @@
 				}
 			}
 		}
-	}
+	},
+	"clippedPictures": [
+		"image"
+	]
 }

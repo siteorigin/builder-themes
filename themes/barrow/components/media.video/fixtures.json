@@ -4,7 +4,26 @@
 			"eyebrow": "Short label",
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
 			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-			"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it"
+			"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"poster": {
+				"assetId": "@media:alder-mend",
+				"alt": "",
+				"decorative": true
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Thread a needle and double the thread. Begin from inside the shirt. Sew through the four holes in pairs. Wind the thread around the stem, then tie it off on the inside."
+						}
+					]
+				}
+			],
+			"transcriptLabel": "Allstepsandthecompleteequipmentlistfromtheworkshop"
 		}
 	},
 	"video-file": {
@@ -66,6 +85,230 @@
 					"aspectRatio": "21/9"
 				}
 			}
+		}
+	},
+	"shirt-care": {
+		"props": {
+			"heading": "Sew on a button",
+			"eyebrow": "Field shirt · Care",
+			"lead": "Before you begin, check which way the stitches run on your other buttons.",
+			"linkLabel": "Shop shirts",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/shirts"
+			},
+			"title": "Replacing a shirt button",
+			"poster": {
+				"assetId": "@media:alder-mend",
+				"alt": "",
+				"decorative": true
+			},
+			"caption": "The spare button lives in the side seam.",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Thread a needle and double the thread. Begin from inside the shirt. Sew through the four holes in pairs. Wind the thread around the stem, then tie it off on the inside."
+						}
+					]
+				}
+			],
+			"openTranscript": true,
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			}
+		},
+		"variants": {
+			"tone": "muted",
+			"shape": "square",
+			"layout": "beside"
+		},
+		"slots": {
+			"offer": [
+				{
+					"component": "block.facts",
+					"props": {
+						"heading": "Gather",
+						"items": [
+							{
+								"id": "needle",
+								"label": "Needle",
+								"value": "Small eye"
+							},
+							{
+								"id": "thread",
+								"label": "Thread",
+								"value": "Matching colour"
+							}
+						]
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 4
+				}
+			}
+		}
+	},
+	"wear-it": {
+		"props": {
+			"heading": "The field shirt",
+			"lead": "Wear it on its own or buttoned over a tee.",
+			"title": "Two ways to wear it",
+			"url": {
+				"url": "https://developer.mozilla.org/shared-assets/videos/flower.mp4"
+			},
+			"playback": "loop",
+			"poster": {
+				"assetId": "@media:alder-behind",
+				"alt": "",
+				"decorative": true
+			}
+		},
+		"variants": {
+			"shape": "portrait",
+			"tone": "inverse",
+			"layout": "beside"
+		},
+		"slots": {
+			"offer": [
+				{
+					"component": "shop.product-card",
+					"variants": {
+						"layout": "row",
+						"spacing": "compact"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 7
+				}
+			}
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "دليل العناية",
+			"heading": "تثبيت الزر",
+			"lead": "تفقّد اتجاه الخيط في الأزرار الأخرى.",
+			"linkLabel": "تسوّق القمصان",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/guide"
+			},
+			"url": {
+				"url": "https://vimeo.com/12345678"
+			},
+			"title": "خياطة زر القميص",
+			"poster": {
+				"assetId": "@media:alder-mend",
+				"alt": "",
+				"decorative": true
+			},
+			"caption": "الزر الاحتياطي موجود في الخياطة الجانبية.",
+			"transcriptLabel": "نص الفيديو",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "مرّر الإبرة في ثقبين ثم في الثقبين الآخرين. اربط الخيط من الداخل."
+						}
+					]
+				}
+			],
+			"openTranscript": true
+		},
+		"variants": {
+			"shape": "wide",
+			"tone": "inverse",
+			"layout": "reading"
+		}
+	},
+	"no-title": {
+		"props": {
+			"url": {
+				"url": "https://developer.mozilla.org/shared-assets/videos/flower.mp4"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "  "
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "full"
+		}
+	},
+	"transcript-only": {
+		"props": {
+			"title": "Replacing a shirt button",
+			"poster": {
+				"assetId": "@media:alder-mend",
+				"alt": "",
+				"decorative": true
+			},
+			"caption": "The spare button lives in the side seam.",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Thread a needle and double the thread. Begin from inside the shirt. Sew through the four holes in pairs. Wind the thread around the stem, then tie it off on the inside."
+						}
+					]
+				}
+			],
+			"openTranscript": true,
+			"url": {
+				"url": ""
+			}
+		}
+	},
+	"empty-file": {
+		"props": {
+			"url": {
+				"url": ""
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "   "
+						}
+					]
+				}
+			],
+			"heading": "Film",
+			"linkLabel": "Shop"
+		}
+	},
+	"guide-link": {
+		"props": {
+			"heading": "Care notes",
+			"linkLabel": "Read the guide",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/care"
+			}
+		},
+		"variants": {
+			"layout": "beside"
 		}
 	}
 }

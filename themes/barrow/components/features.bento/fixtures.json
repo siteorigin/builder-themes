@@ -5,6 +5,20 @@
 			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
 			"items": [
 				{
+					"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					},
+					"id": "lead"
+				},
+				{
 					"id": "item-1",
 					"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
 					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
@@ -116,20 +130,7 @@
 						"target": "https://example.com/link"
 					}
 				}
-			],
-			"featured": {
-				"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-				"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-				"image": {
-					"assetId": null,
-					"alt": ""
-				},
-				"linkLabel": "A text link",
-				"link": {
-					"type": "url",
-					"target": "https://example.com/link"
-				}
-			}
+			]
 		}
 	},
 	"one-item": {
@@ -237,6 +238,945 @@
 					"aspectRatio": "1/1"
 				}
 			}
+		}
+	},
+	"at-the-counter": {
+		"props": {
+			"heading": "By the listening counter",
+			"lead": "",
+			"items": [
+				{
+					"title": "The listening pair",
+					"description": "Room around the ear and a lead you can replace. Pick the headphones up by the steel band.",
+					"image": {
+						"assetId": "@media:relay-commute",
+						"alt": "A woman wearing powder-blue over-ear headphones with an orange cable looks through a train window"
+					},
+					"linkLabel": "Monitor headphones",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/relay-commute"
+					}
+				},
+				{
+					"title": "The plug",
+					"description": "Two black rings on a 3.5 mm stereo plug.",
+					"image": {
+						"assetId": "@media:relay-jack",
+						"alt": "The two black rings on a stereo plug beside the headphone socket of a silver tape player"
+					},
+					"linkLabel": "Check the socket",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/relay-jack"
+					}
+				},
+				{
+					"title": "The case",
+					"description": "Zip the lead in beside the headphones.",
+					"image": {
+						"assetId": "@media:relay-case",
+						"alt": "A zipped navy headphone case with an orange pull tab"
+					},
+					"linkLabel": "See the case",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/relay-case"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "default",
+			"finish": "shelf",
+			"shape": "wide"
+		}
+	},
+	"at-home": {
+		"props": {
+			"heading": "At home",
+			"lead": "",
+			"items": [
+				{
+					"title": "From a single board",
+					"description": "The legs and the top are cut from the same length of oak.",
+					"image": {
+						"assetId": "@media:form-story",
+						"alt": "A woodworking bench with oak boards, a hand plane and curled wood shavings in soft light"
+					},
+					"linkLabel": "See the workshop",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/form-story"
+					}
+				},
+				{
+					"title": "At the table",
+					"description": "Grain runs the length of the top.",
+					"image": {
+						"assetId": "@media:form-table",
+						"alt": "A wide, low oak coffee table with chunky square legs seen from a three-quarter angle"
+					},
+					"linkLabel": "Coffee table",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/form-table"
+					}
+				},
+				{
+					"title": "Beside the bed",
+					"description": "A stool doubles as a low bedside table.",
+					"image": {
+						"assetId": "@media:form-stool",
+						"alt": "A round oak stool with turned legs on a neutral backdrop"
+					},
+					"linkLabel": "Oak stool",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/form-stool"
+					}
+				}
+			],
+			"wholeCard": false
+		},
+		"variants": {
+			"layout": "featured-end",
+			"tone": "muted",
+			"finish": "panel",
+			"shape": "square"
+		}
+	},
+	"single-picture": {
+		"props": {
+			"heading": "By the listening counter",
+			"lead": "",
+			"items": [
+				{
+					"title": "The listening pair",
+					"description": "Room around the ear and a lead you can replace. Pick the headphones up by the steel band.",
+					"image": {
+						"assetId": "@media:relay-commute",
+						"alt": "A woman wearing powder-blue over-ear headphones with an orange cable looks through a train window"
+					},
+					"linkLabel": "Monitor headphones",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/relay-commute"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "featured-end",
+			"tone": "inverse",
+			"finish": "shelf",
+			"shape": "square"
+		}
+	},
+	"pair": {
+		"props": {
+			"heading": "By the listening counter",
+			"lead": "",
+			"items": [
+				{
+					"title": "The plug",
+					"description": "Two black rings on a 3.5 mm stereo plug.",
+					"image": {
+						"assetId": "@media:relay-jack",
+						"alt": "The two black rings on a stereo plug beside the headphone socket of a silver tape player"
+					},
+					"linkLabel": "Check the socket",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/relay-jack"
+					}
+				},
+				{
+					"title": "The case",
+					"description": "Zip the lead in beside the headphones.",
+					"image": {
+						"assetId": "@media:relay-case",
+						"alt": "A zipped navy headphone case with an orange pull tab"
+					},
+					"linkLabel": "See the case",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/relay-case"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "inverse",
+			"finish": "panel",
+			"shape": "portrait"
+		}
+	},
+	"right-to-left": {
+		"props": {
+			"heading": "أثاث المنزل",
+			"lead": "",
+			"items": [
+				{
+					"title": "في الورشة",
+					"description": "من لوح خشب واحد إلى قطعتين للمنزل.",
+					"image": {
+						"assetId": "@media:form-story",
+						"alt": "A woodworking bench with oak boards, a hand plane and curled wood shavings in soft light"
+					},
+					"linkLabel": "تعرّف على الورشة",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/form-story"
+					}
+				},
+				{
+					"title": "طاولة منخفضة",
+					"description": "طاولة من خشب البلوط.",
+					"image": {
+						"assetId": "@media:form-table",
+						"alt": "A wide, low oak coffee table with chunky square legs seen from a three-quarter angle"
+					},
+					"linkLabel": "الطاولة",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/form-table"
+					}
+				},
+				{
+					"title": "مقعد خشبي",
+					"description": "مقعد ينفع كذلك إلى جانب السرير.",
+					"image": {
+						"assetId": "@media:form-stool",
+						"alt": "A round oak stool with turned legs on a neutral backdrop"
+					},
+					"linkLabel": "المقعد",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/form-stool"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "featured-end",
+			"tone": "inverse",
+			"finish": "shelf",
+			"shape": "square"
+		},
+		"lang": "ar"
+	},
+	"mixed": {
+		"props": {
+			"heading": "By the listening counter",
+			"lead": "",
+			"items": [
+				{
+					"title": "",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "The listening pair",
+					"description": "Room around the ear and a lead you can replace. Pick the headphones up by the steel band.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Monitor headphones",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/relay-commute"
+					}
+				},
+				{
+					"title": "The shop",
+					"description": "Visit 10:30–17:30",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"title": "The case",
+					"description": "Zip the lead in beside the headphones.",
+					"image": {
+						"assetId": "@media:relay-case",
+						"alt": "A zipped navy headphone case with an orange pull tab"
+					},
+					"linkLabel": "See the case",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "default",
+			"finish": "shelf",
+			"shape": "wide"
+		}
+	},
+	"four": {
+		"props": {
+			"heading": "By the listening counter",
+			"lead": "",
+			"items": [
+				{
+					"title": "The listening pair",
+					"description": "Room around the ear and a lead you can replace. Pick the headphones up by the steel band.",
+					"image": {
+						"assetId": "@media:relay-commute",
+						"alt": "A woman wearing powder-blue over-ear headphones with an orange cable looks through a train window"
+					},
+					"linkLabel": "Monitor headphones",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/relay-commute"
+					}
+				},
+				{
+					"title": "The plug",
+					"description": "Two black rings on a 3.5 mm stereo plug.",
+					"image": {
+						"assetId": "@media:relay-jack",
+						"alt": "The two black rings on a stereo plug beside the headphone socket of a silver tape player"
+					},
+					"linkLabel": "Check the socket",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/relay-jack"
+					}
+				},
+				{
+					"title": "The case",
+					"description": "Zip the lead in beside the headphones.",
+					"image": {
+						"assetId": "@media:relay-case",
+						"alt": "A zipped navy headphone case with an orange pull tab"
+					},
+					"linkLabel": "See the case",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/relay-case"
+					}
+				},
+				{
+					"title": "A clean pair",
+					"description": "Fresh navy ear cushions.",
+					"image": {
+						"assetId": "@media:relay-pads",
+						"alt": "A pair of oval replacement ear cushions in dark navy velour"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "default",
+			"finish": "shelf",
+			"shape": "wide"
+		}
+	},
+	"five": {
+		"props": {
+			"heading": "By the listening counter",
+			"lead": "",
+			"items": [
+				{
+					"title": "The listening pair",
+					"description": "Room around the ear and a lead you can replace. Pick the headphones up by the steel band.",
+					"image": {
+						"assetId": "@media:relay-commute",
+						"alt": "A woman wearing powder-blue over-ear headphones with an orange cable looks through a train window"
+					},
+					"linkLabel": "Monitor headphones",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/relay-commute"
+					},
+					"id": "row-1"
+				},
+				{
+					"title": "The plug",
+					"description": "Two black rings on a 3.5 mm stereo plug.",
+					"image": {
+						"assetId": "@media:relay-jack",
+						"alt": "The two black rings on a stereo plug beside the headphone socket of a silver tape player"
+					},
+					"linkLabel": "Check the socket",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/relay-jack"
+					},
+					"id": "row-2"
+				},
+				{
+					"title": "The case",
+					"description": "Zip the lead in beside the headphones.",
+					"image": {
+						"assetId": "@media:relay-case",
+						"alt": "A zipped navy headphone case with an orange pull tab"
+					},
+					"linkLabel": "See the case",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/relay-case"
+					},
+					"id": "row-3"
+				},
+				{
+					"title": "The listening pair",
+					"description": "Room around the ear and a lead you can replace. Pick the headphones up by the steel band.",
+					"image": {
+						"assetId": "@media:relay-commute",
+						"alt": "A woman wearing powder-blue over-ear headphones with an orange cable looks through a train window"
+					},
+					"linkLabel": "Monitor headphones",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/relay-commute"
+					},
+					"id": "row-4"
+				},
+				{
+					"title": "The plug",
+					"description": "Two black rings on a 3.5 mm stereo plug.",
+					"image": {
+						"assetId": "@media:relay-jack",
+						"alt": "The two black rings on a stereo plug beside the headphone socket of a silver tape player"
+					},
+					"linkLabel": "Check the socket",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/relay-jack"
+					},
+					"id": "row-5"
+				}
+			]
+		},
+		"variants": {
+			"layout": "featured-end",
+			"tone": "muted",
+			"finish": "shelf",
+			"shape": "portrait"
+		}
+	},
+	"six": {
+		"props": {
+			"heading": "By the listening counter",
+			"lead": "",
+			"items": [
+				{
+					"title": "The listening pair",
+					"description": "Room around the ear and a lead you can replace. Pick the headphones up by the steel band.",
+					"image": {
+						"assetId": "@media:relay-commute",
+						"alt": "A woman wearing powder-blue over-ear headphones with an orange cable looks through a train window"
+					},
+					"linkLabel": "Monitor headphones",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/relay-commute"
+					},
+					"id": "row-1"
+				},
+				{
+					"title": "The plug",
+					"description": "Two black rings on a 3.5 mm stereo plug.",
+					"image": {
+						"assetId": "@media:relay-jack",
+						"alt": "The two black rings on a stereo plug beside the headphone socket of a silver tape player"
+					},
+					"linkLabel": "Check the socket",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/relay-jack"
+					},
+					"id": "row-2"
+				},
+				{
+					"title": "The case",
+					"description": "Zip the lead in beside the headphones.",
+					"image": {
+						"assetId": "@media:relay-case",
+						"alt": "A zipped navy headphone case with an orange pull tab"
+					},
+					"linkLabel": "See the case",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/relay-case"
+					},
+					"id": "row-3"
+				},
+				{
+					"title": "The listening pair",
+					"description": "Room around the ear and a lead you can replace. Pick the headphones up by the steel band.",
+					"image": {
+						"assetId": "@media:relay-commute",
+						"alt": "A woman wearing powder-blue over-ear headphones with an orange cable looks through a train window"
+					},
+					"linkLabel": "Monitor headphones",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/relay-commute"
+					},
+					"id": "row-4"
+				},
+				{
+					"title": "The plug",
+					"description": "Two black rings on a 3.5 mm stereo plug.",
+					"image": {
+						"assetId": "@media:relay-jack",
+						"alt": "The two black rings on a stereo plug beside the headphone socket of a silver tape player"
+					},
+					"linkLabel": "Check the socket",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/relay-jack"
+					},
+					"id": "row-5"
+				},
+				{
+					"title": "The case",
+					"description": "Zip the lead in beside the headphones.",
+					"image": {
+						"assetId": "@media:relay-case",
+						"alt": "A zipped navy headphone case with an orange pull tab"
+					},
+					"linkLabel": "See the case",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/relay-case"
+					},
+					"id": "row-6"
+				}
+			]
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "default",
+			"finish": "shelf",
+			"shape": "square"
+		}
+	},
+	"seven": {
+		"props": {
+			"heading": "By the listening counter",
+			"lead": "",
+			"items": [
+				{
+					"title": "The listening pair",
+					"description": "Room around the ear and a lead you can replace. Pick the headphones up by the steel band.",
+					"image": {
+						"assetId": "@media:relay-commute",
+						"alt": "A woman wearing powder-blue over-ear headphones with an orange cable looks through a train window"
+					},
+					"linkLabel": "Monitor headphones",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/relay-commute"
+					},
+					"id": "row-1"
+				},
+				{
+					"title": "The plug",
+					"description": "Two black rings on a 3.5 mm stereo plug.",
+					"image": {
+						"assetId": "@media:relay-jack",
+						"alt": "The two black rings on a stereo plug beside the headphone socket of a silver tape player"
+					},
+					"linkLabel": "Check the socket",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/relay-jack"
+					},
+					"id": "row-2"
+				},
+				{
+					"title": "The case",
+					"description": "Zip the lead in beside the headphones.",
+					"image": {
+						"assetId": "@media:relay-case",
+						"alt": "A zipped navy headphone case with an orange pull tab"
+					},
+					"linkLabel": "See the case",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/relay-case"
+					},
+					"id": "row-3"
+				},
+				{
+					"title": "The listening pair",
+					"description": "Room around the ear and a lead you can replace. Pick the headphones up by the steel band.",
+					"image": {
+						"assetId": "@media:relay-commute",
+						"alt": "A woman wearing powder-blue over-ear headphones with an orange cable looks through a train window"
+					},
+					"linkLabel": "Monitor headphones",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/relay-commute"
+					},
+					"id": "row-4"
+				},
+				{
+					"title": "The plug",
+					"description": "Two black rings on a 3.5 mm stereo plug.",
+					"image": {
+						"assetId": "@media:relay-jack",
+						"alt": "The two black rings on a stereo plug beside the headphone socket of a silver tape player"
+					},
+					"linkLabel": "Check the socket",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/relay-jack"
+					},
+					"id": "row-5"
+				},
+				{
+					"title": "The case",
+					"description": "Zip the lead in beside the headphones.",
+					"image": {
+						"assetId": "@media:relay-case",
+						"alt": "A zipped navy headphone case with an orange pull tab"
+					},
+					"linkLabel": "See the case",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/relay-case"
+					},
+					"id": "row-6"
+				},
+				{
+					"title": "The listening pair",
+					"description": "Room around the ear and a lead you can replace. Pick the headphones up by the steel band.",
+					"image": {
+						"assetId": "@media:relay-commute",
+						"alt": "A woman wearing powder-blue over-ear headphones with an orange cable looks through a train window"
+					},
+					"linkLabel": "Monitor headphones",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/relay-commute"
+					},
+					"id": "row-7"
+				}
+			]
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "inverse",
+			"finish": "panel",
+			"shape": "wide"
+		}
+	},
+	"eight": {
+		"props": {
+			"heading": "By the listening counter",
+			"lead": "",
+			"items": [
+				{
+					"title": "The listening pair",
+					"description": "Room around the ear and a lead you can replace. Pick the headphones up by the steel band.",
+					"image": {
+						"assetId": "@media:relay-commute",
+						"alt": "A woman wearing powder-blue over-ear headphones with an orange cable looks through a train window"
+					},
+					"linkLabel": "Monitor headphones",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/relay-commute"
+					},
+					"id": "row-1"
+				},
+				{
+					"title": "The plug",
+					"description": "Two black rings on a 3.5 mm stereo plug.",
+					"image": {
+						"assetId": "@media:relay-jack",
+						"alt": "The two black rings on a stereo plug beside the headphone socket of a silver tape player"
+					},
+					"linkLabel": "Check the socket",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/relay-jack"
+					},
+					"id": "row-2"
+				},
+				{
+					"title": "The case",
+					"description": "Zip the lead in beside the headphones.",
+					"image": {
+						"assetId": "@media:relay-case",
+						"alt": "A zipped navy headphone case with an orange pull tab"
+					},
+					"linkLabel": "See the case",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/relay-case"
+					},
+					"id": "row-3"
+				},
+				{
+					"title": "The listening pair",
+					"description": "Room around the ear and a lead you can replace. Pick the headphones up by the steel band.",
+					"image": {
+						"assetId": "@media:relay-commute",
+						"alt": "A woman wearing powder-blue over-ear headphones with an orange cable looks through a train window"
+					},
+					"linkLabel": "Monitor headphones",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/relay-commute"
+					},
+					"id": "row-4"
+				},
+				{
+					"title": "The plug",
+					"description": "Two black rings on a 3.5 mm stereo plug.",
+					"image": {
+						"assetId": "@media:relay-jack",
+						"alt": "The two black rings on a stereo plug beside the headphone socket of a silver tape player"
+					},
+					"linkLabel": "Check the socket",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/relay-jack"
+					},
+					"id": "row-5"
+				},
+				{
+					"title": "The case",
+					"description": "Zip the lead in beside the headphones.",
+					"image": {
+						"assetId": "@media:relay-case",
+						"alt": "A zipped navy headphone case with an orange pull tab"
+					},
+					"linkLabel": "See the case",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/relay-case"
+					},
+					"id": "row-6"
+				},
+				{
+					"title": "The listening pair",
+					"description": "Room around the ear and a lead you can replace. Pick the headphones up by the steel band.",
+					"image": {
+						"assetId": "@media:relay-commute",
+						"alt": "A woman wearing powder-blue over-ear headphones with an orange cable looks through a train window"
+					},
+					"linkLabel": "Monitor headphones",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/relay-commute"
+					},
+					"id": "row-7"
+				},
+				{
+					"title": "The plug",
+					"description": "Two black rings on a 3.5 mm stereo plug.",
+					"image": {
+						"assetId": "@media:relay-jack",
+						"alt": "The two black rings on a stereo plug beside the headphone socket of a silver tape player"
+					},
+					"linkLabel": "Check the socket",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/relay-jack"
+					},
+					"id": "row-8"
+				}
+			]
+		},
+		"variants": {
+			"layout": "featured-end",
+			"tone": "muted",
+			"finish": "shelf",
+			"shape": "wide"
+		}
+	},
+	"nine": {
+		"props": {
+			"heading": "By the listening counter",
+			"lead": "",
+			"items": [
+				{
+					"title": "The listening pair",
+					"description": "Room around the ear and a lead you can replace. Pick the headphones up by the steel band.",
+					"image": {
+						"assetId": "@media:relay-commute",
+						"alt": "A woman wearing powder-blue over-ear headphones with an orange cable looks through a train window"
+					},
+					"linkLabel": "Monitor headphones",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/relay-commute"
+					},
+					"id": "row-1"
+				},
+				{
+					"title": "The plug",
+					"description": "Two black rings on a 3.5 mm stereo plug.",
+					"image": {
+						"assetId": "@media:relay-jack",
+						"alt": "The two black rings on a stereo plug beside the headphone socket of a silver tape player"
+					},
+					"linkLabel": "Check the socket",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/relay-jack"
+					},
+					"id": "row-2"
+				},
+				{
+					"title": "The case",
+					"description": "Zip the lead in beside the headphones.",
+					"image": {
+						"assetId": "@media:relay-case",
+						"alt": "A zipped navy headphone case with an orange pull tab"
+					},
+					"linkLabel": "See the case",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/relay-case"
+					},
+					"id": "row-3"
+				},
+				{
+					"title": "The listening pair",
+					"description": "Room around the ear and a lead you can replace. Pick the headphones up by the steel band.",
+					"image": {
+						"assetId": "@media:relay-commute",
+						"alt": "A woman wearing powder-blue over-ear headphones with an orange cable looks through a train window"
+					},
+					"linkLabel": "Monitor headphones",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/relay-commute"
+					},
+					"id": "row-4"
+				},
+				{
+					"title": "The plug",
+					"description": "Two black rings on a 3.5 mm stereo plug.",
+					"image": {
+						"assetId": "@media:relay-jack",
+						"alt": "The two black rings on a stereo plug beside the headphone socket of a silver tape player"
+					},
+					"linkLabel": "Check the socket",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/relay-jack"
+					},
+					"id": "row-5"
+				},
+				{
+					"title": "The case",
+					"description": "Zip the lead in beside the headphones.",
+					"image": {
+						"assetId": "@media:relay-case",
+						"alt": "A zipped navy headphone case with an orange pull tab"
+					},
+					"linkLabel": "See the case",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/relay-case"
+					},
+					"id": "row-6"
+				},
+				{
+					"title": "The listening pair",
+					"description": "Room around the ear and a lead you can replace. Pick the headphones up by the steel band.",
+					"image": {
+						"assetId": "@media:relay-commute",
+						"alt": "A woman wearing powder-blue over-ear headphones with an orange cable looks through a train window"
+					},
+					"linkLabel": "Monitor headphones",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/relay-commute"
+					},
+					"id": "row-7"
+				},
+				{
+					"title": "The plug",
+					"description": "Two black rings on a 3.5 mm stereo plug.",
+					"image": {
+						"assetId": "@media:relay-jack",
+						"alt": "The two black rings on a stereo plug beside the headphone socket of a silver tape player"
+					},
+					"linkLabel": "Check the socket",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/relay-jack"
+					},
+					"id": "row-8"
+				},
+				{
+					"title": "The case",
+					"description": "Zip the lead in beside the headphones.",
+					"image": {
+						"assetId": "@media:relay-case",
+						"alt": "A zipped navy headphone case with an orange pull tab"
+					},
+					"linkLabel": "See the case",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/relay-case"
+					},
+					"id": "row-9"
+				}
+			]
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "muted",
+			"finish": "panel",
+			"shape": "square"
+		}
+	},
+	"cleared": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"title": "",
+					"description": "",
+					"linkLabel": "Learn more"
+				}
+			]
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "default",
+			"finish": "shelf",
+			"shape": "wide"
 		}
 	}
 }

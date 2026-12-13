@@ -12,9 +12,10 @@
 		eyebrow = 'Fees',
 		heading = 'Fixed fees, agreed before work begins',
 		headingLevel = 'h2',
-		lead = 'Each engagement has a fee agreed in writing first. Nothing is added without your say-so.',
+		lead = 'We agree the fee in writing. If the work changes, you decide whether to go ahead at the new price.',
 		plans,
 		variant_tone = 'default',
+		so_editing = false,
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -30,58 +31,72 @@
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t  ]*[–—-][ \t  ]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+
+	const hasSummary = (plan) => has(plan.name) || has(plan.description) || has(plan.badge) || has(plan.price) || has(plan.priceNote);
+	const hasAction = (plan) => has(plan.actionLabel) && (has(plan.actionLink) || so_editing);
+	const shown = $derived(Array.isArray(plans) ? plans.filter((plan) => hasSummary(plan) || has(plan.features) || hasAction(plan)) : []);
 </script>
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
+{#if hasIntro || has(shown) || so_editing}
 <section
 	class={['pricing', 'so-section', `pricing--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['pricing__inner', !hasIntro && 'pricing__inner--bare', so_o?.container]}>
 		<div class={['pricing__split', so_o?.split]}>
-		{#if hasIntro}
-			<div class={['pricing__rail', so_o?.rail]}>
-			<div class={['pricing__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="pricing__eyebrow">{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['pricing__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['pricing__lead', so_o?.lead]}>{lead}</p>{/if}
-			</div>
-			</div>
-		{/if}
-		{#if has(plans)}
-			<ul class={['pricing__plans', so_o?.grid]}>
-				{#each plans as plan (plan.id)}
-					{@const featured = has(plan.badge)}
-					<li class={['pricing__plan', featured && 'pricing__plan--featured', featured && variant_tone === 'inverse' && 'so-surface', so_o?.plan, so_oi?.[plan.id]?.plan]}>
-						<div class="pricing__summary">
-							<svelte:element this={itemHeading} data-so-text={so_text?.('plans.name', plan.id)} class="pricing__name">{plan.name}</svelte:element>
-							{#if featured}<p data-so-text={so_text?.('plans.badge', plan.id)} class="pricing__badge">{plan.badge}</p>{/if}
-							{#if has(plan.description)}<p data-so-text={so_text?.('plans.description', plan.id)} class="pricing__description">{@render prose(plan.description)}</p>{/if}
-							<p class="pricing__price-row">
-								{#if has(plan.pricePrefix)}<span data-so-text={so_text?.('plans.pricePrefix', plan.id)} class="pricing__prefix">{plan.pricePrefix}</span>{/if}
-								<span data-so-text={so_text?.('plans.price', plan.id)} class={['pricing__price', so_o?.price, so_oi?.[plan.id]?.price]}>{plan.price}</span>
-								{#if has(plan.period)}<span data-so-text={so_text?.('plans.period', plan.id)} class="pricing__period">{plan.period}</span>{/if}
-								{#if has(plan.priceNote)}<span data-so-text={so_text?.('plans.priceNote', plan.id)} class="pricing__price-note">{plan.priceNote}</span>{/if}
-							</p>
-						</div>
-						{#if has(plan.features) || has(plan.actionLabel)}
-							<div class="pricing__detail">
-								{#if has(plan.features)}<SoRichText data-so-text={so_text?.('plans.features', plan.id)} value={plan.features} class="pricing__features" />{/if}
-								{#if has(plan.actionLabel)}
-									<SoLink data-so-text={so_text?.('plans.actionLabel', plan.id)} link={plan.actionLink} appearance={featured ? 'primary' : 'secondary'} class={['pricing__action', so_o?.action, so_oi?.[plan.id]?.action]}>{plan.actionLabel}</SoLink>
-								{/if}
-							</div>
+			{#if hasIntro}
+				<div class={['pricing__rail', so_o?.rail]}>
+					<div class={['pricing__intro', so_o?.intro]}>
+						{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="pricing__eyebrow">{eyebrow}</p>{/if}
+						{#if has(heading)}
+							<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['pricing__heading', so_o?.heading]}>{heading}</svelte:element>
 						{/if}
-					</li>
-				{/each}
-			</ul>
-		{/if}
+						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['pricing__lead', so_o?.lead]}>{lead}</p>{/if}
+					</div>
+				</div>
+			{/if}
+			{#if has(shown)}
+				<ul role="list" class={['pricing__plans', so_o?.grid]}>
+					{#each plans as plan (plan.id)}
+						{#if shown.includes(plan)}
+							{@const featured = has(plan.badge)}
+							<li class={['pricing__plan', featured && 'pricing__plan--featured', featured && variant_tone === 'inverse' && 'so-surface', so_o?.plan, so_oi?.[plan.id]?.plan]}>
+								{#if hasSummary(plan)}
+									<div class="pricing__summary">
+										{#if has(plan.name)}
+											<svelte:element this={itemHeading} data-so-text={so_text?.('plans.name', plan.id)} class={['pricing__name', so_o?.name, so_oi?.[plan.id]?.name]}>{plan.name}</svelte:element>
+										{/if}
+										{#if featured}<p data-so-text={so_text?.('plans.badge', plan.id)} class="pricing__badge">{plan.badge}</p>{/if}
+										{#if has(plan.description)}<p data-so-text={so_text?.('plans.description', plan.id)} class={['pricing__description', so_o?.description, so_oi?.[plan.id]?.description]}>{@render prose(plan.description)}</p>{/if}
+										{#if has(plan.price) || has(plan.priceNote)}
+											<p class="pricing__price-row">
+												{#if has(plan.price) && has(plan.pricePrefix)}<span data-so-text={so_text?.('plans.pricePrefix', plan.id)} class="pricing__prefix">{plan.pricePrefix}</span>{/if}
+												{#if has(plan.price)}<span data-so-text={so_text?.('plans.price', plan.id)} class={['pricing__price', so_o?.price, so_oi?.[plan.id]?.price]}><bdi>{plan.price}</bdi></span>{/if}
+												{#if has(plan.price) && has(plan.period)}<span data-so-text={so_text?.('plans.period', plan.id)} class="pricing__period">{plan.period}</span>{/if}
+												{#if has(plan.priceNote)}<span data-so-text={so_text?.('plans.priceNote', plan.id)} class="pricing__price-note">{plan.priceNote}</span>{/if}
+											</p>
+										{/if}
+									</div>
+								{/if}
+								{#if has(plan.features) || hasAction(plan)}
+									<div class="pricing__detail">
+										{#if has(plan.features)}<SoRichText data-so-text={so_text?.('plans.features', plan.id)} value={plan.features} class="pricing__features" />{/if}
+										{#if hasAction(plan)}
+											<SoLink data-so-text={so_text?.('plans.actionLabel', plan.id)} link={plan.actionLink} appearance={featured ? 'primary' : 'secondary'} class={['pricing__action', so_o?.action, so_oi?.[plan.id]?.action]}>{plan.actionLabel}</SoLink>
+										{/if}
+									</div>
+								{/if}
+							</li>
+						{/if}
+					{/each}
+				</ul>
+			{/if}
 		</div>
 	</div>
 </section>
+{/if}
 
 <style>
 	/* Each tone paints its ground from the core tokens, at no specificity. */
@@ -161,7 +176,7 @@
 		color: var(--so-color-muted);
 	}
 	:where(.pricing--tone-inverse) .pricing__lead {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
 
 	/* The plans hang from one ink rule; each row is ruled below with a hairline. The list is the container its rows lay
@@ -181,7 +196,7 @@
 		border-block-end: 1px solid color-mix(in srgb, currentColor 16%, transparent);
 	}
 	@container (min-width: 34rem) {
-		.pricing__plan {
+		.pricing__plan:where(:has(> :nth-child(2))) {
 			grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
 			column-gap: var(--so-space-lg);
 			align-items: start;
@@ -195,7 +210,7 @@
 		--so-surface-ink-text: var(--so-color-inverse);
 		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
 		--so-surface-ink-secondary: currentColor;
-		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 62%, transparent);
 	}
 	.pricing__plan:where(.pricing__plan--featured) {
 		margin-inline: calc(var(--so-space-md) * -1);
@@ -253,10 +268,10 @@
 		color: var(--so-color-muted);
 	}
 	:where(.pricing--tone-inverse) .pricing__description {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
 	:where(.pricing__plan--featured) .pricing__description {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
 	:where(.pricing__plan--featured.so-surface) .pricing__description {
 		color: var(--so-color-muted);
@@ -289,7 +304,7 @@
 	}
 	:where(.pricing--tone-inverse) :is(.pricing__prefix, .pricing__period, .pricing__price-note),
 	:where(.pricing__plan--featured) :is(.pricing__prefix, .pricing__period, .pricing__price-note) {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
 	:where(.pricing__plan--featured.so-surface) :is(.pricing__prefix, .pricing__period, .pricing__price-note) {
 		color: var(--so-color-muted);

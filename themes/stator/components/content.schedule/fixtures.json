@@ -503,5 +503,1559 @@
 				}
 			}
 		}
+	},
+	"sessions": {
+		"variants": {
+			"tone": "default",
+			"layout": "filter"
+		},
+		"props": {
+			"zoneNote": "All times are UTC. Each session includes ten minutes for questions.",
+			"items": [
+				{
+					"id": "item-1",
+					"day": "Tuesday",
+					"time": "10:00–10:30",
+					"title": "Getting started with plans",
+					"details": "Create a plan, add tasks and invite your team.",
+					"place": "Online",
+					"linkLabel": "Book a place",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/session-1"
+					}
+				},
+				{
+					"id": "item-2",
+					"day": "Tuesday",
+					"time": "14:00–14:30",
+					"title": "Reviews and handovers",
+					"details": "Ask for a review, hand a task over and keep the notes with it.",
+					"place": "Online",
+					"linkLabel": "Join the session",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/session-2"
+					}
+				},
+				{
+					"id": "item-3",
+					"day": "Wednesday",
+					"time": "10:00–10:30",
+					"title": "The timeline view",
+					"details": "Read a plan as dates, and move a deadline without breaking the rest.",
+					"place": "Online",
+					"linkLabel": "Book a place",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/session-3"
+					}
+				},
+				{
+					"id": "item-4",
+					"day": "Wednesday",
+					"time": "14:00–14:30",
+					"title": "Exports and history",
+					"details": "Export a plan or its history for anyone who needs the record.",
+					"place": "Online",
+					"linkLabel": "Join the session",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/session-4"
+					}
+				}
+			],
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/recordings"
+			},
+			"actionLabel": "Watch the recordings"
+		}
+	},
+	"one-day": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "filter"
+		},
+		"props": {
+			"zoneNote": "All times are UTC. Each session includes ten minutes for questions.",
+			"items": [
+				{
+					"id": "item-1",
+					"day": "Tuesday",
+					"time": "10:00–10:30",
+					"title": "Getting started with plans",
+					"details": "Create a plan, add tasks and invite your team.",
+					"place": "Online",
+					"linkLabel": "Book a place",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/session-1"
+					}
+				},
+				{
+					"id": "item-2",
+					"day": "Tuesday",
+					"time": "14:00–14:30",
+					"title": "Reviews and handovers",
+					"details": "Ask for a review, hand a task over and keep the notes with it.",
+					"place": "Online",
+					"linkLabel": "Join the session",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/session-2"
+					}
+				}
+			],
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/recordings"
+			},
+			"actionLabel": "Watch the recordings"
+		}
+	},
+	"repeated-days": {
+		"variants": {
+			"tone": "muted",
+			"layout": "filter"
+		},
+		"props": {
+			"zoneNote": "All times are UTC. Each session includes ten minutes for questions.",
+			"items": [
+				{
+					"id": "item-1",
+					"day": "Tuesday",
+					"time": "10:00–10:30",
+					"title": "Getting started with plans",
+					"details": "Create a plan, add tasks and invite your team.",
+					"place": "Online",
+					"linkLabel": "Book a place",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/session-1"
+					}
+				},
+				{
+					"id": "item-3",
+					"day": "Wednesday",
+					"time": "10:00–10:30",
+					"title": "The timeline view",
+					"details": "Read a plan as dates, and move a deadline without breaking the rest.",
+					"place": "Online",
+					"linkLabel": "Book a place",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/session-3"
+					}
+				},
+				{
+					"id": "item-2",
+					"day": " tUESday ",
+					"time": "14:00–14:30",
+					"title": "Reviews and handovers",
+					"details": "Ask for a review, hand a task over and keep the notes with it.",
+					"place": "Online",
+					"linkLabel": "Join the session",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/session-2"
+					}
+				},
+				{
+					"id": "item-4",
+					"day": "",
+					"time": "14:00–14:30",
+					"title": "Exports and history",
+					"details": "Export a plan or its history for anyone who needs the record.",
+					"place": "Online",
+					"linkLabel": "Join the session",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/session-4"
+					}
+				}
+			],
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/recordings"
+			},
+			"actionLabel": "Watch the recordings",
+			"pinDays": false
+		}
+	},
+	"every-session": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "filter"
+		},
+		"props": {
+			"zoneNote": "All times are UTC. Each session includes ten minutes for questions.",
+			"items": [
+				{
+					"id": "s1",
+					"day": "Day 1",
+					"time": "9:00–9:45",
+					"title": "Getting started with plans",
+					"details": "Create a plan, add tasks and invite your team.",
+					"place": "Online",
+					"linkLabel": "Book a place",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/1"
+					}
+				},
+				{
+					"id": "s2",
+					"day": "Day 1",
+					"time": "10:00–10:45",
+					"title": "Reviews and handovers",
+					"details": "Ask for a review, hand a task over and keep the notes with it.",
+					"place": "Online",
+					"linkLabel": "Join the session",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/2"
+					}
+				},
+				{
+					"id": "s3",
+					"day": "Day 1",
+					"time": "11:00–11:45",
+					"title": "The timeline view",
+					"details": "Read a plan as dates, and move a deadline without breaking the rest.",
+					"place": "Online",
+					"linkLabel": "Book a place",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/3"
+					}
+				},
+				{
+					"id": "s4",
+					"day": "Day 1",
+					"time": "12:00–12:45",
+					"title": "Exports and history",
+					"details": "Export a plan or its history for anyone who needs the record.",
+					"place": "Online",
+					"linkLabel": "Join the session",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/4"
+					}
+				},
+				{
+					"id": "s5",
+					"day": "Day 1",
+					"time": "13:00–13:45",
+					"title": "Getting started with plans · practice",
+					"details": "Bring an example from your own project and try the workflow with a host.",
+					"place": "Workshop",
+					"linkLabel": "Book a place",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/5"
+					}
+				},
+				{
+					"id": "s6",
+					"day": "Day 1",
+					"time": "14:00–14:45",
+					"title": "Reviews and handovers · practice",
+					"details": "Bring an example from your own project and try the workflow with a host.",
+					"place": "Workshop",
+					"linkLabel": "Join the session",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/6"
+					}
+				},
+				{
+					"id": "s7",
+					"day": "Day 1",
+					"time": "15:00–15:45",
+					"title": "The timeline view · practice",
+					"details": "Bring an example from your own project and try the workflow with a host.",
+					"place": "Workshop",
+					"linkLabel": "Book a place",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/7"
+					}
+				},
+				{
+					"id": "s8",
+					"day": "Day 1",
+					"time": "16:00–16:45",
+					"title": "Exports and history · practice",
+					"details": "Bring an example from your own project and try the workflow with a host.",
+					"place": "Workshop",
+					"linkLabel": "Join the session",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/8"
+					}
+				},
+				{
+					"id": "s9",
+					"day": "Day 2",
+					"time": "9:00–9:45",
+					"title": "Getting started with plans",
+					"details": "Create a plan, add tasks and invite your team.",
+					"place": "Online",
+					"linkLabel": "Book a place",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/9"
+					}
+				},
+				{
+					"id": "s10",
+					"day": "Day 2",
+					"time": "10:00–10:45",
+					"title": "Reviews and handovers",
+					"details": "Ask for a review, hand a task over and keep the notes with it.",
+					"place": "Online",
+					"linkLabel": "Join the session",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/10"
+					}
+				},
+				{
+					"id": "s11",
+					"day": "Day 2",
+					"time": "11:00–11:45",
+					"title": "The timeline view",
+					"details": "Read a plan as dates, and move a deadline without breaking the rest.",
+					"place": "Online",
+					"linkLabel": "Book a place",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/11"
+					}
+				},
+				{
+					"id": "s12",
+					"day": "Day 2",
+					"time": "12:00–12:45",
+					"title": "Exports and history",
+					"details": "Export a plan or its history for anyone who needs the record.",
+					"place": "Online",
+					"linkLabel": "Join the session",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/12"
+					}
+				},
+				{
+					"id": "s13",
+					"day": "Day 2",
+					"time": "13:00–13:45",
+					"title": "Getting started with plans · practice",
+					"details": "Bring an example from your own project and try the workflow with a host.",
+					"place": "Workshop",
+					"linkLabel": "Book a place",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/13"
+					}
+				},
+				{
+					"id": "s14",
+					"day": "Day 2",
+					"time": "14:00–14:45",
+					"title": "Reviews and handovers · practice",
+					"details": "Bring an example from your own project and try the workflow with a host.",
+					"place": "Workshop",
+					"linkLabel": "Join the session",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/14"
+					}
+				},
+				{
+					"id": "s15",
+					"day": "Day 2",
+					"time": "15:00–15:45",
+					"title": "The timeline view · practice",
+					"details": "Bring an example from your own project and try the workflow with a host.",
+					"place": "Workshop",
+					"linkLabel": "Book a place",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/15"
+					}
+				},
+				{
+					"id": "s16",
+					"day": "Day 2",
+					"time": "16:00–16:45",
+					"title": "Exports and history · practice",
+					"details": "Bring an example from your own project and try the workflow with a host.",
+					"place": "Workshop",
+					"linkLabel": "Join the session",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/16"
+					}
+				},
+				{
+					"id": "s17",
+					"day": "Day 3",
+					"time": "9:00–9:45",
+					"title": "Getting started with plans",
+					"details": "Create a plan, add tasks and invite your team.",
+					"place": "Online",
+					"linkLabel": "Book a place",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/17"
+					}
+				},
+				{
+					"id": "s18",
+					"day": "Day 3",
+					"time": "10:00–10:45",
+					"title": "Reviews and handovers",
+					"details": "Ask for a review, hand a task over and keep the notes with it.",
+					"place": "Online",
+					"linkLabel": "Join the session",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/18"
+					}
+				},
+				{
+					"id": "s19",
+					"day": "Day 3",
+					"time": "11:00–11:45",
+					"title": "The timeline view",
+					"details": "Read a plan as dates, and move a deadline without breaking the rest.",
+					"place": "Online",
+					"linkLabel": "Book a place",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/19"
+					}
+				},
+				{
+					"id": "s20",
+					"day": "Day 3",
+					"time": "12:00–12:45",
+					"title": "Exports and history",
+					"details": "Export a plan or its history for anyone who needs the record.",
+					"place": "Online",
+					"linkLabel": "Join the session",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/20"
+					}
+				},
+				{
+					"id": "s21",
+					"day": "Day 3",
+					"time": "13:00–13:45",
+					"title": "Getting started with plans · practice",
+					"details": "Bring an example from your own project and try the workflow with a host.",
+					"place": "Workshop",
+					"linkLabel": "Book a place",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/21"
+					}
+				},
+				{
+					"id": "s22",
+					"day": "Day 3",
+					"time": "14:00–14:45",
+					"title": "Reviews and handovers · practice",
+					"details": "Bring an example from your own project and try the workflow with a host.",
+					"place": "Workshop",
+					"linkLabel": "Join the session",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/22"
+					}
+				},
+				{
+					"id": "s23",
+					"day": "Day 3",
+					"time": "15:00–15:45",
+					"title": "The timeline view · practice",
+					"details": "Bring an example from your own project and try the workflow with a host.",
+					"place": "Workshop",
+					"linkLabel": "Book a place",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/23"
+					}
+				},
+				{
+					"id": "s24",
+					"day": "Day 3",
+					"time": "16:00–16:45",
+					"title": "Exports and history · practice",
+					"details": "Bring an example from your own project and try the workflow with a host.",
+					"place": "Workshop",
+					"linkLabel": "Join the session",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/24"
+					}
+				},
+				{
+					"id": "s25",
+					"day": "Day 4",
+					"time": "9:00–9:45",
+					"title": "Getting started with plans",
+					"details": "Create a plan, add tasks and invite your team.",
+					"place": "Online",
+					"linkLabel": "Book a place",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/25"
+					}
+				},
+				{
+					"id": "s26",
+					"day": "Day 4",
+					"time": "10:00–10:45",
+					"title": "Reviews and handovers",
+					"details": "Ask for a review, hand a task over and keep the notes with it.",
+					"place": "Online",
+					"linkLabel": "Join the session",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/26"
+					}
+				},
+				{
+					"id": "s27",
+					"day": "Day 4",
+					"time": "11:00–11:45",
+					"title": "The timeline view",
+					"details": "Read a plan as dates, and move a deadline without breaking the rest.",
+					"place": "Online",
+					"linkLabel": "Book a place",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/27"
+					}
+				},
+				{
+					"id": "s28",
+					"day": "Day 4",
+					"time": "12:00–12:45",
+					"title": "Exports and history",
+					"details": "Export a plan or its history for anyone who needs the record.",
+					"place": "Online",
+					"linkLabel": "Join the session",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/28"
+					}
+				},
+				{
+					"id": "s29",
+					"day": "Day 4",
+					"time": "13:00–13:45",
+					"title": "Getting started with plans · practice",
+					"details": "Bring an example from your own project and try the workflow with a host.",
+					"place": "Workshop",
+					"linkLabel": "Book a place",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/29"
+					}
+				},
+				{
+					"id": "s30",
+					"day": "Day 4",
+					"time": "14:00–14:45",
+					"title": "Reviews and handovers · practice",
+					"details": "Bring an example from your own project and try the workflow with a host.",
+					"place": "Workshop",
+					"linkLabel": "Join the session",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/30"
+					}
+				},
+				{
+					"id": "s31",
+					"day": "Day 4",
+					"time": "15:00–15:45",
+					"title": "The timeline view · practice",
+					"details": "Bring an example from your own project and try the workflow with a host.",
+					"place": "Workshop",
+					"linkLabel": "Book a place",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/31"
+					}
+				},
+				{
+					"id": "s32",
+					"day": "Day 4",
+					"time": "16:00–16:45",
+					"title": "Exports and history · practice",
+					"details": "Bring an example from your own project and try the workflow with a host.",
+					"place": "Workshop",
+					"linkLabel": "Join the session",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/32"
+					}
+				},
+				{
+					"id": "s33",
+					"day": "Day 5",
+					"time": "9:00–9:45",
+					"title": "Getting started with plans",
+					"details": "Create a plan, add tasks and invite your team.",
+					"place": "Online",
+					"linkLabel": "Book a place",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/33"
+					}
+				},
+				{
+					"id": "s34",
+					"day": "Day 5",
+					"time": "10:00–10:45",
+					"title": "Reviews and handovers",
+					"details": "Ask for a review, hand a task over and keep the notes with it.",
+					"place": "Online",
+					"linkLabel": "Join the session",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/34"
+					}
+				},
+				{
+					"id": "s35",
+					"day": "Day 5",
+					"time": "11:00–11:45",
+					"title": "The timeline view",
+					"details": "Read a plan as dates, and move a deadline without breaking the rest.",
+					"place": "Online",
+					"linkLabel": "Book a place",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/35"
+					}
+				},
+				{
+					"id": "s36",
+					"day": "Day 5",
+					"time": "12:00–12:45",
+					"title": "Exports and history",
+					"details": "Export a plan or its history for anyone who needs the record.",
+					"place": "Online",
+					"linkLabel": "Join the session",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/36"
+					}
+				},
+				{
+					"id": "s37",
+					"day": "Day 5",
+					"time": "13:00–13:45",
+					"title": "Getting started with plans · practice",
+					"details": "Bring an example from your own project and try the workflow with a host.",
+					"place": "Workshop",
+					"linkLabel": "Book a place",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/37"
+					}
+				},
+				{
+					"id": "s38",
+					"day": "Day 5",
+					"time": "14:00–14:45",
+					"title": "Reviews and handovers · practice",
+					"details": "Bring an example from your own project and try the workflow with a host.",
+					"place": "Workshop",
+					"linkLabel": "Join the session",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/38"
+					}
+				},
+				{
+					"id": "s39",
+					"day": "Day 5",
+					"time": "15:00–15:45",
+					"title": "The timeline view · practice",
+					"details": "Bring an example from your own project and try the workflow with a host.",
+					"place": "Workshop",
+					"linkLabel": "Book a place",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/39"
+					}
+				},
+				{
+					"id": "s40",
+					"day": "Day 5",
+					"time": "16:00–16:45",
+					"title": "Exports and history · practice",
+					"details": "Bring an example from your own project and try the workflow with a host.",
+					"place": "Workshop",
+					"linkLabel": "Join the session",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/40"
+					}
+				},
+				{
+					"id": "s41",
+					"day": "Day 6",
+					"time": "9:00–9:45",
+					"title": "Getting started with plans",
+					"details": "Create a plan, add tasks and invite your team.",
+					"place": "Online",
+					"linkLabel": "Book a place",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/41"
+					}
+				},
+				{
+					"id": "s42",
+					"day": "Day 6",
+					"time": "10:00–10:45",
+					"title": "Reviews and handovers",
+					"details": "Ask for a review, hand a task over and keep the notes with it.",
+					"place": "Online",
+					"linkLabel": "Join the session",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/42"
+					}
+				},
+				{
+					"id": "s43",
+					"day": "Day 6",
+					"time": "11:00–11:45",
+					"title": "The timeline view",
+					"details": "Read a plan as dates, and move a deadline without breaking the rest.",
+					"place": "Online",
+					"linkLabel": "Book a place",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/43"
+					}
+				},
+				{
+					"id": "s44",
+					"day": "Day 6",
+					"time": "12:00–12:45",
+					"title": "Exports and history",
+					"details": "Export a plan or its history for anyone who needs the record.",
+					"place": "Online",
+					"linkLabel": "Join the session",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/44"
+					}
+				},
+				{
+					"id": "s45",
+					"day": "Day 6",
+					"time": "13:00–13:45",
+					"title": "Getting started with plans · practice",
+					"details": "Bring an example from your own project and try the workflow with a host.",
+					"place": "Workshop",
+					"linkLabel": "Book a place",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/45"
+					}
+				},
+				{
+					"id": "s46",
+					"day": "Day 6",
+					"time": "14:00–14:45",
+					"title": "Reviews and handovers · practice",
+					"details": "Bring an example from your own project and try the workflow with a host.",
+					"place": "Workshop",
+					"linkLabel": "Join the session",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/46"
+					}
+				},
+				{
+					"id": "s47",
+					"day": "Day 6",
+					"time": "15:00–15:45",
+					"title": "The timeline view · practice",
+					"details": "Bring an example from your own project and try the workflow with a host.",
+					"place": "Workshop",
+					"linkLabel": "Book a place",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/47"
+					}
+				},
+				{
+					"id": "s48",
+					"day": "Day 6",
+					"time": "16:00–16:45",
+					"title": "Exports and history · practice",
+					"details": "Bring an example from your own project and try the workflow with a host.",
+					"place": "Workshop",
+					"linkLabel": "Join the session",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/48"
+					}
+				},
+				{
+					"id": "s49",
+					"day": "Day 7",
+					"time": "9:00–9:45",
+					"title": "Getting started with plans",
+					"details": "Create a plan, add tasks and invite your team.",
+					"place": "Online",
+					"linkLabel": "Book a place",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/49"
+					}
+				},
+				{
+					"id": "s50",
+					"day": "Day 7",
+					"time": "10:00–10:45",
+					"title": "Reviews and handovers",
+					"details": "Ask for a review, hand a task over and keep the notes with it.",
+					"place": "Online",
+					"linkLabel": "Join the session",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/50"
+					}
+				},
+				{
+					"id": "s51",
+					"day": "Day 7",
+					"time": "11:00–11:45",
+					"title": "The timeline view",
+					"details": "Read a plan as dates, and move a deadline without breaking the rest.",
+					"place": "Online",
+					"linkLabel": "Book a place",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/51"
+					}
+				},
+				{
+					"id": "s52",
+					"day": "Day 7",
+					"time": "12:00–12:45",
+					"title": "Exports and history",
+					"details": "Export a plan or its history for anyone who needs the record.",
+					"place": "Online",
+					"linkLabel": "Join the session",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/52"
+					}
+				},
+				{
+					"id": "s53",
+					"day": "Day 7",
+					"time": "13:00–13:45",
+					"title": "Getting started with plans · practice",
+					"details": "Bring an example from your own project and try the workflow with a host.",
+					"place": "Workshop",
+					"linkLabel": "Book a place",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/53"
+					}
+				},
+				{
+					"id": "s54",
+					"day": "Day 7",
+					"time": "14:00–14:45",
+					"title": "Reviews and handovers · practice",
+					"details": "Bring an example from your own project and try the workflow with a host.",
+					"place": "Workshop",
+					"linkLabel": "Join the session",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/54"
+					}
+				},
+				{
+					"id": "s55",
+					"day": "Day 7",
+					"time": "15:00–15:45",
+					"title": "The timeline view · practice",
+					"details": "Bring an example from your own project and try the workflow with a host.",
+					"place": "Workshop",
+					"linkLabel": "Book a place",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/55"
+					}
+				},
+				{
+					"id": "s56",
+					"day": "Day 7",
+					"time": "16:00–16:45",
+					"title": "Exports and history · practice",
+					"details": "Bring an example from your own project and try the workflow with a host.",
+					"place": "Workshop",
+					"linkLabel": "Join the session",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/56"
+					}
+				},
+				{
+					"id": "s57",
+					"day": "Day 8",
+					"time": "9:00–9:45",
+					"title": "Getting started with plans",
+					"details": "Create a plan, add tasks and invite your team.",
+					"place": "Online",
+					"linkLabel": "Book a place",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/57"
+					}
+				},
+				{
+					"id": "s58",
+					"day": "Day 8",
+					"time": "10:00–10:45",
+					"title": "Reviews and handovers",
+					"details": "Ask for a review, hand a task over and keep the notes with it.",
+					"place": "Online",
+					"linkLabel": "Join the session",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/58"
+					}
+				},
+				{
+					"id": "s59",
+					"day": "Day 8",
+					"time": "11:00–11:45",
+					"title": "The timeline view",
+					"details": "Read a plan as dates, and move a deadline without breaking the rest.",
+					"place": "Online",
+					"linkLabel": "Book a place",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/59"
+					}
+				},
+				{
+					"id": "s60",
+					"day": "Day 8",
+					"time": "12:00–12:45",
+					"title": "Exports and history",
+					"details": "Export a plan or its history for anyone who needs the record.",
+					"place": "Online",
+					"linkLabel": "Join the session",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/60"
+					}
+				},
+				{
+					"id": "s61",
+					"day": "Day 8",
+					"time": "13:00–13:45",
+					"title": "Getting started with plans · practice",
+					"details": "Bring an example from your own project and try the workflow with a host.",
+					"place": "Workshop",
+					"linkLabel": "Book a place",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/61"
+					}
+				},
+				{
+					"id": "s62",
+					"day": "Day 8",
+					"time": "14:00–14:45",
+					"title": "Reviews and handovers · practice",
+					"details": "Bring an example from your own project and try the workflow with a host.",
+					"place": "Workshop",
+					"linkLabel": "Join the session",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/62"
+					}
+				},
+				{
+					"id": "s63",
+					"day": "Day 8",
+					"time": "15:00–15:45",
+					"title": "The timeline view · practice",
+					"details": "Bring an example from your own project and try the workflow with a host.",
+					"place": "Workshop",
+					"linkLabel": "Book a place",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/63"
+					}
+				},
+				{
+					"id": "s64",
+					"day": "Day 8",
+					"time": "16:00–16:45",
+					"title": "Exports and history · practice",
+					"details": "Bring an example from your own project and try the workflow with a host.",
+					"place": "Workshop",
+					"linkLabel": "Join the session",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/64"
+					}
+				},
+				{
+					"id": "s65",
+					"day": "Day 9",
+					"time": "9:00–9:45",
+					"title": "Getting started with plans",
+					"details": "Create a plan, add tasks and invite your team.",
+					"place": "Online",
+					"linkLabel": "Book a place",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/65"
+					}
+				},
+				{
+					"id": "s66",
+					"day": "Day 9",
+					"time": "10:00–10:45",
+					"title": "Reviews and handovers",
+					"details": "Ask for a review, hand a task over and keep the notes with it.",
+					"place": "Online",
+					"linkLabel": "Join the session",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/66"
+					}
+				},
+				{
+					"id": "s67",
+					"day": "Day 9",
+					"time": "11:00–11:45",
+					"title": "The timeline view",
+					"details": "Read a plan as dates, and move a deadline without breaking the rest.",
+					"place": "Online",
+					"linkLabel": "Book a place",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/67"
+					}
+				},
+				{
+					"id": "s68",
+					"day": "Day 9",
+					"time": "12:00–12:45",
+					"title": "Exports and history",
+					"details": "Export a plan or its history for anyone who needs the record.",
+					"place": "Online",
+					"linkLabel": "Join the session",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/68"
+					}
+				},
+				{
+					"id": "s69",
+					"day": "Day 9",
+					"time": "13:00–13:45",
+					"title": "Getting started with plans · practice",
+					"details": "Bring an example from your own project and try the workflow with a host.",
+					"place": "Workshop",
+					"linkLabel": "Book a place",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/69"
+					}
+				},
+				{
+					"id": "s70",
+					"day": "Day 9",
+					"time": "14:00–14:45",
+					"title": "Reviews and handovers · practice",
+					"details": "Bring an example from your own project and try the workflow with a host.",
+					"place": "Workshop",
+					"linkLabel": "Join the session",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/70"
+					}
+				},
+				{
+					"id": "s71",
+					"day": "Day 9",
+					"time": "15:00–15:45",
+					"title": "The timeline view · practice",
+					"details": "Bring an example from your own project and try the workflow with a host.",
+					"place": "Workshop",
+					"linkLabel": "Book a place",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/71"
+					}
+				},
+				{
+					"id": "s72",
+					"day": "Day 9",
+					"time": "16:00–16:45",
+					"title": "Exports and history · practice",
+					"details": "Bring an example from your own project and try the workflow with a host.",
+					"place": "Workshop",
+					"linkLabel": "Join the session",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/72"
+					}
+				},
+				{
+					"id": "s73",
+					"day": "Day 10",
+					"time": "9:00–9:45",
+					"title": "Getting started with plans",
+					"details": "Create a plan, add tasks and invite your team.",
+					"place": "Online",
+					"linkLabel": "Book a place",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/73"
+					}
+				},
+				{
+					"id": "s74",
+					"day": "Day 10",
+					"time": "10:00–10:45",
+					"title": "Reviews and handovers",
+					"details": "Ask for a review, hand a task over and keep the notes with it.",
+					"place": "Online",
+					"linkLabel": "Join the session",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/74"
+					}
+				},
+				{
+					"id": "s75",
+					"day": "Day 10",
+					"time": "11:00–11:45",
+					"title": "The timeline view",
+					"details": "Read a plan as dates, and move a deadline without breaking the rest.",
+					"place": "Online",
+					"linkLabel": "Book a place",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/75"
+					}
+				},
+				{
+					"id": "s76",
+					"day": "Day 10",
+					"time": "12:00–12:45",
+					"title": "Exports and history",
+					"details": "Export a plan or its history for anyone who needs the record.",
+					"place": "Online",
+					"linkLabel": "Join the session",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/76"
+					}
+				},
+				{
+					"id": "s77",
+					"day": "Day 10",
+					"time": "13:00–13:45",
+					"title": "Getting started with plans · practice",
+					"details": "Bring an example from your own project and try the workflow with a host.",
+					"place": "Workshop",
+					"linkLabel": "Book a place",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/77"
+					}
+				},
+				{
+					"id": "s78",
+					"day": "Day 10",
+					"time": "14:00–14:45",
+					"title": "Reviews and handovers · practice",
+					"details": "Bring an example from your own project and try the workflow with a host.",
+					"place": "Workshop",
+					"linkLabel": "Join the session",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/78"
+					}
+				},
+				{
+					"id": "s79",
+					"day": "Day 10",
+					"time": "15:00–15:45",
+					"title": "The timeline view · practice",
+					"details": "Bring an example from your own project and try the workflow with a host.",
+					"place": "Workshop",
+					"linkLabel": "Book a place",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/79"
+					}
+				},
+				{
+					"id": "s80",
+					"day": "Day 10",
+					"time": "16:00–16:45",
+					"title": "Exports and history · practice",
+					"details": "Bring an example from your own project and try the workflow with a host.",
+					"place": "Workshop",
+					"linkLabel": "Join the session",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/workshop/80"
+					}
+				}
+			],
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/recordings"
+			},
+			"actionLabel": "Watch the recordings"
+		},
+		"overrides": {
+			"days": {
+				"base": {
+					"var:density": 60
+				}
+			}
+		}
+	},
+	"no-destination": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "filter"
+		},
+		"props": {
+			"zoneNote": "All times are UTC. Each session includes ten minutes for questions.",
+			"items": [
+				{
+					"id": "item-1",
+					"day": "Tuesday",
+					"time": "10:00–10:30",
+					"title": "Getting started with plans",
+					"details": "Create a plan, add tasks and invite your team.",
+					"place": "Online",
+					"linkLabel": "Book a place",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"day": "Tuesday",
+					"time": "14:00–14:30",
+					"title": "Reviews and handovers",
+					"details": "Ask for a review, hand a task over and keep the notes with it.",
+					"place": "Online",
+					"linkLabel": "Join the session",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"day": "Wednesday",
+					"time": "10:00–10:30",
+					"title": "The timeline view",
+					"details": "Read a plan as dates, and move a deadline without breaking the rest.",
+					"place": "Online",
+					"linkLabel": "Book a place",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"day": "Wednesday",
+					"time": "14:00–14:30",
+					"title": "Exports and history",
+					"details": "Export a plan or its history for anyone who needs the record.",
+					"place": "Online",
+					"linkLabel": "Join the session",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"actionLabel": "Watch the recordings"
+		}
+	},
+	"long-days": {
+		"variants": {
+			"tone": "muted",
+			"layout": "filter"
+		},
+		"props": {
+			"zoneNote": "All times are local to the host. Check your booking confirmation for the time of your session.",
+			"items": [
+				{
+					"id": "item-1",
+					"day": "InternationalDevelopersSummitAndProductShowcase",
+					"time": "10:00–10:30",
+					"title": "Getting started with plans",
+					"details": "Create a plan, add tasks and invite your team.",
+					"place": "Online",
+					"linkLabel": "ViewTheWholeProgrammeAndRequestAPlaceForYourTeam",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/session-1"
+					}
+				},
+				{
+					"id": "item-2",
+					"day": "InternationalDevelopersSummitAndProductShowcase",
+					"time": "14:00–14:30",
+					"title": "Reviews and handovers",
+					"details": "Ask for a review, hand a task over and keep the notes with it.",
+					"place": "Online",
+					"linkLabel": "ViewTheWholeProgrammeAndRequestAPlaceForYourTeam",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/session-2"
+					}
+				},
+				{
+					"id": "item-3",
+					"day": "Community workshops and informal sessions",
+					"time": "10:00–10:30",
+					"title": "The timeline view",
+					"details": "Read a plan as dates, and move a deadline without breaking the rest.",
+					"place": "Online",
+					"linkLabel": "ViewTheWholeProgrammeAndRequestAPlaceForYourTeam",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/session-3"
+					}
+				},
+				{
+					"id": "item-4",
+					"day": "Community workshops and informal sessions",
+					"time": "14:00–14:30",
+					"title": "Exports and history",
+					"details": "Export a plan or its history for anyone who needs the record.",
+					"place": "Online",
+					"linkLabel": "ViewTheWholeProgrammeAndRequestAPlaceForYourTeam",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/session-4"
+					}
+				}
+			],
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/recordings"
+			},
+			"actionLabel": "Watch the recordings"
+		},
+		"overrides": {
+			"days": {
+				"base": {
+					"var:density": 150,
+					"var:dayShare": 5
+				}
+			}
+		}
+	},
+	"rtl-filter": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "filter"
+		},
+		"props": {
+			"heading": "تعلم تاسكلاين",
+			"lead": "جولات قصيرة للفرق الجديدة.",
+			"items": [
+				{
+					"id": "item-1",
+					"day": "الاثنين",
+					"time": "10:00–10:30",
+					"title": "البدء مع الخطط",
+					"details": "أنشئ خطة وأضف مهام.",
+					"place": "عبر الإنترنت",
+					"linkLabel": "احجز مكانك",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/webinar"
+					}
+				},
+				{
+					"id": "item-2",
+					"day": "الثلاثاء",
+					"time": "14:00–14:30",
+					"title": "المراجعات",
+					"details": "",
+					"place": "عبر الإنترنت",
+					"linkLabel": "احجز مكانك",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/webinar"
+					}
+				}
+			],
+			"actionLabel": "كل الجلسات",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/sessions"
+			},
+			"eyebrow": "ورش العمل",
+			"filterLabel": "اختر يوما",
+			"allLabel": "كل الأيام",
+			"zoneNote": "جميع الأوقات بالتوقيت العالمي"
+		},
+		"lang": "ar"
+	},
+	"timezone-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"zoneNote": "Times shown in UTC",
+			"items": [
+				{
+					"id": "item-1",
+					"day": "",
+					"time": "10:00–10:30",
+					"title": "Getting started with plans",
+					"details": "Create a plan, add tasks and invite your team.",
+					"place": "",
+					"linkLabel": "Book a place",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/session-1"
+					}
+				},
+				{
+					"id": "item-2",
+					"day": "",
+					"time": "14:00–14:30",
+					"title": "Reviews and handovers",
+					"details": "Ask for a review, hand a task over and keep the notes with it.",
+					"place": "",
+					"linkLabel": "Join the session",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/session-2"
+					}
+				},
+				{
+					"id": "item-3",
+					"day": "",
+					"time": "10:00–10:30",
+					"title": "The timeline view",
+					"details": "Read a plan as dates, and move a deadline without breaking the rest.",
+					"place": "",
+					"linkLabel": "Book a place",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/session-3"
+					}
+				},
+				{
+					"id": "item-4",
+					"day": "",
+					"time": "14:00–14:30",
+					"title": "Exports and history",
+					"details": "Export a plan or its history for anyone who needs the record.",
+					"place": "",
+					"linkLabel": "Join the session",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/session-4"
+					}
+				}
+			]
+		}
+	},
+	"sparse": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"day": "Tuesday",
+					"time": "10:00–10:30",
+					"title": "Getting started with plans",
+					"details": "Create a plan, add tasks and invite your team.",
+					"place": "",
+					"linkLabel": "Book a place",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"day": "Tuesday",
+					"time": "14:00–14:30",
+					"title": "Reviews and handovers",
+					"details": "",
+					"place": "",
+					"linkLabel": "Join the session",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"day": "Wednesday",
+					"time": "10:00–10:30",
+					"title": "The timeline view",
+					"details": "Read a plan as dates, and move a deadline without breaking the rest.",
+					"place": "",
+					"linkLabel": "Book a place",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"day": "Wednesday",
+					"time": "14:00–14:30",
+					"title": "Exports and history",
+					"details": "Export a plan or its history for anyone who needs the record.",
+					"place": "",
+					"linkLabel": "Join the session",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
 	}
 }

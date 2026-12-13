@@ -10,7 +10,7 @@
 	 *
 	 * Four across from desktop (three when there are three), or the heading in a start rail beside the figures. Two
 	 * across on phones and tablets, where a figure set to full width (one explained by a paragraph) and the odd one out
-	 * at the end of a run take a whole row; a trio stands three across from tablets.
+	 * at the end of a run take a whole row; a trio stands three across from tablets. In the ledger the amount faces its explanation.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
@@ -21,10 +21,13 @@
 		headingLevel = 'h2',
 		lead = '',
 		items,
+		stackUnits = false,
+		showContext = true,
 		note = 'How we work with every client. Your own plan and fee agreement set out the details.',
 		variant_tone = 'muted',
 		variant_layout = 'default',
 		so_text,
+		so_editing,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -34,10 +37,25 @@
 	} = $props();
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	const empty = $derived(!hasIntro && !has(items) && !has(note));
-	const count = $derived(Array.isArray(items) ? items.length : 0);
+	const figures = $derived((items ?? []).filter((item) => has(item.value) && has(item.label)));
+	const count = $derived(figures.length);
+	const empty = $derived(!hasIntro && !count && !has(note) && !so_editing);
+	// Keep comparable figures the same size, even where one price has a digit more.
+	const longest = $derived(Math.max(1, ...figures.map((item) => Array.from(item.value.trim()).length)));
+	const long = $derived(longest > 5 || figures.some((item) => item.unit?.length > 12));
+	/** Share out a partial last row. Five figures become three and two, seven become four and three. */
+	const spans = $derived.by(() => {
+		const limit = variant_layout === 'three-columns' ? 3 : 4;
+		const widths = new Map();
+		for (let i = 0; i < count;) {
+			const left = count - i;
+			const across = Math.ceil(left / Math.ceil(left / limit));
+			for (let j = 0; j < across; j++) widths.set(figures[i++].id, 12 / across);
+		}
+		return widths;
+	});
 	/**
-	 * Where the figures stand two to a row, the IDs of those that take a row of their own: each figure set to full
+	 * When the figures stand two to a row, the IDs of those that take a row of their own: each figure set to full
 	 * width, and the last of a run of ordinary figures when the run is odd, so no cell is left empty beside it and the
 	 * reading order never changes.
 	 */
@@ -48,7 +66,7 @@
 			if (run.length % 2 === 1) ids.add(run[run.length - 1]);
 			run = [];
 		};
-		for (const item of Array.isArray(items) ? items : []) {
+		for (const item of figures) {
 			if (item?.wide === true) {
 				close();
 				ids.add(item.id);
@@ -70,6 +88,8 @@
 		!hasIntro && 'stats--strip',
 		count === 1 && 'stats--one',
 		count === 3 && 'stats--three',
+		long && 'stats--long',
+		stackUnits && 'stats--stacked',
 		so_o?.root,
 		className
 	]}
@@ -80,34 +100,36 @@
 	<div class={['stats__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['stats__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="stats__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['stats__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['stats__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['stats__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#if has(items) || has(note)}
+		{#if count || has(note)}
 			<div class={['stats__body', so_o?.body]}>
-				{#if has(items)}
-					<dl class={['stats__grid', so_o?.grid]}>
-						{#each items as item (item.id)}
-							{@const linked = has(item.link) && has(item.linkLabel)}
-							<div class={['stats__figure', linked && 'stats__figure--linked', alone.has(item.id) && 'stats__figure--alone', so_o?.figure, so_oi?.[item.id]?.figure]}>
-								<dt class="stats__amount">
-									<span data-so-text={so_text?.('items.value', item.id)} class={['stats__value', so_o?.value, so_oi?.[item.id]?.value]}>{item.value}</span>
-									{#if has(item.unit)}<span data-so-text={so_text?.('items.unit', item.id)} class="stats__unit">{item.unit}</span>{/if}
-								</dt>
-								<dd class={['stats__label', so_o?.label, so_oi?.[item.id]?.label]}>
-									<span data-so-text={so_text?.('items.label', item.id)}>{item.label}</span>
-								</dd>
-								{#if has(item.context)}<dd data-so-text={so_text?.('items.context', item.id)} class={['stats__context', so_o?.context]}>{item.context}</dd>{/if}
-								{#if linked}
-									<dd class="stats__more">
-										<SoLink link={item.link} appearance="plain" class="stats__link"><span data-so-text={so_text?.('items.linkLabel', item.id)}>{item.linkLabel}</span></SoLink>
+				{#if count}
+					<dl class={['stats__grid', so_o?.grid]} style:--stats-length={longest}>
+						{#each items ?? [] as item (item.id)}
+							{#if spans.has(item.id)}
+								{@const linked = has(item.link) && has(item.linkLabel)}
+								<div class={['stats__figure', linked && 'stats__figure--linked', alone.has(item.id) && 'stats__figure--alone', so_o?.figure, so_oi?.[item.id]?.figure]} style:--stats-span={spans.get(item.id)}>
+									<dt class="stats__amount">
+										<span data-so-text={so_text?.('items.value', item.id)} class={['stats__value', so_o?.value, so_oi?.[item.id]?.value]}>{item.value}</span>
+										{#if has(item.unit)}<span data-so-text={so_text?.('items.unit', item.id)} class={['stats__unit', so_o?.unit, so_oi?.[item.id]?.unit]}>{item.unit}</span>{/if}
+									</dt>
+									<dd class={['stats__label', so_o?.label, so_oi?.[item.id]?.label]}>
+										<span data-so-text={so_text?.('items.label', item.id)}>{item.label}</span>
 									</dd>
-								{/if}
-							</div>
+									{#if showContext && has(item.context)}<dd data-so-text={so_text?.('items.context', item.id)} class={['stats__context', so_o?.context, so_oi?.[item.id]?.context]}>{item.context}</dd>{/if}
+									{#if linked}
+										<dd class="stats__more">
+											<SoLink link={item.link} appearance="plain" class="stats__link"><span data-so-text={so_text?.('items.linkLabel', item.id)}>{item.linkLabel}</span></SoLink>
+										</dd>
+									{/if}
+								</div>
+							{/if}
 						{/each}
 					</dl>
 				{/if}
@@ -129,6 +151,7 @@
 	.stats {
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
+		overflow-wrap: anywhere;
 		align-content: center;
 	}
 	:where(.stats--tone-default) {
@@ -166,6 +189,7 @@
 
 	.stats__inner {
 		--stats-split: 4;
+		grid-template-columns: minmax(0, 1fr);
 		display: grid;
 		row-gap: var(--so-space-2xl);
 		max-width: var(--so-container-content);
@@ -192,6 +216,7 @@
 	}
 	.stats__heading {
 		max-width: 20em;
+		text-wrap: balance;
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		font-weight: var(--so-text-h2-weight);
@@ -211,6 +236,7 @@
 	}
 
 	.stats__body {
+		container: facts / inline-size;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xl);
@@ -220,6 +246,7 @@
 	/* Each figure on its own hairline: the rules break at the gutters, so every figure reads as one entry. Figures in
 	   a row share its height, so the lines naming where they lead sit level along the strip. */
 	.stats__grid {
+		--stats-scale: 1;
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: var(--so-space-xl) var(--so-space-md);
@@ -227,6 +254,7 @@
 	}
 	.stats__figure {
 		position: relative;
+		container-type: inline-size;
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
@@ -243,13 +271,15 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-items: baseline;
-		column-gap: 0.4rem;
+		column-gap: var(--so-space-xs);
+		max-width: 100%;
 		margin: 0 0 var(--so-space-xs);
 		color: var(--stats-figure);
 	}
 	.stats__value {
 		font-family: var(--so-text-stat-family);
-		font-size: var(--so-text-stat-size);
+		font-size: min(calc(var(--so-text-stat-size) * var(--stats-scale)), max(var(--so-text-h3-size), 150cqi / var(--stats-length)));
+		unicode-bidi: isolate;
 		font-weight: var(--so-text-stat-weight);
 		line-height: var(--so-text-stat-line-height);
 		letter-spacing: var(--so-text-stat-tracking);
@@ -259,6 +289,7 @@
 	.stats__unit {
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
+		max-width: 100%;
 		font-weight: var(--so-text-h3-weight);
 		line-height: var(--so-text-h3-line-height);
 		letter-spacing: var(--so-text-h3-tracking);
@@ -299,6 +330,14 @@
 	/* A linked figure has one link, the line naming where it leads, and its target covers the whole figure. The arrow
 	   is joined to the last word, so it never wraps onto a line alone. */
 	:where(.stats__figure) :global(.stats__link) {
+		--stats-inset: max(0px, (2.75rem - 1lh) / 2);
+		display: inline-block;
+		vertical-align: top;
+		min-width: 2.75rem;
+		min-height: 2.75rem;
+		max-width: 100%;
+		margin-block: calc(-1 * var(--stats-inset));
+		padding-block: var(--stats-inset);
 		color: inherit;
 		text-decoration: none;
 	}
@@ -308,11 +347,11 @@
 		inset: 0;
 	}
 	:where(.stats__figure) :global(.stats__link::after) {
-		content: '\00a0\2192';
+		content: '\00a0\2192' / '';
 		color: var(--stats-action);
 	}
 	:where(.stats__figure:dir(rtl)) :global(.stats__link::after) {
-		content: '\00a0\2190';
+		content: '\00a0\2190' / '';
 	}
 	/* Focus rings the whole figure, the target it stands for, rather than the few words of its link. The focus is the
 	   runtime link's, which carries no scoping class, so :has() looks for it unscoped. */
@@ -357,56 +396,77 @@
 	.stats__grid:where(.stats--one .stats__grid) {
 		grid-template-columns: minmax(0, 32rem);
 	}
-	/* Three facts on a phone: three ruled rows of one weight, the figure in a column of its own beside its words. */
-	@media (max-width: 479.98px) {
-		.stats__grid:where(.stats--three .stats__grid) {
-			grid-template-columns: minmax(0, 1fr);
-			row-gap: var(--so-space-lg);
+	:where(.stats--stacked) .stats__amount {
+		flex-direction: column;
+	}
+
+	/* A trio spans a tablet. On a wide strip every row shares out all twelve tracks. */
+	@container facts (min-width: 42rem) {
+		:where(.stats--three:not(.stats--layout-split)) .stats__grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
-		.stats__figure:where(.stats--three .stats__figure) {
+		:where(.stats--three:not(.stats--layout-split)) .stats__figure {
+			grid-column: auto;
+		}
+	}
+	@container facts (min-width: 58rem) {
+		:where(.stats:not(.stats--layout-split, .stats--one)) .stats__grid {
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+			column-gap: var(--so-space-xl);
+		}
+		:where(.stats:not(.stats--layout-split, .stats--one)) .stats__figure {
+			grid-column: span var(--stats-span);
+		}
+	}
+
+	/* The ledger sets the amount and words on either side of the same line. */
+	:where(.stats--layout-ledger) .stats__grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	:where(.stats--layout-ledger) .stats__figure {
+		grid-column: 1;
+	}
+	@container facts (min-width: 32rem) {
+		:where(.stats--layout-ledger) .stats__figure {
 			display: grid;
-			grid-template-columns: minmax(7rem, 36%) minmax(0, 1fr);
-			column-gap: var(--so-space-sm);
+			align-items: center;
+			grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+			column-gap: var(--so-space-xl);
 		}
-		.stats__amount:where(.stats--three .stats__amount) {
+		:where(.stats--layout-ledger) .stats__amount {
+			grid-row: 1 / span 3;
+			margin: 0;
+		}
+		:where(.stats--layout-ledger) .stats__value {
+			font-size: min(calc(var(--so-text-stat-size) * var(--stats-scale)), max(var(--so-text-h3-size), 54cqi / var(--stats-length)));
+		}
+		:where(.stats--layout-ledger) .stats__label,
+		:where(.stats--layout-ledger) .stats__context {
+			max-width: 36em;
+		}
+	}
+
+	/* For short figures a phone can carry a compact ledger too. Long prices get a whole line. */
+	@container facts (width < 42rem) {
+		:where(.stats--three, .stats--long) .stats__grid {
+			grid-template-columns: minmax(0, 1fr);
+			row-gap: var(--so-space-xl);
+		}
+		:where(.stats--three:not(.stats--long)) .stats__figure {
+			display: grid;
+			grid-template-columns: minmax(6rem, 36%) minmax(0, 1fr);
+			column-gap: var(--so-space-md);
+		}
+		:where(.stats--three:not(.stats--long)) .stats__amount {
 			flex-direction: column;
 			grid-row: 1 / span 3;
 		}
-		/* A step smaller, so a price of four or five characters keeps to one line of its column. */
-		.stats__value:where(.stats--three .stats__value) {
-			font-size: calc(var(--so-text-stat-size) * 0.8);
+		:where(.stats--three:not(.stats--long)) .stats__value {
+			font-size: min(calc(var(--so-text-stat-size) * 0.8 * var(--stats-scale)), max(var(--so-text-h3-size), 50cqi / var(--stats-length)));
 		}
-		.stats__more:where(.stats--three .stats__more) {
+		:where(.stats--three:not(.stats--long)) .stats__more {
 			margin: 0;
 			padding-block-start: var(--so-space-xs);
-		}
-	}
-	/* Beside a heading (the split) the figures keep two columns at every width, an odd last one taking the row. */
-	@media (min-width: 768px) {
-		/* A trio stands three across as soon as there is room for it. */
-		.stats__grid:where(.stats--three:not(.stats--layout-split) .stats__grid) {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
-		}
-		.stats__figure:where(.stats--three:not(.stats--layout-split) .stats__figure--alone) {
-			grid-column: auto;
-		}
-	}
-	@media (min-width: 1024px) {
-		.stats__grid:where(:not(.stats--layout-split) > .stats__inner .stats__grid) {
-			grid-template-columns: repeat(4, minmax(0, 1fr));
-			column-gap: var(--so-space-xl);
-		}
-		.stats__figure:where(:not(.stats--layout-split) > .stats__inner .stats__figure--alone) {
-			grid-column: auto;
-		}
-		.stats__grid:where(.stats--layout-three-columns .stats__grid, .stats--three:not(.stats--layout-split) .stats__grid) {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
-		}
-		.stats__grid:where(.stats--layout-split .stats__grid) {
-			column-gap: var(--so-space-xl);
-		}
-		.stats__grid:where(.stats--one .stats__grid) {
-			grid-template-columns: minmax(0, 32rem);
 		}
 	}
 

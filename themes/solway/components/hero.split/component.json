@@ -120,12 +120,34 @@
 			},
 			"group": "Actions"
 		},
+		"showIcons": {
+			"type": "boolean",
+			"label": "Show fact icons",
+			"default": true,
+			"group": "Practical details",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "facts",
+						"equals": "heavy"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "facts",
+						"equals": "caption"
+					}
+				}
+			]
+		},
 		"facts": {
 			"type": "list",
 			"label": "Practical facts",
 			"itemLabel": "Fact",
 			"group": "Practical details",
-			"description": "The short list that answers where, how long and how: each fact has a line icon and a few words. They sit in the visit card with the actions; leave the list empty and the card goes, leaving the actions under the lead.",
+			"description": "Give the place, the time or the format in a few words. In the Card style these sit beside the actions. Without facts the buttons stand alone.",
 			"fields": {
 				"icon": {
 					"type": "icon",
@@ -171,6 +193,67 @@
 			},
 			"group": "Media",
 			"description": "A portrait of the practitioner or a picture of the space. Left empty, the section is a tinted panel of copy."
+		},
+		"plateSide": {
+			"type": "enum",
+			"label": "Visit card position",
+			"default": "end",
+			"group": "Media",
+			"options": [
+				{
+					"value": "start",
+					"label": "Start of picture"
+				},
+				{
+					"value": "end",
+					"label": "End of picture"
+				}
+			],
+			"description": "On wide screens, put the card on the quieter side of the picture. Start follows the reading direction. Needs a picture and at least one fact.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "plate"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "facts",
+						"equals": "strip"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "facts",
+						"equals": "rows"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "facts",
+						"equals": "plain"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "facts",
+						"equals": "heavy"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "facts",
+						"equals": "caption"
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -571,7 +654,17 @@
 				"objectPosition",
 				"parallax",
 				"radius",
-				"shadow"
+				"shadow",
+				"scale",
+				"transition"
+			]
+		},
+		"plateCopy": {
+			"nodeId": "plateCopy",
+			"label": "Copy on the visit card",
+			"styleControls": [
+				"gap",
+				"align"
 			]
 		}
 	},
@@ -756,5 +849,20 @@
 				]
 			}
 		}
-	]
+	],
+	"clippedPictures": [
+		"media"
+	],
+	"shownWhen": {
+		"primaryLabel": {
+			"has": [
+				"primaryLink"
+			]
+		},
+		"secondaryLabel": {
+			"has": [
+				"secondaryLink"
+			]
+		}
+	}
 }

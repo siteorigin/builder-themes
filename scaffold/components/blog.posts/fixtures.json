@@ -41,5 +41,12 @@
 			"heading": "",
 			"lead": ""
 		}
+	},
+	"message": {
+		"props": { "showEmpty": true, "emptyMessage": "No posts yet." }
+	},
+	"index": {
+		"props": { "count": 4 },
+		"variants": { "layout": "index" }
 	}
 }

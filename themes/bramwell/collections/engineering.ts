@@ -15,7 +15,7 @@
  */
 import { tok } from '@catalogue/dsl';
 import { pageLink } from '@catalogue/content-dsl';
-import { closingBand, column, each, entryLayout, FIELD_GROUND, inFieldInk, INTRO_GROUND, OTHERS, QUIET, wayBack, ENTRY_LINK, entryTitle, RING_INSIDE, type B } from './entry';
+import { closingBand, column, each, entryLayout, linkedNames, FIELD_GROUND, inFieldInk, INTRO_GROUND, OTHERS, QUIET, wayBack, ENTRY_LINK, entryTitle, RING_INSIDE, type B } from './entry';
 import { collectionLayout, type ContentBuilder } from '@catalogue/content-dsl';
 import type { CollectionLayout } from '@catalogue/content';
 
@@ -143,7 +143,8 @@ function afterStopping(b: B): string[] {
         ]),
         b.el('job', 'aside', { name: 'The job', ariaLabel: 'The job', styles: { base: { layout: 'stack', gap: tok('space.lg') }, desktop: { columnSpan: '4', columnStart: '9', position: 'sticky', top: '7rem' } } }, [
           b.image('picture', { $entry: 'featuredImage' } as never, { name: 'Picture', when: { $entry: 'featuredImage' } as never, styles: { base: { width: 'fill', aspectRatio: '4/3', objectFit: 'cover' } } }),
-          b.el('job-lines', 'dl', { name: 'The job', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.md'), marginBlock: '0' } } }, [line('sector', 'For'), line('capabilitiesUsed', 'Capabilities used'), line('scope', 'Ordered as')])
+          b.el('job-lines', 'dl', { name: 'The job', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.md'), marginBlock: '0' } } }, [line('sector', 'For'), line('scope', 'Ordered as')]),
+          linkedNames(b, 'capabilities', 'Capabilities used')
         ])
       ])
     ]),
@@ -234,7 +235,8 @@ function theRestOfIt(b: B): string[] {
           b.text('document-about', 'p', field('specSummary'), { name: 'What it covers', when: field('specSummary'), styles: { textStyle: tok('text.body'), customCss: 'text-wrap: pretty' } }),
           b.text('document-format', 'p', field('format'), { name: 'Format', when: field('format'), styles: { textStyle: tok('text.small'), color: tok('color.muted') } }),
           b.link('download', field('file'), 'Download the file', 'primary', { name: 'Download', when: field('file'), icon: 'download' }),
-          b.link('ask', { ...pageLink('quote'), anchor: 'documents' }, 'Request this document', 'primary', { name: 'Request this document', unless: field('file') })
+          b.link('ask', { ...pageLink('quote'), anchor: 'documents' }, 'Request this document', 'primary', { name: 'Request this document', unless: field('file') }),
+          linkedNames(b, 'capabilities', 'Related capabilities')
         ])
       ])
     ])
