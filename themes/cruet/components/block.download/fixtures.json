@@ -115,5 +115,62 @@
 				}
 			}
 		}
+	},
+	"full-list": {
+		"variants": {
+			"layout": "grid",
+			"tone": "muted"
+		},
+		"props": {
+			"files": [
+				{"id": "doc-1", "title": "Breakfast", "format": "", "size": "85 KB", "description": "Available in large print at the counter.", "file": {"type": "url", "target": "https://example.com/docs/1.pdf"}},
+				{"id": "doc-2", "title": "Coffee and tea", "format": "PDF", "size": "96 KB", "description": "", "file": {"type": "url", "target": "https://example.com/docs/2.pdf"}},
+				{"id": "doc-3", "title": "Weekend brunch", "format": "PDF", "size": "107 KB", "description": "", "file": {"type": "url", "target": "https://example.com/docs/3.pdf"}},
+				{"id": "doc-4", "title": "Lunch", "format": "PDF", "size": "118 KB", "description": "Available in large print at the counter.", "file": {"type": "url", "target": "https://example.com/docs/4.pdf"}},
+				{"id": "doc-5", "title": "Dinner", "format": "", "size": "129 KB", "description": "", "file": {"type": "url", "target": "https://example.com/docs/5.pdf"}},
+				{"id": "doc-6", "title": "Sweets", "format": "PDF", "size": "140 KB", "description": "", "file": {"type": "url", "target": "https://example.com/docs/6.pdf"}},
+				{"id": "doc-7", "title": "Drinks", "format": "PDF", "size": "151 KB", "description": "Available in large print at the counter.", "file": {"type": "url", "target": "https://example.com/docs/7.pdf"}},
+				{"id": "doc-8", "title": "At the bar", "format": "PDF", "size": "162 KB", "description": "", "file": {"type": "url", "target": "https://example.com/docs/8.pdf"}},
+				{"id": "doc-9", "title": "For children", "format": "", "size": "173 KB", "description": "", "file": {"type": "url", "target": "https://example.com/docs/9.pdf"}},
+				{"id": "doc-10", "title": "Afternoon tea", "format": "PDF", "size": "184 KB", "description": "Available in large print at the counter.", "file": {"type": "url", "target": "https://example.com/docs/10.pdf"}},
+				{"id": "doc-11", "title": "Group reservations", "format": "PDF", "size": "195 KB", "description": "", "file": {"type": "url", "target": "https://example.com/docs/11.pdf"}},
+				{"id": "doc-12", "title": "Private dining", "format": "PDF", "size": "206 KB", "description": "", "file": {"type": "url", "target": "https://example.com/docs/12.pdf"}}
+			]
+		}
+	},
+	"long-labels": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"files": [
+				{"id": "doc-1", "title": "Supper club menu and seating plan for the private dining room", "format": "LARGE PRINT", "size": "1.2 MB per menu, 16 MB in total", "description": "Ask at the front desk for a printed copy.", "file": {"type": "url", "target": "https://example.com/docs/1.pdf"}},
+				{"id": "doc-2", "title": "Menu for the children’s table", "format": "PDF", "size": "64 KB", "description": "", "file": {"type": "url", "target": "https://example.com/docs/2.pdf"}}
+			]
+		}
+	},
+	"mixed": {
+		"props": {
+			"files": [
+				{"id": "doc-1", "title": "Dinner menu", "format": "PDF", "size": "180 KB", "description": "", "file": {"type": "none", "target": ""}},
+				{"id": "doc-2", "title": "Desserts", "format": "PDF", "size": "180 KB", "description": "", "file": {"type": "url", "target": "https://example.com/docs/2.pdf"}},
+				{"id": "doc-3", "title": "", "format": "", "size": "", "description": "", "file": {"type": "url", "target": "https://example.com/docs/3.pdf"}},
+				{"id": "doc-4", "title": "", "format": "PDF", "size": "", "description": "Drinks, by the glass and the bottle", "file": {"type": "url", "target": "https://example.com/docs/4.pdf"}}
+			]
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"variants": {
+			"layout": "grid",
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "القوائم للطباعة",
+			"files": [
+				{"id": "doc-1", "title": "قائمة الفطور", "format": "PDF", "size": "120 KB", "description": "تتوفر كل يوم بين 08:00–11:30", "file": {"type": "url", "target": "https://example.com/docs/1.pdf"}},
+				{"id": "doc-2", "title": "قائمة الغداء", "format": "PDF", "size": "270 KB", "description": "", "file": {"type": "url", "target": "https://example.com/docs/2.pdf"}}
+			]
+		}
 	}
 }
