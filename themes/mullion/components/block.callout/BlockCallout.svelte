@@ -139,4 +139,9 @@
 	:where(.callout--layout-stack) .callout__content {
 		grid-column: 1 / -1;
 	}
+	:where(.callout--plain) :global(.callout__action) {
+		color: inherit;
+		outline-color: currentColor;
+		border-color: color-mix(in srgb, currentColor 60%, transparent);
+	}
 </style>

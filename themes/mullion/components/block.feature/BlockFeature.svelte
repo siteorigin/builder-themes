@@ -156,4 +156,8 @@
 		margin-block: 0 calc(-1 * var(--so-space-xs));
 		align-self: flex-start;
 	}
+	:where(.feature--plain) :global(.feature__link) {
+		color: inherit;
+		outline-color: currentColor;
+	}
 </style>
