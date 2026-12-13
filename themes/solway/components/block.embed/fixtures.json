@@ -39,5 +39,103 @@
 		"variants": {
 			"tone": "inverse"
 		}
+	},
+	"empty": {
+		"props": {
+			"url": "",
+			"title": "",
+			"caption": ""
+		}
+	},
+	"standard": {
+		"props": {
+			"title": "Choose a time",
+			"url": "https://example.com/book",
+			"caption": "If a time does not suit, phone us for a later appointment.",
+			"size": "4:3"
+		}
+	},
+	"square-booking": {
+		"props": {
+			"title": "Choose a time",
+			"url": "https://example.com/book",
+			"caption": "If a time does not suit, phone us for a later appointment.",
+			"size": "1:1"
+		},
+		"variants": {
+			"tone": "card"
+		}
+	},
+	"short-frame": {
+		"props": {
+			"title": "Choose a time",
+			"url": "https://example.com/book",
+			"caption": "If a time does not suit, phone us for a later appointment.",
+			"size": "fixed",
+			"height": 100
+		}
+	},
+	"maximum-height": {
+		"props": {
+			"title": "Choose a time",
+			"url": "https://example.com/book",
+			"caption": "If a time does not suit, phone us for a later appointment.",
+			"size": "fixed",
+			"height": 1600
+		}
+	},
+	"invalid": {
+		"props": {
+			"title": "Book now",
+			"url": "not an address",
+			"caption": "This should stay hidden."
+		}
+	},
+	"automatic": {
+		"props": {
+			"title": "Choose a time",
+			"url": "https://example.com/book",
+			"caption": "If a time does not suit, phone us for a later appointment.",
+			"clickToLoad": false
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"rtl": {
+		"props": {
+			"title": "احجز موعدًا",
+			"url": "https://example.com/book",
+			"caption": "يمكنك أيضًا حجز موعد عبر الهاتف."
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"lang": "ar"
+	},
+	"narrow": {
+		"props": {
+			"title": "Select a class with one of the teachers who run our weekly evening courses in the town centre",
+			"url": "https://example.com/book",
+			"caption": "If a time does not suit, phone us for a later appointment.",
+			"size": "fixed",
+			"height": 100
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"maxWidth": "17rem"
+				}
+			}
+		}
+	},
+	"long-name": {
+		"props": {
+			"title": "The complete calendar for our classes and private lessons for the coming month, including weekend workshops and day passes",
+			"url": "https://example.com/book",
+			"caption": "If a time does not suit, phone us for a later appointment.",
+			"size": "16:9",
+			"height": 100
+		}
 	}
 }
