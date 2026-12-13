@@ -4,10 +4,9 @@
  * carries the formats, a session, the fees and the first-session facts, and Programmes are a collection with a page
  * each. Everything here is fictional and written in the coach's own plain voice.
  *
- * What it will not do: it invents no client, quote, transformation or figure. "Client stories" is an honest page
- * (how coaching goes in practice, a typical first month, and a section for clients' own words that stays hidden
- * until the owner adds some), and Home's client-story area is a training-process explanation for the same reason.
- * Fees are the fictional studio's example rates. Qualifications are left for the owner to enter.
+ * The example plan explains progression without inventing a client, quote or result. Two testimonial sections
+ * stay hidden until the owner adds real accounts with permission. Where we train gives the studio and park
+ * meeting points alongside the video alternative. The fees and locations are illustrative.
  */
 import type { KitCollection, SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
@@ -32,6 +31,9 @@ const EMAIL_LINK = { type: 'email', target: EMAIL };
 
 /** The programmes' collection, as a link to its index and as the `programmes` entries' key. */
 const PROGRAMMES = collectionLink('programmes');
+
+const WHERE = pageLink('locations');
+const FEES = { ...pageLink('coaching'), anchor: 'fees' };
 
 /** One row of a Readable table cell: plain words. */
 const cell = (text: string) => [{ text }];
@@ -65,7 +67,7 @@ const PROGRAMME_LIST = [
       suits: 'People new to strength training, or coming back after a long break',
       fee: `${RATE.short} in the studio or ${RATE.video} online`,
       feeNote: 'For one 45-minute session, paid in advance.',
-      feeLink: { ...pageLink('coaching'), anchor: 'fees' },
+      feeLink: FEES,
       feeLinkLabel: 'See all fees',
       bookingLink: pageLink('contact'),
       bookingLabel: 'Request a consultation'
@@ -104,7 +106,7 @@ const PROGRAMME_LIST = [
       suits: 'People who already train and want a structure to follow',
       fee: `${RATE.hour} a session`,
       feeNote: `For a 60-minute studio session. A shorter 45-minute session costs ${RATE.short}. Please pay in advance.`,
-      feeLink: { ...pageLink('coaching'), anchor: 'fees' },
+      feeLink: FEES,
       feeLinkLabel: 'See all fees',
       bookingLink: pageLink('contact'),
       bookingLabel: 'Request a consultation'
@@ -138,12 +140,12 @@ const PROGRAMME_LIST = [
       setWords: 'A week for six weeks, plus two short routines of your own',
       duration: '6 weeks, one session a week',
       format: 'Outdoors, one to one or in a pair',
-      location: 'A park in Calder Bridge, agreed when we book',
+      location: 'Riverside Park, Calder Bridge, or another park by agreement',
       level: 'All levels',
       suits: 'People who prefer fresh air and simple equipment',
       fee: OUTDOOR_FEE,
       feeNote: 'For one 60-minute outdoor session, paid in advance.',
-      feeLink: { ...pageLink('coaching'), anchor: 'fees' },
+      feeLink: FEES,
       feeLinkLabel: 'See all fees',
       bookingLink: pageLink('contact'),
       bookingLabel: 'Request a consultation'
@@ -159,7 +161,7 @@ const PROGRAMME_LIST = [
       '### Practical arrangements',
       'Coached by Nia Hargreaves, one to one or with a friend or partner. We train in all but the worst weather and move to the studio or a video call if we have to. Wear layers and shoes you can walk in.',
       '### Your next step',
-      'Request a consultation and let me know where you live, so we can pick a park that suits you.'
+      'Ask for a call and tell me which park is easiest for you to reach.'
     ].join('\n\n')
   },
   {
@@ -182,7 +184,7 @@ const PROGRAMME_LIST = [
       suits: 'Busy schedules, regular travel, or living out of the area',
       fee: `${RATE.plan} a month`,
       feeNote: 'Paid monthly in advance.',
-      feeLink: { ...pageLink('coaching'), anchor: 'fees' },
+      feeLink: FEES,
       feeLinkLabel: 'See all fees',
       bookingLink: pageLink('contact'),
       bookingLabel: 'Request a consultation'
@@ -208,7 +210,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
     id: 'solway-personal-trainer',
     name: 'Steady Strength',
     description:
-      'For a solo personal trainer or strength coach: leads with strength for everyday life and a twelve-week plan drawn week by week, with in-person, outdoor and online coaching fees, programmes with a page each, an honest client-stories page and a consultation enquiry form.',
+      'Personal training for everyday life. A twelve-week plan, programmes with fees, studio and park directions, online coaching and a form to request a call with the coach.',
     siteTypes: ['business'],
     variation: 'track-day',
     tags: ['personal trainer', 'fitness coach', 'strength training', 'online coaching', 'outdoor training', 'programmes', 'gym', 'fitness'],
@@ -363,7 +365,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
             'content.media',
             {
               eyebrow: 'Progress, in practice',
-              heading: 'What we look at instead of before-and-after photos',
+              heading: 'The stairs feel a little easier',
               body: [
                 'Progress in strength training is mostly quiet: a heavier carry, a staircase that feels easier, a movement that stopped being a worry. I keep notes on what you lift and how each session felt, and we look at them together at every review.',
                 'I do not use before-and-after photographs, and I will not promise a number on a scale. What I can promise is a plan that fits your week, and a coach who is paying attention.'
@@ -376,8 +378,8 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
               image: sampleImage('trainer-strength'),
               actionLabel: '',
               actionLink: NO_LINK,
-              linkLabel: 'How coaching goes in practice',
-              link: pageLink('client-stories')
+              linkLabel: 'See an example plan',
+              link: pageLink('example-plan')
             },
             { variant: { tone: 'muted', layout: 'media-end' } }
           ),
@@ -433,8 +435,8 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
             ],
             hoursLabel: 'Training hours',
             hours: HOURS,
-            directionsLabel: '',
-            directionsLink: NO_LINK,
+            directionsLabel: 'Directions and meeting points',
+            directionsLink: WHERE,
             actionLabel: 'Request a consultation',
             actionStyle: 'primary',
             actionLink: pageLink('contact')
@@ -459,8 +461,8 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
             'features.alternating',
             {
               eyebrow: 'Where you train',
-              heading: 'Choose where to train',
-              lead: 'You can stay with one or mix them. The plan travels with you.',
+              heading: 'Which would suit your week?',
+              lead: 'We can work in the studio, meet in the park or stay in touch by video. You can mix them across a month.',
               items: [
                 {
                   eyebrow: 'In person',
@@ -472,8 +474,8 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
                   fee: `${RATE.short} or ${RATE.hour}`,
                   image: sampleImage('trainer-space'),
                   side: 'auto',
-                  linkLabel: '',
-                  link: NO_LINK
+                  linkLabel: 'Find the studio',
+                  link: WHERE
                 },
                 {
                   eyebrow: 'In person',
@@ -485,8 +487,8 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
                   fee: OUTDOOR_FEE,
                   image: sampleImage('trainer-outdoor'),
                   side: 'auto',
-                  linkLabel: '',
-                  link: NO_LINK
+                  linkLabel: 'Where we meet',
+                  link: WHERE
                 },
                 {
                   eyebrow: 'Online',
@@ -498,8 +500,8 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
                   fee: `${RATE.video} live or ${RATE.plan} a month`,
                   image: sampleImage('trainer-online'),
                   side: 'auto',
-                  linkLabel: '',
-                  link: NO_LINK
+                  linkLabel: 'Set up for a video call',
+                  link: { ...WHERE, anchor: 'online' }
                 }
               ]
             },
@@ -509,8 +511,8 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
             'content.steps',
             {
               eyebrow: 'How a session works',
-              heading: 'Every session has the same simple shape',
-              lead: 'Whatever the format, a session with me runs like this. Here is an hour, so you always know what comes next.',
+              heading: 'An hour with me',
+              lead: 'Here’s what we do in a full studio session. In a shorter session we keep the same beginning and end.',
               steps: [
                 {
                   icon: 'message-circle',
@@ -658,10 +660,10 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
                   b.place('block.facts', {
                     heading: 'Your first session in brief',
                     items: [
-                      { icon: 'map-pin', label: 'Where', value: `${STUDIO}, or a park or video call if you prefer`, link: NO_LINK },
-                      { icon: 'clock', label: 'How long', value: 'About an hour, including time to talk', link: NO_LINK },
+                      { icon: 'map-pin', label: 'Where', value: `${STUDIO}, or a park or video call if you prefer`, link: WHERE },
+                      { icon: 'clock', label: 'How long', value: '45 or 60 minutes, including time to talk', link: NO_LINK },
                       { icon: 'user', label: 'What to wear', value: 'Whatever you normally move in, and trainers', link: NO_LINK },
-                      { icon: 'heart', label: 'What to bring', value: 'A bottle of water, and a note of any injuries or medication you want me to know about', link: NO_LINK },
+                      { icon: 'heart', label: 'What to bring', value: 'A bottle of water and any questions about your plan', link: NO_LINK },
                       { icon: 'phone', label: 'Running late?', value: PHONE, link: PHONE_LINK }
                     ]
                   })
@@ -737,7 +739,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
             'content.text',
             {
               eyebrow: 'How I coach',
-              heading: 'Coaching you can ask questions of, plans you can follow, no performance',
+              heading: 'Ask me why we’re doing it',
               body: [
                 'I think a good session should end with you knowing what you did and why you did it. I explain each exercise, I show you before I ask you to try it, and you can ask me to stop or slow down at any point.',
                 'Your plan is written down, so it still works in a week when I am not in the room. I take notes on how each session went and we use them to decide what to change, rather than guessing.'
@@ -758,15 +760,15 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
               image: sampleImage('trainer-space'),
               actionLabel: '',
               actionLink: NO_LINK,
-              linkLabel: 'See where and how we train',
-              link: { ...pageLink('coaching'), anchor: 'formats' }
+              linkLabel: 'Find the studio',
+              link: WHERE
             },
             { variant: { layout: 'media-end' } }
           ),
           b.place('cta.banner', {
             eyebrow: '',
-            heading: 'Which one is yours?',
-            lead: 'It is the first thing I will ask. Any answer is a good one.',
+            heading: 'What would you like to lift?',
+            lead: 'A barbell, a bag of groceries, your own child. Tell me why it matters to you.',
             primaryLabel: 'Ask for a 20-minute call',
             primaryLink: pageLink('contact'),
             secondaryLabel: 'Read the questions people ask',
@@ -780,25 +782,25 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
       ),
       kitPage(
         {
-          key: 'client-stories',
-          title: 'Client stories',
-          route: '/client-stories/',
-          description: 'How coaching goes in practice, what a typical first month looks like, and where clients’ own words will appear.'
+          key: 'example-plan',
+          title: 'Example plan',
+          route: '/example-plan/',
+          description: 'See how a movement can change over twelve weeks, with a closer look at the first month of coaching.'
         },
         (b) => [
           b.place('intro.page', {
-            eyebrow: 'Client stories',
+            eyebrow: 'Example plan',
             heading: 'Twelve weeks, written down',
-            lead: 'This is an example plan for an imaginary beginner, so you can see how the work builds. Real clients’ stories join it when they choose to share them.',
+            lead: 'One movement, four ways. Here’s how I might plan the first three months for someone learning to squat.',
             actionLabel: 'Request a consultation',
             actionLink: pageLink('contact')
           }, { variant: { layout: 'headline' } }),
           b.place(
             'content.progress',
             {
-              eyebrow: 'An example, not a client',
+              eyebrow: 'Two sessions a week',
               heading: 'From a sit-to-stand to a loaded squat',
-              lead: 'Two studio sessions a week for someone new to strength training. Yours would start wherever you are.',
+              lead: 'This is an example. There’s no deadline for moving on from one version to the next.',
               stages: [
                 { id: 'stage-1', when: '', title: 'Sit to stand', description: 'From a bench, 2 sets of 8.', weeks: 2, level: 2, easier: false },
                 { id: 'stage-2', when: '', title: 'Squat to the bench', description: 'Holding a light kettlebell, 3 sets of 8.', weeks: 3, level: 4, easier: false },
@@ -817,7 +819,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
             body: [
               'Most people who get in touch are not trying to look like anyone else. They want to carry the shopping without thinking about it, keep up with grandchildren, get back to something they stopped doing, or simply feel less stiff. I would rather describe what we do together than tell you what you will get.',
               'Some weeks go well and some do not. Sleep, work and family all get a say, and the plan bends around them. A bad week means a shorter session and a lighter load, never a lecture.',
-              'I do not share clients’ names, photographs or results without their say-so, and I never publish before-and-after pictures. If you would like to read what other people have said, you will find it on this page once they have chosen to say it.'
+              'Here, week five could last another fortnight. We might spend longer with the bench, or go back to it after a week away. I write down what we decide and you keep a copy.'
             ].join('\n\n')
           }, { variant: { tone: 'muted' } }),
           b.place(
@@ -825,7 +827,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
             {
               eyebrow: 'A typical first month',
               heading: 'What the first four weeks usually look like',
-              lead: 'Every person’s month is different, so treat this as a typical shape rather than a promise.',
+              lead: 'The notes I make after each session are yours to read and add to. We’ll use them to decide what comes next.',
               steps: [
                 {
                   icon: 'footprints',
@@ -839,7 +841,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
                   when: 'Week two',
                   title: 'We learn the movements',
                   description: 'Light loads and plenty of repetition of the main patterns: squatting, hinging, pushing, pulling and carrying. I mostly watch and make small adjustments.',
-                  note: 'Expect to feel it a little the day after.'
+                  note: 'We’ll note which version felt most comfortable.'
                 },
                 {
                   icon: 'trending-up',
@@ -873,6 +875,82 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
             altNote: 'Or ring me',
             altLabel: `Call ${PHONE}`,
             altLink: PHONE_LINK
+          }, { variant: { tone: 'brand', layout: 'question' } })
+        ]
+      ),
+      kitPage(
+        {
+          key: 'locations',
+          title: 'Where we train',
+          route: '/where-we-train/',
+          description: 'The studio entrance at Foundry Yard, meeting in the park and getting ready for a video session.'
+        },
+        (b) => [
+          b.place('contact.locations', {
+            eyebrow: 'Calder Bridge',
+            heading: 'Where we meet',
+            headingLevel: 'h1',
+            lead: 'I work by appointment. We’ll agree a time and a place on the phone and I’ll put both in writing.',
+            items: [
+              {
+                name: 'Foundry Yard',
+                address: STUDIO,
+                image: sampleImage('trainer-space'),
+                arrival: 'Walk through the red gates and follow the painted numbers round to the left. Ring the bell at number four. I’ll come to the door.',
+                hours: 'Weekdays and Saturday mornings',
+                access: 'Level entrance from the yard. There are bike stands by the gates and parking across the road.',
+                contactLabel: 'Ask about access',
+                contactLink: EMAIL_LINK
+              },
+              {
+                name: 'In the park',
+                address: 'Riverside Park, Calder Bridge',
+                image: sampleImage('trainer-outdoor'),
+                arrival: 'We usually meet by the bench just inside the river gate. If another park suits you better, let’s agree a meeting point when we book.',
+                hours: 'Mornings and evenings in daylight',
+                access: 'The riverside path is paved. Tell me what sort of ground you’re comfortable on and we’ll pick a route together.',
+                contactLabel: 'Check where to meet',
+                contactLink: PHONE_LINK
+              }
+            ]
+          }, { variant: { tone: 'opening', layout: 'pair', intro: 'headline' } }),
+          b.place('content.media', {
+            eyebrow: 'By video',
+            heading: 'Your living room will do',
+            body: [
+              'Choose a space where you feel comfortable moving. Let me know what you have to hand and we’ll use it. There’s no shopping list.',
+              'I’ll send you a link before we start. On our first call we’ll take a minute to get the view right at both ends.'
+            ],
+            points: [
+              { text: 'Charge your phone, tablet or laptop.' },
+              { text: 'Find a steady spot for the camera.' },
+              { text: 'Keep my number handy in case the connection drops.' }
+            ],
+            image: sampleImage('trainer-online'),
+            linkLabel: 'Compare video options',
+            link: FEES
+          }, { anchor: 'online' }),
+          b.place('content.checklist', {
+            eyebrow: 'In person',
+            heading: 'Before you set off',
+            lead: 'A few things to tick off before our first session. I’ll bring all the equipment.',
+            items: [
+              { title: 'Check our meeting point', note: 'Look for the time and place in my message. Call if you’re unsure.' },
+              { title: 'Bring water and trainers', note: 'Wear something you can move in. You can change at the studio.' },
+              { title: 'Pack a layer for the park', note: 'If the weather turns, we can move inside or switch to video for the same fee.' }
+            ],
+            note: 'If you’re running late, ring me when you can.'
+          }, { variant: { layout: 'thirds', tone: 'muted' } }),
+          b.place('cta.banner', {
+            heading: 'Lost at the gate?',
+            eyebrow: '',
+            lead: 'Give me a ring. I can walk out to meet you.',
+            primaryLabel: `Call ${PHONE}`,
+            primaryLink: PHONE_LINK,
+            altNote: 'Planning ahead?',
+            altLabel: 'Ask for a consultation',
+            altLink: pageLink('contact'),
+            facts: []
           }, { variant: { tone: 'brand', layout: 'question' } })
         ]
       ),
@@ -968,8 +1046,8 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
             ],
             hoursLabel: 'Training hours',
             hours: HOURS,
-            directionsLabel: '',
-            directionsLink: NO_LINK,
+            directionsLabel: 'Directions and meeting points',
+            directionsLink: WHERE,
             actionLabel: 'Request a consultation',
             actionLink: { ...pageLink('contact'), anchor: 'request' },
             actionStyle: 'primary',
@@ -1085,7 +1163,8 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
           { label: 'Coaching', link: pageLink('coaching'), sub: false },
           { label: 'Programmes', link: PROGRAMMES, sub: false },
           { label: 'About', link: pageLink('about'), sub: false },
-          { label: 'Client stories', link: pageLink('client-stories'), sub: false },
+          { label: 'Example plan', link: pageLink('example-plan'), sub: false },
+          { label: 'Where we train', link: WHERE, sub: false },
           { label: 'FAQs', link: pageLink('faqs'), sub: false }
         ],
         ctaLabel: 'Request a consultation',
@@ -1099,16 +1178,20 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
       b.place('shell.footer', {
         siteName: '{siteName}',
         tagline: 'Personal training and online coaching in Calder Bridge.',
+        linksHeading: 'Training',
+        links2Heading: 'Getting started',
         links: [
           { label: 'Coaching', link: pageLink('coaching'), column: '1' },
           { label: 'Programmes', link: PROGRAMMES, column: '1' },
-          { label: 'About', link: pageLink('about'), column: '1' },
-          { label: 'Client stories', link: pageLink('client-stories'), column: '1' },
-          { label: 'FAQs', link: pageLink('faqs'), column: '1' },
-          { label: 'Contact', link: pageLink('contact'), column: '1' }
+          { label: 'Example plan', link: pageLink('example-plan'), column: '1' },
+          { label: 'Fees', link: FEES, column: '1' },
+          { label: 'About Nia', link: pageLink('about'), column: '2' },
+          { label: 'Where we train', link: WHERE, column: '2' },
+          { label: 'FAQs', link: pageLink('faqs'), column: '2' },
+          { label: 'Contact', link: pageLink('contact'), column: '2' }
         ],
         contact: [
-          { label: STUDIO, link: NO_LINK },
+          { label: STUDIO, link: WHERE },
           { label: PHONE, link: PHONE_LINK },
           { label: EMAIL, link: EMAIL_LINK }
         ],
