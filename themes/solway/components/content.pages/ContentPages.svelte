@@ -107,6 +107,8 @@
 <style>
 /* The section: Solway's section rhythm on a quiet ground; a minimum height set on it leaves room, the content sits in the middle. */
 	.page-list {
+		/* The ring sits outside the card. Take its colour here, before a light card resets the surface ink. */
+		--page-list-ring: var(--so-surface-ink, var(--so-color-focus));
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-background);
@@ -162,7 +164,7 @@
 		font-weight: var(--so-text-lead-weight);
 		letter-spacing: var(--so-text-lead-tracking);
 		text-transform: var(--so-text-lead-transform, none);
-		max-width: 34em;
+		max-width: 27em;
 		margin-block-start: var(--so-space-xs);
 		color: var(--so-color-muted);
 	}
@@ -245,7 +247,7 @@
 		outline: none;
 	}
 	:where(.page-list__body) :global(.page-list__title):where(:focus-visible)::after {
-		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
+		outline: 2px solid var(--page-list-ring);
 		outline-offset: 3px;
 	}
 	.page-list__text {

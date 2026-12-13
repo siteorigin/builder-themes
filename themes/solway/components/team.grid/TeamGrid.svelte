@@ -162,6 +162,8 @@
 <style>
 /* The section: Solway's section rhythm on a quiet ground; a minimum height set on it leaves room, the content sits in the middle. */
 	.team {
+		/* The ring sits outside the card. Take its colour here, before a light card resets the surface ink. */
+		--team-ring: var(--so-surface-ink, var(--so-color-focus));
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-background);
@@ -226,7 +228,7 @@
 		font-weight: var(--so-text-lead-weight);
 		letter-spacing: var(--so-text-lead-tracking);
 		text-transform: var(--so-text-lead-transform, none);
-		max-inline-size: 34em;
+		max-inline-size: 27em;
 		margin-block-start: var(--so-space-xs);
 		color: var(--so-color-muted);
 	}
@@ -252,13 +254,13 @@
 		font-weight: var(--so-text-eyebrow-weight);
 	}
 	.team__bio {
-		max-inline-size: 34em;
+		max-inline-size: 27em;
 		color: var(--so-color-muted);
 		white-space: pre-line;
 		text-wrap: pretty;
 	}
 	.team__credentials {
-		max-inline-size: 34em;
+		max-inline-size: 27em;
 		padding-block-start: var(--so-space-sm);
 		border-block-start: 1px solid var(--so-color-border);
 		color: var(--so-color-muted);
@@ -286,6 +288,12 @@
 	}
 	/* With no link label the name is the link: underlined at rest, as a link in the text is, so it is found. */
 	:where(.team__name) :global(.team__link--name) {
+		display: inline-block;
+		min-inline-size: 44px;
+		min-block-size: 44px;
+		max-inline-size: 100%;
+		padding-block: max(0px, calc((44px - 1lh) / 2));
+		margin-block: min(0px, calc((1lh - 44px) / 2));
 		color: inherit;
 		text-decoration-line: underline;
 		text-decoration-thickness: max(1px, 0.0625em);
@@ -434,11 +442,8 @@
 		outline: none;
 	}
 	:where(.team__member--linked) :global(.team__link):where(:focus-visible)::before {
-		outline: 2px solid var(--so-color-focus);
+		outline: 2px solid var(--team-ring);
 		outline-offset: 3px;
-	}
-	:where(.team--tone-inverse .team__member--linked) :global(.team__link):where(:focus-visible)::before {
-		outline-color: var(--so-color-on-inverse);
 	}
 	@media (hover: hover) {
 		.team__member:where(.team__member--linked:hover) {
@@ -528,7 +533,7 @@
 	:where(.team--layout-default.team--portraits-some .team__figure) :global(.team__portrait) {
 		aspect-ratio: 1;
 		object-position: 50% 25%;
-		border-radius: var(--so-radius-sm);
+		border-radius: calc(var(--so-radius-md) / 2);
 	}
 	.team__head:where(.team--layout-default.team--portraits-some *) {
 		grid-column: -2;
@@ -579,7 +584,7 @@
 		:where(.team--layout-default .team__figure) :global(.team__portrait) {
 			aspect-ratio: 1;
 			object-position: 50% 25%;
-			border-radius: var(--so-radius-sm);
+			border-radius: calc(var(--so-radius-md) / 2);
 		}
 		.team__head:where(.team--layout-default *) {
 			grid-column: -2;
@@ -663,12 +668,8 @@
 		padding: 0;
 	}
 	:where(.team--layout-profile) .team__bio {
-		max-inline-size: none;
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
-	}
-	:where(.team--layout-profile) .team__credentials {
-		max-inline-size: none;
 	}
 	/* The panel: a white card with a hairline, the details side by side when there is room for each to be 12rem wide
 	   (sharing the whole width, however many there are), the way in on its own line under a hairline. */
@@ -709,13 +710,6 @@
 		border: 0;
 		background: none;
 		color: inherit;
-	}
-	/* The name as the link in a profile is a fingertip tall and at least a fingertip wide. */
-	:where(.team--layout-profile .team__name) :global(.team__link--name) {
-		display: inline-block;
-		min-inline-size: 2.75rem;
-		padding-block: max(0px, calc((2.75rem - 1lh) / 2));
-		margin-block: min(0px, calc((1lh - 2.75rem) / 2));
 	}
 	@container team (min-width: 44rem) {
 		.team__member:where(.team--layout-profile *) {
@@ -874,9 +868,6 @@
 	}
 	:where(.team--layout-roster) :is(.team__copy, .team__visit) {
 		grid-column: -2;
-	}
-	.team__bio:where(.team--layout-roster *, .team--layout-open *, .team--layout-centered *) {
-		max-inline-size: 34em;
 	}
 	@container team (min-width: 54rem) {
 		.team__member:where(.team--layout-roster *) {

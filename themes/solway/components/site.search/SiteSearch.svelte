@@ -296,7 +296,7 @@
 		text-transform: var(--so-text-h2-transform);
 	}
 	.site-search__lead {
-		max-width: 34em;
+		max-width: 27em;
 		color: var(--sx-quiet);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
@@ -327,15 +327,11 @@
 		width: 100%;
 		min-height: 3rem;
 		padding: var(--so-space-xs) var(--so-space-md);
-		border: 1px solid color-mix(in srgb, currentColor 52%, transparent);
+		border: 1px solid color-mix(in srgb, currentColor 66%, transparent);
 		border-radius: var(--so-radius-md);
 		background-color: var(--so-color-surface);
 		color: var(--so-color-text);
 		font: inherit;
-	}
-	.site-search__input:where(:focus-visible) {
-		outline: 2px solid var(--so-color-focus);
-		outline-offset: 2px;
 	}
 	.site-search__clear {
 		min-height: 2.75rem;

@@ -1385,5 +1385,156 @@
 				}
 			}
 		}
+	},
+	"roster-portraits": {
+		"variants": {
+			"layout": "roster",
+			"tone": "muted"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "Who you’ll meet",
+			"lead": "",
+			"people": [
+				{
+					"id": "p0",
+					"name": "Helen Marsh",
+					"role": "Principal physiotherapist",
+					"days": "Monday and Thursday",
+					"portrait": {
+						"assetId": "@media:physio-3",
+						"alt": "Helen Marsh"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/helen"
+					},
+					"linkLabel": "",
+					"bio": "Helen keeps the first session open for questions and a plan for the week ahead."
+				},
+				{
+					"id": "p1",
+					"name": "Tomas Varga",
+					"role": "Physiotherapist",
+					"days": "Tuesday and Friday",
+					"portrait": {
+						"assetId": "@media:physio-1",
+						"alt": "Tomas Varga"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/tomas"
+					},
+					"linkLabel": "",
+					"bio": "Tomas often explains things with a drawing you can take home."
+				}
+			]
+		}
+	},
+	"open-portraits": {
+		"variants": {
+			"layout": "open",
+			"tone": "default"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "Who you’ll meet",
+			"lead": "",
+			"people": [
+				{
+					"id": "p0",
+					"name": "Nia Okafor",
+					"role": "Stylist",
+					"days": "Tuesday and Thursday",
+					"portrait": {
+						"assetId": "@media:salon-1",
+						"alt": "Nia Okafor"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/nia"
+					},
+					"linkLabel": "Meet Nia",
+					"bio": "Short crops and bobs, shaped to suit the way your hair dries."
+				},
+				{
+					"id": "p1",
+					"name": "Tom Ashby",
+					"role": "Colourist",
+					"days": "Wednesday and Saturday",
+					"portrait": {
+						"assetId": "@media:salon-2",
+						"alt": "Tom Ashby"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/tom"
+					},
+					"linkLabel": "Meet Tom",
+					"bio": "Tom mixes colour with you by the window, in daylight."
+				},
+				{
+					"id": "p2",
+					"name": "Marisol Reyes",
+					"role": "Owner and senior stylist",
+					"days": "Friday",
+					"portrait": {
+						"assetId": "@media:salon-3",
+						"alt": "Marisol Reyes"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/marisol"
+					},
+					"linkLabel": "Meet Marisol",
+					"bio": "Bring a picture or talk through the shape you have in mind."
+				}
+			]
+		}
+	},
+	"centered-portraits": {
+		"variants": {
+			"layout": "centered",
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "Who you’ll meet",
+			"lead": "",
+			"people": [
+				{
+					"id": "p0",
+					"name": "Freya Marsh",
+					"role": "Yoga teacher",
+					"days": "Tuesday mornings",
+					"portrait": {
+						"assetId": "@media:studio-1",
+						"alt": "Freya Marsh"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/freya"
+					},
+					"linkLabel": "Meet Freya",
+					"bio": "Teaches the small group for people coming to yoga for the first time."
+				},
+				{
+					"id": "p1",
+					"name": "Daniel Okoro",
+					"role": "Pilates instructor",
+					"days": "Friday evenings",
+					"portrait": {
+						"assetId": "@media:studio-2",
+						"alt": "Daniel Okoro"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/daniel"
+					},
+					"linkLabel": "Meet Daniel",
+					"bio": "Daniel introduces the reformer in pairs before his Friday class."
+				}
+			]
+		}
 	}
 }

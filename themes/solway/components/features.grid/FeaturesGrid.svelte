@@ -135,6 +135,8 @@
 <style>
 /* The section: Solway's section rhythm on a quiet ground; a minimum height set on it leaves room, the content sits in the middle. */
 	.features {
+		/* The ring sits outside the card. Take its colour here, before a light card resets the surface ink. */
+		--features-ring: var(--so-surface-ink, var(--so-color-focus));
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-background);
@@ -190,7 +192,7 @@
 		font-weight: var(--so-text-lead-weight);
 		letter-spacing: var(--so-text-lead-tracking);
 		text-transform: var(--so-text-lead-transform, none);
-		max-width: 34em;
+		max-width: 27em;
 		margin-block-start: var(--so-space-xs);
 		color: var(--so-color-muted);
 	}
@@ -339,14 +341,14 @@
 		hyphens: manual;
 	}
 	.features__text {
-		max-width: 32em;
+		max-width: 27em;
 		color: var(--so-color-muted);
 		text-wrap: pretty;
 	}
 	/* Who it suits, the same everywhere Solway lists services: a small label in the brand colour, then the words at
 	   reading size, as weighty as the description above it, since it is what tells one service from the next. */
 	.features__suits {
-		max-width: 32em;
+		max-width: 27em;
 		margin-block-start: var(--so-space-xs);
 		text-wrap: pretty;
 	}
@@ -463,11 +465,8 @@
 		outline: none;
 	}
 	:where(.features__card--linked) :global(.features__link):where(:focus-visible)::before {
-		outline: 2px solid var(--so-color-focus);
+		outline: 2px solid var(--features-ring);
 		outline-offset: 3px;
-	}
-	:where(.features--tone-inverse .features__card--linked) :global(.features__link):where(:focus-visible)::before {
-		outline-color: var(--so-color-on-inverse);
 	}
 	@media (hover: hover) {
 		.features__card:where(.features__card--linked:hover) {
