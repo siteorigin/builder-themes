@@ -159,6 +159,9 @@ export const PAVILION_PATTERNS: Pattern[] = [
   }),
 
   // Asking people to take part.
+  pattern({ id: 'visit-invitation', name: 'Invitation to visit', description: 'A centred invitation with a direct route to the contact page.', category: 'conversion', tags: ['cta', 'banner', 'visit', 'contact', 'invitation'] }, (b) => [
+    b.place('cta.banner', closing({ heading: 'Would you like to look around?', lead: 'Tell us when you’d like to visit. We’ll arrange for someone to meet you at the door.', primaryLabel: 'Arrange a visit' }), { variant: { layout: 'centered' } })
+  ]),
   pattern({ id: 'volunteer-invitation', name: 'Volunteer invitation', description: 'How volunteering works in steps, then a closing call on a full-width band in the look’s closing color, above the footer.', category: 'conversion', tags: ['volunteer', 'get involved', 'help', 'charity', 'community'] }, (b) => [
     b.place('content.steps', { eyebrow: '', heading: 'How volunteering works', lead: '', steps: VOLUNTEER_STEPS }),
     b.place('cta.banner', closing({ heading: 'Ready to help?', lead: 'Tell us a little about yourself and when you are free.', primaryLabel: 'Ask about volunteering' }), band)

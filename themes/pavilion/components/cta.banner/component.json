@@ -19,14 +19,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Get involved",
+			"default": "Open Hands Initiative",
 			"group": "Text",
 			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Come to a welcome session",
+			"default": "Join us for Wednesday lunch",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -66,7 +66,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "No booking and nothing to bring. Someone will meet you at the door and show you round.",
+			"default": "Drop in between noon and two at Millbrook Community Hall, 12 Cedar Lane. There’s a place for you at the table.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -75,7 +75,8 @@
 			"type": "string",
 			"label": "Button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"description": "Add a label and a destination to show the button. Name the next step, such as “Plan your visit”."
 		},
 		"primaryLink": {
 			"type": "link",
@@ -84,13 +85,14 @@
 				"type": "none",
 				"target": ""
 			},
-			"group": "Actions"
+			"group": "Actions",
+			"description": "Choose a page, web address, phone number or email for the button."
 		},
 		"secondaryLabel": {
 			"type": "string",
 			"label": "Text link label",
 			"default": "",
-			"description": "A quieter second action, shown as a text link with an arrow.",
+			"description": "Add the label and destination together. This link can also appear on its own.",
 			"group": "Actions"
 		},
 		"secondaryLink": {
@@ -110,6 +112,30 @@
 		"primaryLabel",
 		"secondaryLabel"
 	],
+	"shownWhen": {
+		"primaryLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"panel",
+					"actions",
+					"action"
+				]
+			]
+		},
+		"secondaryLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"panel",
+					"actions",
+					"link"
+				]
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -311,6 +337,14 @@
 				"paddingInline"
 			]
 		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -403,13 +437,13 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default (white panel, colored band)"
+					"label": "Theme colours"
 				},
 				"muted": {
-					"label": "Soft panel"
+					"label": "Soft background"
 				},
 				"inverse": {
-					"label": "Dark panel"
+					"label": "Dark"
 				}
 			}
 		},
@@ -423,6 +457,9 @@
 				},
 				"start": {
 					"label": "Stacked"
+				},
+				"centered": {
+					"label": "Centred"
 				},
 				"band": {
 					"label": "Closing band"
