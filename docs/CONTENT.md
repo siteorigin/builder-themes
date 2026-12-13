@@ -104,12 +104,17 @@ and a style variation.
 
 ```ts
 siteKit(
-  { id: 'studio', name: 'Studio', description: '…', tags: [...], siteDescription: '{siteName} is a design studio.',
+  { id: 'studio', name: 'Studio', description: '…', tags: [...], sampleSiteName: 'Hollis & Wren',
+    siteDescription: '{siteName} is a design studio.',
     pages: [kitPage({ key: 'home', title: 'Home', route: '/', layout: 'home-studio' }), ...] },
   { header: (b) => [b.place('shell.header', { siteName: '{siteName}' })], footer: (b) => [...] }
 );
 ```
 
+- `sampleSiteName` is the kit's invented business, drawn wherever the kit uses `{siteName}` in its covers, full-length
+  captures and this repository's own captures. Every kit has one of its own, no two the same across the themes
+  (`tests/sample-names.test.ts`), matching any name its copy and email addresses already use. It never reaches a site made
+  from the kit, which takes the name its author types.
 - The header's and footer's `links` are left out: the Builder fills them with the kit's pages, then the collections
   marked `inMenu`, in order.
 - Routes must be valid site routes (`/`, `/about/`); the first page with route `/` is Home.

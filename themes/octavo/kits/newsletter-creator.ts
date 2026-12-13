@@ -45,6 +45,7 @@ export const NEWSLETTER_CREATOR_KIT: SiteKit = siteKit(
     tags: ['newsletter', 'email newsletter', 'writer', 'weekly', 'archive', 'creator', 'subscribe'],
     // The newsletter's own look: cream letter paper, one cobalt ink and Sora.
     variation: 'modern',
+    sampleSiteName: 'Useful on Fridays',
     siteDescription: '{siteName}: a weekly email about everyday tools and household money.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [

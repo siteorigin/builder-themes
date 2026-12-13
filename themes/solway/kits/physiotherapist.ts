@@ -494,6 +494,7 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
     siteTypes: ['business'],
     variation: 'morning-light',
     tags: ['physiotherapy', 'physio', 'physiotherapist', 'rehabilitation', 'injury', 'back pain', 'clinic', 'practitioners', 'fees'],
+    sampleSiteName: 'Move Well Practice',
     siteDescription:
       '{siteName} is an independent physiotherapy practice in Brookfield: assessment, treatment and exercise guidance for adults, in the clinic or online.',
     pages: [

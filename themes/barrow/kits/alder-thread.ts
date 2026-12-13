@@ -155,6 +155,7 @@ export const ALDER_THREAD_KIT: SiteKit = siteKit(
     description: 'A clothing and accessories shop for a small fashion label: a campaign over a shelf of priced clothes, then departments, a size chart, care for each fibre and a delivery and returns page, for a connected Shopify store.',
     siteTypes: ['shop', 'business'],
     tags: ['clothing', 'fashion', 'apparel', 'accessories', 'boutique', 'size guide', 'online store', 'ecommerce', 'shopify'],
+    sampleSiteName: 'Alder Thread',
     siteDescription: '{siteName}: everyday clothes and accessories in natural fibres, cut for use.',
     variation: 'neutral',
     shopSamples: ALDER_THREAD_SHOP,

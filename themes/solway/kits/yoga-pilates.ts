@@ -169,6 +169,7 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
     siteTypes: ['business'],
     tags: ['yoga', 'pilates', 'yoga studio', 'pilates studio', 'reformer', 'classes', 'timetable', 'beginners', 'memberships', 'instructors'],
     variation: 'first-light',
+    sampleSiteName: 'Open Form Studio',
     siteDescription:
       '{siteName} is a small yoga and Pilates studio at Linton Yard, with beginner classes, mat and reformer sessions and teachers who explain as they go.',
     pages: [

@@ -139,6 +139,7 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
     description: 'A skin and body care shop for a small beauty label: three priced products first, then the full ingredient list on every product, an ingredients page, a routine guide and a guides blog, for a connected Shopify store.',
     siteTypes: ['shop', 'business'],
     tags: ['skincare', 'beauty', 'cosmetics', 'body care', 'ingredients', 'routine', 'online store', 'ecommerce', 'shopify'],
+    sampleSiteName: 'Kindred Form',
     siteDescription: '{siteName}: simple skin and body care, with every ingredient listed.',
     variation: 'fresh-goods',
     shopSamples: KINDRED_FORM_SHOP,

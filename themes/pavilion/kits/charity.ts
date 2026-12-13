@@ -404,6 +404,7 @@ export const CHARITY_KIT: SiteKit = siteKit(
       'A small community charity that opens on its weekly programmes as three wide bands (garden days, a shared table, a repair workshop), with stories, volunteer roles with their hours on a clock and a sign-up form, a Donate page and a contact form.',
     siteTypes: ['community'],
     tags: ['charity', 'nonprofit', 'volunteering', 'donations', 'community garden', 'food sharing', 'repair cafe', 'stories'],
+    sampleSiteName: 'Open Hands Initiative',
     siteDescription: '{siteName} runs community garden days, a shared table and a repair workshop, and welcomes volunteers and donations.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: community garden days, a shared table and a repair workshop, run by neighbours.' }, (b) => [

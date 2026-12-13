@@ -267,6 +267,7 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
     tags: ['research', 'think tank', 'policy', 'institute', 'research lab', 'reports', 'data', 'nonprofit', 'academic'],
     variation: 'late-edition',
     siteTypes: ['publication', 'other'],
+    sampleSiteName: 'Harbor Policy Lab',
     siteDescription: '{siteName} is a five-person research group studying housing, transport and work in Harbor City, and publishing its data tables with their sources.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [

@@ -177,6 +177,7 @@ export const JOURNAL_KIT: SiteKit = siteKit(
       'A blog-led site for a writer, studio or small publication: Home is an open notebook, the newest post’s drawing facing its title with earlier posts below, then a newsletter signup, the journal is a collection of articles with categories and tags, About says who writes and how, and Contact takes corrections.',
     siteTypes: ['publication', 'personal'],
     tags: ['blog', 'journal', 'newsletter', 'articles', 'writer', 'personal blog', 'magazine', 'editorial', 'news'],
+    sampleSiteName: 'The Quiet Room',
     siteDescription: '{siteName}: notes on making calm, practical homes, from the people who design them.',
     // A pale blue page with the lead story on white: a publication, not a studio.
     variation: 'harbour',

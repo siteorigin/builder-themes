@@ -80,6 +80,7 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
     description: 'A local plumber’s website for repair calls and planned work: it opens on a pipe running to four services, then a repair-or-installation choice, a page for each service, a service area chart, example jobs and a quote request form.',
     siteTypes: ['business'],
     tags: ['plumber', 'plumbing', 'drains', 'leak repair', 'hot water', 'bathroom plumbing', 'trades', 'service area', 'quote form'],
+    sampleSiteName: 'Harbour Plumbing',
     siteDescription: '{siteName}: plumbing repairs and installations in Harbour Bay, Millbrook, Eastside and North Quay.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: 'Plumbing repairs and installations in Harbour Bay, Millbrook, Eastside and North Quay.' }, (b) => [

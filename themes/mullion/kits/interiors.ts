@@ -33,6 +33,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
     variation: 'clay',
     siteTypes: ['portfolio', 'business'],
     tags: ['interior designer', 'interior design', 'interiors', 'decorator', 'home renovation', 'kitchen design', 'residential', 'portfolio'],
+    sampleSiteName: 'Stillform Interiors',
     siteDescription: DESCRIPTION,
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: 'Interiors built on colour, daylight and a few good materials.' }, (b) => [

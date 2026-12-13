@@ -68,6 +68,7 @@ export const SEAWARD_COTTAGE_KIT: SiteKit = siteKit(
     description: 'For one holiday cottage, villa or self-catering rental: it opens on the whole cottage cut open with each room named, then the rooms bed by bed, grouped amenities, a gallery, an area guide, FAQs and an enquire-about-dates page (no live calendar).',
     siteTypes: ['hospitality'],
     tags: ['holiday cottage', 'holiday rental', 'holiday let', 'self-catering', 'vacation rental', 'short-term rental', 'villa', 'beach house'],
+    sampleSiteName: 'Seaward Cottage',
     siteDescription: '{siteName} is a holiday cottage above a pebble bay. See the rooms, what it has and how to ask about dates.',
     variation: 'coastal',
     pages: [

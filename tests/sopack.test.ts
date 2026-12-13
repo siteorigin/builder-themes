@@ -214,7 +214,7 @@ describe('the release record', () => {
   const sha256 = (b: Buffer) => createHash('sha256').update(b).digest('hex');
   type Kit = NonNullable<PackManifest['siteKits']>[number];
   /** A cover as covers.json lists it. */
-  type Listed = KitCover & { size: number; sha256: string };
+  type Listed = Omit<KitCover, 'sizes'> & { size: number; sha256: string };
 
   /** The smallest WebP of the size given, carrying `mark` in a chunk of its own so no two covers are the same bytes. */
   const marked = (width: number, height: number, mark: string) => {
@@ -253,13 +253,14 @@ describe('the release record', () => {
             const at = coverFile(kit.id, p.key, viewport, variation);
             bytes.set(at, marked(width, height, at));
             const shown = `${kit.name}: its ${p.title} page, ${viewport === 'desktop' ? 'at desktop width' : 'on a phone'}`;
-            list.push({ kit: kit.id, page: p.key, viewport, ...(variation ? { variation } : {}), file: at, width, height, alt: variation ? `${shown}, in ${variation}.` : `${shown}.` });
+            list.push({ kit: kit.id, page: p.key, viewport, ...(variation ? { variation } : {}), file: at, width, height, sizes: [], alt: variation ? `${shown}, in ${variation}.` : `${shown}.` });
           }
     }
     const pictures = temp('so-sopack-pictures-');
     const release = { id: theme.id, version: manifest.version, digest: packed.manifestDigest };
     writeCovers(pictures, { list, bytes, count: list.length, weight: 0, drawn: list.length }, release);
-    const listed = (JSON.parse(readFileSync(join(pictures, COVERS_INDEX), 'utf8')) as { covers: Listed[] }).covers;
+    // A release record lists a picture at its full size alone, not the smaller sizes the Builder makes beside it.
+    const listed = (JSON.parse(readFileSync(join(pictures, COVERS_INDEX), 'utf8')) as { covers: (Listed & Pick<KitCover, 'sizes'>)[] }).covers.map(({ sizes: _sizes, ...c }) => c);
     /** The covers beside the release with covers.json listing `change(listed)` instead, put back afterwards. */
     const coversWith = (change: (covers: Listed[]) => unknown[], offers = releaseOffers(manifest), named = release) => {
       const index = join(pictures, COVERS_INDEX);
@@ -308,8 +309,8 @@ describe('the release record', () => {
     for (const kit of offers.siteKits) expect(kit.variation, kit.id).toBe(manifest.siteKits!.find((k) => k.id === kit.id)!.variation);
     expect(offers.defaultKit).toBe('business');
     expect(offers.styleVariations.map((v) => v.id)).toEqual(['night', 'dusk', 'terracotta', 'mono', 'harbour']);
-    // Surface, ink and accent, as the Builder's picker shows an installed theme's variations.
-    expect(offers.styleVariations[0]).toEqual({ id: 'night', name: 'Night', swatches: ['#10231f', '#eef2e8', '#e6b672'] });
+    // Surface, ink, primary and accent, as the Builder's picker shows an installed theme's variations.
+    expect(offers.styleVariations[0]).toEqual({ id: 'night', name: 'Night', swatches: ['#10231f', '#eef2e8', '#b4e8ce', '#e6b672'] });
     expect(offers.fonts).toEqual(['Inter', 'Fraunces', 'Lora']);
     // Every page of every kit on both screens, in its own style and in each of the theme's others (five for Business,
     // four for Studio and Journal, each made in one of them), in the Builder's order, each the bytes beside the release

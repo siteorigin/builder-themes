@@ -44,6 +44,7 @@ export const SALON_KIT: SiteKit = siteKit(
     description: 'For an independent hair salon or hairdresser: leads with four hair lengths and their prices, then a service menu, stylist profiles, a photo gallery, opening hours and location, and an appointment request form.',
     siteTypes: ['business'],
     tags: ['hair salon', 'hairdresser', 'salon', 'hair colour', 'balayage', 'stylists', 'price list', 'gallery', 'beauty'],
+    sampleSiteName: 'Kindred Salon',
     siteDescription: DESCRIPTION,
     variation: 'warm-studio',
     pages: [

@@ -233,6 +233,7 @@ export const DEVELOPER_TOOL_KIT: SiteKit = siteKit(
     description: 'For a command line tool, library or open-source project: a near-black and mint site in a monospaced face that opens on a copyable install command and the tool’s output set large, then features with selectable output, a getting started guide, documentation, a changelog, a community page and contact.',
     siteTypes: ['product', 'community', 'other'],
     tags: ['developer tool', 'cli', 'open source', 'library', 'documentation', 'changelog', 'terminal', 'npm', 'git'],
+    sampleSiteName: 'Branchkit',
     siteDescription: DESCRIPTION,
     variation: 'console',
     pages: [

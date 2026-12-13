@@ -176,6 +176,7 @@ export const AI_PRODUCT_KIT: SiteKit = siteKit(
     description: 'For an AI tool or assistant: a bold white and highlighter yellow site that opens on a brief and the draft it became, then use cases, how it works step by step, hand-written examples labelled as static, its limits, two-plan pricing, FAQs and a contact form.',
     siteTypes: ['product', 'business'],
     tags: ['ai', 'ai tool', 'assistant', 'writing', 'drafting', 'saas', 'free trial', 'startup', 'pricing'],
+    sampleSiteName: 'Draftwise',
     siteDescription: DESCRIPTION,
     variation: 'marker',
     pages: [

@@ -57,6 +57,7 @@ export const CAFE_KIT: SiteKit = siteKit(
     description: 'For a neighbourhood café or bakery: opens on what is baked each morning with the address and opening hours, then a short priced menu, a bread bag with the advance order and the address on it, and seasonal notes (a small blog). Includes a full café menu, the bakery’s own story, a visit page with a map and an advance-order enquiry for cakes, loaves and boxes.',
     siteTypes: ['hospitality', 'shop', 'business'],
     tags: ['cafe', 'bakery', 'coffee shop', 'breakfast', 'pastry', 'sourdough', 'cake orders', 'seasonal notes'],
+    sampleSiteName: 'Morning Crumb',
     siteDescription: '{siteName} is a neighbourhood bakery and café. See what is baked, find us and order ahead.',
     variation: 'neighbourhood-bakery',
     pages: [

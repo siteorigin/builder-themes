@@ -189,6 +189,7 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
     description: 'A homeware and furniture shop: a shop window of three priced pieces first, then the range at one scale, dimensions on every product, room ideas, a materials and care page and a guides blog, for a connected Shopify store.',
     siteTypes: ['shop', 'business'],
     tags: ['homeware', 'furniture', 'home decor', 'interiors', 'ceramics', 'textiles', 'online store', 'ecommerce', 'shopify'],
+    sampleSiteName: 'Form & Grain',
     siteDescription: '{siteName}: furniture, ceramics and textiles for the home, in oak, stoneware and linen.',
     variation: 'warm-goods',
     shopSamples: FORM_AND_GRAIN_SHOP,

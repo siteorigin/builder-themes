@@ -267,7 +267,7 @@ describe("Foundation's splits on the site grid", () => {
     // a width goes on what a side holds.
     for (const id of [...Object.keys(defaults), 'hero.split', 'hero.screenshot', 'layout.split', 'content.media'])
       for (const handle of component(id).handles ?? [])
-        for (const side of handle.between) expect(controls(id, side), `${id} ${side}`).not.toEqual(expect.arrayContaining([expect.stringMatching(/^(width|minWidth|maxWidth)$/)]));
+        for (const side of 'between' in handle ? handle.between : []) expect(controls(id, side), `${id} ${side}`).not.toEqual(expect.arrayContaining([expect.stringMatching(/^(width|minWidth|maxWidth)$/)]));
     expect(controls('content.media', 'body')).toContain('maxWidth');
     expect(controls('content.media', 'media')).toContain('aspectRatio');
     expect(component('content.media').source).toContain("class={['media__content', so_o?.content]}");

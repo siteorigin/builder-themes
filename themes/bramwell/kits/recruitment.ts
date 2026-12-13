@@ -140,6 +140,7 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
     siteTypes: ['business'],
     variation: 'signal',
     tags: ['recruitment agency', 'recruiter', 'staffing agency', 'job listings', 'vacancies', 'jobs', 'careers', 'hiring'],
+    sampleSiteName: 'Bridgefield Talent',
     siteDescription: '{siteName} is a specialist recruitment firm for finance and operations, technology, engineering and healthcare administration roles.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName} recruits for finance and operations, technology, engineering and healthcare administration. Employers register a vacancy; candidates send their details.' }, (b) => [

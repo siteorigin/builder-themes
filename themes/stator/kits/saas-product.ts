@@ -115,6 +115,7 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
     description: 'For a SaaS or web app sold by subscription: an electric blue opening with the working board across the page, then a feature walkthrough, plans with a monthly and yearly switch, a feature comparison, feature pages, written example workflows, FAQs and a contact form.',
     siteTypes: ['product', 'business'],
     tags: ['saas', 'web app', 'software', 'startup', 'subscription', 'pricing', 'project management', 'b2b', 'free trial'],
+    sampleSiteName: 'Taskline',
     siteDescription: DESCRIPTION,
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: DESCRIPTION }, (b) => [

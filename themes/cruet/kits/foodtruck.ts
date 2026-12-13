@@ -52,6 +52,7 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
     description: 'For a food truck or street-food business: opens on the truck and its week of stops with times and streets, then the menu with prices and a space to park the truck at your own event. Includes a Find us page with weather and cancellation notes, an event catering enquiry for hiring the truck and a contact page.',
     siteTypes: ['hospitality', 'business'],
     tags: ['food truck', 'street food', 'food van', 'mobile catering', 'market', 'weekly schedule', 'event hire', 'menu'],
+    sampleSiteName: 'Rolling Ember',
     siteDescription: '{siteName} is a food truck. See where we stop each week, the menu and how to book us for an event.',
     variation: 'street-corner',
     pages: [

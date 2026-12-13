@@ -25,6 +25,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
     variation: 'bright',
     siteTypes: ['portfolio', 'business'],
     tags: ['architect', 'architecture', 'architecture practice', 'residential architect', 'house extension', 'new build', 'journal', 'portfolio'],
+    sampleSiteName: 'Fieldline Architecture',
     siteDescription: DESCRIPTION,
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: 'Houses, extensions and village buildings in brick, timber and lime.' }, (b) => [

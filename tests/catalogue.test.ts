@@ -133,7 +133,7 @@ async function releaseRun(key: SigningKey = testKey(), version = theme.version, 
           const { width, height } = coverPixels(viewport);
           const file = coverFile(kit.id, p.key, viewport, variation);
           coverBytes.set(file, marked(width, height, `${version}:${file}`));
-          covers.push({ kit: kit.id, page: p.key, viewport, ...(variation ? { variation } : {}), file, width, height, alt: `${kit.name}: its ${p.title} page${variation ? `, in ${variation}` : ''}.` });
+          covers.push({ kit: kit.id, page: p.key, viewport, ...(variation ? { variation } : {}), file, width, height, sizes: [], alt: `${kit.name}: its ${p.title} page${variation ? `, in ${variation}` : ''}.` });
         }
   }
   writeCovers(dir, { list: covers, bytes: coverBytes, count: covers.length, weight: 0, drawn: covers.length }, { id: theme.id, version, digest: packed.manifestDigest });
@@ -147,7 +147,7 @@ async function releaseRun(key: SigningKey = testKey(), version = theme.version, 
           const width = CATALOGUE_PICTURE_LIMITS.renderWidth[viewport];
           const height = viewport === 'desktop' ? 3200 : 5400;
           bytes.set(file, marked(width, height, `${version}:${file}`));
-          list.push({ kit: kit.id, page: p.key, viewport, file, width, height, cut: false, alt: `${kit.name}: its ${p.title} page, from top to bottom.` });
+          list.push({ kit: kit.id, page: p.key, viewport, file, width, height, sizes: [], cut: false, alt: `${kit.name}: its ${p.title} page, from top to bottom.` });
         }
     writeCaptures(dir, { list, bytes, count: list.length, weight: 0, drawn: list.length }, { id: theme.id, version, digest: packed.manifestDigest });
   }

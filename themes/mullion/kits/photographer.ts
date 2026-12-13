@@ -50,6 +50,7 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
     description: 'For a portrait and commercial photographer: opens on one photograph filling the window, its title cut into the corner, then recent work hung by the shape of each picture, with a page for each project, priced services with an FAQ, an about page and an enquiry form.',
     siteTypes: ['portfolio', 'business'],
     tags: ['photographer', 'photography', 'portrait photography', 'family photos', 'commercial photography', 'landscape photography', 'portfolio', 'pricing'],
+    sampleSiteName: 'Mira Field',
     siteDescription: DESCRIPTION,
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: 'Portrait and commercial photography in natural light.' }, (b) => [

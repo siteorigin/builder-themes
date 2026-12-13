@@ -164,6 +164,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
     siteTypes: ['business'],
     tags: ['wills', 'probate', 'estate planning', 'trusts', 'lasting power of attorney', 'estate administration', 'executor', 'solicitor', 'law firm'],
     variation: 'oxford-ink',
+    sampleSiteName: 'Ashby Estates & Trusts',
     siteDescription: '{siteName} is a wills, trusts and estates practice helping people plan ahead and helping families settle an estate after a death.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: wills, lasting powers of attorney, trusts and estate administration, with the fee agreed first.' }, (b) => {

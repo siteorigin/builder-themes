@@ -46,6 +46,7 @@ export const NICHE_PUBLICATION_KIT: SiteKit = siteKit(
     description: 'For a small specialist magazine or blog: Home leads with topic navigation and a lead story beside a rail of more stories, then topic sections and contributors. Includes articles filed by topic, contributor profiles, About, Contact and an email signup.',
     siteTypes: ['publication'],
     tags: ['magazine', 'blog', 'online magazine', 'journal', 'articles', 'editorial', 'contributors', 'independent publication'],
+    sampleSiteName: 'Field Notes Quarterly',
     siteDescription: '{siteName}: short, careful writing about everyday design and the places we share.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [

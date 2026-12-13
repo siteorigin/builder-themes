@@ -130,6 +130,7 @@ export const ALDER_HOUSE_KIT: SiteKit = siteKit(
     description: 'For a boutique or country-house hotel, guest house or B&B: it opens on a furnished bedroom in the old house, then the rooms (each with a page of beds, size, rates and pictures), experiences, a gallery, the location and a request-for-availability page.',
     siteTypes: ['hospitality'],
     tags: ['hotel', 'boutique hotel', 'country house hotel', 'guest house', 'bed and breakfast', 'b&b', 'inn', 'rooms'],
+    sampleSiteName: 'Alder House',
     siteDescription: '{siteName} is a small country-house hotel in a river valley. See the rooms, the house and how to ask about a stay.',
     variation: 'countryside',
     pages: [

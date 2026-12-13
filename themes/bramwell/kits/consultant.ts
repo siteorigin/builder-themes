@@ -229,6 +229,7 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
       'For business consultants and small advisory practices: leads with a queue of staff at the owner’s door and the same wall once it has cleared, then the three services, with services and case studies as collections of their own pages, a four-step approach page, the advisers and an enquiry form.',
     siteTypes: ['business'],
     tags: ['consultant', 'consulting', 'management consulting', 'business adviser', 'strategy', 'operations', 'case studies', 'professional services'],
+    sampleSiteName: 'Northline Advisory',
     siteDescription:
       '{siteName} advises owners and leadership teams of small and mid-sized businesses on operations, planning and process.',
     pages: [
