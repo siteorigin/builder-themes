@@ -12,7 +12,7 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
-import { GREEN_COVER_EPISODE, PODCAST_COLLECTIONS } from './podcast-data';
+import { EPISODES, GREEN_COVER_EPISODE, PODCAST_COLLECTIONS } from './podcast-data';
 import { entryLink } from './entry';
 import { colophon, masthead, navLink, termLink, underAbove } from './helpers';
 import { signupSection } from '../sections';
@@ -105,15 +105,31 @@ export const PODCAST_KIT: SiteKit = siteKit(
             { type: 'p', spans: [{ text: 'Open the rest of the drawer', link: termLink('episodes', 'categories', 'archives') }] }
           ]
         }, { variant: { layout: 'conversation' } }),
-        // Every episode in type: number, title, who is on it and what it comes with. The Episodes page is the one with the art.
-        b.place('blog.posts', { collection: '@collection:episodes', heading: 'Every episode', eyebrow: '', lead: 'Each has a page of its own, with show notes and, where it says so, a transcript.', count: 24, showCategories: false }, { variant: { layout: 'ledger', numbers: 'title' } }),
+        // The other five, a line from each one's notes (podcast-data.ts), from the first episode to the newest.
+        b.place('content.text', {
+          eyebrow: '',
+          heading: 'And a line from each of the others',
+          body: [
+            { type: 'p', spans: [
+              { text: 'One guest, one notebook, opened on the table.', link: entryLink(EPISODES.first) },
+              { text: ' ' },
+              { text: 'One idea to a card, and nothing on the back.', link: entryLink(EPISODES.cards) },
+              { text: ' ' },
+              { text: 'One line a day is enough.', link: entryLink(EPISODES.dull) },
+              { text: ' ' },
+              { text: 'Three labels do the work of thirty.', link: entryLink(EPISODES.labels) },
+              { text: ' ' },
+              { text: 'I read it from the beginning, once, and write one page about it.', link: entryLink(GREEN_COVER_EPISODE) }
+            ] }
+          ]
+        }, { variant: { layout: 'lines' } }),
         b.place('content.pages', {
           eyebrow: '',
           heading: 'Other ways in',
           lead: 'The show is not in a listening app yet.',
           items: [
+            { id: 'l3', pageLink: collectionLink('episodes'), title: 'Every episode', description: 'Each has a page of its own, with show notes and, where it says so, a transcript.', group: '' },
             { id: 'l1', pageLink: collectionLink('guests'), title: 'By guest', description: 'Who has been on, and what they keep their notes in.', group: '' },
-            { id: 'l3', pageLink: termLink('episodes', 'categories', 'archives'), title: 'From the archives', description: 'The episode that opens a drawer nobody has looked in for years.', group: '' },
             // Shown once the site publishes its feed: the Builder leaves out a link to a feed the site does not have.
             { id: 'l2', pageLink: feed, title: 'Episode pages by RSS', description: 'A feed of the show’s episode pages, for a feed reader. It does not carry audio.', group: '' }
           ]

@@ -491,6 +491,11 @@ body article:has(> section > div > .so-article-body > div:first-child > table) {
 body article:has(> section > div > .so-article-body > div:first-child > table) > header img { inline-size: clamp(6rem, 15vw, 12rem); flex: 0 0 auto; margin-block-end: 0; }
 body article:has(> section > div > .so-article-body > div:first-child > table) > header > div { flex-wrap: nowrap; align-items: flex-start; column-gap: var(--so-space-lg); padding-block-end: var(--so-space-lg); }
 body article:has(> section > div > .so-article-body > div:first-child > table) > header > div > div { padding-block-end: 0; }
+/* A picture of its own between the two carries the band on too, from edge to edge, and the cover steps back as it does
+   over a table. */
+body article:has(> section > div > .so-article-body) > header:has(+ :is(img, picture)) img { inline-size: clamp(6rem, 15vw, 12rem); flex: 0 0 auto; margin-block-end: 0; }
+body article:has(> section > div > .so-article-body) > header:has(+ :is(img, picture)) > div { flex-wrap: nowrap; align-items: flex-start; column-gap: var(--so-space-lg); padding-block-end: var(--so-space-lg); }
+body article:has(> section > div > .so-article-body) > header:has(+ :is(img, picture)) > div > div { padding-block-end: 0; }
 /*
  * Quotations in a row are one printed page: paper, a shade where it runs into the spine, a book's margins and measure,
  * paragraphs that run on with an indent, and the opening words of the chapter standing alone at its head.
@@ -505,6 +510,7 @@ body article > section > div > .so-rich.so-article-body > blockquote:has(> stron
 body article > section > div > .so-rich.so-article-body > blockquote:has(> strong:only-child) + blockquote { text-indent: 0; }
 @media (min-width: 768px) {
   body article:has(> section > div > .so-article-body > div:first-child > table) > header > div { align-items: flex-end; }
+  body article:has(> section > div > .so-article-body) > header:has(+ :is(img, picture)) > div { align-items: flex-end; }
   body article > section > div > .so-rich.so-article-body > blockquote { margin-inline: calc((100% - 41rem) / 2); padding-inline: 6rem 5rem; font-size: 1.3125rem; line-height: 1.6; }
   body article > section > div > .so-rich.so-article-body > :not(blockquote) + blockquote { padding-block-start: 7rem; }
   body article > section > div > .so-rich.so-article-body > blockquote:not(:has(+ blockquote)) { padding-block-end: 7rem; }

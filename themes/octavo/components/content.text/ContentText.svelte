@@ -7,6 +7,7 @@
 	 * captioned figures. Below desktop (or in the Stacked layout) the heading sits above the text.
 	 * As a conversation, a paragraph that opens with a name in bold and a line break is somebody speaking: the first
 	 * voice asks quietly and the second answers at the size of a headline, each name in the margin beside its words.
+	 * As Lines, a few linked sentences run together as one very large paragraph, each opening the page it comes from.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoRichText from '../runtime/RichText.svelte';
@@ -113,6 +114,7 @@
 		--text-letter-inset: 9;
 		--text-name-share: 3;
 		--text-answer-scale: 100;
+		--text-lines-scale: 100;
 		min-inline-size: 0;
 	}
 
@@ -123,7 +125,7 @@
 	 * scaled to the site's own column count. The text's first line sits level with the kicker under the rail's rule.
 	 */
 	@container (min-width: 56rem) {
-		:where(.text:not(.text--layout-stacked, .text--layout-passage, .text--layout-letter, .text--layout-conversation)) .text__inner {
+		:where(.text:not(.text--layout-stacked, .text--layout-passage, .text--layout-letter, .text--layout-conversation, .text--layout-lines)) .text__inner {
 			--text-columns: max(2, var(--so-grid-columns));
 			--text-rail: round(max(1, min(var(--text-columns) - 1, var(--text-columns) * var(--text-split) / 12)), 1);
 			display: grid;
@@ -131,13 +133,13 @@
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
-		:where(.text:not(.text--layout-stacked, .text--layout-passage, .text--layout-letter, .text--layout-conversation)) .text__intro {
+		:where(.text:not(.text--layout-stacked, .text--layout-passage, .text--layout-letter, .text--layout-conversation, .text--layout-lines)) .text__intro {
 			grid-column: 1 / span var(--text-rail);
 		}
-		:where(.text:not(.text--layout-stacked, .text--layout-passage, .text--layout-letter, .text--layout-conversation)) .text__content {
+		:where(.text:not(.text--layout-stacked, .text--layout-passage, .text--layout-letter, .text--layout-conversation, .text--layout-lines)) .text__content {
 			grid-column: calc(var(--text-rail) + 1) / -1;
 		}
-		:where(.text:not(.text--layout-stacked, .text--layout-passage, .text--layout-letter, .text--layout-conversation) .text__intro + .text__content) {
+		:where(.text:not(.text--layout-stacked, .text--layout-passage, .text--layout-letter, .text--layout-conversation, .text--layout-lines) .text__intro + .text__content) {
 			padding-block-start: calc(var(--so-space-sm) + 1px);
 		}
 	}
@@ -152,7 +154,7 @@
 		letter-spacing: var(--so-text-body-tracking);
 	}
 	/* Beside a heading the text is a short passage, not a reading page: a measure of about seventy characters. */
-	:where(.text:not(.text--layout-stacked, .text--layout-passage, .text--layout-letter, .text--layout-conversation) .text__content) :global(.text__body) {
+	:where(.text:not(.text--layout-stacked, .text--layout-passage, .text--layout-letter, .text--layout-conversation, .text--layout-lines) .text__content) :global(.text__body) {
 		max-inline-size: min(100%, 32em);
 	}
 
@@ -445,6 +447,50 @@
 		}
 		:where(.text--layout-conversation .text__content) :global(.text__body > p > strong:where(:first-child) + br) {
 			display: none;
+		}
+	}
+
+	/*
+	 * Lines: sentences run together as one paragraph across the page, at the size of a headline. Neighbours take turns in
+	 * the text's ink and the accent's, so each reads as one link however its lines break; a thin rule under every one says
+	 * it is a link without its colour, and thickens under the pointer.
+	 */
+	.text__intro:where(.text--layout-lines .text__intro) {
+		padding-block-start: 0;
+		border-block-start: 0;
+	}
+	:where(.text--layout-lines) .text__heading {
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+	}
+	:where(.text--layout-lines .text__content) :global(.text__body) {
+		max-inline-size: 100%;
+		font-family: var(--so-text-display-family);
+		font-size: calc(min(var(--so-text-display-size) * 1.75, 9.4cqi) * var(--text-lines-scale) / 100);
+		line-height: 1.1;
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+	}
+	@container (min-width: 48rem) {
+		:where(.text--layout-lines .text__content) :global(.text__body) {
+			font-size: calc(min(var(--so-text-display-size) * 1.75, 6.6cqi) * var(--text-lines-scale) / 100);
+			line-height: 1.04;
+		}
+	}
+	:where(.text--layout-lines .text__content) :global(.text__body a) {
+		color: inherit;
+		text-decoration: underline 0.03em color-mix(in srgb, currentColor 55%, transparent);
+		text-underline-offset: 0.1em;
+	}
+	:where(.text--layout-lines .text__content) :global(.text__body a:where(:nth-of-type(even))) {
+		color: var(--so-surface-ink, var(--so-color-brand));
+	}
+	@media (hover: hover) {
+		:where(.text--layout-lines .text__content) :global(.text__body a:where(:hover)) {
+			text-decoration: underline 0.08em currentColor;
 		}
 	}
 </style>

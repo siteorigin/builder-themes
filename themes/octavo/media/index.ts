@@ -43,6 +43,7 @@ export const OCTAVO_MEDIA: PackMediaSource[] = [
   picture('mara-writing', 'mara-writing.jpg', 'Mara Linden writing', 'Mara Linden, a woman with silver-streaked hair, at a table writing a letter, printed in burgundy and salmon'),
   picture('long-pencil', 'long-pencil.png', 'Long pencil', 'An illustration of one very long red pencil sharpened with a knife, lying flat, cut out to lie on any colour'),
   picture('three-places', 'three-places.png', 'Coast made of three places', 'An illustration of one coast with a breakwater and its light, a slipway with a red boat and an empty bench above the water, cut out to lie on any colour'),
+  picture('eleven-floors', 'eleven-floors.jpg', 'Eleven floors at night', 'An illustration of an apartment building at night with one lit window on each of its eleven floors'),
   picture('notebook-shelf', 'notebook-shelf.png', 'Shelf of notebooks', 'An illustration of a long shelf of old notebooks with a single green one pulled a little way out, cut out to lie on any colour'),
   picture('telephone', 'telephone.png', 'Telephone off the hook', 'An illustration of a red telephone with its receiver off the hook and its cord looped across the picture, cut out to lie on any colour'),
   picture('shelter-plan', 'shelter-plan.png', 'Bus shelter, as planned', 'A line drawing of a bus shelter with its bench dotted in, cut out to lie on any colour'),

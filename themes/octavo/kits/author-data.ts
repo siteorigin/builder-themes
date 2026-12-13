@@ -3,7 +3,7 @@
  * essays. No awards, quotes or sales figures are claimed, and a book with no buy link shows no Buy button.
  */
 import type { KitCollection } from '@catalogue/content';
-import { pageLink, sampleRef } from '@catalogue/content-dsl';
+import { pageLink, sampleImage, sampleRef } from '@catalogue/content-dsl';
 
 const md = (...blocks: string[]) => blocks.join('\n\n');
 
@@ -26,6 +26,7 @@ export const AUTHOR_COLLECTIONS: KitCollection[] = [
         binding: { type: 'string', label: 'Format' },
         pages: { type: 'string', label: 'Length' },
         imprint: { type: 'string', label: 'Imprint' },
+        scene: { type: 'image', label: 'Picture across the page' },
         // A book given a bookseller's link and no label still names its button.
         buyLabel: { type: 'string', label: 'Buy button label', default: 'Find a bookseller' },
         buyLink: { type: 'link', label: 'Where to buy' }
@@ -62,9 +63,11 @@ export const AUTHOR_COLLECTIONS: KitCollection[] = [
         draft: false,
         excerpt: 'Linked stories about the people who stay up late in one apartment building.',
         featuredImage: sampleRef('cover-night-window'),
-        values: { format: 'Stories', binding: 'Paperback', pages: '214 pages', imprint: 'Quay Row Press' },
+        // The building itself, with the windows the stories are about.
+        values: { format: 'Stories', binding: 'Paperback', pages: '214 pages', imprint: 'Quay Row Press', scene: sampleImage('eleven-floors', 'An apartment building at night: eleven floors of dark windows, and one lit window on each') },
         body: md(
-          'Eleven stories, one building, one lit window on each floor. A night nurse, a translator, a boy who cannot sleep and a woman who has stopped trying.'
+          '## One building, one lit window on each floor.',
+          'Eleven stories. A night nurse, a translator, a boy who cannot sleep and a woman who has stopped trying.'
         )
       },
       {
@@ -75,7 +78,10 @@ export const AUTHOR_COLLECTIONS: KitCollection[] = [
         featuredImage: sampleRef('cover-small-weather'),
         values: { format: 'Essays', binding: 'Paperback', pages: '176 pages', imprint: 'Quay Row Press' },
         body: md(
-          'Fourteen short essays about the weather that does not make the forecast: the patience of waiting rooms, the boredom of long train journeys, the small kindness of a held door.'
+          // The forecast the book leaves to the reader, in the order of its blurb.
+          '| Today | Outlook |\n| --- | --- |\n| Waiting rooms | Patience, settled |\n| Long train journeys | Boredom, clearing |\n| A held door | Sudden kindness |',
+          '## The weather that does not make the forecast.',
+          'Fourteen short essays: the patience of waiting rooms, the boredom of long train journeys, the small kindness of a held door.'
         )
       }
     ]

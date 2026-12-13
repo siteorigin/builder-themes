@@ -2620,5 +2620,48 @@
 		"variants": {
 			"layout": "conversation"
 		}
+	},
+	"lines": {
+		"props": {
+			"eyebrow": "",
+			"heading": "One line from each of the others",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "One line a day is enough.",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/1"
+							}
+						},
+						{
+							"text": " "
+						},
+						{
+							"text": "One idea to a card, and nothing on the back.",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/2"
+							}
+						},
+						{
+							"text": " "
+						},
+						{
+							"text": "Three labels do the work of thirty.",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/3"
+							}
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"layout": "lines"
+		}
 	}
 }

@@ -10,6 +10,13 @@ const md = (...blocks: string[]) => blocks.join('\n\n');
 
 /** The newest episode's own ID, so Home can open it. */
 export const GREEN_COVER_EPISODE = 'en_octavogreencover';
+/** The other episodes the Listen page quotes, each with an ID of its own. */
+export const EPISODES = {
+  labels: 'en_octavolabels',
+  dull: 'en_octavodulldays',
+  cards: 'en_octavocards',
+  first: 'en_octavofirst'
+} as const;
 
 export const PODCAST_COLLECTIONS: KitCollection[] = [
   {
@@ -56,7 +63,7 @@ export const PODCAST_COLLECTIONS: KitCollection[] = [
           '**Ada**\\\nMore than I open anything on my phone. I know roughly where things are. It was the year of the green cover, near the back, on the left.'
         )
       }),
-      {
+      entry(EPISODES.labels, {
         title: '5. Labels, lists and the case for boring systems',
         terms: { categories: ['habits'], tags: ['joaquim-bell'] },
         publishedAt: '2026-11-19',
@@ -72,7 +79,7 @@ export const PODCAST_COLLECTIONS: KitCollection[] = [
           '- Three labels that do the work of thirty.',
           '- When to throw a list away.'
         )
-      },
+      }),
       {
         title: '4. What a drawer of old notes can tell you',
         terms: { categories: ['archives'], tags: ['suri-hale'] },
@@ -92,7 +99,7 @@ export const PODCAST_COLLECTIONS: KitCollection[] = [
           '**Suri**\\\nNo. It is the only proof that I lived there.'
         )
       },
-      {
+      entry(EPISODES.dull, {
         title: '3. Writing things down when nothing is happening',
         terms: { categories: ['habits'], tags: ['ada-renner'] },
         publishedAt: '2026-10-22',
@@ -102,8 +109,8 @@ export const PODCAST_COLLECTIONS: KitCollection[] = [
         featuredImage: sampleRef('episode-art-diary'),
         values: { length: '35 minutes', number: 'Episode 3' },
         body: md('## In this episode', 'Ada talks about the pages nobody plans to keep: the weather, the bus, what was for lunch. Read years later, they are the ones that bring a day back.', '## Notes', '- One line a day is enough.', '- Why she never goes back to fill in a gap.', '- The week she wrote only about the rain.')
-      },
-      {
+      }),
+      entry(EPISODES.cards, {
         title: '2. Index cards, still',
         terms: { categories: ['tools'], tags: ['joaquim-bell'] },
         publishedAt: '2026-10-08',
@@ -113,8 +120,8 @@ export const PODCAST_COLLECTIONS: KitCollection[] = [
         featuredImage: sampleRef('episode-art-cards'),
         values: { length: '31 minutes', number: 'Episode 2' },
         body: md('## In this episode', 'Joaquim shuffles a deck of index cards and explains why. A card holds one thought, can be moved, and shows at a glance when there is too much of it.', '## Notes', '- One idea to a card, and nothing on the back.', '- Sorting by hand, on the floor, once a month.', '- What goes in the box and what goes in the bin.')
-      },
-      {
+      }),
+      entry(EPISODES.first, {
         title: '1. Why keep notes at all',
         terms: { categories: ['habits'], tags: ['suri-hale'] },
         publishedAt: '2026-09-24',
@@ -124,7 +131,7 @@ export const PODCAST_COLLECTIONS: KitCollection[] = [
         featuredImage: sampleRef('episode-art-first'),
         values: { length: '28 minutes', number: 'Episode 1' },
         body: md('## In this episode', 'Ellis explains the premise of the show: one guest, one notebook, opened on the table. Then Suri is asked the question every guest will get.', '## Transcript (excerpt)', '**Ellis**\\\nWhat is the first thing you write in a new notebook?', '**Suri**\\\nNothing, for about a week. Then something I am sure I will not need.', '**Ellis**\\\nAnd do you?', '**Suri**\\\nAlways.')
-      }
+      })
     ]
   },
   {

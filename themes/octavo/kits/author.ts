@@ -58,8 +58,7 @@ export const AUTHOR_KIT: SiteKit = siteKit(
           ],
           body: [],
           retailers: [],
-          // The excerpt follows on this page, so the action goes to the catalogue, where this book leads and each book
-          // has its own page. (A kit cannot link to one entry: it has no entry IDs to name.)
+          // The excerpt follows on this page, so the action goes to the catalogue, where this book leads.
           actionLabel: 'Browse the books',
           actionLink: collectionLink('books')
         }, { variant: { layout: 'jacket' } }),

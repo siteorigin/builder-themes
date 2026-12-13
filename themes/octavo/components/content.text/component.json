@@ -308,6 +308,30 @@
 							"label": "Larger"
 						}
 					]
+				},
+				"linesScale": {
+					"css": "--text-lines-scale",
+					"kind": "number",
+					"label": "Size of the lines",
+					"description": "How large the Lines run together layout sets its sentences, as a percentage of its usual size.",
+					"min": 70,
+					"max": 130,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 80,
+							"label": "Smaller"
+						},
+						{
+							"value": 100,
+							"label": "Standard"
+						},
+						{
+							"value": 120,
+							"label": "Larger"
+						}
+					]
 				}
 			}
 		},
@@ -371,6 +395,9 @@
 				},
 				"conversation": {
 					"label": "A conversation, set large"
+				},
+				"lines": {
+					"label": "Lines run together, set large"
 				}
 			}
 		},

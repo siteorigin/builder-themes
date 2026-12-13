@@ -186,7 +186,7 @@ export const BOOK_LAYOUT = collectionLayout(
   {
     id: 'book',
     name: 'Book',
-    description: 'A book on its own page: the cover standing on a field of cover ink beside the title, deck and facts, then its text and the buy link. A table that opens the text is set across the cover ink at the size of a headline, and quotations that follow one another are set as a printed page of the book. The buy link shows only while the book has one.',
+    description: 'A book on its own page: the cover standing on a field of cover ink beside the title, deck and facts, then its text and the buy link. A table that opens the text is set across the cover ink at the size of a headline, a picture field named Scene runs from edge to edge above it, and quotations that follow one another are set as a printed page of the book. The buy link shows only while the book has one.',
     tags: ['book', 'author', 'novel', 'publication'],
     target: 'entry',
     kind: 'structured'
@@ -213,6 +213,7 @@ export const BOOK_LAYOUT = collectionLayout(
           ])
         ])
       ]),
+      b.image('book-scene', { $entry: 'field.scene' }, { name: 'Picture across the page', when: { $entry: 'field.scene' }, styles: { base: { width: '100%', height: 'auto' } } }),
       // The text is a division inside a section, which is how the base stylesheet knows a book's page: there an opening
       // table carries the band on, and quotations in a row are one printed page (base.css.ts, "A book's page").
       b.el('book-reading', 'section', { name: 'About the book', collapseEmpty: true, styles: { base: { paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.xl'), paddingInline: tok('container.gutter') } } }, [
