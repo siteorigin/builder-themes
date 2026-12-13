@@ -17,12 +17,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "Plumbing",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "How we quote a job",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -60,7 +61,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "Tell us what you need. We’ll explain what the price covers before you book.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -72,7 +73,7 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Plan",
+					"default": "Site visit",
 					"sampleDefault": true
 				},
 				"pricePrefix": {
@@ -84,7 +85,7 @@
 				"price": {
 					"type": "string",
 					"label": "Price",
-					"default": "$0",
+					"default": "Quoted",
 					"sampleDefault": true
 				},
 				"period": {
@@ -109,7 +110,8 @@
 					"type": "string",
 					"label": "Badge",
 					"default": "",
-					"description": "A short label such as Recommended. The plan with one is the recommended one and gets the primary button: give it to one plan (if more have one, only the first gets the primary button)."
+					"description": "A short label over the package name. The first marked package with a link gets a filled button.",
+					"maxLength": 56
 				},
 				"features": {
 					"type": "richtext",
@@ -133,7 +135,8 @@
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": ""
+					"default": "",
+					"maxLength": 80
 				},
 				"actionLink": {
 					"type": "link",
@@ -147,10 +150,12 @@
 			"default": [
 				{
 					"id": "item-1",
-					"name": "First plan",
-					"price": "$20",
-					"period": "per month",
-					"description": "A sentence or two about the first plan.",
+					"name": "Inspection",
+					"description": "A first look at a leak or a recurring blockage.",
+					"pricePrefix": "",
+					"price": "Quoted",
+					"priceNote": "after a call",
+					"period": "",
 					"badge": "",
 					"features": [
 						{
@@ -158,74 +163,73 @@
 							"items": [
 								[
 									{
-										"text": "First feature"
+										"text": "Trace the fault"
 									}
 								],
 								[
 									{
-										"text": "Second feature"
+										"text": "Explain the options"
 									}
 								],
 								[
 									{
-										"text": "Third feature"
+										"text": "Write up the findings"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "",
 					"actionLink": {
-						"type": "email",
-						"target": "hello@example.com"
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
 					"id": "item-2",
-					"name": "Second plan",
-					"price": "$40",
-					"period": "per month",
-					"description": "A sentence or two about the second plan.",
-					"badge": "Recommended",
+					"name": "Repair",
+					"description": "One visit to put the fault right.",
+					"pricePrefix": "",
+					"price": "Quoted",
+					"priceNote": "before we start",
+					"period": "",
+					"badge": "One visit",
 					"features": [
 						{
 							"type": "check",
 							"items": [
 								[
 									{
-										"text": "First feature"
+										"text": "Inspect the fault"
 									}
 								],
 								[
 									{
-										"text": "Second feature"
+										"text": "Agree parts and labour"
 									}
 								],
 								[
 									{
-										"text": "Third feature"
-									}
-								],
-								[
-									{
-										"text": "Fourth feature"
+										"text": "Test the repair"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "",
 					"actionLink": {
-						"type": "email",
-						"target": "hello@example.com"
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
 					"id": "item-3",
-					"name": "Third plan",
-					"price": "By quote",
+					"name": "Refit",
+					"description": "A change to a kitchen or bathroom.",
+					"pricePrefix": "",
+					"price": "By stage",
+					"priceNote": "after a site visit",
 					"period": "",
-					"description": "A sentence or two about the third plan.",
 					"badge": "",
 					"features": [
 						{
@@ -233,32 +237,41 @@
 							"items": [
 								[
 									{
-										"text": "First feature"
+										"text": "Measure the room"
 									}
 								],
 								[
 									{
-										"text": "Second feature"
+										"text": "Plan the pipe runs"
 									}
 								],
 								[
 									{
-										"text": "Third feature"
+										"text": "Connect and test the fittings"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "",
 					"actionLink": {
-						"type": "email",
-						"target": "hello@example.com"
+						"type": "none",
+						"target": ""
 					}
 				}
 			],
 			"max": 6,
 			"titleField": "name",
 			"sampleDefault": true
+		},
+		"note": {
+			"type": "string",
+			"label": "Note below packages",
+			"default": "",
+			"group": "Text",
+			"maxLength": 400,
+			"multiline": true,
+			"description": "Explain travel, materials, minimum charges or terms that apply to every package."
 		}
 	},
 	"copyFields": [
@@ -272,7 +285,9 @@
 		"plans.priceNote",
 		"plans.description",
 		"plans.features",
-		"plans.actionLabel"
+		"plans.actionLabel",
+		"plans.badge",
+		"note"
 	],
 	"outline": {
 		"root": {
@@ -414,6 +429,17 @@
 							]
 						}
 					]
+				},
+				{
+					"kind": "text",
+					"id": "note",
+					"tag": "p",
+					"text": {
+						"$prop": "note"
+					},
+					"when": {
+						"$prop": "note"
+					}
 				}
 			]
 		}
@@ -471,7 +497,33 @@
 				"gridAutoFlow",
 				"gridAutoRows",
 				"gridAutoColumns"
-			]
+			],
+			"variables": {
+				"priceScale": {
+					"css": "--pricing-amount",
+					"kind": "number",
+					"label": "Price size",
+					"description": "As a percentage of the headline size. Try a smaller size for a long amount or a written price.",
+					"min": 60,
+					"max": 120,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"label": "Compact",
+							"value": 70
+						},
+						{
+							"label": "Standard",
+							"value": 100
+						},
+						{
+							"label": "Large",
+							"value": 120
+						}
+					]
+				}
+			}
 		},
 		"plan": {
 			"nodeId": "plan",
@@ -511,6 +563,44 @@
 				"minHeight"
 			],
 			"list": "plans"
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Package name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
+		},
+		"description": {
+			"nodeId": "description",
+			"label": "Package description",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
+		},
+		"badge": {
+			"nodeId": "badge",
+			"label": "Package label",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"radius"
+			],
+			"list": "plans"
 		}
 	},
 	"variantAxes": {
@@ -530,6 +620,19 @@
 				},
 				"brand": {
 					"label": "Sign"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Side by side"
+				},
+				"rows": {
+					"label": "One package per row"
 				}
 			}
 		}

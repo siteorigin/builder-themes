@@ -304,5 +304,1408 @@
 			"lead": "",
 			"plans": []
 		}
+	},
+	"rows": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Front garden",
+					"description": "For a small lawn and a border by the front door.",
+					"monthlyPrice": "$45",
+					"monthlyNote": "per month",
+					"annualPrice": "$495",
+					"annualNote": "per year",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Mow and edge the lawn"
+									}
+								],
+								[
+									{
+										"text": "Weed the front border"
+									}
+								],
+								[
+									{
+										"text": "Sweep the path"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about front garden",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/services/0"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Whole garden",
+					"description": "For a lawn, beds and a hedge at the back.",
+					"monthlyPrice": "$80",
+					"monthlyNote": "per month",
+					"annualPrice": "$880",
+					"annualNote": "per year",
+					"badge": "All beds, including those along the back fence",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Look after both lawns"
+									}
+								],
+								[
+									{
+										"text": "Tend the beds"
+									}
+								],
+								[
+									{
+										"text": "Trim the hedge in season"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about whole garden",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/services/1"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Garden and patio",
+					"description": "For gardens with paving and planted pots.",
+					"monthlyPrice": "$110",
+					"monthlyNote": "per month",
+					"annualPrice": "$1,210",
+					"annualNote": "per year",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Care for the whole garden"
+									}
+								],
+								[
+									{
+										"text": "Tend pots and planters"
+									}
+								],
+								[
+									{
+										"text": "Clear the patio"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about garden and patio",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/services/2"
+					}
+				}
+			],
+			"note": "Travel outside the town is quoted separately. Tell us where the property is when you call."
+		},
+		"variants": {
+			"layout": "rows",
+			"tone": "muted"
+		}
+	},
+	"maximum": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Front garden",
+					"description": "For a small lawn and a border by the front door.",
+					"monthlyPrice": "$45",
+					"monthlyNote": "per month",
+					"annualPrice": "$495",
+					"annualNote": "per year",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Mow and edge the lawn"
+									}
+								],
+								[
+									{
+										"text": "Weed the front border"
+									}
+								],
+								[
+									{
+										"text": "Sweep the path"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about front garden",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/services/0"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Whole garden",
+					"description": "For a lawn, beds and a hedge at the back.",
+					"monthlyPrice": "$80",
+					"monthlyNote": "per month",
+					"annualPrice": "$880",
+					"annualNote": "per year",
+					"badge": "All beds, including those along the back fence",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Look after both lawns"
+									}
+								],
+								[
+									{
+										"text": "Tend the beds"
+									}
+								],
+								[
+									{
+										"text": "Trim the hedge in season"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about whole garden",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/services/1"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Garden and patio",
+					"description": "For gardens with paving and planted pots.",
+					"monthlyPrice": "$110",
+					"monthlyNote": "per month",
+					"annualPrice": "$1,210",
+					"annualNote": "per year",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Care for the whole garden"
+									}
+								],
+								[
+									{
+										"text": "Tend pots and planters"
+									}
+								],
+								[
+									{
+										"text": "Clear the patio"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about garden and patio",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/services/2"
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Front yard",
+					"description": "For a small lawn and a border by the front door.",
+					"monthlyPrice": "$45",
+					"monthlyNote": "per month",
+					"annualPrice": "$495",
+					"annualNote": "per year",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Mow and edge the lawn"
+									}
+								],
+								[
+									{
+										"text": "Weed the front border"
+									}
+								],
+								[
+									{
+										"text": "Sweep the path"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about front yard",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/services/3"
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Back and front",
+					"description": "For a lawn, beds and a hedge at the back.",
+					"monthlyPrice": "$80",
+					"monthlyNote": "per month",
+					"annualPrice": "$880",
+					"annualNote": "per year",
+					"badge": "For the summer",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Look after both lawns"
+									}
+								],
+								[
+									{
+										"text": "Tend the beds"
+									}
+								],
+								[
+									{
+										"text": "Trim the hedge in season"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about back and front",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/services/4"
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "Garden and terrace",
+					"description": "For gardens with paving and planted pots.",
+					"monthlyPrice": "$110",
+					"monthlyNote": "per month",
+					"annualPrice": "$1,210",
+					"annualNote": "per year",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Care for the whole garden"
+									}
+								],
+								[
+									{
+										"text": "Tend pots and planters"
+									}
+								],
+								[
+									{
+										"text": "Clear the patio"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about garden and terrace",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/services/5"
+					}
+				}
+			],
+			"note": "Travel outside the town is quoted separately. Tell us where the property is when you call."
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"two-badges": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Front garden",
+					"description": "For a small lawn and a border by the front door.",
+					"monthlyPrice": "$45",
+					"monthlyNote": "per month",
+					"annualPrice": "$495",
+					"annualNote": "per year",
+					"badge": "For a garden with a single path and border",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Mow and edge the lawn"
+									}
+								],
+								[
+									{
+										"text": "Weed the front border"
+									}
+								],
+								[
+									{
+										"text": "Sweep the path"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about front garden",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/services/0"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Whole garden",
+					"description": "For a lawn, beds and a hedge at the back.",
+					"monthlyPrice": "$80",
+					"monthlyNote": "per month",
+					"annualPrice": "$880",
+					"annualNote": "per year",
+					"badge": "All beds, including those along the back fence",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Look after both lawns"
+									}
+								],
+								[
+									{
+										"text": "Tend the beds"
+									}
+								],
+								[
+									{
+										"text": "Trim the hedge in season"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about whole garden",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/services/1"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"no-price": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Front garden",
+					"description": "For a small lawn and a border by the front door.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Mow and edge the lawn"
+									}
+								],
+								[
+									{
+										"text": "Weed the front border"
+									}
+								],
+								[
+									{
+										"text": "Sweep the path"
+									}
+								]
+							]
+						}
+					],
+					"badge": "",
+					"actionLabel": "Ask about front garden",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"monthlyPrice": "",
+					"annualPrice": "",
+					"monthlyNote": "per month",
+					"annualNote": "per year"
+				},
+				{
+					"id": "item-2",
+					"name": "Whole garden",
+					"description": "For a lawn, beds and a hedge at the back.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Look after both lawns"
+									}
+								],
+								[
+									{
+										"text": "Tend the beds"
+									}
+								],
+								[
+									{
+										"text": "Trim the hedge in season"
+									}
+								]
+							]
+						}
+					],
+					"badge": "All beds, including those along the back fence",
+					"actionLabel": "Ask about whole garden",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"monthlyPrice": "",
+					"annualPrice": "",
+					"monthlyNote": "per month",
+					"annualNote": "per year"
+				},
+				{
+					"id": "item-3",
+					"name": "Garden and patio",
+					"description": "For gardens with paving and planted pots.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Care for the whole garden"
+									}
+								],
+								[
+									{
+										"text": "Tend pots and planters"
+									}
+								],
+								[
+									{
+										"text": "Clear the patio"
+									}
+								]
+							]
+						}
+					],
+					"badge": "",
+					"actionLabel": "Ask about garden and patio",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"monthlyPrice": "",
+					"annualPrice": "",
+					"monthlyNote": "per month",
+					"annualNote": "per year"
+				}
+			]
+		},
+		"variants": {
+			"layout": "rows",
+			"tone": "inverse"
+		}
+	},
+	"no-features": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Front garden",
+					"description": "For a small lawn and a border by the front door.",
+					"monthlyPrice": "$45",
+					"monthlyNote": "per month",
+					"annualPrice": "$495",
+					"annualNote": "per year",
+					"badge": "",
+					"features": [],
+					"actionLabel": "Ask about front garden",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/services/0"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Whole garden",
+					"description": "For a lawn, beds and a hedge at the back.",
+					"monthlyPrice": "$80",
+					"monthlyNote": "per month",
+					"annualPrice": "$880",
+					"annualNote": "per year",
+					"badge": "All beds, including those along the back fence",
+					"features": [],
+					"actionLabel": "Ask about whole garden",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/services/1"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "rows"
+		}
+	},
+	"incomplete": {
+		"props": {
+			"plans": [
+				{
+					"id": "no-plan",
+					"name": "",
+					"description": "",
+					"features": [],
+					"badge": "Label without a plan",
+					"actionLabel": "Detached",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"monthlyPrice": "",
+					"annualPrice": "",
+					"monthlyNote": "per month",
+					"annualNote": "per year"
+				},
+				{
+					"id": "blank",
+					"name": "On request",
+					"description": "",
+					"features": [],
+					"badge": "",
+					"actionLabel": "Call us",
+					"actionLink": {
+						"type": "tel",
+						"target": "+15550100142"
+					},
+					"monthlyPrice": "",
+					"annualPrice": "",
+					"monthlyNote": "per month",
+					"annualNote": "per year"
+				},
+				{
+					"id": "item-2",
+					"name": "Whole garden",
+					"description": "For a lawn, beds and a hedge at the back.",
+					"monthlyPrice": "$80",
+					"monthlyNote": "per month",
+					"annualPrice": "$880",
+					"annualNote": "per year",
+					"badge": "All beds, including those along the back fence",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Look after both lawns"
+									}
+								],
+								[
+									{
+										"text": "Tend the beds"
+									}
+								],
+								[
+									{
+										"text": "Trim the hedge in season"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about whole garden",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Back and front",
+					"description": "For a lawn, beds and a hedge at the back.",
+					"monthlyPrice": "$80",
+					"monthlyNote": "per month",
+					"annualPrice": "$880",
+					"annualNote": "per year",
+					"badge": "For the summer",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Look after both lawns"
+									}
+								],
+								[
+									{
+										"text": "Tend the beds"
+									}
+								],
+								[
+									{
+										"text": "Trim the hedge in season"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about back and front",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/services/4"
+					}
+				}
+			]
+		}
+	},
+	"cleared": {
+		"props": {
+			"plans": [
+				{
+					"id": "no-plan",
+					"name": "",
+					"description": "",
+					"features": [],
+					"badge": "Label without a plan",
+					"actionLabel": "Detached",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"monthlyPrice": "",
+					"annualPrice": "",
+					"monthlyNote": "per month",
+					"annualNote": "per year"
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "خيارات الزيارة",
+			"eyebrow": "",
+			"lead": "",
+			"monthlyLabel": "شهري",
+			"annualLabel": "سنوي",
+			"switchLabel": "الدفع",
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "حديقة صغيرة",
+					"description": "زيارة كل شهر من ٠٩:٠٠–١٠:٠٠",
+					"monthlyPrice": "١٠٠",
+					"monthlyNote": "شهرياً",
+					"annualPrice": "١٢٠٠",
+					"annualNote": "سنوياً",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "القياسات"
+									}
+								],
+								[
+									{
+										"text": "التنظيف"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "اتصل بنا",
+					"actionLink": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "حديقة كبيرة",
+					"description": "زيارة كل شهر من ٠٩:٠٠–١٠:٠٠",
+					"monthlyPrice": "١٠٠",
+					"monthlyNote": "شهرياً",
+					"annualPrice": "١٢٠٠",
+					"annualNote": "سنوياً",
+					"badge": "زيارتان شهرياً",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "القياسات"
+									}
+								],
+								[
+									{
+										"text": "التنظيف"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "اتصل بنا",
+					"actionLink": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "زيارة خاصة",
+					"description": "زيارة كل شهر من ٠٩:٠٠–١٠:٠٠",
+					"monthlyPrice": "١٠٠",
+					"monthlyNote": "شهرياً",
+					"annualPrice": "١٢٠٠",
+					"annualNote": "سنوياً",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "القياسات"
+									}
+								],
+								[
+									{
+										"text": "التنظيف"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "اتصل بنا",
+					"actionLink": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"small-prices": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Front garden",
+					"description": "For a small lawn and a border by the front door.",
+					"monthlyPrice": "$1,299.99",
+					"monthlyNote": "per month",
+					"annualPrice": "$495",
+					"annualNote": "per year",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Mow and edge the lawn"
+									}
+								],
+								[
+									{
+										"text": "Weed the front border"
+									}
+								],
+								[
+									{
+										"text": "Sweep the path"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about front garden",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/services/0"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Whole garden",
+					"description": "For a lawn, beds and a hedge at the back.",
+					"monthlyPrice": "From $650",
+					"monthlyNote": "per month",
+					"annualPrice": "$880",
+					"annualNote": "per year",
+					"badge": "All beds, including those along the back fence",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Look after both lawns"
+									}
+								],
+								[
+									{
+										"text": "Tend the beds"
+									}
+								],
+								[
+									{
+										"text": "Trim the hedge in season"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about whole garden",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/services/1"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Garden and patio",
+					"description": "For gardens with paving and planted pots.",
+					"monthlyPrice": "$89",
+					"monthlyNote": "per month",
+					"annualPrice": "$1,210",
+					"annualNote": "per year",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Care for the whole garden"
+									}
+								],
+								[
+									{
+										"text": "Tend pots and planters"
+									}
+								],
+								[
+									{
+										"text": "Clear the patio"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about garden and patio",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/services/2"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:priceScale": 60
+				}
+			}
+		}
+	},
+	"large-prices": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Front garden",
+					"description": "For a small lawn and a border by the front door.",
+					"monthlyPrice": "$1,299.99",
+					"monthlyNote": "per month",
+					"annualPrice": "$495",
+					"annualNote": "per year",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Mow and edge the lawn"
+									}
+								],
+								[
+									{
+										"text": "Weed the front border"
+									}
+								],
+								[
+									{
+										"text": "Sweep the path"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about front garden",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/services/0"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Whole garden",
+					"description": "For a lawn, beds and a hedge at the back.",
+					"monthlyPrice": "From $650",
+					"monthlyNote": "per month",
+					"annualPrice": "$880",
+					"annualNote": "per year",
+					"badge": "All beds, including those along the back fence",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Look after both lawns"
+									}
+								],
+								[
+									{
+										"text": "Tend the beds"
+									}
+								],
+								[
+									{
+										"text": "Trim the hedge in season"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about whole garden",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/services/1"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Garden and patio",
+					"description": "For gardens with paving and planted pots.",
+					"monthlyPrice": "$89",
+					"monthlyNote": "per month",
+					"annualPrice": "$1,210",
+					"annualNote": "per year",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Care for the whole garden"
+									}
+								],
+								[
+									{
+										"text": "Tend pots and planters"
+									}
+								],
+								[
+									{
+										"text": "Clear the patio"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about garden and patio",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/services/2"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:priceScale": 120
+				}
+			}
+		}
+	},
+	"annual": {
+		"props": {
+			"startAt": "annual",
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Front garden",
+					"description": "For a small lawn and a border by the front door.",
+					"monthlyPrice": "$45",
+					"monthlyNote": "per month",
+					"annualPrice": "$495",
+					"annualNote": "per year",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Mow and edge the lawn"
+									}
+								],
+								[
+									{
+										"text": "Weed the front border"
+									}
+								],
+								[
+									{
+										"text": "Sweep the path"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about front garden",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/services/0"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Whole garden",
+					"description": "For a lawn, beds and a hedge at the back.",
+					"monthlyPrice": "$80",
+					"monthlyNote": "per month",
+					"annualPrice": "$880",
+					"annualNote": "per year",
+					"badge": "All beds, including those along the back fence",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Look after both lawns"
+									}
+								],
+								[
+									{
+										"text": "Tend the beds"
+									}
+								],
+								[
+									{
+										"text": "Trim the hedge in season"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about whole garden",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/services/1"
+					}
+				}
+			],
+			"monthlyLabel": "Pay for one month at a time",
+			"annualLabel": "Pay for the whole year in advance",
+			"note": "Travel outside the town is quoted separately. Tell us where the property is when you call."
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"mixed": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-3",
+					"name": "Garden and patio",
+					"description": "For gardens with paving and planted pots.",
+					"monthlyPrice": "",
+					"monthlyNote": "per month",
+					"annualPrice": "$1,210",
+					"annualNote": "",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Care for the whole garden"
+									}
+								],
+								[
+									{
+										"text": "Tend pots and planters"
+									}
+								],
+								[
+									{
+										"text": "Clear the patio"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about garden and patio",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/services/2"
+					}
+				},
+				{
+					"id": "item-1",
+					"name": "Front garden",
+					"description": "For a small lawn and a border by the front door.",
+					"monthlyPrice": "$45",
+					"monthlyNote": "per month",
+					"annualPrice": "",
+					"annualNote": "per year",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Mow and edge the lawn"
+									}
+								],
+								[
+									{
+										"text": "Weed the front border"
+									}
+								],
+								[
+									{
+										"text": "Sweep the path"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about front garden",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/services/0"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Whole garden",
+					"description": "For a lawn, beds and a hedge at the back.",
+					"monthlyPrice": "$80",
+					"monthlyNote": "",
+					"annualPrice": "$880",
+					"annualNote": "",
+					"badge": "All beds, including those along the back fence",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Look after both lawns"
+									}
+								],
+								[
+									{
+										"text": "Tend the beds"
+									}
+								],
+								[
+									{
+										"text": "Trim the hedge in season"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about whole garden",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/services/1"
+					}
+				}
+			],
+			"startAt": "annual"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"single-period": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-3",
+					"name": "Garden and patio",
+					"description": "For gardens with paving and planted pots.",
+					"monthlyPrice": "",
+					"monthlyNote": "per month",
+					"annualPrice": "$1,210",
+					"annualNote": "",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Care for the whole garden"
+									}
+								],
+								[
+									{
+										"text": "Tend pots and planters"
+									}
+								],
+								[
+									{
+										"text": "Clear the patio"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about garden and patio",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/services/2"
+					}
+				},
+				{
+					"id": "item-1",
+					"name": "Front garden",
+					"description": "For a small lawn and a border by the front door.",
+					"monthlyPrice": "$45",
+					"monthlyNote": "per month",
+					"annualPrice": "",
+					"annualNote": "per year",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Mow and edge the lawn"
+									}
+								],
+								[
+									{
+										"text": "Weed the front border"
+									}
+								],
+								[
+									{
+										"text": "Sweep the path"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about front garden",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/services/0"
+					}
+				}
+			]
+		}
+	},
+	"empty-labels": {
+		"props": {
+			"monthlyLabel": "",
+			"annualLabel": "",
+			"switchLabel": ""
+		}
 	}
 }
