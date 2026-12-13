@@ -3,6 +3,10 @@
 		"props": {
 			"caption": "Fixed monthly fees",
 			"rowHeaders": true
+		},
+		"variants": {
+			"tone": "default",
+			"density": "default"
 		}
 	},
 	"wide": {
@@ -396,6 +400,473 @@
 						}
 					}
 				]
+			}
+		}
+	},
+	"documents": {
+		"variants": {
+			"tone": "inverse",
+			"density": "roomy"
+		},
+		"props": {
+			"rowHeaders": true,
+			"caption": "Documents for your visit",
+			"table": {
+				"columns": [
+					{
+						"id": "item",
+						"label": "Briefing"
+					},
+					{
+						"id": "code",
+						"label": "Reference"
+					},
+					{
+						"id": "file",
+						"label": "Document",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "group",
+						"groupColumnId": "item",
+						"cells": {
+							"item": [
+								{
+									"text": "First appointment"
+								}
+							]
+						}
+					},
+					{
+						"id": "brief",
+						"cells": {
+							"item": [
+								{
+									"text": "Meeting checklist",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/meeting"
+									}
+								}
+							],
+							"code": [
+								{
+									"text": "PREPARATION2027APRILREVISION02"
+								}
+							],
+							"file": [
+								{
+									"text": "PDF",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/checklist.pdf"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "where",
+						"cells": {
+							"item": [
+								{
+									"text": "Office directions"
+								}
+							],
+							"code": [
+								{
+									"text": "MILLBROOK-WEST"
+								}
+							],
+							"file": [
+								{
+									"text": "Map",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/map"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "summary",
+						"cells": {
+							"item": [
+								{
+									"text": "Summary"
+								}
+							],
+							"code": [
+								{
+									"text": "Notes"
+								}
+							],
+							"file": [
+								{
+									"text": "Ask us",
+									"link": {
+										"type": "email",
+										"target": "contact@example.com"
+									}
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"compact": {
+		"variants": {
+			"tone": "muted",
+			"density": "compact"
+		},
+		"props": {
+			"rowHeaders": true,
+			"caption": "Work by engagement",
+			"table": {
+				"columns": [
+					{
+						"id": "a",
+						"label": "Engagement"
+					},
+					{
+						"id": "b",
+						"label": "Scope"
+					},
+					{
+						"id": "c",
+						"label": "Typical length",
+						"align": "end"
+					},
+					{
+						"id": "d",
+						"label": "Fee basis"
+					},
+					{
+						"id": "e",
+						"label": "Reporting"
+					},
+					{
+						"id": "f",
+						"label": "Review cadence"
+					},
+					{
+						"id": "g",
+						"label": "Hours per month",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "r0",
+						"cells": {
+							"a": [
+								{
+									"text": "Diagnostic review"
+								}
+							],
+							"b": [
+								{
+									"text": "Where the business stands and what to do first"
+								}
+							],
+							"c": [
+								{
+									"text": "2 weeks"
+								}
+							],
+							"d": [
+								{
+									"text": "Fixed fee"
+								}
+							],
+							"e": [
+								{
+									"text": "Written report"
+								}
+							],
+							"f": [
+								{
+									"text": "At close"
+								}
+							],
+							"g": [
+								{
+									"text": "24"
+								}
+							]
+						}
+					},
+					{
+						"id": "r1",
+						"cells": {
+							"a": [
+								{
+									"text": "Quarterly planning"
+								}
+							],
+							"b": [
+								{
+									"text": "A plan for the next three months"
+								}
+							],
+							"c": [
+								{
+									"text": "3 months"
+								}
+							],
+							"d": [
+								{
+									"text": "Fixed fee"
+								}
+							],
+							"e": [
+								{
+									"text": "Plan and a review"
+								}
+							],
+							"f": [
+								{
+									"text": "Monthly"
+								}
+							],
+							"g": [
+								{
+									"text": "16"
+								}
+							]
+						}
+					},
+					{
+						"id": "r2",
+						"cells": {
+							"a": [
+								{
+									"text": "Finance function support"
+								}
+							],
+							"b": [
+								{
+									"text": "Monthly reporting and a standing call"
+								}
+							],
+							"c": [
+								{
+									"text": "Ongoing"
+								}
+							],
+							"d": [
+								{
+									"text": "Retainer"
+								}
+							],
+							"e": [
+								{
+									"text": "Monthly pack"
+								}
+							],
+							"f": [
+								{
+									"text": "Monthly"
+								}
+							],
+							"g": [
+								{
+									"text": "12"
+								}
+							]
+						}
+					},
+					{
+						"id": "r3",
+						"cells": {
+							"a": [
+								{
+									"text": "Board support, "
+								},
+								{
+									"text": "see terms",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/terms"
+									}
+								}
+							],
+							"b": [
+								{
+									"text": "Preparing and attending quarterly board meetings"
+								}
+							],
+							"c": [
+								{
+									"text": "Ongoing"
+								}
+							],
+							"d": [
+								{
+									"text": "Day rate"
+								}
+							],
+							"e": [
+								{
+									"text": "Board papers"
+								}
+							],
+							"f": [
+								{
+									"text": "Quarterly"
+								}
+							],
+							"g": [
+								{
+									"text": "8"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"grouped": {
+		"variants": {
+			"tone": "default",
+			"density": "compact"
+		},
+		"props": {
+			"rowHeaders": true,
+			"caption": "Work by engagement",
+			"table": {
+				"columns": [
+					{
+						"id": "a",
+						"label": "Step"
+					},
+					{
+						"id": "b",
+						"label": "Who"
+					},
+					{
+						"id": "c",
+						"label": "By",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "g1",
+						"groupColumnId": "a",
+						"cells": {
+							"a": [
+								{
+									"text": "Preparing"
+								}
+							],
+							"b": [],
+							"c": []
+						}
+					},
+					{
+						"id": "r1",
+						"cells": {
+							"a": [
+								{
+									"text": "Records to us"
+								}
+							],
+							"b": [
+								{
+									"text": "You"
+								}
+							],
+							"c": [
+								{
+									"text": "30 April"
+								}
+							]
+						}
+					},
+					{
+						"id": "r2",
+						"cells": {
+							"a": [
+								{
+									"text": "Draft accounts"
+								}
+							],
+							"b": [
+								{
+									"text": "We prepare"
+								}
+							],
+							"c": [
+								{
+									"text": "31 May"
+								}
+							]
+						}
+					},
+					{
+						"id": "g2",
+						"groupColumnId": "a",
+						"cells": {
+							"a": [
+								{
+									"text": "Filing"
+								}
+							],
+							"b": [],
+							"c": []
+						}
+					},
+					{
+						"id": "r3",
+						"cells": {
+							"a": [
+								{
+									"text": "Sign-off and filing"
+								}
+							],
+							"b": [
+								{
+									"text": "Together"
+								}
+							],
+							"c": [
+								{
+									"text": "30 June"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"empty": {
+		"variants": {
+			"tone": "inverse",
+			"density": "default"
+		},
+		"props": {
+			"rowHeaders": true,
+			"caption": "Work by engagement",
+			"table": {
+				"columns": [
+					{
+						"id": "a",
+						"label": "Item"
+					},
+					{
+						"id": "b",
+						"label": "Detail"
+					}
+				],
+				"rows": []
 			}
 		}
 	}

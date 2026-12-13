@@ -2,7 +2,7 @@
 	"componentId": "block.table",
 	"contractVersion": 1,
 	"name": "Table",
-	"description": "A ruled table from a table property: an ink rule under small tracked column headings, a hairline under every row, tabular figures, and a scroll inside its own region when it is wider than its column. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "A ledger for a page, column or card, with named rows and groups. Choose the row spacing and keep the surrounding colours or set the table on its own ground.",
 	"category": "content",
 	"tags": [
 		"table",
@@ -22,7 +22,8 @@
 			"type": "string",
 			"label": "Caption",
 			"default": "",
-			"description": "A short title for the table, shown above it and read out before it. It also names the table’s scrolling area. Leave it empty when a heading beside the table already says what it is."
+			"description": "A short title that identifies the table when someone reaches it by keyboard or with a screen reader.",
+			"maxLength": 240
 		},
 		"table": {
 			"type": "table",
@@ -175,6 +176,18 @@
 				"paddingBlock",
 				"paddingInline"
 			]
+		},
+		"groupHead": {
+			"nodeId": "groupHead",
+			"label": "Group heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
+				"paddingBlock",
+				"paddingInline"
+			]
 		}
 	},
 	"variantAxes": {
@@ -188,6 +201,25 @@
 				},
 				"compact": {
 					"label": "Compact"
+				},
+				"roomy": {
+					"label": "Roomy"
+				}
+			}
+		},
+		"tone": {
+			"label": "Ground",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Inherit"
+				},
+				"muted": {
+					"label": "Muted"
+				},
+				"inverse": {
+					"label": "Inverse"
 				}
 			}
 		}

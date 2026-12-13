@@ -555,6 +555,10 @@
 					}
 				]
 			}
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "rail"
 		}
 	},
 	"fourteen-rows": {
@@ -1631,6 +1635,468 @@
 				],
 				"rows": []
 			}
+		}
+	},
+	"references": {
+		"variants": {
+			"layout": "stacked",
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "In person",
+			"heading": "Visiting the office",
+			"caption": "Documents for your visit",
+			"note": "Printed copies are available at reception.",
+			"source": "View the full library",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			},
+			"table": {
+				"columns": [
+					{
+						"id": "item",
+						"label": "Briefing"
+					},
+					{
+						"id": "code",
+						"label": "Reference"
+					},
+					{
+						"id": "file",
+						"label": "Document",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "group",
+						"groupColumnId": "item",
+						"cells": {
+							"item": [
+								{
+									"text": "First appointment"
+								}
+							]
+						}
+					},
+					{
+						"id": "brief",
+						"cells": {
+							"item": [
+								{
+									"text": "Meeting checklist",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/meeting"
+									}
+								}
+							],
+							"code": [
+								{
+									"text": "PREPARATION2027APRILREVISION02"
+								}
+							],
+							"file": [
+								{
+									"text": "PDF",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/checklist.pdf"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "where",
+						"cells": {
+							"item": [
+								{
+									"text": "Office directions"
+								}
+							],
+							"code": [
+								{
+									"text": "MILLBROOK-WEST"
+								}
+							],
+							"file": [
+								{
+									"text": "Map",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/map"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "summary",
+						"cells": {
+							"item": [
+								{
+									"text": "Summary"
+								}
+							],
+							"code": [
+								{
+									"text": "Notes"
+								}
+							],
+							"file": [
+								{
+									"text": "Ask us",
+									"link": {
+										"type": "email",
+										"target": "contact@example.com"
+									}
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"pinned": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"eyebrow": "In person",
+			"heading": "Visiting the office",
+			"caption": "Documents for your visit",
+			"note": "",
+			"source": "View the full library",
+			"sourceLink": {
+				"type": "none",
+				"target": ""
+			},
+			"table": {
+				"columns": [
+					{
+						"id": "item",
+						"label": "Briefing"
+					},
+					{
+						"id": "code",
+						"label": "Reference"
+					},
+					{
+						"id": "file",
+						"label": "Document",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "group",
+						"groupColumnId": "item",
+						"cells": {
+							"item": [
+								{
+									"text": "First appointment"
+								}
+							]
+						}
+					},
+					{
+						"id": "brief",
+						"cells": {
+							"item": [
+								{
+									"text": "Meeting checklist",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/meeting"
+									}
+								}
+							],
+							"code": [
+								{
+									"text": "PREPARATION2027APRILREVISION02"
+								}
+							],
+							"file": [
+								{
+									"text": "PDF",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/checklist.pdf"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "where",
+						"cells": {
+							"item": [
+								{
+									"text": "Office directions"
+								}
+							],
+							"code": [
+								{
+									"text": "MILLBROOK-WEST"
+								}
+							],
+							"file": [
+								{
+									"text": "Map",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/map"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "summary",
+						"cells": {
+							"item": [
+								{
+									"text": "Summary"
+								}
+							],
+							"code": [
+								{
+									"text": "Notes"
+								}
+							],
+							"file": [
+								{
+									"text": "Ask us",
+									"link": {
+										"type": "email",
+										"target": "contact@example.com"
+									}
+								}
+							]
+						}
+					}
+				]
+			},
+			"fold": false
+		}
+	},
+	"plain-rows": {
+		"props": {
+			"eyebrow": "In person",
+			"heading": "Visiting the office",
+			"caption": "Documents for your visit",
+			"note": "",
+			"source": "",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			},
+			"table": {
+				"columns": [
+					{
+						"id": "item",
+						"label": "Briefing"
+					},
+					{
+						"id": "code",
+						"label": "Reference"
+					},
+					{
+						"id": "file",
+						"label": "Document",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "brief",
+						"cells": {
+							"item": [
+								{
+									"text": "Meeting checklist",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/meeting"
+									}
+								}
+							],
+							"code": [
+								{
+									"text": "PREPARATION2027APRILREVISION02"
+								}
+							],
+							"file": [
+								{
+									"text": "PDF",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/checklist.pdf"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "where",
+						"cells": {
+							"item": [
+								{
+									"text": "Office directions"
+								}
+							],
+							"code": [
+								{
+									"text": "MILLBROOK-WEST"
+								}
+							],
+							"file": [
+								{
+									"text": "Map",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/map"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "summary",
+						"cells": {
+							"item": [
+								{
+									"text": "Summary"
+								}
+							],
+							"code": [
+								{
+									"text": "Notes"
+								}
+							],
+							"file": [
+								{
+									"text": "Ask us",
+									"link": {
+										"type": "email",
+										"target": "contact@example.com"
+									}
+								}
+							]
+						}
+					}
+				]
+			},
+			"rowHeaders": false
+		}
+	},
+	"right-to-left-wide": {
+		"lang": "ar",
+		"dir": "rtl",
+		"variants": {
+			"tone": "inverse",
+			"layout": "stacked"
+		},
+		"props": {
+			"eyebrow": "الارتباطات",
+			"heading": "كيف تُنظَّم الارتباطات",
+			"caption": "خيارات الارتباط",
+			"table": {
+				"columns": [
+					{
+						"id": "a",
+						"label": "الارتباط"
+					},
+					{
+						"id": "b",
+						"label": "ما تتلقاه"
+					},
+					{
+						"id": "c",
+						"label": "المدة",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "r0",
+						"cells": {
+							"a": [
+								{
+									"text": "مراجعة تشخيصية"
+								}
+							],
+							"b": [
+								{
+									"text": "تقرير مكتوب عن وضع النشاط"
+								}
+							],
+							"c": [
+								{
+									"text": "2 أسبوعان"
+								}
+							]
+						}
+					},
+					{
+						"id": "r1",
+						"cells": {
+							"a": [
+								{
+									"text": "تخطيط ربع سنوي"
+								}
+							],
+							"b": [
+								{
+									"text": "خطة للأشهر الثلاثة القادمة"
+								}
+							],
+							"c": [
+								{
+									"text": "3 أشهر"
+								}
+							]
+						}
+					},
+					{
+						"id": "r2",
+						"cells": {
+							"a": [
+								{
+									"text": "دعم الوظيفة المالية"
+								}
+							],
+							"b": [
+								{
+									"text": "تقارير شهرية ومكالمة دورية"
+								}
+							],
+							"c": [
+								{
+									"text": "مستمر"
+								}
+							]
+						}
+					}
+				]
+			},
+			"fold": false,
+			"source": "دليل الخدمات",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			}
+		}
+	},
+	"blank-intro": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"caption": "Engagements",
+			"note": "Allow a further week for a written report."
 		}
 	}
 }
