@@ -24,6 +24,7 @@ export const TERN_QUAY_KIT: SiteKit = siteKit(
     description: 'A residential watercolour course on the coast. Show how a weekend unfolds, teach a sample lesson, set out room and tuition costs and take enquiries for a small group.',
     siteTypes: ['hospitality', 'business'],
     tags: ['painting', 'art school', 'creative retreat', 'workshops', 'classes', 'residential course', 'tutor', 'watercolour', 'weekend break'],
+    sampleSiteName: 'Tern Quay',
     siteDescription: 'Watercolour weekends at {siteName} for up to six people. Sketch from the quay, paint in the sail loft and stay by the harbour.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [

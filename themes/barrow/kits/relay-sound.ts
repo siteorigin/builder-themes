@@ -277,6 +277,7 @@ export const RELAY_SOUND_KIT: SiteKit = siteKit(
     description: 'An audio shop with a midnight shelf of headphones, radios and players. Show the connector beside each order, pair equipment with the right accessories and publish listening notes.',
     siteTypes: ['shop', 'business'],
     tags: ['audio', 'headphones', 'electronics', 'music', 'equipment', 'accessories', 'dark', 'online store', 'shopify'],
+    sampleSiteName: 'Relay Sound',
     siteDescription: 'Headphones, players and the pieces that connect them from {siteName}.',
     variation: 'cool-goods',
     shopSamples: RELAY_SOUND_SHOP,
