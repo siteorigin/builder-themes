@@ -11,6 +11,7 @@
 import type { KitCollection, SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { connect, teamSource } from './connect';
+import { LENGTH_NOTE, SALON_NOTES } from './salon-notes';
 import {
   CATEGORY_COLOUR,
   CATEGORY_CUTTING,
@@ -43,9 +44,9 @@ export const SALON_KIT: SiteKit = siteKit(
   {
     id: 'solway-salon',
     name: 'Kindred Salon',
-    description: 'For an independent hair salon or hairdresser: leads with four hair lengths and their prices, then a service menu, stylist profiles, a photo gallery, opening hours and location, and an appointment request form.',
+    description: 'Four cuts and styles with prices, a salon menu, stylist profiles, photos, first-visit advice, a journal and an appointment request form for an independent hairdresser.',
     siteTypes: ['business'],
-    tags: ['hair salon', 'hairdresser', 'salon', 'hair colour', 'balayage', 'stylists', 'price list', 'gallery', 'beauty'],
+    tags: ['hair salon', 'hairdresser', 'salon', 'hair colour', 'balayage', 'stylists', 'price list', 'gallery', 'beauty', 'journal', 'blog'],
     sampleSiteName: 'Kindred Salon',
     siteDescription: DESCRIPTION,
     variation: 'warm-studio',
@@ -213,7 +214,8 @@ export const SALON_KIT: SiteKit = siteKit(
             lead: 'Tell us what you would like done and which days work. We reply to confirm a time, and nothing is booked until we do.',
             primaryLabel: REQUEST,
             primaryLink: pageLink('book'),
-            secondaryLabel: '',
+            secondaryLabel: 'Your first visit',
+            secondaryLink: pageLink('first-visit'),
             facts: [
               { id: 'fact-1', icon: 'clock', label: 'We reply within one working day' },
               { id: 'fact-2', icon: 'map-pin', label: 'Little Harbour' }
@@ -318,7 +320,8 @@ export const SALON_KIT: SiteKit = siteKit(
             lead: 'Tell us what you have in mind and we will suggest an appointment and a stylist. You do not need to know the name of a service.',
             primaryLabel: REQUEST,
             primaryLink: pageLink('book'),
-            secondaryLabel: '',
+            secondaryLabel: 'Your first visit',
+            secondaryLink: pageLink('first-visit'),
             facts: [
               { id: 'fact-1', icon: 'clock', label: 'We reply within one working day' },
               { id: 'fact-2', icon: 'map-pin', label: 'Fenwick Yard, Quay Street' }
@@ -328,6 +331,56 @@ export const SALON_KIT: SiteKit = siteKit(
             altLink: telLink
           }
         )
+      ]),
+      kitPage({
+        key: 'first-visit',
+        title: 'First visit',
+        route: '/first-visit/',
+        description: 'A first appointment at {siteName}, from bringing a photo to choosing a cut that works on an ordinary morning.'
+      }, (b) => [
+        b.place('intro.page', {
+          eyebrow: 'Your first visit',
+          heading: 'What do you do with your hair in the morning?',
+          lead: 'That’s where we start, even if the answer is “as little as possible”. We’ll sit down at the mirror with you before we turn on the taps.',
+          actionLabel: 'Meet the stylists',
+          actionLink: collectionLink('stylists'),
+          image: sampleImage('salon-hero')
+        }, { variant: { layout: 'plate' } }),
+        b.place('content.checklist', {
+          eyebrow: 'Before you come',
+          heading: 'Three things to think about',
+          lead: 'Bring a picture if you have one. If you don’t, these questions will give us somewhere to begin.',
+          items: [
+            { title: 'What would you keep?', note: 'A fringe, a curl, enough length to tie it up. Show us the part that works.' },
+            { title: 'What gets in the way?', note: 'Perhaps it takes too long to dry, or the ends catch on your collar.' },
+            { title: 'How often would you like to come in?', note: 'We can talk about what a cut or colour might look like in a few weeks.' }
+          ],
+          note: 'Prefer a quiet appointment? Tell us when you ask for a time. After the consultation we can leave the talking there.'
+        }, { variant: { layout: 'beside' } }),
+        b.place('blog.posts', {
+          eyebrow: 'Chair notes',
+          heading: 'From the people who do your hair',
+          collection: '@collection:journal',
+          count: 3,
+          imageShape: '4/3',
+          showDate: false,
+          showCategories: false,
+          archiveLabel: 'All chair notes',
+          archiveLink: collectionLink('journal')
+        }, { variant: { tone: 'muted', layout: 'grid' } }),
+        b.place('cta.banner', {
+          eyebrow: 'Your appointment',
+          heading: 'A cut, a colour or a little of both?',
+          lead: 'We’ll help you work out how much time to set aside and what it will cost. You choose before we begin.',
+          primaryLabel: REQUEST,
+          primaryLink: pageLink('book'),
+          secondaryLabel: 'Check services and prices',
+          secondaryLink: menuLink,
+          facts: [],
+          altNote: 'Or speak to a stylist',
+          altLabel: `Call ${SALON_PHONE}`,
+          altLink: telLink
+        })
       ]),
       kitPage({ key: 'gallery', title: 'Gallery', route: '/gallery/', description: 'Cuts, colour and styling at {siteName}, and the salon itself.' }, (b) => [
         b.place('media.gallery', {
@@ -364,11 +417,18 @@ export const SALON_KIT: SiteKit = siteKit(
             image: sampleImage('salon-interior'),
             actionLabel: 'Find the salon',
             actionLink: pageLink('location'),
-            linkLabel: '',
-            link: NO_LINK
+            linkLabel: 'Your first visit',
+            link: pageLink('first-visit')
           },
           { variant: { tone: 'muted' } }
         ),
+        b.place('blog.featured', {
+          eyebrow: 'Chair notes',
+          heading: '',
+          collection: '@collection:journal',
+          entry: LENGTH_NOTE,
+          readMoreLabel: 'Read the note'
+        }, { variant: { layout: 'image-left' } }),
         b.place('cta.banner', {
           eyebrow: 'Appointments',
           heading: 'Have a look in mind?',
@@ -484,6 +544,8 @@ export const SALON_KIT: SiteKit = siteKit(
           'contact.details',
           {
             heading: 'Or call in',
+            actionLabel: 'Directions and access',
+            actionLink: pageLink('location'),
             lead: 'We are on Quay Street, and glad to look at your hair and talk it over.',
             items: [
               { id: 'item-3', icon: 'map-pin', label: 'Address', value: SALON_ADDRESS, link: NO_LINK }
@@ -616,7 +678,8 @@ export const SALON_KIT: SiteKit = siteKit(
             ].join('\n\n')
           }
         ] as unknown as KitEntry[]
-      }
+      },
+      SALON_NOTES
     ]
   },
   {
@@ -625,10 +688,11 @@ export const SALON_KIT: SiteKit = siteKit(
         arrangement: 'end',
         siteName: '{siteName}',
         links: [
-          { label: 'Services and prices', link: pageLink('services'), sub: false },
+          { label: 'Prices', link: pageLink('services'), sub: false },
+          { label: 'First visit', link: pageLink('first-visit'), sub: false },
           { label: 'Stylists', link: collectionLink('stylists'), sub: false },
           { label: 'Gallery', link: pageLink('gallery'), sub: false },
-          { label: 'Location and hours', link: pageLink('location'), sub: false }
+          { label: 'Find us', link: pageLink('location'), sub: false }
         ],
         ctaLabel: REQUEST,
         ctaShortLabel: 'Request',
@@ -645,8 +709,10 @@ export const SALON_KIT: SiteKit = siteKit(
         // included, in the order they were made.
         links: [
           { label: 'Services and prices', link: pageLink('services'), column: '1' },
+          { label: 'First visit', link: pageLink('first-visit'), column: '1' },
           { label: 'Stylists', link: collectionLink('stylists'), column: '1' },
           { label: 'Gallery', link: pageLink('gallery'), column: '1' },
+          { label: 'Chair notes', link: collectionLink('journal'), column: '1' },
           { label: 'Location and hours', link: pageLink('location'), column: '1' },
           { label: REQUEST, link: pageLink('book'), column: '1' }
         ],
