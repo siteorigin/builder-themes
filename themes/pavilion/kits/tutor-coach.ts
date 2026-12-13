@@ -170,7 +170,8 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
           b.place('content.steps-media', {
             eyebrow: 'Inside a lesson',
             heading: 'How we work through a problem',
-            lead: 'Choose a stage to see it.',
+            lead: 'A learner starts with a sketch, then explains it aloud. Choose a stage to follow along.',
+            stepLabel: 'Stage',
             steps: [
               { title: 'Sketch the problem', description: 'Nadia and the learner draw it before anyone calculates, so the question is clear on the page.', image: sampleImage('tutor-coach-tablet') },
               { title: 'Explain the next step', description: 'The learner says what comes next in their own words. If the words run out, that is where the teaching starts.', image: sampleImage('tutor-coach-lesson') },
