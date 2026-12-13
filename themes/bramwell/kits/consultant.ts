@@ -108,13 +108,13 @@ const COLUMN = { layout: 'stack', width: 'fill', maxWidth: tok('container.conten
 /** The paint in the two pictures of the queue, so it belongs to them and not to the look. */
 const WALL = '#2B474F';
 
-const WALL_WORDS = 'grid-column: 1; grid-row: 1; align-self: start; display: grid; gap: 1rem; width: 60vw; padding-block-start: 7vw; padding-inline-start: max(var(--so-container-gutter), calc((100vw - var(--so-container-content)) / 2))';
+const WALL_WORDS = 'grid-column: 1; grid-row: 1; align-self: start; display: grid; gap: 1rem; width: 60vw; padding-block: 7vw 3vw; padding-inline-start: max(var(--so-container-gutter), calc((100vw - var(--so-container-content)) / 2))';
 
 /** What the firm is called in for, in one look: everybody with a quote, waiting at one door. Then the same wall afterwards. */
 function theQueue(b: ContentBuilder): string[] {
   // Full width, with a child laid over it. Both crops hold the door's end, so the lettering is placed from that end in shares of the window.
   const wall = (id: string, picture: string, name: string, over: string, shape = '12/5') =>
-    b.el(id, 'div', { name, styles: { base: { customCss: 'display: grid; grid-template-columns: minmax(0, 1fr); overflow: hidden' } } }, [
+    b.el(id, 'div', { name, styles: { base: { background: WALL, customCss: 'display: grid; grid-template-columns: minmax(0, 1fr); overflow: hidden' } } }, [
       b.image(`${id}-picture`, sampleImage(picture), { name: 'Picture', styles: { base: { width: 'fill', aspectRatio: shape, objectFit: 'cover', objectPosition: '100% 50%', customCss: 'display: block; grid-column: 1; grid-row: 1' }, tablet: { aspectRatio: '12/5' }, desktop: { aspectRatio: '12/5' } } }),
       over
     ]);
@@ -141,8 +141,8 @@ function theQueue(b: ContentBuilder): string[] {
       wall('gone-wall', 'queue-gone', 'The same wall, afterwards',
         // On the wall where there is room. On a phone the heading stays there and the rest stands under the picture.
         b.el('gone-words', 'div', { name: 'What changed', styles: { base: { customCss: WALL_WORDS }, phone: { customCss: 'display: contents' } } }, [
-          b.text('gone-title', 'h2', 'Now only the exceptions wait', { name: 'Heading', styles: { base: { color: '#F4F7F6', fontWeight: '600', customCss: 'font-size: clamp(3rem, 6vw, 5.5rem); line-height: 0.98; letter-spacing: -0.035em; text-wrap: balance' }, tablet: { customCss: 'font-size: 6vw; line-height: 0.98; letter-spacing: -0.035em; text-wrap: balance' }, phone: { customCss: 'grid-column: 1; grid-row: 1; align-self: start; width: 49vw; padding-block-start: 9vw; padding-inline-start: var(--so-container-gutter); font-size: 7vw; line-height: 1; letter-spacing: -0.035em; text-wrap: balance' } } }),
-          b.el('gone-more', 'div', { name: 'Example', styles: { base: { layout: 'stack', gap: tok('space.sm'), align: 'start', color: '#F4F7F6' }, phone: { color: tok('color.on-inverse'), paddingBlock: tok('space.lg'), paddingInline: tok('container.gutter'), customCss: 'grid-column: 1; grid-row: 2' } } }, [
+          b.text('gone-title', 'h2', 'Now only the exceptions wait', { name: 'Heading', styles: { base: { color: '#F4F7F6', fontWeight: '600', customCss: 'font-size: clamp(3rem, 6vw, 5.5rem); line-height: 0.98; letter-spacing: -0.035em; text-wrap: balance' }, tablet: { customCss: 'font-size: 6vw; line-height: 0.98; letter-spacing: -0.035em; text-wrap: balance' }, phone: { customCss: 'grid-column: 1; grid-row: 1; align-self: start; width: 49vw; padding-block: 9vw 7vw; padding-inline-start: var(--so-container-gutter); font-size: 7vw; line-height: 1; letter-spacing: -0.035em; text-wrap: balance' } } }),
+          b.el('gone-more', 'div', { name: 'Example', styles: { base: { layout: 'stack', gap: tok('space.sm'), align: 'start', color: '#F4F7F6' }, phone: { background: tok('color.inverse'), color: tok('color.on-inverse'), paddingBlock: tok('space.lg'), paddingInline: tok('container.gutter'), customCss: 'grid-column: 1; grid-row: 2' } } }, [
             b.text('gone-text', 'p', 'At a regional installer, estimators now send quotes themselves, within limits the owner set.', { name: 'What happened', styles: { textStyle: tok('text.lead'), maxWidth: '24em', customCss: 'text-wrap: pretty' } }),
             b.link('gone-link', collectionLink('case-studies') as never, 'See the case studies', 'text', { name: 'Case studies', icon: 'arrow-right', styles: { customCss: 'color: inherit' } })
           ])

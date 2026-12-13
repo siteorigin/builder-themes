@@ -354,6 +354,11 @@ html:has(.so-viewer[open]) { overflow: hidden; }
   color: var(--so-surface-ink, var(--so-color-muted));
 }
 .so-img--placeholder svg { width: 36px; height: 36px; }
+/* A picture an opening's words stand on, taken away: no empty frame, and the words keep the section's own ground. Lettering
+   painted on a picture goes with it. Never in a component, which arranges its own missing picture. */
+section:not([class*='svelte-']) > .so-img--placeholder:first-child:has(+ div > h1),
+section:not([class*='svelte-']) > div > .so-img--placeholder:first-child:has(+ div h1, + div > h2:first-child),
+section:not([class*='svelte-']) > div:has(h1) + div:has(> .so-img--placeholder:first-child + p:last-child) { display: none; }
 
 .so-icon { width: 1.25em; height: 1.25em; flex: none; }
 /* An arrow drawn as an icon points the way the page reads: the two horizontal arrows turn round on a right-to-left page.

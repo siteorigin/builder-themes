@@ -227,7 +227,7 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName} provides managed IT support, network and cloud projects and technology planning for growing businesses.' }, (b) => [
         // The business without an IT team: whoever is nearest goes under the desk.
         wordsOnPicture(b, 'desk', {
-          name: 'Under the desk', picture: 'under-desk', ink: '#F4F8FC', shape: '9/5', frame: '100% 50%', crop: '86% 50%', measure: '47vw', size: 'clamp(2.75rem, 4.7vw, 5rem)',
+          name: 'Under the desk', picture: 'under-desk', ink: '#F4F8FC', paint: '#0B1F37', shape: '9/5', frame: '100% 50%', crop: '86% 50%', measure: '47vw', size: 'clamp(2.75rem, 4.7vw, 5rem)',
           heading: 'Managed IT for businesses without an IT team',
           lead: 'We look after the devices, accounts, networks and backups you run on, so nobody in the office has to.',
           action: 'Discuss your needs', page: 'contact', ground: { background: tok('color.inverse'), color: tok('color.on-inverse') },
@@ -330,7 +330,7 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
 
       kitPage({ key: 'support', title: 'Support approach', route: '/support/', description: 'How {siteName} handles support: what to expect, how requests are handled and answers to six common questions.' }, (b) => [
         wordsOnPicture(b, 'printer', {
-          name: 'A printer nobody may touch', picture: 'printer-note', ink: '#0B1F37', shape: '9/5', frame: '100% 80%', crop: '92% 60%', measure: '52vw', size: 'clamp(3.25rem, 6.4vw, 5.75rem)',
+          name: 'A printer nobody may touch', picture: 'printer-note', ink: '#0B1F37', paint: '#DCE6EE', shape: '9/5', frame: '100% 80%', crop: '92% 60%', measure: '52vw', size: 'clamp(3.25rem, 6.4vw, 5.75rem)',
           heading: 'Tell us before it needs a note',
           lead: 'Support for everybody on your staff, by phone or email. The small things too: they are usually how the big ones start.',
           ground: { color: tok('color.text') }

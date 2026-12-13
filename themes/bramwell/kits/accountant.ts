@@ -251,7 +251,7 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName} provides bookkeeping, payroll, year-end accounts and tax returns for independent and owner-managed businesses.' }, (b) => [
         // The kit opens on what most people bring: a year of receipts in a tin.
         wordsOnPicture(b, 'tin', {
-          name: 'A year in a biscuit tin', picture: 'receipt-tin', ink: '#17160F', shape: '9/5', frame: '100% 60%', crop: '92% 50%', measure: '51vw', size: 'clamp(3.25rem, 6vw, 5.25rem)',
+          name: 'A year in a biscuit tin', picture: 'receipt-tin', ink: '#17160F', paint: '#FFD03A', shape: '9/5', frame: '100% 60%', crop: '92% 50%', measure: '51vw', size: 'clamp(3.25rem, 6vw, 5.25rem)',
           heading: 'Accounting for independent businesses',
           lead: 'We keep the books, run the payroll, file what is due and explain what the numbers mean. Freelancers are welcome too.',
           action: 'Request a consultation', page: 'contact', ground: { background: tok('color.field'), color: tok('color.on-field') },

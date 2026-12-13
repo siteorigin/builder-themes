@@ -466,7 +466,7 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
         return [
           // The drawing and the part, meeting at the centre line.
           wordsOnPicture(b, 'part', {
-            name: 'Half drawn, half made', picture: 'half-drawn', ink: '#14181D', shape: '9/5', frame: '45% 50%', crop: '87% 50%', tablet: { shape: '4/3', crop: '100% 50%' }, measure: '43.5vw', size: 'clamp(3.25rem, 6vw, 4.75rem)',
+            name: 'Half drawn, half made', picture: 'half-drawn', ink: '#14181D', paint: '#E4E6EB', shape: '9/5', frame: '45% 50%', crop: '87% 50%', tablet: { shape: '4/3', crop: '100% 50%' }, measure: '43.5vw', size: 'clamp(3.25rem, 6vw, 4.75rem)',
             heading: 'Parts made to your drawings',
             lead: 'We machine, fabricate, assemble and inspect parts for equipment builders, in metal and engineering plastics. A PDF drawing and a quantity are enough for a quotation.',
             action: 'Request a quotation', page: 'quote', ground: { background: tok('color.background'), color: tok('color.text') },
