@@ -2,7 +2,7 @@
 	"componentId": "block.video",
 	"contractVersion": 1,
 	"name": "Compact video",
-	"description": "One video that fills the width it is given, with an optional caption: a YouTube or Vimeo video, whose player loads only when a visitor presses Play, or an MP4 or WebM file. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "Place a video, caption and optional transcript in a column or slot. Use a small file for a looping product demonstration.",
 	"category": "media",
 	"tags": [
 		"video",
@@ -66,10 +66,32 @@
 			"label": "Caption",
 			"default": "",
 			"maxLength": 300
+		},
+		"transcript": {
+			"type": "richtext",
+			"label": "Transcript",
+			"default": [],
+			"codeForm": "blocks",
+			"description": "Write the spoken words and describe any steps shown only on screen. Keep this text available even if the video is removed.",
+			"group": "Transcript"
+		},
+		"transcriptLabel": {
+			"type": "string",
+			"label": "Transcript button",
+			"default": "Transcript",
+			"maxLength": 60,
+			"group": "Transcript"
+		},
+		"transcriptOpen": {
+			"type": "boolean",
+			"label": "Start with the transcript open",
+			"default": false,
+			"group": "Transcript"
 		}
 	},
 	"copyFields": [
-		"caption"
+		"caption",
+		"transcript"
 	],
 	"parts": {
 		"root": {
@@ -90,8 +112,7 @@
 			"nodeId": "player",
 			"label": "Player",
 			"styleControls": [
-				"maxWidth",
-				"aspectRatio"
+				"maxWidth"
 			]
 		},
 		"caption": {
@@ -99,6 +120,30 @@
 			"label": "Caption",
 			"styleControls": [
 				"textStyle",
+				"maxWidth"
+			]
+		},
+		"shape": {
+			"nodeId": "shape",
+			"label": "Player proportions",
+			"styleControls": [
+				"aspectRatio"
+			]
+		},
+		"transcriptLabel": {
+			"nodeId": "transcriptLabel",
+			"label": "Transcript label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"transcript": {
+			"nodeId": "transcript",
+			"label": "Transcript",
+			"styleControls": [
+				"textStyle",
+				"color",
 				"maxWidth"
 			]
 		}

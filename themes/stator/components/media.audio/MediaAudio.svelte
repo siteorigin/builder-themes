@@ -22,6 +22,7 @@
 		audio = null,
 		transcript = [],
 		transcriptLabel = 'Transcript',
+		transcriptOpen = false,
 		showDownload = false,
 		downloadLabel = 'Download',
 		variant_tone = 'default',
@@ -42,7 +43,7 @@
 </script>
 
 <!-- With nothing to play or read the section leaves a published page, unless its heading is the page’s title. -->
-{#if so_editing || headingLevel === 'h1' || src || has(transcript)}
+{#if so_editing || (headingLevel === 'h1' && has(heading)) || src || has(transcript)}
 <section
 	class={['audio', 'so-section', `audio--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -66,10 +67,10 @@
 					</figcaption>
 				{/if}
 				{#if src}
-					<audio class={['audio__player', so_o?.player]} controls preload="metadata" {src} aria-label={has(title) ? title : undefined}></audio>
+					<audio class={['audio__player', so_o?.player]} controls preload="metadata" {src} aria-label={has(title) ? title : has(heading) ? heading : undefined}></audio>
 				{/if}
 				{#if has(transcript)}
-					<details class="audio__transcript">
+					<details class="audio__transcript" open={transcriptOpen}>
 						<summary data-so-text={so_text?.('transcriptLabel')} class={['audio__summary', so_o?.transcriptLabel]}>{has(transcriptLabel) ? transcriptLabel : 'Transcript'}</summary>
 						<SoRichText data-so-text={so_text?.('transcript')} value={transcript} class={['audio__transcript-text', so_o?.transcript]} />
 					</details>
@@ -103,6 +104,7 @@
 	.audio__inner {
 		--audio-split: 4;
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-2xl);
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
 		margin-inline: auto;
@@ -110,6 +112,7 @@
 	}
 	.audio__intro {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		align-content: start;
 		justify-items: start;
 		gap: var(--so-space-sm);
@@ -148,17 +151,20 @@
 		color: color-mix(in srgb, var(--so-color-on-inverse) 74%, var(--so-color-inverse));
 	}
 	:where(.audio) {
-		--audio-muted: var(--so-color-muted);
 		--audio-rule: color-mix(in srgb, currentColor 14%, transparent);
-		--audio-edge: color-mix(in srgb, var(--so-color-text) 14%, transparent);
-	}
-	:where(.audio--tone-inverse) {
-		--audio-muted: color-mix(in srgb, var(--so-color-on-inverse) 74%, var(--so-color-inverse));
-		--audio-edge: color-mix(in srgb, var(--so-color-on-inverse) 20%, transparent);
 	}
 	/* The recording is one framed object: title and artist, the player, its transcript and the download. */
 	.audio__recording {
+		/* Even in a dark section the recording has a light ground of its own. */
+		--so-surface-ink: var(--so-color-brand);
+		--so-surface-ink-text: var(--so-color-on-brand);
+		--so-surface-ink-hover: var(--so-color-brand-strong);
+		--so-surface-link: var(--so-color-brand);
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: currentColor;
+		min-width: 0;
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-md);
 		margin: 0;
 		padding: var(--so-space-lg);
@@ -174,7 +180,8 @@
 	}
 	.audio__caption {
 		display: grid;
-		gap: var(--so-space-2xs);
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-xs);
 	}
 	.audio__title {
 		font-family: var(--so-text-h3-family);
@@ -202,7 +209,8 @@
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		min-height: 2.75rem;
+		gap: var(--so-space-sm);
+		min-height: max(44px, 2.75rem);
 		cursor: pointer;
 		list-style: none;
 		font-family: var(--so-text-eyebrow-family);
@@ -224,7 +232,7 @@
 		content: '–' / '';
 	}
 	:where(.audio__recording) :global(.audio__transcript-text) {
-		padding-block-end: var(--so-space-sm);
+		padding-block: var(--so-space-sm);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -234,7 +242,9 @@
 		display: inline-flex;
 		align-items: center;
 		justify-self: start;
-		min-height: 2.75rem;
+		min-width: 0;
+		max-width: 100%;
+		min-height: max(44px, 2.75rem);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
