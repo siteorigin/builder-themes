@@ -17,48 +17,47 @@ import { componentProject, renderCases } from '../scripts/capture-project';
 interface Glyph {
   top: number;
   bottom: number;
-  left: number;
-  right: number;
   ch: string;
 }
 const measurement = runInNewContext(TEXT_MEASUREMENT) as {
-  groupLines: (glyphs: Glyph[], rtl?: boolean) => string[];
+  groupLines: (glyphs: Glyph[], lineHeight: number) => string[];
   lineStats: (counts: number[]) => { medianFullLine: number; longestLine: number } | null;
 };
-/** One 8 px wide glyph at x of 16 px text whose box runs from top. */
-const at = (ch: string, x: number, top: number, height = 16): Glyph => ({ top, bottom: top + height, left: x, right: x + 8, ch });
-/** Glyphs for lines of 16 px text on a 24 px line from the left edge (or the right, 800 px across), 8 px each. */
-const glyphs = (lines: string[], { lineHeight = 24, first = 0, x = 0, rtl = false } = {}): Glyph[] =>
-  lines.flatMap((line, i) => [...line].map((ch, j) => at(ch, rtl ? 800 - 8 * (j + 1) : x + 8 * j, first + i * lineHeight + 4)));
+/**
+ * Glyphs of 16 px text on a 24 px line: each box 19 px tall, its baseline 15 px down it, as a face's ascent and descent
+ * set them. A size or a raise moves the box around the same baseline, as the browser does.
+ */
+const box = (ch: string, baseline: number, size = 16): Glyph => ({ top: baseline - size * 0.95, bottom: baseline + size * 0.25, ch });
+const glyphs = (lines: string[], { lineHeight = 24, first = 0 } = {}): Glyph[] => lines.flatMap((line, i) => [...line].map((ch) => box(ch, first + i * lineHeight + 17)));
+const group = (g: Glyph[], lineHeight = 24) => measurement.groupLines(g, lineHeight);
 
 describe('lines and their numbers', () => {
-  it('groups glyphs into lines by where they sit, trimming the spaces a line ends on and keeping those it holds', () => {
-    expect(measurement.groupLines(glyphs(['One two ', 'three four', ' five']))).toEqual(['One two', 'three four', 'five']);
+  it('groups glyphs into lines by their baselines, trimming the spaces a line ends on and keeping those it holds', () => {
+    expect(group(glyphs(['One two ', 'three four', ' five']))).toEqual(['One two', 'three four', 'five']);
     // Spaces kept by white-space: pre count, one each.
-    expect(measurement.groupLines(glyphs(['a    b', 'c']))).toEqual(['a    b', 'c']);
-    // Tight leading: 16 px boxes on a 12 px line overlap the line above, and are lines all the same.
-    expect(measurement.groupLines(glyphs(['first', 'second', 'third'], { lineHeight: 12 }))).toEqual(['first', 'second', 'third']);
-    // Centred lines of one letter each start where the line before did.
-    expect(measurement.groupLines([at('a', 100, 4), at('b', 100, 28), at('c', 100, 52)])).toEqual(['a', 'b', 'c']);
-    // Right to left: each line starts at the right.
-    expect(measurement.groupLines(glyphs(['abc', 'de', 'f'], { rtl: true }), true)).toEqual(['abc', 'de', 'f']);
+    expect(group(glyphs(['a    b', 'c']))).toEqual(['a    b', 'c']);
+    // Tight leading: 19 px boxes on a 14 px line overlap the line above, and are lines all the same.
+    expect(group(glyphs(['first', 'second', 'third'], { lineHeight: 14 }), 14)).toEqual(['first', 'second', 'third']);
+    // Lines that start further along than the last ended (centred, after a <br>), and a run in the other direction that
+    // wraps: where a glyph sits across the line plays no part.
+    expect(group(glyphs(['W', 'i', 'WW']))).toEqual(['W', 'i', 'WW']);
+    // A second column starts higher than the first ends: it is a new line all the same.
+    expect(group([...glyphs(['left one', 'left two']), ...glyphs(['right one'])])).toEqual(['left one', 'left two', 'right one']);
   });
 
   it('keeps a superscript, a word set large and a drop initial on their own line', () => {
-    // A superscript opens the paragraph, raised above the line it sits on; another sits mid-line.
-    const opening = [at('1', 0, 0, 12), ...glyphs(['Area'], { x: 8 }), at('2', 40, -2, 12), ...glyphs([' of land'], { x: 48 }), ...glyphs(['next line'], { first: 24 })];
-    expect(measurement.groupLines(opening)).toEqual(['1Area2 of land', 'next line']);
+    // A superscript (12 px, raised 5 px) opens the paragraph, and another sits mid-line.
+    const opening = [box('1', 12, 12), ...glyphs(['Area']), box('2', 12, 12), ...glyphs([' of land']), ...glyphs(['next line'], { first: 24 })];
+    expect(group(opening)).toEqual(['1Area2 of land', 'next line']);
     // A word twice the size ends a line, its box reaching down past the next line's top.
-    const tall = [...glyphs(['ends on a '], {}), ...[...'WORD'].map((ch, j) => at(ch, 80 + 16 * j, -12, 40)), ...glyphs(['next line', 'last'], { first: 24 })];
-    expect(measurement.groupLines(tall)).toEqual(['ends on a WORD', 'next line', 'last']);
+    const tall = [...glyphs(['ends on a ']), ...[...'WORD'].map((ch) => box(ch, 17, 32)), ...glyphs(['next line', 'last'], { first: 24 })];
+    expect(group(tall)).toEqual(['ends on a WORD', 'next line', 'last']);
     // A drop initial three lines tall beside the first line, then the first line's rest.
-    const drop = [at('O', 0, 4, 64), ...glyphs(['nce upon', 'a time', 'there'], { x: 56 })];
-    expect(measurement.groupLines(drop)).toEqual(['Once upon', 'a time', 'there']);
-    // An opening set large on lines of its own (48 px boxes on a 56 px line), then the body below it.
-    const large = [...[...'First words'].map((ch, j) => at(ch, 24 * j, 4, 48)), ...[...'set large'].map((ch, j) => at(ch, 24 * j, 60, 48)), ...glyphs(['then body', 'text', 'ends'], { first: 112 })];
-    expect(measurement.groupLines(large)).toEqual(['First words', 'set large', 'then body', 'text', 'ends']);
-    // A second column starts higher than the first ends: it is a new line all the same.
-    expect(measurement.groupLines([...glyphs(['left one', 'left two']), ...glyphs(['right one'], { x: 400 })])).toEqual(['left one', 'left two', 'right one']);
+    const drop = [{ top: 2, bottom: 66, ch: 'O' }, ...glyphs(['nce upon', 'a time', 'there'])];
+    expect(group(drop)).toEqual(['Once upon', 'a time', 'there']);
+    // An opening set large on lines of its own (48 px type on a 56 px line), then the body below it.
+    const large = [...[...'First words'].map((ch) => box(ch, 46, 48)), ...[...'set large'].map((ch) => box(ch, 102, 48)), ...glyphs(['then body', 'text', 'ends'], { first: 112 })];
+    expect(group(large)).toEqual(['First words', 'set large', 'then body', 'text', 'ends']);
   });
 
   it('judges three lines or more on the median of every line but the last, and the longest of all', () => {
@@ -221,7 +220,7 @@ describe('in the browser', () => {
         <p class="x__lead svelte-a">${long}</p>
         <div class="so-rich svelte-r"><p>${long}</p></div>
         <ul class="x__grid svelte-a"><li class="x__card svelte-a"><h3>One</h3><p class="x__text svelte-a">${long}</p></li><li class="x__card svelte-a"><p class="x__text svelte-a">${long}</p></li></ul>
-        <ul class="x__rows svelte-a" data-measure-role="section-copy"><li class="x__row svelte-a"><p class="x__lead svelte-a">${long}</p></li><li class="x__row svelte-a"></li></ul>
+        <ul class="x__rows svelte-a" data-measure-role="section-copy"><li class="x__row svelte-a"><p class="x__lead svelte-a">${long}</p></li><li class="x__row svelte-a"><p class="x__text svelte-a" data-measure-role="prose">${long}</p></li><li class="x__row svelte-a"></li></ul>
         <div class="x__turns svelte-a"><div class="x__turn svelte-a"><div class="so-rich"><p>${long}</p></div></div><div class="x__turn svelte-a"></div></div>
         <table><tbody><tr class="x__tr svelte-a"><td><p class="svelte-a">${long}</p></td></tr><tr class="x__tr svelte-a"></tr></tbody></table>
         <div class="x__single svelte-a"><p class="svelte-a">${long}</p></div>
@@ -239,6 +238,7 @@ describe('in the browser', () => {
       ['card-text', 'repeated item'],
       ['card-text', 'repeated item'],
       ['section-copy', 'attribute'],
+      ['prose', 'attribute'],
       // Rich text in a run of items (a transcript's turns) is still prose.
       ['prose', 'rich text'],
       // A table's rows, a single item and a paragraph set back at body size are not.
@@ -313,13 +313,16 @@ describe('in the browser', () => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(`${ORIGIN}/page.html`, { waitUntil: 'load' });
     const read = async (family: string, size: number) =>
-      (await page!.evaluate(`(${TEXT_MEASUREMENT}).faceWidth(${JSON.stringify(`font-family:'${family}';font-size:${size}px;font-weight:400;letter-spacing:0`)}, ${JSON.stringify(FACE_SAMPLE)})`)) as { emPerChar: number; fontSize: number; family: string };
+      (await page!.evaluate(`(${TEXT_MEASUREMENT}).faceWidth(${JSON.stringify(`font-family:'${family}';font-size:${size}px;font-weight:400;letter-spacing:0`)}, ${JSON.stringify(FACE_SAMPLE)})`)) as { emPerChar: number; fontSize: number; family: string; loaded: boolean };
     const inter = (await read('T Inter', 18)).emPerChar;
     const garamond = (await read('T Garamond', 18)).emPerChar;
     // A width in em is the same at any size: the advance is divided by the size it was set at.
     const larger = await read('T Inter', 27);
     expect(larger).toMatchObject({ fontSize: 27, family: '"T Inter"' });
     expect(larger.emPerChar).toBeCloseTo(inter, 2);
+    expect(larger.loaded).toBe(true);
+    // A face the page has no file for is drawn by a fallback, and says so.
+    expect(await read('T Missing', 18)).toMatchObject({ loaded: false, family: '"T Missing"' });
     // About #102's range: a Garamond near 0.36 to 0.39 em, the widest sans near 0.49.
     expect(garamond).toBeGreaterThan(0.33);
     expect(garamond).toBeLessThan(0.43);
