@@ -342,8 +342,8 @@
 				{
 					"id": "s6",
 					"icon": "circle-check",
-					"title": "A seventh step",
-					"description": "We check in after a month and again after three."
+					"title": "Choose your next shift",
+					"description": "Put your name on the rota for a morning or evening that suits you."
 				}
 			],
 			"actionLabel": "Volunteer",
@@ -747,7 +747,7 @@
 		"props": {
 			"eyebrow": "Volunteering",
 			"heading": "From first message to first shift",
-			"lead": "Six short steps, each with a named person to ask.",
+			"lead": "A familiar face will guide you through each step.",
 			"steps": [
 				{
 					"id": "s0",
@@ -794,8 +794,8 @@
 				{
 					"id": "s6",
 					"icon": "circle-check",
-					"title": "A seventh step",
-					"description": "We check in after a month and again after three.",
+					"title": "Choose your next shift",
+					"description": "Put your name on the rota for a morning or evening that suits you.",
 					"drawing": "desk"
 				}
 			],
@@ -982,8 +982,8 @@
 				{
 					"id": "s6",
 					"icon": "circle-check",
-					"title": "A seventh step",
-					"description": "We check in after a month and again after three."
+					"title": "Choose your next shift",
+					"description": "Put your name on the rota for a morning or evening that suits you."
 				},
 				{
 					"id": "return",
@@ -1055,8 +1055,8 @@
 				{
 					"id": "s6",
 					"icon": "circle-check",
-					"title": "A seventh step",
-					"description": "We check in after a month and again after three.",
+					"title": "Choose your next shift",
+					"description": "Put your name on the rota for a morning or evening that suits you.",
 					"drawing": "desk"
 				},
 				{

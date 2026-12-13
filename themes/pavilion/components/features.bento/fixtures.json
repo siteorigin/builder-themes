@@ -236,8 +236,8 @@
 	},
 	"linked-five": {
 		"props": {
-			"eyebrow": "Ashby Village Hall",
-			"heading": "Five things on this week",
+			"eyebrow": "Millbrook Community Hall",
+			"heading": "What’s on this week",
 			"featured": {
 				"title": "The community cafe",
 				"description": "A warm, quiet place to sit on weekday mornings, with hot drinks and someone to talk to if you would like it.",
@@ -612,7 +612,7 @@
 	},
 	"square-picture": {
 		"props": {
-			"eyebrow": "Ashby Village Hall",
+			"eyebrow": "Millbrook Community Hall",
 			"heading": "A square picture",
 			"featured": {
 				"title": "The community cafe",
@@ -689,7 +689,7 @@
 	},
 	"no-featured": {
 		"props": {
-			"eyebrow": "Ashby Village Hall",
+			"eyebrow": "Millbrook Community Hall",
 			"heading": "Featured cell cleared",
 			"featured": {
 				"title": "",
@@ -780,8 +780,8 @@
 	},
 	"seven": {
 		"props": {
-			"eyebrow": "Ashby Village Hall",
-			"heading": "Seven things on this week",
+			"eyebrow": "Millbrook Community Hall",
+			"heading": "A busy week at the hall",
 			"featured": {
 				"title": "The community cafe",
 				"description": "A warm, quiet place to sit on weekday mornings, with hot drinks and someone to talk to if you would like it.",
@@ -869,7 +869,7 @@
 				{
 					"id": "item-6",
 					"title": "Toddler group",
-					"description": "Bring a broken lamp, bike or jumper and learn to mend it.",
+					"description": "A play mat and a box of books for the little ones. Tea for the grown-ups.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -883,7 +883,7 @@
 				{
 					"id": "item-7",
 					"title": "Choir",
-					"description": "Bring a broken lamp, bike or jumper and learn to mend it.",
+					"description": "Bring a song to share or come and listen to the first rehearsal.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -899,7 +899,7 @@
 	},
 	"nine": {
 		"props": {
-			"eyebrow": "Ashby Village Hall",
+			"eyebrow": "Millbrook Community Hall",
 			"heading": "Nine things on this week",
 			"featured": {
 				"title": "The community cafe",
@@ -988,7 +988,7 @@
 				{
 					"id": "item-6",
 					"title": "Toddler group",
-					"description": "Bring a broken lamp, bike or jumper and learn to mend it.",
+					"description": "A play mat and a box of books for the little ones. Tea for the grown-ups.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -1002,7 +1002,7 @@
 				{
 					"id": "item-7",
 					"title": "Choir",
-					"description": "Bring a broken lamp, bike or jumper and learn to mend it.",
+					"description": "Bring a song to share or come and listen to the first rehearsal.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -1016,7 +1016,7 @@
 				{
 					"id": "item-8",
 					"title": "Walking group",
-					"description": "Bring a broken lamp, bike or jumper and learn to mend it.",
+					"description": "A short loop from the hall to the allotments and back.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -1025,20 +1025,6 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.org/see-the-walking-route"
-					}
-				},
-				{
-					"id": "item-9",
-					"title": "Film night",
-					"description": "Bring a broken lamp, bike or jumper and learn to mend it.",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"linkLabel": "See the next film",
-					"link": {
-						"type": "url",
-						"target": "https://example.org/see-the-next-film"
 					}
 				}
 			]
@@ -1046,7 +1032,7 @@
 	},
 	"featured-narrow": {
 		"props": {
-			"eyebrow": "Ashby Village Hall",
+			"eyebrow": "Millbrook Community Hall",
 			"heading": "Nine things on this week",
 			"featured": {
 				"title": "The community cafe",
@@ -1135,7 +1121,7 @@
 				{
 					"id": "item-6",
 					"title": "Toddler group",
-					"description": "Bring a broken lamp, bike or jumper and learn to mend it.",
+					"description": "A play mat and a box of books for the little ones. Tea for the grown-ups.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -1149,7 +1135,7 @@
 				{
 					"id": "item-7",
 					"title": "Choir",
-					"description": "Bring a broken lamp, bike or jumper and learn to mend it.",
+					"description": "Bring a song to share or come and listen to the first rehearsal.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -1163,7 +1149,7 @@
 				{
 					"id": "item-8",
 					"title": "Walking group",
-					"description": "Bring a broken lamp, bike or jumper and learn to mend it.",
+					"description": "A short loop from the hall to the allotments and back.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -1172,20 +1158,6 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.org/see-the-walking-route"
-					}
-				},
-				{
-					"id": "item-9",
-					"title": "Film night",
-					"description": "Bring a broken lamp, bike or jumper and learn to mend it.",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"linkLabel": "See the next film",
-					"link": {
-						"type": "url",
-						"target": "https://example.org/see-the-next-film"
 					}
 				}
 			]
@@ -1314,7 +1286,7 @@
 	},
 	"featured-wide": {
 		"props": {
-			"eyebrow": "Ashby Village Hall",
+			"eyebrow": "Millbrook Community Hall",
 			"heading": "Nine things on this week",
 			"featured": {
 				"title": "The community cafe",
@@ -1403,7 +1375,7 @@
 				{
 					"id": "item-6",
 					"title": "Toddler group",
-					"description": "Bring a broken lamp, bike or jumper and learn to mend it.",
+					"description": "A play mat and a box of books for the little ones. Tea for the grown-ups.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -1417,7 +1389,7 @@
 				{
 					"id": "item-7",
 					"title": "Choir",
-					"description": "Bring a broken lamp, bike or jumper and learn to mend it.",
+					"description": "Bring a song to share or come and listen to the first rehearsal.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -1431,7 +1403,7 @@
 				{
 					"id": "item-8",
 					"title": "Walking group",
-					"description": "Bring a broken lamp, bike or jumper and learn to mend it.",
+					"description": "A short loop from the hall to the allotments and back.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -1440,20 +1412,6 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.org/see-the-walking-route"
-					}
-				},
-				{
-					"id": "item-9",
-					"title": "Film night",
-					"description": "Bring a broken lamp, bike or jumper and learn to mend it.",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"linkLabel": "See the next film",
-					"link": {
-						"type": "url",
-						"target": "https://example.org/see-the-next-film"
 					}
 				}
 			]
@@ -1582,7 +1540,7 @@
 	},
 	"every-control": {
 		"props": {
-			"eyebrow": "Ashby Village Hall",
+			"eyebrow": "Millbrook Community Hall",
 			"heading": "A square picture",
 			"featured": {
 				"title": "The community cafe",
