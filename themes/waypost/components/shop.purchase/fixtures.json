@@ -9,5 +9,24 @@
 		"props": {
 			"showQuantity": false
 		}
+	},
+	"collection": {
+		"props": {
+			"note": "Collect your map at the desk when you arrive."
+		}
+	},
+	"long-action": {
+		"props": {
+			"buttonLabel": "AddAnotherCopyOfTheWalkingMapToMyBasket",
+			"note": "Bring the order number when you collect your map from the desk by the entrance."
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"quantityLabel": "الكمية",
+			"buttonLabel": "أضف إلى السلة",
+			"note": "استلم خريطتك عند الوصول."
+		}
 	}
 }

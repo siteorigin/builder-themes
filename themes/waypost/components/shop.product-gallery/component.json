@@ -18,6 +18,31 @@
 			"type": "boolean",
 			"label": "Show thumbnails",
 			"default": true
+		},
+		"shape": {
+			"type": "enum",
+			"label": "Picture shape",
+			"default": "square",
+			"options": [
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "landscape",
+					"label": "Landscape"
+				},
+				{
+					"value": "portrait",
+					"label": "Portrait"
+				}
+			]
+		},
+		"fitPictures": {
+			"type": "boolean",
+			"label": "Show whole pictures",
+			"default": true,
+			"description": "Keep every edge in view when the photograph and the frame are different shapes."
 		}
 	},
 	"parts": {

@@ -1,1 +1,59 @@
-{}
+{
+	"buttons": {
+		"variants": {
+			"presentation": "buttons"
+		}
+	},
+	"swatches": {
+		"variants": {
+			"presentation": "swatches"
+		}
+	},
+	"dropdowns": {
+		"variants": {
+			"presentation": "dropdowns"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"variants": {
+			"presentation": "buttons"
+		}
+	},
+	"swatches-rtl": {
+		"lang": "ar",
+		"variants": {
+			"presentation": "swatches"
+		}
+	},
+	"large-values": {
+		"variants": {
+			"presentation": "buttons"
+		},
+		"overrides": {
+			"option": {
+				"base": {
+					"paddingInline": "1.75rem",
+					"minHeight": "3.5rem"
+				}
+			},
+			"group": {
+				"base": {
+					"gap": "1rem"
+				}
+			}
+		}
+	},
+	"short-menu": {
+		"variants": {
+			"presentation": "dropdowns"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"paddingInline": "2rem"
+				}
+			}
+		}
+	}
+}
