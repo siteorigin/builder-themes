@@ -11,15 +11,18 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
+		imageShape = 'landscape',
+		showWholeImage = false,
 		icon = '',
 		image = { src: null, alt: '' },
-		title = 'Edited by hand, not by feed',
+		title = 'A second pair of eyes',
 		headingLevel = 'h3',
 		badge = 'Method',
 		description = 'Every piece is read twice and checked against its sources before it goes out. If we change it afterwards, the change is noted at the foot.',
 		linkLabel = '',
 		link = null,
 		variant_tone = 'default',
+		so_editing,
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -31,31 +34,39 @@
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
+	const action = $derived(has(linkLabel) && (has(link) || so_editing));
 </script>
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
-<div class={['feature', `feature--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	{#if has(image)}
-		<SoImage {image} eager={so_eager} sizes="auto, 100vw" class={['feature__image', so_o?.image]} />
-	{:else if has(icon)}
-		<SoIcon name={icon} class={['feature__icon', so_o?.icon]} />
-	{/if}
-	{#if has(title)}
-		<svelte:element this={headingLevel} data-so-text={so_text?.('title')} class={['feature__title', so_o?.title]}>{title}</svelte:element>
-	{/if}
-	{#if has(badge)}<p data-so-text={so_text?.('badge')} class={['feature__badge', so_o?.badge]}>{badge}</p>{/if}
-	{#if has(description)}<p data-so-text={so_text?.('description')} class={['feature__description', so_o?.description]}>{@render prose(description)}</p>{/if}
-	{#if has(link) && has(linkLabel)}
-		<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['feature__link', so_o?.link]}>{linkLabel}</SoLink>
-	{/if}
-</div>
+{#if has(image) || has(title) || has(badge) || has(description) || action || so_editing}
+	<div class={['feature', `feature--tone-${variant_tone}`, `feature--shape-${imageShape}`, showWholeImage && 'feature--whole', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+		{#if has(image)}
+			<div class="feature__frame">
+				<SoImage {image} eager={so_eager} sizes="(min-width: 48rem) 50vw, 100vw" class={['feature__image', so_o?.image]} />
+			</div>
+		{:else if has(icon)}
+			<SoIcon name={icon} class={['feature__icon', so_o?.icon]} />
+		{/if}
+		{#if has(title)}
+			<svelte:element this={headingLevel} data-so-text={so_text?.('title')} class={['feature__title', so_o?.title]}>{title}</svelte:element>
+		{/if}
+		{#if has(badge)}<p data-so-text={so_text?.('badge')} class={['feature__badge', so_o?.badge]}>{badge}</p>{/if}
+		{#if has(description)}<p data-so-text={so_text?.('description')} class={['feature__description', so_o?.description]}>{@render prose(description)}</p>{/if}
+		{#if action}
+			<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['feature__link', so_o?.link]}>{linkLabel}</SoLink>
+		{/if}
+	</div>
+{:else if so_id}
+	<span id={so_id}></span>
+{/if}
 
 <style>
 	:where(.feature) {
 		--feature-muted: var(--so-color-muted);
 	}
 	.feature {
+		overflow-wrap: anywhere;
 		display: flex;
 		flex-direction: column;
 		align-items: start;
@@ -82,7 +93,9 @@
 		padding: var(--so-space-sm) var(--so-space-md) var(--so-space-md);
 	}
 	:where(.feature) :global(.feature__image) {
+		display: block;
 		width: 100%;
+		height: auto;
 		aspect-ratio: 3 / 2;
 		object-fit: cover;
 		border-radius: var(--so-radius-sm);
@@ -118,7 +131,25 @@
 	/* The link is drawn by a runtime component, so it is reached through :global. A 44 px target; the padding is taken back
 	   from the gap above so the link sits where its text does. */
 	:where(.feature) :global(.feature__link) {
-		padding-block: var(--so-space-sm);
-		margin-block: calc(var(--so-space-xs) * -1);
+		min-block-size: 2.75rem;
+		max-inline-size: 100%;
+	}
+
+	.feature__frame {
+		inline-size: 100%;
+		overflow: hidden;
+		border-radius: var(--so-radius-sm);
+	}
+	:where(.feature--shape-square) :global(.feature__image) {
+		aspect-ratio: 1;
+	}
+	:where(.feature--shape-portrait) :global(.feature__image) {
+		aspect-ratio: 4 / 5;
+	}
+	:where(.feature--shape-original) :global(.feature__image) {
+		aspect-ratio: auto;
+	}
+	:where(.feature--whole) :global(.feature__image) {
+		object-fit: contain;
 	}
 </style>

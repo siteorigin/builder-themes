@@ -46,9 +46,18 @@
 	},
 	"empty": {
 		"props": {
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"title": "",
 			"badge": "",
 			"description": "",
-			"title": ""
+			"linkLabel": "",
+			"link": {
+				"type": "none",
+				"target": ""
+			}
 		}
 	},
 	"with-picture": {
@@ -61,6 +70,74 @@
 			"link": {
 				"type": "url",
 				"target": "https://example.com/method"
+			}
+		}
+	},
+	"short": {
+		"props": {
+			"badge": "",
+			"description": "",
+			"title": ""
+		}
+	},
+	"square": {
+		"props": {
+			"image": {
+				"assetId": "@media:market-morning",
+				"alt": ""
+			},
+			"imageShape": "square",
+			"showWholeImage": false,
+			"icon": "info"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"portrait": {
+		"props": {
+			"image": {
+				"assetId": "@media:market-morning",
+				"alt": ""
+			},
+			"imageShape": "portrait",
+			"showWholeImage": true,
+			"icon": "info"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"original": {
+		"props": {
+			"image": {
+				"assetId": "@media:market-morning",
+				"alt": ""
+			},
+			"imageShape": "original",
+			"showWholeImage": false,
+			"icon": "info"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"unlinked": {
+		"props": {
+			"linkLabel": "Read the article",
+			"link": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"no-title": {
+		"props": {
+			"title": "",
+			"linkLabel": "View corrections",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/corrections"
 			}
 		}
 	}

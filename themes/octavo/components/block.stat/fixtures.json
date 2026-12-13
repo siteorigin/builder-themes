@@ -8,19 +8,81 @@
 		}
 	},
 	"range": {
-		"props": { "value": "10–20", "unit": "minutes" }
+		"props": {
+			"value": "10–20",
+			"unit": "minutes"
+		}
 	},
 	"no-unit": {
-		"props": { "unit": "" }
+		"props": {
+			"unit": ""
+		}
 	},
 	"figure-only": {
-		"props": { "label": "", "footnote": "" }
+		"props": {
+			"label": "",
+			"footnote": ""
+		}
 	},
 	"rtl": {
-		"props": { "value": "4", "unit": "في السنة", "label": "أعداد المجلة", "footnote": "عدد واحد لكل فصل." },
+		"props": {
+			"value": "4",
+			"unit": "في السنة",
+			"label": "أعداد المجلة",
+			"footnote": "عدد واحد لكل فصل."
+		},
 		"lang": "ar"
 	},
 	"empty": {
-		"props": { "label": "", "footnote": "", "value": "" }
+		"props": {
+			"value": "",
+			"unit": "",
+			"label": "",
+			"footnote": ""
+		}
+	},
+	"short": {
+		"props": {
+			"label": "",
+			"footnote": "",
+			"value": ""
+		}
+	},
+	"prefix": {
+		"props": {
+			"label": "The print edition",
+			"unit": "£",
+			"unitPosition": "before",
+			"value": "12",
+			"footnote": "Per issue, including postage."
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"below": {
+		"props": {
+			"unit": "pages in each issue",
+			"unitPosition": "below",
+			"value": "128",
+			"footnote": ""
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"missing-value": {
+		"props": {
+			"value": ""
+		}
+	},
+	"range-rtl": {
+		"lang": "ar",
+		"props": {
+			"value": "10–12",
+			"unit": "صفحات",
+			"label": "النشرة",
+			"footnote": "في كل أسبوع"
+		}
 	}
 }

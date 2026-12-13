@@ -1,7 +1,7 @@
 {
 	"componentId": "block.stat",
 	"contractVersion": 1,
-	"name": "Stat card",
+	"name": "Ruled figure",
 	"description": "One large figure with an optional unit, a short label and a footnote for its source or date. A block: it goes inside a column, a grid cell or a component’s slot.",
 	"category": "social-proof",
 	"tags": [
@@ -27,7 +27,28 @@
 			"type": "string",
 			"label": "Unit",
 			"default": "a year",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 48
+		},
+		"unitPosition": {
+			"type": "enum",
+			"label": "Unit position",
+			"default": "after",
+			"options": [
+				{
+					"value": "after",
+					"label": "After the figure"
+				},
+				{
+					"value": "before",
+					"label": "Before the figure"
+				},
+				{
+					"value": "below",
+					"label": "Below the figure"
+				}
+			],
+			"group": "Layout"
 		},
 		"label": {
 			"type": "string",
@@ -222,5 +243,155 @@
 			}
 		}
 	},
-	"insertAs": "element"
+	"insertAs": "element",
+	"shownWhen": {
+		"label": {
+			"has": [
+				"value"
+			]
+		},
+		"unit": {
+			"has": [
+				"value"
+			]
+		},
+		"footnote": {
+			"has": [
+				"value"
+			]
+		}
+	},
+	"paint": {
+		"tag": "div",
+		"classes": [
+			"stat"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "dl",
+				"classes": [
+					"stat__figure"
+				],
+				"part": "figure",
+				"children": [
+					{
+						"tag": "dt",
+						"classes": [
+							"stat__label"
+						],
+						"part": "label",
+						"rules": {
+							"base": {
+								"textStyle": "text.small",
+								"color": {
+									"token": "color.muted"
+								}
+							},
+							"tone-inverse": {
+								"color": {
+									"token": "color.on-inverse"
+								}
+							}
+						},
+						"text": {
+							"prop": "label"
+						}
+					},
+					{
+						"tag": "dd",
+						"classes": [
+							"stat__reading"
+						],
+						"children": [
+							{
+								"tag": "span",
+								"classes": [
+									"stat__value"
+								],
+								"part": "value",
+								"rules": {
+									"base": {
+										"textStyle": "text.stat"
+									}
+								},
+								"text": {
+									"prop": "value"
+								}
+							},
+							{
+								"tag": "span",
+								"classes": [
+									"stat__unit"
+								],
+								"part": "unit",
+								"rules": {
+									"base": {
+										"textStyle": "text.h3",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "unit"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"tag": "p",
+				"classes": [
+					"stat__footnote"
+				],
+				"part": "footnote",
+				"rules": {
+					"base": {
+						"textStyle": "text.small",
+						"color": {
+							"token": "color.muted"
+						}
+					},
+					"tone-inverse": {
+						"color": {
+							"token": "color.on-inverse"
+						}
+					}
+				},
+				"text": {
+					"prop": "footnote"
+				}
+			}
+		]
+	}
 }
