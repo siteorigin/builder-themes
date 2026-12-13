@@ -232,12 +232,12 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
         b.place('faq.list', {
           eyebrow: '',
           heading: 'Using the routine',
-          lead: '',
+          lead: '', initial: 'first',
           items: [
             { question: 'Do I need every step?', answer: para('No. Start with a cleanser and a moisturiser, and add the others when you want to.') },
             { question: 'Can I use these on sensitive skin?', answer: para('Each product page lists every ingredient. Check the list against anything you know bothers your skin, and patch test first. For specific concerns, speak to a doctor or pharmacist.') }
           ]
-        })
+        }, { variant: { layout: 'stacked' } })
       ]),
       kitPage({ key: 'ingredients', title: 'Ingredients', route: '/ingredients/', description: 'How to read an ingredient list, and the lists at {siteName}.' }, (b) => [
         // Every product against the ingredients people ask about, read off the lists on the product pages: change both together.

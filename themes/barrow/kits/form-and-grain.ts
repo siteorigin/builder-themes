@@ -343,12 +343,12 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
         b.place('faq.list', {
           eyebrow: '',
           heading: 'If it has to go back',
-          lead: '',
+          lead: '', initial: 'first',
           items: [
-            { question: 'Can I return furniture?', answer: para('Yes: email us with your order number. Our returns policy, shown at checkout, gives the window and any conditions for furniture.') },
+            { question: 'Can I return furniture?', answer: para('Yes. Email us with your order number. Our returns policy, shown at checkout, gives the window and any conditions for furniture.') },
             { question: 'What if something arrives damaged?', answer: para('Photograph the packaging and the damage and email us, and we will reply with what to do next.') }
           ]
-        })
+        }, { variant: { layout: 'default' } })
       ]),
       ...sampleProductPages(FORM_AND_GRAIN_SHOP, ['oak-coffee-table', 'tall-shelving'], {
         'oak-stool': {

@@ -51,7 +51,7 @@ export const BARROW_PATTERNS: Pattern[] = [
   ]),
   pattern({ id: 'guides-strip', name: 'Guides', description: 'The latest guides from an editorial collection in a grid.', category: 'content', tags: ['guides', 'articles', 'journal', 'blog'] }, (b) => [b.place('blog.posts', { heading: 'Guides', count: 3 }, { variant: { layout: 'grid' } })]),
   pattern({ id: 'questions-and-contact', name: 'Questions and a way to ask more', description: 'The questions people ask, then a banner to write to you.', category: 'content', tags: ['faq', 'questions', 'contact'] }, (b) => [
-    b.place('faq.list'),
+    b.place('faq.list', { heading: 'Before you order', searchLabel: 'Find an answer', exclusive: true }, { variant: { layout: 'directory', spacing: 'compact' } }),
     b.place('cta.banner', { eyebrow: '', heading: 'Another question?', lead: 'Include the product name or order number so we can look it up.', primaryLabel: 'Contact the shop', primaryLink: pageLink('contact') }, { variant: { tone: 'muted', layout: 'line' } })
   ]),
 

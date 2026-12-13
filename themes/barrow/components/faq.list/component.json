@@ -1,8 +1,8 @@
 {
 	"componentId": "faq.list",
 	"contractVersion": 1,
-	"name": "FAQ",
-	"description": "Expandable rows, each a heading that opens to formatted text: frequently asked questions, a syllabus, an itinerary or specifications. The section heading sits beside the rows on wide screens.",
+	"name": "Shop questions",
+	"description": "Questions with answers that open in place. Choose a reading column or a help desk with a search box. Turn off question markup for care notes, specifications and other lists.",
 	"category": "conversion",
 	"tags": [
 		"faq",
@@ -14,20 +14,26 @@
 		"syllabus",
 		"curriculum",
 		"itinerary",
-		"specifications"
+		"specifications",
+		"returns",
+		"order help",
+		"knowledge base",
+		"filter"
 	],
 	"icon": "circle-question-mark",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 60
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
-			"sampleDefault": true
+			"default": "Order help",
+			"sampleDefault": true,
+			"maxLength": 158
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -64,31 +70,32 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "",
 			"multiline": true,
-			"sampleDefault": true
+			"maxLength": 440
 		},
 		"items": {
 			"type": "list",
-			"label": "Items",
-			"itemLabel": "Item",
+			"label": "Rows",
+			"itemLabel": "Row",
 			"fields": {
 				"question": {
 					"type": "string",
-					"label": "Heading",
-					"default": "Question?",
+					"label": "Question or heading",
+					"default": "Where can I see the delivery cost?",
 					"required": true,
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 200
 				},
 				"answer": {
 					"type": "richtext",
-					"label": "Content",
+					"label": "Answer or content",
 					"default": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "Answer."
+									"text": "Enter your address at checkout to see the delivery options and prices before you pay."
 								}
 							]
 						}
@@ -101,13 +108,13 @@
 			"default": [
 				{
 					"id": "item-1",
-					"question": "First question?",
+					"question": "Where can I see the delivery cost?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two that answers the first question."
+									"text": "Enter your address at checkout to see the delivery options and prices before you pay."
 								}
 							]
 						}
@@ -115,13 +122,13 @@
 				},
 				{
 					"id": "item-2",
-					"question": "Second question?",
+					"question": "Can I change my order?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two that answers the second question."
+									"text": "Write to us with the order number and the change you need. We’ll check whether your parcel is still here."
 								}
 							]
 						}
@@ -129,13 +136,13 @@
 				},
 				{
 					"id": "item-3",
-					"question": "Third question?",
+					"question": "How do I choose a size?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two that answers the third question."
+									"text": "Measure a similar piece you wear often. Compare it with the measurements on the product page, or send us the numbers."
 								}
 							]
 						}
@@ -143,13 +150,13 @@
 				},
 				{
 					"id": "item-4",
-					"question": "Fourth question?",
+					"question": "Can I send a gift straight to someone?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two that answers the fourth question."
+									"text": "Use their name and address for delivery and your own details for billing."
 								}
 							]
 						}
@@ -157,13 +164,13 @@
 				},
 				{
 					"id": "item-5",
-					"question": "Fifth question?",
+					"question": "How do I send something back?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two that answers the fifth question."
+									"text": "Contact us with your order number and the name of the item. We’ll send the return address and packing instructions."
 								}
 							]
 						}
@@ -178,7 +185,82 @@
 			"type": "boolean",
 			"label": "Include in FAQ structured data",
 			"default": true,
-			"description": "Tells search engines the items are questions and answers. Turn it off when they hold something else, such as a syllabus, an itinerary or specifications."
+			"description": "Include questions and answers in the page’s FAQ data for search engines. Turn this off when the rows hold other information."
+		},
+		"initial": {
+			"type": "enum",
+			"label": "Initially open",
+			"default": "closed",
+			"options": [
+				{
+					"value": "closed",
+					"label": "None"
+				},
+				{
+					"value": "first",
+					"label": "First row"
+				},
+				{
+					"value": "all",
+					"label": "All rows"
+				}
+			],
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "directory"
+					},
+					"value": "first"
+				}
+			]
+		},
+		"exclusive": {
+			"type": "boolean",
+			"label": "Open one row at a time",
+			"default": false,
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "initial",
+						"equals": "all"
+					}
+				}
+			],
+			"description": "Opening a row closes the previous one in browsers that support grouped disclosures."
+		},
+		"searchLabel": {
+			"type": "string",
+			"label": "Search label",
+			"default": "Search this list",
+			"maxLength": 72,
+			"group": "Search",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "directory"
+					}
+				}
+			]
+		},
+		"noMatch": {
+			"type": "string",
+			"label": "No results message",
+			"default": "No matches. Try a different word.",
+			"maxLength": 180,
+			"group": "Search",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "directory"
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -263,7 +345,10 @@
 																"$item": "question"
 															}
 														}
-													]
+													],
+													"when": {
+														"$item": "answer"
+													}
 												},
 												{
 													"kind": "rich",
@@ -272,7 +357,10 @@
 														"$item": "answer"
 													}
 												}
-											]
+											],
+											"when": {
+												"$item": "question"
+											}
 										}
 									]
 								}
@@ -290,7 +378,9 @@
 			"styleControls": [
 				"paddingBlock",
 				"background",
-				"minHeight"
+				"minHeight",
+				"color",
+				"hidden"
 			]
 		},
 		"container": {
@@ -322,6 +412,10 @@
 						{
 							"value": 5,
 							"label": "Questions a little wider"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
 						}
 					]
 				}
@@ -397,6 +491,23 @@
 				"maxWidth"
 			],
 			"list": "items"
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"filter": {
+			"nodeId": "filter",
+			"label": "Search",
+			"styleControls": [
+				"color",
+				"gap",
+				"maxWidth"
+			]
 		}
 	},
 	"handles": [
@@ -429,44 +540,267 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Questions beside title"
+				},
+				"stacked": {
+					"label": "One reading column"
+				},
+				"directory": {
+					"label": "Help desk with search"
+				}
+			}
+		},
+		"spacing": {
+			"label": "Row spacing",
+			"prop": "variant_spacing",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Standard"
+				},
+				"compact": {
+					"label": "Compact"
+				}
+			}
 		}
 	},
 	"examples": [
 		{
-			"description": "Questions a physiotherapy clinic is asked before a first visit",
+			"description": "Questions from the shop counter with a search box for longer lists.",
 			"props": {
-				"eyebrow": "First visits",
-				"heading": "Before your first appointment",
+				"eyebrow": "Shop help",
+				"heading": "Delivery and returns",
 				"items": [
 					{
-						"question": "Do I need a referral?",
-						"answer": "No. You can book directly, and we will write to your doctor afterwards if you would like us to."
+						"question": "Where can I see the delivery cost?",
+						"answer": "Enter your address at checkout to see the delivery options and prices before you pay."
 					},
 					{
-						"question": "What should I wear?",
-						"answer": "Something you can move in. We may need to see the joint we are treating, so shorts help for knees and hips."
+						"question": "Can I change my order?",
+						"answer": "Write to us with the order number and the change you need. We’ll check whether your parcel is still here."
 					}
 				]
 			}
 		},
 		{
-			"description": "A pottery school's course outline, week by week",
+			"description": "Care notes by material, with the first one open.",
 			"props": {
-				"eyebrow": "Course outline",
-				"heading": "What you will make in six weeks",
-				"lead": "",
+				"heading": "Looking after the cloth",
 				"structuredData": false,
+				"initial": "first",
 				"items": [
 					{
-						"question": "Weeks 1 and 2: Hand building",
-						"answer": "You start with **pinch pots and coils**, and finish with a lidded jar.\n\n- Wedging and preparing clay\n- Joining with slip\n- Smoothing and burnishing"
+						"question": "Cotton twill",
+						"answer": "Turn the garment inside out and follow the washing instructions on the label."
 					},
 					{
-						"question": "Weeks 3 to 6: Throwing on the wheel",
-						"answer": "Centering first, then cylinders and bowls. You choose two pieces for the [kiln](/kiln/)."
+						"question": "Wool",
+						"answer": "Fold the knit for storage so its shoulders keep their shape."
 					}
 				]
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"items.question": {
+			"has": [
+				"items.answer"
+			]
+		},
+		"items.answer": {
+			"has": [
+				"items.question"
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"faq",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"color": {
+					"token": "color.text"
+				},
+				"background": {
+					"token": "color.background"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"color": {
+					"token": "color.on-inverse"
+				},
+				"background": {
+					"token": "color.inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"faq__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"faq__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"faq__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"faq__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"faq__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.85
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"faq__list"
+						],
+						"part": "list",
+						"children": [
+							{
+								"tag": "details",
+								"classes": [
+									"faq__item"
+								],
+								"part": "item",
+								"children": [
+									{
+										"tag": "summary",
+										"classes": [
+											"faq__summary"
+										],
+										"part": "summary",
+										"children": [
+											{
+												"tag": "span",
+												"classes": [
+													"faq__question"
+												],
+												"part": "question",
+												"rules": {
+													"base": {
+														"textStyle": "text.h3"
+													},
+													"spacing-compact": {
+														"textStyle": "text.body"
+													}
+												},
+												"text": {
+													"field": "question"
+												}
+											}
+										]
+									},
+									{
+										"tag": "div",
+										"classes": [
+											"faq__answer"
+										],
+										"part": "answer",
+										"rules": {
+											"base": {
+												"color": {
+													"token": "color.muted"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												}
+											}
+										},
+										"text": {
+											"field": "answer",
+											"rich": true
+										}
+									}
+								],
+								"each": "items"
+							}
+						]
+					}
+				]
+			}
+		]
+	}
 }

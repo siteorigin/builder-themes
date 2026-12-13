@@ -75,6 +75,7 @@ export const BARROW_EXAMPLES: AiExample[] = [
     props: {
       eyebrow: 'Help',
       heading: 'Delivery and returns',
+      initial: 'first',
       items: [
         { question: 'How much is delivery?', answer: [{ type: 'p', spans: [{ text: 'Delivery options and prices for your address are shown at checkout.' }] }] },
         { question: 'How do I return something?', answer: [{ type: 'p', spans: [{ text: 'Email us with your order number. Our returns policy, shown at checkout, says how long you have.' }] }] }

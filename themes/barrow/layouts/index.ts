@@ -25,6 +25,8 @@ const listing = (b: ContentBuilder, variant: Record<string, string>) => b.place(
 
 const ctaLinks = { primaryLink: pageLink('contact'), secondaryLabel: '', secondaryLink: { type: 'none', target: '' } };
 /** The plans' buttons, which start as an email to an example address, go to Contact. */
+const question = (question: string, text: string) => ({ question, answer: [{ type: 'p', spans: [{ text }] }] });
+
 const plans = (componentId: 'pricing.plans' | 'pricing.toggle') => ({ plans: defaultItems(componentId, 'plans', () => ({ actionLink: pageLink('contact') })) });
 
 export const BARROW_LAYOUTS: PageLayout[] = [
@@ -52,9 +54,19 @@ export const BARROW_LAYOUTS: PageLayout[] = [
   pageLayout({ id: 'pricing', name: 'Pricing', description: 'An introduction, the plans side by side, and the questions people ask about them.', category: 'pricing', tags: ['pricing', 'plans', 'prices', 'packages'] }, (b) => [
     intro(b),
     b.place('pricing.plans', { eyebrow: '', ...plans('pricing.plans') }),
-    b.place('faq.list', { eyebrow: '', heading: 'Questions about pricing' }, muted)
+    b.place('faq.list', {
+      heading: 'Questions about pricing',
+      items: [
+        question('Where can I compare the options?', 'The list under each price shows what comes with that option. Check how often you pay as well as the price.'),
+        question('Can I ask about a different combination?', 'Tell us what you need and which options you have been looking at. We’ll work through them with you.')
+      ]
+    }, { variant: { layout: 'stacked', tone: 'muted' } })
   ]),
-  pageLayout({ id: 'faq', name: 'Questions', description: 'An introduction and a list of questions with their answers.', category: 'faq', tags: ['faq', 'questions', 'answers', 'help'] }, (b) => [intro(b), b.place('faq.list', { eyebrow: '' })]),
+  pageLayout({ id: 'faq', name: 'Questions', description: 'A help desk with a search box for the questions and their answers.', category: 'faq', tags: ['faq', 'questions', 'answers', 'help'] }, (b) => [
+    intro(b),
+    b.place('faq.list', { heading: 'Before you order', searchLabel: 'Search questions and answers', exclusive: true }, { variant: { layout: 'directory', spacing: 'compact' } }),
+    b.place('cta.banner', { heading: 'Still looking?', eyebrow: '', lead: 'Send us your question and the name of the item.', primaryLabel: 'Contact the shop', primaryLink: pageLink('contact') }, { variant: { layout: 'line', width: 'full' } })
+  ]),
 
   // Shop pages.
   pageLayout({ id: 'shop-home', name: 'Home: shop', description: 'A campaign joined to a shelf of products, the departments, a short story and a newsletter.', category: 'home', tags: ['home', 'shop', 'store', 'retail', 'ecommerce'] }, (b) => [
@@ -114,13 +126,26 @@ export const BARROW_LAYOUTS: PageLayout[] = [
         'To send something back, email us with your order number. Our returns policy, shown at checkout, says how long you have.'
       ]
     }),
-    b.place('faq.list', { eyebrow: '', heading: 'Delivery, returns and orders' }, muted),
+    b.place('faq.list', {
+      heading: 'Delivery, returns and orders', initial: 'first',
+      items: [
+        question('Where do you deliver?', 'Enter your address at checkout. If you don’t see a delivery option, ask us about the destination.'),
+        question('What if I gave the wrong address?', 'Send us your order number and the correction straight away. We’ll check whether the parcel has left.'),
+        question('What if something is missing?', 'Let us know which items you received. Keep the packaging until we’ve checked your order.')
+      ]
+    }, muted),
     b.place('cta.banner', { eyebrow: 'Order help', heading: 'Still have a question?', lead: 'If you’ve already ordered, include the order number in your message.', primaryLabel: 'Ask the shop', primaryLink: pageLink('contact') }, { variant: { layout: 'line', width: 'full' } })
   ]),
   pageLayout({ id: 'size-and-care', name: 'Size and care', description: 'A size or specification table, care by material, and the fit questions people ask.', category: 'other', tags: ['size', 'fit', 'care', 'materials', 'dimensions'] }, (b) => [
     b.place('intro.page', { eyebrow: '', heading: 'Size and care', lead: '' }, { variant: { layout: 'rail', tone: 'default' }, slots: { beside: [b.place('data.table', { eyebrow: '', heading: 'Sizes' })] } }),
     b.place('features.grid', { eyebrow: 'Care', heading: 'Looking after it' }, muted),
-    b.place('faq.list', { eyebrow: '', heading: 'Fit questions' })
+    b.place('faq.list', {
+      heading: 'Fit questions',
+      items: [
+        question('Should I measure myself or the garment?', 'For flat measurements, button a similar garment and lay it on a table. Measure from seam to seam.'),
+        question('What if I’m between sizes?', 'Compare the chest and sleeve measurements with an item you wear. Allow room for any layers underneath.')
+      ]
+    }, { variant: { layout: 'stacked' } })
   ]),
   pageLayout({ id: 'guide', name: 'Guide', description: 'A how-to page: the title beside a picture, the steps and a comparison table, ending with the products it uses.', category: 'other', tags: ['guide', 'how to', 'steps', 'routine', 'brewing'] }, (b) => [
     b.place('intro.page', { eyebrow: '', heading: '{pageTitle}', lead: '', image: sampleImage('ember-pull') }, { variant: { layout: 'media-start' } }),
@@ -152,7 +177,7 @@ export const BARROW_LAYOUTS: PageLayout[] = [
     b.place('hero.split', { primaryLabel: 'See the products', primaryLink: { type: 'anchor', target: 'products' }, secondaryLabel: '', image: sampleImage('alder-hero') }, { variant: { tone: 'inverse', layout: 'stage' }, overrides: { media: { base: { objectPosition: '50% 11%' } } } }),
     b.place('content.steps'),
     b.place('shop.product-grid', { heading: 'The products', pageSize: 4 }, { anchor: 'products' }),
-    b.place('faq.list', {}, muted),
+    b.place('faq.list', { initial: 'first' }, { variant: { tone: 'muted', spacing: 'compact' } }),
     b.place('cta.banner', { eyebrow: '', heading: 'Take another look', lead: '', primaryLabel: 'Back to the products', primaryLink: { type: 'anchor', target: 'products' } }, { variant: { tone: 'inverse', layout: 'line', width: 'full' } })
   ])
 ];

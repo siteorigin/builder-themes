@@ -277,13 +277,13 @@ export const ALDER_THREAD_KIT: SiteKit = siteKit(
         b.place('faq.list', {
           eyebrow: '',
           heading: 'Fit questions',
-          lead: '',
+          lead: '', initial: 'first',
           items: [
             { question: 'Does the overshirt shrink?', answer: para('Wash it cool and dry it flat the first time to keep the fit as measured. Tumble drying can tighten twill slightly.') },
             { question: 'Which size should I take?', answer: para('Measure a similar garment laid flat and compare it with the chart. The overshirt is cut to layer, so most people stay with their usual size.') },
             { question: 'Can I send back something that does not fit?', answer: para('Yes. Email us with your order number, and we will reply with how to send it back. Our returns policy, shown at checkout, says how long you have.') }
           ]
-        })
+        }, { variant: { layout: 'default', spacing: 'compact' } })
       ]),
       kitPage({ key: 'delivery-and-returns', title: 'Delivery and returns', route: '/delivery-and-returns/', description: 'How delivery and returns work at {siteName}.' }, (b) => [
         // One overshirt, followed from the rail to the door and back: the shop's own edge-to-edge shelf, telling a story.
@@ -302,13 +302,13 @@ export const ALDER_THREAD_KIT: SiteKit = siteKit(
         b.place('faq.list', {
           eyebrow: '',
           heading: 'Before you send it back',
-          lead: '',
+          lead: '', exclusive: true,
           items: [
-            { question: 'Where do you deliver?', answer: para('Every place we deliver to is listed at checkout: enter your address there to see the options.') },
+            { question: 'Where do you deliver?', answer: para('Enter your address at checkout to see the delivery options for your area.') },
             { question: 'Can I swap it for another size?', answer: para('Ask us first, with the size you want. The size guide shows how to measure a garment you already like.') },
-            { question: 'Who pays for returns?', answer: para('Our returns policy says, and it is shown at checkout. If you are unsure, ask us before you send anything.') }
+            { question: 'Who pays for returns?', answer: para('Check the returns policy at checkout. If you are unsure about the cost of sending something back, ask us before you post it.') }
           ]
-        }, muted)
+        }, { variant: { tone: 'muted', layout: 'default' } })
       ]),
       ...sampleProductPages(ALDER_THREAD_SHOP, ['field-overshirt'], {
         'linen-shirt': {

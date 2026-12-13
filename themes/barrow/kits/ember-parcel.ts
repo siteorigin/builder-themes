@@ -267,14 +267,14 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
         b.place('faq.list', {
           eyebrow: '',
           heading: 'Delivery and returns',
-          lead: '',
+          lead: '', searchLabel: 'Search delivery and returns', exclusive: true,
           items: [
             DELIVERY_COST,
             { question: 'How is coffee delivered?', answer: para('Choose a delivery option at checkout. The roast date is printed on each bag.') },
             { question: 'Can I return coffee?', answer: para('Coffee is food, so our returns policy, shown at checkout, says what we can take back. If something is wrong with your order, email us and we will reply with what to do.') },
             { question: 'What if my bag arrives damaged?', answer: para('Email us a photograph and your order number, and we will reply with what to do next.') }
           ]
-        })
+        }, { variant: { layout: 'directory' } })
       ]),
       ...sampleProductPages(EMBER_PARCEL_SHOP, ['lantern-honey'], {
         'ridge-washed': {
