@@ -19,6 +19,8 @@
 		height = 480,
 		clickToLoad = true,
 		caption = '',
+		captionAlign = 'start',
+		variant_layout = 'default',
 		variant_tone = 'default',
 		so_text,
 		so_o = undefined,
@@ -32,8 +34,21 @@
 	const empty = $derived(!parseEmbedUrl(url));
 </script>
 
-<figure class={['embed-block', `embed-block--tone-${variant_tone}`, empty && `embed-block--empty`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<EmbedFrame {url} {title} {size} {height} {clickToLoad} class={so_o?.frame} />
+<figure
+	class={[
+		'embed-block',
+		`embed-block--tone-${variant_tone}`,
+		`embed-block--layout-${variant_layout}`,
+		`embed-block--align-${captionAlign}`,
+		empty && `embed-block--empty`,
+		so_o?.root,
+		className
+	]}
+	id={so_id}
+	data-appear={so_appear}
+	data-appear-stagger={so_stagger}
+>
+	<EmbedFrame {url} {title} {size} {height} {clickToLoad} class={['embed-block__object', so_o?.frame]} />
 	{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['embed-block__caption', so_o?.caption]}>{caption}</figcaption>{/if}
 </figure>
 

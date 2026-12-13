@@ -1,0 +1,194 @@
+{
+  "empty": {
+    "props": { "caption": "" }
+  },
+  "empty-with-text": {
+    "props": { "caption": "We’ll email directions when you book." },
+    "variants": { "tone": "inverse" }
+  },
+  "connected": {
+    "props": {
+      "url": "https://example.com/booking",
+      "title": "Choose a time for a visit",
+      "caption": "We’ll email directions when you book."
+    }
+  },
+  "with-title": {
+    "props": { "url": "https://example.com/booking", "title": "Choose a time for a visit", "caption": "" }
+  },
+  "no-title": {
+    "props": { "url": "https://example.com/booking", "title": "", "caption": "We’ll email directions when you book." },
+    "variants": { "tone": "card" }
+  },
+  "long-copy": {
+    "props": {
+      "url": "https://example.com/booking",
+      "title": "A hands-on session about the things to check before you order furniture, from the width of the open door to the height of the windowsill and the space a chair takes up when you pull it out.",
+      "caption": "Bring the width and depth of the room and a quick sketch of the doors and windows. A photo of the corner where you read is useful too. It helps us see where the light falls and how much of the floor it reaches."
+    },
+    "variants": { "tone": "card" }
+  },
+  "unbroken": {
+    "props": {
+      "url": "https://example.com/booking",
+      "title": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+      "caption": "We’ll email directions when you book."
+    }
+  },
+  "inverse": {
+    "props": {
+      "url": "https://example.com/booking",
+      "title": "Choose a time for a visit",
+      "caption": "We’ll email directions when you book."
+    },
+    "variants": { "tone": "inverse" }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "url": "https://example.com/booking",
+      "title": "موعد لزيارة الاستوديو",
+      "caption": "يمكنكم الدخول من الباب الأخضر بجانب المكتبة."
+    },
+    "variants": { "tone": "inverse" }
+  },
+  "narrow": {
+    "props": {
+      "url": "https://example.com/booking",
+      "title": "Choose a time for a visit",
+      "caption": "We’ll email directions when you book."
+    },
+    "variants": { "tone": "card" },
+    "overrides": { "root": { "base": { "maxWidth": "18rem" } } }
+  },
+  "narrow-frame": {
+    "props": {
+      "url": "https://example.com/booking",
+      "title": "Choose a time for a visit",
+      "caption": "We’ll email directions when you book."
+    },
+    "overrides": { "frame": { "base": { "maxWidth": "20rem" } } }
+  },
+  "pasted-code": {
+    "props": {
+      "url": "<iframe src=\"https://example.com/calendar?day=1&amp;lang=en\"></iframe>",
+      "title": "Choose a time for a visit",
+      "caption": "We’ll email directions when you book."
+    }
+  },
+  "invalid": {
+    "props": {
+      "url": "example without an address",
+      "title": "Choose a time for a visit",
+      "caption": "We’ll email directions when you book."
+    }
+  },
+  "fixed-short": {
+    "props": {
+      "url": "https://example.com/booking",
+      "title": "Choose a time for a visit",
+      "caption": "We’ll email directions when you book.",
+      "size": "fixed",
+      "height": 100
+    }
+  },
+  "fixed-long-title": {
+    "props": {
+      "url": "https://example.com/booking",
+      "title": "A hands-on session about the things to check before you order furniture, from the width of the open door to the height of the windowsill and the space a chair takes up when you pull it out.",
+      "caption": "Bring the width and depth of the room and a quick sketch of the doors and windows. A photo of the corner where you read is useful too. It helps us see where the light falls and how much of the floor it reaches.",
+      "size": "fixed",
+      "height": 120
+    }
+  },
+  "fixed-booking": {
+    "props": {
+      "url": "https://example.com/booking",
+      "title": "Choose a time for a visit",
+      "caption": "We’ll email directions when you book.",
+      "size": "fixed",
+      "height": 640
+    },
+    "variants": { "tone": "card" }
+  },
+  "fixed-tall": {
+    "props": {
+      "url": "https://example.com/booking",
+      "title": "Choose a time for a visit",
+      "caption": "We’ll email directions when you book.",
+      "size": "fixed",
+      "height": 1600
+    }
+  },
+  "square": {
+    "props": {
+      "url": "https://example.com/booking",
+      "title": "Choose a time for a visit",
+      "caption": "We’ll email directions when you book.",
+      "size": "1:1"
+    },
+    "variants": { "tone": "inverse" }
+  },
+  "standard": {
+    "props": {
+      "url": "https://example.com/booking",
+      "title": "Choose a time for a visit",
+      "caption": "We’ll email directions when you book.",
+      "size": "4:3"
+    }
+  },
+  "load-immediately": {
+    "props": {
+      "url": "https://example.com/booking",
+      "title": "Choose a time for a visit",
+      "caption": "We’ll email directions when you book.",
+      "clickToLoad": false
+    }
+  },
+  "long-host": {
+    "props": {
+      "url": "https://bookings-for-all-the-workshops-at-the-studio.example.com/visit",
+      "title": "",
+      "caption": "We’ll email directions when you book."
+    }
+  },
+  "above": {
+    "props": {
+      "url": "https://example.com/booking",
+      "title": "Choose a time for a visit",
+      "caption": "We’ll email directions when you book.",
+      "captionAlign": "center"
+    },
+    "variants": { "layout": "above", "tone": "card" }
+  },
+  "beside": {
+    "props": {
+      "url": "https://example.com/booking",
+      "title": "A hands-on session about the things to check before you order furniture, from the width of the open door to the height of the windowsill and the space a chair takes up when you pull it out.",
+      "caption": "Bring the width and depth of the room and a quick sketch of the doors and windows. A photo of the corner where you read is useful too. It helps us see where the light falls and how much of the floor it reaches."
+    },
+    "variants": { "layout": "beside" }
+  },
+  "beside-dark": {
+    "props": {
+      "url": "https://example.com/booking",
+      "title": "Choose a time for a visit",
+      "caption": "We’ll email directions when you book."
+    },
+    "variants": { "layout": "beside", "tone": "inverse" }
+  },
+  "beside-only": {
+    "props": { "url": "https://example.com/booking", "title": "Choose a time for a visit", "caption": "" },
+    "variants": { "layout": "beside" }
+  },
+  "beside-rtl": {
+    "lang": "ar",
+    "props": {
+      "url": "https://example.com/booking",
+      "title": "موعد لزيارة الاستوديو",
+      "caption": "يمكنكم الدخول من الباب الأخضر بجانب المكتبة.",
+      "captionAlign": "end"
+    },
+    "variants": { "layout": "beside", "tone": "card" }
+  }
+}
