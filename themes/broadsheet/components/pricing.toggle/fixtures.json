@@ -44,6 +44,11 @@
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -81,6 +86,11 @@
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -118,6 +128,11 @@
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -155,6 +170,11 @@
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
 					}
 				}
 			]
@@ -198,6 +218,11 @@
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
 					}
 				}
 			]
@@ -245,6 +270,11 @@
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -277,6 +307,11 @@
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
 					}
 				}
 			]
@@ -336,6 +371,11 @@
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -373,6 +413,11 @@
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -410,6 +455,11 @@
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -447,6 +497,11 @@
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
 					}
 				}
 			]
@@ -475,18 +530,8 @@
 			},
 			"plan": {
 				"base": {
-					"paddingBlockStart": {
-						"token": "space.2xl"
-					},
-					"paddingBlockEnd": {
-						"token": "space.xl"
-					},
-					"paddingInlineStart": {
-						"token": "space.2xl"
-					},
-					"paddingInlineEnd": {
-						"token": "space.xl"
-					}
+					"var:innerHeight": 2,
+					"var:innerSides": 2
 				}
 			},
 			"switch": {
@@ -525,18 +570,8 @@
 		"overrides": {
 			"plan": {
 				"base": {
-					"paddingBlockStart": {
-						"token": "space.md"
-					},
-					"paddingBlockEnd": {
-						"token": "space.md"
-					},
-					"paddingInlineStart": {
-						"token": "space.md"
-					},
-					"paddingInlineEnd": {
-						"token": "space.md"
-					}
+					"var:innerHeight": 1,
+					"var:innerSides": 1
 				}
 			},
 			"switch": {
@@ -555,6 +590,3245 @@
 					}
 				}
 			}
+		}
+	},
+	"four-plans": {
+		"props": {
+			"plans": [
+				{
+					"id": "plan-1",
+					"name": "Online",
+					"description": "The new issue on the day it is published, and every essay before it.",
+					"badge": "",
+					"monthlyPrice": "$6",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$60",
+					"annualNote": "a year, paid in one instalment",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The new issue online on publication day"
+									}
+								],
+								[
+									{
+										"text": "All fourteen issues in the archive"
+									}
+								],
+								[
+									{
+										"text": "Save essays to read later"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Subscribe online",
+					"actionLink": {
+						"type": "email",
+						"target": "subscriptions@example.com"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "plan-2",
+					"name": "Print and online",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"badge": "Recommended",
+					"monthlyPrice": "$8",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$80",
+					"annualNote": "a year, billed once, refunded for any issue not yet posted",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Four printed issues a year"
+									}
+								],
+								[
+									{
+										"text": "Everything in Online"
+									}
+								],
+								[
+									{
+										"text": "Four evenings with the writers"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Subscribe in print",
+					"actionLink": {
+						"type": "email",
+						"target": "subscriptions@example.com"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "plan-3",
+					"name": "Supporter",
+					"description": "Print and online, and each issue sent to a public library of your choosing.",
+					"badge": "",
+					"monthlyPrice": "$20",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$200",
+					"annualNote": "a year, billed once, refunded for any issue not yet posted",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Print and online"
+									}
+								],
+								[
+									{
+										"text": "A library copy of each issue"
+									}
+								],
+								[
+									{
+										"text": "Your name in the spring issue, if you wish"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Become a supporter",
+					"actionLink": {
+						"type": "email",
+						"target": "subscriptions@example.com"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "plan-4",
+					"name": "Library",
+					"description": "The new issue on the day it is published, and every essay before it.",
+					"badge": "",
+					"monthlyPrice": "$6",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$60",
+					"annualNote": "a year, paid in one instalment",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The new issue online on publication day"
+									}
+								],
+								[
+									{
+										"text": "All fourteen issues in the archive"
+									}
+								],
+								[
+									{
+										"text": "Save essays to read later"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about Library",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/ask"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"note": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "US postage is included. For delivery to another country, ask the subscriptions desk for a quote before you order."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "columns"
+		}
+	},
+	"four-frames": {
+		"props": {
+			"plans": [
+				{
+					"id": "plan-1",
+					"name": "Online",
+					"description": "The new issue on the day it is published, and every essay before it.",
+					"badge": "",
+					"monthlyPrice": "$6",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$60",
+					"annualNote": "a year, paid in one instalment",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The new issue online on publication day"
+									}
+								],
+								[
+									{
+										"text": "All fourteen issues in the archive"
+									}
+								],
+								[
+									{
+										"text": "Save essays to read later"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Subscribe online",
+					"actionLink": {
+						"type": "email",
+						"target": "subscriptions@example.com"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "plan-2",
+					"name": "Print and online",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"badge": "Recommended",
+					"monthlyPrice": "$8",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$80",
+					"annualNote": "a year, billed once, refunded for any issue not yet posted",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Four printed issues a year"
+									}
+								],
+								[
+									{
+										"text": "Everything in Online"
+									}
+								],
+								[
+									{
+										"text": "Four evenings with the writers"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Subscribe in print",
+					"actionLink": {
+						"type": "email",
+						"target": "subscriptions@example.com"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "plan-3",
+					"name": "Supporter",
+					"description": "Print and online, and each issue sent to a public library of your choosing.",
+					"badge": "",
+					"monthlyPrice": "$20",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$200",
+					"annualNote": "a year, billed once, refunded for any issue not yet posted",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Print and online"
+									}
+								],
+								[
+									{
+										"text": "A library copy of each issue"
+									}
+								],
+								[
+									{
+										"text": "Your name in the spring issue, if you wish"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Become a supporter",
+					"actionLink": {
+						"type": "email",
+						"target": "subscriptions@example.com"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "plan-4",
+					"name": "Library",
+					"description": "The new issue on the day it is published, and every essay before it.",
+					"badge": "",
+					"monthlyPrice": "$6",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$60",
+					"annualNote": "a year, paid in one instalment",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The new issue online on publication day"
+									}
+								],
+								[
+									{
+										"text": "All fourteen issues in the archive"
+									}
+								],
+								[
+									{
+										"text": "Save essays to read later"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about Library",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/ask"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"note": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "US postage is included. For delivery to another country, ask the subscriptions desk for a quote before you order."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "boxes"
+		}
+	},
+	"five-plans": {
+		"props": {
+			"plans": [
+				{
+					"id": "plan-1",
+					"name": "Online",
+					"description": "The new issue on the day it is published, and every essay before it.",
+					"badge": "",
+					"monthlyPrice": "$6",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$60",
+					"annualNote": "a year, paid in one instalment",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The new issue online on publication day"
+									}
+								],
+								[
+									{
+										"text": "All fourteen issues in the archive"
+									}
+								],
+								[
+									{
+										"text": "Save essays to read later"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Subscribe online",
+					"actionLink": {
+						"type": "email",
+						"target": "subscriptions@example.com"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "plan-2",
+					"name": "Print and online",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"badge": "Recommended",
+					"monthlyPrice": "$8",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$80",
+					"annualNote": "a year, billed once, refunded for any issue not yet posted",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Four printed issues a year"
+									}
+								],
+								[
+									{
+										"text": "Everything in Online"
+									}
+								],
+								[
+									{
+										"text": "Four evenings with the writers"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Subscribe in print",
+					"actionLink": {
+						"type": "email",
+						"target": "subscriptions@example.com"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "plan-3",
+					"name": "Supporter",
+					"description": "Print and online, and each issue sent to a public library of your choosing.",
+					"badge": "",
+					"monthlyPrice": "$20",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$200",
+					"annualNote": "a year, billed once, refunded for any issue not yet posted",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Print and online"
+									}
+								],
+								[
+									{
+										"text": "A library copy of each issue"
+									}
+								],
+								[
+									{
+										"text": "Your name in the spring issue, if you wish"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Become a supporter",
+					"actionLink": {
+						"type": "email",
+						"target": "subscriptions@example.com"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "plan-4",
+					"name": "Library",
+					"description": "The new issue on the day it is published, and every essay before it.",
+					"badge": "",
+					"monthlyPrice": "$6",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$60",
+					"annualNote": "a year, paid in one instalment",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The new issue online on publication day"
+									}
+								],
+								[
+									{
+										"text": "All fourteen issues in the archive"
+									}
+								],
+								[
+									{
+										"text": "Save essays to read later"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about Library",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/ask"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "plan-5",
+					"name": "Student",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"badge": "",
+					"monthlyPrice": "$8",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$80",
+					"annualNote": "a year, billed once, refunded for any issue not yet posted",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Four printed issues a year"
+									}
+								],
+								[
+									{
+										"text": "Everything in Online"
+									}
+								],
+								[
+									{
+										"text": "Four evenings with the writers"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about Student",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/ask"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"note": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "US postage is included. For delivery to another country, ask the subscriptions desk for a quote before you order."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "columns"
+		}
+	},
+	"maximum": {
+		"props": {
+			"plans": [
+				{
+					"id": "plan-1",
+					"name": "Online",
+					"description": "The new issue on the day it is published, and every essay before it.",
+					"badge": "",
+					"monthlyPrice": "$6",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$60",
+					"annualNote": "a year, paid in one instalment",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The new issue online on publication day"
+									}
+								],
+								[
+									{
+										"text": "All fourteen issues in the archive"
+									}
+								],
+								[
+									{
+										"text": "Save essays to read later"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Subscribe online",
+					"actionLink": {
+						"type": "email",
+						"target": "subscriptions@example.com"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "plan-2",
+					"name": "Print and online",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"badge": "Recommended",
+					"monthlyPrice": "$8",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$80",
+					"annualNote": "a year, billed once, refunded for any issue not yet posted",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Four printed issues a year"
+									}
+								],
+								[
+									{
+										"text": "Everything in Online"
+									}
+								],
+								[
+									{
+										"text": "Four evenings with the writers"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Subscribe in print",
+					"actionLink": {
+						"type": "email",
+						"target": "subscriptions@example.com"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "plan-3",
+					"name": "Supporter",
+					"description": "Print and online, and each issue sent to a public library of your choosing.",
+					"badge": "",
+					"monthlyPrice": "$20",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$200",
+					"annualNote": "a year, billed once, refunded for any issue not yet posted",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Print and online"
+									}
+								],
+								[
+									{
+										"text": "A library copy of each issue"
+									}
+								],
+								[
+									{
+										"text": "Your name in the spring issue, if you wish"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Become a supporter",
+					"actionLink": {
+						"type": "email",
+						"target": "subscriptions@example.com"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "plan-4",
+					"name": "Library",
+					"description": "The new issue on the day it is published, and every essay before it.",
+					"badge": "",
+					"monthlyPrice": "$6",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$60",
+					"annualNote": "a year, paid in one instalment",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The new issue online on publication day"
+									}
+								],
+								[
+									{
+										"text": "All fourteen issues in the archive"
+									}
+								],
+								[
+									{
+										"text": "Save essays to read later"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about Library",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/ask"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "plan-5",
+					"name": "Student",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"badge": "",
+					"monthlyPrice": "$8",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$80",
+					"annualNote": "a year, billed once, refunded for any issue not yet posted",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Four printed issues a year"
+									}
+								],
+								[
+									{
+										"text": "Everything in Online"
+									}
+								],
+								[
+									{
+										"text": "Four evenings with the writers"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about Student",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/ask"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "plan-6",
+					"name": "International",
+					"description": "Print and online, and each issue sent to a public library of your choosing.",
+					"badge": "",
+					"monthlyPrice": "$20",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$200",
+					"annualNote": "a year, billed once, refunded for any issue not yet posted",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Print and online"
+									}
+								],
+								[
+									{
+										"text": "A library copy of each issue"
+									}
+								],
+								[
+									{
+										"text": "Your name in the spring issue, if you wish"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about International",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/ask"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"note": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "US postage is included. For delivery to another country, ask the subscriptions desk for a quote before you order."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "boxes"
+		}
+	},
+	"maximum-columns": {
+		"props": {
+			"plans": [
+				{
+					"id": "plan-1",
+					"name": "Online",
+					"description": "The new issue on the day it is published, and every essay before it.",
+					"badge": "",
+					"monthlyPrice": "$6",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$60",
+					"annualNote": "a year, paid in one instalment",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The new issue online on publication day"
+									}
+								],
+								[
+									{
+										"text": "All fourteen issues in the archive"
+									}
+								],
+								[
+									{
+										"text": "Save essays to read later"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Subscribe online",
+					"actionLink": {
+						"type": "email",
+						"target": "subscriptions@example.com"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "plan-2",
+					"name": "Print and online",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"badge": "Recommended",
+					"monthlyPrice": "$8",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$80",
+					"annualNote": "a year, billed once, refunded for any issue not yet posted",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Four printed issues a year"
+									}
+								],
+								[
+									{
+										"text": "Everything in Online"
+									}
+								],
+								[
+									{
+										"text": "Four evenings with the writers"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Subscribe in print",
+					"actionLink": {
+						"type": "email",
+						"target": "subscriptions@example.com"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "plan-3",
+					"name": "Supporter",
+					"description": "Print and online, and each issue sent to a public library of your choosing.",
+					"badge": "",
+					"monthlyPrice": "$20",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$200",
+					"annualNote": "a year, billed once, refunded for any issue not yet posted",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Print and online"
+									}
+								],
+								[
+									{
+										"text": "A library copy of each issue"
+									}
+								],
+								[
+									{
+										"text": "Your name in the spring issue, if you wish"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Become a supporter",
+					"actionLink": {
+						"type": "email",
+						"target": "subscriptions@example.com"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "plan-4",
+					"name": "Library",
+					"description": "The new issue on the day it is published, and every essay before it.",
+					"badge": "",
+					"monthlyPrice": "$6",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$60",
+					"annualNote": "a year, paid in one instalment",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The new issue online on publication day"
+									}
+								],
+								[
+									{
+										"text": "All fourteen issues in the archive"
+									}
+								],
+								[
+									{
+										"text": "Save essays to read later"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about Library",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/ask"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "plan-5",
+					"name": "Student",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"badge": "",
+					"monthlyPrice": "$8",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$80",
+					"annualNote": "a year, billed once, refunded for any issue not yet posted",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Four printed issues a year"
+									}
+								],
+								[
+									{
+										"text": "Everything in Online"
+									}
+								],
+								[
+									{
+										"text": "Four evenings with the writers"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about Student",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/ask"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "plan-6",
+					"name": "International",
+					"description": "Print and online, and each issue sent to a public library of your choosing.",
+					"badge": "",
+					"monthlyPrice": "$20",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$200",
+					"annualNote": "a year, billed once, refunded for any issue not yet posted",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Print and online"
+									}
+								],
+								[
+									{
+										"text": "A library copy of each issue"
+									}
+								],
+								[
+									{
+										"text": "Your name in the spring issue, if you wish"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about International",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/ask"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"note": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "US postage is included. For delivery to another country, ask the subscriptions desk for a quote before you order."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "columns"
+		}
+	},
+	"mixed-blanks": {
+		"props": {
+			"plans": [
+				{
+					"name": "",
+					"description": "",
+					"badge": "",
+					"monthlyPrice": "",
+					"monthlyNote": "",
+					"annualPrice": "",
+					"annualNote": "",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "plan-1"
+				},
+				{
+					"id": "plan-2",
+					"name": "Online",
+					"description": "The new issue on the day it is published, and every essay before it.",
+					"badge": "",
+					"monthlyPrice": "$6",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$60",
+					"annualNote": "a year, paid in one instalment",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The new issue online on publication day"
+									}
+								],
+								[
+									{
+										"text": "All fourteen issues in the archive"
+									}
+								],
+								[
+									{
+										"text": "Save essays to read later"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Subscribe online",
+					"actionLink": {
+						"type": "email",
+						"target": "subscriptions@example.com"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "",
+					"description": "",
+					"badge": "",
+					"monthlyPrice": "",
+					"monthlyNote": "",
+					"annualPrice": "",
+					"annualNote": "",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "plan-3"
+				},
+				{
+					"id": "plan-4",
+					"name": "Print and online",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"badge": "Recommended",
+					"monthlyPrice": "$8",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$80",
+					"annualNote": "a year, billed once, refunded for any issue not yet posted",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Four printed issues a year"
+									}
+								],
+								[
+									{
+										"text": "Everything in Online"
+									}
+								],
+								[
+									{
+										"text": "Four evenings with the writers"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Subscribe in print",
+					"actionLink": {
+						"type": "email",
+						"target": "subscriptions@example.com"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "plan-5",
+					"name": "Supporter",
+					"description": "Print and online, and each issue sent to a public library of your choosing.",
+					"badge": "",
+					"monthlyPrice": "$20",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$200",
+					"annualNote": "a year, billed once, refunded for any issue not yet posted",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Print and online"
+									}
+								],
+								[
+									{
+										"text": "A library copy of each issue"
+									}
+								],
+								[
+									{
+										"text": "Your name in the spring issue, if you wish"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Become a supporter",
+					"actionLink": {
+						"type": "email",
+						"target": "subscriptions@example.com"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"name": "",
+					"description": "",
+					"badge": "",
+					"monthlyPrice": "",
+					"monthlyNote": "",
+					"annualPrice": "",
+					"annualNote": "",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "plan-6"
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "columns"
+		}
+	},
+	"no-offers": {
+		"props": {
+			"plans": [
+				{
+					"name": "",
+					"description": "",
+					"badge": "",
+					"monthlyPrice": "",
+					"monthlyNote": "",
+					"annualPrice": "",
+					"annualNote": "",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "plan-1"
+				},
+				{
+					"name": "",
+					"description": "",
+					"badge": "",
+					"monthlyPrice": "",
+					"monthlyNote": "",
+					"annualPrice": "",
+					"annualNote": "",
+					"features": [],
+					"actionLabel": "Not connected",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "plan-2"
+				}
+			],
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "columns"
+		}
+	},
+	"unlinked": {
+		"props": {
+			"plans": [
+				{
+					"id": "plan-1",
+					"name": "Print and online",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"badge": "Recommended",
+					"monthlyPrice": "$8",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$80",
+					"annualNote": "a year, billed once, refunded for any issue not yet posted",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Four printed issues a year"
+									}
+								],
+								[
+									{
+										"text": "Everything in Online"
+									}
+								],
+								[
+									{
+										"text": "Four evenings with the writers"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Subscribe in print",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "plan-2",
+					"name": "Online",
+					"description": "The new issue on the day it is published, and every essay before it.",
+					"badge": "",
+					"monthlyPrice": "$6",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$60",
+					"annualNote": "a year, paid in one instalment",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The new issue online on publication day"
+									}
+								],
+								[
+									{
+										"text": "All fourteen issues in the archive"
+									}
+								],
+								[
+									{
+										"text": "Save essays to read later"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Subscribe online",
+					"actionLink": {
+						"type": "email",
+						"target": "subscriptions@example.com"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "boxes"
+		}
+	},
+	"no-price": {
+		"props": {
+			"plans": [
+				{
+					"name": "Library",
+					"description": "We quote for the whole branch. Send us the number of readers you need to cover.",
+					"badge": "",
+					"monthlyPrice": "",
+					"monthlyNote": "",
+					"annualPrice": "",
+					"annualNote": "",
+					"features": [],
+					"actionLabel": "Request a quote",
+					"actionLink": {
+						"type": "email",
+						"target": "desk@example.com"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "plan-1"
+				},
+				{
+					"id": "plan-2",
+					"name": "Print and online",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"badge": "Recommended",
+					"monthlyPrice": "$8",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$80",
+					"annualNote": "a year, billed once, refunded for any issue not yet posted",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Four printed issues a year"
+									}
+								],
+								[
+									{
+										"text": "Everything in Online"
+									}
+								],
+								[
+									{
+										"text": "Four evenings with the writers"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Subscribe in print",
+					"actionLink": {
+						"type": "email",
+						"target": "subscriptions@example.com"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "boxes"
+		}
+	},
+	"double-badge": {
+		"props": {
+			"plans": [
+				{
+					"id": "plan-1",
+					"name": "Online",
+					"description": "The new issue on the day it is published, and every essay before it.",
+					"badge": "New",
+					"monthlyPrice": "$6",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$60",
+					"annualNote": "a year, paid in one instalment",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The new issue online on publication day"
+									}
+								],
+								[
+									{
+										"text": "All fourteen issues in the archive"
+									}
+								],
+								[
+									{
+										"text": "Save essays to read later"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Subscribe online",
+					"actionLink": {
+						"type": "email",
+						"target": "subscriptions@example.com"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "plan-2",
+					"name": "Print and online",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"badge": "Recommended",
+					"monthlyPrice": "$8",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$80",
+					"annualNote": "a year, billed once, refunded for any issue not yet posted",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Four printed issues a year"
+									}
+								],
+								[
+									{
+										"text": "Everything in Online"
+									}
+								],
+								[
+									{
+										"text": "Four evenings with the writers"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Subscribe in print",
+					"actionLink": {
+						"type": "email",
+						"target": "subscriptions@example.com"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "plan-3",
+					"name": "Supporter",
+					"description": "Print and online, and each issue sent to a public library of your choosing.",
+					"badge": "",
+					"monthlyPrice": "$20",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$200",
+					"annualNote": "a year, billed once, refunded for any issue not yet posted",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Print and online"
+									}
+								],
+								[
+									{
+										"text": "A library copy of each issue"
+									}
+								],
+								[
+									{
+										"text": "Your name in the spring issue, if you wish"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Become a supporter",
+					"actionLink": {
+						"type": "email",
+						"target": "subscriptions@example.com"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "columns"
+		}
+	},
+	"expanded-badge": {
+		"props": {
+			"plans": [
+				{
+					"id": "plan-1",
+					"name": "The weekend reading group and its guests",
+					"description": "Bring as many as six friends to the advance reading and take home a signed copy for each of them.",
+					"badge": "The best value for a household of four or more",
+					"monthlyPrice": "$6",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$60",
+					"annualNote": "a year, paid in one instalment",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The new issue online on publication day"
+									}
+								],
+								[
+									{
+										"text": "All fourteen issues in the archive"
+									}
+								],
+								[
+									{
+										"text": "Save essays to read later"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join the weekend group and register your guests",
+					"actionLink": {
+						"type": "email",
+						"target": "subscriptions@example.com"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "plan-2",
+					"name": "Supporter",
+					"description": "Print and online, and each issue sent to a public library of your choosing.",
+					"badge": "",
+					"monthlyPrice": "$20",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$200",
+					"annualNote": "a year, billed once, refunded for any issue not yet posted",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Print and online"
+									}
+								],
+								[
+									{
+										"text": "A library copy of each issue"
+									}
+								],
+								[
+									{
+										"text": "Your name in the spring issue, if you wish"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Become a supporter",
+					"actionLink": {
+						"type": "email",
+						"target": "subscriptions@example.com"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "plan-3",
+					"name": "Library",
+					"description": "The new issue on the day it is published, and every essay before it.",
+					"badge": "",
+					"monthlyPrice": "$6",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$60",
+					"annualNote": "a year, paid in one instalment",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The new issue online on publication day"
+									}
+								],
+								[
+									{
+										"text": "All fourteen issues in the archive"
+									}
+								],
+								[
+									{
+										"text": "Save essays to read later"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about Library",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/ask"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "boxes"
+		}
+	},
+	"unbroken": {
+		"props": {
+			"plans": [
+				{
+					"id": "plan-1",
+					"name": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+					"description": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+					"badge": "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+					"monthlyPrice": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+					"monthlyNote": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+					"annualPrice": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+					"annualNote": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The new issue online on publication day"
+									}
+								],
+								[
+									{
+										"text": "All fourteen issues in the archive"
+									}
+								],
+								[
+									{
+										"text": "Save essays to read later"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+					"actionLink": {
+						"type": "email",
+						"target": "subscriptions@example.com"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "plan-2",
+					"name": "Supporter",
+					"description": "Print and online, and each issue sent to a public library of your choosing.",
+					"badge": "",
+					"monthlyPrice": "$20",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$200",
+					"annualNote": "a year, billed once, refunded for any issue not yet posted",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Print and online"
+									}
+								],
+								[
+									{
+										"text": "A library copy of each issue"
+									}
+								],
+								[
+									{
+										"text": "Your name in the spring issue, if you wish"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Become a supporter",
+					"actionLink": {
+						"type": "email",
+						"target": "subscriptions@example.com"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"eyebrow": "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+			"heading": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+			"lead": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "boxes"
+		}
+	},
+	"arabic": {
+		"props": {
+			"plans": [
+				{
+					"name": "الطبعة الورقية",
+					"description": "أربع نسخ في السنة تصل إلى منزلك.",
+					"badge": "اختيار القراء",
+					"monthlyPrice": "١٢٠ د.إ.",
+					"monthlyNote": "كل شهر",
+					"annualPrice": "١٢٠٠ د.إ.",
+					"annualNote": "سنويًا",
+					"features": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "يشمل الأرشيف الرقمي."
+								}
+							]
+						}
+					],
+					"actionLabel": "اشترك الآن",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/order"
+					},
+					"annualActionLabel": "ادفع لسنة",
+					"annualActionLink": {
+						"type": "url",
+						"target": "https://example.com/order-annual"
+					},
+					"id": "plan-1"
+				},
+				{
+					"name": "النسخة الرقمية",
+					"description": "أربع نسخ في السنة تصل إلى منزلك.",
+					"badge": "",
+					"monthlyPrice": "١٢٠ د.إ.",
+					"monthlyNote": "كل شهر",
+					"annualPrice": "١٢٠٠ د.إ.",
+					"annualNote": "سنويًا",
+					"features": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "يشمل الأرشيف الرقمي."
+								}
+							]
+						}
+					],
+					"actionLabel": "اشترك الآن",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/order"
+					},
+					"annualActionLabel": "ادفع لسنة",
+					"annualActionLink": {
+						"type": "url",
+						"target": "https://example.com/order-annual"
+					},
+					"id": "plan-2"
+				}
+			],
+			"eyebrow": "أرشيف",
+			"heading": "رسائل من المدينة",
+			"lead": "ثلاثة تقارير من العدد الأخير.",
+			"monthlyLabel": "شهريًا",
+			"annualLabel": "سنويًا",
+			"switchLabel": "مدة الاشتراك"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "boxes"
+		},
+		"lang": "ar"
+	},
+	"japanese": {
+		"props": {
+			"plans": [
+				{
+					"name": "紙の雑誌",
+					"description": "毎年、四冊の本をご自宅にお届けします。",
+					"badge": "おすすめ",
+					"monthlyPrice": "¥1,000",
+					"monthlyNote": "月額",
+					"annualPrice": "¥10,000",
+					"annualNote": "年額",
+					"features": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "すべてのバックナンバーが読めます。"
+								}
+							]
+						}
+					],
+					"actionLabel": "購読する",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/order"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "plan-1"
+				}
+			],
+			"eyebrow": "特集",
+			"heading": "夜の街を歩く",
+			"lead": "冬号より",
+			"monthlyLabel": "月額",
+			"annualLabel": "年額",
+			"switchLabel": "購読期間"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "columns"
+		},
+		"lang": "ja"
+	},
+	"note-only": {
+		"props": {
+			"plans": [],
+			"note": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "US postage is included. For delivery to another country, ask the subscriptions desk for a quote before you order."
+						}
+					]
+				}
+			],
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "columns"
+		}
+	},
+	"annual": {
+		"props": {
+			"plans": [
+				{
+					"id": "plan-1",
+					"name": "Online",
+					"description": "The new issue on the day it is published, and every essay before it.",
+					"badge": "",
+					"monthlyPrice": "$6",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$60",
+					"annualNote": "a year, paid in one instalment",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The new issue online on publication day"
+									}
+								],
+								[
+									{
+										"text": "All fourteen issues in the archive"
+									}
+								],
+								[
+									{
+										"text": "Save essays to read later"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Pay monthly",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/monthly-0"
+					},
+					"annualActionLabel": "Pay for a year",
+					"annualActionLink": {
+						"type": "url",
+						"target": "https://example.com/annual-0"
+					}
+				},
+				{
+					"id": "plan-2",
+					"name": "Print and online",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"badge": "Recommended",
+					"monthlyPrice": "$8",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$80",
+					"annualNote": "a year, billed once, refunded for any issue not yet posted",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Four printed issues a year"
+									}
+								],
+								[
+									{
+										"text": "Everything in Online"
+									}
+								],
+								[
+									{
+										"text": "Four evenings with the writers"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Pay monthly",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/monthly-1"
+					},
+					"annualActionLabel": "Pay for a year",
+					"annualActionLink": {
+						"type": "url",
+						"target": "https://example.com/annual-1"
+					}
+				},
+				{
+					"id": "plan-3",
+					"name": "Supporter",
+					"description": "Print and online, and each issue sent to a public library of your choosing.",
+					"badge": "",
+					"monthlyPrice": "$20",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$200",
+					"annualNote": "a year, billed once, refunded for any issue not yet posted",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Print and online"
+									}
+								],
+								[
+									{
+										"text": "A library copy of each issue"
+									}
+								],
+								[
+									{
+										"text": "Your name in the spring issue, if you wish"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Pay monthly",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/monthly-2"
+					},
+					"annualActionLabel": "Pay for a year",
+					"annualActionLink": {
+						"type": "url",
+						"target": "https://example.com/annual-2"
+					}
+				}
+			],
+			"startPeriod": "annual",
+			"note": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "US postage is included. For delivery to another country, ask the subscriptions desk for a quote before you order."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "boxes"
+		}
+	},
+	"two-checkouts": {
+		"props": {
+			"plans": [
+				{
+					"id": "plan-1",
+					"name": "Online",
+					"description": "The new issue on the day it is published, and every essay before it.",
+					"badge": "",
+					"monthlyPrice": "$6",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$60",
+					"annualNote": "a year, paid in one instalment",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The new issue online on publication day"
+									}
+								],
+								[
+									{
+										"text": "All fourteen issues in the archive"
+									}
+								],
+								[
+									{
+										"text": "Save essays to read later"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Pay monthly",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/monthly-0"
+					},
+					"annualActionLabel": "Pay for a year",
+					"annualActionLink": {
+						"type": "url",
+						"target": "https://example.com/annual-0"
+					}
+				},
+				{
+					"id": "plan-2",
+					"name": "Print and online",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"badge": "Recommended",
+					"monthlyPrice": "$8",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$80",
+					"annualNote": "a year, billed once, refunded for any issue not yet posted",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Four printed issues a year"
+									}
+								],
+								[
+									{
+										"text": "Everything in Online"
+									}
+								],
+								[
+									{
+										"text": "Four evenings with the writers"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Pay monthly",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/monthly-1"
+					},
+					"annualActionLabel": "Pay for a year",
+					"annualActionLink": {
+						"type": "url",
+						"target": "https://example.com/annual-1"
+					}
+				},
+				{
+					"id": "plan-3",
+					"name": "Supporter",
+					"description": "Print and online, and each issue sent to a public library of your choosing.",
+					"badge": "",
+					"monthlyPrice": "$20",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$200",
+					"annualNote": "a year, billed once, refunded for any issue not yet posted",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Print and online"
+									}
+								],
+								[
+									{
+										"text": "A library copy of each issue"
+									}
+								],
+								[
+									{
+										"text": "Your name in the spring issue, if you wish"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Pay monthly",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/monthly-2"
+					},
+					"annualActionLabel": "Pay for a year",
+					"annualActionLink": {
+						"type": "url",
+						"target": "https://example.com/annual-2"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "columns"
+		}
+	},
+	"mixed-periods": {
+		"props": {
+			"plans": [
+				{
+					"id": "plan-1",
+					"name": "Online",
+					"description": "The new issue on the day it is published, and every essay before it.",
+					"badge": "",
+					"monthlyPrice": "$6",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "",
+					"annualNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The new issue online on publication day"
+									}
+								],
+								[
+									{
+										"text": "All fourteen issues in the archive"
+									}
+								],
+								[
+									{
+										"text": "Save essays to read later"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Pay monthly",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/monthly-0"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "plan-2",
+					"name": "Supporter",
+					"description": "Print and online, and each issue sent to a public library of your choosing.",
+					"badge": "",
+					"monthlyPrice": "$20",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$200",
+					"annualNote": "a year, billed once, refunded for any issue not yet posted",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Print and online"
+									}
+								],
+								[
+									{
+										"text": "A library copy of each issue"
+									}
+								],
+								[
+									{
+										"text": "Your name in the spring issue, if you wish"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Pay monthly",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/monthly-2"
+					},
+					"annualActionLabel": "Pay for a year",
+					"annualActionLink": {
+						"type": "url",
+						"target": "https://example.com/annual-2"
+					}
+				},
+				{
+					"id": "plan-3",
+					"name": "Print and online",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"badge": "Recommended",
+					"monthlyPrice": "",
+					"monthlyNote": "",
+					"annualPrice": "$80",
+					"annualNote": "a year, billed once, refunded for any issue not yet posted",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Four printed issues a year"
+									}
+								],
+								[
+									{
+										"text": "Everything in Online"
+									}
+								],
+								[
+									{
+										"text": "Four evenings with the writers"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Pay monthly",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/monthly-1"
+					},
+					"annualActionLabel": "Pay for a year",
+					"annualActionLink": {
+						"type": "url",
+						"target": "https://example.com/annual-1"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "boxes"
+		}
+	},
+	"annual-only": {
+		"props": {
+			"plans": [
+				{
+					"id": "plan-1",
+					"name": "Print and online",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"badge": "Recommended",
+					"monthlyPrice": "",
+					"monthlyNote": "",
+					"annualPrice": "$80",
+					"annualNote": "a year, billed once, refunded for any issue not yet posted",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Four printed issues a year"
+									}
+								],
+								[
+									{
+										"text": "Everything in Online"
+									}
+								],
+								[
+									{
+										"text": "Four evenings with the writers"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Pay monthly",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/monthly-1"
+					},
+					"annualActionLabel": "Pay for a year",
+					"annualActionLink": {
+						"type": "url",
+						"target": "https://example.com/annual-1"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "columns"
+		}
+	},
+	"monthly-only": {
+		"props": {
+			"plans": [
+				{
+					"id": "plan-1",
+					"name": "Online",
+					"description": "The new issue on the day it is published, and every essay before it.",
+					"badge": "",
+					"monthlyPrice": "$6",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "",
+					"annualNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The new issue online on publication day"
+									}
+								],
+								[
+									{
+										"text": "All fourteen issues in the archive"
+									}
+								],
+								[
+									{
+										"text": "Save essays to read later"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Pay monthly",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/monthly-0"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"startPeriod": "annual"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "columns"
+		}
+	},
+	"no-switch": {
+		"props": {
+			"plans": [
+				{
+					"id": "plan-1",
+					"name": "Online",
+					"description": "The new issue on the day it is published, and every essay before it.",
+					"badge": "",
+					"monthlyPrice": "$6",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "",
+					"annualNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The new issue online on publication day"
+									}
+								],
+								[
+									{
+										"text": "All fourteen issues in the archive"
+									}
+								],
+								[
+									{
+										"text": "Save essays to read later"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Pay monthly",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/monthly-0"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "plan-2",
+					"name": "Print and online",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"badge": "Recommended",
+					"monthlyPrice": "",
+					"monthlyNote": "",
+					"annualPrice": "$80",
+					"annualNote": "a year, billed once, refunded for any issue not yet posted",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Four printed issues a year"
+									}
+								],
+								[
+									{
+										"text": "Everything in Online"
+									}
+								],
+								[
+									{
+										"text": "Four evenings with the writers"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Pay monthly",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/monthly-1"
+					},
+					"annualActionLabel": "Pay for a year",
+					"annualActionLink": {
+						"type": "url",
+						"target": "https://example.com/annual-1"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "columns"
+		}
+	},
+	"no-action": {
+		"props": {
+			"plans": [
+				{
+					"id": "plan-1",
+					"name": "Online",
+					"description": "The new issue on the day it is published, and every essay before it.",
+					"badge": "",
+					"monthlyPrice": "$6",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$60",
+					"annualNote": "a year, paid in one instalment",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The new issue online on publication day"
+									}
+								],
+								[
+									{
+										"text": "All fourteen issues in the archive"
+									}
+								],
+								[
+									{
+										"text": "Save essays to read later"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Pay monthly",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/monthly-0"
+					},
+					"annualActionLabel": "Pay for a year",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "plan-2",
+					"name": "Print and online",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"badge": "Recommended",
+					"monthlyPrice": "$8",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$80",
+					"annualNote": "a year, billed once, refunded for any issue not yet posted",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Four printed issues a year"
+									}
+								],
+								[
+									{
+										"text": "Everything in Online"
+									}
+								],
+								[
+									{
+										"text": "Four evenings with the writers"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Pay monthly",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"annualActionLabel": "Pay for a year",
+					"annualActionLink": {
+						"type": "url",
+						"target": "https://example.com/annual-1"
+					}
+				}
+			],
+			"startPeriod": "annual"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "columns"
+		}
+	},
+	"hidden-fallback": {
+		"props": {
+			"plans": [
+				{
+					"id": "plan-1",
+					"name": "Online",
+					"description": "The new issue on the day it is published, and every essay before it.",
+					"badge": "",
+					"monthlyPrice": "$6",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$60",
+					"annualNote": "a year, paid in one instalment",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The new issue online on publication day"
+									}
+								],
+								[
+									{
+										"text": "All fourteen issues in the archive"
+									}
+								],
+								[
+									{
+										"text": "Save essays to read later"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Pay monthly",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/monthly-0"
+					},
+					"annualActionLabel": "Pay for a year",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "plan-2",
+					"name": "Supporter",
+					"description": "Print and online, and each issue sent to a public library of your choosing.",
+					"badge": "",
+					"monthlyPrice": "$20",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$200",
+					"annualNote": "a year, billed once, refunded for any issue not yet posted",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Print and online"
+									}
+								],
+								[
+									{
+										"text": "A library copy of each issue"
+									}
+								],
+								[
+									{
+										"text": "Your name in the spring issue, if you wish"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Pay monthly",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/monthly-2"
+					},
+					"annualActionLabel": "Pay for a year",
+					"annualActionLink": {
+						"type": "url",
+						"target": "https://example.com/annual-2"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "boxes"
+		}
+	},
+	"unbroken-labels": {
+		"props": {
+			"plans": [
+				{
+					"id": "plan-1",
+					"name": "Online",
+					"description": "The new issue on the day it is published, and every essay before it.",
+					"badge": "",
+					"monthlyPrice": "$6",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$60",
+					"annualNote": "a year, paid in one instalment",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The new issue online on publication day"
+									}
+								],
+								[
+									{
+										"text": "All fourteen issues in the archive"
+									}
+								],
+								[
+									{
+										"text": "Save essays to read later"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Pay monthly",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/monthly-0"
+					},
+					"annualActionLabel": "Pay for a year",
+					"annualActionLink": {
+						"type": "url",
+						"target": "https://example.com/annual-0"
+					}
+				}
+			],
+			"monthlyLabel": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+			"annualLabel": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "columns"
+		}
+	},
+	"translated-labels": {
+		"props": {
+			"plans": [
+				{
+					"id": "plan-1",
+					"name": "Online",
+					"description": "The new issue on the day it is published, and every essay before it.",
+					"badge": "",
+					"monthlyPrice": "$6",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$60",
+					"annualNote": "a year, paid in one instalment",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The new issue online on publication day"
+									}
+								],
+								[
+									{
+										"text": "All fourteen issues in the archive"
+									}
+								],
+								[
+									{
+										"text": "Save essays to read later"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Pay monthly",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/monthly-0"
+					},
+					"annualActionLabel": "Pay for a year",
+					"annualActionLink": {
+						"type": "url",
+						"target": "https://example.com/annual-0"
+					}
+				},
+				{
+					"id": "plan-2",
+					"name": "Print and online",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"badge": "Recommended",
+					"monthlyPrice": "$8",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$80",
+					"annualNote": "a year, billed once, refunded for any issue not yet posted",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Four printed issues a year"
+									}
+								],
+								[
+									{
+										"text": "Everything in Online"
+									}
+								],
+								[
+									{
+										"text": "Four evenings with the writers"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Pay monthly",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/monthly-1"
+					},
+					"annualActionLabel": "Pay for a year",
+					"annualActionLink": {
+						"type": "url",
+						"target": "https://example.com/annual-1"
+					}
+				}
+			],
+			"monthlyLabel": "Monatliche Abrechnung",
+			"annualLabel": "Jährliche Abrechnung mit zwei kostenlosen Monaten",
+			"switchLabel": "Zahlungsweise"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "boxes"
+		},
+		"lang": "de"
+	},
+	"blank-labels": {
+		"props": {
+			"plans": [
+				{
+					"id": "plan-1",
+					"name": "Online",
+					"description": "The new issue on the day it is published, and every essay before it.",
+					"badge": "",
+					"monthlyPrice": "$6",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$60",
+					"annualNote": "a year, paid in one instalment",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The new issue online on publication day"
+									}
+								],
+								[
+									{
+										"text": "All fourteen issues in the archive"
+									}
+								],
+								[
+									{
+										"text": "Save essays to read later"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Pay monthly",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/monthly-0"
+					},
+					"annualActionLabel": "Pay for a year",
+					"annualActionLink": {
+						"type": "url",
+						"target": "https://example.com/annual-0"
+					}
+				},
+				{
+					"id": "plan-2",
+					"name": "Print and online",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"badge": "Recommended",
+					"monthlyPrice": "$8",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$80",
+					"annualNote": "a year, billed once, refunded for any issue not yet posted",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Four printed issues a year"
+									}
+								],
+								[
+									{
+										"text": "Everything in Online"
+									}
+								],
+								[
+									{
+										"text": "Four evenings with the writers"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Pay monthly",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/monthly-1"
+					},
+					"annualActionLabel": "Pay for a year",
+					"annualActionLink": {
+						"type": "url",
+						"target": "https://example.com/annual-1"
+					}
+				}
+			],
+			"monthlyLabel": "",
+			"annualLabel": "",
+			"switchLabel": ""
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "columns"
+		}
+	},
+	"missing-yearly-words": {
+		"props": {
+			"plans": [
+				{
+					"id": "plan-1",
+					"name": "Online",
+					"description": "The new issue on the day it is published, and every essay before it.",
+					"badge": "",
+					"monthlyPrice": "$6",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$60",
+					"annualNote": "a year, paid in one instalment",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The new issue online on publication day"
+									}
+								],
+								[
+									{
+										"text": "All fourteen issues in the archive"
+									}
+								],
+								[
+									{
+										"text": "Save essays to read later"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Pay monthly",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/monthly-0"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "url",
+						"target": "https://example.com/annual-0"
+					}
+				},
+				{
+					"id": "plan-2",
+					"name": "Supporter",
+					"description": "Print and online, and each issue sent to a public library of your choosing.",
+					"badge": "",
+					"monthlyPrice": "$20",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$200",
+					"annualNote": "a year, billed once, refunded for any issue not yet posted",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Print and online"
+									}
+								],
+								[
+									{
+										"text": "A library copy of each issue"
+									}
+								],
+								[
+									{
+										"text": "Your name in the spring issue, if you wish"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Pay monthly",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/monthly-2"
+					},
+					"annualActionLabel": "Pay for a year",
+					"annualActionLink": {
+						"type": "url",
+						"target": "https://example.com/annual-2"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "boxes"
 		}
 	}
 }

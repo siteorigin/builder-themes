@@ -296,6 +296,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
           heading: 'Online, in print, or as a gift',
           lead: 'Every subscription includes all fourteen issues online. Prices are in US dollars, with postage in the US included.',
           headingLevel: 'h2',
+          note: [{ type: 'p', spans: [{ text: 'Orders go to the subscriptions desk. We confirm the first issue and postage before we take payment. A gift ends after four issues.' }] }],
           // Each rate is taken by email to the subscriptions desk until the author connects a shop, and says so.
           plans: defaultItems('pricing.plans', 'plans', (plan, i) => ({
             ...(i === 2 ? { description: 'A year of the quarterly for someone else, starting with the issue you choose.' } : {}),

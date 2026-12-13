@@ -141,6 +141,12 @@ export const BROADSHEET_PATTERNS: Pattern[] = [
   pattern({ id: 'by-the-numbers', name: 'By the numbers', description: 'Large figures side by side on a soft band, each with the sentence that explains it.', category: 'social-proof', tags: ['stats', 'numbers', 'figures'] }, (b) => [b.place('stats.row', { eyebrow: '' }, muted)]),
 
   // Subscriptions.
+  pattern({ id: 'annual-rates', name: 'Monthly and annual rates', description: 'Three subscription offers in thin frames, with the annual rates selected and a note on delivery.', category: 'conversion', tags: ['subscription', 'membership', 'pricing', 'monthly', 'annual', 'renewal'] }, (b) => [
+    b.place('pricing.toggle', {
+      startPeriod: 'annual',
+      note: [{ type: 'p', spans: [{ text: 'Write to the subscriptions desk for a delivery quote outside the US.' }] }]
+    }, { variant: { layout: 'boxes' } })
+  ]),
   pattern({ id: 'rates-and-questions', name: 'Rates and questions', description: 'The rates box, then the questions readers ask before subscribing.', category: 'conversion', tags: ['pricing', 'subscribe', 'rates', 'faq'] }, (b) => [
     b.place('pricing.plans', { eyebrow: '' }),
     b.place('faq.list', {}, muted)
