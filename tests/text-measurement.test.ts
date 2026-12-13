@@ -17,51 +17,63 @@ import { componentProject, renderCases } from '../scripts/capture-project';
 interface Glyph {
   top: number;
   bottom: number;
+  left: number;
+  right: number;
   ch: string;
 }
 const measurement = runInNewContext(TEXT_MEASUREMENT) as {
-  groupLines: (glyphs: Glyph[]) => string[];
+  groupLines: (glyphs: Glyph[], rtl?: boolean) => string[];
   lineStats: (counts: number[]) => { medianFullLine: number; longestLine: number } | null;
 };
-/** Glyphs for lines of 16 px text on a 24 px line, each character its own glyph. */
-const glyphs = (lines: string[], lineHeight = 24, first = 0): Glyph[] =>
-  lines.flatMap((line, i) => [...line].map((ch) => ({ top: first + i * lineHeight + 4, bottom: first + i * lineHeight + 20, ch })));
+/** One 8 px wide glyph at x of 16 px text whose box runs from top. */
+const at = (ch: string, x: number, top: number, height = 16): Glyph => ({ top, bottom: top + height, left: x, right: x + 8, ch });
+/** Glyphs for lines of 16 px text on a 24 px line from the left edge (or the right, 800 px across), 8 px each. */
+const glyphs = (lines: string[], { lineHeight = 24, first = 0, x = 0, rtl = false } = {}): Glyph[] =>
+  lines.flatMap((line, i) => [...line].map((ch, j) => at(ch, rtl ? 800 - 8 * (j + 1) : x + 8 * j, first + i * lineHeight + 4)));
 
 describe('lines and their numbers', () => {
   it('groups glyphs into lines by where they sit, trimming the spaces a line ends on and keeping those it holds', () => {
     expect(measurement.groupLines(glyphs(['One two ', 'three four', ' five']))).toEqual(['One two', 'three four', 'five']);
     // Spaces kept by white-space: pre count, one each.
     expect(measurement.groupLines(glyphs(['a    b', 'c']))).toEqual(['a    b', 'c']);
-    // Tight leading: a 16 px face's boxes on a 14 px line overlap the line above a little, not by half.
-    expect(measurement.groupLines(glyphs(['first', 'second', 'third'], 14))).toEqual(['first', 'second', 'third']);
+    // Tight leading: 16 px boxes on a 12 px line overlap the line above, and are lines all the same.
+    expect(measurement.groupLines(glyphs(['first', 'second', 'third'], { lineHeight: 12 }))).toEqual(['first', 'second', 'third']);
+    // Centred lines of one letter each start where the line before did.
+    expect(measurement.groupLines([at('a', 100, 4), at('b', 100, 28), at('c', 100, 52)])).toEqual(['a', 'b', 'c']);
+    // Right to left: each line starts at the right.
+    expect(measurement.groupLines(glyphs(['abc', 'de', 'f'], { rtl: true }), true)).toEqual(['abc', 'de', 'f']);
   });
 
   it('keeps a superscript, a word set large and a drop initial on their own line', () => {
-    // A superscript opens the paragraph, raised above the line it sits on.
-    const sup = [{ top: 0, bottom: 12, ch: '1' }, ...glyphs(['Area', 'next line'])];
-    expect(measurement.groupLines(sup)).toEqual(['1Area', 'next line']);
+    // A superscript opens the paragraph, raised above the line it sits on; another sits mid-line.
+    const opening = [at('1', 0, 0, 12), ...glyphs(['Area'], { x: 8 }), at('2', 40, -2, 12), ...glyphs([' of land'], { x: 48 }), ...glyphs(['next line'], { first: 24 })];
+    expect(measurement.groupLines(opening)).toEqual(['1Area2 of land', 'next line']);
+    // A word twice the size ends a line, its box reaching down past the next line's top.
+    const tall = [...glyphs(['ends on a '], {}), ...[...'WORD'].map((ch, j) => at(ch, 80 + 16 * j, -12, 40)), ...glyphs(['next line', 'last'], { first: 24 })];
+    expect(measurement.groupLines(tall)).toEqual(['ends on a WORD', 'next line', 'last']);
     // A drop initial three lines tall beside the first line, then the first line's rest.
-    const drop = [{ top: 4, bottom: 68, ch: 'O' }, ...glyphs(['nce upon', 'a time', 'there'])];
+    const drop = [at('O', 0, 4, 64), ...glyphs(['nce upon', 'a time', 'there'], { x: 56 })];
     expect(measurement.groupLines(drop)).toEqual(['Once upon', 'a time', 'there']);
     // An opening set large on lines of its own (48 px boxes on a 56 px line), then the body below it.
-    const large = [...'First words'].map((ch) => ({ top: 4, bottom: 52, ch }));
-    const big = [...large, ...[...'set large'].map((ch) => ({ top: 60, bottom: 108, ch })), ...glyphs(['then body', 'text', 'ends'], 24, 112)];
-    expect(measurement.groupLines(big)).toEqual(['First words', 'set large', 'then body', 'text', 'ends']);
+    const large = [...[...'First words'].map((ch, j) => at(ch, 24 * j, 4, 48)), ...[...'set large'].map((ch, j) => at(ch, 24 * j, 60, 48)), ...glyphs(['then body', 'text', 'ends'], { first: 112 })];
+    expect(measurement.groupLines(large)).toEqual(['First words', 'set large', 'then body', 'text', 'ends']);
     // A second column starts higher than the first ends: it is a new line all the same.
-    expect(measurement.groupLines([...glyphs(['left one', 'left two']), ...glyphs(['right one'])])).toEqual(['left one', 'left two', 'right one']);
+    expect(measurement.groupLines([...glyphs(['left one', 'left two']), ...glyphs(['right one'], { x: 400 })])).toEqual(['left one', 'left two', 'right one']);
   });
 
   it('judges three lines or more on the median of every line but the last, and the longest of all', () => {
     expect(measurement.lineStats([60, 70])).toBeNull();
     expect(measurement.lineStats([60, 70, 12])).toEqual({ medianFullLine: 65, longestLine: 70 });
     expect(measurement.lineStats([58, 64, 61, 20])).toEqual({ medianFullLine: 61, longestLine: 64 });
-    expect(measurement.lineStats([40, 42, 80])).toEqual({ medianFullLine: 41, longestLine: 80 });
+    expect(measurement.lineStats([40, 42, 104])).toEqual({ medianFullLine: 41, longestLine: 104 });
   });
 
   it('gives #102’s measures from a face’s width', () => {
     // Newsreader, about 0.40 em a character: 76 characters is 32 em, 60 is 25.3 em.
     expect(measureEm(PROSE_TARGET_CHARS, 0.4)).toBe(32);
     expect(measureEm(LEAD_TARGET_CHARS, 0.4)).toBe(25.3);
+    expect(measureEm(PROSE_TARGET_CHARS, 0.47)).toBe(37.6);
+    expect(measureEm(LEAD_TARGET_CHARS, 0.47)).toBe(29.7);
   });
 });
 
@@ -157,6 +169,13 @@ async function countedByWords(selector = 'p[data-counted]'): Promise<number[][]>
   })`)) as number[][];
 }
 
+/** The numbers a paragraph is judged on, worked out here from a count of its lines. */
+const judged = (lines: number[]) => {
+  const full = lines.slice(0, -1).sort((a, b) => a - b);
+  const m = Math.floor(full.length / 2);
+  return { medianFullLine: full.length % 2 ? full[m] : (full[m - 1] + full[m]) / 2, longestLine: Math.max(...lines) };
+};
+
 describe('in the browser', () => {
   it('counts the characters on each line as laid out, through inline markup, collapsed spaces, soft hyphens and right-to-left text', async (ctx) => {
     if (!page) return ctx.skip();
@@ -184,6 +203,7 @@ describe('in the browser', () => {
     </body></html>`);
     const counted = await countedByWords();
     expect(rows.map((r) => r.lineChars)).toEqual(counted);
+    expect(rows.map((r) => ({ medianFullLine: r.medianFullLine, longestLine: r.longestLine }))).toEqual(counted.map(judged));
     expect(counted[0].length).toBeGreaterThanOrEqual(3);
   });
 
@@ -201,7 +221,7 @@ describe('in the browser', () => {
         <p class="x__lead svelte-a">${long}</p>
         <div class="so-rich svelte-r"><p>${long}</p></div>
         <ul class="x__grid svelte-a"><li class="x__card svelte-a"><h3>One</h3><p class="x__text svelte-a">${long}</p></li><li class="x__card svelte-a"><p class="x__text svelte-a">${long}</p></li></ul>
-        <ul class="x__rows svelte-a" data-measure-role="section-copy"><li class="x__row svelte-a"><p class="svelte-a">${long}</p></li><li class="x__row svelte-a"></li></ul>
+        <ul class="x__rows svelte-a" data-measure-role="section-copy"><li class="x__row svelte-a"><p class="x__lead svelte-a">${long}</p></li><li class="x__row svelte-a"></li></ul>
         <div class="x__turns svelte-a"><div class="x__turn svelte-a"><div class="so-rich"><p>${long}</p></div></div><div class="x__turn svelte-a"></div></div>
         <table><tbody><tr class="x__tr svelte-a"><td><p class="svelte-a">${long}</p></td></tr><tr class="x__tr svelte-a"></tr></tbody></table>
         <div class="x__single svelte-a"><p class="svelte-a">${long}</p></div>
@@ -263,13 +283,6 @@ describe('in the browser', () => {
         return Math.round(p.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight));
       })`)) as number[];
 
-    /** The numbers a paragraph is judged on, worked out here from a count of its lines. */
-    const judged = (lines: number[]) => {
-      const full = lines.slice(0, -1).sort((a, b) => a - b);
-      const m = Math.floor(full.length / 2);
-      return { medianFullLine: full.length % 2 ? full[m] : (full[m - 1] + full[m]) / 2, longestLine: Math.max(...lines) };
-    };
-
     async function expectCounted(rows: ParagraphMeasure[]) {
       const widths = await contentWidths(rows);
       // Counted after the measurement, which reads the page as it is: the counter wraps its words in spans.
@@ -284,12 +297,12 @@ describe('in the browser', () => {
         if (!page) return ctx.skip();
         const prose = await captured('content.text', width);
         expect(prose.length).toBeGreaterThan(0);
-        expect(new Set(prose.map((r) => r.role))).toEqual(new Set(['prose']));
+        expect(new Set(prose.map((r) => `${r.role}/${r.roleFrom}`))).toEqual(new Set(['prose/rich text']));
         await expectCounted(prose);
 
         const cards = await captured('features.grid', width);
-        expect(cards.filter((r) => r.role === 'card-text').length).toBeGreaterThan(1);
-        expect(cards.find((r) => r.role === 'lead')?.text).toMatch(/^Take one service/);
+        expect(cards.filter((r) => r.role === 'card-text' && r.roleFrom === 'repeated item').length).toBeGreaterThan(1);
+        expect(cards.find((r) => r.role === 'lead' && r.roleFrom === 'lead style')?.text).toMatch(/^Take one service/);
         await expectCounted(cards);
       });
   });

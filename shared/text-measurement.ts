@@ -67,20 +67,29 @@ export const TEXT_MEASUREMENT = String.raw`(() => {
   const INVISIBLE = /^[­​-‍⁠﻿]+$/;
 
   /**
-   * Glyphs, in the order the text runs, into lines: each glyph is { top, bottom, ch } (its box's vertical extent and its
-   * characters, a space as ' '). A glyph stays on the line of the glyph before it while their boxes overlap by at least
-   * half the shorter one, as glyphs of one line box do whatever their size (a superscript, a word set large, a drop
-   * initial beside the first line); a glyph clear of the one before starts the next line, as does the first glyph of a
-   * new column. Returns each line's text, its edges trimmed; a line of nothing but spaces is no line.
+   * Glyphs, in the order the text runs, into lines: each glyph is { top, bottom, left, right, ch } (its box and its
+   * characters, a space as ' '). A glyph starts a new line when it sits lower than the glyph before by more than half
+   * the shorter of the two and has gone back to where lines start (the left, or the right when the paragraph runs right
+   * to left), or when it has jumped up and across into the next column. Anything else stays on the line: a superscript,
+   * a word set large, a drop initial beside the first line, a run in the other direction. Returns each line's text, its
+   * edges trimmed; a line of nothing but spaces is no line.
    */
-  function groupLines(glyphs) {
+  function groupLines(glyphs, rtl) {
     const lines = [];
     let prev = null;
     for (const g of glyphs) {
-      const overlap = prev ? Math.min(prev.bottom, g.bottom) - Math.max(prev.top, g.top) : -1;
-      const shorter = prev ? Math.min(prev.bottom - prev.top, g.bottom - g.top) : 0;
-      if (prev && overlap >= shorter / 2) lines[lines.length - 1] += g.ch;
-      else lines.push(g.ch);
+      let next = !prev;
+      if (prev) {
+        const height = g.bottom - g.top;
+        const prevHeight = prev.bottom - prev.top;
+        const lower = (g.top + g.bottom) / 2 > (prev.top + prev.bottom) / 2 + Math.min(height, prevHeight) / 2;
+        const back = rtl ? g.right >= prev.right - 0.5 : g.left <= prev.left + 0.5;
+        const gap = Math.max(height, prevHeight);
+        const column = g.bottom < prev.top && (rtl ? g.right < prev.left - gap : g.left > prev.right + gap);
+        next = (lower && back) || column;
+      }
+      if (next) lines.push(g.ch);
+      else lines[lines.length - 1] += g.ch;
       prev = g;
     }
     return lines.map((l) => l.trim()).filter((t) => t.length);
@@ -119,7 +128,7 @@ export const TEXT_MEASUREMENT = String.raw`(() => {
         // A space the browser collapsed, or one a line ends on, has no box worth counting.
         const space = /^\s+$/.test(g);
         if (!rect || (space && rect.width === 0)) continue;
-        glyphs.push({ top: rect.top, bottom: rect.bottom, ch: space ? ' ' : g });
+        glyphs.push({ top: rect.top, bottom: rect.bottom, left: rect.left, right: rect.right, ch: space ? ' ' : g });
       }
     }
     return glyphs;
@@ -212,7 +221,7 @@ export const TEXT_MEASUREMENT = String.raw`(() => {
       const lineHeight = lineHeightOf(style);
       const inner = box.height - px(style.paddingTop) - px(style.paddingBottom) - px(style.borderTopWidth) - px(style.borderBottomWidth);
       if (inner < lineHeight * 2.5) return;
-      const lineChars = groupLines(glyphsOf(p)).map((line) => graphemes(line).length);
+      const lineChars = groupLines(glyphsOf(p), style.direction === 'rtl').map((line) => graphemes(line).length);
       const stats = lineStats(lineChars);
       if (!stats) return;
       const width = box.width - px(style.paddingLeft) - px(style.paddingRight) - px(style.borderLeftWidth) - px(style.borderRightWidth);
@@ -240,7 +249,14 @@ export const TEXT_MEASUREMENT = String.raw`(() => {
       // A face in the stack that fails to load leaves the ones that did: the width is read from what is drawn.
       await document.fonts.load(s.fontStyle + ' ' + s.fontWeight + ' ' + s.fontSize + ' ' + s.fontFamily, text).catch(() => null);
       const size = px(getComputedStyle(probe).fontSize);
-      return { emPerChar: probe.getBoundingClientRect().width / (graphemes(text).length * size), fontSize: size, family: getComputedStyle(probe).fontFamily };
+      // Whether the stack's own faces drew it, or a fallback the browser chose stood in for one that would not load.
+      let loaded = true;
+      try {
+        loaded = document.fonts.check(s.fontStyle + ' ' + s.fontWeight + ' ' + s.fontSize + ' ' + s.fontFamily, text);
+      } catch {
+        loaded = false;
+      }
+      return { emPerChar: probe.getBoundingClientRect().width / (graphemes(text).length * size), fontSize: size, family: s.fontFamily, loaded };
     } finally {
       probe.remove();
     }

@@ -57,6 +57,8 @@ export interface FaceMetrics {
   fontSize: number;
   family: string;
   viewport: number;
+  /** False when the stack's faces did not all load, so a fallback may have drawn the sample. */
+  loaded?: boolean;
 }
 
 /** The text-style declarations for a `text.*` token, through its custom properties. */
@@ -113,7 +115,7 @@ function measureBlock(face?: FaceMetrics): string {
   // The first family of the computed stack, quoted or not: a quoted name may hold a comma.
   const first = /^\s*(?:"((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)'|([^,]*))/.exec(face.family);
   const family = (first?.[1] ?? first?.[2] ?? first?.[3] ?? face.family).trim();
-  return `<div class="fs-measure"><span class="fs-swatch__name">Measure</span><dl class="fs-measure__list"><div><dt>Body face</dt><dd><strong class="fs-measure__value">${w} em</strong> a character: ${esc(family)} at ${esc(face.fontSize.toFixed(1))} px, read at ${face.viewport} px</dd></div><div><dt>Prose</dt><dd><strong class="fs-measure__value">${measureEm(PROSE_TARGET_CHARS, face.emPerChar).toFixed(1)}em</strong> for ${PROSE_TARGET_CHARS} characters on the median line</dd></div><div><dt>Lead</dt><dd><strong class="fs-measure__value">${measureEm(LEAD_TARGET_CHARS, face.emPerChar).toFixed(1)}em</strong> for ${LEAD_TARGET_CHARS} characters</dd></div></dl><p class="fs-note">Characters × width ÷ 0.95, the share of the box a median line fills.</p></div>`;
+  return `<div class="fs-measure"><span class="fs-swatch__name">Measure</span><dl class="fs-measure__list"><div><dt>Body face</dt><dd><strong class="fs-measure__value">${w} em</strong> a character: ${esc(family)} at ${esc(face.fontSize.toFixed(1))} px, read at ${face.viewport} px${face.loaded === false ? ` <strong class="fs-fail">(the face did not load: a fallback may have drawn it)</strong>` : ''}</dd></div><div><dt>Prose</dt><dd><strong class="fs-measure__value">${measureEm(PROSE_TARGET_CHARS, face.emPerChar).toFixed(1)}em</strong> for ${PROSE_TARGET_CHARS} characters on the median line</dd></div><div><dt>Lead</dt><dd><strong class="fs-measure__value">${measureEm(LEAD_TARGET_CHARS, face.emPerChar).toFixed(1)}em</strong> for ${LEAD_TARGET_CHARS} characters</dd></div></dl><p class="fs-note">Characters × width ÷ 0.95, the share of the box a median line fills.</p></div>`;
 }
 
 function typeSection(tokens: TokenDef[], face?: FaceMetrics): string {

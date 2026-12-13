@@ -79,7 +79,7 @@ try {
   html = sheetHtml(face);
   writeFileSync(join(out, 'sheet.html'), html);
   const type = {
-    body: { emPerChar: Number(face.emPerChar.toFixed(4)), fontSize: face.fontSize, family: face.family, viewport: face.viewport, sample: FACE_SAMPLE },
+    body: { emPerChar: Number(face.emPerChar.toFixed(4)), fontSize: face.fontSize, family: face.family, loaded: face.loaded, viewport: face.viewport, sample: FACE_SAMPLE },
     fill: MEDIAN_LINE_FILL,
     prose: { characters: PROSE_TARGET_CHARS, em: measureEm(PROSE_TARGET_CHARS, face.emPerChar) },
     lead: { characters: LEAD_TARGET_CHARS, em: measureEm(LEAD_TARGET_CHARS, face.emPerChar) }
@@ -106,7 +106,7 @@ try {
   rmSync(old, { recursive: true, force: true });
   const failing = contrast.filter((c) => c.status === 'fail');
   console.log(`Foundations sheet for ${theme.name} in .tmp/foundations/${theme.id}/ (${widths.map((w) => `sheet--${w}.png`).join(', ')}).`);
-  console.log(`Body face: ${face.emPerChar.toFixed(3)} em a character; prose ${type.prose.em}em, lead ${type.lead.em}em.`);
+  console.log(`Body face: ${face.emPerChar.toFixed(3)} em a character; prose ${type.prose.em}em, lead ${type.lead.em}em.${face.loaded === false ? ' Its face did not load: a fallback may have drawn the sample.' : ''}`);
   if (failing.length) console.log(`Failing contrast pairs: ${failing.map((c) => c.id).join(', ')}.`);
   for (const [w, px] of Object.entries(overflow)) if (px) console.log(`Overflows horizontally by ${px}px at ${w}px.`);
 } finally {

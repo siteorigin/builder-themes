@@ -73,6 +73,8 @@ describe('the foundations sheet', () => {
     expect(wide).toContain('<strong class="fs-measure__value">0.471 em</strong> a character: Inter, Display at 17.0 px, read at 1440 px');
     expect(wide).toContain('<strong class="fs-measure__value">37.7em</strong> for 76 characters on the median line');
     expect(wide).toContain('<strong class="fs-measure__value">29.8em</strong> for 60 characters');
+    expect(wide).not.toContain('did not load');
+    expect(foundationsSheet(theme, { emPerChar: 0.47, fontSize: 17, family: 'Inter', viewport: 1280, loaded: false }).body).toContain('(the face did not load: a fallback may have drawn it)');
     // What the browser reports is escaped like everything else the sheet prints.
     expect(foundationsSheet(theme, { emPerChar: 0.4, fontSize: 16, family: '"A<b>&"', viewport: 1280 }).body).toContain('a character: A&lt;b&gt;&amp; at 16.0 px');
   });
