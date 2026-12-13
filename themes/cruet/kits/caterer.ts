@@ -128,7 +128,7 @@ export const CATERER_KIT: SiteKit = siteKit(
   {
     id: 'gather-catering',
     name: 'Gather Catering',
-    description: 'For an event or corporate caterer: opens on who it caters for and a quote request, then the kinds of event compared by guests, service and notice on a stack of plates, a sample menu, the service area and questions. Includes a page for each event type, three sample set menus side by side, service formats in pictures, the process as a running order and a quote brief form.',
+    description: 'For an event or corporate caterer: opens on a laid table with who it caters for and a quote request on its cloth, then the kinds of event compared by guests, service and notice on a stack of plates, a sample menu, the service area and questions. Includes a page for each event type, three sample set menus side by side, service formats in words, the process told in four steps and a quote brief form.',
     siteTypes: ['hospitality', 'business'],
     tags: ['catering', 'caterer', 'event catering', 'wedding catering', 'corporate catering', 'office lunches', 'private dinners', 'quote'],
     siteDescription: '{siteName} caters weddings, office lunches and celebrations. See the event types and sample menus, then tell us about your day.',

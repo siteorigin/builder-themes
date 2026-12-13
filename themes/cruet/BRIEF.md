@@ -23,10 +23,10 @@ chalkboards, wood, script faces, gold-on-black or filters.
 
 A home page opens on a full ground of the look's own colour, from the header down (`color.opening` and its inks), set
 apart from the paper the rest of the page is printed on. Past Home, each page opens in the way its subject asks for (see
-Kits), never all of one site on one title band. A home page stacks a display heading against one large picture
-and closes on the **service strip**, a ruled band in the look's second colour (`color.service`) that carries two or
-three facts (hours, address, phone, or guests and distance) and the page's actions. Where the picture is a dish, its
-name runs to its price on a **dotted leader**, as it does in the menus on the home pages below.
+Kits), never all of one site on one title band. A home page sets a display heading against one large picture that says
+what the place is: a forkful, the morning's bread, a laid table, the truck. The restaurant and the bakery add the
+**service strip**, a ruled band with two or three facts (hours, address, phone) and the page's actions. Where the
+picture is a dish, its name runs to its price on a **dotted leader**, as it does in the menus on the home pages below.
 
 ## Materials
 
@@ -93,7 +93,8 @@ owner has not supplied.
 - **hero**: `hero.split` sets the copy beside a picture; its `masthead` layout is a restaurant's front page, the display
   heading stacked against a tall dish with the dish's name and price under it, and its `serving` layout runs a tall
   picture to the window's edge with the links as large menu lines beside the words. Its `banquet` layout lays one table across the
-  whole opening, seen from above, dishes coming in from every edge and the words on the bare cloth in the middle. Its `tablecloth` layout sets the words on
+  whole opening, seen from above, dishes coming in from every edge and the words on the bare cloth in the middle. Its `forkful` layout brings a fork in from the window's edge with the dish wound
+  round it, the heading in the clear space under its handle. Its `tablecloth` layout sets the words on
   the bare part of one wide picture that fades into the page's ground. `hero.screenshot` is a wide picture under
   a centred masthead, or above its words with the `picture-first` layout; `hero.centered` is the name and the day's offer
   between rules. The first two take `facts`, which draw the service strip and move the actions into it. Without a
@@ -103,7 +104,7 @@ owner has not supplied.
   prints a bakery's orders on a paper bag, a loaf in its window and the address on its fold, and a `counter` layout writes the
   address and hours on the front of a bakery counter whose low end carries the way in, and a `linen` layout lets the cloth of a place being
   laid run on down the page with a restaurant's hours and invitation on it.
-- **intro**: a page title in eight layouts: ruled (eyebrow, title, double rule), a centred title page, beside a picture
+- **intro**: a page title in fourteen layouts: ruled (eyebrow, title, double rule), a centred title page, beside a picture
   at either side, a wide picture over a title band or with the title stepped into it, a poster with its facts in the
   strip, and a counter board with the facts ruled off at the end. Facts are set in menu type.
   Its `hatch` layout frames the picture as a truck's opening: the lifted door over it, the counter along its foot. Its `rear`
@@ -122,7 +123,8 @@ owner has not supplied.
   printer's ornament. An entry without a picture opens nothing; a gallery with nothing in it draws nothing.
   Its `window` layout sets two pictures as the panes of one window over a sill: Juniper's room by day and after dark.
 - **collections**: a type of event shows its picture in the shape of what reaches the guest's hands (a platter, a lunch box, a
-  beaded tray, a rimmed plate), chosen by the entry's own field; the index lays the four on one cloth. A bakery's notes are
+  beaded tray, a rimmed plate), chosen by the entry's own field, or cut out (`shelf`): the index stands the four on the shelves of one green dresser, and each entry
+  brings its own down onto a sheet with the guests, the service, the notice and the way to ask for a quote. A bakery's notes are
   painted on one pavement board, each with its news written out, so nothing has to be opened to be read.
 - **pricing**: `pricing.menu` is the menu: anchored category chips, category headings with a rule, item name, badges and
   price on one reading line, description beneath, two columns on wide screens; plans become set menus and packages.
@@ -175,19 +177,19 @@ The four openings differ in composition as well as colour, so no two read as one
 
 | Kit | Look | First screen | Below it |
 | --- | --- | --- | --- |
-| Juniper Table | Terracotta Kitchen | A forkful: the fork comes in from the window's edge with the pappardelle wound round it, the heading under its handle, the dish and its price below; tomato strip | The menu as a paper sheet beside the fish, the kitchen pass, private room, questions, the visit |
-| Morning Crumb | Neighbourhood Bakery | Gold; centred header and heading, the facts, then bread across the whole width | Four upright products, a small menu, the story, the visit, orders, notes |
-| Gather Catering | Garden Party | Dark green; a tray being served, to the window's edge, beside the words and three menus to follow | A ruled comparison of events, three pictured ways to serve, a set menu in three columns on green, the area, questions |
-| Rolling Ember | Street Corner | Dark truck red; a painted sign and the truck standing on the week, beside the hatch; a quiet dark strip | The flatbreads on near-black, private hire, the grill, a red call to action |
+| Juniper Table | Terracotta Kitchen | A forkful: the fork comes in from the window's edge with the pappardelle wound round it, the heading under its handle, the dish and its price below; tomato strip | The menu as a paper sheet beside the fish, the hours and the invitation on the table linen, questions |
+| Morning Crumb | Neighbourhood Bakery | Gold; centred header and heading, the facts, then bread across the whole width | A small menu, the bread bag with its order and address, notes |
+| Gather Catering | Garden Party | A laid table from above, edge to edge, with the words and three menus to follow on its bare green cloth | The four events on a stack of plates, a set menu in three columns on green, the area, questions |
+| Rolling Ember | Street Corner | Mustard; a painted sign and the truck standing on the week, beside the hatch; a quiet dark strip | The flatbreads on near-black, a space to park at yours, coming to a stop |
 
 Past Home, every kit carries its own composition:
 
 | Kit | How its pages open |
 | --- | --- |
-| Juniper Table | Menus, a centred title page over the dinner menu laid open, then lunch on a single leaf; About, beside the room at night; Private dining, a wide picture with the title stepped into it; Visit, the week's hours on tomato; Reservations, party size, services and the private room beside the table |
-| Morning Crumb | Menu, the counter's price cards on their shelves, the bakes first; Our story, a title page over the oven, then the two days of a loaf; Visit, beside the counter; Orders, the boxed cake and bagged loaves across the window over the notice, collection and delivery in one line |
-| Gather Catering | Menus, beside the platters, then three menu cards on three stocks and three ways to serve them, in words; Gallery, one candlelit table across the window, then a garden lunch told in order; Process, the kitchen, then a running order; Quote, a plum title page, then the brief as a sheet with a tinted margin, the kind of event its title line |
-| Rolling Ember | Menu and Contact, red posters with a mustard strip; Find us, the week as a mustard street poster; Event catering, the truck across the page over a red band; About, a near-black poster beside the grill |
+| Juniper Table | Menus, a centred title page over the dinner menu laid open, then lunch on a single leaf; About, a window on the lane by day and after dark; Private dining, one chair pulled out of the picture, then the long table as its form; Visit, the address on the corner of the building, then the week; Reservations, party size, services and the private room beside the table |
+| Morning Crumb | Menu, the counter's price cards on their shelves, the bakes first; Our story, the two days of a loaf, from the evening through the night; Visit, past the flower stall to the door; Orders, the boxed cake and bagged loaves over the notice, collection and delivery, then a paper tag on a string as the form |
+| Gather Catering | Menus, beside the platters, then three menu cards on three stocks and three ways to serve them, in words; Gallery, a garden lunch in three long pictures; Process, one plate half on steel and half on linen, then four steps told in sentences; Event types, a dresser with a shelf each; Quote, a plum title page, then the brief as a sheet with a tinted margin, the kind of event its title line |
+| Rolling Ember | Menu, a red poster over the order board; Contact, the truck from behind with its phone on it; Find us, the truck on its week, streets first; Event catering, the next party in the wing mirror; About, the grill through the hatch |
 
 Every route is either a static kit page or a collection route, never both. No kit simulates a booking, order or
 confirmation: reservations and orders go to a real destination the owner connects; the forms are enquiries.
@@ -228,7 +230,7 @@ one-way overlap contract still win where they conflict.
 
 ## Components Cruet adds or changes in contract
 
-- New: `visit.strip` (address, hours, one next step; `default` and `stop` layouts).
+- New: `visit.strip` (address, hours, one next step; `default`, `stop`, `bag`, `counter`, `stall` and `linen` layouts).
 - New: `services.compare` (Comparison list): offers as rows, up to three facts as aligned columns under one set of
   column heads on a wide box, labelled lines on a phone; each name links to its own page when it has one, a link to the
   list of them all closes the head, and the small print and an outlined action close it. Gather Catering's home
@@ -237,11 +239,12 @@ one-way overlap contract still win where they conflict.
 - `pricing.menu`: a `showNav` property and `nav` part; layouts `default`, `columns`, `single`, `excerpt`; closing
   links `linkLabel`/`link` and `secondaryLinkLabel`/`secondaryLink` (under the head in the excerpt); an `image` shown
   in the excerpt.
-- `hero.split`: a `links` list (practical links under the service note) and `masthead`, `serving`, `tablecloth`, `menu` and `forkful` layouts.
-- `intro.page`: `facts` (label, value, link) and an `image`; eight layouts and a `page` tone.
+- `hero.split`: a `links` list (practical links under the service note) and `masthead`, `serving`, `tablecloth`, `menu`, `forkful` and `banquet` layouts, the last with a `phoneImage`.
+- `intro.page`: `facts` (label, value, link) and an `image`; fourteen layouts and a `page` tone.
 - `content.media`: a `rail` layout. `cta.banner`: `ruled` and `band` layouts.
 - `content.schedule`: per-stop `actionLabel` and `actionLink`; `emptyText` with its own `emptyActionLabel` and
-  `emptyActionLink`; layouts `default`, `masthead` (the week as a page's opening), `painted` (the same under a painted sign), `poster` and `story`, and a `brand` tone.
+  `emptyActionLink`; layouts `default`, `masthead` (the week as a page's opening), `painted` (the same under a painted sign, with a cut-out
+  `vehicle` standing on the week), `poster`, `stops` and `story`, and a `brand` tone.
 - `contact.form`: a per-field `group` heading; layouts `reservation`, `order`, `brief`, `poster` and `table`.
 - `shell.footer`: layouts `centered`, `letter` and `poster`, and a `brand` tone.
 - `content.media`: a `note` property. `content.steps`: no icon. `logos.strip`: no ticker.
@@ -282,3 +285,5 @@ one-way overlap contract still win where they conflict.
   a form and a footer for each kit; more of the truck's week on a phone's first screen; the map as a nameplate; event
   entries with their facts beside the words; page layouts rebuilt on the same parts; the header keeps one layout on every
   page with reduced motion on.
+- Inner pages and openings, 2026-12-13: a menu only each kitchen would print; Juniper Table opens on a forkful and Rolling
+  Ember on the truck itself; event types stand on a dresser; an idea for each location page; the bakery's order as a tag.

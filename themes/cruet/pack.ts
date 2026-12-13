@@ -12,7 +12,7 @@ export const CRUET = createPack({
   name: "Cruet",
   version: '0.1.0',
   license: "MIT-0",
-  description: "A printed menu made into a website: pages open on a full ground of colour with large display headings, dishes priced on dotted leaders, and a strip with the hours, the address and the next step. Five looks, from cream and tomato to bakery gold, garden green and chilli red. For restaurants, bakeries, caterers and food trucks, with text menus, hours and booking, order or quote enquiries.",
+  description: "A printed menu made into a website: pages open on a full ground of colour with large display headings, each kind of kitchen prints a menu of its own, and the hours, the address and the next step stay close. Five looks, from cream and tomato to bakery gold, garden green and truck red. For restaurants, bakeries, caterers and food trucks, with text menus, hours and booking, order or quote enquiries.",
   tokens: CRUET_TOKENS,
   contrastPairs: CRUET_CONTRAST_PAIRS,
   baseCss: CRUET_BASE_CSS,

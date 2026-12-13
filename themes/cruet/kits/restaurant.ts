@@ -57,7 +57,7 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
   {
     id: 'juniper-table',
     name: 'Juniper Table',
-    description: 'For an independent restaurant or bistro: opens on what the kitchen cooks and a table request, then dishes and prices from the menus, and a place laid for the visitor: the hours, how to ask for a table and the address on the table linen. Includes dinner and weekend lunch menus as text, a visit page with a map, a reservation request form and a private-room enquiry.',
+    description: 'For an independent restaurant or bistro: opens on a forkful of one priced dish and a table request, then dishes and prices from the menus, and a place laid for the visitor: the hours, how to ask for a table and the address on the table linen. Includes dinner and weekend lunch menus as text, a visit page with a map, a reservation request form and a private-room enquiry.',
     siteTypes: ['hospitality', 'business'],
     tags: ['restaurant', 'bistro', 'dinner', 'lunch', 'menu', 'reservations', 'private dining', 'neighbourhood restaurant'],
     siteDescription: '{siteName} is a neighbourhood restaurant. See the menus, find us and ask for a table.',
