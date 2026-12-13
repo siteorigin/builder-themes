@@ -12,6 +12,7 @@
 	 * show no map.
 	 */
 	import { has } from '../runtime/util.js';
+	import { readMap } from '../runtime/map.js';
 	import MapFrame from '../runtime/MapFrame.svelte';
 
 	let {
@@ -24,9 +25,12 @@
 		latitude = '51.5',
 		longitude = '-0.12',
 		title = 'Map showing where to find us',
+		plate = 'service',
+		repeatAddress = true,
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -34,10 +38,17 @@
 		class: className = ''
 	} = $props();
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	const place = $derived(readMap({ provider, address, latitude, longitude }));
+	// When the market has no street address, print the same coordinates the directions link uses.
+	const coordinates = $derived(!!place && !place.address);
+	const location = $derived(coordinates ? place.lat + ', ' + place.lon : address);
 </script>
 
 <section
-	class={['map-section', 'so-section', `map-section--tone-${variant_tone}`, `map-section--layout-${variant_layout}`, so_o?.root, className]}
+	hidden={!place && !so_editing && !(headingLevel === 'h1' && has(heading))}
+	class={['map-section', 'so-section', `map-section--tone-${variant_tone}`, `map-section--layout-${variant_layout}`,
+		`map-section--plate-${plate}`, coordinates && 'map-section--coordinates',
+		variant_layout === 'row' && !repeatAddress && hasIntro && 'map-section--address-above', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['map-section__inner', so_o?.container]}>
@@ -50,15 +61,18 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['map-section__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<div class={['map-section__main', so_o?.media]}>
-			<MapFrame {provider} {address} {latitude} {longitude} {title} class={['map-section__map', so_o?.frame]} />
-		</div>
+		{#if place || so_editing}
+			<div class={['map-section__main', so_o?.media]}>
+				<MapFrame {provider} address={location} {latitude} {longitude} {title} class={['map-section__map', so_o?.frame]} />
+			</div>
+		{/if}
 	</div>
 </section>
 
 <style>
 	/* design-lint-allow-component selector-weight: a runtime part (the table, the map frame) carries its own scoping class, so its rules weigh two; these rules restyle it from the section and need the same weight to lead it. */
 	.map-section {
+		overflow-wrap: anywhere;
 		align-content: center;
 		padding-block: var(--so-space-section);
 	}
@@ -83,10 +97,8 @@
 	}
 
 	.map-section__main {
-		min-width: 0;
-	}
-	.map-section__main:where(:empty) {
-		display: none;
+		--map-height: 24;
+		min-inline-size: 0;
 	}
 	.map-section__inner {
 		--map-section-split: 4;
@@ -111,14 +123,22 @@
 		.map-section__main {
 			grid-column: calc(var(--map-section-rail) + 1) / -1;
 		}
+		.map-section__intro:where(:only-child),
+		.map-section__main:where(:only-child),
+		:where(.map-section--layout-wide) .map-section__intro,
+		:where(.map-section--layout-wide) .map-section__main {
+			grid-column: 1 / -1;
+		}
 	}
 	.map-section__intro {
+		min-inline-size: 0;
 		display: flex;
+		gap: var(--so-space-sm);
 		flex-direction: column;
 		align-items: flex-start;
 	}
 	.map-section__eyebrow {
-		margin: 0 0 var(--so-space-xs);
+		margin: 0;
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -137,7 +157,7 @@
 		text-wrap: balance;
 	}
 	.map-section__lead {
-		margin: var(--so-space-sm) 0 0;
+		margin: 0;
 		max-inline-size: 26em;
 		color: var(--map-quiet);
 		text-wrap: balance;
@@ -166,6 +186,14 @@
 		color: var(--map-plate-ink);
 		text-align: center;
 	}
+	:where(.map-section--plate-paper) .map-section__inner :global(.map-section__map) {
+		--map-plate: var(--so-color-surface);
+		--map-plate-ink: var(--so-color-text);
+	}
+	:where(.map-section--plate-inverse) .map-section__inner :global(.map-section__map) {
+		--map-plate: var(--so-color-inverse);
+		--map-plate-ink: var(--so-color-on-inverse);
+	}
 	.map-section__inner :global(.map-section__map)::before {
 		content: '';
 		position: absolute;
@@ -187,7 +215,7 @@
 		max-inline-size: 14em;
 		padding-block-end: var(--so-space-xs);
 		font-family: var(--so-text-display-family);
-		font-size: min(var(--so-text-h1-size), 10cqi);
+		font-size: clamp(var(--so-text-h3-size), 10cqi, var(--so-text-h1-size));
 		line-height: var(--so-text-h1-line-height);
 		font-weight: var(--so-text-display-weight);
 		letter-spacing: var(--so-text-display-tracking);
@@ -204,20 +232,17 @@
 	.map-section__inner :global(.so-map__frame)::before {
 		content: none;
 	}
-	.map-section__inner :global(.so-map__frame:has(iframe)) {
-		aspect-ratio: 3 / 2;
-		min-block-size: 20rem;
-	}
 	.map-section__inner :global(.so-map__show) {
 		display: grid;
-		grid-template-columns: auto auto;
+		grid-template-columns: auto minmax(0, auto);
 		justify-content: center;
 		align-items: center;
 		gap: 0 var(--so-space-xs);
 		inline-size: auto;
+		max-inline-size: 100%;
 		justify-self: center;
 		min-block-size: 52px;
-		padding: var(--so-space-xs) var(--so-space-lg);
+		padding: var(--so-space-xs) clamp(var(--so-space-xs), 4cqi, var(--so-space-lg));
 		border: 1px solid currentColor;
 		border-radius: var(--so-radius-sm);
 		background: none;
@@ -230,6 +255,7 @@
 		block-size: 1.75rem;
 		padding: 0;
 		background: none;
+		margin: 0;
 		color: inherit;
 	}
 	.map-section__inner :global(.so-map__label) {
@@ -291,6 +317,7 @@
 	}
 	:where(.map-section--layout-row) .map-section__inner :global(.so-map__frame) {
 		inline-size: auto;
+		max-inline-size: 100%;
 	}
 	:where(.map-section--layout-row) .map-section__inner :global(.so-map__frame:has(iframe)) {
 		inline-size: 100%;
@@ -304,6 +331,75 @@
 		}
 		:where(.map-section--layout-row) .map-section__inner :global(.map-section__map) {
 			justify-content: flex-end;
+		}
+	}
+
+	/* A single wide sign, with controls on the end until the map opens. */
+	@container (min-width: 48rem) {
+		:where(.map-section--layout-wide) .map-section__inner :global(.map-section__map:where(:not(:has(iframe)))) {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+		}
+		:where(.map-section--layout-wide) .map-section__inner :global(.so-map__address) {
+			grid-column: 1;
+			grid-row: 1 / span 2;
+			text-align: start;
+			justify-self: start;
+			font-size: min(6cqi, var(--so-text-h1-size));
+			padding: 0;
+		}
+		:where(.map-section--layout-wide) .map-section__inner :global(.map-section__map:has(iframe) .so-map__address) {
+			grid-row: auto;
+			justify-self: center;
+			text-align: center;
+		}
+	}
+	@container (max-width: 23rem) {
+		.map-section__inner :global(.so-map__show) {
+			display: flex;
+			align-items: center;
+			text-align: center;
+			gap: var(--so-space-2xs);
+		}
+		.map-section__inner :global(.so-map__icon) {
+			display: none;
+		}
+		.map-section__inner :global(.so-map__note) {
+			text-align: center;
+		}
+	}
+	@media screen and (scripting: enabled) {
+		.map-section--address-above :global(.so-map__address) {
+			display: none;
+		}
+	}
+	.map-section--coordinates :global(.so-map__address) {
+		direction: ltr;
+		unicode-bidi: isolate;
+		font-variant-numeric: tabular-nums;
+	}
+	.map-section__inner :global(.so-map__frame:has(iframe)) {
+		block-size: calc(var(--map-height) * 1rem);
+	}
+	.map-section__inner :global(.so-map__directions:focus-visible) {
+		outline-color: currentColor;
+	}
+	@media (hover: hover) {
+		.map-section__inner :global(.so-map__show:hover .so-map__label) {
+			text-decoration: underline;
+			text-underline-offset: 0.2em;
+		}
+	}
+	/* Directions are a working link even without the map. A button nobody can press takes no space. */
+	@media print, (scripting: none) {
+		.map-section__inner :global(.so-map__frame:has(> .so-map__show)) {
+			display: none;
+		}
+	}
+	@media print {
+		.map-section__inner :global(.so-map__directions) {
+			display: block;
+			min-block-size: 0;
+			overflow-wrap: anywhere;
 		}
 	}
 </style>

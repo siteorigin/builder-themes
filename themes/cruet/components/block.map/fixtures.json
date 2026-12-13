@@ -39,5 +39,73 @@
 				}
 			}
 		}
+	},
+	"row-slim": {
+		"props": {
+			"provider": "google",
+			"address": "22 Market Lane, Old Town",
+			"latitude": "",
+			"longitude": "",
+			"title": ""
+		},
+		"variants": {
+			"layout": "row",
+			"tone": "card"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"var:mapHeight": 14
+				}
+			}
+		}
+	},
+	"walk-rtl": {
+		"props": {
+			"provider": "google",
+			"address": "السوق القديم، ٢٢ شارع الميناء",
+			"latitude": "",
+			"longitude": "",
+			"title": "خريطة السوق",
+			"caption": "المدخل بجوار المخبز"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "row"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"var:mapHeight": 40
+				}
+			}
+		}
+	},
+	"long-street": {
+		"props": {
+			"provider": "google",
+			"address": "HarbourMarketSquareHarbourMarketSquareHarbourMarketSquareHarbourMarketSquareHarbourMarketSquareHarbourMarketSquareHarbourMarketSquareHarbourMarketSquareHarbourMarketSquareHarbourMarketSquareHarbourMarketSquareHarbourMarketSquareHarbourMarketSquareHarbourMarketSquare",
+			"latitude": "",
+			"longitude": "",
+			"title": ""
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"half-coordinates": {
+		"props": {
+			"latitude": "",
+			"longitude": "-1.03"
+		}
+	},
+	"empty": {
+		"props": {
+			"address": "",
+			"title": "",
+			"latitude": "",
+			"longitude": "",
+			"caption": ""
+		}
 	}
 }

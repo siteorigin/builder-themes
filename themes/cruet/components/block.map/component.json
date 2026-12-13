@@ -36,15 +36,17 @@
 					"label": "Google Maps"
 				}
 			],
-			"description": "Where visitors’ browsers load the map from when they press Show map. OpenStreetMap shows the place from its latitude and longitude; Google Maps finds it from the address."
+			"description": "Where visitors’ browsers load the map from when they press Show map. OpenStreetMap shows the place from its latitude and longitude; Google Maps finds it from the address.",
+			"group": "Map"
 		},
 		"address": {
 			"type": "string",
 			"label": "Address",
 			"default": "14 Juniper Lane, Harbour Quarter",
 			"maxLength": 300,
-			"description": "The place’s address on one line, such as “12 Harbour Street, Bristol BS1 4RN”. Visitors read it beside the map, and Google Maps finds the place from it.",
-			"sampleDefault": true
+			"description": "A street address in one line. Google Maps can use the address alone. With no address, visitors see the coordinates.",
+			"sampleDefault": true,
+			"group": "Map"
 		},
 		"latitude": {
 			"type": "string",
@@ -52,23 +54,26 @@
 			"default": "51.5",
 			"maxLength": 24,
 			"description": "How far north or south the place is, such as 51.4545. OpenStreetMap needs it: on openstreetmap.org, right-click the place and choose Show address, or copy it from Google Maps.",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"group": "Map"
 		},
 		"longitude": {
 			"type": "string",
 			"label": "Longitude",
 			"default": "-0.12",
 			"maxLength": 24,
-			"description": "How far east or west the place is, such as -2.5879. OpenStreetMap needs it with the latitude.",
-			"sampleDefault": true
+			"description": "How far east or west the place is, such as -2.5879. Enter both coordinates together. OpenStreetMap needs both.",
+			"sampleDefault": true,
+			"group": "Map"
 		},
 		"title": {
 			"type": "string",
 			"label": "Map title",
 			"default": "Map showing where to find us",
 			"maxLength": 200,
-			"description": "What the map shows, such as “Our studio on Harbour Street”. Screen readers announce it, and the Show map button shows it. Without one, the address stands in.",
-			"sampleDefault": true
+			"description": "Name the place for people using a screen reader. Leave this blank to use the address or the coordinates.",
+			"sampleDefault": true,
+			"group": "Map"
 		},
 		"caption": {
 			"type": "string",
@@ -93,7 +98,33 @@
 				"radius",
 				"hidden",
 				"maxWidth"
-			]
+			],
+			"variables": {
+				"mapHeight": {
+					"css": "--map-height",
+					"kind": "number",
+					"label": "Open map height",
+					"description": "Height of the map in rem after a visitor opens it.",
+					"min": 14,
+					"max": 40,
+					"step": 2,
+					"default": 20,
+					"presets": [
+						{
+							"value": 14,
+							"label": "Short"
+						},
+						{
+							"value": 20,
+							"label": "Original"
+						},
+						{
+							"value": 34,
+							"label": "Tall"
+						}
+					]
+				}
+			}
 		},
 		"frame": {
 			"nodeId": "frame",
@@ -109,7 +140,8 @@
 			"label": "Caption",
 			"styleControls": [
 				"textStyle",
-				"maxWidth"
+				"maxWidth",
+				"color"
 			]
 		}
 	},
@@ -127,6 +159,19 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Framed map"
+				},
+				"row": {
+					"label": "Address and buttons"
 				}
 			}
 		}

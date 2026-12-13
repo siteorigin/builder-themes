@@ -156,7 +156,7 @@ export const CAFE_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'stall' } }),
         // The map finds the place from its written address (Google Maps, loaded only when asked for), so the one
         // address an owner edits moves the map and the directions with it; no sample coordinates to forget.
-        b.place('media.map', { eyebrow: '', heading: 'On the map', lead: '', provider: 'google', address: '9 Cooper Street, Old Market', latitude: '', longitude: '', title: 'Map showing 9 Cooper Street, Old Market' }, { variant: { tone: 'muted', layout: 'row' }, anchor: 'map' }),
+        b.place('media.map', { eyebrow: '', heading: 'On the map', lead: '', repeatAddress: false, provider: 'google', address: '9 Cooper Street, Old Market', latitude: '', longitude: '', title: 'Map showing 9 Cooper Street, Old Market' }, { variant: { tone: 'muted', layout: 'row' }, anchor: 'map' }),
         b.place('faq.list', {
           eyebrow: '',
           heading: 'Before you come',
