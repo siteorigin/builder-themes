@@ -1,26 +1,28 @@
 <script>
-	/**
-	 * Text section, plain: an eyebrow and a heading, then rich text. Its layout (the heading beside the text or above
-	 * it) is a modifier class for the theme to design. It keeps the contract and carries no design: redesign it in the
-	 * theme's own language.
-	 */
+	/** Reading copy, a heading beside the text or a job record with a ruled line at each subheading. */
 	import { has } from '../runtime/util.js';
+	import SoLink from '../runtime/Link.svelte';
 	import SoRichText from '../runtime/RichText.svelte';
 
 	let {
-		eyebrow = 'Short label',
-		heading = 'A heading for this section',
+		eyebrow = 'Before the visit',
+		heading = 'Help us plan the repair',
 		headingLevel = 'h2',
-		body = [],
+		body,
+		actionLabel = '',
+		actionLink = null,
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+
+	const action = $derived(has(actionLabel) && (so_editing || actionLink?.href));
 </script>
 
 <section
@@ -36,9 +38,14 @@
 				{/if}
 			</div>
 		{/if}
-		{#if has(body)}
+		{#if has(body) || action}
 			<div class={['text__content', so_o?.content]}>
-				<SoRichText data-so-text={so_text?.('body')} value={body} class={['text__body', so_o?.body]} />
+				{#if has(body)}
+					<SoRichText data-so-text={so_text?.('body')} value={body} class={['text__body', so_o?.body]} />
+				{/if}
+				{#if action}
+					<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['text__action', so_o?.action]}>{actionLabel}</SoLink>
+				{/if}
 			</div>
 		{/if}
 	</div>
@@ -53,12 +60,12 @@
 	:where(.text--tone-default) { background-color: var(--so-color-background); color: var(--so-color-text); }
 	:where(.text--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
 	:where(.text--tone-inverse) { background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); }
-	/* The opening sign's ground, for a section that opens its page. */
+	:where(.text--tone-inverse) { --text-rule: color-mix(in srgb, currentColor 26%, transparent); }
+	/* The opening sign for a section that opens its page. */
 	:where(.text--tone-brand) {
 		background-color: var(--so-color-sign, var(--so-color-brand));
 		color: var(--so-color-on-sign, var(--so-color-on-brand));
 		--text-rule: color-mix(in srgb, currentColor 30%, transparent);
-		--text-quiet: color-mix(in srgb, currentColor 88%, transparent);
 		--so-surface-ink: var(--so-color-sign-action, var(--so-color-on-brand));
 		--so-surface-ink-text: var(--so-color-on-sign-action, var(--so-color-brand-strong));
 		--so-surface-ink-hover: color-mix(in srgb, var(--so-surface-ink) 88%, var(--so-surface-ink-text));
@@ -67,15 +74,19 @@
 		--so-eyebrow-mark: var(--so-color-sign-mark, var(--so-color-accent));
 	}
 
-	.text { align-content: center; padding-block: var(--so-space-section); }
+	.text { container: copy / inline-size; align-content: center; padding-block: var(--so-space-section); }
 	.text__inner {
 		--text-split: 4;
+		--text-measure: 100;
+		--text-width: calc(var(--so-container-reading) * var(--text-measure) / 100);
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-lg);
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
 		margin-inline: auto;
 		padding-inline: var(--so-container-gutter);
 	}
+	.text:where(:not(:has(.text__intro, .text__content))) { padding-block: 0; }
 	.text__intro { display: grid; align-content: start; gap: var(--so-space-sm); min-width: 0; }
 	.text__eyebrow {
 		display: flex;
@@ -99,7 +110,8 @@
 		text-transform: var(--so-text-h2-transform, none);
 		font-stretch: var(--so-container-display-lettering, normal);
 		text-wrap: balance;
-	}	/* As a page's title the heading takes the page title's size. */
+	}
+	/* As a page's title the heading takes the page title's size. */
 	.text__heading:where(h1) {
 		font-family: var(--so-text-h1-family);
 		font-size: var(--so-text-h1-size);
@@ -109,20 +121,23 @@
 		text-transform: var(--so-text-h1-transform, none);
 	}
 
-	:where(.text:not(.text--layout-record) .text__content) > :global(.text__body) { max-width: var(--so-container-reading); }
-	.text__content { min-width: 0; max-width: var(--so-container-reading); }
-	@media (min-width: 1024px) {
-		:where(.text:not(.text--layout-stacked, .text--layout-record)) .text__inner {
+	:where(.text:not(.text--layout-record) .text__content) > :global(.text__body) { max-width: var(--text-width); }
+	.text__content { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--so-space-lg); min-width: 0; max-width: var(--text-width); }
+	:where(.text__content) > :global(.text__action) { justify-self: start; }
+	:where(.text--layout-reading) .text__inner { max-width: calc(var(--text-width) + 2 * var(--so-container-gutter)); }
+	:where(.text--layout-stacked) .text__intro { max-width: var(--text-width); }
+	@container copy (min-width: 64rem) {
+		:where(.text--layout-default) .text__inner {
 			--text-columns: max(2, var(--so-grid-columns));
 			--text-span: round(max(1, min(var(--text-columns) - 1, var(--text-columns) * var(--text-split) / 12)), 1);
 			grid-template-columns: repeat(var(--text-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
-		:where(.text:not(.text--layout-stacked, .text--layout-record)) .text__intro { grid-column: 1 / span var(--text-span); }
-		:where(.text:not(.text--layout-stacked, .text--layout-record)) .text__content { grid-column: calc(var(--text-span) + 1) / -1; max-width: none; }
-		:where(.text:not(.text--layout-stacked, .text--layout-record)) .text__intro:where(:only-child) { grid-column: 1 / -1; }
-		:where(.text:not(.text--layout-stacked, .text--layout-record)) .text__content:where(:only-child) { grid-column: 1 / span min(9, var(--text-columns)); }
+		:where(.text--layout-default) .text__intro { grid-column: 1 / span var(--text-span); }
+		:where(.text--layout-default) .text__content { grid-column: calc(var(--text-span) + 1) / -1; max-width: none; }
+		:where(.text--layout-default) .text__intro:where(:only-child) { grid-column: 1 / -1; }
+		:where(.text--layout-default) .text__content:where(:only-child) { grid-column: 1 / span min(9, var(--text-columns)); }
 	}
 
 	/*
@@ -135,11 +150,11 @@
 	:where(.text--layout-record .text__content) > :global(.text__body > :is(h2, h3)) {
 		margin-block: var(--so-space-xl) 0;
 		padding-block-start: var(--so-space-md);
-		border-block-start: 1px solid var(--so-color-border);
+		border-block-start: 1px solid var(--text-rule, var(--so-color-border));
 	}
 	:where(.text--layout-record .text__content) > :global(.text__body > :is(h2, h3):where(:first-child)) { margin-block-start: 0; }
-	:where(.text--layout-record .text__content) > :global(.text__body > :is(p, ul, ol, blockquote)) { max-width: min(var(--so-container-reading), 35rem); }
-	@media (min-width: 768px) {
+	:where(.text--layout-record .text__content) > :global(.text__body > :is(p, ul, ol, blockquote)) { max-width: min(var(--text-width), 38rem); }
+	@container copy (min-width: 48rem) {
 		:where(.text--layout-record .text__content) > :global(.text__body) {
 			display: grid;
 			grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -157,7 +172,7 @@
 		:where(.text--layout-record .text__content) > :global(.text__body > :is(h2, h3) + :not(h2, h3)) {
 			margin-block-start: var(--so-space-xl);
 			padding-block-start: var(--so-space-md);
-			border-block-start: 1px solid var(--so-color-border);
+			border-block-start: 1px solid var(--text-rule, var(--so-color-border));
 		}
 		:where(.text--layout-record .text__content) > :global(.text__body > :is(h2, h3):where(:first-child) + :not(h2, h3)) { margin-block-start: 0; }
 	}

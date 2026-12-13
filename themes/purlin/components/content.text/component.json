@@ -2,7 +2,7 @@
 	"componentId": "content.text",
 	"contractVersion": 1,
 	"name": "Text section",
-	"description": "A heading and rich text at a comfortable reading width: paragraphs, subheadings, lists, quotes and links. For longer copy, policies and stories.",
+	"description": "Rich text for a service, job report or policy. Put the title beside or above the copy, centre the reading column, or use subheadings to label rows in a job record.",
 	"category": "content",
 	"tags": [
 		"text",
@@ -19,13 +19,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Short label",
+			"default": "Before the visit",
 			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "Help us plan the repair",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -58,7 +58,7 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+			"description": "Choose Heading 1 only for the page title. It is set larger. Other levels keep the section heading style."
 		},
 		"body": {
 			"type": "richtext",
@@ -68,7 +68,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "A paragraph or two on the subject of this section. Say what matters most first, then the detail."
+							"text": "Tell us which fitting is giving you trouble and when you first noticed the problem. If you rent, let us know who can approve the work."
 						}
 					]
 				},
@@ -76,19 +76,38 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "A second paragraph, with a link or a short list where it helps."
+							"text": "A photo of the whole fitting helps us see the space around it. Add a close-up of any model number you can see."
 						}
 					]
 				}
 			],
 			"codeForm": "blocks",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"description": "In Labelled sections, each Heading 3 starts a new row. Place introductory text before the first one."
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Button label",
+			"default": "",
+			"group": "Action",
+			"maxLength": 100,
+			"description": "An optional next step after the text. Add a link to show the button."
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Action"
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"body"
+		"body",
+		"actionLabel"
 	],
 	"outline": {
 		"root": {
@@ -122,6 +141,20 @@
 					"id": "body",
 					"text": {
 						"$prop": "body"
+					}
+				},
+				{
+					"kind": "link",
+					"id": "action",
+					"link": {
+						"$prop": "actionLink"
+					},
+					"label": {
+						"$prop": "actionLabel"
+					},
+					"appearance": "primary",
+					"when": {
+						"$prop": "actionLabel"
 					}
 				}
 			]
@@ -168,6 +201,30 @@
 							"label": "Text a little wider"
 						}
 					]
+				},
+				"measure": {
+					"css": "--text-measure",
+					"kind": "number",
+					"label": "Reading width",
+					"description": "Percentage of the site’s reading width for paragraphs and the centred column. The text always fits inside its column.",
+					"min": 65,
+					"max": 125,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 75,
+							"label": "Short lines"
+						},
+						{
+							"value": 100,
+							"label": "Site width"
+						},
+						{
+							"value": 120,
+							"label": "Long lines"
+						}
+					]
 				}
 			}
 		},
@@ -202,6 +259,25 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Button",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
 			]
 		}
 	},
@@ -252,6 +328,9 @@
 				},
 				"record": {
 					"label": "Labelled sections"
+				},
+				"reading": {
+					"label": "Reading column"
 				}
 			}
 		}

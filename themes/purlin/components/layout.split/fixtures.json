@@ -118,5 +118,447 @@
 			],
 			"secondary": []
 		}
+	},
+	"secondary-only": {
+		"slots": {
+			"primary": [],
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "Our phone hours",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Monday to Friday, 7:30–17:00.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				},
+				{
+					"kind": "link",
+					"label": "Call (555) 010-0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					},
+					"appearance": "secondary"
+				}
+			]
+		},
+		"variants": {
+			"tone": "brand",
+			"side": "end",
+			"divider": "line",
+			"sticky": "pin-secondary"
+		}
+	},
+	"pinned-article": {
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "Our phone hours",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Monday to Friday, 7:30–17:00.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				},
+				{
+					"kind": "link",
+					"label": "Call (555) 010-0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					},
+					"appearance": "secondary"
+				}
+			],
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "Kitchen repairs",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A tap that drips after you close it may need a new cartridge. Let us know the make and model when you call.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				},
+				{
+					"kind": "link",
+					"label": "Ask for a quote",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/repairs"
+					},
+					"appearance": "primary"
+				},
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"side": "end",
+			"sticky": "pin-primary",
+			"divider": "line"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 3
+				}
+			}
+		}
+	},
+	"compact": {
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "Kitchen repairs",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A tap that drips after you close it may need a new cartridge. Let us know the make and model when you call.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				},
+				{
+					"kind": "link",
+					"label": "Ask for a quote",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/repairs"
+					},
+					"appearance": "primary"
+				}
+			],
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "Our phone hours",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Monday to Friday, 7:30–17:00.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				},
+				{
+					"kind": "link",
+					"label": "Call (555) 010-0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					},
+					"appearance": "secondary"
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"spacing": "compact",
+			"divider": "line"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 9
+				}
+			}
+		}
+	},
+	"flush": {
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "Kitchen repairs",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A tap that drips after you close it may need a new cartridge. Let us know the make and model when you call.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				},
+				{
+					"kind": "link",
+					"label": "Ask for a quote",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/repairs"
+					},
+					"appearance": "primary"
+				}
+			],
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "Our phone hours",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Monday to Friday, 7:30–17:00.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				},
+				{
+					"kind": "link",
+					"label": "Call (555) 010-0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					},
+					"appearance": "secondary"
+				}
+			]
+		},
+		"variants": {
+			"spacing": "none",
+			"side": "end"
+		}
+	},
+	"nested-record": {
+		"slots": {
+			"primary": [
+				{
+					"component": "content.text",
+					"props": {
+						"eyebrow": "Kitchen repairs",
+						"heading": "A leak under the sink",
+						"body": [
+							{
+								"type": "h3",
+								"spans": [
+									{
+										"text": "What we found"
+									}
+								]
+							},
+							{
+								"type": "p",
+								"spans": [
+									{
+										"text": "The waste pipe had worked loose."
+									}
+								]
+							},
+							{
+								"type": "h3",
+								"spans": [
+									{
+										"text": "The repair"
+									}
+								]
+							},
+							{
+								"type": "p",
+								"spans": [
+									{
+										"text": "We refitted the pipe and tested the joint."
+									}
+								]
+							}
+						]
+					},
+					"variants": {
+						"layout": "record"
+					}
+				}
+			],
+			"secondary": [
+				{
+					"component": "block.callout"
+				}
+			]
+		},
+		"variants": {
+			"side": "end",
+			"divider": "line"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 7
+				}
+			}
+		}
+	},
+	"right-to-left": {
+		"lang": "ar",
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "خدماتنا",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "نصلح الأنابيب ونستبدل الصنابير.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				}
+			],
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "حدد موعداً",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h3"
+							}
+						}
+					}
+				},
+				{
+					"kind": "link",
+					"label": "اتصل بنا",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					},
+					"appearance": "primary"
+				}
+			]
+		},
+		"variants": {
+			"tone": "brand",
+			"divider": "line",
+			"side": "end"
+		}
+	},
+	"both-cleared": {
+		"slots": {
+			"primary": [],
+			"secondary": []
+		},
+		"variants": {
+			"spacing": "none",
+			"divider": "line"
+		}
 	}
 }
