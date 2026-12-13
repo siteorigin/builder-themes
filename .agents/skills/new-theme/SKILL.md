@@ -62,8 +62,12 @@ reference pool, then continues at that stage. An existing state wins. One run pe
 - **Record evidence as it lands**: `npm run run-state -- score <id> <value> --commit <sha> --surface foundations|theme`
   for the design loop's score of the revision it reviewed, and `npm run run-state -- audit <id> <report.json>` for the
   gate's process audit.
-- **The author ends a run** by answering Stop here at a gate. `next` resumes at that gate. To release a checkout by
-  hand, the author deletes `.tmp/new-theme/active`.
+- **The author ends a run** by answering Stop here at a gate. `next` resumes at that gate and turns the hooks back on.
+  To release a checkout by hand, the author deletes `.tmp/new-theme/active`: the hooks go quiet and `run-state`
+  refuses to move the run until `start <id>` resumes it.
+- **A visible change found at handover** goes back through B: `npm run run-state -- next <id> notes`.
+- **Needs Claude Code 2.1.335 or later** (the `Interrupt` event that clears a dismissed question; `"onFailure":
+  "block"`, which refuses a tool call when the hook can't start, needs 2.1.295).
 
 The hooks guard against a run drifting off its step. They can't prove an answer came from the author's hand: another
 process can drive the dialog (the [gate study](references/gate-answers.md)). So ask a gate only in a session the author
@@ -81,10 +85,11 @@ packet shows the settled one beside the others ([owner review](references/owner-
 
 At a gate:
 
-1. Commit the work being shown. Start the live previews (`npm run showcase -- --theme <id> --watch`, and
-   `--starter <kit>` on its own port for each kit at B) and list their addresses in
-   `.tmp/new-theme/<id>/previews.json` (`[{ "url": "http://localhost:5173/" }]`). Each serves a stamp of
-   the revision it renders, and the packet refuses one serving another.
+1. Commit the work being shown. At A2 and B, start the live previews (`npm run showcase -- --theme <id> --watch`,
+   and `--starter <kit>` on its own port for each kit at B) and list their addresses in
+   `.tmp/new-theme/<id>/previews.json` (`[{ "url": "http://localhost:5173/" }]`). Each serves a stamp of the
+   revision and site it renders, and the packet refuses one serving another revision, or another site than it
+   showed. A1 shows the brief and the pool, and needs none.
 2. `npm run run-state -- packet <id>` builds the packet at HEAD and checks it. It shows what changed
    since this gate's approval first, with the Decision IDs whose rows changed. Then come the live previews,
    the design loop's score, the round's findings and candidates, the process audit, and the question.
@@ -99,8 +104,10 @@ At a gate:
 4. Show the packet, then ask its one question with `AskUserQuestion`: exactly the question it prints,
    the options **Approve**, **Change**, **Stop here**, nothing pre-filled. The hooks refuse any other
    question to the author during a run, and a turn at a gate whose packet passes doesn't end until it is
-   asked. The PostToolUse hook stores the author's answer. An answer of exactly Approve or Stop here is
-   that answer. Anything else typed is Change notes. A dismissed question leaves the gate open.
+   asked. The header is `Gate <gate>` and each option keeps the description `run-state show` prints, so no
+   option carries a value. The PostToolUse hook stores the author's answer. An answer that is exactly
+   Approve or Stop here, character for character, is that answer. Anything else typed is Change notes.
+   A dismissed question leaves the gate open, and only one session's question can be open at a time.
 5. `npm run run-state -- next <id>` acts on the stored answer. Approve records the gate as approved
    at the packet's commit and moves on. Change opens a round of notes. Stop here stops the run. A
    message in the chat never approves.

@@ -14,6 +14,8 @@ import {
   checkSynthesis,
   decisions,
   gatePrerequisites,
+  GATE_OPTIONS,
+  changedTokens,
   gateQuestion,
   globToRegExp,
   mayChange,
@@ -97,6 +99,7 @@ describe('what each step may change', () => {
       '.tmp/new-theme/quill/packets/A1-r0-abc.md',
       '.claude/settings.json',
       '.agents/skills/new-theme/SKILL.md',
+      'scripts/run-state-hook.mjs',
       'scripts/run-state-hook.ts',
       'shared/run-state.ts',
     ]) {
@@ -151,6 +154,28 @@ describe('values left open for the author', () => {
     }
   });
 
+  it('reports an open row by file, line and Decision ID, and an open line of the brief outside Progress', () => {
+    const md = ['# Q', '', '## Decisions', '', '| ID | Decision | From |', '|---|---|---|', '| D1 | Rhythm: 24 px | A2 |', '| D2 | Body is `16px` or `18px` | A2 |', ''].join('\n');
+    expect(openDecisions(md)).toEqual([expect.objectContaining({ file: 'REVIEW.md', line: 8, id: 'D2', what: 'two values offered as a choice' })]);
+    const brief = ['# Q', '', 'The measure is TBD.', '', '## Progress', '', '| Gate A1 | pending |', ''].join('\n');
+    expect(openBriefLines(brief)).toEqual([expect.objectContaining({ line: 3, what: 'a value left to be decided' })]);
+  });
+
+  it('reads a round’s findings, the gates each reopens, and none for a correction within approved rules', () => {
+    const md = ['## Round 2: B', '', '### Notes', '', 'Wide.', '', '### Findings', '', '| # | Gate | Decision |', '|---|---|---|', '| 2.1 | A1, A2 | D3 |', '| 2.2 | none | D4 |', ''].join('\n');
+    const r = roundFindings(md, 2);
+    expect(r.notes).toBe(true);
+    expect(r.findings).toEqual([expect.objectContaining({ id: '2.1', gates: ['A1', 'A2'], reopensNone: false, decision: 'D3' }), expect.objectContaining({ id: '2.2', gates: [], reopensNone: true })]);
+    expect(roundFindings(md.replace('Wide.', ''), 2).notes).toBe(false);
+  });
+
+  it('names the tokens whose values changed', () => {
+    const before = "[{ id: 'text.body', value: '18px' }, { id: 'space.md', value: '16px' }, { id: 'color.brand', value: '#b4231a' }]";
+    const after = "[{ id: 'text.body', value: '19px' }, { id: 'space.md', value: '16px' }, { id: 'radius.sm', value: '0' }]";
+    expect(changedTokens(before, after)).toEqual(['color.brand', 'radius.sm', 'text.body']);
+    expect(changedTokens(before, before)).toEqual([]);
+  });
+
   it('names the Decision IDs a change touched', () => {
     const table = (rows: string[]) => ['## Decisions', '', '| ID | Decision | From |', '|---|---|---|', ...rows, ''].join('\n');
     const before = table(['| D1 | Rhythm: 24 px | A2 |', '| D2 | Measure: 40rem | A2 |']);
@@ -172,10 +197,16 @@ describe('the reference pool and its synthesis', () => {
     expect(checkPool(p).join('\n')).toMatch(/twice[\s\S]*trait type[\s\S]*probed/);
   });
 
-  it('counts structure-only sites apart from the values', () => {
-    const p = pool(15);
-    p.sites.push({ ...p.sites[0], name: 'Library', url: 'https://library.example/', use: 'structure' });
+  it('counts structure-only sites apart from the values, and keeps poor fits out of the values', () => {
+    const p = pool(30);
+    p.sites.push({ ...p.sites[0], name: 'Library', url: 'https://library.example/', use: 'structure', scores: { writing: 0, type: 0, paper: 0 } });
     expect(checkPool(p)).toEqual([]);
+    const thin = pool(15);
+    thin.sites[0].scores = { writing: 1, type: 0, paper: 0 };
+    expect(checkPool(thin).join()).toMatch(/fits the brief 1 of 6/);
+    const twice = pool(15);
+    twice.traits.push({ id: 'type', text: 'again' });
+    expect(checkPool(twice).join()).toMatch(/trait twice/);
   });
 
   it('measures only pool sites, at 1280 and 390, on five at least, and settles one candidate', () => {
@@ -201,24 +232,33 @@ describe('the reference pool and its synthesis', () => {
 describe('the gate question and its answer', () => {
   const question = gateQuestion('quill', 'A2', 1, 'f'.repeat(64));
   const ask = (over: Record<string, unknown> = {}, q: Record<string, unknown> = {}) => ({
-    questions: [{ question, header: 'Gate A2', multiSelect: false, options: [{ label: 'Approve' }, { label: 'Change' }, { label: 'Stop here' }], ...q }],
+    questions: [{ question, header: 'Gate A2', multiSelect: false, options: GATE_OPTIONS, ...q }],
     ...over,
   });
 
   it('allows only the packet’s question with Approve, Change, Stop here', () => {
-    expect(questionProblem(ask(), question)).toBeUndefined();
-    expect(questionProblem(ask({ answers: { [question]: 'Approve' } }), question)).toMatch(/pre-fills/);
-    expect(questionProblem(ask({ annotations: {} }), question)).toMatch(/pre-fills/);
-    expect(questionProblem(ask({}, { question: 'Body 18 or 20 px?' }), question)).toMatch(/exactly/);
-    expect(questionProblem(ask({}, { options: [{ label: '18 px' }, { label: '20 px' }] }), question)).toMatch(/options/);
-    expect(questionProblem(ask({}, { multiSelect: true }), question)).toMatch(/single/);
-    expect(questionProblem({ questions: [ask().questions[0], ask().questions[0]] }, question)).toMatch(/one question/);
+    expect(questionProblem(ask(), question, 'A2')).toBeUndefined();
+    expect(questionProblem(ask({ answers: { [question]: 'Approve' } }), question, 'A2')).toMatch(/pre-fills/);
+    expect(questionProblem(ask({ annotations: {} }), question, 'A2')).toMatch(/pre-fills/);
+    expect(questionProblem(ask({}, { question: 'Body 18 or 20 px?' }), question, 'A2')).toMatch(/exactly/);
+    expect(questionProblem(ask({}, { options: [{ label: '18 px' }, { label: '20 px' }] }), question, 'A2')).toMatch(/options/);
+    expect(questionProblem(ask({}, { multiSelect: true }), question, 'A2')).toMatch(/single/);
+    expect(questionProblem(ask({}, { header: 'Body size' }), question, 'A2')).toMatch(/header/);
+    // The labels alone are not enough: an option's description could carry a value.
+    const carried = GATE_OPTIONS.map((o) => (o.label === 'Approve' ? { ...o, description: 'Use 18 px' } : o));
+    expect(questionProblem(ask({}, { options: carried }), question, 'A2')).toMatch(/options/);
+    const reordered = [GATE_OPTIONS[1], GATE_OPTIONS[0], GATE_OPTIONS[2]];
+    expect(questionProblem(ask({}, { options: reordered }), question, 'A2')).toMatch(/options/);
+    expect(question).toMatch(/Gate A2 for quill, round 1: .*ffffffffffff/);
+    expect(questionProblem({ questions: [ask().questions[0], ask().questions[0]] }, question, 'A2')).toMatch(/one question/);
   });
 
   it('reads an exact label as itself and anything else as Change notes', () => {
     expect(readAnswer('Approve')).toEqual({ answer: 'Approve', text: 'Approve' });
     expect(readAnswer('Stop here')).toEqual({ answer: 'Stop here', text: 'Stop here' });
     expect(readAnswer('Approve, but thinner')).toEqual({ answer: 'Change', text: 'Approve, but thinner' });
+    expect(readAnswer(' Approve ')).toEqual({ answer: 'Change', text: ' Approve ' });
+    expect(readAnswer('   ')).toBeUndefined();
     expect(readAnswer('Tighten the masthead rule')?.answer).toBe('Change');
     expect(readAnswer('')).toBeUndefined();
     expect(readAnswer(undefined)).toBeUndefined();

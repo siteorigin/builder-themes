@@ -65,7 +65,9 @@ was said:
 | A value, or which value a role uses | **A2**, the foundations and the usage map | a heading and its standfirst, the measure of prose, the smallest size of a role, the gap between sections |
 | How one section or page is composed with approved values | **B**, the theme | the footer's spacing, the gap under the nav, an archive list's width, an aside stranded from its text |
 
-A finding that changes something an earlier gate approved reopens that gate: the change and its reason go in front of
+The round's Findings table names that gate in its Gate column (`A1`, `A2`, `B`, or `none` for a correction within rules
+already approved), and `run-state` routes the round by it. A finding that changes something an earlier gate approved
+reopens that gate: the change and its reason go in front of
 the author at the next gate, beside what they approved ([author decisions](../SKILL.md#author-decisions)). A note given
 at Gate B about a value is still an A2 question, and the usage map is corrected, not the one page.
 
@@ -211,7 +213,8 @@ Record the rendered recheck separately from any independent score.
 ## Step 7: back to the gate
 
 Re-score the applied result with the design loop and record the score against the commit it reviewed
-(`npm run run-state -- score`): a round never reaches a gate unscored. Then go to the earliest gate the round's findings
+(`npm run run-state -- score`): once the theme renders, a round never reaches a gate unscored. A round before the
+scaffold changes only the brief, and goes to A1 without a score. Then go to the earliest gate the round's findings
 reopened (the Findings table's Gate column) and build its packet (`npm run run-state -- packet <id>`): what changed
 since that gate's approval first, the live previews at this revision, the score, the round's findings table
 (observation, measurement and source, question, decision, change, before and after), the candidates beside each

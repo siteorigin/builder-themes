@@ -9,11 +9,12 @@
  */
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   STEPS,
   changedDecisions,
+  changedTokens,
   checkPool,
   checkSynthesis,
   decisions,
@@ -28,10 +29,11 @@ import {
   type Gate,
   type PacketRecord,
   type Pool,
+  type PreviewIdentity,
   type RunState,
   type SynthesisQuestion,
 } from './run-state.ts';
-import { REVISION_FILE, themeTreeDigest, type ShowcaseStamp } from './run-state-tree.ts';
+import { REVISION_FILE, isRecord, themeTreeDigest, type ShowcaseStamp } from './run-state-tree.ts';
 
 export const RUN_DIR = '.tmp/new-theme';
 
@@ -44,6 +46,7 @@ export function runPaths(root: string, theme: string) {
     pool: join(dir, 'pool.json'),
     synthesis: join(dir, 'synthesis.json'),
     previews: join(dir, 'previews.json'),
+    approvedPool: join(dir, 'packets', 'pool-approved.json'),
   };
 }
 
@@ -66,35 +69,57 @@ export function loadState(root: string, theme: string): RunState | undefined {
 
 const sleep = (ms: number) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
 
-/** Runs `fn` holding the checkout's run-state lock: a directory, made atomically, with the holder's pid inside. */
-export function withLock<T>(root: string, fn: () => T): T {
-  const lock = join(root, RUN_DIR, '.lock');
-  mkdirSync(join(root, RUN_DIR), { recursive: true });
-  const deadline = Date.now() + 10_000;
-  for (;;) {
+/** No holder keeps the lock this long (packets and previews are built outside it), so an older one is abandoned. */
+const LOCK_STALE_MS = 60_000;
+
+function lockAbandoned(lock: string): boolean {
+  try {
+    const [pid, at] = readFileSync(join(lock, 'owner'), 'utf8').split(' ').map(Number);
+    if (Date.now() - at > LOCK_STALE_MS) return true;
     try {
-      mkdirSync(lock);
-      writeFileSync(join(lock, 'pid'), String(process.pid));
+      process.kill(pid, 0);
+      return false;
+    } catch (e) {
+      return (e as NodeJS.ErrnoException).code === 'ESRCH';
+    }
+  } catch {
+    // A lock is published whole (below), so one without an owner is not this protocol's: treat it by age.
+    try {
+      return Date.now() - statSync(lock).mtimeMs > LOCK_STALE_MS;
+    } catch {
+      return false;
+    }
+  }
+}
+
+/**
+ * Runs `fn` holding the checkout's run-state lock. The lock is a directory published whole by renaming a prepared one
+ * (with its owner's pid and time inside) into place, so it is never seen without an owner; an abandoned one is reclaimed
+ * by renaming it aside, which only one contender can do, before trying again.
+ */
+export function withLock<T>(root: string, fn: () => T): T {
+  const base = join(root, RUN_DIR);
+  const lock = join(base, '.lock');
+  mkdirSync(base, { recursive: true });
+  const deadline = Date.now() + 10_000;
+  const mine = join(base, `.lock-${process.pid}-${Date.now()}-${Math.random().toString(36).slice(2)}`);
+  for (;;) {
+    mkdirSync(mine, { recursive: true });
+    writeFileSync(join(mine, 'owner'), `${process.pid} ${Date.now()}`);
+    try {
+      renameSync(mine, lock);
       break;
     } catch {
-      let stale = false;
-      try {
-        const pid = Number(readFileSync(join(lock, 'pid'), 'utf8'));
+      rmSync(mine, { recursive: true, force: true });
+      if (lockAbandoned(lock)) {
+        const aside = `${lock}-abandoned-${process.pid}-${Date.now()}`;
         try {
-          process.kill(pid, 0);
+          renameSync(lock, aside);
+          rmSync(aside, { recursive: true, force: true });
         } catch {
-          stale = true;
+          // Another contender reclaimed it first.
         }
-      } catch {
-        // No pid yet: stale only once it is old enough that its maker has surely died.
-        try {
-          stale = Date.now() - statSync(lock).mtimeMs > 5_000;
-        } catch {
-          stale = false;
-        }
-      }
-      if (stale) rmSync(lock, { recursive: true, force: true });
-      else if (Date.now() > deadline) throw new Error(`The run-state lock ${lock} is held; try again.`);
+      } else if (Date.now() > deadline) throw new Error(`The run-state lock ${lock} is held; try again.`);
       else sleep(50);
     }
   }
@@ -169,7 +194,29 @@ export function dirtyPaths(root: string): string[] {
 /** Paths the branch's own commits changed since a commit: first parent only, merges of the base left out. */
 export function committedPathsSince(root: string, since: string): string[] {
   const out = git(root, ['log', '--first-parent', '--no-merges', '--format=', '--name-only', '-z', '--no-renames', `${since}..HEAD`]);
-  return [...new Set(out.split(/[\0\n]/).filter(Boolean))];
+  const paths = out.split(/[\0\n]/).filter(Boolean);
+  // A merge's own changes: what its result has that none of its parents had (a conflict resolved, an edit made in it).
+  for (const merge of git(root, ['log', '--first-parent', '--merges', '--format=%H', `${since}..HEAD`]).split('\n').filter(Boolean)) {
+    paths.push(...git(root, ['diff-tree', '--cc', '--no-commit-id', '--name-only', '-r', merge]).split('\n').filter(Boolean));
+  }
+  return [...new Set(paths)];
+}
+
+/** Paths under the theme that it renders from, changed between two commits (its records, BRIEF.md, REVIEW.md and READMEs, aside). */
+export function renderedChanges(root: string, theme: string, from: string, to = 'HEAD'): string[] {
+  const prefix = `themes/${theme}/`;
+  return git(root, ['diff', '--name-only', from, to, '--', `themes/${theme}`])
+    .split('\n')
+    .filter((p) => p.startsWith(prefix) && !isRecord(p.slice(prefix.length)));
+}
+
+/** Why the checkout no longer stands where the run left it: another branch, or HEAD moved behind the step. */
+export function positionProblems(root: string, state: RunState): string[] {
+  const out: string[] = [];
+  const branch = branchOf(root);
+  if (branch !== state.branch) out.push(`the run is on ${state.branch}, not ${branch}`);
+  if (!isAncestor(root, state.stepCommit, 'HEAD')) out.push(`HEAD does not descend from ${state.stepCommit.slice(0, 7)}, where ${state.step} began`);
+  return out;
 }
 
 /** Every path changed since the step began, committed or not, that the step may not change. */
@@ -210,16 +257,6 @@ function readJson<T>(file: string): T | undefined {
   } catch {
     return undefined;
   }
-}
-
-/** The kits a theme ships, by their file names under `kits/`. */
-export function kitIds(root: string, theme: string): string[] {
-  const dir = join(root, 'themes', theme, 'kits');
-  if (!existsSync(dir)) return [];
-  return readdirSync(dir)
-    .filter((f) => f.endsWith('.ts') && f !== 'index.ts')
-    .map((f) => f.slice(0, -3))
-    .sort();
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -292,30 +329,47 @@ export async function fetchStamp(url: string, timeoutMs = 4000): Promise<Showcas
   }
 }
 
-/** Whether each preview answers and serves this tree, and (at Gate B) whether the showcase and every kit are there. */
-export async function checkPreviews(root: string, state: RunState, gate: Gate, inputs: PacketInputs): Promise<{ failures: string[]; lines: string[] }> {
+/**
+ * Whether each preview answers and serves this tree and, when the packet recorded them, the same site it served then.
+ * At Gate B the showcase and every kit the theme registers (as the stamps report them) need one.
+ */
+export async function checkPreviews(
+  root: string,
+  state: RunState,
+  gate: Gate,
+  inputs: PacketInputs,
+  expected?: PreviewIdentity[],
+): Promise<{ failures: string[]; lines: string[]; identities: PreviewIdentity[] }> {
   const failures: string[] = [];
   const lines: string[] = [];
-  if (gate === 'A1') return { failures, lines };
+  const identities: PreviewIdentity[] = [];
+  if (gate === 'A1') return { failures, lines, identities };
   if (!inputs.previews.length) failures.push(`previews.json lists no live preview; Gate ${gate} shows the real pages`);
   const served = new Set<string>();
+  const kits = new Set<string>();
   for (const p of inputs.previews) {
     const stamp = await fetchStamp(p.url);
     if (typeof stamp === 'string') {
       failures.push(stamp);
       continue;
     }
+    const id: PreviewIdentity = { url: p.url, starter: stamp.starter ?? null, variation: stamp.variation ?? null };
+    identities.push(id);
+    const was = expected?.find((e) => e.url === p.url);
     if (stamp.theme !== state.theme) failures.push(`${p.url} serves ${stamp.theme}, not ${state.theme}`);
     else if (stamp.tree !== inputs.tree) failures.push(`${p.url} serves another revision of ${state.theme}: rebuild it or run it with --watch`);
-    else served.add(stamp.starter ?? 'showcase');
-    lines.push(`- ${p.url}: ${stamp.starter ? `kit ${stamp.starter}` : 'the showcase'}${stamp.variation ? `, ${stamp.variation}` : ''}`);
+    else if (expected && (!was || was.starter !== id.starter || was.variation !== id.variation)) failures.push(`${p.url} serves another site than the packet showed`);
+    else served.add(id.starter ?? 'showcase');
+    for (const k of stamp.kits ?? []) kits.add(k);
+    lines.push(`- ${p.url}: ${id.starter ? `kit ${id.starter}` : 'the showcase'}${id.variation ? `, ${id.variation}` : ''}`);
   }
   if (gate === 'B') {
-    for (const want of ['showcase', ...kitIds(root, state.theme)]) {
+    if (inputs.previews.length && !kits.size) failures.push('the previews report no site kit: Gate B shows every kit');
+    for (const want of ['showcase', ...[...kits].sort()]) {
       if (!served.has(want)) failures.push(`no live preview of ${want === 'showcase' ? 'the showcase' : `kit ${want}`} at this revision`);
     }
   }
-  return { failures, lines };
+  return { failures, lines, identities };
 }
 
 function scoreProblems(root: string, state: RunState, gate: Gate): string[] {
@@ -324,9 +378,7 @@ function scoreProblems(root: string, state: RunState, gate: Gate): string[] {
   if (!s) return [`no design-loop score is recorded (\`npm run run-state -- score ${state.theme} <value> --commit <sha> --surface ${gate === 'B' ? 'theme' : 'foundations'}\`)`];
   if (gate === 'B' && s.surface !== 'theme') return ['Gate B needs the whole theme scored, not its foundations'];
   if (!commitExists(root, s.commit) || !isAncestor(root, s.commit, 'HEAD')) return [`the score's commit ${s.commit.slice(0, 7)} is not in this branch`];
-  const since = git(root, ['diff', '--name-only', s.commit, 'HEAD', '--', `themes/${state.theme}`])
-    .split('\n')
-    .filter((p) => p && !p.endsWith('.md'));
+  const since = renderedChanges(root, state.theme, s.commit);
   if (since.length) return [`the theme changed after the score's commit ${s.commit.slice(0, 7)} (${since.slice(0, 3).join(', ')}${since.length > 3 ? ', …' : ''}): re-score it`];
   return [];
 }
@@ -346,6 +398,7 @@ export async function buildPacket(root: string, state: RunState): Promise<BuiltP
   const inputs = packetInputs(root, state, gate);
   const failures = [...inputs.problems, ...gatePrerequisites(state, gate)];
 
+  failures.push(...positionProblems(root, state));
   const dirty = dirtyPaths(root);
   if (dirty.length) failures.push(`uncommitted changes (${dirty.slice(0, 3).join(', ')}${dirty.length > 3 ? ', …' : ''}): a gate shows committed work`);
   failures.push(...stepViolations(root, state));
@@ -361,11 +414,18 @@ export async function buildPacket(root: string, state: RunState): Promise<BuiltP
   const base = state.approvals[gate]?.commit ?? state.startCommit;
   const changedFiles = git(root, ['diff', '--name-status', base, 'HEAD', '--', t]).trim();
   const dec = changedDecisions(readAt(root, base, `${t}/REVIEW.md`), review);
-  const tokensChanged = git(root, ['diff', '--name-only', state.approvals.A2?.commit ?? state.startCommit, 'HEAD', '--', `${t}/tokens.ts`]).trim() !== '';
-  if (gate !== 'A1' && tokensChanged) {
-    const a2 = changedDecisions(readAt(root, state.approvals.A2?.commit ?? state.startCommit, `${t}/REVIEW.md`), review);
-    if (!a2.added.length && !a2.changed.length && !a2.removed.length) {
-      failures.push(`tokens.ts changed since Gate A2 with no Decisions row changed: a value is settled in the usage map first`);
+  if (gate !== 'A1') {
+    // Every token whose value changed since Gate A2 was approved has a Decisions row, changed in the same range, that
+    // names it: a value is settled in the usage map first, then applied.
+    const a2 = state.approvals.A2?.commit ?? state.startCommit;
+    const tokens = changedTokens(readAt(root, a2, `${t}/tokens.ts`), readIf(join(root, t, 'tokens.ts')) ?? '');
+    if (tokens.length) {
+      const before = decisions(readAt(root, a2, `${t}/REVIEW.md`));
+      const touched = [...decisions(review).values()].filter((d) => before.get(d.id)?.row !== d.row).map((d) => d.row);
+      const unexplained = tokens.filter((id) => !touched.some((row) => row.includes(id)));
+      if (unexplained.length) {
+        failures.push(`tokens.ts changed ${unexplained.join(', ')} since Gate A2 with no Decisions row changed that names ${unexplained.length > 1 ? 'them' : 'it'}: a value is settled in the usage map first`);
+      }
     }
   }
 
@@ -376,8 +436,10 @@ export async function buildPacket(root: string, state: RunState): Promise<BuiltP
     if (!decisions(review).size) failures.push(`${t}/REVIEW.md has no Decisions: the usage map comes before Gate A2`);
     const approvedPool = state.approvals.A1?.pool;
     if (!approvedPool) failures.push('no reference pool was approved at Gate A1');
-    else if (sha256(readIf(runPaths(root, theme).pool) ?? '') !== approvedPool) failures.push('pool.json changed after Gate A1 approved it: take the pool back to A1');
-    if (inputs.synthesis) failures.push(...checkSynthesis(inputs.synthesis, inputs.pool));
+    else if (sha256(readIf(runPaths(root, theme).pool) ?? '') !== approvedPool) {
+      failures.push(`pool.json changed after Gate A1 approved it: restore it from ${runPaths(root, theme).approvedPool}, or take a new pool through a round that reopens A1`);
+    }
+    if (inputs.synthesis) failures.push(...checkSynthesis(inputs.synthesis, inputs.pool, state.round));
   }
   failures.push(...scoreProblems(root, state, gate));
 
@@ -443,7 +505,19 @@ export async function buildPacket(root: string, state: RunState): Promise<BuiltP
   return {
     markdown,
     file,
-    record: { gate, round: state.round, head: inputs.head, inputs: inputs.digest, digest, question, ok: failures.length === 0, failures, at: new Date().toISOString() },
+    record: {
+      gate,
+      round: state.round,
+      head: inputs.head,
+      inputs: inputs.digest,
+      digest,
+      question,
+      audit: state.audit?.report,
+      previews: previews.identities,
+      ok: failures.length === 0,
+      failures,
+      at: new Date().toISOString(),
+    },
   };
 }
 
@@ -458,7 +532,10 @@ export function packetStale(root: string, state: RunState): string[] {
   if (!p || p.gate !== gate || p.round !== state.round) return [`no packet is built for Gate ${gate}, round ${state.round}`];
   if (!p.ok) return [`the packet fails: ${p.failures.slice(0, 3).join('; ')}`];
   const now = packetInputs(root, state, gate);
-  const out: string[] = [];
+  const out: string[] = [...positionProblems(root, state)];
+  if (!state.audit || state.audit.report !== p.audit || state.audit.inputs !== p.inputs || state.audit.verdict !== 'pass') {
+    out.push('the process audit changed after the packet was built');
+  }
   if (now.head !== p.head) out.push(`HEAD moved from ${p.head.slice(0, 7)} to ${now.head.slice(0, 7)} after the packet was built`);
   else if (now.digest !== p.inputs) out.push('the packet inputs changed after it was built');
   const dirty = dirtyPaths(root);

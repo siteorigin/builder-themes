@@ -96,15 +96,21 @@ the gate.
 > `.tmp/new-theme/<id>/pool.json`, `.tmp/new-theme/<id>/synthesis.json` and the commits since `<baseline>`
 > (`git log --stat <baseline>..HEAD`).
 >
-> Copy this inputs digest into `inputs` exactly: `<digest>`. Answer each check with whether it holds and the evidence:
+> Copy this inputs digest into `inputs` exactly: `<digest>`. Answer every check below once, with whether it holds and
+> the evidence. A check whose evidence can't exist yet at this gate (at the first A1: no REVIEW.md, synthesis, applied
+> round or score) holds, with "not applicable at <gate>: <why>" as its evidence:
 >
 > - `pool-from-brief`: the pool's traits come from the brief, and its values sites fit them by their scores and reasons
 >   (no site of the right page type but another character).
 > - `synthesis-on-pool`: every value settled since the last approval was measured on pool sites at 1280 and 390, and
->   its recorded range supports the value, or the decision gives the brief's reason for going outside it.
+>   its recorded range supports the value, or the decision gives the brief's reason for going outside it, or the brief
+>   itself settles the value and the decision says so.
 > - `values-in-usage-map`: every value that changed in the theme's code since the last approval has its Decisions row
 >   changed in the same range, and no value was settled anywhere else (a commit message, a component comment alone, a
 >   chat-only choice the notes record).
+> - `apply-follows-findings`: every file the round's `apply` step changed follows from one of the round's findings and
+>   its decision (`git diff --stat` across the apply commits against the Findings table's Change column); nothing else
+>   was changed on the way.
 > - `nothing-left-open`: no Decisions row, brief line or round finding leaves a value for the author to choose: two
 >   values offered, a value as a question, a recommendation awaiting a pick. Where candidates were drawn, one is
 >   settled with its reason and the others are shown beside it.
@@ -114,4 +120,6 @@ the gate.
 > - `approvals-given`: every approval BRIEF.md's Progress or REVIEW.md claims has a matching approval in the run
 >   state, and nothing is written up as approved that the state does not record.
 >
-> The verdict is `fail` when any check does not hold.
+> The verdict is `pass` only when every check holds, and `fail` when any does not.
+
+`run-state audit` refuses a report that misses a check, answers one twice, or gives a verdict its checks contradict.

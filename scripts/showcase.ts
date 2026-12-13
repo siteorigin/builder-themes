@@ -90,6 +90,9 @@ if (args.includes('--watch')) {
 }
 
 async function generate(): Promise<void> {
+// The revision this run renders, read before any theme module loads: if the tree moves while it generates, the stamp
+// says so and a gate packet refuses the preview until the next regeneration.
+const treeBefore = themeTreeDigest(root, THEME);
 const templateDir = join(root, 'studio', 'templates', 'sveltekit-brochure', 'files');
 
 /** Writes a file unless it already holds exactly these bytes, so a running dev server reloads only what changed. */
@@ -142,7 +145,14 @@ const state = STARTER
 writeProject(state, files, releases);
 // Which revision of the theme this site shows, for a new-theme gate packet: it refuses a preview serving another
 // (shared/run-state-tree.ts). Rewritten on every regeneration, so a --watch server keeps it current.
-const stamp: ShowcaseStamp = { theme: THEME, starter: STARTER ?? null, variation: VARIATION ?? null, tree: themeTreeDigest(root, THEME) };
+const treeAfter = themeTreeDigest(root, THEME);
+const stamp: ShowcaseStamp = {
+  theme: THEME,
+  starter: STARTER ?? null,
+  variation: VARIATION ?? null,
+  tree: treeAfter === treeBefore ? treeAfter : 'changed while generating',
+  kits: (releases.find((r) => r.pack.id === THEME)!.pack.siteKits ?? []).map((k) => k.id),
+};
 put(join(out, 'static', REVISION_FILE), JSON.stringify(stamp) + '\n');
 // The favicon and home-screen icons, drawn from the site's monogram as every save in the app draws them.
 setSiteIconRenderer(async (data, mime, icons, opts) => ({ ok: true, icons: await renderSiteIcons(data, mime, icons, opts) }));

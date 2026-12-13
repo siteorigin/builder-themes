@@ -1,6 +1,6 @@
 /**
  * The `new-theme` run's position (#103): the only way a run moves from step to step, records a score or an audit, and
- * builds the gate packet. The hooks in `.claude/settings.json` (scripts/run-state-hook.ts) print the state every turn
+ * builds the gate packet. The hooks in `.claude/settings.json` (scripts/run-state-hook.mjs) print the state every turn
  * and refuse what the current step does not allow.
  *
  *   npm run run-state -- start <id>                                  begin a run (or resume one: an existing state wins)
@@ -53,6 +53,8 @@ import {
   isAncestor,
   loadState,
   packetInputs,
+  positionProblems,
+  renderedChanges,
   packetStale,
   runPaths,
   saveState,
@@ -96,6 +98,22 @@ const review = (theme: string) => {
   }
 };
 const scaffolded = (theme: string) => existsSync(join(root, 'themes', theme, 'index.ts'));
+
+/** Commands that move the run need the hooks on: the checkout's marker must name this theme. */
+function requireActive(theme: string): void {
+  const active = activeTheme(root);
+  if (active !== theme) {
+    refuse(active ? `This checkout holds ${active}'s run, not ${theme}'s.` : `The hooks are off: this checkout holds no run. Resume with npm run run-state -- start ${theme}.`);
+  }
+}
+
+/** Clears the marker only if it names this theme, under the lock. */
+function release(theme: string): void {
+  if (activeTheme(root) === theme) rmSync(activeFile(root), { force: true });
+}
+
+/** The process audit's checks, each answered (references/process-audit.schema.json). */
+const AUDIT_CHECKS = ['pool-from-brief', 'synthesis-on-pool', 'values-in-usage-map', 'apply-follows-findings', 'nothing-left-open', 'one-question', 'rescored', 'approvals-given'];
 const now = () => new Date().toISOString();
 
 function readPool(theme: string): Pool | undefined {
@@ -179,8 +197,7 @@ function show(args: string[]): void {
 function exitProblems(state: RunState, to: Step): string[] {
   const t = `themes/${state.theme}`;
   const out: string[] = [];
-  if (branchOf(root) !== state.branch) out.push(`the run is on ${state.branch}, not ${branchOf(root)}`);
-  if (!isAncestor(root, state.stepCommit, 'HEAD')) out.push(`HEAD does not descend from ${state.stepCommit.slice(0, 7)}, where ${state.step} began`);
+  out.push(...positionProblems(root, state));
   out.push(...stepViolations(root, state));
   const dirty = dirtyPaths(root);
   if (dirty.length) out.push(`commit the step's work first (${dirty.slice(0, 3).join(', ')}${dirty.length > 3 ? ', …' : ''})`);
@@ -203,14 +220,17 @@ function exitProblems(state: RunState, to: Step): string[] {
     case 'notes': {
       const r = roundFindings(md, state.round);
       const notes = join(runPaths(root, state.theme).dir, `notes-${state.round}.md`);
-      if (md ? !r.notes : !existsSync(notes)) out.push(md ? `${t}/REVIEW.md has no "## Round ${state.round}" with "### Notes"` : `no notes for round ${state.round} in ${notes}`);
+      const scratch = existsSync(notes) ? readFileSync(notes, 'utf8').trim() : '';
+      if (md ? !r.notes : !scratch) out.push(md ? `${t}/REVIEW.md has no "## Round ${state.round}" with its "### Notes" written up` : `no notes for round ${state.round} in ${notes}`);
       break;
     }
     case 'trace': {
       if (!md) break;
       const r = roundFindings(md, state.round);
       if (!r.findings?.length) out.push(`round ${state.round} has no Findings table`);
-      for (const f of r.findings ?? []) if (!f.gates.length) out.push(`finding ${f.id || `at line ${f.line}`} names no gate (A1, A2 or B)`);
+      for (const f of r.findings ?? []) {
+        if (!f.gates.length && !f.reopensNone) out.push(`finding ${f.id || `at line ${f.line}`} names no gate (A1, A2, B, or none for a correction within approved rules)`);
+      }
       break;
     }
     case 'synthesis': {
@@ -223,9 +243,13 @@ function exitProblems(state: RunState, to: Step): string[] {
           out.push('synthesis.json is not valid JSON');
           break;
         }
+        // A new pool is measured only by a round that takes it back to A1, which comes before every later gate.
         const pinned = state.approvals.A1?.pool;
-        if (pinned && sha256(readFileSync(runPaths(root, state.theme).pool)) !== pinned) out.push('pool.json changed after Gate A1 approved it');
-        out.push(...checkSynthesis(synthesis, readPool(state.theme)));
+        const reopensA1 = !md || (roundFindings(md, state.round).findings ?? []).some((f) => f.gates.includes('A1'));
+        if (pinned && !reopensA1 && sha256(readFileSync(runPaths(root, state.theme).pool)) !== pinned) {
+          out.push(`pool.json changed after Gate A1 approved it: restore it from ${runPaths(root, state.theme).approvedPool}, or name A1 in a finding`);
+        }
+        out.push(...checkSynthesis(synthesis, readPool(state.theme), state.round));
       }
       break;
     }
@@ -241,22 +265,23 @@ function exitProblems(state: RunState, to: Step): string[] {
       break;
     }
     case 'rescore': {
+      // Once the theme renders, a round's applied changes are scored before any gate sees them, A1 included.
       const gate = GATES.find((g) => state.outstanding.includes(g));
-      if (gate && gate !== 'A1') {
+      const entered = state.history.filter((h) => h.to === 'apply').at(-1)?.commit;
+      const applied = entered ? renderedChanges(root, state.theme, entered) : [];
+      const needed = scaffolded(state.theme) && (applied.length > 0 || (gate !== undefined && gate !== 'A1'));
+      if (needed) {
         const s = state.score;
-        if (!s) out.push('no score recorded after the round was applied');
-        else if (!isAncestor(root, s.commit, 'HEAD')) out.push(`the score's commit ${s.commit.slice(0, 7)} is not in this branch`);
-        else {
-          const since = git(root, ['diff', '--name-only', s.commit, 'HEAD', '--', t]).split('\n').filter((p) => p && !p.endsWith('.md'));
-          const applied = state.history.filter((h) => h.to === 'rescore').at(-1)?.commit;
-          if (since.length) out.push(`the theme changed after the score's commit: re-score it`);
-          else if (applied && !isAncestor(root, applied, s.commit)) out.push(`the score predates the applied round (${applied.slice(0, 7)}): re-score it`);
-        }
+        const reached = state.history.filter((h) => h.to === 'rescore').at(-1)?.commit;
+        if (!s) out.push('no score recorded: npm run run-state -- score <id> <value> --commit <sha> --surface foundations|theme');
+        else if (!commitExists(root, s.commit) || !isAncestor(root, s.commit, 'HEAD')) out.push(`the score's commit ${s.commit.slice(0, 7)} is not in this branch`);
+        else if (renderedChanges(root, state.theme, s.commit).length) out.push(`the theme changed after the score's commit ${s.commit.slice(0, 7)}: re-score it`);
+        else if (applied.length && reached && !isAncestor(root, reached, s.commit)) out.push(`the score predates the applied round (${reached.slice(0, 7)}): re-score it`);
       }
       break;
     }
   }
-  if (to === 'notes' && !['components', 'content', 'review'].includes(state.step)) out.push(`a round of notes opens from a gate's Change, or from components, content or review`);
+  if (to === 'notes' && !['components', 'content', 'review', 'handover'].includes(state.step)) out.push(`a round of notes opens from a gate's Change, or from components, content, review or handover`);
   return out;
 }
 
@@ -265,6 +290,10 @@ function next(args: string[]): void {
   const want = args[1] as Step | undefined;
   if (want && !STEP_IDS.includes(want)) refuse(`${want} is not a step.`);
   const before = must(theme);
+  if (before.step === 'stopped') {
+    const active = activeTheme(root);
+    if (active && active !== theme) refuse(`This checkout holds ${active}'s run.`);
+  } else requireActive(theme);
   const gate = STEPS[before.step].gate;
   if (gate) return nextFromGate(theme, gate, want);
   let to: Step;
@@ -285,23 +314,29 @@ function next(args: string[]): void {
       s.round = Math.max(s.round, maxRound(review(theme))) + 1;
       s.opened = s.step;
       s.continuation ??= s.step;
+      // A visible change found at handover goes back through Gate B.
+      if (s.step === 'handover' && !s.outstanding.includes('B')) s.outstanding = GATES.filter((g) => g === 'B' || s.outstanding.includes(g));
     }
     if (s.step === 'decide') {
       const md = review(theme);
       const gates = new Set<Gate>(md ? (roundFindings(md, s.round).findings ?? []).flatMap((f) => f.gates) : ['A1']);
+      // A round opened from a gate takes that gate again, and one opened from handover takes B.
       const opened = s.opened && STEPS[s.opened].gate;
       if (opened) gates.add(opened);
       s.outstanding = GATES.filter((g) => gates.has(g) || s.outstanding.includes(g));
     }
     // The whole result reviewed and re-scored goes to Gate B.
     if (s.step === 'review' && to === 'rescore' && !s.outstanding.includes('B')) s.outstanding = GATES.filter((g) => g === 'B' || s.outstanding.includes(g));
-    if (s.step === 'stopped') s.stoppedAt = undefined;
+    if (s.step === 'stopped') {
+      s.stoppedAt = undefined;
+      writeFileSync(activeFile(root), theme + '\n');
+    }
     moveTo(s, to);
     if (!STEPS[to].gate && to !== 'notes' && !['trace', 'synthesis', 'decide', 'apply', 'rescore'].includes(to) && !s.outstanding.length) {
       s.continuation = undefined;
       s.opened = undefined;
     }
-    if (to === 'done') rmSync(activeFile(root), { force: true });
+    if (to === 'done') release(theme);
   });
   show([state.theme]);
 }
@@ -315,7 +350,8 @@ function nextFromGate(theme: string, gate: Gate, want: Step | undefined): void {
   if (!receipt.current) refuse('The answer came after the packet changed; build the packet again and ask again.');
   const state = updateState(root, theme, (s) => {
     const r = s.receipts.find((x) => x.toolUseId === receipt.toolUseId && x.sessionId === receipt.sessionId);
-    if (!r || r.consumed || s.step !== before.step) refuse('The state changed while checking; run next again.');
+    const same = s.packet && s.packet.digest === before.packet!.digest && s.packet.inputs === before.packet!.inputs && s.audit?.report === before.audit?.report;
+    if (!r || r.consumed || s.step !== before.step || s.round !== before.round || !same) refuse('The state changed while checking; run next again.');
     r.consumed = true;
     let to: Step;
     if (r.answer === 'Approve') {
@@ -327,6 +363,11 @@ function nextFromGate(theme: string, gate: Gate, want: Step | undefined): void {
         receipt: r.toolUseId,
         pool: gate === 'A1' ? sha256(readFileSync(runPaths(root, theme).pool)) : s.approvals.A1?.pool,
       };
+      // The approved pool is kept, so a later edit to pool.json can always be undone.
+      if (gate === 'A1') {
+        mkdirSync(runPaths(root, theme).packets, { recursive: true });
+        writeFileSync(runPaths(root, theme).approvedPool, readFileSync(runPaths(root, theme).pool));
+      }
       s.outstanding = s.outstanding.filter((g) => g !== gate);
       to = afterGate(s, gate);
       if (gate === 'A1' && to === 'scaffold' && scaffolded(theme)) to = 'foundations';
@@ -351,7 +392,7 @@ function nextFromGate(theme: string, gate: Gate, want: Step | undefined): void {
     }
     if (want && want !== to) refuse(`The author's answer (${r.answer}) moves Gate ${gate} to ${to}, not ${want}.`);
     moveTo(s, to);
-    if (to === 'stopped') rmSync(activeFile(root), { force: true });
+    if (to === 'stopped') release(theme);
   });
   show([state.theme]);
 }
@@ -365,6 +406,7 @@ function score(args: string[]): void {
   if (!commit || !commitExists(root, commit) || !isAncestor(root, commit, 'HEAD')) refuse('--commit names the revision the design loop scored, in this branch.');
   if (surface !== 'foundations' && surface !== 'theme') refuse('--surface is foundations or theme.');
   must(theme);
+  requireActive(theme);
   updateState(root, theme, (s) => {
     s.score = { value, commit: git(root, ['rev-parse', commit]).trim(), surface, at: now() };
   });
@@ -384,8 +426,17 @@ function audit(args: string[]): void {
   }
   if (report.verdict !== 'pass' && report.verdict !== 'fail') refuse('The report has no verdict (pass or fail).');
   if (typeof report.inputs !== 'string' || !/^[0-9a-f]{64}$/.test(report.inputs)) refuse("The report doesn't name the packet inputs it audited.");
-  if (!Array.isArray(report.checks) || !report.checks.length) refuse('The report lists no checks.');
+  const checks = Array.isArray(report.checks) ? (report.checks as { id?: unknown; holds?: unknown; evidence?: unknown }[]) : [];
+  for (const id of AUDIT_CHECKS) {
+    const found = checks.filter((c) => c?.id === id);
+    if (found.length !== 1) refuse(`The report answers check ${id} ${found.length} times; it answers each once.`);
+    if (typeof found[0].holds !== 'boolean' || typeof found[0].evidence !== 'string' || !found[0].evidence.trim()) refuse(`Check ${id} needs holds (true or false) and its evidence.`);
+  }
+  if (checks.length !== AUDIT_CHECKS.length) refuse(`The report answers checks outside ${AUDIT_CHECKS.join(', ')}.`);
+  const allHold = checks.every((c) => c.holds === true);
+  if ((report.verdict === 'pass') !== allHold) refuse(`The verdict is ${report.verdict} but ${allHold ? 'every check holds' : 'a check does not hold'}.`);
   const state = must(theme);
+  requireActive(theme);
   const gate = STEPS[state.step].gate;
   if (!gate) refuse(`${theme} is at ${state.step}; the process audit is for a gate.`);
   const verdict = report.verdict as 'pass' | 'fail';
@@ -399,13 +450,16 @@ function audit(args: string[]): void {
 async function packet(args: string[]): Promise<void> {
   const theme = themeArg(args);
   const state = must(theme);
+  requireActive(theme);
   if (!STEPS[state.step].gate) refuse(`${theme} is at ${state.step}; a packet is built at a gate.`);
   const built = await buildPacket(root, state);
   writePacket(built);
   updateState(root, theme, (s) => {
-    if (s.step !== state.step || s.round !== state.round) refuse('The state changed while building; build again.');
+    const same = s.step === state.step && s.round === state.round && JSON.stringify(s.score) === JSON.stringify(state.score) && JSON.stringify(s.audit) === JSON.stringify(state.audit);
+    if (!same) refuse('The state changed while building; build again.');
+    // A question already asked about this very packet stays open; one about another packet can't be answered for this.
+    if (!s.pending || s.pending.inputs !== built.record.inputs || s.packet?.digest !== built.record.digest) s.pending = undefined;
     s.packet = built.record;
-    s.pending = undefined;
   });
   console.log(`Packet: ${built.file}`);
   if (built.record.ok) console.log(`Passes. Ask exactly: "${built.record.question}" with the options Approve, Change, Stop here.`);
@@ -421,7 +475,7 @@ async function checkPacket(args: string[]): Promise<void> {
   const problems = packetStale(root, state);
   if (!problems.length) {
     const gate = STEPS[state.step].gate!;
-    problems.push(...(await checkPreviews(root, state, gate, packetInputs(root, state, gate))).failures);
+    problems.push(...(await checkPreviews(root, state, gate, packetInputs(root, state, gate), state.packet!.previews)).failures);
   }
   if (problems.length) refuse(['The packet is not current:', ...problems.map((p) => `- ${p}`)]);
   console.log(`The packet for Gate ${state.packet!.gate}, round ${state.round}, is current: ${state.packet!.question}`);
@@ -433,7 +487,7 @@ function stop(args: string[]): void {
   if (state.step !== 'stopped' && state.step !== 'done') {
     refuse(`Only the author stops a run, by answering Stop here at a gate. To release this checkout by hand, the author deletes ${activeFile(root)}.`);
   }
-  rmSync(activeFile(root), { force: true });
+  release(theme);
   console.log(`Released ${theme}'s run; its state stays in ${runPaths(root, theme).state}.`);
 }
 

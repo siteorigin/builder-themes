@@ -1,7 +1,7 @@
 /**
- * A digest of what a theme renders from: every file under `themes/<id>/` but its Markdown records (BRIEF.md,
- * REVIEW.md, a kit's README), read from the working tree. The showcase stamps it into the site it serves
- * (`showcase-revision.json`), and a gate packet (shared/run-state-io.ts) refuses a preview whose stamp is not the
+ * A digest of what a theme renders from: every file under `themes/<id>/` but its records (BRIEF.md and REVIEW.md
+ * at its root, and any README.md), read from the working tree. A Markdown file a module loads is rendered, so it
+ * counts. The showcase stamps it into the site it serves (`showcase-revision.json`), and a gate packet (shared/run-state-io.ts) refuses a preview whose stamp is not the
  * digest of the tree the author is being asked about, so a server left running from another revision can't stand in.
  *
  * Node built-ins only, so a hook can load it under plain `node`.
@@ -17,13 +17,20 @@ export interface ShowcaseStamp {
   starter: string | null;
   variation: string | null;
   tree: string;
+  /** The site kits the theme registers, so a gate can ask for a preview of each. */
+  kits: string[];
+}
+
+/** Whether a path under `themes/<id>/` is one of the theme's records, which nothing renders. */
+export function isRecord(themeRelative: string): boolean {
+  return themeRelative === 'BRIEF.md' || themeRelative === 'REVIEW.md' || /(^|\/)README\.md$/.test(themeRelative) || /(^|\/)\.DS_Store$/.test(themeRelative);
 }
 
 function walk(dir: string, rel: string, out: string[]): void {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     const path = rel ? `${rel}/${entry.name}` : entry.name;
     if (entry.isDirectory()) walk(join(dir, entry.name), path, out);
-    else if (entry.isFile() && !entry.name.endsWith('.md') && entry.name !== '.DS_Store') out.push(path);
+    else if (entry.isFile() && !isRecord(path)) out.push(path);
   }
 }
 

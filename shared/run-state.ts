@@ -93,6 +93,12 @@ export interface AuditRecord {
   at: string;
 }
 
+export interface PreviewIdentity {
+  url: string;
+  starter: string | null;
+  variation: string | null;
+}
+
 export interface PacketRecord {
   gate: Gate;
   round: number;
@@ -100,6 +106,10 @@ export interface PacketRecord {
   inputs: string;
   digest: string;
   question: string;
+  /** The SHA-256 of the passing process audit report the packet carries. */
+  audit?: string;
+  /** What each live preview served when the packet was built: the same address must serve the same site when asked. */
+  previews?: PreviewIdentity[];
   ok: boolean;
   failures: string[];
   at: string;
@@ -184,7 +194,7 @@ export const STEPS: Record<Step, StepDef> = {
   handover: {
     summary: 'The handover checklist, rating and records. Visible changes go back through review and Gate B.',
     may: [...RECORDS, 'docs/THEMES.md', 'themes/index.ts', 'README.md', 'catalogue/editorial.json'],
-    next: ['done'],
+    next: ['done', 'notes'],
   },
   stopped: { summary: 'Stopped by the author at a gate. `next` takes the run back to that gate.', may: RECORDS, next: [] },
   done: { summary: 'The run is finished.', may: RECORDS, next: [] },
@@ -367,6 +377,8 @@ export interface Finding {
   id: string;
   line: number;
   gates: Gate[];
+  /** The Gate cell says `none`: a correction within approved rules that reopens no gate. */
+  reopensNone: boolean;
   decision: string;
 }
 
@@ -374,7 +386,8 @@ export interface Finding {
 export function roundFindings(md: string, round: number): { notes: boolean; findings: Finding[] | undefined } {
   const block = section(md, new RegExp(`^##\\s+Round\\s+${round}\\b`));
   if (!block) return { notes: false, findings: undefined };
-  const notes = block.lines.some((l) => /^###\s+Notes\b/.test(l));
+  const notesBlock = section(block.lines.join('\n'), /^###\s+Notes\b/);
+  const notes = !!notesBlock && notesBlock.lines.slice(1).some((l) => l.trim() && !/^#/.test(l));
   const sub = section(block.lines.join('\n'), /^###\s+Findings\b/);
   if (!sub) return { notes, findings: undefined };
   const rows = firstTable({ start: block.start + sub.start, lines: sub.lines });
@@ -384,6 +397,7 @@ export function roundFindings(md: string, round: number): { notes: boolean; find
       id: row.cells['#'] ?? row.cells['id'] ?? row.cells['notes'] ?? '',
       line: row.line,
       gates: GATES.filter((g) => new RegExp(`\\b${g}\\b`).test(row.cells['gate'] ?? '')),
+      reopensNone: /^\s*none\b/i.test(row.cells['gate'] ?? ''),
       decision: column(row, 'decision'),
     })),
   };
@@ -417,7 +431,8 @@ export interface OpenValue {
 }
 
 export function openValueIn(text: string): string | undefined {
-  return OPEN_MARKERS.find((m) => m.re.test(text))?.what;
+  const plain = text.replace(/`([^`]*)`/g, '$1');
+  return OPEN_MARKERS.find((m) => m.re.test(plain))?.what;
 }
 
 /** Decisions rows whose decision is left open. */
@@ -437,10 +452,26 @@ export function openBriefLines(md: string, file = 'BRIEF.md'): OpenValue[] {
   const skip = progress ? new Set(progress.lines.map((_, i) => progress.start + i)) : new Set<number>();
   md.split('\n').forEach((line, i) => {
     if (skip.has(i)) return;
-    const m = OPEN_MARKERS.slice(2, 8).find((x) => x.re.test(line));
+    const plain = line.replace(/`([^`]*)`/g, '$1');
+    const m = OPEN_MARKERS.slice(2, 9).find((x) => x.re.test(plain));
     if (m) out.push({ file, line: i + 1, what: m.what, text: line.trim().slice(0, 160) });
   });
   return out;
+}
+
+/** Each token's definition in a tokens.ts, by ID: the text from its `id:` to the next one's. */
+export function tokenChunks(source: string): Map<string, string> {
+  const out = new Map<string, string>();
+  const marks = [...source.matchAll(/\bid:\s*['"]([^'"]+)['"]/g)];
+  marks.forEach((m, i) => out.set(m[1], source.slice(m.index, marks[i + 1]?.index ?? source.length).replace(/\s+/g, ' ').trim()));
+  return out;
+}
+
+/** Token IDs whose definition differs between two versions of tokens.ts. */
+export function changedTokens(before: string, after: string): string[] {
+  const a = tokenChunks(before);
+  const b = tokenChunks(after);
+  return [...new Set([...a.keys(), ...b.keys()])].filter((id) => a.get(id) !== b.get(id)).sort();
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -479,6 +510,7 @@ export function checkPool(pool: unknown): string[] {
   if (!p || !Array.isArray(p.traits) || !Array.isArray(p.sites)) return ['pool.json needs `traits` and `sites` arrays'];
   if (p.traits.length < 3) out.push(`pool.json names ${p.traits.length} of the brief's traits; score against at least 3`);
   const traitIds = p.traits.map((t) => t.id);
+  if (new Set(traitIds).size !== traitIds.length) out.push('pool.json names a trait twice');
   const values = p.sites.filter((s) => s.use === 'values');
   if (values.length < POOL_MIN || values.length > POOL_MAX) {
     out.push(`the pool has ${values.length} sites for values; it needs ${POOL_MIN} to ${POOL_MAX}`);
@@ -497,6 +529,8 @@ export function checkPool(pool: unknown): string[] {
       const v = s.scores?.[t];
       if (v !== 0 && v !== 1 && v !== 2) out.push(`${label}: no score (0, 1 or 2) for trait ${t}`);
     }
+    const fit = traitIds.reduce((a, t) => a + (s.scores?.[t] ?? 0), 0);
+    if (s.use === 'values' && fit < traitIds.length) out.push(`${label}: fits the brief ${fit} of ${traitIds.length * 2}; a values site fits at least half, or it is for structure`);
   }
   return out;
 }
@@ -524,12 +558,14 @@ export interface SynthesisQuestion {
 export const SYNTHESIS_MIN_SITES = 5;
 export const WIDTHS = [1280, 390];
 
-export function checkSynthesis(synthesis: unknown, pool: Pool | undefined): string[] {
+/** Checks a synthesis against a pool: every question, or only one round's (each was measured on the pool of its time). */
+export function checkSynthesis(synthesis: unknown, pool: Pool | undefined, round?: number): string[] {
   const s = synthesis as { questions?: SynthesisQuestion[] };
   if (!s || !Array.isArray(s.questions)) return ['synthesis.json needs a `questions` array'];
+  const questions = round === undefined ? s.questions : s.questions.filter((q) => q.round === round);
   const valuesHosts = new Set((pool?.sites ?? []).filter((x) => x.use === 'values').map((x) => host(x.url)));
   const out: string[] = [];
-  for (const q of s.questions) {
+  for (const q of questions) {
     const label = `synthesis ${q.id ?? '?'}`;
     if (!q.decision?.trim()) out.push(`${label}: names no decision`);
     if (!q.range?.trim()) out.push(`${label}: records no range`);
@@ -560,6 +596,13 @@ export function slicePaths(synthesis: { questions?: SynthesisQuestion[] } | unde
 // ---------------------------------------------------------------------------------------------------------------
 // The gate question and the answer it gets.
 
+/** The gate's options as the dialog shows them: the labels and their descriptions are fixed, so no option can carry a value. */
+export const GATE_OPTIONS: { label: Answer; description: string }[] = [
+  { label: 'Approve', description: 'Approve what the packet shows' },
+  { label: 'Change', description: 'Give change notes' },
+  { label: 'Stop here', description: 'Stop the run here' },
+];
+
 export function gateQuestion(theme: string, gate: Gate, round: number, inputs: string): string {
   return `Gate ${gate} for ${theme}, round ${round}: approve what packet ${inputs.slice(0, 12)} shows?`;
 }
@@ -567,23 +610,23 @@ export function gateQuestion(theme: string, gate: Gate, round: number, inputs: s
 /** What an answer means: exactly a label, or Change with the typed text as its notes. */
 export function readAnswer(value: unknown): { answer: Answer; text: string } | undefined {
   if (typeof value !== 'string' || !value.trim()) return undefined;
-  const text = value.trim();
-  if (text === 'Approve' || text === 'Stop here' || text === 'Change') return { answer: text, text };
-  return { answer: 'Change', text };
+  if (value === 'Approve' || value === 'Stop here' || value === 'Change') return { answer: value, text: value };
+  return { answer: 'Change', text: value };
 }
 
 /** Why an AskUserQuestion call is not the gate's question, or nothing when it is. */
-export function questionProblem(input: unknown, question: string): string | undefined {
+export function questionProblem(input: unknown, question: string, gate: Gate): string | undefined {
   const i = (input ?? {}) as { questions?: unknown; answers?: unknown; annotations?: unknown };
   if ('answers' in i || 'annotations' in i) return 'the call pre-fills `answers` or `annotations`; only the author answers a gate';
   const qs = Array.isArray(i.questions) ? i.questions : [];
   if (qs.length !== 1) return `the gate asks one question, not ${qs.length}`;
-  const q = qs[0] as { question?: string; multiSelect?: boolean; options?: { label?: string }[] };
+  const q = qs[0] as { question?: string; header?: string; multiSelect?: boolean; options?: { label?: string; description?: string }[] };
   if (q.question !== question) return `the gate's question is exactly: "${question}"`;
+  if (q.header !== undefined && q.header !== `Gate ${gate}`) return `the gate's header is "Gate ${gate}"`;
   if (q.multiSelect) return 'the gate question is single choice';
-  const labels = (q.options ?? []).map((o) => o.label);
-  if (labels.length !== ANSWERS.length || ANSWERS.some((a, n) => labels[n] !== a)) {
-    return `the gate's options are exactly ${ANSWERS.join(', ')}, in that order`;
+  const options = q.options ?? [];
+  if (options.length !== GATE_OPTIONS.length || GATE_OPTIONS.some((o, n) => options[n]?.label !== o.label || (options[n]?.description ?? o.description) !== o.description)) {
+    return `the gate's options are exactly ${GATE_OPTIONS.map((o) => `${o.label} ("${o.description}")`).join(', ')}, in that order`;
   }
   return undefined;
 }
@@ -621,7 +664,7 @@ export function describe(state: RunState): string {
     lines.push(
       p && p.gate === def.gate && p.round === state.round
         ? p.ok
-          ? `Gate ${def.gate}: packet ${p.inputs.slice(0, 12)} passes. Ask exactly "${p.question}" with the options Approve, Change, Stop here, and nothing else.`
+          ? `Gate ${def.gate}: packet ${p.inputs.slice(0, 12)} passes. Show it, then ask with AskUserQuestion, header "Gate ${def.gate}", exactly "${p.question}", options ${GATE_OPTIONS.map((o) => `${o.label} ("${o.description}")`).join(', ')}, and nothing else.`
           : `Gate ${def.gate}: the packet fails (${p.failures.length}): ${p.failures.slice(0, 3).join('; ')}. Fix it and run \`npm run run-state -- packet ${state.theme}\`.`
         : `Gate ${def.gate}: build the packet with \`npm run run-state -- packet ${state.theme}\`. No other question goes to the author.`,
     );

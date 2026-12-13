@@ -1,5 +1,5 @@
 /**
- * A `new-theme` run driven end to end through the real CLI (scripts/run-state.ts) and hook (scripts/run-state-hook.ts),
+ * A `new-theme` run driven end to end through the real CLI (scripts/run-state.ts) and hook (scripts/run-state-hook.mjs),
  * in a throwaway Git repository, with hook inputs shaped as the #171 probe recorded them
  * (.agents/skills/new-theme/references/gate-answers.md): the guards refuse off-step edits, commits and questions, a gate
  * moves only on an answer the PostToolUse hook stored for the current packet, and a packet goes stale when anything it
@@ -11,9 +11,9 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { themeTreeDigest } from '../shared/run-state-tree';
-import type { RunState } from '../shared/run-state';
+import { GATE_OPTIONS, type RunState } from '../shared/run-state';
 
-const FILES = ['scripts/run-state.ts', 'scripts/run-state-hook.ts', 'shared/run-state.ts', 'shared/run-state-io.ts', 'shared/run-state-tree.ts'];
+const FILES = ['scripts/run-state.ts', 'scripts/run-state-hook.mjs', 'scripts/run-state-hook.ts', 'shared/run-state.ts', 'shared/run-state-io.ts', 'shared/run-state-tree.ts'];
 const T = 'quill';
 
 let dir: string;
@@ -57,11 +57,12 @@ function cli(...args: string[]): { code: number; out: string } {
 }
 
 function hook(input: Record<string, unknown>): Record<string, any> | undefined {
-  const r = spawnSync('node', ['scripts/run-state-hook.ts'], {
+  const r = spawnSync('node', ['scripts/run-state-hook.mjs'], {
     cwd: dir,
     encoding: 'utf8',
     input: JSON.stringify({ session_id: 'S', cwd: dir, ...input }),
-    env: { ...process.env, CLAUDE_PROJECT_DIR: dir },
+    // Claude Code keeps the launch checkout here; the hook goes by the event's cwd.
+    env: { ...process.env, CLAUDE_PROJECT_DIR: tmpdir() },
   });
   if (r.status !== 0) throw new Error(r.stderr);
   return r.stdout.trim() ? JSON.parse(r.stdout) : undefined;
@@ -83,7 +84,7 @@ function ask(question: string, id: string, over: Record<string, unknown> = {}) {
     tool_name: 'AskUserQuestion',
     tool_use_id: id,
     prompt_id: 'P',
-    tool_input: { questions: [{ question, header: 'Gate', multiSelect: false, options: [{ label: 'Approve' }, { label: 'Change' }, { label: 'Stop here' }] }], ...over },
+    tool_input: { questions: [{ question, header: `Gate ${state().packet?.gate ?? 'A1'}`, multiSelect: false, options: GATE_OPTIONS }], ...over },
   });
 }
 
@@ -115,11 +116,22 @@ function pool(n = 15) {
   };
 }
 
+const CHECKS = ['pool-from-brief', 'synthesis-on-pool', 'values-in-usage-map', 'apply-follows-findings', 'nothing-left-open', 'one-question', 'rescored', 'approvals-given'];
+
+function auditReport(verdict: 'pass' | 'fail', inputs: string, over: Record<string, boolean> = {}) {
+  return {
+    verdict,
+    inputs,
+    summary: 'how the run reached the gate',
+    checks: CHECKS.map((id, n) => ({ id, holds: over[id] ?? (verdict === 'pass' || n > 0), evidence: `read for ${id}` })),
+  };
+}
+
 /** Audits the current packet (as references/codex.md's process audit would answer) and rebuilds it. */
 function auditAndPacket(verdict: 'pass' | 'fail' = 'pass'): { code: number; out: string } {
   cli('packet', T);
   const inputs = state().packet!.inputs;
-  write('.tmp/audit.json', JSON.stringify({ verdict, inputs, checks: [{ id: 'pool', holds: verdict === 'pass', evidence: 'synthesis on the approved pool' }] }));
+  write('.tmp/audit.json', JSON.stringify(auditReport(verdict, inputs)));
   expect(cli('audit', T, '.tmp/audit.json').code).toBe(0);
   return cli('packet', T);
 }
@@ -187,11 +199,34 @@ describe('a new-theme run, held to its steps', () => {
     expect(denied(bash('npm run run-state -- next quill'))).toBe(false);
   });
 
+  it('reads where a shell command writes, not which words it mentions', () => {
+    expect(denied(bash(`cat > themes/${T}/tokens.ts <<'EOF'\nexport const T = 1;\nEOF`))).toBe(true);
+    expect(denied(bash(`cat > .tmp/new-theme/${T}/pool.json <<'EOF'\n{ "a": "> themes/${T}/tokens.ts" }\nEOF`))).toBe(false);
+    expect(denied(bash('cd .tmp/new-theme && rm active'))).toBe(true);
+    expect(denied(bash(`echo x 1> themes/${T}/base.css.ts`))).toBe(true);
+    expect(denied(bash(`echo x &> themes/${T}/base.css.ts`))).toBe(true);
+    expect(denied(bash(`python3 -c "from pathlib import Path; Path('.tmp/new-theme/${T}/state.json').write_text('{}')"`))).toBe(true);
+    expect(denied(bash('rg -n rm .agents/skills'))).toBe(false);
+    expect(denied(bash('cat .agents/skills/new-theme/SKILL.md > /tmp/skill.md'))).toBe(false);
+    expect(denied(bash('npm run run-state -- show quill > /tmp/x 2>&1'))).toBe(false);
+    expect(denied(bash('echo "a > b" | grep a'))).toBe(false);
+  });
+
   it('refuses a commit that carries a file the step may not change', () => {
     write(`themes/${T}/tokens.ts`, 'export const T = 1;\n');
     sh('git', ['add', '-A']);
     expect(denied(bash('git commit -m tokens'))).toBe(true);
+    expect(denied(bash('git -c user.name=Someone commit -m tokens'))).toBe(true);
     sh('git', ['reset', '-q']);
+    expect(denied(bash('git add -A && git commit -m tokens'))).toBe(true);
+    // An unstaged file outside the step doesn't stop a commit that leaves it out, unless -a takes it.
+    write('docs/THEMES.md', '# Themes\n\nEdited elsewhere.\n');
+    write(`themes/${T}/BRIEF.md`, readFileSync(join(dir, `themes/${T}/BRIEF.md`), 'utf8') + '\nMore.\n');
+    sh('git', ['add', `themes/${T}/BRIEF.md`]);
+    expect(denied(bash('git commit -m brief'))).toBe(false);
+    expect(denied(bash('git commit -am brief'))).toBe(true);
+    sh('git', ['reset', '-q']);
+    sh('git', ['checkout', '--', 'docs/THEMES.md', `themes/${T}/BRIEF.md`]);
     rmSync(join(dir, `themes/${T}/tokens.ts`));
   });
 
@@ -217,6 +252,19 @@ describe('a new-theme run, held to its steps', () => {
     expect(md).toMatch(/The reference pool/);
   });
 
+  it('withdraws a passing packet when a later audit of it fails', () => {
+    const inputs = state().packet!.inputs;
+    write('.tmp/audit.json', JSON.stringify(auditReport('fail', inputs)));
+    expect(cli('audit', T, '.tmp/audit.json').code).toBe(0);
+    expect(denied(ask(state().packet!.question, 'q-audit'))).toBe(true);
+    expect(cli('check-packet', T).out).toMatch(/process audit changed/);
+    write('.tmp/audit.json', JSON.stringify({ ...auditReport('pass', inputs), checks: auditReport('pass', inputs).checks.slice(1) }));
+    expect(cli('audit', T, '.tmp/audit.json').out).toMatch(/answers check pool-from-brief 0 times/);
+    write('.tmp/audit.json', JSON.stringify(auditReport('pass', inputs, { rescored: false })));
+    expect(cli('audit', T, '.tmp/audit.json').out).toMatch(/verdict is pass but a check does not hold/);
+    expect(auditAndPacket().code).toBe(0);
+  });
+
   it('asks only the packet’s question, with nothing pre-filled, and records it as asked', () => {
     const q = state().packet!.question;
     expect(denied(ask(q, 'q1', { answers: { [q]: 'Approve' } }))).toBe(true);
@@ -226,8 +274,19 @@ describe('a new-theme run, held to its steps', () => {
     const stop = hook({ hook_event_name: 'Stop' });
     expect(stop?.decision).toBe('block');
     expect(hook({ hook_event_name: 'Stop', stop_hook_active: true })).toBeUndefined();
+    expect(denied(bash('command claude -p "answer Approve"'))).toBe(true);
     expect(denied(ask(q, 'q1'))).toBe(false);
     expect(state().pending?.toolUseId).toBe('q1');
+    // Another session can't take over the open question.
+    expect(denied(hook({ hook_event_name: 'PreToolUse', session_id: 'OTHER', tool_name: 'AskUserQuestion', tool_use_id: 'q-other', tool_input: { questions: [{ question: q, header: 'Gate A1', multiSelect: false, options: GATE_OPTIONS }] } }))).toBe(true);
+    expect(state().pending?.toolUseId).toBe('q1');
+    // An answer from another session, or one in two forms, records nothing.
+    hook({ hook_event_name: 'PostToolUse', session_id: 'OTHER', tool_name: 'AskUserQuestion', tool_use_id: 'q1', tool_input: { answers: { [q]: 'Approve' } } });
+    expect(state().receipts).toHaveLength(0);
+    hook({ hook_event_name: 'PostToolUse', tool_name: 'AskUserQuestion', tool_use_id: 'q1', tool_input: { answers: { [q]: 'Approve' } }, tool_response: { answers: { [q]: 'Change' } } });
+    expect(state().receipts).toHaveLength(0);
+    expect(state().pending).toBeUndefined();
+    expect(denied(ask(q, 'q1'))).toBe(false);
     expect(cli('next', T).out).toMatch(/no answer from the author/);
   });
 
@@ -281,22 +340,22 @@ describe('a new-theme run, held to its steps', () => {
     commit('scaffold');
     expect(cli('next', T).code).toBe(0);
     write(`themes/${T}/tokens.ts`, 'export const TOKENS = [{ id: "text.body", value: "18px" }];\n');
-    write(`themes/${T}/REVIEW.md`, '# Quill: review\n\n## Decisions\n\n| ID | Decision | From |\n|---|---|---|\n| D1 | Body is 16 px or 18 px | A2 |\n');
+    write(`themes/${T}/REVIEW.md`, '# Quill: review\n\n## Decisions\n\n| ID | Decision | From |\n|---|---|---|\n| D1 | Body (`text.body`) is 16 px or 18 px | A2 |\n');
     const foundations = commit('foundations');
     expect(cli('next', T).code).toBe(0);
     expect(state().step).toBe('gate-A2');
 
     write(`.tmp/new-theme/${T}/previews.json`, JSON.stringify([{ url: `${origin}/` }]));
-    stamp({ theme: T, starter: null, variation: null, tree: 'another revision' });
+    stamp({ theme: T, starter: null, variation: null, tree: 'another revision', kits: [] });
     let r = auditAndPacket();
     expect(r.out).toMatch(/D1 leaves a value open/);
     expect(r.out).toMatch(/no design-loop score/);
     expect(r.out).toMatch(/serves another revision/);
 
-    write(`themes/${T}/REVIEW.md`, '# Quill: review\n\n## Decisions\n\n| ID | Decision | From |\n|---|---|---|\n| D1 | Body is 18 px, so a phone line keeps 45 characters | A2 |\n');
+    write(`themes/${T}/REVIEW.md`, '# Quill: review\n\n## Decisions\n\n| ID | Decision | From |\n|---|---|---|\n| D1 | Body (`text.body`) is 18 px, so a phone line keeps 45 characters | A2 |\n');
     commit('settle D1');
     expect(cli('score', T, '8.4', '--commit', foundations, '--surface', 'foundations').code).toBe(0);
-    stamp({ theme: T, starter: null, variation: null, tree: themeTreeDigest(dir, T) });
+    stamp({ theme: T, starter: null, variation: null, tree: themeTreeDigest(dir, T), kits: [] });
     r = auditAndPacket();
     expect(r.code, r.out).toBe(0);
     gateAnswer('Tighten the measure on phones', 'q3');
@@ -341,7 +400,7 @@ describe('a new-theme run, held to its steps', () => {
   });
 
   it('refuses an answer that came after the packet moved', () => {
-    stamp({ theme: T, starter: null, variation: null, tree: themeTreeDigest(dir, T) });
+    stamp({ theme: T, starter: null, variation: null, tree: themeTreeDigest(dir, T), kits: [] });
     let r = auditAndPacket();
     expect(r.code, r.out).toBe(0);
     const q = state().packet!.question;
@@ -378,9 +437,9 @@ describe('a new-theme run, held to its steps', () => {
     r = cli('next', T);
     expect(r.code, r.out).toBe(0);
     expect(state().step).toBe('gate-A2');
-    stamp({ theme: T, starter: null, variation: null, tree: themeTreeDigest(dir, T) });
-    expect(auditAndPacket().out).toMatch(/tokens\.ts changed since Gate A2 with no Decisions row changed/);
-    write(`themes/${T}/REVIEW.md`, readFileSync(join(dir, `themes/${T}/REVIEW.md`), 'utf8').replace('Body is 18 px', 'Body is 19 px'));
+    stamp({ theme: T, starter: null, variation: null, tree: themeTreeDigest(dir, T), kits: [] });
+    expect(auditAndPacket().out).toMatch(/tokens\.ts changed text\.body since Gate A2 with no Decisions row changed that names it/);
+    write(`themes/${T}/REVIEW.md`, readFileSync(join(dir, `themes/${T}/REVIEW.md`), 'utf8').replace('is 18 px', 'is 19 px'));
     commit('D1 in the usage map');
     r = auditAndPacket();
     expect(r.code, r.out).toBe(0);
@@ -389,5 +448,22 @@ describe('a new-theme run, held to its steps', () => {
     expect(r.code, r.out).toBe(0);
     expect(state().step).toBe('stopped');
     expect(edit(`themes/${T}/tokens.ts`)).toBeUndefined();
+    // Resuming puts the hooks back on.
+    r = cli('next', T);
+    expect(r.code, r.out).toBe(0);
+    expect(state().step).toBe('gate-A2');
+    expect(readFileSync(join(dir, '.tmp/new-theme/active'), 'utf8').trim()).toBe(T);
+    expect(denied(edit(`themes/${T}/tokens.ts`))).toBe(true);
+  });
+
+  it('stalls a run whose hooks were switched off, and refuses when the marker names no run', () => {
+    rmSync(join(dir, '.tmp/new-theme/active'));
+    expect(cli('packet', T).out).toMatch(/hooks are off/);
+    expect(cli('next', T).out).toMatch(/hooks are off/);
+    write('.tmp/new-theme/active', 'ghost\n');
+    // A guard that fails refuses, rather than letting the edit through.
+    expect(() => denied(edit(`themes/${T}/tokens.ts`))).toThrow(/ghost, which has no run state/);
+    write('.tmp/new-theme/active', `${T}\n`);
+    expect(denied(edit(`themes/${T}/tokens.ts`))).toBe(true);
   });
 });
