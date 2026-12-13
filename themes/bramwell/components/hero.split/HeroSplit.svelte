@@ -2064,14 +2064,18 @@
 			padding-inline-end: var(--so-space-lg);
 		}
 		:where(.hero--vista) .hero__heading:where(:not(.hero__heading--long)) {
-			font-size: calc(var(--so-text-display-size) * 0.92);
+			font-size: calc(var(--so-text-display-size) * 1.18);
 		}
+		/* Straight under the heading: whatever height the stages need is left over below the actions. */
 		:where(.hero--vista) .hero__content {
 			grid-row: 2;
 			grid-column: 1 / var(--hero-line);
-			align-self: end;
-			padding-block: var(--so-space-lg) var(--so-space-2xl);
+			align-self: start;
+			padding-block: var(--so-space-lg) var(--so-space-xl);
 			padding-inline-end: var(--so-space-xl);
+		}
+		:where(.hero--vista) .hero__lead {
+			font-size: calc(var(--so-text-lead-size) * 1.2);
 		}
 		:where(.hero--vista) .hero__aside {
 			grid-row: 1 / -1;

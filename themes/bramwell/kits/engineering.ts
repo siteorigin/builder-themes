@@ -32,6 +32,10 @@ import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import { tok } from '@catalogue/dsl';
+import { wordsOnPicture } from './law-firm';
+
+/** The opening's button where it stands on the page rather than on the picture. */
+const BUTTON = { background: tok('color.text'), color: tok('color.background'), borderColor: tok('color.text') };
 
 const COLUMN = { layout: 'stack', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' };
 
@@ -459,17 +463,15 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
         connect(b, resources, 'resources', 'items', { pageLink: 'entryLink', title: 'title', description: 'field.specSummary', meta: 'field.format' });
 
         return [
-          b.place('hero.split', {
-            eyebrow: '',
+          // The drawing and the part, meeting at the centre line.
+          wordsOnPicture(b, 'part', {
+            name: 'Half drawn, half made', picture: 'half-drawn', ink: '#14181D', shape: '9/5', frame: '45% 50%', crop: '87% 50%', measure: '43.5vw', size: 'clamp(3.25rem, 6vw, 4.75rem)',
             heading: 'Parts made to your drawings',
             lead: 'We machine, fabricate, assemble and inspect parts for equipment builders, in metal and engineering plastics. A PDF drawing and a quantity are enough for a quotation.',
-            primaryLabel: 'Request a quotation',
-            primaryLink: pageLink('quote'),
-            secondaryLabel: '',
-            image: sampleImage('impeller-bore'),
-            factsHeading: '',
-            facts: []
-          }, { variant: { panel: 'ledger', layout: 'cover' }, overrides: { figure: { phone: { aspectRatio: '1/1' } }, media: { base: { objectPosition: '100% 50%' } } } }),
+            action: 'Request a quotation', page: 'quote', ground: { background: tok('color.background'), color: tok('color.text') },
+            // On the paper the button is the drawing's own ink, whatever the look.
+            button: { base: { background: '#14181D', color: '#F3F5F7', borderColor: '#14181D' }, tablet: BUTTON, phone: BUTTON }
+          }),
           // The job on its way through the building, each stage with its picture: no other kit shows its process this way.
           b.place('content.steps-media', {
             eyebrow: 'How a job moves',

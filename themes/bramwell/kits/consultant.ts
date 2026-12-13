@@ -111,9 +111,9 @@ const WALL_WORDS = 'grid-column: 1; grid-row: 1; align-self: start; display: gri
 /** What the firm is called in for, in one look: everybody with a quote, waiting at one door. Then the same wall afterwards. */
 function theQueue(b: ContentBuilder): string[] {
   // Full width, with a child laid over it. Both crops hold the door's end, so the lettering is placed from that end in shares of the window.
-  const wall = (id: string, picture: string, name: string, over: string) =>
+  const wall = (id: string, picture: string, name: string, over: string, shape = '12/5') =>
     b.el(id, 'div', { name, styles: { base: { customCss: 'display: grid; grid-template-columns: minmax(0, 1fr); overflow: hidden' } } }, [
-      b.image(`${id}-picture`, sampleImage(picture), { name: 'Picture', styles: { base: { width: 'fill', aspectRatio: '1/1', objectFit: 'cover', objectPosition: '100% 50%', customCss: 'display: block; grid-column: 1; grid-row: 1' }, tablet: { aspectRatio: '12/5' }, desktop: { aspectRatio: '12/5' } } }),
+      b.image(`${id}-picture`, sampleImage(picture), { name: 'Picture', styles: { base: { width: 'fill', aspectRatio: shape, objectFit: 'cover', objectPosition: '100% 50%', customCss: 'display: block; grid-column: 1; grid-row: 1' }, tablet: { aspectRatio: '12/5' }, desktop: { aspectRatio: '12/5' } } }),
       over
     ]);
   return [
@@ -133,7 +133,7 @@ function theQueue(b: ContentBuilder): string[] {
       ]),
       wall('queue-wall', 'queue-door', 'The queue',
         // Painted on the door, so its colour belongs to the picture and not to the look.
-        b.text('queue-owner', 'p', 'Owner', { name: 'On the door', styles: { base: { fontWeight: '600', customCss: 'grid-column: 1; grid-row: 1; justify-self: end; align-self: start; width: 30vw; margin-inline-end: 2vw; margin-block-start: 23vw; font-size: 8.4vw; line-height: 1; letter-spacing: -0.03em; text-align: center; color: #0D2B2F' }, tablet: { customCss: 'grid-column: 1; grid-row: 1; justify-self: end; align-self: start; width: 12.5vw; margin-inline-end: 0.85vw; margin-block-start: 9.5vw; font-size: 3.5vw; line-height: 1; letter-spacing: -0.03em; text-align: center; color: #0D2B2F' }, desktop: { customCss: 'grid-column: 1; grid-row: 1; justify-self: end; align-self: start; width: 12.5vw; margin-inline-end: 0.85vw; margin-block-start: 9.5vw; font-size: 3.5vw; line-height: 1; letter-spacing: -0.03em; text-align: center; color: #0D2B2F' } } }))
+        b.text('queue-owner', 'p', 'Owner', { name: 'On the door', styles: { base: { fontWeight: '600', customCss: 'grid-column: 1; grid-row: 1; justify-self: end; align-self: start; width: 12.5vw; margin-inline-end: 0.85vw; margin-block-start: 9.5vw; font-size: 3.5vw; line-height: 1; letter-spacing: -0.03em; text-align: center; color: #0D2B2F' }, desktop: { customCss: 'grid-column: 1; grid-row: 1; justify-self: end; align-self: start; width: 12.5vw; margin-inline-end: 0.85vw; margin-block-start: 9.5vw; font-size: 3.5vw; line-height: 1; letter-spacing: -0.03em; text-align: center; color: #0D2B2F' } } }))
     ]),
     b.el('gone', 'section', { name: 'Afterwards', styles: { base: { background: tok('color.inverse') } } }, [
       wall('gone-wall', 'queue-gone', 'The same wall, afterwards',
@@ -144,7 +144,7 @@ function theQueue(b: ContentBuilder): string[] {
             b.text('gone-text', 'p', 'At a regional installer, estimators now send quotes themselves, within limits the owner set.', { name: 'What happened', styles: { textStyle: tok('text.lead'), maxWidth: '24em', customCss: 'text-wrap: pretty' } }),
             b.link('gone-link', collectionLink('case-studies') as never, 'See the case studies', 'text', { name: 'Case studies', icon: 'arrow-right', styles: { customCss: 'color: inherit' } })
           ])
-        ]))
+        ]), '1/1')
     ])
   ];
 }
