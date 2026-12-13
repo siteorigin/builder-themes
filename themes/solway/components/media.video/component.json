@@ -187,7 +187,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"

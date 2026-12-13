@@ -363,7 +363,7 @@
 			"default": "opening",
 			"options": {
 				"opening": {
-					"label": "Opening"
+					"label": "Opening ground"
 				},
 				"default": {
 					"label": "Page background"
