@@ -1,0 +1,1105 @@
+{
+	"componentId": "content.glossary",
+	"contractVersion": 1,
+	"name": "Glossary",
+	"description": "Pair terms with plain definitions, examples and further reading. Add an index of initials or let readers search the words on this page.",
+	"category": "content",
+	"icon": "book-open",
+	"tags": [
+		"glossary",
+		"definitions",
+		"dictionary",
+		"jargon",
+		"terms",
+		"insurance",
+		"reference",
+		"index",
+		"search"
+	],
+	"properties": {
+		"eyebrow": {
+			"label": "Eyebrow",
+			"group": "Text",
+			"type": "string",
+			"default": "For reference",
+			"maxLength": 96,
+			"sampleDefault": true
+		},
+		"heading": {
+			"label": "Heading",
+			"group": "Text",
+			"type": "string",
+			"default": "Words we use",
+			"maxLength": 220,
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Introduction",
+			"default": "A short guide to the words you will come across in a meeting or in a letter from us.",
+			"multiline": true,
+			"group": "Text",
+			"sampleDefault": true,
+			"maxLength": 720
+		},
+		"items": {
+			"type": "list",
+			"label": "Terms",
+			"itemLabel": "Term",
+			"titleField": "term",
+			"group": "Text",
+			"description": "Add both a term and a definition. Readers see them in this order. Put related words together, or sort them alphabetically.",
+			"fields": {
+				"term": {
+					"type": "string",
+					"label": "Term",
+					"maxLength": 128,
+					"default": ""
+				},
+				"meaning": {
+					"type": "string",
+					"label": "Definition",
+					"multiline": true,
+					"default": "",
+					"maxLength": 1100
+				},
+				"example": {
+					"type": "string",
+					"label": "Example or qualification",
+					"multiline": true,
+					"maxLength": 520,
+					"default": ""
+				},
+				"linkLabel": {
+					"type": "string",
+					"label": "Further reading",
+					"default": "",
+					"maxLength": 112,
+					"description": "For a link below the definition, add a label and a destination."
+				},
+				"link": {
+					"type": "link",
+					"label": "Destination",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"term": "Annual review",
+					"meaning": "A meeting to look at what has changed since we last made a plan.",
+					"example": "A new job might mean a new date for that plan.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"term": "Cash flow",
+					"meaning": "The money coming in and going out over a period.",
+					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"term": "Fee estimate",
+					"meaning": "The amount we expect to charge for a piece of work. We give it to you in writing before you decide.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"term": "Implementation",
+					"meaning": "Putting the parts of your plan you have chosen into effect.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"term": "Ongoing advice",
+					"meaning": "The work you ask us to do after the first plan.",
+					"example": "This might include a meeting each year and a call when your circumstances change.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"term": "Report",
+					"meaning": "The written record we send you after a review.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"max": 64,
+			"sampleDefault": true
+		},
+		"termsOnly": {
+			"label": "Search terms only",
+			"group": "Search",
+			"type": "boolean",
+			"default": false,
+			"description": "Leave off to include definitions and examples.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "filter",
+						"equals": "both"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "filter",
+						"equals": "search"
+					}
+				}
+			]
+		},
+		"searchLabel": {
+			"label": "Search box",
+			"group": "Filter labels",
+			"type": "string",
+			"default": "",
+			"description": "Label above the field. Leave blank for the site language.",
+			"maxLength": 128,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "filter",
+						"equals": "both"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "filter",
+						"equals": "search"
+					}
+				}
+			]
+		},
+		"clearLabel": {
+			"label": "Clear search",
+			"group": "Filter labels",
+			"type": "string",
+			"default": "",
+			"description": "Button beside the result count. Leave blank for the site language.",
+			"maxLength": 128,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "filter",
+						"equals": "both"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "filter",
+						"equals": "search"
+					}
+				}
+			]
+		},
+		"indexLabel": {
+			"label": "Initials",
+			"group": "Filter labels",
+			"type": "string",
+			"default": "",
+			"description": "Name of the letter index for screen readers. Leave blank for the site language.",
+			"maxLength": 128,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "filter",
+						"equals": "both"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "filter",
+						"equals": "initials"
+					}
+				}
+			]
+		},
+		"allLabel": {
+			"label": "All terms",
+			"group": "Filter labels",
+			"type": "string",
+			"default": "",
+			"description": "First choice in the index. Leave blank for the site language.",
+			"maxLength": 128,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "filter",
+						"equals": "both"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "filter",
+						"equals": "initials"
+					}
+				}
+			]
+		},
+		"countLabel": {
+			"label": "Result count",
+			"group": "Filter labels",
+			"type": "string",
+			"default": "",
+			"description": "Use {count} for the number shown and {total} for all terms. Leave blank for the site language.",
+			"maxLength": 128,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "filter",
+						"equals": "both"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "filter",
+						"equals": "search"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "filter",
+						"equals": "initials"
+					}
+				}
+			]
+		},
+		"emptyLabel": {
+			"label": "No matches",
+			"group": "Filter labels",
+			"type": "string",
+			"default": "",
+			"description": "Use {query} for the words typed. Without this, the result count shows zero. Leave blank for the site language.",
+			"maxLength": 128,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "filter",
+						"equals": "both"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "filter",
+						"equals": "search"
+					}
+				}
+			]
+		},
+		"note": {
+			"label": "Closing note",
+			"group": "Text",
+			"type": "string",
+			"default": "",
+			"maxLength": 650,
+			"multiline": true
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"items.term",
+		"items.meaning",
+		"items.example",
+		"items.linkLabel",
+		"note"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "intro",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "eyebrow",
+							"tag": "p",
+							"text": {
+								"$prop": "eyebrow"
+							},
+							"when": {
+								"$prop": "eyebrow"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "lead",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							},
+							"when": {
+								"$prop": "lead"
+							}
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"id": "list",
+					"tag": "dl",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-items",
+							"list": "items",
+							"children": [
+								{
+									"kind": "element",
+									"id": "entry",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "element",
+											"id": "dt",
+											"tag": "dt",
+											"children": [
+												{
+													"kind": "text",
+													"id": "term",
+													"tag": "span",
+													"text": {
+														"$item": "term"
+													},
+													"when": {
+														"$item": "term"
+													}
+												}
+											],
+											"when": {
+												"$item": "meaning"
+											}
+										},
+										{
+											"kind": "element",
+											"id": "dd",
+											"tag": "dd",
+											"children": [
+												{
+													"kind": "text",
+													"id": "meaning",
+													"tag": "p",
+													"text": {
+														"$item": "meaning"
+													},
+													"when": {
+														"$item": "meaning"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "example",
+													"tag": "p",
+													"text": {
+														"$item": "example"
+													},
+													"when": {
+														"$item": "example"
+													}
+												},
+												{
+													"kind": "link",
+													"id": "link",
+													"label": {
+														"$item": "linkLabel"
+													},
+													"link": {
+														"$item": "link"
+													},
+													"appearance": "text",
+													"when": {
+														"$item": "link"
+													}
+												}
+											],
+											"when": {
+												"$item": "meaning"
+											}
+										}
+									],
+									"when": {
+										"$item": "term"
+									}
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"id": "note",
+					"tag": "p",
+					"text": {
+						"$prop": "note"
+					},
+					"when": {
+						"$prop": "note"
+					}
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction",
+			"styleControls": [
+				"rowGap",
+				"maxWidth"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Lead",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"controls": {
+			"nodeId": "controls",
+			"label": "Search and index",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"searchLabel": {
+			"nodeId": "searchLabel",
+			"label": "Search label",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"field": {
+			"nodeId": "field",
+			"label": "Search field",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"radius",
+				"minHeight"
+			]
+		},
+		"clear": {
+			"nodeId": "clear",
+			"label": "Clear search",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"letters": {
+			"nodeId": "letters",
+			"label": "Initials",
+			"styleControls": [
+				"columnGap",
+				"rowGap"
+			]
+		},
+		"count": {
+			"nodeId": "count",
+			"label": "Result count",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Glossary",
+			"styleControls": [
+				"maxWidth"
+			],
+			"variables": {
+				"termWidth": {
+					"css": "--glossary-term",
+					"label": "Term width",
+					"kind": "number",
+					"description": "The percentage of each ledger row given to the term at wide widths.",
+					"min": 25,
+					"max": 50,
+					"default": 33,
+					"step": 1,
+					"presets": [
+						{
+							"value": 25,
+							"label": "Quarter"
+						},
+						{
+							"value": 33,
+							"label": "Third"
+						},
+						{
+							"value": 40,
+							"label": "Two fifths"
+						},
+						{
+							"value": 50,
+							"label": "Half"
+						}
+					]
+				}
+			}
+		},
+		"entry": {
+			"nodeId": "entry",
+			"label": "Definition row",
+			"styleControls": [
+				"paddingBlock",
+				"rowGap"
+			],
+			"list": "items"
+		},
+		"term": {
+			"nodeId": "term",
+			"label": "Term",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"meaning": {
+			"nodeId": "meaning",
+			"label": "Definition",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"example": {
+			"nodeId": "example",
+			"label": "Example",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"link": {
+			"nodeId": "link",
+			"label": "Further reading",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color"
+			],
+			"list": "items"
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Closing note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Paper"
+				},
+				"muted": {
+					"label": "Linen"
+				},
+				"inverse": {
+					"label": "Deep"
+				},
+				"sheet": {
+					"label": "Light sheet"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "ledger",
+			"options": {
+				"ledger": {
+					"label": "Ledger"
+				},
+				"reading": {
+					"label": "Reading column"
+				},
+				"pairs": {
+					"label": "Two columns"
+				}
+			}
+		},
+		"filter": {
+			"label": "Find a term",
+			"prop": "variant_filter",
+			"default": "both",
+			"options": {
+				"both": {
+					"label": "Search and initials"
+				},
+				"search": {
+					"label": "Search"
+				},
+				"initials": {
+					"label": "Initials"
+				},
+				"none": {
+					"label": "All entries, no filter"
+				}
+			}
+		}
+	},
+	"shownWhen": {
+		"items.term": {
+			"has": [
+				"items.meaning"
+			]
+		},
+		"items.meaning": {
+			"has": [
+				"items.term"
+			]
+		},
+		"items.example": {
+			"has": [
+				"items.term",
+				"items.meaning"
+			]
+		},
+		"items.linkLabel": {
+			"has": [
+				"items.term",
+				"items.meaning",
+				"items.link"
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"glossary",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"tone-default": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			},
+			"tone-sheet": {
+				"background": {
+					"token": "color.on-inverse"
+				},
+				"color": {
+					"token": "color.inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"glossary__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"glossary__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"glossary__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									},
+									"tone-sheet": {
+										"color": {
+											"token": "color.inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"glossary__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"glossary__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead"
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"glossary__controls"
+						],
+						"part": "controls",
+						"children": [
+							{
+								"tag": "span",
+								"classes": [
+									"glossary__label"
+								],
+								"part": "searchLabel",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									},
+									"tone-sheet": {
+										"color": {
+											"token": "color.inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "searchLabel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"glossary__count"
+								],
+								"part": "count",
+								"rules": {
+									"base": {
+										"textStyle": "text.small",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									},
+									"tone-sheet": {
+										"color": {
+											"token": "color.inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "countLabel"
+								}
+							}
+						]
+					},
+					{
+						"tag": "dl",
+						"classes": [
+							"glossary__list"
+						],
+						"part": "list",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"glossary__entry"
+								],
+								"part": "entry",
+								"each": "items",
+								"children": [
+									{
+										"tag": "dt",
+										"classes": [
+											"glossary__word"
+										],
+										"children": [
+											{
+												"tag": "span",
+												"classes": [
+													"glossary__term"
+												],
+												"part": "term",
+												"rules": {
+													"base": {
+														"textStyle": "text.h3"
+													}
+												},
+												"text": {
+													"field": "term"
+												}
+											}
+										]
+									},
+									{
+										"tag": "dd",
+										"classes": [
+											"glossary__copy"
+										],
+										"children": [
+											{
+												"tag": "p",
+												"classes": [
+													"glossary__meaning"
+												],
+												"part": "meaning",
+												"rules": {
+													"base": {
+														"textStyle": "text.body"
+													}
+												},
+												"text": {
+													"field": "meaning"
+												}
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"glossary__example"
+												],
+												"part": "example",
+												"rules": {
+													"base": {
+														"textStyle": "text.body"
+													}
+												},
+												"text": {
+													"field": "example"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"tag": "p",
+						"classes": [
+							"glossary__note"
+						],
+						"part": "note",
+						"rules": {
+							"base": {
+								"textStyle": "text.body"
+							}
+						},
+						"text": {
+							"prop": "note"
+						}
+					}
+				]
+			}
+		]
+	}
+}

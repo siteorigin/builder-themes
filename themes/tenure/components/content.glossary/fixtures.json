@@ -1,0 +1,2022 @@
+{
+	"linked": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"term": "Advice",
+					"meaning": "The work you ask a planner to do.",
+					"example": "",
+					"linkLabel": "How we work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/approach"
+					}
+				},
+				{
+					"id": "item-2",
+					"term": "Annual review",
+					"meaning": "A meeting to review your priorities.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"term": "Budget",
+					"meaning": "A list of what comes in and what goes out.",
+					"example": "This can include an annual rail fare.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"term": "Cash flow",
+					"meaning": "The pattern of your receipts and spending.",
+					"example": "",
+					"linkLabel": "Our fees",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fees"
+					}
+				},
+				{
+					"id": "item-5",
+					"term": "Échéance",
+					"meaning": "A date marked on the calendar.",
+					"example": "A renewal is coming up in March.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"term": "Enquiry",
+					"meaning": "Your first message to the office.",
+					"example": "",
+					"linkLabel": "Ask a question",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			],
+			"searchLabel": "Find a word",
+			"note": "If a term in your letter is missing, bring the letter to our next meeting."
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "ledger",
+			"filter": "both"
+		}
+	},
+	"terms-only": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"term": "Advice",
+					"meaning": "The work you ask a planner to do.",
+					"example": "",
+					"linkLabel": "How we work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/approach"
+					}
+				},
+				{
+					"id": "item-2",
+					"term": "Annual review",
+					"meaning": "A meeting to review your priorities.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"term": "Budget",
+					"meaning": "A list of what comes in and what goes out.",
+					"example": "This can include an annual rail fare.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"term": "Cash flow",
+					"meaning": "The pattern of your receipts and spending.",
+					"example": "",
+					"linkLabel": "Our fees",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fees"
+					}
+				},
+				{
+					"id": "item-5",
+					"term": "Échéance",
+					"meaning": "A date marked on the calendar.",
+					"example": "A renewal is coming up in March.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"term": "Enquiry",
+					"meaning": "Your first message to the office.",
+					"example": "",
+					"linkLabel": "Ask a question",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			],
+			"termsOnly": true,
+			"searchLabel": "Look up a term",
+			"countLabel": "Terms shown · {count} of {total}"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "pairs",
+			"filter": "search"
+		}
+	},
+	"by-initial": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"term": "Advice",
+					"meaning": "The work you ask a planner to do.",
+					"example": "",
+					"linkLabel": "How we work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/approach"
+					}
+				},
+				{
+					"id": "item-2",
+					"term": "Annual review",
+					"meaning": "A meeting to review your priorities.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"term": "Budget",
+					"meaning": "A list of what comes in and what goes out.",
+					"example": "This can include an annual rail fare.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"term": "Cash flow",
+					"meaning": "The pattern of your receipts and spending.",
+					"example": "",
+					"linkLabel": "Our fees",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fees"
+					}
+				},
+				{
+					"id": "item-5",
+					"term": "Échéance",
+					"meaning": "A date marked on the calendar.",
+					"example": "A renewal is coming up in March.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"term": "Enquiry",
+					"meaning": "Your first message to the office.",
+					"example": "",
+					"linkLabel": "Ask a question",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "reading",
+			"filter": "initials"
+		}
+	},
+	"in-print": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"term": "Advice",
+					"meaning": "The work you ask a planner to do.",
+					"example": "",
+					"linkLabel": "How we work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/approach"
+					}
+				},
+				{
+					"id": "item-2",
+					"term": "Annual review",
+					"meaning": "A meeting to review your priorities.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"term": "Budget",
+					"meaning": "A list of what comes in and what goes out.",
+					"example": "This can include an annual rail fare.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"term": "Cash flow",
+					"meaning": "The pattern of your receipts and spending.",
+					"example": "",
+					"linkLabel": "Our fees",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fees"
+					}
+				},
+				{
+					"id": "item-5",
+					"term": "Échéance",
+					"meaning": "A date marked on the calendar.",
+					"example": "A renewal is coming up in March.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "sheet",
+			"layout": "pairs",
+			"filter": "none"
+		}
+	},
+	"one-item": {
+		"props": {
+			"items": [
+				{
+					"id": "item-6",
+					"term": "Enquiry",
+					"meaning": "Your first message to the office.",
+					"example": "",
+					"linkLabel": "Ask a question",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			]
+		}
+	},
+	"one-letter": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"term": "Advice",
+					"meaning": "The work you ask a planner to do.",
+					"example": "",
+					"linkLabel": "How we work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/approach"
+					}
+				},
+				{
+					"id": "item-2",
+					"term": "Annual review",
+					"meaning": "A meeting to review your priorities.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"filter": "initials"
+		}
+	},
+	"only-definitions": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"items": [
+				{
+					"id": "item-1",
+					"term": "Annual review",
+					"meaning": "A meeting to look at what has changed since we last made a plan.",
+					"example": "A new job might mean a new date for that plan.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"term": "Cash flow",
+					"meaning": "The money coming in and going out over a period.",
+					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"term": "Fee estimate",
+					"meaning": "The amount we expect to charge for a piece of work. We give it to you in writing before you decide.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"term": "Implementation",
+					"meaning": "Putting the parts of your plan you have chosen into effect.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"term": "Ongoing advice",
+					"meaning": "The work you ask us to do after the first plan.",
+					"example": "This might include a meeting each year and a call when your circumstances change.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"term": "Report",
+					"meaning": "The written record we send you after a review.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "pairs"
+		}
+	},
+	"terms-narrow": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"term": "Advice",
+					"meaning": "The work you ask a planner to do.",
+					"example": "",
+					"linkLabel": "How we work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/approach"
+					}
+				},
+				{
+					"id": "item-2",
+					"term": "Annual review",
+					"meaning": "A meeting to review your priorities.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"term": "Budget",
+					"meaning": "A list of what comes in and what goes out.",
+					"example": "This can include an annual rail fare.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"term": "Cash flow",
+					"meaning": "The pattern of your receipts and spending.",
+					"example": "",
+					"linkLabel": "Our fees",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fees"
+					}
+				},
+				{
+					"id": "item-5",
+					"term": "Échéance",
+					"meaning": "A date marked on the calendar.",
+					"example": "A renewal is coming up in March.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"term": "Enquiry",
+					"meaning": "Your first message to the office.",
+					"example": "",
+					"linkLabel": "Ask a question",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:termWidth": 25
+				}
+			}
+		}
+	},
+	"terms-wide": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"term": "Advice",
+					"meaning": "The work you ask a planner to do.",
+					"example": "",
+					"linkLabel": "How we work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/approach"
+					}
+				},
+				{
+					"id": "item-2",
+					"term": "Annual review",
+					"meaning": "A meeting to review your priorities.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"term": "Budget",
+					"meaning": "A list of what comes in and what goes out.",
+					"example": "This can include an annual rail fare.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"term": "Cash flow",
+					"meaning": "The pattern of your receipts and spending.",
+					"example": "",
+					"linkLabel": "Our fees",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fees"
+					}
+				},
+				{
+					"id": "item-5",
+					"term": "Échéance",
+					"meaning": "A date marked on the calendar.",
+					"example": "A renewal is coming up in March.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"term": "Enquiry",
+					"meaning": "Your first message to the office.",
+					"example": "",
+					"linkLabel": "Ask a question",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:termWidth": 50
+				}
+			}
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"items": []
+		}
+	},
+	"no-items": {
+		"props": {
+			"items": []
+		}
+	},
+	"unfinished": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"term": "Name without a meaning",
+					"meaning": "  ",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"term": "",
+					"meaning": "An orphaned description.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"term": "Term",
+					"meaning": "A definition.",
+					"example": "",
+					"linkLabel": "Not linked",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"term": "Linked",
+					"meaning": "An unlabelled destination.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A guide to the terms we use in letters to the people we work with",
+			"searchLabel": "Find a word in the letters you have received from a member of our team",
+			"clearLabel": "Show everything again",
+			"note": "The money coming in and going out over a period.The money coming in and going out over a period.The money coming in and going out over a period.The money coming in and going out over a period.The money coming in and going out over a period.",
+			"items": [
+				{
+					"id": "item-1",
+					"term": "Statement of the work we have agreed to undertake on your behalf",
+					"meaning": "A meeting to look at what has changed since we last made a plan. A meeting to look at what has changed since we last made a plan. A meeting to look at what has changed since we last made a plan. A meeting to look at what has changed since we last made a plan. A meeting to look at what has changed since we last made a plan. A meeting to look at what has changed since we last made a plan. A meeting to look at what has changed since we last made a plan. A meeting to look at what has changed since we last made a plan. A meeting to look at what has changed since we last made a plan. A meeting to look at what has changed since we last made a plan. A meeting to look at what has changed since we last made a plan. A meeting to look at what has changed since we last made a plan.",
+					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due. A monthly forecast puts rent beside pay and a yearly bill in the month it falls due. A monthly forecast puts rent beside pay and a yearly bill in the month it falls due. A monthly forecast puts rent beside pay and a yearly bill in the month it falls due. A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
+					"linkLabel": "How we work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/approach"
+					}
+				},
+				{
+					"id": "item-2",
+					"term": "Annual review",
+					"meaning": "A meeting to review your priorities.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"term": "Budget",
+					"meaning": "A list of what comes in and what goes out.",
+					"example": "This can include an annual rail fare.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"term": "Cash flow",
+					"meaning": "The pattern of your receipts and spending.",
+					"example": "",
+					"linkLabel": "Our fees",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fees"
+					}
+				},
+				{
+					"id": "item-5",
+					"term": "Échéance",
+					"meaning": "A date marked on the calendar.",
+					"example": "A renewal is coming up in March.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "pairs",
+			"tone": "muted"
+		}
+	},
+	"long-words": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"term": "PensionTransferPensionTransferPensionTransferPensionTransferPensionTransferPensionTransferPensionTransferPensionTransfer",
+					"meaning": "FollowUpMeetingFollowUpMeetingFollowUpMeetingFollowUpMeetingFollowUpMeetingFollowUpMeetingFollowUpMeetingFollowUpMeetingFollowUpMeetingFollowUpMeetingFollowUpMeetingFollowUpMeetingFollowUpMeetingFollowUpMeetingFollowUpMeetingFollowUpMeetingFollowUpMeetingFollowUpMeetingFollowUpMeetingFollowUpMeetingFollowUpMeetingFollowUpMeetingFollowUpMeetingFollowUpMeetingFollowUpMeetingFollowUpMeetingFollowUpMeetingFollowUpMeetingFollowUpMeetingFollowUpMeetingFollowUpMeetingFollowUpMeetingFollowUpMeetingFollowUpMeetingFollowUpMeetingFollowUpMeetingFollowUpMeetingFollowUpMeetingFollowUpMeetingFollowUpMeetingFollowUpMeetingFollowUpMeetingFollowUpMeetingFollowUpMeetingFollowUpMeetingFollowUpMeetingFollowUpMeetingFollowUpMeetingFollowUpMeetingFollowUpMeetingFollowUpMeetingFollowUpMeetingFollowUpMeetingFollowUpMeetingFollowUpMeetingFollowUpMeetingFollowUpMeetingFollowUpMeetingFollowUpMeetingFollowUpMeeting",
+					"example": "",
+					"linkLabel": "ReadThisReportReadThisReportReadThisReportReadThisReportReadThisReportReadThisReportReadThisReport",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/approach"
+					}
+				},
+				{
+					"id": "item-4",
+					"term": "Cash flow",
+					"meaning": "The pattern of your receipts and spending.",
+					"example": "",
+					"linkLabel": "Our fees",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fees"
+					}
+				}
+			],
+			"clearLabel": "ShowAllDefinitionsShowAllDefinitionsShowAllDefinitionsShowAllDefinitionsShowAllDefinitionsShowAllDefinitions",
+			"allLabel": "AllOfTheTermsAllOfTheTermsAllOfTheTermsAllOfTheTermsAllOfTheTermsAllOfTheTermsAllOfTheTermsAllOfTheTerms",
+			"countLabel": "NumberOfMatchesNumberOfMatchesNumberOfMatchesNumberOfMatchesNumberOfMatchesNumberOfMatches {count}"
+		}
+	},
+	"maximum": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"term": "A · Annual review 1",
+					"meaning": "A meeting to look at what has changed since we last made a plan.",
+					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"term": "A · Budget notes 2",
+					"meaning": "The money coming in and going out over a period.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"term": "A · Client document 3",
+					"meaning": "The amount we expect to charge for a piece of work. We give it to you in writing before you decide.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"term": "B · Annual review 4",
+					"meaning": "Putting the parts of your plan you have chosen into effect.",
+					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"term": "B · Budget notes 5",
+					"meaning": "The work you ask us to do after the first plan.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"term": "C · Client document 6",
+					"meaning": "The written record we send you after a review.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"term": "C · Annual review 7",
+					"meaning": "A meeting to look at what has changed since we last made a plan.",
+					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-8",
+					"term": "C · Budget notes 8",
+					"meaning": "The money coming in and going out over a period.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-9",
+					"term": "D · Client document 9",
+					"meaning": "The amount we expect to charge for a piece of work. We give it to you in writing before you decide.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-10",
+					"term": "D · Annual review 10",
+					"meaning": "Putting the parts of your plan you have chosen into effect.",
+					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-11",
+					"term": "E · Budget notes 11",
+					"meaning": "The work you ask us to do after the first plan.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-12",
+					"term": "E · Client document 12",
+					"meaning": "The written record we send you after a review.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-13",
+					"term": "E · Annual review 13",
+					"meaning": "A meeting to look at what has changed since we last made a plan.",
+					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-14",
+					"term": "F · Budget notes 14",
+					"meaning": "The money coming in and going out over a period.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-15",
+					"term": "F · Client document 15",
+					"meaning": "The amount we expect to charge for a piece of work. We give it to you in writing before you decide.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-16",
+					"term": "G · Annual review 16",
+					"meaning": "Putting the parts of your plan you have chosen into effect.",
+					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-17",
+					"term": "G · Budget notes 17",
+					"meaning": "The work you ask us to do after the first plan.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-18",
+					"term": "G · Client document 18",
+					"meaning": "The written record we send you after a review.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-19",
+					"term": "H · Annual review 19",
+					"meaning": "A meeting to look at what has changed since we last made a plan.",
+					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-20",
+					"term": "H · Budget notes 20",
+					"meaning": "The money coming in and going out over a period.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-21",
+					"term": "I · Client document 21",
+					"meaning": "The amount we expect to charge for a piece of work. We give it to you in writing before you decide.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-22",
+					"term": "I · Annual review 22",
+					"meaning": "Putting the parts of your plan you have chosen into effect.",
+					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-23",
+					"term": "I · Budget notes 23",
+					"meaning": "The work you ask us to do after the first plan.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-24",
+					"term": "J · Client document 24",
+					"meaning": "The written record we send you after a review.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-25",
+					"term": "J · Annual review 25",
+					"meaning": "A meeting to look at what has changed since we last made a plan.",
+					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-26",
+					"term": "K · Budget notes 26",
+					"meaning": "The money coming in and going out over a period.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-27",
+					"term": "K · Client document 27",
+					"meaning": "The amount we expect to charge for a piece of work. We give it to you in writing before you decide.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-28",
+					"term": "K · Annual review 28",
+					"meaning": "Putting the parts of your plan you have chosen into effect.",
+					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-29",
+					"term": "L · Budget notes 29",
+					"meaning": "The work you ask us to do after the first plan.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-30",
+					"term": "L · Client document 30",
+					"meaning": "The written record we send you after a review.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-31",
+					"term": "M · Annual review 31",
+					"meaning": "A meeting to look at what has changed since we last made a plan.",
+					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-32",
+					"term": "M · Budget notes 32",
+					"meaning": "The money coming in and going out over a period.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-33",
+					"term": "N · Client document 33",
+					"meaning": "The amount we expect to charge for a piece of work. We give it to you in writing before you decide.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-34",
+					"term": "N · Annual review 34",
+					"meaning": "Putting the parts of your plan you have chosen into effect.",
+					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-35",
+					"term": "N · Budget notes 35",
+					"meaning": "The work you ask us to do after the first plan.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-36",
+					"term": "O · Client document 36",
+					"meaning": "The written record we send you after a review.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-37",
+					"term": "O · Annual review 37",
+					"meaning": "A meeting to look at what has changed since we last made a plan.",
+					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-38",
+					"term": "P · Budget notes 38",
+					"meaning": "The money coming in and going out over a period.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-39",
+					"term": "P · Client document 39",
+					"meaning": "The amount we expect to charge for a piece of work. We give it to you in writing before you decide.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-40",
+					"term": "P · Annual review 40",
+					"meaning": "Putting the parts of your plan you have chosen into effect.",
+					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-41",
+					"term": "Q · Budget notes 41",
+					"meaning": "The work you ask us to do after the first plan.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-42",
+					"term": "Q · Client document 42",
+					"meaning": "The written record we send you after a review.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-43",
+					"term": "R · Annual review 43",
+					"meaning": "A meeting to look at what has changed since we last made a plan.",
+					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-44",
+					"term": "R · Budget notes 44",
+					"meaning": "The money coming in and going out over a period.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-45",
+					"term": "R · Client document 45",
+					"meaning": "The amount we expect to charge for a piece of work. We give it to you in writing before you decide.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-46",
+					"term": "S · Annual review 46",
+					"meaning": "Putting the parts of your plan you have chosen into effect.",
+					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-47",
+					"term": "S · Budget notes 47",
+					"meaning": "The work you ask us to do after the first plan.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-48",
+					"term": "T · Client document 48",
+					"meaning": "The written record we send you after a review.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-49",
+					"term": "T · Annual review 49",
+					"meaning": "A meeting to look at what has changed since we last made a plan.",
+					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-50",
+					"term": "T · Budget notes 50",
+					"meaning": "The money coming in and going out over a period.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-51",
+					"term": "U · Client document 51",
+					"meaning": "The amount we expect to charge for a piece of work. We give it to you in writing before you decide.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-52",
+					"term": "U · Annual review 52",
+					"meaning": "Putting the parts of your plan you have chosen into effect.",
+					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-53",
+					"term": "V · Budget notes 53",
+					"meaning": "The work you ask us to do after the first plan.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-54",
+					"term": "V · Client document 54",
+					"meaning": "The written record we send you after a review.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-55",
+					"term": "V · Annual review 55",
+					"meaning": "A meeting to look at what has changed since we last made a plan.",
+					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-56",
+					"term": "W · Budget notes 56",
+					"meaning": "The money coming in and going out over a period.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-57",
+					"term": "W · Client document 57",
+					"meaning": "The amount we expect to charge for a piece of work. We give it to you in writing before you decide.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-58",
+					"term": "X · Annual review 58",
+					"meaning": "Putting the parts of your plan you have chosen into effect.",
+					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-59",
+					"term": "X · Budget notes 59",
+					"meaning": "The work you ask us to do after the first plan.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-60",
+					"term": "X · Client document 60",
+					"meaning": "The written record we send you after a review.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-61",
+					"term": "Y · Annual review 61",
+					"meaning": "A meeting to look at what has changed since we last made a plan.",
+					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-62",
+					"term": "Y · Budget notes 62",
+					"meaning": "The money coming in and going out over a period.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-63",
+					"term": "Z · Client document 63",
+					"meaning": "The amount we expect to charge for a piece of work. We give it to you in writing before you decide.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-64",
+					"term": "Z · Annual review 64",
+					"meaning": "Putting the parts of your plan you have chosen into effect.",
+					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "pairs"
+		}
+	},
+	"many-letters": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"term": "A · Annual review 1",
+					"meaning": "A meeting to look at what has changed since we last made a plan.",
+					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"term": "A · Budget notes 2",
+					"meaning": "The money coming in and going out over a period.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"term": "A · Client document 3",
+					"meaning": "The amount we expect to charge for a piece of work. We give it to you in writing before you decide.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"term": "B · Annual review 4",
+					"meaning": "Putting the parts of your plan you have chosen into effect.",
+					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"term": "B · Budget notes 5",
+					"meaning": "The work you ask us to do after the first plan.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"term": "C · Client document 6",
+					"meaning": "The written record we send you after a review.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"term": "C · Annual review 7",
+					"meaning": "A meeting to look at what has changed since we last made a plan.",
+					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-8",
+					"term": "C · Budget notes 8",
+					"meaning": "The money coming in and going out over a period.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-9",
+					"term": "D · Client document 9",
+					"meaning": "The amount we expect to charge for a piece of work. We give it to you in writing before you decide.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-10",
+					"term": "D · Annual review 10",
+					"meaning": "Putting the parts of your plan you have chosen into effect.",
+					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-11",
+					"term": "E · Budget notes 11",
+					"meaning": "The work you ask us to do after the first plan.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-12",
+					"term": "E · Client document 12",
+					"meaning": "The written record we send you after a review.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-13",
+					"term": "E · Annual review 13",
+					"meaning": "A meeting to look at what has changed since we last made a plan.",
+					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-14",
+					"term": "F · Budget notes 14",
+					"meaning": "The money coming in and going out over a period.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-15",
+					"term": "F · Client document 15",
+					"meaning": "The amount we expect to charge for a piece of work. We give it to you in writing before you decide.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-16",
+					"term": "G · Annual review 16",
+					"meaning": "Putting the parts of your plan you have chosen into effect.",
+					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-17",
+					"term": "G · Budget notes 17",
+					"meaning": "The work you ask us to do after the first plan.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-18",
+					"term": "G · Client document 18",
+					"meaning": "The written record we send you after a review.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-19",
+					"term": "H · Annual review 19",
+					"meaning": "A meeting to look at what has changed since we last made a plan.",
+					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-20",
+					"term": "H · Budget notes 20",
+					"meaning": "The money coming in and going out over a period.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-21",
+					"term": "I · Client document 21",
+					"meaning": "The amount we expect to charge for a piece of work. We give it to you in writing before you decide.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-22",
+					"term": "I · Annual review 22",
+					"meaning": "Putting the parts of your plan you have chosen into effect.",
+					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-23",
+					"term": "I · Budget notes 23",
+					"meaning": "The work you ask us to do after the first plan.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-24",
+					"term": "J · Client document 24",
+					"meaning": "The written record we send you after a review.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-25",
+					"term": "J · Annual review 25",
+					"meaning": "A meeting to look at what has changed since we last made a plan.",
+					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-26",
+					"term": "K · Budget notes 26",
+					"meaning": "The money coming in and going out over a period.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-27",
+					"term": "K · Client document 27",
+					"meaning": "The amount we expect to charge for a piece of work. We give it to you in writing before you decide.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-28",
+					"term": "K · Annual review 28",
+					"meaning": "Putting the parts of your plan you have chosen into effect.",
+					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-29",
+					"term": "L · Budget notes 29",
+					"meaning": "The work you ask us to do after the first plan.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-30",
+					"term": "L · Client document 30",
+					"meaning": "The written record we send you after a review.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-31",
+					"term": "M · Annual review 31",
+					"meaning": "A meeting to look at what has changed since we last made a plan.",
+					"example": "A monthly forecast puts rent beside pay and a yearly bill in the month it falls due.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-32",
+					"term": "M · Budget notes 32",
+					"meaning": "The money coming in and going out over a period.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "reading",
+			"tone": "sheet"
+		}
+	},
+	"non-latin": {
+		"lang": "ja",
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"items": [
+				{
+					"id": "item-1",
+					"term": "相談",
+					"meaning": "計画について一緒に話し合う時間です。",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"term": "見積書",
+					"meaning": "作業を始める前に費用を示す書類です。",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"term": "計画",
+					"meaning": "これから取り組む内容をまとめたものです。",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "دليل الأسرة",
+			"heading": "كلمات نستخدمها",
+			"lead": "معاني بعض المصطلحات الواردة في خطتك.",
+			"items": [
+				{
+					"id": "item-1",
+					"term": "الأتعاب",
+					"meaning": "ما نتقاضاه مقابل العمل المتفق عليه.",
+					"example": "",
+					"linkLabel": "تفاصيل الأتعاب",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fees"
+					}
+				},
+				{
+					"id": "item-2",
+					"term": "الخطة",
+					"meaning": "وثيقة تسجّل أهدافك والخطوات المقترحة لتحقيقها.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"term": "تقرير",
+					"meaning": "ملخّص مكتوب لنتائج المراجعة.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"term": "تقدير أولي",
+					"meaning": "مبلغ تقديري نعرضه عليك قبل البدء في العمل.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"term": "مراجعة",
+					"meaning": "لقاء نناقش فيه ما تغيّر منذ إعداد خطتك.",
+					"example": "تغيير الوظيفة أو الانتقال إلى منزل جديد.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"allLabel": "الكل",
+			"indexLabel": "اختر الحرف الأول",
+			"clearLabel": "مسح",
+			"searchLabel": "ابحث في الدليل",
+			"countLabel": "يظهر {count} من {total}",
+			"emptyLabel": "لم نجد «{query}».",
+			"note": "اسألنا إن لم تجد الكلمة التي تبحث عنها."
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"arabic-columns": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "دليل الأسرة",
+			"heading": "كلمات نستخدمها",
+			"lead": "معاني بعض المصطلحات الواردة في خطتك.",
+			"items": [
+				{
+					"id": "item-1",
+					"term": "الأتعاب",
+					"meaning": "ما نتقاضاه مقابل العمل المتفق عليه.",
+					"example": "",
+					"linkLabel": "تفاصيل الأتعاب",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fees"
+					}
+				},
+				{
+					"id": "item-2",
+					"term": "الخطة",
+					"meaning": "وثيقة تسجّل أهدافك والخطوات المقترحة لتحقيقها.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"term": "تقرير",
+					"meaning": "ملخّص مكتوب لنتائج المراجعة.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"term": "تقدير أولي",
+					"meaning": "مبلغ تقديري نعرضه عليك قبل البدء في العمل.",
+					"example": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"term": "مراجعة",
+					"meaning": "لقاء نناقش فيه ما تغيّر منذ إعداد خطتك.",
+					"example": "تغيير الوظيفة أو الانتقال إلى منزل جديد.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"allLabel": "الكل",
+			"indexLabel": "اختر الحرف الأول",
+			"clearLabel": "مسح",
+			"searchLabel": "ابحث في الدليل",
+			"countLabel": "يظهر {count} من {total}",
+			"emptyLabel": "لم نجد «{query}».",
+			"note": "اسألنا إن لم تجد الكلمة التي تبحث عنها."
+		},
+		"variants": {
+			"tone": "sheet",
+			"layout": "pairs"
+		}
+	}
+}
