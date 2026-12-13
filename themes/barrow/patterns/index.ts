@@ -78,6 +78,13 @@ export const BARROW_PATTERNS: Pattern[] = [
     b.place('shop.product-grid', { heading: 'From the shop', linkLabel: 'Shop all', link: pageLink('shop'), pageSize: 4, fullRows: true }, muted)
   ]),
   pattern({ id: 'featured-product', name: 'Featured product', description: 'One product large, with its picture, price and a link to its page.', category: 'content', tags: ['product', 'feature', 'spotlight'] }, (b) => [b.place('shop.product-card', {}, { variant: { layout: 'featured' } })]),
+  pattern({ id: 'shop-counter', name: 'At the counter', description: 'Three illustrated cards for fitting, repairs and returns. Each can be moved or replaced on its own.', category: 'content', tags: ['counter', 'service', 'clothing', 'repairs', 'help'] }, (b) => [
+    b.place('layout.section', {}, { variant: { layout: 'grid', spacing: 'compact' }, slots: { content: [
+      b.place('block.feature', { headingLevel: 'h2', image: sampleImage('alder-measure'), icon: 'ruler', title: 'Find your size', badge: 'Fit', description: 'Lay a shirt flat and compare its measurements to the chart.', linkLabel: 'Size guide', link: pageLink('size-and-care') }, { variant: { shape: 'wide' } }),
+      b.place('block.feature', { headingLevel: 'h2', image: sampleImage('alder-mend'), title: 'Bring in a repair', badge: 'Care', description: 'Send us a close-up of the seam or fastening before you visit.', linkLabel: 'Ask the shop', link: pageLink('contact') }, { variant: { shape: 'wide' } }),
+      b.place('block.feature', { headingLevel: 'h2', image: sampleImage('alder-back'), icon: 'package', title: 'Send it back', badge: 'Orders', description: 'Keep the packaging and have your order number to hand.', linkLabel: 'Delivery and returns', link: pageLink('delivery-and-returns') }, { variant: { shape: 'wide' } })
+    ] } })
+  ]),
   pattern({ id: 'size-and-care-guide', name: 'Size and care guide', description: 'A size table, then care by material.', category: 'content', tags: ['size', 'fit', 'care', 'materials'] }, (b) => [
     b.place('data.table', { eyebrow: '', heading: 'Sizes' }),
     b.place('features.grid', careNotes(), { variant: { cards: 'pictures', tone: 'muted' } })

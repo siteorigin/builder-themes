@@ -1,8 +1,8 @@
 {
 	"componentId": "block.feature",
 	"contractVersion": 1,
-	"name": "Feature card",
-	"description": "One card with an icon or a picture, a title with an optional badge, a short description and an optional link pinned to its foot, so the links in a row of cards line up. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"name": "Shop card",
+	"description": "Show one material, service or collection. Use a picture or icon, add an optional short label and choose whether the whole card opens the link.",
 	"category": "content",
 	"tags": [
 		"feature",
@@ -13,14 +13,19 @@
 		"image",
 		"badge",
 		"block",
-		"column"
+		"column",
+		"collection",
+		"care",
+		"material",
+		"badge",
+		"shelf"
 	],
 	"icon": "square-star",
 	"properties": {
 		"icon": {
 			"type": "icon",
 			"label": "Icon",
-			"default": "sparkles"
+			"default": "scissors"
 		},
 		"image": {
 			"type": "image",
@@ -33,8 +38,9 @@
 		"title": {
 			"type": "string",
 			"label": "Title",
-			"default": "A short title",
-			"sampleDefault": true
+			"default": "At the repair counter",
+			"sampleDefault": true,
+			"maxLength": 132
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -71,20 +77,23 @@
 		"badge": {
 			"type": "string",
 			"label": "Badge",
-			"default": "Badge",
-			"sampleDefault": true
+			"default": "In store",
+			"sampleDefault": true,
+			"maxLength": 50
 		},
 		"description": {
 			"type": "string",
 			"label": "Description",
-			"default": "A sentence or two about this feature: what it is and who it is for.",
+			"default": "Show us a seam that has come loose or a zip that catches. We’ll look at the piece and talk through the repair.",
 			"multiline": true,
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 460
 		},
 		"linkLabel": {
 			"type": "string",
 			"label": "Link label",
-			"default": ""
+			"default": "",
+			"maxLength": 72
 		},
 		"link": {
 			"type": "link",
@@ -93,6 +102,16 @@
 				"type": "none",
 				"target": ""
 			}
+		},
+		"wholeCard": {
+			"type": "boolean",
+			"label": "Make the whole card a link",
+			"default": true
+		},
+		"showIcon": {
+			"type": "boolean",
+			"label": "Use an icon when there is no picture",
+			"default": true
 		}
 	},
 	"copyFields": [
@@ -190,8 +209,34 @@
 				"transitionDuration",
 				"transitionEasing",
 				"gap",
-				"maxWidth"
-			]
+				"maxWidth",
+				"hidden"
+			],
+			"variables": {
+				"share": {
+					"css": "--feature-share",
+					"kind": "number",
+					"label": "Picture width in a row",
+					"min": 20,
+					"max": 55,
+					"step": 1,
+					"default": 36,
+					"presets": [
+						{
+							"value": 25,
+							"label": "Small"
+						},
+						{
+							"value": 36,
+							"label": "Standard"
+						},
+						{
+							"value": 50,
+							"label": "Half"
+						}
+					]
+				}
+			}
 		},
 		"icon": {
 			"nodeId": "icon",
@@ -208,6 +253,7 @@
 			"styleControls": [
 				"aspectRatio",
 				"objectPosition",
+				"objectFit",
 				"scale",
 				"transition",
 				"transitionDuration",
@@ -251,7 +297,19 @@
 		},
 		"link": {
 			"nodeId": "link",
-			"label": "Link"
+			"label": "Link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"media": {
+			"nodeId": "media",
+			"label": "Picture frame",
+			"styleControls": [
+				"radius",
+				"background"
+			]
 		}
 	},
 	"clippedPictures": [
@@ -273,19 +331,182 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Treatment",
+			"prop": "variant_layout",
+			"default": "shelf",
+			"options": {
+				"shelf": {
+					"label": "On the shelf"
+				},
+				"panel": {
+					"label": "Panel"
+				},
+				"row": {
+					"label": "Beside the picture"
+				}
+			}
+		},
+		"shape": {
+			"label": "Picture shape",
+			"prop": "variant_shape",
+			"default": "portrait",
+			"options": {
+				"portrait": {
+					"label": "Tall (4:5)"
+				},
+				"square": {
+					"label": "Square"
+				},
+				"wide": {
+					"label": "Landscape"
+				}
+			}
 		}
 	},
 	"examples": [
 		{
-			"description": "A bakery explaining next-day collection, in a row of three services",
+			"description": "Offer alterations at the shop.",
 			"props": {
-				"icon": "clock",
-				"title": "Order by 2pm, collect tomorrow",
-				"badge": "",
-				"description": "Choose loaves and pastries online before 2pm and we bake them overnight. Collect from Market Street from 7am.",
-				"linkLabel": "Start an order"
+				"icon": "scissors",
+				"badge": "In store",
+				"title": "Trouser hems",
+				"description": "Bring the shoes you plan to wear with the trousers."
 			}
 		}
 	],
-	"insertAs": "element"
+	"insertAs": "element",
+	"shownWhen": {
+		"linkLabel": {
+			"has": [
+				"link"
+			]
+		}
+	},
+	"paint": {
+		"tag": "div",
+		"classes": [
+			"feature"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"color": {
+					"token": "color.text"
+				},
+				"background": {
+					"token": "color.background"
+				}
+			},
+			"layout-panel": {
+				"background": {
+					"token": "color.surface"
+				}
+			},
+			"tone-inverse": {
+				"color": {
+					"token": "color.on-inverse"
+				},
+				"background": {
+					"token": "color.inverse"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"feature__copy"
+				],
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"feature__title-row"
+						],
+						"part": "titleRow",
+						"children": [
+							{
+								"tag": "h3",
+								"classes": [
+									"feature__title"
+								],
+								"part": "title",
+								"rules": {
+									"base": {
+										"textStyle": "text.h3"
+									}
+								},
+								"text": {
+									"prop": "title",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"feature__badge-line"
+								],
+								"children": [
+									{
+										"tag": "span",
+										"classes": [
+											"feature__badge"
+										],
+										"part": "badge",
+										"rules": {
+											"base": {
+												"textStyle": "text.eyebrow",
+												"color": {
+													"token": "color.brand"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.accent"
+												}
+											}
+										},
+										"text": {
+											"prop": "badge"
+										}
+									}
+								]
+							}
+						]
+					},
+					{
+						"tag": "p",
+						"classes": [
+							"feature__description"
+						],
+						"part": "description",
+						"rules": {
+							"base": {
+								"textStyle": "text.body",
+								"color": {
+									"token": "color.muted"
+								}
+							},
+							"tone-inverse": {
+								"color": {
+									"token": "color.on-inverse"
+								},
+								"opacity": 0.84
+							}
+						},
+						"text": {
+							"prop": "description"
+						}
+					}
+				]
+			}
+		]
+	}
 }
