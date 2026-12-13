@@ -267,6 +267,51 @@
 					"cardLink"
 				]
 			]
+		},
+		"featured.title": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"grid",
+					"featured",
+					"featuredBody",
+					"featuredTitle"
+				]
+			],
+			"has": [
+				"includeFeatured"
+			]
+		},
+		"featured.description": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"grid",
+					"featured",
+					"featuredBody",
+					"featuredText"
+				]
+			],
+			"has": [
+				"includeFeatured"
+			]
+		},
+		"featured.linkLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"grid",
+					"featured",
+					"featuredBody",
+					"featuredLink"
+				]
+			],
+			"has": [
+				"includeFeatured"
+			]
 		}
 	},
 	"outline": {

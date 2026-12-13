@@ -113,10 +113,10 @@
 					<li class={['bento__featured', !has(featured?.image) && 'bento__featured--type', so_o?.featured]}>
 						{#if has(featured?.title) || has(featured?.description) || featuredLink}
 							<div class={['bento__body', so_o?.featuredBody]}>
-								{#if has(featured?.title)}<svelte:element this={itemHeading} class={['bento__title', so_o?.featuredTitle]}>{featured.title}</svelte:element>{/if}
-								{#if has(featured?.description)}<p class={['bento__text', so_o?.featuredText]}>{@render prose(featured.description)}</p>{/if}
+								{#if has(featured?.title)}<svelte:element this={itemHeading} data-so-text={so_text?.('featured.title')} class={['bento__title', so_o?.featuredTitle]}>{featured.title}</svelte:element>{/if}
+								{#if has(featured?.description)}<p data-so-text={so_text?.('featured.description')} class={['bento__text', so_o?.featuredText]}>{@render prose(featured.description)}</p>{/if}
 								{#if featuredLink}
-									<SoLink link={featured.link} appearance="text" class={['bento__link', so_o?.featuredLink]}>{featured.linkLabel}</SoLink>
+									<SoLink data-so-text={so_text?.('featured.linkLabel')} link={featured.link} appearance="text" class={['bento__link', so_o?.featuredLink]}>{featured.linkLabel}</SoLink>
 								{/if}
 							</div>
 						{/if}
