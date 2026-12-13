@@ -13,9 +13,12 @@
 
 	let {
 		eyebrow = 'How we work',
-		heading = 'A first conversation, then a plan you can use',
+		heading = 'What comes out of the first meeting',
 		headingLevel = 'h2',
+		note = '',
 		body = [],
+		openingLead = true,
+		pinHeading = false,
 		variant_tone = 'default',
 		variant_layout = 'default',
 		variant_sections = 'flow',
@@ -26,19 +29,22 @@
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(note));
 </script>
 
+{#if hasIntro || has(body)}
 <section
-	class={['text', 'so-section', `text--tone-${variant_tone}`, `text--layout-${variant_layout}`, `text--sections-${variant_sections}`, so_o?.root, className]}
+	class={['text', 'so-section', `text--tone-${variant_tone}`, `text--layout-${variant_layout}`, `text--sections-${variant_sections}`, openingLead && 'text--lead', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['text__inner', so_o?.container]}>
-		{#if has(eyebrow) || has(heading)}
-			<div class={['text__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="text__eyebrow">{eyebrow}</p>{/if}
+		{#if hasIntro}
+			<div class={['text__intro', pinHeading && 'text__intro--pinned', so_o?.intro]}>
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['text__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['text__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
+				{#if has(note)}<p data-so-text={so_text?.('note')} class={['text__note', so_o?.note]}>{note}</p>{/if}
 			</div>
 		{/if}
 		{#if has(body)}
@@ -49,6 +55,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	/* Each tone paints its ground from the core tokens, at no specificity. */
@@ -83,7 +90,7 @@
 		margin-inline: auto;
 	}
 	:where(.text--layout-stacked) .text__inner {
-		max-width: 46rem;
+		max-width: var(--so-container-reading);
 	}
 
 	.text__intro {
@@ -118,17 +125,33 @@
 		text-transform: var(--so-text-h2-transform, none);
 	}
 
+	.text__note {
+		max-width: 38ch;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		color: var(--so-color-muted);
+	}
+	:where(.text--tone-inverse) .text__note {
+		color: inherit;
+	}
+	:where(.text__heading) + .text__note {
+		margin-block-start: var(--so-space-xs);
+	}
+
 	/* The one strong rule the text hangs from. Where the text is set in sections, the Text column part also says how many
 	   of twelve columns a section's heading takes, and how far numbered stages stand in from their numbers. */
 	.text__content {
 		--text-section-heading-share: 4;
 		--text-stage-inset: 100;
+		--text-measure: 30;
 		min-width: 0;
 		padding-block-start: var(--so-space-lg);
 		border-block-start: 1px solid currentColor;
 	}
 	:where(.text__content) :global(.text__body) {
-		max-width: 30em;
+		max-width: calc(var(--text-measure) * 1em);
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
@@ -138,7 +161,7 @@
 	}
 
 	/* The rhythm of long text: a lead paragraph, subheadings that belong to what follows them, hairline-ruled quotes. */
-	:global(.text__body > :where(p:first-child)) {
+	:where(.text--lead) :global(.text__body > :where(p:first-child)) {
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -184,6 +207,7 @@
 		}
 		:where(.text--layout-stacked) .text__inner {
 			display: flex;
+			align-items: stretch;
 		}
 		.text__content {
 			grid-column: var(--text-line) / -1;
@@ -191,6 +215,25 @@
 		.text__heading {
 			max-width: none;
 		}
+	}
+
+	@media screen and (min-width: 1024px) and (min-height: 36rem) {
+		:where(.text--layout-default) .text__intro--pinned {
+			position: sticky;
+			inset-block-start: calc(var(--so-header-offset, 4.5rem) + 1.5rem);
+		}
+	}
+
+	.text__intro:where(:only-child) {
+		grid-column: 1 / -1;
+		max-width: var(--so-container-reading);
+	}
+	/* Prose with no rail of its own sits in the middle of the page. */
+	:where(.text--sections-flow) .text__content:where(:only-child) {
+		grid-column: 1 / -1;
+		width: 100%;
+		max-width: min(var(--so-container-reading), calc(var(--text-measure) * var(--so-text-body-size)));
+		margin-inline: auto;
 	}
 
 	/* ---- How the text's sections are set. Each is one column in a narrow space, and its own form where there is room. ---- */
@@ -210,7 +253,7 @@
 		max-width: none;
 	}
 	:where(.text:not(.text--sections-flow)) :global(.text__body > *) {
-		max-width: 30em;
+		max-width: calc(var(--text-measure) * 1em);
 	}
 	:where(.text:not(.text--sections-flow)) :global(.text__body > h2) {
 		margin-top: var(--so-space-2xl);
@@ -221,12 +264,18 @@
 		margin-top: 0;
 	}
 	/* The opening paragraph of a text in sections is its standfirst. */
-	:where(.text--sections-hung, .text--sections-chapters) :global(.text__body > p:where(:first-child:has(~ h2))) {
-		max-width: 30em;
+	:where(.text--lead:is(.text--sections-hung, .text--sections-chapters)) :global(.text__body > p:where(:first-child:has(~ h2))) {
+		max-width: calc(var(--text-measure) * 1em);
 		font-size: var(--so-text-h3-size);
 		line-height: 1.36;
 		letter-spacing: var(--so-text-h3-tracking);
 		text-wrap: pretty;
+	}
+
+	/* A section opening on a ruled heading already has a top rule of its own. */
+	:where(.text--sections-sheet, .text--sections-columns, .text--sections-chapters) .text__content:where(:has(> :global(.text__body > h2:first-child))) {
+		padding-block-start: 0;
+		border-block-start: 0;
 	}
 
 	/* Ruled rows and columns: a line over every section. */
@@ -239,7 +288,7 @@
 		margin-top: var(--so-space-xs);
 	}
 
-	/* Numbered stages: the number stands in a margin of its own, over a line that runs the length of its stage. */
+	/* Even double-digit stage numbers have a margin of their own at the smallest inset. */
 	:where(.text--sections-stages) :global(.text__body) {
 		--text-margin: calc(clamp(2.75rem, 12cqi, 6rem) * var(--text-stage-inset) / 100);
 		counter-reset: stage;
@@ -249,6 +298,7 @@
 	}
 	:where(.text--sections-stages) :global(.text__body > h2) {
 		position: relative;
+		text-wrap: pretty;
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);
@@ -258,6 +308,8 @@
 	:where(.text--sections-stages) :global(.text__body > h2::before) {
 		counter-increment: stage;
 		content: counter(stage);
+		font-size: min(1em, calc(var(--text-margin) * 0.56));
+		line-height: calc(var(--so-text-h2-size) * var(--so-text-h2-line-height));
 		position: absolute;
 		inset-inline-start: calc(-1 * var(--text-margin));
 		color: var(--so-color-brand);
@@ -284,7 +336,7 @@
 		   pushes the second paragraph down. */
 		:where(.text--sections-hung, .text--sections-sheet) :global(.text__body) {
 			display: grid;
-			grid-template-columns: calc((100% + var(--so-grid-gutter)) * var(--text-section-heading-share) / 12) minmax(0, 1fr);
+			grid-template-columns: max(min(41%, 15rem), (100% + var(--so-grid-gutter)) * var(--text-section-heading-share) / 12) minmax(0, 1fr);
 			align-items: start;
 		}
 		:where(.text--sections-hung, .text--sections-sheet) :global(.text__body > *) {
@@ -293,6 +345,7 @@
 		:where(.text--sections-hung, .text--sections-sheet) :global(.text__body > h2) {
 			grid-column: 1;
 			grid-row: span 2;
+			font-size: min(var(--so-text-h3-size), max(1.25rem, 3.4cqi));
 			margin-top: var(--so-space-2xl);
 			padding-inline-end: var(--so-grid-gutter);
 		}
@@ -315,7 +368,7 @@
 		}
 		:where(.text--sections-sheet) :global(.text__body > h2 + *) {
 			max-width: none;
-			padding-inline-end: max(0px, 100% - 30em);
+			padding-inline-end: max(0px, 100% - var(--text-measure) * 1em);
 		}
 		/* Large headings run across; the text stands in from them. */
 		:where(.text--sections-chapters) :global(.text__body > :where(h2 ~ :not(h2))) {
@@ -332,11 +385,16 @@
 			column-span: all;
 			margin-block-end: var(--so-space-xl);
 		}
-		:where(.text--sections-columns) :global(.text__body > h2) {
+		:where(.text--sections-columns) :global(.text__body > :where(h2, h3)) {
 			break-after: avoid;
 		}
-		:where(.text--sections-columns) :global(.text__body > :where(p, li)) {
+		/* Prefer a column break at the next heading. A short list belongs to the text that introduces it. */
+		:where(.text--sections-columns) :global(.text__body > :where(p, ul, ol, blockquote, figure)) {
 			break-inside: avoid;
+			break-before: avoid;
+		}
+		:where(.text--sections-columns) :global(.text__body > p:where(:first-child) + h2) {
+			margin-top: 0;
 		}
 	}
 

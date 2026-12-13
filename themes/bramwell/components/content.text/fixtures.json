@@ -807,5 +807,844 @@
 		"variants": {
 			"sections": "sheet"
 		}
+	},
+	"dark-article": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "default",
+			"sections": "flow"
+		},
+		"props": {
+			"eyebrow": "Working together",
+			"heading": "Terms of engagement",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Northline Advisory is engaged by written agreement for a defined scope. This page explains what that agreement covers, how fees are set and what happens if the work changes shape part-way through. It is written to be read once and kept."
+						}
+					]
+				},
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "Scope and changes"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Every engagement begins with a scope: the questions we will answer, the people we will speak to, and what you will have at the end. If the scope needs to change, we say so before the work does, and agree the change in writing. Figures such as 1,250 hours or 12 weeks are always estimates until stated otherwise."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "What you can expect from us"
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "A named lead who is your first point of contact"
+							}
+						],
+						[
+							{
+								"text": "A written summary at the close of each stage, in plain language"
+							}
+						],
+						[
+							{
+								"text": "Notice before any cost is incurred that was not in the estimate, see our "
+							},
+							{
+								"text": "fee terms",
+								"link": {
+									"type": "url",
+									"target": "https://example.com/fees"
+								}
+							}
+						]
+					]
+				},
+				{
+					"type": "blockquote",
+					"spans": [
+						{
+							"text": "We would rather tell you an engagement is not the right fit than begin it and find out together."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "What we ask of you"
+						}
+					]
+				},
+				{
+					"type": "ol",
+					"items": [
+						[
+							{
+								"text": "Access to the people and papers we agree we need"
+							}
+						],
+						[
+							{
+								"text": "A single contact who can make decisions on your side"
+							}
+						],
+						[
+							{
+								"text": "Prompt notice if priorities change"
+							}
+						]
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Questions about any of this are welcome before you sign, and after."
+						}
+					]
+				}
+			],
+			"note": "Reviewed by the partners in September",
+			"pinHeading": true
+		}
+	},
+	"one-column": {
+		"variants": {
+			"tone": "default",
+			"layout": "stacked"
+		},
+		"props": {
+			"note": "A note from the team",
+			"openingLead": false,
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We pick one example and map it on paper. Start with the last thing you sent a customer. Who had to sign it off, and what did they need to see?"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Use the "
+						},
+						{
+							"text": "preparation sheet",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/enquire"
+							}
+						},
+						{
+							"text": " if you need a starting point."
+						}
+					]
+				}
+			]
+		},
+		"overrides": {
+			"content": {
+				"base": {
+					"var:measure": 40
+				}
+			}
+		}
+	},
+	"pinned-sheet": {
+		"variants": {
+			"tone": "muted",
+			"sections": "sheet"
+		},
+		"props": {
+			"eyebrow": "Process review",
+			"heading": "Following a recent job",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The review looks at how a job moves through the business, from the first call to the last invoice, and where it waits."
+						}
+					]
+				},
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "When this fits"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The order book is full and the owner still signs off every quote. People work hard, and the same questions come back each week."
+						}
+					]
+				},
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "How the work runs"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We sit with each team for a day and follow three live jobs from start to finish."
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "one conversation with each person who handles the job"
+							}
+						],
+						[
+							{
+								"text": "the forms, sheets and messages it passes through"
+							}
+						]
+					]
+				},
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "What stays out of scope"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Payroll, tax and legal questions. If we find one, we say so and you take it to the right adviser."
+						}
+					]
+				},
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "What happens next"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A short report, read through together, with the changes in the order we would make them."
+						}
+					]
+				}
+			],
+			"pinHeading": true,
+			"note": "Notes from the first workshop"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 6
+				}
+			},
+			"content": {
+				"base": {
+					"var:sectionHeadingShare": 3
+				}
+			}
+		}
+	},
+	"short-columns": {
+		"variants": {
+			"tone": "inverse",
+			"sections": "columns",
+			"layout": "stacked"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "How we work",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The review looks at how a job moves through the business, from the first call to the last invoice, and where it waits."
+						}
+					]
+				},
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "When this fits"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The order book is full and the owner still signs off every quote. People work hard, and the same questions come back each week."
+						}
+					]
+				},
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "How the work runs"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We sit with each team for a day and follow three live jobs from start to finish."
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "one conversation with each person who handles the job"
+							}
+						],
+						[
+							{
+								"text": "the forms, sheets and messages it passes through"
+							}
+						]
+					]
+				},
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "What stays out of scope"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Payroll, tax and legal questions. If we find one, we say so and you take it to the right adviser."
+						}
+					]
+				},
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "What happens next"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A short report, read through together, with the changes in the order we would make them."
+						}
+					]
+				}
+			],
+			"note": "Operations team",
+			"openingLead": false
+		}
+	},
+	"many-stages": {
+		"variants": {
+			"tone": "inverse",
+			"sections": "stages"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"body": [
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "The enquiry"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We keep a note of the time between each handover."
+						}
+					]
+				},
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "The person taking the call"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Who takes responsibility here, and what do they pass on?"
+						}
+					]
+				},
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "A date in the diary"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We keep a note of the time between each handover."
+						}
+					]
+				},
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "The first visit"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Who takes responsibility here, and what do they pass on?"
+						}
+					]
+				},
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "Pricing the work"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We keep a note of the time between each handover."
+						}
+					]
+				},
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "The quote"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Who takes responsibility here, and what do they pass on?"
+						}
+					]
+				},
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "Who can approve it?"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We keep a note of the time between each handover."
+						}
+					]
+				},
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "Agreeing a start date"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Who takes responsibility here, and what do they pass on?"
+						}
+					]
+				},
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "Changes along the way"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We keep a note of the time between each handover."
+						}
+					]
+				},
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "Checking the work"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Who takes responsibility here, and what do they pass on?"
+						}
+					]
+				},
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "The invoice"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We keep a note of the time between each handover."
+						}
+					]
+				},
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "Following up"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Who takes responsibility here, and what do they pass on?"
+						}
+					]
+				}
+			]
+		},
+		"overrides": {
+			"content": {
+				"base": {
+					"var:stageInset": 75
+				}
+			}
+		}
+	},
+	"chapter-opener": {
+		"variants": {
+			"sections": "chapters"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"body": [
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "A year of handovers"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The work began with an empty order book and a full workshop. How could both be true?"
+						}
+					]
+				},
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "What the team kept on paper"
+						}
+					]
+				},
+				{
+					"type": "blockquote",
+					"spans": [
+						{
+							"text": "I keep one book for work we have priced, and one for the orders we know are coming."
+						}
+					]
+				}
+			]
+		},
+		"overrides": {
+			"content": {
+				"base": {
+					"var:sectionHeadingShare": 6,
+					"var:measure": 24
+				}
+			}
+		}
+	},
+	"six-sections": {
+		"variants": {
+			"tone": "muted",
+			"sections": "columns"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The review looks at how a job moves through the business, from the first call to the last invoice, and where it waits."
+						}
+					]
+				},
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "When this fits"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The order book is full and the owner still signs off every quote. People work hard, and the same questions come back each week."
+						}
+					]
+				},
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "How the work runs"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We sit with each team for a day and follow three live jobs from start to finish."
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "one conversation with each person who handles the job"
+							}
+						],
+						[
+							{
+								"text": "the forms, sheets and messages it passes through"
+							}
+						]
+					]
+				},
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "What stays out of scope"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Payroll, tax and legal questions. If we find one, we say so and you take it to the right adviser."
+						}
+					]
+				},
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "What happens next"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A short report, read through together, with the changes in the order we would make them."
+						}
+					]
+				},
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "After the review"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Keep the original diagram as a record."
+						}
+					]
+				},
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "A second look"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Mark any changes in a second colour."
+						}
+					]
+				}
+			]
+		}
+	},
+	"byline-only": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"note": "A note from Northline Advisory",
+			"openingLead": false
+		}
+	},
+	"rtl-stages": {
+		"lang": "ar",
+		"variants": {
+			"sections": "stages",
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "كيف نبدأ العمل؟",
+			"note": "فريق التخطيط",
+			"eyebrow": "خطوات العمل",
+			"body": [
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "مكالمة أولية"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "نتعرف إلى طبيعة النشاط ونستمع إلى أسئلتكم."
+						}
+					]
+				},
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "خطة العمل"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "نحدد الخطوات التالية ونتفق على جدول زمني."
+						}
+					]
+				}
+			]
+		},
+		"overrides": {
+			"content": {
+				"base": {
+					"var:stageInset": 150
+				}
+			}
+		}
+	},
+	"blank": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"body": []
+		}
 	}
 }
