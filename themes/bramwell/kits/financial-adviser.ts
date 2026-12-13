@@ -140,6 +140,7 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
               { text: 'A review at intervals you choose, and when life changes' }
             ],
             image: sampleImage('planning-table'),
+            pointStyle: 'number',
             actionLabel: 'More on our process',
             actionLink: pageLink('our-process'),
             linkLabel: ''

@@ -26,6 +26,11 @@
 				"type": "url",
 				"target": "https://example.com/approach"
 			}
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default",
+			"ratio": "four-three"
 		}
 	},
 	"three-two": {
@@ -609,6 +614,261 @@
 					"var:headingShare": 6
 				}
 			}
+		}
+	},
+	"whole-picture": {
+		"variants": {
+			"tone": "muted",
+			"ratio": "original"
+		},
+		"props": {
+			"eyebrow": "On the table",
+			"heading": "One drawing, two ways to make the part",
+			"image": {
+				"assetId": "@media:inspection-bench",
+				"alt": "A part on the inspection bench"
+			},
+			"caption": "A trial part on the bench before the full run.",
+			"points": [
+				{
+					"id": "point-0",
+					"text": "Review the drawing with the machinist."
+				},
+				{
+					"id": "point-1",
+					"text": "Agree which dimensions matter."
+				},
+				{
+					"id": "point-2",
+					"text": "Check the first part against the drawing."
+				}
+			],
+			"body": [],
+			"pointStyle": "number",
+			"pictureAction": "image",
+			"smallScreen": "copy"
+		}
+	},
+	"square-link": {
+		"variants": {
+			"tone": "default",
+			"layout": "media-end",
+			"ratio": "square"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:workshop-table",
+				"alt": "Colleagues reviewing a printed process diagram"
+			},
+			"caption": "A scoping session with a client team, before any work is agreed",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Before we recommend anything, we spend time in the business: the books, the people and the way decisions get made. Most of what we find is already known inside the firm, but has never been written down in one place."
+						}
+					]
+				}
+			],
+			"actionLabel": "Discuss your needs",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"linkLabel": "How an engagement runs",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/approach"
+			},
+			"pictureAction": "link",
+			"pictureLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			},
+			"pointStyle": "plain",
+			"smallScreen": "image"
+		}
+	},
+	"picture-alone": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "media-end",
+			"ratio": "three-two"
+		},
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"body": [],
+			"points": [],
+			"image": {
+				"assetId": "@media:workshop-table",
+				"alt": "Colleagues reviewing a printed process diagram"
+			},
+			"caption": "Scoping session",
+			"pictureAction": "image"
+		}
+	},
+	"no-name": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"body": [],
+			"points": [],
+			"image": {
+				"assetId": "@media:workshop-table",
+				"alt": "",
+				"decorative": true
+			},
+			"pictureLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			},
+			"pictureAction": "link"
+		}
+	},
+	"no-destination": {
+		"props": {
+			"image": {
+				"assetId": "@media:workshop-table",
+				"alt": "Colleagues reviewing a printed process diagram"
+			},
+			"caption": "A scoping session with a client team, before any work is agreed",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Before we recommend anything, we spend time in the business: the books, the people and the way decisions get made. Most of what we find is already known inside the firm, but has never been written down in one place."
+						}
+					]
+				}
+			],
+			"actionLabel": "Discuss your needs",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"linkLabel": "How an engagement runs",
+			"link": {
+				"type": "none",
+				"target": ""
+			},
+			"pictureAction": "link",
+			"pictureLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"no-copy": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"body": [],
+			"points": [],
+			"caption": "A caption with no picture",
+			"linkLabel": "Not linked"
+		}
+	},
+	"gaps": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"body": [],
+			"points": [
+				{
+					"id": "point-0",
+					"text": "The original quote"
+				},
+				{
+					"id": "point-1",
+					"text": ""
+				},
+				{
+					"id": "point-2",
+					"text": "The final invoice"
+				},
+				{
+					"id": "point-3",
+					"text": ""
+				},
+				{
+					"id": "point-4",
+					"text": ""
+				},
+				{
+					"id": "point-5",
+					"text": "Where the two differ"
+				}
+			],
+			"pointStyle": "number"
+		}
+	},
+	"link-only": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"body": [],
+			"points": [],
+			"linkLabel": "How we scope the work",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			}
+		}
+	},
+	"rtl-picture-first": {
+		"lang": "ar",
+		"props": {
+			"image": {
+				"assetId": "@media:meeting-room",
+				"alt": "غرفة اجتماعات"
+			},
+			"caption": "جلسة تحديد النطاق",
+			"eyebrow": "طريقتنا",
+			"heading": "عمل يبدأ من النشاط الذي تديره فعلاً",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "قبل أي توصية نقضي وقتاً داخل العمل: الحسابات والأشخاص وطريقة اتخاذ القرارات."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"id": "p1",
+					"text": "مسؤول واحد من أول مكالمة"
+				},
+				{
+					"id": "p2",
+					"text": "نطاق مكتوب قبل البدء"
+				}
+			],
+			"actionLabel": "Discuss your needs",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"linkLabel": "How an engagement runs",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/approach"
+			},
+			"smallScreen": "image",
+			"pointStyle": "number",
+			"pictureAction": "image"
+		},
+		"variants": {
+			"tone": "inverse",
+			"ratio": "square",
+			"layout": "media-end"
 		}
 	}
 }

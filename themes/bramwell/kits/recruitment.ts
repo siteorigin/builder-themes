@@ -269,10 +269,12 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
               { text: 'The terms of our work are agreed and written down before any search begins' }
             ],
             image: sampleImage('advert-corrected'),
+            pictureAction: 'image',
+            caption: 'A job advert in draft. The red pen comes out for any line that could fit a hundred different roles.',
             actionLabel: 'Register a vacancy',
             actionLink: EMPLOYERS_ROUTE
           },
-          { variant: { layout: 'media-end' } }
+          { variant: { layout: 'media-end', ratio: 'original' } }
         ),
         b.place(
           'features.grid',

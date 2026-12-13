@@ -497,6 +497,8 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
               ],
               points: [{ text: 'Machined, inspected and finished in one building' }, { text: 'A prototype batch first, then repeat orders' }, { text: 'One inspection record, the same every batch' }],
               image: sampleImage('precision-parts'),
+              pictureAction: 'image',
+              caption: 'Checking a set of parts against the revised drawing.',
               actionLabel: '',
               linkLabel: 'See all projects',
               link: collectionLink('projects')
