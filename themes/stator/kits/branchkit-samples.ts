@@ -19,12 +19,13 @@
 export type BranchChecks = 'passing' | 'pending' | 'failing';
 export type Branch = { name: string; ahead: number; behind: number; checks: BranchChecks; protected?: boolean };
 
-/** The repository's branches other than main, in the order `status` prints them: newest last commit first. */
+/** The repository's branches other than main, in the order `status` prints them: the ones safe to tidy,
+ * which its verdict counts, then the rest by last commit, newest first. */
 export const BRANCHES: Branch[] = [
-  { name: 'feat/dark-mode', ahead: 3, behind: 0, checks: 'pending' },
-  { name: 'feat/csv-export', ahead: 6, behind: 1, checks: 'failing' },
   { name: 'fix/login-typo', ahead: 0, behind: 2, checks: 'passing' },
   { name: 'chore/bump-deps', ahead: 0, behind: 3, checks: 'passing' },
+  { name: 'feat/dark-mode', ahead: 3, behind: 0, checks: 'pending' },
+  { name: 'feat/csv-export', ahead: 6, behind: 1, checks: 'failing' },
   { name: 'release/2.4', ahead: 0, behind: 4, checks: 'passing', protected: true }
 ];
 

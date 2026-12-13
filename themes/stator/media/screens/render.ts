@@ -7,9 +7,9 @@
  *   npx tsx --tsconfig tsconfig.json themes/stator/media/screens/render.ts timeline   those whose ID ends so
  *   ... --out <dir>                                                                  somewhere else, to compare
  *
- * Each is drawn to be read where the theme shows it. The hero is the week's board with one task crossing between two
- * columns (864 × 486 CSS pixels, 16:9, with a narrower crop of its own for phones; the two workflows on one scale
- * are drawn the same size); the four workspace views fill a feature row or a tab (800 × 500);
+ * Each is drawn to be read where the theme shows it. The hero is the whole board, the width of the page, with one task
+ * crossing it (1280 × 480 CSS pixels, with a narrower crop of its own for phones); the two workflows on one scale
+ * are 864 × 486; the four workspace views fill a feature row or a tab (800 × 500);
  * the four focused views, one example each, fill a Features card and its entry page (420 × 280, 3:2); and
  * the four tab views, compact, fill the Features tabs (600 × 375), which a phone shows at 135% of its panel. Phones crop a
  * picture to 4:5 from its top left, so the left half of each wide view holds the part its copy talks about. There is
@@ -177,44 +177,53 @@ body { font: 500 14px/1.4 Inter, sans-serif; color: var(--ink); background: var(
 .add { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 8px; font-size: 13px; font-weight: 600; color: var(--faint); }
 .add .i { width: 15px; height: 15px; }
 
-/* The hero: three columns of the board, full of the week's cards, and the one task crossing between two of them. */
-.cross { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); height: 100%; background: #fff; }
-.cross section { display: flex; flex-direction: column; gap: 11px; min-width: 0; padding: 17px 16px 0; border-inline-start: 1px solid var(--line); }
-.cross section:first-child { border: 0; }
-.cross h3 { display: flex; align-items: baseline; justify-content: space-between; height: 32px; padding-inline: 4px; font-size: 22px; font-weight: 680; letter-spacing: -.03em; line-height: 1.2; }
-.cross h3 small { font: 500 14px/1 Mono, monospace; color: var(--muted); letter-spacing: 0; }
-.cross .from { background: #f3f6fd; }
-.cross .to { background: #cfddff; color: #12339a; }
-.cross .to h3 small { color: #12339a; }
-.cross .end { background: #e6f5ee; color: #0f5a46; }
-.cross .end h3 small { color: #0f5a46; }
-.cross .gap { height: 158px; flex: none; border: 2.5px dashed #a9b9dc; border-radius: 14px; }
-.cross .room { height: 158px; flex: none; }
-.cross .rest { display: flex; flex-direction: column; justify-content: space-between; height: 106px; flex: none; padding: 14px 15px 13px; border-radius: 14px; background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgb(18 32 51 / .1); }
-.cross .rest b { font-size: 19px; font-weight: 640; letter-spacing: -.025em; line-height: 1.18; }
-.cross .rest > span { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 550; color: var(--muted); }
-.cross .rest > span .av { margin-inline-start: auto; }
-.cross .rest.wait > span { color: var(--block); }
-.cross .rest.ok > span { color: var(--done); }
-.cross .av { width: 30px; height: 30px; font-size: 12px; }
-.cross .task { position: absolute; left: 112px; top: 62px; width: 372px; height: 156px; padding: 20px 22px 18px; display: flex; flex-direction: column; justify-content: space-between; border-radius: 18px; background: var(--accent); color: #fff; transform: rotate(-4deg); box-shadow: 0 26px 30px -12px rgb(18 51 154 / .5), 0 4px 10px rgb(18 51 154 / .22); }
-.cross .task b { font-size: 37px; font-weight: 680; letter-spacing: -.045em; line-height: 1.04; }
-.cross .by { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 600; letter-spacing: -.015em; }
-.cross .by em { margin-inline-start: auto; font-style: normal; color: #dfe8ff; }
-.cross .hand { position: absolute; right: -12px; bottom: -28px; width: 46px; height: 46px; fill: var(--ink); stroke: #fff; stroke-width: 1.5; stroke-linejoin: round; }
-.slimmed { height: 100%; }
-.slimmed .cross { grid-template-columns: 1fr 1fr; }
-.slimmed .cross section { gap: 9px; padding: 14px 11px 0; }
-.slimmed .cross h3 { font-size: 18px; height: 26px; }
-.slimmed .cross .gap, .slimmed .cross .room { height: 148px; }
-.slimmed .cross .rest { height: 92px; padding: 11px 12px; border-radius: 12px; }
-.slimmed .cross .rest b { font-size: 16px; letter-spacing: -.035em; }
-.slimmed .cross .rest > span { white-space: nowrap; font-size: 13px; }
-.slimmed .cross .task { left: 40px; top: 48px; width: 246px; height: 140px; padding: 16px 17px 14px; border-radius: 16px; }
-.slimmed .cross .task b { font-size: 30px; }
-.slimmed .cross .by { font-size: 14.5px; gap: 8px; }
-.slimmed .cross .av { width: 26px; height: 26px; font-size: 10.5px; }
-.slimmed .cross .hand { width: 38px; height: 38px; right: -8px; bottom: -22px; }
+/* The hero: the whole board, edge to edge, and the one task on its way across it: the empty place it left, where it has
+   been, and the card itself. */
+.wide { position: relative; display: grid; grid-template-columns: repeat(4, 320px); height: 100%; background: #fff; }
+.wide section { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 22px 18px 0; }
+.wide section:first-child { padding-inline-start: 45px; }
+.wide section:last-child { padding-inline-end: 45px; }
+.wide h3 { display: flex; align-items: baseline; justify-content: space-between; height: 36px; padding-inline: 2px; font-size: 24px; font-weight: 680; letter-spacing: -.035em; line-height: 1.2; }
+.wide h3 small { font: 500 15px/1 Mono, monospace; color: var(--muted); letter-spacing: 0; }
+.wide .later { background: #fff; }
+.wide .from { background: #eef3fd; }
+.wide .to { background: #d6e2ff; color: #12339a; }
+.wide .to h3 small { color: #12339a; }
+.wide .end { background: #e3f4ec; color: #0f5a46; }
+.wide .end h3 small { color: #0f5a46; }
+.wide .gap, .wide .room { height: 98px; flex: none; border-radius: 12px; }
+.wide .gap { border: 2.5px dashed #8fa5d6; }
+.wide .room { height: 128px; }
+.wide .rest { display: flex; flex-direction: column; justify-content: space-between; height: 98px; flex: none; padding: 13px 15px 12px; border-radius: 12px; background: #fff; color: var(--ink); box-shadow: 0 0 0 1px rgb(18 32 51 / .08), 0 1px 2px rgb(18 32 51 / .08); }
+.wide .rest b { font-size: 19px; font-weight: 640; letter-spacing: -.028em; line-height: 1.18; }
+.wide .rest > span { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 550; color: var(--muted); white-space: nowrap; }
+.wide .rest > span .av { margin-inline-start: auto; }
+.wide .rest.wait > span { color: var(--block); }
+.wide .rest.ok > span { color: var(--done); }
+.wide .av { width: 28px; height: 28px; font-size: 11.5px; }
+.wide .was { position: absolute; display: block; width: 284px; height: 98px; padding: 0; border: 0; border-radius: 12px; background: var(--accent); }
+.wide .task { position: absolute; left: 640px; top: 80px; width: 284px; height: 104px; padding: 14px 16px 13px; display: flex; flex-direction: column; justify-content: space-between; border-radius: 13px; background: var(--accent); color: #fff; transform: rotate(-3deg); box-shadow: 0 18px 24px -10px rgb(18 51 154 / .5), 0 3px 8px rgb(18 51 154 / .22); }
+.wide .task b { font-size: 24px; font-weight: 680; letter-spacing: -.04em; line-height: 1.1; white-space: nowrap; }
+.wide .by { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; letter-spacing: -.015em; }
+.wide .by em { margin-inline-start: auto; font-style: normal; color: #dfe8ff; }
+.wide .hand { position: absolute; right: -14px; bottom: -24px; width: 40px; height: 40px; fill: var(--ink); stroke: #fff; stroke-width: 1.5; stroke-linejoin: round; }
+/* A phone looks at the middle of the same board: the next columns show at both edges. */
+.glance { height: 100%; overflow: hidden; }
+.glance .wide { grid-template-columns: repeat(4, 172px); width: 688px; margin-inline-start: -149px; }
+.glance .wide section { gap: 8px; padding: 14px 8px 0; }
+.glance .wide h3 { height: 27px; font-size: 18px; white-space: nowrap; }
+.glance .wide h3 small { font-size: 13px; }
+.glance .wide .gap { height: 92px; }
+.glance .wide .room { height: 116px; }
+.glance .wide .rest { height: 92px; padding: 10px 11px; }
+.glance .wide .rest b { font-size: 15.5px; }
+.glance .wide .rest > span { font-size: 13px; gap: 4px; }
+.glance .wide .av { width: 24px; height: 24px; font-size: 10px; }
+.glance .wide .was { width: 156px; height: 92px; }
+.glance .wide .task { left: 322px; top: 58px; width: 178px; height: 98px; padding: 11px 13px; }
+.glance .wide .task b { font-size: 19.5px; white-space: normal; line-height: 1.08; }
+.glance .wide .by { font-size: 13px; }
+.glance .wide .hand { width: 34px; height: 34px; right: -10px; bottom: -20px; }
 
 /* The hero's board: three lanes, each on its own ground. */
 .top.hero { height: 58px; gap: 16px; padding: 0 20px; }
@@ -426,9 +435,9 @@ const card = (t: Task) => {
 const STAGE_COLOUR: Record<Stage, string> = { backlog: 'var(--backlog)', week: 'var(--week)', review: 'var(--review)', done: 'var(--done)' };
 
 /**
- * The hero: the week's board, three columns of real cards, with one task filled in the app's blue and twice the size of
- * the rest on its way from one column to the next; its old place is an empty outline. The phone's picture is the same
- * moment with two of the columns.
+ * The hero: the whole board, its four stages from edge to edge, with one task in the app's blue on its way from one to
+ * the next: its old place is an empty outline and the way it came is shown behind it. The phone's picture is the same
+ * moment, looking at the middle of the board.
  */
 const pointer = '<svg class="hand" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8.2-6.3 1.5L9.4 18.6z"/></svg>';
 const rest = (title: string) => {
@@ -436,14 +445,19 @@ const rest = (title: string) => {
   const [cls, note] = t.blockedBy ? ['wait', `Waits on ${t.blockedBy}`] : t.stage === 'done' ? ['ok', `${icon('check')}Done`] : ['', `Due ${t.due}`];
   return `<div class="rest ${cls}"><b>${t.title}</b><span>${note}${avatar(t.owner!)}</span></div>`;
 };
-const handover = (phone = false) => `<div class="cross">
+const unowned = (title: string) => `<div class="rest"><b>${title}</b><span>No owner yet</span></div>`;
+/** Where the task has been, from the place it left (x, y in the board's own pixels). */
+const trail = (from: [number, number], to: [number, number]) => [0.34, 0.56, 0.78].map((t, i) => `<i class="was" style="left:${from[0] + (to[0] - from[0]) * t}px;top:${from[1] + (to[1] - from[1]) * t - 10 * t}px;opacity:${[0.1, 0.2, 0.36][i]};transform:rotate(${-3 * t}deg)"></i>`).join('');
+const handover = (phone = false) => `<div class="wide">
+  <section class="later"><h3>Backlog<small>4</small></h3>${TASKS.filter((t) => t.stage === 'backlog').map((t) => unowned(t.title)).join('')}</section>
   <section class="from"><h3>This week<small>4</small></h3><i class="gap"></i>${rest('Set up analytics')}${rest('Build pricing page')}${rest('Draft homepage copy')}</section>
   <section class="to"><h3>In review<small>2</small></h3><i class="room"></i>${rest('Pricing page copy')}</section>
-  ${phone ? '' : `<section class="end"><h3>Done<small>4</small></h3>${['Site map agreed', 'Content audit', 'Set up staging site', 'Choose type and colours'].map(rest).join('')}</section>`}
-  <div class="task"><b>Homepage hero design</b><span class="by">${avatar('lena')}<span>Lena Ortiz</span><em>Due Thu 12</em></span>${pointer}</div>
+  <section class="end"><h3>Done<small>4</small></h3>${['Site map agreed', 'Content audit', 'Set up staging site', 'Choose type and colours'].map(rest).join('')}</section>
+  ${phone ? trail([180, 49], [322, 68]) : trail([338, 68], [640, 92])}
+  <div class="task"><b>Homepage hero design</b><span class="by">${avatar('lena')}<span>${phone ? 'Lena' : 'Lena Ortiz'}</span><em>${phone ? 'Thu 12' : 'Due Thu 12'}</em></span>${pointer}</div>
 </div>`;
 const board = () => handover();
-const boardPhone = () => `<div class="slimmed">${handover(true)}</div>`;
+const boardPhone = () => `<div class="glance">${handover(true)}</div>`;
 
 // The timeline counts working days (Mon 9 Dec is 0, Mon 16 is 5, Mon 23 is 10), one scale for the week rules, bars, old
 // positions, arrows and the launch. Task names sit in a column at the start, so a phone's crop from the left keeps the
@@ -645,8 +659,8 @@ const plans = (phone = false) => `<div class="plans${phone ? ' small' : ''}"><di
 
 /** Each picture: its CSS canvas and the size it is saved at (16:9 for the hero, 16:10 for the workspace views, 3:2 for the focused ones). */
 const SCREENS: Record<string, { width: number; height: number; out: [number, number]; draw: () => string }> = {
-  'taskline-hero': { width: 864, height: 486, out: [2400, 1350], draw: board },
-  'taskline-hero-phone': { width: 332, height: 372, out: [1328, 1488], draw: boardPhone },
+  'taskline-hero': { width: 1280, height: 480, out: [2560, 960], draw: board },
+  'taskline-hero-phone': { width: 390, height: 372, out: [1560, 1488], draw: boardPhone },
   'taskline-plans': { width: 864, height: 486, out: [2400, 1350], draw: () => plans() },
   'taskline-plans-phone': { width: 332, height: 372, out: [1328, 1488], draw: () => plans(true) },
   'taskline-timeline-phone': { width: 332, height: 400, out: [1328, 1600], draw: timelinePhone },

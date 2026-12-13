@@ -119,7 +119,7 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: DESCRIPTION }, (b) => [
         b.place('hero.screenshot', {
-          eyebrow: 'Project coordination for teams',
+          eyebrow: '',
           heading: 'Plan the work. See where it stands.',
           lead: 'Tasks, owners and deadlines together on one board.',
           primaryLabel: 'Start free',
@@ -130,7 +130,18 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
           imagePhone: sampleImage('taskline-hero-phone'),
           frameTitle: '',
           caption: 'Sample project: Website relaunch'
-        }, { variant: { tone: 'stage', frame: 'plain' } }),
+        }, {
+          variant: { tone: 'stage', frame: 'plain' },
+          // The board is as wide as the page: the colour stays behind the words, and a tablet looks at the board's middle.
+          overrides: {
+            root: { base: { paddingBlockEnd: tok('space.sm') } },
+            container: { base: { rowGap: tok('space.lg') } },
+            figure: { base: { width: '100vw', customCss: 'margin-inline: calc(50% - 50vw)' } },
+            frame: { base: { radius: '0', border: 'none', shadow: 'none' } },
+            media: { base: { aspectRatio: '8/3' }, tablet: { aspectRatio: '8/5', objectPosition: '50% 0%' }, phone: { aspectRatio: 'auto' } },
+            caption: { base: { customCss: 'margin-block-start: var(--so-space-sm); padding-inline: max(var(--so-container-gutter), calc(50vw - var(--so-container-content) / 2)); max-width: none' } }
+          }
+        }),
         b.place('features.alternating', {
           eyebrow: 'What it does',
           heading: 'From plan to review',

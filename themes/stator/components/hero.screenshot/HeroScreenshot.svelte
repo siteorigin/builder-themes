@@ -100,7 +100,7 @@
 				{#if variant_frame === 'window' && has(frameTitle)}
 					<p data-so-text={so_text?.('frameTitle')} class={['hero__frame-title', so_o?.windowBar]}>{frameTitle}</p>
 				{/if}
-				<SoImage {image} eager={so_eager && !has(imagePhone)} sizes="(min-width: 1280px) 1240px, 100vw" class={['hero__media', has(imagePhone) && 'hero__media--wide', so_o?.media]} />
+				<SoImage {image} eager={so_eager && !has(imagePhone)} sizes="100vw" class={['hero__media', has(imagePhone) && 'hero__media--wide', so_o?.media]} />
 				{#if has(imagePhone)}<SoImage image={imagePhone} sizes="100vw" class={['hero__media', 'hero__media--phone', so_o?.media]} />{/if}
 			</div>
 			{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['hero__caption', so_o?.caption]}>{caption}</figcaption>{/if}
