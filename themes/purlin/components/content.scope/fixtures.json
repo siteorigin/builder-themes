@@ -33,7 +33,7 @@
 			"note": "We quote each job after we have seen it, before any work starts.",
 			"image": {
 				"assetId": "@media:harbour-pipework",
-				"alt": "Copper pipework under a basin"
+				"alt": "Copper and white plastic pipes clipped along a utility room wall"
 			}
 		}
 	},
@@ -216,7 +216,7 @@
 			"note": "We quote each job after we have seen it, before any work starts.",
 			"image": {
 				"assetId": "@media:harbour-pipework",
-				"alt": "Copper pipework under a basin"
+				"alt": "Copper and white plastic pipes clipped along a utility room wall"
 			}
 		},
 		"overrides": {
@@ -261,7 +261,7 @@
 			"note": "We quote each job after we have seen it, before any work starts.",
 			"image": {
 				"assetId": "@media:harbour-pipework",
-				"alt": "Copper pipework under a basin"
+				"alt": "Copper and white plastic pipes clipped along a utility room wall"
 			}
 		},
 		"overrides": {
@@ -363,39 +363,39 @@
 			"heading": "Batteries and electrics",
 			"included": [
 				{
-					"id": "in-1",
-					"text": "Finding where the water is coming from"
+					"id": "line-1",
+					"text": "Listening to what happened and when"
 				},
 				{
-					"id": "in-2",
-					"text": "Repairing the joint or fitting, or replacing it where that is the better fix"
+					"id": "line-2",
+					"text": "Checking the battery and charging system"
 				},
 				{
-					"id": "in-3",
-					"text": "Checking the joints around it while the pipe is open"
+					"id": "line-3",
+					"text": "Tracing a reported electrical fault"
 				},
 				{
-					"id": "in-4",
-					"text": "Testing for leaks before we leave"
+					"id": "line-4",
+					"text": "Talking through the test results"
 				}
 			],
 			"excluded": [
 				{
-					"id": "out-1",
-					"text": "Making good plaster or tiles after we open a wall"
+					"id": "extra-0",
+					"text": "A replacement battery or alternator"
 				},
 				{
-					"id": "out-2",
-					"text": "Work we find on the way, until you have agreed it"
+					"id": "extra-1",
+					"text": "Additional diagnostic time without your approval"
 				}
 			],
-			"note": "We quote each job after we have seen it, before any work starts.",
+			"note": "If we need more workshop time, we call before continuing.",
 			"image": {
-				"assetId": "@media:harbour-pipework",
-				"alt": "Copper pipework under a basin"
+				"assetId": "@media:westside-part-battery",
+				"alt": "A black car battery on a red background"
 			},
 			"headingLevel": "h1",
-			"lead": "What we look at first, and what we leave to someone else."
+			"lead": "A slow start, a flat battery or a light that stays on."
 		},
 		"variants": {
 			"layout": "shutter"
@@ -403,30 +403,46 @@
 	},
 	"shutter-long": {
 		"props": {
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Nothing here is about any one business.",
+			"heading": "Starting, charging and electrical faults in cars and small vans",
+			"lead": "A slow start, a flat battery or a light that stays on.",
 			"included": [
 				{
-					"id": "in-1",
-					"text": "A much longer line that runs over two or three lines on a phone, to show how the tick stays with the first line of its words"
+					"id": "line-1",
+					"text": "Listening to what happened and when"
 				},
 				{
-					"id": "in-2",
-					"text": "Short"
+					"id": "line-2",
+					"text": "Checking the battery and charging system"
 				},
 				{
-					"id": "in-3",
-					"text": "Averyveryverylongwordwithnobreakinittoshowhowthelinewraps"
+					"id": "line-3",
+					"text": "Tracing a reported electrical fault"
+				},
+				{
+					"id": "line-4",
+					"text": "Talking through the test results"
+				},
+				{
+					"id": "long",
+					"text": "If anything needs a second visit, we explain why and agree the work with you before we book it in."
 				}
 			],
 			"excluded": [
 				{
-					"id": "out-1",
-					"text": "A much longer line that runs over two or three lines on a phone, to show how the dash stays with the first line of its words"
+					"id": "extra-0",
+					"text": "A replacement battery or alternator"
+				},
+				{
+					"id": "extra-1",
+					"text": "Additional diagnostic time without your approval"
 				}
 			],
-			"note": "A longer note that runs over two lines, to show how the dashed row holds it under the lists without crowding them.",
-			"headingLevel": "h1"
+			"note": "Please let us know who can confirm the extra work and what number to use for questions during your visit.",
+			"headingLevel": "h1",
+			"image": {
+				"assetId": "@media:westside-part-battery",
+				"alt": "A black car battery on a red background"
+			}
 		},
 		"variants": {
 			"layout": "shutter",
@@ -438,39 +454,39 @@
 			"heading": "Batteries and electrics",
 			"included": [
 				{
-					"id": "in-1",
-					"text": "Finding where the water is coming from"
+					"id": "line-1",
+					"text": "Listening to what happened and when"
 				},
 				{
-					"id": "in-2",
-					"text": "Repairing the joint or fitting, or replacing it where that is the better fix"
+					"id": "line-2",
+					"text": "Checking the battery and charging system"
 				},
 				{
-					"id": "in-3",
-					"text": "Checking the joints around it while the pipe is open"
+					"id": "line-3",
+					"text": "Tracing a reported electrical fault"
 				},
 				{
-					"id": "in-4",
-					"text": "Testing for leaks before we leave"
+					"id": "line-4",
+					"text": "Talking through the test results"
 				}
 			],
 			"excluded": [
 				{
-					"id": "out-1",
-					"text": "Making good plaster or tiles after we open a wall"
+					"id": "extra-0",
+					"text": "A replacement battery or alternator"
 				},
 				{
-					"id": "out-2",
-					"text": "Work we find on the way, until you have agreed it"
+					"id": "extra-1",
+					"text": "Additional diagnostic time without your approval"
 				}
 			],
-			"note": "We quote each job after we have seen it, before any work starts.",
+			"note": "If we need more workshop time, we call before continuing.",
 			"image": {
-				"assetId": "@media:harbour-pipework",
-				"alt": "Copper pipework under a basin"
+				"assetId": "@media:westside-part-battery",
+				"alt": "A black car battery on a red background"
 			},
 			"headingLevel": "h1",
-			"lead": "What we look at first, and what we leave to someone else."
+			"lead": "A slow start, a flat battery or a light that stays on."
 		},
 		"variants": {
 			"layout": "shutter"
@@ -488,39 +504,39 @@
 			"heading": "Batteries and electrics",
 			"included": [
 				{
-					"id": "in-1",
-					"text": "Finding where the water is coming from"
+					"id": "line-1",
+					"text": "Listening to what happened and when"
 				},
 				{
-					"id": "in-2",
-					"text": "Repairing the joint or fitting, or replacing it where that is the better fix"
+					"id": "line-2",
+					"text": "Checking the battery and charging system"
 				},
 				{
-					"id": "in-3",
-					"text": "Checking the joints around it while the pipe is open"
+					"id": "line-3",
+					"text": "Tracing a reported electrical fault"
 				},
 				{
-					"id": "in-4",
-					"text": "Testing for leaks before we leave"
+					"id": "line-4",
+					"text": "Talking through the test results"
 				}
 			],
 			"excluded": [
 				{
-					"id": "out-1",
-					"text": "Making good plaster or tiles after we open a wall"
+					"id": "extra-0",
+					"text": "A replacement battery or alternator"
 				},
 				{
-					"id": "out-2",
-					"text": "Work we find on the way, until you have agreed it"
+					"id": "extra-1",
+					"text": "Additional diagnostic time without your approval"
 				}
 			],
-			"note": "We quote each job after we have seen it, before any work starts.",
+			"note": "If we need more workshop time, we call before continuing.",
 			"image": {
-				"assetId": "@media:harbour-pipework",
-				"alt": "Copper pipework under a basin"
+				"assetId": "@media:westside-part-battery",
+				"alt": "A black car battery on a red background"
 			},
 			"headingLevel": "h1",
-			"lead": "What we look at first, and what we leave to someone else."
+			"lead": "A slow start, a flat battery or a light that stays on."
 		},
 		"variants": {
 			"layout": "shutter"
@@ -731,39 +747,35 @@
 			"heading": "Air-source heat pump",
 			"included": [
 				{
-					"id": "in-1",
-					"text": "Finding where the water is coming from"
+					"id": "line-1",
+					"text": "Looking at the outdoor unit and pipe runs"
 				},
 				{
-					"id": "in-2",
-					"text": "Repairing the joint or fitting, or replacing it where that is the better fix"
+					"id": "line-2",
+					"text": "Checking the thermostat and controls"
 				},
 				{
-					"id": "in-3",
-					"text": "Checking the joints around it while the pipe is open"
-				},
-				{
-					"id": "in-4",
-					"text": "Testing for leaks before we leave"
+					"id": "line-3",
+					"text": "Running the system and recording what we find"
 				}
 			],
 			"excluded": [
 				{
-					"id": "out-1",
-					"text": "Making good plaster or tiles after we open a wall"
+					"id": "extra-0",
+					"text": "Replacement controls or pipework"
 				},
 				{
-					"id": "out-2",
-					"text": "Work we find on the way, until you have agreed it"
+					"id": "extra-1",
+					"text": "A return visit to install parts"
 				}
 			],
-			"note": "We quote each job after we have seen it, before any work starts.",
+			"note": "Tell us the unit model when you ask for a visit.",
 			"image": {
-				"assetId": "@media:harbour-pipework",
-				"alt": "Copper pipework under a basin"
+				"assetId": "@media:northwind-heatpump",
+				"alt": "Fan grille and connected pipes on an outdoor heat pump"
 			},
 			"headingLevel": "h1",
-			"lead": "What we look at first, and what we leave to someone else."
+			"lead": "What we check on a visit and what needs a separate quote."
 		},
 		"variants": {
 			"layout": "warmth"
@@ -771,30 +783,42 @@
 	},
 	"warmth-long": {
 		"props": {
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Nothing here is about any one business.",
+			"heading": "A full service for an air-source heat pump in an older home",
+			"lead": "What we check on a visit and what needs a separate quote.",
 			"included": [
 				{
-					"id": "in-1",
-					"text": "A much longer line that runs over two or three lines on a phone, to show how the tick stays with the first line of its words"
+					"id": "line-1",
+					"text": "Looking at the outdoor unit and pipe runs"
 				},
 				{
-					"id": "in-2",
-					"text": "Short"
+					"id": "line-2",
+					"text": "Checking the thermostat and controls"
 				},
 				{
-					"id": "in-3",
-					"text": "Averyveryverylongwordwithnobreakinittoshowhowthelinewraps"
+					"id": "line-3",
+					"text": "Running the system and recording what we find"
+				},
+				{
+					"id": "long",
+					"text": "If anything needs a second visit, we explain why and agree the work with you before we book it in."
 				}
 			],
 			"excluded": [
 				{
-					"id": "out-1",
-					"text": "A much longer line that runs over two or three lines on a phone, to show how the dash stays with the first line of its words"
+					"id": "extra-0",
+					"text": "Replacement controls or pipework"
+				},
+				{
+					"id": "extra-1",
+					"text": "A return visit to install parts"
 				}
 			],
-			"note": "A longer note that runs over two lines, to show how the dashed row holds it under the lists without crowding them.",
-			"headingLevel": "h1"
+			"note": "Please let us know who can confirm the extra work and what number to use for questions during your visit.",
+			"headingLevel": "h1",
+			"image": {
+				"assetId": "@media:northwind-heatpump",
+				"alt": "Fan grille and connected pipes on an outdoor heat pump"
+			}
 		},
 		"variants": {
 			"layout": "warmth"
@@ -805,39 +829,35 @@
 			"heading": "Air-source heat pump",
 			"included": [
 				{
-					"id": "in-1",
-					"text": "Finding where the water is coming from"
+					"id": "line-1",
+					"text": "Looking at the outdoor unit and pipe runs"
 				},
 				{
-					"id": "in-2",
-					"text": "Repairing the joint or fitting, or replacing it where that is the better fix"
+					"id": "line-2",
+					"text": "Checking the thermostat and controls"
 				},
 				{
-					"id": "in-3",
-					"text": "Checking the joints around it while the pipe is open"
-				},
-				{
-					"id": "in-4",
-					"text": "Testing for leaks before we leave"
+					"id": "line-3",
+					"text": "Running the system and recording what we find"
 				}
 			],
 			"excluded": [
 				{
-					"id": "out-1",
-					"text": "Making good plaster or tiles after we open a wall"
+					"id": "extra-0",
+					"text": "Replacement controls or pipework"
 				},
 				{
-					"id": "out-2",
-					"text": "Work we find on the way, until you have agreed it"
+					"id": "extra-1",
+					"text": "A return visit to install parts"
 				}
 			],
-			"note": "We quote each job after we have seen it, before any work starts.",
+			"note": "Tell us the unit model when you ask for a visit.",
 			"image": {
-				"assetId": "@media:harbour-pipework",
-				"alt": "Copper pipework under a basin"
+				"assetId": "@media:northwind-heatpump",
+				"alt": "Fan grille and connected pipes on an outdoor heat pump"
 			},
 			"headingLevel": "h1",
-			"lead": "What we look at first, and what we leave to someone else."
+			"lead": "What we check on a visit and what needs a separate quote."
 		},
 		"variants": {
 			"layout": "warmth"
@@ -855,6 +875,545 @@
 			"heading": "Air-source heat pump",
 			"included": [
 				{
+					"id": "line-1",
+					"text": "Looking at the outdoor unit and pipe runs"
+				},
+				{
+					"id": "line-2",
+					"text": "Checking the thermostat and controls"
+				},
+				{
+					"id": "line-3",
+					"text": "Running the system and recording what we find"
+				}
+			],
+			"excluded": [
+				{
+					"id": "extra-0",
+					"text": "Replacement controls or pipework"
+				},
+				{
+					"id": "extra-1",
+					"text": "A return visit to install parts"
+				}
+			],
+			"note": "Tell us the unit model when you ask for a visit.",
+			"image": {
+				"assetId": "@media:northwind-heatpump",
+				"alt": "Fan grille and connected pipes on an outdoor heat pump"
+			},
+			"headingLevel": "h1",
+			"lead": "What we check on a visit and what needs a separate quote."
+		},
+		"variants": {
+			"layout": "warmth"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:scopeShare": 9
+				}
+			}
+		}
+	},
+	"cupboard": {
+		"props": {
+			"heading": "Kitchen cleaning",
+			"included": [
+				{
+					"id": "line-1",
+					"text": "Worktops and splashbacks"
+				},
+				{
+					"id": "line-2",
+					"text": "Sink, taps and drainboard"
+				},
+				{
+					"id": "line-3",
+					"text": "Cupboard fronts and handles"
+				},
+				{
+					"id": "line-4",
+					"text": "Sweeping and mopping the floor"
+				}
+			],
+			"excluded": [
+				{
+					"id": "extra-0",
+					"text": "Empty shelves wiped down"
+				},
+				{
+					"id": "extra-1",
+					"text": "Inside the doors and drawers"
+				},
+				{
+					"id": "extra-2",
+					"text": "Base and top of each unit"
+				}
+			],
+			"note": "For an inside clean, please empty the cupboards before we arrive.",
+			"headingLevel": "h1",
+			"lead": "Choose a regular clean or add the inside of the cupboards.",
+			"includedHeading": "Every visit",
+			"excludedHeading": "Deep clean extras"
+		},
+		"variants": {
+			"layout": "cupboard"
+		}
+	},
+	"cupboard-long": {
+		"props": {
+			"heading": "Regular and deep cleaning in kitchens and utility rooms",
+			"lead": "Choose a regular clean or add the inside of the cupboards.",
+			"included": [
+				{
+					"id": "line-1",
+					"text": "Worktops and splashbacks"
+				},
+				{
+					"id": "line-2",
+					"text": "Sink, taps and drainboard"
+				},
+				{
+					"id": "line-3",
+					"text": "Cupboard fronts and handles"
+				},
+				{
+					"id": "line-4",
+					"text": "Sweeping and mopping the floor"
+				},
+				{
+					"id": "long",
+					"text": "If anything needs a second visit, we explain why and agree the work with you before we book it in."
+				}
+			],
+			"excluded": [
+				{
+					"id": "extra-0",
+					"text": "Empty shelves wiped down"
+				},
+				{
+					"id": "extra-1",
+					"text": "Inside the doors and drawers"
+				},
+				{
+					"id": "extra-2",
+					"text": "Base and top of each unit"
+				}
+			],
+			"note": "Please let us know who can confirm the extra work and what number to use for questions during your visit.",
+			"headingLevel": "h1",
+			"includedHeading": "Every visit",
+			"excludedHeading": "Deep clean extras"
+		},
+		"variants": {
+			"layout": "cupboard"
+		}
+	},
+	"cupboard-narrow": {
+		"props": {
+			"heading": "Kitchen cleaning",
+			"included": [
+				{
+					"id": "line-1",
+					"text": "Worktops and splashbacks"
+				},
+				{
+					"id": "line-2",
+					"text": "Sink, taps and drainboard"
+				},
+				{
+					"id": "line-3",
+					"text": "Cupboard fronts and handles"
+				},
+				{
+					"id": "line-4",
+					"text": "Sweeping and mopping the floor"
+				}
+			],
+			"excluded": [
+				{
+					"id": "extra-0",
+					"text": "Empty shelves wiped down"
+				},
+				{
+					"id": "extra-1",
+					"text": "Inside the doors and drawers"
+				},
+				{
+					"id": "extra-2",
+					"text": "Base and top of each unit"
+				}
+			],
+			"note": "For an inside clean, please empty the cupboards before we arrive.",
+			"headingLevel": "h1",
+			"lead": "Choose a regular clean or add the inside of the cupboards.",
+			"includedHeading": "Every visit",
+			"excludedHeading": "Deep clean extras"
+		},
+		"variants": {
+			"layout": "cupboard"
+		},
+		"overrides": {
+			"lists": {
+				"base": {
+					"var:includedShare": 4
+				}
+			}
+		}
+	},
+	"cupboard-wide": {
+		"props": {
+			"heading": "Kitchen cleaning",
+			"included": [
+				{
+					"id": "line-1",
+					"text": "Worktops and splashbacks"
+				},
+				{
+					"id": "line-2",
+					"text": "Sink, taps and drainboard"
+				},
+				{
+					"id": "line-3",
+					"text": "Cupboard fronts and handles"
+				},
+				{
+					"id": "line-4",
+					"text": "Sweeping and mopping the floor"
+				}
+			],
+			"excluded": [
+				{
+					"id": "extra-0",
+					"text": "Empty shelves wiped down"
+				},
+				{
+					"id": "extra-1",
+					"text": "Inside the doors and drawers"
+				},
+				{
+					"id": "extra-2",
+					"text": "Base and top of each unit"
+				}
+			],
+			"note": "For an inside clean, please empty the cupboards before we arrive.",
+			"headingLevel": "h1",
+			"lead": "Choose a regular clean or add the inside of the cupboards.",
+			"includedHeading": "Every visit",
+			"excludedHeading": "Deep clean extras"
+		},
+		"variants": {
+			"layout": "cupboard"
+		},
+		"overrides": {
+			"lists": {
+				"base": {
+					"var:includedShare": 8
+				}
+			}
+		}
+	},
+	"cupboard-one-list": {
+		"props": {
+			"heading": "Kitchen cleaning",
+			"included": [
+				{
+					"id": "line-1",
+					"text": "Worktops and splashbacks"
+				},
+				{
+					"id": "line-2",
+					"text": "Sink, taps and drainboard"
+				},
+				{
+					"id": "line-3",
+					"text": "Cupboard fronts and handles"
+				},
+				{
+					"id": "line-4",
+					"text": "Sweeping and mopping the floor"
+				}
+			],
+			"note": "For an inside clean, please empty the cupboards before we arrive.",
+			"headingLevel": "h1",
+			"lead": "Choose a regular clean or add the inside of the cupboards.",
+			"excluded": [],
+			"includedHeading": "Every visit",
+			"excludedHeading": "Deep clean extras"
+		},
+		"variants": {
+			"layout": "cupboard"
+		}
+	},
+	"default-rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "زيارة منزلية",
+			"heading": "ما يشمله العمل",
+			"lead": "نتفق على العمل قبل بدء الإصلاح.",
+			"includedHeading": "يشمل",
+			"excludedHeading": "لا يشمل",
+			"included": [
+				{
+					"id": "line-1",
+					"text": "فحص موقع التسرب"
+				},
+				{
+					"id": "line-2",
+					"text": "تركيب الوصلات واختبارها بعد الإصلاح"
+				}
+			],
+			"excluded": [
+				{
+					"id": "extra",
+					"text": "إعادة تركيب البلاط"
+				}
+			],
+			"note": "نوضح أي تكلفة إضافية قبل المتابعة.",
+			"actionLabel": "اتصل بنا",
+			"actionLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			}
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "muted"
+		}
+	},
+	"default-one-extra": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Quoted separately",
+			"lead": "",
+			"included": [],
+			"excluded": [
+				{
+					"id": "line-1",
+					"text": "Making good the tiles after moving a pipe"
+				}
+			],
+			"note": "",
+			"excludedHeading": "Additional work",
+			"actionLabel": "Ask about the visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			}
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "inverse"
+		}
+	},
+	"shutter-rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "زيارة منزلية",
+			"heading": "ما يشمله العمل",
+			"lead": "نتفق على العمل قبل بدء الإصلاح.",
+			"includedHeading": "يشمل",
+			"excludedHeading": "لا يشمل",
+			"included": [
+				{
+					"id": "line-1",
+					"text": "فحص موقع التسرب"
+				},
+				{
+					"id": "line-2",
+					"text": "تركيب الوصلات واختبارها بعد الإصلاح"
+				}
+			],
+			"excluded": [
+				{
+					"id": "extra",
+					"text": "إعادة تركيب البلاط"
+				}
+			],
+			"note": "نوضح أي تكلفة إضافية قبل المتابعة.",
+			"actionLabel": "اتصل بنا",
+			"actionLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"image": {
+				"assetId": "@media:westside-part-battery",
+				"alt": "A black car battery on a red background"
+			}
+		},
+		"variants": {
+			"layout": "shutter",
+			"tone": "muted"
+		}
+	},
+	"union-rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "زيارة منزلية",
+			"heading": "ما يشمله العمل",
+			"lead": "نتفق على العمل قبل بدء الإصلاح.",
+			"includedHeading": "يشمل",
+			"excludedHeading": "لا يشمل",
+			"included": [
+				{
+					"id": "line-1",
+					"text": "فحص موقع التسرب"
+				},
+				{
+					"id": "line-2",
+					"text": "تركيب الوصلات واختبارها بعد الإصلاح"
+				}
+			],
+			"excluded": [
+				{
+					"id": "extra",
+					"text": "إعادة تركيب البلاط"
+				}
+			],
+			"note": "نوضح أي تكلفة إضافية قبل المتابعة.",
+			"actionLabel": "اتصل بنا",
+			"actionLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			}
+		},
+		"variants": {
+			"layout": "union",
+			"tone": "muted"
+		}
+	},
+	"union-one-extra": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Quoted separately",
+			"lead": "",
+			"included": [],
+			"excluded": [
+				{
+					"id": "line-1",
+					"text": "Making good the tiles after moving a pipe"
+				}
+			],
+			"note": "",
+			"excludedHeading": "Additional work",
+			"actionLabel": "Ask about the visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			}
+		},
+		"variants": {
+			"layout": "union",
+			"tone": "inverse"
+		}
+	},
+	"warmth-rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "زيارة منزلية",
+			"heading": "ما يشمله العمل",
+			"lead": "نتفق على العمل قبل بدء الإصلاح.",
+			"includedHeading": "يشمل",
+			"excludedHeading": "لا يشمل",
+			"included": [
+				{
+					"id": "line-1",
+					"text": "فحص موقع التسرب"
+				},
+				{
+					"id": "line-2",
+					"text": "تركيب الوصلات واختبارها بعد الإصلاح"
+				}
+			],
+			"excluded": [
+				{
+					"id": "extra",
+					"text": "إعادة تركيب البلاط"
+				}
+			],
+			"note": "نوضح أي تكلفة إضافية قبل المتابعة.",
+			"actionLabel": "اتصل بنا",
+			"actionLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"image": {
+				"assetId": "@media:northwind-heatpump",
+				"alt": "Fan grille and connected pipes on an outdoor heat pump"
+			}
+		},
+		"variants": {
+			"layout": "warmth",
+			"tone": "muted"
+		}
+	},
+	"cupboard-rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "زيارة منزلية",
+			"heading": "ما يشمله العمل",
+			"lead": "نتفق على العمل قبل بدء الإصلاح.",
+			"includedHeading": "يشمل",
+			"excludedHeading": "لا يشمل",
+			"included": [
+				{
+					"id": "line-1",
+					"text": "فحص موقع التسرب"
+				},
+				{
+					"id": "line-2",
+					"text": "تركيب الوصلات واختبارها بعد الإصلاح"
+				}
+			],
+			"excluded": [
+				{
+					"id": "extra",
+					"text": "إعادة تركيب البلاط"
+				}
+			],
+			"note": "نوضح أي تكلفة إضافية قبل المتابعة.",
+			"actionLabel": "اتصل بنا",
+			"actionLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			}
+		},
+		"variants": {
+			"layout": "cupboard",
+			"tone": "muted"
+		}
+	},
+	"cupboard-one-extra": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Quoted separately",
+			"lead": "",
+			"included": [],
+			"excluded": [
+				{
+					"id": "line-1",
+					"text": "Making good the tiles after moving a pipe"
+				}
+			],
+			"note": "",
+			"excludedHeading": "Additional work",
+			"actionLabel": "Ask about the visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			}
+		},
+		"variants": {
+			"layout": "cupboard",
+			"tone": "inverse"
+		}
+	},
+	"no-action": {
+		"props": {
+			"heading": "What the repair covers",
+			"included": [
+				{
 					"id": "in-1",
 					"text": "Finding where the water is coming from"
 				},
@@ -884,15 +1443,253 @@
 			"note": "We quote each job after we have seen it, before any work starts.",
 			"image": {
 				"assetId": "@media:harbour-pipework",
-				"alt": "Copper pipework under a basin"
+				"alt": "Copper and white plastic pipes clipped along a utility room wall"
+			},
+			"actionLabel": "Arrange the work",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"cleared": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"included": [],
+			"excluded": [],
+			"note": ""
+		},
+		"variants": {
+			"layout": "shutter"
+		}
+	},
+	"only-photo": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"included": [],
+			"excluded": [],
+			"note": "",
+			"image": {
+				"assetId": "@media:harbour-pipework",
+				"alt": "Copper and white plastic pipes clipped along a utility room wall"
+			}
+		}
+	},
+	"only-note": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"included": [],
+			"excluded": [],
+			"note": "We confirm the price of any extra work before it starts."
+		},
+		"variants": {
+			"layout": "shutter"
+		}
+	},
+	"no-door-photo": {
+		"props": {
+			"heading": "Batteries and electrics",
+			"included": [
+				{
+					"id": "line-1",
+					"text": "Listening to what happened and when"
+				},
+				{
+					"id": "line-2",
+					"text": "Checking the battery and charging system"
+				},
+				{
+					"id": "line-3",
+					"text": "Tracing a reported electrical fault"
+				},
+				{
+					"id": "line-4",
+					"text": "Talking through the test results"
+				}
+			],
+			"excluded": [
+				{
+					"id": "extra-0",
+					"text": "A replacement battery or alternator"
+				},
+				{
+					"id": "extra-1",
+					"text": "Additional diagnostic time without your approval"
+				}
+			],
+			"note": "If we need more workshop time, we call before continuing.",
+			"image": {
+				"assetId": null,
+				"alt": ""
 			},
 			"headingLevel": "h1",
-			"lead": "What we look at first, and what we leave to someone else."
+			"lead": "A slow start, a flat battery or a light that stays on.",
+			"actionLabel": "Ask about the visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			}
+		},
+		"variants": {
+			"layout": "shutter",
+			"tone": "muted"
+		}
+	},
+	"no-heat-photo": {
+		"props": {
+			"heading": "Air-source heat pump",
+			"included": [
+				{
+					"id": "line-1",
+					"text": "Looking at the outdoor unit and pipe runs"
+				},
+				{
+					"id": "line-2",
+					"text": "Checking the thermostat and controls"
+				},
+				{
+					"id": "line-3",
+					"text": "Running the system and recording what we find"
+				}
+			],
+			"excluded": [
+				{
+					"id": "extra-0",
+					"text": "Replacement controls or pipework"
+				},
+				{
+					"id": "extra-1",
+					"text": "A return visit to install parts"
+				}
+			],
+			"note": "Tell us the unit model when you ask for a visit.",
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"headingLevel": "h1",
+			"lead": "What we check on a visit and what needs a separate quote.",
+			"actionLabel": "Ask about the visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			}
+		},
+		"variants": {
+			"layout": "warmth"
+		}
+	},
+	"bands-low": {
+		"props": {
+			"heading": "Air-source heat pump",
+			"included": [
+				{
+					"id": "line-1",
+					"text": "Looking at the outdoor unit and pipe runs"
+				},
+				{
+					"id": "line-2",
+					"text": "Checking the thermostat and controls"
+				},
+				{
+					"id": "line-3",
+					"text": "Running the system and recording what we find"
+				}
+			],
+			"excluded": [
+				{
+					"id": "extra-0",
+					"text": "Replacement controls or pipework"
+				},
+				{
+					"id": "extra-1",
+					"text": "A return visit to install parts"
+				}
+			],
+			"note": "Tell us the unit model when you ask for a visit.",
+			"image": {
+				"assetId": "@media:northwind-heatpump",
+				"alt": "Fan grille and connected pipes on an outdoor heat pump"
+			},
+			"headingLevel": "h1",
+			"lead": "What we check on a visit and what needs a separate quote.",
+			"actionLabel": "Ask about the visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			}
 		},
 		"variants": {
 			"layout": "warmth"
 		},
 		"overrides": {
+			"pictureColumn": {
+				"base": {
+					"var:heatSpread": 75
+				}
+			},
+			"container": {
+				"base": {
+					"var:scopeShare": 6
+				}
+			}
+		}
+	},
+	"bands-high": {
+		"props": {
+			"heading": "Air-source heat pump",
+			"included": [
+				{
+					"id": "line-1",
+					"text": "Looking at the outdoor unit and pipe runs"
+				},
+				{
+					"id": "line-2",
+					"text": "Checking the thermostat and controls"
+				},
+				{
+					"id": "line-3",
+					"text": "Running the system and recording what we find"
+				}
+			],
+			"excluded": [
+				{
+					"id": "extra-0",
+					"text": "Replacement controls or pipework"
+				},
+				{
+					"id": "extra-1",
+					"text": "A return visit to install parts"
+				}
+			],
+			"note": "Tell us the unit model when you ask for a visit.",
+			"image": {
+				"assetId": "@media:northwind-heatpump",
+				"alt": "Fan grille and connected pipes on an outdoor heat pump"
+			},
+			"headingLevel": "h1",
+			"lead": "What we check on a visit and what needs a separate quote.",
+			"actionLabel": "Ask about the visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			}
+		},
+		"variants": {
+			"layout": "warmth"
+		},
+		"overrides": {
+			"pictureColumn": {
+				"base": {
+					"var:heatSpread": 115
+				}
+			},
 			"container": {
 				"base": {
 					"var:scopeShare": 9
@@ -900,158 +1697,63 @@
 			}
 		}
 	},
-	"cupboard": {
+	"long-row": {
 		"props": {
-			"heading": "Bathroom plumbing",
+			"heading": "Work included in a full bathroom refit",
+			"includedHeading": "Everything in the first estimate",
+			"excludedHeading": "Any further work to discuss before we book",
 			"included": [
 				{
-					"id": "in-1",
-					"text": "Finding where the water is coming from"
+					"id": "line-1",
+					"text": "ResidentialEmergencyPlumbingRepairs"
 				},
 				{
-					"id": "in-2",
-					"text": "Repairing the joint or fitting, or replacing it where that is the better fix"
-				},
-				{
-					"id": "in-3",
-					"text": "Checking the joints around it while the pipe is open"
-				},
-				{
-					"id": "in-4",
-					"text": "Testing for leaks before we leave"
+					"id": "line-2",
+					"text": "An appliance replacement and the water and waste connections for it"
 				}
 			],
 			"excluded": [
 				{
+					"id": "out-0",
+					"text": "Removing an old fitting"
+				},
+				{
 					"id": "out-1",
-					"text": "Making good plaster or tiles after we open a wall"
+					"text": "Making good the plaster and tiles"
 				},
 				{
 					"id": "out-2",
-					"text": "Work we find on the way, until you have agreed it"
+					"text": "Checking a boiler or a water heater"
+				},
+				{
+					"id": "out-3",
+					"text": "Moving a radiator or towel rail"
+				},
+				{
+					"id": "out-4",
+					"text": "Painting walls or ceilings"
+				},
+				{
+					"id": "out-5",
+					"text": "Fitting new electrical outlets"
+				},
+				{
+					"id": "out-6",
+					"text": "Building or moving cabinetry"
+				},
+				{
+					"id": "out-7",
+					"text": "Replacing the flooring"
 				}
 			],
-			"note": "We quote each job after we have seen it, before any work starts.",
-			"headingLevel": "h1",
-			"lead": "What we look at first, and what we leave to someone else."
-		},
-		"variants": {
-			"layout": "cupboard"
-		}
-	},
-	"cupboard-long": {
-		"props": {
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Nothing here is about any one business.",
-			"included": [
-				{
-					"id": "in-1",
-					"text": "A much longer line that runs over two or three lines on a phone, to show how the tick stays with the first line of its words"
-				},
-				{
-					"id": "in-2",
-					"text": "Short"
-				},
-				{
-					"id": "in-3",
-					"text": "Averyveryverylongwordwithnobreakinittoshowhowthelinewraps"
-				}
-			],
-			"excluded": [
-				{
-					"id": "out-1",
-					"text": "A much longer line that runs over two or three lines on a phone, to show how the dash stays with the first line of its words"
-				}
-			],
-			"note": "A longer note that runs over two lines, to show how the dashed row holds it under the lists without crowding them.",
-			"headingLevel": "h1"
-		},
-		"variants": {
-			"layout": "cupboard"
-		}
-	},
-	"cupboard-narrow": {
-		"props": {
-			"heading": "Bathroom plumbing",
-			"included": [
-				{
-					"id": "in-1",
-					"text": "Finding where the water is coming from"
-				},
-				{
-					"id": "in-2",
-					"text": "Repairing the joint or fitting, or replacing it where that is the better fix"
-				},
-				{
-					"id": "in-3",
-					"text": "Checking the joints around it while the pipe is open"
-				},
-				{
-					"id": "in-4",
-					"text": "Testing for leaks before we leave"
-				}
-			],
-			"excluded": [
-				{
-					"id": "out-1",
-					"text": "Making good plaster or tiles after we open a wall"
-				},
-				{
-					"id": "out-2",
-					"text": "Work we find on the way, until you have agreed it"
-				}
-			],
-			"note": "We quote each job after we have seen it, before any work starts.",
-			"headingLevel": "h1",
-			"lead": "What we look at first, and what we leave to someone else."
-		},
-		"variants": {
-			"layout": "cupboard"
-		},
-		"overrides": {
-			"lists": {
-				"base": {
-					"var:includedShare": 4
-				}
+			"actionLabel": "Request a written estimate with a breakdown of parts and labour",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/estimate"
 			}
-		}
-	},
-	"cupboard-wide": {
-		"props": {
-			"heading": "Bathroom plumbing",
-			"included": [
-				{
-					"id": "in-1",
-					"text": "Finding where the water is coming from"
-				},
-				{
-					"id": "in-2",
-					"text": "Repairing the joint or fitting, or replacing it where that is the better fix"
-				},
-				{
-					"id": "in-3",
-					"text": "Checking the joints around it while the pipe is open"
-				},
-				{
-					"id": "in-4",
-					"text": "Testing for leaks before we leave"
-				}
-			],
-			"excluded": [
-				{
-					"id": "out-1",
-					"text": "Making good plaster or tiles after we open a wall"
-				},
-				{
-					"id": "out-2",
-					"text": "Work we find on the way, until you have agreed it"
-				}
-			],
-			"note": "We quote each job after we have seen it, before any work starts.",
-			"headingLevel": "h1",
-			"lead": "What we look at first, and what we leave to someone else."
 		},
 		"variants": {
+			"tone": "muted",
 			"layout": "cupboard"
 		},
 		"overrides": {
@@ -1060,36 +1762,6 @@
 					"var:includedShare": 8
 				}
 			}
-		}
-	},
-	"cupboard-one-list": {
-		"props": {
-			"heading": "Bathroom plumbing",
-			"included": [
-				{
-					"id": "in-1",
-					"text": "Finding where the water is coming from"
-				},
-				{
-					"id": "in-2",
-					"text": "Repairing the joint or fitting, or replacing it where that is the better fix"
-				},
-				{
-					"id": "in-3",
-					"text": "Checking the joints around it while the pipe is open"
-				},
-				{
-					"id": "in-4",
-					"text": "Testing for leaks before we leave"
-				}
-			],
-			"note": "We quote each job after we have seen it, before any work starts.",
-			"headingLevel": "h1",
-			"lead": "What we look at first, and what we leave to someone else.",
-			"excluded": []
-		},
-		"variants": {
-			"layout": "cupboard"
 		}
 	}
 }
