@@ -1,0 +1,31 @@
+{
+	"empty": {
+		"props": { "heading": "", "lead": "", "eyebrow": "", "firstLabel": "", "secondLabel": "", "firstCaption": "", "secondCaption": "" }
+	},
+	"paired": {
+		"props": { "firstLabel": "First", "secondLabel": "Second" },
+		"variants": { "layout": "pair" }
+	},
+	"stacked": {
+		"props": { "shape": "wide" },
+		"variants": { "layout": "stack" }
+	},
+	"slider-start": {
+		"props": { "startPosition": 0 }
+	},
+	"slider-end": {
+		"props": { "startPosition": 100 }
+	},
+	"one-item": {
+		"props": { "secondCaption": "", "secondLabel": "" }
+	},
+	"long-copy": {
+		"props": {
+			"firstCaption": "A longer passage for the first option, including the reason a visitor might choose this option and the details to consider before making a decision."
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": { "heading": "صورتان", "firstLabel": "الأولى", "secondLabel": "الثانية" }
+	}
+}
