@@ -52,6 +52,10 @@
 					}
 				}
 			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "rail"
 		}
 	},
 	"with-action": {
@@ -148,6 +152,10 @@
 					}
 				}
 			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "columns"
 		}
 	},
 	"one-item": {
@@ -172,6 +180,10 @@
 			"eyebrow": "",
 			"heading": "",
 			"lead": ""
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "stacked"
 		}
 	},
 	"no-methods": {
@@ -392,6 +404,348 @@
 					"var:introShare": 7
 				}
 			}
+		}
+	},
+	"offices": {
+		"variants": {
+			"layout": "columns",
+			"tone": "muted"
+		},
+		"props": {
+			"eyebrow": "In person",
+			"heading": "Where to find us",
+			"lead": "Tell us which office suits you when you make an appointment.",
+			"showIcons": false,
+			"items": [
+				{
+					"id": "mill",
+					"label": "Millbrook",
+					"icon": "map-pin",
+					"value": "2 Alder Court\nMillbrook",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/millbrook"
+					},
+					"detail": "09:00–17:00, Monday to Friday. Use the ramp from the courtyard for step-free access."
+				},
+				{
+					"id": "quay",
+					"label": "Harlow Bridge",
+					"icon": "map-pin",
+					"value": "14 Quay Street\nSuite 3, Harlow Bridge",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/quay"
+					},
+					"detail": "By appointment. Ring the bell for the third floor."
+				},
+				{
+					"id": "west",
+					"label": "Westgate",
+					"icon": "map-pin",
+					"value": "32 Westgate Road\nBehind the library",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"detail": "Tuesday and Thursday, 10:00–16:00. Park on Westgate Road."
+				}
+			],
+			"actionLabel": "Book a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			},
+			"note": "For deliveries, use the address in Millbrook."
+		}
+	},
+	"two-offices": {
+		"variants": {
+			"layout": "rail",
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "In person",
+			"heading": "Where to find us",
+			"lead": "Tell us which office suits you when you make an appointment.",
+			"showIcons": true,
+			"items": [
+				{
+					"id": "mill",
+					"label": "Millbrook",
+					"icon": "map-pin",
+					"value": "2 Alder Court\nMillbrook",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/millbrook"
+					},
+					"detail": "09:00–17:00, Monday to Friday. Use the ramp from the courtyard for step-free access."
+				},
+				{
+					"id": "quay",
+					"label": "Harlow Bridge",
+					"icon": "map-pin",
+					"value": "14 Quay Street\nSuite 3, Harlow Bridge",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/quay"
+					},
+					"detail": "By appointment. Ring the bell for the third floor."
+				}
+			],
+			"actionLabel": "Book a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			},
+			"note": "For deliveries, use the address in Millbrook."
+		}
+	},
+	"one-column": {
+		"variants": {
+			"layout": "columns",
+			"tone": "default"
+		},
+		"props": {
+			"eyebrow": "In person",
+			"heading": "Where to find us",
+			"lead": "Tell us which office suits you when you make an appointment.",
+			"showIcons": false,
+			"items": [
+				{
+					"id": "mill",
+					"label": "Millbrook",
+					"icon": "map-pin",
+					"value": "2 Alder Court\nMillbrook",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/millbrook"
+					},
+					"detail": "09:00–17:00, Monday to Friday. Use the ramp from the courtyard for step-free access."
+				}
+			],
+			"actionLabel": "Book a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			},
+			"note": "For deliveries, use the address in Millbrook."
+		}
+	},
+	"mixed": {
+		"variants": {
+			"layout": "stacked",
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "Visiting the office",
+			"eyebrow": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "blank",
+					"label": "Missing",
+					"value": "",
+					"icon": "mail",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				},
+				{
+					"id": "value",
+					"label": "",
+					"value": "By appointment only",
+					"icon": "phone",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "mill",
+					"label": "Millbrook",
+					"icon": "map-pin",
+					"value": "2 Alder Court\nMillbrook",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/millbrook"
+					},
+					"detail": "09:00–17:00, Monday to Friday. Use the ramp from the courtyard for step-free access."
+				},
+				{
+					"id": "quay",
+					"label": "Harlow Bridge",
+					"icon": "map-pin",
+					"value": "14 Quay Street\nSuite 3, Harlow Bridge",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/quay"
+					},
+					"detail": "By appointment. Ring the bell for the third floor."
+				}
+			]
+		}
+	},
+	"no-action": {
+		"props": {
+			"eyebrow": "In person",
+			"heading": "Where to find us",
+			"lead": "Tell us which office suits you when you make an appointment.",
+			"showIcons": false,
+			"items": [
+				{
+					"id": "mill",
+					"label": "Millbrook",
+					"icon": "map-pin",
+					"value": "2 Alder Court\nMillbrook",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/millbrook"
+					},
+					"detail": "09:00–17:00, Monday to Friday. Use the ramp from the courtyard for step-free access."
+				},
+				{
+					"id": "quay",
+					"label": "Harlow Bridge",
+					"icon": "map-pin",
+					"value": "14 Quay Street\nSuite 3, Harlow Bridge",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/quay"
+					},
+					"detail": "By appointment. Ring the bell for the third floor."
+				},
+				{
+					"id": "west",
+					"label": "Westgate",
+					"icon": "map-pin",
+					"value": "32 Westgate Road\nBehind the library",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"detail": "Tuesday and Thursday, 10:00–16:00. Park on Westgate Road."
+				}
+			],
+			"actionLabel": "Book a visit",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"note": "For deliveries, use the address in Millbrook."
+		}
+	},
+	"empty": {
+		"props": {
+			"items": [],
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"note": ""
+		}
+	},
+	"rtl-directory": {
+		"lang": "ar",
+		"variants": {
+			"layout": "columns",
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "اتصل بنا",
+			"heading": "تحدث إلى فريقنا",
+			"lead": "أخبرنا باختصار عن عملك وما تحتاج إليه، وسيرد عليك أحد الشركاء خلال يوم عمل واحد.",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "mail",
+					"label": "البريد الإلكتروني",
+					"value": "hello@northline.example",
+					"link": {
+						"type": "email",
+						"target": "hello@northline.example"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "phone",
+					"label": "الهاتف",
+					"value": "+971 4 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+97145550134"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "map-pin",
+					"label": "العنوان",
+					"value": "14 شارع الميناء، مكتب 3",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"detail": "من الأحد إلى الخميس، 08:30–17:30"
+				}
+			]
+		}
+	},
+	"all-links": {
+		"variants": {
+			"layout": "stacked",
+			"tone": "muted"
+		},
+		"props": {
+			"actionLabel": "Request a call back",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/call-back"
+			},
+			"note": "For anything urgent on a live engagement, phone and ask for the partner by name.",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "mail",
+					"label": "Email",
+					"value": "hello@northline.example",
+					"link": {
+						"type": "email",
+						"target": "hello@northline.example"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "mill",
+					"label": "Millbrook",
+					"icon": "map-pin",
+					"value": "2 Alder Court\nMillbrook",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/millbrook"
+					},
+					"detail": "09:00–17:00, Monday to Friday. Use the ramp from the courtyard for step-free access."
+				},
+				{
+					"id": "quay",
+					"label": "Harlow Bridge",
+					"icon": "map-pin",
+					"value": "14 Quay Street\nSuite 3, Harlow Bridge",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/quay"
+					},
+					"detail": "By appointment. Ring the bell for the third floor."
+				}
+			]
 		}
 	}
 }
