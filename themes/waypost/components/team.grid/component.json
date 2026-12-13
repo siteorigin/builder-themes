@@ -2,7 +2,7 @@
 	"componentId": "team.grid",
 	"contractVersion": 1,
 	"name": "Team",
-	"description": "The people behind a place: hosts, guides, agents or staff. Portraits share one 4:5 shape with the name below a hairline, then the role and a short line. From desktop the intro takes a start rail beside them; on a phone each person is a row. A person without a portrait keeps their place as quiet contour artwork.",
+	"description": "Introduce the hosts, choose between two people or give visitors a directory. Names can open full profiles, with a separate link for a call, email or enquiry.",
 	"category": "social-proof",
 	"tags": [
 		"team",
@@ -61,7 +61,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A few words about the people you will meet when you arrive.",
+			"default": "Meet the people who welcome guests, cook breakfast and know the paths off the lane.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -94,7 +94,7 @@
 					"type": "string",
 					"label": "What to ask them",
 					"default": "",
-					"description": "One short line, set large in the Who to ask layout: “In the village, ask Callum.”"
+					"description": "A short introduction for the Who to ask layout, such as “In the village, ask Callum.”"
 				},
 				"bio": {
 					"type": "string",
@@ -110,6 +110,21 @@
 						"target": ""
 					},
 					"description": "Where the name goes when it is clicked: a profile page, a mailto: address or a professional profile. Leave it empty for a name that is not a link."
+				},
+				"contactLabel": {
+					"type": "string",
+					"label": "Contact label",
+					"default": "",
+					"maxLength": 90
+				},
+				"contact": {
+					"type": "link",
+					"label": "Contact",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "A telephone number, email address or enquiry page shown separately below the biography."
 				}
 			},
 			"default": [
@@ -159,6 +174,29 @@
 			"max": 16,
 			"titleField": "name",
 			"sampleDefault": true
+		},
+		"showPortraits": {
+			"type": "boolean",
+			"label": "Show portraits",
+			"default": true,
+			"group": "Pictures",
+			"description": "The list also works as text, keeping any profile and contact links."
+		},
+		"showWhole": {
+			"type": "boolean",
+			"label": "Show whole portraits",
+			"default": false,
+			"group": "Pictures",
+			"description": "Keep the full picture in view inside each frame.",
+			"rules": [
+				{
+					"when": {
+						"prop": "showPortraits",
+						"equals": true
+					},
+					"effect": "show"
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -169,7 +207,8 @@
 		"people.role",
 		"people.bio",
 		"people.portrait",
-		"people.line"
+		"people.line",
+		"people.contactLabel"
 	],
 	"outline": {
 		"root": {
@@ -281,6 +320,20 @@
 											"text": {
 												"$item": "bio"
 											}
+										},
+										{
+											"kind": "link",
+											"id": "contact",
+											"link": {
+												"$item": "contact"
+											},
+											"label": {
+												"$item": "contactLabel"
+											},
+											"appearance": "text",
+											"when": {
+												"$item": "contactLabel"
+											}
 										}
 									]
 								}
@@ -301,11 +354,17 @@
 				"minHeight"
 			]
 		},
-		"container": {
-			"nodeId": "container",
+		"wrap": {
+			"nodeId": "wrap",
 			"label": "Container",
 			"styleControls": [
-				"maxWidth",
+				"maxWidth"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Heading and people",
+			"styleControls": [
 				"rowGap"
 			],
 			"variables": {
@@ -424,8 +483,7 @@
 			"label": "Portrait",
 			"styleControls": [
 				"aspectRatio",
-				"width",
-				"radius",
+				"objectPosition",
 				"scale",
 				"transition",
 				"transitionDuration",
@@ -463,6 +521,41 @@
 				"color"
 			],
 			"list": "people"
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"role": {
+			"nodeId": "role",
+			"label": "Role",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "people"
+		},
+		"contact": {
+			"nodeId": "contact",
+			"label": "Contact link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "people"
+		},
+		"portraitFrame": {
+			"nodeId": "portraitFrame",
+			"label": "Portrait frame",
+			"styleControls": [
+				"width",
+				"radius"
+			],
+			"list": "people"
 		}
 	},
 	"variantAxes": {
@@ -476,6 +569,9 @@
 				},
 				"ask": {
 					"label": "Who to ask, portraits side by side"
+				},
+				"directory": {
+					"label": "Directory with small portraits"
 				}
 			}
 		},
@@ -485,7 +581,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -582,5 +678,36 @@
 			"of": 12,
 			"sizing": "tracks"
 		}
+	],
+	"shownWhen": {
+		"people.line": {
+			"variant": {
+				"layout": [
+					"ask"
+				]
+			},
+			"has": [
+				"people.name"
+			]
+		},
+		"people.contactLabel": {
+			"has": [
+				"people.name",
+				"people.contact"
+			]
+		},
+		"people.bio": {
+			"has": [
+				"people.name"
+			]
+		},
+		"people.role": {
+			"has": [
+				"people.name"
+			]
+		}
+	},
+	"clippedPictures": [
+		"portrait"
 	]
 }
