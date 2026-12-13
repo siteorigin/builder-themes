@@ -84,5 +84,42 @@
 		"variants": {
 			"tone": "card"
 		}
+	},
+	"empty": {
+		"props": {
+			"address": "",
+			"latitude": "",
+			"longitude": "",
+			"title": "",
+			"caption": ""
+		}
+	},
+	"invalid": {
+		"props": {
+			"latitude": "99",
+			"longitude": "2",
+			"caption": "This should be hidden."
+		}
+	},
+	"address-without-pin": {
+		"props": {
+			"provider": "openstreetmap",
+			"address": "Queen Square, Bristol"
+		}
+	},
+	"narrow": {
+		"props": {
+			"provider": "google",
+			"address": "Quay Street, Bristol",
+			"title": "The front entrance",
+			"caption": "Look for a green door between the two cafés."
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"maxWidth": "17rem"
+				}
+			}
+		}
 	}
 }

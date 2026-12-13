@@ -384,8 +384,9 @@ export const SOLWAY_EXAMPLES: AiExample[] = [
       eyebrow: '',
       heading: 'Find us',
       lead: 'We are a short walk from the station, with parking on the street outside.',
-      provider: 'openstreetmap',
+      provider: 'google',
       address: '12 Harbour Lane, Solway',
+      caption: 'Use the green door beside the bookshop.',
       title: 'Map of the practice'
     }
   },

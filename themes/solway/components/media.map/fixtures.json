@@ -52,5 +52,163 @@
 		"variants": {
 			"tone": "muted"
 		}
+	},
+	"openstreetmap": {
+		"props": {
+			"address": "Castle Park, Bristol",
+			"latitude": "51.4555",
+			"longitude": "-2.5898",
+			"title": "Meeting point in Castle Park",
+			"caption": "Use the entrance opposite the market.",
+			"heading": "Find the class",
+			"lead": "We meet under the trees by the river."
+		},
+		"variants": {
+			"tone": "opening"
+		}
+	},
+	"coordinates-only": {
+		"props": {
+			"latitude": "51.4555",
+			"longitude": "-2.5898"
+		},
+		"variants": {
+			"tone": "card"
+		}
+	},
+	"missing-longitude": {
+		"props": {
+			"latitude": "51.4555",
+			"caption": "This should stay hidden without a second coordinate."
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"rtl": {
+		"props": {
+			"provider": "google",
+			"address": "حديقة الأندلس، القاهرة",
+			"title": "نقطة اللقاء",
+			"caption": "نلتقي عند المدخل الرئيسي.",
+			"heading": "كيف تصل إلينا",
+			"lead": "نلتقي تحت الأشجار بالقرب من النهر."
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"lang": "ar"
+	},
+	"long-address": {
+		"props": {
+			"provider": "google",
+			"address": "Upper studio, entrance opposite the bookshop, Old Customs House, 12 Upper Harbour Street, Harbourside, Bristol",
+			"title": "Look for the steps at the end of the lane opposite the bookshop and take the path past the willow to the front door.",
+			"caption": "There is a second entrance with a ramp at the back of the building.",
+			"heading": "The studio",
+			"eyebrow": "Come in"
+		},
+		"variants": {
+			"layout": "column"
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"address": "",
+			"latitude": "",
+			"longitude": "",
+			"title": "",
+			"caption": ""
+		}
+	},
+	"invalid": {
+		"props": {
+			"latitude": "99",
+			"longitude": "2",
+			"caption": "This should be hidden."
+		}
+	},
+	"address-without-pin": {
+		"props": {
+			"provider": "openstreetmap",
+			"address": "Queen Square, Bristol"
+		}
+	},
+	"narrow": {
+		"props": {
+			"heading": "The practice",
+			"lead": "A few minutes from the station.",
+			"provider": "google",
+			"address": "Quay Street, Bristol",
+			"title": "The front entrance",
+			"caption": "Look for a green door between the two cafés."
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "17rem"
+				}
+			}
+		}
+	},
+	"title-only": {
+		"props": {
+			"heading": "How to find us",
+			"headingLevel": "h1"
+		}
+	},
+	"wide": {
+		"props": {
+			"heading": "The practice",
+			"lead": "A few minutes from the station.",
+			"provider": "google",
+			"address": "Quay Street, Bristol",
+			"title": "The front entrance",
+			"caption": "Look for a green door between the two cafés."
+		},
+		"variants": {
+			"layout": "wide",
+			"tone": "opening"
+		}
+	},
+	"narrow-words": {
+		"props": {
+			"heading": "The practice",
+			"lead": "A few minutes from the station.",
+			"provider": "google",
+			"address": "Quay Street, Bristol",
+			"title": "The front entrance",
+			"caption": "Look for a green door between the two cafés."
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 3
+				}
+			}
+		}
+	},
+	"equal": {
+		"props": {
+			"heading": "The practice",
+			"lead": "A few minutes from the station.",
+			"provider": "google",
+			"address": "Quay Street, Bristol",
+			"title": "The front entrance",
+			"caption": "Look for a green door between the two cafés."
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
+		}
 	}
 }

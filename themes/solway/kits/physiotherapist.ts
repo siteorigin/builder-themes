@@ -686,7 +686,8 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'columns' }, anchor: 'contact' }),
         b.place('media.map', {
           heading: 'Where we are',
-          lead: 'In The Mill Yard, off Mill Lane, behind the old corn exchange.',
+          lead: 'Turn into The Mill Yard from Mill Lane, behind the old corn exchange.',
+          caption: 'Look for the side gate next to the exercise room.',
           provider: 'google',
           address: ADDRESS,
           title: '{siteName}'

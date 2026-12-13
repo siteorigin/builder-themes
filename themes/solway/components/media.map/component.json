@@ -2,7 +2,7 @@
 	"componentId": "media.map",
 	"contractVersion": 1,
 	"name": "Map",
-	"description": "One place on an OpenStreetMap or Google Maps map, under an optional heading, with its address and a Get directions link. Visitors see a drawn placeholder with a Show map button naming the place and the provider; the map loads from the provider only when they press it. Use for a shop, clinic, restaurant or venue’s location.",
+	"description": "Help visitors find the right door. Introduce the map beside or above it, with directions and an optional arrival note. The provider loads only on request.",
 	"category": "media",
 	"tags": [
 		"map",
@@ -24,7 +24,8 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 88
 		},
 		"heading": {
 			"type": "string",
@@ -83,7 +84,7 @@
 					"label": "Google Maps"
 				}
 			],
-			"description": "Where visitors’ browsers load the map from when they press Show map. OpenStreetMap shows the place from its latitude and longitude; Google Maps finds it from the address."
+			"description": "OpenStreetMap needs both coordinates. Google Maps accepts an address or coordinates."
 		},
 		"address": {
 			"type": "string",
@@ -112,12 +113,21 @@
 			"default": "",
 			"maxLength": 200,
 			"description": "What the map shows, such as “Our studio on Harbour Street”. Screen readers announce it, and the Show map button shows it. Without one, the address stands in."
+		},
+		"caption": {
+			"type": "string",
+			"label": "Arrival note",
+			"default": "",
+			"multiline": true,
+			"description": "A last step from the map pin to the door, such as which entrance to use."
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead"
+		"lead",
+		"caption",
+		"title"
 	],
 	"parts": {
 		"root": {
@@ -136,14 +146,39 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth",
-				"gap"
-			]
+				"rowGap"
+			],
+			"variables": {
+				"headingShare": {
+					"kind": "number",
+					"css": "--map-section-split",
+					"label": "Heading width",
+					"description": "The share of twelve columns used by the introduction when it sits beside the map.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Narrow"
+						},
+						{
+							"value": 4,
+							"label": "Standard"
+						},
+						{
+							"value": 6,
+							"label": "Wide"
+						}
+					]
+				}
+			}
 		},
 		"intro": {
 			"nodeId": "intro",
 			"label": "Intro",
 			"styleControls": [
-				"maxWidth",
 				"gap"
 			]
 		},
@@ -179,6 +214,22 @@
 			"styleControls": [
 				"maxWidth"
 			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Arrival note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"body": {
+			"nodeId": "body",
+			"label": "Map and caption",
+			"styleControls": [
+				"gap"
+			]
 		}
 	},
 	"variantAxes": {
@@ -195,9 +246,42 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"opening": {
+					"label": "Opening ground"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "beside",
+			"options": {
+				"beside": {
+					"label": "Text alongside"
+				},
+				"column": {
+					"label": "Reading width"
+				},
+				"wide": {
+					"label": "Full width"
 				}
 			}
 		}
 	},
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and map",
+			"part": "container",
+			"variable": "headingShare",
+			"between": [
+				"intro",
+				"body"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	]
 }
