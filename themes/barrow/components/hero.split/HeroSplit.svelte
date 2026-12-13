@@ -92,7 +92,7 @@
 		<figure class={['hero__figure', shelfBeside ? so_o?.wallPicture : so_o?.companionColumn, so_o?.figure]} style:--hero-mat={wholePicture ? mat : undefined} style:--hero-fit={wholePicture ? 'contain' : undefined}>
 			<SoImage {image} eager={so_eager} sizes="100vw" frame={so_px?.media} class={['hero__media', so_o?.media]} />
 			{#if ticket}
-				<figcaption class="hero__caption">
+				<figcaption class="hero__caption so-surface">
 					<SoLink link={pictureLink} appearance="text" class={['hero__ticket', so_o?.ticket]} data-so-text={so_text?.('pictureLabel')}>{pictureLabel}</SoLink>
 				</figcaption>
 			{/if}
@@ -269,7 +269,6 @@
 	}
 	:where(.hero__caption) :global(.hero__ticket) {
 		--so-btn-fg: var(--so-color-text);
-		--so-surface-ink: initial;
 		max-width: 100%;
 		min-height: 44px;
 		padding: var(--so-space-sm);
