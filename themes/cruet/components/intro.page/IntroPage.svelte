@@ -11,6 +11,8 @@
 	 * - Stepped picture: the same picture, the title's ground stepping up into its lower corner like a card tucked in.
 	 * - Poster: the title as large as its words allow, the facts in the theme's service band under it.
 	 * - From above: a table seen from straight above, whole; its cloth fades into the page and the title is set on it.
+	 * - Pulled-out chair: the company at the table across the window, and one chair coming down out of the picture onto
+	 *   the page, the title at one side of it and the words at the other. The foot of the picture is clear but for the chair.
 	 * - Open hatch: the title as large as its words allow, and under it the picture as what is seen through a truck's
 	 *   hatch: the lifted door over it, a frame round it, the counter along its foot. The words follow below.
 	 * - Wing mirror: the picture is what a truck's wing mirror shows, held in from the window's edge on its arms, the title
@@ -61,7 +63,7 @@
 	const pictured = $derived(has(image));
 	const hasContent = $derived(steps.length > 0 || has(eyebrow) || has(heading) || has(lead) || jumps.length > 0);
 	// Where the picture goes: across the window before the title, to the window's edge beside it, or within the page under it.
-	const place = $derived(!pictured ? 'none' : ['picture', 'step', 'table'].includes(variant_layout) ? 'first' : ['split', 'split-start', 'poster'].includes(variant_layout) ? 'beside' : 'under');
+	const place = $derived(!pictured ? 'none' : ['picture', 'step', 'table', 'chair'].includes(variant_layout) ? 'first' : ['split', 'split-start', 'poster'].includes(variant_layout) ? 'beside' : 'under');
 	// The letters of the title's longest word, and of half the title: what the large layouts size it by.
 	const word = $derived(Math.max(1, ...String(heading ?? '').split(/\s+/).map((part) => part.length)));
 	const half = $derived(Math.max(word, Math.ceil(String(heading ?? '').trim().length / 2)));
@@ -785,6 +787,61 @@
 	@media (min-width: 768px) {
 		:where(.intro--picture-first.intro--layout-table) .intro__figure {
 			aspect-ratio: 16 / 7.1;
+		}
+	}
+
+	/* The chair: the clear foot of the picture lies over the page, and the words take their places beside the chair. */
+	:where(.intro--picture-first.intro--layout-chair) .intro__figure {
+		block-size: auto;
+		aspect-ratio: 39 / 37;
+	}
+	:where(.intro--picture-first.intro--layout-chair) .intro__content {
+		max-inline-size: none;
+		padding-block-start: var(--so-space-xs);
+		text-align: center;
+	}
+	:where(.intro--picture-first.intro--layout-chair) .intro__lead {
+		margin-inline: auto;
+		text-wrap: balance;
+	}
+	:where(.intro--picture-first.intro--layout-chair) :is(.intro__jumps, .intro__crumbs) {
+		justify-content: center;
+	}
+	@media (min-width: 768px) {
+		:where(.intro--picture-first.intro--layout-chair) .intro__figure {
+			aspect-ratio: 16 / 7;
+		}
+		:where(.intro--picture-first.intro--layout-chair) .intro__content {
+			position: relative;
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			grid-auto-rows: auto;
+			column-gap: 30vw;
+			align-content: start;
+			min-block-size: calc(100vw * 0.4375 * 0.36);
+			/* The clear foot is 0.36 of the picture's height. */
+			margin-block-start: calc(100vw * 0.4375 * -0.36);
+			padding-block-start: var(--so-space-lg);
+			text-align: start;
+		}
+		:where(.intro--picture-first.intro--layout-chair) .intro__content > :where(*) {
+			grid-column: 2;
+		}
+		:where(.intro--picture-first.intro--layout-chair) .intro__content > :where(.intro__heading, .intro__eyebrow, .intro__breadcrumb) {
+			grid-column: 1;
+		}
+		:where(.intro--picture-first.intro--layout-chair) .intro__heading {
+			grid-row: 1 / span 3;
+			font-size: min(var(--so-text-h1-size), 4.4cqi);
+			line-height: 1.05;
+			text-wrap: balance;
+		}
+		:where(.intro--picture-first.intro--layout-chair) .intro__lead {
+			margin: 0;
+			text-wrap: pretty;
+		}
+		:where(.intro--picture-first.intro--layout-chair) .intro__jumps {
+			justify-content: flex-start;
 		}
 	}
 

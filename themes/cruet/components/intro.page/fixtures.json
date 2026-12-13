@@ -1390,5 +1390,93 @@
 			"layout": "corner",
 			"tone": "brand"
 		}
+	},
+	"chair-waiting": {
+		"props": {
+			"eyebrow": "",
+			"heading": "One plate, two places",
+			"lead": "One long table for up to twelve.",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Dinner",
+					"text": "Tuesday to Sunday, from 5 pm",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "f2",
+					"label": "Find us",
+					"text": "14 Juniper Lane",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				},
+				{
+					"id": "f3",
+					"label": "Phone",
+					"text": "+1 555 0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550142"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:pulled-out-chair",
+				"alt": "A sample picture"
+			}
+		},
+		"variants": {
+			"layout": "chair",
+			"tone": "page"
+		}
+	},
+	"chair-waiting-long-no-picture": {
+		"props": {
+			"eyebrow": "",
+			"heading": "A name far longer than most that still has to fit beside everything else here",
+			"lead": "One long table for up to twelve.",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Dinner",
+					"text": "Tuesday to Sunday, from 5 pm",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "f2",
+					"label": "Find us",
+					"text": "14 Juniper Lane",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				},
+				{
+					"id": "f3",
+					"label": "Phone",
+					"text": "+1 555 0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550142"
+					}
+				}
+			],
+			"image": {
+				"assetId": null,
+				"alt": ""
+			}
+		},
+		"variants": {
+			"layout": "chair",
+			"tone": "page"
+		}
 	}
 }

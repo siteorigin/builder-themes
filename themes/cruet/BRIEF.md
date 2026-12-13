@@ -107,7 +107,7 @@ owner has not supplied.
   at either side, a wide picture over a title band or with the title stepped into it, a poster with its facts in the
   strip, and a counter board with the facts ruled off at the end. Facts are set in menu type.
   Its `hatch` layout frames the picture as a truck's opening: the lifted door over it, the counter along its foot. Its `rear`
-  layout is the truck from behind: the phone and email painted on it, the links its two doors, its `mirror` layout shows the occasion in the truck's wing mirror, and its `corner` layout paints an address on the building.
+  layout is the truck from behind: the phone and email painted on it, the links its two doors, its `mirror` layout shows the occasion in the truck's wing mirror, and its `corner` layout paints an address on the building. `table` sets the title on the cloth of a table seen from above, and `chair` lets one empty chair out of the picture onto the page. `content.schedule`'s `stops` stands the truck on its week, streets first; `visit.strip`'s `stall` walks past the flowers to the door.
 - **features / content**: dishes and products as open columns on dotted verticals, no cards (in a pictured set, an
   entry without a picture keeps its place with a paper panel and an olive diamond); alternating rows with 4:3
   pictures on mats, which without a picture become ruled steps (the numeral and title at the start, the text

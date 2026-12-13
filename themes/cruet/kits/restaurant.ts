@@ -168,12 +168,14 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
         b.place('cta.banner', { eyebrow: '', heading: 'Come and see for yourself', lead: 'Ask for a table online, or ring us during opening hours.', primaryLabel: 'Request a table', primaryLink: pageLink('reservations'), secondaryLabel: `Call ${PHONE.phone}`, secondaryLink: PHONE.phoneLink })
       ]),
       kitPage({ key: 'private-dining', title: 'Private dining', route: '/private-dining/', description: 'The private room at {siteName} for seated dinners and lunches.' }, (b) => [
+        // The company is at the table already, and one chair is pulled out.
         intro(b, {
-          eyebrow: '{pageTitle}',
+          eyebrow: '',
           heading: 'The room at the back, all yours',
           lead: 'One long table for up to twelve, with a door of its own from the side street.',
-          image: sampleImage('private-room', 'A long wooden table laid for ten in a small private room')
-        }, { layout: 'step' }),
+          links: [{ label: 'Ask about a date', link: { ...pageLink('private-dining'), anchor: 'ask' } }],
+          image: sampleImage('pulled-out-chair', 'Friends talking along the far side of a long table in a small room, and one empty chair pulled out on the near side')
+        }, { layout: 'chair' }),
         // The room's one table: twelve chairs along it, and each question laid at a place with what a host needs to know.
         b.place('contact.form', {
           eyebrow: '',
@@ -192,7 +194,7 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
           endpoint: '',
           accessKey: '',
           submitLabel: 'Send enquiry'
-        }, { variant: { tone: 'muted', layout: 'table' } })
+        }, { anchor: 'ask', variant: { tone: 'muted', layout: 'table' } })
       ]),
       kitPage({ key: 'visit', title: 'Location and hours', route: '/visit/', description: 'Where {siteName} is, when it is open and how to get there.' }, (b) => [
         // What a visitor will see on arriving: the address painted on the building, its corner carried on by the photograph,

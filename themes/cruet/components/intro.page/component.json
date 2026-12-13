@@ -507,6 +507,9 @@
 				"table": {
 					"label": "Table from above (title on the cloth)"
 				},
+				"chair": {
+					"label": "Pulled-out chair (words either side of it)"
+				},
 				"poster": {
 					"label": "Poster"
 				},
