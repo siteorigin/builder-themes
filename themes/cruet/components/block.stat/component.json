@@ -2,7 +2,7 @@
 	"componentId": "block.stat",
 	"contractVersion": 1,
 	"name": "Stat card",
-	"description": "One large figure with an optional unit, a short label and a footnote for its source or date. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "One number, a small label and a footnote on a paper card. Use it for notice periods, seats, prices or service times. Clear the value to hide the whole card.",
 	"category": "social-proof",
 	"tags": [
 		"stat",
@@ -20,25 +20,27 @@
 		"value": {
 			"type": "string",
 			"label": "Value",
-			"default": "7",
-			"sampleDefault": true
+			"default": "48",
+			"sampleDefault": true,
+			"maxLength": 32
 		},
 		"unit": {
 			"type": "string",
 			"label": "Unit",
-			"default": "mornings",
-			"sampleDefault": true
+			"default": "hours",
+			"sampleDefault": true,
+			"maxLength": 64
 		},
 		"label": {
 			"type": "string",
 			"label": "Label",
-			"default": "We open for breakfast",
+			"default": "Notice for large orders",
 			"sampleDefault": true
 		},
 		"footnote": {
 			"type": "string",
 			"label": "Footnote",
-			"default": "Counted from our own weekly hours.",
+			"default": "For six loaves or more, please order two mornings ahead.",
 			"multiline": true,
 			"sampleDefault": true
 		}
@@ -57,31 +59,21 @@
 			"children": [
 				{
 					"kind": "element",
-					"id": "md-figure",
-					"tag": "dl",
-					"when": {
-						"$prop": "label"
-					},
+					"id": "figure",
+					"tag": "figure",
 					"children": [
 						{
-							"kind": "element",
+							"kind": "text",
 							"id": "label",
-							"tag": "dt",
-							"children": [
-								{
-									"kind": "text",
-									"id": "md-label",
-									"tag": "span",
-									"text": {
-										"$prop": "label"
-									}
-								}
-							]
+							"tag": "figcaption",
+							"text": {
+								"$prop": "label"
+							}
 						},
 						{
 							"kind": "element",
-							"id": "md-value-row",
-							"tag": "dd",
+							"id": "reading",
+							"tag": "p",
 							"children": [
 								{
 									"kind": "text",
@@ -100,32 +92,6 @@
 									}
 								}
 							]
-						}
-					]
-				},
-				{
-					"kind": "element",
-					"id": "md-reading",
-					"tag": "p",
-					"unless": {
-						"$prop": "label"
-					},
-					"children": [
-						{
-							"kind": "text",
-							"id": "md-value",
-							"tag": "span",
-							"text": {
-								"$prop": "value"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "md-unit",
-							"tag": "span",
-							"text": {
-								"$prop": "unit"
-							}
 						}
 					]
 				},
@@ -167,6 +133,15 @@
 			"label": "Figure and label",
 			"styleControls": [
 				"gap"
+			]
+		},
+		"reading": {
+			"nodeId": "reading",
+			"label": "Amount",
+			"styleControls": [
+				"gap",
+				"align",
+				"justify"
 			]
 		},
 		"value": {
@@ -220,7 +195,157 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Label above"
+				},
+				"line": {
+					"label": "Label beside figure"
+				},
+				"centered": {
+					"label": "Centered"
+				}
+			}
 		}
 	},
-	"insertAs": "element"
+	"insertAs": "element",
+	"paint": {
+		"tag": "div",
+		"classes": [
+			"stat"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.surface"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "figure",
+				"classes": [
+					"stat__figure"
+				],
+				"part": "figure",
+				"children": [
+					{
+						"tag": "figcaption",
+						"classes": [
+							"stat__label"
+						],
+						"part": "label",
+						"rules": {
+							"base": {
+								"color": {
+									"token": "color.muted"
+								},
+								"textStyle": "text.eyebrow"
+							},
+							"tone-inverse": {
+								"color": {
+									"token": "color.on-inverse"
+								}
+							}
+						},
+						"text": {
+							"prop": "label"
+						}
+					},
+					{
+						"tag": "p",
+						"classes": [
+							"stat__reading"
+						],
+						"part": "reading",
+						"children": [
+							{
+								"tag": "span",
+								"classes": [
+									"stat__value"
+								],
+								"part": "value",
+								"rules": {
+									"base": {
+										"textStyle": "text.stat"
+									}
+								},
+								"text": {
+									"prop": "value"
+								}
+							},
+							{
+								"tag": "span",
+								"classes": [
+									"stat__unit"
+								],
+								"part": "unit",
+								"rules": {
+									"base": {
+										"color": {
+											"token": "color.muted"
+										},
+										"textStyle": "text.body"
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "unit"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"tag": "p",
+				"classes": [
+					"stat__footnote"
+				],
+				"part": "footnote",
+				"rules": {
+					"base": {
+						"color": {
+							"token": "color.muted"
+						},
+						"textStyle": "text.small"
+					},
+					"tone-inverse": {
+						"color": {
+							"token": "color.on-inverse"
+						}
+					}
+				},
+				"text": {
+					"prop": "footnote"
+				}
+			}
+		]
+	}
 }

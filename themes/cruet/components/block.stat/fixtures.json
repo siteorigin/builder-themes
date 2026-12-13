@@ -10,18 +10,82 @@
 	"range": {
 		"props": {
 			"value": "10–20",
-			"unit": "guests"
+			"unit": "guests",
+			"label": "For a private supper",
+			"footnote": "Tell us the final number two days in advance."
 		}
 	},
 	"no-unit": {
 		"props": {
 			"unit": "",
-			"value": "12:30"
+			"value": "12:30",
+			"label": "First lunch sitting",
+			"footnote": "The last sitting is at two."
 		}
 	},
 	"no-label": {
 		"props": {
 			"label": "",
+			"footnote": ""
+		}
+	},
+	"empty": {
+		"props": {
+			"value": "",
+			"unit": "",
+			"label": "",
+			"footnote": ""
+		}
+	},
+	"missing-value": {
+		"props": {
+			"value": ""
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"centered": {
+		"variants": {
+			"layout": "centered",
+			"tone": "muted"
+		},
+		"props": {
+			"value": "12",
+			"unit": "places",
+			"label": "The long table",
+			"footnote": "One table, set for the whole party."
+		}
+	},
+	"one-line": {
+		"variants": {
+			"layout": "line",
+			"tone": "inverse"
+		},
+		"props": {
+			"value": "$42",
+			"unit": "for two",
+			"label": "Tuesday supper",
+			"footnote": "Drinks are separate."
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"variants": {
+			"layout": "line"
+		},
+		"props": {
+			"value": "10–20",
+			"unit": "ضيفاً",
+			"label": "الغرفة الخاصة",
+			"footnote": "نستقبل المجموعات بالحجز المسبق."
+		}
+	},
+	"value-only": {
+		"props": {
+			"value": "12:30",
+			"label": "",
+			"unit": "",
 			"footnote": ""
 		}
 	}
