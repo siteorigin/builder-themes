@@ -17,7 +17,7 @@
 	 * middle, the action at the end edge. Its lead route is marked by its filled action alone.
 	 *
 	 * Calendars (the layout option) gives each route a month to itself with its days marked, for a choice of how often:
-	 * once, every week, now and then. The calendar is a drawing of what the summary says, so a screen reader skips it.
+	 * once, every week, now and then. Only the marked days belong in the reading order, with their caption.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -32,11 +32,14 @@
 		signsLabel = 'Choose this if',
 		startLabel = 'What happens first',
 		jumpLinks = false,
-		routes,
+		routes = [],
+		monthLength = 30,
+		monthLabel = '',
 		variant_tone = 'default',
 		variant_emphasis = 'lead',
 		variant_layout = 'panels',
 		so_text,
+		so_editing,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -60,12 +63,20 @@
 	const rows = $derived(variant_layout === 'rows');
 	const months = $derived(variant_layout === 'months');
 	const isLeadPanel = (index) => !rows && !months && isLead(index);
-	/** The numbers in a route's days, such as "2, 9, 16". */
-	const marked = (days) => (String(days ?? '').match(/\d+/g) ?? []).map(Number);
+	// A calendar always has its own paper. In a panel, the lead colour reverses on a dark section.
+	const onPaper = (index) => months || (!rows && (isLeadPanel(index) === (variant_tone === 'inverse')));
+	const action = (item) => has(item.linkLabel) && (has(item.link?.href) || so_editing);
+	const length = $derived(Math.max(28, Math.min(31, Math.trunc(Number(monthLength)) || 30)));
+	// Accept pasted lists and Arabic or Persian digits. Read each marked day once.
+	function marked(days) {
+		const digits = String(days ?? '').replace(/[٠-٩۰-۹]/g, (n) => String(n.charCodeAt(0) % 16));
+		const numbers = (digits.match(/\d+/g) ?? []).map(Number).filter((n) => n >= 1 && n <= length);
+		return [...new Set(numbers)].sort((a, b) => a - b);
+	}
 </script>
 
 <!-- With nothing to show, a published page leaves the section out rather than a heading over nothing; the editor keeps it. -->
-{#if has(shown) || so_text}
+{#if has(shown) || so_editing}
 <section
 	class={['routes', 'so-section', `routes--tone-${variant_tone}`, `routes--emphasis-${variant_emphasis}`, `routes--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -73,7 +84,7 @@
 	<div class={['routes__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['routes__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="routes__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['routes__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['routes__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
@@ -93,44 +104,66 @@
 		{/if}
 		{#if has(shown)}
 			<ul role="list" class={['routes__list', shown.length > 2 && 'routes__list--three', so_o?.list]}>
-				{#each routes ?? [] as route (route.id)}
-					{#if shown.includes(route)}
-						{@const index = shown.indexOf(route)}
-						<li id={`${uid}-${route.id}`} class={['routes__route', isLeadPanel(index) && 'routes__route--lead', isLeadPanel(index) && (variant_tone === 'inverse' ? 'so-surface' : 'routes__route--tone-inverse'), so_o?.route, so_oi?.[route.id]?.route]}>
+				{#each routes as item (item.id)}
+					{#if shown.includes(item)}
+						{@const index = shown.indexOf(item)}
+						<li
+							id={uid + '-' + item.id}
+							tabindex={jumpLinks && shown.length > 1 ? -1 : undefined}
+							aria-labelledby={uid + '-' + item.id + '-title'}
+							class={[
+								'routes__route',
+								isLeadPanel(index) && 'routes__route--lead',
+								onPaper(index) && 'so-surface',
+								isLeadPanel(index) && variant_tone !== 'inverse' && 'routes__route--tone-inverse',
+								so_o?.route,
+								so_oi?.[item.id]?.route
+							]}
+						>
 							<div class="routes__body">
-							{#if has(route.tag)}
-								<p class="routes__tag">
-									<span class="routes__key" aria-hidden="true"><SoIcon name={route.icon || 'arrow-right'} /></span>
-									<span data-so-text={so_text?.('routes.tag', route.id)}>{route.tag}</span>
-								</p>
-							{/if}
-							<svelte:element this={routeLevel} data-so-text={so_text?.('routes.title', route.id)} class={['routes__title', so_o?.title, so_oi?.[route.id]?.title]}>{route.title}</svelte:element>
-							{#if has(route.summary)}<p data-so-text={so_text?.('routes.summary', route.id)} class={['routes__summary', so_o?.summary]}>{route.summary}</p>{/if}
-							{#if months}
-								{@const on = marked(route.days)}
-								<div class={['routes__month', so_o?.month]} aria-hidden="true">
-									{#each { length: 30 }, day (day)}<span class={['routes__day', on.includes(day + 1) && 'routes__day--on']}>{day + 1}</span>{/each}
-								</div>
-							{/if}
-							{#if has(route.signs)}
-								<div class="routes__signs">
-									{#if has(signsLabel)}<p data-so-text={so_text?.('signsLabel')} class="routes__label">{signsLabel}</p>{/if}
-									<SoRichText data-so-text={so_text?.('routes.signs', route.id)} value={route.signs} list="check" class="routes__checks" />
-								</div>
-							{/if}
-							{#if has(route.start)}
-								<div class="routes__start">
-									{#if has(startLabel)}<p data-so-text={so_text?.('startLabel')} class="routes__label">{startLabel}</p>{/if}
-									<p data-so-text={so_text?.('routes.start', route.id)} class="routes__start-text">{route.start}</p>
-								</div>
-							{/if}
+								{#if has(item.tag)}
+									<p class="routes__tag">
+										<span class="routes__key" aria-hidden="true"><SoIcon name={item.icon || 'arrow-right'} /></span>
+										<span data-so-text={so_text?.('routes.tag', item.id)}>{item.tag}</span>
+									</p>
+								{/if}
+								<svelte:element this={routeLevel} id={uid + '-' + item.id + '-title'} data-so-text={so_text?.('routes.title', item.id)} class={['routes__title', so_o?.title, so_oi?.[item.id]?.title]}>{item.title}</svelte:element>
+								{#if has(item.summary)}<p data-so-text={so_text?.('routes.summary', item.id)} class={['routes__summary', so_o?.summary]}>{item.summary}</p>{/if}
+								{#if months}
+									{@const on = marked(item.days)}
+									<div class={['routes__month', so_o?.month]}>
+										{#if has(monthLabel)}
+											<p class="routes__month-label">
+												<span data-so-text={so_text?.('monthLabel')}>{monthLabel}</span>
+												{#if on.length}<span class="so-visually-hidden"> {on.join(', ')}</span>{/if}
+											</p>
+										{:else if on.length}
+											<span class="so-visually-hidden">{item.title} {on.join(', ')}</span>
+										{/if}
+										{#each { length }, day (day)}
+											<span class={['routes__day', on.includes(day + 1) && 'routes__day--on']} aria-hidden="true">{day + 1}</span>
+										{/each}
+									</div>
+								{/if}
+								{#if has(item.signs)}
+									<div class="routes__signs">
+										{#if has(signsLabel)}<p data-so-text={so_text?.('signsLabel')} class="routes__label">{signsLabel}</p>{/if}
+										<SoRichText data-so-text={so_text?.('routes.signs', item.id)} value={item.signs} list="check" class="routes__checks" />
+									</div>
+								{/if}
+								{#if has(item.start)}
+									<div class="routes__start">
+										{#if has(startLabel)}<p data-so-text={so_text?.('startLabel')} class="routes__label">{startLabel}</p>{/if}
+										<p data-so-text={so_text?.('routes.start', item.id)} class="routes__start-text">{item.start}</p>
+									</div>
+								{/if}
 							</div>
-							{#if has(route.linkLabel) || has(route.note)}
+							{#if action(item) || has(item.note)}
 								<div class={['routes__action', so_o?.action]}>
-									{#if has(route.linkLabel)}
-										<SoLink data-so-text={so_text?.('routes.linkLabel', route.id)} link={route.link} appearance={isLead(index) || shown.length < 2 ? 'primary' : 'secondary'} class={['routes__button', so_o?.button]}>{route.linkLabel}</SoLink>
+									{#if action(item)}
+										<SoLink data-so-text={so_text?.('routes.linkLabel', item.id)} link={item.link} appearance={isLead(index) || shown.length < 2 ? 'primary' : 'secondary'} class={['routes__button', so_o?.button]}>{item.linkLabel}</SoLink>
 									{/if}
-									{#if has(route.note)}<p data-so-text={so_text?.('routes.note', route.id)} class="routes__note">{route.note}</p>{/if}
+									{#if has(item.note)}<p data-so-text={so_text?.('routes.note', item.id)} class="routes__note">{item.note}</p>{/if}
 								</div>
 							{/if}
 						</li>
@@ -231,11 +264,12 @@
 		color: var(--routes-ink);
 		text-decoration: none;
 	}
-	:where(.routes__jump-link) :global(.routes__jump-icon) { flex: none; inline-size: 1.1rem; block-size: 1.1rem; }
+	:where(.routes__jump-row) :global(.routes__jump-icon) { flex: none; inline-size: 1.1rem; block-size: 1.1rem; }
 	@media (hover: hover) {
 		:where(.routes__jump-row) :global(.routes__jump-link:where(:hover)) { text-decoration: underline; text-underline-offset: 0.2em; }
 	}
 
+	.routes__route:where(:focus-visible) { outline: 2px solid currentColor; outline-offset: -5px; }
 	/* The panels: one under the other on a phone, the first one first. A single route keeps a reading width. */
 	.routes__list { --routes-summary-split: 5; display: grid; gap: var(--so-space-md); margin: 0; padding: 0; list-style: none; }
 	:where(.routes--layout-panels) .routes__list:where(:has(> .routes__route:only-child)) { max-inline-size: 40rem; }
@@ -360,8 +394,8 @@
 	.routes__start-text { font-size: var(--so-text-body-size); line-height: var(--so-text-body-line-height); text-wrap: pretty; }
 
 	/* The action closes the panel: the full width of a phone's panel, its own width from a tablet's. */
-	.routes__action { display: grid; align-content: start; justify-items: start; gap: var(--so-space-xs); padding-block-start: var(--so-space-lg); }
-	:where(.routes__action) :global(.routes__button) { min-block-size: 2.75rem; }
+	.routes__action { display: grid; min-inline-size: 0; align-content: start; justify-items: start; gap: var(--so-space-xs); padding-block-start: var(--so-space-lg); }
+	:where(.routes__action) :global(.routes__button) { min-block-size: 2.75rem; max-inline-size: 100%; }
 	.routes__note { font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); color: var(--route-quiet); }
 	@container routes (max-inline-size: 30rem) {
 		.routes__action { justify-items: stretch; }
@@ -390,7 +424,7 @@
 		:where(.routes--layout-panels) .routes__action { grid-row: 6; }
 	}
 	@container routes (min-inline-size: 66rem) {
-		:where(.routes--layout-panels) .routes__jump { display: none; }
+		:where(.routes--layout-panels, .routes--layout-months) .routes__jump { display: none; }
 		.routes__list--three { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--so-grid-gutter); }
 	}
 
@@ -411,7 +445,11 @@
 		color: inherit;
 	}
 	:where(.routes--layout-rows) .routes__route::after { content: ''; position: absolute; inset-block-start: -1px; inset-inline-start: 0; inline-size: 2.5rem; block-size: 3px; background: var(--routes-ink); }
-	:where(.routes--layout-rows.routes--tone-inverse) .routes__route { background: transparent; }
+	:where(.routes--layout-rows:is(.routes--tone-inverse, .routes--tone-brand)) .routes__route {
+		--route-rule: color-mix(in srgb, currentColor 26%, transparent);
+		--route-quiet: var(--routes-quiet);
+		background: transparent;
+	}
 	:where(.routes--layout-rows) .routes__signs { margin-block-start: var(--so-space-md); }
 	/* Stacked, a row reads in its source order, as a panel does: what it covers, the signs, the first step, then its
 	   action, so the order seen and the order tabbed are the same. The route links above jump straight to each row. */
@@ -422,7 +460,7 @@
 	   whatever its words. Below that each row reads top to bottom, as on a phone. */
 	@container routes (min-inline-size: 56rem) {
 		:where(.routes--layout-rows) .routes__jump { display: none; }
-		:where(.routes--layout-rows) .routes__list { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--so-space-xl); }
+		:where(.routes--layout-rows) .routes__list { grid-template-columns: minmax(0, 1fr) fit-content(32%); column-gap: var(--so-space-xl); }
 		:where(.routes--layout-rows) .routes__route { grid-column: 1 / -1; grid-template-columns: subgrid; align-items: start; }
 		/* Tag, title and summary down the start; a longer list of signs stretches the row under the summary, never the
 		   space between the title and its summary. */
@@ -451,13 +489,15 @@
 	.routes__intro:where(.routes--layout-months *) { max-inline-size: 60rem; }
 	:where(.routes--layout-months) .routes__heading:where(h1) { font-size: var(--so-text-display-size); line-height: var(--so-text-display-line-height); }
 	.routes__list:where(.routes--layout-months *) { gap: var(--so-space-lg) var(--so-grid-gutter); }
-	.routes__route:where(.routes--layout-months *) { position: relative; padding: var(--so-space-2xl) var(--so-space-md) var(--so-space-md); border: 0; border-radius: var(--so-radius-sm); background: var(--so-color-surface); color: var(--so-color-text); box-shadow: 0 0.2rem 0 color-mix(in srgb, black 12%, var(--so-color-surface)), 0 0.4rem 0 color-mix(in srgb, black 18%, var(--so-color-surface)), var(--so-shadow-md); }
+	.routes__route:where(.routes--layout-months *) { --route-rule: var(--so-color-border); --route-quiet: var(--so-color-muted); position: relative; padding: var(--so-space-2xl) var(--so-space-md) var(--so-space-md); border: 0; border-radius: var(--so-radius-sm); background: var(--so-color-surface); color: var(--so-color-text); box-shadow: 0 0.2rem 0 color-mix(in srgb, black 12%, var(--so-color-surface)), 0 0.4rem 0 color-mix(in srgb, black 18%, var(--so-color-surface)), var(--so-shadow-md); }
 	.routes__route:where(.routes--layout-months *)::before { content: ''; position: absolute; inset-block-start: 1rem; inset-inline: var(--so-space-sm); block-size: 0.62rem; background: radial-gradient(circle, color-mix(in srgb, var(--so-color-text) 55%, var(--so-color-surface)) 0.28rem, transparent 0.31rem) 0 0 / 1.5rem 100% round; }
 	.routes__route:where(.routes--layout-months *)::after { content: ''; position: absolute; inset-block-start: -0.55rem; inset-inline: var(--so-space-sm); block-size: 1.9rem; background: linear-gradient(to right, transparent calc(50% - 0.09rem), var(--so-color-inverse) 0 calc(50% + 0.09rem), transparent 0) 0 0 / 1.5rem 100% round; }
 	.routes__title:where(.routes--layout-months *) { font-size: calc(1.5 * var(--so-text-h3-size)); line-height: 1.05; }
+	.routes__list:where(.routes--layout-months :has(> :only-child)) { max-width: 40rem; }
+	.routes__month-label { grid-column: 1 / -1; padding-block: var(--so-space-xs); font-weight: var(--so-text-h3-weight); }
 	.routes__month { --routes-day: 90; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1px; margin-block-start: var(--so-space-md); border-block: 1px solid var(--route-rule); background: var(--so-color-surface); }
-	.routes__day { display: grid; align-content: start; aspect-ratio: 100 / var(--routes-day); padding: 0.35em 0.45em; box-shadow: 0 0 0 1px var(--route-rule); font-size: var(--so-text-small-size); font-variant-numeric: tabular-nums; line-height: 1; color: var(--route-quiet); }
-	.routes__day--on { position: relative; background: var(--so-color-accent); box-shadow: 0 0 0 2px var(--so-color-text); color: var(--so-color-on-accent, var(--so-color-text)); font-weight: var(--so-text-h3-weight); }
+	.routes__day { display: grid; align-content: start; aspect-ratio: 100 / var(--routes-day); min-inline-size: 0; min-block-size: 1.8em; padding: 0.35em min(0.45em, 0.8cqi); outline: 1px solid var(--route-rule); font-size: var(--so-text-small-size); font-variant-numeric: tabular-nums; line-height: 1; color: var(--route-quiet); }
+	.routes__day--on { position: relative; background: var(--so-color-accent); outline: 2px solid var(--so-color-text); color: var(--so-color-on-accent, var(--so-color-text)); font-weight: var(--so-text-h3-weight); }
 	.routes__signs:where(.routes--layout-months *) { margin-block-start: var(--so-space-md); }
 	:where(.routes--layout-months .routes__signs) :global(.routes__checks > :where(:first-child)) { border-block-start: 0; }
 	@container routes (min-inline-size: 40rem) and (max-inline-size: 65.99rem) {
@@ -466,6 +506,9 @@
 		:where(.routes--layout-months .routes__body) > .routes__month { grid-column: 2; grid-row: 1 / span 6; align-self: start; margin: 0; }
 	}
 	@container routes (min-inline-size: 66rem) {
+		.routes__list:where(.routes--layout-months :has(> :nth-child(2):last-child), :has(> :nth-child(4):last-child)) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
 		.routes__route:where(.routes--layout-months *) { grid-row: span 7; grid-template-rows: subgrid; row-gap: 0; }
 		.routes__body:where(.routes--layout-months *) { display: contents; }
 		:where(.routes--layout-months) .routes__tag { grid-row: 1; }

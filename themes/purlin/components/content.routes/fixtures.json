@@ -613,7 +613,7 @@
 					"linkLabel": "Ask about this",
 					"link": {
 						"type": "url",
-						"target": "#"
+						"target": "https://example.com/visits/a"
 					},
 					"note": "",
 					"days": "18"
@@ -645,7 +645,7 @@
 					"linkLabel": "Ask about this",
 					"link": {
 						"type": "url",
-						"target": "#"
+						"target": "https://example.com/visits/b"
 					},
 					"note": "",
 					"days": "2, 9, 16, 23, 30"
@@ -682,7 +682,7 @@
 					"linkLabel": "Ask about this",
 					"link": {
 						"type": "url",
-						"target": "#"
+						"target": "https://example.com/visits/c"
 					},
 					"note": "",
 					"days": "12"
@@ -727,7 +727,7 @@
 					"linkLabel": "Ask about a one-off clean on a date you choose",
 					"link": {
 						"type": "url",
-						"target": "#"
+						"target": "https://example.com/visits/a"
 					},
 					"note": "",
 					"days": ""
@@ -759,7 +759,7 @@
 					"linkLabel": "Ask about this",
 					"link": {
 						"type": "url",
-						"target": "#"
+						"target": "https://example.com/visits/b"
 					},
 					"note": "",
 					"days": "2, 9, 16, 23, 30"
@@ -796,7 +796,7 @@
 					"linkLabel": "Ask about this",
 					"link": {
 						"type": "url",
-						"target": "#"
+						"target": "https://example.com/visits/c"
 					},
 					"note": "",
 					"days": "12"
@@ -841,7 +841,7 @@
 					"linkLabel": "Ask about this",
 					"link": {
 						"type": "url",
-						"target": "#"
+						"target": "https://example.com/visits/a"
 					},
 					"note": "",
 					"days": "18"
@@ -873,7 +873,7 @@
 					"linkLabel": "Ask about this",
 					"link": {
 						"type": "url",
-						"target": "#"
+						"target": "https://example.com/visits/b"
 					},
 					"note": "",
 					"days": "2, 9, 16, 23, 30"
@@ -910,7 +910,7 @@
 					"linkLabel": "Ask about this",
 					"link": {
 						"type": "url",
-						"target": "#"
+						"target": "https://example.com/visits/c"
 					},
 					"note": "",
 					"days": "12"
@@ -962,7 +962,7 @@
 					"linkLabel": "Ask about this",
 					"link": {
 						"type": "url",
-						"target": "#"
+						"target": "https://example.com/visits/a"
 					},
 					"note": "",
 					"days": "18"
@@ -994,7 +994,7 @@
 					"linkLabel": "Ask about this",
 					"link": {
 						"type": "url",
-						"target": "#"
+						"target": "https://example.com/visits/b"
 					},
 					"note": "",
 					"days": "2, 9, 16, 23, 30"
@@ -1031,7 +1031,7 @@
 					"linkLabel": "Ask about this",
 					"link": {
 						"type": "url",
-						"target": "#"
+						"target": "https://example.com/visits/c"
 					},
 					"note": "",
 					"days": "12"
@@ -1056,7 +1056,7 @@
 			"eyebrow": "",
 			"heading": "Pick how often",
 			"headingLevel": "h1",
-			"lead": "Three ways to book.",
+			"lead": "Choose a single visit or regular cleaning.",
 			"signsLabel": "",
 			"startLabel": "",
 			"jumpLinks": false,
@@ -1083,7 +1083,7 @@
 					"linkLabel": "Ask about this",
 					"link": {
 						"type": "url",
-						"target": "#"
+						"target": "https://example.com/visits/a"
 					},
 					"note": "",
 					"days": "18"
@@ -1115,7 +1115,7 @@
 					"linkLabel": "Ask about this",
 					"link": {
 						"type": "url",
-						"target": "#"
+						"target": "https://example.com/visits/b"
 					},
 					"note": "",
 					"days": "2, 9, 16, 23, 30"
@@ -1126,6 +1126,1168 @@
 			"layout": "months",
 			"tone": "inverse",
 			"emphasis": "equal"
+		}
+	},
+	"one-month": {
+		"props": {
+			"heading": "Choose a cleaning visit",
+			"jumpLinks": true,
+			"routes": [
+				{
+					"id": "a",
+					"tag": "",
+					"icon": "calendar",
+					"title": "Once",
+					"summary": "One visit, when it needs doing.",
+					"signs": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A date agreed with you"
+									}
+								]
+							]
+						}
+					],
+					"start": "",
+					"linkLabel": "Ask about this",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visits/a"
+					},
+					"note": "",
+					"days": "18"
+				}
+			],
+			"monthLength": 31,
+			"monthLabel": "Example visit in July"
+		},
+		"variants": {
+			"layout": "months",
+			"tone": "brand"
+		}
+	},
+	"short-month": {
+		"props": {
+			"heading": "Choose a cleaning visit",
+			"jumpLinks": true,
+			"routes": [
+				{
+					"id": "a",
+					"tag": "",
+					"icon": "calendar",
+					"title": "Once",
+					"summary": "One visit, when it needs doing.",
+					"signs": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A date agreed with you"
+									}
+								]
+							]
+						}
+					],
+					"start": "",
+					"linkLabel": "Ask about this",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visits/a"
+					},
+					"note": "",
+					"days": "28, 28"
+				},
+				{
+					"id": "b",
+					"tag": "",
+					"icon": "calendar",
+					"title": "Regular",
+					"summary": "Weekly, every two weeks or monthly.",
+					"signs": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The same day each time"
+									}
+								],
+								[
+									{
+										"text": "The same list"
+									}
+								]
+							]
+						}
+					],
+					"start": "",
+					"linkLabel": "Ask about this",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visits/b"
+					},
+					"note": "",
+					"days": "1, 8, 15, 22, 29, 36, 0"
+				}
+			],
+			"monthLength": 28,
+			"monthLabel": "Example visits in February"
+		},
+		"variants": {
+			"layout": "months",
+			"tone": "inverse"
+		}
+	},
+	"leap-month": {
+		"props": {
+			"heading": "Choose a cleaning visit",
+			"jumpLinks": true,
+			"routes": [
+				{
+					"id": "b",
+					"tag": "",
+					"icon": "calendar",
+					"title": "Regular",
+					"summary": "Weekly, every two weeks or monthly.",
+					"signs": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The same day each time"
+									}
+								],
+								[
+									{
+										"text": "The same list"
+									}
+								]
+							]
+						}
+					],
+					"start": "",
+					"linkLabel": "Ask about this",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visits/b"
+					},
+					"note": "",
+					"days": "١, ٨، ١٥، ٢٢، ٢٩"
+				}
+			],
+			"monthLength": 29,
+			"monthLabel": "Visits in February"
+		},
+		"variants": {
+			"layout": "months",
+			"tone": "muted"
+		}
+	},
+	"end-of-month": {
+		"props": {
+			"heading": "Choose a cleaning visit",
+			"jumpLinks": true,
+			"routes": [
+				{
+					"id": "a",
+					"tag": "",
+					"icon": "calendar",
+					"title": "Once",
+					"summary": "One visit, when it needs doing.",
+					"signs": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A date agreed with you"
+									}
+								]
+							]
+						}
+					],
+					"start": "",
+					"linkLabel": "Ask about this",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visits/a"
+					},
+					"note": "",
+					"days": "31"
+				},
+				{
+					"id": "b",
+					"tag": "",
+					"icon": "calendar",
+					"title": "Regular",
+					"summary": "Weekly, every two weeks or monthly.",
+					"signs": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The same day each time"
+									}
+								],
+								[
+									{
+										"text": "The same list"
+									}
+								]
+							]
+						}
+					],
+					"start": "",
+					"linkLabel": "Ask about this",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visits/b"
+					},
+					"note": "",
+					"days": "3,10,17,24,31"
+				},
+				{
+					"id": "c",
+					"tag": "",
+					"icon": "calendar",
+					"title": "Deep",
+					"summary": "Now and then.",
+					"signs": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Oven and grout"
+									}
+								],
+								[
+									{
+										"text": "Skirting"
+									}
+								],
+								[
+									{
+										"text": "Window sills"
+									}
+								]
+							]
+						}
+					],
+					"start": "",
+					"linkLabel": "Ask about this",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visits/c"
+					},
+					"note": "",
+					"days": "not set"
+				}
+			],
+			"monthLength": 31,
+			"monthLabel": "What the next month might look like"
+		},
+		"variants": {
+			"layout": "months",
+			"tone": "brand"
+		}
+	},
+	"solo": {
+		"props": {
+			"routes": [
+				{
+					"id": "route-1",
+					"tag": "Can't wait",
+					"icon": "phone",
+					"title": "One job to price",
+					"summary": "A leak, a blockage or no hot water.",
+					"signs": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Water where it should not be"
+									}
+								],
+								[
+									{
+										"text": "A drain or toilet that will not clear"
+									}
+								],
+								[
+									{
+										"text": "No hot water today"
+									}
+								]
+							]
+						}
+					],
+					"start": "You call and tell us what you can see and where.",
+					"linkLabel": "Request an estimate for some work on an existing bathroom",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/request"
+					},
+					"note": "Mon to Fri, 7:30 to 17:00"
+				}
+			],
+			"jumpLinks": true
+		},
+		"variants": {
+			"tone": "brand"
+		}
+	},
+	"solo-row": {
+		"props": {
+			"routes": [
+				{
+					"id": "route-1",
+					"tag": "Can't wait",
+					"icon": "phone",
+					"title": "One job to price",
+					"summary": "A leak, a blockage or no hot water.",
+					"signs": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Water where it should not be"
+									}
+								],
+								[
+									{
+										"text": "A drain or toilet that will not clear"
+									}
+								],
+								[
+									{
+										"text": "No hot water today"
+									}
+								]
+							]
+						}
+					],
+					"start": "You call and tell us what you can see and where.",
+					"linkLabel": "Request an estimate for some work on an existing bathroom",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/request"
+					},
+					"note": "Mon to Fri, 7:30 to 17:00"
+				}
+			],
+			"jumpLinks": true
+		},
+		"variants": {
+			"layout": "rows",
+			"tone": "inverse"
+		}
+	},
+	"cleared": {
+		"props": {
+			"routes": [
+				{
+					"id": "route-1",
+					"tag": "Can't wait",
+					"icon": "phone",
+					"title": "",
+					"summary": "A leak, a blockage or no hot water.",
+					"signs": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Water where it should not be"
+									}
+								],
+								[
+									{
+										"text": "A drain or toilet that will not clear"
+									}
+								],
+								[
+									{
+										"text": "No hot water today"
+									}
+								]
+							]
+						}
+					],
+					"start": "You call and tell us what you can see and where.",
+					"linkLabel": "Call (555) 010-0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					},
+					"note": "Mon to Fri, 7:30 to 17:00"
+				}
+			]
+		}
+	},
+	"no-destination": {
+		"props": {
+			"routes": [
+				{
+					"id": "route-1",
+					"tag": "Can't wait",
+					"icon": "phone",
+					"title": "Something has stopped working",
+					"summary": "A leak, a blockage or no hot water.",
+					"signs": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Water where it should not be"
+									}
+								],
+								[
+									{
+										"text": "A drain or toilet that will not clear"
+									}
+								],
+								[
+									{
+										"text": "No hot water today"
+									}
+								]
+							]
+						}
+					],
+					"start": "You call and tell us what you can see and where.",
+					"linkLabel": "Call",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"note": ""
+				},
+				{
+					"id": "another",
+					"tag": "Can't wait",
+					"icon": "phone",
+					"title": "A home visit",
+					"summary": "A leak, a blockage or no hot water.",
+					"signs": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Water where it should not be"
+									}
+								],
+								[
+									{
+										"text": "A drain or toilet that will not clear"
+									}
+								],
+								[
+									{
+										"text": "No hot water today"
+									}
+								]
+							]
+						}
+					],
+					"start": "You call and tell us what you can see and where.",
+					"linkLabel": "Call (555) 010-0142",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"note": "Weekday mornings"
+				}
+			]
+		}
+	},
+	"panels-rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "اختر الخدمة",
+			"signsLabel": "اختر هذه الخدمة",
+			"startLabel": "الخطوة الأولى",
+			"jumpLinks": true,
+			"routes": [
+				{
+					"id": "route-1",
+					"tag": "أعمال عاجلة",
+					"icon": "phone",
+					"title": "تسرب المياه",
+					"summary": "إذا كان الصنبور يسرّب المياه",
+					"signs": [],
+					"start": "حدد مكان التسرب.",
+					"linkLabel": "اتصل بنا",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					},
+					"note": "أيام الأسبوع",
+					"days": "٢, ٩, ١٦, ٢٣"
+				},
+				{
+					"id": "more",
+					"tag": "موعد",
+					"icon": "calendar",
+					"title": "تركيب صنبور جديد",
+					"summary": "لطلب عرض سعر.",
+					"signs": [],
+					"start": "أرسل صورًا للمطبخ.",
+					"linkLabel": "طلب عرض سعر",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visits/a"
+					},
+					"note": "",
+					"days": "۱۷"
+				}
+			]
+		},
+		"variants": {
+			"layout": "panels",
+			"tone": "brand"
+		}
+	},
+	"panels-four": {
+		"props": {
+			"heading": "How can we help?",
+			"jumpLinks": true,
+			"routes": [
+				{
+					"id": "route-1",
+					"tag": "Can't wait",
+					"icon": "phone",
+					"title": "One job to price",
+					"summary": "A leak, a blockage or no hot water.",
+					"signs": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Water where it should not be"
+									}
+								],
+								[
+									{
+										"text": "A drain or toilet that will not clear"
+									}
+								],
+								[
+									{
+										"text": "No hot water today"
+									}
+								]
+							]
+						}
+					],
+					"start": "You call and tell us what you can see and where.",
+					"linkLabel": "Request an estimate for some work on an existing bathroom",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/request"
+					},
+					"note": "Mon to Fri, 7:30 to 17:00"
+				},
+				{
+					"id": "empty",
+					"tag": "Can't wait",
+					"icon": "phone",
+					"title": "",
+					"summary": "A leak, a blockage or no hot water.",
+					"signs": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Water where it should not be"
+									}
+								],
+								[
+									{
+										"text": "A drain or toilet that will not clear"
+									}
+								],
+								[
+									{
+										"text": "No hot water today"
+									}
+								]
+							]
+						}
+					],
+					"start": "You call and tell us what you can see and where.",
+					"linkLabel": "Call (555) 010-0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					},
+					"note": "Mon to Fri, 7:30 to 17:00"
+				},
+				{
+					"id": "office",
+					"tag": "Office and workplace maintenance",
+					"icon": "phone",
+					"title": "CommercialPlumbingMaintenance",
+					"summary": "A leak, a blockage or no hot water.",
+					"signs": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Water where it should not be"
+									}
+								],
+								[
+									{
+										"text": "A drain or toilet that will not clear"
+									}
+								],
+								[
+									{
+										"text": "No hot water today"
+									}
+								]
+							]
+						}
+					],
+					"start": "You call and tell us what you can see and where.",
+					"linkLabel": "Ask about a maintenance agreement for your building",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/office"
+					},
+					"note": "Mon to Fri, 7:30 to 17:00"
+				},
+				{
+					"id": "regular",
+					"tag": "",
+					"icon": "calendar",
+					"title": "Regular visits for a home or rental property",
+					"summary": "Weekly, every two weeks or monthly.",
+					"signs": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The same day each time"
+									}
+								],
+								[
+									{
+										"text": "The same list"
+									}
+								]
+							]
+						}
+					],
+					"start": "",
+					"linkLabel": "Ask about this",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visits/b"
+					},
+					"note": "",
+					"days": "2, 9, 16, 23, 30"
+				},
+				{
+					"id": "once",
+					"tag": "",
+					"icon": "calendar",
+					"title": "One appointment",
+					"summary": "One visit, when it needs doing.",
+					"signs": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A date agreed with you"
+									}
+								]
+							]
+						}
+					],
+					"start": "",
+					"linkLabel": "Ask about this",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visits/a"
+					},
+					"note": "",
+					"days": "18"
+				}
+			]
+		},
+		"variants": {
+			"layout": "panels",
+			"tone": "brand"
+		}
+	},
+	"rows-rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "اختر الخدمة",
+			"signsLabel": "اختر هذه الخدمة",
+			"startLabel": "الخطوة الأولى",
+			"jumpLinks": true,
+			"routes": [
+				{
+					"id": "route-1",
+					"tag": "أعمال عاجلة",
+					"icon": "phone",
+					"title": "تسرب المياه",
+					"summary": "إذا كان الصنبور يسرّب المياه",
+					"signs": [],
+					"start": "حدد مكان التسرب.",
+					"linkLabel": "اتصل بنا",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					},
+					"note": "أيام الأسبوع",
+					"days": "٢, ٩, ١٦, ٢٣"
+				},
+				{
+					"id": "more",
+					"tag": "موعد",
+					"icon": "calendar",
+					"title": "تركيب صنبور جديد",
+					"summary": "لطلب عرض سعر.",
+					"signs": [],
+					"start": "أرسل صورًا للمطبخ.",
+					"linkLabel": "طلب عرض سعر",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visits/a"
+					},
+					"note": "",
+					"days": "۱۷"
+				}
+			]
+		},
+		"variants": {
+			"layout": "rows",
+			"tone": "brand"
+		}
+	},
+	"rows-four": {
+		"props": {
+			"heading": "How can we help?",
+			"jumpLinks": true,
+			"routes": [
+				{
+					"id": "route-1",
+					"tag": "Can't wait",
+					"icon": "phone",
+					"title": "One job to price",
+					"summary": "A leak, a blockage or no hot water.",
+					"signs": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Water where it should not be"
+									}
+								],
+								[
+									{
+										"text": "A drain or toilet that will not clear"
+									}
+								],
+								[
+									{
+										"text": "No hot water today"
+									}
+								]
+							]
+						}
+					],
+					"start": "You call and tell us what you can see and where.",
+					"linkLabel": "Request an estimate for some work on an existing bathroom",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/request"
+					},
+					"note": "Mon to Fri, 7:30 to 17:00"
+				},
+				{
+					"id": "empty",
+					"tag": "Can't wait",
+					"icon": "phone",
+					"title": "",
+					"summary": "A leak, a blockage or no hot water.",
+					"signs": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Water where it should not be"
+									}
+								],
+								[
+									{
+										"text": "A drain or toilet that will not clear"
+									}
+								],
+								[
+									{
+										"text": "No hot water today"
+									}
+								]
+							]
+						}
+					],
+					"start": "You call and tell us what you can see and where.",
+					"linkLabel": "Call (555) 010-0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					},
+					"note": "Mon to Fri, 7:30 to 17:00"
+				},
+				{
+					"id": "office",
+					"tag": "Office and workplace maintenance",
+					"icon": "phone",
+					"title": "CommercialPlumbingMaintenance",
+					"summary": "A leak, a blockage or no hot water.",
+					"signs": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Water where it should not be"
+									}
+								],
+								[
+									{
+										"text": "A drain or toilet that will not clear"
+									}
+								],
+								[
+									{
+										"text": "No hot water today"
+									}
+								]
+							]
+						}
+					],
+					"start": "You call and tell us what you can see and where.",
+					"linkLabel": "Ask about a maintenance agreement for your building",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/office"
+					},
+					"note": "Mon to Fri, 7:30 to 17:00"
+				},
+				{
+					"id": "regular",
+					"tag": "",
+					"icon": "calendar",
+					"title": "Regular visits for a home or rental property",
+					"summary": "Weekly, every two weeks or monthly.",
+					"signs": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The same day each time"
+									}
+								],
+								[
+									{
+										"text": "The same list"
+									}
+								]
+							]
+						}
+					],
+					"start": "",
+					"linkLabel": "Ask about this",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visits/b"
+					},
+					"note": "",
+					"days": "2, 9, 16, 23, 30"
+				},
+				{
+					"id": "once",
+					"tag": "",
+					"icon": "calendar",
+					"title": "One appointment",
+					"summary": "One visit, when it needs doing.",
+					"signs": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A date agreed with you"
+									}
+								]
+							]
+						}
+					],
+					"start": "",
+					"linkLabel": "Ask about this",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visits/a"
+					},
+					"note": "",
+					"days": "18"
+				}
+			]
+		},
+		"variants": {
+			"layout": "rows",
+			"tone": "brand"
+		}
+	},
+	"months-rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "اختر الخدمة",
+			"signsLabel": "اختر هذه الخدمة",
+			"startLabel": "الخطوة الأولى",
+			"jumpLinks": true,
+			"routes": [
+				{
+					"id": "route-1",
+					"tag": "أعمال عاجلة",
+					"icon": "phone",
+					"title": "تسرب المياه",
+					"summary": "إذا كان الصنبور يسرّب المياه",
+					"signs": [],
+					"start": "حدد مكان التسرب.",
+					"linkLabel": "اتصل بنا",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					},
+					"note": "أيام الأسبوع",
+					"days": "٢, ٩, ١٦, ٢٣"
+				},
+				{
+					"id": "more",
+					"tag": "موعد",
+					"icon": "calendar",
+					"title": "تركيب صنبور جديد",
+					"summary": "لطلب عرض سعر.",
+					"signs": [],
+					"start": "أرسل صورًا للمطبخ.",
+					"linkLabel": "طلب عرض سعر",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visits/a"
+					},
+					"note": "",
+					"days": "۱۷"
+				}
+			],
+			"monthLabel": "مواعيد الزيارة"
+		},
+		"variants": {
+			"layout": "months",
+			"tone": "brand"
+		}
+	},
+	"months-four": {
+		"props": {
+			"heading": "How can we help?",
+			"jumpLinks": true,
+			"routes": [
+				{
+					"id": "route-1",
+					"tag": "Can't wait",
+					"icon": "phone",
+					"title": "One job to price",
+					"summary": "A leak, a blockage or no hot water.",
+					"signs": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Water where it should not be"
+									}
+								],
+								[
+									{
+										"text": "A drain or toilet that will not clear"
+									}
+								],
+								[
+									{
+										"text": "No hot water today"
+									}
+								]
+							]
+						}
+					],
+					"start": "You call and tell us what you can see and where.",
+					"linkLabel": "Request an estimate for some work on an existing bathroom",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/request"
+					},
+					"note": "Mon to Fri, 7:30 to 17:00"
+				},
+				{
+					"id": "empty",
+					"tag": "Can't wait",
+					"icon": "phone",
+					"title": "",
+					"summary": "A leak, a blockage or no hot water.",
+					"signs": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Water where it should not be"
+									}
+								],
+								[
+									{
+										"text": "A drain or toilet that will not clear"
+									}
+								],
+								[
+									{
+										"text": "No hot water today"
+									}
+								]
+							]
+						}
+					],
+					"start": "You call and tell us what you can see and where.",
+					"linkLabel": "Call (555) 010-0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					},
+					"note": "Mon to Fri, 7:30 to 17:00"
+				},
+				{
+					"id": "office",
+					"tag": "Office and workplace maintenance",
+					"icon": "phone",
+					"title": "CommercialPlumbingMaintenance",
+					"summary": "A leak, a blockage or no hot water.",
+					"signs": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Water where it should not be"
+									}
+								],
+								[
+									{
+										"text": "A drain or toilet that will not clear"
+									}
+								],
+								[
+									{
+										"text": "No hot water today"
+									}
+								]
+							]
+						}
+					],
+					"start": "You call and tell us what you can see and where.",
+					"linkLabel": "Ask about a maintenance agreement for your building",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/office"
+					},
+					"note": "Mon to Fri, 7:30 to 17:00"
+				},
+				{
+					"id": "regular",
+					"tag": "",
+					"icon": "calendar",
+					"title": "Regular visits for a home or rental property",
+					"summary": "Weekly, every two weeks or monthly.",
+					"signs": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The same day each time"
+									}
+								],
+								[
+									{
+										"text": "The same list"
+									}
+								]
+							]
+						}
+					],
+					"start": "",
+					"linkLabel": "Ask about this",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visits/b"
+					},
+					"note": "",
+					"days": "2, 9, 16, 23, 30"
+				},
+				{
+					"id": "once",
+					"tag": "",
+					"icon": "calendar",
+					"title": "One appointment",
+					"summary": "One visit, when it needs doing.",
+					"signs": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A date agreed with you"
+									}
+								]
+							]
+						}
+					],
+					"start": "",
+					"linkLabel": "Ask about this",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visits/a"
+					},
+					"note": "",
+					"days": "18"
+				}
+			]
+		},
+		"variants": {
+			"layout": "months",
+			"tone": "brand"
 		}
 	}
 }
