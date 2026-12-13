@@ -2,7 +2,7 @@
 	"componentId": "pricing.compare",
 	"contractVersion": 1,
 	"name": "Pricing comparison",
-	"description": "Two to four services compared feature by feature in a quiet ruled table: each row a check, a dash or a short note per plan, the recommended plan marked by a small square. There is no checkout.",
+	"description": "Compare up to four services with a check, dash or note for each feature. Name a plan to include its column. Let visitors focus on the rows where the offers differ.",
 	"category": "conversion",
 	"tags": [
 		"pricing",
@@ -79,20 +79,17 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Plan one",
-					"sampleDefault": true
+					"default": ""
 				},
 				"price": {
 					"type": "string",
 					"label": "Price",
-					"default": "$20",
-					"sampleDefault": true
+					"default": ""
 				},
 				"period": {
 					"type": "string",
 					"label": "Period",
-					"default": "per month",
-					"sampleDefault": true
+					"default": ""
 				},
 				"actionLabel": {
 					"type": "string",
@@ -110,15 +107,15 @@
 			},
 			"default": {
 				"name": "Portrait session",
-				"price": "$480",
-				"period": "From, per session",
+				"price": "From $480",
+				"period": "Per session",
 				"actionLabel": "Enquire",
 				"actionLink": {
 					"type": "email",
 					"target": "hello@example.com"
 				}
 			},
-			"description": "Always shown.",
+			"description": "Clear the name to leave this column out. Fill it in again to bring back its prices and features.",
 			"group": "Plans"
 		},
 		"planTwo": {
@@ -128,19 +125,17 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Plan two",
-					"sampleDefault": true
+					"default": ""
 				},
 				"price": {
 					"type": "string",
 					"label": "Price",
-					"default": "$40",
-					"sampleDefault": true
+					"default": ""
 				},
 				"period": {
 					"type": "string",
 					"label": "Period",
-					"default": "per month"
+					"default": ""
 				},
 				"actionLabel": {
 					"type": "string",
@@ -158,15 +153,15 @@
 			},
 			"default": {
 				"name": "Half-day commission",
-				"price": "$1,400",
-				"period": "From, per half day",
+				"price": "From $1,400",
+				"period": "Per half day",
 				"actionLabel": "Start a commission",
 				"actionLink": {
 					"type": "email",
 					"target": "hello@example.com"
 				}
 			},
-			"description": "Always shown.",
+			"description": "Clear the name to leave this column out. Fill it in again to bring back its prices and features.",
 			"group": "Plans"
 		},
 		"planThree": {
@@ -176,19 +171,17 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Plan three",
-					"sampleDefault": true
+					"default": ""
 				},
 				"price": {
 					"type": "string",
 					"label": "Price",
-					"default": "Custom"
+					"default": ""
 				},
 				"period": {
 					"type": "string",
 					"label": "Period",
-					"default": "per month",
-					"sampleDefault": true
+					"default": ""
 				},
 				"actionLabel": {
 					"type": "string",
@@ -214,7 +207,7 @@
 					"target": "hello@example.com"
 				}
 			},
-			"description": "Shown while it has a name. Enter a name to show this plan; clear it to hide the plan.",
+			"description": "Clear the name to leave this column out. Fill it in again to bring back its prices and features.",
 			"group": "Plans"
 		},
 		"planFour": {
@@ -260,7 +253,7 @@
 					"target": ""
 				}
 			},
-			"description": "Shown while it has a name. Enter a name to show this plan; clear it to hide the plan.",
+			"description": "Clear the name to leave this column out. Fill it in again to bring back its prices and features.",
 			"group": "Plans"
 		},
 		"highlightLabel": {
@@ -268,7 +261,16 @@
 			"label": "Recommended label",
 			"default": "Recommended",
 			"description": "Shown above the recommended plan’s name. Choose the plan in the Recommended plan option. Keep it factual: not a popularity claim you cannot support.",
-			"group": "Plans"
+			"group": "Plans",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "highlight",
+						"equals": "none"
+					}
+				}
+			]
 		},
 		"features": {
 			"type": "list",
@@ -481,6 +483,27 @@
 			"titleField": "feature",
 			"sampleDefault": true
 		},
+		"showFilter": {
+			"type": "boolean",
+			"default": false,
+			"label": "Offer a differences filter",
+			"description": "Let visitors hide rows that are the same for all the named plans. Available when there are both shared and different features."
+		},
+		"filterLabel": {
+			"type": "string",
+			"default": "Differences only",
+			"maxLength": 80,
+			"label": "Filter label",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showFilter",
+						"equals": true
+					}
+				}
+			]
+		},
 		"includedLabel": {
 			"type": "string",
 			"label": "Included, for screen readers",
@@ -511,6 +534,20 @@
 		"lead",
 		"note"
 	],
+	"shownWhen": {
+		"features.detail": {
+			"has": [
+				"features.feature"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"detail"
+				]
+			]
+		}
+	},
 	"outline": {
 		"buttonsOnly": true,
 		"root": {
@@ -545,7 +582,11 @@
 										"field": "actionLabel"
 									}
 								}
-							]
+							],
+							"when": {
+								"$prop": "planOne",
+								"field": "name"
+							}
 						},
 						{
 							"kind": "element",
@@ -569,7 +610,11 @@
 										"field": "actionLabel"
 									}
 								}
-							]
+							],
+							"when": {
+								"$prop": "planTwo",
+								"field": "name"
+							}
 						},
 						{
 							"kind": "element",
@@ -658,6 +703,15 @@
 				"rowGap"
 			]
 		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -690,6 +744,39 @@
 				"paddingBlock",
 				"paddingInline"
 			]
+		},
+		"planName": {
+			"nodeId": "planName",
+			"label": "Plan name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"planNote": {
+			"nodeId": "planNote",
+			"label": "Price note",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"flag": {
+			"nodeId": "flag",
+			"label": "Recommendation",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"detail": {
+			"nodeId": "detail",
+			"label": "Feature detail",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "features"
 		},
 		"feature": {
 			"nodeId": "feature",
@@ -742,7 +829,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
