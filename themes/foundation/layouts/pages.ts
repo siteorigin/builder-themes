@@ -326,20 +326,23 @@ export function visitPage(b: ContentBuilder): string[] {
 
 const LETTER = ['We started writing because clients kept asking the same good questions, and the answers got better each time we gave them.', 'So here they are, one thing at a time, each by whoever did the work. When something went wrong we say so. That is usually the useful part.', 'If you try any of it at home, write and tell us how it went.'];
 
-/** About as the letter it is: a greeting as large as the window allows, the letter at reading size and more, and the names of those who sign it. */
+/** A salutation across the page and one sheet of rich text under it. */
 export function letterPage(b: ContentBuilder): string[] {
   return [
-    b.el('letter', 'section', { name: 'The letter', styles: { base: { ...ground('color.surface', 'color.text'), paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.section') }, phone: { paddingBlockEnd: tok('space.3xl') } } }, [
-      b.el('letter-words', 'div', { name: 'Words', styles: { base: { ...ACROSS, layout: 'stack', gap: tok('space.2xl') }, phone: { gap: tok('space.xl') } } }, [
-        b.text('letter-title', 'h1', '{pageTitle}', { name: 'Page title', styles: { base: { textStyle: tok('text.h3') } } }),
-        b.text('letter-dear', 'p', 'Dear reader,', { name: 'Greeting', styles: { base: { textStyle: tok('text.display'), color: tok('color.brand'), fontSize: 'clamp(3.25rem, 0.5rem + 14vw, 12rem)', lineHeight: '0.95', letterSpacing: '-0.04em' } } }),
-        // The letter keeps to the right, as a page under its greeting; on a phone it takes the width.
-        b.el('letter-page', 'div', { name: 'Letter', styles: { base: { layout: 'stack', gap: tok('space.lg'), maxWidth: '44rem', marginInlineStart: 'auto', width: 'fill' } } }, [
-          ...LETTER.map((text, i) => b.text(`letter-${i + 1}`, 'p', text, { name: 'Paragraph', styles: { base: { textStyle: tok('text.h3'), fontWeight: '400', lineHeight: '1.5' } } })),
-          b.el('letter-signed', 'div', { name: 'Signed', styles: { base: { layout: 'stack', gap: tok('space.2xs'), paddingBlockStart: tok('space.lg') } } }, ['Hannah Wells', 'Sofia Alvarez', 'Marcus Lee'].map((name, i) =>
-            b.text(`signed-${i + 1}`, 'p', name, { name: 'Name', styles: { base: { textStyle: tok('text.h1'), color: tok('color.brand'), fontStyle: 'italic' } } })))
-        ])
-      ])
-    ])
+    b.place('content.text', {
+      eyebrow: '',
+      heading: '{pageTitle}',
+      headingLevel: 'h1',
+      opening: 'Dear reader,',
+      body: LETTER.join('\n\n'),
+      signature: 'Hannah Wells\nSofia Alvarez\nMarcus Lee'
+    }, {
+      variant: { layout: 'letter', tone: 'card' },
+      overrides: {
+        root: { base: { paddingBlockStart: tok('space.2xl') } },
+        opening: { base: { fontSize: 'clamp(3.25rem, 0.5rem + 14vw, 12rem)', lineHeight: '0.95', letterSpacing: '-0.04em' } },
+        body: { base: { textStyle: tok('text.h3'), fontWeight: '400', lineHeight: '1.5' } }
+      }
+    })
   ];
 }

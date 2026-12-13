@@ -12,7 +12,10 @@
 		"story",
 		"prose",
 		"policy",
-		"terms"
+		"terms",
+		"letter",
+		"update",
+		"greeting"
 	],
 	"icon": "type",
 	"properties": {
@@ -20,13 +23,15 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "Short label",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
 			"default": "A heading for this section",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 180
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -60,6 +65,14 @@
 			],
 			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
 		},
+		"opening": {
+			"type": "string",
+			"label": "Opening line",
+			"default": "",
+			"maxLength": 240,
+			"multiline": true,
+			"description": "A short introduction, or a greeting set large in the letter layout."
+		},
 		"body": {
 			"type": "richtext",
 			"label": "Text",
@@ -83,12 +96,39 @@
 			],
 			"codeForm": "blocks",
 			"sampleDefault": true
+		},
+		"signature": {
+			"type": "string",
+			"label": "Sign-off",
+			"default": "",
+			"multiline": true,
+			"maxLength": 250,
+			"description": "A closing line or names, one on each line."
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Link label",
+			"default": "",
+			"maxLength": 80,
+			"group": "Action"
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Destination",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Action"
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"body"
+		"opening",
+		"body",
+		"signature",
+		"actionLabel"
 	],
 	"outline": {
 		"root": {
@@ -97,32 +137,89 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "rich",
-					"id": "body",
-					"text": {
-						"$prop": "body"
-					}
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "opening",
+									"tag": "p",
+									"text": {
+										"$prop": "opening"
+									},
+									"when": {
+										"$prop": "opening"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "content",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "rich",
+									"id": "body",
+									"text": {
+										"$prop": "body"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "signature",
+									"tag": "p",
+									"text": {
+										"$prop": "signature"
+									},
+									"when": {
+										"$prop": "signature"
+									}
+								},
+								{
+									"kind": "link",
+									"id": "action",
+									"label": {
+										"$prop": "actionLabel"
+									},
+									"link": {
+										"$prop": "actionLink"
+									},
+									"appearance": "text",
+									"when": {
+										"$prop": "actionLabel"
+									}
+								}
+							]
+						}
+					]
 				}
 			]
 		}
@@ -166,6 +263,10 @@
 						{
 							"value": 5,
 							"label": "Text a little wider"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
 						}
 					]
 				}
@@ -192,7 +293,8 @@
 			"label": "Text column",
 			"styleControls": [
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"gap"
 			]
 		},
 		"body": {
@@ -202,6 +304,32 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"opening": {
+			"nodeId": "opening",
+			"label": "Opening line",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"signature": {
+			"nodeId": "signature",
+			"label": "Sign-off",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Link",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		}
 	},
@@ -233,6 +361,9 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"card": {
+					"label": "Paper"
 				}
 			}
 		},
@@ -246,8 +377,24 @@
 				},
 				"stacked": {
 					"label": "Heading above text"
+				},
+				"pinned": {
+					"label": "Keep the heading in view"
+				},
+				"reading": {
+					"label": "Reading column"
+				},
+				"letter": {
+					"label": "Letter"
 				}
 			}
+		}
+	},
+	"shownWhen": {
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
 		}
 	}
 }

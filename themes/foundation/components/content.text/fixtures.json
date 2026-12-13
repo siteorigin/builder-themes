@@ -651,5 +651,571 @@
         }
       }
     }
+  },
+  "empty": {
+    "props": { "heading": "", "eyebrow": "", "body": [] },
+    "after": [
+      {
+        "component": "intro.page",
+        "props": { "eyebrow": "Next section", "heading": "Where we work", "lead": "" },
+        "variants": { "tone": "default" }
+      }
+    ]
+  },
+  "opening": {
+    "props": { "heading": "", "eyebrow": "", "body": [], "opening": "For a long time we kept the studio notebooks to ourselves." },
+    "variants": { "layout": "letter", "tone": "muted" }
+  },
+  "title-only": {
+    "props": { "heading": "What happens next", "eyebrow": "", "body": [] },
+    "after": [
+      {
+        "component": "intro.page",
+        "props": { "eyebrow": "Next section", "heading": "Where we work", "lead": "" },
+        "variants": { "tone": "default" }
+      }
+    ]
+  },
+  "body-only": {
+    "props": {
+      "heading": "",
+      "eyebrow": "",
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "We only keep the details we need to answer your enquiry and, if you become a client, to run your project. We never sell them or pass them to anyone for marketing."
+            }
+          ]
+        },
+        { "type": "h3", "spans": [ { "text": "What we keep" } ] },
+        {
+          "type": "ul",
+          "items": [
+            [ { "text": "Your name, email address and phone number" } ],
+            [ { "text": "Your address, once we arrange a site visit" } ],
+            [ { "text": "Drawings, photographs and notes from your project" } ]
+          ]
+        },
+        { "type": "h3", "spans": [ { "text": "How long we keep it" } ] },
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Enquiries that do not become projects are deleted after twelve months. Project records are kept for six years, as our insurers require."
+            }
+          ]
+        },
+        { "type": "h3", "spans": [ { "text": "Asking us to delete it" } ] },
+        {
+          "type": "p",
+          "spans": [
+            { "text": "Write to " },
+            { "text": "privacy@example.com", "link": { "type": "email", "target": "privacy@example.com" } },
+            { "text": " and we will delete everything we hold within thirty days, or tell you why we must keep part of it." }
+          ]
+        }
+      ]
+    },
+    "after": [
+      {
+        "component": "intro.page",
+        "props": { "eyebrow": "Next section", "heading": "Where we work", "lead": "" },
+        "variants": { "tone": "default" }
+      }
+    ]
+  },
+  "letter": {
+    "props": {
+      "eyebrow": "",
+      "heading": "From the studio",
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "I spent twelve years designing hotel interiors before I realised the rooms I cared about most were the ordinary ones: a kitchen where a family eats, a bedroom someone has to sleep in after a long shift."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "spans": [
+            { "text": "The studio started in 2011 with one rule. " },
+            { "text": "Every room should work before it looks good.", "strong": true },
+            { "text": " We still measure, listen and test layouts long before anyone talks about colour." }
+          ]
+        },
+        { "type": "h3", "spans": [ { "text": "What has not changed" } ] },
+        {
+          "type": "ol",
+          "items": [
+            [ { "text": "You meet the designer who will do the work." } ],
+            [ { "text": "Fees are fixed and agreed before we start." } ],
+            [ { "text": "We tell you when something is not worth the money." } ]
+          ]
+        },
+        { "type": "p", "spans": [ { "text": "Thank you for considering us. I hope we get to walk around your home together." } ] }
+      ],
+      "opening": "Dear reader,",
+      "signature": "Sofia and Hannah",
+      "actionLabel": "Reply to this letter",
+      "actionLink": { "type": "email", "target": "studio@example.com" },
+      "headingLevel": "h1"
+    },
+    "variants": { "layout": "letter", "tone": "card" }
+  },
+  "reading": {
+    "props": {
+      "eyebrow": "Last updated March 2026",
+      "heading": "How we handle your details",
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "We only keep the details we need to answer your enquiry and, if you become a client, to run your project. We never sell them or pass them to anyone for marketing."
+            }
+          ]
+        },
+        { "type": "h3", "spans": [ { "text": "What we keep" } ] },
+        {
+          "type": "ul",
+          "items": [
+            [ { "text": "Your name, email address and phone number" } ],
+            [ { "text": "Your address, once we arrange a site visit" } ],
+            [ { "text": "Drawings, photographs and notes from your project" } ]
+          ]
+        },
+        { "type": "h3", "spans": [ { "text": "How long we keep it" } ] },
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Enquiries that do not become projects are deleted after twelve months. Project records are kept for six years, as our insurers require."
+            }
+          ]
+        },
+        { "type": "h3", "spans": [ { "text": "Asking us to delete it" } ] },
+        {
+          "type": "p",
+          "spans": [
+            { "text": "Write to " },
+            { "text": "privacy@example.com", "link": { "type": "email", "target": "privacy@example.com" } },
+            { "text": " and we will delete everything we hold within thirty days, or tell you why we must keep part of it." }
+          ]
+        }
+      ],
+      "opening": "A note about your project details."
+    },
+    "variants": { "layout": "reading", "tone": "muted" }
+  },
+  "narrow": {
+    "props": {
+      "eyebrow": "Last updated March 2026",
+      "heading": "How we handle your details",
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "We only keep the details we need to answer your enquiry and, if you become a client, to run your project. We never sell them or pass them to anyone for marketing."
+            }
+          ]
+        },
+        { "type": "h3", "spans": [ { "text": "What we keep" } ] },
+        {
+          "type": "ul",
+          "items": [
+            [ { "text": "Your name, email address and phone number" } ],
+            [ { "text": "Your address, once we arrange a site visit" } ],
+            [ { "text": "Drawings, photographs and notes from your project" } ]
+          ]
+        },
+        { "type": "h3", "spans": [ { "text": "How long we keep it" } ] },
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Enquiries that do not become projects are deleted after twelve months. Project records are kept for six years, as our insurers require."
+            }
+          ]
+        },
+        { "type": "h3", "spans": [ { "text": "Asking us to delete it" } ] },
+        {
+          "type": "p",
+          "spans": [
+            { "text": "Write to " },
+            { "text": "privacy@example.com", "link": { "type": "email", "target": "privacy@example.com" } },
+            { "text": " and we will delete everything we hold within thirty days, or tell you why we must keep part of it." }
+          ]
+        }
+      ],
+      "opening": "For those who write to the studio."
+    },
+    "variants": { "layout": "pinned" },
+    "overrides": { "container": { "base": { "maxWidth": "37rem" } } },
+    "after": [
+      {
+        "component": "intro.page",
+        "props": { "eyebrow": "Next section", "heading": "Where we work", "lead": "" },
+        "variants": { "tone": "default" }
+      }
+    ]
+  },
+  "inverse": {
+    "props": {
+      "eyebrow": "A note from the founder",
+      "heading": "Why we started the studio",
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "I spent twelve years designing hotel interiors before I realised the rooms I cared about most were the ordinary ones: a kitchen where a family eats, a bedroom someone has to sleep in after a long shift."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "spans": [
+            { "text": "The studio started in 2011 with one rule. " },
+            { "text": "Every room should work before it looks good.", "strong": true },
+            { "text": " We still measure, listen and test layouts long before anyone talks about colour." }
+          ]
+        },
+        { "type": "h3", "spans": [ { "text": "What has not changed" } ] },
+        {
+          "type": "ol",
+          "items": [
+            [ { "text": "You meet the designer who will do the work." } ],
+            [ { "text": "Fees are fixed and agreed before we start." } ],
+            [ { "text": "We tell you when something is not worth the money." } ]
+          ]
+        },
+        { "type": "p", "spans": [ { "text": "Thank you for considering us. I hope we get to walk around your home together." } ] }
+      ],
+      "opening": "Dear reader,",
+      "signature": "Sofia and Hannah",
+      "actionLabel": "Reply to this letter",
+      "actionLink": { "type": "email", "target": "studio@example.com" }
+    },
+    "variants": { "tone": "inverse", "layout": "letter" }
+  },
+  "link": {
+    "props": {
+      "heading": "",
+      "eyebrow": "",
+      "body": [],
+      "actionLabel": "Open the archive",
+      "actionLink": { "type": "url", "target": "https://example.com/archive" }
+    }
+  },
+  "no-link": {
+    "props": { "heading": "", "eyebrow": "", "body": [], "actionLabel": "Get in touch", "actionLink": { "type": "none", "target": "" } },
+    "after": [
+      {
+        "component": "intro.page",
+        "props": { "eyebrow": "Next section", "heading": "Where we work", "lead": "" },
+        "variants": { "tone": "default" }
+      }
+    ]
+  },
+  "signed": {
+    "props": {
+      "eyebrow": "A note from the founder",
+      "heading": "Why we started the studio",
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "I spent twelve years designing hotel interiors before I realised the rooms I cared about most were the ordinary ones: a kitchen where a family eats, a bedroom someone has to sleep in after a long shift."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "spans": [
+            { "text": "The studio started in 2011 with one rule. " },
+            { "text": "Every room should work before it looks good.", "strong": true },
+            { "text": " We still measure, listen and test layouts long before anyone talks about colour." }
+          ]
+        },
+        { "type": "h3", "spans": [ { "text": "What has not changed" } ] },
+        {
+          "type": "ol",
+          "items": [
+            [ { "text": "You meet the designer who will do the work." } ],
+            [ { "text": "Fees are fixed and agreed before we start." } ],
+            [ { "text": "We tell you when something is not worth the money." } ]
+          ]
+        },
+        { "type": "p", "spans": [ { "text": "Thank you for considering us. I hope we get to walk around your home together." } ] }
+      ],
+      "opening": "Dear reader,",
+      "signature": "Sofia and Hannah",
+      "actionLabel": "Reply to this letter",
+      "actionLink": { "type": "email", "target": "studio@example.com" }
+    },
+    "variants": { "layout": "stacked" }
+  },
+  "pinned": {
+    "props": {
+      "eyebrow": "Last updated March 2026",
+      "heading": "How we handle your details",
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "We only keep the details we need to answer your enquiry and, if you become a client, to run your project. We never sell them or pass them to anyone for marketing."
+            }
+          ]
+        },
+        { "type": "h3", "spans": [ { "text": "What we keep" } ] },
+        {
+          "type": "ul",
+          "items": [
+            [ { "text": "Your name, email address and phone number" } ],
+            [ { "text": "Your address, once we arrange a site visit" } ],
+            [ { "text": "Drawings, photographs and notes from your project" } ]
+          ]
+        },
+        { "type": "h3", "spans": [ { "text": "How long we keep it" } ] },
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Enquiries that do not become projects are deleted after twelve months. Project records are kept for six years, as our insurers require."
+            }
+          ]
+        },
+        { "type": "h3", "spans": [ { "text": "Asking us to delete it" } ] },
+        {
+          "type": "p",
+          "spans": [
+            { "text": "Write to " },
+            { "text": "privacy@example.com", "link": { "type": "email", "target": "privacy@example.com" } },
+            { "text": " and we will delete everything we hold within thirty days, or tell you why we must keep part of it." }
+          ]
+        },
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "These terms apply whenever the studio manages building work on your behalf. They sit alongside the fee letter you sign before work begins, and where the two disagree, the fee letter wins. Please read them before your project starts, and ask us about anything that is not clear."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "spans": [ { "text": "Fees, deposits and changes to the agreed scope of work once building has started on site" } ]
+        },
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Design fees are fixed for each stage and invoiced when the stage is complete. Building work is priced by the trades and passed on at cost, with our management fee shown as a separate line. A change you ask for after work has started is priced in writing before anyone carries it out, and nothing extra is charged without your written agreement."
+            }
+          ]
+        },
+        {
+          "type": "ul",
+          "items": [
+            [
+              {
+                "text": "A deposit of ten per cent of the building price is due before work starts on site, and is held against the final invoice"
+              }
+            ],
+            [ { "text": "Stage payments are due fourteen days after each invoice" } ],
+            [
+              {
+                "text": "Retention of five per cent is held for six months after handover, then released once any snagging has been put right"
+              }
+            ]
+          ]
+        },
+        { "type": "h3", "spans": [ { "text": "Delays" } ] },
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Old houses hide things. If we find rot, asbestos or a structural problem once walls are opened, we stop, show you, and price the fix before going on. The schedule moves by the time the fix takes; nothing else changes."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Extraordinarilylongunbrokenwordsliketheonesomeonepastesfromaspreadsheetstillneedtowrapwithoutpushingthepagesideways."
+            }
+          ]
+        }
+      ],
+      "actionLabel": "Ask about your information",
+      "actionLink": { "type": "email", "target": "studio@example.com" }
+    },
+    "variants": { "layout": "pinned", "tone": "card" },
+    "after": [
+      {
+        "component": "intro.page",
+        "props": { "eyebrow": "Next section", "heading": "Where we work", "lead": "" },
+        "variants": { "tone": "default" }
+      }
+    ]
+  },
+  "rtl-letter": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "الاستوديو",
+      "heading": "طريقتنا في العمل",
+      "body": [
+        {
+          "type": "p",
+          "spans": [ { "text": "نحافظ على فريق صغير عن قصد، حتى يكون المصمم الذي تلتقيه في الزيارة الأولى هو من يتابع مشروعك حتى التسليم." } ]
+        },
+        { "type": "h3", "spans": [ { "text": "ما يمكنك توقعه" } ] },
+        {
+          "type": "ul",
+          "items": [
+            [ { "text": "زيارة أولى مدتها ساعتان برسوم ثابتة" } ],
+            [ { "text": "رسومات نهائية خلال ستة إلى عشرة أسابيع" } ],
+            [ { "text": "تحديث مكتوب كل أسبوع" } ]
+          ]
+        },
+        {
+          "type": "p",
+          "spans": [
+            { "text": "اتصل بنا على " },
+            { "text": "+1 555 0134", "link": { "type": "tel", "target": "+15550134" } },
+            { "text": " لحجز زيارتك." }
+          ]
+        }
+      ],
+      "opening": "مرحبًا،",
+      "signature": "فريق العمل",
+      "actionLabel": "تواصل معنا",
+      "actionLink": { "type": "url", "target": "https://example.com/contact" }
+    },
+    "variants": { "layout": "letter" }
+  },
+  "postcard": {
+    "props": {
+      "eyebrow": "A note from the founder",
+      "heading": "Why we started the studio",
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "I spent twelve years designing hotel interiors before I realised the rooms I cared about most were the ordinary ones: a kitchen where a family eats, a bedroom someone has to sleep in after a long shift."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "spans": [
+            { "text": "The studio started in 2011 with one rule. " },
+            { "text": "Every room should work before it looks good.", "strong": true },
+            { "text": " We still measure, listen and test layouts long before anyone talks about colour." }
+          ]
+        },
+        { "type": "h3", "spans": [ { "text": "What has not changed" } ] },
+        {
+          "type": "ol",
+          "items": [
+            [ { "text": "You meet the designer who will do the work." } ],
+            [ { "text": "Fees are fixed and agreed before we start." } ],
+            [ { "text": "We tell you when something is not worth the money." } ]
+          ]
+        },
+        { "type": "p", "spans": [ { "text": "Thank you for considering us. I hope we get to walk around your home together." } ] }
+      ],
+      "opening": "Dear reader,",
+      "signature": "Sofia and Hannah",
+      "actionLabel": "Reply to this letter",
+      "actionLink": { "type": "email", "target": "studio@example.com" }
+    },
+    "variants": { "layout": "reading", "tone": "inverse" }
+  },
+  "long-words": {
+    "props": {
+      "signature": "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "opening": "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+      "actionLabel": "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ",
+      "actionLink": { "type": "url", "target": "https://example.com/contact" },
+      "heading": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+    },
+    "variants": { "layout": "letter" }
+  },
+  "long-signature": {
+    "props": {
+      "signature": "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "opening": "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+      "actionLabel": "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ",
+      "actionLink": { "type": "url", "target": "https://example.com/contact" },
+      "heading": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+    },
+    "variants": { "layout": "pinned" },
+    "after": [
+      {
+        "component": "intro.page",
+        "props": { "eyebrow": "Next section", "heading": "Where we work", "lead": "" },
+        "variants": { "tone": "default" }
+      }
+    ]
+  },
+  "no-intro": {
+    "props": { "heading": "", "eyebrow": "", "body": [], "signature": "Hannah and Sofia" },
+    "variants": { "layout": "reading" }
+  },
+  "balanced": {
+    "props": {
+      "eyebrow": "Last updated March 2026",
+      "heading": "How we handle your details",
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "We only keep the details we need to answer your enquiry and, if you become a client, to run your project. We never sell them or pass them to anyone for marketing."
+            }
+          ]
+        },
+        { "type": "h3", "spans": [ { "text": "What we keep" } ] },
+        {
+          "type": "ul",
+          "items": [
+            [ { "text": "Your name, email address and phone number" } ],
+            [ { "text": "Your address, once we arrange a site visit" } ],
+            [ { "text": "Drawings, photographs and notes from your project" } ]
+          ]
+        },
+        { "type": "h3", "spans": [ { "text": "How long we keep it" } ] },
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Enquiries that do not become projects are deleted after twelve months. Project records are kept for six years, as our insurers require."
+            }
+          ]
+        },
+        { "type": "h3", "spans": [ { "text": "Asking us to delete it" } ] },
+        {
+          "type": "p",
+          "spans": [
+            { "text": "Write to " },
+            { "text": "privacy@example.com", "link": { "type": "email", "target": "privacy@example.com" } },
+            { "text": " and we will delete everything we hold within thirty days, or tell you why we must keep part of it." }
+          ]
+        }
+      ],
+      "opening": "Here is what you can expect when you contact us."
+    },
+    "variants": { "layout": "pinned" },
+    "overrides": { "container": { "base": { "var:headingShare": 6 } } }
   }
 }
