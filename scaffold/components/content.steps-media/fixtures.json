@@ -99,5 +99,17 @@
 			"lead": "",
 			"steps": []
 		}
+	},
+	"inline": {
+		"props": { "numbered": true, "startStep": 2 },
+		"variants": { "layout": "inline" }
+	},
+	"expanded": {
+		"props": { "imageShape": "wide" },
+		"variants": { "layout": "expanded" }
+	},
+	"steady": {
+		"props": { "stickyPicture": false, "imageShape": "original" },
+		"variants": { "layout": "media-first" }
 	}
 }

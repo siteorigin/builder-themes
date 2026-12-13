@@ -125,11 +125,12 @@ export const FOUNDATION_EXAMPLES: AiExample[] = [
     id: 'steps-media-process',
     componentId: 'content.steps-media',
     keywords: ['process', 'steps', 'how', 'works', 'stages', 'tour', 'journey', 'approach'],
-    description: 'How it works: steps whose buttons each show their own picture',
+    description: 'A numbered garden project with an optional photograph at each stage',
     props: {
       eyebrow: 'How it works',
       heading: 'Three steps to a finished garden',
-      lead: 'Choose a step to see what happens and what it looks like.',
+      lead: 'Start with a site visit, then review the plan before planting begins.',
+      numbered: true,
       steps: [
         { title: 'Survey and ideas', description: 'We visit, measure and talk through how you want to use the space.', image: NO_IMAGE },
         { title: 'Design and quote', description: 'A drawn plan, planting list and fixed quote, revised until it is right.', image: NO_IMAGE },

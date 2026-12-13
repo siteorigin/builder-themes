@@ -184,6 +184,7 @@ export const BUSINESS_KIT: SiteKit = siteKit(
           eyebrow: 'A walk through the house',
           heading: 'One choice leads to another',
           lead: 'We trace a day in the life of your home, room by room.',
+          numbered: true,
           steps: [
             { title: 'Breakfast at the counter', image: sampleImage('kitchen'), description: 'The first person up needs a light over the counter. From the hall we check how far it shines.' },
             { title: 'A chair in the hall', image: sampleImage('reading'), description: 'Moving the books out of the bedroom makes a quiet spot by the window. We try an armchair there, clear of the kitchen door.' },
