@@ -399,9 +399,10 @@ export const BROADSHEET_EXAMPLES: AiExample[] = [
     componentId: 'media.gallery',
     keywords: ['gallery', 'portfolio', 'work', 'photos', 'images', 'projects', 'pictures'],
     description: 'A set of pictures with captions; a picture can open full size (action "image") or lead to its page (action "link")',
+    variants: { layout: 'pairs' },
     props: {
-      heading: 'Two buildings, before and after',
-      lead: 'Each picture opens full size.',
+      heading: 'Two buildings under repair',
+      lead: 'Open the chapel photograph or follow the terrace to the full project.',
       images: [
         { image: NO_IMAGE, caption: 'Mill Street chapel, the roof trusses', action: 'image' },
         { image: NO_IMAGE, caption: 'A terrace on Quarry Lane, the back extension', action: 'link', link: '/projects/' }

@@ -171,6 +171,20 @@ export const BROADSHEET_PATTERNS: Pattern[] = [
   pattern({ id: 'closing-notice', name: 'Closing notice', description: 'A subscription notice on the soft ground, to end a page.', category: 'conversion', tags: ['cta', 'subscribe', 'notice', 'closing'] }, (b) => [b.place('cta.banner', subscribe, muted)]),
 
   // Pictures.
+  pattern({ id: 'contact-sheet', name: 'Contact sheet', description: 'Six uncut photographs on square mats, with captions and a credit under each. Open any picture to browse the set.', category: 'media', tags: ['pictures', 'photographs', 'photography', 'prints', 'gallery'] }, (b) => [
+    b.place('media.gallery', {
+      heading: 'Orchard Street, after midnight',
+      lead: 'Eleven nights of work on the bridge, photographed from the footway by Mara Lindqvist.',
+      images: [
+        'The first night, before the deck comes up.',
+        'Marking the old boards in chalk.',
+        'The midnight bus at the east barrier.',
+        'Tea in the hut under the west pier.',
+        'The last rivet on the last night.',
+        'The first crossing on the new deck.'
+      ].map((caption) => ({ image: { assetId: null, alt: '' }, caption, credit: 'Mara Lindqvist', action: 'image' }))
+    }, { variant: { layout: 'grid' } })
+  ]),
   pattern({ id: 'photo-essay', name: 'Photo essay', description: 'Pictures with their captions, then the essay that goes with them.', category: 'media', tags: ['gallery', 'photo essay', 'pictures'] }, (b) => [
     b.place('media.gallery', { eyebrow: '' }),
     b.place('content.text', { eyebrow: '', heading: '' })
