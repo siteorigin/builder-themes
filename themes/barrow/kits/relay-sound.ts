@@ -222,6 +222,18 @@ function listing(b: ContentBuilder, category?: typeof categories[number]): strin
       heading: '', lead: '', source: category ? 'collection' : 'manual', pageSize: 12, showBadge: true, quickAdd: true,
       unavailableMessage: 'The online shop is unavailable right now.'
     }, { variant: { layout: 'three-columns' }, slots: { filters: [b.place('shop.collection-filters')] } }),
+    ...(category?.handle === 'headphones' ? [
+      b.place('features.bento', {
+        eyebrow: 'Monitor',
+        heading: 'On the train and in the bag',
+        lead: '',
+        items: [
+          { title: 'Around the ear', description: 'The oval cups surround the ear. The orange lead unplugs at both ends when it’s time to pack.', image: image('commute'), linkLabel: 'Try the Monitor', link: productRoute('monitor') },
+          { title: 'Fresh pads', description: 'The same oval opening in a fresh pair of velour pads.', image: image('pads'), linkLabel: 'Monitor ear pads', link: productRoute('monitor-pads') },
+          { title: 'A pocket for the lead', description: 'The metal plugs stay clear of the cups.', image: image('case'), linkLabel: 'Travel case', link: productRoute('travel-case') }
+        ]
+      }, { variant: { tone: 'muted', shape: 'square' } })
+    ] : []),
     ask(b)
   ];
 }

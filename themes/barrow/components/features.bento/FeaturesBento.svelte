@@ -1,26 +1,18 @@
 <script>
-	/**
-	 * Feature grid: one featured card with a large picture, two cells wide and from desktop two rows tall, among
-	 * smaller cards that each may carry a picture of their own. The featured card can sit at either end of the row.
-	 */
+	/** The first visible item leads. Promote a story by reordering the list. */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
 		eyebrow = '',
-		heading = 'A heading for this section',
+		heading = 'From the oak board',
 		headingLevel = 'h2',
-		lead = 'A sentence or two that introduces this section and says who it is for.',
-		featured = {
-			title: 'One designer, start to finish',
-			description:
-				'The designer who walks your rooms on the first visit draws the plans, chooses the finishes with you and is there on handover day.',
-			image: { src: null, alt: 'A designer laying fabric and tile samples out on a table' },
-			linkLabel: '',
-			link: null
-		},
+		lead = 'One length of oak, two pieces for the house.',
 		items = [],
+		wholeCard = true,
+		variant_finish = 'shelf',
+		variant_shape = 'wide',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
@@ -33,9 +25,13 @@
 		class: className = ''
 	} = $props();
 
-	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	/** Each card's title sits one level below the section's heading (Heading 6 at most), so the page's outline skips none. */
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	const linked = (item) => has(item.linkLabel) && has(item.link);
+	const copy = (item) => has(item.title) || has(item.description) || linked(item);
+	const visible = (item) => has(item.image) || copy(item);
+	const entries = $derived(items.filter(visible));
+	const count = $derived(entries.length);
+	const level = $derived(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2));
+	const itemHeading = $derived('h' + (has(heading) ? Math.min(level + 1, 6) : level));
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
@@ -44,60 +40,76 @@
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
 <section
-	class={['bento', 'so-section', `bento--tone-${variant_tone}`, `bento--layout-${variant_layout}`, so_o?.root, className]}
+	class={[
+		'bento', 'so-section', `bento--tone-${variant_tone}`, `bento--layout-${variant_layout}`,
+		`bento--finish-${variant_finish}`, `bento--shape-${variant_shape}`, so_o?.root, className
+	]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['bento__inner', so_o?.container]}>
-		{#if hasIntro}
+		{#if has(heading) || has(eyebrow) || has(lead)}
 			<div class={['bento__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="bento__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p class={['bento__eyebrow', so_o?.eyebrow]} data-so-text={so_text?.('eyebrow')}>{eyebrow}</p>{/if}
 				{#if has(heading)}
-					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['bento__heading', so_o?.heading]}>{heading}</svelte:element>
+					<svelte:element this={headingLevel} class={['bento__heading', so_o?.heading]} data-so-text={so_text?.('heading')}>{heading}</svelte:element>
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['bento__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if has(lead)}<p class={['bento__lead', so_o?.lead]} data-so-text={so_text?.('lead')}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<ul class={['bento__grid', so_o?.grid]}>
-			<li class={['bento__featured', !has(featured?.image) && 'bento__featured--no-picture', so_o?.featured]}>
-				<div class={['bento__body', so_o?.featuredBody]}>
-					<svelte:element this={itemHeading} class="bento__title">{featured?.title}</svelte:element>
-					{#if has(featured?.description)}<p class="bento__text bento__text--featured">{@render prose(featured.description)}</p>{/if}
-					{#if has(featured?.linkLabel)}
-						<SoLink link={featured.link} appearance="text" class="bento__link">{featured.linkLabel}</SoLink>
+		{#if count}
+			<ul class={['bento__grid', count > 2 && count !== 4 && 'bento__grid--stack', count === 2 && 'bento__grid--pair', so_o?.grid]}>
+				{#each items as item (item.id)}
+					{#if visible(item)}
+						{@const leadItem = item === entries[0]}
+						{@const tail = count - entries.indexOf(item)}
+						<li
+							class={[
+								'bento__card', leadItem && 'bento__featured', linked(item) && wholeCard && 'bento__card--linked',
+								(count === 7 && tail <= 4 || (count === 5 || count === 8) && tail <= 2) && 'bento__card--half',
+								leadItem ? so_o?.featured : so_o?.card, leadItem ? so_oi?.[item.id]?.featured : so_oi?.[item.id]?.card
+							]}
+						>
+							{#if has(item.image)}
+								<div class="bento__frame">
+									<SoImage
+										image={item.image} eager={so_eager}
+										sizes={leadItem ? 'auto, (min-width: 900px) 67vw, 100vw' : 'auto, (min-width: 900px) 36vw, (min-width: 580px) 50vw, 100vw'}
+										class={[
+											'bento__picture', leadItem ? so_o?.featuredImage : so_o?.cardImage,
+											leadItem ? so_oi?.[item.id]?.featuredImage : so_oi?.[item.id]?.cardImage
+										]}
+									/>
+								</div>
+							{/if}
+							{#if copy(item)}
+								<div class={['bento__body', leadItem ? so_o?.featuredBody : so_o?.cardBody, leadItem ? so_oi?.[item.id]?.featuredBody : so_oi?.[item.id]?.cardBody]}>
+									{#if has(item.title)}
+										<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['bento__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>
+									{/if}
+									{#if has(item.description)}
+										<p data-so-text={so_text?.('items.description', item.id)} class={['bento__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>
+									{/if}
+									{#if linked(item)}
+										<SoLink link={item.link} appearance="text" data-so-text={so_text?.('items.linkLabel', item.id)} class={['bento__link', so_o?.action, so_oi?.[item.id]?.action]}>{item.linkLabel}</SoLink>
+									{/if}
+								</div>
+							{/if}
+						</li>
 					{/if}
-				</div>
-				<SoImage image={featured?.image} eager={so_eager} sizes="(min-width: 1280px) 793px, (min-width: 1024px) 62vw, 100vw" class={['bento__featured-image', so_o?.featuredImage]} />
-			</li>
-			{#each items as item (item.id)}
-				<li class={['bento__card', so_o?.card, so_oi?.[item.id]?.card]}>
-					<div class={['bento__body', so_o?.cardBody, so_oi?.[item.id]?.cardBody]}>
-						<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['bento__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>
-						{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class="bento__text">{@render prose(item.description)}</p>{/if}
-						{#if has(item.linkLabel)}
-							<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="bento__link">{item.linkLabel}</SoLink>
-						{/if}
-					</div>
-					{#if has(item.image)}
-						<SoImage
-							image={item.image}
-							sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
-							class={['bento__card-image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]}
-						/>
-					{/if}
-				</li>
-			{/each}
-		</ul>
+				{/each}
+			</ul>
+		{/if}
 	</div>
 </section>
 
 <style>
 	.bento {
+		overflow-wrap: anywhere;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
-		background: var(--so-color-background);
-		color: var(--so-color-text);
-		/* A minimum height set on the section leaves room; the content sits in the middle of it. */
 		align-content: center;
+		color: var(--so-color-text);
+		background: var(--so-color-background);
 	}
 	.bento:where(.bento--tone-muted) {
 		background: var(--so-color-surface-alt);
@@ -106,21 +118,22 @@
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
-
+	:global(:where(html:not([data-so-editing]))) .bento:where(:not(:has(.bento__inner > *))) {
+		display: none;
+	}
 	.bento__inner {
-		display: flex;
-		flex-direction: column;
-		gap: var(--so-space-2xl);
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-xl);
 		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
+		container: window-grid / inline-size;
 	}
-
 	.bento__intro {
-		display: flex;
-		flex-direction: column;
+		display: grid;
 		gap: var(--so-space-xs);
-		max-width: 760px;
+		max-width: 48rem;
 	}
 	.bento__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
@@ -143,8 +156,6 @@
 		text-transform: var(--so-text-h2-transform, none);
 	}
 	.bento__lead {
-		margin-block-start: var(--so-space-xs);
-		max-width: 620px;
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -155,39 +166,51 @@
 	}
 	:where(.bento--tone-inverse) .bento__lead {
 		color: var(--so-color-on-inverse);
-		opacity: 0.78;
+		opacity: 0.84;
 	}
 
 	.bento__grid {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
-		gap: var(--so-space-md);
+		gap: var(--so-space-xl) var(--so-space-md);
 	}
-	.bento__featured,
 	.bento__card {
 		display: flex;
 		flex-direction: column;
 		min-width: 0;
-		overflow: hidden;
-		border: var(--so-border-default);
+	}
+	:where(.bento--finish-panel) .bento__card {
+		border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
 		background: var(--so-color-surface);
 	}
-	.bento__featured {
-		border-radius: var(--so-radius-lg);
+	:where(.bento--finish-panel.bento--tone-inverse) .bento__card {
+		background: var(--so-color-inverse);
 	}
-	.bento__card {
-		border-radius: var(--so-radius-md);
+	:where(.bento--finish-shelf) .bento__card:where(:not(:has(.bento__frame))) {
+		border-block-start: 1px solid color-mix(in srgb, currentColor 26%, transparent);
 	}
-	/* On a dark ground the cards are a faint wash of the text colour, not white panels. */
-	:where(.bento--tone-inverse) .bento__featured,
-	:where(.bento--tone-inverse) .bento__card {
-		border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
-		background: color-mix(in srgb, currentColor 6%, transparent);
+	.bento__frame {
+		overflow: hidden;
 	}
-
+	:where(.bento__frame) :global(.bento__picture) {
+		width: 100%;
+		aspect-ratio: 3 / 2;
+		object-fit: cover;
+	}
+	:where(.bento--shape-square .bento__card:not(.bento__featured)) :global(.bento__picture) {
+		aspect-ratio: 1;
+	}
+	:where(.bento--shape-portrait .bento__card:not(.bento__featured)) :global(.bento__picture) {
+		aspect-ratio: 4 / 5;
+	}
 	.bento__body {
 		display: flex;
 		flex-direction: column;
+		align-items: start;
+		row-gap: var(--so-space-xs);
+		padding-block-start: var(--so-space-md);
+	}
+	:where(.bento--finish-panel) .bento__body {
 		padding: var(--so-space-lg);
 	}
 	.bento__title {
@@ -198,87 +221,108 @@
 		letter-spacing: var(--so-text-h3-tracking);
 		text-transform: var(--so-text-h3-transform, none);
 	}
-	.bento__text {
-		margin-block-start: var(--so-space-xs);
-		max-width: 30em;
-		color: var(--so-color-muted);
+	:where(.bento__featured) .bento__title {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
 	}
-	.bento__text:where(.bento__text--featured) {
-		max-width: 32em;
+	.bento__text {
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+		text-transform: var(--so-text-body-transform, none);
+		max-width: 36rem;
+		color: var(--so-color-muted);
 	}
 	:where(.bento--tone-inverse) .bento__text {
 		color: var(--so-color-on-inverse);
-		opacity: 0.78;
+		opacity: 0.84;
 	}
-	:where(.bento__body) :global(.bento__link) {
-		justify-content: start;
-		width: fit-content;
-		min-height: 44px;
-		margin-block-start: var(--so-space-xs);
-		text-align: start;
+	:where(.bento--tone-inverse) :global(.bento__link) {
+		color: var(--so-color-on-inverse);
+	}
+	.bento__card--linked {
+		position: relative;
+		isolation: isolate;
+	}
+	:global(:where(html:not([data-so-editing]))) :where(.bento__card--linked) :global(.bento__link)::before {
+		content: '';
+		position: absolute;
+		z-index: 1;
+		inset: 0;
+	}
+	:where(.bento__card--linked) :global(.bento__link:where(:focus-visible)) {
+		outline: none;
+	}
+	.bento__card--linked:where(:has(:focus-visible)) {
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
+		outline-offset: 2px;
+	}
+	@media (hover: hover) {
+		:where(.bento__card--linked:hover) .bento__title {
+			text-decoration: underline;
+			text-underline-offset: 0.2em;
+			text-decoration-thickness: 1px;
+		}
 	}
 
-	:where(.bento__featured) :global(.bento__featured-image) {
-		width: 100%;
-		aspect-ratio: 4 / 3;
-		object-fit: cover;
-	}
-	/* A card's picture sits at its foot, however short its text. */
-	:where(.bento__card) :global(.bento__card-image) {
-		width: 100%;
-		aspect-ratio: 16 / 9;
-		margin-block-start: auto;
-		object-fit: cover;
-	}
-
-	@media (min-width: 768px) {
+	@container window-grid (36rem <= width < 54rem) {
 		.bento__grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
-		.bento__featured {
-			grid-column: span 2 / span 2;
+		.bento__featured,
+		.bento__card:where(:nth-child(even):last-child) {
+			grid-column: 1 / -1;
 		}
-		.bento__body {
-			padding: var(--so-space-xl);
-		}
-		:where(.bento__featured) :global(.bento__featured-image) {
+		:where(.bento__featured) :global(.bento__picture) {
 			aspect-ratio: 16 / 9;
 		}
 	}
-
-	/* From desktop the featured card is two rows tall, its picture filling what its text leaves. */
-	@media (min-width: 1024px) {
+	/* Six tracks give a wide lead and a stack of two, then full rows of pairs or threes for any list length. */
+	@container window-grid (min-width: 54rem) {
+		:where(.bento__grid--stack) .bento__featured:where(:not(:has(.bento__frame))) {
+			justify-content: center;
+		}
 		.bento__grid {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
+			grid-template-columns: repeat(6, minmax(0, 1fr));
+		}
+		.bento__card {
+			grid-column: span 2;
+		}
+		.bento__card--half {
+			grid-column: span 3;
 		}
 		.bento__featured {
-			grid-row: span 2 / span 2;
+			grid-column: 1 / -1;
+			grid-row: 1;
 		}
-		:where(.bento--layout-featured-end) .bento__featured {
-			grid-column: 2 / span 2;
+		:where(.bento__featured) :global(.bento__picture) {
+			aspect-ratio: 5 / 2;
+		}
+		:where(.bento__grid--stack, .bento__grid--pair) .bento__featured {
+			grid-column: 1 / span 4;
+		}
+		:where(.bento--layout-featured-end :is(.bento__grid--stack, .bento__grid--pair)) .bento__featured {
+			grid-column: 3 / -1;
+		}
+		:where(.bento__grid--stack) .bento__featured {
 			grid-row: 1 / span 2;
 		}
-		.bento__lead {
-			margin-block-start: var(--so-space-md);
+		:where(:is(.bento__grid--stack, .bento__grid--pair) .bento__featured) .bento__frame {
+			position: relative;
+			flex: 1;
+			min-height: 15rem;
 		}
-		:where(.bento__featured) :global(.bento__featured-image) {
-			flex: 1 1 0;
-			min-height: 280px;
+		:where(:is(.bento__grid--stack, .bento__grid--pair) .bento__featured) :global(.bento__picture) {
+			position: absolute;
+			inset: 0;
+			height: 100%;
 			aspect-ratio: auto;
-		}
-	}
-
-	/* On the published site a featured card with no picture is its words alone, one row tall from desktop, rather than
-	   an empty picture; in the editor the picture stays, to take one. A smaller card has a picture only when given one. */
-	:global(:where(html:not([data-so-editing]))) :where(.bento__featured--no-picture) :global(.bento__featured-image) {
-		display: none;
-	}
-	@media (min-width: 1024px) {
-		:global(:where(html:not([data-so-editing]))) .bento__featured:where(.bento__featured--no-picture) {
-			grid-row: auto;
-		}
-		:global(:where(html:not([data-so-editing]))) :where(.bento--layout-featured-end) .bento__featured:where(.bento__featured--no-picture) {
-			grid-row: 1;
 		}
 	}
 </style>
