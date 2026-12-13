@@ -103,7 +103,7 @@
 			</div>
 		{/if}
 		{#if has(items)}
-			<ul role="list" class={['routes__list', `routes__list--count-${count}`, threes && 'routes__list--threes', balanced, so_o?.list]}>
+			<ul role="list" class={['routes__list', `routes__list--count-${count}`, threes && 'routes__list--threes', balanced, so_o?.list, variant_layout === 'things' && so_o?.thingsList]}>
 				{#each items as item (item.id)}
 					<li class={['routes__item', has(item.link) && 'routes__item--linked', has(item.link) && has(item.linkLabel) && 'routes__item--labelled']}>
 						<SoLink card="div" link={item.link} class={['routes__route', so_o?.route, so_oi?.[item.id]?.route]}>

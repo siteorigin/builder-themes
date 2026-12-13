@@ -447,6 +447,7 @@
 			"nodeId": "picture",
 			"label": "Picture",
 			"styleControls": [
+				"aspectRatio",
 				"minHeight",
 				"radius"
 			],

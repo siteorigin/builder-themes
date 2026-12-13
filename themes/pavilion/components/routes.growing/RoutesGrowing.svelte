@@ -195,6 +195,7 @@
 		padding-block-end: var(--so-space-md);
 	}
 	.growing__frame {
+		position: relative;
 		grid-column: 1 / -1;
 		grid-row: 3;
 		width: 100%;
@@ -204,7 +205,8 @@
 		border-radius: var(--so-radius-md);
 	}
 	:where(.growing__frame) :global(.growing__picture) {
-		display: block;
+		position: absolute;
+		inset: 0;
 		width: 100%;
 		height: 100%;
 		object-fit: cover;

@@ -443,6 +443,14 @@
 			],
 			"list": "steps"
 		},
+		"drawing": {
+			"nodeId": "drawing",
+			"label": "Drawing",
+			"styleControls": [
+				"width"
+			],
+			"list": "steps"
+		},
 		"marker": {
 			"nodeId": "marker",
 			"label": "Marker",

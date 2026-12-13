@@ -57,82 +57,80 @@
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
 {#snippet scene(drawing)}
-	<svg class="steps__drawing" viewBox="0 0 320 200" fill="none" aria-hidden="true">
-		{#if drawing === 'letter'}
-			<path class="steps__card" d="M74 22h172v110H74z" />
-			<path class="steps__pen" d="M98 50h92M98 72h124M98 94h70" />
-			<path class="steps__fill" d="M52 92l108 62 108-62v108H52z" />
-			<path class="steps__pen" d="M52 200l84-60M268 200l-84-60" />
-		{:else if drawing === 'talk'}
-			<path class="steps__fill" d="M34 44q0-10 10-10h14q10 0 10 10v84h42q10 0 10 10v16H34z" />
-			<path class="steps__pen" d="M42 154v46M112 154v46" />
-			<path class="steps__tint" d="M286 44q0-10-10-10h-14q-10 0-10 10v84h-42q-10 0-10 10v16h86z" />
-			<path class="steps__pen" d="M278 154v46M208 154v46" />
-			<path class="steps__pen" d="M136 126h48M160 126v74M146 200h28" />
-			<path class="steps__card" d="M147 100h22v12q0 14-11 14t-11-14z" />
-			<path class="steps__pen" d="M154 88q-6-8 0-16M165 88q-6-8 0-16" />
-		{:else if drawing === 'plan'}
-			<path class="steps__fill" d="M70 24h156v176H70z" />
-			<path class="steps__card" d="M84 42h128v158H84z" />
-			<path class="steps__solid" d="M122 14h52v24h-52z" />
-			<path class="steps__pen" d="M98 74l8 8 14-18M98 112l8 8 14-18M134 76h60M134 114h44M134 152h54" />
-			<path class="steps__pen" d="M98 142h20v20H98z" />
-			<path class="steps__tint" d="M262 60l20 6-34 112-16 22-4-28z" />
-		{:else if drawing === 'lesson'}
-			<path class="steps__tint" d="M52 178h216v22H52z" />
-			<path class="steps__fill" d="M66 154h190v24H66z" />
-			<path class="steps__card" d="M160 52q-46-26-104-8v102q58-18 104 8z" />
-			<path class="steps__card" d="M160 52q46-26 104-8v102q-58-18-104 8z" />
-			<path class="steps__pen" d="M78 70q30-8 60 2M78 92q30-8 60 2M78 114q22-6 40-2" />
-			<path class="steps__mark" d="M184 92l18 22 40-54" />
-		{:else if drawing === 'days'}
-			<path class="steps__fill" d="M40 44h112v156H40z" />
-			<path class="steps__solid" d="M40 44h112v34H40z" />
-			<path class="steps__pen" d="M70 30v26M122 30v26" />
-			<path class="steps__card" d="M170 44h112v156H170z" />
-			<path class="steps__solid" d="M170 44h112v34H170z" />
-			<path class="steps__pen" d="M200 30v26M252 30v26M204 138h44" />
-			<path class="steps__pen steps__pen--fill" d="M68 138l20 22 36-46" />
-		{:else if drawing === 'ticket'}
-			<path class="steps__solid" d="M62 36q0-10 10-10h176q10 0 10 10v142H62z" />
-			<path class="steps__card" d="M76 40h168v124H76z" />
-			<path class="steps__fill" d="M94 66h132v24a12 12 0 0 0 0 24v24H94v-24a12 12 0 0 0 0-24z" />
-			<path class="steps__pen steps__pen--fill" d="M190 72v8M190 88v8M190 106v8M190 122v8M112 92h56M112 112h36" />
-			<path class="steps__tint" d="M36 178h248l-12 22H48z" />
-		{:else if drawing === 'desk'}
-			<path class="steps__fill" d="M34 118h252v82H34z" />
-			<path class="steps__tint" d="M22 102h276v18H22z" />
-			<path class="steps__solid" d="M92 102a26 26 0 0 1 52 0z" />
-			<path class="steps__pen" d="M118 76v-10M108 64h20" />
-			<path class="steps__card" d="M186 20h76v60h-76z" />
-			<path class="steps__pen" d="M224 80v22M204 50l14 14 26-28" />
-			<path class="steps__pen steps__pen--fill" d="M62 144h196v34H62z" />
-		{:else if drawing === 'cans'}
-			<path class="steps__pen steps__pen--thick" d="M92 94q50-74 88 2" />
-			<path class="steps__fill" d="M82 92h106l10 108H72z" />
-			<path class="steps__fill" d="M78 152L26 88l12-10 44 42z" />
-			<path class="steps__solid" d="M14 88l28-22 6 8-28 22z" />
-			<path class="steps__pen steps__pen--thick" d="M234 140q24-38 48 0" />
-			<path class="steps__tint" d="M226 138h62l6 62h-74z" />
-			<path class="steps__tint" d="M224 174l-22-34 8-6 18 22z" />
-		{:else if drawing === 'door'}
-			<path class="steps__solid" d="M92 14h136v186H92z" />
-			<path class="steps__card" d="M106 28h108v172H106z" />
-			<path class="steps__fill" d="M214 28l58 18v154h-58z" />
-			<path class="steps__pen steps__pen--fill" d="M260 124v14" />
-			<path class="steps__pen" d="M124 200q36-30 72 0" />
-			<path class="steps__tint" d="M40 160h34l-5 40H45zM57 160q-30-20-22-48 22 12 22 48 0-40 24-52 6 30-24 52z" />
-		{:else if drawing === 'tea'}
-			<path class="steps__pen steps__pen--thick" d="M62 108q-38 4-30 34 8 24 38 22" />
-			<path class="steps__fill" d="M62 96h106q10 0 10 12v46q0 46-40 46H92q-40 0-40-46v-46q0-12 10-12z" />
-			<path class="steps__fill" d="M176 132q24-4 28-38l18 4q-6 60-46 66z" />
-			<path class="steps__solid" d="M74 96q0-20 41-20t41 20z" />
-			<path class="steps__solid" d="M106 64h18v14h-18z" />
-			<path class="steps__pen steps__pen--thick" d="M282 156q22 0 18 18-4 12-22 10" />
-			<path class="steps__tint" d="M226 146h58v26q0 28-29 28t-29-28z" />
-			<path class="steps__pen" d="M246 132q-8-10 0-20M264 132q-8-10 0-20" />
-		{/if}
-	</svg>
+	{#if drawing === 'letter'}
+		<path class="steps__card" d="M74 22h172v110H74z" />
+		<path class="steps__pen" d="M98 50h92M98 72h124M98 94h70" />
+		<path class="steps__fill" d="M52 92l108 62 108-62v108H52z" />
+		<path class="steps__pen" d="M52 200l84-60M268 200l-84-60" />
+	{:else if drawing === 'talk'}
+		<path class="steps__fill" d="M34 44q0-10 10-10h14q10 0 10 10v84h42q10 0 10 10v16H34z" />
+		<path class="steps__pen" d="M42 154v46M112 154v46" />
+		<path class="steps__tint" d="M286 44q0-10-10-10h-14q-10 0-10 10v84h-42q-10 0-10 10v16h86z" />
+		<path class="steps__pen" d="M278 154v46M208 154v46" />
+		<path class="steps__pen" d="M136 126h48M160 126v74M146 200h28" />
+		<path class="steps__card" d="M147 100h22v12q0 14-11 14t-11-14z" />
+		<path class="steps__pen" d="M154 88q-6-8 0-16M165 88q-6-8 0-16" />
+	{:else if drawing === 'plan'}
+		<path class="steps__fill" d="M70 24h156v176H70z" />
+		<path class="steps__card" d="M84 42h128v158H84z" />
+		<path class="steps__solid" d="M122 14h52v24h-52z" />
+		<path class="steps__pen" d="M98 74l8 8 14-18M98 112l8 8 14-18M134 76h60M134 114h44M134 152h54" />
+		<path class="steps__pen" d="M98 142h20v20H98z" />
+		<path class="steps__tint" d="M262 60l20 6-34 112-16 22-4-28z" />
+	{:else if drawing === 'lesson'}
+		<path class="steps__tint" d="M52 178h216v22H52z" />
+		<path class="steps__fill" d="M66 154h190v24H66z" />
+		<path class="steps__card" d="M160 52q-46-26-104-8v102q58-18 104 8z" />
+		<path class="steps__card" d="M160 52q46-26 104-8v102q-58-18-104 8z" />
+		<path class="steps__pen" d="M78 70q30-8 60 2M78 92q30-8 60 2M78 114q22-6 40-2" />
+		<path class="steps__mark" d="M184 92l18 22 40-54" />
+	{:else if drawing === 'days'}
+		<path class="steps__fill" d="M40 44h112v156H40z" />
+		<path class="steps__solid" d="M40 44h112v34H40z" />
+		<path class="steps__pen" d="M70 30v26M122 30v26" />
+		<path class="steps__card" d="M170 44h112v156H170z" />
+		<path class="steps__solid" d="M170 44h112v34H170z" />
+		<path class="steps__pen" d="M200 30v26M252 30v26M204 138h44" />
+		<path class="steps__pen steps__pen--fill" d="M68 138l20 22 36-46" />
+	{:else if drawing === 'ticket'}
+		<path class="steps__solid" d="M62 36q0-10 10-10h176q10 0 10 10v142H62z" />
+		<path class="steps__card" d="M76 40h168v124H76z" />
+		<path class="steps__fill" d="M94 66h132v24a12 12 0 0 0 0 24v24H94v-24a12 12 0 0 0 0-24z" />
+		<path class="steps__pen steps__pen--fill" d="M190 72v8M190 88v8M190 106v8M190 122v8M112 92h56M112 112h36" />
+		<path class="steps__tint" d="M36 178h248l-12 22H48z" />
+	{:else if drawing === 'desk'}
+		<path class="steps__fill" d="M34 118h252v82H34z" />
+		<path class="steps__tint" d="M22 102h276v18H22z" />
+		<path class="steps__solid" d="M92 102a26 26 0 0 1 52 0z" />
+		<path class="steps__pen" d="M118 76v-10M108 64h20" />
+		<path class="steps__card" d="M186 20h76v60h-76z" />
+		<path class="steps__pen" d="M224 80v22M204 50l14 14 26-28" />
+		<path class="steps__pen steps__pen--fill" d="M62 144h196v34H62z" />
+	{:else if drawing === 'cans'}
+		<path class="steps__pen steps__pen--thick" d="M92 94q50-74 88 2" />
+		<path class="steps__fill" d="M82 92h106l10 108H72z" />
+		<path class="steps__fill" d="M78 152L26 88l12-10 44 42z" />
+		<path class="steps__solid" d="M14 88l28-22 6 8-28 22z" />
+		<path class="steps__pen steps__pen--thick" d="M234 140q24-38 48 0" />
+		<path class="steps__tint" d="M226 138h62l6 62h-74z" />
+		<path class="steps__tint" d="M224 174l-22-34 8-6 18 22z" />
+	{:else if drawing === 'door'}
+		<path class="steps__solid" d="M92 14h136v186H92z" />
+		<path class="steps__card" d="M106 28h108v172H106z" />
+		<path class="steps__fill" d="M214 28l58 18v154h-58z" />
+		<path class="steps__pen steps__pen--fill" d="M260 124v14" />
+		<path class="steps__pen" d="M124 200q36-30 72 0" />
+		<path class="steps__tint" d="M40 160h34l-5 40H45zM57 160q-30-20-22-48 22 12 22 48 0-40 24-52 6 30-24 52z" />
+	{:else if drawing === 'tea'}
+		<path class="steps__pen steps__pen--thick" d="M62 108q-38 4-30 34 8 24 38 22" />
+		<path class="steps__fill" d="M62 96h106q10 0 10 12v46q0 46-40 46H92q-40 0-40-46v-46q0-12 10-12z" />
+		<path class="steps__fill" d="M176 132q24-4 28-38l18 4q-6 60-46 66z" />
+		<path class="steps__solid" d="M74 96q0-20 41-20t41 20z" />
+		<path class="steps__solid" d="M106 64h18v14h-18z" />
+		<path class="steps__pen steps__pen--thick" d="M282 156q22 0 18 18-4 12-22 10" />
+		<path class="steps__tint" d="M226 146h58v26q0 28-29 28t-29-28z" />
+		<path class="steps__pen" d="M246 132q-8-10 0-20M264 132q-8-10 0-20" />
+	{/if}
 {/snippet}
 
 {#if shown}
@@ -157,7 +155,7 @@
 				<ol class={['steps__list', `steps__list--${across}`]}>
 					{#each steps as step, index (step.id)}
 						<li class={['steps__step', so_o?.step, so_oi?.[step.id]?.step]}>
-							{#if variant_layout === 'drawn'}<div class="steps__scene">{@render scene(step.drawing ?? 'letter')}</div>{/if}
+							{#if variant_layout === 'drawn'}<div class="steps__scene"><svg class={['steps__drawing', so_o?.drawing, so_oi?.[step.id]?.drawing]} viewBox="0 0 320 200" fill="none" aria-hidden="true">{@render scene(step.drawing ?? 'letter')}</svg></div>{/if}
 							{#if variant_layout !== 'words'}<span class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]} aria-hidden="true">
 								{#if markers === 'icon' && has(step.icon)}<SoIcon name={step.icon} />{:else}{index + 1}{/if}
 							</span>{/if}
@@ -586,6 +584,7 @@
 	}
 	.steps__drawing {
 		display: block;
+		flex: none;
 		width: 100%;
 		max-width: 17rem;
 		height: auto;
@@ -637,10 +636,10 @@
 	}
 	/* Every drawing stands on ground that runs to both edges of the page, with its words under it. */
 	.steps__scene {
-		display: grid;
+		display: flex;
 		grid-column: 1 / -1;
 		align-self: stretch;
-		align-items: end;
+		align-items: flex-end;
 	}
 	.steps__scene::after {
 		content: '';

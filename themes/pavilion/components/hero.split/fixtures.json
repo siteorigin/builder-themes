@@ -1600,5 +1600,93 @@
 			"layout": "band",
 			"tone": "inverse"
 		}
+	},
+	"split-tablet-narrow": {
+		"props": {
+			"primaryLabel": "Find help near you",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/help"
+			},
+			"secondaryLabel": "Volunteer with us",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/volunteer"
+			},
+			"image": {
+				"assetId": "@media:charity-hands",
+				"alt": "Two volunteers passing a crate of vegetables"
+			},
+			"facts": [
+				{
+					"id": "a",
+					"label": "Where",
+					"value": "The community hall, 12 Mill Lane"
+				},
+				{
+					"id": "b",
+					"label": "Booking",
+					"value": "Not needed"
+				}
+			],
+			"dateDay": "18 March",
+			"dateLabel": "Doors open",
+			"dateTime": "8:30"
+		},
+		"variants": {
+			"layout": "default"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 4,
+					"var:tabletCopyShare": 5
+				}
+			}
+		}
+	},
+	"split-tablet-wide": {
+		"props": {
+			"primaryLabel": "Find help near you",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/help"
+			},
+			"secondaryLabel": "Volunteer with us",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/volunteer"
+			},
+			"image": {
+				"assetId": "@media:charity-hands",
+				"alt": "Two volunteers passing a crate of vegetables"
+			},
+			"facts": [
+				{
+					"id": "a",
+					"label": "Where",
+					"value": "The community hall, 12 Mill Lane"
+				},
+				{
+					"id": "b",
+					"label": "Booking",
+					"value": "Not needed"
+				}
+			],
+			"dateDay": "18 March",
+			"dateLabel": "Doors open",
+			"dateTime": "8:30"
+		},
+		"variants": {
+			"layout": "default"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 4,
+					"var:tabletCopyShare": 8
+				}
+			}
+		}
 	}
 }

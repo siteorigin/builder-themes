@@ -68,6 +68,8 @@
 	const ruled = $derived(variant_layout === 'ledger');
 	/** One band: its title and its day keep their two columns with or without the picture over them. */
 	const banded = $derived(variant_layout === 'band' && hasCopy && detailed);
+	/** These two put the picture across the top on a tablet, the title and its details side by side under it. */
+	const stacks = $derived(pictured && hasCopy && detailed && ['default', 'media-start'].includes(variant_layout));
 	const beside = $derived(['stage', 'wide', 'bleed', 'band'].includes(variant_layout));
 	/** A hero with nothing in it is left off the published page; the editor still shows it, to be filled. */
 	const shown = $derived(hasCopy || detailed || pictured || !!so_editing);
@@ -90,7 +92,7 @@
 >
 	<div class={['hero__board', so_o?.container]}>
 		{#if hasCopy}
-			<div class={['hero__content', (pictured || banded) && !ruled && so_o?.firstColumn, so_o?.content]}>
+			<div class={['hero__content', (pictured || banded) && !ruled && so_o?.firstColumn, stacks && so_o?.tabletTitleColumn, so_o?.content]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element
@@ -120,7 +122,7 @@
 			</figure>
 		{/if}
 		{#if detailed}
-			<dl class={['hero__details', pictured && ruled && so_o?.firstColumn, (pictured || banded) && beside && so_o?.secondColumn, so_o?.facts]}>
+			<dl class={['hero__details', pictured && ruled && so_o?.firstColumn, (pictured || banded) && beside && so_o?.secondColumn, stacks && so_o?.tabletFactsColumn, so_o?.facts]}>
 				{#if dated}
 					<div class={['hero__date', so_o?.date]}>
 						<dt data-so-text={so_text?.('dateLabel')} class={['hero__date-label', so_o?.dateLabel]}>{dateLabel}</dt>
@@ -206,6 +208,7 @@
 	   columns the title takes beside the picture. */
 	.hero__board {
 		--hero-split: 6;
+		--hero-tablet-split: 7;
 		--hero-bleed-reveal: 100;
 		display: flex;
 		flex-direction: column;
@@ -807,7 +810,7 @@
 			border-end-end-radius: var(--so-radius-board, var(--so-radius-lg));
 		}
 		:where(.hero--pictured:is(.hero--layout-default, .hero--layout-media-start)) .hero__board {
-			grid-template-columns: calc(100% * 7 / 12) minmax(0, 1fr);
+			grid-template-columns: calc(100% * var(--hero-tablet-split) / 12) minmax(0, 1fr);
 			grid-template-rows: clamp(21rem, 45vw, 25rem) auto;
 		}
 		:where(.hero--pictured:is(.hero--layout-default, .hero--layout-media-start)) .hero__figure {

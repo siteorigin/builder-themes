@@ -814,5 +814,41 @@
 		"variants": {
 			"layout": "drawn"
 		}
+	},
+	"drawn-narrow": {
+		"props": {
+			"actionLabel": "Come along",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/join"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"rowGap": "96px",
+					"var:stepRise": 40
+				}
+			},
+			"step": {
+				"base": {
+					"paddingBlock": "40px",
+					"paddingInline": "56px"
+				}
+			},
+			"stepCopy": {
+				"base": {
+					"rowGap": "36px"
+				}
+			},
+			"drawing": {
+				"base": {
+					"width": "40%"
+				}
+			}
+		},
+		"variants": {
+			"layout": "drawn"
+		}
 	}
 }

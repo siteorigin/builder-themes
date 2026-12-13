@@ -292,11 +292,17 @@
 				"minHeight"
 			]
 		},
+		"clockColumn": {
+			"nodeId": "clockColumn",
+			"label": "Clock side",
+			"styleControls": []
+		},
 		"clock": {
 			"nodeId": "clock",
 			"label": "Clock",
 			"styleControls": [
-				"background"
+				"background",
+				"maxWidth"
 			]
 		}
 	},
@@ -308,7 +314,7 @@
 			"variable": "headingShare",
 			"between": [
 				"words",
-				"clock"
+				"clockColumn"
 			],
 			"of": 12,
 			"sizing": "space"

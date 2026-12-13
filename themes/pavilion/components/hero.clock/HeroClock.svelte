@@ -66,7 +66,7 @@
 			{#if action}<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['clock__action', so_o?.action]}>{actionLabel}</SoLink>{/if}
 		</div>
 		{#if shift}
-			<div class="clock__side" aria-hidden="true">
+			<div class={['clock__side', so_o?.clockColumn]} aria-hidden="true">
 				<div class={['clock__face', so_o?.clock]}>
 					<svg class="clock__drawing" viewBox="0 0 400 400">
 						{#if shift.length === 720}<circle class="clock__shift" cx="200" cy="200" r="182" />{:else}<path class="clock__shift" d="M200 200L{point(from, 182)}A182 182 0 {to - from > 180 ? 1 : 0} 1 {point(to, 182)}Z" />{/if}

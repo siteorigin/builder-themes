@@ -181,5 +181,30 @@
 				}
 			}
 		}
+	},
+	"clock-small": {
+		"props": {
+			"eyebrow": "Outdoors",
+			"heading": "Neighbourhood refreshments and registration volunteer",
+			"hours": "The first and third Wednesday evening of every month during term time, 5:30 to 9:15 pm",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give, and stays easy to read beside the heading.",
+			"actionLabel": "Offer to volunteer",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 5
+				}
+			},
+			"clock": {
+				"base": {
+					"maxWidth": "14rem"
+				}
+			}
+		}
 	}
 }

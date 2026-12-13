@@ -441,6 +441,30 @@
 						}
 					]
 				},
+				"tabletCopyShare": {
+					"css": "--hero-tablet-split",
+					"kind": "number",
+					"label": "Title width on tablet",
+					"description": "On a tablet, where Picture last and Picture first put the picture across the top, how many of twelve columns the title takes beside the details.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Original"
+						},
+						{
+							"value": 8,
+							"label": "Wide title"
+						}
+					]
+				},
 				"bleedReveal": {
 					"css": "--hero-bleed-reveal",
 					"kind": "number",
@@ -673,6 +697,16 @@
 			"label": "Second column",
 			"styleControls": []
 		},
+		"tabletTitleColumn": {
+			"nodeId": "tabletTitleColumn",
+			"label": "Title on a tablet",
+			"styleControls": []
+		},
+		"tabletFactsColumn": {
+			"nodeId": "tabletFactsColumn",
+			"label": "Details on a tablet",
+			"styleControls": []
+		},
 		"media": {
 			"nodeId": "media",
 			"label": "Image",
@@ -692,6 +726,18 @@
 			"between": [
 				"firstColumn",
 				"secondColumn"
+			],
+			"of": 12,
+			"sizing": "space"
+		},
+		{
+			"kind": "split",
+			"label": "Title and details on a tablet",
+			"part": "container",
+			"variable": "tabletCopyShare",
+			"between": [
+				"tabletTitleColumn",
+				"tabletFactsColumn"
 			],
 			"of": 12,
 			"sizing": "space"
