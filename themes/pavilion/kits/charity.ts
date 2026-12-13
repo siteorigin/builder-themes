@@ -625,13 +625,13 @@ export const CHARITY_KIT: SiteKit = siteKit(
           heading: 'Three steps, no pressure',
           lead: 'The first step is a conversation, not a commitment.',
           steps: [
-            { icon: 'mail', title: 'Tell us what you could offer', description: 'Write to us by email or with the form below. A line or two is plenty.' },
-            { icon: 'message-circle', title: 'Have a short conversation', description: 'The volunteer coordinator gets in touch to talk about the roles and answer questions.' },
-            { icon: 'users', title: 'Try a session beside someone', description: 'Your first session is alongside an experienced volunteer, so you can see if it suits you.' }
+            { icon: 'mail', drawing: 'letter', title: 'Tell us what you could offer', description: 'Write to us by email or with the form below. A line or two is plenty.' },
+            { icon: 'message-circle', drawing: 'talk', title: 'Have a short conversation', description: 'The volunteer coordinator gets in touch to talk about the roles and answer questions.' },
+            { icon: 'users', drawing: 'cans', title: 'Try a session beside someone', description: 'Your first session is alongside an experienced volunteer, so you can see if it suits you.' }
           ],
           actionLabel: '',
           actionLink: NO_LINK
-        }),
+        }, { variant: { layout: 'drawn' } }),
         b.place(
           'contact.form',
           {
@@ -819,7 +819,7 @@ export const CHARITY_KIT: SiteKit = siteKit(
           { label: 'Contact', link: pageLink('contact'), column: '2' }
         ],
         copyright: '© {year} {siteName}.'
-      })
+      }, { variant: { drawing: 'tools' } })
     ]
   }
 );

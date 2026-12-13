@@ -68,7 +68,7 @@ const FAQS: Array<{ question: string; answer: string }> = [
 ];
 
 const faqItems = (count = FAQS.length) => FAQS.slice(0, count).map(({ question, answer }) => ({ question, answer: [answer] }));
-const stepItems = () => STEPS.map((s) => ({ ...s }));
+const stepItems = () => STEPS.map((s, at) => ({ ...s, drawing: ['letter', 'talk', 'plan', 'lesson'][at] }));
 
 const FORM_FIELDS = [
   { label: 'Your name', name: 'name', type: 'text', required: true, placeholder: '' },
@@ -219,7 +219,7 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
         b.place(
           'content.steps',
           { eyebrow: 'Working together', heading: 'From the first message to a review', lead: 'The same four steps for every learner.', steps: stepItems() },
-          { variant: { tone: 'inverse' } }
+          { variant: { tone: 'inverse', layout: 'drawn' } }
         ),
         b.place('content.text', {
           eyebrow: 'Principles',
@@ -558,7 +558,7 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
           { label: 'Contact', link: pageLink('contact'), column: '2' }
         ],
         copyright: '© {year} {siteName}.'
-      })
+      }, { variant: { drawing: 'books' } })
     ]
   }
 );

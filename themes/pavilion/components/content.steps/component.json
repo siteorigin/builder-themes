@@ -94,6 +94,53 @@
 					"default": "A sentence on what happens at this step and what the person needs to do.",
 					"multiline": true,
 					"sampleDefault": true
+				},
+				"drawing": {
+					"type": "enum",
+					"label": "Drawing",
+					"default": "letter",
+					"options": [
+						{
+							"value": "letter",
+							"label": "Letter"
+						},
+						{
+							"value": "talk",
+							"label": "Two chairs and a cup"
+						},
+						{
+							"value": "plan",
+							"label": "Plan on a clipboard"
+						},
+						{
+							"value": "lesson",
+							"label": "Open book with a tick"
+						},
+						{
+							"value": "days",
+							"label": "Two days, one ticked"
+						},
+						{
+							"value": "ticket",
+							"label": "Ticket on a screen"
+						},
+						{
+							"value": "desk",
+							"label": "Welcome desk"
+						},
+						{
+							"value": "cans",
+							"label": "Big and small watering can"
+						},
+						{
+							"value": "door",
+							"label": "Open door"
+						},
+						{
+							"value": "tea",
+							"label": "Teapot and cup"
+						}
+					]
 				}
 			},
 			"default": [
@@ -101,25 +148,29 @@
 					"id": "item-1",
 					"icon": "mail",
 					"title": "Say hello",
-					"description": "Tell us a little about yourself and what you would like to do. A short form or a phone call both work."
+					"description": "Tell us a little about yourself and what you would like to do. A short form or a phone call both work.",
+					"drawing": "letter"
 				},
 				{
 					"id": "item-2",
 					"icon": "users",
 					"title": "Come to a welcome session",
-					"description": "Meet the team, look around and ask questions. You do not have to commit to anything."
+					"description": "Meet the team, look around and ask questions. You do not have to commit to anything.",
+					"drawing": "door"
 				},
 				{
 					"id": "item-3",
 					"icon": "calendar",
 					"title": "Choose a role or group",
-					"description": "We suggest a few options that fit your time and interests, and you pick the one you prefer."
+					"description": "We suggest a few options that fit your time and interests, and you pick the one you prefer.",
+					"drawing": "plan"
 				},
 				{
 					"id": "item-4",
 					"icon": "heart",
 					"title": "Start at your own pace",
-					"description": "Begin with one session. A named person is there to answer questions as you settle in."
+					"description": "Begin with one session. A named person is there to answer questions as you settle in.",
+					"drawing": "cans"
 				}
 			],
 			"max": 6,
@@ -496,6 +547,9 @@
 				},
 				"words": {
 					"label": "Large words, no numbers"
+				},
+				"drawn": {
+					"label": "Drawings on one line"
 				}
 			}
 		}

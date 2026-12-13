@@ -402,13 +402,13 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
           heading: 'How it will work',
           lead: 'Three steps, from choosing your days to arriving.',
           steps: [
-            { icon: 'calendar', title: 'Choose your days', description: 'Pick the ticket that fits, from the options the organisers list here.' },
-            { icon: 'external-link', title: 'Book with the provider', description: 'Registration and any payment happen on the ticketing provider’s own page, not on this site.' },
-            { icon: 'mail', title: 'Keep your confirmation', description: 'The provider sends it. Bring it to the registration desk in the foyer.' }
+            { icon: 'calendar', drawing: 'days', title: 'Choose your days', description: 'Pick the ticket that fits, from the options the organisers list here.' },
+            { icon: 'external-link', drawing: 'ticket', title: 'Book with the provider', description: 'Registration and any payment happen on the ticketing provider’s own page, not on this site.' },
+            { icon: 'mail', drawing: 'desk', title: 'Keep your confirmation', description: 'The provider sends it. Bring it to the registration desk in the foyer.' }
           ],
           actionLabel: '',
           actionLink: NO_LINK
-        }),
+        }, { variant: { layout: 'drawn' } }),
         b.place(
           'content.media',
           {
@@ -438,6 +438,13 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
               { label: 'Email', value: EMAIL, link: { type: 'email', target: EMAIL } },
               { label: 'Telephone', value: PHONE, link: { type: 'tel', target: '+15550142' } },
               { label: 'Venue', value: ADDRESS, link: pageLink('venue') }
+            ],
+            // The name is printed at a badge's size, so the room kept for it explains itself before anything is typed.
+            fields: [
+              { label: 'Name', name: 'name', type: 'text', required: true, placeholder: 'Your name' },
+              { label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
+              { label: 'Phone', name: 'phone', type: 'tel', required: false, placeholder: '' },
+              { label: 'Message', name: 'message', type: 'textarea', required: true, placeholder: '' }
             ],
             endpoint: '',
             accessKey: ''
@@ -703,7 +710,7 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
           { term: 'Email', label: EMAIL, link: { type: 'email', target: EMAIL } }
         ],
         copyright: '© {year} {siteName}.'
-      })
+      }, { variant: { drawing: 'passes' } })
     ]
   }
 );

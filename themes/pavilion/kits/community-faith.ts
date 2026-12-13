@@ -890,7 +890,7 @@ export const COMMUNITY_FAITH_KIT: SiteKit = siteKit(
           { label: 'Contact', link: pageLink('contact'), column: '2' }
         ],
         copyright: '© {year} {siteName}. All rights reserved.'
-      })
+      }, { variant: { drawing: 'chairs' } })
     ]
   }
 );

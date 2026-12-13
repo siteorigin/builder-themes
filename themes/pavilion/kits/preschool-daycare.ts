@@ -780,7 +780,7 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
           { term: 'Email', label: 'hello@littleoaks.example', link: EMAIL }
         ],
         copyright: '© {year} {siteName}.'
-      })
+      }, { variant: { drawing: 'boots' } })
     ]
   }
 );

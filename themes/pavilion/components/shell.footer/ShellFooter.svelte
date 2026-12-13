@@ -12,6 +12,10 @@
 	 * With Show logo, the logo (the footer's own, or else the shared header's, which the editor hands it) stands before
 	 * the name, decorative beside it; with Show site name off the name is still there for screen readers.
 	 *
+	 * Its Drawing is the place after everyone has gone home (boots under the bench, chairs stacked by the piano, passes
+	 * handed back), standing on the line over the small print; the contact facts are then open on the ground, in larger
+	 * words, with no panel round them.
+	 *
 	 * The footer is on every page, so search services that index the site leave it out (data-search-ignore).
 	 *
 	 * Its Dark tone (the default) is the inverse ground: the base stylesheet gives the default tone the light ground's
@@ -42,6 +46,7 @@
 		slot_newsletter = undefined,
 		variant_tone = 'default',
 		variant_layout = 'default',
+		variant_drawing = 'none',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -92,7 +97,7 @@
 	const hasBase = $derived(has(copyright) || has(legal) || socialLinks.length > 0);
 </script>
 
-<footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-search-ignore>
+<footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, `footer--drawing-${variant_drawing}`, variant_drawing !== 'none' && 'footer--drawn', so_o?.root, className]} id={so_id} data-search-ignore>
 	<div class={['footer__inner', so_o?.container]}>
 		<div class={['footer__columns', columns.length < 2 && 'footer__columns--few', so_o?.columns]}>
 			<div class={['footer__lead', besideContact && so_o?.contactLead]}>
@@ -148,29 +153,12 @@
 			{/if}
 		</div>
 		{@render slot_newsletter?.()}
-		{#if hasBase}
-			<div class="footer__base">
-				{#if has(copyright)}<p data-so-text={so_text?.('copyright')} class={['footer__copyright', so_o?.copyright]}>{copyright}</p>{/if}
-				{#if has(legal)}
-					<ul class="footer__legal">
-						{#each legal as item (item.id)}
-							<li><SoLink data-so-text={so_text?.('legal.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
-						{/each}
-					</ul>
-				{/if}
-				{#if socialLinks.length}
-					<ul class="footer__social">
-						{#each socialLinks as item (item.id)}
-							<li>
-								<SoLink link={item.link} card="span" class="footer__social-link" aria-label={has(item.label) ? item.label : undefined}>
-									<SoIcon name={item.icon} />
-								</SoLink>
-							</li>
-						{/each}
-					</ul>
-				{/if}
+		{#if variant_drawing !== 'none'}
+			<div class="footer__end">
+				<div class="footer__scene">{@render scene()}</div>
+				{@render small()}
 			</div>
-		{/if}
+		{:else}{@render small()}{/if}
 	</div>
 </footer>
 
@@ -178,6 +166,132 @@
      one beside a detail that is only words (an address, the hours). -->
 {#snippet contactLink(item)}
 	<SoLink data-so-text={so_text?.('contact.label', item.id)} link={item.link} appearance={item.link?.href ? 'link' : 'plain'} aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink>
+{/snippet}
+
+<!-- The small print: the copyright, the policy links and the social links. -->
+{#snippet small()}
+	{#if hasBase}
+		<div class="footer__base">
+			{#if has(copyright)}<p data-so-text={so_text?.('copyright')} class={['footer__copyright', so_o?.copyright]}>{copyright}</p>{/if}
+			{#if has(legal)}
+				<ul class="footer__legal">
+					{#each legal as item (item.id)}
+						<li><SoLink data-so-text={so_text?.('legal.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
+					{/each}
+				</ul>
+			{/if}
+			{#if socialLinks.length}
+				<ul class="footer__social">
+					{#each socialLinks as item (item.id)}
+						<li>
+							<SoLink link={item.link} card="span" class="footer__social-link" aria-label={has(item.label) ? item.label : undefined}>
+								<SoIcon name={item.icon} />
+							</SoLink>
+						</li>
+					{/each}
+				</ul>
+			{/if}
+		</div>
+	{/if}
+{/snippet}
+
+<!-- The drawings, each standing on the foot of a 600 by 120 frame. -->
+{#snippet scene()}
+	<svg class={['footer__drawing', so_o?.drawing]} viewBox="0 0 600 120" fill="none" aria-hidden="true">
+		{#if variant_drawing === 'boots'}
+			<path class="footer__tint" d="M20 26h560v14H20z" />
+			<path class="footer__pen" d="M46 40v80M554 40v80" />
+			<g transform="translate(100 60)"><path class="footer__flat" d="M0 0h24v36h14q16 0 16 14v10H0z" />
+			<path class="footer__pen" d="M0 10h24M0 52h54" /></g>
+			<g transform="translate(74 60)"><path class="footer__flat" d="M0 0h24v36h14q16 0 16 14v10H0z" />
+			<path class="footer__pen" d="M0 10h24M0 52h54" /></g>
+			<g transform="translate(212 60)"><path class="footer__card" d="M0 0h24v36h14q16 0 16 14v10H0z" />
+			<path class="footer__pen" d="M0 10h24M0 52h54" /></g>
+			<g transform="translate(186 60)"><path class="footer__card" d="M0 0h24v36h14q16 0 16 14v10H0z" />
+			<path class="footer__pen" d="M0 10h24M0 52h54" /></g>
+			<g transform="translate(324 60)"><path class="footer__tint" d="M0 0h24v36h14q16 0 16 14v10H0z" />
+			<path class="footer__pen" d="M0 10h24M0 52h54" /></g>
+			<g transform="translate(298 60)"><path class="footer__tint" d="M0 0h24v36h14q16 0 16 14v10H0z" />
+			<path class="footer__pen" d="M0 10h24M0 52h54" /></g>
+			<g transform="translate(408 120) rotate(-90)"><path class="footer__flat" d="M0 0h24v36h14q16 0 16 14v10H0z" />
+			<path class="footer__pen" d="M0 10h24M0 52h54" /></g>
+			<g transform="translate(486 60)"><path class="footer__flat" d="M0 0h24v36h14q16 0 16 14v10H0z" />
+			<path class="footer__pen" d="M0 10h24M0 52h54" /></g><path class="footer__flat" d="M96 26q0-24 34-24t34 24z" />
+			<path class="footer__pen" d="M84 26h92" />
+		{:else if variant_drawing === 'chairs'}
+			<path class="footer__pen" d="M46 18V120M102 18V120" />
+			<path class="footer__flat" d="M40 4h68v28H40z" />
+			<path class="footer__flat" d="M37 56h74v10H37z" />
+			<path class="footer__card" d="M37 68h74v10H37z" />
+			<path class="footer__tint" d="M37 80h74v10H37z" />
+			<path class="footer__flat" d="M37 92h74v10H37z" />
+			<path class="footer__pen" d="M158 42V120M214 42V120" />
+			<path class="footer__card" d="M152 28h68v28H152z" />
+			<path class="footer__card" d="M149 80h74v10H149z" />
+			<path class="footer__tint" d="M149 92h74v10H149z" />
+			<path class="footer__tint" d="M282 10h168v110H282z" />
+			<path class="footer__card" d="M272 10h188v12H272z" />
+			<path class="footer__flat" d="M270 60h192v18H270z" />
+			<path class="footer__pen" d="M286 78v42M446 78v42M312 34h108" />
+			<path class="footer__pen footer__pen--print" d="M286 60v9M293 60v9M307 60v9M314 60v9M321 60v9M335 60v9M342 60v9M356 60v9M363 60v9M370 60v9M384 60v9M391 60v9M405 60v9M412 60v9M419 60v9M433 60v9M440 60v9" />
+			<path class="footer__pen" d="M354 120v-8h-8M378 120v-8h8" />
+			<path class="footer__card" d="M492 92h70v10h-70z" />
+			<path class="footer__pen" d="M500 102v18M554 102v18" />
+		{:else if variant_drawing === 'passes'}
+			<path class="footer__strap" d="M54 14L70 44L86 14" />
+			<path class="footer__flat" d="M45 44h50v54h-50z" />
+			<path class="footer__pen footer__pen--print" d="M63 54h14M56 70h28M56 83h18" />
+			<path class="footer__strap" d="M118 14L134 38L150 14" />
+			<path class="footer__card" d="M109 38h50v54h-50z" />
+			<path class="footer__pen" d="M127 48h14M120 64h28M120 77h18" />
+			<path class="footer__strap" d="M182 14L198 46L214 14" />
+			<path class="footer__tint" d="M173 46h50v54h-50z" />
+			<path class="footer__pen" d="M191 56h14M184 72h28M184 85h18" />
+			<path class="footer__strap" d="M246 14L262 40L278 14" />
+			<path class="footer__flat" d="M237 40h50v54h-50z" />
+			<path class="footer__pen footer__pen--print" d="M255 50h14M248 66h28M248 79h18" />
+			<path class="footer__strap" d="M374 14L390 44L406 14" />
+			<path class="footer__card" d="M365 44h50v54h-50z" />
+			<path class="footer__pen" d="M383 54h14M376 70h28M376 83h18" />
+			<path class="footer__strap" d="M438 14L454 38L470 14" />
+			<path class="footer__flat" d="M429 38h50v54h-50z" />
+			<path class="footer__pen footer__pen--print" d="M447 48h14M440 64h28M440 77h18" />
+			<path class="footer__strap" d="M502 14L518 46L534 14" />
+			<path class="footer__card" d="M493 46h50v54h-50z" />
+			<path class="footer__pen" d="M511 56h14M504 72h28M504 85h18" />
+			<path class="footer__pen footer__pen--thick" d="M26 12h548M34 12v108M566 12v108" />
+		{:else if variant_drawing === 'tools'}
+			<path class="footer__flat" d="M30 62h150v58H30z" />
+			<path class="footer__pen" d="M30 81h150M30 100h150M48 62v58M162 62v58" />
+			<path class="footer__tint" d="M232 0h34v10h-34z" />
+			<path class="footer__pen footer__pen--thick" d="M249 10v64" />
+			<path class="footer__card" d="M228 70h42v26q0 14-21 24-21-10-21-24z" />
+			<path class="footer__pen footer__pen--thick" d="M352 52q28-44 52 0" />
+			<path class="footer__tint" d="M344 50h68l6 70h-80z" />
+			<path class="footer__tint" d="M340 92l-34-42 8-7 28 26z" />
+			<path class="footer__pen" d="M296 52l24-18" />
+			<path class="footer__pen footer__pen--thick" d="M486 62V44h52v18" />
+			<path class="footer__flat" d="M452 62h120v58H452z" />
+			<path class="footer__pen" d="M452 84h120" />
+			<path class="footer__card" d="M500 76h24v18h-24z" />
+		{:else if variant_drawing === 'books'}
+			<path class="footer__tint" d="M30 96h170v24H30z" />
+			<path class="footer__flat" d="M44 72h150v24H44z" />
+			<path class="footer__card" d="M36 52h140v20H36z" />
+			<path class="footer__pen" d="M52 96v24M66 72v24M58 52v20" />
+			<path class="footer__flat" d="M66 38h92v14H66z" />
+			<path class="footer__card" d="M158 38l20 7-20 7z" />
+			<path class="footer__flat" d="M270 14h26v106h-26z" />
+			<path class="footer__card" d="M296 28h20v92h-20z" />
+			<path class="footer__tint" d="M316 8h30v112h-30z" />
+			<path class="footer__card" d="M346 22h22v98h-22z" />
+			<path class="footer__flat" d="M384 24l26-7 26 96-26 7z" />
+			<path class="footer__pen" d="M270 32h26M316 28h30M316 100h30M346 40h22" />
+			<path class="footer__flat" d="M506 18h12v46h-12z" />
+			<path class="footer__card" d="M524 6h12v58h-12z" />
+			<path class="footer__tint" d="M494 58h54l-5 62h-44z" />
+		{/if}
+	</svg>
 {/snippet}
 
 <style>
@@ -607,6 +721,96 @@
 		:where(.footer--layout-default .footer__columns:not(.footer__columns--few) .footer__lead:has(> .footer__contact-panel)) + .footer__nav {
 			grid-column: 1 / -1;
 			grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+		}
+	}
+
+	/* Drawn: the place after everyone has gone home, on one line of ground that runs to both edges of the page. */
+	.footer:where(.footer--drawn) {
+		--footer-flat: color-mix(in srgb, var(--so-color-accent) 82%, var(--so-color-inverse));
+		--footer-paper: var(--so-color-inverse);
+		--footer-tint: color-mix(in srgb, currentColor 32%, var(--so-color-inverse));
+		overflow: clip;
+	}
+	.footer:where(.footer--drawn.footer--tone-light) {
+		--footer-flat: var(--so-color-accent);
+		--footer-paper: var(--so-color-surface);
+		--footer-tint: color-mix(in srgb, var(--so-color-brand) 42%, var(--so-color-surface));
+	}
+	.footer__scene {
+		position: relative;
+		border-block-end: 4px solid currentColor;
+	}
+	.footer__scene::after {
+		content: '';
+		position: absolute;
+		inset-block-start: 100%;
+		inset-inline: -100vw;
+		border-block-start: 4px solid currentColor;
+	}
+	.footer__drawing {
+		display: block;
+		width: 100%;
+		max-width: 44rem;
+		height: auto;
+		margin-inline-start: auto;
+		overflow: visible;
+		stroke: currentColor;
+		stroke-width: 4;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	.footer__flat {
+		fill: var(--footer-flat);
+	}
+	.footer__card {
+		fill: var(--footer-paper);
+	}
+	.footer__tint {
+		fill: var(--footer-tint);
+	}
+	/* What is printed on a lit pass is in dark ink. */
+	.footer__pen--print {
+		stroke: var(--so-color-on-accent, oklch(from var(--so-color-text) min(l, 0.34) c h));
+	}
+	.footer__pen--thick {
+		stroke-width: 8;
+	}
+	.footer__strap {
+		stroke: color-mix(in srgb, currentColor 52%, var(--footer-paper));
+		stroke-width: 6;
+	}
+	.footer__end {
+		display: grid;
+		gap: var(--so-space-sm);
+	}
+	.footer__base:where(.footer--drawn *) {
+		padding-block-start: 0;
+		border-block-start: 0;
+	}
+	@media (min-width: 768px) {
+		.footer__heading:where(.footer--drawn.footer--layout-default .footer__contact-panel > *) {
+			margin-block-end: var(--so-space-sm);
+		}
+		.footer__contact--facts:where(.footer--drawn.footer--layout-default *) {
+			gap: var(--so-space-md) var(--so-grid-gutter);
+			overflow: visible;
+			border-radius: 0;
+		}
+		.footer__contact-row:where(.footer--drawn.footer--layout-default .footer__contact--facts > *) {
+			padding: 0;
+			background: none;
+		}
+	}
+	@media (forced-colors: active) {
+		.footer__flat,
+		.footer__card,
+		.footer__tint {
+			fill: Canvas;
+		}
+		.footer__drawing,
+		.footer__strap,
+		.footer__pen--print {
+			stroke: CanvasText;
 		}
 	}
 </style>

@@ -427,6 +427,13 @@
 				"fontWeight",
 				"color"
 			]
+		},
+		"drawing": {
+			"nodeId": "drawing",
+			"label": "Drawing",
+			"styleControls": [
+				"maxWidth"
+			]
 		}
 	},
 	"slots": {
@@ -489,6 +496,31 @@
 				},
 				"minimal": {
 					"label": "One row"
+				}
+			}
+		},
+		"drawing": {
+			"label": "Drawing",
+			"prop": "variant_drawing",
+			"default": "none",
+			"options": {
+				"none": {
+					"label": "No drawing"
+				},
+				"boots": {
+					"label": "Boots under the bench"
+				},
+				"chairs": {
+					"label": "Stacked chairs and a piano"
+				},
+				"passes": {
+					"label": "Passes on a rail"
+				},
+				"tools": {
+					"label": "Crate, spade and toolbox"
+				},
+				"books": {
+					"label": "Books and pencils"
 				}
 			}
 		}

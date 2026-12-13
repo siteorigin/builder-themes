@@ -4,7 +4,8 @@
 	 * down their side on a phone), so the order reads at a glance. A marker shows the step's number, or its icon when
 	 * Markers is set to Icons. The "split" layout puts the heading in a rail beside a vertical list. The "words" layout is
 	 * for moments nobody counts: no markers and no rule, each title as large as the section's heading with its sentence
-	 * beside it.
+	 * beside it. The "drawn" layout gives each step a drawing (its Drawing), all standing on one line of ground that runs
+	 * to both edges of the page.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -55,6 +56,85 @@
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
+{#snippet scene(drawing)}
+	<svg class="steps__drawing" viewBox="0 0 320 200" fill="none" aria-hidden="true">
+		{#if drawing === 'letter'}
+			<path class="steps__card" d="M74 22h172v110H74z" />
+			<path class="steps__pen" d="M98 50h92M98 72h124M98 94h70" />
+			<path class="steps__fill" d="M52 92l108 62 108-62v108H52z" />
+			<path class="steps__pen" d="M52 200l84-60M268 200l-84-60" />
+		{:else if drawing === 'talk'}
+			<path class="steps__fill" d="M34 44q0-10 10-10h14q10 0 10 10v84h42q10 0 10 10v16H34z" />
+			<path class="steps__pen" d="M42 154v46M112 154v46" />
+			<path class="steps__tint" d="M286 44q0-10-10-10h-14q-10 0-10 10v84h-42q-10 0-10 10v16h86z" />
+			<path class="steps__pen" d="M278 154v46M208 154v46" />
+			<path class="steps__pen" d="M136 126h48M160 126v74M146 200h28" />
+			<path class="steps__card" d="M147 100h22v12q0 14-11 14t-11-14z" />
+			<path class="steps__pen" d="M154 88q-6-8 0-16M165 88q-6-8 0-16" />
+		{:else if drawing === 'plan'}
+			<path class="steps__fill" d="M70 24h156v176H70z" />
+			<path class="steps__card" d="M84 42h128v158H84z" />
+			<path class="steps__solid" d="M122 14h52v24h-52z" />
+			<path class="steps__pen" d="M98 74l8 8 14-18M98 112l8 8 14-18M134 76h60M134 114h44M134 152h54" />
+			<path class="steps__pen" d="M98 142h20v20H98z" />
+			<path class="steps__tint" d="M262 60l20 6-34 112-16 22-4-28z" />
+		{:else if drawing === 'lesson'}
+			<path class="steps__tint" d="M52 178h216v22H52z" />
+			<path class="steps__fill" d="M66 154h190v24H66z" />
+			<path class="steps__card" d="M160 52q-46-26-104-8v102q58-18 104 8z" />
+			<path class="steps__card" d="M160 52q46-26 104-8v102q-58-18-104 8z" />
+			<path class="steps__pen" d="M78 70q30-8 60 2M78 92q30-8 60 2M78 114q22-6 40-2" />
+			<path class="steps__mark" d="M184 92l18 22 40-54" />
+		{:else if drawing === 'days'}
+			<path class="steps__fill" d="M40 44h112v156H40z" />
+			<path class="steps__solid" d="M40 44h112v34H40z" />
+			<path class="steps__pen" d="M70 30v26M122 30v26" />
+			<path class="steps__card" d="M170 44h112v156H170z" />
+			<path class="steps__solid" d="M170 44h112v34H170z" />
+			<path class="steps__pen" d="M200 30v26M252 30v26M204 138h44" />
+			<path class="steps__pen steps__pen--fill" d="M68 138l20 22 36-46" />
+		{:else if drawing === 'ticket'}
+			<path class="steps__solid" d="M62 36q0-10 10-10h176q10 0 10 10v142H62z" />
+			<path class="steps__card" d="M76 40h168v124H76z" />
+			<path class="steps__fill" d="M94 66h132v24a12 12 0 0 0 0 24v24H94v-24a12 12 0 0 0 0-24z" />
+			<path class="steps__pen steps__pen--fill" d="M190 72v8M190 88v8M190 106v8M190 122v8M112 92h56M112 112h36" />
+			<path class="steps__tint" d="M36 178h248l-12 22H48z" />
+		{:else if drawing === 'desk'}
+			<path class="steps__fill" d="M34 118h252v82H34z" />
+			<path class="steps__tint" d="M22 102h276v18H22z" />
+			<path class="steps__solid" d="M92 102a26 26 0 0 1 52 0z" />
+			<path class="steps__pen" d="M118 76v-10M108 64h20" />
+			<path class="steps__card" d="M186 20h76v60h-76z" />
+			<path class="steps__pen" d="M224 80v22M204 50l14 14 26-28" />
+			<path class="steps__pen steps__pen--fill" d="M62 144h196v34H62z" />
+		{:else if drawing === 'cans'}
+			<path class="steps__pen steps__pen--thick" d="M92 94q50-74 88 2" />
+			<path class="steps__fill" d="M82 92h106l10 108H72z" />
+			<path class="steps__fill" d="M78 152L26 88l12-10 44 42z" />
+			<path class="steps__solid" d="M14 88l28-22 6 8-28 22z" />
+			<path class="steps__pen steps__pen--thick" d="M234 140q24-38 48 0" />
+			<path class="steps__tint" d="M226 138h62l6 62h-74z" />
+			<path class="steps__tint" d="M224 174l-22-34 8-6 18 22z" />
+		{:else if drawing === 'door'}
+			<path class="steps__solid" d="M92 14h136v186H92z" />
+			<path class="steps__card" d="M106 28h108v172H106z" />
+			<path class="steps__fill" d="M214 28l58 18v154h-58z" />
+			<path class="steps__pen steps__pen--fill" d="M260 124v14" />
+			<path class="steps__pen" d="M124 200q36-30 72 0" />
+			<path class="steps__tint" d="M40 160h34l-5 40H45zM57 160q-30-20-22-48 22 12 22 48 0-40 24-52 6 30-24 52z" />
+		{:else if drawing === 'tea'}
+			<path class="steps__pen steps__pen--thick" d="M62 108q-38 4-30 34 8 24 38 22" />
+			<path class="steps__fill" d="M62 96h106q10 0 10 12v46q0 46-40 46H92q-40 0-40-46v-46q0-12 10-12z" />
+			<path class="steps__fill" d="M176 132q24-4 28-38l18 4q-6 60-46 66z" />
+			<path class="steps__solid" d="M74 96q0-20 41-20t41 20z" />
+			<path class="steps__solid" d="M106 64h18v14h-18z" />
+			<path class="steps__pen steps__pen--thick" d="M282 156q22 0 18 18-4 12-22 10" />
+			<path class="steps__tint" d="M226 146h58v26q0 28-29 28t-29-28z" />
+			<path class="steps__pen" d="M246 132q-8-10 0-20M264 132q-8-10 0-20" />
+		{/if}
+	</svg>
+{/snippet}
+
 {#if shown}
 <section
 	class={['steps', 'so-section', `steps--tone-${variant_tone}`, `steps--layout-${variant_layout}`, so_o?.root, className]}
@@ -77,6 +157,7 @@
 				<ol class={['steps__list', `steps__list--${across}`]}>
 					{#each steps as step, index (step.id)}
 						<li class={['steps__step', so_o?.step, so_oi?.[step.id]?.step]}>
+							{#if variant_layout === 'drawn'}<div class="steps__scene">{@render scene(step.drawing ?? 'letter')}</div>{/if}
 							{#if variant_layout !== 'words'}<span class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]} aria-hidden="true">
 								{#if markers === 'icon' && has(step.icon)}<SoIcon name={step.icon} />{:else}{index + 1}{/if}
 							</span>{/if}
@@ -472,6 +553,182 @@
 		}
 		.steps__step:where(.steps--tone-inverse.steps--layout-default .steps__list--row > :nth-child(3):not(:last-child)) {
 			background: color-mix(in srgb, var(--so-color-on-inverse) 16%, var(--so-color-inverse));
+		}
+	}
+
+	/* Drawn: a drawing to each step, all of them standing on one line of ground. On a phone each stands beside its words. */
+	.steps:where(.steps--layout-drawn) {
+		--steps-ink: var(--so-color-text);
+		--steps-paper: var(--so-color-surface);
+		--steps-flat: var(--so-color-accent);
+		--steps-tint: color-mix(in srgb, var(--so-color-brand) 42%, var(--so-color-surface));
+		overflow: clip;
+	}
+	.steps:where(.steps--layout-drawn.steps--tone-inverse) {
+		--steps-ink: var(--so-color-on-inverse);
+		--steps-paper: var(--so-color-inverse);
+		--steps-flat: color-mix(in srgb, var(--so-color-accent) 82%, var(--so-color-inverse));
+		--steps-tint: color-mix(in srgb, var(--so-color-on-inverse) 34%, var(--so-color-inverse));
+	}
+	.steps:where(.steps--layout-drawn.steps--tone-opening) {
+		--steps-ink: var(--so-color-on-opening, var(--so-color-text));
+		--steps-paper: var(--so-color-opening, var(--so-color-background));
+		--steps-tint: color-mix(in srgb, var(--steps-ink) 34%, var(--steps-paper));
+	}
+	.steps__step:where(.steps--layout-drawn *)::before,
+	.steps__step:where(.steps--layout-drawn *)::after {
+		content: none;
+	}
+	.steps__scene {
+		position: relative;
+		min-width: 0;
+		border-block-end: 4px solid var(--steps-ink);
+	}
+	.steps__drawing {
+		display: block;
+		width: 100%;
+		max-width: 17rem;
+		height: auto;
+		overflow: visible;
+		stroke: var(--steps-ink);
+		stroke-width: 5;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	.steps__card {
+		fill: var(--steps-paper);
+	}
+	.steps__fill {
+		fill: var(--steps-flat);
+	}
+	.steps__tint {
+		fill: var(--steps-tint);
+	}
+	.steps__solid {
+		fill: var(--steps-ink);
+	}
+	.steps__pen--thick {
+		stroke-width: 12;
+	}
+	.steps__mark {
+		stroke-width: 9;
+	}
+	.steps__mark:where(.steps--tone-inverse *) {
+		stroke: var(--steps-flat);
+		stroke-width: 14;
+	}
+	/* Lines drawn on the highlight keep the dark ink whatever the ground. */
+	.steps__pen--fill:where(.steps--tone-inverse *, .steps--tone-opening *) {
+		stroke: var(--so-color-on-accent, oklch(from var(--so-color-text) min(l, 0.34) c h));
+	}
+	.steps__marker:where(.steps--layout-drawn *) {
+		width: auto;
+		height: auto;
+		background: none;
+		color: inherit;
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+	}
+	.steps__content:where(.steps--layout-drawn *) {
+		padding-block-start: 0;
+	}
+	.steps__text:where(.steps--layout-drawn.steps--tone-opening *) {
+		color: var(--so-color-on-opening-muted, var(--so-color-muted));
+	}
+	@media (max-width: 1023.98px) {
+		.steps__list:where(.steps--layout-drawn *) {
+			--steps-gap: var(--so-space-lg);
+		}
+		.steps__step:where(.steps--layout-drawn *) {
+			grid-template-columns: minmax(6.5rem, 2fr) auto minmax(0, 5fr);
+			column-gap: var(--so-space-sm);
+			align-items: end;
+		}
+		.steps__marker:where(.steps--layout-drawn *),
+		.steps__content:where(.steps--layout-drawn *) {
+			align-self: start;
+		}
+		/* The ground runs on under the words, to the edge of the page. */
+		.steps__scene::after {
+			content: '';
+			position: absolute;
+			inset-block-start: 100%;
+			inset-inline: -100vw;
+			border-block-start: 4px solid var(--steps-ink);
+		}
+		.steps__content:where(.steps--layout-drawn *) {
+			padding-block-end: var(--so-space-md);
+		}
+		.steps__drawing {
+			max-width: 12rem;
+		}
+	}
+	/* The narrowest phones: a smaller drawing, and the room to the words. */
+	@media (max-width: 379.98px) {
+		.steps__step:where(.steps--layout-drawn *) {
+			grid-template-columns: 4.75rem auto minmax(0, 1fr);
+			column-gap: var(--so-space-xs);
+		}
+	}
+	@media (forced-colors: active) {
+		.steps__card,
+		.steps__fill,
+		.steps__tint {
+			fill: Canvas;
+		}
+		.steps__solid {
+			fill: CanvasText;
+		}
+		.steps__drawing,
+		.steps__pen--fill,
+		.steps__mark {
+			stroke: CanvasText;
+		}
+	}
+	@media (min-width: 1024px) {
+		.steps__list:where(.steps--layout-drawn *) {
+			grid-auto-flow: column;
+			grid-auto-columns: minmax(0, 1fr);
+			grid-template-rows: auto auto;
+			gap: 0;
+		}
+		.steps__list:where(.steps--layout-drawn .steps__list--threes, .steps--layout-drawn .steps__list--fours) {
+			grid-auto-flow: row;
+			grid-template-rows: none;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			row-gap: var(--so-space-2xl);
+		}
+		.steps__list:where(.steps--layout-drawn .steps__list--fours) {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+		.steps__step:where(.steps--layout-drawn *) {
+			/* The drawings share a row and the words the next, so the ground is one line whatever room a step is given. */
+			grid-row: span 2;
+			grid-template-rows: subgrid;
+			grid-template-columns: auto minmax(0, 1fr);
+			column-gap: var(--so-space-sm);
+			row-gap: var(--so-space-lg);
+		}
+		.steps__scene {
+			display: grid;
+			grid-column: 1 / -1;
+			align-self: stretch;
+			align-items: end;
+			padding-inline-end: var(--so-space-lg);
+		}
+		.steps__scene::after {
+			content: '';
+			position: absolute;
+			inset-block-start: 100%;
+			inset-inline: -100vw;
+			border-block-start: 4px solid var(--steps-ink);
+		}
+		.steps__content:where(.steps--layout-drawn *) {
+			padding-inline-end: var(--so-space-lg);
+		}
+		/* Four or fewer have the line to themselves, and stand larger on it. */
+		.steps__drawing:where(.steps__list--row *) {
+			max-width: 22rem;
 		}
 	}
 
