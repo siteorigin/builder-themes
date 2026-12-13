@@ -240,7 +240,7 @@ export function committedPathsSince(root: string, since: string): string[] {
   const bases = names(['for-each-ref', '--format=%(refname)', 'refs/remotes/origin']).filter((r) => /^refs\/remotes\/origin\/(develop|main|master|HEAD)$/.test(r));
   // A commit a base branch has came from the base (a fast-forward onto it included), not from the run.
   const paths = names(['log', '--first-parent', '--no-merges', '--format=', '--name-only', '-z', '--no-renames', `${since}..HEAD`, ...(bases.length ? ['--not', ...bases] : [])]);
-  for (const merge of names(['log', '--first-parent', '--merges', '--format=%H', `${since}..HEAD`])) {
+  for (const merge of names(['log', '--first-parent', '--merges', '--format=%H', `${since}..HEAD`, ...(bases.length ? ['--not', ...bases] : [])])) {
     paths.push(...names(['diff-tree', '--cc', '--no-commit-id', '--name-only', '-z', '-r', merge]));
     paths.push(...names(['log', '--no-merges', '--format=', '--name-only', '-z', '--no-renames', `${merge}^1..${merge}`, '--not', ...bases]));
     // A merge inside what it brought in (a topic that merged the base) counts for what it resolved too.
@@ -287,7 +287,10 @@ export function scaffoldedAt(root: string, state: RunState): boolean {
 /** The motion default a theme's content sets (`motion: { … }`), whitespace aside: a foundation decision kept in content.ts. */
 function motionOf(text: string): string {
   const code = text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:'"`])\/\/[^\n]*/g, '$1');
-  return (/\bmotion\s*:\s*\{[^{}]*\}/.exec(code)?.[0] ?? '').replace(/\s+/g, '');
+  const value = /\bmotion\s*:\s*(\{[^{}]*\}|[A-Za-z_$][\w$.]*)/.exec(code)?.[1] ?? '';
+  // Held in a constant: the object the constant names, where this file defines it.
+  const named = /^[A-Za-z_$]/.test(value) ? new RegExp(`\\b${value.replace(/[.$]/g, '\\$&')}\\s*(?::[^=]*)?=\\s*(\\{[^{}]*\\})`).exec(code)?.[1] : undefined;
+  return (named ? `${value}=${named}` : value).replace(/\s+/g, '');
 }
 
 /**

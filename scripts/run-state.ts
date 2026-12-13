@@ -132,8 +132,7 @@ function withA2(state: RunState): RunState {
   return { ...state, outstanding: GATES.filter((g) => g === 'A2' || state.outstanding.includes(g)) };
 }
 
-function moveTo(state: RunState, to: Step): void {
-  const head = headOf(root);
+function moveTo(state: RunState, to: Step, head = headOf(root)): void {
   state.history.push({ from: state.step, to, at: now(), commit: head });
   state.step = to;
   state.stepCommit = head;
@@ -321,10 +320,11 @@ async function next(args: string[]): Promise<void> {
   const state = updateState(root, theme, (s) => {
     if (s.step !== before.step) refuse('The state changed while checking; run next again.');
     if (s.step !== 'stopped' && activeTheme(root) !== theme) refuse(`The run was released while checking: npm run run-state -- start ${theme} to resume.`);
-    // What the exit checks read is still what is there: nothing committed or changed since, off the step or the line.
+    // The exit checks run again under the lock, on the commit the next step will start from.
+    const checked = headOf(root);
     if (s.step !== 'stopped') {
-      const moved = [...positionProblems(root, s), ...stepViolations(root, s), ...dirtyPaths(root).slice(0, 3).map((f) => `${f} has uncommitted changes`)];
-      if (moved.length) refuse(['The checkout changed while checking:', ...moved.map((m) => `- ${m}`)]);
+      const now = exitProblems(s, to);
+      if (now.length) refuse([`${s.step} can't move to ${to} yet:`, ...now.map((p) => `- ${p}`)]);
     }
     if (s.step === 'rescore') {
       s.outstanding = withA2(s).outstanding;
@@ -355,7 +355,8 @@ async function next(args: string[]): Promise<void> {
       writeFileSync(activeFile(root), theme + '\n');
     }
     const resumedFrom = s.step === 'stopped' ? s.stoppedCommit : undefined;
-    moveTo(s, to);
+    if (headOf(root) !== checked) refuse('A commit landed while checking; run next again.');
+    moveTo(s, to, checked);
     if (resumedFrom) {
       // Resuming continues the step that stopped: what was committed while the hooks were off is held to it too.
       s.stepCommit = resumedFrom;
@@ -400,7 +401,9 @@ async function nextFromGate(theme: string, gate: Gate, want: Step | undefined): 
     const moved = [...positionProblems(root, s), ...dirtyPaths(root).slice(0, 3).map((f) => `${f} has uncommitted changes`)];
     if (moved.length) refuse(['The checkout changed while checking:', ...moved.map((m) => `- ${m}`)]);
     if (activeTheme(root) !== theme) refuse(`The run was released while checking: npm run run-state -- start ${theme} to resume.`);
-    r.consumed = true;
+    const checked = headOf(root);
+    // The answer acted on settles this packet: an earlier answer to it can't be taken up later.
+    for (const x of s.receipts) if (x.gate === gate && x.round === s.round && x.packet === p.digest) x.consumed = true;
     let to: Step;
     if (r.answer === 'Approve') {
       s.approvals[gate] = {
@@ -440,7 +443,8 @@ async function nextFromGate(theme: string, gate: Gate, want: Step | undefined): 
       to = 'stopped';
     }
     if (want && want !== to) refuse(`The author's answer (${r.answer}) moves Gate ${gate} to ${to}, not ${want}.`);
-    moveTo(s, to);
+    if (headOf(root) !== checked) refuse('A commit landed while checking; run next again.');
+    moveTo(s, to, checked);
     if (to === 'stopped') release(theme);
   });
   show([state.theme]);

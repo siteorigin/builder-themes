@@ -455,7 +455,7 @@ describe('a new-theme run, held to its steps', () => {
     expect(readFileSync(join(dir, `.tmp/new-theme/${T}/notes-1.md`), 'utf8')).toMatch(/Tighten the measure/);
   });
 
-  it('runs a round through trace, synthesis, decide, apply and rescore, back to the gate it reopened', () => {
+  it('runs a round through trace, synthesis, decide, apply and rescore, back to the gate it reopened', async () => {
     expect(cli('next', T).out).toMatch(/no "## Round 1"/);
     const review = readFileSync(join(dir, `themes/${T}/REVIEW.md`), 'utf8');
     write(`themes/${T}/REVIEW.md`, `${review}\n## Round 1: Gate A2\n\n### Notes\n\nThe measure is wide on phones.\n`);
@@ -466,7 +466,23 @@ describe('a new-theme run, held to its steps', () => {
       `themes/${T}/REVIEW.md`,
       `${readFileSync(join(dir, `themes/${T}/REVIEW.md`), 'utf8')}\n### Findings\n\n| # | Observation | Gate | Decision |\n|---|---|---|---|\n| 1.1 | wide on phones | A2 | D1 |\n`,
     );
-    commit('round 1 findings');
+    const findings = commit('round 1 findings');
+    // A commit that lands between next's checks and its move is checked too: the exit checks run again under the lock.
+    const lock = join(dir, '.git/new-theme/.lock');
+    mkdirSync(lock, { recursive: true });
+    writeFileSync(join(lock, 'owner'), `${process.pid} ${Date.now()} test`);
+    const child = spawn('node', ['scripts/run-state.ts', 'next', T], { cwd: dir, env: { ...process.env, CLAUDE_PROJECT_DIR: dir } });
+    let raced = '';
+    child.stdout.on('data', (d) => (raced += d));
+    child.stderr.on('data', (d) => (raced += d));
+    const exited = new Promise<number>((done) => child.on('close', (code) => done(code ?? 1)));
+    await new Promise((done) => setTimeout(done, 2500));
+    write(`themes/${T}/REVIEW.md`, readFileSync(join(dir, `themes/${T}/REVIEW.md`), 'utf8').replace('| 1.1 | wide on phones | A2 | D1 |', '| 1.1 | wide on phones |  | D1 |'));
+    commit('a finding with no gate');
+    rmSync(lock, { recursive: true, force: true });
+    expect(await exited, raced).not.toBe(0);
+    expect(state().step).toBe('trace');
+    sh('git', ['reset', '-q', '--hard', findings]);
     expect(cli('next', T).code).toBe(0);
     expect(state().step).toBe('synthesis');
     write(`.tmp/new-theme/${T}/synthesis.json`, JSON.stringify({ questions: [{ id: '1.1', round: 1, role: 'measure', decision: 'D1', range: '40 to 48ch', pages: [{ url: 'https://onepagelove.example/', widths: [1280, 390] }] }] }));
@@ -542,6 +558,8 @@ describe('a new-theme run, held to its steps', () => {
     r = auditAndPacket();
     expect(r.code, r.out).toBe(0);
     const atGate = state().stepCommit;
+    // An Approve the author then overruled with Stop here is settled with it: it can't be taken up on resuming.
+    gateAnswer('Approve', 'q6a');
     gateAnswer('Stop here', 'q6');
     r = cli('next', T);
     expect(r.code, r.out).toBe(0);
@@ -560,6 +578,10 @@ describe('a new-theme run, held to its steps', () => {
     expect(state().stepCommit).toBe(atGate);
     expect(cli('packet', T).out).toMatch(/docs\/while-stopped\.md/);
     sh('git', ['reset', '-q', '--hard', 'HEAD~1']);
+    r = auditAndPacket();
+    expect(r.code, r.out).toBe(0);
+    expect(cli('next', T).out).toMatch(/no answer from the author to this packet/);
+    expect(state().step).toBe('gate-A2');
     expect(readFileSync(join(dir, MARKER), 'utf8').trim()).toBe(T);
     expect(denied(edit(`themes/${T}/tokens.ts`))).toBe(true);
   });
@@ -600,9 +622,18 @@ describe('a new-theme run, held to its steps', () => {
       const after = commit('a line-height correction and an entrance');
       put({ step: 'gate-B', stepCommit: after, approvals });
       expect(cli('packet', T).out).toMatch(/foundations changed since Gate A2 approved them \(themes\/quill\/base\.css\.ts, themes\/quill\/content\.ts \(motion\)\): put them back/);
-      // Outside a round's apply and the foundations, a change to the motion default is off the step.
+      // Outside a round's apply and the foundations, a change to the motion default is off the step, held in a constant too.
       put({ step: 'content', stepCommit: head, approvals });
       expect(cli('next', T).out).toMatch(/the motion default in themes\/quill\/content\.ts changed in step content/);
+      write(`themes/${T}/content.ts`, `${text}const MOTION = { entrance: 'none', speed: 'standard' };\nexport const DEFAULTS = { motion: MOTION };\n`);
+      const held = commit('motion in a constant');
+      put({ step: 'content', stepCommit: held, approvals });
+      expect(cli('next', T).out).not.toMatch(/the motion default/);
+      write(`themes/${T}/content.ts`, `${text}const MOTION = { entrance: 'rise', speed: 'standard' };\nexport const DEFAULTS = { motion: MOTION };\n`);
+      commit('a new entrance, in the constant');
+      put({ step: 'content', stepCommit: held, approvals });
+      expect(cli('next', T).out).toMatch(/the motion default in themes\/quill\/content\.ts changed in step content/);
+      sh('git', ['reset', '-q', '--hard', after]);
       // A round that changed them goes back through A2 from the rescore, whatever its findings named.
       put({ step: 'rescore', stepCommit: after, approvals, outstanding: ['B'] });
       const routed = cli('next', T);
@@ -748,5 +779,41 @@ describe('a new-theme run, held to its steps', () => {
     expect(dd).toMatch(/holds the run/);
     rmSync(linked, { recursive: true, force: true });
     rmSync(main, { recursive: true, force: true });
+  });
+
+  it('takes Gate B, on the showcase and every kit at this revision and a whole-theme score, to handover and back', async () => {
+    const file = join(dir, '.git/new-theme', T, 'state.json');
+    const head = sh('git', ['rev-parse', 'HEAD']).trim();
+    const was = JSON.parse(readFileSync(file, 'utf8')) as RunState;
+    writeFileSync(
+      file,
+      JSON.stringify({ ...was, step: 'gate-B', stepCommit: head, outstanding: [], continuation: undefined, opened: undefined, packet: undefined, pending: undefined, approvals: { ...was.approvals, A2: { ...was.approvals.A2!, commit: head } } }),
+    );
+    write(MARKER, `${T}\n`);
+    const kitServer = spawn('node', ['-e', SERVER, join(dir, '.tmp/stamp-kit.json')], { stdio: ['ignore', 'pipe', 'inherit'] });
+    try {
+      const port = await new Promise<string>((done) => kitServer.stdout!.once('data', (d) => done(String(d).trim())));
+      const base = { theme: T, variation: null, tree: themeTreeDigest(dir, T), kits: ['k1'], renderer: rendererDigest(dir), mix: null };
+      stamp({ ...base, starter: null });
+      write('.tmp/stamp-kit.json', JSON.stringify({ ...base, starter: 'k1' }));
+      write(`.tmp/new-theme/${T}/previews.json`, JSON.stringify([{ url: `${origin}/` }, { url: `http://127.0.0.1:${port}/` }]));
+      expect(cli('score', T, '8.6', '--commit', head, '--surface', 'foundations').code).toBe(0);
+      expect(auditAndPacket().out).toMatch(/Gate B needs the whole theme scored/);
+      expect(cli('score', T, '8.6', '--commit', head, '--surface', 'theme').code).toBe(0);
+      let r = auditAndPacket();
+      expect(r.code, r.out).toBe(0);
+      gateAnswer('Approve', 'qB');
+      r = cli('next', T);
+      expect(r.code, r.out).toBe(0);
+      expect(state().step).toBe('handover');
+      expect(state().approvals.B?.commit).toBe(head);
+      // A visible change found at handover goes back through Gate B.
+      r = cli('next', T, 'notes');
+      expect(r.code, r.out).toBe(0);
+      expect(state().step).toBe('notes');
+      expect(state().outstanding).toEqual(['B']);
+    } finally {
+      kitServer.kill();
+    }
   });
 });

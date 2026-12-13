@@ -98,8 +98,12 @@ async function generate(): Promise<void> {
 const treeBefore = themeTreeDigest(root, THEME);
 const templateDir = join(root, 'studio', 'templates', 'sveltekit-brochure', 'files');
 
+/** Every file this run wrote or left as it was, so a regeneration can remove what it no longer makes. */
+const written = new Set<string>();
+
 /** Writes a file unless it already holds exactly these bytes, so a running dev server reloads only what changed. */
 function put(path: string, data: string | Uint8Array): void {
+  written.add(path);
   if (existsSync(path)) {
     const now = readFileSync(path);
     if (now.equals(typeof data === 'string' ? Buffer.from(data) : Buffer.from(data))) return;
@@ -135,6 +139,20 @@ function writeProject(state: ProjectState, files: Map<string, string>, releases:
     const bytes = byAsset.get(a.id);
     if (!bytes) continue;
     put(join(out, a.file), bytes);
+  }
+  // A regeneration under --watch keeps the files that didn't change, and removes what the site no longer has (a page
+  // deleted or renamed), so the server never serves a route the stamp's revision doesn't make.
+  if (SYNC) for (const dir of ['src', 'static']) removeUnwritten(join(out, dir), join(out, 'static', REVISION_FILE));
+}
+
+function removeUnwritten(dir: string, keep: string): void {
+  if (!existsSync(dir)) return;
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) {
+      removeUnwritten(path, keep);
+      if (!readdirSync(path).length) rmSync(path, { recursive: true, force: true });
+    } else if (!written.has(path) && path !== keep) rmSync(path, { force: true });
   }
 }
 
