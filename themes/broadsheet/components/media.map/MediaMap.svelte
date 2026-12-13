@@ -58,7 +58,9 @@
 		{/if}
 		{#if hasFrame}
 			<figure class={['map-section__figure', so_o?.figure]}>
-				<MapFrame {provider} {address} {latitude} {longitude} {title} class={['map-section__map', so_o?.frame]} />
+				<div class={['map-section__map', so_o?.frame]}>
+					<MapFrame {provider} {address} {latitude} {longitude} {title} />
+				</div>
 			</figure>
 		{/if}
 	</div>
@@ -331,7 +333,9 @@
 		}
 	}
 
-	:where(.map-section__figure) :global(.so-map) {
+	.map-section__map {
+		width: 100%;
+		min-width: 0;
 		--map-limit: 40;
 	}
 	:where(.map-section__figure) :global(.so-map__frame::before) {

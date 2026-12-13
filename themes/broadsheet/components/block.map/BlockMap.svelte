@@ -35,7 +35,9 @@
 </script>
 
 <figure class={['map-block', `map-block--tone-${variant_tone}`, empty && `map-block--empty`, so_editing && 'map-block--editing', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<MapFrame {provider} {address} {latitude} {longitude} {title} class={so_o?.frame} />
+	<div class={['map-block__map', so_o?.frame]}>
+		<MapFrame {provider} {address} {latitude} {longitude} {title} />
+	</div>
 	{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['map-block__caption', so_o?.caption]}>{caption}</figcaption>{/if}
 </figure>
 
@@ -247,7 +249,9 @@
 	.map-block:where(.map-block--empty:not(.map-block--editing)) {
 		display: none !important;
 	}
-	:where(.map-block) :global(.so-map) {
+	.map-block__map {
+		width: 100%;
+		min-width: 0;
 		--map-limit: 24;
 	}
 	/* Long provider names and translated labels still fit in a narrow column. */
