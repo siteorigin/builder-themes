@@ -349,11 +349,29 @@ html:has(.so-viewer[open]) { overflow: hidden; }
   color: var(--so-surface-ink, var(--so-color-muted));
 }
 .so-img--placeholder svg { width: 36px; height: 36px; }
-/* A picture an opening's words stand on, taken away: no empty frame, and the words keep the section's own ground. Lettering
-   painted on a picture goes with it. Never in a component, which arranges its own missing picture. */
-section:not([class*='svelte-']) > .so-img--placeholder:first-child:has(+ div > h1),
-section:not([class*='svelte-']) > div > .so-img--placeholder:first-child:has(+ div h1, + div > h2:first-child),
-section:not([class*='svelte-']) > div:has(h1) + div:has(> .so-img--placeholder:first-child + p:last-child) { display: none; }
+/* Leave empty pictures selectable in Edit. In the kits the Builder gives each plain element an so-n- class.
+   Omit those empty frames for visitors. A component handles its own pictures. */
+:where(html:not([data-so-editing]) main) .so-img--placeholder[class*='so-n-'],
+:where(html:not([data-so-editing]) main) section > div:has(h1) + div:has(> .so-img--placeholder[class*='so-n-'] + p:last-child),
+:where(html:not([data-so-editing]) main) div[class*='so-n-']:has(> .so-img--placeholder:only-child):has(+ .so-section) {
+  display: none;
+}
+/* In a portrait row give the person's name and role the whole row. */
+:where(html:not([data-so-editing]) main) .so-img--placeholder[class*='so-n-']:first-child + div:last-child {
+  grid-column: 1 / -1;
+}
+/* In a photographic opening, keep the picture's own ground and let the words fill the space it leaves. */
+@media (min-width: 1024px) {
+  :where(html:not([data-so-editing]) main) section > .so-img--placeholder[class*='so-n-']:first-child + div:has(> h1) {
+    width: 100%;
+    padding-inline: max(var(--so-container-gutter), (100% - var(--so-container-content)) / 2);
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: center;
+  }
+  :where(html:not([data-so-editing]) main) section > .so-img--placeholder[class*='so-n-']:first-child + div > h1 {
+    grid-row: 1 / 3;
+  }
+}
 
 .so-icon { width: 1.25em; height: 1.25em; flex: none; }
 /* An arrow drawn as an icon points the way the page reads: the two horizontal arrows turn round on a right-to-left page.
