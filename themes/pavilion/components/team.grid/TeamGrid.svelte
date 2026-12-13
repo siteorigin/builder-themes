@@ -319,7 +319,7 @@
 		inset: 0;
 		z-index: 1;
 	}
-	:where(.team__member--linked) :global(.team__link):where(:focus-visible) {
+	:where(.team__member--linked:has(:global(a:focus-visible))) :global(.team__link:where(:focus-visible)) {
 		outline: none;
 	}
 	.team__member:where(:has(:global(a:focus-visible))) {

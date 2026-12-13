@@ -190,7 +190,7 @@
 		transition: border-color 150ms cubic-bezier(0.2, 0, 0, 1);
 	}
 	@media (hover: hover) {
-		:where(.carousel__inner) :global(.so-carousel__step):where(:not([aria-disabled='true']):hover) {
+		:where(.carousel__inner) :global(.so-carousel__step:where(:not([aria-disabled='true']):hover)) {
 			border-color: currentColor;
 		}
 	}

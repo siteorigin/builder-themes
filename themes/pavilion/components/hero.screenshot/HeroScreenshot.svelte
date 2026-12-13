@@ -237,12 +237,12 @@
 		content: '→' / '';
 		margin-inline-start: 0.4em;
 	}
-	:where(.hero__actions) :global(.hero__route):where(:dir(rtl))::after {
+	:where(.hero__actions) :global(.hero__route:where(:dir(rtl)))::after {
 		content: '←';
 		content: '←' / '';
 	}
 	@media (hover: hover) {
-		:where(.hero__actions) :global(.hero__route):where(:hover) {
+		:where(.hero__actions) :global(.hero__route:where(:hover)) {
 			color: var(--so-surface-ink-hover, var(--so-color-brand-strong));
 			text-decoration: underline;
 			text-underline-offset: 0.2em;
