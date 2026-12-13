@@ -798,13 +798,13 @@
 		"props": {
 			"showLogo": true,
 			"logo": {
-				"assetId": "@media:harbour-hero",
-				"alt": "A copper joint in the workshop"
+				"assetId": "@media:oakline-plan-loft",
+				"alt": "Oakline Build"
 			},
 			"showSiteName": false,
 			"contact": [],
 			"tagline": "",
-			"siteName": "Harbour Plumbing"
+			"siteName": "Oakline Build"
 		}
 	},
 	"missing-logo": {
