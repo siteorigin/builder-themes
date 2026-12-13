@@ -10,7 +10,7 @@
 import type { PageLayout } from '@catalogue/content';
 import { pageLayout, pageLink, sampleImage } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
-import { brewSheet, careNotes, sizeChart, defaultItems } from '../defaults';
+import { brewSheet, careNotes, defaultItems, sizeChart } from '../defaults';
 
 /** A page's own title over its introduction, with nothing else said yet. */
 const intro = (b: ContentBuilder, props: Record<string, unknown> = {}) => b.place('intro.page', { eyebrow: '', heading: '{pageTitle}', lead: '', ...props }, campaign);
@@ -24,10 +24,14 @@ const categories = (b: ContentBuilder, layout: 'links' | 'list') => b.place('sho
 const listing = (b: ContentBuilder, variant: Record<string, string>) => b.place('shop.product-grid', { heading: '', pageSize: 12 }, { variant, slots: { filters: [b.place('shop.collection-filters')] } });
 
 const ctaLinks = { primaryLink: pageLink('contact'), secondaryLabel: '', secondaryLink: { type: 'none', target: '' } };
-/** The plans' buttons, which start as an email to an example address, go to Contact. */
 const question = (question: string, text: string) => ({ question, answer: [{ type: 'p', spans: [{ text }] }] });
 
-const plans = (componentId: 'pricing.plans' | 'pricing.toggle') => ({ plans: defaultItems(componentId, 'plans', () => ({ actionLink: pageLink('contact') })) });
+/** Plans here describe work done at the counter, with a route to request a quote. */
+const repairs = () => defaultItems('pricing.plans', 'plans', (_, i) => ({
+  image: sampleImage(['alder-twill', 'alder-measure', 'alder-story'][i]),
+  actionLabel: ['Ask about a mend', 'Book a fitting', 'Discuss a rework'][i],
+  actionLink: pageLink('contact')
+}));
 
 export const BARROW_LAYOUTS: PageLayout[] = [
   // The page starters every theme offers: the same sections, in the same order.
@@ -56,14 +60,14 @@ export const BARROW_LAYOUTS: PageLayout[] = [
     // Not connected to any form service until the author connects it.
     b.place('contact.form', { eyebrow: '', endpoint: '', accessKey: '' }, muted)
   ]),
-  pageLayout({ id: 'pricing', name: 'Pricing', description: 'An introduction, the plans side by side, and the questions people ask about them.', category: 'pricing', tags: ['pricing', 'plans', 'prices', 'packages'] }, (b) => [
+  pageLayout({ id: 'pricing', name: 'Pricing', description: 'Repair, fitting and rework options with pictures, a route to a quote and answers to common questions.', category: 'pricing', tags: ['pricing', 'plans', 'prices', 'packages'] }, (b) => [
     intro(b),
-    b.place('pricing.plans', { eyebrow: '', ...plans('pricing.plans') }),
+    b.place('pricing.plans', { plans: repairs() }),
     b.place('faq.list', {
       heading: 'Questions about pricing',
       items: [
-        question('Where can I compare the options?', 'The list under each price shows what comes with that option. Check how often you pay as well as the price.'),
-        question('Can I ask about a different combination?', 'Tell us what you need and which options you have been looking at. We’ll work through them with you.')
+        question('What goes into a quote?', 'We look at the fabric, any fastenings that need replacing and how much of the piece has to come apart to get to the repair.'),
+        question('Can I combine two jobs?', 'Yes. Show us both when you bring the garment in so we can plan the work together.')
       ]
     }, { variant: { layout: 'stacked', tone: 'muted' } })
   ]),

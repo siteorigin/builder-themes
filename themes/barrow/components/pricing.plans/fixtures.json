@@ -302,5 +302,1195 @@
 			"lead": "",
 			"plans": []
 		}
+	},
+	"shelf": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Mend",
+					"description": "A cuff has worn through, a pocket has torn or a button has gone missing.",
+					"badge": "",
+					"price": "Small repairs",
+					"pricePrefix": "",
+					"period": "",
+					"priceNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Patch or reinforce a seam"
+									}
+								],
+								[
+									{
+										"text": "Match the thread to the cloth"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about a mend",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/repair0"
+					},
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Alter",
+					"description": "Bring the shoes or underlayers you plan to wear with it.",
+					"badge": "Try it on",
+					"price": "By fitting",
+					"pricePrefix": "",
+					"period": "",
+					"priceNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Pin the new hem in person"
+									}
+								],
+								[
+									{
+										"text": "Adjust sleeves or trouser legs"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Book a fitting",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/repair1"
+					},
+					"image": {
+						"assetId": "@media:alder-measure",
+						"alt": "Two hands holding a cloth measuring tape straight across the chest of an olive overshirt laid flat"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Rework",
+					"description": "Give a piece you have stopped wearing a different job.",
+					"badge": "",
+					"price": "By quote",
+					"pricePrefix": "",
+					"period": "",
+					"priceNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Talk through a new shape"
+									}
+								],
+								[
+									{
+										"text": "Keep usable fabric and trims"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Discuss a rework",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/repair2"
+					},
+					"image": {
+						"assetId": "@media:alder-story",
+						"alt": "A tidy cutting table with wool cloth, shears, chalk, pins and spools of thread"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "shelf",
+			"tone": "default"
+		}
+	},
+	"rows": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Mend",
+					"description": "A cuff has worn through, a pocket has torn or a button has gone missing.",
+					"badge": "",
+					"price": "Small repairs",
+					"pricePrefix": "",
+					"period": "",
+					"priceNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Patch or reinforce a seam"
+									}
+								],
+								[
+									{
+										"text": "Match the thread to the cloth"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about a mend",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/repair0"
+					},
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Alter",
+					"description": "Bring the shoes or underlayers you plan to wear with it.",
+					"badge": "Try it on",
+					"price": "By fitting",
+					"pricePrefix": "",
+					"period": "",
+					"priceNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Pin the new hem in person"
+									}
+								],
+								[
+									{
+										"text": "Adjust sleeves or trouser legs"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Book a fitting",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/repair1"
+					},
+					"image": {
+						"assetId": "@media:alder-measure",
+						"alt": "Two hands holding a cloth measuring tape straight across the chest of an olive overshirt laid flat"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Rework",
+					"description": "Give a piece you have stopped wearing a different job.",
+					"badge": "",
+					"price": "By quote",
+					"pricePrefix": "",
+					"period": "",
+					"priceNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Talk through a new shape"
+									}
+								],
+								[
+									{
+										"text": "Keep usable fabric and trims"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Discuss a rework",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/repair2"
+					},
+					"image": {
+						"assetId": "@media:alder-story",
+						"alt": "A tidy cutting table with wool cloth, shears, chalk, pins and spools of thread"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "rows",
+			"tone": "muted"
+		}
+	},
+	"four": {
+		"props": {
+			"plans": [
+				{
+					"id": "row-1",
+					"name": "Mend",
+					"description": "A cuff has worn through, a pocket has torn or a button has gone missing.",
+					"badge": "",
+					"price": "Small repairs",
+					"pricePrefix": "",
+					"period": "",
+					"priceNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Patch or reinforce a seam"
+									}
+								],
+								[
+									{
+										"text": "Match the thread to the cloth"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about a mend",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/repair0"
+					},
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					}
+				},
+				{
+					"id": "row-2",
+					"name": "Alter",
+					"description": "Bring the shoes or underlayers you plan to wear with it.",
+					"badge": "Try it on",
+					"price": "By fitting",
+					"pricePrefix": "",
+					"period": "",
+					"priceNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Pin the new hem in person"
+									}
+								],
+								[
+									{
+										"text": "Adjust sleeves or trouser legs"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Book a fitting",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/repair1"
+					},
+					"image": {
+						"assetId": "@media:alder-measure",
+						"alt": "Two hands holding a cloth measuring tape straight across the chest of an olive overshirt laid flat"
+					}
+				},
+				{
+					"id": "row-3",
+					"name": "Rework",
+					"description": "Give a piece you have stopped wearing a different job.",
+					"badge": "",
+					"price": "By quote",
+					"pricePrefix": "",
+					"period": "",
+					"priceNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Talk through a new shape"
+									}
+								],
+								[
+									{
+										"text": "Keep usable fabric and trims"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Discuss a rework",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/repair2"
+					},
+					"image": {
+						"assetId": "@media:alder-story",
+						"alt": "A tidy cutting table with wool cloth, shears, chalk, pins and spools of thread"
+					}
+				},
+				{
+					"id": "row-4",
+					"name": "Mend",
+					"description": "A cuff has worn through, a pocket has torn or a button has gone missing.",
+					"badge": "",
+					"price": "Small repairs",
+					"pricePrefix": "",
+					"period": "",
+					"priceNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Patch or reinforce a seam"
+									}
+								],
+								[
+									{
+										"text": "Match the thread to the cloth"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about a mend",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/repair0"
+					},
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "shelf",
+			"tone": "inverse"
+		}
+	},
+	"six": {
+		"props": {
+			"plans": [
+				{
+					"id": "row-1",
+					"name": "Mend",
+					"description": "A cuff has worn through, a pocket has torn or a button has gone missing.",
+					"badge": "",
+					"price": "Small repairs",
+					"pricePrefix": "",
+					"period": "",
+					"priceNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Patch or reinforce a seam"
+									}
+								],
+								[
+									{
+										"text": "Match the thread to the cloth"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about a mend",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/repair0"
+					},
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					}
+				},
+				{
+					"id": "row-2",
+					"name": "Alter",
+					"description": "Bring the shoes or underlayers you plan to wear with it.",
+					"badge": "Try it on",
+					"price": "By fitting",
+					"pricePrefix": "",
+					"period": "",
+					"priceNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Pin the new hem in person"
+									}
+								],
+								[
+									{
+										"text": "Adjust sleeves or trouser legs"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Book a fitting",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/repair1"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "row-3",
+					"name": "Rework",
+					"description": "Give a piece you have stopped wearing a different job.",
+					"badge": "",
+					"price": "By quote",
+					"pricePrefix": "",
+					"period": "",
+					"priceNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Talk through a new shape"
+									}
+								],
+								[
+									{
+										"text": "Keep usable fabric and trims"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Discuss a rework",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/repair2"
+					},
+					"image": {
+						"assetId": "@media:alder-story",
+						"alt": "A tidy cutting table with wool cloth, shears, chalk, pins and spools of thread"
+					}
+				},
+				{
+					"id": "row-4",
+					"name": "Mend",
+					"description": "A cuff has worn through, a pocket has torn or a button has gone missing.",
+					"badge": "",
+					"price": "Small repairs",
+					"pricePrefix": "",
+					"period": "",
+					"priceNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Patch or reinforce a seam"
+									}
+								],
+								[
+									{
+										"text": "Match the thread to the cloth"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about a mend",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/repair0"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "row-5",
+					"name": "Alter",
+					"description": "Bring the shoes or underlayers you plan to wear with it.",
+					"badge": "Try it on",
+					"price": "By fitting",
+					"pricePrefix": "",
+					"period": "",
+					"priceNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Pin the new hem in person"
+									}
+								],
+								[
+									{
+										"text": "Adjust sleeves or trouser legs"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Book a fitting",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/repair1"
+					},
+					"image": {
+						"assetId": "@media:alder-measure",
+						"alt": "Two hands holding a cloth measuring tape straight across the chest of an olive overshirt laid flat"
+					}
+				},
+				{
+					"id": "row-6",
+					"name": "Rework",
+					"description": "Give a piece you have stopped wearing a different job.",
+					"badge": "",
+					"price": "By quote",
+					"pricePrefix": "",
+					"period": "",
+					"priceNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Talk through a new shape"
+									}
+								],
+								[
+									{
+										"text": "Keep usable fabric and trims"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Discuss a rework",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/repair2"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "rows",
+			"tone": "inverse"
+		}
+	},
+	"single": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-2",
+					"name": "Alter",
+					"description": "Bring the shoes or underlayers you plan to wear with it.",
+					"badge": "Try it on",
+					"price": "By fitting",
+					"pricePrefix": "",
+					"period": "",
+					"priceNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Pin the new hem in person"
+									}
+								],
+								[
+									{
+										"text": "Adjust sleeves or trouser legs"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Book a fitting",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/repair1"
+					},
+					"image": {
+						"assetId": "@media:alder-measure",
+						"alt": "Two hands holding a cloth measuring tape straight across the chest of an olive overshirt laid flat"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "rows",
+			"tone": "default"
+		}
+	},
+	"cleared": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": " ",
+					"description": "A cuff has worn through, a pocket has torn or a button has gone missing.",
+					"badge": "",
+					"price": "Small repairs",
+					"pricePrefix": "",
+					"period": "",
+					"priceNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Patch or reinforce a seam"
+									}
+								],
+								[
+									{
+										"text": "Match the thread to the cloth"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about a mend",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/repair0"
+					},
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					}
+				}
+			],
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"layout": "rows",
+			"tone": "muted"
+		}
+	},
+	"no-action": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Mend",
+					"description": "A cuff has worn through, a pocket has torn or a button has gone missing.",
+					"badge": "",
+					"price": "Small repairs",
+					"pricePrefix": "",
+					"period": "",
+					"priceNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Patch or reinforce a seam"
+									}
+								],
+								[
+									{
+										"text": "Match the thread to the cloth"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about a mend",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Alter",
+					"description": "",
+					"badge": "Try it on",
+					"price": "By fitting",
+					"pricePrefix": "",
+					"period": "",
+					"priceNote": "",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/repair1"
+					},
+					"image": {
+						"assetId": "@media:alder-measure",
+						"alt": "Two hands holding a cloth measuring tape straight across the chest of an olive overshirt laid flat"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "shelf",
+			"tone": "default"
+		}
+	},
+	"unpriced": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Mend",
+					"description": "A cuff has worn through, a pocket has torn or a button has gone missing.",
+					"badge": "",
+					"price": "",
+					"pricePrefix": "",
+					"period": "per month",
+					"priceNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Patch or reinforce a seam"
+									}
+								],
+								[
+									{
+										"text": "Match the thread to the cloth"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about a mend",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/repair0"
+					},
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "shelf",
+			"tone": "default"
+		}
+	},
+	"long-name": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "A new hem for a full-length skirt, cut on the bias and finished by hand",
+					"description": "A cuff has worn through, a pocket has torn or a button has gone missing.",
+					"badge": "Appointments on the first Saturday",
+					"price": "Small repairs",
+					"pricePrefix": "",
+					"period": "",
+					"priceNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Patch or reinforce a seam"
+									}
+								],
+								[
+									{
+										"text": "Match the thread to the cloth"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask the workshop about repairing your favourite piece",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/repair0"
+					},
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "shelf",
+			"tone": "default"
+		}
+	},
+	"right-to-left": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "إصلاح بسيط",
+					"description": "أحضر القطعة معك أو أرسل لنا صورة للجزء الذي تريد إصلاحه.",
+					"badge": "",
+					"price": "حسب الطلب",
+					"pricePrefix": "",
+					"period": "",
+					"priceNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "اختيار لون الخيط"
+									}
+								],
+								[
+									{
+										"text": "تجربة القطعة بعد الإصلاح"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "راسلنا",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/repair0"
+					},
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "تغيير القياس",
+					"description": "أحضر القطعة معك أو أرسل لنا صورة للجزء الذي تريد إصلاحه.",
+					"badge": "في المتجر",
+					"price": "حسب الطلب",
+					"pricePrefix": "",
+					"period": "",
+					"priceNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "اختيار لون الخيط"
+									}
+								],
+								[
+									{
+										"text": "تجربة القطعة بعد الإصلاح"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "راسلنا",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/repair1"
+					},
+					"image": {
+						"assetId": "@media:alder-measure",
+						"alt": "Two hands holding a cloth measuring tape straight across the chest of an olive overshirt laid flat"
+					}
+				}
+			],
+			"heading": "ورشة التصليح",
+			"lead": ""
+		},
+		"variants": {
+			"layout": "shelf",
+			"tone": "inverse"
+		},
+		"lang": "ar"
+	},
+	"rates": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Mend",
+					"description": "A cuff has worn through, a pocket has torn or a button has gone missing.",
+					"badge": "",
+					"price": "£12",
+					"pricePrefix": "From",
+					"period": "per garment",
+					"priceNote": "Materials quoted separately",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Patch or reinforce a seam"
+									}
+								],
+								[
+									{
+										"text": "Match the thread to the cloth"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about a mend",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/repair0"
+					},
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Alter",
+					"description": "Bring the shoes or underlayers you plan to wear with it.",
+					"badge": "Try it on",
+					"price": "£25",
+					"pricePrefix": "From",
+					"period": "per garment",
+					"priceNote": "Materials quoted separately",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Pin the new hem in person"
+									}
+								],
+								[
+									{
+										"text": "Adjust sleeves or trouser legs"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Book a fitting",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/repair1"
+					},
+					"image": {
+						"assetId": "@media:alder-measure",
+						"alt": "Two hands holding a cloth measuring tape straight across the chest of an olive overshirt laid flat"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Rework",
+					"description": "Give a piece you have stopped wearing a different job.",
+					"badge": "",
+					"price": "£45",
+					"pricePrefix": "From",
+					"period": "per garment",
+					"priceNote": "Materials quoted separately",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Talk through a new shape"
+									}
+								],
+								[
+									{
+										"text": "Keep usable fabric and trims"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Discuss a rework",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/repair2"
+					},
+					"image": {
+						"assetId": "@media:alder-story",
+						"alt": "A tidy cutting table with wool cloth, shears, chalk, pins and spools of thread"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "rows",
+			"tone": "inverse"
+		}
+	},
+	"one-missing": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Mend",
+					"description": "A cuff has worn through, a pocket has torn or a button has gone missing.",
+					"badge": "",
+					"price": "Small repairs",
+					"pricePrefix": "",
+					"period": "",
+					"priceNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Patch or reinforce a seam"
+									}
+								],
+								[
+									{
+										"text": "Match the thread to the cloth"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about a mend",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/repair0"
+					},
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Alter",
+					"description": "Bring the shoes or underlayers you plan to wear with it.",
+					"badge": "Try it on",
+					"price": "By fitting",
+					"pricePrefix": "",
+					"period": "",
+					"priceNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Pin the new hem in person"
+									}
+								],
+								[
+									{
+										"text": "Adjust sleeves or trouser legs"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Book a fitting",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/repair1"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Rework",
+					"description": "Give a piece you have stopped wearing a different job.",
+					"badge": "",
+					"price": "By quote",
+					"pricePrefix": "",
+					"period": "",
+					"priceNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Talk through a new shape"
+									}
+								],
+								[
+									{
+										"text": "Keep usable fabric and trims"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Discuss a rework",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/repair2"
+					},
+					"image": {
+						"assetId": "@media:alder-story",
+						"alt": "A tidy cutting table with wool cloth, shears, chalk, pins and spools of thread"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "shelf",
+			"tone": "default"
+		}
 	}
 }

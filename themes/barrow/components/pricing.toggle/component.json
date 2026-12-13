@@ -1,8 +1,8 @@
 {
 	"componentId": "pricing.toggle",
 	"contractVersion": 1,
-	"name": "Pricing with billing switch",
-	"description": "Subscription plans with a Monthly and Annual switch that changes every plan’s price and billing note, the recommended plan lifted. There is no checkout.",
+	"name": "Memberships and billing",
+	"description": "Compare two billing periods for a workshop or service. Set the first period, leave unavailable prices empty and link to an enquiry page.",
 	"category": "conversion",
 	"tags": [
 		"pricing",
@@ -14,7 +14,11 @@
 		"billing",
 		"toggle",
 		"switch",
-		"membership"
+		"membership",
+		"service",
+		"package",
+		"workshop",
+		"repair"
 	],
 	"icon": "toggle-right",
 	"properties": {
@@ -22,14 +26,16 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 60
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "Join the mending club",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 158
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -67,29 +73,33 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "Learn a stitch at home or bring a piece to the studio.",
 			"multiline": true,
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 440
 		},
 		"monthlyLabel": {
 			"type": "string",
 			"label": "Monthly button",
 			"default": "Monthly",
-			"group": "Billing switch"
+			"group": "Billing switch",
+			"maxLength": 64
 		},
 		"annualLabel": {
 			"type": "string",
 			"label": "Annual button",
 			"default": "Annual",
-			"group": "Billing switch"
+			"group": "Billing switch",
+			"maxLength": 64
 		},
 		"switchLabel": {
 			"type": "string",
 			"label": "Switch name",
 			"default": "Billing period",
 			"description": "What screen readers call the pair of buttons.",
-			"group": "Billing switch"
+			"group": "Billing switch",
+			"maxLength": 64
 		},
 		"plans": {
 			"type": "list",
@@ -99,40 +109,50 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Plan",
-					"sampleDefault": true
+					"default": "Membership",
+					"sampleDefault": true,
+					"maxLength": 80,
+					"required": true
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
 					"default": "",
-					"multiline": true
+					"multiline": true,
+					"maxLength": 310
 				},
 				"badge": {
 					"type": "string",
 					"label": "Badge",
 					"default": "",
-					"description": "A short label such as Recommended. The plan with one is lifted and gets the filled button: give it to one plan."
+					"description": "A short label such as Recommended. The plan with one is lifted and gets the filled button: give it to one plan.",
+					"maxLength": 40
 				},
 				"monthlyPrice": {
 					"type": "string",
 					"label": "Monthly price",
-					"default": ""
+					"default": "",
+					"maxLength": 48,
+					"description": "Leave this empty to offer the service only in the other period. Leave both prices empty for an enquiry without a fee."
 				},
 				"monthlyNote": {
 					"type": "string",
 					"label": "Monthly billing note",
-					"default": "per month"
+					"default": "per month",
+					"maxLength": 48
 				},
 				"annualPrice": {
 					"type": "string",
 					"label": "Annual price",
-					"default": ""
+					"default": "",
+					"maxLength": 48,
+					"description": "Leave this empty to offer the service only in the other period. Leave both prices empty for an enquiry without a fee."
 				},
 				"annualNote": {
 					"type": "string",
 					"label": "Annual billing note",
-					"default": "per year"
+					"default": "per year",
+					"maxLength": 48
 				},
 				"features": {
 					"type": "richtext",
@@ -143,7 +163,7 @@
 							"items": [
 								[
 									{
-										"text": "A feature"
+										"text": "Match thread to the cloth"
 									}
 								]
 							]
@@ -156,7 +176,8 @@
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": ""
+					"default": "",
+					"maxLength": 72
 				},
 				"actionLink": {
 					"type": "link",
@@ -165,17 +186,26 @@
 						"type": "none",
 						"target": ""
 					}
+				},
+				"image": {
+					"type": "image",
+					"label": "Picture",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					},
+					"description": "For a picture shelf use the same crop for each service, or leave all the pictures out."
 				}
 			},
 			"default": [
 				{
 					"id": "item-1",
-					"name": "First plan",
-					"description": "A sentence or two about the first plan.",
+					"name": "At home",
+					"description": "Small repairs by hand.",
 					"badge": "",
-					"monthlyPrice": "$10",
+					"monthlyPrice": "£8",
 					"monthlyNote": "per month",
-					"annualPrice": "$100",
+					"annualPrice": "£88",
 					"annualNote": "per year",
 					"features": [
 						{
@@ -183,36 +213,35 @@
 							"items": [
 								[
 									{
-										"text": "First feature"
+										"text": "A mending kit to get started"
 									}
 								],
 								[
 									{
-										"text": "Second feature"
-									}
-								],
-								[
-									{
-										"text": "Third feature"
+										"text": "A new stitch to practise each month"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "",
 					"actionLink": {
-						"type": "email",
-						"target": "hello@example.com"
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
 					}
 				},
 				{
 					"id": "item-2",
-					"name": "Second plan",
-					"description": "A sentence or two about the second plan.",
-					"badge": "Recommended",
-					"monthlyPrice": "$20",
+					"name": "Workshop",
+					"description": "Bring a repair to the studio.",
+					"badge": "In person",
+					"monthlyPrice": "£24",
 					"monthlyNote": "per month",
-					"annualPrice": "$200",
+					"annualPrice": "£264",
 					"annualNote": "per year",
 					"features": [
 						{
@@ -220,41 +249,35 @@
 							"items": [
 								[
 									{
-										"text": "First feature"
+										"text": "Access to the cutting table"
 									}
 								],
 								[
 									{
-										"text": "Second feature"
-									}
-								],
-								[
-									{
-										"text": "Third feature"
-									}
-								],
-								[
-									{
-										"text": "Fourth feature"
+										"text": "Needles and thread at the bench"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "",
 					"actionLink": {
-						"type": "email",
-						"target": "hello@example.com"
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
 					}
 				},
 				{
 					"id": "item-3",
-					"name": "Third plan",
-					"description": "A sentence or two about the third plan.",
+					"name": "One to one",
+					"description": "Work on a project with a maker.",
 					"badge": "",
-					"monthlyPrice": "$40",
+					"monthlyPrice": "£48",
 					"monthlyNote": "per month",
-					"annualPrice": "$400",
+					"annualPrice": "£528",
 					"annualNote": "per year",
 					"features": [
 						{
@@ -262,32 +285,52 @@
 							"items": [
 								[
 									{
-										"text": "First feature"
+										"text": "A session with a pattern cutter"
 									}
 								],
 								[
 									{
-										"text": "Second feature"
-									}
-								],
-								[
-									{
-										"text": "Third feature"
+										"text": "Time on a workshop machine"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "",
 					"actionLink": {
-						"type": "email",
-						"target": "hello@example.com"
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
 					}
 				}
 			],
 			"max": 6,
 			"titleField": "name",
 			"sampleDefault": true
+		},
+		"initialPeriod": {
+			"type": "enum",
+			"label": "First period shown",
+			"default": "monthly",
+			"options": [
+				{
+					"value": "monthly",
+					"label": "First period"
+				},
+				{
+					"value": "annual",
+					"label": "Second period"
+				}
+			]
+		},
+		"unavailableLabel": {
+			"type": "string",
+			"label": "Missing price message",
+			"default": "Not offered",
+			"maxLength": 84
 		}
 	},
 	"copyFields": [
@@ -564,10 +607,13 @@
 													},
 													"appearance": "secondary",
 													"when": {
-														"$item": "actionLabel"
+														"$item": "actionLink"
 													}
 												}
-											]
+											],
+											"when": {
+												"$item": "name"
+											}
 										}
 									]
 								}
@@ -585,7 +631,9 @@
 			"styleControls": [
 				"paddingBlock",
 				"background",
-				"minHeight"
+				"minHeight",
+				"color",
+				"hidden"
 			]
 		},
 		"container": {
@@ -627,10 +675,7 @@
 			"label": "Billing switch",
 			"styleControls": [
 				"gap",
-				"paddingBlock",
-				"paddingInline",
-				"background",
-				"radius"
+				"background"
 			]
 		},
 		"option": {
@@ -639,7 +684,8 @@
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline",
-				"minHeight"
+				"minHeight",
+				"textStyle"
 			]
 		},
 		"grid": {
@@ -647,10 +693,6 @@
 			"label": "Grid",
 			"styleControls": [
 				"columns",
-				"gridTemplateRows",
-				"gridAutoFlow",
-				"gridAutoRows",
-				"gridAutoColumns",
 				"columnGap"
 			]
 		},
@@ -664,7 +706,6 @@
 				"shadow",
 				"paddingBlock",
 				"paddingInline",
-				"gap",
 				"translateX",
 				"translateY",
 				"scale",
@@ -681,6 +722,86 @@
 				"paddingBlock",
 				"paddingInline",
 				"minHeight"
+			],
+			"list": "plans"
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"price": {
+			"nodeId": "price",
+			"label": "Price",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "plans"
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Name",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "plans"
+		},
+		"badge": {
+			"nodeId": "badge",
+			"label": "Badge",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "plans"
+		},
+		"description": {
+			"nodeId": "description",
+			"label": "Description",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "plans"
+		},
+		"features": {
+			"nodeId": "features",
+			"label": "Included work",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "plans"
+		},
+		"frame": {
+			"nodeId": "frame",
+			"label": "Frame",
+			"styleControls": [
+				"aspectRatio"
+			],
+			"list": "plans"
+		},
+		"picture": {
+			"nodeId": "picture",
+			"label": "Picture",
+			"styleControls": [
+				"objectPosition",
+				"objectFit",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			],
 			"list": "plans"
 		}
@@ -701,44 +822,403 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "shelf",
+			"options": {
+				"shelf": {
+					"label": "Side by side"
+				},
+				"rows": {
+					"label": "Service rows"
+				}
+			}
 		}
 	},
 	"examples": [
 		{
-			"description": "Pool memberships paid monthly or yearly",
+			"description": "Ways to take part in a mending club.",
+			"variants": {
+				"layout": "rows"
+			},
 			"props": {
-				"eyebrow": "Memberships",
-				"heading": "Swim all year",
-				"monthlyLabel": "Monthly",
-				"annualLabel": "Yearly",
+				"heading": "Join the mending club",
 				"plans": [
 					{
-						"name": "Junior",
-						"monthlyPrice": "$19",
-						"monthlyNote": "a month",
-						"annualPrice": "$190",
-						"annualNote": "a year, paid once",
+						"name": "At home",
+						"description": "Small repairs by hand.",
+						"badge": "",
+						"monthlyPrice": "£8",
+						"monthlyNote": "per month",
+						"annualPrice": "£88",
+						"annualNote": "per year",
 						"features": [
-							"Every public session"
+							{
+								"type": "check",
+								"items": [
+									[
+										{
+											"text": "A mending kit to get started"
+										}
+									],
+									[
+										{
+											"text": "A new stitch to practise each month"
+										}
+									]
+								]
+							}
 						],
-						"actionLabel": "Join as a junior"
+						"actionLabel": "",
+						"actionLink": {
+							"type": "none",
+							"target": ""
+						}
 					},
 					{
-						"name": "Adult",
-						"badge": "Recommended",
-						"monthlyPrice": "$38",
-						"monthlyNote": "a month",
-						"annualPrice": "$380",
-						"annualNote": "a year, paid once",
+						"name": "Workshop",
+						"description": "Bring a repair to the studio.",
+						"badge": "In person",
+						"monthlyPrice": "£24",
+						"monthlyNote": "per month",
+						"annualPrice": "£264",
+						"annualNote": "per year",
 						"features": [
-							"Every public session",
-							"Lane swimming"
+							{
+								"type": "check",
+								"items": [
+									[
+										{
+											"text": "Access to the cutting table"
+										}
+									],
+									[
+										{
+											"text": "Needles and thread at the bench"
+										}
+									]
+								]
+							}
 						],
-						"actionLabel": "Join as an adult"
+						"actionLabel": "",
+						"actionLink": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"name": "One to one",
+						"description": "Work on a project with a maker.",
+						"badge": "",
+						"monthlyPrice": "£48",
+						"monthlyNote": "per month",
+						"annualPrice": "£528",
+						"annualNote": "per year",
+						"features": [
+							{
+								"type": "check",
+								"items": [
+									[
+										{
+											"text": "A session with a pattern cutter"
+										}
+									],
+									[
+										{
+											"text": "Time on a workshop machine"
+										}
+									]
+								]
+							}
+						],
+						"actionLabel": "",
+						"actionLink": {
+							"type": "none",
+							"target": ""
+						}
 					}
 				]
 			}
 		}
 	],
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"shownWhen": {
+		"plans.actionLabel": {
+			"has": [
+				"plans.actionLink"
+			]
+		}
+	},
+	"clippedPictures": [
+		"picture"
+	],
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"billing",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"color": {
+					"token": "color.text"
+				},
+				"background": {
+					"token": "color.background"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"color": {
+					"token": "color.on-inverse"
+				},
+				"background": {
+					"token": "color.inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"billing__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"billing__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"billing__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"billing__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"billing__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.84
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "ul",
+						"classes": [
+							"billing__grid"
+						],
+						"part": "grid",
+						"children": [
+							{
+								"tag": "li",
+								"classes": [
+									"billing__plan",
+									"so-surface"
+								],
+								"part": "plan",
+								"rules": {
+									"base": {
+										"color": {
+											"token": "color.text"
+										},
+										"background": {
+											"token": "color.surface"
+										}
+									}
+								},
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"billing__details"
+										],
+										"children": [
+											{
+												"tag": "div",
+												"classes": [
+													"billing__title"
+												],
+												"children": [
+													{
+														"tag": "h3",
+														"classes": [
+															"billing__name"
+														],
+														"part": "name",
+														"rules": {
+															"base": {
+																"textStyle": "text.h3"
+															}
+														},
+														"text": {
+															"field": "name",
+															"itemHeading": true
+														}
+													},
+													{
+														"tag": "span",
+														"classes": [
+															"billing__badge"
+														],
+														"part": "badge",
+														"rules": {
+															"base": {
+																"textStyle": "text.eyebrow",
+																"color": {
+																	"token": "color.on-brand"
+																},
+																"background": {
+																	"token": "color.brand"
+																}
+															}
+														},
+														"text": {
+															"field": "badge"
+														}
+													}
+												]
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"billing__description"
+												],
+												"part": "description",
+												"rules": {
+													"base": {
+														"textStyle": "text.body",
+														"color": {
+															"token": "color.muted"
+														}
+													}
+												},
+												"text": {
+													"field": "description"
+												}
+											}
+										]
+									},
+									{
+										"tag": "div",
+										"classes": [
+											"billing__cost"
+										],
+										"rules": {
+											"base": {
+												"textStyle": "text.small",
+												"color": {
+													"token": "color.muted"
+												}
+											}
+										},
+										"children": [
+											{
+												"tag": "span",
+												"classes": [
+													"billing__price"
+												],
+												"part": "price",
+												"rules": {
+													"base": {
+														"textStyle": "text.h2",
+														"color": {
+															"token": "color.text"
+														}
+													}
+												},
+												"text": {
+													"field": "monthlyPrice"
+												}
+											},
+											{
+												"tag": "span",
+												"classes": [
+													"billing__price"
+												],
+												"part": "price",
+												"rules": {
+													"base": {
+														"textStyle": "text.h2",
+														"color": {
+															"token": "color.text"
+														}
+													}
+												},
+												"text": {
+													"field": "annualPrice"
+												}
+											}
+										]
+									}
+								],
+								"each": "plans"
+							}
+						]
+					}
+				]
+			}
+		]
+	}
 }

@@ -5,7 +5,7 @@
  */
 import type { Pattern } from '@catalogue/content';
 import { pageLink, pattern, sampleImage } from '@catalogue/content-dsl';
-import { brewSheet, careNotes, sizeChart } from '../defaults';
+import { brewSheet, careNotes, defaultItems, sizeChart } from '../defaults';
 
 const muted = { variant: { tone: 'muted' } };
 
@@ -94,6 +94,15 @@ export const BARROW_PATTERNS: Pattern[] = [
     b.place('data.table', brewSheet())
   ]),
   pattern({ id: 'guides-strip', name: 'Guides', description: 'The latest guides from an editorial collection in a grid.', category: 'content', tags: ['guides', 'articles', 'journal', 'blog'] }, (b) => [b.place('blog.posts', { heading: 'Guides', count: 3 }, { variant: { layout: 'grid' } })]),
+  pattern({ id: 'workshop-membership', name: 'Workshop memberships', description: 'Two billing periods for a service, with a way to enquire. Replace the sample fees and included work before publishing.', category: 'pricing', tags: ['pricing', 'membership', 'workshop', 'service'] }, (b) => [
+    b.place('pricing.toggle', {
+      plans: defaultItems('pricing.toggle', 'plans', (_, i) => ({
+        image: sampleImage(['alder-twill', 'alder-measure', 'alder-story'][i]),
+        actionLabel: ['Ask about home membership', 'Visit the workshop', 'Meet a maker'][i],
+        actionLink: pageLink('contact')
+      }))
+    }, { variant: { layout: 'rows', tone: 'muted' } })
+  ]),
   pattern({ id: 'questions-and-contact', name: 'Questions and a way to ask more', description: 'The questions people ask, then a banner to write to you.', category: 'content', tags: ['faq', 'questions', 'contact'] }, (b) => [
     b.place('faq.list', { heading: 'Before you order', searchLabel: 'Find an answer', exclusive: true }, { variant: { layout: 'directory', spacing: 'compact' } }),
     b.place('cta.banner', { eyebrow: '', heading: 'Another question?', lead: 'Include the product name or order number so we can look it up.', primaryLabel: 'Contact the shop', primaryLink: pageLink('contact') }, { variant: { tone: 'muted', layout: 'line' } })
