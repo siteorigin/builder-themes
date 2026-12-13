@@ -2,7 +2,7 @@
 	"componentId": "media.carousel",
 	"contractVersion": 1,
 	"name": "Carousel",
-	"description": "Images with optional captions in a row that scrolls sideways a slide at a time, by swiping or with Previous and Next buttons. Each slide can link to a page, such as a case study. Shows one, two or three slides at once on a desktop. Use for a portfolio, a product tour or the photos of one project.",
+	"description": "A row of photos and captions with no automatic movement. Show up to three at once. Add a link to a slide or let visitors open the picture full size. Slides without a picture stay out of the published page.",
 	"category": "media",
 	"tags": [
 		"carousel",
@@ -23,7 +23,8 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 88
 		},
 		"heading": {
 			"type": "string",
@@ -92,17 +93,59 @@
 					"default": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"description": "For a linked picture, add a caption or describe the picture in its alternative text."
 				}
 			},
 			"default": [],
 			"max": 24,
-			"titleField": "caption"
+			"titleField": "caption",
+			"min": 0
+		},
+		"framing": {
+			"type": "enum",
+			"label": "Picture fit",
+			"default": "auto",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Match layout"
+				},
+				{
+					"value": "landscape",
+					"label": "Landscape (3:2)"
+				},
+				{
+					"value": "portrait",
+					"label": "Portrait (4:5)"
+				},
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "whole",
+					"label": "Show whole picture"
+				}
+			]
+		},
+		"showCaptions": {
+			"type": "boolean",
+			"label": "Show captions",
+			"default": true,
+			"description": "When hidden, captions remain available to screen readers and in the image viewer."
+		},
+		"openImages": {
+			"type": "boolean",
+			"label": "Open full-size pictures",
+			"default": false,
+			"description": "Open pictures without their own links in the gallery viewer."
 		}
 	},
 	"copyFields": [
 		"eyebrow",
-		"lead"
+		"lead",
+		"slides.caption"
 	],
 	"outline": {
 		"root": {
@@ -195,8 +238,35 @@
 			"nodeId": "container",
 			"label": "Container",
 			"styleControls": [
-				"maxWidth"
-			]
+				"maxWidth",
+				"rowGap"
+			],
+			"variables": {
+				"preview": {
+					"kind": "number",
+					"css": "--carousel-peek",
+					"label": "Next slide preview",
+					"description": "The percentage of the track reserved for the gap and the next picture on a phone. A single picture uses the full width.",
+					"min": 0,
+					"max": 30,
+					"step": 5,
+					"default": 15,
+					"presets": [
+						{
+							"value": 0,
+							"label": "None"
+						},
+						{
+							"value": 15,
+							"label": "Small"
+						},
+						{
+							"value": 25,
+							"label": "Large"
+						}
+					]
+				}
+			}
 		},
 		"intro": {
 			"nodeId": "intro",
@@ -240,25 +310,26 @@
 				"transition",
 				"transitionDuration",
 				"transitionEasing"
-			]
+			],
+			"list": "slides"
 		},
 		"slideBody": {
 			"nodeId": "slideBody",
 			"label": "Picture and caption",
 			"styleControls": [
 				"rowGap"
-			]
+			],
+			"list": "slides"
 		},
 		"image": {
 			"nodeId": "image",
 			"label": "Image",
 			"styleControls": [
-				"aspectRatio",
-				"radius",
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"objectPosition"
 			],
 			"list": "slides"
 		},
@@ -267,7 +338,28 @@
 			"label": "Caption",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
+			],
+			"list": "slides"
+		},
+		"frame": {
+			"nodeId": "frame",
+			"label": "Picture frame",
+			"styleControls": [
+				"aspectRatio",
+				"radius",
+				"background"
+			],
+			"list": "slides"
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
 			]
 		}
 	},
@@ -285,6 +377,9 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"opening": {
+					"label": "Opening ground"
 				}
 			}
 		},
@@ -294,15 +389,18 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Three at a time"
+					"label": "Up to three at a time"
 				},
 				"two-columns": {
-					"label": "Two at a time"
+					"label": "Up to two at a time"
 				},
 				"one-column": {
 					"label": "One at a time"
 				}
 			}
 		}
-	}
+	},
+	"clippedPictures": [
+		"image"
+	]
 }
