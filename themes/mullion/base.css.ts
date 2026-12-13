@@ -607,8 +607,8 @@ ${ALL_PANELS()}
    author chose its spacing, keep both paddings. */
 /* Where a look sets words on a reading sheet of another colour (--so-color-sheet), the sheet's edge shows between the two,
    so a sheet, and the section after one, keeps the look's room at its top (--so-space-sheet, none in most looks). */
-:is(.text, .steps, .faq, .pricing, .features).so-section, :is(.text, .steps, .faq, .pricing, .features) + .so-section { --sheet-room: var(--so-space-sheet); }
-:is(.text, .steps, .faq, .pricing, .features) + :is(.text, .steps, .faq, .pricing, .features).so-section { --sheet-room: 0px; }
+:is(.text, .steps, .tasks, .faq, .pricing, .features).so-section, :is(.text, .steps, .tasks, .faq, .pricing, .features) + .so-section { --sheet-room: var(--so-space-sheet); }
+:is(.text, .steps, .tasks, .faq, .pricing, .features) + :is(.text, .steps, .tasks, .faq, .pricing, .features).so-section { --sheet-room: 0px; }
 ${SAME_TONE} { padding-block-start: var(--sheet-room, 0px); scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 2rem); }
 `;
 
