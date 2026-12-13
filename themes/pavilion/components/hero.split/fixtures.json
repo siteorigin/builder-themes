@@ -1888,5 +1888,67 @@
 		"variants": {
 			"layout": "wide"
 		}
+	},
+	"narrow-contacts": {
+		"props": {
+			"primaryLabel": "",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/help"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/volunteer"
+			},
+			"image": {
+				"assetId": "@media:charity-hands",
+				"alt": "Two volunteers passing a crate of vegetables"
+			},
+			"facts": [
+				{
+					"id": "address",
+					"label": "Email",
+					"value": "hi@openhands.example",
+					"link": {
+						"type": "email",
+						"target": "hi@openhands.example"
+					}
+				},
+				{
+					"id": "phone",
+					"label": "Volunteer desk",
+					"value": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "site",
+					"label": "Online",
+					"value": "NeighbourhoodWorkshop",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/"
+					}
+				}
+			],
+			"dateDay": "18 March",
+			"dateLabel": "Doors open",
+			"dateTime": "8:30",
+			"heading": "At the hall",
+			"lead": "Send us a message or call before setting out."
+		},
+		"variants": {
+			"layout": "aside"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 4
+				}
+			}
+		}
 	}
 }

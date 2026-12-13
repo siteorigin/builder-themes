@@ -59,7 +59,7 @@
 	const detailed = $derived(dated || factRows.length > 0);
 	const hasCopy = $derived(has(eyebrow) || has(heading) || has(lead) || hasActions || has(note));
 	/** A word too long for a narrow cell at the larger detail size, such as an email address. */
-	const LONG_WORD = /\S{22,}/;
+	const LONG_WORD = /\S{16,}/;
 	const pictured = $derived(!!image?.src);
 	/* Every layout's picture runs the full width up to a small desktop, and the wide ones at every width. */
 	const pictureSizes = $derived(['stage', 'wide', 'bleed', 'band'].includes(variant_layout) ? '100vw' : '(min-width: 1024px) 60vw, 100vw');
@@ -147,6 +147,7 @@
 {/if}
 
 <style>
+	/* design-lint-allow-component weight-budget: the calendar cell gives the day Pavilion’s date weight so it can be read apart from the title, labels and copy. */
 	/* The opening ground, and the colours of the board's cells: the theme's own, each falling back to a core token so the
 	   board reads on another theme's site. A tone names other values; the rules below only read them. */
 	.hero {
@@ -285,7 +286,7 @@
 	:where(.hero__actions) :global(.hero__route) {
 		align-self: start;
 		min-height: 44px;
-		padding-block: 0.75em;
+		padding-block: var(--so-space-md);
 		color: var(--hero-link);
 		font-family: var(--so-text-button-family);
 		font-size: var(--so-text-button-size);
@@ -298,7 +299,7 @@
 		display: inline-block;
 		content: '→';
 		content: '→' / '';
-		margin-inline-start: 0.4em;
+		margin-inline-start: var(--so-space-xs);
 	}
 	:where(.hero__actions) :global(.hero__route:where(:dir(rtl)))::after,
 	:where(.hero__fact--route) :global(.hero__fact-link:where(:dir(rtl)))::before {
@@ -371,7 +372,7 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-items: baseline;
-		gap: var(--so-space-xs) var(--so-space-sm);
+		gap: var(--so-space-xs) var(--so-space-md);
 		font-variant-numeric: tabular-nums;
 	}
 	.hero__day {
@@ -395,7 +396,7 @@
 		column-gap: var(--so-space-md);
 		align-items: baseline;
 		min-width: 0;
-		padding: var(--so-space-sm) var(--hero-pad);
+		padding: var(--so-space-md) var(--hero-pad);
 	}
 	.hero__fact--route {
 		min-height: 44px;
@@ -414,7 +415,7 @@
 	}
 	.hero__fact-value {
 		min-width: 0;
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		line-height: 1.35;
@@ -522,7 +523,7 @@
 		overflow: hidden;
 	}
 	.hero__fact:where(.hero--layout-ledger *) {
-		padding: var(--so-space-sm) var(--so-space-md);
+		padding: var(--so-space-md);
 	}
 	.hero__fact-value:where(.hero--layout-ledger *) {
 		font-family: var(--so-text-h3-family);
@@ -582,7 +583,7 @@
 			flex-direction: column;
 			align-items: stretch;
 			justify-content: center;
-			gap: var(--so-space-2xs);
+			gap: var(--so-space-xs);
 			padding: var(--so-space-lg);
 		}
 		.hero__fact:where(:first-child) {
@@ -646,7 +647,7 @@
 		:where(.hero--pictured:is(.hero--layout-stage, .hero--layout-wide, .hero--layout-bleed)) .hero__fact {
 			flex: 0 0 auto;
 			display: grid;
-			padding: var(--so-space-sm) var(--hero-pad);
+			padding: var(--so-space-md) var(--hero-pad);
 			border-inline-start: 0;
 		}
 		:where(.hero--pictured.hero--layout-wide) .hero__fact {
@@ -732,7 +733,7 @@
 	/* From desktop the board fills the first screen under the header. */
 	@media (min-width: 1024px) {
 		.hero:where(:not(.hero--layout-bleed.hero--pictured)) {
-			padding-block: var(--so-space-xl) var(--so-space-3xl);
+			padding-block: var(--so-space-xl) var(--so-space-section);
 		}
 		:where(.hero--pictured) .hero__board {
 			min-height: 37rem;
@@ -760,7 +761,7 @@
 			margin-block-start: var(--so-space-lg);
 		}
 		.hero__lead {
-			margin-block-start: var(--so-space-sm);
+			margin-block-start: var(--so-space-md);
 		}
 		:where(.hero--layout-stage) .hero__day {
 			font-size: calc(1.9 * var(--so-text-date-size, var(--so-text-stat-size)));
@@ -810,7 +811,7 @@
 		:where(.hero--pictured:is(.hero--layout-stage, .hero--layout-wide, .hero--layout-bleed)) .hero__fact {
 			display: flex;
 			align-items: stretch;
-			gap: var(--so-space-2xs);
+			gap: var(--so-space-xs);
 		}
 		/* Ledger: the picture keeps beside the title alone, and the list runs across under both. */
 		:where(.hero--layout-ledger.hero--pictured) .hero__figure {
@@ -882,7 +883,7 @@
 		border-block: 1px solid var(--hero-rule);
 	}
 	.hero__fact:where(.hero--layout-aside *) {
-		padding: var(--so-space-sm) 0;
+		padding: var(--so-space-md) 0;
 	}
 	.hero__date:where(.hero--layout-aside *) {
 		padding: var(--so-space-md);
@@ -910,6 +911,7 @@
 	}
 	@media (min-width: 768px) {
 		.hero:where(.hero--layout-aside.hero--pictured) {
+			--hero-aside-gap: clamp(var(--so-space-lg), 6vw - 1.5rem, var(--so-space-2xl));
 			position: relative;
 		}
 		.hero__board:where(.hero--layout-aside.hero--pictured *) {
@@ -926,13 +928,14 @@
 		}
 		/* The room before the picture is inside the title's share, and shows the opening's own ground, not the title's. */
 		.hero__content:where(.hero--layout-aside.hero--pictured *) {
-			border-inline-end: var(--so-space-2xl) solid transparent;
+			border-inline-end: var(--hero-aside-gap) solid transparent;
 			background-clip: padding-box;
 		}
 		.hero__details:where(.hero--layout-aside.hero--pictured *) {
-			margin-inline-end: var(--so-space-2xl);
+			margin-inline-end: var(--hero-aside-gap);
 		}
 		.hero__details:where(.hero--layout-aside *) {
+			container: hero-facts / inline-size;
 			flex-direction: column;
 		}
 		.hero__details:where(.hero--layout-aside.hero--pictured *) {
@@ -945,11 +948,22 @@
 			flex: none;
 			display: grid;
 			align-items: baseline;
-			padding: var(--so-space-sm) 0;
+			padding: var(--so-space-md) 0;
 			border-inline-start: 0;
 		}
 		.hero__fact:where(.hero--layout-aside :not(:first-child)) {
 			border-block-start: 1px solid var(--hero-rule);
+		}
+	}
+
+	/* On a narrow split, give the destination the whole line under its label. */
+	@container hero-facts (max-width: 22rem) {
+		.hero__fact {
+			grid-template-columns: minmax(0, 1fr);
+			row-gap: var(--so-space-xs);
+		}
+		.hero__fact-value:where(.hero__fact--long *) {
+			font-size: var(--so-text-small-size);
 		}
 	}
 
@@ -985,7 +999,7 @@
 		}
 		.hero__fact:where(.hero--size-page.hero--layout-ledger *) {
 			min-height: 4rem;
-			padding-block: var(--so-space-sm);
+			padding-block: var(--so-space-md);
 		}
 	}
 	@media (min-width: 1024px) {
@@ -1035,8 +1049,7 @@
 		}
 	}
 
-	/* On a phone a value stands beside its label while its longest word fits there and under it when not, so an email
-	   address never breaks inside a word. */
+	/* On a phone a short value stays next to its label. A longer one can drop below it. */
 	@media (max-width: 767.98px) {
 		.hero__fact {
 			display: flex;
@@ -1046,8 +1059,8 @@
 			flex: 0 0 max(5.5rem, 30%);
 		}
 		.hero__fact-value {
-			flex: 1 1 0;
-			min-width: min-content;
+			flex: 1 1 min(100%, 10rem);
+			min-width: 0;
 			max-width: 100%;
 		}
 	}
@@ -1135,9 +1148,9 @@
 			grid-column: 1 / -1;
 			grid-template-columns: subgrid;
 			align-content: center;
-			row-gap: var(--so-space-2xs);
+			row-gap: var(--so-space-xs);
 			column-gap: 0;
-			padding-block: var(--so-space-sm);
+			padding-block: var(--so-space-md);
 			padding-inline: 0 var(--so-space-xl);
 		}
 		.hero__fact-label:where(.hero--layout-ledger.hero--pictured *),
@@ -1185,7 +1198,7 @@
 			flex-direction: column;
 			align-items: stretch;
 			justify-content: center;
-			gap: var(--so-space-2xs);
+			gap: var(--so-space-xs);
 			border-block-start: 0;
 			border-inline-start: 1px solid var(--hero-rule);
 			padding: var(--so-space-md) var(--so-space-lg);
@@ -1301,9 +1314,6 @@
 			font-size: var(--so-text-h3-size);
 		}
 	}
-	.hero__fact-value:where(.hero__fact--long *) {
-		overflow-wrap: anywhere;
-	}
 
 	/*
 	 * Arched picture: one ground, and on it a tall picture under a round arch that stands on the opening's foot. The
@@ -1360,7 +1370,7 @@
 			order: 0;
 			/* Over the arch's foot alone, so the people in it keep their hands and what they hold. */
 			margin-block-start: calc(-1 * var(--so-space-lg) * var(--hero-arch-overlap) / 100);
-			margin-inline: var(--so-space-sm);
+			margin-inline: var(--so-space-md);
 		}
 		.hero__content:where(.hero--layout-arch.hero--pictured *) {
 			order: 1;
@@ -1375,7 +1385,7 @@
 		/* Over a picture the panel keeps low: the day across it, the details side by side beneath. */
 		.hero__date:where(.hero--layout-arch.hero--pictured *) {
 			flex: 1 0 100%;
-			padding-block: var(--so-space-sm);
+			padding-block: var(--so-space-md);
 		}
 		.hero__fact:where(.hero--layout-arch.hero--pictured *) {
 			display: block;
@@ -1614,7 +1624,7 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-items: baseline;
-		gap: var(--so-space-2xs) var(--so-space-md);
+		gap: var(--so-space-xs) var(--so-space-md);
 	}
 	.hero__day:where(.hero--layout-band *) {
 		font-size: 18cqi;
@@ -1630,7 +1640,7 @@
 	.hero__fact:where(.hero--layout-band *) {
 		display: block;
 		flex: 1 1 8rem;
-		padding-block: var(--so-space-sm) 0;
+		padding-block: var(--so-space-md) 0;
 		padding-inline: 0 var(--so-space-md);
 		border-block-start: 1px solid var(--hero-rule);
 		border-inline-start: 0;
