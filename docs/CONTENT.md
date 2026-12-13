@@ -120,7 +120,7 @@ siteKit(
 - A kit that shows sample pictures makes a library record for each one it uses; the editor imports the files when
   the project is created. Without sample pictures, those fields are left empty.
 
-The Business kit is the Builder's original Business starter, word for word. Change its copy only on purpose.
+Foundation's Business kit is its default (`siteKit` in its `content.ts`). Change its copy only on purpose.
 
 ## Style variations
 
