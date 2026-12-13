@@ -41,22 +41,75 @@ One theme can have many reviewed surfaces without opening a PR for each.
   Name a missing prerequisite if it blocks the stage. A pre-existing approved spec can supply A1.
   Do not manufacture missing records or silently redo accepted work.
 
+## Run state
+
+The run's position is held in code, not by instruction (#103). `npm run run-state` keeps the step, round and
+approvals in `.tmp/new-theme/<id>/state.json`, and the project's hooks (`.claude/settings.json`) print it at the start
+of every turn. Start a new theme with `npm run run-state -- start <id>`. Adopt one begun before run state with
+`--at <stage> --approved A1=<sha>[,A2=<sha>]`, naming the revisions the author approved. It opens A1 once, for the
+reference pool, then continues at that stage. An existing state wins. One run per worktree.
+
+- **Move only with `npm run run-state -- next <id>`.** It refuses a move the step table doesn't list, uncommitted work,
+  and any commit since the step began that touched a path the step may not change, whoever made it. The steps are
+  `brief`, `gate-A1`, `scaffold`, `foundations`, `gate-A2`, `components`, `content`, `review`, `rescore`, `gate-B`,
+  `handover`. A round of notes runs `notes`, `trace`, `synthesis`, `decide`, `apply`, `rescore`, then goes to the
+  earliest gate its findings reopened. There is no path from `apply` to a gate that skips `rescore`.
+- **Each step changes only its own files.** The hooks refuse an edit or a commit outside them. At a gate only `BRIEF.md`
+  and `REVIEW.md` change: values move in the usage map, never in `tokens.ts` or a component. In `components` and
+  `content` the files that carry values (`tokens.ts`, `fonts.ts`, `base.css.ts`, `contrast.ts`) are closed. A value
+  changes through a round, which writes it in the usage map first. Working notes under `.tmp/new-theme/<id>/` stay open.
+  The state, the hooks, this runbook and the run-state tooling are closed for the whole run.
+- **Record evidence as it lands**: `npm run run-state -- score <id> <value> --commit <sha> --surface foundations|theme`
+  for the design loop's score of the revision it reviewed, and `npm run run-state -- audit <id> <report.json>` for the
+  gate's process audit.
+- **The author ends a run** by answering Stop here at a gate. `next` resumes at that gate. To release a checkout by
+  hand, the author deletes `.tmp/new-theme/active`.
+
+The hooks guard against a run drifting off its step. They can't prove an answer came from the author's hand: another
+process can drive the dialog (the [gate study](references/gate-answers.md)). So ask a gate only in a session the author
+started in a terminal, with no hook that answers or rewrites `AskUserQuestion`.
+
 ## Author decisions
 
 The normal sequence is **A1** for the brief, **A2** for materials on a real page, **B** for the finished
 sites and showcase. Honour the user's explicit approvals, changes to the process and scope. Never approve
 on their behalf or treat silence as consent. Resolve routine implementation choices between gates.
 
-At a gate commit the work being shown, present the artifacts, images, viewing route, trade-offs and open
-questions, then ask the author to approve, change or stop. Record their actual decision, date and the
-revision reviewed in Progress. Keep private wording out of committed files. Process every change request
-through [owner review](references/owner-review.md). Before the scaffold, keep findings in the brief or
-local notes and transfer the decisions to `REVIEW.md` once the folder can hold it.
+Every value is settled before a gate, by reference synthesis or by the brief with the reason given, and
+written in the usage map. A gate never asks the author to choose a value. Where candidates were drawn, the
+packet shows the settled one beside the others ([owner review](references/owner-review.md), step 4).
 
-For a choice dialog use **Approve**, **Change**, **Stop here** and accept written feedback. If the
-author dismisses it or the answer is ambiguous, leave the decision open. The [Claude Code gate study](references/gate-answers.md)
-documents a [diagnostic probe](scripts/gate-answer-probe.mjs) and a proposed recorder. The probe is
-optional research tooling. It grants no approval and is separate from running a theme.
+At a gate:
+
+1. Commit the work being shown. Start the live previews (`npm run showcase -- --theme <id> --watch`, and
+   `--starter <kit>` on its own port for each kit at B) and list their addresses in
+   `.tmp/new-theme/<id>/previews.json` (`[{ "url": "http://localhost:5173/" }]`). Each serves a stamp of
+   the revision it renders, and the packet refuses one serving another.
+2. `npm run run-state -- packet <id>` builds the packet at HEAD and checks it. It shows what changed
+   since this gate's approval first, with the Decision IDs whose rows changed. Then come the live previews,
+   the design loop's score, the round's findings and candidates, the process audit, and the question.
+   A1 shows the brief and the reference pool instead of previews and a score. The packet fails on a
+   preview missing or serving another revision, a score older than a change to the theme, a missing or
+   failed process audit, and a value left open in the usage map or the brief. It also fails when
+   `tokens.ts` changed with no Decisions row changed, or a synthesis measured a site outside the pool
+   approved at A1.
+3. Run the [process audit](references/codex.md#process-audit-each-gate) on the inputs digest the
+   packet prints, record it, and build the packet again. A process failure blocks the gate like any
+   other.
+4. Show the packet, then ask its one question with `AskUserQuestion`: exactly the question it prints,
+   the options **Approve**, **Change**, **Stop here**, nothing pre-filled. The hooks refuse any other
+   question to the author during a run, and a turn at a gate whose packet passes doesn't end until it is
+   asked. The PostToolUse hook stores the author's answer. An answer of exactly Approve or Stop here is
+   that answer. Anything else typed is Change notes. A dismissed question leaves the gate open.
+5. `npm run run-state -- next <id>` acts on the stored answer. Approve records the gate as approved
+   at the packet's commit and moves on. Change opens a round of notes. Stop here stops the run. A
+   message in the chat never approves.
+
+Record the decision, date and revision in Progress as a summary of what the state recorded. Keep private
+wording out of committed files. Process every change request through [owner review](references/owner-review.md).
+Before the scaffold, keep findings in the brief or local notes and transfer the decisions to `REVIEW.md`
+once the folder can hold it. The [gate study](references/gate-answers.md) records what a hook can see of
+an answer. Its [probe](scripts/gate-answer-probe.mjs) is research tooling, separate from running a theme.
 
 **An approval covers what it showed.** Compare the approved revision to the current tree, including
 uncommitted changes, before later gates. A changed purpose or family structure reopens A1. Changed
@@ -79,6 +132,9 @@ leave the design approval intact.
 3. Save `themes/<id>/BRIEF.md`. An independent [overlap check](references/codex.md#overlap-stage-1) can
    challenge the draft. Address high overlaps and disclose any still open at A1. On approval record it
    and add a short planned entry to `docs/THEMES.md`. Keep the theme directory clear except for the brief.
+4. Build the reference pool from the brief: 15 to 30 named sites, probed live and scored against its
+   traits ([owner review](references/owner-review.md), step 4). Commit the brief and
+   `npm run run-state -- next <id>` takes it to A1, where the author approves the pool with the brief.
 
 ## 2. Scaffold
 
@@ -112,8 +168,8 @@ For each family mark it designing, run [theme-component](../theme-component/SKIL
 [review brief and evidence](../theme-design/SKILL.md#supply-the-specialist-review). Check all its IDs.
 Compare native peers by structure and reflow. Use the [distinctness check](references/codex.md#distinctness-stage-4)
 where available. If it is a restyle, change the composition and recapture. After a second restyle verdict
-show the two results and let the author direct a change, keep it or defer the choice to B. Preserve the
-send-back count on resume.
+keep the result the brief's move for the family favours, record both with the reason, and show the two side
+by side at B. Preserve the send-back count on resume.
 
 Then check its editing. Compare the IDs reviewed with `order.json`, adding any the brief did not plan.
 Make the owner edit named in the brief through the support it names. Check the declarations Studio
@@ -146,9 +202,11 @@ Record any inaccessible states, unsupported interactions or pending fixes before
    reverse hosting sweep. Review the weakest real journey as one named surface. Use the global
    `/design-review` workflow where available, respecting its branch and PR scope. Within this branch
    use its diagnostic mode or an in-place critique as [theme-design](../theme-design/SKILL.md) describes.
-2. Recheck corrections in the original case and on affected pages and hosts. Record the result and
-   anything still unjudged. Keep the actual scored revision distinct from later unscored changes.
-3. At B, first show revisions to earlier decisions. Present the showcase, kits and real viewing routes.
+2. A correction that changes the theme's source goes through a round (`npm run run-state -- next <id> notes`).
+   Recheck it in the original case and on affected pages and hosts. Record the result and anything still
+   unjudged. Keep the actual scored revision distinct from later unscored changes: `rescore` records the
+   whole theme's score against the commit it reviewed before B.
+3. At B, the packet shows revisions to earlier decisions first. Present the showcase, kits and real viewing routes.
    Use `npm run studio -- <id> --watch` after the author has quit any existing instance, and
    `npm run showcase -- --theme <id> --starter <kit> --watch --port <n>` with distinct ports for live
    kits. Include a change to try, the approved and revised evidence, remaining risks and under-bar

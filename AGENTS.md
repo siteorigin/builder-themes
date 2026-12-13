@@ -169,6 +169,7 @@ npm run foundations -- --theme <id>    # a theme's foundations sheet: tokens, co
 npm run outlines -- --theme <id> --component <componentId>   # each case read as its outline says (docs/SVELTE.md)
 npm run new-theme -- <id> "<Name>"     # a new theme, in progress, registered in themes/index.ts
 npm run new-component -- <theme> <componentId>   # a component stub in a theme
+npm run run-state -- show <id>         # a new-theme run's step and gate; also start, next, score, audit, packet (SKILL.md "Run state")
 npm run kit-pictures -- --only <id>    # its kit covers and full-length captures drawn as a release draws them, nothing signed
 npm run test:kit-websites              # proof that a kit which does not build as a website stops a release (real builds)
 npm run sopack                         # every published theme's signed .sopack, covers and release record, in dist/sopack/

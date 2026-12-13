@@ -611,7 +611,7 @@ export function gatePrerequisites(state: RunState, gate: Gate): string[] {
 /** The state printed at the start of every turn. */
 export function describe(state: RunState): string {
   const def = STEPS[state.step];
-  const may = (state.step === 'apply' && def.may[0] === 'T/**' ? def.may : def.may).map((p) => p.replace(/^T\//, `themes/${state.theme}/`));
+  const may = def.may.map((p) => p.replace(/^T\//, `themes/${state.theme}/`));
   const lines = [
     `new-theme run: ${state.theme}, step ${state.step}${state.round ? `, round ${state.round}` : ''}. ${def.summary}`,
     `May change: ${may.join(', ')}${def.not ? `; not ${def.not.map((p) => p.replace(/^T\//, `themes/${state.theme}/`)).join(', ')}` : ''}; and working notes under .tmp/new-theme/${state.theme}/.`,

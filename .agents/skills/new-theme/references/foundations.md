@@ -44,8 +44,9 @@ Decisions in `themes/<id>/REVIEW.md` (`review-template.md`), each written as rol
 | **Lines and edges** | where a hairline is drawn and which edges the header, sections and footer share | House taste (§2), Alignment (§4) |
 | **Composition** | a page read top to bottom: which openings are centred and which keep the start edge, the run of grounds, and the step between a section's heading and the headings inside it | reference synthesis of front pages of the theme's kind |
 
-Where DESIGN.md gives no range, or the brief needs a value outside it, settle it by reference synthesis
-(`owner-review.md`, step 4) and record the synthesized range beside the decision.
+Where DESIGN.md gives no range, or the brief needs a value outside it, settle it by reference synthesis on the pool
+approved at A1 (`owner-review.md`, step 4) and record the synthesized range beside the decision. Every row is settled
+before A2: the gate packet fails on a row that leaves a value for the author to choose.
 
 ## The page slice
 
