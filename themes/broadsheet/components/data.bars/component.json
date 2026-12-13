@@ -86,13 +86,13 @@
 					"type": "string",
 					"label": "Amount as written",
 					"default": "",
-					"description": "How the amount reads at the end of its bar, such as $1,860 or 64%. Empty shows the number."
+					"description": "Include currency or units, such as $1,860 or 64%. Leave blank to print the number. Longer labels move above the bars."
 				},
 				"highlight": {
 					"type": "boolean",
-					"label": "Brand color",
+					"label": "Highlight this bar",
 					"default": false,
-					"description": "Draws this bar in the brand color, for the amount to notice. The Lead amount layout prints the first one marked, or the first bar when none is."
+					"description": "The lead layout repeats the first highlighted amount, or the first amount when none is highlighted."
 				}
 			},
 			"default": [
@@ -129,11 +129,69 @@
 			"titleField": "label",
 			"sampleDefault": true
 		},
+		"scaleMax": {
+			"type": "number",
+			"label": "Scale maximum",
+			"default": 0,
+			"min": 0,
+			"description": "Zero fits the longest bar to the space. Set 100 for percentages or use the same maximum across several charts. A larger amount always fits.",
+			"group": "Chart"
+		},
+		"valuePosition": {
+			"type": "enum",
+			"label": "Amounts",
+			"default": "auto",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Beside the bars when they fit"
+				},
+				{
+					"value": "above",
+					"label": "Above the bars"
+				}
+			],
+			"group": "Chart"
+		},
+		"customHighlight": {
+			"type": "boolean",
+			"label": "Choose a highlight color",
+			"default": false,
+			"group": "Chart",
+			"description": "Use another site color for the highlighted bars. The printed figures keep the page’s ink."
+		},
+		"highlightColor": {
+			"type": "token",
+			"tokenGroup": "color",
+			"label": "Highlight color",
+			"default": {
+				"token": "color.brand"
+			},
+			"group": "Chart",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "customHighlight",
+						"equals": true
+					}
+				}
+			]
+		},
 		"chiefLabel": {
 			"type": "string",
 			"label": "Words under the lead amount",
-			"help": "Says what the large amount measures, in the Lead amount layout. Empty repeats the amount's own label.",
-			"default": ""
+			"default": "",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "lead"
+					}
+				}
+			],
+			"description": "A caption for the large number. Leave blank to repeat its name from the chart."
 		},
 		"note": {
 			"type": "string",
@@ -147,6 +205,7 @@
 		"eyebrow",
 		"heading",
 		"lead",
+		"chiefLabel",
 		"note",
 		"items.label",
 		"items.display"
@@ -170,104 +229,129 @@
 						},
 						{
 							"kind": "element",
-							"id": "md-intro",
 							"tag": "div",
+							"id": "chart",
 							"children": [
 								{
-									"kind": "text",
-									"id": "eyebrow",
-									"tag": "p",
-									"text": {
-										"$prop": "eyebrow"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "heading",
-									"tag": {
-										"$prop": "headingLevel"
-									},
-									"text": {
-										"$prop": "heading"
-									},
-									"when": {
-										"$prop": "heading"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "lead",
-									"tag": "p",
-									"text": {
-										"$prop": "lead"
-									}
-								}
-							]
-						},
-						{
-							"kind": "element",
-							"id": "list",
-							"tag": "dl",
-							"children": [
-								{
-									"kind": "repeat",
-									"id": "md-items",
-									"list": "items",
+									"kind": "element",
+									"id": "md-intro",
+									"tag": "div",
 									"children": [
 										{
-											"kind": "element",
-											"id": "md-row",
-											"tag": "div",
+											"kind": "text",
+											"id": "eyebrow",
+											"tag": "p",
+											"text": {
+												"$prop": "eyebrow"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "heading",
+											"tag": {
+												"$prop": "headingLevel"
+											},
+											"text": {
+												"$prop": "heading"
+											},
+											"when": {
+												"$prop": "heading"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "lead",
+											"tag": "p",
+											"text": {
+												"$prop": "lead"
+											}
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "list",
+									"tag": "dl",
+									"children": [
+										{
+											"kind": "repeat",
+											"id": "md-items",
+											"list": "items",
 											"children": [
 												{
 													"kind": "element",
-													"id": "label",
-													"tag": "dt",
-													"children": [
-														{
-															"kind": "text",
-															"id": "md-label",
-															"tag": "span",
-															"text": {
-																"$item": "label"
-															}
-														}
-													]
-												},
-												{
-													"kind": "element",
-													"id": "md-measure",
-													"tag": "dd",
+													"id": "md-row",
+													"tag": "div",
 													"children": [
 														{
 															"kind": "element",
-															"id": "bar",
-															"tag": "span",
-															"children": []
+															"id": "label",
+															"tag": "dt",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-label",
+																	"tag": "span",
+																	"text": {
+																		"$item": "label"
+																	}
+																}
+															]
 														},
 														{
-															"kind": "text",
-															"id": "amount",
-															"tag": "span",
-															"text": {
-																"$item": "display"
-															}
+															"kind": "element",
+															"id": "md-measure",
+															"tag": "dd",
+															"children": [
+																{
+																	"kind": "element",
+																	"id": "bar",
+																	"tag": "span",
+																	"children": []
+																},
+																{
+																	"kind": "element",
+																	"id": "amount",
+																	"tag": "span",
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-display",
+																			"tag": "span",
+																			"text": {
+																				"$item": "display"
+																			}
+																		},
+																		{
+																			"kind": "text",
+																			"id": "md-value",
+																			"tag": "span",
+																			"text": {
+																				"$item": "value"
+																			},
+																			"unless": {
+																				"$item": "display"
+																			}
+																		}
+																	]
+																}
+															]
 														}
 													]
 												}
 											]
 										}
 									]
+								},
+								{
+									"kind": "text",
+									"id": "note",
+									"tag": "p",
+									"text": {
+										"$prop": "note"
+									}
 								}
 							]
-						},
-						{
-							"kind": "text",
-							"id": "note",
-							"tag": "p",
-							"text": {
-								"$prop": "note"
-							}
 						}
 					]
 				}
@@ -323,6 +407,15 @@
 			"styleControls": [
 				"textStyle",
 				"color"
+			]
+		},
+		"chiefName": {
+			"nodeId": "chiefName",
+			"label": "Lead caption",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
 			]
 		},
 		"chart": {
@@ -443,5 +536,17 @@
 			"of": 12,
 			"sizing": "space"
 		}
-	]
+	],
+	"shownWhen": {
+		"chiefLabel": {
+			"variant": {
+				"layout": [
+					"lead"
+				]
+			},
+			"has": [
+				"items"
+			]
+		}
+	}
 }
