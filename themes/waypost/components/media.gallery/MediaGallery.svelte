@@ -79,7 +79,7 @@
 
 	function action(item) {
 		const named = has(item.caption) || (!item.image?.decorative && has(item.image?.alt));
-		return item.action === 'link' && !named ? 'none' : item.action;
+		return item.action === 'link' && !(named && has(item.link)) ? 'none' : item.action;
 	}
 
 	// Keep the whole list in the document for print and restore a visitor's choice on Back.
@@ -132,12 +132,14 @@
 						{#each images ?? [] as item (item.id)}
 							{#if photos.includes(item)}
 								{@const i = photos.indexOf(item)}
-								<li class={['gallery__item', ...itemClass(i), active !== null && filterKey(item.category) !== active && 'so-state-off', so_o?.tile, so_oi?.[item.id]?.tile]}>
-									<SoAction mode={action(item)} link={item.link} image={item.image} group={[uid, 'photos']}>
+								{@const mode = action(item)}
+								<li class={['gallery__item', ...itemClass(i), mode === 'link' && 'gallery__item--linked',
+									active !== null && filterKey(item.category) !== active && 'so-state-off', so_o?.tile, so_oi?.[item.id]?.tile]}>
+									<SoAction {mode} link={item.link} image={item.image} group={[uid, 'photos']}>
 										<figure class={['gallery__figure', so_o?.item, so_oi?.[item.id]?.item]}>
 											<div class="gallery__frame">
 												<SoImage
-													image={item.action === 'image' ? thumbnail(item.image) : item.image}
+													image={mode === 'image' ? thumbnail(item.image) : item.image}
 													sizes="auto, 100vw"
 													class={['gallery__image', so_o?.image, so_oi?.[item.id]?.image]}
 													data-appear={imageEntrance === 'settle' ? 'settle' : undefined}
@@ -502,6 +504,16 @@
 			.gallery__heading:where(.gallery--layout-panel *) {
 				font-size: calc(var(--so-text-display-size) * 0.82);
 			}
+		}
+	}
+	:where(.gallery__item--linked) .gallery__caption {
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+		text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+	}
+	@media (hover: hover) {
+		:where(.gallery__item--linked:hover) .gallery__caption {
+			text-decoration-color: currentColor;
 		}
 	}
 </style>
