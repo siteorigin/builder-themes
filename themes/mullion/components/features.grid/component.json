@@ -2,7 +2,7 @@
 	"componentId": "features.grid",
 	"contractVersion": 1,
 	"name": "Services grid",
-	"description": "A heading followed by repeatable cards, each with an icon or its own photograph (cropped to 3:2), a title, description and optional link. Use for services, features, benefits or products.",
+	"description": "Studio services or stages of a project, in rows, columns or along a measured line. Add a photograph, show a small icon or let the words stand alone.",
 	"category": "content",
 	"tags": [
 		"services",
@@ -68,8 +68,8 @@
 		},
 		"items": {
 			"type": "list",
-			"label": "Cards",
-			"itemLabel": "Card",
+			"label": "Services or stages",
+			"itemLabel": "Item",
 			"fields": {
 				"icon": {
 					"type": "icon",
@@ -83,18 +83,18 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"description": "A photograph shown in place of the icon, cropped to 3:2. Not for logos: they would be cut off."
+					"description": "A picture replaces the icon. Choose Whole picture for drawings, plans and marks."
 				},
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "Service",
+					"default": "Site visit",
 					"sampleDefault": true
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
-					"default": "Say what this service includes and who it is for, in a line.",
+					"default": "A first visit to see the site, sketch a plan and agree what to do next.",
 					"multiline": true,
 					"sampleDefault": true
 				},
@@ -161,6 +161,12 @@
 			"max": 12,
 			"titleField": "title",
 			"sampleDefault": true
+		},
+		"showIcons": {
+			"type": "boolean",
+			"label": "Show icons without pictures",
+			"default": true,
+			"description": "A row with no picture can start with its icon or with the title alone."
 		}
 	},
 	"copyFields": [
@@ -172,6 +178,19 @@
 		"items.description",
 		"items.linkLabel"
 	],
+	"shownWhen": {
+		"items.linkLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"grid",
+					"card",
+					"cardLink"
+				]
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -313,6 +332,15 @@
 				"gap"
 			]
 		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -393,7 +421,12 @@
 			"nodeId": "cardImage",
 			"label": "Card picture",
 			"styleControls": [
-				"height"
+				"height",
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			],
 			"list": "items"
 		},
@@ -405,7 +438,18 @@
 				"background",
 				"width",
 				"height"
-			]
+			],
+			"list": "items"
+		},
+		"cardLink": {
+			"nodeId": "cardLink",
+			"label": "Item link",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
 		}
 	},
 	"handles": [
@@ -429,7 +473,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -454,13 +498,29 @@
 					"label": "Four columns"
 				},
 				"sticky-split": {
-					"label": "Heading pinned beside cards",
+					"label": "Heading pinned beside rows",
 					"fullListingOnly": true
 				},
 				"line": {
 					"label": "Along a line"
 				}
 			}
+		},
+		"fit": {
+			"label": "Picture fit",
+			"prop": "variant_fit",
+			"default": "cover",
+			"options": {
+				"cover": {
+					"label": "Fill the frame"
+				},
+				"contain": {
+					"label": "Whole picture"
+				}
+			}
 		}
-	}
+	},
+	"clippedPictures": [
+		"cardImage"
+	]
 }
