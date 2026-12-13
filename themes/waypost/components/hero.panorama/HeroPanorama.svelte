@@ -1599,6 +1599,25 @@
 		}
 	}
 
+	/* A taller crop keeps the subject and its foreground together, including
+	   on a sheet whose text would otherwise call for a very low strip. */
+	@media (min-width: 600px) {
+		.hero:where(.hero--shape-landscape),
+		.hero__media:where(.hero--shape-landscape.hero--layout-index:not(.hero--map) *) {
+			--hero-ratio: 3 / 2;
+		}
+	}
+	@media (min-width: 1024px) {
+		:where(.hero--shape-landscape .hero__media--fill .hero__crop) :global(.hero__image) {
+			aspect-ratio: 3 / 2;
+		}
+		@supports (aspect-ratio: calc(1px / 1px)) {
+			:where(.hero--shape-landscape .hero__media--fill .hero__crop) :global(.hero__image) {
+				aspect-ratio: max(3 / 2, calc(100cqi / 40rem));
+			}
+		}
+	}
+
 	/* A map cannot take a tablet's panoramic crop. Leave all four edges clear
 	   when requested or when the map did not come with a corner for a title. */
 	.hero:where(.hero--map) {

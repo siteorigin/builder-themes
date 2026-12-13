@@ -3324,5 +3324,145 @@
 			"layout": "panel-below",
 			"shape": "strip"
 		}
+	},
+	"landscape-sheet": {
+		"props": {
+			"eyebrow": "Watercolour weekends in the West Country",
+			"heading": "Sketch the harbour",
+			"lead": "Paint with the tide from a sail loft above the quay. Two days of drawing boats and buildings, with a room by the water.",
+			"image": {
+				"assetId": "@media:tq-quay",
+				"alt": "A sketchbook on the harbour wall showing the red boat and boathouse behind it"
+			},
+			"primaryLabel": "See the weekend",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			},
+			"secondaryLabel": "Rooms and meals",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			},
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Group",
+					"value": "Up to six"
+				},
+				{
+					"id": "f2",
+					"label": "Level",
+					"value": "Beginners welcome"
+				},
+				{
+					"id": "f3",
+					"label": "Stay",
+					"value": "Two nights"
+				}
+			]
+		},
+		"variants": {
+			"shape": "landscape",
+			"layout": "sheet"
+		}
+	},
+	"landscape": {
+		"props": {
+			"eyebrow": "Watercolour weekends in the West Country",
+			"heading": "Sketch the harbour",
+			"lead": "Paint with the tide from a sail loft above the quay. Two days of drawing boats and buildings, with a room by the water.",
+			"image": {
+				"assetId": "@media:tq-quay",
+				"alt": "A sketchbook on the harbour wall showing the red boat and boathouse behind it"
+			},
+			"primaryLabel": "See the weekend",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			},
+			"secondaryLabel": "Rooms and meals",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			},
+			"facts": []
+		},
+		"variants": {
+			"shape": "landscape",
+			"layout": "panel-flush"
+		}
+	},
+	"landscape-index": {
+		"props": {
+			"eyebrow": "Watercolour weekends in the West Country",
+			"heading": "Sketch the harbour",
+			"lead": "Paint with the tide from a sail loft above the quay. Two days of drawing boats and buildings, with a room by the water.",
+			"image": {
+				"assetId": "@media:tq-quay",
+				"alt": "A sketchbook on the harbour wall showing the red boat and boathouse behind it"
+			},
+			"primaryLabel": "See the weekend",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			},
+			"secondaryLabel": "Rooms and meals",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			},
+			"facts": [],
+			"routes": [
+				{
+					"id": "r1",
+					"label": "In the studio",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				},
+				{
+					"id": "r2",
+					"label": "On the quay",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			]
+		},
+		"variants": {
+			"shape": "landscape",
+			"layout": "index",
+			"tone": "inverse"
+		}
+	},
+	"landscape-beside": {
+		"props": {
+			"eyebrow": "Watercolour weekends in the West Country",
+			"heading": "Sketch the harbour",
+			"lead": "Paint with the tide from a sail loft above the quay. Two days of drawing boats and buildings, with a room by the water.",
+			"image": {
+				"assetId": "@media:tq-quay",
+				"alt": "A sketchbook on the harbour wall showing the red boat and boathouse behind it"
+			},
+			"primaryLabel": "See the weekend",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			},
+			"secondaryLabel": "Rooms and meals",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			},
+			"facts": []
+		},
+		"variants": {
+			"shape": "landscape",
+			"layout": "panel-beside",
+			"tone": "muted"
+		}
 	}
 }

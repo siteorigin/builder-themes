@@ -1019,6 +1019,9 @@
 			"prop": "variant_shape",
 			"default": "panorama",
 			"options": {
+				"landscape": {
+					"label": "Landscape (3:2)"
+				},
 				"panorama": {
 					"label": "Panorama (5:2)"
 				},
