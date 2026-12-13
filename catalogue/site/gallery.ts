@@ -31,11 +31,9 @@ function showCover({ link, match }, device) {
   if (!link || !shot) return;
   const img = one('img', link);
   const phone = shot === match.phone;
-  if (img.getAttribute('src') !== shot.src) {
-    setPicture(img, shot, phone);
-    img.alt = match.name + ' home page on ' + (phone ? 'mobile' : 'desktop');
-    img.classList.toggle('phone', phone);
-  }
+  if (img.getAttribute('src') !== shot.src || img.getAttribute('srcset') !== shot.srcset) setPicture(img, shot, phone);
+  img.alt = match.name + ' home page on ' + (phone ? 'mobile' : 'desktop');
+  img.classList.toggle('phone', phone);
   link.href = match.styles[0]?.[device]?.src || shot.src;
 }
 
@@ -155,8 +153,8 @@ for (const entry of cards) {
 one('#close').onclick = () => dialog.close();
 dialog.onclick = event => { if (event.target === dialog) dialog.close(); };
 dialog.onclose = () => {
-  picture.removeAttribute('srcset');
   picture.removeAttribute('src');
+  picture.removeAttribute('srcset');
 };
 
 document.documentElement.classList.add('js');

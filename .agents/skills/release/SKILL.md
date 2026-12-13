@@ -242,7 +242,8 @@ is the one case where running it again is right, and it says so.
 ## 7. Check the catalogue
 
 ```bash
-npx tsx --tsconfig tsconfig.json .agents/skills/release/scripts/live.ts ".tmp/release/$(cat .tmp/release/run)"
+npx tsx --tsconfig tsconfig.json .agents/skills/release/scripts/live.ts ".tmp/release/$(cat .tmp/release/run)" \
+  --listed .tmp/release/catalogue-digests.json
 ```
 
 The folder is step 5's verification: `live.ts` reads only each release's `release.json`, which it carries.

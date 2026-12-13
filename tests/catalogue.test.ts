@@ -275,7 +275,8 @@ describe('a release entered in the index', () => {
     // None beside it at all.
     rmSync(join(run.dir, COVERS_INDEX));
     await expect(stage(run.dir)).rejects.toThrow(/foundation .*: no covers beside the release \(covers\.json\)/);
-  });
+    // Each staging installs the archive and checks every width of every cover: ten of them take longer than the default.
+  }, 30_000);
 
   it('checks the full-length captures against the release: its own list, each file, and every page on both screens', async () => {
     const run = await releaseRun();
@@ -469,7 +470,9 @@ describe('the index', () => {
     // As a release published before them was listed: no counts, no captures.
     const run = await releaseRun();
     const full = await stage(run.dir);
+    // Its covers at their full size alone, as every release published before pictures came in sizes lists them.
     const { counts: _c, renders: _r, ...bare } = full.release.offers;
+    bare.covers = bare.covers.map(({ sizes: _s, ...c }) => c);
     const first = publish(null, [{ ...full, release: { ...full.release, offers: bare } }]);
     const again = await stageRelease(run.dir, { baseUrl: BASE, appMin: '0.2.0', publishedAt: '2026-12-16T06:00:00Z', work: temp('so-cat-work-'), requireProduction: false });
     const second = publish(first.read, [again], [], LATER);

@@ -47,7 +47,7 @@ import { PACK_ID_RE, PACK_MANIFEST, comparePackVersions, type PackManifest } fro
 import { PACK_SIGNATURE, TRUSTED_PACK_KEYS, checkPackSignature } from '@builder/main/packs/signing';
 import { extractEntries, readZipEntries } from '@builder/main/unzip';
 import { CAPTURES_INDEX } from '@builder-scripts/packs/previews';
-import { cataloguePicture, releaseCovers, releaseOffers, releaseRenders } from './release-offers';
+import { cataloguePicture, releaseCovers, releaseOffers, releaseRenders, type ReleasePictureSize } from './release-offers';
 import { TEST_KEY_ID, installed, testKey } from './sopack';
 
 /** The key ID SiteOrigin's catalogue key signs under, which the Builder trusts (TRUSTED_CATALOGUE_KEYS). */
@@ -224,7 +224,7 @@ export async function stageRelease(
    * (siteorigin/builder#5652), published at the content-addressed key `keyOf` makes of its SHA-256, and uploaded once.
    */
   const keys = new Set(files.map((f) => f.key));
-  const publish = <P extends { file: string; sha256: string; sizes: { file: string; sha256: string }[] }>(keyOf: (sha: string) => string, picture: P) => {
+  const publish = <P extends { file: string; sha256: string; sizes: ReleasePictureSize[] }>(keyOf: (sha: string) => string, picture: P) => {
     const urls = new Map<string, string>();
     for (const { file, sha256: sha } of [picture, ...picture.sizes]) {
       const key = keyOf(sha);

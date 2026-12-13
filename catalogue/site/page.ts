@@ -56,22 +56,27 @@ export function srcset(picture: Pick<CataloguePicture, 'url' | 'width' | 'sizes'
 const shot = (picture: CataloguePicture | undefined) => picture && { src: picture.url, srcset: srcset(picture) };
 
 /**
- * How wide a card's cover is shown, in CSS pixels, as an image's `sizes`: one column on a phone, two to a tablet and
- * three beside the filters on a desktop (styles.ts `.themes`), or two when the gallery shows two themes or fewer. A
- * phone cover stands at 43% of the card (`.cover .phone`).
+ * How wide a card's cover is shown, in CSS pixels, as an image's `sizes` (styles.ts): the wrapper, at most 1,840 pixels
+ * less its gutters (3.5vw, 80 pixels at most), less the filters column (12vw, 150 to 210 pixels) and its gap (4vw, 72 at
+ * most) from 900 pixels up, shared among the columns less their gaps (2.4vw, 24 to 42 pixels): one on a phone (its
+ * gutters 16 pixels below 380), two to
+ * 1,170 pixels, then three, or two when the gallery shows two themes or fewer (`.pair`). A phone cover stands at 43% of
+ * the card (`.cover .phone`). Each slot is `vw` minus `px`, and the widest is capped at `cap`.
  */
 const cardSizes = (pair: boolean, phone: boolean) => {
   const share = phone ? 0.43 : 1;
-  const vw = (n: number) => `${Math.round(n * share)}vw`;
-  const px = (n: number) => `${Math.round(n * share)}px`;
-  return pair ? `(max-width: 675px) ${vw(100)}, min(${vw(46)}, ${px(820)})` : `(max-width: 675px) ${vw(100)}, (max-width: 1170px) ${vw(50)}, min(${vw(30)}, ${px(560)})`;
+  const n = (x: number) => +(x * share).toFixed(2);
+  const slot = (vw: number, px: number) => (px ? `calc(${n(vw)}vw - ${n(px)}px)` : `${n(vw)}vw`);
+  const widest = pair ? `min(${n(37.3)}vw, ${n(700)}px)` : `min(${n(24.1)}vw, ${n(450)}px)`;
+  return `(max-width: 379px) ${slot(100, 32)}, (max-width: 675px) ${slot(100, 40)}, (max-width: 899px) ${slot(46.5, 12)}, (max-width: 1170px) ${slot(44.5, 87)}, ${widest}`;
 };
 
 /**
- * How wide the preview shows a picture, as an image's `sizes`: a desktop page across the stage, beside the options from
- * 900 pixels up (styles.ts `dialog`, `.preview-body`, `.stage`), a phone page at its own 390 pixels at most.
+ * How wide the preview shows a picture, as an image's `sizes` (styles.ts `dialog`, `.preview-body`, `.stage`): a desktop
+ * page across 94% of the stage (its padding is 3% a side), which is the whole screen to 899 pixels and from 900 the
+ * dialog (96vw, 1,760 pixels at most) less the 320-pixel options column; a phone page at its own 390 pixels at most.
  */
-export const PREVIEW_SIZES = { desktop: '(max-width: 899px) 94vw, min(calc(96vw - 340px), 1420px)', phone: 'min(390px, 94vw)' } as const;
+export const PREVIEW_SIZES = { desktop: '(max-width: 899px) 94vw, min(calc(90.24vw - 300.8px), 1353.6px)', phone: 'min(390px, 94vw)' } as const;
 
 /** Use the kit's own style first. A picture in a different style always names that variation. */
 function previews(offers: CatalogueOffers) {

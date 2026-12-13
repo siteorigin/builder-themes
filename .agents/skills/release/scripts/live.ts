@@ -5,7 +5,11 @@
  * content counts, and every cover and full-length capture the run drew, at each of its widths, each width served as the
  * index names it.
  *
- *   npx tsx --tsconfig tsconfig.json .agents/skills/release/scripts/live.ts <artifact dir> [base URL]
+ *   npx tsx --tsconfig tsconfig.json .agents/skills/release/scripts/live.ts <artifact dir> [base URL] [--listed <catalogue-digests.json>]
+ *
+ * `--listed` is what the catalogue listed before the release (preflight.sh's `<theme>@<version>` to manifest digest). A
+ * release it did not list was published by this run, so the index must list exactly the covers and full-length captures
+ * the run drew, at every width; one it listed keeps the pictures first published, and a difference is a note.
  *
  * Prints one line per release and exits 1 if any check fails. The index is asked for past the edge cache. The archives,
  * covers and captures are fetched 32 at a time (`LIVE_CONCURRENCY` sets it), so a wave of new themes checks in a few minutes.
@@ -15,8 +19,14 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { verifyCatalogueIndex } from '@builder/main/packs/catalogue-index';
 
-const [dir, base = 'https://themes.siteorigin.com/'] = process.argv.slice(2);
-if (!dir) throw new Error('usage: live.ts <artifact dir> [base URL]');
+const argv = process.argv.slice(2);
+const at = argv.indexOf('--listed');
+const listedFile = at >= 0 ? argv[at + 1] : undefined;
+if (at >= 0 && !listedFile) throw new Error('usage: live.ts <artifact dir> [base URL] [--listed <catalogue-digests.json>]');
+const [dir, base = 'https://themes.siteorigin.com/'] = at >= 0 ? [...argv.slice(0, at), ...argv.slice(at + 2)] : argv;
+if (!dir) throw new Error('usage: live.ts <artifact dir> [base URL] [--listed <catalogue-digests.json>]');
+/** The releases the catalogue listed before this run published, when `--listed` names them. */
+const before: Record<string, string> | undefined = listedFile ? JSON.parse(readFileSync(listedFile, 'utf8')) : undefined;
 const root = base.endsWith('/') ? base : `${base}/`;
 const sha256 = (b: Uint8Array) => createHash('sha256').update(b).digest('hex');
 const concurrency = Number(process.env.LIVE_CONCURRENCY ?? '') || 32;
@@ -85,17 +95,22 @@ for (const id of readdirSync(dir).filter((d) => existsSync(join(dir, d, 'release
     type Width = { sha256: string; size: number; width: number; height: number };
     type Picture = Width & { kit: string; page: string; viewport: string; variation?: string; sizes?: Width[] };
     const widths = (r: Picture) => [r, ...(r.sizes ?? [])].map((w) => `${w.sha256}/${w.size}/${w.width}x${w.height}`).join('+');
-    const at = (r: Picture) => `${r.kit}/${r.variation ?? ''}/${r.page}/${r.viewport}/${widths(r)}`;
+    const where = (r: Picture) => `${r.kit}/${r.variation ?? ''}/${r.page}/${r.viewport}/${widths(r)}`;
     const same = (listedHere: Picture[], drawn: Picture[]) => {
-      const have = new Set(listedHere.map(at));
-      return listedHere.length === drawn.length && drawn.every((w) => have.has(at(w)));
+      const have = new Set(listedHere.map(where));
+      return listedHere.length === drawn.length && drawn.every((w) => have.has(where(w)));
     };
+    // Published by this run: the index lists exactly what the run drew. Listed before it: a listing keeps the pictures
+    // first published (a picture the index names is never replaced), so a rebuild's other pictures are a note.
+    const fresh = before !== undefined && before[`${id}@${record.version}`] === undefined;
+    const differs = (what: string, listedCount: number, drawnCount: number) =>
+      fresh
+        ? problems.push(`it does not list the ${drawnCount} ${what} this run drew, each at every width`)
+        : notes.push(`it keeps the ${listedCount} ${what} first published, not the ${drawnCount} this run drew`);
     const drawnRenders = (record.offers?.renders ?? []) as Picture[];
-    if (!same(renders, drawnRenders)) notes.push(`it keeps the ${renders.length} full-length captures first published, not the ${drawnRenders.length} this run drew`);
-    // The covers the run drew, each at every width. A listing that already had its covers keeps them, as it keeps its
-    // captures, so other pictures of the same release are a note.
+    if (!same(renders, drawnRenders)) differs('full-length captures', renders.length, drawnRenders.length);
     const drawnCovers = (record.offers?.covers ?? []) as Picture[];
-    if (!same(listed.offers.covers, drawnCovers)) notes.push(`it keeps the ${listed.offers.covers.length} covers first published, not the ${drawnCovers.length} this run drew`);
+    if (!same(listed.offers.covers, drawnCovers)) differs('covers', listed.offers.covers.length, drawnCovers.length);
     // Every width of every cover and capture, each served as the index names it.
     for (const [what, list] of [['cover', listed.offers.covers], ['capture', renders]] as const)
       for (const r of list)
