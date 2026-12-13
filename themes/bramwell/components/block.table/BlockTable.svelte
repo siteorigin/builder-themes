@@ -14,6 +14,7 @@
 		caption = '',
 		table,
 		rowHeaders = false,
+		rowWidth = 'standard',
 		variant_density = 'default',
 		variant_tone = 'default',
 		so_editing = false,
@@ -27,7 +28,7 @@
 
 {#if so_editing || (table?.columns?.length && table?.rows?.length)}
 <div
-	class={['table-block', `table-block--density-${variant_density}`, variant_tone !== 'default' && `table-block--tone-${variant_tone}`, so_o?.root, className]}
+	class={['table-block', rowHeaders && `table-block--names-${rowWidth}`, `table-block--density-${variant_density}`, variant_tone !== 'default' && `table-block--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<SoTable
@@ -82,6 +83,34 @@
 		color: inherit;
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
+	}
+
+	/* Keep focused links clear of the pinned row headings. The scroll padding and the
+	   column share a measure, including the runtime's cap in a narrow viewport. */
+	.table-block:where(.table-block--names-compact) {
+		--table-block-names: 6rem;
+	}
+	.table-block:where(.table-block--names-wide) {
+		--table-block-names: 17rem;
+	}
+	@media screen {
+		/* A sliver of a link at an edge can count as in view on Tab. Aim for a two-pixel
+		   strip at the centre of the visible columns, shifted half a pinned column where
+		   there is one. This leaves the reader free to scroll by hand between stops. */
+		/* design-lint-allow selector-weight: the runtime sets the scroll padding on this region */
+		.table-block :global(.so-table__scroll) {
+			scroll-padding-inline: calc(50% - 1px);
+		}
+		/* design-lint-allow selector-weight: the pinned column uses its own scroll padding */
+		.table-block :global(.so-table__scroll--pinned) {
+			--table-block-offset: min(20%, calc(var(--table-block-names, 8em) / 2));
+			scroll-padding-inline: calc(50% - 1px + var(--table-block-offset)) calc(50% - 1px - var(--table-block-offset));
+		}
+		/* design-lint-allow selector-weight: match the runtime's pinned cells, leaving group headings full width */
+		.table-block :global(:where(.so-table__scroll--pinned) .so-table__cell:where(:first-child:not(.so-table__group-head))) {
+			width: min(var(--table-block-names, 8em), 40cqi);
+			min-width: min(var(--table-block-names, 8em), 40cqi);
+		}
 	}
 
 	/* The region clips outlines at its edges. Keep its own focus ring inside the scrollport

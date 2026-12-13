@@ -114,6 +114,35 @@
 			"type": "boolean",
 			"label": "Use the first column as row headings",
 			"default": false
+		},
+		"rowWidth": {
+			"type": "enum",
+			"label": "Row heading width",
+			"default": "standard",
+			"description": "Allow more space for long names or questions. The first column takes at most two fifths of the table window.",
+			"options": [
+				{
+					"value": "compact",
+					"label": "Short codes"
+				},
+				{
+					"value": "standard",
+					"label": "Standard"
+				},
+				{
+					"value": "wide",
+					"label": "Long names"
+				}
+			],
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "rowHeaders",
+						"equals": true
+					}
+				}
+			]
 		}
 	},
 	"parts": {

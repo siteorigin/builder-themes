@@ -19,6 +19,7 @@
 		caption = 'What each engagement covers',
 		table,
 		rowHeaders = true,
+		rowWidth = 'standard',
 		fold = true,
 		note = '',
 		source = '',
@@ -56,7 +57,7 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['data-table__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<div class={['data-table__body', folded && 'data-table__body--fold', so_o?.body]}>
+		<div class={['data-table__body', rowHeaders && `data-table__body--names-${rowWidth}`, folded && 'data-table__body--fold', so_o?.body]}>
 			<SoTable
 				{table}
 				{caption}
@@ -321,6 +322,34 @@
 		}
 		:where(.data-table__inner--rail) .data-table__body {
 			grid-column: var(--dt-line) / -1;
+		}
+	}
+
+	/* Keep focused links clear of the pinned row headings. The scroll padding and the
+	   column share a measure, including the runtime's cap in a narrow viewport. */
+	.data-table__body:where(.data-table__body--names-compact) {
+		--data-table-names: 6rem;
+	}
+	.data-table__body:where(.data-table__body--names-wide) {
+		--data-table-names: 17rem;
+	}
+	@media screen {
+		/* A sliver of a link at an edge can count as in view on Tab. Aim for a two-pixel
+		   strip at the centre of the visible columns, shifted half a pinned column where
+		   there is one. This leaves the reader free to scroll by hand between stops. */
+		/* design-lint-allow selector-weight: the runtime sets the scroll padding on this region */
+		.data-table__body :global(.so-table__scroll) {
+			scroll-padding-inline: calc(50% - 1px);
+		}
+		/* design-lint-allow selector-weight: the pinned column uses its own scroll padding */
+		.data-table__body :global(.so-table__scroll--pinned) {
+			--data-table-offset: min(20%, calc(var(--data-table-names, 8em) / 2));
+			scroll-padding-inline: calc(50% - 1px + var(--data-table-offset)) calc(50% - 1px - var(--data-table-offset));
+		}
+		/* design-lint-allow selector-weight: match the runtime's pinned cells, leaving group headings full width */
+		.data-table__body :global(:where(.so-table__scroll--pinned) .so-table__cell:where(:first-child:not(.so-table__group-head))) {
+			width: min(var(--data-table-names, 8em), 40cqi);
+			min-width: min(var(--data-table-names, 8em), 40cqi);
 		}
 	}
 

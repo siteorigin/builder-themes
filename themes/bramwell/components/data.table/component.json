@@ -179,6 +179,36 @@
 			"description": "Names each row by its first column, and keeps that column in view while the others scroll sideways on a narrow screen.",
 			"group": "Table"
 		},
+		"rowWidth": {
+			"type": "enum",
+			"label": "Row heading width",
+			"group": "Table",
+			"default": "standard",
+			"description": "Allow more space for long names or questions. The first column takes at most two fifths of the table window.",
+			"options": [
+				{
+					"value": "compact",
+					"label": "Short codes"
+				},
+				{
+					"value": "standard",
+					"label": "Standard"
+				},
+				{
+					"value": "wide",
+					"label": "Long names"
+				}
+			],
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "rowHeaders",
+						"equals": true
+					}
+				}
+			]
+		},
 		"fold": {
 			"type": "boolean",
 			"label": "Fold three columns on small screens",
