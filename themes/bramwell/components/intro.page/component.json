@@ -2,7 +2,7 @@
 	"componentId": "intro.page",
 	"contractVersion": 1,
 	"name": "Page introduction",
-	"description": "A compact page title for the top of inner pages: an eyebrow with a small gold mark, a heading with its description beside it from desktop up, one hairline beneath, and an optional meta line (a date, a reference, a reading time) under it. Its Layout opens the page another way: a statement as large as Home's heading, or a picture filling one half, running across the top, filling the opening behind a title plate, or standing upright beside the title. With breadcrumbs on, the trail back up to Home stands above the eyebrow.",
+	"description": "An inner page title with an optional breadcrumb trail, a short introduction and a date or reference below the rule. Open with the title band, a large statement or a picture across, beside or behind the words.",
 	"category": "hero",
 	"tags": [
 		"intro",
@@ -72,30 +72,136 @@
 			"type": "string",
 			"label": "Meta line",
 			"default": "",
-			"description": "A short line under the rule: a last-updated date, a reference or a reading time. Leave empty to show none."
+			"description": "A date, reference or reading time. Leave blank to omit the line.",
+			"maxLength": 220
 		},
 		"showBreadcrumbs": {
 			"type": "boolean",
-			"label": "Show breadcrumb",
+			"label": "Show breadcrumbs",
 			"default": false,
-			"description": "Links back up to Home above the eyebrow (Home / Systems / Flight control), from the pages this one sits under. Nothing shows on Home."
+			"description": "Show the way back to the parent page and Home. The trail follows the site structure and is absent on Home."
 		},
 		"image": {
 			"type": "image",
-			"label": "Image",
+			"label": "Picture",
 			"default": {
 				"assetId": null,
 				"alt": ""
 			},
-			"description": "Shown by the picture layouts (one half, across the top, behind a title plate, upright). Without one they open as the plain band.",
-			"group": "Media"
+			"description": "Choose a picture for this layout. With no picture the words appear in a title band.",
+			"group": "Media",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "split"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "portrait"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "plate"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "panorama"
+					}
+				}
+			]
+		},
+		"textSide": {
+			"type": "enum",
+			"label": "Text side",
+			"default": "start",
+			"options": [
+				{
+					"value": "start",
+					"label": "Start"
+				},
+				{
+					"value": "end",
+					"label": "End"
+				}
+			],
+			"group": "Media",
+			"description": "Choose the side for the words on desktop to keep the subject of the picture in view.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "split"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "plate"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "portrait"
+					}
+				}
+			]
+		},
+		"showMark": {
+			"type": "boolean",
+			"label": "Mark beside the eyebrow",
+			"default": true,
+			"group": "Eyebrow",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "statement"
+					},
+					"value": false
+				}
+			]
+		},
+		"markColor": {
+			"type": "token",
+			"tokenGroup": "color",
+			"label": "Mark colour",
+			"default": {
+				"token": "color.accent"
+			},
+			"description": "A site colour for the small square beside the eyebrow.",
+			"group": "Eyebrow",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showMark",
+						"equals": true
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
 		"lead",
-		"meta"
+		"meta",
+		"image"
 	],
 	"outline": {
 		"root": {
@@ -276,7 +382,7 @@
 					"css": "--intro-heading-share",
 					"kind": "number",
 					"label": "Heading width",
-					"description": "How many of twelve columns the title takes beside the description, from desktop up, in the Default and Panorama layouts.",
+					"description": "How many of twelve columns the title takes beside the description on a desktop screen in the Title band and Picture across the top layouts.",
 					"min": 4,
 					"max": 9,
 					"step": 1,
@@ -358,7 +464,11 @@
 				"objectFit",
 				"objectPosition",
 				"parallax",
-				"radius"
+				"radius",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			]
 		}
 	},
@@ -404,19 +514,22 @@
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",
-			"default": "muted",
+			"default": "intro",
 			"options": {
 				"default": {
 					"label": "Default"
 				},
 				"muted": {
+					"label": "Soft background"
+				},
+				"intro": {
 					"label": "Page introduction colour"
 				},
 				"inverse": {
 					"label": "Dark"
 				},
 				"field": {
-					"label": "Strong colour"
+					"label": "Evidence field"
 				}
 			}
 		},
@@ -472,5 +585,8 @@
 				"lead": ""
 			}
 		}
+	],
+	"clippedPictures": [
+		"media"
 	]
 }

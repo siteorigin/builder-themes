@@ -233,7 +233,7 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
         b.place('cta.banner', { eyebrow: '', heading: 'The kettle is on', lead: 'The first meeting is a conversation about your situation. You decide afterwards whether to go further.', primaryLabel: 'Arrange an introduction', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'brand' } })
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'About {siteName}: how we work and the people you will meet.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: 'A practice that explains itself', lead: 'We work with a limited number of people at a time, so that each plan gets the attention it needs.', image: sampleImage('consultation-room') }, { variant: { tone: 'muted', layout: 'panorama' } }),
+        b.place('intro.page', { eyebrow: '', heading: 'A practice that explains itself', lead: 'We work with a limited number of people at a time, so that each plan gets the attention it needs.', image: sampleImage('consultation-room') }, { variant: { tone: 'intro', layout: 'panorama' } }),
         b.place('content.text', {
           eyebrow: '',
           heading: 'We say what we think, and why',
