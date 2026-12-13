@@ -59,11 +59,11 @@ const SECTION_ROOT = `section.so-section:not([class*='so-o-'], .cta, .town, .fac
  */
 const EXPLICIT_SPACING = `:is([class*='--spacing-']:not(${ends('--spacing-default')}), [class*='--height-']:not(${ends('--height-default')}))`;
 /**
- * A statement or figure notice is a slim band with little padding of its own, so the section after it keeps its full
+ * A shelf ends flush with its picture. A statement or figure notice is a slim band with little padding of its own, so the section after it keeps its full
  * padding rather than starting a hairline under it. A decision line is the detail page's foot of the facts, and the
  * pictures after it stay close.
  */
-const SLIM = `.notice:not(.notice--emphasis-decision)`;
+const SLIM = `.notice:not(.notice--emphasis-decision), .shelf:not(.shelf--bare)`;
 const SAME_TONE = ['default', 'muted', 'inverse', 'brand']
   .map((tone) => `${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${ends('--spacing-none')}, ${SLIM}) + ${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${EXPLICIT_SPACING})`)
   .join(',\n');
