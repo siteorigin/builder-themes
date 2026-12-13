@@ -1,6 +1,6 @@
 # Writing a component in Svelte
 
-Every component of every theme is a real Svelte 5 component. It is what SiteOrigin Builder places, previews and exports,
+Every component of every theme is a real Svelte 5 component. It is what SiteOrigin Studio places, previews and exports,
 what the assistant reads and edits, and what the project's own model learns to write. So the source is written for
 a reader: idiomatic, small, consistent from one component to the next. This document is the contract and the house
 style. Use [DESIGN](DESIGN.md) for visual judgement, [the playbook](PLAYBOOK.md) for the order of
@@ -25,7 +25,7 @@ component gets a folder and an entry there; nothing else registers it. `npm run 
 
 - `componentId`, `name`, `description`, `category`, `tags`, `icon`, `insertAs` (`"element"` for a block that goes
   in a column, a grid cell or a slot), `contractVersion`, `examples`.
-- `properties`: the editable properties and their defaults, in the Builder's property schema
+- `properties`: the editable properties and their defaults, in Studio's property schema
   (`builder/src/shared/types.ts`, `PropSchema`). Rich text sets `"codeForm": "blocks"`, so the component receives
   structured blocks (headings, lists, links) rather than flattened paragraphs; `plainAs` still turns plain lines into
   a list. Illustrative defaults written for the house business or as stubs for newly added items set
@@ -43,21 +43,21 @@ component gets a folder and an entry there; nothing else registers it. `npm run 
   image properties, and `"list.field"` for a field of a stored list's items, that the markup shows only as words, a
   `SoImage` picture or `SoRichText` text, and otherwise only tests with `has()`. Never a heading level, a link, a
   setting, an attribute, a list's rows, or words that name something else (an element with an ID, a button that
-  acts). The Builder's `tests/unit/shipped-copy.test.ts` reads the source of every release committed to it and fails
+  acts). Studio's `tests/unit/shipped-copy.test.ts` reads the source of every release committed to it and fails
   on a field the markup uses another way, and on copy the list leaves out, so declare all of it.
 - `outline`: what the section shows, as the site's Markdown copies read it (`builder/docs/themes.md`, "What a
   section's Markdown copy reads"): a tree of `element`, `text`, `rich`, `link` and `repeat` nodes holding the words
   the markup shows, in its order, inside the elements that make them headings, lists, quotes and links, each with the
   `when`/`unless` that decides whether it shows. Give an element the ID of the part the markup styles on it. Leave out
-  styles, pictures, icons, controls and decoration. The Builder's `tests/unit/shipped-outlines.test.ts` holds the
+  styles, pictures, icons, controls and decoration. Studio's `tests/unit/shipped-outlines.test.ts` holds the
   outlines of every release committed to it to its markup (every `data-so-text` in order, inside the same parts), so a
   section with words and no outline needs a reason listed there.
-- `paint`: how the section paints its own text, for the Builder's element contrast check (`builder/docs/themes.md`,
+- `paint`: how the section paints its own text, for Studio's element contrast check (`builder/docs/themes.md`,
   "How a section paints its text"): the elements from the root to each text it shows and each slot it renders, with
   their tag, classes (own first), part hook, the words or slot each shows, the list it repeats over, and the colours,
   text styles, fades and positions the stylesheet sets on each, rule by rule, keyed `base`, `axis-option` (joined by
   `+`) and `@tablet`, `@desktop` or `@phone`, in the stylesheet's order. A section without one gets no contrast findings
-  on its own text. The Builder's `tests/unit/section-paint.test.ts` reads the source of every release committed to it
+  on its own text. Studio's `tests/unit/section-paint.test.ts` reads the source of every release committed to it
   and fails on anything the markup or the stylesheet doesn't bear out, so write conditions in `:where()` and keep each
   rule as strong as the element's own class.
 - `clippedPictures`: the picture parts (`SoImage` with the part's hook) the markup draws inside an element whose
@@ -113,7 +113,7 @@ property's default in the source matches the manifest's.
 - `so_o`: a map from part ID to the class that carries the styles the site owner set on that part. Put
   `so_o?.<partId>` in the class list of every element the manifest declares as a part, and `so_o?.root` plus `class`
   on the root.
-- `so_px`: a map from part ID to `true` for each part whose picture drifts as the page scrolls (the Builder's
+- `so_px`: a map from part ID to `true` for each part whose picture drifts as the page scrolls (Studio's
   Parallax style), set only on a placement that turns it on for a part listing `parallax` in its `styleControls`. A
   picture part passes it to the image as `frame={so_px?.<partId>}`. A part whose background image drifts (one that
   also lists `backgroundImage`) takes the `so-px` class (`so_px?.<partId> && 'so-px'`) and, as its first child,
@@ -166,7 +166,7 @@ names are part of the contract:
 buttons (`so-btn`), links, rich text, focus, the right-to-left and CJK resets. A rule for one component belongs in that
 component, never in the theme's stylesheet keyed on its class names.
 
-**Runtime helpers.** A component may import the site runtime the Builder generates beside it, and nothing else:
+**Runtime helpers.** A component may import the site runtime Studio generates beside it, and nothing else:
 
 | Import | Use it for |
 | --- | --- |
@@ -255,7 +255,7 @@ shared styles. Compare at 360, 768 and 1280, then [perform the edit](BUILDER.md#
 ## Tables
 
 A table property (`"type": "table"`) arrives as `{ columns: [{ id, label, align? }], rows: [{ id, cells: { [columnId]:
-spans } }] }`, each cell a line of spans (`{ text, strong?, em?, link? }`) whose links the Builder has already resolved.
+spans } }] }`, each cell a line of spans (`{ text, strong?, em?, link? }`) whose links Studio has already resolved.
 Draw it with the runtime's `SoTable`, never with markup of the component's own: the helper gives every column heading
 `scope="col"` (and the first column `scope="row"` with `rowHeaders`), scrolls a wide table inside a focusable region
 named by its caption (else `label`, else the site's word for a table), keeps figures readable on right-to-left pages,
@@ -283,7 +283,7 @@ pins row headings while the other columns scroll, and prints every column on the
 
 ## What the canvas lets an owner drag
 
-The Builder's canvas puts handles on the selected part: padding and margin edges, gap bars, width and height edges, an
+Studio's canvas puts handles on the selected part: padding and margin edges, gap bars, width and height edges, an
 aspect-ratio corner, column spans. On a code component, a part's `styleControls` decide which it gets:
 
 - **The section's `root`** gets a handle for every control it declares that has one.
@@ -291,7 +291,7 @@ aspect-ratio corner, column spans. On a code component, a part's `styleControls`
   `aspectRatio`, `columnStart`, `columnSpan`, `rowSpan`) and each spacing control (`paddingBlock`, `paddingInline`,
   `marginBlockStart`, `marginBlockEnd`, `gap`, `rowGap`, `columnGap`): `paddingInline` alone gives only the inline
   padding edges, `rowGap` only the row gap bars, `gap` both. A part that declares none gets none, and the Inspector
-  offers every declared control either way (the Builder's `docs/themes.md`, "Canvas handles on a section's parts").
+  offers every declared control either way (Studio's `docs/themes.md`, "Canvas handles on a section's parts").
 
 A declared control makes a handle possible; the canvas still draws it only where the element's box gives it something
 to hold: a gap bar needs two items side by side or stacked, a span a grid around the item.
@@ -374,8 +374,8 @@ top-level `handles` entry draws a divider between them on the canvas:
 - **Its default is set on the part's own class**, outside any media query (`.hero__inner { --hero-split: 5; }`), so the
   owner's class, one heavier, wins. The Inspector and keyboard both start at that default. Keep it the same across
   variants and breakpoints. Give a kit its own starting split through a placement override such as
-  `overrides: { card: { base: { 'var:pictureShare': 4 } } }`. The stylesheet reads it (`var(--hero-split)`), never through a fallback alone; the
-  Builder refuses a variable it never reads.
+  `overrides: { card: { base: { 'var:pictureShare': 4 } } }`. The stylesheet reads it (`var(--hero-split)`), never through a fallback alone;
+  Studio refuses a variable it never reads.
 - **`sizing` says how the split sizes its parts**, and the CSS does exactly that, since the canvas draws the divider
   and reads a drag by the same rule. `tracks`: the part is a grid and `between[0]` covers its first
   `k = clamp(round(cols * value / of), 1, cols - 1)` tracks from its outer side (CSS `round()`, ties up), `cols` being
@@ -454,7 +454,7 @@ lacks keeps it to its own base stylesheet, or its components read it with a fall
 
 ## Where the components came from
 
-Early Foundation components were generated from the Builder's managed definitions and rewritten by hand
+Early Foundation components were generated from Studio's managed definitions and rewritten by hand
 with the rendering checked pixel for pixel against the original
 (`scripts/shoot-showcase.mjs`, `scripts/compare-shots.mjs`). Use the same check for any change that should not move
 anything.

@@ -31,7 +31,7 @@ It cannot waive a difficult dimension or add bonus points for the motif the auth
 
 ### Collect comparable evidence
 
-1. Record theme ID, version, commit, Builder pin and the environments checked. Work on a committed snapshot
+1. Record theme ID, version, commit, Studio pin and the environments checked. Work on a committed snapshot
    for a final mark. Use the [live inventory](../.agents/skills/theme-design/scripts/examples.mjs) to list
    kits, the default, variations and routes. Set aside the old rating, order in the gallery, number of
    review rounds and effort spent. Start each judgement with the work on screen.
@@ -40,7 +40,7 @@ It cannot waive a difficult dimension or add bonus points for the motif the auth
    a quiet end page at reading size. Audit the generated site, visit each distinct kind of generated
    route, complete the visitor's task using a phone and keyboard and return from a deep link. If the site
    is a single page, use its opening, decision and ending. Record exact routes and states.
-3. Import into the [Builder](BUILDER.md) with sample images and without them. Repeat the owner's edit
+3. Import into the [Studio](BUILDER.md) with sample images and without them. Repeat the owner's edit
    on a real project. Use a doubled title, remove an optional field, replace the lead picture with one
    of the other orientation, change the navigation and inspect the export. For a list, also try one,
    many and no results. For a static site try removing or moving a whole section. Record what needed
@@ -189,7 +189,7 @@ and captures local. For a new theme, summarise the revision, rubric, evidence, p
 and outstanding checks in the handover. Preserve a durable rationale with any proposed editorial change.
 
 The [editorial file](../catalogue/editorial.json) carries **one theme rating** per published theme.
-Both the [web gallery](../catalogue/site/page.ts) and Builder use the signed index for ordering.
+Both the [web gallery](../catalogue/site/page.ts) and Studio use the signed index for ordering.
 The number is in the index even though the gallery shows only the order. Keep research notes and
 per-kit results in the review report. Use the following procedure only for an authorised catalogue change.
 

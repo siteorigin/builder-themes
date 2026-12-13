@@ -104,7 +104,7 @@ export const ${C} = createPack({
   name: ${JSON.stringify(name)},
   version: '0.1.0',
   license: ${JSON.stringify(opts.license ?? 'MIT-0')},
-  description: ${JSON.stringify(opts.description ?? `${name}, a theme for SiteOrigin Builder.`)},
+  description: ${JSON.stringify(opts.description ?? `${name}, a theme for SiteOrigin Studio.`)},
   tokens: ${C}_TOKENS,
   contrastPairs: ${C}_CONTRAST_PAIRS,
   baseCss: ${C}_BASE_CSS,

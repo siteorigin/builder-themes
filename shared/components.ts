@@ -3,7 +3,7 @@
  * `themes/<theme>/components/<componentId>/`, its `.svelte` file beside a `component.json` manifest (its public
  * contract: properties and defaults, parts and the style controls they allow, slots, variant axes, examples and
  * catalogue metadata) and the review fixtures in `fixtures.json`. `components/order.json` is the order they are
- * offered in. The build turns each into the code definition SiteOrigin Builder loads; nothing here is generated.
+ * offered in. The build turns each into the code definition SiteOrigin Studio loads; nothing here is generated.
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';

@@ -160,7 +160,7 @@ loses the blue arc, show each step whole. On the card the overlap alone may be e
 ### Files and rights
 
 Use original, fictional material cleared for redistribution and dedication under **CC0-1.0**. This is the
-[Builder's first-party sample licence](https://github.com/siteorigin/builder/blob/e1977f9637ba997d76d75511ab215c828f57cc1a/src/catalogue/content.ts#L104), independent of the theme's
+[Studio's first-party sample licence](https://github.com/siteorigin/builder/blob/e1977f9637ba997d76d75511ab215c828f57cc1a/src/catalogue/content.ts#L104), independent of the theme's
 code licence and the fonts' licences. The files become assets people can publish and reuse elsewhere.
 
 - Keep the theme self-contained. No real clients, people, products, locations, endorsements or borrowed
@@ -209,7 +209,7 @@ Use the field's actual type.
 | A component just inserted into an empty project | A valid empty image value, with a considered empty arrangement |
 
 Describe what the picture contributes here. A caption can name the work, year or price. Alt text might
-describe what the viewer needs to compare. Check the result in the DOM. The Builder's reference resolver
+describe what the viewer needs to compare. Check the result in the DOM. Studio's reference resolver
 fills missing **or empty** placement alt text from the media record. Passing an empty string alone will
 not make an informative sample decorative. Check that a genuinely decorative treatment contributes no
 duplicate spoken label and a linked image still has an accessible destination.
@@ -234,20 +234,20 @@ npm run kit-pictures -- --only broadsheet
 ```
 
 - [Selection](../shared/theme-reach.ts) takes the theme folder and imports, new publications and
-  shared rendering inputs into account. The Builder pin, lockfile, tsconfig or drawing code can
+  shared rendering inputs into account. The Studio pin, lockfile, tsconfig or drawing code can
   affect every theme. A green run with no selected themes has drawn nothing.
 - [Shards](../shared/kit-pictures.ts) contain whole kits. To repeat a job, copy its exact `--shard i/n`
   after `--only <id>`. Check the failure's kit, page, style and screen. Keep the same inputs, inspect
   the named page with its shell and repeat the failed job. The reusable picture cache lives under
   `.tmp/kit-pictures/<id>/`.
 - A successful draw says nothing about a chopped headline or a misleading crop. Compare the first
-  screen with the rest of the page. For in-progress themes keep using the captures, Builder and
+  screen with the rest of the page. For in-progress themes keep using the captures, Studio and
   preview checks below. Once listed, check the actual catalogue pictures too.
 
 ## Inspect the delivered result
 
 The quick capture uses [source dimensions and source files](../shared/media.ts). The
-[Builder build](https://github.com/siteorigin/builder/blob/e1977f9637ba997d76d75511ab215c828f57cc1a/src/main/packs/build.ts#L132-L152) rotates as needed, fits inside 2400 × 2400 without
+[Studio build](https://github.com/siteorigin/builder/blob/e1977f9637ba997d76d75511ab215c828f57cc1a/src/main/packs/build.ts#L132-L152) rotates as needed, fits inside 2400 × 2400 without
 enlarging, then encodes `media/<id>.webp` at quality 80. Compare the shipped file too. Small type, brush
 edges, transparent shadows, fine ink lines and cropped originals are particularly sensitive. A source
 larger than 2400 or rotated by metadata can look different in these two paths.
@@ -260,8 +260,8 @@ npm run audit -- --theme cruet --starter juniper-table
 npm run build -- --only cruet
 ```
 
-Then use [both Builder imports](BUILDER.md#checking-a-theme-agents-or-before-a-pull-request).
-`builder:check` omits samples by default. Repeat with `--sample-images`, preserving the first report before
+Then use [both Studio imports](BUILDER.md#checking-a-theme-agents-or-before-a-pull-request).
+`studio:check` omits samples by default. Repeat with `--sample-images`, preserving the first report before
 the next run. `--no-variation` changes tokens. It does **not** remove images. A shop's sample catalogue is
 a separate [audit choice](../.agents/skills/theme-audit/SKILL.md).
 

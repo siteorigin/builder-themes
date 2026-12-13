@@ -1,7 +1,7 @@
 ---
 name: new-theme
 description: >-
-  Start, resume, check status or run one stage of a whole new SiteOrigin Builder theme. Turn a goal
+  Start, resume, check status or run one stage of a whole new SiteOrigin Studio theme. Turn a goal
   and vision into a spec, scaffold, foundations, components, working site kits, reviewed design and
   handover, with author decisions at the brief, foundations and finished sites. For an existing
   component or page use theme-component or theme-page.
@@ -31,7 +31,7 @@ One theme can have many reviewed surfaces without opening a PR for each.
   [THEMES](../../../docs/THEMES.md), existing brief, review decisions and supplied spec. Check the tree,
   current branch, base and commits. Use the assigned worktree or the theme's existing branch. For new work
   create `theme/<id>` from current `develop` unless the user supplies a branch. Preserve unrelated edits.
-  Check for new Builder pins and shared fixes before final verification. Never edit the submodule in place.
+  Check for new Studio pins and shared fixes before final verification. Never edit the submodule in place.
 - **Resume from evidence.** Committed Progress travels with the theme. The [local ledger](references/ledger.md)
   in `.tmp/new-theme/<id>/` stores working paths, choices, rejected findings and unfinished steps. If they
   disagree, inspect the diff and correct the ledger. Keep earlier gate decisions. For an interrupted
@@ -83,12 +83,12 @@ leave the design approval intact.
 
 - Follow [setup](../../../AGENTS.md#commands) and use the
   [affected checks](../../../docs/CREATION.md#choose-the-checks) throughout. Note the separate
-  [Builder checkout](../../../docs/BUILDER.md) needed for real project checks. If missing, record the
+  [Studio checkout](../../../docs/BUILDER.md) needed for real project checks. If missing, record the
   unverified steps while continuing independent work.
 - Run `npm run new-theme -- <id> "<Name>"` once. Use the agreed licence (scaffold default MIT-0).
   Verify `IN_PROGRESS_THEMES`, empty content wiring and the plain contracts for every current Foundation
   ID in `components/order.json`. Test scaffold and portability and run the fast build.
-- Run `npm run builder:check -- <id> --starters blank,showcase`. Confirm load and export. Keep design
+- Run `npm run studio:check -- <id> --starters blank,showcase`. Confirm load and export. Keep design
   judgement for the authored components. Record and commit the scaffold.
 
 ## 3. Foundations
@@ -122,7 +122,7 @@ workflow's own score or stopping conditions.
 
 Run [theme-page](../theme-page/SKILL.md) across the planned sites. Complete their distinct journeys,
 pictures and notices, collection and page layouts, reusable patterns, variations, defaults and metadata.
-Check all [Builder-required IDs](../../../shared/builder-requirements.ts). Keep unsupported integrations
+Check all [Studio-required IDs](../../../shared/builder-requirements.ts). Keep unsupported integrations
 honest. Reconcile the actual components and sites against `aiProfile.guidance` and `ai-examples.ts`.
 
 Exercise each kit, not just the default. Run the relevant content, names, media and portability checks.
@@ -140,7 +140,7 @@ Record any inaccessible states, unsupported interactions or pending fixes before
 2. Recheck corrections in the original case and on affected pages and hosts. Record the result and
    anything still unjudged. Keep the actual scored revision distinct from later unscored changes.
 3. At B, first show revisions to earlier decisions. Present the showcase, kits and real viewing routes.
-   Use `npm run builder -- <id> --watch` after the author has quit any existing instance, and
+   Use `npm run studio -- <id> --watch` after the author has quit any existing instance, and
    `npm run showcase -- --theme <id> --starter <kit> --watch --port <n>` with distinct ports for live
    kits. Include a change to try, the approved and revised evidence, remaining risks and under-bar
    items. Process notes through [owner review](references/owner-review.md).
@@ -149,8 +149,8 @@ Record any inaccessible states, unsupported interactions or pending fixes before
 
 Follow the [handover checklist](../../../docs/CREATION.md#hand-it-over). Record the actual design in
 `docs/THEMES.md`, run the thumbnail build, review Insert and recheck the final sites. Use
-`npm run builder:check -- <id> --variations all` with and without `--sample-images`. Preserve each report
-before the next run. State explicitly if real Builder checks are still outstanding.
+`npm run studio:check -- <id> --variations all` with and without `--sample-images`. Preserve each report
+before the next run. State explicitly if real Studio checks are still outstanding.
 
 Use [theme-rating](../theme-rating/SKILL.md) on the final committed design. Return kit marks, the whole
 theme result and evidence, or identify the missing checks. Reuse verified evidence for that revision.

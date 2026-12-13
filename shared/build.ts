@@ -1,5 +1,5 @@
 /**
- * Building themes into the release folders SiteOrigin Builder loads (scripts/build.ts is the command). Each theme is
+ * Building themes into the release folders SiteOrigin Studio loads (scripts/build.ts is the command). Each theme is
  * built on its own: one that fails is reported by its ID (and the component at fault, when there is one) and the
  * rest still build, so one run lists every broken theme.
  */

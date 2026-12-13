@@ -1,5 +1,5 @@
 /**
- * Every theme builds into a release that SiteOrigin Builder's own loader accepts, the releases committed to the Builder
+ * Every theme builds into a release that SiteOrigin Studio's own loader accepts, the releases committed to the Builder
  * keep in step with its list and import only what it can import with them, and the development fixture implements
  * Foundation's component contracts exactly, both ways, so theme switching stays exercised. Other themes own their
  * components, and their contracts, outright.

@@ -1,5 +1,5 @@
 /**
- * The two releases committed to SiteOrigin Builder's repository for its development and tests: Foundation and its
+ * The two releases committed to SiteOrigin Studio's repository for its development and tests: Foundation and its
  * development fixture, foundation-alt. They are not what reaches people: every theme, Foundation included, is installed
  * from the catalogue (PUBLISHED_THEMES in themes/index.ts), and the Builder's installer carries neither
  * (siteorigin/builder#5017). The Builder's `npm run build:packs` imports this file, and only this file, by its path and

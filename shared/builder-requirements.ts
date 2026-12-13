@@ -1,5 +1,5 @@
 /**
- * What SiteOrigin Builder requires of a theme it offers, checked here so a theme finds out before it reaches the Builder,
+ * What SiteOrigin Studio requires of a theme it offers, checked here so a theme finds out before it reaches the Builder,
  * the most expensive place to find out:
  *
  * - the release checks the Builder's `npm run build:packs` runs on every release it commits (releaseProblems);

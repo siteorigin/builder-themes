@@ -6,7 +6,7 @@ has no template here.
 
 Each template is Foundation's component **contract** with a **plain rendering**:
 
-- `component.json`: Foundation's manifest, kept to the letter in everything a placement or the Builder relies on
+- `component.json`: Foundation's manifest, kept to the letter in everything a placement or Studio relies on
   (properties and their options, parts, slots, variant axes, `insertAs`, form and shop bindings), with neutral sample
   text in place of Foundation's copy, its option defaults unchanged, no examples, and a description of the
   component's job rather than of Foundation's design.
@@ -31,7 +31,7 @@ keeping the contract or changing it deliberately, and writes its own defaults, f
   own markup and stylesheet); `tests/scaffold.test.ts` holds every template to it, so a
   change to a Foundation contract changes its template in the same pull request.
 - **Props.** Every property is taken from `$props()` with its manifest default (an empty list as `[]`, links as
-  `null`, images as `{ src: null, alt: '' }`; a list whose manifest default has items takes none, as the Builder's code
+  `null`, images as `{ src: null, alt: '' }`; a list whose manifest default has items takes none, as Studio's code
   check asks for the manifest's own default or none), then each axis's `variant_<axis>` prop, then the editor's props
   the component uses:
   `so_text`, `so_o`, `so_oi` (a part repeated per item), `so_px` (a part with parallax), `so_id`, `so_appear` and

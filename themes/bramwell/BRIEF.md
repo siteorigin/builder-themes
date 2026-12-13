@@ -1,6 +1,6 @@
 # Bramwell
 
-Professional services theme for SiteOrigin Builder: consultants, accountants, law firms, financial advisers,
+Professional services theme for SiteOrigin Studio: consultants, accountants, law firms, financial advisers,
 recruiters, IT services and B2B engineering. Id `bramwell`, MIT-0, published.
 
 Source of truth for this brief: the supplied theme specification ("Ledger", renamed), the package guide and the

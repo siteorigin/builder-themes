@@ -1,23 +1,23 @@
 ---
 name: theme-audit
 description: >-
-  Run a Playwright-based interactive and visual audit of a SiteOrigin Builder theme
+  Run a Playwright-based interactive and visual audit of a SiteOrigin Studio theme
   (its site kits, style variations, and full component showcase) from an independent
   third-party visitor and site-owner perspective. Use when asked to audit a theme,
   click around demo sites, visually inspect a theme's rendered pages and interactive
-  states, or verify a theme is ready before publishing or importing into SiteOrigin Builder.
+  states, or verify a theme is ready before publishing or importing into SiteOrigin Studio.
 ---
 
 # Playwright Theme Audit
 
 Audit a theme end to end by building its real SvelteKit demo sites through the pinned
-SiteOrigin Builder generator, clicking through pages and interactive controls in
+SiteOrigin Studio generator, clicking through pages and interactive controls in
 Playwright Chromium, and visually reviewing full-page and interactive-state screenshots
 from an independent third-party perspective.
 
 ## Evaluate the visitor journey
 
-Evaluate the rendered site as a first-time visitor and a discerning SiteOrigin Builder
+Evaluate the rendered site as a first-time visitor and a discerning SiteOrigin Studio
 user deciding whether to build their site on this theme — not as the author defending
 implementation choices. Judge what actually renders in the browser:
 

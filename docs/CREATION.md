@@ -1,4 +1,4 @@
-# Creating a SiteOrigin Builder theme
+# Creating a SiteOrigin Studio theme
 
 Begin with a person choosing something. Follow them from the first screen to the answer, then put the owner
 in the editor and change the facts that produced it. That short journey tests the vision, the pictures, the
@@ -15,7 +15,7 @@ pictures illustrate decisions. There is no Pressroom pack to run.
 | When | Make | The decision it enables |
 | --- | --- | --- |
 | [Brief](#write-the-spec) | `themes/<id>/BRIEF.md`, a route map, sketch and shot list | **A1**. Is this the right theme and can an ordinary owner keep it alive? |
-| [Scaffold](#start-the-pack) | Registered pack with plain components | Can Builder start a project before we invest in its appearance? |
+| [Scaffold](#start-the-pack) | Registered pack with plain components | Can Studio start a project before we invest in its appearance? |
 | [Foundations](#choose-the-materials) | Sheet, focus views, a page in context, `REVIEW.md` decisions | **A2**. Do the type, colour, spacing and actions work together? |
 | [Components](#make-one-journey-work-first) | Shell, one real journey, then the remaining families and fixtures | Which ideas work as reusable controls? |
 | [Content](#turn-the-journey-into-a-theme) | Finished sites, layouts, patterns, collections, media and looks | What works when a different person uses this system? |
@@ -83,8 +83,8 @@ picture-free page leads straight to the list. Give the first link a real destina
 | Enquiry | What should I send and who responds? | Site contact settings and a form with a workshop field | No service configured, long message, validation error |
 | Return | Where is the studio? Browse another session | Shell and access page, collection return link | Menu folds early or an entry is withdrawn |
 
-Write the actual keys, routes, entry fields, ordering and empty messages in the brief. Verify that the
-Builder supports each binding before promising it. A preselected session in a form, automatic expiry or
+Write the actual keys, routes, entry fields, ordering and empty messages in the brief. Verify that
+Studio supports each binding before promising it. A preselected session in a form, automatic expiry or
 live inventory needs working behaviour. When the form requires someone to type the session name, say so.
 For the second kit replace the journey with **edition sample → paper and finish → file requirements →
 request a quotation**. The ink and utility column carry over. The questions, pictures and data change.
@@ -103,7 +103,7 @@ and `REVIEW.md` out of that directory until the scaffold has run.
 
 ```sh
 npm run new-theme -- pressroom "Pressroom"
-npm run builder:check -- pressroom --starters blank,showcase
+npm run studio:check -- pressroom --starters blank,showcase
 ```
 
 Inspect the changes. [The scaffold](../shared/scaffold.ts) creates a pack, copies Foundation's foundations,
@@ -170,7 +170,7 @@ to discard. This work starts the content stage early and prevents an entire fami
 | A useful sequence of existing sections | A pattern or page layout | Insert in a project missing the intended destination |
 | A menu choice or a relationship between pages | The kit, shell and real page or collection keys | Rename, visit a child route, go back through the menu |
 | A date, author, price or title that should follow an edit | An entry field and the binding or query that reads it | Edit once, publish, reorder, withdraw, then open all consumers |
-| A constraint the app cannot express | A [Builder gap](builder-gaps.md) with a minimal case | The same operation on a second theme and the pinned Builder |
+| A constraint the app cannot express | A [Studio gap](builder-gaps.md) with a minimal case | The same operation on a second theme and the pinned Studio |
 
 For Pressroom, start the opening with two plain placements or editable kit elements. Test a wide picture
 with a column of facts. If both sites need to line up *two* pulls and a finished print, sketch the inspector
@@ -187,7 +187,7 @@ a focal point that belongs to one picture.
    the first anchor below a pinned header. Resize with the menu open. End with a footer that helps a
    reader who arrived on an inner page find the next place to go.
 2. **Contract.** Read the scaffold's manifest, source and fixtures together. Preserve the jobs the
-   [Builder fills by name](../shared/builder-requirements.ts), including `layout.section`'s unrestricted
+   [Studio fills by name](../shared/builder-requirements.ts), including `layout.section`'s unrestricted
    content slot. Change a variant for a choice an owner understands. Introduce a new ID with
    `npm run new-component -- <id> <componentId>` when the job changes. Put it in the right place in Insert.
 3. **Source.** Follow [SVELTE](SVELTE.md) and [the component playbook](PLAYBOOK.md). Keep one theme's
@@ -277,7 +277,7 @@ between rounds. Record what people can actually see, reach, change and recover.
 | Page | Opening, first decision, transition, supporting detail, next action and footer. Compare Home with the quietest inner page | Whether an action works |
 | Component | Default, variant axes, stress combinations, other hosts, native peers, mixed page | A stale entry or a result reached from another page |
 | [Browser audit](../.agents/skills/theme-audit/SKILL.md) | Built routes including entries and archives, open controls, keyboard path, URLs and failure messages | What the editor selects and what a real project imports |
-| [Builder](BUILDER.md) | Create with and without pictures, change the facts, insert and move, switch look, export and visit | Owner judgement, every possible edit, external services |
+| [Studio](BUILDER.md) | Create with and without pictures, change the facts, insert and move, switch look, export and visit | Owner judgement, every possible edit, external services |
 
 Start on the phone, then use a tablet and desktop. Scroll back up from the footer. Name the most expensive
 mistake a visitor can make. In Pressroom that might be asking about an advanced class as a beginner because
@@ -303,7 +303,7 @@ npm run audit -- --theme pavilion --starter conference --widths 360,768,1280
 | The outline moves but the picture stays put | Manifest part, editor marker, frame prop and scoped selector | Drag slightly, reset, compare computed boxes in canvas and export |
 | A revised record and its card disagree | Snapshot in kit data, field mapping, filter, order, draft or hard-coded label | Add and then remove the first entry. Visit the direct URL too |
 | A target measures small | The browser's box, visible label, extended hit area and its neighbour | Tap edges and the gap, then tab. Record what received each action |
-| It works in a capture but fails after export | Stubbed runtime, generated route, sample import, processed image or Builder version | Compare the built audit site with a fresh Builder project at the pinned revision |
+| It works in a capture but fails after export | Stubbed runtime, generated route, sample import, processed image or Studio version | Compare the built audit site with a fresh Studio project at the pinned revision |
 
 Bring the actual sites and the strongest before/after pair to B. Record the author's response against the
 version shown. Route a change of intent back to A1 and a change of materials back to A2. Revisit the same role
@@ -328,7 +328,7 @@ Leave the full suite to PR CI and the post-merge check. Choose additional eviden
 
 | Change | Useful tests under [tests/](../tests/) |
 | --- | --- |
-| Scaffold or Builder expectations | `scaffold`, `themes`, `ship-readiness`, `portability` |
+| Scaffold or Studio expectations | `scaffold`, `themes`, `ship-readiness`, `portability` |
 | Fonts, base, surfaces or spacing | `foundations-sheet`, `design-lint`, `content`, `site-grid`, `text-measurement`, `text-button-arrow` |
 | Manifest, runtime or defaults | `compile`, `sample-defaults`, `forms`, `style-controls`, `static-html` where declared |
 | Kits, art and insertion | `content`, `sample-names`, `media`, `showcase`, `previews`, `kit-pictures` |
@@ -339,7 +339,7 @@ Leave the full suite to PR CI and the post-merge check. Choose additional eviden
 1. Replace the planned [theme entry](THEMES.md) with the design as built. Update the brief's progress,
    decisions, known exceptions, checks, evidence and remaining gaps. Compare the actual list of kits, fonts,
    looks, components and pages with the descriptions one last time.
-2. Run `npm run build -- --only <id>` with thumbnails and [the Builder pass](BUILDER.md) on the final
+2. Run `npm run build -- --only <id>` with thumbnails and the [Studio pass](BUILDER.md) on the final
    version. Include the revision, preview command, starter, a useful route to click, a change to try in
    the editor, the reports and anything still unverified in the handover. Use
    [theme-rating](../.agents/skills/theme-rating/SKILL.md) to assess each site kit and the pack as a

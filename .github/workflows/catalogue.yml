@@ -1,7 +1,7 @@
 name: Catalogue
 
 # Publishes signed theme releases and the signed catalogue index to the theme catalogue: the R2 bucket served at
-# https://themes.siteorigin.com/ (siteorigin/builder#4978), which SiteOrigin Builder reads its themes from.
+# https://themes.siteorigin.com/ (siteorigin/builder#4978), which SiteOrigin Studio reads its themes from.
 #
 # Publishing (a manual dispatch of `develop` naming a Sopack release run): the releases that run signed and its own
 # `verify` job verified are published as they are, never rebuilt, since a version is published once and another build

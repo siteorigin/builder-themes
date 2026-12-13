@@ -19,7 +19,7 @@ so theme switching stays tested.
 
 ## Foundation (`foundation`)
 
-Published, MIT-0, and one of the two releases committed to the Builder for its tests. The first theme; its tokens and
+Published, MIT-0, and one of the two releases committed to Studio for its tests. The first theme; its tokens and
 classes are the theme contract (`shared/core-contract.ts`). Brief: `themes/foundation/BRIEF.md`.
 
 - **Audience:** small service businesses, design practices and writers with photographs of their own and a few plain

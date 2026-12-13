@@ -1,7 +1,7 @@
 ---
 name: theme-page
 description: >-
-  Create or improve a SiteOrigin Builder theme's page, kit, pattern, page layout, collection, connected
+  Create or improve a SiteOrigin Studio theme's page, kit, pattern, page layout, collection, connected
   list, navigation, sample imagery or variation. Use when the job is a specific site or journey within a
   theme, including the content stage of a new theme. Covers composition, copy, data, pictures and links.
 ---

@@ -29,7 +29,7 @@ export { BUNDLED_THEMES, FOUNDATION_PACK };
 export { FOUNDATION_ALT_PACK } from './foundation-alt';
 
 /**
- * The published themes: `npm test` holds each to everything SiteOrigin Builder requires of a theme it offers
+ * The published themes: `npm test` holds each to everything SiteOrigin Studio requires of a theme it offers
  * (shared/builder-requirements.ts), and `npm run sopack` builds, signs and checks each one's release for the
  * catalogue. One theme a line.
  */

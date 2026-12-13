@@ -28,7 +28,7 @@ bash .agents/skills/new-theme/scripts/codex.sh "$o" --schema .agents/skills/new-
 
 Schema: `overlap.schema.json`. No images.
 
-> You are reviewing the brief for a new SiteOrigin Builder theme before any of it is designed. You are in a read-only
+> You are reviewing the brief for a new SiteOrigin Studio theme before any of it is designed. You are in a read-only
 > sandbox: read files, but do not write any. Read `docs/THEMES.md` (every existing theme: audience, mood, fonts,
 > colour, surface model, motion and the structural move in each component family), `docs/DESIGN.md` §2 and §4, and the
 > brief at `themes/<id>/BRIEF.md`.
@@ -45,7 +45,7 @@ Schema: `overlap.schema.json`. No images.
 Schema: `foundations.schema.json`. Images: this theme's `sheet--1280.png`, `sheet--360.png` and its four
 `focus--<tone>.png`, then Foundation's `sheet--1280.png` (and each other theme's), in that order.
 
-> You are reviewing the foundations of a new SiteOrigin Builder theme: its tokens, base stylesheet, fonts, contrast
+> You are reviewing the foundations of a new SiteOrigin Studio theme: its tokens, base stylesheet, fonts, contrast
 > pairs and motion, before any component is designed on them. You are in a read-only sandbox: read files, but do not
 > write any. Read `themes/<id>/BRIEF.md` (Materials is the commitment), `docs/DESIGN.md` §3 (the standard) and §7 (the
 > score bands), and the theme's `tokens.ts`, `base.css.ts`, `fonts.ts`, `contrast.ts`, `pack.ts` and `content.ts`.
@@ -66,7 +66,7 @@ same component ID's `default--1280.png` from every other theme that has it (`npm
 <componentId> --theme <other>`; not `foundation-alt`, the development fixture). For a component of the theme's own,
 the components its brief names as closest. Split a large family (`block`, `shop`) into calls of at most 30 images.
 
-> You are judging whether a new SiteOrigin Builder theme's components are its own designs or another theme's
+> You are judging whether a new SiteOrigin Studio theme's components are its own designs or another theme's
 > components with different materials. You are in a read-only sandbox: read files, but do not write any. Read
 > `themes/<id>/BRIEF.md` (its move for the `<prefix>` family), `docs/THEMES.md`, and `docs/DESIGN.md` §4 and §5.
 >

@@ -1,6 +1,6 @@
 /**
  * Every theme that reaches the Builder (every published theme, and the releases committed to it, in themes/index.ts)
- * meets what SiteOrigin Builder requires of it (shared/builder-requirements.ts) here, before it reaches the Builder:
+ * meets what SiteOrigin Studio requires of it (shared/builder-requirements.ts) here, before it reaches the Builder:
  * the release checks the Builder's `npm run build:packs` runs, and the components and page layouts the Builder asks a
  * site's theme for by name, which its own engine then uses to make a new site, add pages and link them from the menus.
  * The checks themselves are held to naming what a theme lacks.

@@ -1,9 +1,9 @@
-# When the Builder seems to lack something
+# When Studio seems to lack something
 
-First check the [pinned Builder](https://github.com/siteorigin/builder/commit/e1977f9637ba997d76d75511ab215c828f57cc1a)
+First check the [pinned Studio](https://github.com/siteorigin/builder/commit/e1977f9637ba997d76d75511ab215c828f57cc1a)
 and the app build actually being used. A historical limitation may already have a solution. The entries
 below were checked against that revision and their linked issues. **All the issues previously listed here
-are closed.** Keep this page current when a Builder pin or the publishing pipeline changes.
+are closed.** Keep this page current when a Studio pin or the publishing pipeline changes.
 
 ## Separate the layers
 
@@ -19,13 +19,13 @@ are closed.** Keep this page current when a Builder pin or the publishing pipeli
 
 ## Boundaries that still matter
 
-- **Catalogue ordering.** The [Builder's priority rules](https://github.com/siteorigin/builder/blob/e1977f9637ba997d76d75511ab215c828f57cc1a/src/catalogue/design-priority.ts)
+- **Catalogue ordering.** The [Studio's priority rules](https://github.com/siteorigin/builder/blob/e1977f9637ba997d76d75511ab215c828f57cc1a/src/catalogue/design-priority.ts)
   support an optional theme rating ([#5566](https://github.com/siteorigin/builder/issues/5566)).
   The [publisher](../scripts/catalogue-run.ts) and [index builder](../shared/catalogue.ts) apply
   [editorial entries](../catalogue/editorial.json) to the signed index at publication and renewal.
-  Both Builder and the [web gallery](../catalogue/site/page.ts) read the resulting priority.
+  Both Studio and the [web gallery](../catalogue/site/page.ts) read the resulting priority.
   See [rating and publication](RATING.md#record-and-publish-separately).
-- **A component's declared outline.** The Builder's
+- **A component's declared outline.** Studio's
   [shipped outlines](https://github.com/siteorigin/builder/blob/e1977f9637ba997d76d75511ab215c828f57cc1a/src/generator/shipped-outlines.ts)
   distinguish first-party release content from development or changed code. Markdown can read more
   themes than search and button checks. Keep labels and destinations together in every kit. Test
@@ -39,7 +39,7 @@ are closed.** Keep this page current when a Builder pin or the publishing pipeli
 
 | Former limitation | Current action |
 | --- | --- |
-| [Move to Svelte](https://github.com/siteorigin/builder/issues/1071) and [the component spec](https://github.com/siteorigin/builder/issues/1072) | Use [the Svelte contract](SVELTE.md) and the Builder's `docs/themes.md`. Keep source and manifest together. |
+| [Move to Svelte](https://github.com/siteorigin/builder/issues/1071) and [the component spec](https://github.com/siteorigin/builder/issues/1072) | Use [the Svelte contract](SVELTE.md) and Studio's `docs/themes.md`. Keep source and manifest together. |
 | [Slot loss on switching](https://github.com/siteorigin/builder/issues/1077) | Test a populated slot before switching between Foundation and its fixture. Keep contracts compatible within a switch family. |
 | [Editor markers](https://github.com/siteorigin/builder/issues/1076) and [editing placed code](https://github.com/siteorigin/builder/issues/1078) | Compare the editor with the export. A change to a project copy is distinct from an update to the authored pack. Check both versions when investigating drift. |
 | [Unknown tokens](https://github.com/siteorigin/builder/issues/1079) and [manifest drift](https://github.com/siteorigin/builder/issues/1080) | Check [release requirements](../shared/builder-requirements.ts), [portability](../tests/portability.test.ts) and [ship readiness](../tests/ship-readiness.test.ts). In-progress themes need attention before entering the published list. |

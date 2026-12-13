@@ -1,6 +1,6 @@
 # Component design language
 
-This is the design standard for SiteOrigin Builder themes. Read it while deciding what to build,
+This is the design standard for SiteOrigin Studio themes. Read it while deciding what to build,
 while reviewing a rendering and when two precedents disagree. The author's explicit decisions and the
 shared contracts matter more than a preference inferred from a neighbouring theme.
 
@@ -40,7 +40,7 @@ rules, because a site on another theme can place it.
 
 ## 1. What we are doing here
 
-SiteOrigin Builder makes portable websites for people who are not designers: a bakery, a
+SiteOrigin Studio makes portable websites for people who are not designers: a bakery, a
 clinic, a charity, a studio, a trade. They pick a theme, insert sections, type their own copy
 and publish. What they cannot do on their own is make the page look like a designer made it.
 The themes in this repository supply that, and a section that looks like the default render of
@@ -398,7 +398,7 @@ Foundation's space tokens: `space.2xs` 4, `space.xs` 8, `space.sm` 12, `space.md
 
 ### 3.7 Iconography
 
-- Builder's icon set through `SoIcon`, drawn in `currentColor`, sized by the font size of the
+- Studio's icon set through `SoIcon`, drawn in `currentColor`, sized by the font size of the
   element it sits in (the shared `.so-icon` is 1.25em). Icon size matches or slightly exceeds
   its label's.
 - Icons are never sat in a pastel rounded square as a card ornament. An icon earns its place by
@@ -446,7 +446,7 @@ findings.
   a reviewer can check every claim.
 - **Sample vs ready-to-publish defaults.** Mark illustrative house-business copy, seeded sample
   rows and newly-added item stubs (`"Question?"`, `"Client name"`, `"Plan"`) with
-  `"sampleDefault": true` in `component.json`, so Builder's sample-content audit can flag copy
+  `"sampleDefault": true` in `component.json`, so Studio's sample-content audit can flag copy
   an author has not replaced yet. Leave generic UI labels and domain-neutral headings
   (`"Search this site"`, `"Send us a message"`, `"Latest articles"`, `"Monthly"`, standard form
   field labels) unmarked: a real site should be able to publish them without a warning.
@@ -550,7 +550,7 @@ alignment, spacing and states, not on novelty.
 
 ### Responsive behaviour
 
-Builder's sizes are phone (below 768 px), tablet (768 to 1023 px) and desktop (1024 px and
+Studio's sizes are phone (below 768 px), tablet (768 to 1023 px) and desktop (1024 px and
 up), and a component's media queries use those breakpoints. A block that lives in unknown
 columns uses container queries instead, at below 480 px, 480 to 720 px and above 720 px.
 

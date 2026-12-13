@@ -1,6 +1,6 @@
 ---
 name: release
-description: Release the published themes to the theme catalogue, unattended, from start to finish. Raises the version of every published theme changed since its release (through a pull request it merges), checks everything a release run needs (the commit, the theme-release environment, the key ID the pinned Builder trusts, versions against the live catalogue), runs the full checks on develop's head, dispatches the Sopack workflow's production run, verifies the signed releases it produces, publishes them with the Catalogue workflow and checks the live catalogue lists them. Fixes what it can through pull requests and starts again; stops only for what it cannot fix. Use when the user wants to release, ship or publish the themes, or to resume or check a release run.
+description: Release the published themes to the theme catalogue, unattended, from start to finish. Raises the version of every published theme changed since its release (through a pull request it merges), checks everything a release run needs (the commit, the theme-release environment, the key ID the pinned Studio trusts, versions against the live catalogue), runs the full checks on develop's head, dispatches the Sopack workflow's production run, verifies the signed releases it produces, publishes them with the Catalogue workflow and checks the live catalogue lists them. Fixes what it can through pull requests and starts again; stops only for what it cannot fix. Use when the user wants to release, ship or publish the themes, or to resume or check a release run.
 ---
 
 # /release
@@ -19,7 +19,7 @@ through a pull request, and the release starts again from the new head. It stops
 /release                     the whole release
 /release --check             preflight and the full checks only: no dispatch
 /release --resume <run-id>   pick up a release run already dispatched, at whatever stage it is
-/release --publish <run-id>  publish a release run already verified (steps 5 and 6), check the catalogue (step 7) and the Builder (step 8)
+/release --publish <run-id>  publish a release run already verified (steps 5 and 6), check the catalogue (step 7) and Studio (step 8)
 ```
 
 Read first: `AGENTS.md` ("Publishing a theme"), and `.github/workflows/sopack.yml` as it stands on `origin/develop`.
@@ -49,12 +49,12 @@ version; it takes no per-theme input. Its jobs:
 2. `release-build` builds each of them in a job of its own, twice from empty caches, with its kits' covers, unsigned.
 3. `release-key` runs in the `theme-release` environment, which needs no approval: once every `release-build` job
    has passed, it downloads all their builds into `.tmp/sopack/`, signs exactly the themes `themes` listed with `SOPACK_RELEASE_KEY` under the environment's `SOPACK_RELEASE_KEY_ID` and uploads `sopack-release`: each
-   theme's `.sopack`, its `.sha256`, `release.json`, and the covers and full-length captures beside it with the
-   Builder's `covers.json` and `captures.json`.
+   theme's `.sopack`, its `.sha256`, `release.json`, and the covers and full-length captures beside it with
+   Studio's `covers.json` and `captures.json`.
 4. `verify` (display name `Verify signed releases`) downloads that artifact by the ID the upload gave and checks its
    bytes against the digest the upload gave, then runs `verify.mjs` on it against the plan: every published theme at
    its version at the commit, less those the `themes` job's catalogue snapshot lists, signed under the key ID the
-   signing job used (which the pinned Builder must trust), from the commit and its Builder pin, and exactly the themes
+   signing job used (which the pinned Studio must trust), from the commit and its Studio pin, and exactly the themes
    `themes` chose. Only when every check passed does it upload `sopack-verification`: `verification.json` (the result,
    the plan it was held to, and the `sopack-release` artifact's ID and SHA-256) and each release's `release.json`.
 
@@ -85,12 +85,12 @@ weekly renewal re-signs the index alone, so it never lapses while nothing ships.
   2 and 4) is changed on a branch in a worktree of its own (`git worktree add -b <branch> ../builder-themes-<slug>
   origin/develop`; the main checkout stays on `develop`), checked locally (the tests the change reaches, the type check
   and, when a theme changed, the fast build), opened as a pull request, merged (`gh pr merge <n> --merge`), and the
-  release starts again from step 1 on the new head. A fresh worktree needs the Builder and the packages before tests
+  release starts again from step 1 on the new head. A fresh worktree needs Studio and the packages before tests
   run: `git submodule update --init --reference <main checkout>/builder -- builder` and a `node_modules` link to the
   main checkout's. The fix is the real one (the work skill's approach): never a skipped test, a loosened check, a
   raised timeout to hide a fault, or a baseline accepted without reading what changed.
-- **Stop and report only what cannot be fixed here**: the release setup (next rule), a key the pinned Builder does not
-  trust (a Builder change), a deployment a reviewer refused, or the same failure after two fixes. Say where the release
+- **Stop and report only what cannot be fixed here**: the release setup (next rule), a key the pinned Studio does not
+  trust (a Studio change), a deployment a reviewer refused, or the same failure after two fixes. Say where the release
   stands and what would unblock it.
 - **Never re-run a failed release job** to see whether it passes. Read why it failed and fix the cause; the next run is a
   new dispatch from the fixed head.
@@ -112,7 +112,7 @@ Read-only. It checks, each on a line of its own:
 - `sopack.yml` on develop takes `production` and signs with `--key-id "$SOPACK_RELEASE_KEY_ID"`;
 - `theme-release` allows `develop` alone (and whether it requires a reviewer, which it does not by design);
 - whether `develop` takes changes only through pull requests: a `note`, not a failure, when it is not protected;
-- the pinned Builder's `TRUSTED_PACK_KEYS` has the environment's `SOPACK_RELEASE_KEY_ID`, or the signing step would
+- the pinned Studio's `TRUSTED_PACK_KEYS` has the environment's `SOPACK_RELEASE_KEY_ID`, or the signing step would
   fail after the whole build;
 - no release run is already going (`--resume` it instead);
 - which published themes' versions the live catalogue index already lists, read from its signed file's base64
@@ -137,7 +137,7 @@ npx tsx --tsconfig tsconfig.json .agents/skills/release/scripts/stale.ts .tmp/re
 For each published theme whose version is listed, it finds the commit that release was built from (by manifest digest
 in recent release runs' `sopack-verification`, or the head of the newest production run that built it) and asks
 `shared/theme-reach.ts` whether anything committed since reaches it: its own folder, a file it imports, or what draws
-every theme's pictures (the Builder pin, the packages). Why each one is stale goes to stderr; its last line is the JSON
+every theme's pictures (Studio pin, the packages). Why each one is stale goes to stderr; its last line is the JSON
 list, `[]` when none is.
 
 With `[]`, go on. Otherwise raise them without asking: each to its next minor version (0.4.0 → 0.5.0), which
@@ -222,13 +222,13 @@ It polls until someone has to act, and its last line and exit code say which:
   the slowest theme sets the pace; signing takes a minute or two after the last one.
 - **1, failed.** Read why: `gh run view <run-id> -R siteorigin/builder-themes --log-failed | tail -120`: the job, the
   step and the lines that say why. Fix the cause through a pull request (Rules) and start again from step 1; a fault
-  outside this repository (the pinned Builder) is reported. A failed `Verify signed releases` job prints `verify.mjs`'s
+  outside this repository (the pinned Studio) is reported. A failed `Verify signed releases` job prints `verify.mjs`'s
   `FAIL` lines: the release is not to be published, and the Catalogue workflow would refuse it. A static-HTML baseline
   change is a reviewed change: the log prints the rows; read each named component's code as it changed since the
   baseline's commit, and commit the rows in a pull request of their own only when the code still renders the same
   without JavaScript, saying so in it (fix the component otherwise). A thumbnail that differs between the two builds
   ("two builds of the same commit are not the same archive") is a real fault in the theme or the preview drawer, never
-  retried until it passes: find what draws differently and fix it. "trusts no key" means the pinned Builder does not trust the environment's key ID
+  retried until it passes: find what draws differently and fix it. "trusts no key" means the pinned Studio does not trust the environment's key ID
   (preflight should have caught it: say what changed). "Only develop is signed" means the run was not on develop. A
   rejected deployment means a reviewer refused it: report that, and stop.
 - **0, success.** Go on.
@@ -249,7 +249,7 @@ node .agents/skills/release/scripts/verified.mjs ".tmp/release/$run" --commit "$
 ```
 
 A run with no `sopack-verification` was not verified (its `verify` job failed, or never ran): it is not to be
-published. `verified.mjs` passes only when the result says every check passed, was held to the same commit, Builder pin,
+published. `verified.mjs` passes only when the result says every check passed, was held to the same commit, Studio pin,
 key ID and published themes at their versions as `.tmp/release/`, the catalogue listed each planned version the same
 way when the run chose what to build as it did at preflight (a publish in between moved the plan: report it), every
 planned theme is released or skipped once, and each `release.json` beside it is the one verified. It prints, per
@@ -257,7 +257,7 @@ theme, the version, archive, size, SHA-256, manifest digest and key ID, and the 
 SHA-256 the Catalogue workflow will publish. A `FAIL` means the release is not to be published: report it.
 
 For a `--resume` or `--publish` whose preflight files belonged to another release (step 4), run `verified.mjs` with
-the run's own commit (`gh run view <run-id> -R siteorigin/builder-themes --json headSha`), its Builder pin (`git
+the run's own commit (`gh run view <run-id> -R siteorigin/builder-themes --json headSha`), its Studio pin (`git
 rev-parse <commit>:builder`) and the environment's key ID (`gh variable get SOPACK_RELEASE_KEY_ID --env
 theme-release`), without `--published` and `--catalogue`, and say that the comparison with a preflight was not made.
 
@@ -294,19 +294,19 @@ published must be listed with exactly the covers and full-length captures it dre
 that snapshot was taken before publishing (a preflight run again afterwards lists the new releases, and a release it
 lists is only noted); without it, differences are notes.
 
-It reads the live index as an app does (verified with the catalogue keys the pinned Builder trusts, and usable now)
+It reads the live index as an app does (verified with the catalogue keys the pinned Studio trusts, and usable now)
 and checks that it lists every release of the run at its digest, with an archive at its URL that is the bytes the run
 signed. A `FAIL` right after publishing can be the edge cache: it asks past it, so run it once more after a minute,
 then report it.
 
-## 8. Check it in SiteOrigin Builder
+## 8. Check it in SiteOrigin Studio
 
-The last check is the app itself: the pinned Builder, started as a person starts it (so it reads the live catalogue,
+The last check is the app itself: the pinned Studio, started as a person starts it (so it reads the live catalogue,
 which an automated launch never does), in a profile, Documents folder and home of its own, asked through its own API
 for the theme catalogue, then made to install every theme the catalogue offers and to load each.
 
 ```bash
-(cd builder && npm ci && npm run build)        # once per Builder pin; builder/ is otherwise never installed
+(cd builder && npm ci && npm run build)        # once per Studio pin; builder/ is otherwise never installed
 ids=$(npx tsx --tsconfig tsconfig.json scripts/published-themes.ts | tail -n 1)
 rm -rf .tmp/release/builder-live
 node .agents/skills/release/scripts/builder-live.mjs "$PWD/builder" "$PWD/.tmp/release/builder-live" "$(jq -r 'join(",")' <<<"$ids")"
@@ -315,7 +315,7 @@ node .agents/skills/release/scripts/builder-live.mjs "$PWD/builder" "$PWD/.tmp/r
 It passes only when the catalogue is fresh (read and verified), offers every published theme, and every theme installs
 from it and is loaded at the version the catalogue lists. Its window shows while it runs. `report.json` and a
 screenshot are left in `.tmp/release/builder-live/`. A failure here, after publishing, is reported with the theme and
-the Builder's message, never worked around.
+Studio's message, never worked around.
 
 ## 9. Report
 
@@ -325,4 +325,4 @@ the Builder's message, never worked around.
 - the live index's sequence and expiry, and each release's archive URL, from `live.ts`;
 - where the signed files are (the run's `sopack-release` artifact, by the ID `verified.mjs` printed) and its
   verification (`.tmp/release/<run-id>/`, the run's `sopack-verification` artifact);
-- the Builder check: the catalogue's state, each theme installed and loaded with its version and component count.
+- Studio check: the catalogue's state, each theme installed and loaded with its version and component count.
