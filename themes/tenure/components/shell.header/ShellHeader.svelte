@@ -32,6 +32,7 @@
 		showSiteName = true,
 		logoSize = 'medium',
 		links = [],
+		navigationRow = 'auto',
 		ctaLabel = '',
 		ctaLink = null,
 		ctaStyle = 'secondary',
@@ -80,7 +81,8 @@
 	const groups = $derived.by(() => {
 		const out = [];
 		for (const item of Array.isArray(links) ? links : []) {
-			if (item?.sub === true && out.length) out[out.length - 1].children.push(item);
+			if (!has(item?.label)) continue;
+			if (item.sub === true && out.length) out[out.length - 1].children.push(item);
 			else out.push({ item, children: [] });
 		}
 		return out;
@@ -104,12 +106,17 @@
 	// The regulatory bar: its wording and the firm's phone and email, each shown when given.
 	const regulatoryText = $derived(typeof regulatory === 'string' ? regulatory.trim() : '');
 	const phoneText = $derived(typeof phone === 'string' ? phone.trim() : '');
-	const emailText = $derived(typeof email === 'string' ? email.trim() : '');
-	const telHref = $derived(phoneText ? `tel:${phoneText.replace(/[^\d+]/g, '')}` : '');
+	const emailText = $derived(typeof email === 'string' ? email.trim().replace(/^mailto:/i, '').trim() : '');
+	// A contact line can contain words instead of a number. Keep those words, without a link to an empty address.
+	const number = $derived(phoneText.normalize('NFKC')
+		.replace(/[٠-٩۰-۹]/g, (n) => String(n.charCodeAt(0) - (n >= '۰' ? 0x06f0 : 0x0660)))
+		.replace(/[^\d+]/g, ''));
+	const telHref = $derived(/\d/.test(number) ? `tel:${number}` : '');
 	const hasBar = $derived(!!(regulatoryText || phoneText || emailText));
 	const loginShown = $derived(has(loginLabel) && !!loginLink?.href);
 	// Only a header with links or an action has a menu: a button that opens nothing is left out.
 	const hasMenu = $derived(groups.length > 0 || ctaShown || loginShown);
+	const below = $derived(navigationRow === 'below' || groups.length > 6);
 
 	// The search link shows only while the site has a search page to lead to, and is marked as the current page there.
 	const searchRoute = $derived(showSearch === true ? searchPage() : null);
@@ -360,15 +367,18 @@
 
 <svelte:window onkeydown={onKeydown} onpointerdown={onPointerdown} onfocusin={onFocusin} />
 
-<header class={['so-header', `so-header--surface-${surface}`, sticky && 'so-header--sticky', so_o?.root, className]} id={so_id} data-search-ignore bind:this={header}>
+<header class={['so-header', `so-header--surface-${surface}`, surface === 'inverse' && 'so-header--tone-inverse', below && 'so-header--below', sticky && 'so-header--sticky', so_o?.root, className]} id={so_id} data-search-ignore bind:this={header}>
 	{#if hasBar}
-		<div class="hdr__bar">
+		<div class={['hdr__bar', !hasMenu && 'hdr__bar--alone']}>
 			<div class="hdr__bar-inner">
 				{#if regulatoryText}<p data-so-text={so_text?.('regulatory')} class="hdr__regulatory">{regulatoryText}</p>{/if}
 				{#if phoneText || emailText}
 					<p class="hdr__reach">
-						{#if phoneText}<a class="so-plain-link hdr__reach-link" href={telHref} data-so-text={so_text?.('phone')}>{phoneText}</a>{/if}
-						{#if emailText}<a class="so-plain-link hdr__reach-link" href={`mailto:${emailText}`} data-so-text={so_text?.('email')}>{emailText}</a>{/if}
+						{#if phoneText}
+							{#if telHref}<a class="so-plain-link hdr__reach-link" href={telHref} dir="ltr" data-so-text={so_text?.('phone')}>{phoneText}</a>
+							{:else}<span data-so-text={so_text?.('phone')}>{phoneText}</span>{/if}
+						{/if}
+						{#if emailText}<a class="so-plain-link hdr__reach-link" href={`mailto:${emailText}`} dir="ltr" data-so-text={so_text?.('email')}>{emailText}</a>{/if}
 					</p>
 				{/if}
 			</div>
@@ -385,13 +395,22 @@
 	<div class={['so-header__inner', so_o?.container]}>
 		<!-- Without a visible name or a logo's own words, the link is still named for screen readers. -->
 		<a
-			class={['so-header__brand', `so-header__brand--${logoSize}`, name.length > 18 && 'so-header__brand--long']}
+			class={[
+				'so-header__brand',
+				`so-header__brand--${logoSize}`,
+				name.length > 18 && 'so-header__brand--long',
+				(name.length > 30 || (nameShown && logo?.src)) && 'so-header__brand--extended'
+			]}
 			href={resolve(home())}
 			aria-label={nameShown || logoAlt ? undefined : name || text().home}
 			lang={nameShown || logoAlt || name ? undefined : textLang('home')}
 		>
 			{#if logo?.src}<SoImage image={nameShown ? { ...logo, decorative: true } : logo} eager class={['so-header__logo', so_o?.logo]} />{/if}
-			{#if nameShown}<span data-so-text={so_text?.('siteName')} class={['so-header__name', so_o?.brand]}>{name}</span>{/if}
+			{#if nameShown}
+				<span data-so-text={so_text?.('siteName')} class={['so-header__name', so_o?.brand]}>{name}</span>
+			{:else if !logo?.src}
+				<span class={['so-header__name', so_o?.brand]} lang={textLang('home')}>{text().home}</span>
+			{/if}
 		</a>
 		{#if searchRoute}
 			<a class="so-header__search" href={resolve(searchRoute)} aria-current={onSearchPage ? 'page' : undefined} bind:this={searchLink}>
@@ -463,8 +482,11 @@
 					<div class="hdr__fold">
 						{#if phoneText || emailText}
 							<p class="hdr__fold-reach">
-								{#if phoneText}<a class="so-plain-link" href={telHref}>{phoneText}</a>{/if}
-								{#if emailText}<a class="so-plain-link" href={`mailto:${emailText}`}>{emailText}</a>{/if}
+								{#if phoneText}
+									{#if telHref}<a class="so-plain-link" href={telHref} dir="ltr">{phoneText}</a>
+									{:else}<span>{phoneText}</span>{/if}
+								{/if}
+								{#if emailText}<a class="so-plain-link" href={`mailto:${emailText}`} dir="ltr">{emailText}</a>{/if}
 							</p>
 						{/if}
 						{#if regulatoryText}<p class="hdr__fold-regulatory">{regulatoryText}</p>{/if}
@@ -500,6 +522,7 @@
 		--hdr-mark: var(--so-color-brand);
 		position: relative;
 		z-index: 20;
+		overflow-wrap: anywhere;
 		background-color: var(--hdr-ground);
 		color: var(--hdr-ink);
 		border-block-end: 1px solid var(--so-color-border);
@@ -519,7 +542,7 @@
 		--so-surface-ink-text: var(--so-color-inverse);
 		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
 		--so-surface-ink-secondary: currentColor;
-		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 58%, transparent);
 		border-block-end-color: color-mix(in srgb, var(--so-color-on-inverse) 18%, transparent);
 	}
 	/* A class of specificity, after the header's own position, so Stick to top wins over it. */
@@ -554,22 +577,28 @@
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		gap: var(--so-space-xl);
-		min-height: 2.5rem;
+		flex-wrap: wrap;
+		gap: 0 var(--so-space-lg);
+		min-height: 44px;
 	}
 	.hdr__regulatory {
+		padding-block: var(--so-space-xs);
 		color: var(--hdr-quiet);
 	}
 	.hdr__reach {
 		display: flex;
-		flex: none;
-		gap: var(--so-space-lg);
+		flex-wrap: wrap;
+		align-items: center;
+		min-width: 0;
+		gap: 0 var(--so-space-lg);
 		font-variant-numeric: tabular-nums;
 	}
 	.hdr__reach-link {
 		display: inline-flex;
 		align-items: center;
-		min-height: 2.5rem;
+		min-height: 44px;
+		min-width: 44px;
+		max-width: 100%;
 		color: inherit;
 		font-weight: var(--so-text-button-weight);
 	}
@@ -585,6 +614,9 @@
 		}
 	}
 
+	.hdr__bar:where(.hdr__bar--alone) {
+		display: block;
+	}
 	.so-header__notice {
 		/* On linen whatever the bar's ground, so a deep header's light focus ring does not reach it. */
 		--so-surface-ink: initial;
@@ -605,18 +637,14 @@
 		border-block-end: 1px solid var(--so-color-border);
 	}
 	:where(.so-header__notice) :global(.so-header__notice-link) {
+		min-height: 44px;
+		min-width: 44px;
+		padding-block: max(0px, calc((44px - 1lh) / 2));
+		margin-block: min(0px, calc((1lh - 44px) / 2));
 		color: var(--so-color-brand);
 		font-weight: var(--so-text-button-weight);
 		text-decoration: underline;
 		text-underline-offset: 3px;
-	}
-	@media (max-width: 767.98px), (any-pointer: coarse) {
-		:where(.so-header__notice) :global(.so-header__notice-link) {
-			min-height: 44px;
-			min-width: 44px;
-			padding-block: max(0px, calc((44px - 1lh) / 2));
-			margin-block: min(0px, calc((1lh - 44px) / 2));
-		}
 	}
 
 	/* The row: wordmark at the start, navigation at the end. */
@@ -624,7 +652,8 @@
 		position: relative;
 		display: flex;
 		align-items: center;
-		gap: var(--so-space-md);
+		flex-wrap: wrap;
+		gap: var(--so-space-xs) var(--so-space-md);
 		min-height: 4.6875rem;
 		padding-block: var(--so-space-xs);
 	}
@@ -632,16 +661,16 @@
 		display: inline-flex;
 		align-items: center;
 		gap: var(--so-space-sm);
-		/* The name gives way long before the links do, and neither is ever broken inside a word. */
-		flex-shrink: 1000000;
-		min-width: min-content;
-		min-height: 2.75rem;
+		/* Reserve a useful measure for the name before the links wrap onto their own line. */
+		flex: 1 1 10rem;
+		min-width: min(100%, 6rem);
+		max-width: 100%;
+		min-height: 44px;
 		margin-inline-end: auto;
-		overflow-wrap: normal;
 		color: inherit;
 		text-decoration: none;
 	}
-	/* A long firm name wraps to a balanced second line; it is the name that gives way, never the actions beside it. */
+	/* A long firm name wraps to balanced lines. */
 	.so-header__name {
 		font-family: var(--so-font-display);
 		font-size: calc(var(--so-text-h3-size) * 1.2);
@@ -649,6 +678,8 @@
 		line-height: 1;
 		letter-spacing: var(--so-text-h3-tracking);
 		text-wrap: balance;
+		min-width: 0;
+		hyphens: auto;
 	}
 	/* A long name is set a step smaller, so it holds two lines on a phone and one or two beside the links. */
 	.so-header__name:where(.so-header__brand--long .so-header__name) {
@@ -663,7 +694,12 @@
 	}
 	:where(.so-header__brand) :global(.so-header__logo) {
 		width: auto;
+		max-width: min(100%, 12rem);
+		object-fit: contain;
 		height: 2.25rem;
+	}
+	:where(.so-header__brand:has(.so-header__name)) :global(.so-header__logo) {
+		max-width: 40%;
 	}
 	:where(.so-header__brand--small) :global(.so-header__logo) {
 		height: 1.5rem;
@@ -672,10 +708,11 @@
 		height: 3rem;
 	}
 	.so-header__search {
-		order: 2;
+		order: 0;
 		display: inline-flex;
 		align-items: center;
-		min-height: 2.75rem;
+		min-height: max(44px, 2.75rem);
+		min-width: 44px;
 		color: var(--hdr-quiet);
 		font-size: var(--so-text-small-size);
 		text-decoration: none;
@@ -688,13 +725,8 @@
 		display: flex;
 		align-items: center;
 		gap: var(--so-space-lg);
-		overflow-wrap: normal;
-	}
-	@media (max-width: 1023.98px) {
-		/* In the menu a word longer than the phone still folds. */
-		.so-header__nav {
-			overflow-wrap: break-word;
-		}
+		max-width: 100%;
+		min-width: 0;
 	}
 	.so-header__list {
 		display: flex;
@@ -705,6 +737,8 @@
 		list-style: none;
 	}
 	.so-header__item {
+		min-width: 0;
+		max-width: 100%;
 		position: relative;
 	}
 	.so-header__group {
@@ -717,7 +751,7 @@
 		align-items: center;
 		justify-content: center;
 		min-width: 2.75rem;
-		min-height: 2.75rem;
+		min-height: max(44px, 2.75rem);
 		color: var(--hdr-ink);
 		font-family: var(--so-font-body);
 		font-size: var(--so-text-small-size);
@@ -733,8 +767,9 @@
 	.so-header__sub-toggle {
 		display: inline-grid;
 		place-items: center;
-		width: 1.75rem;
-		height: 2.75rem;
+		width: 44px;
+		height: 44px;
+		flex: none;
 		padding: 0;
 		border: 0;
 		background: none;
@@ -744,12 +779,6 @@
 	/* Until the script starts the button keeps its place unseen, so the menu never shifts sideways when it arrives. */
 	.so-header__sub-toggle:where([hidden]) {
 		visibility: hidden;
-	}
-	/* Where touch is available, at any width, the submenu's button is a full fingertip wide. */
-	@media (any-pointer: coarse) {
-		.so-header__sub-toggle {
-			width: 2.75rem;
-		}
 	}
 	.hdr__chevron {
 		fill: none;
@@ -790,7 +819,7 @@
 	:global(.hdr__login) {
 		display: inline-flex;
 		align-items: center;
-		min-height: 2.75rem;
+		min-height: max(44px, 2.75rem);
 		color: var(--hdr-quiet);
 		font-size: var(--so-text-small-size);
 		text-decoration: none;
@@ -807,7 +836,7 @@
 		}
 	}
 	:where(.so-header__nav) :global(.so-header__cta) {
-		min-height: 2.75rem;
+		min-height: max(44px, 2.75rem);
 		padding-block: 0.55em;
 	}
 	.hdr__fold,
@@ -820,17 +849,43 @@
 		.so-header__menu {
 			display: none;
 		}
+		.so-header__nav {
+			flex-wrap: wrap;
+			justify-content: flex-end;
+			margin-inline-start: auto;
+			row-gap: var(--so-space-xs);
+		}
+		.so-header__list {
+			flex-wrap: wrap;
+		}
+		:where(.so-header--below) .so-header__nav {
+			flex-basis: 100%;
+			flex-wrap: nowrap;
+			justify-content: space-between;
+			border-block-start: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+			padding-block-start: var(--so-space-xs);
+		}
+		:where(.so-header--below) .so-header__list {
+			flex: 1 1 0;
+			min-width: 0;
+		}
+		:where(.so-header--below .so-header__nav) :global(:where(.so-header__cta, .hdr__login)) {
+			max-width: 32%;
+		}
+		:where(.so-header--below) .so-header__search {
+			order: 0;
+		}
 		/* A little air each side of a top-level label, taken back from the gap, so its focus ring stands clear of the
 		   word without moving the row. */
 		.so-header__list {
-			gap: calc(var(--so-space-lg) - 2 * var(--so-space-xs));
+			gap: 0 max(0px, calc(var(--so-space-lg) - 2 * var(--so-space-xs)));
 		}
 		:where(.so-header__list > .so-header__item) :global(.so-header__link) {
 			padding-inline: var(--so-space-xs);
 		}
-		/* A submenu's chevron sits against its own label, not half-way to the next one. */
-		.so-header__sub-toggle {
-			margin-inline-start: calc(-1 * var(--so-space-xs));
+		/* The arrow and the text keep separate hit areas. */
+		:where(.so-header__group) > :global(.so-header__link) {
+			padding-inline-end: 0;
 		}
 		/* Before the script, pointing at the link opens its list, so the arrow already shows; the button waits. */
 		:where(.so-header__sub-toggle:where([hidden])) .hdr__chevron {
@@ -841,8 +896,9 @@
 			inset-block-start: calc(100% + var(--so-space-xs));
 			/* Its labels start on the line of the label that opened it (the top-level link is inset by xs). */
 			inset-inline-start: calc(var(--so-space-xs) - var(--so-space-md));
-			min-width: 15rem;
+			min-width: min(15rem, 80vw);
 			/* A long submenu scrolls inside the space under the bar, so a focused link never sits off the screen. */
+			max-width: min(22rem, 80vw);
 			max-height: calc(100dvh - var(--so-header-offset, 4.5rem) - var(--so-space-lg));
 			overflow-y: auto;
 			overscroll-behavior: contain;
@@ -855,8 +911,8 @@
 		.so-header__sub:where([hidden]) {
 			display: none;
 		}
-		/* The last link's submenu opens towards the start, so it stays on the screen. */
-		:where(.so-header__item:last-child) > .so-header__sub {
+		/* Menus near the far edge open back over the row. */
+		:where(.so-header__item:nth-last-child(-n+2):not(:first-child)) > .so-header__sub {
 			inset-inline-start: auto;
 			inset-inline-end: calc(var(--so-space-xs) - var(--so-space-md));
 		}
@@ -896,8 +952,6 @@
 		}
 		:where(.so-header__nav) :global(.so-header__cta) {
 			padding-inline: var(--so-space-md);
-	/* The name folds to two lines before the action ever breaks. */
-			white-space: nowrap;
 		}
 	}
 
@@ -905,12 +959,22 @@
 	@media (max-width: 1023.98px) {
 		.so-header__menu {
 			display: block;
+			max-width: 100%;
 			flex: none;
 			order: 3;
 		}
-		/* Call never breaks inside a word (the flex item's own minimum is its longest word, and its padding keeps it a
-		   fingertip wide), and an owner's longer label wraps by words in a bounded column, so the wordmark and Menu keep
-		   their room at 320px. */
+		/* Give an especially long name the first line and leave the actions together below. */
+		.so-header__inner {
+			justify-content: flex-end;
+			column-gap: var(--so-space-xs);
+		}
+		.so-header__brand {
+			flex: 1 1 6rem;
+		}
+		.so-header__brand:where(.so-header__brand--extended),
+		:where(.so-header__inner:has(.so-header__search):has(.hdr__call)) .so-header__brand {
+			flex-basis: min(100%, 22rem);
+		}
 		.hdr__call {
 			display: inline-flex;
 			flex: 0 1 auto;
@@ -919,29 +983,30 @@
 			text-align: center;
 			text-wrap: balance;
 			line-height: 1.2;
-			overflow-wrap: normal;
+			overflow-wrap: anywhere;
+			min-width: 44px;
 			order: 2;
 			align-items: center;
-			min-height: 2.75rem;
+			min-height: max(44px, 2.75rem);
 			padding-inline: var(--so-space-sm);
 			color: var(--hdr-mark);
 			font-size: var(--so-text-small-size);
 			font-weight: var(--so-text-button-weight);
 		}
 		.so-header__toggle {
+			max-width: 100%;
 			font-family: var(--so-font-body);
 			display: inline-flex;
 			align-items: center;
 			gap: var(--so-space-sm);
-			min-height: 2.75rem;
+			min-height: max(44px, 2.75rem);
 			padding-inline: var(--so-space-md);
 			border: 1px solid var(--so-surface-ink-secondary-edge, var(--so-color-button-secondary-edge, currentColor));
 			border-radius: var(--so-radius-sm);
 			color: var(--hdr-ink);
 			font-size: var(--so-text-small-size);
 			font-weight: var(--so-text-button-weight);
-			white-space: nowrap;
-			overflow-wrap: normal;
+			overflow-wrap: anywhere;
 			list-style: none;
 			cursor: pointer;
 		}
@@ -983,8 +1048,10 @@
 			--so-surface-ink-hover: initial;
 			--so-surface-ink-secondary: initial;
 			--so-surface-ink-secondary-edge: initial;
-			min-height: calc(100svh - max(4.5rem, var(--so-header-offset, 0px)));
-			max-height: calc(100svh - max(4.5rem, var(--so-header-offset, 0px)));
+			--so-surface-action: initial;
+			--so-surface-action-text: initial;
+			--so-surface-action-hover: initial;
+			height: max(8rem, calc(100svh - max(4.5rem, var(--so-header-offset, 0px))));
 			overflow-y: auto;
 			padding: var(--so-space-sm) var(--so-container-gutter) var(--so-space-xl);
 			background-color: var(--so-color-background);
@@ -1025,7 +1092,7 @@
 			color: var(--so-color-brand);
 		}
 		.so-header__sub-toggle {
-			width: 2.75rem;
+			width: max(44px, 2.75rem);
 			color: var(--so-color-muted);
 		}
 		.so-header__sub {
@@ -1040,7 +1107,7 @@
 			border: 0;
 		}
 		:where(.so-header__sub) :global(.so-header__link) {
-			min-height: 2.75rem;
+			min-height: max(44px, 2.75rem);
 			font-family: var(--so-font-body);
 			font-size: var(--so-text-body-size);
 		}
@@ -1075,7 +1142,9 @@
 		.hdr__fold-reach a {
 			display: inline-flex;
 			align-items: center;
-			min-height: 2.75rem;
+			min-height: 44px;
+			align-self: start;
+			max-width: 100%;
 			color: var(--so-color-brand);
 			text-decoration: underline;
 			text-decoration-thickness: 1px;

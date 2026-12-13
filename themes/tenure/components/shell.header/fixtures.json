@@ -570,5 +570,694 @@
 		"props": {
 			"links": []
 		}
+	},
+	"full-menu": {
+		"props": {
+			"siteName": "Harrow & Lane Planning",
+			"phone": "+44 20 7946 0000",
+			"email": "hello@harrowlane.example",
+			"loginLabel": "Client login",
+			"loginLink": {
+				"type": "url",
+				"target": "https://example.com/login"
+			},
+			"ctaLabel": "Arrange a conversation",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"links": [
+				{
+					"id": "item-1",
+					"label": "Planning",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-0"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Introduction",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-0/part-0"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Who to speak to",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-0/part-1"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Your questions",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-0/part-2"
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "About us",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-1"
+					}
+				},
+				{
+					"id": "item-6",
+					"label": "Introduction",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-1/part-0"
+					}
+				},
+				{
+					"id": "item-7",
+					"label": "Who to speak to",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-1/part-1"
+					}
+				},
+				{
+					"id": "item-8",
+					"label": "Your questions",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-1/part-2"
+					}
+				},
+				{
+					"id": "item-9",
+					"label": "Our services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-2"
+					}
+				},
+				{
+					"id": "item-10",
+					"label": "Introduction",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-2/part-0"
+					}
+				},
+				{
+					"id": "item-11",
+					"label": "Who to speak to",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-2/part-1"
+					}
+				},
+				{
+					"id": "item-12",
+					"label": "Your questions",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-2/part-2"
+					}
+				},
+				{
+					"id": "item-13",
+					"label": "Fees",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-3"
+					}
+				},
+				{
+					"id": "item-14",
+					"label": "Introduction",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-3/part-0"
+					}
+				},
+				{
+					"id": "item-15",
+					"label": "Who to speak to",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-3/part-1"
+					}
+				},
+				{
+					"id": "item-16",
+					"label": "Your questions",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-3/part-2"
+					}
+				},
+				{
+					"id": "item-17",
+					"label": "Articles",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-4"
+					}
+				},
+				{
+					"id": "item-18",
+					"label": "Introduction",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-4/part-0"
+					}
+				},
+				{
+					"id": "item-19",
+					"label": "Who to speak to",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-4/part-1"
+					}
+				},
+				{
+					"id": "item-20",
+					"label": "Your questions",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-4/part-2"
+					}
+				},
+				{
+					"id": "item-21",
+					"label": "People",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-5"
+					}
+				},
+				{
+					"id": "item-22",
+					"label": "Introduction",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-5/part-0"
+					}
+				},
+				{
+					"id": "item-23",
+					"label": "Who to speak to",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-5/part-1"
+					}
+				},
+				{
+					"id": "item-24",
+					"label": "Your questions",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-5/part-2"
+					}
+				},
+				{
+					"id": "item-25",
+					"label": "Working together",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-6"
+					}
+				},
+				{
+					"id": "item-26",
+					"label": "Introduction",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-6/part-0"
+					}
+				},
+				{
+					"id": "item-27",
+					"label": "Who to speak to",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-6/part-1"
+					}
+				},
+				{
+					"id": "item-28",
+					"label": "Your questions",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-6/part-2"
+					}
+				},
+				{
+					"id": "item-29",
+					"label": "In the office",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-7"
+					}
+				},
+				{
+					"id": "item-30",
+					"label": "Introduction",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-7/part-0"
+					}
+				},
+				{
+					"id": "item-31",
+					"label": "Who to speak to",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-7/part-1"
+					}
+				},
+				{
+					"id": "item-32",
+					"label": "Your questions",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-7/part-2"
+					}
+				},
+				{
+					"id": "item-33",
+					"label": "Documents",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-8"
+					}
+				},
+				{
+					"id": "item-34",
+					"label": "Introduction",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-8/part-0"
+					}
+				},
+				{
+					"id": "item-35",
+					"label": "Who to speak to",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-8/part-1"
+					}
+				},
+				{
+					"id": "item-36",
+					"label": "Your questions",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-8/part-2"
+					}
+				},
+				{
+					"id": "item-37",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-9"
+					}
+				},
+				{
+					"id": "item-38",
+					"label": "Introduction",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-9/part-0"
+					}
+				},
+				{
+					"id": "item-39",
+					"label": "Who to speak to",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-9/part-1"
+					}
+				},
+				{
+					"id": "item-40",
+					"label": "Your questions",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/page-9/part-2"
+					}
+				}
+			]
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"props": {
+			"siteName": "مكتب التخطيط العائلي",
+			"phone": "+٤٤ ٢٠ ٧٩٤٦ ٠٣٢١",
+			"callLabel": "اتصال",
+			"email": "hello@harrowlane.example",
+			"surface": "inverse",
+			"regulatory": "نرحّب بكم في المكتب من الاثنين إلى الجمعة",
+			"notice": "انتقلنا إلى مكتب جديد",
+			"noticeLabel": "العنوان",
+			"noticeLink": {
+				"type": "url",
+				"target": "https://example.com/address"
+			},
+			"ctaLabel": "ترتيب موعد",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"ctaStyle": "primary",
+			"links": [
+				{
+					"id": "item-1",
+					"label": "نبذة عن المكتب",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/office"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "فريقنا",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people"
+					},
+					"sub": true
+				},
+				{
+					"id": "item-3",
+					"label": "خدماتنا",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "الرسوم",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fees"
+					}
+				}
+			]
+		}
+	},
+	"two-lines": {
+		"props": {
+			"siteName": "Harrow, Lane & Partners",
+			"phone": "+44 20 7946 0000",
+			"email": "hello@harrowlane.example",
+			"loginLabel": "Client login",
+			"loginLink": {
+				"type": "url",
+				"target": "https://example.com/login"
+			},
+			"ctaLabel": "Arrange a conversation",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"links": [
+				{
+					"id": "a",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				},
+				{
+					"id": "b",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "b1",
+					"label": "Retirement planning",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/retirement"
+					}
+				},
+				{
+					"id": "b2",
+					"label": "Investment management",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/investments"
+					}
+				},
+				{
+					"id": "c",
+					"label": "People",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people"
+					}
+				},
+				{
+					"id": "d",
+					"label": "Fees",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fees"
+					}
+				},
+				{
+					"id": "e",
+					"label": "Insights",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/insights"
+					}
+				}
+			],
+			"navigationRow": "below",
+			"surface": "surface",
+			"logo": {
+				"assetId": "@media:two-chairs",
+				"alt": ""
+			},
+			"showSiteName": true,
+			"logoSize": "small"
+		}
+	},
+	"very-long-name": {
+		"lang": "de",
+		"props": {
+			"siteName": "Unternehmensnachfolgeberatungsgesellschaft",
+			"phone": "+44 20 7946 0321",
+			"email": "erste-gespraeche.finanzierung-und-vorsorge@familienunternehmen.example",
+			"loginLabel": "Mandantenportal",
+			"loginLink": {
+				"type": "url",
+				"target": "https://example.com/login"
+			},
+			"ctaLabel": "Kennenlerngespräch vereinbaren",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"links": [
+				{
+					"id": "item-1",
+					"label": "Unternehmensnachfolgeberatung",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/business"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Erbschaftsteuerangelegenheiten",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topic"
+					},
+					"sub": true
+				},
+				{
+					"id": "item-3",
+					"label": "Unser Büro",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/office"
+					}
+				}
+			],
+			"callLabel": "Rückruf vereinbaren",
+			"regulatory": "Hamburg und Berlin"
+		}
+	},
+	"only-the-mark": {
+		"props": {
+			"siteName": "Harrow & Lane",
+			"phone": "+44 20 7946 0000",
+			"email": "hello@harrowlane.example",
+			"loginLabel": "Client login",
+			"loginLink": {
+				"type": "url",
+				"target": "https://example.com/login"
+			},
+			"ctaLabel": "Arrange a conversation",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"links": [
+				{
+					"id": "a",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				},
+				{
+					"id": "b",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "b1",
+					"label": "Retirement planning",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/retirement"
+					}
+				},
+				{
+					"id": "b2",
+					"label": "Investment management",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/investments"
+					}
+				},
+				{
+					"id": "c",
+					"label": "People",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people"
+					}
+				},
+				{
+					"id": "d",
+					"label": "Fees",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fees"
+					}
+				},
+				{
+					"id": "e",
+					"label": "Insights",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/insights"
+					}
+				}
+			],
+			"logo": {
+				"assetId": "@media:family-porch",
+				"alt": "Harrow & Lane"
+			},
+			"showSiteName": false,
+			"logoSize": "large",
+			"surface": "inverse",
+			"ctaStyle": "primary"
+		}
+	},
+	"name-cleared": {
+		"props": {
+			"siteName": "",
+			"links": [],
+			"showSiteName": false,
+			"phone": "By appointment",
+			"email": "mailto:hello@harrowlane.example"
+		}
+	},
+	"contact-only": {
+		"props": {
+			"siteName": "Harrow & Lane",
+			"links": [],
+			"phone": "+44 20 7946 0321",
+			"email": "hello@harrowlane.example",
+			"callLabel": "",
+			"regulatory": "Tuesday to Friday, by appointment"
+		}
+	},
+	"unlinked-actions": {
+		"props": {
+			"siteName": "Harrow & Lane",
+			"regulatory": "",
+			"ctaLabel": "Talk to us",
+			"loginLabel": "Client portal",
+			"links": [
+				{
+					"id": "item-1",
+					"label": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/blank"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "People",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people"
+					}
+				}
+			]
+		}
 	}
 }
