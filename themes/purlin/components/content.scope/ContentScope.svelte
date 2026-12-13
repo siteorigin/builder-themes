@@ -154,9 +154,9 @@
 	 * what is not, and each list has its own heading in words. The note under them is a dashed row, the theme's mark for
 	 * "what happens at the edge". The picture, when there is one, is the work itself at 4:3.
 	 */
-	:where(.scope--tone-default) { background-color: var(--so-color-background); color: var(--so-color-text); }
-	:where(.scope--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
-	:where(.scope--tone-inverse) { background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); }
+	:where(.scope--tone-default) { --scope-cool: var(--so-color-background); background-color: var(--scope-cool); color: var(--so-color-text); }
+	:where(.scope--tone-muted) { --scope-cool: var(--so-color-surface-alt); background-color: var(--scope-cool); color: var(--so-color-text); }
+	:where(.scope--tone-inverse) { --scope-cool: var(--so-color-inverse); background-color: var(--scope-cool); color: var(--so-color-on-inverse); }
 	:where(.scope) {
 		--scope-rule: var(--so-color-border);
 		--scope-quiet: var(--so-color-muted);
@@ -170,6 +170,22 @@
 		--scope-ink: currentColor;
 		--scope-key: var(--so-color-accent);
 		--scope-on-key: var(--so-color-inverse);
+	}
+	:where(.scope--tone-sign) {
+		--scope-cool: var(--so-color-sign, var(--so-color-brand));
+		background-color: var(--scope-cool);
+		color: var(--so-color-on-sign, var(--so-color-on-brand));
+		--so-surface-ink: var(--so-color-sign-action, var(--so-color-on-brand));
+		--so-surface-ink-text: var(--so-color-on-sign-action, var(--so-color-brand-strong));
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-surface-ink) 88%, var(--so-surface-ink-text));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 72%, transparent);
+		--scope-ink: currentColor;
+		--so-eyebrow-mark: var(--so-color-sign-mark, var(--so-color-accent));
+		--scope-rule: color-mix(in srgb, currentColor 34%, transparent);
+		--scope-quiet: color-mix(in srgb, currentColor 96%, transparent);
+		--scope-key: currentColor;
+		--scope-on-key: var(--scope-cool);
 	}
 	.scope:where(.scope--empty) { display: none; }
 	.scope {
@@ -408,26 +424,16 @@
 	:where(.scope--layout-union) .scope__heading:where(h1) { font-size: min(var(--so-text-display-size), 11cqi); line-height: var(--so-text-display-line-height); }
 
 	/*
-	 * Warmth: the picture is the warm thing on the page, and bands of heat spread from it into the sign's colour, as in a
+	 * Warmth: the picture is the warm thing on the page, and bands of heat spread from it into the ground, as in a
 	 * thermal picture. The words and the lists stand on the cool side. On a phone the picture comes first and glows at the
 	 * top of the page.
 	 */
 	:where(.scope--layout-warmth) {
-		--scope-cool: var(--so-color-sign, var(--so-color-brand));
 		--scope-warm: var(--so-color-accent);
-		--so-surface-ink: var(--so-color-sign-action, var(--so-color-on-brand));
-		--so-surface-ink-text: var(--so-color-on-sign-action, var(--so-color-brand-strong));
-		--so-surface-ink-hover: color-mix(in srgb, var(--so-surface-ink) 88%, var(--so-surface-ink-text));
-		--so-surface-ink-secondary: currentColor;
-		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 72%, transparent);
-		--scope-ink: currentColor;
-		--so-eyebrow-mark: var(--so-color-sign-mark, var(--so-color-accent));
 		--scope-rule: color-mix(in srgb, currentColor 34%, transparent);
 		--scope-quiet: color-mix(in srgb, currentColor 96%, transparent);
-		--scope-key: currentColor;
-		--scope-on-key: var(--scope-cool);
 	}
-	.scope:where(.scope--layout-warmth) { overflow: clip; background-color: var(--so-color-sign, var(--so-color-brand)); color: var(--so-color-on-sign, var(--so-color-on-brand)); padding-block: var(--so-space-2xl); }
+	.scope:where(.scope--layout-warmth) { overflow: clip; padding-block: var(--so-space-2xl); }
 	:where(.scope--layout-warmth) .scope__mark { background: none; color: inherit; border: 1px solid var(--scope-rule); }
 	:where(.scope--layout-warmth) .scope__heading:where(h1) { font-size: min(var(--so-text-display-size), 11cqi); line-height: var(--so-text-display-line-height); }
 	:where(.scope--layout-warmth) .scope__column { position: relative; z-index: 1; }
@@ -439,7 +445,7 @@
 		position: relative;
 		isolation: isolate;
 	}
-	/* The photo stays square. The bands around it trace the changing temperature. */
+	/* The two outer bands fade into the ground before crossing the type. */
 	:where(.scope--layout-warmth) .scope__figure::before {
 		content: '';
 		position: absolute;
@@ -453,8 +459,8 @@
 			0 0 0 calc(2.2 * var(--scope-band)) color-mix(in oklch, var(--scope-warm) 72%, var(--scope-cool)),
 			0 0 0 calc(3.7 * var(--scope-band)) color-mix(in oklch, var(--scope-warm) 46%, var(--scope-cool)),
 			0 0 0 calc(6 * var(--scope-band)) color-mix(in oklch, var(--scope-warm) 15%, var(--scope-cool)),
-			0 0 0 calc(10 * var(--scope-band)) color-mix(in oklch, var(--scope-warm) 10%, var(--scope-cool)),
-			0 0 0 calc(17 * var(--scope-band)) color-mix(in oklch, var(--scope-warm) 6%, var(--scope-cool));
+			0 0 calc(2 * var(--scope-band)) calc(10 * var(--scope-band)) color-mix(in oklch, var(--scope-warm) 10%, var(--scope-cool)),
+			0 0 calc(6 * var(--scope-band)) calc(14 * var(--scope-band)) color-mix(in oklch, var(--scope-warm) 6%, var(--scope-cool));
 	}
 	@container scope (max-width: 59.99rem) {
 		:where(.scope--layout-warmth) .scope__picture { order: -1; max-width: 34rem; padding: calc(2.5 * var(--scope-band)) calc(3.5 * var(--scope-band)) calc(4 * var(--scope-band)); }
@@ -462,15 +468,16 @@
 	}
 	@container scope (min-width: 60rem) {
 		:where(.scope--layout-warmth.scope--pictured) .scope__inner { align-items: center; }
-		/* Ease the brightest bands back to the sign colour at the very edge of the text column. */
+		/* Ease the brightest bands back to the ground at the very edge of the text column. */
 		:where(.scope--layout-warmth.scope--pictured) .scope__column::before {
 			content: '';
 			position: absolute;
 			z-index: -1;
 			pointer-events: none;
-			inset-block: 0;
+			inset-block: -3rem;
 			inset-inline-end: calc(-1 * var(--so-grid-gutter));
 			width: calc(8rem + var(--so-grid-gutter));
+			mask-image: linear-gradient(transparent, black 3rem, black calc(100% - 3rem), transparent);
 			background: linear-gradient(to right, transparent, color-mix(in srgb, var(--scope-cool) 70%, transparent) 8rem, transparent);
 		}
 		:where(.scope--layout-warmth.scope--pictured) .scope__column:where(:dir(rtl))::before { scale: -1 1; }

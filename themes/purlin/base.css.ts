@@ -45,11 +45,15 @@ const SURFACES = `:where(
 
 
 /**
- * A section's root (any component's, in any copy of it) whose tone paints the whole band, untouched by the placement's
- * own styles (which could give it another ground). A Call to action's tone colours its panel, not its band, so it is
- * never taken for a neighbour on the same ground.
+ * Join sections only when the tone describes the whole band and both edges keep their usual space.
+ * Opening signs and full-bleed artwork can put a photograph, a different ground or a drawn edge right
+ * against the next section. A call to action colours its own panel. Leave those edges intact.
  */
-const SECTION_ROOT = `section.so-section:not([class*='so-o-'], .cta)`;
+const SECTION_ROOT = `section.so-section:not(
+  [class*='so-o-'], .cta, .hero, .intro, .scope--layout-warmth, .scope--layout-shutter,
+  .features--layout-unit, .areas--layout-fields, .areas--layout-wiped, .steps--layout-espalier,
+  .tour--layout-props, .tour--layout-built
+)`;
 /**
  * Two neighbouring sections on the same tone, the second of which joins the first one's band, unless the first keeps no
  * padding or the second's author chose its room: a spacing or height option other than the standard one (a Section's
@@ -60,10 +64,7 @@ const SECTION_ROOT = `section.so-section:not([class*='so-o-'], .cta)`;
 const EXPLICIT_SPACING = `:is([class*='--spacing-']:not(${ends('--spacing-default')}), [class*='--height-']:not(${ends('--height-default')}))`;
 const SAME_TONE = ['default', 'muted', 'inverse', 'brand']
   .map((tone) => `${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${ends('--spacing-none')}) + ${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${EXPLICIT_SPACING})`)
-  .join(',\n') +
-  /* A Call to action's band is the page's own ground (except a Soft background one, which tints its band), so after a
-     section on the default tone it shares that band too. */
-  `,\n${SECTION_ROOT}${ends('--tone-default')}:not(${ends('--spacing-none')}) + section.so-section.cta:not([class*='so-o-'], ${ends('--tone-muted')}):not(${EXPLICIT_SPACING})`;
+  .join(',\n');
 
 /**
  * Every tab's panel shown at once, each under its tab's label, without the row of tabs: in print, and on screen inside
