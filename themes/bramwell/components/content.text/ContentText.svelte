@@ -345,7 +345,7 @@
 		:where(.text--sections-hung, .text--sections-sheet) :global(.text__body > h2) {
 			grid-column: 1;
 			grid-row: span 2;
-			font-size: min(var(--so-text-h3-size), max(1.25rem, 3.4cqi));
+			font-size: min(var(--so-text-h3-size), 1.5em);
 			margin-top: var(--so-space-2xl);
 			padding-inline-end: var(--so-grid-gutter);
 		}
