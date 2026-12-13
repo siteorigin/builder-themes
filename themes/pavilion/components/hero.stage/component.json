@@ -74,7 +74,8 @@
 			"type": "string",
 			"label": "Primary button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"description": "Add a label and a destination to show this button."
 		},
 		"primaryLink": {
 			"type": "link",
@@ -89,7 +90,8 @@
 			"type": "string",
 			"label": "Secondary link label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"description": "Add a label and a destination to show this link."
 		},
 		"secondaryLink": {
 			"type": "link",
@@ -114,7 +116,7 @@
 					"label": "Date",
 					"default": "20",
 					"sampleDefault": true,
-					"description": "The number, as large as the stage allows, such as 18. Keep it to four characters or fewer."
+					"description": "Use a day number or a short range for the largest type. Longer dates wrap. Clear the date to remove its whole day from the stage."
 				},
 				"day": {
 					"type": "string",
@@ -124,7 +126,7 @@
 				},
 				"note": {
 					"type": "string",
-					"label": "Text",
+					"label": "Detail",
 					"default": "",
 					"description": "Optional, such as Opening keynote at 9:30."
 				},
@@ -179,6 +181,65 @@
 		"days.day",
 		"days.note"
 	],
+	"shownWhen": {
+		"primaryLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"top",
+					"copyColumn",
+					"actions",
+					"primaryAction"
+				]
+			]
+		},
+		"secondaryLabel": {
+			"has": [
+				"secondaryLink"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"top",
+					"copyColumn",
+					"actions",
+					"secondaryAction"
+				]
+			]
+		},
+		"days.day": {
+			"has": [
+				"days.date"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"list",
+					"day",
+					"front",
+					"name"
+				]
+			]
+		},
+		"days.note": {
+			"has": [
+				"days.date"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"list",
+					"day",
+					"front",
+					"note"
+				]
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -533,6 +594,41 @@
 			"sizing": "space"
 		}
 	],
-	"variantAxes": {},
-	"examples": []
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "opening",
+			"options": {
+				"opening": {
+					"label": "Page opening"
+				},
+				"page": {
+					"label": "Page"
+				},
+				"muted": {
+					"label": "Soft background"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "A two-day forum with links to the sessions and speakers",
+			"props": {
+				"eyebrow": "18–19 March 2027 · The Quay Hall",
+				"heading": "Common Ground Forum",
+				"primaryLabel": "Explore the programme",
+				"primaryLink": {
+					"type": "url",
+					"target": "https://example.org/programme"
+				},
+				"secondaryLabel": "Meet the speakers",
+				"secondaryLink": {
+					"type": "url",
+					"target": "https://example.org/speakers"
+				}
+			}
+		}
+	]
 }
