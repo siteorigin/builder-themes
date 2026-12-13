@@ -2,7 +2,7 @@
 	"componentId": "content.steps-media",
 	"contractVersion": 1,
 	"name": "Steps with pictures",
-	"description": "A numbered journey beside one 3:2 picture: each step is a ruled row with its numeral, its title is the button that opens it, and the open step shows its description and its picture in the stage beside the list. Without a picture the stage shows quiet contour lines and the step's numeral. Use for how a stay, a viewing, a tour or a purchase works, in the order it happens.",
+	"description": "A numbered walk through a stay, tour, viewing or purchase. Open a step to see its picture and description together, or keep the whole walk in view. An empty picture shows the contour drawing and step number.",
 	"category": "content",
 	"tags": [
 		"steps",
@@ -72,7 +72,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Four short steps, in the order they happen. Nothing is booked until the owner confirms.",
+			"default": "Send a few dates that suit you. Your stay is booked once the owner confirms.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -86,12 +86,13 @@
 					"type": "string",
 					"label": "Title",
 					"default": "Step",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 130
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
-					"default": "Describe what happens at this step and what the client gets from it.",
+					"default": "Tell us which dates you have in mind and how many people will be staying.",
 					"multiline": true,
 					"sampleDefault": true
 				},
@@ -100,7 +101,7 @@
 					"label": "Picture",
 					"default": {
 						"assetId": null,
-						"alt": "A picture of this step"
+						"alt": ""
 					}
 				}
 			},
@@ -145,6 +146,38 @@
 			"max": 8,
 			"titleField": "title",
 			"sampleDefault": true
+		},
+		"showAll": {
+			"type": "boolean",
+			"label": "Keep every step open",
+			"default": false,
+			"group": "Reading",
+			"description": "Lay out the whole walk in order, with a picture for every step."
+		},
+		"firstStep": {
+			"type": "number",
+			"label": "Step open at the start",
+			"default": 1,
+			"min": 1,
+			"max": 8,
+			"step": 1,
+			"group": "Reading",
+			"rules": [
+				{
+					"when": {
+						"prop": "showAll",
+						"equals": false
+					},
+					"effect": "show"
+				}
+			]
+		},
+		"stepLabel": {
+			"type": "string",
+			"label": "Label for untitled steps",
+			"default": "Step",
+			"maxLength": 40,
+			"group": "Reading"
 		}
 	},
 	"copyFields": [
@@ -309,12 +342,10 @@
 				}
 			}
 		},
-		"list": {
-			"nodeId": "list",
-			"label": "Steps",
-			"styleControls": [
-				"gap"
-			]
+		"currentStep": {
+			"nodeId": "currentStep",
+			"label": "Selected step",
+			"styleControls": []
 		},
 		"step": {
 			"nodeId": "step",
@@ -338,7 +369,8 @@
 				"paddingBlock",
 				"paddingInline",
 				"minHeight"
-			]
+			],
+			"list": "steps"
 		},
 		"stepText": {
 			"nodeId": "stepText",
@@ -359,6 +391,17 @@
 			"label": "Picture",
 			"styleControls": [
 				"aspectRatio",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "steps"
+		},
+		"frame": {
+			"nodeId": "frame",
+			"label": "Picture frame",
+			"styleControls": [
 				"radius",
 				"shadow"
 			]
@@ -371,7 +414,7 @@
 			"part": "layout",
 			"variable": "stepsShare",
 			"between": [
-				"list",
+				"currentStep",
 				"stage"
 			],
 			"of": 12,
@@ -385,7 +428,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -401,10 +444,10 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Picture after the steps"
+					"label": "Picture on the end side"
 				},
 				"media-first": {
-					"label": "Picture before the steps"
+					"label": "Picture on the start side"
 				}
 			}
 		}
@@ -445,5 +488,8 @@
 				]
 			}
 		}
+	],
+	"clippedPictures": [
+		"picture"
 	]
 }
