@@ -11,5 +11,37 @@
 		"variants": {
 			"thumbnails": "beside"
 		}
+	},
+	"rtl": {
+		"props": {
+			"frame": "fit"
+		},
+		"variants": {
+			"thumbnails": "beside"
+		},
+		"lang": "ar"
+	},
+	"portrait": {
+		"props": {
+			"frame": "portrait"
+		}
+	},
+	"every-spacing": {
+		"props": {},
+		"variants": {
+			"thumbnails": "beside"
+		},
+		"overrides": {
+			"gallery": {
+				"base": {
+					"gap": "20px"
+				}
+			},
+			"thumbnails": {
+				"base": {
+					"gap": "16px"
+				}
+			}
+		}
 	}
 }

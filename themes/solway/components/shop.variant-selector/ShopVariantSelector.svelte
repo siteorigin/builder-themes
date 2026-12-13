@@ -1,9 +1,6 @@
 <script>
 	/**
-	 * Variant selector, plain: the options of the product in the Product details section around it, one group per
-	 * option, as buttons, dropdowns or swatches (the Options as choice, also a modifier class for the theme to design).
-	 * Sold-out and unavailable values say so. Outside that section it tells the editor where it belongs and shows
-	 * visitors nothing. It keeps the contract and carries no design: redesign it in the theme's own language.
+	 * One group per option. Stock, price and the gallery follow the selected combination.
 	 */
 	import ShopHint from '../runtime/ShopHint.svelte';
 	import ShopOptions from '../runtime/ShopOptions.svelte';
@@ -26,3 +23,52 @@
 		<ShopHint needs="Product details" />
 	{/if}
 </div>
+
+<style>
+	.variant-selector {
+		min-width: 0;
+		width: 100%;
+	}
+	.variant-selector :global(label:where(.shop-options__value)),
+	.variant-selector :global(select:where(.shop-options__select)) {
+		/* The radio fills the inside of the label’s one-pixel border. */
+		min-width: min(100%, 46px);
+		min-height: max(46px, 2.75rem);
+		max-width: 100%;
+		border-color: color-mix(in srgb, currentColor 60%, transparent);
+		border-radius: var(--so-radius-button);
+	}
+	.variant-selector :global(label:where(.shop-options__value)) {
+		flex-wrap: wrap;
+		justify-content: center;
+		padding-inline: var(--so-space-md);
+	}
+	.variant-selector :global(label:where(.shop-options__value:has(input:checked))) {
+		background: color-mix(in srgb, currentColor 8%, transparent);
+		box-shadow: inset 0 0 0 1px currentColor;
+		border-color: currentColor;
+	}
+	.variant-selector :global(label:where(.shop-options__value:has(input:focus-visible))) {
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
+		outline-offset: 3px;
+	}
+	.variant-selector :global(select:where(.shop-options__select)) {
+		width: 100%;
+		background-color: var(--so-color-surface);
+		color: var(--so-color-text);
+	}
+	.variant-selector :global(span:where(.shop-options__name, .shop-options__note)),
+	.variant-selector :global(legend) {
+		min-width: 0;
+		max-width: 100%;
+		overflow-wrap: anywhere;
+	}
+	.variant-selector :global(span:where(.shop-options__note)) {
+		font-size: var(--so-text-small-size);
+	}
+	@media (hover: hover) {
+		.variant-selector :global(label:where(.shop-options__value:hover)) {
+			border-color: currentColor;
+		}
+	}
+</style>

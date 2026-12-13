@@ -1,3 +1,31 @@
 {
-	"default-options": {}
+	"default-options": {},
+	"rtl": {
+		"props": {},
+		"variants": {
+			"presentation": "swatches"
+		},
+		"lang": "ar"
+	},
+	"dropdowns": {
+		"props": {},
+		"variants": {
+			"presentation": "dropdowns"
+		}
+	},
+	"every-spacing": {
+		"props": {},
+		"overrides": {
+			"options": {
+				"base": {
+					"gap": "24px"
+				}
+			},
+			"group": {
+				"base": {
+					"gap": "20px"
+				}
+			}
+		}
+	}
 }

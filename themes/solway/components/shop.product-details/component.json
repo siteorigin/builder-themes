@@ -2,7 +2,7 @@
 	"componentId": "shop.product-details",
 	"contractVersion": 1,
 	"name": "Product details",
-	"description": "One product’s own section: gallery, options, price, quantity, add to cart and description, which follow the options a visitor chooses. Use the built-in arrangement, or your own blocks in its two columns.",
+	"description": "A gallery, price, options and purchase controls for a Shopify product. Add pickup instructions, offer an enquiry link or arrange your own blocks. Choices, price and stock stay together.",
 	"category": "commerce",
 	"tags": [
 		"shop",
@@ -20,7 +20,7 @@
 			"label": "Product",
 			"bindingKind": "product",
 			"default": null,
-			"description": "Empty: the product the page’s address names."
+			"description": "Leave blank to use the product the page’s address names."
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -54,6 +54,82 @@
 			],
 			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
 		},
+		"showVendor": {
+			"type": "boolean",
+			"label": "Show vendor",
+			"default": false
+		},
+		"showDescription": {
+			"type": "boolean",
+			"label": "Show description",
+			"default": true
+		},
+		"frame": {
+			"type": "enum",
+			"label": "Main picture",
+			"options": [
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "portrait",
+					"label": "Portrait"
+				},
+				{
+					"value": "fit",
+					"label": "Fit the whole picture"
+				}
+			],
+			"default": "square",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "content",
+						"equals": "built-in"
+					}
+				}
+			],
+			"group": "Built-in gallery"
+		},
+		"showThumbnails": {
+			"type": "boolean",
+			"label": "Show thumbnails",
+			"default": true,
+			"group": "Built-in gallery",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "content",
+						"equals": "built-in"
+					}
+				}
+			]
+		},
+		"thumbnailsBeside": {
+			"type": "boolean",
+			"label": "Put thumbnails beside the picture",
+			"default": false,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "content",
+						"equals": "built-in"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "showThumbnails",
+						"equals": false
+					}
+				}
+			],
+			"group": "Built-in gallery"
+		},
 		"optionStyle": {
 			"type": "enum",
 			"label": "Options as",
@@ -72,64 +148,180 @@
 					"label": "Swatches"
 				}
 			],
-			"group": "Built-in arrangement"
+			"group": "Built-in controls",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "content",
+						"equals": "blocks"
+					}
+				}
+			]
 		},
-		"showVendor": {
+		"showCompareAt": {
 			"type": "boolean",
-			"label": "Show vendor",
-			"default": false
-		},
-		"showThumbnails": {
-			"type": "boolean",
-			"label": "Show thumbnails",
+			"label": "Show the original price on sale",
 			"default": true,
-			"group": "Built-in arrangement"
+			"group": "Built-in controls",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "content",
+						"equals": "blocks"
+					}
+				}
+			]
+		},
+		"showPurchase": {
+			"type": "boolean",
+			"label": "Show the purchase controls",
+			"default": true,
+			"description": "Turn off for a product visitors should ask about in person.",
+			"group": "Built-in controls",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "content",
+						"equals": "blocks"
+					}
+				}
+			]
 		},
 		"showQuantity": {
 			"type": "boolean",
 			"label": "Show quantity",
 			"default": true,
-			"group": "Built-in arrangement"
+			"group": "Built-in controls",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "content",
+						"equals": "blocks"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "showPurchase",
+						"equals": false
+					}
+				}
+			]
 		},
-		"showDescription": {
-			"type": "boolean",
-			"label": "Show description",
-			"default": true
+		"quantityLabel": {
+			"type": "string",
+			"label": "Quantity label for screen readers",
+			"default": "",
+			"maxLength": 96,
+			"group": "Built-in controls",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "content",
+						"equals": "blocks"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "showPurchase",
+						"equals": false
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "showQuantity",
+						"equals": false
+					}
+				}
+			]
 		},
 		"buttonLabel": {
 			"type": "string",
 			"label": "Add to cart label",
 			"default": "",
-			"group": "Built-in arrangement",
-			"description": "Empty: the site’s own wording."
+			"group": "Built-in controls",
+			"description": "Leave blank to use the site’s wording.",
+			"maxLength": 96,
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "content",
+						"equals": "blocks"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "showPurchase",
+						"equals": false
+					}
+				}
+			]
+		},
+		"note": {
+			"type": "string",
+			"label": "Collection or delivery note",
+			"default": "",
+			"multiline": true,
+			"maxLength": 360,
+			"group": "Collection and enquiries"
+		},
+		"enquiryLabel": {
+			"type": "string",
+			"label": "Enquiry link label",
+			"default": "",
+			"maxLength": 96,
+			"group": "Collection and enquiries"
+		},
+		"enquiryLink": {
+			"type": "link",
+			"label": "Enquiry link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"description": "Set both a label and destination to show a way to ask about this product.",
+			"group": "Collection and enquiries"
 		},
 		"emptyMessage": {
 			"type": "string",
 			"label": "Nothing found message",
 			"default": "",
 			"group": "Messages",
-			"description": "Empty: the site’s own wording."
+			"description": "Leave blank to use the site’s wording.",
+			"maxLength": 208
 		},
 		"loadingMessage": {
 			"type": "string",
 			"label": "Loading message",
 			"default": "",
 			"group": "Messages",
-			"description": "Empty: the site’s own wording."
+			"description": "Leave blank to use the site’s wording.",
+			"maxLength": 208
 		},
 		"errorMessage": {
 			"type": "string",
 			"label": "Could not load message",
 			"default": "",
 			"group": "Messages",
-			"description": "Empty: the site’s own wording."
+			"description": "Leave blank to use the site’s wording.",
+			"maxLength": 208
 		},
 		"retryLabel": {
 			"type": "string",
 			"label": "Try again button",
 			"default": "",
 			"group": "Messages",
-			"description": "Empty: the site’s own wording."
+			"description": "Leave blank to use the site’s wording.",
+			"maxLength": 96
 		}
 	},
 	"parts": {
@@ -160,7 +352,7 @@
 					"css": "--product-split",
 					"kind": "number",
 					"label": "Gallery width",
-					"description": "How many of twelve columns the gallery takes beside the details in the split layout, from tablet up; the details take the rest.",
+					"description": "The picture’s share of twelve columns when the details and gallery sit side by side.",
 					"min": 4,
 					"max": 8,
 					"step": 1,
@@ -301,6 +493,47 @@
 				"textStyle",
 				"color"
 			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Collection or delivery note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"enquiry": {
+			"nodeId": "enquiry",
+			"label": "Enquiry link",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"extra": {
+			"nodeId": "extra",
+			"label": "Extra details",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"quantity": {
+			"nodeId": "quantity",
+			"label": "Quantity",
+			"styleControls": [
+				"border",
+				"radius"
+			]
+		},
+		"stock": {
+			"nodeId": "stock",
+			"label": "Stock",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"slots": {
@@ -310,7 +543,7 @@
 		},
 		"details": {
 			"label": "Details column",
-			"description": "Between the title and the description: after the built-in controls, or in place of them with your own blocks."
+			"description": "Add extra information after the standard controls or arrange the individual price, option and purchase blocks here."
 		}
 	},
 	"handles": [
@@ -341,6 +574,9 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"opening": {
+					"label": "Opening ground"
 				}
 			}
 		},
@@ -370,8 +606,22 @@
 				},
 				"stacked": {
 					"label": "Stacked"
+				},
+				"reversed": {
+					"label": "Details first"
 				}
 			}
+		}
+	},
+	"copyFields": [
+		"note",
+		"enquiryLabel"
+	],
+	"shownWhen": {
+		"enquiryLabel": {
+			"has": [
+				"enquiryLink"
+			]
 		}
 	}
 }

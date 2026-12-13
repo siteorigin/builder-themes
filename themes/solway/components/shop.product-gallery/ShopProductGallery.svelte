@@ -1,10 +1,6 @@
 <script>
 	/**
-	 * Product gallery, plain: the pictures of the product in the Product details section around it, the main one
-	 * following the options chosen, then its thumbnails (unless they are turned off) to show another. Where the
-	 * thumbnails sit (below or beside) is a modifier class for the theme to design. Outside that section it tells the
-	 * editor where it belongs and shows visitors nothing. It keeps the contract and carries no design: redesign it in
-	 * the theme's own language.
+	 * Choosing a variant opens its picture. The thumbnails let a visitor see another view.
 	 */
 	import ShopGallery from '../runtime/ShopGallery.svelte';
 	import ShopHint from '../runtime/ShopHint.svelte';
@@ -12,6 +8,7 @@
 
 	let {
 		showThumbnails = true,
+		frame = 'square',
 		variant_thumbnails = 'below',
 		so_o = undefined,
 		so_id = undefined,
@@ -21,10 +18,45 @@
 	const shop = productAround();
 </script>
 
-<div class={['product-gallery', `product-gallery--thumbnails-${variant_thumbnails}`, so_o?.root, className]} id={so_id}>
+<div class={['product-gallery', `product-gallery--thumbnails-${variant_thumbnails}`, so_o?.root, className]} id={so_id} data-frame={frame}>
 	{#if shop}
 		<ShopGallery {showThumbnails} beside={variant_thumbnails === 'beside'} rootClass={so_o?.gallery} imageClass={so_o?.image} thumbnailsClass={so_o?.thumbnails} thumbnailClass={so_o?.thumbnail} />
 	{:else}
 		<ShopHint needs="Product details" />
 	{/if}
 </div>
+
+<style>
+	.product-gallery {
+		min-width: 0;
+		width: 100%;
+	}
+	.product-gallery :global(div:where(.shop-gallery:not(:has(img)))) {
+		display: none;
+	}
+	.product-gallery:where([data-frame='portrait']) :global(img:where(.shop-gallery__image)) {
+		aspect-ratio: 4 / 5;
+	}
+	.product-gallery:where([data-frame='fit']) :global(img:where(.shop-gallery__image)) {
+		object-fit: contain;
+	}
+	.product-gallery :global(button:where(.shop-gallery__thumbnail)) {
+		min-width: 44px;
+		min-height: 44px;
+		border-radius: var(--so-radius-sm);
+		border-color: color-mix(in srgb, currentColor 46%, transparent);
+	}
+	.product-gallery :global(button:where(.shop-gallery__thumbnail[aria-pressed='true'])) {
+		outline: 2px solid currentColor;
+		outline-offset: 1px;
+	}
+	.product-gallery :global(button:where(.shop-gallery__thumbnail:focus-visible)) {
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
+		outline-offset: 3px;
+	}
+	@media (hover: hover) {
+		.product-gallery :global(button:where(.shop-gallery__thumbnail:hover)) {
+			border-color: currentColor;
+		}
+	}
+</style>
