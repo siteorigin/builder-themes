@@ -2,7 +2,7 @@
 	"componentId": "block.map",
 	"contractVersion": 1,
 	"name": "Compact map",
-	"description": "One place on an OpenStreetMap or Google Maps map with its address, a Get directions link and an optional caption, sized to its column. The map loads from the provider only when a visitor presses Show map. Use beside contact details or opening hours.",
+	"description": "Put a pickup point on a map with a short note or contact link above, below or beside it. Visitors load the map on request and can get directions without opening it.",
 	"category": "media",
 	"tags": [
 		"map",
@@ -43,7 +43,7 @@
 			"label": "Address",
 			"default": "",
 			"maxLength": 300,
-			"description": "The place’s address on one line, such as “12 Harbour Street, Bristol BS1 4RN”. Visitors read it beside the map, and Google Maps finds the place from it."
+			"description": "Enter the street address on one line. Google Maps can show it directly. Without coordinates, OpenStreetMap displays the address as text until you set the pin."
 		},
 		"latitude": {
 			"type": "string",
@@ -71,10 +71,35 @@
 			"label": "Caption",
 			"default": "",
 			"maxLength": 300
+		},
+		"label": {
+			"type": "string",
+			"label": "Label",
+			"default": "",
+			"maxLength": 76
+		},
+		"linkLabel": {
+			"type": "string",
+			"label": "Contact label",
+			"default": "",
+			"maxLength": 72,
+			"group": "Link"
+		},
+		"link": {
+			"type": "link",
+			"label": "Contact link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Link",
+			"description": "Offer a way to arrange collection, such as an email address."
 		}
 	},
 	"copyFields": [
-		"caption"
+		"caption",
+		"label",
+		"linkLabel"
 	],
 	"parts": {
 		"root": {
@@ -103,6 +128,33 @@
 			"label": "Caption",
 			"styleControls": [
 				"textStyle",
+				"maxWidth",
+				"color"
+			]
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"link": {
+			"nodeId": "link",
+			"label": "Text link",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"address": {
+			"nodeId": "address",
+			"label": "Address without a pin",
+			"styleControls": [
+				"textStyle",
+				"color",
 				"maxWidth"
 			]
 		}
@@ -121,6 +173,25 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"campaign": {
+					"label": "Campaign panel"
+				}
+			}
+		},
+		"layout": {
+			"label": "Caption position",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Below"
+				},
+				"above": {
+					"label": "Above"
+				},
+				"beside": {
+					"label": "Beside on wide screens"
 				}
 			}
 		}
