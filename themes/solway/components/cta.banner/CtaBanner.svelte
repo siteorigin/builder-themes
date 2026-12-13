@@ -151,7 +151,7 @@
 		position: relative;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
-		gap: var(--so-space-xl);
+		gap: var(--so-space-lg);
 		padding: var(--so-space-lg);
 		border-radius: var(--so-radius-lg);
 		background: var(--so-color-opening, var(--so-color-surface-alt));
@@ -241,7 +241,7 @@
 		display: flex;
 		flex-direction: column;
 		align-items: stretch;
-		gap: var(--so-space-sm);
+		gap: var(--so-space-xs);
 		width: 100%;
 	}
 	:where(.cta__actions) :global(.cta__action) {
@@ -280,8 +280,8 @@
 		overflow-wrap: anywhere;
 		display: flex;
 		align-items: flex-start;
-		gap: var(--so-space-sm);
-		padding-block: var(--so-space-sm);
+		gap: var(--so-space-xs);
+		padding-block: var(--so-space-xs);
 		font-weight: var(--so-text-eyebrow-weight);
 	}
 	.cta__fact:where(.cta__fact + .cta__fact) {
@@ -303,7 +303,7 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		column-gap: var(--so-space-sm);
+		column-gap: var(--so-space-xs);
 		padding-block-start: var(--so-space-xs);
 		color: var(--so-color-muted);
 	}
@@ -346,11 +346,6 @@
 			width: fit-content;
 		}
 	}
-	@media (min-width: 768px) {
-		.cta__panel {
-			padding: var(--so-space-xl);
-		}
-	}
 
 	/* From desktop, side by side: the words across seven of twelve columns and the details across the last four, a
 	   hairline down the gap between them. The site's grid sets both. */
@@ -367,7 +362,7 @@
 		.cta__details {
 			grid-column: span round(max(1, min(var(--so-grid-columns) - 1, var(--so-grid-columns) * 4 / 12)), 1) / -1;
 			padding-block-start: 0;
-			padding-inline-start: var(--so-space-xl);
+			padding-inline-start: var(--so-space-lg);
 			border-block-start: 0;
 			border-inline-start: 1px solid color-mix(in srgb, currentColor 16%, transparent);
 		}
@@ -394,7 +389,7 @@
 		:where(.cta--layout-start) .cta__facts {
 			flex-direction: row;
 			flex-wrap: wrap;
-			column-gap: var(--so-space-xl);
+			column-gap: var(--so-space-lg);
 		}
 		.cta__fact:where(.cta--layout-start .cta__fact + .cta__fact) {
 			border-block-start: 0;
@@ -418,7 +413,6 @@
 			display: flex;
 			flex-direction: column;
 			align-items: stretch;
-			padding-block: var(--so-space-3xl);
 		}
 		:where(.cta--layout-centered) .cta__details {
 			padding-inline-start: 0;
@@ -431,7 +425,7 @@
 			flex-direction: row;
 			flex-wrap: wrap;
 			justify-content: center;
-			column-gap: var(--so-space-xl);
+			column-gap: var(--so-space-lg);
 		}
 		.cta__fact:where(.cta--layout-centered .cta__fact + .cta__fact) {
 			border-block-start: 0;
@@ -454,13 +448,13 @@
 		border: 0;
 	}
 	.cta__fact:where(:is(.cta--layout-quiet, .cta--layout-strip, .cta--layout-phone, .cta--layout-question) .cta__fact) {
-		padding-block: var(--so-space-2xs);
+		padding-block: var(--so-space-xs);
 		border: 0;
 	}
 	@media (min-width: 640px) {
 		.cta__facts:where(:is(.cta--layout-quiet, .cta--layout-strip, .cta--layout-phone, .cta--layout-question) .cta__facts) {
 			flex-flow: row wrap;
-			column-gap: var(--so-space-xl);
+			column-gap: var(--so-space-lg);
 		}
 	}
 	/* With no panel the tone paints the band behind the whole invitation. */
@@ -524,7 +518,7 @@
 		letter-spacing: 0;
 	}
 	.cta__lead:where(.cta--layout-strip *) {
-		margin-block-start: var(--so-space-2xs);
+		margin-block-start: var(--so-space-xs);
 	}
 	:where(.cta--layout-strip .cta__actions) :global(.cta__action) {
 		--so-btn-bg-hover: transparent;
@@ -556,7 +550,7 @@
 		flex: none;
 		width: 0.62em;
 		height: 0.62em;
-		margin-inline-end: 0.15em;
+		margin-inline-end: var(--so-space-xs);
 		border-block-start: 0.09em solid currentColor;
 		border-inline-end: 0.09em solid currentColor;
 		rotate: 45deg;
@@ -590,7 +584,7 @@
 		padding: 0;
 	}
 	:where(.cta--layout-phone .cta__alt) :global(.cta__alt-link) {
-		gap: 0.3em;
+		gap: var(--so-space-md);
 		padding: 0;
 		font-family: var(--so-text-display-family);
 		font-size: calc(var(--so-text-display-size) * 1.25);
@@ -643,12 +637,12 @@
 		text-wrap: balance;
 	}
 	.cta__main:where(.cta--layout-question .cta__main) {
-		gap: var(--so-space-xl);
+		gap: var(--so-space-lg);
 	}
 	.cta__details:where(.cta--layout-question .cta__details) {
 		flex-flow: row wrap;
 		align-items: center;
-		column-gap: var(--so-space-xl);
+		column-gap: var(--so-space-lg);
 	}
 	@media (max-width: 639.98px) {
 		.cta__heading:where(.cta--layout-question *),
@@ -675,7 +669,7 @@
 		:where(.cta--details-only) .cta__facts {
 			flex-direction: row;
 			flex-wrap: wrap;
-			column-gap: var(--so-space-xl);
+			column-gap: var(--so-space-lg);
 		}
 		.cta__fact:where(.cta--details-only .cta__fact + .cta__fact) {
 			border-block-start: 0;
@@ -700,7 +694,7 @@
 	/* On a phone the card is wider than the words, so a full action keeps to one line. */
 	@media (max-width: 479.98px) {
 		.cta__details:where(.cta--carded .cta__details) {
-			margin-inline: calc(-1 * var(--so-space-sm));
+			margin-inline: calc(-1 * var(--so-space-xs));
 		}
 	}
 	.cta__fact:where(.cta--carded .cta__fact:first-child) {
@@ -709,7 +703,7 @@
 	:where(.cta--carded .cta__details) :global(.cta__action) {
 		width: 100%;
 		min-height: 3.25rem;
-		padding-inline: 1em;
+		padding-inline: var(--so-space-md);
 	}
 	:where(.cta--carded .cta__details) :global(:is(.cta__fact-icon, .cta__alt-link)) {
 		color: var(--so-color-brand);
@@ -720,16 +714,16 @@
 	/* Centred, the card lies across the panel's foot, its facts, action and alternative in one row. */
 	@media (min-width: 1024px) {
 		.cta__panel:where(.cta--layout-centered.cta--carded .cta__panel) {
-			--cta-hang: calc(var(--so-space-xl) * var(--cta-card-drop-scale));
+			--cta-hang: calc(var(--so-space-lg) * var(--cta-card-drop-scale));
 			gap: var(--so-space-2xl);
-			padding-block: var(--so-space-3xl) var(--so-space-xl);
+			padding-block-end: var(--so-space-lg);
 		}
 		.cta__details:where(.cta--layout-centered.cta--carded .cta__details) {
 			flex-flow: row wrap;
 			align-items: center;
 			justify-content: space-between;
-			gap: var(--so-space-md) var(--so-space-xl);
-			margin-block-end: calc(-1 * var(--cta-hang) - var(--so-space-xl));
+			gap: var(--so-space-md) var(--so-space-lg);
+			margin-block-end: calc(-1 * var(--cta-hang) - var(--so-space-lg));
 		}
 		.cta__fact:where(.cta--layout-centered.cta--carded .cta__fact),
 		.cta__alt:where(.cta--layout-centered.cta--carded .cta__alt) {

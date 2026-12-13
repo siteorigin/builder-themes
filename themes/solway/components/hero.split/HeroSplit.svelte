@@ -163,9 +163,9 @@
 		--hero-ground: var(--so-color-background);
 		--hero-overlap-scale: 1;
 		--hero-tail: 0px;
-		--hero-step: calc(var(--so-space-xl) * var(--hero-overlap-scale));
+		--hero-step: calc(var(--so-space-lg) * var(--hero-overlap-scale));
 		container: hero / inline-size;
-		padding-block: 0 var(--so-space-xl);
+		padding-block: 0 var(--so-space-lg);
 		padding-inline: var(--so-container-gutter);
 		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
 		align-content: center;
@@ -195,7 +195,7 @@
 		--hero-edge: calc(var(--so-container-gutter) + max(0px, (100cqw - var(--so-container-content)) / 2));
 		display: flex;
 		flex-direction: column;
-		row-gap: var(--so-space-xl);
+		row-gap: var(--so-space-lg);
 		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
@@ -207,10 +207,10 @@
 		flex-direction: column;
 		align-items: start;
 		min-width: 0;
-		padding-block-start: var(--so-space-xl);
+		padding-block-start: var(--so-space-lg);
 	}
 	.hero__eyebrow {
-		margin-block-end: var(--so-space-sm);
+		margin-block-end: var(--so-space-xs);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -266,7 +266,7 @@
 	   is the visit card, a sheet of paper with a fine edge and the theme's one resting shadow. Its inside follows its own
 	   width, not the screen's. */
 	.hero__card:where(:first-child) {
-		margin-block-start: var(--so-space-xl);
+		margin-block-start: var(--so-space-lg);
 	}
 	.hero__card {
 		display: flex;
@@ -298,13 +298,13 @@
 	.hero__fact {
 		display: flex;
 		align-items: start;
-		gap: var(--so-space-sm);
+		gap: var(--so-space-xs);
 		min-width: 0;
 		line-height: var(--so-text-small-line-height);
 		font-weight: var(--so-text-eyebrow-weight);
 	}
 	:where(.hero--carded) .hero__fact {
-		padding-block: var(--so-space-sm);
+		padding-block: var(--so-space-xs);
 	}
 	.hero__fact:where(.hero--carded .hero__fact:first-child) {
 		padding-block-start: 0;
@@ -332,7 +332,7 @@
 	:where(.hero--facts-strip) .hero__facts {
 		flex-direction: row;
 		flex-wrap: wrap;
-		gap: var(--so-space-sm) var(--so-space-lg);
+		gap: var(--so-space-xs) var(--so-space-lg);
 		padding-block: var(--so-space-md);
 		border-block: 1px solid color-mix(in srgb, currentColor 16%, transparent);
 	}
@@ -348,7 +348,7 @@
 	:where(.hero__actions) :global(.hero__action) {
 		width: 100%;
 		min-height: 3.25rem;
-		padding-inline: 1.1em;
+		padding-inline: var(--so-space-md);
 	}
 	/* In the card the secondary is a quiet text link beside the one button, its target still 44px tall. */
 	:where(.hero__actions) :global(.hero__action--quiet) {
@@ -481,13 +481,13 @@
 		}
 		/* A headline's lead stands apart from it in the column, so it gives back most of the column's gap. */
 		:where(.hero--layout-headline .hero__container) > .hero__lead {
-			margin-block-start: calc(var(--so-space-md) - var(--so-space-xl));
+			margin-block-start: calc(var(--so-space-md) - var(--so-space-lg));
 		}
 		.hero:where(.hero--carded:not(.hero--bare)) {
 			--hero-tail: calc(var(--so-space-3xl) * var(--hero-overlap-scale));
 		}
 		.hero__card:where(.hero--carded .hero__figure + .hero__card) {
-			margin-block-start: calc(-1 * var(--so-space-xl) - var(--so-space-2xl) * var(--hero-overlap-scale));
+			margin-block-start: calc(-1 * var(--so-space-lg) - var(--so-space-2xl) * var(--hero-overlap-scale));
 		}
 		/* Where the picture leads, it opens the page and the words follow it on the ground. */
 		:where(.hero--layout-media-start:not(.hero--bare)) .hero__figure {
@@ -520,7 +520,7 @@
 			order: 2;
 		}
 		.hero__card:where(.hero--layout-upright.hero--carded .hero__figure + .hero__card) {
-			margin-block: 0 calc(-1 * var(--so-space-xl) - var(--so-space-lg));
+			margin-block: 0 calc(-2 * var(--so-space-lg));
 		}
 		.hero__figure:where(.hero--layout-upright.hero--carded .hero__figure) {
 			aspect-ratio: 1 / 1.1;
@@ -613,7 +613,7 @@
 			grid-row: 1;
 			grid-column: 1 / var(--hero-line);
 			align-self: end;
-			padding-block: var(--so-space-2xl) var(--so-space-xl);
+			padding-block: var(--so-space-2xl) var(--so-space-lg);
 		}
 		.hero__card {
 			grid-row: 2;
@@ -785,13 +785,13 @@
 		.hero__figure:where(.hero--layout-headline .hero__figure) {
 			grid-row: 2 / -1;
 			grid-column: span round(max(1, var(--hero-columns) * (13 - var(--hero-headline-split)) / 12), 1) / -1;
-			width: calc(100% + var(--hero-edge) - var(--so-space-xl));
+			width: calc(100% + var(--hero-edge) - var(--so-space-lg));
 			aspect-ratio: auto;
 			/* Its rows' height less the step, never the photograph's own: the same in every browser. */
 			align-self: stretch;
 			contain: size;
 			min-height: clamp(25rem, 34cqw, 38rem);
-			margin-inline: var(--so-space-xl) calc(-1 * var(--hero-edge));
+			margin-inline: var(--so-space-lg) calc(-1 * var(--hero-edge));
 			margin-block-end: var(--hero-step);
 			border-radius: 0;
 			border-start-start-radius: var(--so-radius-lg);
@@ -821,7 +821,7 @@
 			grid-row: 1 / -1;
 			grid-column: span round(max(1, var(--hero-columns) / 2), 1) / -1;
 			gap: var(--so-space-lg);
-			margin: var(--so-space-xl) 0 0;
+			margin: var(--so-space-lg) 0 0;
 		}
 		.hero__figure:where(.hero--plated .hero__figure) {
 			grid-row: 1 / -1;
@@ -842,11 +842,11 @@
 			grid-template-rows: auto;
 		}
 		.hero__content:where(.hero--bare.hero--carded .hero__content) {
-			padding-block: var(--so-space-3xl) calc(var(--hero-tail) + var(--so-space-lg));
+			padding-block: var(--so-space-2xl) calc(var(--hero-tail) + var(--so-space-lg));
 		}
 		.hero__card:where(.hero--bare.hero--carded .hero__card) {
 			grid-row: 1;
-			margin-block-start: var(--so-space-xl);
+			margin-block-start: var(--so-space-lg);
 			grid-column: min(var(--hero-line) + 1, round(var(--hero-columns) * 2 / 3, 1) + 1) / -1;
 			align-self: end;
 		}
@@ -855,7 +855,7 @@
 			grid-row: 1;
 			grid-column: 1 / -1;
 			align-items: center;
-			padding-block: var(--so-space-3xl) var(--so-space-2xl);
+			padding-block: var(--so-space-2xl);
 			text-align: center;
 		}
 		.hero__card:where(.hero--layout-panorama.hero--bare.hero--carded .hero__card) {
@@ -873,7 +873,7 @@
 		border-block-start: 2px solid currentColor;
 	}
 	.hero__fact:where(.hero--facts-rows .hero__fact) {
-		padding-block: var(--so-space-sm);
+		padding-block: var(--so-space-xs);
 		border-block-end: 1px solid color-mix(in srgb, currentColor 26%, transparent);
 	}
 
@@ -884,7 +884,7 @@
 
 	/* Heavy lines: the facts as type, in the heading face, with no marks. */
 	.hero__facts:where(.hero--facts-heavy .hero__facts) {
-		gap: var(--so-space-sm);
+		gap: var(--so-space-xs);
 	}
 	.hero__fact:where(.hero--facts-heavy .hero__fact) {
 		font-family: var(--so-text-h3-family);
@@ -900,20 +900,20 @@
 	/* Caption: one quiet line under the picture, a middle dot between the facts; the actions stay with the words. */
 	.hero__facts:where(.hero--facts-caption .hero__facts) {
 		flex-flow: row wrap;
-		gap: var(--so-space-2xs) 0;
+		gap: var(--so-space-xs) 0;
 		overflow-x: clip;
 	}
 	.hero__fact:where(.hero--facts-caption .hero__fact) {
 		font-size: var(--so-text-small-size);
 		font-weight: inherit;
 		gap: 0;
-		margin-inline: -1.5em 1.5em;
+		margin-inline: calc(-1 * var(--so-space-lg)) var(--so-space-lg);
 	}
 	/* The dot stands before each fact, outside the line's start, where it is clipped: no line opens or ends on one. */
 	.hero__fact:where(.hero--facts-caption .hero__fact)::before {
 		content: '\00b7';
 		flex: none;
-		inline-size: 1.5em;
+		inline-size: var(--so-space-lg);
 		text-align: center;
 	}
 
@@ -937,7 +937,7 @@
 		}
 		:where(.hero--facts-caption:not(.hero--bare)) .hero__facts {
 			order: 1;
-			margin-block-start: calc(var(--so-space-md) - var(--so-space-xl));
+			margin-block-start: calc(var(--so-space-md) - var(--so-space-lg));
 		}
 		:where(.hero--facts-caption:not(.hero--bare, .hero--layout-curve, .hero--layout-media-start)) .hero__figure {
 			order: 1;
@@ -953,13 +953,13 @@
 			grid-template-rows: auto;
 		}
 		.hero__content:where(.hero--bare:not(.hero--carded, .hero--plain, .hero--facts-strip) .hero__content) {
-			padding-block: var(--so-space-3xl) var(--so-space-xl);
+			padding-block: var(--so-space-2xl) var(--so-space-lg);
 		}
 		.hero__card:where(.hero--bare:not(.hero--carded, .hero--plain, .hero--facts-strip) .hero__card) {
 			grid-row: 1;
 			grid-column: min(var(--hero-line) + 1, round(var(--hero-columns) * 2 / 3, 1) + 1) / -1;
 			align-self: end;
-			padding-block-end: var(--so-space-xl);
+			padding-block-end: var(--so-space-lg);
 		}
 
 		/* Full height, the facts with the words: the two stand together in the middle of the picture's height. */
@@ -972,12 +972,12 @@
 		.hero__content:where(.hero--layout-upright:not(.hero--bare, .hero--carded) .hero__content) {
 			grid-row: 2;
 			padding-block: var(--so-space-lg) var(--so-space-md);
-			padding-inline-end: var(--so-space-xl);
+			padding-inline-end: var(--so-space-lg);
 		}
 		.hero__card:where(.hero--layout-upright:not(.hero--bare, .hero--carded) .hero__card) {
 			grid-row: 3;
 			padding-block-end: var(--so-space-lg);
-			padding-inline-end: var(--so-space-xl);
+			padding-inline-end: var(--so-space-lg);
 		}
 		.hero__figure:where(.hero--layout-upright:not(.hero--carded) .hero__figure) {
 			width: calc(100% + var(--hero-edge));
@@ -1003,7 +1003,7 @@
 			grid-row: 3;
 			grid-column: 1 / span round(max(1, var(--hero-columns) * var(--hero-headline-split) / 12), 1);
 			align-self: start;
-			padding-block-end: var(--so-space-xl);
+			padding-block-end: var(--so-space-lg);
 		}
 		.hero__figure:where(.hero--layout-headline:not(.hero--carded) .hero__figure) {
 			grid-column: span round(max(1, var(--hero-columns) * (12 - var(--hero-headline-split)) / 12), 1) / -1;
@@ -1046,19 +1046,19 @@
 		.hero__content:where(.hero--layout-curve:not(.hero--bare) .hero__content) {
 			grid-row: 2;
 			grid-column: var(--hero-line) / -1;
-			padding-block: var(--so-space-xl) var(--so-space-lg);
-			padding-inline-start: var(--so-space-xl);
+			padding-block: var(--so-space-lg);
+			padding-inline-start: var(--so-space-lg);
 		}
 		.hero__card:where(.hero--layout-curve:not(.hero--bare, .hero--carded) .hero__card) {
 			grid-row: 3;
 			grid-column: var(--hero-line) / -1;
-			padding-block-end: var(--so-space-xl);
-			padding-inline-start: var(--so-space-xl);
+			padding-block-end: var(--so-space-lg);
+			padding-inline-start: var(--so-space-lg);
 		}
 		.hero__card:where(.hero--layout-curve.hero--carded:not(.hero--bare) .hero__card) {
 			grid-row: 3;
 			grid-column: var(--hero-line) / -1;
-			margin-block-end: var(--so-space-xl);
+			margin-block-end: var(--so-space-lg);
 		}
 		:where(.hero--layout-curve) :global(.hero__media) {
 			object-position: 24% 40%;
@@ -1117,7 +1117,7 @@
 	.hero:where(.hero--layout-scene:not(.hero--bare)) {
 		--hero-tail: 0px;
 		position: relative;
-		padding-block-end: var(--so-space-xl);
+		padding-block-end: var(--so-space-lg);
 	}
 	.hero__figure:where(.hero--layout-scene .hero__figure) {
 		border-radius: 0;
@@ -1172,13 +1172,13 @@
 			position: relative;
 			z-index: 1;
 			grid-row: 2;
-			padding-block: var(--so-space-xl) var(--so-space-lg);
+			padding-block: var(--so-space-lg);
 		}
 		.hero__card:where(.hero--layout-scene:not(.hero--bare) .hero__card) {
 			position: relative;
 			z-index: 1;
 			grid-row: 3;
-			padding-block-end: var(--so-space-xl);
+			padding-block-end: var(--so-space-lg);
 		}
 	}
 

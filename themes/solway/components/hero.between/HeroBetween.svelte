@@ -104,7 +104,7 @@
 	.between__words {
 		display: grid;
 		justify-items: center;
-		gap: var(--so-space-sm);
+		gap: var(--so-space-md);
 		padding: var(--so-space-lg) var(--so-container-gutter) var(--so-space-xl);
 		text-align: center;
 	}
@@ -150,7 +150,7 @@
 	.between__actions {
 		display: grid;
 		justify-items: center;
-		gap: var(--so-space-2xs);
+		gap: var(--so-space-xs);
 		margin-block-start: var(--so-space-xs);
 	}
 	.between__note {
@@ -219,7 +219,7 @@
 	.between__lead:where(.between--pictured *) {
 		grid-area: lead;
 		justify-self: start;
-		margin-block-start: var(--so-space-2xs);
+		margin-block-start: var(--so-space-xs);
 		text-align: start;
 		text-wrap: pretty;
 	}

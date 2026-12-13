@@ -258,7 +258,7 @@
 	}
 	@media (max-width: 1023.98px) {
 		.intro__inner:where(.intro--layout-media-start.intro--pictured:not(.intro--carded) .intro__inner) {
-			padding-block-end: var(--so-space-xl);
+			padding-block-end: var(--so-space-lg);
 		}
 	}
 	/* The Copy part: the words, the picture and the card, a column on a phone and a tablet. */
@@ -369,7 +369,7 @@
 		display: flex;
 		flex-direction: column;
 		align-items: start;
-		gap: var(--so-space-sm);
+		gap: var(--so-space-md);
 		min-width: 0;
 	}
 	.intro__lead {
@@ -402,7 +402,7 @@
 	.intro__card {
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-sm);
+		gap: var(--so-space-xs);
 		min-width: 0;
 		margin-block-start: var(--so-space-xs);
 		padding: var(--so-space-card-inset, var(--so-space-lg));
@@ -434,9 +434,9 @@
 	.intro__fact {
 		display: flex;
 		align-items: start;
-		gap: var(--so-space-sm);
+		gap: var(--so-space-xs);
 		min-width: 0;
-		padding-block: var(--so-space-sm);
+		padding-block: var(--so-space-xs);
 		line-height: var(--so-text-small-line-height);
 		font-weight: var(--so-text-eyebrow-weight);
 	}
@@ -449,8 +449,7 @@
 	/* A fact under the sentence is a note: no card, no hairlines, several of them in a line that wraps. */
 	.intro__facts:where(.intro__facts--note) {
 		flex-flow: row wrap;
-		gap: var(--so-space-sm) var(--so-space-lg);
-		margin-block: var(--so-space-sm) var(--so-space-2xs);
+		gap: var(--so-space-xs) var(--so-space-lg);
 	}
 	/* Under centred words they are centred too, and the next step with them. */
 	.intro__facts:where(.intro--layout-centered .intro__facts--note) {
@@ -535,7 +534,7 @@
 		}
 		.intro__figure:where(.intro--layout-split .intro__figure) {
 			aspect-ratio: auto;
-			padding-block: var(--so-space-lg) var(--so-space-xl);
+			padding-block: var(--so-space-lg);
 			padding-inline: var(--so-container-gutter);
 			background: var(--intro-panel);
 		}
@@ -559,7 +558,7 @@
 
 	/* A title on its own (the page layouts, an imported page) keeps a compact band. */
 	.intro:where(.intro--title-only) {
-		--intro-pad: var(--so-space-xl);
+		--intro-pad: var(--so-space-lg);
 	}
 
 	@media (min-width: 768px) {
@@ -658,7 +657,7 @@
 		.intro__words:where(.intro--pictured .intro__words) {
 			grid-column: 1 / span var(--copy);
 			align-self: center;
-			padding-block: var(--so-space-2xl) var(--so-space-xl);
+			padding-block: var(--so-space-2xl) var(--so-space-lg);
 		}
 		/* With no card the words centre on the ground they stand on, which ends above the picture's foot. */
 		.intro__words:where(.intro--pictured:not(.intro--carded) .intro__words) {
@@ -671,8 +670,8 @@
 			width: 100%;
 			aspect-ratio: auto;
 			height: 0;
-			min-height: max(27rem, 100% - var(--so-space-xl));
-			margin-block: 0 var(--so-space-xl);
+			min-height: max(27rem, 100% - var(--so-space-lg));
+			margin-block: 0 var(--so-space-lg);
 			margin-inline: 0;
 			border-end-start-radius: var(--so-radius-lg);
 			border-end-end-radius: var(--so-radius-lg);
@@ -726,8 +725,8 @@
 			grid-column: calc(var(--beside) + 1) / -2;
 			width: auto;
 			min-height: 26rem;
-			margin-block: var(--so-space-xl) var(--so-space-lg);
-			margin-inline: var(--so-space-xl) 0;
+			margin-block: var(--so-space-lg);
+			margin-inline: var(--so-space-lg) 0;
 			border-radius: var(--so-radius-lg);
 		}
 		.intro__card:where(.intro--layout-split .intro__card) {
@@ -745,7 +744,7 @@
 			grid-column: 1 / -1;
 			align-items: center;
 			text-align: center;
-			padding-block-end: var(--so-space-xl);
+			padding-block-end: var(--so-space-lg);
 		}
 		.intro__words:where(.intro--layout-centered:not(.intro--carded, .intro--pictured) .intro__words) {
 			padding-block-end: 0;
@@ -811,7 +810,7 @@
 			grid-column: 1 / span var(--c7);
 		}
 		.intro__copy:where(.intro--layout-headline.intro--carded:not(.intro--pictured) .intro__copy) {
-			padding-block-end: calc(var(--intro-hang) + var(--so-space-xl));
+			padding-block-end: calc(var(--intro-hang) + var(--so-space-lg));
 		}
 		:where(.intro--layout-headline) .intro__content {
 			grid-template-rows: auto auto minmax(0, 1fr) auto;
@@ -828,10 +827,10 @@
 		.intro__figure:where(.intro--layout-headline .intro__figure) {
 			grid-row: 3 / -1;
 			grid-column: span var(--c8) / -1;
-			width: calc(100% + var(--intro-edge) - var(--so-space-xl));
-			min-height: max(24rem, 100% - var(--so-space-xl));
+			width: calc(100% + var(--intro-edge) - var(--so-space-lg));
+			min-height: max(24rem, 100% - var(--so-space-lg));
 			margin-block-start: var(--so-space-lg);
-			margin-inline: var(--so-space-xl) calc(-1 * var(--intro-edge));
+			margin-inline: var(--so-space-lg) calc(-1 * var(--intro-edge));
 			border-radius: 0;
 			border-start-start-radius: var(--so-radius-lg);
 			border-end-start-radius: var(--so-radius-lg);
@@ -879,7 +878,7 @@
 		.intro__card:where(.intro--plated .intro__card) {
 			grid-row: 1 / -1;
 			grid-column: 1 / span var(--c6);
-			margin-block-start: var(--so-space-3xl);
+			margin-block-start: var(--intro-pad);
 			margin-inline-start: 0;
 			gap: var(--so-space-md);
 		}
