@@ -36,8 +36,21 @@ export const BARROW_PATTERNS: Pattern[] = [
   ]),
 
   // Content.
+  pattern({ id: 'material-samples', name: 'Material samples', description: 'Three textures at close quarters beside the workroom photograph.', category: 'content', tags: ['details', 'swatches', 'materials', 'fabric'] }, (b) => [
+    b.place('content.media', {
+      eyebrow: 'In the workroom', heading: 'Three materials for autumn',
+      body: 'Follow the thread from the cuff of a sweater to the stitching on the belt.',
+      image: sampleImage('alder-story'),
+      points: [
+        { label: 'Twill', text: 'Cotton with a fine diagonal rib.', image: sampleImage('alder-twill') },
+        { label: 'Merino', text: 'Wool in a close knit.', image: sampleImage('alder-knit') },
+        { label: 'Leather', text: 'A single strip for the belt.', image: sampleImage('alder-leather') }
+      ],
+      linkLabel: 'Looking after each piece', link: pageLink('size-and-care')
+    }, { variant: { layout: 'media-end', width: 'edge', points: 'rows' } })
+  ]),
   pattern({ id: 'story-to-products', name: 'Story that leads to products', description: 'A short story beside a picture with a link to the shop, then a preview of the shop in whole rows, so the story ends at something to buy.', category: 'content', tags: ['story', 'editorial', 'shop the story', 'products'] }, (b) => [
-    b.place('content.media', { image: sampleImage('alder-fabric'), actionLabel: 'See the shop', actionLink: pageLink('shop'), linkLabel: '' }, { variant: { layout: 'media-end' } }),
+    b.place('content.media', { eyebrow: 'Made for work', image: sampleImage('alder-fabric'), phoneOrder: 'image', actionLabel: 'See the shop', actionLink: pageLink('shop'), linkLabel: '' }, { variant: { layout: 'media-end' } }),
     b.place('shop.product-grid', { heading: 'From the shop', linkLabel: 'Shop all', link: pageLink('shop'), pageSize: 4, fullRows: true }, muted)
   ]),
   pattern({ id: 'featured-product', name: 'Featured product', description: 'One product large, with its picture, price and a link to its page.', category: 'content', tags: ['product', 'feature', 'spotlight'] }, (b) => [b.place('shop.product-card', {}, { variant: { layout: 'featured' } })]),

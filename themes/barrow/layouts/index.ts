@@ -42,7 +42,12 @@ export const BARROW_LAYOUTS: PageLayout[] = [
   ]),
   pageLayout({ id: 'about', name: 'About', description: 'An introduction, the story beside a picture, and what you care about.', category: 'about', tags: ['about', 'story', 'who we are', 'brand'] }, (b) => [
     intro(b),
-    b.place('content.media', { eyebrow: 'Our story', image: sampleImage('alder-story'), actionLabel: '', linkLabel: '' }, { variant: { layout: 'media-end' } }),
+    b.place('content.media', {
+      eyebrow: 'Our story', heading: 'At the cutting table',
+      body: 'We start with a roll of cloth. Before we cut a run of shirts, we make one and wear it around the workroom.',
+      points: [], image: sampleImage('alder-story'), caption: 'Threads and cloth for the next run.',
+      linkLabel: 'See the collection', link: pageLink('shop')
+    }, { variant: { layout: 'media-end', width: 'edge' } }),
     b.place('features.grid', {}, muted)
   ]),
   pageLayout({ id: 'contact', name: 'Contact', description: 'An introduction, the ways to get in touch, and a contact form.', category: 'contact', tags: ['contact', 'get in touch', 'form', 'enquiry'] }, (b) => [
@@ -73,7 +78,7 @@ export const BARROW_LAYOUTS: PageLayout[] = [
     b.place('hero.split', { primaryLabel: 'Shop now', primaryLink: pageLink('shop'), secondaryLabel: '', secondaryLink: { type: 'none', target: '' }, image: sampleImage('alder-hero') }, { variant: { tone: 'inverse', layout: 'stage' }, overrides: { media: { base: { objectPosition: '50% 11%' } } } }),
     b.place('shop.product-grid', { heading: '', lead: '', linkLabel: '', source: 'manual', pageSize: 6, showBadge: true }, { variant: { layout: 'shelf' } }),
     b.place('shop.collection-grid', { heading: 'Departments', lead: '' }, { variant: { layout: 'board' } }),
-    b.place('content.media', { image: sampleImage('alder-fabric'), actionLabel: 'Shop now', actionLink: pageLink('shop'), linkLabel: 'About us', link: pageLink('about') }),
+    b.place('content.media', { eyebrow: 'Inside the weave', image: sampleImage('alder-fabric'), phoneOrder: 'image', actionLabel: 'Shop now', actionLink: pageLink('shop'), linkLabel: 'About us', link: pageLink('about') }),
     b.place('layout.section', {}, { variant: { spacing: 'compact', tone: 'muted' }, slots: { content: [b.place('block.signup', { endpoint: '', accessKey: '', headingLevel: 'h2' }, { variant: { tone: 'muted' }, overrides: { inner: { base: { paddingBlock: '0px', paddingInline: '0px' } } } })] } })
   ]),
   pageLayout({ id: 'shop-all', name: 'Shop: all products', description: 'The categories, then every product with sorting and filters.', category: 'other', tags: ['shop', 'catalogue', 'products', 'all products'] }, (b) => [

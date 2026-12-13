@@ -102,7 +102,7 @@ export const BARROW_EXAMPLES: AiExample[] = [
     keywords: ['about', 'story', 'brand', 'materials', 'craft', 'process', 'picture', 'image'],
     description: 'A short brand or material story beside a picture, ending at the products; the body says what it is made of, where and how, in plain words',
     variant: 'media-end',
-    props: { eyebrow: 'The materials', heading: 'Made from what lasts', body: ['Cotton and linen, chosen to wear well and wash well.'], points: [{ text: 'Where it is made' }, { text: 'What it is made of' }], image: NO_IMAGE, actionLabel: 'See the shop', actionLink: '/shop/', linkLabel: '' }
+    props: { eyebrow: 'The materials', heading: 'Two cloths for summer', body: ['We cut the same relaxed shirt in two cloths.'], points: [{ label: 'Cotton', text: 'Smooth, with a close weave.' }, { label: 'Linen', text: 'A little texture, with more room for air.' }], image: NO_IMAGE, actionLabel: 'See the shop', actionLink: '/shop/', linkLabel: '' }
   },
   {
     id: 'cta-contact-shop',

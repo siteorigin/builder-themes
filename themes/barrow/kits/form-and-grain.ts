@@ -51,14 +51,15 @@ const HELP = (b: ContentBuilder) =>
   b.place('content.media', {
     eyebrow: '',
     heading: 'See the pieces in a room',
-    body: ['Three rooms put together around our ten pieces, with what to choose first in each.'],
+    body: ['Start with the table, the bench or a lamp. Walk through three rooms and see what sits well beside each one.'],
+    phoneOrder: 'image',
     points: [],
     image: ROOM,
     actionLabel: 'See the rooms',
     actionLink: pageLink('rooms'),
     linkLabel: 'Materials and care',
     link: pageLink('materials-and-care')
-  }, { variant: { layout: 'media-end', tone: 'muted' } });
+  }, { variant: { layout: 'media-end', tone: 'muted', width: 'edge' } });
 
 /** Every piece in the shop as it stands on the floor, in centimetres, the tall half and the low half. */
 interface Standing { handle: string; title: string; picture: string; wide: number; size: string }
