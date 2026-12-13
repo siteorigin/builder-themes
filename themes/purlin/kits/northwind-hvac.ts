@@ -53,7 +53,7 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
   {
     id: 'northwind-hvac',
     name: 'Northwind Heating & Cooling',
-    description: 'A heating and cooling installer’s website: it leads with a new-system or repair route choice, then installation, repair and maintenance pages, a page for each system (heat pump, boiler, air conditioning, ventilation), service areas and an estimate request form.',
+    description: 'A heating and cooling installer’s website: it opens on a large thermostat, with new systems and repairs under it, then installation, repair and maintenance pages, a page for each system (heat pump, boiler, air conditioning, ventilation), service areas and an estimate request form.',
     siteTypes: ['business'],
     tags: ['hvac', 'heating', 'cooling', 'heat pump', 'boiler', 'air conditioning', 'ventilation', 'installer', 'maintenance', 'trades'],
     siteDescription: DESCRIPTION,

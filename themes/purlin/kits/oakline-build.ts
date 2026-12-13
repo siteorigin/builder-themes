@@ -32,7 +32,7 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
   {
     id: 'oakline-build',
     name: 'Oakline Build',
-    description: 'A builder’s or renovation contractor’s website: it opens on a wide project photo and a before-and-after pair, then services, a portfolio of example projects with before and after pictures, a step-by-step process and a project enquiry form.',
+    description: 'A builder’s or renovation contractor’s website: it opens on a house going from drawing to finished brick and a before-and-after pair, then services, a portfolio of example projects with before and after pictures, a step-by-step process and a project enquiry form.',
     siteTypes: ['business'],
     tags: ['builder', 'general contractor', 'renovation', 'home extension', 'loft conversion', 'kitchen renovation', 'bathroom renovation', 'portfolio', 'before and after'],
     siteDescription: DESCRIPTION,

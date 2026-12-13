@@ -63,7 +63,7 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
   {
     id: 'westside-workshop',
     name: 'Westside Workshop',
-    description: 'An independent garage’s or auto repair shop’s website: it leads with the address, hours and key drop, then a page for each service (servicing, brakes, tyres, faults), the workshop, location and hours, and a booking request form.',
+    description: 'An independent garage’s or auto repair shop’s website: it opens on a car from underneath with the jobs named around it, then the address and hours, a page for each service (servicing, brakes, tyres, faults), the workshop, location and hours, and a booking request form.',
     variation: 'forecourt',
     siteTypes: ['business'],
     tags: ['garage', 'auto repair', 'mechanic', 'car servicing', 'brakes', 'tyres', 'workshop', 'opening hours', 'booking request'],

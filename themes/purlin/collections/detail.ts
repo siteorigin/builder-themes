@@ -529,7 +529,7 @@ export const NOTE_LAYOUT = collectionLayout(
   {
     id: 'note',
     name: 'Note',
-    description: 'A short written note: a breadcrumb back to the notes, the category, title and summary on a soft band, the picture beside the date and the text, a call to ask about the work, and the previous and next notes.',
+    description: 'A short written note: a breadcrumb back to the notes, the category, title and summary on the sign’s color, the picture beside the date and the text, a call to ask about the work, and the previous and next notes.',
     tags: ['note', 'news', 'blog', 'seasonal', 'article'],
     target: 'entry',
     kind: 'editorial'

@@ -62,7 +62,7 @@ export const CIRCUIT_ELECTRICAL_KIT: SiteKit = siteKit(
   {
     id: 'circuit-electrical',
     name: 'Circuit & Co',
-    description: 'An electrician’s website for homes and businesses: it leads with a list of common jobs, then example projects, a services page each for homes and businesses, service areas and a quote request form.',
+    description: 'An electrician’s website for homes and businesses: it opens on hands fitting a socket, with four services under it, then example projects, a services page each for homes and businesses, service areas and a quote request form.',
     variation: 'workshop',
     siteTypes: ['business'],
     tags: ['electrician', 'electrical contractor', 'rewiring', 'lighting', 'consumer unit', 'residential', 'commercial', 'trades', 'quote form'],
