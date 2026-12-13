@@ -23,6 +23,7 @@
 import type { SiteKit } from '@catalogue/content';
 import { type ContentBuilder, collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { tok } from '@catalogue/dsl';
+import { footerLinks, notice, utilityPages } from './practical';
 
 /** A secondary section (process, team, what you receive): its head a step down, so the work stays the page's lead. */
 const SECONDARY_HEAD = { heading: { base: { textStyle: tok('text.subhead') } } };
@@ -289,6 +290,7 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
               { label: 'Or write directly', value: 'hello@example.com', link: EMAIL }
             ],
             actionNote: 'Maya or Tomas reads every brief and replies within three working days.',
+            privacyNotice: notice('We use your brief to discuss the project and reply.'),
             submitLabel: 'Send the brief',
             successMessage: 'Thank you. Your brief has reached us. Maya or Tomas will read it and reply within three working days, either with questions or with a suggested first call.',
             errorMessage: 'We could not confirm that your brief arrived. Try again in a moment, or email it to us.'
@@ -306,7 +308,9 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
             { question: 'We have no brief, only a feeling that something is off.', answer: 'That is a brief. Describe what is not working and who it is not working for, and we will start there.' }
           ]
         })
-      ])
+      ]),
+      ...utilityPages(EMAIL.target,
+        'We use your name, email, timing and outline to check availability and prepare for a first call. Please leave confidential client documents out of the form.')
     ],
     collections: [
       {
@@ -581,6 +585,7 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
     header: (b) => [b.place('shell.header', { siteName: '{siteName}', ctaLabel: 'Start a project', ctaLink: pageLink('start') })],
     footer: (b) => [
       b.place('shell.footer', {
+        legal: footerLinks(),
         siteName: '{siteName}',
         tagline: 'Brand strategy and identity for organisations with something to say.',
         contactHeading: 'Contact',

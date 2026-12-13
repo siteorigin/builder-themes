@@ -22,6 +22,7 @@
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { tok } from '@catalogue/dsl';
+import { footerLinks, notice, utilityPages } from './practical';
 
 /** A secondary section (process, team, what you receive): its head a step down, so the work stays the page's lead. */
 const SECONDARY_HEAD = { heading: { base: { textStyle: tok('text.subhead') } } };
@@ -299,6 +300,7 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
           directHeading: '',
           details: [],
           actionNote: 'I read every ticket myself, and reply within three working days.',
+          privacyNotice: notice('I use this ticket to check my diary and write back.'),
           submitLabel: 'Send the ticket',
           successMessage: 'Thank you. Your ticket is on my desk, and I will reply within three working days.',
           errorMessage: 'I could not confirm that your ticket arrived. Please try again, or email me.'
@@ -317,7 +319,9 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
             secondaryLabel: '',
             secondaryLink: NO_LINK
           }, { variant: { layout: 'letter' } })
-      ])
+      ]),
+      ...utilityPages(EMAIL.target,
+        'I use the job description, deadline and your contact details to check I can take on the work and send you a quote. Titles and rough sizes are plenty. You can keep the manuscript until we agree a schedule.', true)
     ],
     collections: [
       {
@@ -498,6 +502,7 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
     header: (b) => [b.place('shell.header', { siteName: '{siteName}', ctaLabel: 'Discuss a project', ctaLink: pageLink('contact') })],
     footer: (b) => [
       b.place('shell.footer', {
+        legal: footerLinks(),
         siteName: '{siteName}',
         tagline: 'Books, brands and screens, designed and finished at one desk.',
         contact: [{ label: 'Discuss a project', link: pageLink('contact') }, { label: 'hello@example.com', link: EMAIL }],

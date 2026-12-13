@@ -21,6 +21,7 @@
 import type { SiteKit } from '@catalogue/content';
 import { type ContentBuilder, collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { tok } from '@catalogue/dsl';
+import { footerLinks, notice, utilityPages } from './practical';
 
 const NO_LINK = { type: 'none', target: '' } as const;
 const EMAIL = { type: 'email', target: 'hello@example.com' } as const;
@@ -369,6 +370,7 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
                 { label: '', value: 'Email a link and tell us where to start watching.', link: NO_LINK }
               ],
               actionNote: 'Kofi reads every brief and replies within three working days.',
+              privacyNotice: notice('We use your brief to plan a first conversation about the film.'),
               submitLabel: 'Send the brief',
               successMessage: 'Thank you. Your brief has reached the studio, and Kofi will reply within three working days.',
               errorMessage: 'We could not confirm that the brief arrived. Try again in a moment, or email the same details.'
@@ -376,7 +378,9 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
             { variant: { layout: 'brief' }, overrides: { heading: { base: { textStyle: tok('text.display') } } } }
           )
         ]
-      )
+      ),
+      ...utilityPages(EMAIL.target,
+        'We read your outline, dates and intended audience to see who from the crew should join the first conversation. We use your contact details to arrange it. Please leave names and contact details for contributors out of the brief.')
     ],
     collections: [
       {
@@ -580,6 +584,7 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
     ],
     footer: (b) => [
       b.place('shell.footer', {
+        legal: footerLinks(),
         siteName: '{siteName}',
         tagline: 'Documentary, brand and commercial films, planned in the open.',
         linksHeading: 'Films',

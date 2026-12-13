@@ -19,6 +19,7 @@
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { tok } from '@catalogue/dsl';
+import { footerLinks, notice, utilityPages } from './practical';
 
 /** A secondary section (process, team, what you receive): its head a step down, so the work stays the page's lead. */
 const SECONDARY_HEAD = { heading: { base: { textStyle: tok('text.subhead') } } };
@@ -240,6 +241,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
           directHeading: 'Rather write?',
           details: [{ label: 'Email', value: 'hello@example.com', link: EMAIL }],
           actionNote: 'We reply within two working days with a few times for a call.',
+          privacyNotice: notice('We use these details to prepare for your call and arrange a time.'),
           submitLabel: 'Send my enquiry',
           successMessage: 'Thank you. We will reply within two working days with a few times for a call.',
           errorMessage: 'We could not confirm that your message arrived. Try again in a moment, or email us.'
@@ -265,9 +267,10 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
             { variant: { tone: 'muted' } }
           )
         ];
-      })
+      }),
+      ...utilityPages(EMAIL.target,
+        'Your name, business, website and outline help us prepare for the call. We use your email to arrange it and send the notes afterwards. Keep passwords and customer records out of your message.')
     ],
-
     collections: [
       {
         key: 'services',
@@ -654,12 +657,12 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
     ],
     footer: (b) => [
       b.place('shell.footer', {
+        legal: footerLinks(),
         siteName: '{siteName}',
         tagline: 'Search, paid media, email and measurement, on one plan, with one set of numbers.',
         contactHeading: 'Contact',
         contact: [{ label: 'Request a discovery call', link: pageLink('contact') }, { label: 'hello@example.com', link: EMAIL }],
         copyright: '© {year} {siteName}.',
-        legal: [],
         social: []
       })
     ]

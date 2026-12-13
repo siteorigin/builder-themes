@@ -25,6 +25,7 @@ import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { tok } from '@catalogue/dsl';
 import { toRichText } from '@shared/richtext';
+import { footerLinks, notice, utilityPages } from './practical';
 
 const CELEBRATIONS = '@collection:celebrations';
 const EMAIL = 'hello@example.com';
@@ -260,6 +261,7 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
           formName: 'quick-enquiry',
           endpoint: '',
           accessKey: '',
+          privacyNotice: notice('We use these details to check the diary and reply.'),
           submitLabel: 'Send my date',
           actionNote: 'We reply within three working days.',
           successMessage: 'Thank you. We have your details and will reply within three working days.',
@@ -442,12 +444,14 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
             { label: 'Studio', value: 'By appointment, Aldermere', link: { type: 'none', target: '' } }
           ],
           actionNote: 'We reply within three working days, and check your date when we do.',
+          privacyNotice: notice('We use your plans to check our availability and suggest a package.'),
           submitLabel: 'Send my enquiry',
           successMessage: 'Thank you. We have your enquiry and will reply within three working days.',
-          errorMessage: 'We could not confirm that your enquiry arrived. Please try again, or email us.',
-          privacyNotice: toRichText('We use what you send only to reply to your enquiry.')
+          errorMessage: 'We could not confirm that your enquiry arrived. Please try again, or email us.'
         }, { variant: { layout: 'invitation', tone: 'inverse' } })
-      ])
+      ]),
+      ...utilityPages(EMAIL,
+        'We use your names, email and any dates or places you suggest to check the diary and reply. If you include guest numbers or a budget, we use them to suggest a package. There’s no need to share a guest list.')
     ],
     collections: [
       {
@@ -594,6 +598,7 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
     ],
     footer: (b) => [
       b.place('shell.footer', {
+        legal: footerLinks(),
         siteName: '{siteName}',
         tagline: 'Wedding planning and design for suppers, town halls and headlands.',
         copyright: '© {year} {siteName}.',
