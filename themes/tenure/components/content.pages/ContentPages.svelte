@@ -229,7 +229,7 @@
 	.page-list__lead:where(:first-child) {
 		margin-block-start: 0;
 	}
-	:global(:root:not(.so-js)) .page-list__filter {
+	:global(:where(:root:not(.so-js))) .page-list__filter {
 		display: none;
 	}
 	.page-list__select {
@@ -242,7 +242,7 @@
 		background: var(--so-color-background);
 		color: var(--so-color-text);
 		font-family: var(--so-text-body-family);
-		font-size: max(1rem, var(--so-text-small-size));
+		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 	}
 	/* The filter's select draws its own small chevron, inset from the end edge, as the enquiry form's does. */

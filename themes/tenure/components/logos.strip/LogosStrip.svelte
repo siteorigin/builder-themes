@@ -221,9 +221,15 @@
 		outline: 2px solid var(--so-surface-ink, var(--logos-mark));
 		outline-offset: var(--so-space-2xs);
 	}
-	:where(.logos__item) :global(a.logos__link:where(:hover, :focus-visible)) {
+	:where(.logos__item) :global(a.logos__link:where(:focus-visible)) {
 		text-decoration: underline;
 		text-underline-offset: 0.18em;
+	}
+	@media (hover: hover) {
+		:where(.logos__item) :global(a.logos__link:where(:hover)) {
+			text-decoration: underline;
+			text-underline-offset: 0.18em;
+		}
 	}
 
 	/* Keep a long name within one screen even when several entries share a scrolling line. */
