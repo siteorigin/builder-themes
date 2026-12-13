@@ -4,9 +4,9 @@
  * and more of the work. Every section reads the entry it is shown for through `{ $entry: field }`, so a new entry only
  * needs its words and pictures.
  *
- * A project's, a room's and a service's pictures run as a sequence of plates and pairs; a photographer's session is told
- * frame by frame; an artwork hangs at its true size on a wall, then is shown whole, because cropping a painting changes it. All read the same custom fields: `pictures` (the
- * pictures and their captions) and `facts` (rows of a label and a value).
+ * Projects, rooms and services use plates and pairs. A photographer tells a session frame by frame. Each reads
+ * `pictures` with their captions. An artwork hangs on the wall and opens for inspection from the same featured
+ * picture. Its `details` point to places on the print or carry pictures from the studio.
  */
 import { tok } from '@catalogue/dsl';
 import { collectionLayout, pageLink, sampleImage } from '@catalogue/content-dsl';
@@ -168,11 +168,23 @@ function artwork(b: ContentBuilder): string[] {
     { name: 'On the wall' }
   );
   const close = b.place(
-    'media.gallery',
-    { eyebrow: '', heading: '', lead: '', images: { $entry: 'field.pictures' } },
-    { variant: { layout: 'sequence', fit: 'contain' }, name: 'Close to', overrides: { root: { base: { background: tok('color.surface'), paddingBlockStart: '0px', paddingBlockEnd: tok('space.3xl') } } } }
+    'media.detail',
+    {
+      eyebrow: '',
+      heading: '',
+      headingLevel: 'h1',
+      lead: '',
+      image: { $entry: 'featuredImage' },
+      caption: { $entry: 'title' },
+      details: { $entry: 'field.details' },
+      listLabel: 'Details of the work'
+    },
+    {
+      name: 'Up close',
+      variant: { layout: 'side' },
+      overrides: { root: { base: { background: tok('color.surface'), paddingBlockStart: '0px', paddingBlockEnd: tok('space.3xl') } } }
+    }
   );
-  (b.nodes[close] as { when?: unknown }).when = { $entry: 'field.pictures' };
   const note = b.place('content.text', { eyebrow: '', heading: { $entry: 'excerpt' }, body: { $entry: 'body' } }, { name: 'Note', variant: { layout: 'default' }, overrides: { container: { base: { 'var:headingShare': 6 } } } });
   (b.nodes[note] as { when?: unknown }).when = { $entry: 'body' };
   return [wall, close, note, ...more(b, WORK.more)];
@@ -269,7 +281,7 @@ export const ARTWORK_LAYOUT = collectionLayout(
   {
     id: 'artwork',
     name: 'Artwork',
-    description: 'The work on a wall at its true size, over a table of a known width, with its name and label; then the work as large as the screen allows, its note, the previous and next works, and more.',
+    description: 'Hang a work above a table for scale, then show it whole with details to explore, a studio note and links to neighbouring works.',
     tags: ['artwork', 'artist', 'illustration', 'painting', 'print', 'series', 'work'],
     target: 'entry',
     kind: 'structured'

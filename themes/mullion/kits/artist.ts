@@ -7,7 +7,7 @@
 import type { SiteKit } from '@catalogue/content';
 import { tok } from '@catalogue/dsl';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { NO_LINK, type NavLink, shellFor, PICTURES, choices, facts, shots, statusValue } from './common';
+import { NO_LINK, type NavLink, shellFor, choices, facts, statusValue } from './common';
 
 const DESCRIPTION = '{siteName} is an illustrator and printmaker making layered gouache and linocut work about shorelines, gardens and weather.';
 
@@ -29,7 +29,22 @@ const ARTWORK_FIELDS = {
   },
   width: { type: 'number' as const, label: 'Width (cm)', default: 0, min: 0, max: 1000 },
   height: { type: 'number' as const, label: 'Height (cm)', default: 0, min: 0, max: 1000 },
-  pictures: PICTURES,
+  details: {
+    type: 'list' as const,
+    label: 'Details of the work',
+    itemLabel: 'Detail',
+    titleField: 'title',
+    max: 6,
+    fields: {
+      title: text('Title'),
+      note: { ...text('Observation'), multiline: true },
+      x: { type: 'number' as const, label: 'Across (%)', default: 50, min: 0, max: 100 },
+      y: { type: 'number' as const, label: 'Down (%)', default: 50, min: 0, max: 100 },
+      zoom: { type: 'number' as const, label: 'Magnification', default: 2, min: 1, max: 6 },
+      image: { type: 'image' as const, label: 'Separate picture', default: { assetId: null, alt: '' } }
+    },
+    default: []
+  },
   facts: {
     type: 'list' as const,
     label: 'Medium and other details',
@@ -39,6 +54,11 @@ const ARTWORK_FIELDS = {
     default: []
   }
 };
+
+// A detail takes its centre from the featured picture, or brings a photograph from the studio.
+const detail = (id: string, title: string, note: string, x: number, y: number, zoom: number, picture?: string) => ({
+  id, title, note, x, y, zoom, image: picture ? sampleImage(picture) : { assetId: null, alt: '' }
+});
 
 const NAV: NavLink[] = [['Work', collectionLink('work')], ['Commissions', pageLink('commissions')], ['About', pageLink('about')], ['Contact', pageLink('contact')]];
 const SHELL = shellFor({ nav: NAV, action: 'Ask about a commission', actionLink: pageLink('contact'), tagline: 'Illustration and printmaking', prompt: 'Looking for something made for you? Tell me what you have in mind.', email: 'studio@rowanvale.example' });
@@ -283,7 +303,10 @@ export const ARTIST_KIT: SiteKit = siteKit(
               width: 42,
               height: 40,
               facts: facts([['Medium', 'Gouache and linocut on paper']]),
-              pictures: shots([['ac-tide-1', 'Wading Birds, Low Tide, 2026.']])
+              details: [
+                detail('rings', 'The first bird', 'I cut the rings around the legs last, just enough to break the straight line of the water.', 21, 70, 3),
+                detail('reflection', 'Two marks', 'One long stroke for the back, a shorter one for the breast. Its reflection took more work.', 74, 55, 4)
+              ]
             },
             body: 'The first of the Tide Lines series: a stretch of shore drawn as flat bands, with the birds the only things that move.'
           },
@@ -300,7 +323,10 @@ export const ARTIST_KIT: SiteKit = siteKit(
               width: 28,
               height: 60,
               facts: facts([['Medium', 'Gouache and linocut on paper']]),
-              pictures: shots([['ac-tide-2', 'Strata, 2026.']])
+              details: [
+                detail('ledge', 'A ledge', 'Two cuts in the same line leave a bright strip of rock between them.', 44, 42, 2),
+                detail('birds', 'Above the cliff', 'I left the shapes of the gulls uninked and painted the shadows under their wings by hand.', 70, 16, 2)
+              ]
             },
             body: 'A tall, narrow piece, made to hang in a hall or beside a door. Ask about it, or about a commission in the same vein.'
           },
@@ -317,7 +343,10 @@ export const ARTIST_KIT: SiteKit = siteKit(
               width: 90,
               height: 30,
               facts: facts([['Medium', 'Gouache and linocut on paper']]),
-              pictures: shots([['ac-tide-3', 'Long Shore, 2026.']])
+              details: [
+                detail('water', 'The breaking wave', 'The dark edge comes from the block. A dry brush breaks up the white along its crest.', 73, 61, 2),
+                detail('coast', 'Beyond the headland', 'Each stretch of coast takes a little less blue as it recedes.', 23, 32, 2)
+              ]
             },
             body: 'The widest piece in the series, made to run along a wall above a sofa or a table.'
           },
@@ -334,7 +363,10 @@ export const ARTIST_KIT: SiteKit = siteKit(
               width: 40,
               height: 42,
               facts: facts([['Medium', 'Gouache and linocut on paper']]),
-              pictures: shots([['ac-garden-1', 'Night Garden I, 2026.']])
+              details: [
+                detail('leaf', 'One leaf', 'I turned the block as I cut so that the fine lines followed the veins of the leaf.', 33, 35, 2),
+                detail('moon', 'The moon', 'One flat pale circle would have looked like a hole. I dabbed a little blue back in.', 81, 16, 3)
+              ]
             },
             body: 'One of the Night Garden pieces: the same plants as the day garden, seen once the colour has gone.'
           },
@@ -351,7 +383,10 @@ export const ARTIST_KIT: SiteKit = siteKit(
               width: 35,
               height: 35,
               facts: facts([['Medium', 'Gouache and linocut on paper']]),
-              pictures: shots([['ac-garden-2', 'Lantern Moths, 2026.']])
+              details: [
+                detail('wings', 'Eye spots', 'A dark ring around a fleck of ochre. I changed the pattern a little from moth to moth.', 25, 61, 3),
+                detail('lamp', 'The lamp', 'A thin wash of yellow runs beyond the glass and onto the leaves.', 58, 44, 3)
+              ]
             },
             body: 'A square piece with the lantern at the centre and every other shape arranged around its light.'
           },
@@ -368,7 +403,10 @@ export const ARTIST_KIT: SiteKit = siteKit(
               width: 40,
               height: 40,
               facts: facts([['Medium', 'Gouache and linocut on paper']]),
-              pictures: shots([['ac-garden-3', 'The Greenhouse at Night, 2025.']])
+              details: [
+                detail('glass', 'Through the glass', 'The stems cross the panes. I painted the thin bars of the greenhouse over them last.', 65, 59, 3),
+                detail('path', 'Out into the garden', 'A few pale stones lead the eye back from the door through the dark grass.', 45, 86, 3)
+              ]
             },
             body: 'The most detailed of the series. The plants inside were carved on a separate block so the glass could be painted over them.'
           },
@@ -385,7 +423,10 @@ export const ARTIST_KIT: SiteKit = siteKit(
               width: 25,
               height: 25,
               facts: facts([['Medium', 'Gouache and linocut on paper']]),
-              pictures: shots([['ac-weather-1', 'Small Cloud, Field, 2025.'], ['ac-cloud-block', 'The block it was printed from, the other way round, as blocks are.']])
+              details: [
+                detail('tree', 'Under the tree', 'The whole crown sits on a few forks. They were the last cuts I made.', 70, 64, 3),
+                detail('block', 'The block', 'On the bench the tree stands to the left. It moves to the right when I lift the paper.', 50, 50, 2, 'ac-cloud-block')
+              ]
             },
             body: 'The smallest piece, and the quietest: a study in leaving most of the paper alone.'
           },
@@ -402,7 +443,10 @@ export const ARTIST_KIT: SiteKit = siteKit(
               width: 29,
               height: 40,
               facts: facts([['Medium', 'Gouache and linocut on paper']]),
-              pictures: shots([['ac-weather-2', 'Wind in the Grass, 2025.'], ['ac-stones', 'The first drawing. Four stones and a boot.']])
+              details: [
+                detail('heads', 'Seed heads', 'I drew each stem in one sweep and then worked back up the head, a short white stroke at a time.', 29, 44, 2),
+                detail('drawing', 'The first drawing', 'It took four stones and the toe of a boot to keep the paper down.', 50, 50, 2, 'ac-stones')
+              ]
             },
             body: 'A piece about direction: every line in the picture leans the same way, and so does the eye.'
           }
