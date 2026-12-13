@@ -1,8 +1,8 @@
 /**
  * Barrow's sample pictures: original, fictional, AI-generated photographs in the public domain (NOTICE.md), shown by its
- * site kits, layouts and patterns through `sampleImage('<id>')` and a kit's shop samples through `@media:<id>`. Four
- * fictional shops, four sets: Alder Thread (clothing), Form & Grain (homeware), Kindred Form (skin and body care) and
- * Ember Parcel Coffee (coffee). Products are 4:5 on a plain ground, their packaging without words; the rest are 3:2 or square.
+ * site kits, layouts and patterns through `sampleImage('<id>')` and a kit's shop samples through `@media:<id>`. Five
+ * shops supply the pictures. Alder Thread, Form & Grain and Kindred Form cover clothes, homeware and skin care.
+ * Ember Parcel Coffee and Relay Sound add a roastery and a listening shop. Products use a plain ground and a 4:5 frame.
  * The showcase takes them in this order, one to each empty picture, so wide scenes come where its wide frames are and
  * the product pictures where its tiles are.
  * The build makes each into `media/<id>.webp`.
@@ -152,4 +152,19 @@ export const BARROW_MEDIA: PackMediaSource[] = [
   photo("kindred-amount-oil", "kindred-amount-oil.png", "A round pool of golden body oil, cut out", "A round pool of golden body oil"),
   photo("kindred-amount-balm", "kindred-amount-balm.png", "A curl of pale yellow hand balm, cut out", "A curl of pale yellow hand balm"),
   photo("kindred-amount-lip", "kindred-amount-lip.png", "A smear of pale lip balm, cut out", "A smear of pale lip balm"),
+
+  // Relay Sound. Powder blue across the range, with the listening counter and the pieces in use.
+  photo("relay-monitor", "relay-monitor.jpg", "Monitor headphones", "Powder-blue over-ear headphones with brushed aluminium cups and dark navy cushions"),
+  photo("relay-light", "relay-light.jpg", "Light headphones", "A slim steel headband with round orange foam pads and black ear cups"),
+  photo("relay-buds", "relay-buds.jpg", "Pocket earbuds", "Two small navy wireless earbuds in front of an open blue charging case"),
+  photo("relay-deck", "relay-deck.jpg", "Pocket tape player", "A silver cassette player with a tape behind a clear window and an orange play key"),
+  photo("relay-radio", "relay-radio.jpg", "Table radio", "An orange radio with a round speaker grille, a black tuning dial and a folding aerial"),
+  photo("relay-speaker", "relay-speaker.jpg", "Shelf speaker", "A compact blue speaker wrapped in navy cloth, with a silver volume dial on top"),
+  photo("relay-pads", "relay-pads.jpg", "Monitor cushions", "A pair of oval replacement ear cushions in dark navy velour"),
+  photo("relay-cable", "relay-cable.jpg", "Stereo lead", "A coiled orange braided cable with straight silver stereo plugs at both ends"),
+  photo("relay-case", "relay-case.jpg", "Travel case", "A zipped navy headphone case with an orange pull tab"),
+  photo("relay-commute", "relay-commute.jpg", "The morning train", "A woman wearing powder-blue over-ear headphones with an orange cable looks through a train window"),
+  photo("relay-counter", "relay-counter.jpg", "The listening counter", "A cassette player, orange radio and blue headphones set out together on a steel counter in a record shop"),
+  photo("relay-jack", "relay-jack.jpg", "Matching the plug", "The two black rings on a stereo plug beside the headphone socket of a silver tape player"),
+  photo("relay-radio-room", "relay-radio-room.jpg", "Kitchen radio", "An orange radio in a patch of morning sun beside a cup of coffee on a kitchen counter"),
 ];
