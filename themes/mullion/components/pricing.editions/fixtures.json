@@ -1,0 +1,1458 @@
+{
+	"prints": {
+		"props": {
+			"eyebrow": "Available by enquiry",
+			"heading": "From the print drawer",
+			"lead": "",
+			"editions": [
+				{
+					"id": "edition-1",
+					"title": "Small Cloud, Field",
+					"width": 22,
+					"height": 22,
+					"image": {
+						"assetId": "@media:ac-weather-1",
+						"alt": "A warm sky above a single tree and a small cloud."
+					},
+					"detail": "Gouache and linocut on paper",
+					"price": "£85",
+					"actionLabel": "Ask about Small Cloud",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/print/1"
+					}
+				},
+				{
+					"id": "edition-2",
+					"title": "Wading Birds, Low Tide",
+					"width": 42,
+					"height": 40,
+					"image": {
+						"assetId": "@media:ac-tide-1",
+						"alt": "Wading birds on pale bands of sand."
+					},
+					"detail": "On cotton paper with a deckle edge",
+					"price": "£160",
+					"actionLabel": "Ask about Wading Birds",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/print/2"
+					}
+				},
+				{
+					"id": "edition-3",
+					"title": "Strata",
+					"width": 30,
+					"height": 65,
+					"image": {
+						"assetId": "@media:ac-tide-2",
+						"alt": "Gulls above a cliff made of bands of rock."
+					},
+					"detail": "In a private collection",
+					"price": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none"
+					}
+				}
+			],
+			"note": "Please include the title in your message."
+		}
+	},
+	"paper": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"preview": "paper",
+			"editions": [
+				{
+					"id": "edition-1",
+					"title": "A5",
+					"width": 14.8,
+					"height": 21,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"detail": "For a shelf or a small frame.",
+					"price": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none"
+					}
+				},
+				{
+					"id": "edition-2",
+					"title": "A4",
+					"width": 21,
+					"height": 29.7,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"detail": "A pair fits above a desk.",
+					"price": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none"
+					}
+				},
+				{
+					"id": "edition-3",
+					"title": "A3",
+					"width": 29.7,
+					"height": 42,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"detail": "A larger print for the wall.",
+					"price": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none"
+					}
+				}
+			],
+			"paperColor": {
+				"token": "color.background"
+			}
+		}
+	},
+	"inches": {
+		"props": {
+			"preview": "paper",
+			"unit": "in",
+			"editions": [
+				{
+					"id": "edition-1",
+					"title": "Postcard",
+					"width": 6,
+					"height": 4,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"detail": "",
+					"price": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none"
+					}
+				},
+				{
+					"id": "edition-2",
+					"title": "Portrait",
+					"width": 8,
+					"height": 10,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"detail": "",
+					"price": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none"
+					}
+				},
+				{
+					"id": "edition-3",
+					"title": "Landscape",
+					"width": 16,
+					"height": 12,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"detail": "",
+					"price": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none"
+					}
+				},
+				{
+					"id": "edition-4",
+					"title": "Panorama",
+					"width": 30,
+					"height": 10,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"detail": "",
+					"price": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none"
+					}
+				}
+			]
+		}
+	},
+	"metric": {
+		"variants": {
+			"layout": "rows"
+		},
+		"props": {
+			"preview": "paper",
+			"unit": "mm",
+			"editions": [
+				{
+					"id": "edition-1",
+					"title": "A5",
+					"width": 148,
+					"height": 210,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"detail": "",
+					"price": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none"
+					}
+				},
+				{
+					"id": "edition-2",
+					"title": "A4",
+					"width": 210,
+					"height": 297,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"detail": "",
+					"price": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none"
+					}
+				},
+				{
+					"id": "edition-3",
+					"title": "A3",
+					"width": 297,
+					"height": 420,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"detail": "",
+					"price": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none"
+					}
+				}
+			]
+		}
+	},
+	"wide-margin": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "Available by enquiry",
+			"heading": "From the print drawer",
+			"lead": "",
+			"editions": [
+				{
+					"id": "edition-1",
+					"title": "Small Cloud, Field",
+					"width": 22,
+					"height": 22,
+					"image": {
+						"assetId": "@media:ac-weather-1",
+						"alt": "A warm sky above a single tree and a small cloud."
+					},
+					"detail": "Gouache and linocut on paper",
+					"price": "£85",
+					"actionLabel": "Ask about Small Cloud",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/print/1"
+					}
+				},
+				{
+					"id": "edition-2",
+					"title": "Wading Birds, Low Tide",
+					"width": 42,
+					"height": 40,
+					"image": {
+						"assetId": "@media:ac-tide-1",
+						"alt": "Wading birds on pale bands of sand."
+					},
+					"detail": "On cotton paper with a deckle edge",
+					"price": "£160",
+					"actionLabel": "Ask about Wading Birds",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/print/2"
+					}
+				},
+				{
+					"id": "edition-3",
+					"title": "Strata",
+					"width": 30,
+					"height": 65,
+					"image": {
+						"assetId": "@media:ac-tide-2",
+						"alt": "Gulls above a cliff made of bands of rock."
+					},
+					"detail": "In a private collection",
+					"price": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none"
+					}
+				}
+			],
+			"note": "Please include the title in your message.",
+			"margin": "wide",
+			"paperColor": {
+				"token": "color.surface-alt"
+			}
+		}
+	},
+	"rows": {
+		"variants": {
+			"layout": "rows",
+			"tone": "muted"
+		},
+		"props": {
+			"eyebrow": "Available by enquiry",
+			"heading": "From the print drawer",
+			"lead": "",
+			"editions": [
+				{
+					"id": "edition-1",
+					"title": "Small Cloud, Field",
+					"width": 22,
+					"height": 22,
+					"image": {
+						"assetId": "@media:ac-weather-1",
+						"alt": "A warm sky above a single tree and a small cloud."
+					},
+					"detail": "Gouache and linocut on paper",
+					"price": "£85",
+					"actionLabel": "Ask about Small Cloud",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/print/1"
+					}
+				},
+				{
+					"id": "edition-2",
+					"title": "Wading Birds, Low Tide",
+					"width": 42,
+					"height": 40,
+					"image": {
+						"assetId": "@media:ac-tide-1",
+						"alt": "Wading birds on pale bands of sand."
+					},
+					"detail": "On cotton paper with a deckle edge",
+					"price": "£160",
+					"actionLabel": "Ask about Wading Birds",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/print/2"
+					}
+				},
+				{
+					"id": "edition-3",
+					"title": "Strata",
+					"width": 30,
+					"height": 65,
+					"image": {
+						"assetId": "@media:ac-tide-2",
+						"alt": "Gulls above a cliff made of bands of rock."
+					},
+					"detail": "In a private collection",
+					"price": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none"
+					}
+				}
+			],
+			"note": "Please include the title in your message.",
+			"margin": "none"
+		}
+	},
+	"unmeasured": {
+		"props": {
+			"eyebrow": "Available by enquiry",
+			"heading": "From the print drawer",
+			"lead": "",
+			"editions": [
+				{
+					"id": "edition-1",
+					"title": "Small Cloud, Field",
+					"width": 0,
+					"height": 0,
+					"image": {
+						"assetId": "@media:ac-weather-1",
+						"alt": "A warm sky above a single tree and a small cloud."
+					},
+					"detail": "Gouache and linocut on paper",
+					"price": "£85",
+					"actionLabel": "Ask about Small Cloud",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/print/1"
+					}
+				},
+				{
+					"id": "edition-2",
+					"title": "Wading Birds, Low Tide",
+					"width": 0,
+					"height": 0,
+					"image": {
+						"assetId": "@media:ac-tide-1",
+						"alt": "Wading birds on pale bands of sand."
+					},
+					"detail": "On cotton paper with a deckle edge",
+					"price": "£160",
+					"actionLabel": "Ask about Wading Birds",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/print/2"
+					}
+				},
+				{
+					"id": "edition-3",
+					"title": "Strata",
+					"width": 0,
+					"height": 0,
+					"image": {
+						"assetId": "@media:ac-tide-2",
+						"alt": "Gulls above a cliff made of bands of rock."
+					},
+					"detail": "In a private collection",
+					"price": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none"
+					}
+				}
+			],
+			"note": "Please include the title in your message."
+		}
+	},
+	"height-only": {
+		"props": {
+			"eyebrow": "Available by enquiry",
+			"heading": "From the print drawer",
+			"lead": "",
+			"editions": [
+				{
+					"id": "edition-2",
+					"title": "Wading Birds, Low Tide",
+					"width": 42,
+					"height": 40,
+					"image": {
+						"assetId": "@media:ac-tide-1",
+						"alt": "Wading birds on pale bands of sand."
+					},
+					"detail": "On cotton paper with a deckle edge",
+					"price": "£160",
+					"actionLabel": "Ask about Wading Birds",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/print/2"
+					}
+				},
+				{
+					"id": "edition-1",
+					"title": "A5",
+					"width": 0,
+					"height": 21,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"detail": "For a shelf or a small frame.",
+					"price": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none"
+					}
+				}
+			],
+			"note": "Please include the title in your message."
+		}
+	},
+	"no-pictures": {
+		"props": {
+			"eyebrow": "Available by enquiry",
+			"heading": "From the print drawer",
+			"lead": "",
+			"editions": [
+				{
+					"id": "edition-1",
+					"title": "Small Cloud, Field",
+					"width": 22,
+					"height": 22,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"detail": "Gouache and linocut on paper",
+					"price": "£85",
+					"actionLabel": "Ask about Small Cloud",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/print/1"
+					}
+				},
+				{
+					"id": "edition-2",
+					"title": "Wading Birds, Low Tide",
+					"width": 42,
+					"height": 40,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"detail": "On cotton paper with a deckle edge",
+					"price": "£160",
+					"actionLabel": "Ask about Wading Birds",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/print/2"
+					}
+				},
+				{
+					"id": "edition-3",
+					"title": "Strata",
+					"width": 30,
+					"height": 65,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"detail": "In a private collection",
+					"price": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none"
+					}
+				}
+			],
+			"note": "Please include the title in your message."
+		}
+	},
+	"text-only": {
+		"props": {
+			"eyebrow": "Available by enquiry",
+			"heading": "From the print drawer",
+			"lead": "",
+			"editions": [
+				{
+					"id": "edition-1",
+					"title": "Small Cloud, Field",
+					"width": 22,
+					"height": 22,
+					"image": {
+						"assetId": "@media:ac-weather-1",
+						"alt": "A warm sky above a single tree and a small cloud."
+					},
+					"detail": "Gouache and linocut on paper",
+					"price": "£85",
+					"actionLabel": "Ask about Small Cloud",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/print/1"
+					}
+				},
+				{
+					"id": "edition-2",
+					"title": "Wading Birds, Low Tide",
+					"width": 42,
+					"height": 40,
+					"image": {
+						"assetId": "@media:ac-tide-1",
+						"alt": "Wading birds on pale bands of sand."
+					},
+					"detail": "On cotton paper with a deckle edge",
+					"price": "£160",
+					"actionLabel": "Ask about Wading Birds",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/print/2"
+					}
+				},
+				{
+					"id": "edition-3",
+					"title": "Strata",
+					"width": 30,
+					"height": 65,
+					"image": {
+						"assetId": "@media:ac-tide-2",
+						"alt": "Gulls above a cliff made of bands of rock."
+					},
+					"detail": "In a private collection",
+					"price": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none"
+					}
+				}
+			],
+			"note": "Please include the title in your message.",
+			"preview": "none"
+		}
+	},
+	"single": {
+		"props": {
+			"eyebrow": "Available by enquiry",
+			"heading": "From the print drawer",
+			"lead": "",
+			"editions": [
+				{
+					"id": "edition-1",
+					"title": "Small Cloud, Field",
+					"width": 22,
+					"height": 22,
+					"image": {
+						"assetId": "@media:ac-weather-1",
+						"alt": "A warm sky above a single tree and a small cloud."
+					},
+					"detail": "Gouache and linocut on paper",
+					"price": "£85",
+					"actionLabel": "Ask about Small Cloud",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/print/1"
+					}
+				}
+			],
+			"note": "Please include the title in your message."
+		}
+	},
+	"just-the-sizes": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"editions": [
+				{
+					"id": "edition-1",
+					"title": "",
+					"width": 25,
+					"height": 40,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"detail": "",
+					"price": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none"
+					}
+				},
+				{
+					"id": "edition-2",
+					"title": "",
+					"width": 40,
+					"height": 30,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"detail": "",
+					"price": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none"
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"editions": [],
+			"note": ""
+		}
+	},
+	"no-order": {
+		"props": {
+			"heading": "New work",
+			"lead": "",
+			"editions": [
+				{
+					"id": "edition-1",
+					"title": "Small Cloud, Field",
+					"width": 22,
+					"height": 22,
+					"image": {
+						"assetId": "@media:ac-weather-1",
+						"alt": "A warm sky above a single tree and a small cloud."
+					},
+					"detail": "Gouache and linocut on paper",
+					"price": "£85",
+					"actionLabel": "Ask about Small Cloud",
+					"actionLink": {
+						"type": "none"
+					}
+				},
+				{
+					"id": "edition-2",
+					"title": "Wading Birds, Low Tide",
+					"width": 42,
+					"height": 40,
+					"image": {
+						"assetId": "@media:ac-tide-1",
+						"alt": "Wading birds on pale bands of sand."
+					},
+					"detail": "On cotton paper with a deckle edge",
+					"price": "£160",
+					"actionLabel": "Ask about Wading Birds",
+					"actionLink": {
+						"type": "none"
+					}
+				},
+				{
+					"id": "edition-3",
+					"title": "Strata",
+					"width": 30,
+					"height": 65,
+					"image": {
+						"assetId": "@media:ac-tide-2",
+						"alt": "Gulls above a cliff made of bands of rock."
+					},
+					"detail": "In a private collection",
+					"price": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none"
+					}
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "Available by enquiry",
+			"heading": "From the print drawer",
+			"lead": "",
+			"editions": [
+				{
+					"id": "edition-1",
+					"title": "A square of sky through the window of the north room, in the middle of the afternoon",
+					"width": 22,
+					"height": 22,
+					"image": {
+						"assetId": "@media:ac-weather-1",
+						"alt": "A warm sky above a single tree and a small cloud."
+					},
+					"detail": "A linocut on handmade paper finished with a transparent wash of grey gouache. The print sits on the paper with a little extra space below the plate.",
+					"price": "Enquire about overseas delivery",
+					"actionLabel": "Ask about the weather prints",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/print/1"
+					}
+				},
+				{
+					"id": "edition-2",
+					"title": "ShorelineAtFirstLightBeforeTheLastOfTheCloudsLifted",
+					"width": 42,
+					"height": 40,
+					"image": {
+						"assetId": "@media:ac-tide-1",
+						"alt": "Wading birds on pale bands of sand."
+					},
+					"detail": "On cotton paper with a deckle edge",
+					"price": "£160",
+					"actionLabel": "Ask about Wading Birds",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/print/2"
+					}
+				},
+				{
+					"id": "edition-3",
+					"title": "Strata",
+					"width": 30,
+					"height": 65,
+					"image": {
+						"assetId": "@media:ac-tide-2",
+						"alt": "Gulls above a cliff made of bands of rock."
+					},
+					"detail": "In a private collection",
+					"price": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none"
+					}
+				}
+			],
+			"note": "Please include the title in your message."
+		}
+	},
+	"five": {
+		"props": {
+			"eyebrow": "Available by enquiry",
+			"heading": "From the print drawer",
+			"lead": "",
+			"editions": [
+				{
+					"id": "edition-1",
+					"title": "Small Cloud, Field",
+					"width": 22,
+					"height": 22,
+					"image": {
+						"assetId": "@media:ac-weather-1",
+						"alt": "A warm sky above a single tree and a small cloud."
+					},
+					"detail": "Gouache and linocut on paper",
+					"price": "£85",
+					"actionLabel": "Ask about Small Cloud",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/print/1"
+					}
+				},
+				{
+					"id": "edition-2",
+					"title": "Wading Birds, Low Tide",
+					"width": 42,
+					"height": 40,
+					"image": {
+						"assetId": "@media:ac-tide-1",
+						"alt": "Wading birds on pale bands of sand."
+					},
+					"detail": "On cotton paper with a deckle edge",
+					"price": "£160",
+					"actionLabel": "Ask about Wading Birds",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/print/2"
+					}
+				},
+				{
+					"id": "edition-3",
+					"title": "Strata",
+					"width": 30,
+					"height": 65,
+					"image": {
+						"assetId": "@media:ac-tide-2",
+						"alt": "Gulls above a cliff made of bands of rock."
+					},
+					"detail": "In a private collection",
+					"price": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none"
+					}
+				},
+				{
+					"id": "edition-4",
+					"title": "Long Shore",
+					"width": 62,
+					"height": 18,
+					"image": {
+						"assetId": "@media:ac-tide-3",
+						"alt": "Long bands of surf."
+					},
+					"detail": "",
+					"price": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none"
+					}
+				},
+				{
+					"id": "edition-5",
+					"title": "Lantern Moths",
+					"width": 35,
+					"height": 35,
+					"image": {
+						"assetId": "@media:ac-garden-2",
+						"alt": "Moths around a lantern."
+					},
+					"detail": "",
+					"price": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none"
+					}
+				}
+			],
+			"note": "Please include the title in your message."
+		}
+	},
+	"full-list": {
+		"props": {
+			"eyebrow": "Available by enquiry",
+			"heading": "From the print drawer",
+			"lead": "",
+			"editions": [
+				{
+					"id": "edition-1",
+					"title": "Small Cloud, Field",
+					"width": 22,
+					"height": 22,
+					"image": {
+						"assetId": "@media:ac-weather-1",
+						"alt": "A warm sky above a single tree and a small cloud."
+					},
+					"detail": "Gouache and linocut on paper",
+					"price": "£85",
+					"actionLabel": "Ask about Small Cloud",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/print/1"
+					}
+				},
+				{
+					"id": "edition-2",
+					"title": "Wading Birds, Low Tide",
+					"width": 42,
+					"height": 40,
+					"image": {
+						"assetId": "@media:ac-tide-1",
+						"alt": "Wading birds on pale bands of sand."
+					},
+					"detail": "On cotton paper with a deckle edge",
+					"price": "£160",
+					"actionLabel": "Ask about Wading Birds",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/print/2"
+					}
+				},
+				{
+					"id": "edition-3",
+					"title": "Strata",
+					"width": 30,
+					"height": 65,
+					"image": {
+						"assetId": "@media:ac-tide-2",
+						"alt": "Gulls above a cliff made of bands of rock."
+					},
+					"detail": "In a private collection",
+					"price": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none"
+					}
+				},
+				{
+					"id": "edition-4",
+					"title": "Long Shore",
+					"width": 62,
+					"height": 18,
+					"image": {
+						"assetId": "@media:ac-tide-3",
+						"alt": "Long bands of surf."
+					},
+					"detail": "",
+					"price": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none"
+					}
+				},
+				{
+					"id": "edition-5",
+					"title": "Lantern Moths",
+					"width": 35,
+					"height": 35,
+					"image": {
+						"assetId": "@media:ac-garden-2",
+						"alt": "Moths around a lantern."
+					},
+					"detail": "",
+					"price": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none"
+					}
+				},
+				{
+					"id": "edition-6",
+					"title": "Night Garden",
+					"width": 40,
+					"height": 42,
+					"image": {
+						"assetId": "@media:ac-garden-1",
+						"alt": "Moonlight among the leaves."
+					},
+					"detail": "",
+					"price": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none"
+					}
+				}
+			],
+			"note": "Please include the title in your message."
+		}
+	},
+	"extremes": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "Available by enquiry",
+			"heading": "From the print drawer",
+			"lead": "",
+			"editions": [
+				{
+					"id": "edition-1",
+					"title": "Small Cloud, Field",
+					"width": 1,
+					"height": 800,
+					"image": {
+						"assetId": "@media:ac-weather-1",
+						"alt": "A warm sky above a single tree and a small cloud."
+					},
+					"detail": "Gouache and linocut on paper",
+					"price": "£85",
+					"actionLabel": "Ask about Small Cloud",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/print/1"
+					}
+				},
+				{
+					"id": "edition-2",
+					"title": "Wading Birds, Low Tide",
+					"width": 800,
+					"height": 1,
+					"image": {
+						"assetId": "@media:ac-tide-1",
+						"alt": "Wading birds on pale bands of sand."
+					},
+					"detail": "On cotton paper with a deckle edge",
+					"price": "£160",
+					"actionLabel": "Ask about Wading Birds",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/print/2"
+					}
+				}
+			],
+			"note": "Please include the title in your message."
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "قياسات الورق",
+			"lead": "اختر مقاساً يناسب المكان.",
+			"scaleNote": "كل الأوراق معروضة بالمقياس نفسه.",
+			"editions": [
+				{
+					"id": "edition-1",
+					"title": "سحابة صغيرة",
+					"width": 22,
+					"height": 22,
+					"image": {
+						"assetId": "@media:ac-weather-1",
+						"alt": "A warm sky above a single tree and a small cloud."
+					},
+					"detail": "طباعة على الورق",
+					"price": "٨٥ جنيهاً",
+					"actionLabel": "اسأل عن اللوحة",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/print/1"
+					}
+				},
+				{
+					"id": "edition-2",
+					"title": "عند الجزر",
+					"width": 42,
+					"height": 40,
+					"image": {
+						"assetId": "@media:ac-tide-1",
+						"alt": "Wading birds on pale bands of sand."
+					},
+					"detail": "طباعة على ورق قطني",
+					"price": "١٦٠ جنيهاً",
+					"actionLabel": "استفسر عن الطباعة",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/print/2"
+					}
+				}
+			]
+		}
+	},
+	"smallest": {
+		"props": {
+			"eyebrow": "Available by enquiry",
+			"heading": "From the print drawer",
+			"lead": "",
+			"editions": [
+				{
+					"id": "edition-1",
+					"title": "Small Cloud, Field",
+					"width": 22,
+					"height": 22,
+					"image": {
+						"assetId": "@media:ac-weather-1",
+						"alt": "A warm sky above a single tree and a small cloud."
+					},
+					"detail": "Gouache and linocut on paper",
+					"price": "£85",
+					"actionLabel": "Ask about Small Cloud",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/print/1"
+					}
+				},
+				{
+					"id": "edition-2",
+					"title": "Wading Birds, Low Tide",
+					"width": 42,
+					"height": 40,
+					"image": {
+						"assetId": "@media:ac-tide-1",
+						"alt": "Wading birds on pale bands of sand."
+					},
+					"detail": "On cotton paper with a deckle edge",
+					"price": "£160",
+					"actionLabel": "Ask about Wading Birds",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/print/2"
+					}
+				},
+				{
+					"id": "edition-3",
+					"title": "Strata",
+					"width": 30,
+					"height": 65,
+					"image": {
+						"assetId": "@media:ac-tide-2",
+						"alt": "Gulls above a cliff made of bands of rock."
+					},
+					"detail": "In a private collection",
+					"price": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none"
+					}
+				}
+			],
+			"note": "Please include the title in your message."
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:sheetScale": 50
+				}
+			}
+		}
+	},
+	"largest": {
+		"props": {
+			"eyebrow": "Available by enquiry",
+			"heading": "From the print drawer",
+			"lead": "",
+			"editions": [
+				{
+					"id": "edition-1",
+					"title": "Small Cloud, Field",
+					"width": 22,
+					"height": 22,
+					"image": {
+						"assetId": "@media:ac-weather-1",
+						"alt": "A warm sky above a single tree and a small cloud."
+					},
+					"detail": "Gouache and linocut on paper",
+					"price": "£85",
+					"actionLabel": "Ask about Small Cloud",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/print/1"
+					}
+				},
+				{
+					"id": "edition-2",
+					"title": "Wading Birds, Low Tide",
+					"width": 42,
+					"height": 40,
+					"image": {
+						"assetId": "@media:ac-tide-1",
+						"alt": "Wading birds on pale bands of sand."
+					},
+					"detail": "On cotton paper with a deckle edge",
+					"price": "£160",
+					"actionLabel": "Ask about Wading Birds",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/print/2"
+					}
+				},
+				{
+					"id": "edition-3",
+					"title": "Strata",
+					"width": 30,
+					"height": 65,
+					"image": {
+						"assetId": "@media:ac-tide-2",
+						"alt": "Gulls above a cliff made of bands of rock."
+					},
+					"detail": "In a private collection",
+					"price": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none"
+					}
+				}
+			],
+			"note": "Please include the title in your message."
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:sheetScale": 100
+				}
+			}
+		}
+	},
+	"narrow": {
+		"props": {
+			"eyebrow": "Available by enquiry",
+			"heading": "From the print drawer",
+			"lead": "",
+			"editions": [
+				{
+					"id": "edition-1",
+					"title": "Small Cloud, Field",
+					"width": 22,
+					"height": 22,
+					"image": {
+						"assetId": "@media:ac-weather-1",
+						"alt": "A warm sky above a single tree and a small cloud."
+					},
+					"detail": "Gouache and linocut on paper",
+					"price": "£85",
+					"actionLabel": "Ask about Small Cloud",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/print/1"
+					}
+				},
+				{
+					"id": "edition-2",
+					"title": "Wading Birds, Low Tide",
+					"width": 42,
+					"height": 40,
+					"image": {
+						"assetId": "@media:ac-tide-1",
+						"alt": "Wading birds on pale bands of sand."
+					},
+					"detail": "On cotton paper with a deckle edge",
+					"price": "£160",
+					"actionLabel": "Ask about Wading Birds",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/print/2"
+					}
+				},
+				{
+					"id": "edition-3",
+					"title": "Strata",
+					"width": 30,
+					"height": 65,
+					"image": {
+						"assetId": "@media:ac-tide-2",
+						"alt": "Gulls above a cliff made of bands of rock."
+					},
+					"detail": "In a private collection",
+					"price": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none"
+					}
+				}
+			],
+			"note": "Please include the title in your message."
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "24rem"
+				}
+			}
+		}
+	},
+	"phone-rows": {
+		"props": {
+			"eyebrow": "Available by enquiry",
+			"heading": "From the print drawer",
+			"lead": "",
+			"editions": [
+				{
+					"id": "edition-1",
+					"title": "Small Cloud, Field",
+					"width": 22,
+					"height": 22,
+					"image": {
+						"assetId": "@media:ac-weather-1",
+						"alt": "A warm sky above a single tree and a small cloud."
+					},
+					"detail": "Gouache and linocut on paper",
+					"price": "£85",
+					"actionLabel": "Ask about Small Cloud",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/print/1"
+					}
+				},
+				{
+					"id": "edition-2",
+					"title": "Wading Birds, Low Tide",
+					"width": 42,
+					"height": 40,
+					"image": {
+						"assetId": "@media:ac-tide-1",
+						"alt": "Wading birds on pale bands of sand."
+					},
+					"detail": "On cotton paper with a deckle edge",
+					"price": "£160",
+					"actionLabel": "Ask about Wading Birds",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/print/2"
+					}
+				},
+				{
+					"id": "edition-3",
+					"title": "Strata",
+					"width": 30,
+					"height": 65,
+					"image": {
+						"assetId": "@media:ac-tide-2",
+						"alt": "Gulls above a cliff made of bands of rock."
+					},
+					"detail": "In a private collection",
+					"price": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none"
+					}
+				}
+			],
+			"note": "Please include the title in your message.",
+			"together": false
+		}
+	},
+	"blank-spaces": {
+		"props": {
+			"eyebrow": "Available by enquiry",
+			"heading": "From the print drawer",
+			"lead": "",
+			"editions": [
+				{
+					"id": "edition-42",
+					"title": "",
+					"width": 0,
+					"height": 0,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"detail": "",
+					"price": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none"
+					}
+				},
+				{
+					"id": "edition-2",
+					"title": "Wading Birds, Low Tide",
+					"width": 42,
+					"height": 40,
+					"image": {
+						"assetId": "@media:ac-tide-1",
+						"alt": "Wading birds on pale bands of sand."
+					},
+					"detail": "On cotton paper with a deckle edge",
+					"price": "£160",
+					"actionLabel": "Ask about Wading Birds",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/print/2"
+					}
+				},
+				{
+					"id": "edition-99",
+					"title": "",
+					"width": 0,
+					"height": 0,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"detail": "",
+					"price": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none"
+					}
+				},
+				{
+					"id": "edition-3",
+					"title": "Strata",
+					"width": 30,
+					"height": 65,
+					"image": {
+						"assetId": "@media:ac-tide-2",
+						"alt": "Gulls above a cliff made of bands of rock."
+					},
+					"detail": "In a private collection",
+					"price": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none"
+					}
+				}
+			],
+			"note": "Please include the title in your message."
+		}
+	},
+	"only-link": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"editions": [
+				{
+					"id": "edition-1",
+					"title": "",
+					"width": 0,
+					"height": 0,
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"detail": "",
+					"price": "",
+					"actionLabel": "Write to us",
+					"actionLink": {
+						"type": "none"
+					}
+				}
+			]
+		}
+	}
+}
