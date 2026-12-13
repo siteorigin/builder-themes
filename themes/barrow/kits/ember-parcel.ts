@@ -250,6 +250,16 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
           ],
           actionLabel: ''
         }),
+        b.place('team.grid', {
+          eyebrow: '',
+          heading: 'At the tasting table',
+          lead: '',
+          people: [
+            { name: 'Nia Moss', role: 'Green coffee buyer', portrait: sampleImage('ember-buyer'), bio: 'Nia tastes the first samples of each harvest and chooses the lots we buy.', linkLabel: 'Meet the producers', link: collectionLink('producers') },
+            { name: 'Tomás Lopes', role: 'Roaster', portrait: sampleImage('ember-roaster'), bio: 'Tomás keeps a notebook by the drum. Ask him which coffee came out of it this morning.', linkLabel: 'This season’s shelf', link: SHOP_LINK },
+            { name: 'Jo Lin', role: 'Brewer', portrait: sampleImage('ember-brewer'), bio: 'Jo writes each recipe, then takes it home to try it with a kettle from the kitchen.', linkLabel: 'Brew with Jo', link: pageLink('brewing') }
+          ]
+        }, { variant: { tone: 'inverse' } }),
         b.place('hero.split', {
           eyebrow: '',
           heading: 'A short list, kept fresh',

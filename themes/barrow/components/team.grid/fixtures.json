@@ -192,5 +192,716 @@
 			"lead": "",
 			"people": []
 		}
+	},
+	"tasting-table": {
+		"props": {
+			"heading": "At the tasting table",
+			"lead": "",
+			"people": [
+				{
+					"name": "Nia Moss",
+					"role": "Green coffee buyer",
+					"bio": "Nia tastes the first samples of each harvest and chooses the lots we buy.",
+					"portrait": {
+						"assetId": "@media:ember-buyer",
+						"alt": "Nia in a brown apron beside an open sack of green coffee"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/producers"
+					},
+					"linkLabel": "The producers"
+				},
+				{
+					"name": "Tomás Lopes",
+					"role": "Roaster",
+					"bio": "Tomás keeps a notebook by the drum. Ask him which coffee came out of it this morning.",
+					"portrait": {
+						"assetId": "@media:ember-roaster",
+						"alt": "Tomás in an orange cap in front of the roaster"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/coffee"
+					},
+					"linkLabel": "This season’s shelf"
+				},
+				{
+					"name": "Jo Lin",
+					"role": "Brewer",
+					"bio": "Jo writes each recipe, then takes it home to try it with a kettle from the kitchen.",
+					"portrait": {
+						"assetId": "@media:ember-brewer",
+						"alt": "Jo laughing at the tasting bench"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/brewing"
+					},
+					"linkLabel": "How to brew"
+				}
+			]
+		},
+		"variants": {
+			"layout": "shelf",
+			"tone": "default",
+			"crop": "portrait"
+		}
+	},
+	"directory": {
+		"props": {
+			"heading": "At the tasting table",
+			"lead": "",
+			"people": [
+				{
+					"name": "Nia Moss",
+					"role": "Green coffee buyer",
+					"bio": "Nia tastes the first samples of each harvest and chooses the lots we buy.",
+					"portrait": {
+						"assetId": "@media:ember-buyer",
+						"alt": "Nia in a brown apron beside an open sack of green coffee"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/producers"
+					},
+					"linkLabel": "The producers"
+				},
+				{
+					"name": "Tomás Lopes",
+					"role": "Roaster",
+					"bio": "Tomás keeps a notebook by the drum. Ask him which coffee came out of it this morning.",
+					"portrait": {
+						"assetId": "@media:ember-roaster",
+						"alt": "Tomás in an orange cap in front of the roaster"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/coffee"
+					},
+					"linkLabel": "This season’s shelf"
+				},
+				{
+					"name": "Jo Lin",
+					"role": "Brewer",
+					"bio": "Jo writes each recipe, then takes it home to try it with a kettle from the kitchen.",
+					"portrait": {
+						"assetId": "@media:ember-brewer",
+						"alt": "Jo laughing at the tasting bench"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/brewing"
+					},
+					"linkLabel": "How to brew"
+				}
+			]
+		},
+		"variants": {
+			"layout": "directory",
+			"tone": "inverse",
+			"crop": "square"
+		}
+	},
+	"partners": {
+		"props": {
+			"heading": "At the tasting table",
+			"lead": "",
+			"people": [
+				{
+					"name": "Tomás Lopes",
+					"role": "Roaster",
+					"bio": "Tomás keeps a notebook by the drum. Ask him which coffee came out of it this morning.",
+					"portrait": {
+						"assetId": "@media:ember-roaster",
+						"alt": "Tomás in an orange cap in front of the roaster"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/coffee"
+					},
+					"linkLabel": "This season’s shelf"
+				},
+				{
+					"name": "Jo Lin",
+					"role": "Brewer",
+					"bio": "Jo writes each recipe, then takes it home to try it with a kettle from the kitchen.",
+					"portrait": {
+						"assetId": "@media:ember-brewer",
+						"alt": "Jo laughing at the tasting bench"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/brewing"
+					},
+					"linkLabel": "How to brew"
+				}
+			]
+		},
+		"variants": {
+			"layout": "pair",
+			"tone": "muted",
+			"crop": "portrait"
+		}
+	},
+	"one-portrait": {
+		"props": {
+			"heading": "At the tasting table",
+			"lead": "",
+			"people": [
+				{
+					"name": "Nia Moss",
+					"role": "Green coffee buyer",
+					"bio": "Nia tastes the first samples of each harvest and chooses the lots we buy.",
+					"portrait": {
+						"assetId": "@media:ember-buyer",
+						"alt": "Nia in a brown apron beside an open sack of green coffee"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/producers"
+					},
+					"linkLabel": "The producers"
+				}
+			]
+		},
+		"variants": {
+			"layout": "shelf",
+			"tone": "inverse",
+			"crop": "portrait"
+		}
+	},
+	"no-portraits": {
+		"props": {
+			"heading": "At the tasting table",
+			"lead": "",
+			"people": [
+				{
+					"name": "Nia Moss",
+					"role": "Green coffee buyer",
+					"bio": "Nia tastes the first samples of each harvest and chooses the lots we buy.",
+					"portrait": {
+						"assetId": "@media:ember-buyer",
+						"alt": "Nia in a brown apron beside an open sack of green coffee"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/producers"
+					},
+					"linkLabel": "The producers"
+				},
+				{
+					"name": "Tomás Lopes",
+					"role": "Roaster",
+					"bio": "Tomás keeps a notebook by the drum. Ask him which coffee came out of it this morning.",
+					"portrait": {
+						"assetId": "@media:ember-roaster",
+						"alt": "Tomás in an orange cap in front of the roaster"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/coffee"
+					},
+					"linkLabel": "This season’s shelf"
+				},
+				{
+					"name": "Jo Lin",
+					"role": "Brewer",
+					"bio": "Jo writes each recipe, then takes it home to try it with a kettle from the kitchen.",
+					"portrait": {
+						"assetId": "@media:ember-brewer",
+						"alt": "Jo laughing at the tasting bench"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/brewing"
+					},
+					"linkLabel": "How to brew"
+				}
+			]
+		},
+		"variants": {
+			"layout": "directory",
+			"tone": "default",
+			"crop": "none"
+		}
+	},
+	"one-missing": {
+		"props": {
+			"heading": "At the tasting table",
+			"lead": "",
+			"people": [
+				{
+					"name": "Nia Moss",
+					"role": "Green coffee buyer",
+					"bio": "Nia tastes the first samples of each harvest and chooses the lots we buy.",
+					"portrait": {
+						"assetId": "@media:ember-buyer",
+						"alt": "Nia in a brown apron beside an open sack of green coffee"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/producers"
+					},
+					"linkLabel": "The producers"
+				},
+				{
+					"name": "Tomás Lopes",
+					"role": "Roaster",
+					"bio": "Tomás keeps a notebook by the drum. Ask him which coffee came out of it this morning.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/coffee"
+					},
+					"linkLabel": "This season’s shelf"
+				},
+				{
+					"name": "Jo Lin",
+					"role": "Brewer",
+					"bio": "Jo writes each recipe, then takes it home to try it with a kettle from the kitchen.",
+					"portrait": {
+						"assetId": "@media:ember-brewer",
+						"alt": "Jo laughing at the tasting bench"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/brewing"
+					},
+					"linkLabel": "How to brew"
+				}
+			]
+		},
+		"variants": {
+			"layout": "shelf",
+			"tone": "muted",
+			"crop": "square"
+		}
+	},
+	"no-initials": {
+		"props": {
+			"initials": false,
+			"people": [
+				{
+					"name": "Nia Moss",
+					"role": "Green coffee buyer",
+					"bio": "Nia tastes the first samples of each harvest and chooses the lots we buy.",
+					"portrait": {
+						"assetId": "@media:ember-buyer",
+						"alt": "Nia in a brown apron beside an open sack of green coffee"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/producers"
+					},
+					"linkLabel": "The producers"
+				},
+				{
+					"name": "Tomás Lopes",
+					"role": "Roaster",
+					"bio": "Tomás keeps a notebook by the drum. Ask him which coffee came out of it this morning.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/coffee"
+					},
+					"linkLabel": "This season’s shelf"
+				}
+			]
+		},
+		"variants": {
+			"layout": "pair",
+			"tone": "muted",
+			"crop": "portrait"
+		}
+	},
+	"sixteen": {
+		"props": {
+			"heading": "At the tasting table",
+			"lead": "",
+			"people": [
+				{
+					"name": "Team member 1",
+					"role": "Green coffee buyer",
+					"bio": "Nia tastes the first samples of each harvest and chooses the lots we buy.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/producers"
+					},
+					"linkLabel": "",
+					"id": "row-1"
+				},
+				{
+					"name": "Team member 2",
+					"role": "Roaster",
+					"bio": "Tomás keeps a notebook by the drum. Ask him which coffee came out of it this morning.",
+					"portrait": {
+						"assetId": "@media:ember-roaster",
+						"alt": "Tomás in an orange cap in front of the roaster"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/coffee"
+					},
+					"linkLabel": "Browse the shelf",
+					"id": "row-2"
+				},
+				{
+					"name": "Team member 3",
+					"role": "Brewer",
+					"bio": "Jo writes each recipe, then takes it home to try it with a kettle from the kitchen.",
+					"portrait": {
+						"assetId": "@media:ember-brewer",
+						"alt": "Jo laughing at the tasting bench"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/brewing"
+					},
+					"linkLabel": "",
+					"id": "row-3"
+				},
+				{
+					"name": "Team member 4",
+					"role": "Green coffee buyer",
+					"bio": "Nia tastes the first samples of each harvest and chooses the lots we buy.",
+					"portrait": {
+						"assetId": "@media:ember-buyer",
+						"alt": "Nia in a brown apron beside an open sack of green coffee"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/producers"
+					},
+					"linkLabel": "Browse the shelf",
+					"id": "row-4"
+				},
+				{
+					"name": "Team member 5",
+					"role": "Roaster",
+					"bio": "Tomás keeps a notebook by the drum. Ask him which coffee came out of it this morning.",
+					"portrait": {
+						"assetId": "@media:ember-roaster",
+						"alt": "Tomás in an orange cap in front of the roaster"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/coffee"
+					},
+					"linkLabel": "",
+					"id": "row-5"
+				},
+				{
+					"name": "Team member 6",
+					"role": "Brewer",
+					"bio": "Jo writes each recipe, then takes it home to try it with a kettle from the kitchen.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/brewing"
+					},
+					"linkLabel": "Browse the shelf",
+					"id": "row-6"
+				},
+				{
+					"name": "Team member 7",
+					"role": "Green coffee buyer",
+					"bio": "Nia tastes the first samples of each harvest and chooses the lots we buy.",
+					"portrait": {
+						"assetId": "@media:ember-buyer",
+						"alt": "Nia in a brown apron beside an open sack of green coffee"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/producers"
+					},
+					"linkLabel": "",
+					"id": "row-7"
+				},
+				{
+					"name": "Team member 8",
+					"role": "Roaster",
+					"bio": "Tomás keeps a notebook by the drum. Ask him which coffee came out of it this morning.",
+					"portrait": {
+						"assetId": "@media:ember-roaster",
+						"alt": "Tomás in an orange cap in front of the roaster"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/coffee"
+					},
+					"linkLabel": "Browse the shelf",
+					"id": "row-8"
+				},
+				{
+					"name": "Team member 9",
+					"role": "Brewer",
+					"bio": "Jo writes each recipe, then takes it home to try it with a kettle from the kitchen.",
+					"portrait": {
+						"assetId": "@media:ember-brewer",
+						"alt": "Jo laughing at the tasting bench"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/brewing"
+					},
+					"linkLabel": "",
+					"id": "row-9"
+				},
+				{
+					"name": "Team member 10",
+					"role": "Green coffee buyer",
+					"bio": "Nia tastes the first samples of each harvest and chooses the lots we buy.",
+					"portrait": {
+						"assetId": "@media:ember-buyer",
+						"alt": "Nia in a brown apron beside an open sack of green coffee"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/producers"
+					},
+					"linkLabel": "Browse the shelf",
+					"id": "row-10"
+				},
+				{
+					"name": "Team member 11",
+					"role": "Roaster",
+					"bio": "Tomás keeps a notebook by the drum. Ask him which coffee came out of it this morning.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/coffee"
+					},
+					"linkLabel": "",
+					"id": "row-11"
+				},
+				{
+					"name": "Team member 12",
+					"role": "Brewer",
+					"bio": "Jo writes each recipe, then takes it home to try it with a kettle from the kitchen.",
+					"portrait": {
+						"assetId": "@media:ember-brewer",
+						"alt": "Jo laughing at the tasting bench"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/brewing"
+					},
+					"linkLabel": "Browse the shelf",
+					"id": "row-12"
+				},
+				{
+					"name": "Team member 13",
+					"role": "Green coffee buyer",
+					"bio": "Nia tastes the first samples of each harvest and chooses the lots we buy.",
+					"portrait": {
+						"assetId": "@media:ember-buyer",
+						"alt": "Nia in a brown apron beside an open sack of green coffee"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/producers"
+					},
+					"linkLabel": "",
+					"id": "row-13"
+				},
+				{
+					"name": "Team member 14",
+					"role": "Roaster",
+					"bio": "Tomás keeps a notebook by the drum. Ask him which coffee came out of it this morning.",
+					"portrait": {
+						"assetId": "@media:ember-roaster",
+						"alt": "Tomás in an orange cap in front of the roaster"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/coffee"
+					},
+					"linkLabel": "Browse the shelf",
+					"id": "row-14"
+				},
+				{
+					"name": "Team member 15",
+					"role": "Brewer",
+					"bio": "Jo writes each recipe, then takes it home to try it with a kettle from the kitchen.",
+					"portrait": {
+						"assetId": "@media:ember-brewer",
+						"alt": "Jo laughing at the tasting bench"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/brewing"
+					},
+					"linkLabel": "",
+					"id": "row-15"
+				},
+				{
+					"name": "Team member 16",
+					"role": "Green coffee buyer",
+					"bio": "Nia tastes the first samples of each harvest and chooses the lots we buy.",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/producers"
+					},
+					"linkLabel": "Browse the shelf",
+					"id": "row-16"
+				}
+			]
+		},
+		"variants": {
+			"layout": "directory",
+			"tone": "default",
+			"crop": "portrait"
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:thumb": 5
+				}
+			}
+		}
+	},
+	"odd-crop": {
+		"props": {
+			"heading": "At the tasting table",
+			"lead": "",
+			"people": [
+				{
+					"name": "Nia Moss",
+					"role": "Green coffee buyer",
+					"bio": "Nia tastes the first samples of each harvest and chooses the lots we buy.",
+					"portrait": {
+						"assetId": "@media:ember-story",
+						"alt": "Jute sacks of green coffee, a steel scoop and a small roaster on a wooden bench"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/producers"
+					},
+					"linkLabel": ""
+				},
+				{
+					"name": "Jo",
+					"role": "Roaster",
+					"bio": "Tomás keeps a notebook by the drum. Ask him which coffee came out of it this morning.",
+					"portrait": {
+						"assetId": "@media:ember-cupping",
+						"alt": "Five cups of dark coffee in a row on a dark table, seen from above, with a spoon and roasted beans"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": "This season’s shelf"
+				}
+			]
+		},
+		"variants": {
+			"layout": "pair",
+			"tone": "default",
+			"crop": "square"
+		}
+	},
+	"no-name": {
+		"props": {
+			"heading": "At the tasting table",
+			"lead": "",
+			"people": [
+				{
+					"name": "",
+					"role": "Repairs",
+					"bio": "Bring in a spare button if you have one.",
+					"linkLabel": "Contact the bench",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				},
+				{
+					"name": " ",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/staff"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "shelf",
+			"tone": "default",
+			"crop": "portrait"
+		}
+	},
+	"right-to-left": {
+		"props": {
+			"heading": "فريق المتجر",
+			"lead": "",
+			"people": [
+				{
+					"name": "ليلى حسن",
+					"role": "تختار حبوب البن",
+					"bio": "تتذوق القهوة في بداية كل موسم وتختار لنا منها.",
+					"portrait": {
+						"assetId": "@media:ember-buyer",
+						"alt": "Nia in a brown apron beside an open sack of green coffee"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/farm"
+					},
+					"linkLabel": "تعرّف على المزارعين"
+				},
+				{
+					"name": "عمر",
+					"role": "تحميص القهوة",
+					"portrait": {
+						"assetId": "@media:ember-roaster",
+						"alt": "Tomás in an orange cap in front of the roaster"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/profile"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "directory",
+			"tone": "muted",
+			"crop": "portrait"
+		},
+		"lang": "ar"
+	},
+	"cleared": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"people": [
+				{
+					"name": "",
+					"linkLabel": "Introduction"
+				}
+			]
+		}
 	}
 }
