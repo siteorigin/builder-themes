@@ -1,0 +1,1005 @@
+{
+	"patio": {
+		"props": {
+			"image": {
+				"assetId": "@media:fieldline-hero",
+				"alt": "A garden table on stone paving next to the house, with grasses in raised timber beds"
+			},
+			"items": [
+				{
+					"id": "one",
+					"title": "Back door",
+					"x": 6,
+					"y": 34,
+					"description": "Where do you usually come into the garden? We measure the step and the width of the door.",
+					"linkLabel": "Access details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/design/1"
+					}
+				},
+				{
+					"id": "two",
+					"title": "The planting",
+					"x": 53,
+					"y": 34,
+					"description": "Tell us which plants to keep and when the sun reaches this bed.",
+					"linkLabel": "Planting details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/design/2"
+					}
+				},
+				{
+					"id": "three",
+					"title": "A place to sit",
+					"x": 22,
+					"y": 67,
+					"description": "Allow space for a chair to pull out with someone walking past.",
+					"linkLabel": "Seating details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/design/3"
+					}
+				},
+				{
+					"id": "four",
+					"title": "The way through",
+					"x": 61,
+					"y": 76,
+					"description": "Walk the route from the house to the gate. Think about what you carry through here.",
+					"linkLabel": "Paths details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/design/4"
+					}
+				}
+			]
+		}
+	},
+	"wide": {
+		"props": {
+			"image": {
+				"assetId": "@media:oakline-kitchen-after",
+				"alt": "An L-shaped kitchen with a sink by the window and hob on the right"
+			},
+			"items": [
+				{
+					"id": "one",
+					"title": "Sink",
+					"x": 31,
+					"y": 45,
+					"description": "A larger sink in its original position.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "two",
+					"title": "Worktop",
+					"x": 55,
+					"y": 52,
+					"description": "Room for two people to prepare food.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "three",
+					"title": "Hob",
+					"x": 85,
+					"y": 57,
+					"description": "A flush hob above the oven.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"heading": "A kitchen in Westmere",
+			"lead": "",
+			"eyebrow": "Example work"
+		},
+		"variants": {
+			"layout": "below",
+			"tone": "muted"
+		}
+	},
+	"without-image": {
+		"props": {
+			"items": [
+				{
+					"id": "one",
+					"title": "Back door",
+					"x": 6,
+					"y": 34,
+					"description": "Where do you usually come into the garden? We measure the step and the width of the door.",
+					"linkLabel": "Access details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/design/1"
+					}
+				},
+				{
+					"id": "two",
+					"title": "The planting",
+					"x": 53,
+					"y": 34,
+					"description": "Tell us which plants to keep and when the sun reaches this bed.",
+					"linkLabel": "Planting details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/design/2"
+					}
+				},
+				{
+					"id": "three",
+					"title": "A place to sit",
+					"x": 22,
+					"y": 67,
+					"description": "Allow space for a chair to pull out with someone walking past.",
+					"linkLabel": "Seating details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/design/3"
+					}
+				},
+				{
+					"id": "four",
+					"title": "The way through",
+					"x": 61,
+					"y": 76,
+					"description": "Walk the route from the house to the gate. Think about what you carry through here.",
+					"linkLabel": "Paths details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/design/4"
+					}
+				}
+			],
+			"headingLevel": "h1"
+		}
+	},
+	"no-intro": {
+		"props": {
+			"image": {
+				"assetId": "@media:fieldline-hero",
+				"alt": "A garden table on stone paving next to the house, with grasses in raised timber beds"
+			},
+			"items": [
+				{
+					"id": "one",
+					"title": "Back door",
+					"x": 6,
+					"y": 34,
+					"description": "Where do you usually come into the garden? We measure the step and the width of the door.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "two",
+					"title": "The planting",
+					"x": 53,
+					"y": 34,
+					"description": "Tell us which plants to keep and when the sun reaches this bed.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "three",
+					"title": "A place to sit",
+					"x": 22,
+					"y": 67,
+					"description": "Allow space for a chair to pull out with someone walking past.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "four",
+					"title": "The way through",
+					"x": 61,
+					"y": 76,
+					"description": "Walk the route from the house to the gate. Think about what you carry through here.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"only-photo": {
+		"props": {
+			"image": {
+				"assetId": "@media:fieldline-hero",
+				"alt": "A garden table on stone paving next to the house, with grasses in raised timber beds"
+			},
+			"items": []
+		}
+	},
+	"one-point": {
+		"props": {
+			"image": {
+				"assetId": "@media:fieldline-hero",
+				"alt": "A garden table on stone paving next to the house, with grasses in raised timber beds"
+			},
+			"items": [
+				{
+					"id": "a",
+					"title": "Corner of the bed",
+					"x": 1,
+					"y": 0,
+					"description": "Note the height here.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"overrides": {
+			"body": {
+				"base": {
+					"var:pictureShare": 8
+				}
+			}
+		}
+	},
+	"all-top": {
+		"props": {
+			"image": {
+				"assetId": "@media:oakline-kitchen-after",
+				"alt": "An L-shaped kitchen with a sink by the window and hob on the right"
+			},
+			"items": [
+				{
+					"id": "one",
+					"title": "Sink",
+					"x": 31,
+					"y": 0,
+					"description": "A larger sink in its original position.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "two",
+					"title": "Worktop",
+					"x": 55,
+					"y": 12,
+					"description": "Room for two people to prepare food.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "three",
+					"title": "Hob",
+					"x": 85,
+					"y": 24,
+					"description": "A flush hob above the oven.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"maximum": {
+		"props": {
+			"image": {
+				"assetId": "@media:fieldline-hero",
+				"alt": "A garden table on stone paving next to the house, with grasses in raised timber beds"
+			},
+			"items": [
+				{
+					"id": "n0",
+					"title": "Window",
+					"x": 80,
+					"y": 15,
+					"description": "A note from the site visit.",
+					"linkLabel": "Read the brief",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/job/0"
+					}
+				},
+				{
+					"id": "n1",
+					"title": "Paving",
+					"x": 10,
+					"y": 80,
+					"description": "A note from the site visit.",
+					"linkLabel": "Read the brief",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/job/1"
+					}
+				},
+				{
+					"id": "n2",
+					"title": "Tree",
+					"x": 68,
+					"y": 28,
+					"description": "A note from the site visit.",
+					"linkLabel": "Read the brief",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/job/2"
+					}
+				},
+				{
+					"id": "n3",
+					"title": "Door",
+					"x": 6,
+					"y": 26,
+					"description": "A note from the site visit.",
+					"linkLabel": "Read the brief",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/job/3"
+					}
+				},
+				{
+					"id": "n4",
+					"title": "Seat",
+					"x": 26,
+					"y": 66,
+					"description": "A note from the site visit.",
+					"linkLabel": "Read the brief",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/job/4"
+					}
+				},
+				{
+					"id": "n5",
+					"title": "Wall",
+					"x": 37,
+					"y": 40,
+					"description": "A note from the site visit.",
+					"linkLabel": "Read the brief",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/job/5"
+					}
+				},
+				{
+					"id": "n6",
+					"title": "Path",
+					"x": 45,
+					"y": 70,
+					"description": "A note from the site visit.",
+					"linkLabel": "Read the brief",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/job/6"
+					}
+				},
+				{
+					"id": "n7",
+					"title": "Border",
+					"x": 89,
+					"y": 65,
+					"description": "A note from the site visit.",
+					"linkLabel": "Read the brief",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/job/7"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"body": {
+				"base": {
+					"var:pictureShare": 5
+				}
+			}
+		}
+	},
+	"all-bottom": {
+		"props": {
+			"image": {
+				"assetId": "@media:fieldline-hero",
+				"alt": "A garden table on stone paving next to the house, with grasses in raised timber beds"
+			},
+			"items": [
+				{
+					"id": "n0",
+					"title": "Window",
+					"x": 80,
+					"y": 92,
+					"description": "A note from the site visit.",
+					"linkLabel": "Read the brief",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/job/0"
+					}
+				},
+				{
+					"id": "n1",
+					"title": "Paving",
+					"x": 10,
+					"y": 93,
+					"description": "A note from the site visit.",
+					"linkLabel": "Read the brief",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/job/1"
+					}
+				},
+				{
+					"id": "n2",
+					"title": "Tree",
+					"x": 68,
+					"y": 94,
+					"description": "A note from the site visit.",
+					"linkLabel": "Read the brief",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/job/2"
+					}
+				},
+				{
+					"id": "n3",
+					"title": "Door",
+					"x": 6,
+					"y": 95,
+					"description": "A note from the site visit.",
+					"linkLabel": "Read the brief",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/job/3"
+					}
+				},
+				{
+					"id": "n4",
+					"title": "Seat",
+					"x": 26,
+					"y": 96,
+					"description": "A note from the site visit.",
+					"linkLabel": "Read the brief",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/job/4"
+					}
+				},
+				{
+					"id": "n5",
+					"title": "Wall",
+					"x": 37,
+					"y": 97,
+					"description": "A note from the site visit.",
+					"linkLabel": "Read the brief",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/job/5"
+					}
+				},
+				{
+					"id": "n6",
+					"title": "Path",
+					"x": 45,
+					"y": 98,
+					"description": "A note from the site visit.",
+					"linkLabel": "Read the brief",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/job/6"
+					}
+				},
+				{
+					"id": "n7",
+					"title": "Border",
+					"x": 89,
+					"y": 99,
+					"description": "A note from the site visit.",
+					"linkLabel": "Read the brief",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/job/7"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "below"
+		}
+	},
+	"corners": {
+		"props": {
+			"image": {
+				"assetId": "@media:fieldline-hero",
+				"alt": "A garden table on stone paving next to the house, with grasses in raised timber beds"
+			},
+			"items": [
+				{
+					"id": "a",
+					"title": "Top left",
+					"x": 0,
+					"y": 0,
+					"description": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "b",
+					"title": "Bottom left",
+					"x": 0,
+					"y": 100,
+					"description": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c",
+					"title": "Bottom right",
+					"x": 100,
+					"y": 100,
+					"description": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "d",
+					"title": "Top right",
+					"x": 100,
+					"y": 0,
+					"description": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"same-spot": {
+		"props": {
+			"image": {
+				"assetId": "@media:fieldline-hero",
+				"alt": "A garden table on stone paving next to the house, with grasses in raised timber beds"
+			},
+			"items": [
+				{
+					"id": "n0",
+					"title": "Window",
+					"x": 50,
+					"y": 50,
+					"description": "A note from the site visit.",
+					"linkLabel": "Read the brief",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/job/0"
+					}
+				},
+				{
+					"id": "n1",
+					"title": "Paving",
+					"x": 50,
+					"y": 50,
+					"description": "A note from the site visit.",
+					"linkLabel": "Read the brief",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/job/1"
+					}
+				},
+				{
+					"id": "n2",
+					"title": "Tree",
+					"x": 50,
+					"y": 50,
+					"description": "A note from the site visit.",
+					"linkLabel": "Read the brief",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/job/2"
+					}
+				},
+				{
+					"id": "n3",
+					"title": "Door",
+					"x": 50,
+					"y": 50,
+					"description": "A note from the site visit.",
+					"linkLabel": "Read the brief",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/job/3"
+					}
+				},
+				{
+					"id": "n4",
+					"title": "Seat",
+					"x": 50,
+					"y": 50,
+					"description": "A note from the site visit.",
+					"linkLabel": "Read the brief",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/job/4"
+					}
+				},
+				{
+					"id": "n5",
+					"title": "Wall",
+					"x": 50,
+					"y": 50,
+					"description": "A note from the site visit.",
+					"linkLabel": "Read the brief",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/job/5"
+					}
+				},
+				{
+					"id": "n6",
+					"title": "Path",
+					"x": 50,
+					"y": 50,
+					"description": "A note from the site visit.",
+					"linkLabel": "Read the brief",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/job/6"
+					}
+				},
+				{
+					"id": "n7",
+					"title": "Border",
+					"x": 50,
+					"y": 50,
+					"description": "A note from the site visit.",
+					"linkLabel": "Read the brief",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/job/7"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"mixed": {
+		"props": {
+			"image": {
+				"assetId": "@media:fieldline-hero",
+				"alt": "A garden table on stone paving next to the house, with grasses in raised timber beds"
+			},
+			"items": [
+				{
+					"id": "a",
+					"title": "",
+					"x": 1,
+					"y": 1,
+					"description": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "b",
+					"title": "",
+					"x": 10,
+					"y": 60,
+					"description": "A gate with a narrow opening",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c",
+					"title": "The lower bed",
+					"x": 30,
+					"y": 60,
+					"description": "",
+					"linkLabel": "Missing destination",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "d",
+					"title": "",
+					"x": 71,
+					"y": 29,
+					"description": "",
+					"linkLabel": "A planting list",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/garden"
+					}
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"image": {
+				"assetId": "@media:fieldline-hero",
+				"alt": "A garden table on stone paving next to the house, with grasses in raised timber beds"
+			},
+			"items": [
+				{
+					"id": "one",
+					"title": "A border along the back of the house which runs all the way down to the garden gate",
+					"x": 6,
+					"y": 34,
+					"description": "LongUnbrokenPlantNameLongUnbrokenPlantNameLongUnbrokenPlantNameLongUnbrokenPlantNameLongUnbrokenPlantNameLongUnbrokenPlantName Where do you usually come into the garden? We measure the step and the width of the door.",
+					"linkLabel": "Find a little more information on how we put it together",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/design/1"
+					}
+				},
+				{
+					"id": "two",
+					"title": "The planting",
+					"x": 53,
+					"y": 34,
+					"description": "Tell us which plants to keep and when the sun reaches this bed.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "three",
+					"title": "A place to sit",
+					"x": 22,
+					"y": 67,
+					"description": "Allow space for a chair to pull out with someone walking past.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "four",
+					"title": "The way through",
+					"x": 61,
+					"y": 76,
+					"description": "Walk the route from the house to the gate. Think about what you carry through here.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"heading": "Where to start when you have a garden at the back of the house and another at the front"
+		}
+	},
+	"tall": {
+		"props": {
+			"image": {
+				"assetId": "@media:oakline-team-1",
+				"alt": "A carpenter in a work jacket"
+			},
+			"items": [
+				{
+					"id": "n0",
+					"title": "Window",
+					"x": 80,
+					"y": 15,
+					"description": "A note from the site visit.",
+					"linkLabel": "Read the brief",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/job/0"
+					}
+				},
+				{
+					"id": "n1",
+					"title": "Paving",
+					"x": 10,
+					"y": 80,
+					"description": "A note from the site visit.",
+					"linkLabel": "Read the brief",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/job/1"
+					}
+				},
+				{
+					"id": "n2",
+					"title": "Tree",
+					"x": 68,
+					"y": 28,
+					"description": "A note from the site visit.",
+					"linkLabel": "Read the brief",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/job/2"
+					}
+				},
+				{
+					"id": "n3",
+					"title": "Door",
+					"x": 6,
+					"y": 26,
+					"description": "A note from the site visit.",
+					"linkLabel": "Read the brief",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/job/3"
+					}
+				},
+				{
+					"id": "n4",
+					"title": "Seat",
+					"x": 26,
+					"y": 66,
+					"description": "A note from the site visit.",
+					"linkLabel": "Read the brief",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/job/4"
+					}
+				},
+				{
+					"id": "n5",
+					"title": "Wall",
+					"x": 37,
+					"y": 40,
+					"description": "A note from the site visit.",
+					"linkLabel": "Read the brief",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/job/5"
+					}
+				},
+				{
+					"id": "n6",
+					"title": "Path",
+					"x": 45,
+					"y": 70,
+					"description": "A note from the site visit.",
+					"linkLabel": "Read the brief",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/job/6"
+					}
+				},
+				{
+					"id": "n7",
+					"title": "Border",
+					"x": 89,
+					"y": 65,
+					"description": "A note from the site visit.",
+					"linkLabel": "Read the brief",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/job/7"
+					}
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "زيارة الموقع",
+			"heading": "جولة في الحديقة",
+			"lead": "نتعرف على المساحات التي ترغب في الحفاظ عليها وكيف تستخدم الحديقة.",
+			"image": {
+				"assetId": "@media:fieldline-hero",
+				"alt": "A garden table on stone paving next to the house, with grasses in raised timber beds"
+			},
+			"items": [
+				{
+					"id": "a",
+					"title": "الباب",
+					"x": 6,
+					"y": 34,
+					"description": "مدخل الحديقة من المنزل",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "b",
+					"title": "الأزهار",
+					"x": 53,
+					"y": 34,
+					"description": "الزهور المفضلة لديكم",
+					"linkLabel": "عرض المشروع",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/flowers"
+					}
+				},
+				{
+					"id": "c",
+					"title": "مكان للجلوس",
+					"x": 22,
+					"y": 67,
+					"description": "مساحة للطاولة والكراسي",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "d",
+					"title": "الممر",
+					"x": 61,
+					"y": 76,
+					"description": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"empty": {
+		"props": {
+			"items": [],
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
+	}
+}
