@@ -34,5 +34,55 @@
 		"variants": {
 			"tone": "inverse"
 		}
+	},
+	"openstreetmap": {
+		"props": {
+			"address": "Castle Park, Bristol",
+			"latitude": "51.4555",
+			"longitude": "-2.5898",
+			"title": "Meeting point in Castle Park",
+			"caption": "Meet at the park entrance before the walk."
+		}
+	},
+	"coordinates-only": {
+		"props": {
+			"latitude": "51.4555",
+			"longitude": "-2.5898"
+		},
+		"variants": {
+			"tone": "card"
+		}
+	},
+	"missing-longitude": {
+		"props": {
+			"latitude": "51.4555",
+			"caption": "This should stay hidden without a second coordinate."
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"rtl": {
+		"props": {
+			"provider": "google",
+			"address": "حديقة الأندلس، القاهرة",
+			"title": "نقطة اللقاء",
+			"caption": "نلتقي عند المدخل الرئيسي."
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"lang": "ar"
+	},
+	"long-address": {
+		"props": {
+			"provider": "google",
+			"address": "Upper studio, entrance opposite the bookshop, Old Customs House, 12 Upper Harbour Street, Harbourside, Bristol",
+			"title": "Look for the steps at the end of the lane opposite the bookshop and take the path past the willow to the front door.",
+			"caption": "There is a second entrance with a ramp at the back of the building."
+		},
+		"variants": {
+			"tone": "card"
+		}
 	}
 }

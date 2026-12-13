@@ -1,12 +1,7 @@
 <script>
 	/**
-	 * Map, plain: one place on a map and an optional caption, in a figure with nothing around it for the column, slot or
-	 * design it is placed in. Its tone is a modifier class for the theme to design. It keeps the contract and carries no
-	 * design: redesign it in the theme's own language.
-	 *
-	 * The site's runtime MapFrame does the mapping: it loads the OpenStreetMap or Google Maps frame only once a visitor
-	 * presses Show map, and gives the address and a directions link before then too. With no place named, nothing
-	 * shows.
+	 * A small map for a column or a contact card. MapFrame shows the place and directions first. It only loads a
+	 * map after a visitor asks. Keep its provider notice readable over the street pattern on each ground.
 	 */
 	import { has } from '../runtime/util.js';
 	import MapFrame from '../runtime/MapFrame.svelte';
@@ -43,8 +38,6 @@
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 		--sx-quiet: var(--so-color-muted);
-		--sx-rule: var(--so-color-border);
-		--sx-panel: var(--so-color-surface);
 		--sx-link: var(--so-color-brand);
 	}
 	:where(.map-block--tone-card) {
@@ -54,8 +47,6 @@
 		background-color: var(--so-color-surface);
 		color: var(--so-color-text);
 		--sx-quiet: var(--so-color-muted);
-		--sx-rule: var(--so-color-border);
-		--sx-panel: var(--so-color-surface-alt);
 		--sx-link: var(--so-color-brand);
 	}
 	:where(.map-block--tone-inverse) {
@@ -64,16 +55,28 @@
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 		--sx-quiet: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
-		--sx-rule: color-mix(in srgb, var(--so-color-on-inverse) 22%, transparent);
-		--sx-panel: color-mix(in srgb, var(--so-color-on-inverse) 7%, transparent);
 		--sx-link: var(--so-color-on-inverse);
 	}
 	.map-block {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-sm);
 		margin: 0;
 	}
+	/* A solid strip behind the provider's name keeps it clear of crossing lines on the map. */
+	:where(.map-block) :global(.so-map__note) {
+		padding-inline: var(--so-space-xs);
+		border-radius: var(--so-radius-sm);
+		background: var(--so-color-background);
+	}
+	:where(.map-block--tone-card) :global(.so-map__note) {
+		background: var(--so-color-surface);
+	}
+	:where(.map-block--tone-inverse) :global(.so-map__note) {
+		background: var(--so-color-inverse);
+	}
 	.map-block__caption {
+		max-inline-size: 27em;
 		color: var(--sx-quiet);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
