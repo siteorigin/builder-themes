@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * The practical facts: where, how long, in what form and how to reach us. Each fact is a line icon, a visible
+	 * The practical facts: where, how long, in what form and how to reach us. Each fact is an optional line icon, a
 	 * label and a value (a telephone number or an address is a real link when it has one), set in a quiet framed panel
 	 * or as an open hairline list. A fact with no value is left out rather than shown with a dash, and with every
 	 * fact gone the block is left out of the page, heading and frame too (the editor's Edit, so_editing, keeps them all,
@@ -15,6 +15,7 @@
 		heading = 'The practical details',
 		headingLevel = 'h2',
 		items,
+		showIcons = true,
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
@@ -31,6 +32,8 @@
 	const shown = $derived((Array.isArray(items) ? items : []).filter((item) => so_editing || has(item?.value)));
 	/** An email address: a mailto: link, or one word with an @ in it. */
 	const emailish = (value, link) => String(link?.href ?? '').startsWith('mailto:') || /^[^\s@]+@[^\s@]+$/.test(String(value ?? '').trim());
+	// Keep the plus sign, dialling code and number together even on a right-to-left page.
+	const number = (value) => /^[+\p{Nd}][\p{Nd}\s./()–—-]*$/u.test(String(value).trim());
 	/**
 	 * A clock range: a time ("9", "9am", "10 am", "8:00", "8.30 pm"), a dash or "to", and another time. Split on it, a
 	 * value alternates between the words around the ranges and the ranges themselves.
@@ -61,10 +64,10 @@
 	};
 </script>
 
-<!-- An email address may break after its @ and nowhere else, and a range of times ("10 am–2 pm") stays
+<!-- An email address breaks preferentially after its @, and a range of times ("10 am–2 pm") stays
      on one line while the words around it wrap; unlinked hours for several days take a line a day. The words stay the
      same to copy or hear. -->
-{#snippet ranges(parts)}{#each parts as part, i (i)}{#if i % 2}<span class="facts__range">{part}</span>{:else}{part}{/if}{/each}{/snippet}
+{#snippet ranges(parts)}{#each parts as part, i (i)}{#if i % 2}<bdo dir="ltr" class="facts__range">{part}</bdo>{:else}{part}{/if}{/each}{/snippet}
 {#snippet address(value, link)}{#if emailish(value, link)}{#each String(value).split(/(?<=@)/) as part, i (i)}{#if i}<wbr />{/if}{part}{/each}{:else if !has(link) && hoursLines(value)}{#each hoursLines(value) as line, i (i)}<span class="facts__line">{@render ranges(line)}</span>{/each}{:else}{@render ranges(String(value).split(CLOCK_RANGE))}{/if}{/snippet}
 
 <!-- With no fact to show the block is left out, heading and frame too; in Edit it stays to be filled. -->
@@ -74,27 +77,25 @@
 		<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['facts__heading', so_o?.heading]}>{heading}</svelte:element>
 	{/if}
 	{#if shown.length}
-		<dl class={['facts__list', variant_layout === 'grid' && so_o?.list]}>
+		<ul class={['facts__list', so_o?.list]}>
 			{#each items ?? [] as item (item.id)}
 				{#if shown.includes(item)}
-					<div class={['facts__row', so_o?.row, so_oi?.[item.id]?.row]}>
-						{#if has(item.icon)}<span class={['facts__icon', so_o?.icon, so_oi?.[item.id]?.icon]} aria-hidden="true"><SoIcon name={item.icon} class="facts__glyph" /></span>{/if}
+					<li class={['facts__row', so_o?.row, so_oi?.[item.id]?.row]}>
+						{#if showIcons && has(item.icon)}<span class={['facts__icon', so_o?.icon, so_oi?.[item.id]?.icon]} aria-hidden="true"><SoIcon name={item.icon} class="facts__glyph" /></span>{/if}
 						<div class="facts__text">
-							{#if has(item.label)}<dt data-so-text={so_text?.('items.label', item.id)} class={['facts__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>{/if}
-							<!-- A value runs the way its own words do (dir="auto"): on a right-to-left page "09:00–17:00" or a phone number
-							     reads as written, while an Arabic date still reads right to left. -->
-							<dd class={['facts__value', so_o?.value, so_oi?.[item.id]?.value]}>
+							{#if has(item.label)}<p data-so-text={so_text?.('items.label', item.id)} class={['facts__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</p>{/if}
+							<p class={['facts__value', so_o?.value, so_oi?.[item.id]?.value]}>
 								{#if has(item.link)}
-									<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="link" dir="auto" class="facts__link">{@render address(item.value, item.link)}</SoLink>
+									<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="link" class="facts__link"><span dir={number(item.value) ? 'ltr' : 'auto'}>{@render address(item.value, item.link)}</span></SoLink>
 								{:else}
-									<span data-so-text={so_text?.('items.value', item.id)} dir="auto">{@render address(item.value, item.link)}</span>
+									<span data-so-text={so_text?.('items.value', item.id)} dir={number(item.value) ? 'ltr' : 'auto'}>{@render address(item.value, item.link)}</span>
 								{/if}
-							</dd>
+							</p>
 						</div>
-					</div>
+					</li>
 				{/if}
 			{/each}
-		</dl>
+		</ul>
 	{/if}
 </div>
 {/if}
@@ -138,6 +139,7 @@
 
 	/* The facts: each a row of icon and text, ruled off from the one before. */
 	.facts__list {
+		--fact-width: 14;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		margin: 0;
@@ -201,10 +203,15 @@
 		justify-content: flex-start;
 		min-height: 2.75rem;
 		min-inline-size: 2.75rem;
-		margin-block: calc(var(--so-space-sm) * -1);
+		max-inline-size: 100%;
+	}
+	.facts__value :where(span[dir="ltr"]) {
+		unicode-bidi: isolate-override;
 	}
 	.facts__range {
-		white-space: nowrap;
+		display: inline-block;
+		max-width: 100%;
+		vertical-align: bottom;
 	}
 	.facts__line {
 		display: block;
@@ -223,24 +230,25 @@
 		}
 	}
 
-	/* The Grid layout: the facts sit two across with no rules between them, each its own cell, wherever the panel gives
-	   each the room; three stand side by side in a wide one. */
-	@media (min-width: 768px) {
-		:where(.facts--layout-grid) .facts__list {
-			grid-template-columns: repeat(auto-fit, minmax(min(100%, max(14rem, 50% - var(--so-space-lg))), 1fr));
-			gap: var(--so-space-lg);
-		}
-		:where(.facts--layout-grid) .facts__row {
-			padding-block: 0;
-			border-block-start: 0;
-		}
-		/* An odd last fact takes the whole row rather than leaving half of it empty. */
-		:where(.facts--layout-grid) .facts__row:where(:last-child:nth-child(odd):not(:nth-child(3))) {
-			grid-column: 1 / -1;
-		}
-		.facts__list:where(.facts--layout-grid .facts__list:has(> :nth-child(3):last-child)) {
-			grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-		}
+	/* The grid follows the panel width, including in a narrow slot on a wide screen. */
+	:where(.facts--layout-grid) .facts__list {
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, max(var(--fact-width) * 1rem, 50% - var(--so-space-lg))), 1fr));
+		gap: var(--so-space-lg);
+	}
+	:where(.facts--layout-grid) .facts__row {
+		padding-block: 0;
+		border-block-start: 0;
+	}
+	:where(.facts--layout-grid) .facts__row:where(:last-child:nth-child(odd)) {
+		grid-column: 1 / -1;
+	}
+	/* Exactly three can make one even row, but only if all three fit. */
+	:where(.facts--layout-grid) .facts__list:where(:has(> :nth-child(3):last-child)) {
+		display: flex;
+		flex-wrap: wrap;
+	}
+	:where(.facts--layout-grid) .facts__row {
+		flex: 1 1 min(100%, var(--fact-width) * 1rem);
 	}
 
 	/* The open version sits directly on the containing band's ground, even on a dark or brand band. */
