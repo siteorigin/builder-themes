@@ -77,15 +77,14 @@
 					{#if present(item)}
 						{@const icon = icons && has(item.icon)}
 						{@const labelled = has(item.label) && has(item.value)}
-						{@const classes = ['contact__value', has(item.link) && 'so-stretched-link', so_o?.value, so_oi?.[item.id]?.value]}
 						<li class={['contact__method', !icon && 'contact__method--plain', !labelled && 'contact__method--single', String(item.value || item.label).length > 36 && 'contact__method--long', so_o?.method, so_oi?.[item.id]?.method]}>
 							{#if icon}<div class={['contact__icon', so_o?.icon, so_oi?.[item.id]?.icon]}><SoIcon name={item.icon} /></div>{/if}
 							<div class="contact__text">
 								{#if labelled}<span data-so-text={so_text?.('items.label', item.id)} class={['contact__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</span>{/if}
 								{#if has(item.value)}
-									<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="plain" class={classes}>{@render value(item.value)}</SoLink>
+									<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="plain" class={['contact__value', has(item.link) && 'so-stretched-link', so_o?.value, so_oi?.[item.id]?.value]}>{@render value(item.value)}</SoLink>
 								{:else}
-									<SoLink data-so-text={so_text?.('items.label', item.id)} link={item.link} appearance="plain" class={classes}>{item.label}</SoLink>
+									<SoLink data-so-text={so_text?.('items.label', item.id)} link={item.link} appearance="plain" class={['contact__value', has(item.link) && 'so-stretched-link', so_o?.value, so_oi?.[item.id]?.value]}>{item.label}</SoLink>
 								{/if}
 							</div>
 						</li>
