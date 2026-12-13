@@ -99,6 +99,10 @@
 					"context": "One at the midpoint and one at the end."
 				}
 			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
 		}
 	},
 	"eight-items": {
@@ -382,6 +386,170 @@
 					"context": "الشخص نفسه من التحديد حتى المراجعة."
 				}
 			]
+		}
+	},
+	"ruled-terms": {
+		"variants": {
+			"layout": "ledger",
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "Before the first visit",
+			"heading": "What to allow for",
+			"note": "Timings start once we receive the documents listed in the proposal."
+		}
+	},
+	"ledger-long": {
+		"props": {
+			"heading": "A much longer heading that runs over several lines on a phone to show how it sits above the panel",
+			"note": "A longer note of three or four sentences to show how the line under the panel holds more text. It names a source and a date, and says what the figures leave out, so the reader can judge them.",
+			"items": [
+				{
+					"id": "s1",
+					"value": "£1,250,000",
+					"unit": "per year in a very long unit that wraps",
+					"label": "A label that runs to two lines on a narrow phone",
+					"context": "A longer line of context that runs to three or four sentences to show how a cell holds more text than its default. Nothing here describes a real firm."
+				},
+				{
+					"id": "s2",
+					"value": "5",
+					"unit": "working days",
+					"label": "Written proposal",
+					"context": "Scope and fee, after the first conversation."
+				},
+				{
+					"id": "s3",
+					"value": "1",
+					"unit": "adviser",
+					"label": "Named lead",
+					"context": "The same person from scoping to review."
+				},
+				{
+					"id": "s4",
+					"value": "Monthly",
+					"unit": "",
+					"label": "Progress review",
+					"context": "A short written update and a call with you."
+				}
+			]
+		},
+		"variants": {
+			"layout": "ledger",
+			"tone": "muted"
+		}
+	},
+	"large-figures": {
+		"variants": {
+			"layout": "split",
+			"tone": "muted"
+		},
+		"props": {
+			"eyebrow": "Illustrative figures",
+			"heading": "What the table records",
+			"items": [
+				{
+					"id": "total",
+					"value": "£1,250,000",
+					"unit": "per year for the full group",
+					"label": "Annual turnover for the previous financial year",
+					"context": "The total recorded in the example accounts."
+				},
+				{
+					"id": "from",
+					"value": "09:30–11:00",
+					"unit": "local time",
+					"label": "Interview window",
+					"context": ""
+				}
+			],
+			"note": ""
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
+		}
+	},
+	"incomplete": {
+		"props": {
+			"items": [
+				{
+					"id": "first",
+					"value": "1",
+					"unit": "call",
+					"label": "First conversation",
+					"context": ""
+				},
+				{
+					"id": "empty",
+					"value": "",
+					"unit": "days",
+					"label": "",
+					"context": ""
+				},
+				{
+					"id": "last",
+					"value": "",
+					"unit": "visits",
+					"label": "Visits after the review",
+					"context": "Agreed with the business owner."
+				}
+			],
+			"note": ""
+		}
+	},
+	"ledger-rtl": {
+		"props": {
+			"eyebrow": "في الممارسة",
+			"heading": "كيف يسير الارتباط",
+			"note": "شروط الارتباطات الجديدة، تُؤكَّد كتابةً قبل بدء العمل.",
+			"items": [
+				{
+					"id": "s1",
+					"value": "30",
+					"unit": "دقيقة",
+					"label": "محادثة تمهيدية",
+					"context": "دون مقابل ودون التزام بالمتابعة."
+				},
+				{
+					"id": "s2",
+					"value": "5",
+					"unit": "أيام عمل",
+					"label": "عرض مكتوب",
+					"context": "النطاق والأتعاب بعد المحادثة الأولى."
+				},
+				{
+					"id": "s3",
+					"value": "1",
+					"unit": "مستشار",
+					"label": "مسؤول مسمّى",
+					"context": "الشخص نفسه من التحديد حتى المراجعة."
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "ledger"
+		}
+	},
+	"one-term": {
+		"props": {
+			"items": [
+				{
+					"id": "s1",
+					"value": "30",
+					"unit": "minutes",
+					"label": "Introductory conversation",
+					"context": "No charge and no obligation to continue."
+				}
+			],
+			"note": ""
+		},
+		"variants": {
+			"layout": "ledger"
 		}
 	}
 }

@@ -2,7 +2,7 @@
 	"componentId": "stats.row",
 	"contractVersion": 1,
 	"name": "Statistics",
-	"description": "A ruled evidence panel of small tabular figures, each with what it measures and an optional line saying when or how, under an optional heading, with an optional note on where the figures come from. No figures, no panel.",
+	"description": "Set out the figures behind an engagement, with a unit and a line of context for each. Use a panel, a heading beside the figures or a ruled register for longer terms. Add a source or date below.",
 	"category": "social-proof",
 	"tags": [
 		"stats",
@@ -191,7 +191,7 @@
 							"children": [
 								{
 									"kind": "element",
-									"id": "md-figure",
+									"id": "figure",
 									"tag": "div",
 									"children": [
 										{
@@ -215,6 +215,15 @@
 											"tag": "dd",
 											"children": [
 												{
+													"id": "md-blank",
+													"kind": "text",
+													"tag": "span",
+													"text": "—",
+													"unless": {
+														"$item": "value"
+													}
+												},
+												{
 													"kind": "text",
 													"id": "value",
 													"tag": "span",
@@ -224,17 +233,20 @@
 												},
 												{
 													"kind": "text",
-													"id": "md-unit",
+													"id": "unit",
 													"tag": "span",
 													"text": {
 														"$item": "unit"
+													},
+													"when": {
+														"$item": "value"
 													}
 												}
 											]
 										},
 										{
 											"kind": "text",
-											"id": "md-context",
+											"id": "context",
 											"tag": "dd",
 											"text": {
 												"$item": "context"
@@ -248,7 +260,7 @@
 				},
 				{
 					"kind": "text",
-					"id": "md-note",
+					"id": "note",
 					"tag": "p",
 					"text": {
 						"$prop": "note"
@@ -380,6 +392,24 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"unit": {
+			"nodeId": "unit",
+			"label": "Unit",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"context": {
+			"nodeId": "context",
+			"label": "Context",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
 		}
 	},
 	"handles": [
@@ -419,13 +449,16 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Panel of four across"
+					"label": "Up to four across"
 				},
 				"three-columns": {
-					"label": "Panel of three across"
+					"label": "Up to three across"
 				},
 				"split": {
 					"label": "Heading beside panel"
+				},
+				"ledger": {
+					"label": "Ruled register"
 				}
 			}
 		}
@@ -502,5 +535,12 @@
 				]
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"items.unit": {
+			"has": [
+				"items.value"
+			]
+		}
+	}
 }
