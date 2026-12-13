@@ -474,7 +474,7 @@ export const THERAPIST_KIT: SiteKit = siteKit(
         b.place('contact.form', {
           offlinePhone: PHONE_TEXT,
           offlineEmail: EMAIL_TEXT,
-          offlineMessage: 'The enquiry form on this site is not connected yet. Ring or write instead; if I do not pick up, leave a message and I will ring you back.',
+          offlineMessage: 'Please ring or email me while the form is unavailable. If you leave a message, let me know a good time to call.',
           heading: 'Get in touch',
           lead: 'I read every message myself and reply within two working days, by email unless you ask me to call.',
           fields: [

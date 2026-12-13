@@ -531,8 +531,10 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
           { query: { collectionId: SESSIONS, sort: sessionSort }, fields: sessionFields }
         ),
         b.place('contact.form', {
+          privacyNotice: 'The studio uses your details to reply about a class and confirm a place with you.',
           offlinePhone: PHONE_TEXT,
           offlineEmail: EMAIL_TEXT,
+          offlineMessage: 'Please call or email the studio for a place while the form is unavailable.',
           eyebrow: '',
           heading: 'Ask for a place',
           headingLevel: 'h2',
@@ -564,10 +566,10 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
                 { label: 'Regular practice', value: 'regular' }
               ]
             },
-            { label: 'Anything we should know?', name: 'message', type: 'textarea', required: false, placeholder: '', hint: '' }
+            { label: 'Which class and day suit you?', name: 'message', type: 'textarea', required: false, placeholder: '', hint: 'A day and a time are enough if you’d like us to suggest a class.' }
           ],
           submitLabel: 'Send enquiry',
-          successMessage: 'Thank you. We have your enquiry and will be in touch about your first class.',
+          successMessage: 'Thank you. We’ll check for a place and contact you to confirm.',
           errorMessage: 'Your enquiry was not sent. Please try again, or call or email us.',
           note: 'Please do not include medical details here. Tell the teacher in person, or ask us when we reply.'
         }, { variant: { layout: 'default' }, anchor: 'ask' }),

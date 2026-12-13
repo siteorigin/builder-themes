@@ -316,7 +316,7 @@ export const SOLWAY_EXAMPLES: AiExample[] = [
     id: 'contact-form-appointment-request',
     componentId: 'contact.form',
     keywords: ['contact', 'form', 'enquiry', 'request', 'appointment', 'message', 'book', 'booking', 'email'],
-    description: 'An appointment request form; the endpoint is left empty until the site owner connects one, and it asks for no medical history',
+    description: 'An appointment request with a privacy notice. Leave the endpoint empty until the site owner supplies one.',
     props: {
       eyebrow: '',
       heading: 'Ask about an appointment',
@@ -333,7 +333,8 @@ export const SOLWAY_EXAMPLES: AiExample[] = [
       submitLabel: 'Send request',
       successMessage: 'Thank you. We will reply to arrange a time.',
       errorMessage: 'Your request could not be sent. Please try again, or phone us.',
-      note: 'Please do not include medical history or other private details here; we will ask when we speak.'
+      note: 'Please leave out medical history and other private details. We will ask when we speak.',
+      privacyNotice: [{ type: 'p', spans: [{ text: 'We use your details to reply and agree an appointment time.' }] }]
     }
   },
   {

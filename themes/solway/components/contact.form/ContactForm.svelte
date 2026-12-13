@@ -506,6 +506,9 @@
 				</ul>
 			{/if}
 			<p data-so-text={connected ? undefined : so_text?.('offlineMessage')} class="so-form__offline-text">{offlineText}</p>
+			{#if fallback && (phoneLink || emailLink) && has(privacyNotice)}
+				<SoRichText value={privacyNotice} class="so-form__privacy" />
+			{/if}
 		</div>
 	{/if}
 {/snippet}
@@ -969,8 +972,8 @@
 	:is(.so-form__note, .so-form__lead):where(:dir(rtl)) {
 		max-inline-size: 22em;
 	}
-	/* The privacy line sits directly above the send button, as small, plain text. */
-	:where(.so-form__form) :global(.so-form__privacy) {
+	/* Privacy follows the ways to get in touch, including the alternatives when the form is off. */
+	:where(.so-form__form, .so-form__offline) :global(.so-form__privacy) {
 		max-inline-size: 27em;
 		color: var(--sx-quiet);
 		font-size: var(--so-text-small-size);

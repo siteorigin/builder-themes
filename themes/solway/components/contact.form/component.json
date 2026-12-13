@@ -365,7 +365,7 @@
 			"label": "Privacy notice",
 			"default": [],
 			"codeForm": "blocks",
-			"description": "Explain how you’ll use the answers. Include a link to your privacy policy if you have one. The notice appears above the send button.",
+			"description": "Explain how you use enquiry details. Add a link to your privacy policy if you have one. Shown above Send, or alongside the phone and email when the form is unavailable.",
 			"group": "Messages"
 		},
 		"offlineMessage": {

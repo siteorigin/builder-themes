@@ -439,7 +439,27 @@
 			"endpoint": "",
 			"submitLabel": "Send enquiry",
 			"offlinePhone": "01632 960 214",
-			"offlineEmail": "hello@practice.example"
+			"offlineEmail": "hello@practice.example",
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A line on how the answers are used, with a link to the "
+						},
+						{
+							"text": "privacy policy",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/privacy"
+							}
+						},
+						{
+							"text": "."
+						}
+					]
+				}
+			]
 		}
 	},
 	"not-connected-inverse": {
@@ -450,7 +470,27 @@
 			"endpoint": "",
 			"submitLabel": "Send enquiry",
 			"offlinePhone": "01632 960 214",
-			"offlineEmail": "a-much-longer-address-for-the-front-desk@practice.example"
+			"offlineEmail": "a-much-longer-address-for-the-front-desk@practice.example",
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A line on how the answers are used, with a link to the "
+						},
+						{
+							"text": "privacy policy",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/privacy"
+							}
+						},
+						{
+							"text": "."
+						}
+					]
+				}
+			]
 		}
 	},
 	"not-connected-site-message": {
@@ -1193,7 +1233,27 @@
 			"endpoint": "",
 			"submitLabel": "Send enquiry",
 			"offlinePhone": "01632 960 214",
-			"offlineEmail": "hello@practice.example"
+			"offlineEmail": "hello@practice.example",
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A line on how the answers are used, with a link to the "
+						},
+						{
+							"text": "privacy policy",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/privacy"
+							}
+						},
+						{
+							"text": "."
+						}
+					]
+				}
+			]
 		},
 		"variants": {
 			"tone": "opening"

@@ -682,9 +682,10 @@ export const DENTAL_KIT: SiteKit = siteKit(
           { variant: { layout: 'panel' }, anchor: 'contact' }
         ),
         b.place('contact.form', {
+          privacyNotice: 'Reception uses your details to answer your request and agree an appointment time with you.',
           offlinePhone: PHONE,
           offlineEmail: EMAIL,
-          offlineMessage: 'Online requests are not connected yet, so please telephone or write.',
+          offlineMessage: 'Please call or email reception while online requests are unavailable.',
           heading: 'Request an appointment',
           lead: 'Tell us who the appointment is for and how to reach you. Nothing is booked until we have agreed a time with you.',
           fields: [
@@ -719,14 +720,14 @@ export const DENTAL_KIT: SiteKit = siteKit(
               id: 'field-6',
               label: 'When suits you best?',
               name: 'preferred-times',
-              type: 'checkboxes',
+              type: 'choice',
               required: false,
               options: choices('time', ['Weekday mornings', 'Weekday afternoons', 'No preference']),
               hint: ''
             },
             {
               id: 'field-7',
-              label: 'Anything the team should know?',
+              label: 'Any timing or access requests?',
               name: 'message',
               type: 'textarea',
               required: false,
@@ -735,6 +736,7 @@ export const DENTAL_KIT: SiteKit = siteKit(
             }
           ],
           submitLabel: REQUEST,
+          successMessage: 'Thank you. Reception will contact you to agree a time.',
           note: 'Please do not include symptoms or medical history in this form. The team will ask for what they need when they reply.'
         }, { variant: { tone: 'muted' }, anchor: 'request' }),
         b.place('layout.split', {}, {

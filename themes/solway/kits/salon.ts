@@ -420,14 +420,16 @@ export const SALON_KIT: SiteKit = siteKit(
       ]),
       kitPage({ key: 'book', title: 'Book', route: '/book/', description: 'Ask {siteName} for an appointment.' }, (b) => [
         b.place('contact.form', {
+          privacyNotice: 'We use your answers to match you with a stylist and get in touch about a time.',
           offlinePhone: SALON_PHONE,
           offlineEmail: SALON_EMAIL,
+          offlineMessage: 'Please call or email us about your hair while the form is unavailable.',
           eyebrow: '',
           heading: 'Tell us about your hair',
           headingLevel: 'h1',
           lead: 'These are the things we ask first, so we can find you the right person and enough time. Nothing is booked until we reply.',
           fields: [
-            { id: 'f-7', label: 'What is your hair like now?', name: 'message', type: 'textarea', required: false, placeholder: '', hint: 'Its length, and any colour in the last year. A picture link is welcome.' },
+            { id: 'f-7', label: 'What is your hair like now?', name: 'message', type: 'textarea', required: false, placeholder: '', hint: 'A few words about length, texture and any colour in the last year.' },
             {
               id: 'f-4',
               label: 'What would you like done?',
@@ -461,9 +463,9 @@ export const SALON_KIT: SiteKit = siteKit(
             { id: 'f-3', label: 'Phone', name: 'phone', type: 'tel', required: false, placeholder: '', hint: 'Optional. Add it if you would rather we called.' }
           ],
           submitLabel: 'Send request',
-          successMessage: 'Thank you. Your request has been sent. Nothing is booked yet: we will reply to confirm a time.',
+          successMessage: 'Thank you. We have your request and will reply to agree a time with you.',
           errorMessage: `Your request did not send. Please call ${SALON_PHONE} or email ${SALON_EMAIL} instead.`,
-          note: 'This is a request, not a booking, and we will reply to confirm a time. Please do not send card details here.'
+          note: 'Please leave out payment details. You can bring a picture to show your stylist on the day.'
         }, { variant: { tone: 'opening', layout: 'questions' }, anchor: 'request' }),
         b.place(
           'contact.details',

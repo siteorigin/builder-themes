@@ -42,7 +42,7 @@ export const SOLWAY_LAYOUTS: PageLayout[] = [
     intro(b),
     b.place('contact.details', { eyebrow: '' }),
     // Not connected to any form service until the owner connects it: the form says so rather than pretending.
-    b.place('contact.form', { eyebrow: '', endpoint: '', accessKey: '', submitLabel: 'Send enquiry' }, muted)
+    b.place('contact.form', { eyebrow: '', endpoint: '', accessKey: '', privacyNotice: 'We use your details to reply to your enquiry.', submitLabel: 'Send enquiry' }, muted)
   ]),
   pageLayout({ id: 'pricing', name: 'Pricing', description: 'An introduction, the fee for each kind of appointment with its length kept beside it, and the questions people ask about paying.', category: 'pricing', tags: ['pricing', 'prices', 'fees', 'passes', 'memberships'] }, (b) => [
     intro(b),
@@ -193,7 +193,7 @@ export const SOLWAY_LAYOUTS: PageLayout[] = [
     return [
       intro(b),
       b.place('layout.section', {}, { slots: { content: [facts] }, variant: { spacing: 'compact' } }),
-      b.place('contact.form', { eyebrow: '', endpoint: '', accessKey: '', submitLabel: 'Send request' }),
+      b.place('contact.form', { eyebrow: '', endpoint: '', accessKey: '', privacyNotice: 'We use your details to reply to your enquiry.', submitLabel: 'Send request' }),
       b.place('contact.details', { eyebrow: '', heading: 'Prefer to talk?' }, muted)
     ];
   }),

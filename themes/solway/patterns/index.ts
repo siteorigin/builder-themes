@@ -58,7 +58,7 @@ export const SOLWAY_PATTERNS: Pattern[] = [
   ]),
   pattern({ id: 'contact-and-facts', name: 'Enquiry form with practical facts', description: 'The practical facts (where, how long, how to reach us) first, then an enquiry form that asks no medical history.', category: 'conversion', tags: ['contact', 'enquiry', 'form', 'facts', 'location', 'opening hours'] }, (b) => [
     b.place('layout.section', {}, { slots: { content: [b.place('block.facts', { heading: 'Before you ask' }, { variant: { layout: 'grid', tone: 'muted' } })] }, variant: { spacing: 'compact' } }),
-    b.place('contact.form', { eyebrow: '', endpoint: '', accessKey: '', submitLabel: 'Send enquiry' })
+    b.place('contact.form', { eyebrow: '', endpoint: '', accessKey: '', privacyNotice: 'We use your details to reply to your enquiry.', submitLabel: 'Send enquiry' })
   ]),
 
   // The space.

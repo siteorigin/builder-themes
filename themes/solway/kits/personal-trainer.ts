@@ -843,9 +843,10 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
           { variant: { tone: 'opening', layout: 'large' } }
         ),
         b.place('contact.form', {
+          privacyNotice: 'I use your details to reply and set up our first call. You won’t be added to a mailing list.',
           offlinePhone: PHONE,
           offlineEmail: EMAIL,
-          offlineMessage: 'This form is not connected yet, so please ring or write.',
+          offlineMessage: 'Please call or email me for a consultation while the form is unavailable.',
           eyebrow: 'Consultation',
           heading: 'Request a consultation',
           lead: 'A few details are enough. I will reply to suggest a time for a 20-minute call.',
@@ -869,6 +870,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
             { label: 'Anything you would like me to know?', name: 'message', type: 'textarea', required: false, placeholder: '', hint: '' }
           ],
           submitLabel: 'Send enquiry',
+          successMessage: 'Thank you. I’ll be in touch to find a time for our call.',
           note: 'Please do not include health history or other sensitive details here. We can talk about them on the call.'
         }, { anchor: 'request' }),
         b.place(

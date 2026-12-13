@@ -482,7 +482,7 @@ const FORM_FIELDS = [
       ...PEOPLE.map((p) => ({ label: p.name, value: p.slug }))
     ]
   },
-  { label: 'Anything else we should know?', name: 'message', type: 'textarea', required: false, placeholder: '', hint: 'For example, days that suit you or any access needs.' }
+  { label: 'Any timing or access requests?', name: 'message', type: 'textarea', required: false, placeholder: '', hint: 'For example, days that suit you or any access needs.' }
 ];
 
 export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
@@ -706,15 +706,17 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
           image: sampleImage('physio-reception')
         }, { variant: { tone: 'muted', layout: 'media-end' } }),
         b.place('contact.form', {
+          privacyNotice: 'We use these details to reply and arrange your appointment with the right person.',
           offlinePhone: PHONE,
           offlineEmail: EMAIL,
-          offlineMessage: 'Online requests are not connected yet, so please call reception or write.',
+          offlineMessage: 'Please call or email reception to arrange a time while the form is unavailable.',
           eyebrow: REQUEST,
           heading: 'Ask for an appointment',
           lead: 'Tell us who you would like to see, or what you need help with, and how to reach you. We reply by the next working day to agree a time.',
           fields: FORM_FIELDS,
           submitLabel: 'Send request',
-          note: 'Please do not send your medical history here. Your physiotherapist will go through it with you at your first appointment. This form is a request, not a booking: we confirm a time when we reply.'
+          successMessage: 'Thank you. We’ll get back to you by the next working day to agree a time.',
+          note: 'Please leave out your medical history. Your physiotherapist will ask about it when you meet.'
         }, { anchor: 'request' })
       ])
     ],
