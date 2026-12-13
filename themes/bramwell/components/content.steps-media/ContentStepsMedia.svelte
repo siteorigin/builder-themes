@@ -158,7 +158,7 @@
 		align-content: center;
 	}
 	.tour:where(.tour--tone-inverse) {
-		--tour-quiet: color-mix(in srgb, var(--so-color-on-inverse) 76%, var(--so-color-inverse));
+		--tour-quiet: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
 
 	.tour__inner {

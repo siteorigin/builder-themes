@@ -91,7 +91,7 @@
 		align-content: center;
 	}
 	.faq:where(.faq--tone-inverse) {
-		--faq-quiet: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
+		--faq-quiet: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
 
 	/* The Container's split: how many of twelve columns the heading rail takes beside the questions, from desktop up.
@@ -239,7 +239,7 @@
 	.faq:where(.faq--layout-register) {
 		--so-surface-ink: var(--so-color-on-field, var(--so-color-on-inverse));
 		--so-surface-ink-secondary: currentColor;
-		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 62%, transparent);
 		--faq-quiet: var(--so-color-on-field, var(--so-color-on-inverse));
 		--faq-hairline: currentColor;
 		background-color: var(--so-color-field, var(--so-color-inverse));

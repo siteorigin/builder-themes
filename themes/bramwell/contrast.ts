@@ -12,8 +12,10 @@ import type { ContrastPair } from '@shared/contrast';
  * edges of the fields to put right, are drawn in Errors on the three light grounds and in Errors on dark sections
  * in dark ones; an edge needs 3:1, as a focus outline does.
  */
-/** The Callout box's tinted ground: a few percent of the brand colour in the card surface (components/block.callout). */
-const calloutTint = { mix: ['color.brand', 6, 'color.surface'] as [string, number, string] };
+// The visitor needs a stronger edge on a control than the hairline that separates two rows. The light field
+// mixes the site's border with its ink. On dark sections, both the field and its border lift above the ground.
+const fieldEdge: ContrastPair['bg'] = { mix: ['color.text', 52, 'color.border'] };
+const darkField: ContrastPair['bg'] = { mix: ['color.on-inverse', 7, 'color.inverse'] };
 
 const grounds: Array<[token: string, label: string]> = [
   ['color.background', 'the page'],
@@ -39,21 +41,28 @@ export const BRAMWELL_CONTRAST_PAIRS: ContrastPair[] = [
   ...grounds.map(([bg, label]): ContrastPair => ({ id: `focus-${bg.slice(6)}`, use: `Keyboard focus outline on ${label}`, fg: 'color.focus', bg, state: 'rest', group: 'focus', fixable: false, min: 3 })),
   ...grounds.map(([bg, label]): ContrastPair => ({ id: `error-${bg.slice(6)}`, use: `Error messages on ${label}`, fg: 'color.error', bg, state: 'rest', group: 'error', fixable: false })),
   ...grounds.map(([bg, label]): ContrastPair => ({ id: `error-edge-${bg.slice(6)}`, use: `Edges of fields to put right on ${label}`, fg: 'color.error', bg, state: 'rest', group: 'error-edge', fixable: false, min: 3 })),
+  // A mix can be the background of a pair. Compare the adjacent colour against that edge, with no automatic
+  // fix to the page or card itself. The card colour also measures the inside of the control.
+  ...grounds.map(([ground, label]): ContrastPair => ({ id: `field-edge-${ground.slice(6)}`, use: `Form and search field edges on ${label}`, fg: ground, bg: fieldEdge, state: 'rest', group: 'field-edge', fixable: false, min: 3 })),
+  ...grounds.map(([bg, label]): ContrastPair => ({ id: `control-edge-${bg.slice(6)}`, use: `Menu and filter edges on ${label}`, fg: 'color.text', opacity: 0.62, bg, state: 'rest', group: 'control-edge', fixable: false, min: 3 })),
+  { id: 'dark-field-text', use: 'Text in dark fields', fg: 'color.on-inverse', bg: darkField, state: 'rest', group: 'dark-field', fixable: false },
+  { id: 'dark-field-placeholder', use: 'Placeholder text in dark fields', fg: 'color.on-inverse', opacity: 0.86, bg: darkField, state: 'rest', group: 'dark-field', fixable: false },
+  { id: 'dark-field-edge', use: 'Edges of dark fields', fg: 'color.on-inverse', opacity: 0.62, bg: darkField, state: 'rest', group: 'dark-field-edge', fixable: false, min: 3 },
+  { id: 'dark-control-edge', use: 'Control edges in dark sections', fg: 'color.on-inverse', opacity: 0.62, bg: 'color.inverse', state: 'rest', group: 'dark-control-edge', fixable: false, min: 3 },
+  { id: 'brand-control-edge', use: 'Control edges on the brand colour', fg: 'color.on-brand', opacity: 0.62, bg: 'color.brand', state: 'rest', group: 'brand-control-edge', fixable: false, min: 3 },
   { id: 'dark-error', use: 'Error messages in dark sections', fg: 'color.error-on-inverse', bg: 'color.inverse', state: 'rest', group: 'dark-error', fixable: false },
   { id: 'dark-error-edge', use: 'Edges of fields to put right in dark sections', fg: 'color.error-on-inverse', bg: 'color.inverse', state: 'rest', group: 'dark-error-edge', fixable: false, min: 3 },
   { id: 'dark-text', use: 'Text in dark sections', fg: 'color.on-inverse', bg: 'color.inverse', state: 'rest', group: 'dark-text' },
+  { id: 'dark-muted', use: 'Supporting text in dark sections', fg: 'color.on-inverse', opacity: 0.82, bg: 'color.inverse', state: 'rest', group: 'dark-text', fixable: false },
   { id: 'dark-button', use: 'Button text in dark sections', fg: 'color.inverse', bg: 'color.on-inverse', state: 'rest', group: 'dark-button', fixable: false, varyingGround: true },
   { id: 'dark-button-hover', use: 'Button text in dark sections on hover', fg: 'color.inverse', bg: { mix: ['color.on-inverse', 88, 'color.inverse'] }, state: 'hover', group: 'dark-button', fixable: false, varyingGround: true },
   { id: 'dark-accent', use: 'Accent labels in dark sections', fg: 'color.accent', bg: 'color.inverse', state: 'rest', group: 'dark-accent', fixable: false },
-  { id: 'callout-text', use: 'Text in callout boxes', fg: 'color.text', bg: calloutTint, state: 'rest', group: 'text' },
-  { id: 'callout-muted', use: 'Muted text in callout boxes', fg: 'color.muted', bg: calloutTint, state: 'rest', group: 'muted' },
-  { id: 'callout-brand', use: 'Brand-colored icons and eyebrows in callout boxes', fg: 'color.brand', bg: calloutTint, state: 'rest', group: 'brand-text', fixable: false },
-  { id: 'callout-focus', use: 'Keyboard focus outline in callout boxes', fg: 'color.focus', bg: calloutTint, state: 'rest', group: 'focus', fixable: false, min: 3 },
   // The evidence field, the field on a dark opening, and the second of two doors: their text.
   { id: 'field-text', use: 'Text on the evidence field', fg: 'color.on-field', bg: 'color.field', state: 'rest', group: 'field' },
   { id: 'field-mark', use: 'Numbers on the evidence field', fg: 'color.field-mark', bg: 'color.field', state: 'rest', group: 'field-mark', fixable: false },
   { id: 'plate-text', use: 'Text on the field of a dark opening', fg: 'color.on-plate', bg: 'color.plate', state: 'rest', group: 'plate' },
   { id: 'close-text', use: 'Text on the closing band', fg: 'color.on-close', bg: 'color.close', state: 'rest', group: 'close' },
   { id: 'intro-text', use: 'Text in a page introduction', fg: 'color.on-intro', bg: 'color.intro', state: 'rest', group: 'intro' },
+  { id: 'intro-muted', use: 'Supporting text in a page introduction', fg: 'color.on-intro', opacity: 0.82, bg: 'color.intro', state: 'rest', group: 'intro', fixable: false },
   { id: 'door-text', use: 'Text on the second route', fg: 'color.on-door', bg: 'color.door', state: 'rest', group: 'door' }
 ];

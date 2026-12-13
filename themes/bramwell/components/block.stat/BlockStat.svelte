@@ -118,6 +118,6 @@
 	:where(.stat--tone-inverse) .stat__label,
 	:where(.stat--tone-inverse) .stat__unit,
 	:where(.stat--tone-inverse) .stat__footnote {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
 </style>

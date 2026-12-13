@@ -100,7 +100,7 @@
 		align-content: center;
 	}
 	.featured-post:where(.featured-post--tone-inverse) {
-		--featured-quiet: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
+		--featured-quiet: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
 
 	/* The Container part. Its split is how many of twelve columns the heading rail takes beside the entry in the

@@ -185,7 +185,7 @@
 		letter-spacing: var(--so-text-lead-tracking);
 	}
 	:where(.shop-search--tone-inverse) .shop-search__lead {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
 	.shop-search__grid {
 		display: grid;

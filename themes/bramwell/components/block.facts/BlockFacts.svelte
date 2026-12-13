@@ -139,7 +139,7 @@
 	}
 	:where(.facts--tone-inverse) .facts__label,
 	:where(.facts--tone-inverse) .facts__empty {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
 	/* The cell keeps the page's direction so every value starts on one edge; each value's own words run as written (dir="auto"). */
 	.facts__value {

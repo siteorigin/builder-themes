@@ -102,7 +102,7 @@
 		--so-surface-ink-text: var(--cta-close);
 		--so-surface-ink-hover: color-mix(in srgb, var(--cta-on-close) 88%, var(--cta-close));
 		--so-surface-ink-secondary: currentColor;
-		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 56%, transparent);
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 62%, transparent);
 		background: var(--cta-close);
 		color: var(--cta-on-close);
 	}
@@ -198,7 +198,7 @@
 		color: var(--so-color-muted);
 	}
 	:where(.cta--tone-inverse) .cta__lead {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
 	:where(.cta--tone-brand) .cta__lead {
 		color: color-mix(in srgb, var(--cta-on-close) 86%, var(--cta-close));
@@ -231,7 +231,7 @@
 		color: var(--so-color-muted);
 	}
 	:where(.cta--tone-inverse) .cta__note {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 72%, var(--so-color-inverse));
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
 	:where(.cta--tone-brand) .cta__note {
 		color: color-mix(in srgb, var(--cta-on-close) 82%, var(--cta-close));

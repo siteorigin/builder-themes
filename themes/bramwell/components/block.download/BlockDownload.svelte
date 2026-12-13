@@ -167,7 +167,7 @@
 	}
 	:where(.download--tone-inverse) .download__description,
 	:where(.download--tone-inverse) .download__size {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
 
 	/* One line of the name tall, so the arrow sits level with its first line; turned to point down. */

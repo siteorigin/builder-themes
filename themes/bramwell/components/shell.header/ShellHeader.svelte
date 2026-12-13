@@ -591,7 +591,7 @@
 		--so-header-link-x: var(--so-space-sm);
 		--header-menu-fill: 100;
 		--header-hair: var(--so-color-border);
-		--header-quiet: color-mix(in srgb, currentColor 78%, transparent);
+		--header-quiet: color-mix(in srgb, currentColor 82%, transparent);
 		/* Its own light ground: the theme's colours for what is drawn straight on it. */
 		--so-surface-ink: initial;
 		--so-surface-ink-text: initial;

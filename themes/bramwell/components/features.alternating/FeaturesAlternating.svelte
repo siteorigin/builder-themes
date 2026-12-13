@@ -105,7 +105,7 @@
 		align-content: center;
 	}
 	.alternating:where(.alternating--tone-inverse) {
-		--alternating-quiet: color-mix(in srgb, var(--so-color-on-inverse) 76%, var(--so-color-inverse));
+		--alternating-quiet: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
 	:where(.alternating--shape-default) {
 		--alternating-shape: 3 / 2;

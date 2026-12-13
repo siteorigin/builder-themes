@@ -161,7 +161,7 @@
 		align-content: center;
 	}
 	.posts:where(.posts--tone-inverse) {
-		--posts-quiet: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
+		--posts-quiet: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
 	:where(.posts--shape-16-9) {
 		--posts-ratio: 16 / 9;

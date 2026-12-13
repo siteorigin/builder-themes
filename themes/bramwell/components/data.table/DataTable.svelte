@@ -84,7 +84,7 @@
 		align-content: center;
 	}
 	.data-table:where(.data-table--tone-inverse) {
-		--data-table-quiet: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
+		--data-table-quiet: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
 	/* The runtime Table paints pinned row headings on the tone's own ground in its own text colour, whichever theme's
 	   stylesheet the site loads and whatever colours a placement gives the section. */

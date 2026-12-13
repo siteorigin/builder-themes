@@ -150,7 +150,7 @@
 		letter-spacing: var(--so-text-body-tracking);
 	}
 	:where(.feature--tone-inverse) .feature__description {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
 
 	/* Pinned to the foot, so the links in a row of items line up; a 44px target that takes no more room than its line. */

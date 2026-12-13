@@ -154,4 +154,14 @@
 			grid-column: 2;
 		}
 	}
+
+	/* Let the streets show through the button without drawing a dark stripe across the label on Signal. */
+	/* design-lint-allow selector-weight: the runtime draws a transparent button with scoped styles. */
+	.map-section--tone-inverse :global(.so-map__show) {
+		background-color: color-mix(in srgb, var(--so-color-inverse) 56%, transparent);
+	}
+	/* design-lint-allow selector-weight: outweigh the runtime map’s scoped opacity over the street pattern. */
+	.map-section :global(.so-map__note) {
+		opacity: 1;
+	}
 </style>

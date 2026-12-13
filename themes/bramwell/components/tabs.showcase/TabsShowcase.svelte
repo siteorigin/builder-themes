@@ -127,7 +127,7 @@
 		align-content: center;
 	}
 	.tabs:where(.tabs--tone-inverse) {
-		--tabs-quiet: color-mix(in srgb, var(--so-color-on-inverse) 76%, var(--so-color-inverse));
+		--tabs-quiet: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
 
 	.tabs__inner {

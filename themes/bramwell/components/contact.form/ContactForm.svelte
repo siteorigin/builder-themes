@@ -762,7 +762,7 @@
 		--so-form-muted: var(--so-color-muted);
 		--so-form-field: var(--so-color-surface);
 		/* A control's edge, not a hairline: 3:1 against the field and the section (WCAG 1.4.11). */
-		--so-form-edge: color-mix(in srgb, var(--so-color-text) 62%, transparent);
+		--so-form-edge: color-mix(in srgb, var(--so-color-text) 52%, var(--so-color-border));
 		--so-form-edge-hover: color-mix(in srgb, var(--so-color-text) 85%, transparent);
 		/* One step raised: a field that is read-only while its message sends. */
 		--so-form-raised: color-mix(in srgb, var(--so-color-text) 5%, var(--so-color-surface));
@@ -786,7 +786,7 @@
 	   own parts of them (the caret, autofill) for a dark page. */
 	.so-form:where(.so-form--tone-inverse) {
 		--so-form-ink: var(--so-color-on-inverse);
-		--so-form-muted: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+		--so-form-muted: color-mix(in srgb, var(--so-color-on-inverse) 86%, var(--so-form-field));
 		--so-form-field: color-mix(in srgb, var(--so-color-on-inverse) 7%, var(--so-color-inverse));
 		--so-form-edge: color-mix(in srgb, var(--so-color-on-inverse) 62%, transparent);
 		--so-form-edge-hover: color-mix(in srgb, var(--so-color-on-inverse) 80%, transparent);
@@ -1122,6 +1122,7 @@
 	}
 	.so-form__control::placeholder {
 		color: var(--so-form-muted);
+		opacity: 1;
 	}
 	/* Five lines tall at least; longer text scrolls under a scrollbar in the muted tone. */
 	.so-form__control:where(textarea) {
@@ -1475,7 +1476,7 @@
 	/* design-lint-allow selector-weight: outweighs the theme's hover and press of a button, as the comment above says */
 	.so-form__send:disabled {
 		--so-btn-bg: color-mix(in srgb, var(--so-form-ink) 7%, transparent);
-		--so-btn-fg: var(--so-form-muted);
+		--so-btn-fg: var(--so-form-ink);
 		border-color: color-mix(in srgb, var(--so-form-ink) 14%, transparent);
 		background: var(--so-btn-bg);
 		color: var(--so-btn-fg);
@@ -1985,7 +1986,7 @@
 		background: var(--so-color-surface);
 	}
 	.so-form__body:where(.so-form--layout-through.so-form--tone-inverse .so-form__body) {
-		background: var(--so-form-raised);
+		background: var(--so-form-field);
 	}
 	/* Down into the form on a phone, across into it beside the words on a wide screen. */
 	.so-form__body:where(.so-form--layout-through .so-form__body)::before {
@@ -2097,7 +2098,7 @@
 	/* ---- A cable to the last step: a bundle down the page, its bright one plugged into the form and each step ---- */
 	.so-form:where(.so-form--layout-cable) {
 		--so-form-ink: var(--so-color-on-inverse);
-		--so-form-muted: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+		--so-form-muted: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 		--so-surface-ink: var(--so-color-on-inverse);
 		--so-surface-ink-text: var(--so-color-inverse);
 		--so-surface-ink-secondary: currentColor;
@@ -2154,7 +2155,7 @@
 		--so-surface-ink-secondary-edge: initial;
 		/* A form on the page's own ground whatever the tone, so its controls are the page's too. */
 		--so-form-field: var(--so-color-surface);
-		--so-form-edge: color-mix(in srgb, var(--so-color-text) 62%, transparent);
+		--so-form-edge: color-mix(in srgb, var(--so-color-text) 52%, var(--so-color-border));
 		--so-form-edge-hover: color-mix(in srgb, var(--so-color-text) 85%, transparent);
 		--so-form-raised: color-mix(in srgb, var(--so-color-text) 5%, var(--so-color-surface));
 		--so-form-tick: var(--so-color-brand);

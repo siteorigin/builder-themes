@@ -112,7 +112,7 @@
 		align-content: center;
 	}
 	.bento:where(.bento--tone-inverse) {
-		--bento-quiet: color-mix(in srgb, var(--so-color-on-inverse) 76%, var(--so-color-inverse));
+		--bento-quiet: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
 
 	.bento__inner {

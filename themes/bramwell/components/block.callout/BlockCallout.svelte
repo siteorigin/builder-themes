@@ -141,7 +141,7 @@
 		letter-spacing: var(--so-text-body-tracking);
 	}
 	:where(.callout--tone-inverse) .callout__text {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
 	:where(.callout__content) :global(.callout__action) {
 		margin-block-start: var(--so-space-xs);

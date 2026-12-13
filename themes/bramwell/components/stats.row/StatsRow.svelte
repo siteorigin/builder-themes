@@ -91,9 +91,9 @@
 		align-content: center;
 	}
 	.stats:where(.stats--tone-inverse) {
-		--stats-quiet: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
+		--stats-quiet: color-mix(in srgb, var(--so-color-on-inverse) 86%, var(--stats-panel));
 		--stats-hairline: color-mix(in srgb, currentColor 24%, transparent);
-		--stats-panel: color-mix(in srgb, var(--so-color-on-inverse) 6%, var(--so-color-inverse));
+		--stats-panel: color-mix(in srgb, var(--so-color-on-inverse) 7%, var(--so-color-inverse));
 	}
 
 	/* The Container part. Its split is how many of twelve columns the heading rail takes beside the panel in the split

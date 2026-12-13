@@ -212,6 +212,6 @@
 	:where(.testimonial--tone-inverse) .testimonial__initials,
 	:where(.testimonial--tone-inverse) .testimonial__role,
 	:where(.testimonial--tone-inverse) .testimonial__disclosure {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
 </style>

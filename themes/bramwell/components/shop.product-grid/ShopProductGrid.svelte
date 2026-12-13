@@ -157,7 +157,7 @@
 		letter-spacing: var(--so-text-lead-tracking);
 	}
 	:where(.product-grid--tone-inverse) .product-grid__lead {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
 	.product-grid__grid {
 		display: grid;

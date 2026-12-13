@@ -65,7 +65,7 @@
 	}
 	.map-block__caption {
 		max-width: 44em;
-		color: color-mix(in srgb, currentColor 72%, transparent);
+		color: color-mix(in srgb, currentColor 82%, transparent);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -76,5 +76,15 @@
 	   placement's own layout would otherwise bring the box back. */
 	:global(:where(html:not([data-so-editing]))) .map-block--empty {
 		display: none !important;
+	}
+
+	/* Let the streets show through the button without drawing a dark stripe across the label on Signal. */
+	/* design-lint-allow selector-weight: the runtime draws a transparent button with scoped styles. */
+	.map-block--tone-inverse :global(.so-map__show) {
+		background-color: color-mix(in srgb, var(--so-color-inverse) 56%, transparent);
+	}
+	/* design-lint-allow selector-weight: outweigh the runtime map’s scoped opacity over the street pattern. */
+	.map-block :global(.so-map__note) {
+		opacity: 1;
 	}
 </style>

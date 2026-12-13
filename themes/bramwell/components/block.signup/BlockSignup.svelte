@@ -547,7 +547,7 @@
 		--so-form-muted: var(--so-color-muted);
 		--so-form-field: var(--so-color-surface);
 		/* A control's edge, not a hairline: 3:1 against the field and the card (WCAG 1.4.11). */
-		--so-form-edge: color-mix(in srgb, var(--so-color-text) 62%, transparent);
+		--so-form-edge: color-mix(in srgb, var(--so-color-text) 52%, var(--so-color-border));
 		--so-form-edge-hover: color-mix(in srgb, var(--so-color-text) 80%, transparent);
 		/* One step raised: a field that is read-only while its message sends. */
 		--so-form-raised: color-mix(in srgb, var(--so-color-text) 5%, var(--so-color-surface));
@@ -573,10 +573,10 @@
 	   parts of them (the caret, autofill) for a dark page. */
 	.so-form:where(.so-form--tone-inverse) {
 		--so-form-ink: var(--so-color-on-inverse);
-		--so-form-muted: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
+		--so-form-muted: color-mix(in srgb, var(--so-color-on-inverse) 86%, var(--so-form-field));
 		--so-form-field: color-mix(in srgb, var(--so-color-on-inverse) 7%, var(--so-color-inverse));
 		--so-form-edge: color-mix(in srgb, var(--so-color-on-inverse) 62%, transparent);
-		--so-form-edge-hover: color-mix(in srgb, var(--so-color-on-inverse) 75%, transparent);
+		--so-form-edge-hover: color-mix(in srgb, var(--so-color-on-inverse) 80%, transparent);
 		--so-form-raised: color-mix(in srgb, var(--so-color-on-inverse) 13%, var(--so-color-inverse));
 		--so-form-tick: var(--so-color-accent);
 		--so-form-on-tick: var(--so-color-inverse);
@@ -728,7 +728,7 @@
 	}
 	.so-form__control::placeholder {
 		color: var(--so-form-muted);
-		opacity: 0.85;
+		opacity: 1;
 	}
 	/* Opens five lines tall and is never dragged shorter than that. */
 	.so-form__control:where(textarea) {

@@ -181,7 +181,7 @@
 		color: var(--so-color-muted);
 	}
 	:where(.hero--tone-inverse) .hero__lead {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
 
 	/* Stacked and full width on a phone, a row from tablet up. */
@@ -212,7 +212,7 @@
 	}
 	:where(.hero--tone-inverse) .hero__frame {
 		border-color: color-mix(in srgb, currentColor 24%, transparent);
-		background: color-mix(in srgb, var(--so-color-on-inverse) 6%, var(--so-color-inverse));
+		background: color-mix(in srgb, var(--so-color-on-inverse) 7%, var(--so-color-inverse));
 		color: var(--so-color-on-inverse);
 	}
 	.hero__frame-title {
@@ -233,7 +233,7 @@
 		color: var(--so-color-muted);
 	}
 	:where(.hero--tone-inverse) .hero__frame-title {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 72%, var(--so-color-inverse));
+		color: color-mix(in srgb, var(--so-color-on-inverse) 86%, transparent);
 	}
 	.hero__frame-title::before {
 		content: '';
@@ -271,7 +271,7 @@
 		color: var(--so-color-muted);
 	}
 	:where(.hero--tone-inverse) .hero__caption {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 72%, var(--so-color-inverse));
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
 
 	@media (min-width: 768px) {

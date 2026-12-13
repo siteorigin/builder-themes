@@ -354,7 +354,7 @@
 		margin-top: var(--so-space-xs);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
-		color: color-mix(in srgb, currentColor 78%, transparent);
+		color: color-mix(in srgb, currentColor 82%, transparent);
 	}
 	:global(.text__body :where(.so-rich__table, .so-rich__code)) {
 		max-width: 100%;

@@ -138,7 +138,7 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 	}
 	:where(.product-details--tone-inverse) .product-details__vendor {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
 	.product-details__title {
 		font-family: var(--so-text-h2-family);

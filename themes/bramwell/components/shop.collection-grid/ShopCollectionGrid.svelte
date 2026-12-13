@@ -116,7 +116,7 @@
 		letter-spacing: var(--so-text-lead-tracking);
 	}
 	:where(.collection-grid--tone-inverse) .collection-grid__lead {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
 	.collection-grid__grid {
 		display: grid;

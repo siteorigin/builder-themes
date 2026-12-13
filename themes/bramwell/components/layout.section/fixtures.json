@@ -305,7 +305,7 @@
 										"token": "text.eyebrow"
 									},
 									"color": {
-										"token": "color.brand"
+										"token": "color.on-brand"
 									}
 								}
 							}
@@ -1072,7 +1072,7 @@
 										"token": "text.eyebrow"
 									},
 									"color": {
-										"token": "color.brand"
+										"token": "color.on-inverse"
 									}
 								}
 							}

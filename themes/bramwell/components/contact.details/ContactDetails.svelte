@@ -153,7 +153,7 @@
 		color: var(--so-color-muted);
 	}
 	:where(.contact--tone-inverse) .contact__lead {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
 
 	/* The list hangs from one ink rule; each row below it is a hairline. */
@@ -182,7 +182,7 @@
 		color: var(--so-color-muted);
 	}
 	:where(.contact--tone-inverse) .contact__term {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
 	.contact__icon {
 		display: inline-block;
@@ -220,7 +220,7 @@
 		color: var(--so-color-muted);
 	}
 	:where(.contact--tone-inverse) .contact__note {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
 
 	/* From a small tablet, label and value share a row. */

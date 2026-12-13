@@ -161,7 +161,7 @@
 		color: var(--so-color-muted);
 	}
 	:where(.pricing--tone-inverse) .pricing__lead {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
 
 	/* The plans hang from one ink rule; each row is ruled below with a hairline. The list is the container its rows lay
@@ -195,7 +195,7 @@
 		--so-surface-ink-text: var(--so-color-inverse);
 		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
 		--so-surface-ink-secondary: currentColor;
-		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 62%, transparent);
 	}
 	.pricing__plan:where(.pricing__plan--featured) {
 		margin-inline: calc(var(--so-space-md) * -1);
@@ -253,10 +253,10 @@
 		color: var(--so-color-muted);
 	}
 	:where(.pricing--tone-inverse) .pricing__description {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
 	:where(.pricing__plan--featured) .pricing__description {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
 	:where(.pricing__plan--featured.so-surface) .pricing__description {
 		color: var(--so-color-muted);
@@ -289,7 +289,7 @@
 	}
 	:where(.pricing--tone-inverse) :is(.pricing__prefix, .pricing__period, .pricing__price-note),
 	:where(.pricing__plan--featured) :is(.pricing__prefix, .pricing__period, .pricing__price-note) {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
 	:where(.pricing__plan--featured.so-surface) :is(.pricing__prefix, .pricing__period, .pricing__price-note) {
 		color: var(--so-color-muted);

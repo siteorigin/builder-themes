@@ -183,7 +183,7 @@
 		color: var(--so-color-muted);
 	}
 	:where(.menu--tone-inverse) .menu__lead {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
 
 	.menu__body {
@@ -264,7 +264,7 @@
 		color: var(--so-color-muted);
 	}
 	:where(.menu--tone-inverse) .menu__description {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
 	/* Tags: small square-cornered labels with a hairline, never pills. */
 	.menu__badges {
@@ -292,7 +292,7 @@
 		color: var(--so-color-muted);
 	}
 	:where(.menu--tone-inverse) .menu__note {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
 
 	/* From desktop the heading takes its share of twelve columns (four by default) and the rest stands beside it; with no

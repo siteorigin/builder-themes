@@ -151,7 +151,7 @@
 		align-content: center;
 	}
 	.features:where(.features--tone-inverse) {
-		--features-quiet: color-mix(in srgb, var(--so-color-on-inverse) 76%, var(--so-color-inverse));
+		--features-quiet: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
 
 	/* The Container part. Its split is how many of twelve columns the heading rail takes beside the rows (the index and

@@ -192,7 +192,7 @@
 		color: var(--so-color-muted);
 	}
 	:where(.hero--tone-inverse, .hero--tone-brand) .hero__note {
-		color: color-mix(in srgb, currentColor 78%, transparent);
+		color: color-mix(in srgb, currentColor 82%, transparent);
 	}
 	/* With no lead above it, the note is the first line of the copy. */
 	.hero__note:where(:first-child) {

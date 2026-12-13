@@ -65,7 +65,7 @@
 	}
 	.embed-block__caption {
 		max-width: 44em;
-		color: color-mix(in srgb, currentColor 72%, transparent);
+		color: color-mix(in srgb, currentColor 82%, transparent);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);

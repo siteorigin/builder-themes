@@ -277,7 +277,7 @@
 	.hero:where(.hero--tone-inverse) {
 		--hero-field: var(--so-color-plate, var(--so-color-surface));
 		--hero-on-field: var(--so-color-on-plate, var(--so-color-text));
-		--hero-quiet: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+		--hero-quiet: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
@@ -392,7 +392,7 @@
 		--so-surface-ink: var(--hero-on-field);
 		--so-surface-ink-text: var(--hero-field);
 		--so-surface-ink-secondary: currentColor;
-		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 62%, transparent);
 		--hero-hairline: color-mix(in srgb, currentColor 24%, transparent);
 		position: relative;
 		display: flex;
@@ -1385,6 +1385,7 @@
 	}
 	:where(.hero--panel-compare) .hero__fact-value {
 		order: 1;
+		color: color-mix(in srgb, var(--hero-on-field) 86%, var(--hero-field));
 		font-weight: var(--so-text-body-weight);
 	}
 	.hero__fact-after {
@@ -1396,7 +1397,7 @@
 		color: var(--hero-on-after, var(--so-color-on-plate, var(--so-color-text)));
 	}
 	.hero:where(.hero--panel-compare.hero--tone-inverse) {
-		--hero-field: color-mix(in srgb, var(--so-color-on-inverse) 9%, var(--so-color-inverse));
+		--hero-field: color-mix(in srgb, var(--so-color-on-inverse) 7%, var(--so-color-inverse));
 		--hero-on-field: var(--so-color-on-inverse);
 	}
 
@@ -2184,7 +2185,7 @@
 		--hero-on-wait: var(--so-color-field, var(--so-color-inverse));
 	}
 	.hero:where(.hero--panel-flow.hero--tone-inverse) {
-		--hero-field: color-mix(in srgb, var(--so-color-on-inverse) 9%, var(--so-color-inverse));
+		--hero-field: color-mix(in srgb, var(--so-color-on-inverse) 7%, var(--so-color-inverse));
 		--hero-on-field: var(--so-color-on-inverse);
 	}
 	:where(.hero--panel-flow) .hero__panel {
@@ -2222,7 +2223,7 @@
 		min-height: 6.5rem;
 		margin: 0;
 		padding: var(--so-space-sm);
-		background: color-mix(in srgb, var(--hero-on-field) 13%, var(--hero-field));
+		background: color-mix(in srgb, var(--hero-on-field) 7%, var(--hero-field));
 	}
 	:where(.hero__lane--after) .hero__stage {
 		background: var(--so-color-plate, var(--so-color-surface));

@@ -213,7 +213,7 @@
 		color: var(--so-color-muted);
 	}
 	:where(.compare--tone-inverse) .compare__lead {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
 
 	.compare__body {
@@ -285,7 +285,7 @@
 		color: var(--so-color-muted);
 	}
 	:where(.compare--tone-inverse) .compare__period {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
 
 	/* A feature, then each plan's value under it, labelled with the plan's name. */
@@ -315,7 +315,7 @@
 		color: var(--so-color-muted);
 	}
 	:where(.compare--tone-inverse) .compare__detail {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
 	.compare__cell,
 	.compare__action-cell {
@@ -333,7 +333,7 @@
 		color: var(--so-color-muted);
 	}
 	:where(.compare--tone-inverse) .compare__cell-plan {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
 	.compare__value {
 		display: flex;
@@ -357,7 +357,7 @@
 		color: var(--so-color-muted);
 	}
 	:where(.compare--tone-inverse .compare__value) :global(.compare__no) {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
 	.compare__value-note {
 		min-width: 0;
@@ -386,7 +386,7 @@
 		color: var(--so-color-muted);
 	}
 	:where(.compare--tone-inverse) .compare__note {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
 
 	/* The recommended plan's heading on a phone: the dark ground (white on a dark section), set a step out. */
@@ -402,7 +402,7 @@
 		color: var(--so-color-text);
 	}
 	:where(.compare__lift) .compare__period {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
 	:where(.compare__lift.so-surface) .compare__period {
 		color: var(--so-color-muted);
@@ -513,7 +513,7 @@
 			--so-surface-ink-text: var(--so-color-inverse);
 			--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
 			--so-surface-ink-secondary: currentColor;
-			--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+			--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 62%, transparent);
 		}
 		:where(.compare__lift) :global(.compare__yes) {
 			color: var(--so-color-accent);
@@ -522,7 +522,7 @@
 			color: var(--so-color-brand);
 		}
 		:where(.compare__lift) :global(.compare__no) {
-			color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+			color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 		}
 		:where(.compare__lift.so-surface) :global(.compare__no) {
 			color: var(--so-color-muted);

@@ -960,7 +960,7 @@
 										"token": "text.eyebrow"
 									},
 									"color": {
-										"token": "color.brand"
+										"token": "color.on-inverse"
 									}
 								}
 							}

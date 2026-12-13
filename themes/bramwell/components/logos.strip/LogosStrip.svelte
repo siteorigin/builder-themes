@@ -258,7 +258,7 @@
 		color: var(--so-color-muted);
 	}
 	:where(.logos--tone-inverse) .logos__item::before {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 72%, var(--so-color-inverse));
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
 	.logos__label {
 		display: flex;
@@ -284,7 +284,7 @@
 		color: var(--so-color-muted);
 	}
 	:where(.logos--tone-inverse) .logos__detail {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 72%, var(--so-color-inverse));
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
 
 	/* A picture supplied for an item shows in one grey at one height, whatever its proportions or colours. */

@@ -130,7 +130,7 @@
 		--team-tile: var(--so-color-surface);
 	}
 	.team:where(.team--tone-inverse) {
-		--team-quiet: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
+		--team-quiet: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 		--team-tile: color-mix(in srgb, var(--so-color-on-inverse) 10%, var(--so-color-inverse));
 	}
 

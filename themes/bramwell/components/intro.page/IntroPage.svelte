@@ -118,7 +118,7 @@
 	}
 	.intro:where(.intro--tone-inverse) {
 		--intro-hair: color-mix(in srgb, currentColor 24%, transparent);
-		--intro-quiet: color-mix(in srgb, currentColor 78%, transparent);
+		--intro-quiet: color-mix(in srgb, currentColor 82%, transparent);
 		/* On a dark ground the label takes the ground's own ink. */
 		--intro-label: currentColor;
 		--intro-ground: var(--so-color-inverse);

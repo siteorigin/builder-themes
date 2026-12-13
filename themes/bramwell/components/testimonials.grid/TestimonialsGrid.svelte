@@ -99,7 +99,7 @@
 		align-content: center;
 	}
 	.testimonials:where(.testimonials--tone-inverse) {
-		--testimonials-quiet: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
+		--testimonials-quiet: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
 
 	/* The Container's split: how many of twelve columns the heading rail takes beside the quotes, from desktop up. */
