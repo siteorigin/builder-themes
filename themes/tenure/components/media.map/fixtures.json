@@ -1,49 +1,315 @@
 {
 	"office": {
 		"props": {
-			"eyebrow": "Visiting us",
-			"lead": "We are on the first floor, two minutes' walk from the station, with parking behind the building. If stairs are difficult, we will come to you.",
+			"provider": "openstreetmap",
 			"address": "14 Albion Street, Harrowgate",
 			"latitude": "54.0",
 			"longitude": "-1.54",
-			"title": "Harrow & Lane Planning"
+			"title": "Harrow & Lane Planning",
+			"eyebrow": "Visiting us",
+			"heading": "Our Harrowgate office",
+			"lead": "We meet clients here by appointment on weekdays.",
+			"notes": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "From the station, follow the curve of the crescent to the brick arch on the right. Ring the bell marked Harrow & Lane."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "There are three steps at the front door. Call ahead for level access from the courtyard."
+						}
+					]
+				}
+			],
+			"actionLabel": "Call reception",
+			"actionLink": {
+				"type": "tel",
+				"target": "+442079460321"
+			},
+			"caption": "The door is just inside the arch."
+		},
+		"variants": {
+			"tone": "default",
+			"view": "default",
+			"layout": "default"
+		}
+	},
+	"compact": {
+		"props": {
+			"provider": "openstreetmap",
+			"address": "14 Albion Street, Harrowgate",
+			"latitude": "54.0",
+			"longitude": "-1.54",
+			"title": "Harrow & Lane Planning",
+			"eyebrow": "Visiting us",
+			"heading": "Our Harrowgate office",
+			"lead": "We meet clients here by appointment on weekdays.",
+			"notes": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "From the station, follow the curve of the crescent to the brick arch on the right. Ring the bell marked Harrow & Lane."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "There are three steps at the front door. Call ahead for level access from the courtyard."
+						}
+					]
+				}
+			],
+			"actionLabel": "Call reception",
+			"actionLink": {
+				"type": "tel",
+				"target": "+442079460321"
+			},
+			"caption": "The door is just inside the arch."
+		},
+		"variants": {
+			"tone": "muted",
+			"view": "address",
+			"layout": "stacked"
+		}
+	},
+	"direct": {
+		"props": {
+			"provider": "openstreetmap",
+			"address": "14 Albion Street, Harrowgate",
+			"latitude": "54.0",
+			"longitude": "-1.54",
+			"title": ""
+		},
+		"variants": {
+			"tone": "inverse",
+			"view": "address"
 		}
 	},
 	"long-copy": {
 		"props": {
-			"eyebrow": "Short label",
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-			"address": "1 Example Street, A Much Longer Town Name, Example County, AB1 2CD",
-			"latitude": "0",
-			"longitude": "0",
-			"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it"
+			"provider": "openstreetmap",
+			"address": "The Old Rectory, 15 Upper Royal Crescent, Church Stretton, Shropshire, SY6 6AA",
+			"latitude": "54.0",
+			"longitude": "-1.54",
+			"title": "A private room for the people looking after family businesses and for those who expect to take their places in the course of the next few years",
+			"eyebrow": "Visiting us",
+			"heading": "Our Harrowgate office",
+			"lead": "We meet clients here by appointment on weekdays.",
+			"notes": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A private room for the people looking after family businesses and for those who expect to take their places in the course of the next few years"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Let us know if you would like to invite a colleague or arrange a meeting by telephone."
+						}
+					]
+				}
+			],
+			"actionLabel": "Call reception",
+			"actionLink": {
+				"type": "tel",
+				"target": "+442079460321"
+			},
+			"caption": "A private room for the people looking after family businesses and for those who expect to take their places in the course of the next few years"
+		},
+		"variants": {
+			"tone": "sheet"
 		}
 	},
-	"google-maps": {
+	"unbroken": {
 		"props": {
-			"heading": "A heading for this section",
-			"lead": "A sentence or two that introduces this section.",
-			"provider": "google",
-			"address": "1 Example Street, Example Town",
-			"title": "A title for the map"
+			"provider": "openstreetmap",
+			"address": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+			"latitude": "54.0",
+			"longitude": "-1.54",
+			"title": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+			"eyebrow": "Visiting us",
+			"heading": "Our Harrowgate office",
+			"lead": "We meet clients here by appointment on weekdays.",
+			"notes": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+						}
+					]
+				}
+			],
+			"actionLabel": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+			"actionLink": {
+				"type": "tel",
+				"target": "+442079460321"
+			},
+			"caption": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+		},
+		"variants": {
+			"tone": "muted"
 		}
 	},
-	"no-place": {
+	"unbroken-link": {
 		"props": {
-			"heading": "A heading for this section",
-			"lead": "A sentence or two that introduces this section.",
-			"address": "",
-			"latitude": "",
-			"longitude": ""
+			"provider": "openstreetmap",
+			"address": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+			"latitude": "54.0",
+			"longitude": "-1.54",
+			"title": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+			"directionsLabel": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+		},
+		"variants": {
+			"tone": "inverse",
+			"view": "address"
 		}
+	},
+	"unlinked": {
+		"props": {
+			"provider": "openstreetmap",
+			"address": "14 Albion Street, Harrowgate",
+			"latitude": "54.0",
+			"longitude": "-1.54",
+			"title": "Harrow & Lane Planning",
+			"actionLabel": "Speak to the office"
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"alternative-only": {
+		"props": {
+			"actionLabel": "Call reception",
+			"actionLink": {
+				"type": "tel",
+				"target": "+442079460321"
+			},
+			"notes": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "From the station, follow the curve of the crescent to the brick arch on the right. Ring the bell marked Harrow & Lane."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "There are three steps at the front door. Call ahead for level access from the courtyard."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "sheet"
+		}
+	},
+	"empty": {
+		"props": {},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"titled-empty": {
+		"props": {
+			"title": "Harrow & Lane Planning",
+			"caption": "Optional information",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"arabic": {
+		"props": {
+			"eyebrow": "موعد مع المكتب",
+			"heading": "زيارتكم الأولى",
+			"lead": "يمكننا أن نتحدث في المكتب أو عبر الهاتف.",
+			"provider": "openstreetmap",
+			"address": "١٤ شارع ألبيون",
+			"latitude": "54.0",
+			"longitude": "-1.54",
+			"title": "مكتب هارو ولين",
+			"notes": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "اتصلوا بنا لترتيب موعد الزيارة واختيار الغرفة المناسبة."
+						}
+					]
+				}
+			],
+			"caption": "نستقبلكم من الاثنين إلى الجمعة.",
+			"actionLabel": "اتصلوا بنا",
+			"actionLink": {
+				"type": "tel",
+				"target": "+442079460321"
+			}
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "stacked"
+		},
+		"lang": "ar"
 	},
 	"narrow-intro": {
 		"props": {
-			"title": "Harrow & Lane Planning",
+			"provider": "openstreetmap",
 			"address": "14 Albion Street, Harrowgate",
 			"latitude": "54.0",
-			"longitude": "-1.54"
+			"longitude": "-1.54",
+			"title": "Harrow & Lane Planning",
+			"eyebrow": "Visiting us",
+			"heading": "Our Harrowgate office",
+			"lead": "We meet clients here by appointment on weekdays.",
+			"notes": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "From the station, follow the curve of the crescent to the brick arch on the right. Ring the bell marked Harrow & Lane."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "There are three steps at the front door. Call ahead for level access from the courtyard."
+						}
+					]
+				}
+			],
+			"actionLabel": "Call reception",
+			"actionLink": {
+				"type": "tel",
+				"target": "+442079460321"
+			},
+			"caption": "The door is just inside the arch."
+		},
+		"variants": {
+			"tone": "default"
 		},
 		"overrides": {
 			"container": {
@@ -55,10 +321,41 @@
 	},
 	"wide-intro": {
 		"props": {
-			"title": "Harrow & Lane Planning",
+			"provider": "openstreetmap",
 			"address": "14 Albion Street, Harrowgate",
 			"latitude": "54.0",
-			"longitude": "-1.54"
+			"longitude": "-1.54",
+			"title": "Harrow & Lane Planning",
+			"eyebrow": "Visiting us",
+			"heading": "Our Harrowgate office",
+			"lead": "We meet clients here by appointment on weekdays.",
+			"notes": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "From the station, follow the curve of the crescent to the brick arch on the right. Ring the bell marked Harrow & Lane."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "There are three steps at the front door. Call ahead for level access from the courtyard."
+						}
+					]
+				}
+			],
+			"actionLabel": "Call reception",
+			"actionLink": {
+				"type": "tel",
+				"target": "+442079460321"
+			},
+			"caption": "The door is just inside the arch."
+		},
+		"variants": {
+			"tone": "muted"
 		},
 		"overrides": {
 			"container": {
@@ -66,6 +363,102 @@
 					"var:introShare": 6
 				}
 			}
+		}
+	},
+	"no-place": {
+		"props": {
+			"eyebrow": "Visiting us",
+			"heading": "Our Harrowgate office",
+			"lead": "We meet clients here by appointment on weekdays."
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"google-maps": {
+		"props": {
+			"title": "The office",
+			"provider": "google",
+			"address": "14 Albion Street, Harrowgate"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"address": {
+		"props": {
+			"provider": "openstreetmap",
+			"address": "14 Albion Street, Harrowgate",
+			"title": "Reception"
+		},
+		"variants": {
+			"tone": "sheet"
+		}
+	},
+	"incomplete": {
+		"props": {
+			"provider": "openstreetmap",
+			"address": "14 Albion Street, Harrowgate",
+			"latitude": "",
+			"longitude": "-1.54",
+			"title": "Harrow & Lane Planning"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"invalid-coordinate": {
+		"props": {
+			"latitude": "105",
+			"longitude": "20",
+			"title": "Pin"
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"pin": {
+		"props": {
+			"latitude": "54.0",
+			"longitude": "-1.54",
+			"title": "The courtyard entrance"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"pin-only": {
+		"props": {
+			"latitude": "0",
+			"longitude": "0"
+		},
+		"variants": {
+			"tone": "default",
+			"view": "address"
+		}
+	},
+	"card-office": {
+		"props": {
+			"provider": "openstreetmap",
+			"address": "14 Albion Street, Harrowgate",
+			"latitude": "54.0",
+			"longitude": "-1.54",
+			"title": "Harrow & Lane Planning",
+			"directionsLabel": "Plan your route"
+		},
+		"variants": {
+			"tone": "muted",
+			"view": "address"
+		}
+	},
+	"google-link": {
+		"props": {
+			"provider": "google",
+			"address": "14 Albion Street, Harrowgate"
+		},
+		"variants": {
+			"tone": "sheet",
+			"view": "address"
 		}
 	}
 }

@@ -2,7 +2,7 @@
 	"componentId": "media.embed",
 	"contractVersion": 1,
 	"name": "Embed",
-	"description": "Content from another site in a sandboxed frame under an optional heading: a booking calendar (Cal.com, Calendly, Acuity, OpenTable), an audio player (Spotify, Bandcamp, Apple Podcasts) or a newsletter form. Paste its HTTPS address or embed code. Visitors see a Show button naming the content and its site; the content loads only when they press it, unless the placement loads it at once.",
+	"description": "Show a booking calendar, form or player on request, or link to it directly. Add a note and offer another way to get in touch.",
 	"category": "media",
 	"tags": [
 		"embed",
@@ -32,12 +32,16 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"group": "Introduction",
+			"maxLength": 96
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": ""
+			"default": "",
+			"group": "Introduction",
+			"maxLength": 220
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -69,27 +73,32 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Introduction"
 		},
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
 			"default": "",
-			"multiline": true
+			"multiline": true,
+			"group": "Introduction",
+			"maxLength": 720
 		},
 		"url": {
 			"type": "string",
 			"label": "Embed address",
 			"default": "",
 			"maxLength": 4096,
-			"description": "The HTTPS address of the content, or the embed code its service gives you with one <iframe> in it: a Cal.com, Calendly or Acuity booking page, an OpenTable reservation, a Spotify, Bandcamp or Apple Podcasts player, a newsletter form. Only the address is used; no script from the code reaches your site."
+			"description": "Paste one HTTPS address or a single iframe from the provider. Only its address is used.",
+			"group": "Service"
 		},
 		"title": {
 			"type": "string",
 			"label": "Embed title",
 			"default": "",
 			"maxLength": 200,
-			"description": "What the content is, such as “Book a consultation”. Screen readers announce it, and the Show button shows it."
+			"description": "The name of the booking form, player or other service. This also names a direct link.",
+			"group": "Service"
 		},
 		"size": {
 			"type": "enum",
@@ -113,7 +122,17 @@
 					"label": "Fixed height"
 				}
 			],
-			"description": "The frame is as wide as its column. A booking calendar or form usually needs a fixed height."
+			"description": "The frame is as wide as its column. A booking calendar or form usually needs a fixed height.",
+			"group": "Frame",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "view",
+						"equals": "link"
+					}
+				}
+			]
 		},
 		"height": {
 			"type": "number",
@@ -122,19 +141,84 @@
 			"min": 100,
 			"max": 1600,
 			"step": 10,
-			"description": "Used with Fixed height. Booking calendars usually need 600 to 700, audio players 150 to 380."
+			"description": "Used with Fixed height. Booking calendars usually need 600 to 700, audio players 150 to 380.",
+			"group": "Frame",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "size",
+						"equals": "fixed"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "view",
+						"equals": "link"
+					}
+				}
+			]
 		},
 		"clickToLoad": {
 			"type": "boolean",
 			"label": "Load only when visitors press Show",
 			"default": true,
-			"description": "Visitors’ browsers load nothing from the content’s site until they press Show, so it learns nothing about visitors who don’t. Turn off to load it as the page opens."
+			"description": "Wait until a visitor chooses Show before contacting the provider. Turn off to load the frame when the page opens.",
+			"group": "Frame",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "view",
+						"equals": "link"
+					}
+				}
+			]
+		},
+		"caption": {
+			"label": "Caption",
+			"group": "Service",
+			"type": "string",
+			"default": "",
+			"description": "A short line under the service. It stays off the page until there’s a working address.",
+			"maxLength": 360,
+			"multiline": true
+		},
+		"notes": {
+			"type": "richtext",
+			"label": "Note",
+			"codeForm": "blocks",
+			"group": "Alternative arrangements",
+			"default": [],
+			"description": "For example, how to make a booking by telephone or what happens after booking."
+		},
+		"actionLabel": {
+			"label": "Alternative link label",
+			"group": "Alternative arrangements",
+			"type": "string",
+			"default": "",
+			"maxLength": 96
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Alternative link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Alternative arrangements",
+			"description": "Pair a label with a destination. This link stays off the public page until both are present."
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead"
+		"lead",
+		"title",
+		"caption",
+		"notes",
+		"actionLabel"
 	],
 	"parts": {
 		"root": {
@@ -157,26 +241,30 @@
 			],
 			"variables": {
 				"introShare": {
-					"css": "--embed-section-split",
-					"kind": "number",
+					"css": "--embed-split",
 					"label": "Introduction width",
-					"description": "How many twelfths of the available width the introduction takes beside the embed.",
+					"kind": "number",
+					"description": "The share of twelve columns that the introduction takes when it sits beside the embed.",
 					"min": 3,
 					"max": 6,
-					"step": 1,
 					"default": 4,
+					"step": 1,
 					"presets": [
 						{
 							"value": 3,
-							"label": "Wide embed"
+							"label": "Quarter"
 						},
 						{
 							"value": 4,
-							"label": "One third"
+							"label": "Third"
+						},
+						{
+							"value": 5,
+							"label": "Two fifths"
 						},
 						{
 							"value": 6,
-							"label": "Equal"
+							"label": "Half"
 						}
 					]
 				}
@@ -217,13 +305,73 @@
 		},
 		"media": {
 			"nodeId": "media",
-			"label": "Embed column"
+			"label": "Service and notes",
+			"styleControls": [
+				"gap",
+				"paddingInline",
+				"paddingBlock"
+			]
 		},
 		"frame": {
 			"nodeId": "frame",
 			"label": "Frame",
 			"styleControls": [
 				"maxWidth"
+			]
+		},
+		"external": {
+			"nodeId": "external",
+			"label": "Service without a frame",
+			"styleControls": [
+				"gap",
+				"paddingBlock",
+				"paddingInline",
+				"background"
+			]
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Service link",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Caption",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"details": {
+			"nodeId": "details",
+			"label": "Alternative arrangements",
+			"styleControls": [
+				"gap",
+				"paddingBlock",
+				"paddingInline",
+				"background"
+			]
+		},
+		"notes": {
+			"nodeId": "notes",
+			"label": "Notes",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Contact link",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		}
 	},
@@ -249,15 +397,336 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Paper"
 				},
 				"muted": {
-					"label": "Soft background"
+					"label": "Linen"
 				},
 				"inverse": {
-					"label": "Dark"
+					"label": "Deep"
+				},
+				"sheet": {
+					"label": "Light sheet"
 				}
 			}
+		},
+		"layout": {
+			"label": "Arrangement",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Beside the introduction"
+				},
+				"stacked": {
+					"label": "In one column"
+				}
+			}
+		},
+		"view": {
+			"label": "Show",
+			"prop": "variant_view",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Embedded service"
+				},
+				"link": {
+					"label": "Direct link"
+				}
+			}
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"embed",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"tone-default": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			},
+			"tone-sheet": {
+				"background": {
+					"token": "color.on-inverse"
+				},
+				"color": {
+					"token": "color.inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"embed__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"embed__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"embed__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									},
+									"tone-sheet": {
+										"color": {
+											"token": "color.inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"embed__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"embed__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead"
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"embed__card"
+						],
+						"part": "media",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"embed__caption"
+								],
+								"part": "caption",
+								"rules": {
+									"base": {
+										"textStyle": "text.small",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									},
+									"tone-sheet": {
+										"color": {
+											"token": "color.inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "caption"
+								}
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"embed__details"
+								],
+								"part": "details",
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"embed__notes"
+										],
+										"part": "notes",
+										"rules": {
+											"base": {
+												"textStyle": "text.body"
+											}
+										},
+										"text": {
+											"prop": "notes",
+											"rich": true
+										}
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
+	},
+	"shownWhen": {
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		},
+		"caption": {
+			"has": [
+				"url"
+			]
+		}
+	},
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "intro",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "eyebrow",
+							"tag": "p",
+							"text": {
+								"$prop": "eyebrow"
+							},
+							"when": {
+								"$prop": "eyebrow"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "lead",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							},
+							"when": {
+								"$prop": "lead"
+							}
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"id": "title",
+					"tag": "p",
+					"text": {
+						"$prop": "title"
+					},
+					"when": {
+						"$prop": "title"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "caption",
+					"tag": "p",
+					"text": {
+						"$prop": "caption"
+					},
+					"when": {
+						"$prop": "caption"
+					}
+				},
+				{
+					"kind": "rich",
+					"id": "notes",
+					"text": {
+						"$prop": "notes"
+					},
+					"when": {
+						"$prop": "notes"
+					}
+				},
+				{
+					"kind": "link",
+					"id": "action",
+					"label": {
+						"$prop": "actionLabel"
+					},
+					"link": {
+						"$prop": "actionLink"
+					},
+					"appearance": "text",
+					"when": {
+						"$prop": "actionLink"
+					}
+				}
+			]
 		}
 	}
 }

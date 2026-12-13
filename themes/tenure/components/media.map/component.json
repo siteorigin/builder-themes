@@ -2,7 +2,7 @@
 	"componentId": "media.map",
 	"contractVersion": 1,
 	"name": "Map",
-	"description": "One place on an OpenStreetMap or Google Maps map, under an optional heading, with its address and a Get directions link. Visitors see a drawn placeholder with a Show map button naming the place and the provider; the map loads from the provider only when they press it. Use for a shop, clinic, restaurant or venue’s location.",
+	"description": "An address and directions, with an optional map, visiting notes and a contact link. A street address can stand alone while you set the pin.",
 	"category": "media",
 	"tags": [
 		"map",
@@ -17,19 +17,24 @@
 		"openstreetmap",
 		"google maps",
 		"contact",
-		"media"
+		"media",
+		"access"
 	],
 	"icon": "map-pin",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"group": "Introduction",
+			"maxLength": 96
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Find us"
+			"default": "",
+			"group": "Introduction",
+			"maxLength": 220
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -61,14 +66,16 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Introduction"
 		},
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "We are on the first floor, two minutes' walk from the station, with parking behind the building. If stairs are difficult, we will come to you.",
+			"default": "",
 			"multiline": true,
-			"sampleDefault": true
+			"group": "Introduction",
+			"maxLength": 720
 		},
 		"provider": {
 			"type": "enum",
@@ -84,41 +91,101 @@
 					"label": "Google Maps"
 				}
 			],
-			"description": "Where visitors’ browsers load the map from when they press Show map. OpenStreetMap shows the place from its latitude and longitude; Google Maps finds it from the address."
+			"description": "OpenStreetMap needs both coordinates. Google Maps can find a street address on its own. Visitors choose whether to load a map.",
+			"group": "Visit"
 		},
 		"address": {
 			"type": "string",
 			"label": "Address",
 			"default": "",
 			"maxLength": 300,
-			"description": "The place’s address on one line, such as “12 Harbour Street, Bristol BS1 4RN”. Visitors read it beside the map, and Google Maps finds the place from it."
+			"description": "A place or postal address on one line. It remains visible even without coordinates.",
+			"group": "Visit"
 		},
 		"latitude": {
 			"type": "string",
 			"label": "Latitude",
 			"default": "",
 			"maxLength": 24,
-			"description": "How far north or south the place is, such as 51.4545. OpenStreetMap needs it: on openstreetmap.org, right-click the place and choose Show address, or copy it from Google Maps."
+			"description": "How far north or south the place is, for instance 51.4545. Use decimal degrees and include the longitude.",
+			"group": "Visit"
 		},
 		"longitude": {
 			"type": "string",
 			"label": "Longitude",
 			"default": "",
 			"maxLength": 24,
-			"description": "How far east or west the place is, such as -2.5879. OpenStreetMap needs it with the latitude."
+			"description": "How far east or west the place is, for instance -2.5879. Use a minus sign for west.",
+			"group": "Visit"
 		},
 		"title": {
 			"type": "string",
 			"label": "Map title",
 			"default": "",
 			"maxLength": 200,
-			"description": "What the map shows, such as “Our studio on Harbour Street”. Screen readers announce it, and the Show map button shows it. Without one, the address stands in."
+			"description": "What the map shows, such as “Our studio on Harbour Street”. Screen readers announce it, and the Show map button shows it. Without one, the address stands in.",
+			"group": "Visit"
+		},
+		"caption": {
+			"label": "Location note",
+			"group": "Visit",
+			"type": "string",
+			"default": "",
+			"description": "A short line under the address. It stays off the page until there’s a place to visit.",
+			"maxLength": 360,
+			"multiline": true
+		},
+		"directionsLabel": {
+			"type": "string",
+			"label": "Directions link",
+			"group": "Visit",
+			"default": "Get directions",
+			"maxLength": 80,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "view",
+						"equals": "address"
+					}
+				}
+			],
+			"description": "Used beside the address. Map view uses the site’s translated label."
+		},
+		"notes": {
+			"type": "richtext",
+			"label": "Visiting notes",
+			"codeForm": "blocks",
+			"group": "On arrival",
+			"default": [],
+			"description": "Directions from a landmark, opening hours or details of step-free access."
+		},
+		"actionLabel": {
+			"label": "Contact label",
+			"group": "On arrival",
+			"type": "string",
+			"default": "",
+			"maxLength": 96
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Contact link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "On arrival",
+			"description": "Pair a label with a destination. This link stays off the public page until both are present."
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead"
+		"lead",
+		"title",
+		"caption",
+		"notes",
+		"actionLabel"
 	],
 	"parts": {
 		"root": {
@@ -141,26 +208,30 @@
 			],
 			"variables": {
 				"introShare": {
-					"css": "--map-section-split",
-					"kind": "number",
+					"css": "--map-split",
 					"label": "Introduction width",
-					"description": "How many twelfths of the available width the introduction takes beside the map.",
+					"kind": "number",
+					"description": "The share of twelve columns that the introduction takes when it sits beside the map.",
 					"min": 3,
 					"max": 6,
-					"step": 1,
 					"default": 4,
+					"step": 1,
 					"presets": [
 						{
 							"value": 3,
-							"label": "Wide map"
+							"label": "Quarter"
 						},
 						{
 							"value": 4,
-							"label": "One third"
+							"label": "Third"
+						},
+						{
+							"value": 5,
+							"label": "Two fifths"
 						},
 						{
 							"value": 6,
-							"label": "Equal"
+							"label": "Half"
 						}
 					]
 				}
@@ -201,13 +272,90 @@
 		},
 		"media": {
 			"nodeId": "media",
-			"label": "Map column"
+			"label": "Address and notes",
+			"styleControls": [
+				"gap",
+				"paddingInline",
+				"paddingBlock"
+			]
 		},
 		"frame": {
 			"nodeId": "frame",
 			"label": "Map frame",
 			"styleControls": [
 				"maxWidth"
+			]
+		},
+		"place": {
+			"nodeId": "place",
+			"label": "Address without a map",
+			"styleControls": [
+				"gap",
+				"paddingBlock",
+				"paddingInline",
+				"background"
+			]
+		},
+		"address": {
+			"nodeId": "address",
+			"label": "Street address",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Place name",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"directions": {
+			"nodeId": "directions",
+			"label": "Directions link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Caption",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"details": {
+			"nodeId": "details",
+			"label": "On arrival",
+			"styleControls": [
+				"gap",
+				"paddingBlock",
+				"paddingInline",
+				"background"
+			]
+		},
+		"notes": {
+			"nodeId": "notes",
+			"label": "Notes",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Contact link",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		}
 	},
@@ -233,15 +381,381 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Paper"
 				},
 				"muted": {
-					"label": "Soft background"
+					"label": "Linen"
 				},
 				"inverse": {
-					"label": "Dark"
+					"label": "Deep"
+				},
+				"sheet": {
+					"label": "Light sheet"
 				}
 			}
+		},
+		"layout": {
+			"label": "Arrangement",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Beside the introduction"
+				},
+				"stacked": {
+					"label": "In one column"
+				}
+			}
+		},
+		"view": {
+			"label": "Show",
+			"prop": "variant_view",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Map on request"
+				},
+				"address": {
+					"label": "Address and directions"
+				}
+			}
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"map",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"tone-default": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			},
+			"tone-sheet": {
+				"background": {
+					"token": "color.on-inverse"
+				},
+				"color": {
+					"token": "color.inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"map__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"map__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"map__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									},
+									"tone-sheet": {
+										"color": {
+											"token": "color.inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"map__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"map__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead"
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"map__card"
+						],
+						"part": "media",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"map__place"
+								],
+								"part": "place",
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"map__title"
+										],
+										"part": "title",
+										"rules": {
+											"base": {
+												"textStyle": "text.h3"
+											}
+										},
+										"text": {
+											"prop": "title"
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"map__address"
+										],
+										"part": "address",
+										"rules": {
+											"base": {
+												"textStyle": "text.lead"
+											}
+										},
+										"text": {
+											"prop": "address"
+										}
+									}
+								]
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"map__caption"
+								],
+								"part": "caption",
+								"rules": {
+									"base": {
+										"textStyle": "text.small",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									},
+									"tone-sheet": {
+										"color": {
+											"token": "color.inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "caption"
+								}
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"map__details"
+								],
+								"part": "details",
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"map__notes"
+										],
+										"part": "notes",
+										"rules": {
+											"base": {
+												"textStyle": "text.body"
+											}
+										},
+										"text": {
+											"prop": "notes",
+											"rich": true
+										}
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
+	},
+	"shownWhen": {
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		}
+	},
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "intro",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "eyebrow",
+							"tag": "p",
+							"text": {
+								"$prop": "eyebrow"
+							},
+							"when": {
+								"$prop": "eyebrow"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "lead",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							},
+							"when": {
+								"$prop": "lead"
+							}
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"id": "title",
+					"tag": "p",
+					"text": {
+						"$prop": "title"
+					},
+					"when": {
+						"$prop": "title"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "address",
+					"tag": "p",
+					"text": {
+						"$prop": "address"
+					},
+					"when": {
+						"$prop": "address"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "caption",
+					"tag": "p",
+					"text": {
+						"$prop": "caption"
+					},
+					"when": {
+						"$prop": "caption"
+					}
+				},
+				{
+					"kind": "rich",
+					"id": "notes",
+					"text": {
+						"$prop": "notes"
+					},
+					"when": {
+						"$prop": "notes"
+					}
+				},
+				{
+					"kind": "link",
+					"id": "action",
+					"label": {
+						"$prop": "actionLabel"
+					},
+					"link": {
+						"$prop": "actionLink"
+					},
+					"appearance": "text",
+					"when": {
+						"$prop": "actionLink"
+					}
+				}
+			]
 		}
 	}
 }

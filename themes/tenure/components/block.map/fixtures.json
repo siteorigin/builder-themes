@@ -1,27 +1,344 @@
 {
+	"office": {
+		"props": {
+			"provider": "openstreetmap",
+			"address": "14 Albion Street, Harrowgate",
+			"latitude": "54.0",
+			"longitude": "-1.54",
+			"title": "Harrow & Lane Planning",
+			"notes": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "From the station, follow the curve of the crescent to the brick arch on the right. Ring the bell marked Harrow & Lane."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "There are three steps at the front door. Call ahead for level access from the courtyard."
+						}
+					]
+				}
+			],
+			"actionLabel": "Call reception",
+			"actionLink": {
+				"type": "tel",
+				"target": "+442079460321"
+			},
+			"caption": "The door is just inside the arch."
+		},
+		"variants": {
+			"tone": "default",
+			"view": "default"
+		}
+	},
+	"compact": {
+		"props": {
+			"provider": "openstreetmap",
+			"address": "14 Albion Street, Harrowgate",
+			"latitude": "54.0",
+			"longitude": "-1.54",
+			"title": "Harrow & Lane Planning",
+			"notes": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "From the station, follow the curve of the crescent to the brick arch on the right. Ring the bell marked Harrow & Lane."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "There are three steps at the front door. Call ahead for level access from the courtyard."
+						}
+					]
+				}
+			],
+			"actionLabel": "Call reception",
+			"actionLink": {
+				"type": "tel",
+				"target": "+442079460321"
+			},
+			"caption": "The door is just inside the arch."
+		},
+		"variants": {
+			"tone": "card",
+			"view": "address"
+		}
+	},
+	"direct": {
+		"props": {
+			"provider": "openstreetmap",
+			"address": "14 Albion Street, Harrowgate",
+			"latitude": "54.0",
+			"longitude": "-1.54",
+			"title": ""
+		},
+		"variants": {
+			"tone": "inverse",
+			"view": "address"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"provider": "openstreetmap",
+			"address": "The Old Rectory, 15 Upper Royal Crescent, Church Stretton, Shropshire, SY6 6AA",
+			"latitude": "54.0",
+			"longitude": "-1.54",
+			"title": "A private room for the people looking after family businesses and for those who expect to take their places in the course of the next few years",
+			"notes": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A private room for the people looking after family businesses and for those who expect to take their places in the course of the next few years"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Let us know if you would like to invite a colleague or arrange a meeting by telephone."
+						}
+					]
+				}
+			],
+			"actionLabel": "Call reception",
+			"actionLink": {
+				"type": "tel",
+				"target": "+442079460321"
+			},
+			"caption": "A private room for the people looking after family businesses and for those who expect to take their places in the course of the next few years"
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"unbroken": {
+		"props": {
+			"provider": "openstreetmap",
+			"address": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+			"latitude": "54.0",
+			"longitude": "-1.54",
+			"title": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+			"notes": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+						}
+					]
+				}
+			],
+			"actionLabel": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+			"actionLink": {
+				"type": "tel",
+				"target": "+442079460321"
+			},
+			"caption": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+		},
+		"variants": {
+			"tone": "card"
+		}
+	},
+	"unbroken-link": {
+		"props": {
+			"provider": "openstreetmap",
+			"address": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+			"latitude": "54.0",
+			"longitude": "-1.54",
+			"title": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+			"directionsLabel": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+		},
+		"variants": {
+			"tone": "inverse",
+			"view": "address"
+		}
+	},
+	"unlinked": {
+		"props": {
+			"provider": "openstreetmap",
+			"address": "14 Albion Street, Harrowgate",
+			"latitude": "54.0",
+			"longitude": "-1.54",
+			"title": "Harrow & Lane Planning",
+			"actionLabel": "Speak to the office"
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"alternative-only": {
+		"props": {
+			"actionLabel": "Call reception",
+			"actionLink": {
+				"type": "tel",
+				"target": "+442079460321"
+			},
+			"notes": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "From the station, follow the curve of the crescent to the brick arch on the right. Ring the bell marked Harrow & Lane."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "There are three steps at the front door. Call ahead for level access from the courtyard."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"empty": {
+		"props": {},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
 	"titled-empty": {
 		"props": {
-			"title": "A short title for the map",
-			"caption": "A caption that says what the map shows."
+			"title": "Harrow & Lane Planning",
+			"caption": "Optional information",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"tone": "card"
+		}
+	},
+	"arabic": {
+		"props": {
+			"provider": "openstreetmap",
+			"address": "١٤ شارع ألبيون",
+			"latitude": "54.0",
+			"longitude": "-1.54",
+			"title": "مكتب هارو ولين",
+			"notes": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "اتصلوا بنا لترتيب موعد الزيارة واختيار الغرفة المناسبة."
+						}
+					]
+				}
+			],
+			"caption": "نستقبلكم من الاثنين إلى الجمعة.",
+			"actionLabel": "اتصلوا بنا",
+			"actionLink": {
+				"type": "tel",
+				"target": "+442079460321"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"lang": "ar"
+	},
+	"google-maps": {
+		"props": {
+			"title": "The office",
+			"provider": "google",
+			"address": "14 Albion Street, Harrowgate"
+		},
+		"variants": {
+			"tone": "card"
 		}
 	},
 	"address": {
 		"props": {
-			"provider": "google",
-			"address": "1 Example Street, Example Town",
-			"title": "A short title for the map",
-			"caption": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+			"provider": "openstreetmap",
+			"address": "14 Albion Street, Harrowgate",
+			"title": "Reception"
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"incomplete": {
+		"props": {
+			"provider": "openstreetmap",
+			"address": "14 Albion Street, Harrowgate",
+			"latitude": "",
+			"longitude": "-1.54",
+			"title": "Harrow & Lane Planning"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"invalid-coordinate": {
+		"props": {
+			"latitude": "105",
+			"longitude": "20",
+			"title": "Pin"
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"pin": {
+		"props": {
+			"latitude": "54.0",
+			"longitude": "-1.54",
+			"title": "The courtyard entrance"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"pin-only": {
+		"props": {
+			"latitude": "0",
+			"longitude": "0"
+		},
+		"variants": {
+			"tone": "default",
+			"view": "address"
 		}
 	},
 	"card-office": {
 		"props": {
-			"provider": "google",
-			"address": "14 Albion Street, Your town",
-			"title": "Our office on Albion Street",
-			"caption": "Second floor, with a lift. The nearest parking is on Market Lane, two minutes’ walk away."
+			"provider": "openstreetmap",
+			"address": "14 Albion Street, Harrowgate",
+			"latitude": "54.0",
+			"longitude": "-1.54",
+			"title": "Harrow & Lane Planning",
+			"directionsLabel": "Plan your route"
 		},
 		"variants": {
-			"tone": "card"
+			"tone": "card",
+			"view": "address"
+		}
+	},
+	"google-link": {
+		"props": {
+			"provider": "google",
+			"address": "14 Albion Street, Harrowgate"
+		},
+		"variants": {
+			"tone": "default",
+			"view": "address"
 		}
 	}
 }
