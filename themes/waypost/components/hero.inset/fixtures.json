@@ -275,5 +275,282 @@
 				}
 			}
 		}
+	},
+	"words-only": {
+		"props": {
+			"lead": "Walk the promenade to the harbour.",
+			"primaryLabel": "Request details",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			}
+		}
+	},
+	"drawing-only": {
+		"props": {
+			"drawing": {
+				"assetId": "@media:sr-home-d",
+				"alt": "Plan of Roof Four"
+			},
+			"drawingName": "Roof Four",
+			"heading": "",
+			"drawingLinkLabel": "View this home",
+			"drawingLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			}
+		}
+	},
+	"long-caption": {
+		"props": {
+			"heading": "Limestone homes by the water",
+			"lead": "Apartments, a townhouse and a penthouse on the promenade, under construction. Prices are on request.",
+			"primaryLabel": "See the homes",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "Request the brochure",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"image": {
+				"assetId": "@media:sr-close",
+				"alt": "The building on the quay"
+			},
+			"caption": "Illustrative rendering from the promenade. The colour of the stone and the planting will vary across the development.",
+			"drawing": {
+				"assetId": "@media:sr-home-d",
+				"alt": "Plan of Roof Four"
+			},
+			"drawingName": "Roof Four",
+			"drawingText": "Three bedrooms, 117 m²",
+			"drawingLinkLabel": "Request the drawings for the top floor and the terrace",
+			"drawingLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			}
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"caption": "Only with a picture",
+			"drawingName": "Only with a plan",
+			"secondaryLabel": "Request a plan"
+		}
+	},
+	"unlinked": {
+		"props": {
+			"heading": "Limestone homes by the water",
+			"lead": "Apartments, a townhouse and a penthouse on the promenade, under construction. Prices are on request.",
+			"primaryLabel": "See the homes",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLabel": "Request the brochure",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"image": {
+				"assetId": "@media:sr-close",
+				"alt": "The building on the quay"
+			},
+			"caption": "Illustrative rendering",
+			"drawing": {
+				"assetId": "@media:sr-home-d",
+				"alt": "Plan of Roof Four"
+			},
+			"drawingName": "Roof Four",
+			"drawingText": "Three bedrooms, 117 m²",
+			"drawingLinkLabel": "See the plan",
+			"drawingLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"rtl": {
+		"props": {
+			"heading": "منازل على الواجهة البحرية",
+			"lead": "شقق مطلة على الميناء",
+			"primaryLabel": "منازل للبيع",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"image": {
+				"assetId": "@media:sr-close",
+				"alt": "The building on the quay"
+			},
+			"caption": "تصور توضيحي",
+			"drawing": {
+				"assetId": "@media:sr-home-d",
+				"alt": "Plan of Roof Four"
+			},
+			"drawingName": "الشقة الرابعة",
+			"drawingText": "ثلاث غرف نوم",
+			"drawingLinkLabel": "عرض المخطط",
+			"drawingLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			}
+		}
+	},
+	"on-muted": {
+		"props": {
+			"heading": "Limestone homes by the water",
+			"lead": "Apartments, a townhouse and a penthouse on the promenade, under construction. Prices are on request.",
+			"primaryLabel": "See the homes",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "Request the brochure",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"image": {
+				"assetId": "@media:sr-close",
+				"alt": "The building on the quay"
+			},
+			"caption": "Illustrative rendering",
+			"drawing": {
+				"assetId": "@media:sr-home-d",
+				"alt": "Plan of Roof Four"
+			},
+			"drawingName": "Roof Four",
+			"drawingText": "Three bedrooms, 117 m²",
+			"drawingLinkLabel": "See the plan",
+			"drawingLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"on-inverse": {
+		"props": {
+			"heading": "Limestone homes by the water",
+			"lead": "Apartments, a townhouse and a penthouse on the promenade, under construction. Prices are on request.",
+			"primaryLabel": "See the homes",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "Request the brochure",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"image": {
+				"assetId": "@media:sr-close",
+				"alt": "The building on the quay"
+			},
+			"caption": "Illustrative rendering",
+			"drawing": {
+				"assetId": "@media:sr-home-d",
+				"alt": "Plan of Roof Four"
+			},
+			"drawingName": "Roof Four",
+			"drawingText": "Three bedrooms, 117 m²",
+			"drawingLinkLabel": "See the plan",
+			"drawingLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"small-plan": {
+		"props": {
+			"heading": "Limestone homes by the water",
+			"lead": "Apartments, a townhouse and a penthouse on the promenade, under construction. Prices are on request.",
+			"primaryLabel": "See the homes",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "Request the brochure",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"image": {
+				"assetId": "@media:sr-close",
+				"alt": "The building on the quay"
+			},
+			"caption": "Illustrative rendering",
+			"drawing": {
+				"assetId": "@media:sr-home-d",
+				"alt": "Plan of Roof Four"
+			},
+			"drawingName": "Roof Four",
+			"drawingText": "Three bedrooms, 117 m²",
+			"drawingLinkLabel": "See the plan",
+			"drawingLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			}
+		},
+		"overrides": {
+			"home": {
+				"base": {
+					"var:planWidth": 24
+				}
+			}
+		}
+	},
+	"large-plan": {
+		"props": {
+			"heading": "Limestone homes by the water",
+			"lead": "Apartments, a townhouse and a penthouse on the promenade, under construction. Prices are on request.",
+			"primaryLabel": "See the homes",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "Request the brochure",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"image": {
+				"assetId": "@media:sr-close",
+				"alt": "The building on the quay"
+			},
+			"caption": "Illustrative rendering",
+			"drawing": {
+				"assetId": "@media:sr-home-d",
+				"alt": "Plan of Roof Four"
+			},
+			"drawingName": "Roof Four",
+			"drawingText": "Three bedrooms, 117 m²",
+			"drawingLinkLabel": "See the plan",
+			"drawingLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			}
+		},
+		"overrides": {
+			"home": {
+				"base": {
+					"var:planWidth": 38
+				}
+			}
+		}
 	}
 }

@@ -24,7 +24,9 @@
 		drawingText = '',
 		drawingLinkLabel = '',
 		drawingLink = null,
+		variant_tone = 'default',
 		so_text,
+		so_editing,
 		so_eager = false,
 		so_o = undefined,
 		so_id = undefined,
@@ -33,16 +35,17 @@
 
 	const pictured = $derived(has(image));
 	const drawn = $derived(has(drawing));
-	const primaryShown = $derived(has(primaryLabel) && has(primaryLink));
-	const secondaryShown = $derived(has(secondaryLabel) && has(secondaryLink));
-	const linked = $derived(has(drawingLinkLabel) && has(drawingLink));
+	const primaryShown = $derived(has(primaryLabel) && (has(primaryLink) || so_editing));
+	const secondaryShown = $derived(has(secondaryLabel) && (has(secondaryLink) || so_editing));
+	const linked = $derived(has(drawingLinkLabel) && (has(drawingLink) || so_editing));
+	const fullCaption = $derived(has(caption) && caption.length > 48);
 	const worded = $derived(has(heading) || has(lead) || primaryShown || secondaryShown);
 	const named = $derived(has(drawingName) || has(drawingText) || linked);
 	const long = $derived(String(heading ?? '').trim().length > 38);
 </script>
 
-{#if worded || pictured || drawn}
-	<section class={['inset', 'so-section', pictured && 'inset--pictured', so_o?.root, className]} id={so_id}>
+{#if worded || pictured || drawn || so_editing}
+	<section class={['inset', 'so-section', `inset--tone-${variant_tone}`, pictured && 'inset--pictured', worded && 'inset--worded', drawn && 'inset--drawn', so_o?.root, className]} id={so_id}>
 		<div class={['inset__inner', so_o?.container]}>
 			{#if worded}
 				<div class={['inset__words', so_o?.words]}>
@@ -60,13 +63,17 @@
 			{/if}
 			{#if pictured}
 				<div class={['inset__view', so_o?.view]}>
-					<SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 60vw, 100vw" class={['inset__picture', so_o?.picture]} />
-					{#if has(caption)}<p class={['inset__caption', so_o?.caption]} data-so-text={so_text?.('caption')}>{caption}</p>{/if}
+					{#if has(caption)}
+						<p class={['inset__caption', fullCaption && 'inset__caption--full', so_o?.caption]} data-so-text={so_text?.('caption')}>{caption}</p>
+					{/if}
+					<div class="inset__frame">
+						<SoImage {image} eager={so_eager} sizes={worded ? '(min-width: 1024px) 60vw, 100vw' : '100vw'} class={['inset__picture', so_o?.picture]} />
+					</div>
 				</div>
 			{/if}
 			{#if drawn}
 				<div class={['inset__home', so_o?.home]}>
-					<SoImage image={drawing} eager={so_eager} sizes="(min-width: 1024px) 34vw, 70vw" class={['inset__drawing', so_o?.drawing]} />
+					<SoImage image={drawing} eager={so_eager} sizes={pictured ? '(min-width: 1024px) 36vw, 74vw' : '(min-width: 1024px) 60vw, 100vw'} class={['inset__drawing', so_o?.drawing]} />
 					{#if named}
 						<div class={['inset__label', so_o?.label]}>
 							{#if has(drawingName)}<p class={['inset__name', so_o?.drawingName]} data-so-text={so_text?.('drawingName')}>{drawingName}</p>{/if}
@@ -78,13 +85,23 @@
 			{/if}
 		</div>
 	</section>
+{:else if so_id}
+	<span id={so_id}></span>
 {/if}
 
 <style>
 	.inset {
-		background: var(--so-color-background);
+		--inset-paper: var(--so-color-background);
+		background: var(--inset-paper);
 		color: var(--so-color-text);
-		padding-block: var(--so-space-lg) var(--so-space-xl);
+		padding-block: var(--so-space-lg) var(--so-space-lg);
+	}
+	.inset:where(.inset--tone-muted) {
+		--inset-paper: var(--so-color-surface-alt);
+	}
+	.inset:where(.inset--tone-inverse) {
+		--inset-paper: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
 	}
 	.inset__inner {
 		--inset-split: 5;
@@ -110,7 +127,7 @@
 		letter-spacing: var(--so-text-display-tracking);
 		text-transform: var(--so-text-display-transform, none);
 		text-wrap: balance;
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 	}
 	.inset__heading:where(.inset__heading--long) {
 		font-size: var(--so-text-h1-size);
@@ -132,7 +149,14 @@
 	}
 	.inset__view {
 		position: relative;
+		display: flex;
+		flex-direction: column;
 		min-inline-size: 0;
+	}
+	.inset__frame {
+		position: relative;
+		flex: 1;
+		overflow: clip;
 	}
 	:where(.inset__view) :global(.inset__picture) {
 		display: block;
@@ -144,25 +168,36 @@
 		position: absolute;
 		inset-block-start: 0;
 		inset-inline-end: 0;
-		padding: var(--so-space-2xs) var(--so-space-sm);
-		background: var(--so-color-background);
-		color: var(--so-color-text);
+		z-index: 1;
+		max-inline-size: 100%;
+		padding: var(--so-space-xs) var(--so-space-md);
+		background: var(--inset-paper);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 	}
+	/* A long credit gets its own line above the building, clear of the drawing. */
+	.inset__caption:where(.inset__caption--full) {
+		position: static;
+	}
 	/* The cut corner is the page's own ground, so the drawing is laid into the picture and not on top of it. */
 	.inset__home {
+		--inset-size: 31;
 		min-inline-size: 0;
 		display: grid;
 		row-gap: var(--so-space-md);
-		background: var(--so-color-background);
+		background: var(--inset-paper);
 		padding-inline: var(--inset-edge);
 	}
 	:where(.inset__home) :global(.inset__drawing) {
 		display: block;
 		inline-size: 100%;
 		block-size: auto;
+		max-block-size: 42rem;
+		object-fit: contain;
+	}
+	:where(.inset--pictured .inset__home) :global(.inset__drawing) {
+		max-block-size: clamp(15rem, 36vw, 34rem);
 	}
 	.inset__label {
 		display: flex;
@@ -184,6 +219,7 @@
 	}
 	:where(.inset__label) :global(.inset__link) {
 		min-block-size: 44px;
+		min-inline-size: 44px;
 	}
 	@media (max-width: 1023.98px) {
 		.inset__home:where(.inset--pictured *) {
@@ -207,9 +243,11 @@
 		.inset {
 			padding-block: 0;
 		}
-		.inset__inner {
+		.inset__inner:where(.inset--worded:is(.inset--pictured, .inset--drawn) *) {
 			grid-template-columns: minmax(0, calc(100% * var(--inset-split) / 12)) minmax(0, 1fr);
 			row-gap: 0;
+		}
+		.inset__inner:where(.inset--pictured *) {
 			min-block-size: clamp(38rem, 54vw, 56rem);
 		}
 		.inset__words {
@@ -218,11 +256,17 @@
 			padding-block: var(--so-space-2xl);
 			padding-inline: var(--inset-edge) var(--so-space-lg);
 		}
+		.inset__words:where(.inset:not(.inset--pictured, .inset--drawn) *) {
+			padding-inline-end: var(--inset-edge);
+		}
 		.inset__heading:where(:not(.inset__heading--long)) {
 			font-size: calc(var(--so-text-display-size) * 0.9);
 		}
 		.inset__view {
-			grid-area: 1 / 2;
+			grid-area: 1 / -2;
+		}
+		.inset__frame {
+			min-block-size: 26rem;
 		}
 		:where(.inset__view) :global(.inset__picture) {
 			position: absolute;
@@ -231,16 +275,24 @@
 			aspect-ratio: auto;
 		}
 		.inset__home {
-			grid-area: 1 / 2;
+			grid-area: 1 / -2;
 			align-self: center;
 			z-index: 1;
 			padding: var(--so-space-lg);
+		}
+		.inset__home:where(.inset:not(.inset--pictured) *) {
+			padding-inline-end: var(--inset-edge);
+		}
+		.inset__home:where(.inset:not(.inset--worded, .inset--pictured) *) {
+			justify-self: center;
+			max-inline-size: var(--so-container-reading);
+			padding-inline: var(--so-space-lg);
 		}
 		/* The near corner of the building, cut square for the one home. */
 		.inset__home:where(.inset--pictured *) {
 			align-self: end;
 			justify-self: start;
-			inline-size: min(31cqi, 34rem);
+			inline-size: min(100%, calc(var(--inset-size) * 1cqi), 34rem);
 			padding-block-end: var(--so-space-md);
 		}
 	}

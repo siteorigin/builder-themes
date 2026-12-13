@@ -101,7 +101,7 @@
 			"type": "string",
 			"label": "Picture label",
 			"default": "",
-			"description": "What the picture is, such as: Illustrative rendering."
+			"description": "Identify a rendering or credit the photographer. A long caption moves to its own line above the picture."
 		},
 		"drawing": {
 			"type": "image",
@@ -378,7 +378,33 @@
 				"background",
 				"paddingBlock",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"planWidth": {
+					"css": "--inset-size",
+					"kind": "number",
+					"label": "Plan width",
+					"description": "The share of the opening the plan takes when it sits on the building at desktop widths, in percent.",
+					"min": 24,
+					"max": 38,
+					"step": 1,
+					"default": 31,
+					"presets": [
+						{
+							"label": "Small",
+							"value": 24
+						},
+						{
+							"label": "Standard",
+							"value": 31
+						},
+						{
+							"label": "Large",
+							"value": 38
+						}
+					]
+				}
+			}
 		},
 		"drawing": {
 			"nodeId": "drawing",
@@ -433,5 +459,25 @@
 			"sizing": "space"
 		}
 	],
-	"variantAxes": {}
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Page background"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	},
+	"clippedPictures": [
+		"picture"
+	]
 }
