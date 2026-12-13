@@ -239,7 +239,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
             { variant: { tone: 'muted', layout: 'media-end' } }
           ),
           // Clients' own words, used only with their permission: empty until the owner adds some, and an empty section shows nothing.
-          b.place('testimonials.grid', { eyebrow: 'Client words', heading: 'In their own words', lead: '', items: [] }),
+          b.place('testimonials.grid', { eyebrow: '', heading: 'In their own words', items: [], showPortraits: false }, { variant: { layout: 'beside' } }),
           b.place('faq.list', {
             eyebrow: 'Questions',
             heading: 'What it’s like to start',
@@ -723,7 +723,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
             { variant: { tone: 'default', layout: 'split' } }
           ),
           // Empty until the owner adds real quotes with permission: an empty section shows nothing at all.
-          b.place('testimonials.grid', { eyebrow: '', heading: 'In their own words', lead: '', items: [] }, { variant: { tone: 'default' } }),
+          b.place('testimonials.grid', { eyebrow: '', heading: 'In their own words', items: [], showPortraits: false }, { variant: { layout: 'list', tone: 'default' } }),
           b.place('cta.banner', {
             eyebrow: '',
             heading: 'What would your first week look like?',

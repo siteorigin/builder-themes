@@ -13,11 +13,13 @@
 		eyebrow = '',
 		heading = 'In their own words',
 		headingLevel = 'h2',
-		lead = 'Sample quotes: replace them with your clients’ own words, used with their permission.',
+		lead = '',
 		items,
+		showPortraits = true,
 		variant_tone = 'muted',
 		variant_layout = 'default',
 		so_text,
+		so_editing,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -26,10 +28,10 @@
 		class: className = ''
 	} = $props();
 
-	const quotes = $derived(Array.isArray(items) ? items.filter((item) => has(item.quote)) : []);
+	const hasQuote = $derived(items?.some((item) => has(item.quote)));
 </script>
 
-{#if quotes.length > 0}
+{#if hasQuote || so_editing}
 	<section
 		class={['testimonials', 'so-section', `testimonials--tone-${variant_tone}`, `testimonials--layout-${variant_layout}`, so_o?.root, className]}
 		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -37,7 +39,7 @@
 		<div class={['testimonials__inner', so_o?.container]}>
 			{#if has(eyebrow) || has(heading) || has(lead)}
 				<div class={['testimonials__intro', so_o?.intro]}>
-					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="testimonials__eyebrow">{eyebrow}</p>{/if}
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['testimonials__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 					{#if has(heading)}
 						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['testimonials__heading', so_o?.heading]}>{heading}</svelte:element>
 					{/if}
@@ -46,7 +48,7 @@
 			{/if}
 			<ul class={['testimonials__grid', so_o?.grid]}>
 				{#each items ?? [] as item (item.id)}
-					{#if quotes.includes(item)}
+					{#if has(item.quote) || so_editing}
 						<li
 							class={[
 								'testimonials__card',
@@ -66,22 +68,23 @@
 										]}
 									>{item.quote}</p>
 								</blockquote>
-								{#if has(item.name) || has(item.role) || has(item.source) || has(item.date) || has(item.portrait)}
-									<figcaption class="testimonials__caption">
-										{#if has(item.portrait)}<SoImage image={item.portrait} sizes="96px" class={['testimonials__portrait', so_o?.portrait, so_oi?.[item.id]?.portrait]} />{/if}
+								{#if has(item.name) || has(item.role) || has(item.source) || has(item.date) || (showPortraits && has(item.portrait))}
+									<figcaption class={['testimonials__caption', so_o?.caption, so_oi?.[item.id]?.caption]}>
+										{#if showPortraits && has(item.portrait)}<SoImage image={item.portrait} sizes="auto, 96px" class={['testimonials__portrait', so_o?.portrait, so_oi?.[item.id]?.portrait]} />{/if}
 										<span class="testimonials__who">
-											{#if has(item.name)}<cite data-so-text={so_text?.('items.name', item.id)} class={['testimonials__name', so_o?.name, so_oi?.[item.id]?.name]}>{item.name}</cite>{/if}
-											{#if has(item.role)}<span data-so-text={so_text?.('items.role', item.id)} class="testimonials__role">{item.role}</span>{/if}
+											{#if has(item.name)}<span data-so-text={so_text?.('items.name', item.id)} class={['testimonials__name', so_o?.name, so_oi?.[item.id]?.name]}>{item.name}</span>{/if}
+											{#if has(item.role)}<span data-so-text={so_text?.('items.role', item.id)} class={['testimonials__role', so_o?.role, so_oi?.[item.id]?.role]}>{item.role}</span>{/if}
 											{#if has(item.source) || has(item.date)}
 												<span class="testimonials__provenance">
 													{#if has(item.source)}
-														{#if has(item.sourceLink)}
-															<SoLink data-so-text={so_text?.('items.source', item.id)} link={item.sourceLink} appearance="link" class="testimonials__source">{item.source}</SoLink>
-														{:else}
-															<span data-so-text={so_text?.('items.source', item.id)} class="testimonials__source">{item.source}</span>
-														{/if}
+														<SoLink
+															data-so-text={so_text?.('items.source', item.id)}
+															link={item.sourceLink}
+															appearance="link"
+															class={['testimonials__source', so_o?.source, so_oi?.[item.id]?.source]}
+														>{item.source}</SoLink>
 													{/if}
-													{#if has(item.date)}<span data-so-text={so_text?.('items.date', item.id)} class="testimonials__date">{item.date}</span>{/if}
+													{#if has(item.date)}<span data-so-text={so_text?.('items.date', item.id)} class={['testimonials__date', so_o?.date, so_oi?.[item.id]?.date]}>{item.date}</span>{/if}
 												</span>
 											{/if}
 										</span>
@@ -97,7 +100,6 @@
 {/if}
 
 <style>
-/* The section: Solway's section rhythm on a quiet ground; a minimum height set on it leaves room, the content sits in the middle. */
 	.testimonials {
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
@@ -120,12 +122,11 @@
 		max-width: var(--so-container-content);
 		margin-inline: auto;
 	}
-/* The introduction: a sentence-case eyebrow on the heading, a lead a step away. */
 	.testimonials__intro {
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xs);
-		max-width: 40rem;
+		max-width: var(--so-container-reading);
 	}
 	.testimonials__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
@@ -154,7 +155,7 @@
 		font-weight: var(--so-text-lead-weight);
 		letter-spacing: var(--so-text-lead-tracking);
 		text-transform: var(--so-text-lead-transform, none);
-		max-width: 34em;
+		max-width: 27em;
 		margin-block-start: var(--so-space-xs);
 		color: var(--so-color-muted);
 	}
@@ -162,27 +163,24 @@
 		color: color-mix(in srgb, var(--so-color-on-inverse) 84%, var(--so-color-inverse));
 	}
 
-	/* The cards: one column on a phone, two on a tablet, three on a desktop. A lone quote keeps a reading width. */
+	/* A row shares the available width. The last pair fill it, even after a featured quote.
+	   Four equal cards make two pairs. A single quotation keeps the site's reading width. */
 	.testimonials__grid {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
+		display: flex;
+		flex-wrap: wrap;
 		gap: var(--so-space-lg);
 	}
-	@media (min-width: 768px) {
-		:where(.testimonials--layout-default) .testimonials__grid {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
+	.testimonials__grid:where(:has(> :only-child)) {
+		max-width: var(--so-container-reading);
 	}
-	@media (min-width: 1100px) {
-		:where(.testimonials--layout-default) .testimonials__grid {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
-		}
+	.testimonials__card {
+		flex: 1 1 max(min(100%, 18rem), 26%);
 	}
-	:where(.testimonials__grid:has(> :only-child)) {
-		max-width: 44rem;
+	:where(.testimonials__grid:has(> :nth-child(4):last-child):not(:has(> .testimonials__card--featured))) .testimonials__card {
+		flex-basis: max(min(100%, 18rem), 38%);
 	}
-	.testimonials__card--featured {
-		grid-column: 1 / -1;
+	.testimonials__card:where(.testimonials__card--featured, .testimonials--layout-list *, .testimonials--layout-beside *) {
+		flex-basis: 100%;
 	}
 
 	/* A card is a quiet framed surface: the quote first, who said it below. */
@@ -219,28 +217,33 @@
 		border: 0;
 	}
 	.testimonials__quote {
+		--quote-size: 110;
 		font-family: var(--so-text-h3-family);
 		font-size: calc(var(--so-text-h3-size) * 0.8);
 		font-weight: var(--so-text-h3-weight);
 		line-height: 1.5;
 		letter-spacing: var(--so-text-h3-tracking);
 		white-space: pre-line;
+		text-wrap: pretty;
+		max-width: 27em;
 	}
 	:where(.testimonials__card--featured) .testimonials__quote {
-		font-size: calc(var(--so-text-h3-size) * 1.1);
+		font-size: calc(var(--so-text-h3-size) * var(--quote-size) / 100);
 		line-height: 1.4;
-		max-width: 34em;
 	}
 
 	/* Who said it: a name, then a quieter line for the role and a quieter one for the source and date. */
 	.testimonials__caption {
 		display: flex;
-		align-items: center;
+		flex-wrap: wrap;
+		min-width: 0;
+		align-items: start;
 		gap: var(--so-space-md);
 	}
 	:where(.testimonials__caption) :global(.testimonials__portrait) {
 		flex: none;
 		width: 3.5rem;
+		max-width: min(100%, 9rem);
 		height: auto;
 		min-height: 0;
 		aspect-ratio: 1;
@@ -249,13 +252,16 @@
 	}
 	.testimonials__who {
 		display: flex;
+		flex: 1 1 min(100%, 8rem);
 		flex-direction: column;
 		min-width: 0;
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 	}
+	.testimonials__who:where(:empty) {
+		display: none;
+	}
 	.testimonials__name {
-		font-style: normal;
 		font-weight: var(--so-text-eyebrow-weight);
 	}
 	.testimonials__role,
@@ -271,26 +277,65 @@
 		align-items: baseline;
 		column-gap: var(--so-space-sm);
 	}
-	:where(.testimonials__provenance) :global(.testimonials__source) {
-		display: inline-flex;
-		align-items: center;
-		min-height: 2.75rem;
-		margin-block: calc(var(--so-space-md) * -1 + var(--so-space-xs));
+	.testimonials__provenance :global(:is(a, button):where(.testimonials__source)) {
+		display: inline-block;
+		align-content: center;
+		min-height: max(44px, 2.75rem);
+		min-width: min(100%, 44px);
+		max-width: 100%;
+		padding-block: var(--so-space-xs);
 	}
 
-	/* The List layout: one reading column, each quote ruled off from the one before with no card. */
+	/* Both open layouts separate the quotes with a hairline. */
 	:where(.testimonials--layout-list) .testimonials__grid {
-		max-width: 44rem;
+		max-width: var(--so-container-reading);
+	}
+	:where(.testimonials--layout-list, .testimonials--layout-beside) .testimonials__grid {
 		gap: 0;
 	}
-	:where(.testimonials--layout-list) .testimonials__card {
+	:where(.testimonials--layout-list, .testimonials--layout-beside) .testimonials__card {
 		padding: var(--so-space-lg) 0;
 		background: none;
 		border: 0;
 		border-block-start: 1px solid color-mix(in srgb, currentColor 18%, transparent);
 		border-radius: 0;
 	}
-	:where(.testimonials--layout-list) .testimonials__card:where(:last-child) {
+	:where(.testimonials--layout-list, .testimonials--layout-beside) .testimonials__card:where(:last-child) {
 		border-block-end: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+	}
+	/* The attribution follows the words when the two no longer fit side by side. */
+	:where(.testimonials--layout-beside) .testimonials__figure {
+		flex-flow: row wrap;
+		align-items: start;
+	}
+	:where(.testimonials--layout-beside) .testimonials__blockquote {
+		flex: 3 1 min(100%, 24rem);
+		min-width: 0;
+	}
+	:where(.testimonials--layout-beside) .testimonials__caption {
+		flex: 1 1 min(100%, 14rem);
+	}
+	:where(.testimonials--layout-beside .testimonials__card:not(.testimonials__card--featured)) .testimonials__quote {
+		font-size: var(--so-text-h3-size);
+	}
+	.testimonials:where(.testimonials--tone-opening) {
+		background: var(--so-color-opening, var(--so-color-surface-alt));
+		color: var(--so-color-on-opening, var(--so-color-text));
+	}
+	:where(.testimonials--tone-opening) .testimonials__card {
+		color: inherit;
+		background: transparent;
+		border-color: color-mix(in srgb, currentColor 22%, transparent);
+	}
+	:where(.testimonials--tone-opening) .testimonials__eyebrow {
+		color: var(--so-color-opening-label, var(--so-color-brand));
+	}
+	:where(.testimonials--tone-opening) :is(.testimonials__lead, .testimonials__role, .testimonials__provenance) {
+		color: var(--so-color-on-opening-muted, var(--so-color-muted));
+	}
+	@media print {
+		.testimonials__card {
+			break-inside: avoid;
+		}
 	}
 </style>
