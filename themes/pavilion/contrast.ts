@@ -48,6 +48,7 @@ export const PAVILION_CONTRAST_PAIRS: ContrastPair[] = [
   { id: 'dark-accent', use: 'Accent labels in dark sections', fg: 'color.accent', bg: 'color.inverse', state: 'rest', group: 'dark-accent', fixable: false },
   // The highlight is a small cue (a date chip, a category tag): dark text on the lime, and the lime as a mark on dark.
   { id: 'highlight-text', use: 'Text on the highlight (date chips, tags)', fg: 'color.on-accent', bg: 'color.accent', state: 'rest', group: 'highlight', fixable: false },
+  { id: 'highlight-hover-text', use: 'Text on a highlighted button on hover', fg: 'color.on-accent', bg: { mix: ['color.accent', 85, 'color.on-accent'] }, state: 'hover', group: 'highlight', fixable: false },
   { id: 'highlight-inverse-text', use: 'Dark-section text on the highlight', fg: 'color.inverse', bg: 'color.accent', state: 'rest', group: 'highlight', fixable: false },
   // The opening ground (the home page's first section and a page's introduction), its board, the strip of detail cells and
   // the header, which each look colours for itself.

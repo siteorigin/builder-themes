@@ -226,7 +226,7 @@
 					"css": "--cta-board-split",
 					"kind": "number",
 					"label": "Copy width",
-					"description": "How many of twelve columns the copy takes beside the buttons, from desktop up; the buttons take the rest.",
+					"description": "In the Action beside the copy layout, how many of twelve columns the copy takes beside the buttons, from desktop up; the buttons take the rest.",
 					"min": 7,
 					"max": 9,
 					"step": 1,
@@ -269,7 +269,7 @@
 					"css": "--cta-band-split",
 					"kind": "number",
 					"label": "Copy width",
-					"description": "How many of twelve columns the copy takes beside the buttons, from desktop up; the buttons take the rest.",
+					"description": "In the Closing band layout, how many of twelve columns the copy takes beside the buttons, from desktop up; the buttons take the rest.",
 					"min": 6,
 					"max": 9,
 					"step": 1,
@@ -426,6 +426,15 @@
 				},
 				"band": {
 					"label": "Closing band"
+				},
+				"answer": {
+					"label": "Answer in an exercise book"
+				},
+				"doorway": {
+					"label": "Open doors"
+				},
+				"peg": {
+					"label": "Coats and a free peg"
 				}
 			}
 		}

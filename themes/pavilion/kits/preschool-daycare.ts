@@ -218,7 +218,7 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
           primaryLink: pageLink('contact'),
           secondaryLabel: 'See a typical day',
           secondaryLink: pageLink('typical-day')
-        }, { variant: { layout: 'band' } })
+        }, { variant: { layout: 'peg' } })
       ]),
 
       kitPage({ key: 'typical-day', title: 'Typical day', route: '/typical-day/', description: 'An example day at {siteName}, from arrival to home time.' }, (b) => {
@@ -273,7 +273,7 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
         const close = b.place(
           'cta.banner',
           { eyebrow: '', heading: 'Come and meet them', lead: 'See the rooms, and talk to the person who would look after your child.', primaryLabel: 'Arrange a visit', primaryLink: pageLink('contact'), secondaryLabel: '' },
-          { variant: { layout: 'band' } }
+          { variant: { layout: 'peg' } }
         );
         return [team, note, close];
       }),
@@ -331,7 +331,7 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
             secondaryLabel: 'See the age groups',
             secondaryLink: collectionLink('age-groups')
           },
-          { variant: { layout: 'band' } }
+          { variant: { layout: 'peg' } }
         );
         return [steps, facts, faq, close];
       }),

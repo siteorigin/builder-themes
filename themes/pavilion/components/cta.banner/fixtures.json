@@ -481,5 +481,362 @@
 				}
 			}
 		}
+	},
+	"answer-closing": {
+		"props": {
+			"eyebrow": "Next step",
+			"heading": "Tell us about the learner",
+			"lead": "Say who the lessons are for and what is hard at the moment.",
+			"primaryLabel": "Ask about lessons",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		},
+		"variants": {
+			"layout": "answer"
+		}
+	},
+	"answer-long-copy": {
+		"props": {
+			"eyebrow": "A label that runs a little long",
+			"heading": "Vereinbaren Sie einen Besichtigungstermin für die Kindertageseinrichtung",
+			"lead": "A longer passage that runs to three or four lines, to show how the closing holds more words than its defaults give, with a figure such as 1,250.",
+			"primaryLabel": "Besichtigungstermin vereinbaren",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"secondaryLabel": "Read the questions first",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		},
+		"variants": {
+			"layout": "answer"
+		}
+	},
+	"answer-dark": {
+		"props": {
+			"eyebrow": "Next step",
+			"heading": "Tell us about the learner",
+			"lead": "Say who the lessons are for and what is hard at the moment.",
+			"primaryLabel": "Ask about lessons",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"secondaryLabel": "Read the questions first",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		},
+		"variants": {
+			"layout": "answer",
+			"tone": "inverse"
+		}
+	},
+	"answer-soft": {
+		"props": {
+			"eyebrow": "Next step",
+			"heading": "Tell us about the learner",
+			"lead": "Say who the lessons are for and what is hard at the moment.",
+			"primaryLabel": "Ask about lessons",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		},
+		"variants": {
+			"layout": "answer",
+			"tone": "muted"
+		}
+	},
+	"doorway-closing": {
+		"props": {
+			"eyebrow": "Next step",
+			"heading": "Tell us about the learner",
+			"lead": "Say who the lessons are for and what is hard at the moment.",
+			"primaryLabel": "Ask about lessons",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		},
+		"variants": {
+			"layout": "doorway"
+		}
+	},
+	"doorway-long-copy": {
+		"props": {
+			"eyebrow": "A label that runs a little long",
+			"heading": "Vereinbaren Sie einen Besichtigungstermin für die Kindertageseinrichtung",
+			"lead": "A longer passage that runs to three or four lines, to show how the closing holds more words than its defaults give, with a figure such as 1,250.",
+			"primaryLabel": "Besichtigungstermin vereinbaren",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"secondaryLabel": "Read the questions first",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		},
+		"variants": {
+			"layout": "doorway"
+		}
+	},
+	"doorway-dark": {
+		"props": {
+			"eyebrow": "Next step",
+			"heading": "Tell us about the learner",
+			"lead": "Say who the lessons are for and what is hard at the moment.",
+			"primaryLabel": "Ask about lessons",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"secondaryLabel": "Read the questions first",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		},
+		"variants": {
+			"layout": "doorway",
+			"tone": "inverse"
+		}
+	},
+	"doorway-soft": {
+		"props": {
+			"eyebrow": "Next step",
+			"heading": "Tell us about the learner",
+			"lead": "Say who the lessons are for and what is hard at the moment.",
+			"primaryLabel": "Ask about lessons",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		},
+		"variants": {
+			"layout": "doorway",
+			"tone": "muted"
+		}
+	},
+	"peg-closing": {
+		"props": {
+			"eyebrow": "Next step",
+			"heading": "Tell us about the learner",
+			"lead": "Say who the lessons are for and what is hard at the moment.",
+			"primaryLabel": "Ask about lessons",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		},
+		"variants": {
+			"layout": "peg"
+		}
+	},
+	"peg-long-copy": {
+		"props": {
+			"eyebrow": "A label that runs a little long",
+			"heading": "Vereinbaren Sie einen Besichtigungstermin für die Kindertageseinrichtung",
+			"lead": "A longer passage that runs to three or four lines, to show how the closing holds more words than its defaults give, with a figure such as 1,250.",
+			"primaryLabel": "Besichtigungstermin vereinbaren",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"secondaryLabel": "Read the questions first",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		},
+		"variants": {
+			"layout": "peg"
+		}
+	},
+	"peg-dark": {
+		"props": {
+			"eyebrow": "Next step",
+			"heading": "Tell us about the learner",
+			"lead": "Say who the lessons are for and what is hard at the moment.",
+			"primaryLabel": "Ask about lessons",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"secondaryLabel": "Read the questions first",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		},
+		"variants": {
+			"layout": "peg",
+			"tone": "inverse"
+		}
+	},
+	"peg-soft": {
+		"props": {
+			"eyebrow": "Next step",
+			"heading": "Tell us about the learner",
+			"lead": "Say who the lessons are for and what is hard at the moment.",
+			"primaryLabel": "Ask about lessons",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		},
+		"variants": {
+			"layout": "peg",
+			"tone": "muted"
+		}
+	},
+	"answer-no-button": {
+		"props": {
+			"eyebrow": "Next step",
+			"heading": "Tell us about the learner",
+			"lead": "Say who the lessons are for and what is hard at the moment.",
+			"primaryLabel": "",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"secondaryLabel": "Read the questions first",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		},
+		"variants": {
+			"layout": "answer"
+		}
+	},
+	"peg-link-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"primaryLabel": "",
+			"secondaryLabel": "Read the questions first",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		},
+		"variants": {
+			"layout": "peg"
+		}
+	},
+	"every-control-answer": {
+		"props": {
+			"eyebrow": "Get involved",
+			"heading": "Come to a welcome session",
+			"lead": "No booking and nothing to bring. Someone will meet you at the door and show you round.",
+			"primaryLabel": "See the dates",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/dates"
+			},
+			"secondaryLabel": "Read the visitor guide",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			}
+		},
+		"overrides": {
+			"content": {
+				"base": {
+					"paddingBlock": "5rem",
+					"paddingInline": "4rem",
+					"maxWidth": "30rem"
+				}
+			},
+			"actions": {
+				"base": {
+					"paddingBlock": "3rem",
+					"paddingInline": "1.5rem"
+				}
+			}
+		},
+		"variants": {
+			"layout": "answer"
+		}
+	},
+	"every-control-doorway": {
+		"props": {
+			"eyebrow": "Get involved",
+			"heading": "Come to a welcome session",
+			"lead": "No booking and nothing to bring. Someone will meet you at the door and show you round.",
+			"primaryLabel": "See the dates",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/dates"
+			},
+			"secondaryLabel": "Read the visitor guide",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			}
+		},
+		"overrides": {
+			"content": {
+				"base": {
+					"paddingBlock": "5rem",
+					"paddingInline": "4rem",
+					"maxWidth": "30rem"
+				}
+			},
+			"actions": {
+				"base": {
+					"paddingBlock": "3rem",
+					"paddingInline": "1.5rem"
+				}
+			}
+		},
+		"variants": {
+			"layout": "doorway"
+		}
+	},
+	"every-control-peg": {
+		"props": {
+			"eyebrow": "Get involved",
+			"heading": "Come to a welcome session",
+			"lead": "No booking and nothing to bring. Someone will meet you at the door and show you round.",
+			"primaryLabel": "See the dates",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/dates"
+			},
+			"secondaryLabel": "Read the visitor guide",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			}
+		},
+		"overrides": {
+			"content": {
+				"base": {
+					"paddingBlock": "5rem",
+					"paddingInline": "4rem",
+					"maxWidth": "30rem"
+				}
+			},
+			"actions": {
+				"base": {
+					"paddingBlock": "3rem",
+					"paddingInline": "1.5rem"
+				}
+			}
+		},
+		"variants": {
+			"layout": "peg"
+		}
 	}
 }

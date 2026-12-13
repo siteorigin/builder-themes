@@ -202,7 +202,7 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
               secondaryLabel: 'Read the FAQs',
               secondaryLink: pageLink('faqs')
             },
-            { variant: { layout: 'band' } }
+            { variant: { layout: 'answer' } }
           )
         ]
       ),
@@ -231,8 +231,8 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
         }),
         b.place(
           'cta.banner',
-          { eyebrow: 'Next step', heading: 'Ask about lessons', lead: 'Tell us who the learner is and what you hope lessons will help with.', primaryLabel: 'Ask about lessons', primaryLink: pageLink('contact') },
-          { variant: { layout: 'band' } }
+          { eyebrow: 'Next step', heading: 'What is the learner stuck on?', lead: 'Tell us who the learner is and what you hope lessons will help with.', primaryLabel: 'Ask about lessons', primaryLink: pageLink('contact') },
+          { variant: { layout: 'answer' } }
         )
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'About the tutor behind {siteName}.' }, (b) => [
@@ -291,7 +291,7 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
         b.place(
           'cta.banner',
           { eyebrow: 'Next step', heading: 'Start with a conversation', lead: 'Ask about lessons. Nadia replies to every message herself.', primaryLabel: 'Ask about lessons', primaryLink: pageLink('contact') },
-          { variant: { layout: 'band' } }
+          { variant: { layout: 'answer' } }
         )
       ]),
       kitPage({ key: 'faqs', title: 'FAQs', route: '/faqs/', description: 'Answers to common questions about lessons, formats and fees.' }, (b) => [
