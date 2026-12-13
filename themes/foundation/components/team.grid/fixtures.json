@@ -48,5 +48,1145 @@
 				}
 			}
 		}
+	},
+	"empty": {
+		"props": { "eyebrow": "", "heading": "", "lead": "", "people": [] }
+	},
+	"no-intro": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": { "assetId": "@media:person-1", "alt": "Portrait of Hannah Wells" },
+					"name": "Hannah Wells",
+					"role": "Founder & lead designer",
+					"bio": "Leads the first visit and reviews every drawing with you.",
+					"link": { "type": "url", "target": "https://example.com/hannah-wells" }
+				},
+				{
+					"id": "item-2",
+					"portrait": { "assetId": "@media:person-2", "alt": "Portrait of Marcus Lee" },
+					"name": "Marcus Lee",
+					"role": "Project manager",
+					"bio": "Keeps every schedule, budget and contractor on track.",
+					"link": { "type": "url", "target": "https://example.com/marcus-lee" }
+				},
+				{
+					"id": "item-3",
+					"portrait": { "assetId": "@media:person-3", "alt": "Portrait of Sofia Alvarez" },
+					"name": "Sofia Alvarez",
+					"role": "Interior designer",
+					"bio": "Specializes in materials, color and lighting.",
+					"link": { "type": "url", "target": "https://example.com/sofia-alvarez" }
+				}
+			]
+		}
+	},
+	"heading-only": {
+		"props": { "people": [], "lead": "", "eyebrow": "" }
+	},
+	"one-item": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": { "assetId": null, "alt": "" },
+					"name": "Hannah Wells",
+					"role": "Founder & lead designer",
+					"bio": "Leads the first visit and reviews every drawing with you.",
+					"link": { "type": "none", "target": "" }
+				}
+			]
+		}
+	},
+	"one-portrait": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": { "assetId": "@media:person-1", "alt": "Portrait of Hannah Wells" },
+					"name": "Hannah Wells",
+					"role": "Founder & lead designer",
+					"bio": "Leads the first visit and reviews every drawing with you.",
+					"link": { "type": "url", "target": "https://example.com/hannah-wells" }
+				}
+			]
+		}
+	},
+	"two-people": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": { "assetId": "@media:person-1", "alt": "Portrait of Hannah Wells" },
+					"name": "Hannah Wells",
+					"role": "Founder & lead designer",
+					"bio": "Leads the first visit and reviews every drawing with you.",
+					"link": { "type": "url", "target": "https://example.com/hannah-wells" }
+				},
+				{
+					"id": "item-2",
+					"portrait": { "assetId": "@media:person-2", "alt": "Portrait of Marcus Lee" },
+					"name": "Marcus Lee",
+					"role": "Project manager",
+					"bio": "Keeps every schedule, budget and contractor on track.",
+					"link": { "type": "url", "target": "https://example.com/marcus-lee" }
+				}
+			]
+		}
+	},
+	"portraits": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": { "assetId": "@media:person-1", "alt": "Portrait of Hannah Wells" },
+					"name": "Hannah Wells",
+					"role": "Founder & lead designer",
+					"bio": "Leads the first visit and reviews every drawing with you.",
+					"link": { "type": "url", "target": "https://example.com/hannah-wells" }
+				},
+				{
+					"id": "item-2",
+					"portrait": { "assetId": "@media:person-2", "alt": "Portrait of Marcus Lee" },
+					"name": "Marcus Lee",
+					"role": "Project manager",
+					"bio": "Keeps every schedule, budget and contractor on track.",
+					"link": { "type": "url", "target": "https://example.com/marcus-lee" }
+				},
+				{
+					"id": "item-3",
+					"portrait": { "assetId": "@media:person-3", "alt": "Portrait of Sofia Alvarez" },
+					"name": "Sofia Alvarez",
+					"role": "Interior designer",
+					"bio": "Specializes in materials, color and lighting.",
+					"link": { "type": "url", "target": "https://example.com/sofia-alvarez" }
+				}
+			]
+		}
+	},
+	"four-people": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": { "assetId": null, "alt": "" },
+					"name": "Hannah Wells",
+					"role": "Founder & lead designer",
+					"bio": "Leads the first visit and reviews every drawing with you.",
+					"link": { "type": "none", "target": "" }
+				},
+				{
+					"id": "item-2",
+					"portrait": { "assetId": null, "alt": "" },
+					"name": "Marcus Lee",
+					"role": "Project manager",
+					"bio": "Keeps every schedule, budget and contractor on track.",
+					"link": { "type": "none", "target": "" }
+				},
+				{
+					"id": "item-3",
+					"portrait": { "assetId": null, "alt": "" },
+					"name": "Sofia Alvarez",
+					"role": "Interior designer",
+					"bio": "Specializes in materials, color and lighting.",
+					"link": { "type": "none", "target": "" }
+				},
+				{
+					"bio": "",
+					"id": "staff-4",
+					"name": "Nadia Shah",
+					"role": "Design assistant",
+					"link": { "type": "url", "target": "https://example.com/staff-4" }
+				}
+			]
+		}
+	},
+	"five-people": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": { "assetId": null, "alt": "" },
+					"name": "Hannah Wells",
+					"role": "Founder & lead designer",
+					"bio": "Leads the first visit and reviews every drawing with you.",
+					"link": { "type": "none", "target": "" }
+				},
+				{
+					"id": "item-2",
+					"portrait": { "assetId": null, "alt": "" },
+					"name": "Marcus Lee",
+					"role": "Project manager",
+					"bio": "Keeps every schedule, budget and contractor on track.",
+					"link": { "type": "none", "target": "" }
+				},
+				{
+					"id": "item-3",
+					"portrait": { "assetId": null, "alt": "" },
+					"name": "Sofia Alvarez",
+					"role": "Interior designer",
+					"bio": "Specializes in materials, color and lighting.",
+					"link": { "type": "none", "target": "" }
+				},
+				{
+					"bio": "",
+					"id": "staff-4",
+					"name": "Nadia Shah",
+					"role": "Design assistant",
+					"link": { "type": "url", "target": "https://example.com/staff-4" }
+				},
+				{
+					"bio": "",
+					"id": "staff-5",
+					"name": "Yun Liu",
+					"role": "Project lead",
+					"link": { "type": "url", "target": "https://example.com/staff-5" }
+				}
+			]
+		}
+	},
+	"max-items": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": { "assetId": null, "alt": "" },
+					"name": "Hannah Wells",
+					"role": "Founder & lead designer",
+					"bio": "Leads the first visit and reviews every drawing with you.",
+					"link": { "type": "none", "target": "" }
+				},
+				{
+					"id": "item-2",
+					"portrait": { "assetId": null, "alt": "" },
+					"name": "Marcus Lee",
+					"role": "Project manager",
+					"bio": "Keeps every schedule, budget and contractor on track.",
+					"link": { "type": "none", "target": "" }
+				},
+				{
+					"id": "item-3",
+					"portrait": { "assetId": null, "alt": "" },
+					"name": "Sofia Alvarez",
+					"role": "Interior designer",
+					"bio": "Specializes in materials, color and lighting.",
+					"link": { "type": "none", "target": "" }
+				},
+				{
+					"bio": "",
+					"id": "staff-4",
+					"name": "Nadia Shah",
+					"role": "Design assistant",
+					"link": { "type": "url", "target": "https://example.com/staff-4" }
+				},
+				{
+					"bio": "",
+					"id": "staff-5",
+					"name": "Yun Liu",
+					"role": "Project lead",
+					"link": { "type": "url", "target": "https://example.com/staff-5" }
+				},
+				{
+					"bio": "",
+					"id": "staff-6",
+					"name": "Rosie Gray",
+					"role": "Stylist",
+					"link": { "type": "url", "target": "https://example.com/staff-6" }
+				},
+				{
+					"bio": "",
+					"id": "staff-7",
+					"name": "Samuel Patel",
+					"role": "Architect",
+					"link": { "type": "url", "target": "https://example.com/staff-7" }
+				},
+				{
+					"bio": "",
+					"id": "staff-8",
+					"name": "Mina Shah",
+					"role": "Fabric buyer",
+					"link": { "type": "url", "target": "https://example.com/staff-8" }
+				},
+				{
+					"bio": "",
+					"id": "staff-9",
+					"name": "Olivia Lee",
+					"role": "Office manager",
+					"link": { "type": "url", "target": "https://example.com/staff-9" }
+				},
+				{
+					"bio": "",
+					"id": "staff-10",
+					"name": "Leila Jonas",
+					"role": "Design assistant",
+					"link": { "type": "url", "target": "https://example.com/staff-10" }
+				},
+				{
+					"bio": "",
+					"id": "staff-11",
+					"name": "Adebayo Okoro",
+					"role": "Project lead",
+					"link": { "type": "url", "target": "https://example.com/staff-11" }
+				},
+				{
+					"bio": "",
+					"id": "staff-12",
+					"name": "Louise Adler",
+					"role": "Stylist",
+					"link": { "type": "url", "target": "https://example.com/staff-12" }
+				},
+				{
+					"bio": "",
+					"id": "staff-13",
+					"name": "Jia Chen",
+					"role": "Architect",
+					"link": { "type": "url", "target": "https://example.com/staff-13" }
+				},
+				{
+					"bio": "",
+					"id": "staff-14",
+					"name": "Tamsin Haye",
+					"role": "Fabric buyer",
+					"link": { "type": "url", "target": "https://example.com/staff-14" }
+				},
+				{
+					"bio": "",
+					"id": "staff-15",
+					"name": "Isabella Lopes",
+					"role": "Office manager",
+					"link": { "type": "url", "target": "https://example.com/staff-15" }
+				},
+				{
+					"bio": "",
+					"id": "staff-16",
+					"name": "Fran Thomas",
+					"role": "Design assistant",
+					"link": { "type": "url", "target": "https://example.com/staff-16" }
+				}
+			]
+		},
+		"variants": { "tone": "muted" }
+	},
+	"long-copy": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": { "assetId": "@media:person-1", "alt": "Portrait of Hannah Wells" },
+					"name": "Hannah Rose Wells-Thompson",
+					"role": "Founder, interior designer and lead on residential projects",
+					"bio": "She’ll be there for the first visit. She’ll ask you to pull up a chair where you normally sit, measure the walk from your door to the kitchen and draw up a plan for every room.",
+					"link": { "type": "url", "target": "https://example.com/hannah-wells" }
+				},
+				{
+					"id": "item-2",
+					"portrait": { "assetId": "@media:person-2", "alt": "Portrait of Marcus Lee" },
+					"name": "Marcus Lee",
+					"role": "Project manager",
+					"bio": "Keeps every schedule, budget and contractor on track.",
+					"link": { "type": "url", "target": "https://example.com/marcus-lee" }
+				},
+				{
+					"id": "item-3",
+					"portrait": { "assetId": "@media:person-3", "alt": "Portrait of Sofia Alvarez" },
+					"name": "Sofia Alvarez",
+					"role": "Interior designer",
+					"bio": "Specializes in materials, color and lighting.",
+					"link": { "type": "url", "target": "https://example.com/sofia-alvarez" }
+				}
+			],
+			"heading": "Meet the people who measure, draw, choose and fit the pieces of your home."
+		},
+		"variants": { "tone": "inverse" }
+	},
+	"missing-portrait": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": { "assetId": "@media:person-1", "alt": "Portrait of Hannah Wells" },
+					"name": "Hannah Wells",
+					"role": "Founder & lead designer",
+					"bio": "Leads the first visit and reviews every drawing with you.",
+					"link": { "type": "url", "target": "https://example.com/hannah-wells" }
+				},
+				{
+					"id": "item-2",
+					"portrait": { "assetId": null, "alt": "" },
+					"name": "Marcus Lee",
+					"role": "Project manager",
+					"bio": "Keeps every schedule, budget and contractor on track.",
+					"link": { "type": "none", "target": "" }
+				},
+				{
+					"id": "item-3",
+					"portrait": { "assetId": "@media:person-3", "alt": "Portrait of Sofia Alvarez" },
+					"name": "Sofia Alvarez",
+					"role": "Interior designer",
+					"bio": "Specializes in materials, color and lighting.",
+					"link": { "type": "url", "target": "https://example.com/sofia-alvarez" }
+				}
+			]
+		}
+	},
+	"names-only": {
+		"props": {
+			"people": [
+				{ "id": "item-1", "name": "Hannah Wells", "link": { "type": "url", "target": "https://example.com/hannah-wells" } },
+				{ "id": "item-2", "name": "Marcus Lee", "link": { "type": "url", "target": "https://example.com/marcus-lee" } },
+				{ "id": "item-3", "name": "Sofia Alvarez", "link": { "type": "url", "target": "https://example.com/sofia-alvarez" } }
+			]
+		}
+	},
+	"blank-rows": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": { "assetId": null, "alt": "" },
+					"name": "",
+					"role": "",
+					"bio": "",
+					"link": { "type": "url", "target": "https://example.com/hannah-wells" }
+				},
+				{
+					"id": "item-2",
+					"portrait": { "assetId": null, "alt": "" },
+					"name": "",
+					"role": "Visit coordinator",
+					"bio": "",
+					"link": { "type": "url", "target": "https://example.com/marcus-lee" }
+				},
+				{
+					"id": "item-1",
+					"portrait": { "assetId": "@media:person-1", "alt": "Portrait of Hannah Wells" },
+					"name": "Hannah Rose Wells-Thompson",
+					"role": "Founder, interior designer and lead on residential projects",
+					"bio": "She’ll be there for the first visit. She’ll ask you to pull up a chair where you normally sit, measure the walk from your door to the kitchen and draw up a plan for every room.",
+					"link": { "type": "url", "target": "https://example.com/hannah-wells" }
+				}
+			]
+		}
+	},
+	"no-names": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": { "assetId": "@media:person-1", "alt": "Portrait of Hannah Wells" },
+					"name": "",
+					"role": "Founder & lead designer",
+					"bio": "Leads the first visit and reviews every drawing with you.",
+					"link": { "type": "url", "target": "https://example.com/hannah-wells" }
+				},
+				{
+					"id": "item-2",
+					"portrait": { "assetId": "@media:person-2", "alt": "Portrait of Marcus Lee" },
+					"name": "",
+					"role": "Project manager",
+					"bio": "Keeps every schedule, budget and contractor on track.",
+					"link": { "type": "url", "target": "https://example.com/marcus-lee" }
+				},
+				{
+					"id": "item-3",
+					"portrait": { "assetId": "@media:person-3", "alt": "Portrait of Sofia Alvarez" },
+					"name": "",
+					"role": "Interior designer",
+					"bio": "Specializes in materials, color and lighting.",
+					"link": { "type": "url", "target": "https://example.com/sofia-alvarez" }
+				}
+			]
+		}
+	},
+	"all-blank": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": { "assetId": null, "alt": "" },
+					"name": "",
+					"role": "",
+					"bio": "",
+					"link": { "type": "url", "target": "https://example.com/hannah-wells" }
+				},
+				{
+					"id": "item-2",
+					"portrait": { "assetId": null, "alt": "" },
+					"name": "",
+					"role": "",
+					"bio": "",
+					"link": { "type": "url", "target": "https://example.com/marcus-lee" }
+				},
+				{
+					"id": "item-3",
+					"portrait": { "assetId": null, "alt": "" },
+					"name": "",
+					"role": "",
+					"bio": "",
+					"link": { "type": "url", "target": "https://example.com/sofia-alvarez" }
+				}
+			]
+		}
+	},
+	"mixed-ratios": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": { "assetId": "@media:team", "alt": "Three designers at a messy oak table, working on a card model of a kitchen" },
+					"name": "Hannah Wells",
+					"role": "Founder & lead designer",
+					"bio": "Leads the first visit and reviews every drawing with you.",
+					"link": { "type": "url", "target": "https://example.com/hannah-wells" }
+				},
+				{
+					"id": "item-2",
+					"portrait": { "assetId": "@media:person-2", "alt": "Portrait of Marcus Lee" },
+					"name": "Marcus Lee",
+					"role": "Project manager",
+					"bio": "Keeps every schedule, budget and contractor on track.",
+					"link": { "type": "url", "target": "https://example.com/marcus-lee" }
+				},
+				{
+					"id": "item-3",
+					"portrait": { "assetId": "@media:desk", "alt": "An open notebook and a blue pen on a white desk by a window" },
+					"name": "Sofia Alvarez",
+					"role": "Interior designer",
+					"bio": "Specializes in materials, color and lighting.",
+					"link": { "type": "url", "target": "https://example.com/sofia-alvarez" }
+				}
+			]
+		}
+	},
+	"unbroken": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": { "assetId": "@media:person-1", "alt": "Portrait of Hannah Wells" },
+					"name": "HannahRoseWellsThompson",
+					"role": "DesignAndAdministrationForPrivateClients",
+					"bio": "She’ll be there for the first visit. She’ll ask you to pull up a chair where you normally sit, measure the walk from your door to the kitchen and draw up a plan for every room.",
+					"link": { "type": "url", "target": "https://example.com/hannah-wells" }
+				},
+				{
+					"id": "item-2",
+					"portrait": { "assetId": "@media:person-2", "alt": "Portrait of Marcus Lee" },
+					"name": "Marcus Lee",
+					"role": "Project manager",
+					"bio": "Keeps every schedule, budget and contractor on track.",
+					"link": { "type": "url", "target": "https://example.com/marcus-lee" }
+				},
+				{
+					"id": "item-3",
+					"portrait": { "assetId": "@media:person-3", "alt": "Portrait of Sofia Alvarez" },
+					"name": "Sofia Alvarez",
+					"role": "Interior designer",
+					"bio": "Specializes in materials, color and lighting.",
+					"link": { "type": "url", "target": "https://example.com/sofia-alvarez" }
+				}
+			]
+		}
+	},
+	"no-bios": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": { "assetId": "@media:person-1", "alt": "Portrait of Hannah Wells" },
+					"name": "Hannah Wells",
+					"role": "Founder & lead designer",
+					"bio": "",
+					"link": { "type": "url", "target": "https://example.com/hannah-wells" }
+				},
+				{
+					"id": "item-2",
+					"portrait": { "assetId": "@media:person-2", "alt": "Portrait of Marcus Lee" },
+					"name": "Marcus Lee",
+					"role": "Project manager",
+					"bio": "",
+					"link": { "type": "url", "target": "https://example.com/marcus-lee" }
+				},
+				{
+					"id": "item-3",
+					"portrait": { "assetId": "@media:person-3", "alt": "Portrait of Sofia Alvarez" },
+					"name": "Sofia Alvarez",
+					"role": "Interior designer",
+					"bio": "",
+					"link": { "type": "url", "target": "https://example.com/sofia-alvarez" }
+				}
+			]
+		},
+		"variants": { "tone": "muted" }
+	},
+	"narrow": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": { "assetId": "@media:person-1", "alt": "Portrait of Hannah Wells" },
+					"name": "Hannah Wells",
+					"role": "Founder & lead designer",
+					"bio": "Leads the first visit and reviews every drawing with you.",
+					"link": { "type": "url", "target": "https://example.com/hannah-wells" }
+				},
+				{
+					"id": "item-2",
+					"portrait": { "assetId": "@media:person-2", "alt": "Portrait of Marcus Lee" },
+					"name": "Marcus Lee",
+					"role": "Project manager",
+					"bio": "Keeps every schedule, budget and contractor on track.",
+					"link": { "type": "url", "target": "https://example.com/marcus-lee" }
+				},
+				{
+					"id": "item-3",
+					"portrait": { "assetId": "@media:person-3", "alt": "Portrait of Sofia Alvarez" },
+					"name": "Sofia Alvarez",
+					"role": "Interior designer",
+					"bio": "Specializes in materials, color and lighting.",
+					"link": { "type": "url", "target": "https://example.com/sofia-alvarez" }
+				}
+			]
+		},
+		"overrides": { "container": { "base": { "maxWidth": "25rem" } } }
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "فريق العمل",
+			"heading": "من يعمل على مشروعك؟",
+			"lead": "نرافقك من الزيارة الأولى حتى تركيب الأثاث.",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": { "assetId": "@media:person-1", "alt": "سارة ناصر" },
+					"name": "سارة ناصر",
+					"role": "مصممة داخلية",
+					"bio": "",
+					"link": { "type": "url", "target": "https://example.com/hannah-wells" }
+				},
+				{
+					"id": "item-2",
+					"portrait": { "assetId": "@media:person-2", "alt": "عمر زين" },
+					"name": "عمر زين",
+					"role": "مدير المشاريع",
+					"bio": "",
+					"link": { "type": "url", "target": "https://example.com/marcus-lee" }
+				},
+				{
+					"id": "item-3",
+					"portrait": { "assetId": "@media:person-3", "alt": "مريم علي" },
+					"name": "مريم علي",
+					"role": "مهندسة معمارية",
+					"bio": "",
+					"link": { "type": "url", "target": "https://example.com/sofia-alvarez" }
+				}
+			]
+		},
+		"variants": { "tone": "inverse" }
+	},
+	"cjk": {
+		"lang": "ja",
+		"props": {
+			"eyebrow": "",
+			"heading": "担当者の紹介",
+			"lead": "",
+			"people": [
+				{
+					"id": "j1",
+					"name": "鈴木美咲",
+					"role": "インテリアデザイナー",
+					"bio": "打ち合わせから家具選びまで、お手伝いします。",
+					"link": { "type": "email", "target": "studio@example.com" }
+				},
+				{ "id": "j2", "name": "井上翔太", "role": "建築家", "bio": "図面と工事を担当します。" }
+			]
+		}
+	},
+	"directory": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": { "assetId": "@media:person-1", "alt": "Portrait of Hannah Wells" },
+					"name": "Hannah Wells",
+					"role": "Founder & lead designer",
+					"bio": "Leads the first visit and reviews every drawing with you.",
+					"link": { "type": "url", "target": "https://example.com/hannah-wells" }
+				},
+				{
+					"id": "item-2",
+					"portrait": { "assetId": "@media:person-2", "alt": "Portrait of Marcus Lee" },
+					"name": "Marcus Lee",
+					"role": "Project manager",
+					"bio": "Keeps every schedule, budget and contractor on track.",
+					"link": { "type": "url", "target": "https://example.com/marcus-lee" }
+				},
+				{
+					"id": "item-3",
+					"portrait": { "assetId": "@media:person-3", "alt": "Portrait of Sofia Alvarez" },
+					"name": "Sofia Alvarez",
+					"role": "Interior designer",
+					"bio": "Specializes in materials, color and lighting.",
+					"link": { "type": "url", "target": "https://example.com/sofia-alvarez" }
+				}
+			]
+		},
+		"variants": { "layout": "directory" }
+	},
+	"directory-round": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": { "assetId": "@media:person-1", "alt": "Portrait of Hannah Wells" },
+					"name": "Hannah Wells",
+					"role": "Founder & lead designer",
+					"bio": "Leads the first visit and reviews every drawing with you.",
+					"link": { "type": "url", "target": "https://example.com/hannah-wells" }
+				},
+				{
+					"id": "item-2",
+					"portrait": { "assetId": "@media:person-2", "alt": "Portrait of Marcus Lee" },
+					"name": "Marcus Lee",
+					"role": "Project manager",
+					"bio": "Keeps every schedule, budget and contractor on track.",
+					"link": { "type": "url", "target": "https://example.com/marcus-lee" }
+				},
+				{
+					"id": "item-3",
+					"portrait": { "assetId": "@media:person-3", "alt": "Portrait of Sofia Alvarez" },
+					"name": "Sofia Alvarez",
+					"role": "Interior designer",
+					"bio": "Specializes in materials, color and lighting.",
+					"link": { "type": "url", "target": "https://example.com/sofia-alvarez" }
+				}
+			],
+			"portraitShape": "round"
+		},
+		"variants": { "layout": "directory", "tone": "inverse" }
+	},
+	"directory-long": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": { "assetId": "@media:person-1", "alt": "Portrait of Hannah Wells" },
+					"name": "Hannah Rose Wells-Thompson",
+					"role": "Founder, interior designer and lead on residential projects",
+					"bio": "She’ll be there for the first visit. She’ll ask you to pull up a chair where you normally sit, measure the walk from your door to the kitchen and draw up a plan for every room.",
+					"link": { "type": "url", "target": "https://example.com/hannah-wells" }
+				},
+				{
+					"id": "item-2",
+					"portrait": { "assetId": "@media:person-2", "alt": "Portrait of Marcus Lee" },
+					"name": "Marcus Lee",
+					"role": "Project manager",
+					"bio": "Keeps every schedule, budget and contractor on track.",
+					"link": { "type": "url", "target": "https://example.com/marcus-lee" }
+				},
+				{
+					"id": "item-3",
+					"portrait": { "assetId": "@media:person-3", "alt": "Portrait of Sofia Alvarez" },
+					"name": "Sofia Alvarez",
+					"role": "Interior designer",
+					"bio": "Specializes in materials, color and lighting.",
+					"link": { "type": "url", "target": "https://example.com/sofia-alvarez" }
+				}
+			],
+			"heading": "Meet the people who measure, draw, choose and fit the pieces of your home."
+		},
+		"variants": { "layout": "directory", "tone": "muted" }
+	},
+	"directory-plain": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": { "assetId": null, "alt": "" },
+					"name": "Hannah Wells",
+					"role": "Founder & lead designer",
+					"bio": "Leads the first visit and reviews every drawing with you.",
+					"link": { "type": "none", "target": "" }
+				},
+				{
+					"id": "item-2",
+					"portrait": { "assetId": null, "alt": "" },
+					"name": "Marcus Lee",
+					"role": "Project manager",
+					"bio": "Keeps every schedule, budget and contractor on track.",
+					"link": { "type": "none", "target": "" }
+				},
+				{
+					"id": "item-3",
+					"portrait": { "assetId": null, "alt": "" },
+					"name": "Sofia Alvarez",
+					"role": "Interior designer",
+					"bio": "Specializes in materials, color and lighting.",
+					"link": { "type": "none", "target": "" }
+				},
+				{
+					"bio": "",
+					"id": "staff-4",
+					"name": "Nadia Shah",
+					"role": "Design assistant",
+					"link": { "type": "url", "target": "https://example.com/staff-4" }
+				},
+				{
+					"bio": "",
+					"id": "staff-5",
+					"name": "Yun Liu",
+					"role": "Project lead",
+					"link": { "type": "url", "target": "https://example.com/staff-5" }
+				},
+				{
+					"bio": "",
+					"id": "staff-6",
+					"name": "Rosie Gray",
+					"role": "Stylist",
+					"link": { "type": "url", "target": "https://example.com/staff-6" }
+				},
+				{
+					"bio": "",
+					"id": "staff-7",
+					"name": "Samuel Patel",
+					"role": "Architect",
+					"link": { "type": "url", "target": "https://example.com/staff-7" }
+				},
+				{
+					"bio": "",
+					"id": "staff-8",
+					"name": "Mina Shah",
+					"role": "Fabric buyer",
+					"link": { "type": "url", "target": "https://example.com/staff-8" }
+				},
+				{
+					"bio": "",
+					"id": "staff-9",
+					"name": "Olivia Lee",
+					"role": "Office manager",
+					"link": { "type": "url", "target": "https://example.com/staff-9" }
+				},
+				{
+					"bio": "",
+					"id": "staff-10",
+					"name": "Leila Jonas",
+					"role": "Design assistant",
+					"link": { "type": "url", "target": "https://example.com/staff-10" }
+				},
+				{
+					"bio": "",
+					"id": "staff-11",
+					"name": "Adebayo Okoro",
+					"role": "Project lead",
+					"link": { "type": "url", "target": "https://example.com/staff-11" }
+				},
+				{
+					"bio": "",
+					"id": "staff-12",
+					"name": "Louise Adler",
+					"role": "Stylist",
+					"link": { "type": "url", "target": "https://example.com/staff-12" }
+				},
+				{
+					"bio": "",
+					"id": "staff-13",
+					"name": "Jia Chen",
+					"role": "Architect",
+					"link": { "type": "url", "target": "https://example.com/staff-13" }
+				},
+				{
+					"bio": "",
+					"id": "staff-14",
+					"name": "Tamsin Haye",
+					"role": "Fabric buyer",
+					"link": { "type": "url", "target": "https://example.com/staff-14" }
+				},
+				{
+					"bio": "",
+					"id": "staff-15",
+					"name": "Isabella Lopes",
+					"role": "Office manager",
+					"link": { "type": "url", "target": "https://example.com/staff-15" }
+				},
+				{
+					"bio": "",
+					"id": "staff-16",
+					"name": "Fran Thomas",
+					"role": "Design assistant",
+					"link": { "type": "url", "target": "https://example.com/staff-16" }
+				}
+			]
+		},
+		"variants": { "layout": "directory" }
+	},
+	"directory-mixed": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": { "assetId": "@media:person-1", "alt": "Portrait of Hannah Wells" },
+					"name": "Hannah Wells",
+					"role": "Founder & lead designer",
+					"bio": "Leads the first visit and reviews every drawing with you.",
+					"link": { "type": "url", "target": "https://example.com/hannah-wells" }
+				},
+				{
+					"id": "item-2",
+					"portrait": { "assetId": null, "alt": "" },
+					"name": "Marcus Lee",
+					"role": "Project manager",
+					"bio": "Keeps every schedule, budget and contractor on track.",
+					"link": { "type": "none", "target": "" }
+				},
+				{
+					"id": "item-3",
+					"portrait": { "assetId": "@media:person-3", "alt": "Portrait of Sofia Alvarez" },
+					"name": "Sofia Alvarez",
+					"role": "Interior designer",
+					"bio": "Specializes in materials, color and lighting.",
+					"link": { "type": "url", "target": "https://example.com/sofia-alvarez" }
+				}
+			]
+		},
+		"variants": { "layout": "directory" }
+	},
+	"directory-rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "فريق العمل",
+			"heading": "من يعمل على مشروعك؟",
+			"lead": "نرافقك من الزيارة الأولى حتى تركيب الأثاث.",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": { "assetId": "@media:person-1", "alt": "سارة ناصر" },
+					"name": "سارة ناصر",
+					"role": "مصممة داخلية",
+					"bio": "",
+					"link": { "type": "url", "target": "https://example.com/hannah-wells" }
+				},
+				{
+					"id": "item-2",
+					"portrait": { "assetId": "@media:person-2", "alt": "عمر زين" },
+					"name": "عمر زين",
+					"role": "مدير المشاريع",
+					"bio": "",
+					"link": { "type": "url", "target": "https://example.com/marcus-lee" }
+				},
+				{
+					"id": "item-3",
+					"portrait": { "assetId": "@media:person-3", "alt": "مريم علي" },
+					"name": "مريم علي",
+					"role": "مهندسة معمارية",
+					"bio": "",
+					"link": { "type": "url", "target": "https://example.com/sofia-alvarez" }
+				}
+			]
+		},
+		"variants": { "layout": "directory" }
+	},
+	"original": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": { "assetId": "@media:team", "alt": "Three designers at a messy oak table, working on a card model of a kitchen" },
+					"name": "Hannah Wells",
+					"role": "Founder & lead designer",
+					"bio": "Leads the first visit and reviews every drawing with you.",
+					"link": { "type": "url", "target": "https://example.com/hannah-wells" }
+				},
+				{
+					"id": "item-2",
+					"portrait": { "assetId": "@media:person-2", "alt": "Portrait of Marcus Lee" },
+					"name": "Marcus Lee",
+					"role": "Project manager",
+					"bio": "Keeps every schedule, budget and contractor on track.",
+					"link": { "type": "url", "target": "https://example.com/marcus-lee" }
+				},
+				{
+					"id": "item-3",
+					"portrait": { "assetId": "@media:desk", "alt": "An open notebook and a blue pen on a white desk by a window" },
+					"name": "Sofia Alvarez",
+					"role": "Interior designer",
+					"bio": "Specializes in materials, color and lighting.",
+					"link": { "type": "url", "target": "https://example.com/sofia-alvarez" }
+				}
+			],
+			"portraitShape": "original"
+		}
+	},
+	"two-square": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": { "assetId": "@media:person-1", "alt": "Portrait of Hannah Wells" },
+					"name": "Hannah Wells",
+					"role": "Founder & lead designer",
+					"bio": "Leads the first visit and reviews every drawing with you.",
+					"link": { "type": "url", "target": "https://example.com/hannah-wells" }
+				},
+				{
+					"id": "item-2",
+					"portrait": { "assetId": "@media:person-2", "alt": "Portrait of Marcus Lee" },
+					"name": "Marcus Lee",
+					"role": "Project manager",
+					"bio": "Keeps every schedule, budget and contractor on track.",
+					"link": { "type": "url", "target": "https://example.com/marcus-lee" }
+				}
+			],
+			"portraitShape": "square"
+		},
+		"variants": { "layout": "two-columns" }
+	},
+	"four-across": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": { "assetId": null, "alt": "" },
+					"name": "Hannah Wells",
+					"role": "Founder & lead designer",
+					"bio": "Leads the first visit and reviews every drawing with you.",
+					"link": { "type": "none", "target": "" }
+				},
+				{
+					"id": "item-2",
+					"portrait": { "assetId": null, "alt": "" },
+					"name": "Marcus Lee",
+					"role": "Project manager",
+					"bio": "Keeps every schedule, budget and contractor on track.",
+					"link": { "type": "none", "target": "" }
+				},
+				{
+					"id": "item-3",
+					"portrait": { "assetId": null, "alt": "" },
+					"name": "Sofia Alvarez",
+					"role": "Interior designer",
+					"bio": "Specializes in materials, color and lighting.",
+					"link": { "type": "none", "target": "" }
+				},
+				{
+					"bio": "",
+					"id": "staff-4",
+					"name": "Nadia Shah",
+					"role": "Design assistant",
+					"link": { "type": "url", "target": "https://example.com/staff-4" }
+				}
+			]
+		},
+		"variants": { "layout": "four-columns", "tone": "muted" }
+	},
+	"round": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": { "assetId": "@media:person-1", "alt": "Portrait of Hannah Wells" },
+					"name": "Hannah Wells",
+					"role": "Founder & lead designer",
+					"bio": "",
+					"link": { "type": "url", "target": "https://example.com/hannah-wells" }
+				},
+				{
+					"id": "item-2",
+					"portrait": { "assetId": "@media:person-2", "alt": "Portrait of Marcus Lee" },
+					"name": "Marcus Lee",
+					"role": "Project manager",
+					"bio": "",
+					"link": { "type": "url", "target": "https://example.com/marcus-lee" }
+				},
+				{
+					"id": "item-3",
+					"portrait": { "assetId": "@media:person-3", "alt": "Portrait of Sofia Alvarez" },
+					"name": "Sofia Alvarez",
+					"role": "Interior designer",
+					"bio": "",
+					"link": { "type": "url", "target": "https://example.com/sofia-alvarez" }
+				}
+			],
+			"portraitShape": "round"
+		}
+	},
+	"narrow-directory": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": { "assetId": "@media:person-1", "alt": "Portrait of Hannah Wells" },
+					"name": "Hannah Wells",
+					"role": "Founder & lead designer",
+					"bio": "Leads the first visit and reviews every drawing with you.",
+					"link": { "type": "url", "target": "https://example.com/hannah-wells" }
+				},
+				{
+					"id": "item-2",
+					"portrait": { "assetId": "@media:person-2", "alt": "Portrait of Marcus Lee" },
+					"name": "Marcus Lee",
+					"role": "Project manager",
+					"bio": "Keeps every schedule, budget and contractor on track.",
+					"link": { "type": "url", "target": "https://example.com/marcus-lee" }
+				},
+				{
+					"id": "item-3",
+					"portrait": { "assetId": "@media:person-3", "alt": "Portrait of Sofia Alvarez" },
+					"name": "Sofia Alvarez",
+					"role": "Interior designer",
+					"bio": "Specializes in materials, color and lighting.",
+					"link": { "type": "url", "target": "https://example.com/sofia-alvarez" }
+				}
+			]
+		},
+		"variants": { "layout": "directory" },
+		"overrides": { "container": { "base": { "maxWidth": "24rem" } } }
+	},
+	"portrait-override": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": { "assetId": "@media:person-1", "alt": "Portrait of Hannah Wells" },
+					"name": "Hannah Wells",
+					"role": "Founder & lead designer",
+					"bio": "Leads the first visit and reviews every drawing with you.",
+					"link": { "type": "url", "target": "https://example.com/hannah-wells" }
+				},
+				{
+					"id": "item-2",
+					"portrait": { "assetId": "@media:person-2", "alt": "Portrait of Marcus Lee" },
+					"name": "Marcus Lee",
+					"role": "Project manager",
+					"bio": "Keeps every schedule, budget and contractor on track.",
+					"link": { "type": "url", "target": "https://example.com/marcus-lee" }
+				},
+				{
+					"id": "item-3",
+					"portrait": { "assetId": "@media:person-3", "alt": "Portrait of Sofia Alvarez" },
+					"name": "Sofia Alvarez",
+					"role": "Interior designer",
+					"bio": "Specializes in materials, color and lighting.",
+					"link": { "type": "url", "target": "https://example.com/sofia-alvarez" }
+				}
+			]
+		},
+		"overrides": {
+			"root": { "base": { "paddingBlock": "4rem", "minHeight": "34rem" } },
+			"container": { "base": { "maxWidth": "62rem", "gap": "1.75rem" } },
+			"intro": { "base": { "maxWidth": "40rem", "gap": "1.75rem" } },
+			"heading": { "base": { "maxWidth": "36rem" } },
+			"lead": { "base": { "maxWidth": "26rem" } },
+			"grid": { "base": { "gap": "1.75rem" } },
+			"card": { "base": { "paddingBlock": "1.25rem", "paddingInline": "1.25rem", "gap": "1.75rem" } },
+			"portrait": { "base": { "aspectRatio": "4/3", "width": "22rem" } }
+		}
 	}
 }

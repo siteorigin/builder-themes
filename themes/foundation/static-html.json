@@ -66,8 +66,8 @@
 	},
 	"team.grid": {
 		"check": "static",
-		"shipped": "9e1dde313102104d392e7182ef3ce9f59b649494362f838e9aa5ebbf032769a4",
-		"unmarked": "c66678aa39720256c633ce419383413c3561bec8538682864edd8532da720497"
+		"shipped": "813cdfeb0b6393db28e987e7a98531f99910e8a8d6d5cb8ac6ff4bcc8dc09bf4",
+		"unmarked": "784d5a19d210d1ee74c00a6010119d34c2c3af8e590c699b2f1fc14e386243e8"
 	},
 	"cta.banner": {
 		"check": "static",

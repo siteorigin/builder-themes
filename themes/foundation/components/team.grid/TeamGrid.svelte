@@ -1,7 +1,8 @@
 <script>
 	/**
-	 * Team: the people a client will work with, each a tall portrait over a name (a link to their profile when they have one), a
-	 * role and a line about them, one to three across.
+	 * Profiles with tall portraits, or a ruled staff directory. With one person,
+	 * or a mix of people with and without portraits, the balanced layout pairs
+	 * each picture with its own words instead of reserving space for missing ones.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -11,9 +12,12 @@
 		eyebrow = 'The team',
 		heading = 'The people you will work with',
 		headingLevel = 'h2',
-		lead = 'A small, experienced team who care about getting the details right.',
+		lead = 'From the first measurements to the last delivery, here’s who to call at each stage.',
 		people = [],
+		portraitShape = 'portrait',
 		variant_tone = 'default',
+		variant_layout = 'default',
+		so_editing = false,
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -25,12 +29,10 @@
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	/** Each person's name sits one level below the section's heading (Heading 6 at most), so the page's outline skips none. */
-	/** Three people, whom two columns would leave one alone on a row; on tablets they share one row. */
-	const trio = $derived(Array.isArray(people) && people.length === 3);
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 </script>
 
-<section class={['team', 'so-section', `team--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['team', 'so-section', so_editing && 'team--editing', `team--tone-${variant_tone}`, `team--layout-${variant_layout}`, `team--shape-${portraitShape}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['team__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['team__intro', so_o?.intro]}>
@@ -42,26 +44,34 @@
 			</div>
 		{/if}
 		{#if has(people)}
-			<ul class={['team__grid', trio && 'team__grid--trio', so_o?.grid]}>
-				{#each people as person (person.id)}
-					<li class={['team__member', so_o?.card, so_oi?.[person.id]?.card]}>
-						{#if has(person.portrait)}
-							<SoImage
-								image={person.portrait}
-								sizes={trio ? '(min-width: 1024px) 400px, (min-width: 768px) 33vw, 100vw' : '(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw'}
-								class={['team__portrait', so_o?.portrait, so_oi?.[person.id]?.portrait]}
-							/>
-						{/if}
-						<svelte:element this={itemHeading} class={['team__name', so_o?.name, so_oi?.[person.id]?.name]}>
-							{#if has(person.link)}
-								<SoLink data-so-text={so_text?.('people.name', person.id)} link={person.link} appearance="plain" class="team__link">{person.name}</SoLink>
-							{:else}
-								<span data-so-text={so_text?.('people.name', person.id)}>{person.name}</span>
+			<ul class={['team__grid', so_o?.grid]}>
+				{#each people as item (item.id)}
+					{#if has(item.name) || has(item.portrait) || has(item.role) || has(item.bio)}
+						<li data-portrait={has(item.portrait) || undefined} class={['team__member', so_o?.card, so_oi?.[item.id]?.card]}>
+							{#if has(item.portrait)}
+								<SoImage
+									image={item.portrait}
+									sizes="auto, (max-width: 479px) 112px, (min-width: 1024px) 400px, 50vw"
+									class={['team__portrait', so_o?.portrait, so_oi?.[item.id]?.portrait]}
+								/>
 							{/if}
-						</svelte:element>
-						{#if has(person.role)}<p data-so-text={so_text?.('people.role', person.id)} class="team__role">{person.role}</p>{/if}
-						{#if has(person.bio)}<p data-so-text={so_text?.('people.bio', person.id)} class="team__bio">{person.bio}</p>{/if}
-					</li>
+							{#if has(item.name) || has(item.role)}
+								<div class="team__identity">
+									{#if has(item.name)}
+										<svelte:element this={itemHeading} class={['team__name', so_o?.name, so_oi?.[item.id]?.name]}>
+											{#if has(item.link)}
+												<SoLink data-so-text={so_text?.('people.name', item.id)} link={item.link} appearance="plain" class="team__link">{item.name}</SoLink>
+											{:else}
+												<span data-so-text={so_text?.('people.name', item.id)}>{item.name}</span>
+											{/if}
+										</svelte:element>
+									{/if}
+									{#if has(item.role)}<p data-so-text={so_text?.('people.role', item.id)} class={['team__role', so_o?.role, so_oi?.[item.id]?.role]}>{item.role}</p>{/if}
+								</div>
+							{/if}
+							{#if has(item.bio)}<p data-so-text={so_text?.('people.bio', item.id)} class={['team__bio', so_o?.bio, so_oi?.[item.id]?.bio]}>{item.bio}</p>{/if}
+						</li>
+					{/if}
 				{/each}
 			</ul>
 		{/if}
@@ -85,7 +95,12 @@
 		color: var(--so-color-on-inverse);
 	}
 
+	.team:where(:not(.team--editing):not(:has(.team__intro, .team__member))),
+	.team__grid:where(:not(:has(.team__member))) {
+		display: none;
+	}
 	.team__inner {
+		container: staff / inline-size;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-2xl);
@@ -140,30 +155,29 @@
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-xl);
 	}
-	.team__member {
+	.team__member,
+	.team__identity {
 		display: flex;
 		flex-direction: column;
+		min-width: 0;
 		gap: var(--so-space-xs);
 	}
 	:where(.team__member) :global(.team__portrait) {
+		width: 100%;
+		max-width: 100%;
 		aspect-ratio: 4 / 5;
 		margin-block-end: var(--so-space-sm);
 		object-fit: cover;
 		border-radius: var(--so-radius-picture, var(--so-radius-lg));
 	}
-	/* On a phone each person is a row, the portrait beside the words, rather than a screen each. */
-	@media (max-width: 479.98px) {
-		.team__member:where(:has(:global(.team__portrait))) {
-			display: grid;
-			grid-template-columns: 7rem minmax(0, 1fr);
-			grid-template-rows: auto auto 1fr;
-			column-gap: var(--so-space-md);
-		}
-		:where(.team__member) :global(.team__portrait) {
-			grid-row: 1 / span 3;
-			align-self: start;
-			margin-block-end: 0;
-		}
+	:where(.team--shape-square, .team--shape-round) :global(.team__portrait) {
+		aspect-ratio: 1;
+	}
+	:where(.team--shape-round) :global(.team__portrait) {
+		border-radius: var(--so-radius-pill);
+	}
+	:where(.team--shape-original) :global(.team__portrait) {
+		aspect-ratio: auto;
 	}
 	.team__name {
 		font-family: var(--so-text-h3-family);
@@ -190,7 +204,8 @@
 		}
 	}
 	.team__role {
-		font-size: calc(var(--so-text-body-size) * 0.95);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
 		font-weight: var(--so-text-eyebrow-weight);
 		color: var(--so-color-brand);
 	}
@@ -211,8 +226,8 @@
 		opacity: 0.78;
 	}
 
-	/* At phone width a linked name is a fingertip wide and tall however short it is (WCAG 2.5.5's 44 px). */
-	@media (max-width: 767.98px) {
+	/* On phones and touchscreens a linked name is a fingertip wide and tall however short it is (WCAG 2.5.5's 44 px). */
+	@media (max-width: 767.98px), (pointer: coarse) {
 		:where(.team__name) :global(a.team__link) {
 			display: inline-block;
 			min-width: 44px;
@@ -221,21 +236,97 @@
 		}
 	}
 
-	@media (min-width: 768px) and (max-width: 1023.98px) {
+	/* At the widths between a phone and a wide page, portraits pair up. A
+	   group of three stays together once each member has room. */
+	@container staff (width >= 33rem) {
 		.team__grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
-		.team__grid:where(.team__grid--trio) {
+	}
+	@container staff (width >= 42rem) {
+		:where(.team--layout-default) .team__grid:where(:has(> :nth-child(3):last-child)) {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
 	}
-
-	@media (min-width: 1024px) {
+	@container staff (width >= 56rem) {
 		.team__lead {
 			margin-block-start: var(--so-space-md);
 		}
-		.team__grid {
+		:where(.team--layout-default) .team__grid:where(:has(> :nth-child(5))) {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		:where(.team--layout-four-columns) .team__grid {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+	}
+
+	/* A directory of names, roles and notes. Each rule starts at the same
+	   margin, even if one profile has no picture. */
+	:where(.team--layout-directory) .team__grid,
+	:where(.team--layout-default) .team__grid:where(:has(.team__member:not([data-portrait])):has(:global(.team__portrait))) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	:where(.team--layout-directory) .team__member,
+	:where(.team--layout-default .team__grid:has(.team__member:not([data-portrait])):has(:global(.team__portrait))) .team__member {
+		padding-block-start: var(--so-space-md);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+	}
+	@container staff (width >= 33rem) {
+		:where(.team--layout-directory) .team__member,
+		:where(.team--layout-default .team__grid:has(.team__member:not([data-portrait])):has(:global(.team__portrait))) .team__member {
+			display: grid;
+			grid-template-columns: minmax(0, 6rem) minmax(0, 1fr) minmax(0, 1.3fr);
+			align-items: center;
+			column-gap: var(--so-space-xl);
+		}
+		:where(.team__member:not([data-portrait])) > .team__identity {
+			grid-column: 1 / 3;
+		}
+		:where(.team__member) :global(.team__portrait) {
+			align-self: start;
+		}
+		:where(.team--layout-directory, .team--layout-default .team__grid:has(.team__member:not([data-portrait]))) :global(.team__portrait) {
+			margin-block-end: 0;
+		}
+		:where(.team--layout-default) .team__member:where(:only-child) {
+			grid-column: 1 / -1;
+			max-width: var(--so-container-reading);
+		}
+		:where(.team--layout-default) .team__member:where(:only-child:has(:global(.team__portrait))) {
+			display: grid;
+			grid-template-columns: min(38%, 18rem) minmax(0, 1fr);
+			grid-template-rows: auto 1fr;
+			column-gap: var(--so-space-xl);
+		}
+		:where(.team--layout-default .team__member:only-child) :global(.team__portrait) {
+			grid-row: span 2;
+			margin-block-end: 0;
+		}
+	}
+	/* The portrait takes at most a third of the phone line. At high zoom the
+	   biography starts below the picture and gets the full width. */
+	@container staff (width < 33rem) {
+		.team__member:where(:has(:global(.team__portrait))) {
+			display: grid;
+			grid-template-columns: min(34%, 7rem) minmax(0, 1fr);
+			grid-template-rows: auto 1fr;
+			column-gap: var(--so-space-md);
+		}
+		:where(.team__member) :global(.team__portrait) {
+			grid-row: 1 / span 2;
+			align-self: start;
+			margin-block-end: 0;
+		}
+	}
+	@container staff (width < 21rem) {
+		:where(.team__member) :global(.team__portrait) {
+			grid-row: 1;
+		}
+		:where(.team__member[data-portrait]) .team__identity {
+			align-self: center;
+		}
+		.team__bio {
+			grid-column: 1 / -1;
 		}
 	}
 </style>
