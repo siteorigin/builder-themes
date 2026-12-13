@@ -302,17 +302,16 @@ export const THERAPIST_KIT: SiteKit = siteKit(
           },
           { variant: { tone: 'muted', layout: 'media-end' } }
         ),
-        b.place('cta.banner', {
-          eyebrow: '',
-          heading: 'You can ask me anything',
-          lead: 'Including whether I am the right person for you.',
-          primaryLabel: 'Would you like to say hello?',
-          primaryLink: pageLink('contact'),
-          facts: [],
-          altNote: 'You can also ring',
-          altLabel: `Call ${PHONE_TEXT}`,
-          altLink: PHONE_LINK
-        }, { variant: { tone: 'default', layout: 'quiet' } })
+        // What the first session is like when the words do not come, from the person who will be in the room.
+        b.place('content.letter', {
+          heading: 'What if you get here and don’t know what to say?',
+          opening: 'I will ask what brought you here, and what you hope might be different.\n\nPerhaps all you know is that something isn’t right.',
+          turn: 'We can begin there.',
+          closing: `You don’t have to tell me your whole story in the first ${SESSION_LENGTH}.`,
+          signature: PRACTITIONER.split(' ')[0],
+          actionLabel: `Ask about a free ${CALL_LENGTH} call`,
+          actionLink: pageLink('contact')
+        })
       ]),
 
       kitPage(

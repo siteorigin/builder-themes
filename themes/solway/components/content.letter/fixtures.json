@@ -1,0 +1,38 @@
+{
+	"whole": {
+		"props": {
+			"opening": "I’ll ask what brought you here, and what you hope might be different.\n\nPerhaps all you know is that something isn’t right.",
+			"closing": "You don’t have to tell me your whole story the first time.",
+			"signature": "Eleanor",
+			"actionLabel": "Ask for a first call",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com"
+			}
+		}
+	},
+	"long": {
+		"props": {
+			"heading": "A longer question that somebody might be too shy to ask before they come",
+			"opening": "A longer first paragraph, which says how the conversation starts and what nobody needs to bring or prepare beforehand.\n\nAnd a second one after it, about as long again as the first.",
+			"turn": "A longer line that matters more than the others do.",
+			"closing": "A last paragraph.",
+			"signature": "Dr Alexandrina Featherstonehaugh"
+		}
+	},
+	"every-size": {
+		"overrides": {
+			"root": {
+				"base": {
+					"paddingBlock": "7rem"
+				}
+			},
+			"page": {
+				"base": {
+					"maxWidth": "44rem",
+					"gap": "2rem"
+				}
+			}
+		}
+	}
+}

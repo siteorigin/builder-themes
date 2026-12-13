@@ -1,0 +1,172 @@
+{
+	"componentId": "content.rest",
+	"contractVersion": 1,
+	"name": "A line that lies down",
+	"description": "One drawn line crosses the page, rising and falling, then lies flat for a long stretch with a sentence resting on it, and rises again. Use to say that stopping is part of it: a yoga or Pilates class, a meditation course, a retreat or a choir.",
+	"category": "content",
+	"tags": [
+		"rest",
+		"pause",
+		"yoga",
+		"reassurance",
+		"calm",
+		"line"
+	],
+	"icon": "activity",
+	"properties": {
+		"heading": {
+			"type": "string",
+			"label": "Sentence",
+			"default": "Tired? Lie down.",
+			"description": "Short, so it rests on the flat of the line.",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"text": {
+			"type": "string",
+			"label": "Text under the line",
+			"default": "",
+			"multiline": true
+		}
+	},
+	"copyFields": [
+		"heading",
+		"text"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "text",
+					"tag": "p",
+					"text": {
+						"$prop": "text"
+					},
+					"when": {
+						"$prop": "text"
+					}
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Sentence",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"line": {
+			"nodeId": "line",
+			"label": "Line",
+			"styleControls": [
+				"color"
+			]
+		},
+		"text": {
+			"nodeId": "text",
+			"label": "Text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Page background"
+				},
+				"opening": {
+					"label": "Opening colour"
+				},
+				"muted": {
+					"label": "Soft background"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "A meditation course",
+			"props": {
+				"heading": "Falling asleep is fine.",
+				"text": "We will wake you for the tea."
+			}
+		}
+	],
+	"fullListingOnly": true
+}

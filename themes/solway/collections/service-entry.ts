@@ -124,7 +124,8 @@ const serviceEntry = (look: Look) => collectionLayout(
         }
         case 'centred': {
           // What nobody has to worry about, in the class's own words, before anything practical.
-          const ease = b.text('reassurance', 'p', entry('field.reassurance'), { name: 'Reassurance', when: entry('field.reassurance'), styles: { base: { textStyle: tok('text.display'), color: tok('color.brand'), textAlign: 'center', maxWidth: '22ch', marginInline: 'auto', customCss: 'text-wrap: balance' } } });
+          // It rests on the flat of a line that goes on either side of it, as the class does.
+          const ease = b.el('ease', 'div', { name: 'Reassurance', when: entry('field.reassurance') }, [b.place('content.rest', { heading: entry('field.reassurance') }, { id: 'rest', name: 'The line that rests' })]);
           const middle = b.el('middle', 'div', { name: 'Facts and next step', styles: { base: { layout: 'stack', align: 'center', gap: tok('space.xl'), textAlign: 'center', ...WIDTH, maxWidth: '56rem' } } }, [
             list([...practitioner(), plainFact(b, 'duration', 'How long', 'field.duration'), plainFact(b, 'format', 'Format', 'field.format'), plainFact(b, 'where', 'Where', 'field.location'), ...level(), feeFact()], {
               base: { width: 'fill', customCss: grid('repeat(3, minmax(0, 1fr))') },
@@ -133,7 +134,7 @@ const serviceEntry = (look: Look) => collectionLayout(
             suits(),
             b.el('steps', 'div', { name: 'Next steps', styles: { base: { layout: 'row', wrap: true, align: 'center', justify: 'center', gap: tok('space.lg') } } }, [action('center'), ...feeLink()])
           ]);
-          return [content([b.el('stack', 'div', { name: 'Facts and explanation', styles: { base: { layout: 'stack', gap: tok('space.2xl') } } }, [ease, middle, main([body, close()], { ...READING, marginInline: 'auto', paddingBlockStart: tok('space.2xl'), borderBlockStart: tok('border.default') })])])];
+          return [ease, content([b.el('stack', 'div', { name: 'Facts and explanation', styles: { base: { layout: 'stack', gap: tok('space.2xl') } } }, [middle, main([body, close()], { ...READING, marginInline: 'auto', paddingBlockStart: tok('space.2xl'), borderBlockStart: tok('border.default') })])])];
         }
         case 'band': {
           // The week as a set is written down in a training book: how many times, and how long each one is.

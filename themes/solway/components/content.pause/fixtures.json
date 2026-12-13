@@ -1,0 +1,30 @@
+{
+	"whole": {
+		"props": {
+			"text": "You can ask a question. You can take your time."
+		}
+	},
+	"long": {
+		"props": {
+			"lead": "A longer line about what is happening at this moment in the visit.",
+			"count": "One. Two. Three. Four. Five.",
+			"cue": "You put your hand up, or shake your head, or say so.",
+			"heading": "Everybody stops, and nobody minds.",
+			"text": "A longer line about what happens next, which runs over a few lines on a phone."
+		}
+	},
+	"every-size": {
+		"overrides": {
+			"root": {
+				"base": {
+					"paddingBlock": "7rem"
+				}
+			},
+			"container": {
+				"base": {
+					"rowGap": "2rem"
+				}
+			}
+		}
+	}
+}

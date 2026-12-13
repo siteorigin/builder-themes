@@ -568,6 +568,16 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
             },
             { variant: { layout: 'profile' } }
           ),
+          // The Home's line carried on: each answer is larger than the last, and the largest is the reader's own.
+          b.place('content.growing', {
+            heading: 'Strong enough for what?',
+            answers: [
+              { id: 'answer-1', text: 'Getting up off the floor.' },
+              { id: 'answer-2', text: 'Three flights, with the shopping.' },
+              { id: 'answer-3', text: 'Something heavy.' },
+              { id: 'answer-4', text: 'Whatever you say.' }
+            ]
+          }),
           b.place(
             'content.text',
             {
@@ -600,7 +610,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
           ),
           b.place('cta.banner', {
             eyebrow: '',
-            heading: 'What would you like to get stronger for?',
+            heading: 'Which one is yours?',
             lead: 'It is the first thing I will ask. Any answer is a good one.',
             primaryLabel: 'Ask for a 20-minute call',
             primaryLink: pageLink('contact'),

@@ -1,0 +1,306 @@
+{
+	"componentId": "content.letter",
+	"contractVersion": 1,
+	"name": "A short letter",
+	"description": "A few lines from one person to someone they have not met, set as a letter: a question as its heading, plain paragraphs, one sentence that matters more, and a name. Use for a counsellor, a teacher, a celebrant or anyone people are shy of writing to.",
+	"category": "content",
+	"tags": [
+		"letter",
+		"about",
+		"reassurance",
+		"first session",
+		"personal",
+		"signature"
+	],
+	"icon": "mail",
+	"properties": {
+		"heading": {
+			"type": "string",
+			"label": "The question",
+			"default": "What if you don’t know what to say?",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"opening": {
+			"type": "string",
+			"label": "First paragraphs",
+			"default": "Say how the conversation starts.",
+			"description": "Leave a blank line between paragraphs.",
+			"multiline": true,
+			"sampleDefault": true
+		},
+		"turn": {
+			"type": "string",
+			"label": "The line that matters",
+			"default": "We can begin there.",
+			"sampleDefault": true
+		},
+		"closing": {
+			"type": "string",
+			"label": "Last paragraph",
+			"default": "",
+			"multiline": true
+		},
+		"signature": {
+			"type": "string",
+			"label": "Name",
+			"default": "Your name",
+			"sampleDefault": true
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Link label",
+			"default": "",
+			"group": "Actions"
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		}
+	},
+	"copyFields": [
+		"heading",
+		"opening",
+		"turn",
+		"closing",
+		"signature",
+		"actionLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "opening",
+					"tag": "p",
+					"text": {
+						"$prop": "opening"
+					},
+					"when": {
+						"$prop": "opening"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "turn",
+					"tag": "p",
+					"text": {
+						"$prop": "turn"
+					},
+					"when": {
+						"$prop": "turn"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "closing",
+					"tag": "p",
+					"text": {
+						"$prop": "closing"
+					},
+					"when": {
+						"$prop": "closing"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "signature",
+					"tag": "p",
+					"text": {
+						"$prop": "signature"
+					},
+					"when": {
+						"$prop": "signature"
+					}
+				},
+				{
+					"kind": "link",
+					"id": "action",
+					"link": {
+						"$prop": "actionLink"
+					},
+					"label": {
+						"$prop": "actionLabel"
+					},
+					"appearance": "text",
+					"when": {
+						"$prop": "actionLabel"
+					}
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"page": {
+			"nodeId": "page",
+			"label": "Letter",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Question",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"opening": {
+			"nodeId": "opening",
+			"label": "First paragraphs",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"turn": {
+			"nodeId": "turn",
+			"label": "The line that matters",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"closing": {
+			"nodeId": "closing",
+			"label": "Last paragraph",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"signature": {
+			"nodeId": "signature",
+			"label": "Name",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Link",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Page background"
+				},
+				"opening": {
+					"label": "Opening colour"
+				},
+				"muted": {
+					"label": "Soft background"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "A piano teacher",
+			"props": {
+				"heading": "What if you have never touched one?",
+				"opening": "Then we start with one finger and a tune you already know.",
+				"turn": "Nobody is listening at the door.",
+				"signature": "Ines"
+			}
+		}
+	],
+	"fullListingOnly": true
+}

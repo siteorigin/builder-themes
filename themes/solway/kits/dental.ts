@@ -580,6 +580,14 @@ export const DENTAL_KIT: SiteKit = siteKit(
           textLabel: 'For you',
           steps: ALOUD
         }, { variant: { layout: 'aloud' } }),
+        // What raising a hand does, shown: the count breaks off, and the rest of its line stays empty.
+        b.place('content.pause', {
+          lead: 'The dentist starts counting your teeth.',
+          count: 'One. Two. Three.',
+          cue: 'You raise a hand.',
+          heading: 'The counting stops.',
+          text: 'You can ask a question. You can take your time. Nobody minds.'
+        }),
         b.place(
           'content.media',
           {

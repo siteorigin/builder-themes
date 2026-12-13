@@ -127,7 +127,7 @@ export const CLASS_LIST: StudioClass[] = [
     format: 'Mat',
     level: 'Beginner',
     duration: '60 minutes',
-    reassurance: 'There is no need to join in with everything.',
+    reassurance: 'Tired? Lie down.',
     suits: 'People who have never tried yoga, or who would like to go back to the basics.',
     excerpt: 'An introduction to yoga on the mat: a few shapes taught slowly, with breathing, options and time to ask questions.',
     room: 'Main studio',
