@@ -133,7 +133,7 @@
 		const index = groups.reduce((n, { item, children }) => n + item.label.trim().length + (children.length ? 6 : 3), 0);
 		const contacts = (phoneShown ? phoneText.length + 3 : 0) + (ctaShown ? ctaLabel.length + 5 : 0);
 		const brand = (nameShown ? name.length : 0) + (logo?.src ? 15 : 0);
-		return index + contacts + brand > 120 || (arrangement === 'centered' && index > 48);
+		return index + contacts + brand > 120 || (arrangement === 'centered' && index > 56);
 	});
 
 	function closeMenu() {
