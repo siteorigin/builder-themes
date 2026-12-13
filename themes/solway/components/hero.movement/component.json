@@ -70,7 +70,7 @@
 		"title": {
 			"type": "string",
 			"label": "Who you are",
-			"default": "Say who you are and where",
+			"default": "Physiotherapy in Brookfield",
 			"description": "What the business is and where, in a line.",
 			"sampleDefault": true
 		},

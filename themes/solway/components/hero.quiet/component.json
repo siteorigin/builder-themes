@@ -58,7 +58,7 @@
 		"title": {
 			"type": "string",
 			"label": "Title",
-			"default": "Say who you are, or what this page is for",
+			"default": "One-to-one counselling for adults",
 			"sampleDefault": true
 		},
 		"lead": {

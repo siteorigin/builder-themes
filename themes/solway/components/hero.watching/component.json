@@ -63,7 +63,7 @@
 		"title": {
 			"type": "string",
 			"label": "What this is",
-			"default": "Say how long a first visit is and what it costs",
+			"default": "Your first physiotherapy appointment",
 			"sampleDefault": true
 		},
 		"lead": {

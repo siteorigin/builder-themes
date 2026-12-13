@@ -10,13 +10,14 @@
 	let {
 		heading = 'Mostly, I listen.',
 		headingLevel = 'h1',
-		title = 'Say who you are, or what this page is for',
+		title = 'One-to-one counselling for adults',
 		lead = '',
 		primaryLabel = '',
 		primaryLink = null,
 		variant_face = 'listening',
 		variant_tone = 'opening',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -24,9 +25,12 @@
 		class: className = ''
 	} = $props();
 
-	const long = $derived((heading ?? '').length > 32);
+	const long = $derived((heading ?? '').length > 32 || heading?.split(/\s+/).some((word) => word.length > 10));
+
+	const acts = $derived(has(primaryLabel) && has(primaryLink));
 </script>
 
+{#if has(heading) || has(title) || has(lead) || acts || so_editing}
 <section class={['quiet', 'so-section', `quiet--face-${variant_face}`, `quiet--tone-${variant_tone}`, long && 'quiet--long', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['quiet__inner', 'so-container', so_o?.container]}>
 		{#if has(heading)}<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['quiet__heading', so_o?.heading]}>{heading}</svelte:element>{/if}
@@ -45,22 +49,28 @@
 				<path d="M-3000 508H142V3000H-3000Z" />
 			</svg>
 		{/if}
-		<div class="quiet__foot">
-			<div class={['quiet__who', so_o?.who]}>
-				{#if has(title)}<p data-so-text={so_text?.('title')} class={['quiet__title', so_o?.title]}>{title}</p>{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['quiet__lead', so_o?.lead]}>{lead}</p>{/if}
+		{#if has(title) || has(lead) || acts}
+			<div class="quiet__foot">
+				{#if has(title) || has(lead)}
+					<div class={['quiet__who', so_o?.who]}>
+						{#if has(title)}<p data-so-text={so_text?.('title')} class={['quiet__title', so_o?.title]}>{title}</p>{/if}
+						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['quiet__lead', so_o?.lead]}>{lead}</p>{/if}
+					</div>
+				{/if}
+				{#if acts}<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={so_o?.action}>{primaryLabel}</SoLink>{/if}
 			</div>
-			{#if has(primaryLabel) && has(primaryLink)}<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={so_o?.action}>{primaryLabel}</SoLink>{/if}
-		</div>
+		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
-	/* The faces keep their sides in a right-to-left page, so the listener always looks into it. */
+	/* Mirror the drawing when the grid changes direction. Its back must extend off the page, away from the words. */
 	.quiet {
 		--quiet-figure: var(--so-color-brand);
 		--quiet-on-figure: var(--so-color-on-brand);
 		container-type: inline-size;
+		align-content: center;
 		background: var(--so-color-opening, color-mix(in srgb, var(--so-color-brand) 16%, var(--so-color-surface-alt)));
 		color: var(--so-color-on-opening, var(--so-color-text));
 		overflow: clip;
@@ -109,6 +119,9 @@
 		overflow: visible;
 		color: var(--quiet-figure);
 	}
+	.quiet__face:where(:dir(rtl)) {
+		scale: -1 1;
+	}
 	.quiet__face:where(.quiet--face-speaking *) {
 		margin-inline: calc(-1 * var(--so-container-gutter)) var(--so-space-sm);
 	}
@@ -124,6 +137,7 @@
 		gap: var(--so-space-2xs);
 	}
 	.quiet__title {
+		max-inline-size: 27em;
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
@@ -132,7 +146,7 @@
 		text-wrap: balance;
 	}
 	.quiet__lead {
-		max-width: 30em;
+		max-width: 27em;
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
 	}
@@ -170,6 +184,9 @@
 			padding-block: var(--so-space-2xl) var(--so-space-lg);
 			font-size: clamp(var(--so-text-h1-size), 7cqi, calc(var(--so-text-display-size) * 1.6));
 		}
+		.quiet__heading:where(:not(:has(~ .quiet__foot))) {
+			align-self: center;
+		}
 		.quiet__heading:where(.quiet--long *) {
 			font-size: clamp(var(--so-text-h2-size), 4.6cqi, var(--so-text-display-size));
 		}
@@ -177,11 +194,19 @@
 			height: min(42cqi, 38rem);
 			margin-block-start: var(--so-space-xl);
 		}
-		.quiet__face:where(.quiet--face-speaking *) {
+		.quiet__face:where(:dir(rtl)) {
+		scale: -1 1;
+	}
+	.quiet__face:where(.quiet--face-speaking *) {
 			margin-inline-end: 0;
 		}
 		.quiet__foot {
 			padding-block-end: var(--so-space-2xl);
+		}
+		.quiet__foot:where(.quiet__inner:not(:has(.quiet__heading)) *) {
+			grid-row: 1 / -1;
+			align-self: center;
+			padding-block: var(--so-space-lg);
 		}
 	}
 </style>
