@@ -2,7 +2,7 @@
 	"componentId": "block.download",
 	"contractVersion": 1,
 	"name": "Downloads",
-	"description": "Files to download, such as a menu, a price list or a form, each a row with the file’s format, name and size and an optional line on what is in it. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "A list of files with names, notes, formats and sizes. Choose ruled rows in a column or a grid for a drawing register, press kit or set of guides.",
 	"category": "content",
 	"tags": [
 		"download",
@@ -64,19 +64,22 @@
 					"label": "Name",
 					"default": "File name",
 					"required": true,
-					"sampleDefault": true
+					"sampleDefault": true,
+					"description": "An empty name hides the file on the published page."
 				},
 				"format": {
 					"type": "string",
 					"label": "Format",
 					"default": "PDF",
-					"description": "The file’s format, such as PDF, DOCX or ZIP."
+					"description": "The file’s format, such as PDF, DOCX or ZIP.",
+					"maxLength": 32
 				},
 				"size": {
 					"type": "string",
 					"label": "Size",
 					"default": "",
-					"description": "As it should read, such as 240 KB or 2.4 MB."
+					"description": "Include the unit, as in “240 KB” or “2.4 MB”.",
+					"maxLength": 32
 				},
 				"description": {
 					"type": "string",
@@ -91,7 +94,7 @@
 						"type": "none",
 						"target": ""
 					},
-					"description": "Choose a document from the library, so it downloads under its own file name."
+					"description": "Choose a document from the library to download or link to a file online. Without a file the row is plain text."
 				}
 			},
 			"default": [
@@ -100,7 +103,7 @@
 					"title": "Project questionnaire",
 					"format": "PDF",
 					"size": "180 KB",
-					"description": "Questions on the place, the brief and the timing, to fill in before we meet.",
+					"description": "Send the completed brief and a plan of the house before we meet.",
 					"file": {
 						"type": "none",
 						"target": ""
@@ -111,7 +114,7 @@
 					"title": "Fees and terms",
 					"format": "PDF",
 					"size": "96 KB",
-					"description": "How fees, deposits and changes are handled.",
+					"description": "Our fees by stage, payment dates and terms for changes to the brief.",
 					"file": {
 						"type": "none",
 						"target": ""
@@ -119,7 +122,7 @@
 				},
 				{
 					"id": "item-3",
-					"title": "Print care guide",
+					"title": "Sample floor plan",
 					"format": "PDF",
 					"size": "2.4 MB",
 					"description": "",
@@ -205,13 +208,19 @@
 																"$item": "format"
 															}
 														}
-													]
+													],
+													"when": {
+														"$item": "format"
+													}
 												},
 												{
 													"kind": "text",
 													"id": "md-size",
 													"tag": "p",
 													"text": {
+														"$item": "size"
+													},
+													"when": {
 														"$item": "size"
 													}
 												},
@@ -221,11 +230,17 @@
 													"tag": "p",
 													"text": {
 														"$item": "description"
+													},
+													"when": {
+														"$item": "description"
 													}
 												}
 											]
 										}
-									]
+									],
+									"when": {
+										"$item": "title"
+									}
 								}
 							]
 						}
@@ -237,7 +252,7 @@
 	"parts": {
 		"root": {
 			"nodeId": "root",
-			"label": "Card",
+			"label": "Downloads",
 			"styleControls": [
 				"background",
 				"color",
@@ -284,21 +299,15 @@
 		},
 		"tile": {
 			"nodeId": "tile",
-			"label": "File tile",
+			"label": "Format",
 			"styleControls": [
+				"textStyle",
+				"color",
 				"background",
 				"border",
-				"radius",
-				"shadow",
-				"translateX",
-				"translateY",
-				"scale",
-				"transition",
-				"transitionDuration",
-				"transitionEasing",
-				"width",
-				"height"
-			]
+				"radius"
+			],
+			"list": "files"
 		},
 		"title": {
 			"nodeId": "title",
@@ -306,12 +315,24 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "files"
+		},
+		"size": {
+			"nodeId": "size",
+			"label": "Size",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "files"
 		},
 		"description": {
 			"nodeId": "description",
 			"label": "File description",
 			"styleControls": [
+				"textStyle",
+				"color",
 				"maxWidth"
 			],
 			"list": "files"
@@ -324,13 +345,26 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Card"
+					"label": "Match the section"
 				},
 				"muted": {
 					"label": "Soft background"
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Ruled list"
+				},
+				"grid": {
+					"label": "Columns"
 				}
 			}
 		}
