@@ -88,5 +88,84 @@
 		"props": {
 			"logos": []
 		}
+	},
+	"sizes-and-spacing": {
+		"overrides": {
+			"root": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.3xl"
+					},
+					"minHeight": "30rem"
+				}
+			},
+			"container": {
+				"base": {
+					"maxWidth": "900px",
+					"gap": {
+						"token": "space.2xl"
+					}
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "14em"
+				}
+			},
+			"row": {
+				"base": {
+					"gap": {
+						"token": "space.xl"
+					}
+				}
+			},
+			"logo": {
+				"base": {
+					"height": "56px",
+					"maxWidth": "160px"
+				}
+			}
+		}
+	},
+	"ticker-sizes-and-spacing": {
+		"variants": {
+			"layout": "ticker"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.3xl"
+					},
+					"minHeight": "30rem"
+				}
+			},
+			"container": {
+				"base": {
+					"maxWidth": "900px",
+					"gap": {
+						"token": "space.2xl"
+					}
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "14em"
+				}
+			},
+			"row": {
+				"base": {
+					"gap": {
+						"token": "space.xl"
+					}
+				}
+			},
+			"logo": {
+				"base": {
+					"height": "56px",
+					"maxWidth": "160px"
+				}
+			}
+		}
 	}
 }

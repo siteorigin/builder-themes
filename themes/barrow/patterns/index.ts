@@ -10,12 +10,12 @@ const muted = { variant: { tone: 'muted' } };
 
 export const BARROW_PATTERNS: Pattern[] = [
   // Openings.
-  pattern({ id: 'campaign-opening', name: 'Campaign opening', description: 'A picture-led opening with one headline and a route into the shop, then the categories.', category: 'hero', tags: ['hero', 'campaign', 'shop', 'categories'] }, (b) => [
-    b.place('hero.split', { primaryLabel: 'Shop now', primaryLink: pageLink('shop'), secondaryLabel: '', image: sampleImage('alder-hero') }, muted),
-    b.place('shop.collection-grid', { heading: 'Shop by category' })
+  pattern({ id: 'campaign-opening', name: 'Campaign opening', description: 'One headline on a campaign picture, joined to a shelf of six priced products.', category: 'hero', tags: ['hero', 'campaign', 'shop', 'shelf', 'products'] }, (b) => [
+    b.place('hero.split', { primaryLabel: 'Shop now', primaryLink: pageLink('shop'), secondaryLabel: '', image: sampleImage('alder-hero') }, { variant: { tone: 'inverse', layout: 'stage' }, overrides: { media: { base: { objectPosition: '50% 11%' } } } }),
+    b.place('shop.product-grid', { heading: '', lead: '', linkLabel: '', source: 'manual', pageSize: 6, showBadge: true }, { variant: { layout: 'shelf' } })
   ]),
   pattern({ id: 'opening-with-new-in', name: 'Opening with new products', description: 'A split opening, then the newest products in a four-column grid.', category: 'hero', tags: ['hero', 'products', 'new in'] }, (b) => [
-    b.place('hero.split', { eyebrow: 'For the home', heading: 'Oak furniture and stoneware for everyday rooms', lead: 'A coffee table, a floor lamp and the pieces that go with them, each listed with its size, finish and care.', primaryLabel: 'Shop now', primaryLink: pageLink('shop'), secondaryLabel: '', image: sampleImage('form-hero') }, { variant: { tone: 'muted', layout: 'media-start' } }),
+    b.place('hero.split', { eyebrow: 'For the home', heading: 'Oak furniture and stoneware for everyday rooms', lead: 'A coffee table, a floor lamp and the pieces that go with them, each listed with its size, finish and care.', primaryLabel: 'Shop now', primaryLink: pageLink('shop'), secondaryLabel: '', image: sampleImage('form-room') }, { variant: { tone: 'muted', layout: 'media-start' } }),
     b.place('shop.product-grid', { heading: 'From the shop', linkLabel: 'Shop all', link: pageLink('shop'), pageSize: 4, fullRows: true })
   ]),
 

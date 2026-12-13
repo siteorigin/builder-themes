@@ -1,0 +1,348 @@
+{
+	"componentId": "content.guide",
+	"contractVersion": 1,
+	"name": "Guide",
+	"description": "One guide, article or story from its title to its last line: a title, a sentence under it, a picture and the text, in a layout made for how it is read. A collection's entries open on it, and it stands on a page of its own.",
+	"category": "content",
+	"tags": [
+		"guide",
+		"article",
+		"story",
+		"how to",
+		"recipe",
+		"instructions",
+		"advice",
+		"journal",
+		"post"
+	],
+	"icon": "file-text",
+	"properties": {
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "A short title for the guide",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Line under the title",
+			"default": "",
+			"multiline": true
+		},
+		"image": {
+			"type": "image",
+			"label": "Image",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"group": "Media"
+		},
+		"body": {
+			"type": "richtext",
+			"label": "Text",
+			"default": [],
+			"codeForm": "blocks",
+			"description": "Headings, paragraphs and lists. Begin a list item with bold words and most layouts set them large: a measurement, a term, an amount."
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"background",
+				"paddingBlock",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"rowGap"
+			],
+			"variables": {
+				"pictureShare": {
+					"css": "--guide-picture",
+					"kind": "number",
+					"label": "Picture width",
+					"description": "How many twelfths of the page the picture takes in Leave room, from tablet up; the text takes the rest.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Narrow"
+						},
+						{
+							"value": 5,
+							"label": "Standard"
+						},
+						{
+							"value": 6,
+							"label": "Half"
+						}
+					]
+				},
+				"textInset": {
+					"css": "--guide-room",
+					"kind": "number",
+					"label": "Room beside the picture",
+					"description": "How far from the picture the text starts in Leave room, from tablet up, as a percentage of the width beside it.",
+					"min": 8,
+					"max": 32,
+					"step": 4,
+					"default": 24,
+					"presets": [
+						{
+							"value": 12,
+							"label": "Close"
+						},
+						{
+							"value": 24,
+							"label": "Standard"
+						},
+						{
+							"value": 32,
+							"label": "Far"
+						}
+					]
+				},
+				"storyInset": {
+					"css": "--guide-story",
+					"kind": "number",
+					"label": "Where the story hangs",
+					"description": "How far across the page the story starts in The place first, from tablet up, as a percentage of its width.",
+					"min": 0,
+					"max": 50,
+					"step": 2,
+					"default": 42,
+					"presets": [
+						{
+							"value": 0,
+							"label": "At the start"
+						},
+						{
+							"value": 24,
+							"label": "A quarter in"
+						},
+						{
+							"value": 42,
+							"label": "Standard"
+						}
+					]
+				}
+			}
+		},
+		"head": {
+			"nodeId": "head",
+			"label": "Title and line",
+			"styleControls": [
+				"paddingBlock",
+				"background"
+			]
+		},
+		"content": {
+			"nodeId": "content",
+			"label": "Text column",
+			"styleControls": [
+				"paddingBlock",
+				"background"
+			],
+			"variables": {
+				"termShare": {
+					"css": "--guide-term",
+					"kind": "number",
+					"label": "Width of the terms",
+					"description": "How much of the row the large words take beside their explanation in Plain language, from tablet up, as a percentage.",
+					"min": 25,
+					"max": 50,
+					"step": 5,
+					"default": 40,
+					"presets": [
+						{
+							"value": 30,
+							"label": "Narrow"
+						},
+						{
+							"value": 40,
+							"label": "Standard"
+						},
+						{
+							"value": 50,
+							"label": "Half"
+						}
+					]
+				},
+				"boldScale": {
+					"css": "--guide-bold",
+					"kind": "number",
+					"label": "Size of the large words",
+					"description": "The size of the bold words set large, or in Across the counter of the whole instruction, as a percentage of the theme’s own.",
+					"min": 70,
+					"max": 130,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 80,
+							"label": "Smaller"
+						},
+						{
+							"value": 100,
+							"label": "Standard"
+						},
+						{
+							"value": 120,
+							"label": "Larger"
+						}
+					]
+				}
+			}
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Line under the title",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"picture": {
+			"nodeId": "picture",
+			"label": "Picture",
+			"styleControls": [
+				"aspectRatio"
+			]
+		},
+		"image": {
+			"nodeId": "image",
+			"label": "Image",
+			"styleControls": [
+				"objectPosition"
+			]
+		},
+		"body": {
+			"nodeId": "body",
+			"label": "Text",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"foot": {
+			"nodeId": "foot",
+			"label": "After the text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"paddingBlock",
+				"background"
+			]
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Picture and text",
+			"part": "container",
+			"variable": "pictureShare",
+			"between": [
+				"picture",
+				"content"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
+	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "plain",
+			"options": {
+				"plain": {
+					"label": "Plain language, terms beside their meaning"
+				},
+				"room": {
+					"label": "Leave room, picture at the edge"
+				},
+				"counter": {
+					"label": "Across the counter, large on dark"
+				},
+				"landscape": {
+					"label": "The place first, wide picture"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "A coffee roaster's brewing guide",
+			"props": {
+				"heading": "Brewing with a French press",
+				"lead": "Four minutes and a coarse grind.",
+				"body": "Warm the press while the kettle boils.\n\n- Add **30 g of coffee**, ground coarse.\n- Pour in **500 g of water** and wait **four minutes**.\n- Press slowly and pour at once."
+			},
+			"variants": {
+				"layout": "counter"
+			}
+		}
+	],
+	"copyFields": [
+		"heading",
+		"lead",
+		"body"
+	],
+	"slots": {
+		"foot": {
+			"label": "After the text",
+			"description": "What follows the last line: who wrote it and when, and links to the guides before and after it."
+		}
+	}
+}

@@ -65,9 +65,10 @@
 			</div>
 		{/if}
 		{#if has(groups)}
-			<div class={['menu__groups', groups.length === 1 && 'menu__groups--single']}>
+			<!-- Columns flow rather than stack from tablet up, so their categories take no gap of the owner's. -->
+			<div class={['menu__groups', groups.length === 1 && 'menu__groups--single', variant_layout !== 'columns' && so_o?.groups]}>
 				{#each groups as group (group.key)}
-					<div class="menu__group">
+					<div class={['menu__group', (variant_layout !== 'columns' || groups.length > 1) && so_o?.group]}>
 						{#if has(group.label)}
 							<svelte:element this={itemHeading} class={['menu__category', so_o?.category]}>{group.label}</svelte:element>
 						{/if}
@@ -165,8 +166,10 @@
 		color: var(--so-color-on-inverse);
 	}
 
-	/* A category over its items on a phone. */
+	/* A category over its items on a phone. The Categories part: its split is how many of twelve columns each category
+	   takes beside its items from tablet up. */
 	.menu__groups {
+		--menu-category-split: 4;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-2xl);
@@ -278,7 +281,7 @@
 		/* Each category in a rail at the start, its items beside it: a price is never a page's width from its name. */
 		:where(.menu--layout-default) .menu__group {
 			display: grid;
-			grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--menu-category-split) / 12) minmax(0, 1fr);
 			gap: var(--so-space-2xl);
 		}
 		:where(.menu--layout-default) .menu__items {

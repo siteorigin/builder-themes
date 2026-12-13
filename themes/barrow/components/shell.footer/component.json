@@ -236,6 +236,15 @@
 			"max": 12,
 			"titleField": "label",
 			"description": "Your profiles, as one-colour icons under the tagline."
+		},
+		"topPicture": {
+			"type": "image",
+			"label": "Picture along the top",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"description": "A long, low picture from edge to edge over the footer, such as a row of what you make. A cut-out with a clear background stands on the campaign colour."
 		}
 	},
 	"copyFields": [
@@ -254,7 +263,24 @@
 			"styleControls": [
 				"paddingBlock",
 				"background",
-				"color"
+				"color",
+				"minHeight"
+			]
+		},
+		"strip": {
+			"nodeId": "strip",
+			"label": "Band along the top",
+			"styleControls": [
+				"paddingBlock",
+				"background"
+			]
+		},
+		"topPicture": {
+			"nodeId": "topPicture",
+			"label": "Picture along the top",
+			"styleControls": [
+				"aspectRatio",
+				"objectPosition"
 			]
 		},
 		"container": {
@@ -271,6 +297,14 @@
 				"gap"
 			]
 		},
+		"identity": {
+			"nodeId": "identity",
+			"label": "Brand block",
+			"styleControls": [
+				"paddingBlock",
+				"rowGap"
+			]
+		},
 		"logo": {
 			"nodeId": "logo",
 			"label": "Logo",
@@ -285,6 +319,22 @@
 			"styleControls": [
 				"textStyle",
 				"color"
+			]
+		},
+		"tagline": {
+			"nodeId": "tagline",
+			"label": "Tagline",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"linkList": {
+			"nodeId": "linkList",
+			"label": "Link list",
+			"styleControls": [
+				"gap"
 			]
 		},
 		"copyright": {
@@ -338,6 +388,9 @@
 				},
 				"light": {
 					"label": "Light"
+				},
+				"campaign": {
+					"label": "Campaign panel"
 				}
 			}
 		},

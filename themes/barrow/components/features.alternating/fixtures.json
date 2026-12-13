@@ -130,5 +130,77 @@
 			"lead": "",
 			"items": []
 		}
+	},
+	"sizes-and-spacing": {
+		"overrides": {
+			"root": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.2xl"
+					},
+					"minHeight": "60rem"
+				}
+			},
+			"container": {
+				"base": {
+					"maxWidth": "1000px",
+					"gap": {
+						"token": "space.2xl"
+					}
+				}
+			},
+			"intro": {
+				"base": {
+					"maxWidth": "500px",
+					"gap": {
+						"token": "space.lg"
+					}
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "10em"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "20em"
+				}
+			},
+			"rows": {
+				"base": {
+					"gap": {
+						"token": "space.2xl"
+					}
+				}
+			},
+			"row": {
+				"base": {
+					"rowGap": {
+						"token": "space.2xl"
+					}
+				}
+			},
+			"rowCopy": {
+				"base": {
+					"maxWidth": "260px"
+				}
+			},
+			"rowTitle": {
+				"base": {
+					"maxWidth": "8em"
+				}
+			},
+			"rowText": {
+				"base": {
+					"maxWidth": "14em"
+				}
+			},
+			"rowImage": {
+				"base": {
+					"aspectRatio": "1/1"
+				}
+			}
+		}
 	}
 }

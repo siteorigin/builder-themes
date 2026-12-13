@@ -38,7 +38,7 @@
 
 <figure class={['so-audio-block', `so-audio-block--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	{#if has(title) || has(artist)}
-		<figcaption class="so-audio-block__caption">
+		<figcaption class={['so-audio-block__caption', so_o?.caption]}>
 			{#if has(title)}<p data-so-text={so_text?.('title')} class={['so-audio-block__title', so_o?.title]}>{title}</p>{/if}
 			{#if has(artist)}<p data-so-text={so_text?.('artist')} class={['so-audio-block__artist', so_o?.artist]}>{artist}</p>{/if}
 		</figcaption>
@@ -47,7 +47,7 @@
 		<audio class={['so-audio-block__player', so_o?.player]} controls preload="metadata" {src} aria-label={has(title) ? title : undefined}></audio>
 	{/if}
 	{#if has(transcript) || download}
-		<div class="so-audio-block__extras">
+		<div class={['so-audio-block__extras', so_o?.extras]}>
 			{#if has(transcript)}
 				<details class="so-audio-block__transcript">
 					<summary class={['so-audio-block__summary', so_o?.transcriptLabel]}><SoIcon name="plus" class="so-audio-block__toggle-icon" /><span data-so-text={so_text?.('transcriptLabel')}>{has(transcriptLabel) ? transcriptLabel : 'Transcript'}</span></summary>

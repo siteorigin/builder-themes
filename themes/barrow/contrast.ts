@@ -40,6 +40,12 @@ export const BARROW_CONTRAST_PAIRS: ContrastPair[] = [
   ...grounds.map(([bg, label]): ContrastPair => ({ id: `focus-${bg.slice(6)}`, use: `Keyboard focus outline on ${label}`, fg: 'color.focus', bg, state: 'rest', group: 'focus', fixable: false, min: 3 })),
   ...grounds.map(([bg, label]): ContrastPair => ({ id: `error-${bg.slice(6)}`, use: `Error messages on ${label}`, fg: 'color.error', bg, state: 'rest', group: 'error', fixable: false })),
   ...grounds.map(([bg, label]): ContrastPair => ({ id: `error-edge-${bg.slice(6)}`, use: `Edges of fields to put right on ${label}`, fg: 'color.error', bg, state: 'rest', group: 'error-edge', fixable: false, min: 3 })),
+  // The campaign panel, a ground of Barrow's own: an opening's words, its eyebrow and the header's links stand on it.
+  { id: 'text-campaign', use: 'Text on campaign panels', fg: 'color.text', bg: 'color.campaign', state: 'rest', group: 'text' },
+  { id: 'brand-text-campaign', use: 'Brand-colored text on campaign panels', fg: 'color.brand', bg: 'color.campaign', state: 'rest', group: 'brand-text', fixable: false },
+  { id: 'links-campaign', use: 'Header links and supporting text on campaign panels', fg: 'color.text', bg: 'color.campaign', state: 'rest', group: 'text', opacity: 0.86 },
+  { id: 'edge-campaign', use: 'The search box’s edge on campaign panels', fg: 'color.text', bg: 'color.campaign', state: 'rest', group: 'text', opacity: 0.66, min: 3 },
+  { id: 'focus-campaign', use: 'Keyboard focus outline on campaign panels', fg: 'color.focus', bg: 'color.campaign', state: 'rest', group: 'focus', fixable: false, min: 3 },
   { id: 'dark-error', use: 'Error messages in dark sections', fg: 'color.error-on-inverse', bg: 'color.inverse', state: 'rest', group: 'dark-error', fixable: false },
   { id: 'dark-error-edge', use: 'Edges of fields to put right in dark sections', fg: 'color.error-on-inverse', bg: 'color.inverse', state: 'rest', group: 'dark-error-edge', fixable: false, min: 3 },
   { id: 'dark-text', use: 'Text in dark sections', fg: 'color.on-inverse', bg: 'color.inverse', state: 'rest', group: 'dark-text' },

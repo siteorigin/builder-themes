@@ -34,5 +34,42 @@
 			"layout": "links",
 			"tone": "muted"
 		}
+	},
+	"every-control": {
+		"overrides": {
+			"cardImage": {
+				"base": {
+					"width": "112px",
+					"aspectRatio": "3/2"
+				}
+			},
+			"cardCopy": {
+				"base": {
+					"rowGap": {
+						"token": "space.md"
+					}
+				}
+			}
+		}
+	},
+	"board-every-control": {
+		"variants": {
+			"layout": "board"
+		},
+		"overrides": {
+			"cardImage": {
+				"base": {
+					"width": "112px",
+					"aspectRatio": "3/2"
+				}
+			},
+			"cardCopy": {
+				"base": {
+					"rowGap": {
+						"token": "space.md"
+					}
+				}
+			}
+		}
 	}
 }

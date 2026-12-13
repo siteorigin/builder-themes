@@ -35,7 +35,7 @@
 		<ul class={['download__list', so_o?.list]}>
 			{#each files as item (item.id)}
 				<li class="download__item">
-					<SoLink link={item.file} card="div" class="download__row">
+					<SoLink link={item.file} card="div" class={['download__row', so_o?.row]}>
 						<div class={['download__tile', so_o?.tile]}>
 							{#if has(item.format)}
 								<span data-so-text={so_text?.('files.format', item.id)} class="download__format">{item.format}</span>

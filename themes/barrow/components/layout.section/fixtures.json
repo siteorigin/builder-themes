@@ -348,7 +348,7 @@
         {
           "kind": "image",
           "image": {
-            "assetId": "@media:form-hero",
+            "assetId": "@media:form-room",
             "alt": "A living room corner with a low oak coffee table, a linen sofa and a floor lamp"
           },
           "styles": {
@@ -832,14 +832,14 @@
       "root": {
         "base": {
           "backgroundImage": {
-            "assetId": "@media:form-hero",
+            "assetId": "@media:form-room",
             "scrim": "linear-gradient(to top, rgba(20, 33, 29, 0.92) 0%, rgba(20, 33, 29, 0.86) 40%, rgba(20, 33, 29, 0.7) 65%, rgba(20, 33, 29, 0.4) 85%, rgba(20, 33, 29, 0.2) 100%)",
             "position": "50% 60%"
           }
         },
         "phone": {
           "backgroundImage": {
-            "assetId": "@media:form-hero",
+            "assetId": "@media:form-room",
             "scrim": "linear-gradient(to top, rgba(20, 33, 29, 0.92) 0%, rgba(20, 33, 29, 0.86) 55%, rgba(20, 33, 29, 0.72) 80%, rgba(20, 33, 29, 0.5) 100%)",
             "position": "50% 60%"
           }

@@ -13,9 +13,9 @@ export const BARROW_EXAMPLES: AiExample[] = [
     id: 'hero-split-shop',
     componentId: 'hero.split',
     keywords: ['home', 'homepage', 'hero', 'shop', 'store', 'opening', 'campaign', 'collection', 'new'],
-    description: 'Shop opening: a picture beside one headline and one route into a category, short enough that the categories show below it',
-    variant: 'muted',
-    props: { eyebrow: 'Autumn', heading: 'Everyday clothes in natural fibres', lead: 'A cotton-twill overshirt, merino and lambswool knits, and the things that go with them.', primaryLabel: 'Shop workwear', primaryLink: '/collections/workwear/', secondaryLabel: '', secondaryLink: '', image: NO_IMAGE }
+    description: 'Shop opening: one headline and one route on a wide, dark picture of what the shop sells. A Product grid in its Shelf layout follows, with no heading',
+    variants: { layout: 'stage', tone: 'inverse' },
+    props: { eyebrow: '', heading: 'Pans for everyday cooking', lead: 'Pots, pans and the lids that go with them.', primaryLabel: 'Shop all cookware', primaryLink: '/shop/', secondaryLabel: '', secondaryLink: '', image: NO_IMAGE }
   },
   {
     id: 'collections-by-category',

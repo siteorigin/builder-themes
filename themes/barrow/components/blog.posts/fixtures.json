@@ -41,5 +41,252 @@
 			"heading": "",
 			"lead": ""
 		}
+	},
+	"sizes-and-spacing": {
+		"props": {
+			"eyebrow": "Short label",
+			"heading": "A heading for this section",
+			"lead": "A sentence or two that introduces this section and says who it is for."
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.2xl"
+					},
+					"minHeight": "60rem"
+				}
+			},
+			"container": {
+				"base": {
+					"maxWidth": "1000px",
+					"gap": {
+						"token": "space.3xl"
+					}
+				}
+			},
+			"intro": {
+				"base": {
+					"maxWidth": "420px",
+					"gap": {
+						"token": "space.lg"
+					}
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "12em"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "20em"
+				}
+			},
+			"list": {
+				"base": {
+					"gap": {
+						"token": "space.2xl"
+					},
+					"maxWidth": "900px"
+				}
+			},
+			"card": {
+				"base": {
+					"gap": {
+						"token": "space.lg"
+					},
+					"paddingBlock": {
+						"token": "space.md"
+					},
+					"paddingInline": {
+						"token": "space.md"
+					}
+				}
+			},
+			"cardImage": {
+				"base": {
+					"aspectRatio": "1/1"
+				}
+			},
+			"cardBody": {
+				"base": {
+					"gap": {
+						"token": "space.md"
+					},
+					"paddingBlock": {
+						"token": "space.sm"
+					},
+					"paddingInline": {
+						"token": "space.sm"
+					}
+				}
+			}
+		}
+	},
+	"text-spacing": {
+		"props": {
+			"eyebrow": "Short label",
+			"heading": "A heading for this section",
+			"lead": "A sentence or two that introduces this section and says who it is for."
+		},
+		"variants": {
+			"layout": "text"
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"maxWidth": "300px",
+					"gap": {
+						"token": "space.lg"
+					}
+				}
+			},
+			"columns": {
+				"base": {
+					"rowGap": {
+						"token": "space.3xl"
+					}
+				}
+			},
+			"list": {
+				"base": {
+					"gap": {
+						"token": "space.2xl"
+					},
+					"maxWidth": "480px"
+				}
+			}
+		}
+	},
+	"text-narrow-heading": {
+		"props": {
+			"eyebrow": "Short label",
+			"heading": "A heading for this section",
+			"lead": "A sentence or two that introduces this section and says who it is for."
+		},
+		"variants": {
+			"layout": "text"
+		},
+		"overrides": {
+			"columns": {
+				"base": {
+					"var:headingShare": 3
+				}
+			}
+		}
+	},
+	"text-wide-heading": {
+		"props": {
+			"eyebrow": "Short label",
+			"heading": "A heading for this section",
+			"lead": "A sentence or two that introduces this section and says who it is for."
+		},
+		"variants": {
+			"layout": "text"
+		},
+		"overrides": {
+			"columns": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
+		}
+	},
+	"featured-narrow-picture": {
+		"variants": {
+			"layout": "featured"
+		},
+		"overrides": {
+			"leadCard": {
+				"base": {
+					"var:leadPictureShare": 4
+				}
+			}
+		}
+	},
+	"featured-wide-picture": {
+		"variants": {
+			"layout": "featured"
+		},
+		"overrides": {
+			"leadCard": {
+				"base": {
+					"var:leadPictureShare": 8
+				}
+			}
+		}
+	},
+	"side-narrow-picture": {
+		"variants": {
+			"layout": "alternating"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:pictureShare": 3
+				}
+			}
+		}
+	},
+	"side-wide-picture": {
+		"variants": {
+			"layout": "alternating"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:pictureShare": 7
+				}
+			}
+		}
+	},
+	"small-thumbnails": {
+		"variants": {
+			"layout": "grid"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:thumbnailScale": 75
+				}
+			}
+		}
+	},
+	"large-thumbnails": {
+		"variants": {
+			"layout": "grid"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:thumbnailScale": 150
+				}
+			}
+		}
+	},
+	"masonry-compact": {
+		"variants": {
+			"layout": "masonry"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:masonrySpacing": 50
+				}
+			}
+		}
+	},
+	"masonry-airy": {
+		"variants": {
+			"layout": "masonry"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:masonrySpacing": 150
+				}
+			}
+		}
 	}
 }

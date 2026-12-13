@@ -53,5 +53,17 @@
 			"heading": "",
 			"items": []
 		}
+	},
+	"every-control": {
+		"variants": {
+			"layout": "grid"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"columnGap": "80px"
+				}
+			}
+		}
 	}
 }

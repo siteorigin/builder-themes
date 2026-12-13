@@ -43,7 +43,7 @@
 		<SoIcon name={icon} class={['feature__icon', so_o?.icon]} />
 	{/if}
 	{#if has(title) || has(badge)}
-		<div class="feature__title-row">
+		<div class={['feature__title-row', so_o?.titleRow]}>
 			{#if has(title)}
 				<svelte:element data-so-text={so_text?.('title')} this={headingLevel} class={['feature__title', so_o?.title]}>{title}</svelte:element>
 			{/if}

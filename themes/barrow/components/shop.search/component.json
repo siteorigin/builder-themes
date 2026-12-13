@@ -163,25 +163,39 @@
 					"tag": "div",
 					"children": [
 						{
-							"kind": "text",
-							"id": "heading",
-							"tag": {
-								"$prop": "headingLevel"
-							},
-							"text": {
-								"$prop": "heading"
-							},
-							"when": {
-								"$prop": "heading"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "lead",
-							"tag": "p",
-							"text": {
-								"$prop": "lead"
-							}
+							"kind": "element",
+							"id": "pair",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "intro",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "heading",
+											"tag": {
+												"$prop": "headingLevel"
+											},
+											"text": {
+												"$prop": "heading"
+											},
+											"when": {
+												"$prop": "heading"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "lead",
+											"tag": "p",
+											"text": {
+												"$prop": "lead"
+											}
+										}
+									]
+								}
+							]
 						}
 					]
 				}
@@ -206,6 +220,44 @@
 				"gap"
 			]
 		},
+		"pair": {
+			"nodeId": "pair",
+			"label": "Heading and search row",
+			"styleControls": [],
+			"variables": {
+				"headingShare": {
+					"css": "--shop-search-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many twelfths of the available width the heading takes beside the search box, in the Title beside the box arrangement from desktop up.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide search"
+						},
+						{
+							"value": 4,
+							"label": "Standard"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Heading and text",
+			"styleControls": [
+				"gap"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -224,6 +276,26 @@
 				"maxWidth"
 			]
 		},
+		"searchColumn": {
+			"nodeId": "searchColumn",
+			"label": "Search side",
+			"styleControls": []
+		},
+		"form": {
+			"nodeId": "form",
+			"label": "Search form",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"searchRow": {
+			"nodeId": "searchRow",
+			"label": "Search box and button",
+			"styleControls": [
+				"gap"
+			]
+		},
 		"field": {
 			"nodeId": "field",
 			"label": "Search box",
@@ -233,6 +305,15 @@
 				"background",
 				"border",
 				"radius",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"submit": {
+			"nodeId": "submit",
+			"label": "Search button",
+			"styleControls": [
 				"paddingBlock",
 				"paddingInline",
 				"minHeight"
@@ -335,6 +416,20 @@
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and search",
+			"part": "pair",
+			"variable": "headingShare",
+			"between": [
+				"intro",
+				"searchColumn"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",
@@ -349,6 +444,9 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"campaign": {
+					"label": "Campaign panel"
 				}
 			}
 		},
@@ -362,6 +460,25 @@
 				},
 				"suggestions": {
 					"label": "Suggestions as you type"
+				}
+			}
+		},
+		"arrangement": {
+			"label": "Arrangement",
+			"prop": "variant_arrangement",
+			"default": "stacked",
+			"options": {
+				"stacked": {
+					"label": "Title over the box"
+				},
+				"rail": {
+					"label": "Title beside the box"
+				},
+				"centred": {
+					"label": "In the middle"
+				},
+				"wide": {
+					"label": "Large title, wide box"
 				}
 			}
 		}

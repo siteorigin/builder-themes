@@ -34,5 +34,126 @@
 			"heading": "",
 			"lead": ""
 		}
+	},
+	"every-control": {
+		"props": {
+			"lead": "A line that says what can be searched for."
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"gap": {
+						"token": "space.lg"
+					}
+				}
+			},
+			"form": {
+				"base": {
+					"maxWidth": "30rem",
+					"gap": {
+						"token": "space.md"
+					}
+				}
+			},
+			"searchRow": {
+				"base": {
+					"gap": {
+						"token": "space.lg"
+					}
+				}
+			},
+			"submit": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.md"
+					},
+					"paddingInline": {
+						"token": "space.2xl"
+					},
+					"minHeight": "64px"
+				}
+			}
+		}
+	},
+	"centred-every-control": {
+		"props": {
+			"lead": "A line that says what can be searched for."
+		},
+		"variants": {
+			"arrangement": "centred"
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"gap": {
+						"token": "space.lg"
+					}
+				}
+			},
+			"form": {
+				"base": {
+					"maxWidth": "30rem",
+					"gap": {
+						"token": "space.md"
+					}
+				}
+			},
+			"searchRow": {
+				"base": {
+					"gap": {
+						"token": "space.lg"
+					}
+				}
+			},
+			"submit": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.md"
+					},
+					"paddingInline": {
+						"token": "space.2xl"
+					},
+					"minHeight": "64px"
+				}
+			}
+		}
+	},
+	"beside-narrow-heading": {
+		"props": {
+			"lead": "A line that says what can be searched for."
+		},
+		"variants": {
+			"arrangement": "rail"
+		},
+		"overrides": {
+			"pair": {
+				"base": {
+					"var:headingShare": 3
+				}
+			}
+		}
+	},
+	"beside-wide-heading": {
+		"props": {
+			"lead": "A line that says what can be searched for."
+		},
+		"variants": {
+			"arrangement": "rail"
+		},
+		"overrides": {
+			"pair": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
+		}
+	},
+	"beside": {
+		"props": {
+			"lead": "A line that says what can be searched for."
+		},
+		"variants": {
+			"arrangement": "rail"
+		}
 	}
 }

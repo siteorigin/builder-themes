@@ -96,7 +96,7 @@
 								aria-hidden="true"><SoIcon name="chevron-down" class="tour__chevron" /></span
 							></SoLink
 						>
-						<div class={['tour__details', open !== step.id && 'so-state-off']} id={detailsId(step)}>
+						<div class={['tour__details', open !== step.id && 'so-state-off', so_o?.stepDetails]} id={detailsId(step)}>
 							<p data-so-text={so_text?.('steps.description', step.id)} class={['tour__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{@render prose(step.description)}</p>
 							<!-- On a phone and in print the step's picture follows its own words; from tablet up it is the stage's. -->
 							<figure class="tour__inline">

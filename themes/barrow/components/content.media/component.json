@@ -334,7 +334,9 @@
 		"content": {
 			"nodeId": "content",
 			"label": "Copy column",
-			"styleControls": []
+			"styleControls": [
+				"rowGap"
+			]
 		},
 		"heading": {
 			"nodeId": "heading",

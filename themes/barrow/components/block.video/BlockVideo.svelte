@@ -31,7 +31,7 @@
 </script>
 
 <figure class={['so-video-block', `so-video-block--tone-${variant_tone}`, empty && `so-video-block--empty`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<VideoPlayer {url} {title} {poster} {playback} class={so_o?.player} />
+	<VideoPlayer {url} {title} {poster} {playback} class={['so-video-block__player', so_o?.player]} />
 	{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['so-video-block__caption', so_o?.caption]}>{caption}</figcaption>{/if}
 </figure>
 
@@ -59,6 +59,14 @@
 		border-radius: var(--so-radius-lg);
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+	/* The player's shape is its own box's, so the Player part sets it: what the player holds its frame open with follows. The
+	   ratio is the box's inside any border, as the player draws it. */
+	:where(.so-video-block) :global(.so-video-block__player) {
+		aspect-ratio: auto 16 / 9;
+	}
+	:where(.so-video-block) :global(.so-video-block__player::before) {
+		aspect-ratio: inherit !important;
 	}
 	.so-video-block__caption {
 		font-size: var(--so-text-small-size);

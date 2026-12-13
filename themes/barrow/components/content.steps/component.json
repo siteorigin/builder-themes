@@ -233,7 +233,7 @@
 						},
 						{
 							"kind": "element",
-							"id": "md-steps",
+							"id": "list",
 							"tag": "ol",
 							"children": [
 								{
@@ -316,8 +316,44 @@
 			"nodeId": "container",
 			"label": "Container",
 			"styleControls": [
-				"maxWidth"
-			]
+				"maxWidth",
+				"rowGap"
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--steps-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many tenths of the row the heading takes beside the steps, in Heading beside steps from desktop up; the steps take the rest.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Widest steps"
+						},
+						{
+							"value": 4,
+							"label": "Wide steps"
+						},
+						{
+							"value": 5,
+							"label": "Equal"
+						},
+						{
+							"value": 6,
+							"label": "Wide heading"
+						}
+					]
+				}
+			}
+		},
+		"headingColumn": {
+			"nodeId": "headingColumn",
+			"label": "Heading column",
+			"styleControls": []
 		},
 		"intro": {
 			"nodeId": "intro",
@@ -344,6 +380,37 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Steps",
+			"styleControls": [],
+			"variables": {
+				"spacingScale": {
+					"css": "--steps-spacing-scale",
+					"kind": "number",
+					"label": "Space between steps",
+					"description": "How far apart the steps sit, as a percentage of the theme’s own spacing.",
+					"min": 50,
+					"max": 150,
+					"step": 10,
+					"default": 100,
+					"presets": [
+						{
+							"value": 70,
+							"label": "Compact"
+						},
+						{
+							"value": 100,
+							"label": "Standard"
+						},
+						{
+							"value": 130,
+							"label": "Airy"
+						}
+					]
+				}
+			}
 		},
 		"marker": {
 			"nodeId": "marker",
@@ -393,6 +460,20 @@
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and steps",
+			"part": "container",
+			"variable": "headingShare",
+			"between": [
+				"headingColumn",
+				"list"
+			],
+			"of": 10,
+			"sizing": "space"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",

@@ -13,5 +13,16 @@
 		"props": {
 			"toggleLabel": "A filters button label"
 		}
+	},
+	"every-control": {
+		"overrides": {
+			"toggle": {
+				"base": {
+					"paddingInline": {
+						"token": "space.xl"
+					}
+				}
+			}
+		}
 	}
 }

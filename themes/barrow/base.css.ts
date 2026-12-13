@@ -56,8 +56,8 @@ const SECTION_ROOT = `section.so-section:not([class*='so-o-'], .cta)`;
  * choice is the one a reader of the inspector sees, so it is the one that holds.
  */
 const EXPLICIT_SPACING = `:is([class*='--spacing-']:not(${ends('--spacing-default')}), [class*='--height-']:not(${ends('--height-default')}))`;
-const SAME_TONE = ['default', 'muted', 'inverse', 'brand']
-  .map((tone) => `${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${ends('--spacing-none')}) + ${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${EXPLICIT_SPACING})`)
+const SAME_TONE = ['default', 'muted', 'campaign', 'inverse', 'brand']
+  .map((tone) => `${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${ends('--spacing-none')}, [class*='hero--layout-'], [class*='intro--pictured']) + ${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${EXPLICIT_SPACING})`)
   .join(',\n');
 
 /**
@@ -79,11 +79,15 @@ const ALL_PANELS = (root = '') => {
  * the colours drawn on dark and brand grounds, the image viewer, the carousel controls, reduced motion and print.
  * A theme's stylesheet starts with its own title line, then this, then any rules of its own.
  */
+import { EMPTY_BAG, EMPTY_JAR, EMPTY_RAIL, EMPTY_TABLE } from './empty-cart';
+import { MISSING_DROP, MISSING_STOOL } from './not-found';
 export const SHARED_BASE_CSS = `*, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
 /* A placement's styles for a code component are important; ":not(#so-motion)" (an id no element has) gives the
-   reduced-motion rule an id's weight, so it still wins over them. */
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } :not(#so-motion), :not(#so-motion)::before, :not(#so-motion)::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
+   reduced-motion rule an id's weight, so it still wins over them. A duration alone would set every property of every
+   element moving, its type size among them, and a page could be drawn for a moment at a size it was leaving: so only
+   an element that names what it moves has anything to move. */
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, ::before, ::after { transition-property: none; } :not(#so-motion), :not(#so-motion)::before, :not(#so-motion)::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
 body {
   margin: 0;
   background: var(--so-color-background);
@@ -482,12 +486,15 @@ ${SAME_TONE} { padding-block-start: 0; scroll-margin-top: calc(var(--so-header-o
  */
 const SHOP_SKIN = `:root { --so-shop-gallery-ratio: 4 / 5; }
 .shop-card.shop-card.shop-card { position: relative; gap: var(--so-space-xs); }
-.shop-card__body.shop-card__body.shop-card__body { flex: 1 1 auto; gap: var(--so-space-2xs); }
+.shop-card__body.shop-card__body.shop-card__body { flex: 1 1 auto; gap: var(--so-space-2xs); padding-inline: var(--so-space-product-inset, 0px); padding-block-end: var(--so-space-product-inset, 0px); }
+.shop-card.shop-card.shop-card { background: var(--so-color-product-card, transparent); }
 /* In a row of cards the prices share a line: a card fills its grid cell and its title takes the room a longer
    neighbour's needs, so a name that wraps never pushes its price below the others. */
 .shop-card.shop-card.shop-card:where(li > .shop-card) { height: 100%; }
 .shop-card__title.shop-card__title.shop-card__title { margin-block-end: auto; }
-.shop-card__image.shop-card__image.shop-card__image { border-radius: var(--so-radius-sm); background: var(--so-color-surface-alt); }
+/* On a shelf that scrolls sideways a price keeps to its own name: the neighbour that wraps may be out of sight. */
+@media (max-width: 1023.98px) { .shop-card__title.shop-card__title.shop-card__title:where(.product-grid--layout-shelf ul:not(:has(> li:nth-child(3):last-child)) *) { margin-block-end: 0; } }
+.shop-card__image.shop-card__image.shop-card__image { border-radius: var(--so-radius-picture, 0px); background: var(--so-color-picture-mat, var(--so-color-surface-alt)); }
 .shop-card__link.shop-card__link.shop-card__link::after { content: ''; position: absolute; inset: 0; }
 .shop-card__link.shop-card__link.shop-card__link { display: inline-block; margin-block: -0.65em; padding-block: 0.65em; text-decoration: none; }
 @media (hover: hover) { .shop-card__link.shop-card__link.shop-card__link:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; } }
@@ -509,8 +516,8 @@ const SHOP_SKIN = `:root { --so-shop-gallery-ratio: 4 / 5; }
    and the card follows them (column-gap normal takes the grid's gap), its picture one column wide and its name and
    price across the rest, so it reads as found rather than as the start of an empty grid. Without a picture the card
    spans the row as a ruled row. */
-.shop-card.shop-card.shop-card:where(:is(li.product-grid__item, .shop-search__grid > li):only-child > *) { grid-column: 1 / -1; }
-.shop-card.shop-card.shop-card:where(:is(li.product-grid__item, .shop-search__grid > li):only-child > *):has(img.shop-card__image) { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; column-gap: normal; align-items: center; }
+.shop-card.shop-card.shop-card:where(:is(li.product-grid__item:not(.product-grid--layout-shelf *, .product-grid--layout-tag *, .product-grid--layout-wall *, .product-grid--layout-bays *, .product-grid--layout-lead *), .shop-search__grid > li):only-child > *) { grid-column: 1 / -1; }
+.shop-card.shop-card.shop-card:where(:is(li.product-grid__item:not(.product-grid--layout-shelf *, .product-grid--layout-tag *, .product-grid--layout-wall *, .product-grid--layout-bays *, .product-grid--layout-lead *), .shop-search__grid > li):only-child > *):has(img.shop-card__image) { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; column-gap: normal; align-items: center; }
 @media (max-width: 767.98px) {
   .shop-card.shop-card.shop-card:where(.product-grid__item--alone-2 > *) { grid-column: 1 / -1; }
   .shop-card.shop-card.shop-card:where(.product-grid__item--alone-2 > *):has(img.shop-card__image) { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; column-gap: normal; align-items: center; }
@@ -527,13 +534,47 @@ const SHOP_SKIN = `:root { --so-shop-gallery-ratio: 4 / 5; }
 .shop-card__vendor.shop-card__vendor.shop-card__vendor { color: var(--so-surface-ink-secondary, var(--so-color-muted)); font-size: var(--so-text-small-size); }
 .shop-card__status.shop-card__status.shop-card__status { color: var(--so-surface-ink-secondary, var(--so-color-muted)); font-size: var(--so-text-small-size); }
 /* A card's price a step above its name, in the theme's price style. */
-.shop-card .shop-price { font-family: var(--so-text-price-family, inherit); font-size: var(--so-text-price-size, var(--so-text-body-size)); line-height: var(--so-text-price-line-height, 1.3); font-weight: var(--so-text-price-weight, 600); letter-spacing: var(--so-text-price-tracking, normal); }
+.shop-card .shop-price { color: var(--so-color-price, inherit); font-family: var(--so-text-price-family, inherit); font-size: var(--so-text-price-size, var(--so-text-body-size)); line-height: var(--so-text-price-line-height, 1.3); font-weight: var(--so-text-price-weight, 600); letter-spacing: var(--so-text-price-tracking, normal); }
 /* Prices line up figure under figure wherever they are drawn: in a grid, on a product page, in the cart. */
 .shop-price.shop-price.shop-price { font-variant-numeric: tabular-nums; }
-.shop-card .shop-price__now { font-weight: 600; }
+.shop-price__now.shop-price__now.shop-price__now { font-weight: var(--so-text-price-weight, 600); }
 .shop-price__was.shop-price__was.shop-price__was { color: var(--so-surface-ink-secondary, var(--so-color-muted)); font-weight: 400; text-decoration: line-through; text-decoration-thickness: 1px; }
 /* On a dark or brand ground the secondary ink is the ground's own, so the former price steps down from the current one. */
 :where(${ends('--tone-inverse')}, ${ends('--tone-brand')}) .shop-price__was.shop-price__was.shop-price__was { color: color-mix(in srgb, currentColor 70%, transparent); }
+/* On a shelf the cards touch: the words are inset from each picture's edge, and the picture keeps square corners. */
+.shop-card.shop-card.shop-card:where(.product-grid--layout-shelf *, .product-grid--layout-wall *, .product-grid--layout-bays *) { gap: 0; }
+.shop-card__body.shop-card__body.shop-card__body:where(.product-grid--layout-shelf *, .product-grid--layout-wall *, .product-grid--layout-bays *) { gap: 1px; padding-block: var(--so-space-sm); padding-inline: var(--shop-card-inset, var(--so-space-md)) var(--so-space-xs); }
+.shop-card__image.shop-card__image.shop-card__image:where(.product-grid--layout-shelf *, .product-grid--layout-wall *, .product-grid--layout-bays *) { border-radius: 0; aspect-ratio: var(--shelf-picture, 4 / 5); height: var(--shelf-picture-height, auto); }
+/* With no pictures a price stays under its name, however tall the row. */
+.shop-card__body.shop-card__body.shop-card__body.shop-card__body:where(ul:not(:has(img.shop-card__image)) *) { flex: 0 1 auto; }
+/* With no pictures a shelf's tag stands over the name, on its inset. */
+.shop-card__badge.shop-card__badge.shop-card__badge.shop-card__badge:where(.product-grid--layout-shelf *, .product-grid--layout-wall *, .product-grid--layout-bays *):where(ul:not(:has(img.shop-card__image)) *) { inset-inline: var(--shop-card-inset, var(--so-space-md)) auto; }
+.shop-card:has(.shop-card__link:focus-visible):where(.product-grid--layout-shelf *, .product-grid--layout-wall *, .product-grid--layout-bays *) .shop-card__image { outline-offset: -2px; border: 4px solid var(--so-color-inverse); }
+/* Three side by side on a phone are narrow: their names take the small text size. */
+@media (max-width: 767.98px) { .shop-card__link.shop-card__link.shop-card__link:where(.product-grid--layout-shelf ul:has(> li:nth-child(3):last-child) *) { font-size: var(--so-text-small-size); letter-spacing: -0.02em; } }
+/* One first: the first product's name and price at a heading's size, on one line under its picture. */
+.shop-card__image.shop-card__image.shop-card__image:where(.product-grid--layout-lead *) { aspect-ratio: var(--shelf-picture, 4 / 5); height: var(--shelf-picture-height, auto); }
+.shop-card__body.shop-card__body.shop-card__body:where(.product-grid--layout-lead li:first-child *) { flex-direction: row; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: var(--so-space-md); }
+.shop-card__title.shop-card__title.shop-card__title:where(.product-grid--layout-lead li:first-child *) { margin-block-end: 0; font-size: var(--so-text-h3-size); line-height: var(--so-text-h3-line-height); font-weight: var(--so-text-h3-weight); letter-spacing: var(--so-text-h3-tracking); }
+.shop-card .shop-price:where(.product-grid--layout-lead li:first-child *) { font-size: var(--so-text-h3-size); }
+/* With no campaign picture the store's own upright one keeps its shape in one half, its name and price large in the other. */
+@media (min-width: 768px) {
+  .shop-card.shop-card.shop-card:where(.product-grid--layout-lead li:first-child:not(:has(> .product-grid__staged)):not(:nth-last-child(2)) > *):has(img.shop-card__image) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--so-space-lg); align-items: end; }
+  .shop-card__body.shop-card__body.shop-card__body:where(.product-grid--layout-lead li:first-child:not(:has(> .product-grid__staged)):not(:nth-last-child(2)) *) { flex-direction: column; align-items: stretch; }
+  .shop-card__title.shop-card__title.shop-card__title:where(.product-grid--layout-lead li:first-child:not(:has(> .product-grid__staged)):not(:nth-last-child(2)) *) { font-size: var(--so-text-h1-size); line-height: var(--so-text-h1-line-height); font-weight: var(--so-text-h1-weight); letter-spacing: var(--so-text-h1-tracking); }
+}
+/* On the picture: the words straight on the panel, in its own ink. */
+.shop-card.shop-card.shop-card:where(.product-grid--layout-tag *) { gap: var(--so-space-xs); }
+@media (max-width: 767.98px) {
+  .shop-card.shop-card.shop-card:where(.product-grid--layout-tag *) { flex-direction: row; align-items: center; gap: var(--so-space-sm); padding-block: var(--so-space-xs); }
+  .shop-card__frame.shop-card__frame.shop-card__frame:where(.product-grid--layout-tag *) { flex: none; width: 48px; }
+  .shop-card__body.shop-card__body.shop-card__body:where(.product-grid--layout-tag *) { flex: 1; flex-direction: row; align-items: center; justify-content: space-between; gap: var(--so-space-md); }
+  .shop-card__title.shop-card__title.shop-card__title:where(.product-grid--layout-tag *) { margin-block-end: 0; }
+}
+.shop-card__image.shop-card__image.shop-card__image:where(.product-grid__grid--pair *) { aspect-ratio: var(--product-picture, 4 / 5); }
+/* A single size or colour is a fact, not a choice: its name and value stand in words, with no button to press. */
+.shop-options__values.shop-options__values.shop-options__values:where(.shop-options__group:has(.shop-options__value:only-child) *) { display: none; }
+.shop-options__legend.shop-options__legend.shop-options__legend:where(.shop-options__group:has(.shop-options__value:only-child) *) { margin-block-end: 0; }
 .shop-card__badge.shop-card__badge.shop-card__badge {
   inset-block-start: var(--so-space-xs); inset-inline-start: var(--so-space-xs); padding: 0.2em 0.55em; border: 1px solid var(--so-color-border);
   border-radius: var(--so-radius-sm); background: var(--so-color-text); color: var(--so-color-background); border-color: var(--so-color-text);
@@ -544,6 +585,7 @@ const SHOP_SKIN = `:root { --so-shop-gallery-ratio: 4 / 5; }
 .shop-card__add.shop-card__add.shop-card__add.so-btn--secondary { border-color: var(--so-surface-ink-secondary-edge, var(--so-color-text)); color: var(--so-surface-ink-secondary, var(--so-color-text)); }
 
 /* Options: exposed buttons, never hidden in a dropdown. The chosen one is filled and heavier, so it never relies on colour. */
+.shop-options.shop-options.shop-options { flex-flow: var(--options-flow, column nowrap); column-gap: var(--so-space-lg); }
 .shop-options__legend.shop-options__legend.shop-options__legend { font-size: var(--so-text-small-size); font-weight: 600; }
 .shop-options__chosen.shop-options__chosen.shop-options__chosen { color: var(--so-surface-ink-secondary, var(--so-color-muted)); }
 .shop-options__value.shop-options__value.shop-options__value { border-color: var(--so-surface-ink-secondary-edge, var(--so-color-muted)); border-radius: var(--so-radius-sm); min-width: 44px; min-height: 44px; justify-content: center; align-items: center; padding: 0.5rem 0.9rem; transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease; }
@@ -677,14 +719,36 @@ const CART_SKIN = `.so-cart-page {
 .so-cart__page { align-self: center; min-height: 44px; display: inline-flex; align-items: center; color: inherit; font-size: var(--so-text-small-size); font-weight: 600; text-underline-offset: 0.2em; }
 `;
 
+/** How tall the empty cart's drawing stands: only one of them has a height in any one look. */
+const EMPTY_DRAWINGS = [[EMPTY_RAIL, 'rail'], [EMPTY_TABLE, 'table'], [EMPTY_JAR, 'jar'], [EMPTY_BAG, 'bag']] as const;
+const emptyHeight = (share: number): string => `${share} * (${EMPTY_DRAWINGS.map(([, id]) => `var(--so-space-empty-${id}, 0px)`).join(' + ')})`;
+const emptyGround = (share: number): string => `${EMPTY_DRAWINGS.map(([art, id]) => `${art} 50% 100% / auto calc(${share} * var(--so-space-empty-${id}, 0px)) no-repeat`).join(', ')}, var(--so-color-campaign, var(--so-color-surface-alt))`;
+
+/**
+ * The cart with nothing in it, on its page and in its drawer: the store's own sentence as a poster on the shop's ground,
+ * over the shop's own empty thing. It waits a moment before it shows, because the cart says it is loading in the same place.
+ */
+const EMPTY_CART_SKIN = `.so-cart-page:has(.so-cart__empty) {
+  max-width: none; min-height: min(72svh, 48rem); padding-block: var(--so-space-xl) calc(var(--so-space-xl) + ${emptyHeight(1)}); padding-inline: max(var(--so-container-gutter), (100% - var(--so-container-content)) / 2); background: ${emptyGround(1)}; animation: barrow-empty 0.2s 0.3s backwards;
+}
+.so-cart-page:has(.so-cart__empty) > h1 { margin-block-end: var(--so-space-xs); font-family: var(--so-text-lead-family); font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); font-weight: 500; letter-spacing: 0; }
+.so-cart-page:has(.so-cart__empty) > .so-cart { max-width: none; }
+.so-cart-page .so-cart__empty { max-width: 9em; font-family: var(--so-text-display-family); font-size: clamp(3rem, 9vw, 8.5rem); line-height: 0.96; font-weight: var(--so-text-display-weight); letter-spacing: var(--so-text-display-tracking); text-transform: var(--so-text-display-transform, none); text-wrap: balance; color: var(--so-color-text); }
+.so-cart-drawer .so-cart:has(> .so-cart__empty) { padding-block: var(--so-space-lg) calc(var(--so-space-lg) + ${emptyHeight(0.75)}); background: ${emptyGround(0.75)}; animation: barrow-empty 0.2s 0.3s backwards; }
+.so-cart-drawer .so-cart__empty { font-family: var(--so-text-h1-family); font-size: var(--so-text-h1-size); line-height: var(--so-text-h1-line-height); font-weight: var(--so-text-h1-weight); letter-spacing: var(--so-text-h1-tracking); text-transform: var(--so-text-h1-transform, none); text-wrap: balance; color: var(--so-color-text); }
+@keyframes barrow-empty { from { opacity: 0; } }
+`;
+
 /**
  * The archive page of a collection of guides or stories, which the Builder draws with its own scoped rules (two to four
  * classes, so these name theirs more often): Barrow's flat index, as on its home pages. The cards after the lead have
  * no box; they take as many columns as there are of them, up to three, and one alone lies beside its picture (when it
- * has one) like the lead. Every picture stands whole in its frame on the quiet product ground, so a portrait product shot is never cut.
+ * has one) like the lead. The
+ * title stands on the campaign ground, the width of the page, so an index opens as the shop's other pages do.
  */
 const ARCHIVE_SKIN = `.so-archive__grid.so-archive__grid .so-archive__card.so-archive__card.so-archive__card { padding: 0; border: 0; border-radius: 0; }
-.so-archive__card .so-archive__image.so-archive__image.so-archive__image { object-fit: contain; background: var(--so-color-surface-alt); border-radius: var(--so-radius-sm); }
+.so-archive__card .so-archive__image.so-archive__image.so-archive__image { border-radius: var(--so-radius-picture, var(--so-radius-sm)); }
+.so-archive .so-archive__header.so-archive__header { padding-block-end: var(--so-space-xl); background: var(--so-color-campaign, var(--so-color-surface-alt)); box-shadow: 0 0 0 100vmax var(--so-color-campaign, var(--so-color-surface-alt)); clip-path: inset(-12rem -100vmax 0); }
 @media (min-width: 1024px) {
   .so-archive__grid.so-archive__grid.so-archive__grid:has(> li:nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -694,9 +758,19 @@ const ARCHIVE_SKIN = `.so-archive__grid.so-archive__grid .so-archive__card.so-ar
 }
 `;
 
+/** The page a wrong address shows: the same few words, as a poster on the shop's own ground, over its drawing when it has one. */
+const NOT_FOUND_SKIN = `.so-not-found.so-not-found.so-not-found { display: flex; align-items: flex-end; min-height: min(72svh, 48rem); padding-block-end: calc(var(--so-space-section) + var(--so-space-lost-furniture, 0px) + var(--so-space-lost-drops, 0px)); background: ${MISSING_STOOL} 50% 100% / auto var(--so-space-lost-furniture, 0px) no-repeat, ${MISSING_DROP} 50% 100% / auto var(--so-space-lost-drops, 0px) no-repeat, var(--so-color-campaign, var(--so-color-surface-alt)); }
+.so-not-found .so-not-found__inner.so-not-found__inner { width: 100%; max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter)); }
+.so-not-found .so-not-found__heading.so-not-found__heading { font-size: clamp(3.25rem, 13vw, 13rem); line-height: 0.92; text-wrap: balance; }
+.so-not-found .so-not-found__message.so-not-found__message { max-width: 36ch; margin-block-start: var(--so-space-lg); }
+@media (max-width: 767px) { .so-not-found .so-not-found__heading.so-not-found__heading { font-size: clamp(3rem, 20vw, 8rem); overflow-wrap: anywhere; } }
+`;
+
 /** Barrow base stylesheet: reset, document defaults, shared primitive styles and the shop skin. */
 export const BARROW_BASE_CSS = `/* Barrow theme base styles */
 ${SHARED_BASE_CSS}
 ${SHOP_SKIN}
 ${CART_SKIN}
-${ARCHIVE_SKIN}`;
+${EMPTY_CART_SKIN}
+${ARCHIVE_SKIN}
+${NOT_FOUND_SKIN}`;

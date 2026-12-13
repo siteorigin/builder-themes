@@ -40,7 +40,7 @@
 			</div>
 		{/if}
 		{#if has(slides)}
-			<SoCarousel class="carousel__track" aria-label={has(heading) ? heading : undefined}>
+			<SoCarousel class={['carousel__track', so_o?.track]} aria-label={has(heading) ? heading : undefined}>
 				{#each slides as item (item.id)}
 					<li class="carousel__slide">
 						<SoLink link={item.link} card="div" class={['carousel__card', so_o?.slide]}>

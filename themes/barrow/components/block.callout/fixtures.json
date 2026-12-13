@@ -21,5 +21,22 @@
 		"props": {
 			"text": ""
 		}
+	},
+	"every-control": {
+		"props": {
+			"eyebrow": "Short label",
+			"actionLabel": "An action",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/action"
+			}
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"minHeight": "360px"
+				}
+			}
+		}
 	}
 }

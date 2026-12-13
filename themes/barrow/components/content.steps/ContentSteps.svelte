@@ -46,16 +46,18 @@
 >
 	<div class={['steps__inner', so_o?.container]}>
 		{#if hasIntro}
-			<div class={['steps__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="steps__eyebrow">{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['steps__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['steps__lead', so_o?.lead]}>{lead}</p>{/if}
+			<div class={['steps__rail', so_o?.headingColumn]}>
+				<div class={['steps__intro', so_o?.intro]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="steps__eyebrow">{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['steps__heading', so_o?.heading]}>{heading}</svelte:element>
+					{/if}
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['steps__lead', so_o?.lead]}>{lead}</p>{/if}
+				</div>
 			</div>
 		{/if}
 		{#if has(steps)}
-			<ol class="steps__list">
+			<ol class={['steps__list', so_o?.list]}>
 				{#each steps as step (step.id)}
 					<li class="steps__step">
 						<div class="steps__track">
@@ -97,7 +99,10 @@
 		color: var(--so-color-on-inverse);
 	}
 
+	/* The Container part. Its split is how many of ten parts of the row the heading takes beside the steps, from desktop up,
+	   when the two share it: four, the two fifths this layout is drawn to. */
 	.steps__inner {
+		--steps-split: 4;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-2xl);
@@ -106,6 +111,9 @@
 		margin-inline: auto;
 	}
 
+	.steps__rail {
+		min-width: 0;
+	}
 	.steps__intro {
 		display: flex;
 		flex-direction: column;
@@ -148,11 +156,14 @@
 		opacity: 0.78;
 	}
 
-	/* A column of steps, each marker beside its copy: on a phone and tablet, and beside the heading when split. */
+	/* A column of steps, each marker beside its copy: on a phone and tablet, and beside the heading when split. Their
+	   spacing is a percentage the owner sets, which the row's connecting hairlines keep to as well. */
 	.steps__list {
+		--steps-spacing-scale: 100;
+		--steps-gap: calc(var(--so-space-xl) * var(--steps-spacing-scale) / 100);
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-xl);
+		gap: var(--steps-gap);
 		min-width: 0;
 	}
 	.steps__step {
@@ -238,7 +249,7 @@
 			grid-auto-flow: column;
 			grid-auto-columns: minmax(0, 1fr);
 			grid-template-rows: repeat(4, auto);
-			gap: 0 var(--so-space-xl);
+			gap: 0 var(--steps-gap);
 		}
 		:where(.steps--layout-default) .steps__step,
 		:where(.steps--layout-default) .steps__body {
@@ -261,9 +272,9 @@
 		:where(.steps--layout-default .steps__step:not(:first-child)) .steps__track::before {
 			content: '';
 			flex-shrink: 0;
-			width: calc(100% + var(--so-space-xl) - 40px - 2 * var(--so-space-xs));
+			width: calc(100% + var(--steps-gap) - 40px - 2 * var(--so-space-xs));
 			height: 1px;
-			margin-inline: calc(-100% - var(--so-space-xl) + 40px + var(--so-space-xs)) var(--so-space-xs);
+			margin-inline: calc(-100% - var(--steps-gap) + 40px + var(--so-space-xs)) var(--so-space-xs);
 			background: color-mix(in srgb, currentColor 16%, transparent);
 		}
 		/* Five steps or more: rows of three, so no step's words are squeezed into a sixth of the row. Each row shares its
@@ -274,16 +285,16 @@
 			grid-template-rows: none;
 		}
 		:where(.steps--layout-default .steps__list:has(> :nth-child(5))) .steps__step:where(:nth-child(n + 4)) {
-			margin-block-start: var(--so-space-2xl);
+			margin-block-start: calc(var(--so-space-2xl) * var(--steps-spacing-scale) / 100);
 		}
 		:where(.steps--layout-default .steps__list:has(> :nth-child(5)) .steps__step:nth-child(3n + 1)) .steps__track::before {
 			content: none;
 		}
 
-		/* Split: the heading takes two fifths, the steps run down the rest, the button under the heading. */
+		/* Split: the heading takes its share (two fifths by default), the steps run down the rest, the button under the heading. */
 		:where(.steps--layout-split) .steps__inner {
 			display: grid;
-			grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+			grid-template-columns: minmax(0, calc((100% - var(--so-space-3xl)) * var(--steps-split) / 10)) minmax(0, 1fr);
 			grid-template-rows: auto 1fr;
 			align-items: start;
 			column-gap: var(--so-space-3xl);

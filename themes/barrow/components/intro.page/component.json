@@ -2,7 +2,7 @@
 	"componentId": "intro.page",
 	"contractVersion": 1,
 	"name": "Page introduction",
-	"description": "A compact title and description for the top of inner pages, with an optional breadcrumb that leads back up to Home from the pages above it.",
+	"description": "The title of an inner page, opened in one of six ways: beside a picture, on it, over a panorama, across the page like a shop sign, or in a column beside what the page is for. With an optional breadcrumb that leads back up to Home.",
 	"category": "hero",
 	"tags": [
 		"intro",
@@ -70,6 +70,15 @@
 			"label": "Show breadcrumb",
 			"default": false,
 			"description": "Links back up to Home above the eyebrow (Home / Systems / Flight control), from the pages this one sits under. Nothing shows on Home."
+		},
+		"image": {
+			"type": "image",
+			"label": "Image",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"description": "Runs to the screen's edge, where the layout puts it. Without one the band is the title alone."
 		}
 	},
 	"copyFields": [
@@ -77,58 +86,6 @@
 		"heading",
 		"lead"
 	],
-	"outline": {
-		"root": {
-			"kind": "element",
-			"id": "root",
-			"tag": "section",
-			"children": [
-				{
-					"kind": "element",
-					"id": "container",
-					"tag": "div",
-					"children": [
-						{
-							"kind": "element",
-							"id": "content",
-							"tag": "div",
-							"children": [
-								{
-									"kind": "text",
-									"id": "eyebrow",
-									"tag": "p",
-									"text": {
-										"$prop": "eyebrow"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "heading",
-									"tag": {
-										"$prop": "headingLevel"
-									},
-									"text": {
-										"$prop": "heading"
-									},
-									"when": {
-										"$prop": "heading"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "lead",
-									"tag": "p",
-									"text": {
-										"$prop": "lead"
-									}
-								}
-							]
-						}
-					]
-				}
-			]
-		}
-	},
 	"parts": {
 		"root": {
 			"nodeId": "root",
@@ -143,15 +100,49 @@
 			"nodeId": "container",
 			"label": "Container",
 			"styleControls": [
-				"maxWidth"
-			]
+				"maxWidth",
+				"minHeight"
+			],
+			"variables": {
+				"copyShare": {
+					"css": "--intro-split",
+					"kind": "number",
+					"label": "Copy width",
+					"description": "How many of twelve columns the title takes beside the picture, or in the side column layout beside the content, from desktop up.",
+					"min": 3,
+					"max": 8,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Narrow"
+						},
+						{
+							"value": 5,
+							"label": "Standard"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
+		},
+		"copyColumn": {
+			"nodeId": "copyColumn",
+			"label": "Title side",
+			"styleControls": []
 		},
 		"content": {
 			"nodeId": "content",
 			"label": "Copy",
 			"styleControls": [
 				"maxWidth",
-				"gap"
+				"gap",
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"eyebrow": {
@@ -161,6 +152,47 @@
 				"textStyle",
 				"color"
 			]
+		},
+		"panoramaPair": {
+			"nodeId": "panoramaPair",
+			"label": "Title and description row",
+			"styleControls": [],
+			"variables": {
+				"headingShare": {
+					"css": "--intro-panorama-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many twelfths of the available width the title takes beside its description over a panorama, from desktop up.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide lead"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide heading"
+						}
+					]
+				}
+			}
+		},
+		"titleColumn": {
+			"nodeId": "titleColumn",
+			"label": "Title column",
+			"styleControls": []
+		},
+		"leadColumn": {
+			"nodeId": "leadColumn",
+			"label": "Description column",
+			"styleControls": []
 		},
 		"heading": {
 			"nodeId": "heading",
@@ -179,19 +211,74 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"figure": {
+			"nodeId": "figure",
+			"label": "Image container",
+			"styleControls": [
+				"aspectRatio"
+			]
+		},
+		"media": {
+			"nodeId": "media",
+			"label": "Image",
+			"styleControls": [
+				"objectPosition"
+			]
+		},
+		"companionColumn": {
+			"nodeId": "companionColumn",
+			"label": "Picture or content side",
+			"styleControls": []
+		},
+		"beside": {
+			"nodeId": "beside",
+			"label": "Beside the title",
+			"styleControls": [
+				"rowGap"
+			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Copy and companion",
+			"part": "container",
+			"variable": "copyShare",
+			"between": [
+				"copyColumn",
+				"companionColumn"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Heading and lead",
+			"part": "panoramaPair",
+			"variable": "headingShare",
+			"between": [
+				"titleColumn",
+				"leadColumn"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",
-			"default": "muted",
+			"default": "campaign",
 			"options": {
 				"default": {
 					"label": "Default"
 				},
 				"muted": {
 					"label": "Soft background"
+				},
+				"campaign": {
+					"label": "Campaign panel"
 				},
 				"inverse": {
 					"label": "Dark"
@@ -208,8 +295,46 @@
 				},
 				"listing": {
 					"label": "Listing"
+				},
+				"tall": {
+					"label": "Tall, with a picture"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Picture last"
+				},
+				"media-start": {
+					"label": "Picture first"
+				},
+				"cover": {
+					"label": "Title on the picture"
+				},
+				"panorama": {
+					"label": "Panorama under the title"
+				},
+				"wide": {
+					"label": "Title across the page"
+				},
+				"rail": {
+					"label": "Title in a side column"
+				}
+			}
+		}
+	},
+	"slots": {
+		"under": {
+			"label": "Under the title",
+			"description": "What belongs to the title, such as the shop's categories as Category links."
+		},
+		"beside": {
+			"label": "Beside the title",
+			"description": "What the page is for, in the wide column of the Title in a side column layout: a product grid, a table, a form or questions. Under the title in the other layouts."
 		}
 	}
 }

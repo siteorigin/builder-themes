@@ -309,7 +309,33 @@
 				"paddingBlock",
 				"paddingInline",
 				"gap"
-			]
+			],
+			"variables": {
+				"formWidth": {
+					"css": "--signup-form-width",
+					"kind": "number",
+					"label": "Form column width",
+					"description": "How wide the form’s column is, in rem, where the form sits beside the heading and text in a wide row; they take the rest.",
+					"min": 20,
+					"max": 34,
+					"step": 1,
+					"default": 26,
+					"presets": [
+						{
+							"value": 22,
+							"label": "Compact"
+						},
+						{
+							"value": 26,
+							"label": "Standard"
+						},
+						{
+							"value": 30,
+							"label": "Wide"
+						}
+					]
+				}
+			}
 		},
 		"intro": {
 			"nodeId": "intro",
@@ -343,6 +369,22 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"form": {
+			"nodeId": "form",
+			"label": "Form",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"fieldRow": {
+			"nodeId": "fieldRow",
+			"label": "Field and button row",
+			"styleControls": [
+				"gap",
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"label": {

@@ -46,6 +46,7 @@
 	import { has, isDate } from '../runtime/util.js';
 	import { visitorText } from '../runtime/visitor-text.js';
 	import { siteAddress } from '../runtime/site-address.js';
+	import SoLink from '../runtime/Link.svelte';
 	import SoRichText from '../runtime/RichText.svelte';
 	import SoTurnstile from '../runtime/Turnstile.svelte';
 
@@ -61,11 +62,14 @@
 		formName = 'contact',
 		fields,
 		submitLabel = '',
+		directLabel = '',
+		directLink = null,
 		successMessage = '',
 		errorMessage = '',
 		privacyNotice = [],
 		redirect = null,
 		variant_tone = 'default',
+		variant_choices = 'default',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -504,7 +508,7 @@
 {/snippet}
 
 <section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<div class={['so-form__inner', intro && 'so-form__inner--split', so_o?.container]}>
+	<div class={['so-form__inner', intro && variant_choices !== 'words' && 'so-form__inner--split', variant_choices === 'words' && 'so-form__inner--words', so_o?.container]}>
 		{#if intro}
 			<div class={['so-form__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
@@ -546,9 +550,9 @@
 						<!-- Disabled while a message sends, as the text fields are read-only: its answers were already taken. -->
 						<!-- Radio buttons are a radio group, so it can say its answer is missing; each button is read with the group's
 						     problem. A group of checkboxes is a group by its legend. -->
-						<fieldset class="so-form__field so-form__choices" role={field.type === 'choice' ? 'radiogroup' : undefined} aria-invalid={problems[i] ? 'true' : undefined} disabled={status === 'sending'}>
+						<fieldset class={['so-form__field', 'so-form__choices', so_o?.fieldGroup]} role={field.type === 'choice' ? 'radiogroup' : undefined} aria-invalid={problems[i] ? 'true' : undefined} disabled={status === 'sending'}>
 							<legend class={['so-form__label', so_o?.label]}>{field.label}{@render required(field)}</legend>
-							<div class="so-form__options">
+							<div class={['so-form__options', variant_choices === 'words' && 'so-form__options--words', so_o?.choices]}>
 								{#each choicesOf(field) as choice, j (choice.key)}
 									<!-- The radio button covers its whole row, so the row is the target; the circle is drawn beside the words. -->
 									<label class="so-form__option">
@@ -583,7 +587,7 @@
 						<!-- Never shown, so it has no row: its value, else the page it is sent from, as the router has it now. -->
 						<input type="hidden" name={names[i]} value={String(field.value ?? '').trim() || page.url.pathname} />
 					{:else if field.type === 'checkbox'}
-						<div class="so-form__field">
+						<div class={['so-form__field', so_o?.fieldGroup]}>
 							<label class="so-form__option so-form__check">
 								<input
 									class="so-form__toggle"
@@ -608,7 +612,7 @@
 							{@render fieldError(i)}
 						</div>
 					{:else}
-						<div class={['so-form__field', paired[i] && 'so-form__field--paired']}>
+						<div class={['so-form__field', paired[i] && 'so-form__field--paired', so_o?.fieldGroup]}>
 							<label class={['so-form__label', so_o?.label]} for={uid + '-' + i}>{field.label}{@render required(field)}</label>
 							<!-- A hint shares the control's row of the field, as a file's shares its chooser's. -->
 							{#if field.type !== 'file' && hintOf(field)}<div class="so-form__hinted">{@render control(field, i)}{@render hint(field, i)}</div>{:else}{@render control(field, i)}{/if}
@@ -626,7 +630,10 @@
 				</div>
 				{#if has(privacyNotice)}<SoRichText data-so-text={so_text?.('privacyNotice')} value={privacyNotice} class="so-form__privacy" />{/if}
 				{#if siteKey}<SoTurnstile bind:this={check} {siteKey} />{/if}
-				<div class="so-form__actions">{@render send()}</div>
+				<div class="so-form__actions">
+					{@render send()}
+					{#if has(directLabel)}<SoLink data-so-text={so_text?.('directLabel')} link={directLink} appearance={ready ? 'text' : 'primary'} class="so-form__direct">{directLabel}</SoLink>{/if}
+				</div>
 			</form>
 			<!-- Live regions stay in the page, outside the busy form, so their changes are announced. Empty, they take no room. -->
 			<div class="so-form__messages">
@@ -665,6 +672,11 @@
 	}
 	.so-form:where(.so-form--tone-muted) {
 		background: var(--so-color-surface-alt);
+	}
+	.so-form:where(.so-form--tone-campaign) {
+		--so-form-muted: color-mix(in srgb, var(--so-color-text) 84%, transparent);
+		--so-form-raised: var(--so-color-surface);
+		background: var(--so-color-campaign, var(--so-color-surface-alt));
 	}
 	/* On a dark section the fields are a step above the ground rather than white holes in it, and the browser draws
 	   its own parts of them (the caret, autofill) for a dark page. */
@@ -883,6 +895,22 @@
 	.so-form__control:where(:autofill) {
 		-webkit-text-fill-color: var(--so-form-ink);
 		box-shadow: inset 0 0 0 100vmax color-mix(in srgb, var(--so-form-tick) 6%, var(--so-form-field));
+	}
+	/* The browser's calendar and clock buttons, drawn in the field's own ink: its own icons follow the page's colour
+	   scheme, not the field's, so they all but vanish on a dark look's field. */
+	.so-form__control::-webkit-calendar-picker-indicator {
+		background: currentColor;
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2v4M16 2v4M3 10h18'/%3E%3Cpath d='M3 4h18v18H3z'/%3E%3C/svg%3E") center / 1.125em no-repeat;
+		forced-color-adjust: none;
+		cursor: pointer;
+	}
+	.so-form__control:where([type='time'])::-webkit-calendar-picker-indicator {
+		mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 6v6l4 2'/%3E%3C/svg%3E");
+	}
+	/* The first field to put right is jumped to: it stops below the sticky header, with its label in view. */
+	.so-form__control,
+	.so-form__toggle {
+		scroll-margin-block-start: calc(var(--so-header-offset, 4.5rem) + 3.5rem);
 	}
 	/* Email addresses and phone numbers are typed left to right, whichever way the page runs, and start at the side
 	   the page's text does. */
@@ -1114,6 +1142,82 @@
 		}
 	}
 
+	/* Words to pick from: the answers run on like a sentence, at a headline's size, each one a box to tick without its
+	   box. Picked, a word is marked as a pen would mark it, in the tick's colour, and its comma goes. */
+	.so-form__inner:where(.so-form__inner--words) {
+		max-width: var(--so-container-content);
+		gap: var(--so-space-xl);
+	}
+	.so-form__heading:where(.so-form__inner--words *) {
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+	}
+	.so-form__options {
+		--form-words: 100;
+	}
+	.so-form__options:where(.so-form__options--words) {
+		flex-flow: row wrap;
+		align-items: baseline;
+		gap: 0 0.34em;
+		margin-block: var(--so-space-sm) var(--so-space-xl);
+		font-family: var(--so-text-h1-family);
+		font-size: calc(var(--so-text-h1-size) * var(--form-words) / 100);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		line-height: 1.15;
+	}
+	.so-form__option:where(.so-form__options--words *) {
+		display: block;
+		min-width: 0;
+		max-width: 100%;
+		padding-block: 0.16em;
+	}
+	.so-form__option:where(.so-form__options--words *):where(:not(:last-child))::after {
+		content: ',';
+	}
+	.so-form__option:where(.so-form__options--words *):where(:has(.so-form__toggle:checked))::after {
+		visibility: hidden;
+	}
+	.so-form__box:where(.so-form__options--words *) {
+		display: none;
+	}
+	.so-form__option-text:where(.so-form__options--words *) {
+		padding-inline: 0.1em;
+		margin-inline: -0.1em;
+		border-radius: var(--so-radius-sm);
+		box-decoration-break: clone;
+		overflow-wrap: anywhere;
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-decoration-color: color-mix(in srgb, currentColor 32%, transparent);
+		text-underline-offset: 0.18em;
+	}
+	.so-form__option-text:where(.so-form__options--words .so-form__toggle:checked ~ *) {
+		background: var(--so-form-tick);
+		color: var(--so-form-on-tick);
+		text-decoration-color: transparent;
+	}
+	.so-form__option-text:where(.so-form__options--words .so-form__toggle:focus-visible ~ *) {
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
+		outline-offset: 2px;
+	}
+	@media (hover: hover) {
+		.so-form__option-text:where(.so-form__options--words .so-form__option:hover .so-form__toggle:not(:checked, :disabled) ~ *) {
+			text-decoration-color: currentColor;
+			text-decoration-thickness: 2px;
+		}
+	}
+	@media (forced-colors: active) {
+		.so-form__option-text:where(.so-form__options--words .so-form__toggle:checked ~ *) {
+			forced-color-adjust: none;
+			background: Highlight;
+			color: HighlightText;
+		}
+	}
+
 	/* Off the start edge (off the end, a right-to-left page would scroll to it), with no size of its own, so nothing
 	   measures it as a control on the page. */
 	.so-form__trap {
@@ -1145,8 +1249,15 @@
 		align-items: center;
 		justify-items: center;
 	}
+	/* The direct way to write leads while the form cannot send. */
+	:where(.so-form__actions) :global(.so-form__direct:where(.so-btn--primary)) {
+		order: -1;
+	}
 	/* A phone's send button spans the form, under the thumb. */
 	@media (max-width: 767.98px) {
+		:where(.so-form__actions) :global(.so-form__direct:where(.so-btn--primary)) {
+			width: 100%;
+		}
 		:where(.so-form__actions) .so-form__send {
 			width: 100%;
 		}

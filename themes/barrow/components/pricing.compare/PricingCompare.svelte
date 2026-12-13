@@ -63,7 +63,7 @@
 			</div>
 		{/if}
 		<div class="compare__body">
-			<table class="compare__table">
+			<table class={['compare__table', so_o?.comparison]}>
 				<thead class="compare__head">
 					<tr class={['compare__plans', so_o?.plans]}>
 						<td class="compare__corner"></td>
@@ -196,8 +196,10 @@
 	}
 
 	/* The table is laid out with flex and grid rather than as a table: on a phone every row stacks, and from tablet up
-	   the plans' headings share rows across the columns. Its cells start bare. */
+	   the plans' headings share rows across the columns. Its cells start bare. The Comparison part: its variable scales
+	   the features' column from tablet up. */
 	.compare__table {
+		--compare-feature-scale: 100;
 		display: flex;
 		flex-direction: column;
 	}
@@ -417,7 +419,7 @@
 		.compare__row,
 		.compare__actions {
 			display: grid;
-			grid-template-columns: 30%;
+			grid-template-columns: calc(30% * var(--compare-feature-scale) / 100);
 			grid-auto-columns: minmax(0, 1fr);
 			grid-auto-flow: column;
 		}
@@ -517,7 +519,7 @@
 		:where(.compare--four-plans) .compare__plans,
 		:where(.compare--four-plans) .compare__row,
 		:where(.compare--four-plans) .compare__actions {
-			grid-template-columns: 25%;
+			grid-template-columns: calc(25% * var(--compare-feature-scale) / 100);
 		}
 	}
 

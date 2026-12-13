@@ -23,5 +23,236 @@
 			"lead": "",
 			"caption": ""
 		}
+	},
+	"sizes-and-spacing": {
+		"props": {
+			"primaryLabel": "An action",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/primary"
+			},
+			"secondaryLabel": "A secondary action",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/secondary"
+			}
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.2xl"
+					},
+					"minHeight": "70rem"
+				}
+			},
+			"container": {
+				"base": {
+					"maxWidth": "1000px",
+					"rowGap": {
+						"token": "space.2xl"
+					}
+				}
+			},
+			"content": {
+				"base": {
+					"maxWidth": "900px",
+					"rowGap": {
+						"token": "space.2xl"
+					}
+				}
+			},
+			"title": {
+				"base": {
+					"gap": {
+						"token": "space.lg"
+					}
+				}
+			},
+			"copy": {
+				"base": {
+					"gap": {
+						"token": "space.xl"
+					}
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "10em"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "20em"
+				}
+			},
+			"actions": {
+				"base": {
+					"gap": {
+						"token": "space.lg"
+					}
+				}
+			},
+			"action": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.md"
+					},
+					"paddingInline": {
+						"token": "space.2xl"
+					},
+					"minHeight": "64px"
+				}
+			},
+			"secondaryAction": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.md"
+					},
+					"paddingInline": {
+						"token": "space.2xl"
+					},
+					"minHeight": "64px"
+				}
+			},
+			"figure": {
+				"base": {
+					"maxWidth": "900px",
+					"rowGap": {
+						"token": "space.xl"
+					}
+				}
+			},
+			"chrome": {
+				"base": {
+					"paddingInline": {
+						"token": "space.2xl"
+					},
+					"minHeight": "72px"
+				}
+			},
+			"media": {
+				"base": {
+					"aspectRatio": "21/9"
+				}
+			}
+		}
+	},
+	"centered-sizes-and-spacing": {
+		"props": {
+			"primaryLabel": "An action",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/primary"
+			},
+			"secondaryLabel": "A secondary action",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/secondary"
+			}
+		},
+		"variants": {
+			"layout": "centered"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.2xl"
+					},
+					"minHeight": "70rem"
+				}
+			},
+			"container": {
+				"base": {
+					"maxWidth": "1000px",
+					"rowGap": {
+						"token": "space.2xl"
+					}
+				}
+			},
+			"content": {
+				"base": {
+					"maxWidth": "900px",
+					"rowGap": {
+						"token": "space.2xl"
+					}
+				}
+			},
+			"title": {
+				"base": {
+					"gap": {
+						"token": "space.lg"
+					}
+				}
+			},
+			"copy": {
+				"base": {
+					"gap": {
+						"token": "space.xl"
+					}
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "10em"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "20em"
+				}
+			},
+			"actions": {
+				"base": {
+					"gap": {
+						"token": "space.lg"
+					}
+				}
+			},
+			"action": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.md"
+					},
+					"paddingInline": {
+						"token": "space.2xl"
+					},
+					"minHeight": "64px"
+				}
+			},
+			"secondaryAction": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.md"
+					},
+					"paddingInline": {
+						"token": "space.2xl"
+					},
+					"minHeight": "64px"
+				}
+			},
+			"figure": {
+				"base": {
+					"maxWidth": "900px",
+					"rowGap": {
+						"token": "space.xl"
+					}
+				}
+			},
+			"chrome": {
+				"base": {
+					"paddingInline": {
+						"token": "space.2xl"
+					},
+					"minHeight": "72px"
+				}
+			},
+			"media": {
+				"base": {
+					"aspectRatio": "21/9"
+				}
+			}
+		}
 	}
 }

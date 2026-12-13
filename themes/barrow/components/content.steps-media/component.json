@@ -334,7 +334,8 @@
 			"styleControls": [
 				"background",
 				"border",
-				"radius"
+				"radius",
+				"paddingBlock"
 			],
 			"list": "steps"
 		},
@@ -343,7 +344,17 @@
 			"label": "Step title",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"stepDetails": {
+			"nodeId": "stepDetails",
+			"label": "Open step’s text",
+			"styleControls": [
+				"paddingInline"
 			]
 		},
 		"stepText": {

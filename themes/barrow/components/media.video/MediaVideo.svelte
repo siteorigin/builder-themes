@@ -48,7 +48,7 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['video__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<VideoPlayer {url} {title} {poster} {playback} class={so_o?.player} />
+		<VideoPlayer {url} {title} {poster} {playback} class={['video__player', so_o?.player]} />
 	</div>
 </section>
 
@@ -113,5 +113,14 @@
 	:where(.video--tone-inverse) .video__lead {
 		color: var(--so-color-on-inverse);
 		opacity: 0.78;
+	}
+
+	/* The player's shape is its own box's, so the Player part sets it: what the player holds its frame open with follows. The
+	   ratio is the box's inside any border, as the player draws it. */
+	:where(.video__inner) :global(.video__player) {
+		aspect-ratio: auto 16 / 9;
+	}
+	:where(.video__inner) :global(.video__player::before) {
+		aspect-ratio: inherit !important;
 	}
 </style>

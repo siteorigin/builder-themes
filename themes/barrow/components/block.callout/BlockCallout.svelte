@@ -64,6 +64,10 @@
 		background: color-mix(in srgb, var(--so-color-brand) 6%, var(--so-color-surface));
 		color: var(--so-color-text);
 	}
+	/* In a box taller than its content the eyebrow stays on its heading, and the rail runs on down to the foot. */
+	.callout:where(:has(> .callout__eyebrow)) {
+		grid-template-rows: auto 1fr;
+	}
 	.callout:where(.callout--tone-muted) {
 		background: var(--so-color-surface-alt);
 	}

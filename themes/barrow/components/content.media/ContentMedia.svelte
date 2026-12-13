@@ -104,14 +104,16 @@
 		margin-inline: auto;
 	}
 
+	/* One gap spaces the copy, so the owner can open or close it as a whole: the text, the points and the buttons each add
+	   the rest of their own space to it. */
 	.media__content {
 		display: flex;
 		flex-direction: column;
 		align-items: start;
+		gap: var(--so-space-xs);
 		min-width: 0;
 	}
 	.media__eyebrow {
-		margin-block-end: var(--so-space-xs);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -132,7 +134,7 @@
 		text-transform: var(--so-text-h2-transform, none);
 	}
 	:where(.media__content) :global(.media__body) {
-		margin-block-start: var(--so-space-md);
+		margin-block-start: calc(var(--so-space-md) - var(--so-space-xs));
 		max-width: 32em;
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
@@ -152,7 +154,7 @@
 		flex-direction: column;
 		gap: var(--so-space-md);
 		max-width: 34em;
-		margin-block-start: var(--so-space-xl);
+		margin-block-start: calc(var(--so-space-xl) - var(--so-space-xs));
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
@@ -187,6 +189,14 @@
 		align-items: stretch;
 		gap: var(--so-space-xs);
 		width: 100%;
+		margin-block-start: calc(var(--so-space-xl) - var(--so-space-xs));
+	}
+	/* With no heading above them, first or straight under the eyebrow, each keeps its space whole. */
+	:where(.media__content) :global(.media__body:where(:first-child, .media__eyebrow + *)) {
+		margin-block-start: var(--so-space-md);
+	}
+	.media__points:where(:first-child, .media__eyebrow + *),
+	.media__actions:where(:first-child, .media__eyebrow + *) {
 		margin-block-start: var(--so-space-xl);
 	}
 	:where(.media__actions) :global(.media__action) {
@@ -202,13 +212,13 @@
 	/* The picture sits flat on the page: no frame, no shadow, small corners. */
 	.media__frame {
 		min-width: 0;
-		border-radius: var(--so-radius-sm);
+		border-radius: var(--so-radius-picture, var(--so-radius-sm));
 		background: var(--so-color-surface-alt);
 	}
 	:where(.media__frame) :global(.media__image) {
 		aspect-ratio: 4 / 3;
 		object-fit: cover;
-		border-radius: var(--so-radius-sm);
+		border-radius: var(--so-radius-picture, var(--so-radius-sm));
 	}
 
 	/* From tablet the copy and the picture sit on the site's grid, a grid gutter between its columns, each across all of

@@ -94,6 +94,7 @@
 				"background",
 				"border",
 				"radius",
+				"paddingInline",
 				"minHeight"
 			]
 		},

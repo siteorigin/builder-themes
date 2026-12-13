@@ -370,5 +370,25 @@
 			"lead": "",
 			"items": []
 		}
+	},
+	"every-control": {
+		"overrides": {
+			"days": {
+				"base": {
+					"maxWidth": "36rem",
+					"rowGap": "96px"
+				}
+			},
+			"dayGroup": {
+				"base": {
+					"rowGap": "40px"
+				}
+			},
+			"entryText": {
+				"base": {
+					"rowGap": "16px"
+				}
+			}
+		}
 	}
 }

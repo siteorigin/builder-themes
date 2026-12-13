@@ -2,7 +2,7 @@
 	"componentId": "data.table",
 	"contractVersion": 1,
 	"name": "Data table",
-	"description": "A table with named columns: timetables, schedules, opening hours, price lists and side-by-side comparisons. Every cell keeps its column header, and a wide table scrolls sideways on a phone.",
+	"description": "A table with named columns: timetables, schedules, opening hours, price lists and side-by-side comparisons. Every cell keeps its column header, and a wide table scrolls sideways on a phone. Two large layouts make a size chart or a comparison the picture of its page.",
 	"category": "content",
 	"tags": [
 		"table",
@@ -185,7 +185,57 @@
 			"styleControls": [
 				"maxWidth",
 				"gap"
-			]
+			],
+			"variables": {
+				"headScale": {
+					"css": "--sheet-head",
+					"kind": "number",
+					"label": "Size of the column headings",
+					"description": "In Large column headings and Marked grid, as a percentage of the size they are drawn at.",
+					"min": 60,
+					"max": 110,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 75,
+							"label": "Smaller"
+						},
+						{
+							"value": 100,
+							"label": "Standard"
+						},
+						{
+							"value": 110,
+							"label": "Larger"
+						}
+					]
+				},
+				"firstScale": {
+					"css": "--sheet-first",
+					"kind": "number",
+					"label": "Width of the first column",
+					"description": "In Large column headings and Marked grid, as a percentage of the width it is drawn at.",
+					"min": 85,
+					"max": 125,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 85,
+							"label": "Narrow"
+						},
+						{
+							"value": 100,
+							"label": "Standard"
+						},
+						{
+							"value": 125,
+							"label": "Wide"
+						}
+					]
+				}
+			}
 		},
 		"intro": {
 			"nodeId": "intro",
@@ -250,8 +300,27 @@
 				"muted": {
 					"label": "Soft background"
 				},
+				"campaign": {
+					"label": "Campaign panel"
+				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Reference sheet"
+				},
+				"run": {
+					"label": "Large column headings"
+				},
+				"marks": {
+					"label": "Marked grid, bold cells as discs"
 				}
 			}
 		}

@@ -214,6 +214,13 @@
 				"transitionEasing"
 			]
 		},
+		"titleRow": {
+			"nodeId": "titleRow",
+			"label": "Title and badge",
+			"styleControls": [
+				"gap"
+			]
+		},
 		"title": {
 			"nodeId": "title",
 			"label": "Title",

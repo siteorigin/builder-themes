@@ -99,5 +99,53 @@
 		"props": {
 			"points": []
 		}
+	},
+	"every-control": {
+		"props": {
+			"eyebrow": "Short label",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A sentence or two of text for this section."
+						}
+					]
+				}
+			],
+			"actionLabel": "An action",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/action"
+			}
+		},
+		"overrides": {
+			"content": {
+				"base": {
+					"rowGap": "32px"
+				}
+			}
+		}
+	},
+	"no-heading": {
+		"props": {
+			"eyebrow": "Short label",
+			"heading": "",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A sentence or two of text for this section."
+						}
+					]
+				}
+			],
+			"actionLabel": "An action",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/action"
+			}
+		}
 	}
 }

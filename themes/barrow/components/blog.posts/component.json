@@ -281,33 +281,40 @@
 					"tag": "div",
 					"children": [
 						{
-							"kind": "text",
-							"id": "eyebrow",
-							"tag": "p",
-							"text": {
-								"$prop": "eyebrow"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "heading",
-							"tag": {
-								"$prop": "headingLevel"
-							},
-							"text": {
-								"$prop": "heading"
-							},
-							"when": {
-								"$prop": "heading"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "lead",
-							"tag": "p",
-							"text": {
-								"$prop": "lead"
-							}
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								}
+							]
 						},
 						{
 							"kind": "element",
@@ -432,6 +439,55 @@
 				"gap"
 			]
 		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"columns": {
+			"nodeId": "columns",
+			"label": "Heading and posts",
+			"styleControls": [
+				"rowGap"
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--posts-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the heading takes beside the posts in Text only, from desktop up; the posts take the rest.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide list"
+						},
+						{
+							"value": 4,
+							"label": "Standard"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
+		},
+		"introColumn": {
+			"nodeId": "introColumn",
+			"label": "Heading column"
+		},
+		"postsColumn": {
+			"nodeId": "postsColumn",
+			"label": "Posts column"
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -456,7 +512,81 @@
 			"styleControls": [
 				"gap",
 				"maxWidth"
-			]
+			],
+			"variables": {
+				"pictureShare": {
+					"css": "--posts-picture-split",
+					"kind": "number",
+					"label": "Picture width",
+					"description": "How many of twelve columns each picture takes beside its text in Image left, Image right and Alternating, and in the second of two posts in Featured first, wherever they sit side by side.",
+					"min": 3,
+					"max": 7,
+					"step": 0.2,
+					"default": 4.8,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Narrow"
+						},
+						{
+							"value": 4.8,
+							"label": "Standard"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				},
+				"thumbnailScale": {
+					"css": "--posts-thumbnail-scale",
+					"kind": "number",
+					"label": "Thumbnail size",
+					"description": "How large the small pictures are in Grid while it shows as a ruled list, on phones and tablets, as a percentage of their standard size.",
+					"min": 75,
+					"max": 150,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 80,
+							"label": "Small"
+						},
+						{
+							"value": 100,
+							"label": "Standard"
+						},
+						{
+							"value": 130,
+							"label": "Large"
+						}
+					]
+				},
+				"masonrySpacing": {
+					"css": "--posts-masonry-spacing",
+					"kind": "number",
+					"label": "Masonry spacing",
+					"description": "The space between the cards in Masonry, across and down, as a percentage of its standard size.",
+					"min": 50,
+					"max": 150,
+					"step": 10,
+					"default": 100,
+					"presets": [
+						{
+							"value": 70,
+							"label": "Compact"
+						},
+						{
+							"value": 100,
+							"label": "Standard"
+						},
+						{
+							"value": 130,
+							"label": "Airy"
+						}
+					]
+				}
+			}
 		},
 		"card": {
 			"nodeId": "card",
@@ -476,6 +606,44 @@
 				"transitionDuration",
 				"transitionEasing"
 			]
+		},
+		"leadCard": {
+			"nodeId": "leadCard",
+			"label": "Featured post",
+			"variables": {
+				"leadPictureShare": {
+					"css": "--posts-lead-split",
+					"kind": "number",
+					"label": "Featured picture width",
+					"description": "How many of twelve columns the first post’s picture takes beside its text in Featured first; the text takes the rest.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide copy"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 8,
+							"label": "Wide picture"
+						}
+					]
+				}
+			}
+		},
+		"leadFrame": {
+			"nodeId": "leadFrame",
+			"label": "Featured picture frame"
+		},
+		"leadCopy": {
+			"nodeId": "leadCopy",
+			"label": "Featured post column"
 		},
 		"cardImage": {
 			"nodeId": "cardImage",
@@ -539,6 +707,32 @@
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and posts",
+			"part": "columns",
+			"variable": "headingShare",
+			"between": [
+				"introColumn",
+				"postsColumn"
+			],
+			"of": 12,
+			"sizing": "space"
+		},
+		{
+			"kind": "split",
+			"label": "Featured picture and copy",
+			"part": "leadCard",
+			"variable": "leadPictureShare",
+			"between": [
+				"leadFrame",
+				"leadCopy"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",
