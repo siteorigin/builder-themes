@@ -3,7 +3,22 @@
 		"props": {
 			"eyebrow": "Short label",
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"fallback": [
+				{
+					"id": "note-1",
+					"title": "How a shirt should fit",
+					"excerpt": "Fasten the buttons and reach forward. Here’s how to check the shoulders and the sleeve length.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-0"
+					},
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					}
+				}
+			]
 		}
 	},
 	"filtered": {
@@ -25,7 +40,22 @@
 		"props": {
 			"eyebrow": "Short label",
 			"heading": "A heading for this section",
-			"lead": "A sentence or two that introduces this section and says who it is for."
+			"lead": "A sentence or two that introduces this section and says who it is for.",
+			"fallback": [
+				{
+					"id": "note-1",
+					"title": "How a shirt should fit",
+					"excerpt": "Fasten the buttons and reach forward. Here’s how to check the shoulders and the sleeve length.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-0"
+					},
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					}
+				}
+			]
 		},
 		"overrides": {
 			"root": {
@@ -98,6 +128,391 @@
 					"maxWidth": "18em"
 				}
 			}
+		}
+	},
+	"from-the-shop": {
+		"props": {
+			"eyebrow": "From the shop",
+			"heading": "Fit and care",
+			"lead": "A few things we show people in the fitting room.",
+			"showReadMore": true,
+			"readMoreLabel": "Read the guide",
+			"fallback": [
+				{
+					"id": "note-1",
+					"title": "How a shirt should fit",
+					"excerpt": "Fasten the buttons and reach forward. Here’s how to check the shoulders and the sleeve length.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-0"
+					},
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "image-left"
+		}
+	},
+	"right-to-left": {
+		"props": {
+			"eyebrow": "دليل المتجر",
+			"heading": "من الورشة",
+			"showReadMore": true,
+			"readMoreLabel": "اقرأ المزيد",
+			"fallback": [
+				{
+					"id": "note-1",
+					"title": "قياس القميص",
+					"excerpt": "قارن القياسات بقميص تملكه.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-0"
+					},
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "image-right"
+		},
+		"lang": "ar"
+	},
+	"one-no-photo": {
+		"props": {
+			"eyebrow": "From the shop",
+			"heading": "Fit and care",
+			"lead": "A few things we show people in the fitting room.",
+			"fallback": [
+				{
+					"id": "note-1",
+					"title": "How a shirt should fit",
+					"excerpt": "Fasten the buttons and reach forward. Here’s how to check the shoulders and the sleeve length.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-0"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "standard"
+		}
+	},
+	"no-link": {
+		"props": {
+			"heading": "Shop care notes",
+			"fallback": [
+				{
+					"id": "note-1",
+					"title": "How a shirt should fit",
+					"excerpt": "Fasten the buttons and reach forward. Here’s how to check the shoulders and the sleeve length.",
+					"pageLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "image-left"
+		}
+	},
+	"long-word": {
+		"props": {
+			"showReadMore": true,
+			"readMoreLabel": "Read the guide",
+			"fallback": [
+				{
+					"id": "note-2",
+					"title": "Stoffzusammensetzungskennzeichnung",
+					"excerpt": "Für Baumwollkleidungsstücke und Naturfaserwaschmittel.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-1"
+					},
+					"image": {
+						"assetId": "@media:alder-flat",
+						"alt": "Two hands smoothing the sleeve of an oat merino sweater laid flat on a grey towel"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "image-left"
+		}
+	},
+	"untitled": {
+		"props": {
+			"fallback": [
+				{
+					"id": "note-1",
+					"title": "  ",
+					"excerpt": "Fasten the buttons and reach forward. Here’s how to check the shoulders and the sleeve length.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-0"
+					},
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "image-left"
+		}
+	},
+	"one-note": {
+		"props": {
+			"showReadMore": true,
+			"readMoreLabel": "",
+			"showDate": false,
+			"showAuthor": false,
+			"showExcerpt": false,
+			"fallback": [
+				{
+					"id": "note-2",
+					"title": "Drying wool",
+					"excerpt": "Why a towel and a flat surface work better than a washing line.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-1"
+					},
+					"image": {
+						"assetId": "@media:alder-flat",
+						"alt": "Two hands smoothing the sleeve of an oat merino sweater laid flat on a grey towel"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "full"
+		}
+	},
+	"standard": {
+		"props": {
+			"showReadMore": true,
+			"readMoreLabel": "Read the guide",
+			"fallback": [
+				{
+					"id": "note-1",
+					"title": "How a shirt should fit",
+					"excerpt": "Fasten the buttons and reach forward. Here’s how to check the shoulders and the sleeve length.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-0"
+					},
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "standard"
+		}
+	},
+	"tall": {
+		"props": {
+			"eyebrow": "From the shop",
+			"heading": "Fit and care",
+			"lead": "A few things we show people in the fitting room.",
+			"showAuthor": false,
+			"showDate": false,
+			"fallback": [
+				{
+					"id": "note-1",
+					"title": "How a shirt should fit",
+					"excerpt": "Fasten the buttons and reach forward. Here’s how to check the shoulders and the sleeve length.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-0"
+					},
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "image-left"
+		},
+		"overrides": {
+			"cardImage": {
+				"base": {
+					"aspectRatio": "4 / 5"
+				}
+			},
+			"card": {
+				"base": {
+					"var:pictureShare": 4
+				}
+			}
+		}
+	},
+	"no-meta": {
+		"props": {
+			"showAuthor": false,
+			"showDate": false,
+			"showCategories": false,
+			"showReadMore": true,
+			"readMoreLabel": "Read the guide",
+			"fallback": [
+				{
+					"id": "note-2",
+					"title": "Drying wool",
+					"excerpt": "Why a towel and a flat surface work better than a washing line.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-1"
+					},
+					"image": {
+						"assetId": "@media:alder-flat",
+						"alt": "Two hands smoothing the sleeve of an oat merino sweater laid flat on a grey towel"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "image-right"
+		}
+	},
+	"large": {
+		"props": {
+			"heading": "From the journal",
+			"showReadMore": true,
+			"readMoreLabel": "Read the guide",
+			"fallback": [
+				{
+					"id": "note-6",
+					"title": "Three layers",
+					"excerpt": "Which size to choose if you wear a sweater under your overshirt.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-5"
+					},
+					"image": {
+						"assetId": "@media:alder-campaign",
+						"alt": "Two people seen from the shoulders down, one in an olive field overshirt over an oat sweater, the other in an oat sweater with a rust lambswool scarf"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "full"
+		},
+		"overrides": {
+			"card": {
+				"base": {
+					"var:pictureShare": 7
+				}
+			}
+		}
+	},
+	"launch": {
+		"props": {
+			"showReadMore": true,
+			"readMoreLabel": "Read the guide",
+			"fallback": [
+				{
+					"id": "note-5",
+					"title": "Caring for leather",
+					"excerpt": "A soft cloth and a cool spot away from a radiator.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-4"
+					},
+					"image": {
+						"assetId": "@media:alder-leather",
+						"alt": "Brown belt leather seen close, with an edge and a row of stitching"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "full"
+		}
+	},
+	"no-picture": {
+		"props": {
+			"showReadMore": true,
+			"readMoreLabel": "Read the guide",
+			"fallback": [
+				{
+					"id": "note-1",
+					"title": "How a shirt should fit",
+					"excerpt": "Fasten the buttons and reach forward. Here’s how to check the shoulders and the sleeve length.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-0"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "image-right"
+		}
+	},
+	"title-only": {
+		"props": {
+			"showAuthor": false,
+			"showDate": false,
+			"showCategories": false,
+			"showExcerpt": false,
+			"fallback": [
+				{
+					"id": "note-3",
+					"title": "A button comes loose",
+					"excerpt": "Three details to include in your note to the workroom.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-2"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "full"
 		}
 	}
 }
