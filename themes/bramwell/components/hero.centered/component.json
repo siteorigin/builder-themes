@@ -1,8 +1,8 @@
 {
 	"componentId": "hero.centered",
 	"contractVersion": 1,
-	"name": "Centered hero",
-	"description": "A type-led opening with no picture: an eyebrow set on a hairline, a large left-aligned heading, supporting copy, up to two actions and an optional note under them. Stacked, or with the copy beside the heading from desktop.",
+	"name": "Type-led hero",
+	"description": "A large left-aligned heading below a single rule. Put the copy underneath or in a rail to either side. Add an issue number, date or reference at the other end of the line.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -14,7 +14,7 @@
 		"text",
 		"type"
 	],
-	"icon": "text-align-center",
+	"icon": "type",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
@@ -23,10 +23,18 @@
 			"group": "Text",
 			"sampleDefault": true
 		},
+		"reference": {
+			"type": "string",
+			"label": "Date or reference",
+			"default": "",
+			"maxLength": 84,
+			"group": "Text",
+			"description": "Set opposite the eyebrow on the line below the rule."
+		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Advice that fits the business you run today",
+			"default": "What should you hand over to your next hire?",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -83,7 +91,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Every engagement starts with a conversation about what is happening in the business, and ends with a written summary of what we found and what we would do next.",
+			"default": "We work through a week in your business with you. Together we separate the decisions only you can make from the work a new colleague could take on.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -92,7 +100,9 @@
 			"type": "string",
 			"label": "Primary button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"maxLength": 100,
+			"description": "Set the link to show this button on the published page."
 		},
 		"primaryLink": {
 			"type": "link",
@@ -107,7 +117,9 @@
 			"type": "string",
 			"label": "Secondary button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"maxLength": 100,
+			"description": "Set the link to show this button on the published page."
 		},
 		"secondaryLink": {
 			"type": "link",
@@ -121,7 +133,7 @@
 		"note": {
 			"type": "string",
 			"label": "Note",
-			"default": "The first conversation is free, with no obligation to go further.",
+			"default": "Bring a recent diary and a list of the jobs that keep slipping.",
 			"description": "A short line under the buttons with the practical detail a visitor wants before they click: a fee, opening hours, who it is for. Leave it empty to hide it.",
 			"group": "Actions",
 			"sampleDefault": true
@@ -129,6 +141,7 @@
 	},
 	"copyFields": [
 		"eyebrow",
+		"reference",
 		"heading",
 		"lead",
 		"primaryLabel",
@@ -152,25 +165,50 @@
 							"tag": "div",
 							"children": [
 								{
-									"kind": "text",
-									"id": "eyebrow",
-									"tag": "p",
-									"text": {
-										"$prop": "eyebrow"
-									}
+									"kind": "element",
+									"id": "dateline",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "eyebrow",
+											"tag": "p",
+											"text": {
+												"$prop": "eyebrow"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "reference",
+											"tag": "p",
+											"text": {
+												"$prop": "reference"
+											},
+											"when": {
+												"$prop": "reference"
+											}
+										}
+									]
 								},
 								{
-									"kind": "text",
-									"id": "heading",
-									"tag": {
-										"$prop": "headingLevel"
-									},
-									"text": {
-										"$prop": "heading"
-									},
-									"when": {
-										"$prop": "heading"
-									}
+									"kind": "element",
+									"id": "titleColumn",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "heading",
+											"tag": {
+												"$prop": "headingLevel"
+											},
+											"text": {
+												"$prop": "heading"
+											},
+											"when": {
+												"$prop": "heading"
+											}
+										}
+									]
 								},
 								{
 									"kind": "element",
@@ -243,6 +281,7 @@
 			"label": "Section",
 			"styleControls": [
 				"paddingBlock",
+				"paddingInline",
 				"background",
 				"backgroundImage",
 				"parallax",
@@ -291,6 +330,22 @@
 					]
 				}
 			}
+		},
+		"dateline": {
+			"nodeId": "dateline",
+			"label": "Dateline",
+			"styleControls": [
+				"rowGap",
+				"columnGap"
+			]
+		},
+		"reference": {
+			"nodeId": "reference",
+			"label": "Date or reference",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		},
 		"eyebrow": {
 			"nodeId": "eyebrow",
@@ -450,9 +505,229 @@
 					"label": "Stacked"
 				},
 				"start": {
-					"label": "Heading beside copy"
+					"label": "Heading first"
+				},
+				"end": {
+					"label": "Copy in the start rail"
 				}
 			}
 		}
+	},
+	"shownWhen": {
+		"primaryLabel": {
+			"has": [
+				"primaryLink"
+			]
+		},
+		"secondaryLabel": {
+			"has": [
+				"secondaryLink"
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"hero",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			},
+			"tone-brand": {
+				"color": {
+					"token": "color.on-brand"
+				},
+				"background": {
+					"token": "color.brand"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"hero__container"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"hero__content"
+						],
+						"part": "content",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"hero__dateline"
+								],
+								"part": "dateline",
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"hero__eyebrow"
+										],
+										"part": "eyebrow",
+										"rules": {
+											"base": {
+												"textStyle": "text.eyebrow",
+												"color": {
+													"token": "color.brand"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												}
+											},
+											"tone-brand": {
+												"color": {
+													"token": "color.on-brand"
+												}
+											}
+										},
+										"text": {
+											"prop": "eyebrow"
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"hero__reference"
+										],
+										"part": "reference",
+										"rules": {
+											"base": {
+												"textStyle": "text.small"
+											}
+										},
+										"text": {
+											"prop": "reference"
+										}
+									}
+								]
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"hero__title-column"
+								],
+								"part": "titleColumn",
+								"children": [
+									{
+										"tag": "h1",
+										"classes": [
+											"hero__heading"
+										],
+										"part": "heading",
+										"rules": {
+											"base": {
+												"textStyle": "text.display"
+											}
+										},
+										"text": {
+											"prop": "heading",
+											"tagProp": "headingLevel"
+										}
+									}
+								]
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"hero__copy"
+								],
+								"part": "copy",
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"hero__lead"
+										],
+										"part": "lead",
+										"rules": {
+											"base": {
+												"textStyle": "text.lead",
+												"color": {
+													"token": "color.muted"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												},
+												"opacity": 0.82
+											},
+											"tone-brand": {
+												"color": {
+													"token": "color.on-brand"
+												},
+												"opacity": 0.82
+											}
+										},
+										"text": {
+											"prop": "lead"
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"hero__note"
+										],
+										"part": "note",
+										"rules": {
+											"base": {
+												"textStyle": "text.small",
+												"color": {
+													"token": "color.muted"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												},
+												"opacity": 0.82
+											},
+											"tone-brand": {
+												"color": {
+													"token": "color.on-brand"
+												},
+												"opacity": 0.82
+											}
+										},
+										"text": {
+											"prop": "note"
+										}
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }

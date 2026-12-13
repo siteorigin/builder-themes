@@ -236,5 +236,135 @@
 				}
 			}
 		}
+	},
+	"from-the-rail": {
+		"variants": {
+			"layout": "end",
+			"tone": "muted"
+		},
+		"props": {
+			"eyebrow": "Practice notes",
+			"reference": "Hiring   /   03",
+			"heading": "When does a growing firm need a finance director?",
+			"lead": "Start by looking at the decisions your accounts leave unanswered. It helps to bring the people who price the work and the people who deliver it to the same table.",
+			"note": "For owners and managing partners",
+			"primaryLabel": "Read the note",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/notes"
+			}
+		}
+	},
+	"dateline": {
+		"variants": {
+			"layout": "default",
+			"tone": "default"
+		},
+		"props": {
+			"eyebrow": "Practice notes",
+			"reference": "Working papers on ownership and succession   /   Number 3",
+			"heading": "When does a growing firm need a finance director?",
+			"lead": "Start by looking at the decisions your accounts leave unanswered. It helps to bring the people who price the work and the people who deliver it to the same table.",
+			"note": "For owners and managing partners",
+			"primaryLabel": "Read the note",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/notes"
+			},
+			"secondaryLabel": "See the series",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/series"
+			}
+		}
+	},
+	"dateline-rtl": {
+		"props": {
+			"primaryLabel": "ناقش احتياجاتك",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/approach"
+			},
+			"eyebrow": "طريقة عملنا",
+			"heading": "نصائح تناسب حجم عملك اليوم",
+			"lead": "تبدأ كل مهمة بحوار حول ما يجري في العمل، وتنتهي بملخص مكتوب لما وجدناه وما نقترح فعله بعد ذلك.",
+			"note": "المحادثة الأولى مجانية دون أي التزام.",
+			"reference": "الدليل العملي  /  ٣"
+		},
+		"lang": "ar",
+		"variants": {
+			"tone": "inverse",
+			"layout": "end"
+		}
+	},
+	"no-destination": {
+		"props": {
+			"primaryLabel": "Ask a question",
+			"secondaryLabel": "Find an office",
+			"lead": "",
+			"note": ""
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "start"
+		}
+	},
+	"secondary-only": {
+		"variants": {
+			"tone": "brand",
+			"layout": "end"
+		},
+		"props": {
+			"eyebrow": "Practice notes",
+			"reference": "Hiring   /   03",
+			"heading": "When does a growing firm need a finance director?",
+			"lead": "",
+			"note": "",
+			"primaryLabel": "Read the note",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLabel": "Read the notes",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			}
+		}
+	},
+	"reference-only": {
+		"props": {
+			"eyebrow": "",
+			"reference": "Practice notes   /   03",
+			"heading": "",
+			"note": ""
+		},
+		"variants": {
+			"layout": "end",
+			"tone": "default"
+		}
+	},
+	"no-dateline": {
+		"variants": {
+			"layout": "start",
+			"tone": "default"
+		},
+		"props": {
+			"eyebrow": "",
+			"reference": "",
+			"heading": "When does a growing firm need a finance director?",
+			"lead": "",
+			"note": "For owners and managing partners",
+			"primaryLabel": "Read the note",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/notes"
+			}
+		}
 	}
 }
