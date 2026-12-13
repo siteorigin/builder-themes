@@ -30,6 +30,8 @@
 
 	const shown = (item) => so_editing || has(item.value) || has(item.label) || has(item.context);
 	const count = $derived((items ?? []).filter(shown).length);
+	// Numeric ranges read from the first figure even with Arabic-Indic digits.
+	const range = (value) => /^\s*\p{Nd}[\p{Nd}:.,٫٬\s]*[–—-][\p{Nd}:.,٫٬\s]*\p{Nd}\s*$/u.test(value);
 </script>
 
 <section
@@ -55,7 +57,7 @@
 								<div class={['stats__figure', so_o?.figure, so_oi?.[item.id]?.figure]}>
 									<dt data-so-text={so_text?.('items.label', item.id)} class={['stats__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>
 									<dd class="stats__amount">
-										<span data-so-text={so_text?.('items.value', item.id)} class={['stats__value', so_o?.value, so_oi?.[item.id]?.value]}>{item.value}</span>
+										<span data-so-text={so_text?.('items.value', item.id)} class={['stats__value', so_o?.value, so_oi?.[item.id]?.value]}>{#if range(item.value)}<bdo dir="ltr">{item.value}</bdo>{:else}{item.value}{/if}</span>
 										{#if has(item.unit)}<span data-so-text={so_text?.('items.unit', item.id)} class={['stats__unit', so_o?.unit, so_oi?.[item.id]?.unit]}>{item.unit}</span>{/if}
 									</dd>
 									{#if has(item.context)}<dd><div data-so-text={so_text?.('items.context', item.id)} class={['stats__context', so_o?.context, so_oi?.[item.id]?.context]}>{item.context}</div></dd>{/if}

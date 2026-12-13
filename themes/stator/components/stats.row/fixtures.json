@@ -623,5 +623,24 @@
 		"variants": {
 			"tone": "inverse"
 		}
+	},
+	"rtl-range": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "",
+			"heading": "أوقات المراجعة",
+			"items": [
+				{
+					"id": "time",
+					"label": "العمل",
+					"value": "١٠–٢٠",
+					"unit": "دقيقة",
+					"context": "وقت المراجعة المعتاد"
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
 	}
 }

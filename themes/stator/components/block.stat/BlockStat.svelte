@@ -20,6 +20,9 @@
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+	// Numeric ranges read from the first figure even with Arabic-Indic digits.
+	const range = (value) => /^\s*\p{Nd}[\p{Nd}:.,٫٬\s]*[–—-][\p{Nd}:.,٫٬\s]*\p{Nd}\s*$/u.test(value);
+	const isRange = $derived(range(value));
 </script>
 
 {#if so_editing || has(value)}
@@ -33,13 +36,13 @@
 		<dl class={['stat__figure', so_o?.figure]}>
 			<dt data-so-text={so_text?.('label')} class={['stat__label', so_o?.label]}>{label}</dt>
 			<dd class="stat__reading">
-				<span dir="auto" data-so-text={so_text?.('value')} class={['stat__value', so_o?.value]}>{value}</span>
+				<span dir="auto" data-so-text={so_text?.('value')} class={['stat__value', so_o?.value]}>{#if isRange}<bdo dir="ltr">{value}</bdo>{:else}{value}{/if}</span>
 				{#if has(unit)}<span data-so-text={so_text?.('unit')} class={['stat__unit', so_o?.unit]}>{unit}</span>{/if}
 			</dd>
 		</dl>
 	{:else}
 		<p class={['stat__figure', 'stat__reading', so_o?.figure]}>
-			<span dir="auto" data-so-text={so_text?.('value')} class={['stat__value', so_o?.value]}>{value}</span>
+			<span dir="auto" data-so-text={so_text?.('value')} class={['stat__value', so_o?.value]}>{#if isRange}<bdo dir="ltr">{value}</bdo>{:else}{value}{/if}</span>
 			{#if has(unit)}<span data-so-text={so_text?.('unit')} class={['stat__unit', so_o?.unit]}>{unit}</span>{/if}
 		</p>
 	{/if}
