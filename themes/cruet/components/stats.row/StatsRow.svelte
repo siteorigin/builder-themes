@@ -91,9 +91,9 @@
 
 	/* The section head: eyebrow, heading and lead, unruled (the masthead rule is kept for a page's key heads). */
 	.stats__intro {
-		display: grid;
+		display: flex;
+		flex-direction: column;
 		gap: var(--so-space-xs);
-		align-content: start;
 	}
 	.stats__eyebrow {
 		margin: 0;
@@ -123,6 +123,7 @@
 		line-height: var(--so-text-lead-line-height);
 		font-weight: var(--so-text-lead-weight);
 		color: var(--so-color-muted);
+		text-wrap: balance;
 	}
 	:where(.stats--tone-inverse) .stats__lead {
 		color: color-mix(in srgb, currentColor 82%, transparent);
@@ -139,7 +140,8 @@
 		--stats-split: 4;
 	}
 	.stats__body {
-		display: grid;
+		display: flex;
+		flex-direction: column;
 		gap: var(--so-space-xl);
 		min-width: 0;
 	}

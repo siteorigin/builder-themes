@@ -263,5 +263,30 @@
 			"features": [],
 			"note": ""
 		}
+	},
+	"roomy-intro-and-packages": {
+		"props": {},
+		"overrides": {
+			"intro": {
+				"base": {
+					"gap": "24px"
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "320px"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "300px"
+				}
+			},
+			"mobileCards": {
+				"base": {
+					"rowGap": "80px"
+				}
+			}
+		}
 	}
 }

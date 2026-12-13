@@ -40,18 +40,26 @@
 		</blockquote>
 	{/if}
 	{#if has(portrait) || has(initials) || has(name) || has(role) || has(sourceLabel) || has(disclosure)}
-		<figcaption class={['testimonial__attribution', (has(portrait) || has(initials)) && 'testimonial__attribution--marked', so_o?.attribution]}>
+		<figcaption class={['testimonial__attribution', so_o?.attribution]}>
 			{#if has(portrait)}
 				<SoImage image={portrait} eager={so_eager} sizes="auto, 100vw" class={['testimonial__portrait', so_o?.portrait]} />
 			{:else if has(initials)}
 				<span data-so-text={so_text?.('initials')} class="testimonial__initials">{initials}</span>
 			{/if}
-			{#if has(name)}<p data-so-text={so_text?.('name')} class="testimonial__name">{name}</p>{/if}
-			{#if has(role)}<p data-so-text={so_text?.('role')} class="testimonial__role">{role}</p>{/if}
-			{#if has(sourceLabel)}
-				<SoLink data-so-text={so_text?.('sourceLabel')} link={sourceLink} appearance="text" class={['testimonial__source', so_o?.source]}>{sourceLabel}</SoLink>
+			{#if has(name) || has(role)}
+				<div class="testimonial__who">
+					{#if has(name)}<p data-so-text={so_text?.('name')} class="testimonial__name">{name}</p>{/if}
+					{#if has(role)}<p data-so-text={so_text?.('role')} class="testimonial__role">{role}</p>{/if}
+				</div>
 			{/if}
-			{#if has(disclosure)}<p data-so-text={so_text?.('disclosure')} class="testimonial__disclosure">{disclosure}</p>{/if}
+			{#if has(sourceLabel) || has(disclosure)}
+				<div class="testimonial__notes">
+					{#if has(sourceLabel)}
+						<SoLink data-so-text={so_text?.('sourceLabel')} link={sourceLink} appearance="text" class={['testimonial__source', so_o?.source]}>{sourceLabel}</SoLink>
+					{/if}
+					{#if has(disclosure)}<p data-so-text={so_text?.('disclosure')} class="testimonial__disclosure">{disclosure}</p>{/if}
+				</div>
+			{/if}
 		</figcaption>
 	{/if}
 </figure>
@@ -122,26 +130,46 @@
 
 	/* Who said it: a portrait or a monogram beside the name and what they had done. */
 	.testimonial__attribution {
-		display: grid;
-		grid-template-columns: 3rem minmax(0, 1fr);
+		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
 		column-gap: var(--so-space-sm);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 	}
+	/* The lines take what the portrait leaves; the source and the disclosure run the card's whole width below. */
+	.testimonial__who,
+	.testimonial__notes {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: inherit;
+		min-inline-size: 0;
+	}
+	.testimonial__who {
+		flex: 1 1 0;
+	}
+	/* A name or a role alone starts level with the portrait's top. */
+	.testimonial__who:where(:has(> :only-child)) {
+		align-self: flex-start;
+	}
+	.testimonial__notes {
+		flex: 0 0 100%;
+	}
 	:where(.testimonial) :global(.testimonial__portrait),
 	.testimonial__initials {
-		grid-column: 1;
-		grid-row: 1 / span 2;
+		flex: none;
 		inline-size: 3rem;
-		block-size: 3rem;
 		border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
 		border-radius: var(--so-radius-sm);
 	}
+	/* Square at any width. */
 	:where(.testimonial) :global(.testimonial__portrait) {
+		block-size: auto;
+		aspect-ratio: 1;
 		object-fit: cover;
 	}
 	.testimonial__initials {
+		block-size: 3rem;
 		display: grid;
 		place-items: center;
 		font-family: var(--so-font-display);
@@ -152,29 +180,15 @@
 	:where(.testimonial--tone-inverse) .testimonial__initials {
 		color: var(--so-color-accent);
 	}
-	.testimonial__name,
-	.testimonial__role {
-		grid-column: 2;
-	}
 	.testimonial__name {
-		align-self: end;
 		font-weight: var(--so-text-h3-weight);
 	}
 	.testimonial__role {
-		align-self: start;
 		color: var(--so-color-muted);
 	}
 	:where(.testimonial--tone-inverse) .testimonial__role,
 	:where(.testimonial--tone-muted) .testimonial__role {
 		color: color-mix(in srgb, currentColor 78%, transparent);
-	}
-	/* Without a portrait or initials, the lines start at the edge. */
-	:where(.testimonial__attribution:not(.testimonial__attribution--marked)) :is(.testimonial__name, .testimonial__role) {
-		grid-column: 1 / -1;
-	}
-	:where(.testimonial) :global(.testimonial__source),
-	.testimonial__disclosure {
-		grid-column: 1 / -1;
 	}
 	:where(.testimonial) :global(.testimonial__source) {
 		justify-self: start;

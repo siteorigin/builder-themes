@@ -2,7 +2,7 @@
 	"componentId": "media.gallery",
 	"contractVersion": 1,
 	"name": "Gallery",
-	"description": "A quiet contact sheet of pictures on one 3:2 ratio, each on a thin paper mat with its caption beneath it: three columns on a desktop, two on a tablet, one on a phone. Each picture can do nothing when clicked, open full size, or link to a page, and the pictures can settle in as they scroll into view. Use for the room, the kitchen, the dishes or an event. Without pictures it is a list of the captions; an entry without a picture among pictured ones is a paper card with its caption.",
+	"description": "A quiet contact sheet of pictures on one 3:2 ratio, each on a thin paper mat with its caption beneath it: three columns on a desktop, two on a tablet, one on a phone. Each picture can do nothing when clicked, open full size, or link to a page, and the pictures can settle in as they scroll into view. Use for the room, the kitchen, the dishes or an event. Without pictures it is left out of the published site; an entry without a picture among pictured ones is a paper card with its caption.",
 	"category": "media",
 	"tags": [
 		"gallery",
@@ -373,6 +373,39 @@
 				"gridAutoRows",
 				"gridAutoColumns",
 				"gap"
+			],
+			"variables": {
+				"barWidth": {
+					"css": "--gallery-bar",
+					"kind": "number",
+					"label": "Window bar width",
+					"description": "How thick the bars between the panes are in the Window layout, in hundredths of their own width.",
+					"min": 50,
+					"max": 250,
+					"step": 10,
+					"default": 100,
+					"presets": [
+						{
+							"value": 60,
+							"label": "Fine"
+						},
+						{
+							"value": 100,
+							"label": "Original"
+						},
+						{
+							"value": 200,
+							"label": "Heavy"
+						}
+					]
+				}
+			}
+		},
+		"leadCell": {
+			"nodeId": "leadCell",
+			"label": "Large picture",
+			"styleControls": [
+				"rowSpan"
 			]
 		},
 		"item": {
@@ -389,7 +422,9 @@
 				"transition",
 				"transitionDuration",
 				"transitionEasing",
-				"gap"
+				"gap",
+				"paddingBlock",
+				"paddingInline"
 			],
 			"list": "images"
 		},
@@ -429,6 +464,25 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "even",
+			"options": {
+				"even": {
+					"label": "Even rows"
+				},
+				"lead": {
+					"label": "Large first picture"
+				},
+				"window": {
+					"label": "Window (pictures as its panes)"
+				},
+				"panorama": {
+					"label": "Panoramas (long pictures, one under another)"
 				}
 			}
 		}

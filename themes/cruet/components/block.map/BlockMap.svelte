@@ -14,11 +14,11 @@
 
 	let {
 		provider = 'openstreetmap',
-		address = '28 Orchard Row, Millbrook',
+		address = '14 Juniper Lane, Harbour Quarter',
 		latitude = '51.5',
 		longitude = '-0.12',
 		title = 'Map showing where to find us',
-		caption = 'On the corner of Orchard Row and Mill Lane, under the green awning.',
+		caption = 'The door is on the side street, opposite the bakery.',
 		variant_tone = 'default',
 		so_text,
 		so_o = undefined,

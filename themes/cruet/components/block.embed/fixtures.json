@@ -39,5 +39,23 @@
 		"variants": {
 			"tone": "inverse"
 		}
+	},
+	"padded-caption": {
+		"variants": {
+			"tone": "card"
+		},
+		"props": {
+			"url": "https://example.com/embed",
+			"title": "A short title for the embedded content",
+			"caption": "Where to find the stall on market day."
+		},
+		"overrides": {
+			"caption": {
+				"base": {
+					"paddingBlock": "24px",
+					"paddingInline": "32px"
+				}
+			}
+		}
 	}
 }

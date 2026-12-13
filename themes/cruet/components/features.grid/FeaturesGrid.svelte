@@ -75,11 +75,11 @@
 					{#if shown.includes(item)}
 						<li class={['features__card', so_o?.card, so_oi?.[item.id]?.card]}>
 							{#if has(item.image)}
-								<div class="features__figure">
+								<div class={['features__figure', so_o?.cardFrame, so_oi?.[item.id]?.cardFrame]}>
 									<SoImage image={item.image} sizes="auto, 100vw" class={['features__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
 								</div>
 							{:else if pictured}
-								<div class="features__figure features__figure--empty" aria-hidden="true">
+								<div class={['features__figure', 'features__figure--empty', so_o?.cardFrame, so_oi?.[item.id]?.cardFrame]} aria-hidden="true">
 									<span class="features__panel"><span class="features__panel-name">{item.title}</span><span class="features__ornament"></span></span>
 								</div>
 							{:else if showIcons !== false}
@@ -90,7 +90,11 @@
 							{#if has(item.title) || so_editing}
 								<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['features__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>
 							{/if}
-							{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['features__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>{/if}
+							{#if has(item.description)}
+								<div class="features__words">
+									<p data-so-text={so_text?.('items.description', item.id)} class={['features__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>
+								</div>
+							{/if}
 							{#if has(item.linkLabel)}
 								<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="features__link">{item.linkLabel}</SoLink>
 							{/if}
@@ -135,8 +139,8 @@
 
 	/* The section head: eyebrow, heading and its note, stacked at the start edge. */
 	.features__intro {
-		display: grid;
-		justify-items: start;
+		display: flex;
+		flex-direction: column;
 		row-gap: var(--so-space-xs);
 	}
 	.features__eyebrow {
@@ -168,14 +172,17 @@
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
 		color: color-mix(in srgb, currentColor 82%, transparent);
+		text-wrap: balance;
 	}
 	:where(.features--tone-default, .features--tone-muted) .features__lead {
 		color: var(--so-color-muted);
 	}
 
-	/* The entries: open columns, a dotted rule above each and a dotted vertical rule in every gap. */
+	/* The entries: open columns, a dotted rule above each and a dotted vertical rule in every gap. The gap is a scale of
+	   the layout's own, so the rule stays in its middle. */
 	.features__grid {
-		--features-gap: var(--so-space-xl);
+		--features-gap-scale: 100;
+		--features-gap: calc(var(--so-space-xl) * var(--features-gap-scale) / 100);
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-xl) var(--features-gap);
@@ -196,18 +203,18 @@
 	}
 	@media (min-width: 1024px) {
 		.features__grid {
-			--features-gap: var(--so-space-2xl);
+			--features-gap: calc(var(--so-space-2xl) * var(--features-gap-scale) / 100);
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
 		:where(.features--layout-two-columns) .features__grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 		:where(.features--layout-four-columns) .features__grid {
-			--features-gap: var(--so-space-xl);
+			--features-gap: calc(var(--so-space-xl) * var(--features-gap-scale) / 100);
 			grid-template-columns: repeat(4, minmax(0, 1fr));
 		}
 		:where(.features--layout-sticky-split) .features__grid {
-			--features-gap: var(--so-space-xl);
+			--features-gap: calc(var(--so-space-xl) * var(--features-gap-scale) / 100);
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 		/* Two entries share the row in halves, whatever the column count, rather than leaving its end empty. */
@@ -270,10 +277,11 @@
 	.features__figure {
 		inline-size: 100%;
 		margin-block-end: var(--so-space-md);
-		padding: var(--so-space-xs);
+		padding: var(--so-space-mat, var(--so-space-xs));
 		background: var(--so-color-surface);
-		border: 1px solid var(--so-color-border);
+		border: min(1px, var(--so-space-mat, 1px)) solid var(--so-color-border);
 		border-radius: var(--so-radius-sm);
+		overflow: clip;
 	}
 	:where(.features--tone-inverse) .features__figure {
 		background: color-mix(in srgb, currentColor 6%, transparent);
@@ -341,6 +349,11 @@
 		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-h3-tracking);
 	}
+	/* The words fill the entry's width, and keep their own measure inside it. */
+	.features__words {
+		inline-size: 100%;
+		min-inline-size: 0;
+	}
 	.features__text {
 		max-inline-size: 30em;
 		margin-block-start: var(--so-space-xs);
@@ -401,6 +414,12 @@
 		}
 		:where(.features--layout-sticky-split .features__inner) > .features__grid {
 			grid-column: var(--features-line) / -1;
+		}
+	}
+	/* Four narrow columns on a desktop stand their pictures upright, so each keeps a size worth looking at. */
+	@media (min-width: 1024px) {
+		:where(.features--layout-four-columns .features__figure) :global(.features__image) {
+			aspect-ratio: 4 / 5;
 		}
 	}
 </style>

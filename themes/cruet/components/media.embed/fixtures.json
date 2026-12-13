@@ -74,5 +74,27 @@
 			"url": "",
 			"eyebrow": ""
 		}
+	},
+	"deep-mat": {
+		"props": {
+			"eyebrow": "Reservations",
+			"heading": "Reserve a table",
+			"lead": "Pick a night and a party size.",
+			"url": "https://example.com/embed",
+			"title": "Reserve a table"
+		},
+		"overrides": {
+			"mat": {
+				"base": {
+					"paddingBlock": "40px",
+					"paddingInline": "72px"
+				}
+			},
+			"intro": {
+				"base": {
+					"maxWidth": "320px"
+				}
+			}
+		}
 	}
 }

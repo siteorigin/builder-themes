@@ -27,5 +27,33 @@
 			"heading": "From the kitchen",
 			"lead": "Sample copy: one note from the kitchen, newest first."
 		}
+	},
+	"roomy-card": {
+		"variants": {
+			"layout": "standard"
+		},
+		"overrides": {
+			"card": {
+				"base": {
+					"rowGap": {
+						"token": "space.3xl"
+					}
+				}
+			},
+			"cardText": {
+				"base": {
+					"maxWidth": "20rem"
+				}
+			}
+		}
+	},
+	"narrow-excerpt": {
+		"overrides": {
+			"cardText": {
+				"base": {
+					"maxWidth": "16rem"
+				}
+			}
+		}
 	}
 }

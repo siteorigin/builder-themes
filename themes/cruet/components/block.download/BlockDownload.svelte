@@ -35,11 +35,13 @@
 		<ul class={['download__list', so_o?.list]}>
 			{#each files as item (item.id)}
 				<li class="download__item">
-					<SoLink link={item.file} card="div" class="download__row">
-						{#if has(item.title)}<p data-so-text={so_text?.('files.title', item.id)} class={['download__title', so_o?.title]}>{item.title}</p>{/if}
+					<SoLink link={item.file} card="div" class={['download__row', so_o?.fileRow]}>
+						<div class={['download__details', so_o?.fileDetails]}>
+							{#if has(item.title)}<p data-so-text={so_text?.('files.title', item.id)} class={['download__title', so_o?.title]}>{item.title}</p>{/if}
+							{#if has(item.size)}<p data-so-text={so_text?.('files.size', item.id)} class="download__size">{item.size}</p>{/if}
+							{#if has(item.description)}<p data-so-text={so_text?.('files.description', item.id)} class="download__description">{@render prose(item.description)}</p>{/if}
+						</div>
 						{#if has(item.format)}<p data-so-text={so_text?.('files.format', item.id)} class={['download__tile', so_o?.tile]}>{item.format}</p>{/if}
-						{#if has(item.size)}<p data-so-text={so_text?.('files.size', item.id)} class="download__size">{item.size}</p>{/if}
-						{#if has(item.description)}<p data-so-text={so_text?.('files.description', item.id)} class="download__description">{@render prose(item.description)}</p>{/if}
 					</SoLink>
 				</li>
 			{/each}
@@ -104,16 +106,28 @@
 	}
 	/* One row is one target: the format tile, the words, the size. */
 	:where(.download__item) :global(.download__row) {
-		display: grid;
-		grid-template-columns: auto minmax(0, 1fr) auto;
-		grid-template-areas: 'tile title size' 'tile description size';
-		column-gap: 0;
-		row-gap: var(--so-space-2xs);
+		display: flex;
 		align-items: center;
 		min-block-size: 44px;
 		padding-block: var(--so-space-sm);
 		color: inherit;
 		text-decoration: none;
+	}
+	/* The words and the size, as tall as the tile beside them however wide it is. */
+	.download__details {
+		display: grid;
+		flex: 1 1 0;
+		align-self: stretch;
+		grid-template-columns: minmax(0, 1fr) auto;
+		grid-template-areas: 'title size' 'description size';
+		column-gap: 0;
+		row-gap: var(--so-space-2xs);
+		align-items: center;
+		min-inline-size: 0;
+	}
+	/* A name with no line under it keeps level with the names above. */
+	.download__details:where(:not(:has(> .download__description))) {
+		grid-template-rows: auto 1fr;
 	}
 	.download__title {
 		grid-area: title;
@@ -125,8 +139,9 @@
 		overflow-wrap: anywhere;
 	}
 	.download__tile {
-		grid-area: tile;
 		display: grid;
+		order: -1;
+		flex: none;
 		grid-template-columns: fit-content(7ch);
 		place-content: center;
 		place-items: center;
@@ -179,8 +194,11 @@
 	}
 	@media (max-width: 479px) {
 		:where(.download__item) :global(.download__row) {
-			grid-template-columns: auto minmax(0, 1fr);
-			grid-template-areas: 'tile title' 'tile size' 'tile description';
+			align-items: start;
+		}
+		.download__details {
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-areas: 'title' 'size' 'description';
 			align-items: start;
 		}
 		.download__size {

@@ -4,6 +4,8 @@
 	 * the column heads over an ink rule, a row per offer on dotted hairlines, the offer's name in the display face and
 	 * linked to its own page, and each fact in its own aligned column, so the eye reads across a row and down a column.
 	 *
+	 * The `stack` layout draws the same list as a stack of plates seen edge-on: one offer on each, its first fact large.
+	 *
 	 * Every row is a list item holding a heading and a description list, so each value keeps its label whatever the
 	 * width: on a wide box the labels are spoken but not shown (the column heads show them once, and are hidden from
 	 * screen readers so nothing is read twice); on a narrow one each row becomes a short entry with its facts as label and
@@ -28,6 +30,7 @@
 		actionLabel = '',
 		actionLink = { type: 'none', target: '' },
 		variant_tone = 'default',
+		variant_layout = 'default',
 		so_text,
 		so_editing = false,
 		so_oi,
@@ -58,11 +61,15 @@
 		(Array.isArray(items) ? items : []).filter((item) => so_editing || has(item?.title) || has(item?.summary) || facts.some((fact) => has(item?.[fact.key])))
 	);
 	const rows = $derived(shown.length > 0);
+	/** A value that already says its label ("40 to 200 guests" under Guests) needs no label beside it on a plate. */
+	/** A hyphenated word stays whole ("Family-style"): word joiners round its hyphen, which nobody sees or hears. The editor has the plain words. */
+	const whole = (value) => (so_editing ? value : String(value).replace(/([\p{L}\p{N}])-(?=[\p{L}\p{N}])/gu, '$1\u2060-\u2060'));
+	const said = (value, label) => String(value ?? '').toLowerCase().includes(String(label).toLowerCase());
 </script>
 
 <!-- With no entries there is nothing to compare, so the section is left out (kept in the editor). -->
 {#if rows || so_editing}
-	<section class={['compare', 'so-section', `compare--tone-${variant_tone}`, so_o?.root, className]} id={so_id}>
+	<section class={['compare', 'so-section', `compare--tone-${variant_tone}`, `compare--layout-${variant_layout}`, so_o?.root, className]} id={so_id}>
 		<div class={['compare__container', so_o?.container]}>
 			{#if hasIntro || hasLink}
 				<div class={['compare__head', so_o?.head]}>
@@ -101,15 +108,15 @@
 											{/if}
 										</svelte:element>
 										{/if}
-										{#if has(item.summary)}<p data-so-text={so_text?.('items.summary', item.id)} class="compare__summary">{item.summary}</p>{/if}
+										{#if has(item.summary)}<p data-so-text={so_text?.('items.summary', item.id)} class={['compare__summary', so_o?.summary, so_oi?.[item.id]?.summary]}>{item.summary}</p>{/if}
 									</div>
 									{#if facts.length}
 										<dl class="compare__facts">
 											{#each facts as fact (fact.key)}
-												<div class="compare__fact">
+												<div class={['compare__fact', said(item[fact.key], fact.label) && 'compare__fact--said']}>
 													<dt class="compare__label">{fact.label}</dt>
 													<dd class="compare__value">
-														{#if has(item[fact.key])}<span data-so-text={so_text?.(`items.${fact.key}`, item.id)} dir="auto">{item[fact.key]}</span>{:else}—{/if}
+														{#if has(item[fact.key])}<span data-so-text={so_text?.(`items.${fact.key}`, item.id)} dir="auto">{whole(item[fact.key])}</span>{:else}—{/if}
 													</dd>
 												</div>
 											{/each}
@@ -123,7 +130,11 @@
 			{/if}
 			{#if hasFoot}
 				<div class={['compare__foot', so_o?.foot]}>
-					{#if has(note)}<p data-so-text={so_text?.('note')} class="compare__note">{note}</p>{/if}
+					{#if has(note)}
+						<div class="compare__print">
+							<p data-so-text={so_text?.('note')} class={['compare__note', so_o?.note]}>{note}</p>
+						</div>
+					{/if}
 					{#if hasAction}<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="secondary" class={['compare__action', so_o?.action]}>{actionLabel}</SoLink>{/if}
 				</div>
 			{/if}
@@ -164,7 +175,6 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-items: flex-end;
-		justify-content: space-between;
 		gap: var(--so-space-sm) var(--so-space-xl);
 	}
 	.compare__intro {
@@ -398,11 +408,14 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		justify-content: space-between;
 		gap: var(--so-space-md) var(--so-space-xl);
 	}
-	.compare__note {
+	/* The small print takes the room the button leaves, and keeps its own measure inside it. */
+	.compare__print {
 		flex: 1 1 22rem;
+		min-inline-size: 0;
+	}
+	.compare__note {
 		max-width: 52ch;
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -410,4 +423,173 @@
 		text-wrap: pretty;
 	}
 
+	/*
+	 * The stack: every row is a plate seen from the side, a pale lip standing out past a body that curves in to the plate
+	 * under it, and the last one on its foot.
+	 */
+	:where(.compare--layout-stack) {
+		--plate: var(--so-color-surface);
+		--plate-shade: color-mix(in srgb, var(--plate) 82%, var(--so-color-text));
+		/* Round, so it darkens towards both sides. */
+		--plate-round: linear-gradient(90deg, color-mix(in srgb, var(--plate-shade) 75%, transparent), transparent 9%, transparent 88%, var(--plate-shade));
+		--plate-lip: clamp(0.75rem, 1.6vw, 1.1rem);
+	}
+	:where(.compare--layout-stack) .compare__head {
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
+	}
+	:where(.compare--layout-stack) .compare__intro {
+		flex: none;
+		align-items: center;
+	}
+	:where(.compare--layout-stack) .compare__heading {
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+	}
+	:where(.compare--layout-stack) .compare__table {
+		border: 0;
+	}
+	:where(.compare--layout-stack) .compare__columns {
+		display: none;
+	}
+	:where(.compare--layout-stack) .compare__row {
+		position: relative;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-sm);
+		margin-inline: clamp(0.5rem, 1.6vw, 1.25rem);
+		padding: calc(var(--plate-lip) + var(--so-space-md)) var(--so-space-md) var(--so-space-lg);
+		border: 0;
+		border-radius: 0 0 clamp(2rem, 7cqi, 6rem) clamp(2rem, 7cqi, 6rem) / 0 0 5.5rem 5.5rem;
+		background:
+			var(--plate-round),
+			linear-gradient(180deg, var(--plate-shade) var(--plate-lip), transparent calc(var(--plate-lip) + 0.9rem)),
+			var(--plate);
+		text-align: center;
+	}
+	/* The lip. */
+	:where(.compare--layout-stack) .compare__row::before {
+		content: '';
+		position: absolute;
+		inset-block: 0 auto;
+		inset-inline: calc(clamp(0.5rem, 1.6vw, 1.25rem) * -1);
+		block-size: var(--plate-lip);
+		border-radius: 999px;
+		background: var(--plate-round), var(--plate);
+		box-shadow: 0 1px 0 var(--plate-shade);
+	}
+	:where(.compare--layout-stack) .compare__row:where(:last-child) {
+		margin-block-end: 0.9rem;
+		padding-block-end: var(--so-space-xl);
+		border-radius: 0 0 24% 24% / 0 0 6.5rem 6.5rem;
+	}
+	/* The foot of the last. */
+	:where(.compare--layout-stack) .compare__row:where(:last-child)::after {
+		content: '';
+		position: absolute;
+		inset-block: 100% auto;
+		inset-inline: 30%;
+		block-size: 0.9rem;
+		border-radius: 0 0 0.4rem 0.4rem;
+		background: var(--plate-round), var(--plate-shade);
+	}
+	:where(.compare--layout-stack) .compare__name {
+		align-items: center;
+	}
+	:where(.compare--layout-stack) .compare__facts {
+		display: flex;
+		flex-direction: column;
+		gap: 0.2rem;
+		margin: 0;
+	}
+	:where(.compare--layout-stack) .compare__fact {
+		display: block;
+		padding: 0;
+		border: 0;
+		text-wrap: balance;
+	}
+	/* Label and value run on as one line of text. */
+	:where(.compare--layout-stack) .compare__value {
+		display: inline;
+	}
+	:where(.compare--layout-stack) .compare__label {
+		position: static;
+		display: inline;
+		margin-inline-end: 0.3em;
+		inline-size: auto;
+		block-size: auto;
+		overflow: visible;
+		clip-path: none;
+		font-family: inherit;
+		font-size: var(--so-text-body-size);
+		line-height: inherit;
+		font-weight: inherit;
+		letter-spacing: 0;
+		text-transform: none;
+		color: var(--compare-quiet);
+	}
+	:where(.compare--layout-stack .compare__fact--said) .compare__label {
+		position: absolute;
+		inline-size: 1px;
+		block-size: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+	/* The first fact is what decides it, so it is the plate's large line. */
+	:where(.compare--layout-stack) .compare__fact:where(:first-child) {
+		color: var(--so-color-brand);
+	}
+	:where(.compare--layout-stack .compare__fact:first-child) .compare__value {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	:where(.compare--layout-stack) .compare__foot {
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
+	}
+	:where(.compare--layout-stack) .compare__print {
+		flex: none;
+	}
+	@container (min-width: 52rem) {
+		:where(.compare--layout-stack) .compare__row {
+			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+			align-items: center;
+			column-gap: var(--so-space-lg);
+			padding-inline: 7cqi 5cqi;
+			text-align: start;
+		}
+		:where(.compare--layout-stack) .compare__name {
+			align-items: flex-start;
+		}
+		:where(.compare--layout-stack) .compare__facts {
+			display: grid;
+			grid-column: 2;
+			grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+			align-items: center;
+			column-gap: var(--so-space-lg);
+		}
+		:where(.compare--layout-stack) .compare__fact {
+			grid-column: 2;
+		}
+		:where(.compare--layout-stack) .compare__fact:where(:first-child) {
+			grid-column: 1;
+			grid-row: 1 / span 2;
+		}
+		/* Its number stands on one line in the column it has. */
+		:where(.compare--layout-stack .compare__fact:first-child) .compare__value {
+			font-size: min(var(--so-text-h2-size), 3.9cqi);
+		}
+		:where(.compare--layout-stack) .compare__fact:where(:only-child) {
+			grid-column: 1 / -1;
+		}
+	}
 </style>

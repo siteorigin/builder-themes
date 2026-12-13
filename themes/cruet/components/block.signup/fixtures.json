@@ -318,5 +318,23 @@
 		"props": {
 			"eyebrow": "The seasonal notes"
 		}
+	},
+	"roomy-card": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"paddingBlock": "72px",
+					"paddingInline": "56px"
+				}
+			},
+			"intro": {
+				"base": {
+					"maxWidth": "240px"
+				}
+			}
+		}
 	}
 }

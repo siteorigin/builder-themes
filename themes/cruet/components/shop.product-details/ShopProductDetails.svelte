@@ -200,8 +200,8 @@
 	}
 	/* design-lint-allow selector-weight: matches the runtime gallery's weight */
 	:where(.product-details) :global(.shop-gallery__image.shop-gallery__image) {
-		padding: var(--so-space-2xs);
-		border: 1px solid var(--product-details-edge);
+		padding: min(var(--so-space-2xs), var(--so-space-mat, var(--so-space-2xs)));
+		border: min(1px, var(--so-space-mat, 1px)) solid var(--product-details-edge);
 		border-radius: var(--so-radius-sm);
 		background-color: var(--product-details-ground);
 	}

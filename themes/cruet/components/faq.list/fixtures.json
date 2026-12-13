@@ -127,5 +127,34 @@
 			"lead": "",
 			"items": []
 		}
+	},
+	"narrow-words-tall-rows": {
+		"overrides": {
+			"heading": {
+				"base": {
+					"maxWidth": "10rem"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "14rem"
+				}
+			},
+			"summary": {
+				"base": {
+					"minHeight": "8rem"
+				}
+			},
+			"answer": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.lg"
+					},
+					"paddingInline": {
+						"token": "space.2xl"
+					}
+				}
+			}
+		}
 	}
 }

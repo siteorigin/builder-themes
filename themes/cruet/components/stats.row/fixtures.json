@@ -236,5 +236,124 @@
 			"items": [],
 			"note": ""
 		}
+	},
+	"roomy-figures": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "6:30",
+					"unit": "am",
+					"label": "First coffee",
+					"context": "Tuesday to Saturday"
+				},
+				{
+					"id": "item-2",
+					"value": "32",
+					"unit": "",
+					"label": "Seats in the dining room",
+					"context": "Plus eight at the counter"
+				},
+				{
+					"id": "item-3",
+					"value": "4",
+					"unit": "",
+					"label": "Loaves in the daily bake",
+					"context": "Sourdough, rye, seeded and a white tin loaf"
+				},
+				{
+					"id": "item-4",
+					"value": "48",
+					"unit": "hours",
+					"label": "Notice for large orders",
+					"context": "Smaller orders can often be done the same day"
+				},
+				{
+					"id": "item-5",
+					"value": "6:30",
+					"unit": "am",
+					"label": "First coffee",
+					"context": "Tuesday to Saturday"
+				},
+				{
+					"id": "item-6",
+					"value": "32",
+					"unit": "",
+					"label": "Seats in the dining room",
+					"context": "Plus eight at the counter"
+				},
+				{
+					"id": "item-7",
+					"value": "4",
+					"unit": "",
+					"label": "Loaves in the daily bake",
+					"context": "Sourdough, rye, seeded and a white tin loaf"
+				},
+				{
+					"id": "item-8",
+					"value": "48",
+					"unit": "hours",
+					"label": "Notice for large orders",
+					"context": "Smaller orders can often be done the same day"
+				}
+			]
+		},
+		"overrides": {
+			"heading": {
+				"base": {
+					"maxWidth": "10rem"
+				}
+			},
+			"grid": {
+				"base": {
+					"rowGap": {
+						"token": "space.3xl"
+					}
+				}
+			},
+			"figure": {
+				"base": {
+					"gap": {
+						"token": "space.lg"
+					}
+				}
+			},
+			"note": {
+				"base": {
+					"maxWidth": "16rem"
+				}
+			}
+		}
+	},
+	"split-roomy-figures": {
+		"variants": {
+			"layout": "split"
+		},
+		"overrides": {
+			"heading": {
+				"base": {
+					"maxWidth": "10rem"
+				}
+			},
+			"grid": {
+				"base": {
+					"rowGap": {
+						"token": "space.3xl"
+					}
+				}
+			},
+			"figure": {
+				"base": {
+					"gap": {
+						"token": "space.lg"
+					}
+				}
+			},
+			"note": {
+				"base": {
+					"maxWidth": "16rem"
+				}
+			}
+		}
 	}
 }

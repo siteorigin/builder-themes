@@ -28,12 +28,14 @@
 
 <div class={['facts', `facts--tone-${variant_tone}`, `facts--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<!-- The inner box is what lays out heading and list: a container query styles what is inside the container. -->
-	<div class="facts__inner">
+	<div class={['facts__inner', so_o?.inner]}>
 		{#if has(heading)}
-			<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['facts__heading', so_o?.heading]}>{heading}</svelte:element>
+			<div class={['facts__rail', so_o?.headingColumn]}>
+				<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['facts__heading', so_o?.heading]}>{heading}</svelte:element>
+			</div>
 		{/if}
 		{#if has(items)}
-			<dl class="facts__list">
+			<dl class={['facts__list', so_o?.list]}>
 				{#each items as item (item.id)}
 					<div class={['facts__row', so_o?.row, so_oi?.[item.id]?.row]}>
 						<dt data-so-text={so_text?.('items.label', item.id)} class={['facts__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>
@@ -84,6 +86,10 @@
 		color: var(--so-color-on-inverse);
 	}
 
+	/* The heading's share of twelve columns, where the two sit side by side. */
+	.facts__inner {
+		--facts-heading-split: 4;
+	}
 	.facts__heading {
 		margin: 0 0 var(--so-space-md);
 		font-family: var(--so-text-menu-category-family, var(--so-text-h3-family));
@@ -141,7 +147,7 @@
 			align-items: baseline;
 		}
 	}
-	/* A wide column: the heading in a rail of four of the site grid's twelve columns, the list in the other eight, as
+	/* A wide column: the heading in a rail of twelve columns (four, unless its share is set), the list in the rest, as
 	   a FAQ, a form and a contact list beside it. */
 	@container (min-width: 48rem) {
 		.facts__inner {
@@ -150,15 +156,19 @@
 			column-gap: var(--so-grid-gutter, var(--so-space-lg));
 			align-items: start;
 		}
+		.facts__rail {
+			grid-column: 1 / span var(--facts-heading-split);
+			min-inline-size: 0;
+		}
 		:where(.facts__inner) .facts__heading {
-			grid-column: 1 / span 4;
 			margin-block-end: 0;
+			overflow-wrap: break-word;
 		}
 		:where(.facts__inner) .facts__list {
-			grid-column: 5 / -1;
+			grid-column: calc(var(--facts-heading-split) + 1) / -1;
 		}
 		/* With no heading the list takes the whole width. */
-		:where(.facts__inner:not(:has(> .facts__heading))) .facts__list {
+		:where(.facts__inner:not(:has(> .facts__rail))) .facts__list {
 			grid-column: 1 / -1;
 		}
 	}

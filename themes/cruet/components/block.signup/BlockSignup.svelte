@@ -575,10 +575,14 @@
 	}
 	/* The intro and the form side by side while they fit; stacked, the intro first. */
 	.so-form__inner {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+		display: flex;
+		flex-wrap: wrap;
 		gap: var(--so-space-lg) var(--so-space-xl);
-		align-items: start;
+		align-items: flex-start;
+	}
+	/* Equal halves while each has 19rem; an intro held narrower leaves the form the rest. */
+	:where(.so-form__inner) > :is(.so-form__intro, .so-form__body) {
+		flex: 1 1 min(100%, 19rem);
 	}
 	.so-form__intro {
 		display: flex;
@@ -614,6 +618,7 @@
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
 		overflow-wrap: anywhere;
+		text-wrap: balance;
 	}
 	:where(.so-form--tone-default, .so-form--tone-muted) .so-form__lead {
 		color: var(--signup-ink);
@@ -664,6 +669,18 @@
 		font: inherit;
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
+	}
+	/* A form sent too soon jumps to its first wrong field: clear of a header that stays, with the field's label in view. */
+	.so-form__control,
+	.so-form__toggle {
+		scroll-margin-block-start: calc(var(--so-header-offset, 4.5rem) + 3.5rem);
+	}
+	/* The browser's autofill keeps the field's own fill and ink. */
+	.so-form__control:where(:autofill) {
+		-webkit-text-fill-color: var(--signup-ink);
+		caret-color: var(--signup-ink);
+		background-clip: padding-box;
+		box-shadow: inset 0 0 0 100vmax var(--signup-field-ground);
 	}
 	textarea.so-form__control {
 		min-block-size: 7rem;

@@ -267,6 +267,40 @@
 				"maxWidth"
 			]
 		},
+		"inner": {
+			"nodeId": "inner",
+			"label": "Heading and list",
+			"variables": {
+				"headingShare": {
+					"css": "--facts-heading-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the heading takes beside the list, where the block is wide enough to set them side by side; the list takes the rest.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide facts"
+						},
+						{
+							"value": 4,
+							"label": "One third"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
+		},
+		"headingColumn": {
+			"nodeId": "headingColumn",
+			"label": "Heading column"
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -275,6 +309,10 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "List"
 		},
 		"row": {
 			"nodeId": "row",
@@ -306,6 +344,20 @@
 			"list": "items"
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and list",
+			"part": "inner",
+			"variable": "headingShare",
+			"between": [
+				"headingColumn",
+				"list"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",

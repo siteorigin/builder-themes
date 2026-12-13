@@ -406,5 +406,250 @@
 		"variants": {
 			"tone": "inverse"
 		}
+	},
+	"heading-share-narrow": {
+		"props": {
+			"eyebrow": "A longer eyebrow",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Nothing here is about any one business.",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/1"
+					},
+					"title": "A very long page title that goes on and on to see where it breaks on a phone",
+					"description": "A longer description that runs to three or four sentences, to show how an entry holds more text than its default gives. Long words and short ones all wrap as they should.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/2"
+					},
+					"title": "Short",
+					"description": "Short.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/3"
+					},
+					"title": "A page with no description",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				}
+			]
+		},
+		"overrides": {
+			"opening": {
+				"base": {
+					"var:headingShare": 5
+				}
+			}
+		}
+	},
+	"heading-share-wide": {
+		"props": {
+			"eyebrow": "A longer eyebrow",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Nothing here is about any one business.",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/1"
+					},
+					"title": "A very long page title that goes on and on to see where it breaks on a phone",
+					"description": "A longer description that runs to three or four sentences, to show how an entry holds more text than its default gives. Long words and short ones all wrap as they should.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/2"
+					},
+					"title": "Short",
+					"description": "Short.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/3"
+					},
+					"title": "A page with no description",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				}
+			]
+		},
+		"overrides": {
+			"opening": {
+				"base": {
+					"var:headingShare": 8
+				}
+			}
+		}
+	},
+	"two-columns-roomy": {
+		"variants": {
+			"layout": "two-columns"
+		},
+		"props": {
+			"eyebrow": "On this site",
+			"heading": "Find your way around",
+			"lead": "The menus, the room and the people, in one list.",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/1"
+					},
+					"title": "Lunch and dinner",
+					"description": "Our everyday menu, with what is in season marked.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/2"
+					},
+					"title": "Sunday set menu",
+					"description": "Three courses, shared at the table, from noon.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/3"
+					},
+					"title": "Drinks and wine",
+					"description": "Short and changing, mostly from small growers.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/4"
+					},
+					"title": "Private dining",
+					"description": "The back room seats up to twenty, with its own menu.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/5"
+					},
+					"title": "Find us",
+					"description": "Address, opening hours and how to get here.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/6"
+					},
+					"title": "Our story",
+					"description": "Who cooks, who serves and where the food comes from.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				}
+			]
+		},
+		"overrides": {
+			"opening": {
+				"base": {
+					"rowGap": {
+						"token": "space.lg"
+					}
+				}
+			},
+			"titleColumn": {
+				"base": {
+					"rowGap": {
+						"token": "space.lg"
+					}
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "12rem"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "14rem"
+				}
+			},
+			"grid": {
+				"base": {
+					"rowGap": {
+						"token": "space.lg"
+					}
+				}
+			}
+		}
 	}
 }

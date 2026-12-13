@@ -180,6 +180,7 @@
 		line-height: var(--so-text-lead-line-height);
 		font-weight: var(--so-text-lead-weight);
 		letter-spacing: var(--so-text-lead-tracking);
+		text-wrap: balance;
 	}
 	:where(.hero--tone-inverse) .hero__lead {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));

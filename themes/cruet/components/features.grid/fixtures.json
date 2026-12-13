@@ -505,5 +505,150 @@
 			"lead": "",
 			"items": []
 		}
+	},
+	"columns-close": {
+		"props": {},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:gutterScale": 50
+				}
+			}
+		}
+	},
+	"columns-open-roomy-cards": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "soup",
+					"image": {
+						"assetId": "@media:dish-pasta",
+						"alt": "A plate of food"
+					},
+					"title": "Saffron fish stew",
+					"description": "Hake, fennel and saffron broth with grilled bread rubbed with garlic.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "salad",
+					"image": {
+						"assetId": "@media:sourdough",
+						"alt": "A plate of food"
+					},
+					"title": "Roasted squash salad",
+					"description": "Squash, pickled shallot, toasted seeds and a sharp yoghurt dressing.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "utensils",
+					"image": {
+						"assetId": "@media:dish-fish",
+						"alt": "A plate of food"
+					},
+					"title": "Red wine short rib",
+					"description": "Eight slow hours in the oven, served over soft polenta.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "croissant",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Morning bakes",
+					"description": "Seeded sourdough, cardamom buns and a laminated loaf of the day.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "leaf",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Charred greens",
+					"description": "Whatever is green and good, charred and finished with lemon oil.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"icon": "cake",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Burnt honey tart",
+					"description": "A thin crust, a dark custard and a pinch of salt.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"gap": "24px"
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "320px"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "300px"
+				}
+			},
+			"grid": {
+				"base": {
+					"var:gutterScale": 150,
+					"rowGap": "72px"
+				}
+			},
+			"card": {
+				"base": {
+					"rowGap": "12px"
+				}
+			},
+			"cardText": {
+				"base": {
+					"maxWidth": "200px"
+				}
+			},
+			"cardFrame": {
+				"base": {
+					"paddingBlock": "32px",
+					"paddingInline": "16px"
+				}
+			}
+		}
 	}
 }

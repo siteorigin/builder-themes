@@ -45,6 +45,7 @@
 		// A reminder for the author (Project health reads it); the header shows the notice until it is cleared.
 		noticeEndDate: _noticeEndDate = '',
 		surface = 'background',
+		arrangement = 'start',
 		sticky = true,
 		so_text,
 		so_o = undefined,
@@ -136,10 +137,14 @@
 		const wasCompact = el.classList.contains('so-header--compact');
 		el.classList.remove('so-header--compact');
 		el.classList.add('so-header--measure');
+		// A maximum width set on the row holds the space it has, never the space its contents ask for.
+		row.style.setProperty('max-width', 'none', 'important');
 		const needed = row.getBoundingClientRect().width;
+		row.style.removeProperty('max-width');
 		el.classList.remove('so-header--measure');
 		if (wasCompact) el.classList.add('so-header--compact');
-		const next = needed <= available - 1;
+		// A few pixels to spare, so a row that only just holds never wraps the name.
+		const next = needed <= available - 8;
 		// A change that would hide the control with focus waits until focus moves on or the menu closes.
 		const active = el.ownerDocument.activeElement;
 		if (next !== !compact && (compact ? menu?.open || active === toggle : !!active && !!nav?.contains(active))) return;
@@ -439,7 +444,7 @@
 
 <svelte:window onkeydown={onKeydown} onpointerdown={onPointerdown} onfocusin={onFocusin} />
 
-<header class={['so-header', `so-header--surface-${surface}`, sticky && 'so-header--sticky', compact && 'so-header--compact', !groups.length && 'so-header--action-only', so_o?.root, className]} id={so_id} data-search-ignore bind:this={header}>
+<header class={['so-header', `so-header--surface-${surface}`, sticky && 'so-header--sticky', arrangement === 'centered' && 'so-header--centered', compact && 'so-header--compact', !groups.length && 'so-header--action-only', so_o?.root, className]} id={so_id} data-search-ignore bind:this={header}>
 	{#if noticeText}
 		<p class={['so-header__notice', noticeLinked && 'so-header__notice--linked']}>
 			<span data-so-text={so_text?.('notice')}>{noticeText}</span>
@@ -456,7 +461,7 @@
 			aria-label={nameShown || logoAlt ? undefined : name || text().home}
 			lang={nameShown || logoAlt || name ? undefined : textLang('home')}
 		>
-			{#if logo?.src}<SoImage image={nameShown ? { ...logo, decorative: true } : logo} eager class="so-header__logo" />{/if}
+			{#if logo?.src}<SoImage image={nameShown ? { ...logo, decorative: true } : logo} eager class={['so-header__logo', so_o?.logo]} />{/if}
 			{#if nameShown}<span data-so-text={so_text?.('siteName')} class={['so-header__name', name.length > 28 && 'so-header__name--long', so_o?.brand]}>{name}</span>{/if}
 		</a>
 		{#if searchRoute}
@@ -488,7 +493,7 @@
 			<nav id="so-site-nav" class="so-header__nav" aria-labelledby={navNameId} bind:this={nav}>
 				<span id={navNameId} hidden lang={textLang('mainNav')}>{text().mainNav}</span>
 				{#if groups.length}
-					<ul class="so-header__list">
+					<ul class={['so-header__list', so_o?.navList]}>
 						{#each groups as { item, children } (item.id)}
 							{#if children.length}
 								<!-- A link with others under it keeps going to its own page; the button beside it shows and hides them. -->
@@ -560,11 +565,16 @@
 	 * to a section's tone classes.
 	 */
 	:where(.so-header--surface-background) {
-		--header-ground: var(--so-color-background);
-		--header-ink: var(--so-color-text);
-		--header-quiet: var(--so-color-muted);
-		--header-edge: var(--so-color-border);
-		--header-hover: var(--so-color-brand);
+		--header-ground: var(--so-color-opening, var(--so-color-background));
+		--header-ink: var(--so-color-on-opening, var(--so-color-text));
+		--header-quiet: var(--so-color-opening-muted, var(--so-color-muted));
+		--header-edge: color-mix(in srgb, var(--header-ink) 34%, transparent);
+		--header-hover: var(--so-color-opening-accent, var(--so-color-brand));
+		--so-surface-ink: var(--so-color-opening-accent, var(--so-color-brand));
+		--so-surface-ink-text: var(--so-color-on-opening-accent, var(--so-color-on-brand));
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-surface-ink) 88%, var(--header-ground));
+		--so-surface-ink-secondary: var(--header-ink);
+		--so-surface-ink-secondary-edge: color-mix(in srgb, var(--header-ink) 62%, transparent);
 	}
 	:where(.so-header--surface-surface) {
 		--header-ground: var(--so-color-surface);
@@ -671,7 +681,7 @@
 		align-items: center;
 		gap: var(--so-space-sm);
 		width: 100%;
-		min-height: var(--so-space-3xl);
+		min-height: calc(var(--so-space-3xl) + var(--so-space-2xs));
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
 		margin-inline: auto;
 		padding-inline: var(--so-container-gutter);
@@ -688,12 +698,12 @@
 		text-decoration: none;
 	}
 	.so-header__name {
-		font-family: var(--so-text-h3-family);
-		font-size: var(--so-text-h3-size);
-		line-height: var(--so-text-h3-line-height);
-		font-weight: var(--so-text-h3-weight);
-		letter-spacing: var(--so-text-h3-tracking);
-		text-transform: var(--so-text-h3-transform);
+		font-family: var(--so-text-wordmark-family, var(--so-text-h3-family));
+		font-size: var(--so-text-wordmark-size, var(--so-text-h3-size));
+		line-height: var(--so-text-wordmark-line-height, var(--so-text-h3-line-height));
+		font-weight: var(--so-text-wordmark-weight, var(--so-text-h3-weight));
+		letter-spacing: var(--so-text-wordmark-tracking, var(--so-text-h3-tracking));
+		text-transform: var(--so-text-wordmark-transform, var(--so-text-h3-transform));
 	}
 	:where(.so-header__brand) :global(.so-header__logo) {
 		width: auto;
@@ -899,7 +909,9 @@
 			padding: var(--so-space-xs) var(--so-container-gutter) var(--so-space-lg);
 			border-block-end: 1px solid var(--header-edge);
 			background: var(--header-ground);
-			box-shadow: var(--so-shadow-md);
+			/* The page under the open menu is dimmed, so its own words never read as more of the list. */
+			box-shadow: 0 0 0 100vmax color-mix(in srgb, var(--so-color-inverse) 62%, transparent);
+			clip-path: inset(0 -100vmax -100vmax);
 		}
 		:where(.so-header__menu:not([open])) ~ .so-header__nav {
 			display: none;
@@ -1023,6 +1035,10 @@
 			align-items: center;
 			gap: var(--so-space-xs);
 		}
+		/* A long menu (nine links or more) sits closer, so it keeps to the row a little longer before it folds. */
+		:where(.so-header:not(.so-header--compact)) .so-header__list:where(:has(> :nth-child(9))) {
+			gap: 0;
+		}
 		:where(.so-header:not(.so-header--compact)) .so-header__search {
 			order: 2;
 		}
@@ -1080,6 +1096,42 @@
 		}
 	}
 
+	/* Centred, from desktop up: the links at the start, the name in the middle of the bar, the action at the end, as a
+	   shop sign hangs over its door. The menu button's header below desktop stays as it is. */
+	@media (min-width: 1024px) {
+		:where(.so-header--centered:not(.so-header--compact)) .so-header__inner {
+			display: grid;
+			/* Equal sides hold the name in the middle; a longer menu keeps its line and moves the name along. */
+			grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+			column-gap: var(--so-space-lg);
+		}
+		:where(.so-header--centered:not(.so-header--compact)) .so-header__nav {
+			display: contents;
+		}
+		:where(.so-header--centered:not(.so-header--compact)) .so-header__list {
+			grid-row: 1;
+			grid-column: 1;
+			justify-self: start;
+			margin-inline-start: calc(var(--so-space-xs) * -1);
+		}
+		:where(.so-header--centered:not(.so-header--compact)) .so-header__brand {
+			grid-row: 1;
+			grid-column: 2;
+			margin-inline: auto;
+			text-align: center;
+		}
+		:where(.so-header--centered:not(.so-header--compact) .so-header__nav) > :global(.so-header__cta) {
+			grid-row: 1;
+			grid-column: 3;
+			justify-self: end;
+		}
+		:where(.so-header--centered:not(.so-header--compact)) .so-header__search {
+			grid-row: 1;
+			grid-column: 3;
+			justify-self: start;
+		}
+	}
+
 	/* A long name on a phone steps down to the body size in the display face, so a stuck header stays a few lines
 	   tall at most rather than a quarter of the screen. */
 	@media (max-width: 767.98px) {
@@ -1089,10 +1141,20 @@
 		}
 	}
 
+	/* The row is measured by laying it out (measureFit), so its layout never moves by a transition: with reduced motion
+	   on, the base stylesheet gives every property a moment's one, the row would be read as it was before, and each frame
+	   of it would start another measurement. */
+	.so-header__inner,
+	:where(.so-header__inner) > :global(*),
+	:where(.so-header--measure) :global(*) {
+		transition-property: none !important;
+	}
 	/* Measuring the row (measureFit): as wide as its contents on one line, nothing wrapping. */
 	:where(.so-header--measure) > .so-header__inner {
 		width: max-content;
 		max-width: none;
+		/* The centred header's equal sides would count its longer side twice. */
+		grid-template-columns: max-content auto max-content;
 	}
 	:where(.so-header--measure) .so-header__brand,
 	:where(.so-header--measure) .so-header__name {

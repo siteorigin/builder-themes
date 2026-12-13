@@ -136,5 +136,166 @@
 			"lead": "",
 			"steps": []
 		}
+	},
+	"split-narrow-heading": {
+		"variants": {
+			"layout": "split"
+		},
+		"props": {
+			"eyebrow": "Catering for a very long list of occasions, from small lunches to large weddings and works parties",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it, step after step",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+			"actionLabel": "Tell us about your event, whatever it is",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "A much longer step title that runs over two or three lines on a phone, to show how the step holds it",
+					"description": "A longer passage that runs to three or four sentences, to show how the step holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should."
+				},
+				{
+					"id": "item-2",
+					"title": "We write you a menu",
+					"description": "A sample menu and a price range come back to you, in plain text you can read on your phone and forward on."
+				},
+				{
+					"id": "item-3",
+					"title": "Taste and adjust",
+					"description": "Change a dish, swap a side, or tell us the budget. We keep going until the menu feels right for your guests."
+				},
+				{
+					"id": "item-4",
+					"title": "We cook and set up",
+					"description": "We arrive early, set the tables, serve and clear. You enjoy the day."
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 3
+				}
+			}
+		}
+	},
+	"split-wide-heading": {
+		"variants": {
+			"layout": "split"
+		},
+		"props": {
+			"eyebrow": "Catering for a very long list of occasions, from small lunches to large weddings and works parties",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it, step after step",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+			"actionLabel": "Tell us about your event, whatever it is",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "A much longer step title that runs over two or three lines on a phone, to show how the step holds it",
+					"description": "A longer passage that runs to three or four sentences, to show how the step holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should."
+				},
+				{
+					"id": "item-2",
+					"title": "We write you a menu",
+					"description": "A sample menu and a price range come back to you, in plain text you can read on your phone and forward on."
+				},
+				{
+					"id": "item-3",
+					"title": "Taste and adjust",
+					"description": "Change a dish, swap a side, or tell us the budget. We keep going until the menu feels right for your guests."
+				},
+				{
+					"id": "item-4",
+					"title": "We cook and set up",
+					"description": "We arrive early, set the tables, serve and clear. You enjoy the day."
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
+		}
+	},
+	"roomy-steps": {
+		"props": {
+			"actionLabel": "Tell us about your event",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			}
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"maxWidth": "36rem"
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "18rem"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "22rem"
+				}
+			},
+			"stepsBody": {
+				"base": {
+					"rowGap": {
+						"token": "space.3xl"
+					}
+				}
+			},
+			"stepsList": {
+				"base": {
+					"gap": {
+						"token": "space.3xl"
+					}
+				}
+			}
+		}
+	},
+	"split-roomy-steps": {
+		"variants": {
+			"layout": "split"
+		},
+		"props": {
+			"actionLabel": "Tell us about your event",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			}
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"maxWidth": "16rem"
+				}
+			},
+			"stepsBody": {
+				"base": {
+					"rowGap": {
+						"token": "space.3xl"
+					}
+				}
+			},
+			"stepsList": {
+				"base": {
+					"gap": {
+						"token": "space.xl"
+					}
+				}
+			}
+		}
 	}
 }

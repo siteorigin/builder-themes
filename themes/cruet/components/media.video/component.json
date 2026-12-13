@@ -176,11 +176,20 @@
 				"maxWidth"
 			]
 		},
+		"mat": {
+			"nodeId": "mat",
+			"label": "Mat",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
 		"player": {
 			"nodeId": "player",
 			"label": "Player",
 			"styleControls": [
-				"maxWidth"
+				"maxWidth",
+				"aspectRatio"
 			]
 		}
 	},

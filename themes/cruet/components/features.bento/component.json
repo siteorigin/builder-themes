@@ -412,6 +412,55 @@
 				"gap"
 			]
 		},
+		"introColumns": {
+			"nodeId": "introColumns",
+			"label": "Heading and supporting text",
+			"styleControls": [
+				"rowGap"
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--bento-heading-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the heading takes beside its supporting text, from desktop up; the text takes the rest.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide text"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Original"
+						},
+						{
+							"value": 8,
+							"label": "Wide heading"
+						}
+					]
+				}
+			}
+		},
+		"titleColumn": {
+			"nodeId": "titleColumn",
+			"label": "Heading column",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"leadColumn": {
+			"nodeId": "leadColumn",
+			"label": "Supporting text column",
+			"styleControls": []
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -436,7 +485,37 @@
 			"styleControls": [
 				"columns",
 				"columnGap"
-			]
+			],
+			"variables": {
+				"featuredShare": {
+					"css": "--bento-split",
+					"kind": "number",
+					"label": "Featured width",
+					"description": "How many of twelve columns the feature takes beside the entries, from desktop up; the entries take the rest.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide entries"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Original"
+						},
+						{
+							"value": 8,
+							"label": "Wide feature"
+						}
+					]
+				}
+			}
 		},
 		"featured": {
 			"nodeId": "featured",
@@ -462,6 +541,23 @@
 				"paddingInline"
 			]
 		},
+		"featuredText": {
+			"nodeId": "featuredText",
+			"label": "Feature description",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"featuredFrame": {
+			"nodeId": "featuredFrame",
+			"label": "Feature picture frame",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
 		"featuredImage": {
 			"nodeId": "featuredImage",
 			"label": "Feature picture",
@@ -470,7 +566,8 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"aspectRatio"
 			]
 		},
 		"card": {
@@ -508,6 +605,16 @@
 			],
 			"list": "items"
 		},
+		"cardText": {
+			"nodeId": "cardText",
+			"label": "Entry description",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
 		"cardImage": {
 			"nodeId": "cardImage",
 			"label": "Entry picture",
@@ -522,6 +629,20 @@
 			"list": "items"
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and supporting text",
+			"part": "introColumns",
+			"variable": "headingShare",
+			"between": [
+				"titleColumn",
+				"leadColumn"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",

@@ -94,5 +94,26 @@
 			"heading": "",
 			"files": []
 		}
+	},
+	"roomy-rows": {
+		"overrides": {
+			"tile": {
+				"base": {
+					"width": "96px",
+					"height": "72px"
+				}
+			},
+			"fileRow": {
+				"base": {
+					"paddingBlock": "32px",
+					"paddingInline": "24px"
+				}
+			},
+			"fileDetails": {
+				"base": {
+					"rowGap": "20px"
+				}
+			}
+		}
 	}
 }

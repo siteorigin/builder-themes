@@ -41,5 +41,21 @@
 	},
 	"inverse": {
 		"variants": { "tone": "inverse" }
+	},
+	"roomy-form": {
+		"props": {},
+		"overrides": {
+			"form": {
+				"base": {
+					"rowGap": "32px"
+				}
+			},
+			"result": {
+				"base": {
+					"paddingBlock": "32px",
+					"rowGap": "16px"
+				}
+			}
+		}
 	}
 }

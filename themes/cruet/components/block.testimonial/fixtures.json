@@ -56,5 +56,43 @@
 			"role": "",
 			"disclosure": ""
 		}
+	},
+	"with-portrait": {
+		"props": {
+			"portrait": {
+				"assetId": "@media:dough-hands",
+				"alt": ""
+			},
+			"sourceLabel": "Where the note first appeared",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/source"
+			}
+		}
+	},
+	"large-portrait": {
+		"props": {
+			"portrait": {
+				"assetId": "@media:dough-hands",
+				"alt": ""
+			},
+			"sourceLabel": "Where the note first appeared",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/source"
+			}
+		},
+		"overrides": {
+			"portrait": {
+				"base": {
+					"width": "112px"
+				}
+			},
+			"attribution": {
+				"base": {
+					"gap": "24px"
+				}
+			}
+		}
 	}
 }

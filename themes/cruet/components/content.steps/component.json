@@ -246,7 +246,38 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth"
-			]
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--steps-heading-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of eleven parts of the width the heading takes beside the steps in the Heading beside steps layout, on wide screens; the steps take the rest.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Widest steps"
+						},
+						{
+							"value": 4,
+							"label": "Wide steps"
+						},
+						{
+							"value": 5,
+							"label": "Steps a little wider"
+						}
+					]
+				}
+			}
+		},
+		"introColumn": {
+			"nodeId": "introColumn",
+			"label": "Heading column",
+			"styleControls": []
 		},
 		"intro": {
 			"nodeId": "intro",
@@ -272,6 +303,20 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"stepsBody": {
+			"nodeId": "stepsBody",
+			"label": "Steps and button",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"stepsList": {
+			"nodeId": "stepsList",
+			"label": "Steps",
+			"styleControls": [
+				"gap"
 			]
 		},
 		"marker": {
@@ -322,6 +367,20 @@
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and steps",
+			"part": "container",
+			"variable": "headingShare",
+			"between": [
+				"introColumn",
+				"stepsBody"
+			],
+			"of": 11,
+			"sizing": "space"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",

@@ -54,7 +54,7 @@
 			<ul class={['contact__list', so_o?.list]}>
 				{#each items as item (item.id)}
 					<li class={['contact__method', so_o?.method, so_oi?.[item.id]?.method]}>
-						<div class={['contact__icon', so_o?.icon, so_oi?.[item.id]?.icon]}><SoIcon name={item.icon} /></div>
+						<div class="contact__mark"><div class={['contact__icon', so_o?.icon, so_oi?.[item.id]?.icon]}><SoIcon name={item.icon} /></div></div>
 						<span data-so-text={so_text?.('items.label', item.id)} class="contact__label">{item.label}</span>
 						<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="plain" class="contact__value">{item.value}</SoLink>
 					</li>
@@ -121,13 +121,15 @@
 		}
 	}
 	.contact__content {
-		display: grid;
-		justify-items: start;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
 		gap: var(--so-space-xl);
 	}
 	.contact__intro {
-		display: grid;
-		justify-items: start;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
 	}
 	.contact__eyebrow {
 		margin: 0 0 var(--so-space-xs);
@@ -157,6 +159,7 @@
 		line-height: var(--so-text-lead-line-height);
 		font-weight: var(--so-text-lead-weight);
 		color: var(--contact-quiet);
+		text-wrap: balance;
 	}
 
 	/* The list: hung from one ink hairline (the masthead rule is kept for a page's key heads), a row for each way to reach us. */
@@ -171,7 +174,7 @@
 	}
 	.contact__method {
 		display: grid;
-		grid-template-columns: var(--so-space-lg) minmax(0, 1fr);
+		grid-template-columns: max-content minmax(0, 1fr);
 		column-gap: var(--so-space-md);
 		align-items: start;
 		padding-block: var(--so-space-md);
@@ -180,10 +183,14 @@
 	.contact__method:where(:first-child) {
 		border-block-start: 0;
 	}
-	.contact__icon {
+	/* The icon's column is as wide as the icon's own box. */
+	.contact__mark {
 		grid-row: 1 / span 2;
+	}
+	.contact__icon {
 		display: grid;
 		place-items: center;
+		inline-size: var(--so-space-lg);
 		min-block-size: 1lh;
 		color: var(--contact-mark);
 	}
@@ -200,6 +207,8 @@
 	:where(.contact__method) :global(.contact__value) {
 		grid-column: 2;
 		display: block;
+		/* A phone or an email always reads left to right; on a right-to-left page it still starts beside its label. */
+		justify-self: start;
 		font-family: var(--so-text-menu-item-family, var(--so-text-h3-family));
 		font-size: var(--so-text-menu-item-size, var(--so-text-h3-size));
 		line-height: var(--so-text-menu-item-line-height, var(--so-text-h3-line-height));
@@ -232,10 +241,10 @@
 	}
 	@media (min-width: 768px) {
 		.contact__method {
-			grid-template-columns: var(--so-space-lg) 9rem minmax(0, 1fr);
+			grid-template-columns: max-content 9rem minmax(0, 1fr);
 			align-items: center;
 		}
-		.contact__icon {
+		.contact__mark {
 			grid-row: 1;
 		}
 		.contact__label {

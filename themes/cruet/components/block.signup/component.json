@@ -299,7 +299,9 @@
 				"border",
 				"radius",
 				"shadow",
-				"maxWidth"
+				"maxWidth",
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"inner": {

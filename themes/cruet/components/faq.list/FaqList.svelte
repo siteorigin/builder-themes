@@ -107,9 +107,9 @@
 		padding-inline: var(--so-container-gutter);
 	}
 	.faq__intro {
-		display: grid;
-		justify-items: start;
-		align-content: start;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
 	}
 	.faq__eyebrow {
 		margin: 0 0 var(--so-space-xs);
@@ -138,6 +138,7 @@
 		line-height: var(--so-text-lead-line-height);
 		font-weight: var(--so-text-lead-weight);
 		color: var(--faq-quiet);
+		text-wrap: balance;
 	}
 
 	/* The questions: hung from one ink hairline, each row on a dotted hairline. */

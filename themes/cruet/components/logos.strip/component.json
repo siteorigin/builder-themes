@@ -160,7 +160,42 @@
 			"styleControls": [
 				"maxWidth",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--logos-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the label takes beside the names, from tablet up; the names take the rest.",
+					"min": 2,
+					"max": 5,
+					"step": 1,
+					"default": 3,
+					"presets": [
+						{
+							"value": 2,
+							"label": "Widest names"
+						},
+						{
+							"value": 3,
+							"label": "Wide names"
+						},
+						{
+							"value": 4,
+							"label": "Wide label"
+						},
+						{
+							"value": 5,
+							"label": "Widest label"
+						}
+					]
+				}
+			}
+		},
+		"labelColumn": {
+			"nodeId": "labelColumn",
+			"label": "Label column",
+			"styleControls": []
 		},
 		"heading": {
 			"nodeId": "heading",
@@ -176,7 +211,8 @@
 			"nodeId": "row",
 			"label": "Names",
 			"styleControls": [
-				"justify"
+				"justify",
+				"rowGap"
 			]
 		},
 		"logo": {
@@ -199,6 +235,20 @@
 			"list": "logos"
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Label and names",
+			"part": "container",
+			"variable": "headingShare",
+			"between": [
+				"labelColumn",
+				"row"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",

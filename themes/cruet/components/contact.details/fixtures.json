@@ -129,5 +129,29 @@
 				}
 			}
 		}
+	},
+	"narrow-words-wide-icons": {
+		"overrides": {
+			"intro": {
+				"base": {
+					"maxWidth": "20rem"
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "14rem"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "16rem"
+				}
+			},
+			"icon": {
+				"base": {
+					"width": "3.5rem"
+				}
+			}
+		}
 	}
 }

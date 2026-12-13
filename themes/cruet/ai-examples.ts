@@ -15,31 +15,32 @@ export const CRUET_EXAMPLES: AiExample[] = [
     id: 'hero-split-restaurant',
     componentId: 'hero.split',
     keywords: ['home', 'homepage', 'hero', 'restaurant', 'dinner', 'reserve', 'table', 'bistro', 'landing'],
-    description: 'Restaurant home page opening: what it serves, when, and the way to reserve',
-    props: { eyebrow: 'Dinner Tuesday to Sunday', heading: 'Seasonal plates from an open kitchen', lead: 'A short menu that follows the market and a long table by the window.', primaryLabel: 'Reserve a table', primaryLink: '/reservations/', secondaryLabel: 'See the menu', secondaryLink: '/menu/', image: NO_IMAGE }
+    description: 'Restaurant home page opening: one dish with its price, the way to ask for a table, and the hours. Picture: that dish on a fork from the side',
+    variant: 'forkful',
+    props: { eyebrow: '', heading: 'Fresh pasta and grilled fish', dishName: 'Mushroom tagliatelle', dishPrice: '$19', lead: 'Brown butter, thyme and parmesan.', primaryLabel: 'Request a table', primaryLink: '/reservations/', secondaryLabel: 'Menus', secondaryLink: '/menus/', note: '', links: [], facts: [{ label: 'Dinner', text: 'Wednesday to Sunday, from 6 pm', link: '/visit/' }], image: NO_IMAGE }
   },
   {
-    id: 'hero-split-masthead',
+    id: 'hero-split-caterer',
     componentId: 'hero.split',
-    keywords: ['home', 'homepage', 'masthead', 'restaurant', 'open kitchen', 'hours', 'call', 'phone', 'directions', 'opening'],
-    description: 'A restaurant home that opens like a printed masthead: the heading across the page, service hours, address and a call link under the actions, the picture inset',
-    variant: 'masthead',
-    props: { eyebrow: 'Juniper Lane · dinner Tuesday to Sunday', heading: 'Seasonal plates from an open kitchen', lead: 'Pasta rolled by hand each morning and small plates that change with the season.', primaryLabel: 'Request a table', primaryLink: '/reservations/', secondaryLabel: 'See the menus', secondaryLink: '/menus/', note: 'Dinner Tuesday to Sunday from 5 pm. 14 Juniper Lane, Harbour Quarter.', links: [{ label: 'Hours and directions', link: '/location/' }, { label: 'Call +1 555 0142', link: 'tel:+15550142' }], image: NO_IMAGE }
+    keywords: ['home', 'homepage', 'hero', 'caterer', 'catering', 'events', 'wedding', 'weddings', 'quote', 'landing'],
+    description: 'Caterer home page opening: who it cooks for, a quote request and sample menus. Picture: a laid table from above, bare in the middle',
+    variants: { tone: 'inverse', layout: 'banquet' },
+    props: { eyebrow: '', heading: 'Catering for weddings and office lunches', lead: 'Cooked in our kitchen and served where you are.', primaryLabel: 'Request a quote', primaryLink: '/quote/', secondaryLabel: '', note: 'Menus to start from', links: [{ label: 'A garden lunch', link: '/menus/' }, { label: 'A standing supper', link: '/menus/' }], facts: [], image: NO_IMAGE, phoneImage: NO_IMAGE }
   },
   {
-    id: 'hero-split-bakery',
-    componentId: 'hero.split',
+    id: 'hero-screenshot-bakery',
+    componentId: 'hero.screenshot',
     keywords: ['hero', 'bakery', 'cafe', 'coffee', 'bread', 'pastry', 'breakfast', 'home'],
-    description: 'Café or bakery opening that says what is baked and when it opens',
-    variant: 'media-start',
-    props: { eyebrow: 'Bakery and café, open from 7 am', heading: 'Bread, buns and coffee, baked here every morning', lead: 'Sourdough from a long ferment and butter pastries folded by hand.', primaryLabel: 'See the menu', primaryLink: '/menu/', secondaryLabel: 'Order ahead', secondaryLink: '/orders/', image: NO_IMAGE }
+    description: 'Café or bakery opening: what is baked, the hours and the menu over a wide bread picture',
+    variants: { layout: 'centered', frame: 'plain' },
+    props: { eyebrow: '', heading: 'Loaves, tarts and coffee, baked here each morning', lead: '', primaryLabel: 'See the menu', primaryLink: '/menu/', secondaryLabel: '', note: '', facts: [{ label: 'Open', text: 'Wednesday to Sunday, from 8 am', link: '/visit/' }], image: NO_IMAGE, frameTitle: '', caption: '' }
   },
   {
-    id: 'hero-centered-truck',
+    id: 'hero-centered-tea-room',
     componentId: 'hero.centered',
-    keywords: ['hero', 'food truck', 'street food', 'market', 'mobile', 'home'],
-    description: 'A food truck opening that sends people to the week’s stops',
-    props: { eyebrow: 'Street food, made to order', heading: 'Charred flatbreads from a truck with a hatch', lead: 'A short menu cooked on a hot plate, parked somewhere near you most days.', primaryLabel: 'Find us this week', primaryLink: '/find-us/', secondaryLabel: 'See the menu', secondaryLink: '/menu/', note: 'Stops change with the weather; check the schedule before you set out.' }
+    keywords: ['hero', 'tea', 'simple', 'text', 'words', 'type'],
+    description: 'An opening in words alone, for a small place with no picture to show yet',
+    props: { eyebrow: '', heading: 'Tea, toast and cake by the slice', lead: 'A short menu, and a pot that stays warm while you read.', primaryLabel: 'See the menu', primaryLink: '/menu/', secondaryLabel: 'Visit us', secondaryLink: '/visit/', note: 'Closed on Mondays.' }
   },
   {
     id: 'visit-strip-hours',
@@ -150,20 +151,24 @@ export const CRUET_EXAMPLES: AiExample[] = [
     }
   },
   {
-    id: 'schedule-truck-masthead',
+    id: 'schedule-truck-painted',
     componentId: 'content.schedule',
-    keywords: ['food truck', 'home', 'opening', 'masthead', 'hero', 'where to find us', 'week', 'stops'],
-    description: 'A food truck’s home page opening: the usual week as the headline, one line per day, with a way to ask when no stops are set',
-    variant: 'masthead',
+    keywords: ['food', 'truck', 'home', 'opening', 'hero', 'where', 'week', 'stops'],
+    description: 'A food truck’s home page opening: the truck, cut out from the side, standing on its week, one line per day, with a way to ask when none are set',
+    variant: 'painted',
     props: {
-      eyebrow: 'Flatbreads from the hatch',
+      eyebrow: '',
       heading: 'Find the truck',
       headingLevel: 'h1',
-      lead: 'Our usual week. If a stop changes, it goes on the Find us page first.',
+      lead: 'Our usual week. If a stop changes, we post it here first.',
+      linkLabel: 'See the menu',
+      link: '/menu/',
       items: [
-        { day: 'Tuesday', time: '11:30 am to 2 pm', title: 'Dockside lunch', details: '', place: 'Harbour Street, east gate' },
-        { day: 'Saturday', time: '11 am to 3 pm', title: 'Saturday market', details: 'Last orders at 2:30 pm.', place: 'Old Market, north end' }
+        { day: 'Thursday', time: '11:30 am to 2 pm', title: 'Station lunch', details: '', place: 'Mill Road, station yard' },
+        { day: 'Saturday', time: '10 am to 2 pm', title: 'Saturday market', details: '', place: 'Corn Square, south side' }
       ],
+      image: NO_IMAGE,
+      vehicle: NO_IMAGE,
       emptyActionLabel: 'Ask us where we will be',
       emptyActionLink: '/contact/',
       actionLabel: 'Weather and changes',

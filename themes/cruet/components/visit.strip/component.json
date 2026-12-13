@@ -32,7 +32,8 @@
 		"contactHeading",
 		"contactText",
 		"phone",
-		"primaryLabel"
+		"primaryLabel",
+		"secondaryLabel"
 	],
 	"outline": {
 		"root": {
@@ -497,6 +498,33 @@
 			},
 			"description": "Where the button goes. A label needs a link.",
 			"group": "Next step"
+		},
+		"secondaryLabel": {
+			"type": "string",
+			"label": "Second link label",
+			"default": "",
+			"group": "Next step",
+			"description": "A further way to ask, under the first, in the Laid cloth layout: a private room, say. Other layouts leave it out."
+		},
+		"secondaryLink": {
+			"type": "link",
+			"label": "Second link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"description": "Where the button goes. A label needs a link.",
+			"group": "Next step"
+		},
+		"image": {
+			"type": "image",
+			"label": "Picture",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"group": "Media",
+			"description": "In the Bread bag layout, what shows through the bag's window. In the Counter layout, what stands on the counter: a picture taken straight on of a counter that steps down at about five eighths of its width. In the Laid cloth layout, the table being laid: a picture whose foot is plain ivory cloth from side to side. Each layout also works without one."
 		}
 	},
 	"parts": {
@@ -537,7 +565,8 @@
 			"label": "Heading",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"grid": {
@@ -545,15 +574,68 @@
 			"label": "Columns",
 			"styleControls": [
 				"gap",
-				"gridTemplate"
-			]
+				"gridTemplate",
+				"maxWidth"
+			],
+			"variables": {
+				"stopAddressWeight": {
+					"css": "--visit-stop-address-weight",
+					"kind": "number",
+					"label": "Address column width",
+					"description": "In the Next stop layout with three columns side by side, how wide the address column is against the other two, at 10 each.",
+					"min": 10,
+					"max": 20,
+					"step": 1,
+					"default": 14,
+					"presets": [
+						{
+							"value": 10,
+							"label": "Equal columns"
+						},
+						{
+							"value": 14,
+							"label": "Original"
+						},
+						{
+							"value": 18,
+							"label": "Wide address"
+						}
+					]
+				},
+				"bagWidth": {
+					"css": "--visit-bag-width",
+					"kind": "number",
+					"label": "Bag width",
+					"description": "How wide the bag is in the Bread bag layout, in hundredths of its own width.",
+					"min": 60,
+					"max": 140,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 80,
+							"label": "Narrow"
+						},
+						{
+							"value": 100,
+							"label": "Original"
+						},
+						{
+							"value": 125,
+							"label": "Wide"
+						}
+					]
+				}
+			}
 		},
 		"where": {
 			"nodeId": "where",
 			"label": "Address column",
 			"styleControls": [
 				"paddingInline",
-				"border"
+				"border",
+				"paddingBlock",
+				"rowGap"
 			]
 		},
 		"when": {
@@ -561,7 +643,9 @@
 			"label": "Hours column",
 			"styleControls": [
 				"paddingInline",
-				"border"
+				"border",
+				"paddingBlock",
+				"rowGap"
 			]
 		},
 		"next": {
@@ -569,7 +653,9 @@
 			"label": "Next step column",
 			"styleControls": [
 				"paddingInline",
-				"border"
+				"border",
+				"paddingBlock",
+				"rowGap"
 			]
 		},
 		"address": {
@@ -578,6 +664,13 @@
 			"styleControls": [
 				"textStyle",
 				"color"
+			]
+		},
+		"contactText": {
+			"nodeId": "contact-text",
+			"label": "Next step text",
+			"styleControls": [
+				"maxWidth"
 			]
 		},
 		"hours-row": {
@@ -594,7 +687,17 @@
 			"label": "Button",
 			"styleControls": [
 				"background",
-				"color"
+				"color",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"picture": {
+			"nodeId": "picture",
+			"label": "Picture",
+			"styleControls": [
+				"aspectRatio"
 			]
 		}
 	},
@@ -625,6 +728,18 @@
 				},
 				"stop": {
 					"label": "Next stop (date and place first)"
+				},
+				"bag": {
+					"label": "Bread bag (the next step first)"
+				},
+				"counter": {
+					"label": "Counter with a low end (facts on its front)"
+				},
+				"stall": {
+					"label": "Past the stall (the street, the address beside it)"
+				},
+				"linen": {
+					"label": "Laid cloth (the invitation on a table linen)"
 				}
 			}
 		}

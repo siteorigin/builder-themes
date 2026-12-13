@@ -45,12 +45,12 @@
 			</div>
 		{/if}
 		{#if has(slides)}
-			<div class="carousel__stage">
+			<div class={['carousel__stage', so_o?.track]}>
 				<SoCarousel class="carousel__track" aria-label={has(heading) ? heading : undefined}>
 					{#each slides as item (item.id)}
 						<li class="carousel__slide">
 							<SoLink link={item.link} card="div" class={['carousel__card', so_o?.slide]}>
-								<figure class="carousel__figure">
+								<figure class={['carousel__figure', so_o?.slideFigure]}>
 									<SoImage image={item.image} fallbackAlt="Slide" sizes="auto, 100vw" class={['carousel__image', so_o?.image, so_oi?.[item.id]?.image]} />
 									{#if has(item.caption)}<figcaption data-so-text={so_text?.('slides.caption', item.id)} class={['carousel__caption', so_o?.caption]}>{item.caption}</figcaption>{/if}
 								</figure>
@@ -81,7 +81,8 @@
 		padding-block: var(--so-space-section);
 	}
 	.carousel__inner {
-		display: grid;
+		display: flex;
+		flex-direction: column;
 		gap: var(--so-space-2xl);
 		max-inline-size: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
 		margin-inline: auto;
@@ -117,6 +118,7 @@
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
 		font-weight: var(--so-text-lead-weight);
+		text-wrap: balance;
 	}
 	:where(.carousel--tone-inverse) .carousel__lead {
 		color: color-mix(in srgb, currentColor 82%, transparent);
@@ -127,7 +129,8 @@
 	 * layout option sets how many show side by side from a tablet up (three, two or one).
 	 */
 	.carousel__stage {
-		--carousel-gap: var(--so-space-lg);
+		--carousel-gap-scale: 100;
+		--carousel-gap: calc(var(--so-space-lg) * var(--carousel-gap-scale) / 100);
 		--carousel-slide: 86%;
 		min-inline-size: 0;
 	}
@@ -163,13 +166,15 @@
 	:where(.carousel__slide) :global(.carousel__card) {
 		display: grid;
 		align-content: start;
-		padding: var(--so-space-xs);
-		background: var(--so-color-surface);
-		border: 1px solid var(--so-color-border);
+		padding: var(--so-space-mat, var(--so-space-xs));
+		/* The paper is drawn only where there is a mat: at 0 it has no width, and the caption stands on the ground. */
+		background: linear-gradient(var(--mat-paper, var(--so-color-surface)) 0 0) 0 0 / calc(var(--so-space-mat, 1px) * 9999) 100% no-repeat;
+		border: min(1px, var(--so-space-mat, 1px)) solid var(--so-color-border);
 		border-radius: var(--so-radius-sm);
+		overflow: clip;
 	}
 	:where(.carousel--tone-inverse .carousel__slide) :global(.carousel__card) {
-		background: color-mix(in srgb, currentColor 6%, transparent);
+		--mat-paper: color-mix(in srgb, currentColor 6%, transparent);
 		border-color: color-mix(in srgb, currentColor 22%, transparent);
 	}
 	.carousel__figure {

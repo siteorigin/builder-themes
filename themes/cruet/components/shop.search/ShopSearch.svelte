@@ -76,7 +76,7 @@
 			<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['shop-search__heading', so_o?.heading]}>{heading}</svelte:element>
 		{/if}
 		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['shop-search__lead', so_o?.lead]}>{lead}</p>{/if}
-		<form class="shop-search__form" role="search" onsubmit={submit}>
+		<form class={['shop-search__form', so_o?.form]} role="search" onsubmit={submit}>
 			<label class="shop-search__label" for="{uid}-q">{label || text().searchLabel}</label>
 			<input
 				class={['shop-search__field', so_o?.field]}
@@ -90,7 +90,7 @@
 				aria-controls="{uid}-found"
 			/>
 		</form>
-		<div class="shop-search__found" id="{uid}-found">
+		<div class={['shop-search__found', so_o?.results]} id="{uid}-found">
 			{#if search.query.length >= 2}
 				<ShopNote status={found.status} empty={!total} sampled={found.unreached} retry={found.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
 				{#if suggest && total}
@@ -211,6 +211,7 @@
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
 		overflow-wrap: anywhere;
+		text-wrap: balance;
 	}
 	.shop-search__form {
 		display: flex;
@@ -303,8 +304,8 @@
 	/* design-lint-allow selector-weight: the runtime card's rules weigh two classes, so these repeat the class to match */
 	:where(.shop-search) :global(.shop-card__image.shop-card__image) {
 		aspect-ratio: 4 / 3;
-		padding: var(--so-space-2xs);
-		border: 1px solid var(--shop-search-edge);
+		padding: min(var(--so-space-2xs), var(--so-space-mat, var(--so-space-2xs)));
+		border: min(1px, var(--so-space-mat, 1px)) solid var(--shop-search-edge);
 		border-radius: var(--so-radius-sm);
 		background-color: var(--shop-search-ground);
 	}

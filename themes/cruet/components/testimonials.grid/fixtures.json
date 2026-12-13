@@ -302,5 +302,165 @@
 				}
 			]
 		}
+	},
+	"pictured": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "Add a note from a regular here, in their own words.",
+					"name": "Guest name",
+					"role": "Their role or occasion",
+					"source": "",
+					"portrait": {
+						"assetId": "@media:kitchen-pass",
+						"alt": "A guest at the table"
+					},
+					"featured": true
+				},
+				{
+					"id": "item-2",
+					"quote": "Add a note about a birthday, a private dinner or a catered event here.",
+					"name": "Guest name",
+					"role": "Their role or occasion",
+					"source": "",
+					"portrait": {
+						"assetId": "@media:linen-table",
+						"alt": "A guest at the table"
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "Add a note about the takeaway or the counter here.",
+					"name": "Guest name",
+					"role": "Their role or occasion",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-4",
+					"quote": "Add a note about the menu or the way you were looked after here.",
+					"name": "Guest name",
+					"role": "Their role or occasion",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-5",
+					"quote": "Add a note about the room, the coffee or the first visit here.",
+					"name": "Guest name",
+					"role": "Their role or occasion",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	},
+	"wide-portraits": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "Add a note from a regular here, in their own words.",
+					"name": "Guest name",
+					"role": "Their role or occasion",
+					"source": "",
+					"portrait": {
+						"assetId": "@media:kitchen-pass",
+						"alt": "A guest at the table"
+					},
+					"featured": true
+				},
+				{
+					"id": "item-2",
+					"quote": "Add a note about a birthday, a private dinner or a catered event here.",
+					"name": "Guest name",
+					"role": "Their role or occasion",
+					"source": "",
+					"portrait": {
+						"assetId": "@media:linen-table",
+						"alt": "A guest at the table"
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "Add a note about the takeaway or the counter here.",
+					"name": "Guest name",
+					"role": "Their role or occasion",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-4",
+					"quote": "Add a note about the menu or the way you were looked after here.",
+					"name": "Guest name",
+					"role": "Their role or occasion",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-5",
+					"quote": "Add a note about the room, the coffee or the first visit here.",
+					"name": "Guest name",
+					"role": "Their role or occasion",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"gap": "24px"
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "320px"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "300px"
+				}
+			},
+			"portrait": {
+				"base": {
+					"width": "80px",
+					"aspectRatio": "4/5"
+				}
+			},
+			"attribution": {
+				"base": {
+					"columnGap": "32px"
+				}
+			}
+		}
 	}
 }

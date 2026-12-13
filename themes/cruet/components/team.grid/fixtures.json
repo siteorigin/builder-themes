@@ -288,5 +288,129 @@
 			"lead": "",
 			"people": []
 		}
+	},
+	"pictured": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:kitchen-pass",
+						"alt": "A cook at the pass"
+					},
+					"name": "Inés Calloway",
+					"role": "Head chef",
+					"bio": "Add a sentence about their cooking and where it comes from.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Tomas Ferreira",
+					"role": "Bread and pastry",
+					"bio": "Add a sentence about what they bake and when it comes out.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Wren Okafor",
+					"role": "Front of house",
+					"bio": "Add a sentence about how they look after the room.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"wide-portraits": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:kitchen-pass",
+						"alt": "A cook at the pass"
+					},
+					"name": "Inés Calloway",
+					"role": "Head chef",
+					"bio": "Add a sentence about their cooking and where it comes from.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Tomas Ferreira",
+					"role": "Bread and pastry",
+					"bio": "Add a sentence about what they bake and when it comes out.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Wren Okafor",
+					"role": "Front of house",
+					"bio": "Add a sentence about how they look after the room.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"gap": "24px"
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "320px"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "300px"
+				}
+			},
+			"portrait": {
+				"base": {
+					"width": "144px",
+					"aspectRatio": "1/1"
+				}
+			},
+			"card": {
+				"base": {
+					"gap": "32px"
+				}
+			}
+		}
 	}
 }

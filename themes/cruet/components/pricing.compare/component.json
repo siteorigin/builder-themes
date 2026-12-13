@@ -725,6 +725,13 @@
 				"minHeight"
 			]
 		},
+		"mobileCards": {
+			"nodeId": "mobileCards",
+			"label": "Packages on a phone",
+			"styleControls": [
+				"rowGap"
+			]
+		},
 		"note": {
 			"nodeId": "note",
 			"label": "Note",
