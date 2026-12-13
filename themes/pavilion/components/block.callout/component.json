@@ -2,7 +2,7 @@
 	"componentId": "block.callout",
 	"contractVersion": 1,
 	"name": "Callout box",
-	"description": "A box with an icon, a short heading, a sentence or two and an optional button, for a note, an offer or a next step. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "A practical note for a column or a panel. Put the icon beside the words or above them, or mark the start edge in a site colour. Add a button when the note has a next step.",
 	"category": "conversion",
 	"tags": [
 		"callout",
@@ -68,14 +68,15 @@
 		"text": {
 			"type": "string",
 			"label": "Text",
-			"default": "Put the practical detail here: what to bring, where to go, who to ask.",
+			"default": "The side entrance on Cedar Lane stays open until the last person leaves. Ring the bell if you would like a hand with the door.",
 			"multiline": true,
 			"sampleDefault": true
 		},
 		"actionLabel": {
 			"type": "string",
 			"label": "Button label",
-			"default": ""
+			"default": "",
+			"description": "Give the button a destination as well as a label. Without both it stays off the page."
 		},
 		"actionLink": {
 			"type": "link",
@@ -84,6 +85,24 @@
 				"type": "none",
 				"target": ""
 			}
+		},
+		"edgeColor": {
+			"type": "token",
+			"label": "Edge colour",
+			"tokenGroup": "color",
+			"default": {
+				"token": "color.brand"
+			},
+			"description": "Draws the line along the start edge. The words keep the colours of the panel.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "marked"
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -92,6 +111,17 @@
 		"text",
 		"actionLabel"
 	],
+	"shownWhen": {
+		"actionLabel": {
+			"parts": [
+				[
+					"root",
+					"content",
+					"action"
+				]
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -168,9 +198,20 @@
 		},
 		"icon": {
 			"nodeId": "icon",
-			"label": "Icon and rule",
+			"label": "Icon",
 			"styleControls": [
 				"color"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"color",
+				"letterSpacing"
 			]
 		},
 		"content": {
@@ -215,13 +256,32 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Tinted"
+					"label": "Card"
 				},
 				"muted": {
 					"label": "Soft background"
 				},
+				"tinted": {
+					"label": "Brand tint"
+				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Icon beside the words"
+				},
+				"stacked": {
+					"label": "Icon above the words"
+				},
+				"marked": {
+					"label": "Marked edge"
 				}
 			}
 		}
