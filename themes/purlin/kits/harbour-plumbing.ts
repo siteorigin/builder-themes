@@ -10,6 +10,7 @@
 import type { KitCollection, SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { areasPage, areasStrip } from './areas-page';
+import { AREA_SHORT, AREAS, EMAIL, HOURS, PHONE, PLACES, TEL } from './harbour-details';
 import { requestPage } from './request-page';
 import { signs } from './routes';
 import { JOB_WORDS, workFields, jobFacts } from './work';
@@ -23,22 +24,6 @@ const entryLink = (id: string) => ({ type: 'entry', target: id }) as const;
 const NO_LINK = { type: 'none', target: '' } as const;
 const SERVICES = '@collection:services';
 const JOBS = '@collection:jobs';
-
-const PHONE = '(555) 010-0142';
-const TEL = { type: 'tel', target: '+15550100142' } as const;
-const EMAIL = 'hello@harbourplumbing.example';
-const AREAS = 'Harbour Bay, Millbrook, Eastside and North\u00a0Quay';
-const HOURS = 'Mon to Fri, 7:30 to 17:00';
-const AREA_SHORT = 'Harbour Bay and nearby';
-
-/** The areas the business works in, the base first: the Service areas page and the home page both read them. */
-const PLACES = [
-  { base: true, name: 'Harbour Bay', aliases: 'Town centre, Harbour front', note: 'The town centre, the harbour front and the streets behind it.' },
-  { name: 'Millbrook', aliases: 'The brook, Hill terraces', direction: 'west', note: 'The older houses along the brook and the terraces up the hill.' },
-  { name: 'Eastside', aliases: 'East Road, East Road shops', direction: 'east', note: 'The newer estates and the shops along the east road.' },
-  { name: 'North Quay', aliases: 'Quayside, Quayside flats', direction: 'north', note: 'The quayside flats and the lanes above the water.' }
-];
-
 
 /** Every service page's call card and steps: this business's phone, price basis, place and hours, and how a job runs. */
 const SHEET = serviceSheet(

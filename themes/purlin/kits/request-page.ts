@@ -12,7 +12,7 @@ type Props = Record<string, unknown>;
 /** The ways to reach the business on the page, which the form's not-connected notice links back to. */
 const CALL = 'call-us';
 
-const PRIVACY = 'We use these details to reply to your request. Please leave out payment details and access codes.';
+export const PRIVACY = 'We use these details to reply to your request. Please leave out payment details and access codes.';
 
 export interface RequestPage {
   /** The page's title: eyebrow, heading and lead. */
