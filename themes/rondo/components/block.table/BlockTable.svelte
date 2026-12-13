@@ -52,7 +52,7 @@
 >
 	{#if populated}
 		<SoTable {table} {caption} {rowHeaders} tableClass={so_o?.table} columnHeadClass={so_o?.columnHead}
-			rowHeadClass={so_o?.rowHead} groupHeadClass={so_o?.groupHead} cellClass={so_o?.cell} />
+			rowHeadClass={so_o?.rowHead} groupHeadClass={so_o?.rowHead} cellClass={so_o?.cell} />
 	{/if}
 </div>
 
