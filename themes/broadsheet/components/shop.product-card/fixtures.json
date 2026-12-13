@@ -104,5 +104,99 @@
 				}
 			}
 		}
+	},
+	"whole-cover": {
+		"props": {
+			"pictureFit": "whole",
+			"quickAdd": true,
+			"showVendor": true,
+			"quickAddLabel": "Add to basket"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"quiet": {
+		"props": {
+			"pictureFit": "whole",
+			"quickAdd": false,
+			"showVendor": false,
+			"quickAddLabel": "Add to basket",
+			"showBadge": false
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"long-order": {
+		"props": {
+			"pictureFit": "whole",
+			"quickAdd": true,
+			"showVendor": true,
+			"quickAddLabel": "Waaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"arabic": {
+		"props": {
+			"pictureFit": "whole",
+			"quickAdd": true,
+			"showVendor": true,
+			"quickAddLabel": "أضف إلى السلة"
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"lang": "ar"
+	},
+	"square-cover": {
+		"props": {
+			"pictureFit": "whole",
+			"quickAdd": true,
+			"showVendor": true,
+			"quickAddLabel": "Add to basket"
+		},
+		"variants": {
+			"tone": "default"
+		},
+		"overrides": {
+			"cardImage": {
+				"base": {
+					"aspectRatio": "1 / 1"
+				}
+			}
+		}
+	},
+	"feature-with-credit": {
+		"props": {
+			"pictureFit": "whole",
+			"quickAdd": true,
+			"showVendor": true,
+			"quickAddLabel": "Add to basket"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "featured"
+		}
+	},
+	"narrow-card": {
+		"props": {
+			"pictureFit": "whole",
+			"quickAdd": true,
+			"showVendor": true,
+			"quickAddLabel": "Add to basket"
+		},
+		"variants": {
+			"tone": "default"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "14rem"
+				}
+			}
+		}
 	}
 }

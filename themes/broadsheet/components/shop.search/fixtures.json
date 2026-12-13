@@ -122,5 +122,79 @@
 				}
 			}
 		}
+	},
+	"whole-cover": {
+		"props": {
+			"pictureFit": "whole",
+			"quickAdd": true,
+			"showVendor": true,
+			"quickAddLabel": "Add to basket"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"quiet": {
+		"props": {
+			"pictureFit": "whole",
+			"quickAdd": false,
+			"showVendor": false,
+			"quickAddLabel": "Add to basket",
+			"showBadge": false
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"long-order": {
+		"props": {
+			"pictureFit": "whole",
+			"quickAdd": true,
+			"showVendor": true,
+			"quickAddLabel": "Waaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"arabic": {
+		"props": {
+			"pictureFit": "whole",
+			"quickAdd": true,
+			"showVendor": true,
+			"quickAddLabel": "أضف إلى السلة",
+			"heading": "مكتبة المجلة",
+			"lead": "الأعداد المتاحة والاشتراكات."
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"lang": "ar"
+	},
+	"square-cover": {
+		"props": {
+			"pictureFit": "whole",
+			"quickAdd": true,
+			"showVendor": true,
+			"quickAddLabel": "Add to basket"
+		},
+		"variants": {
+			"tone": "default"
+		},
+		"overrides": {
+			"cardImage": {
+				"base": {
+					"aspectRatio": "1 / 1"
+				}
+			}
+		}
+	},
+	"long-placeholder": {
+		"props": {
+			"placeholder": "A magazine, subscription or edition from the back catalogue",
+			"label": "Find an issue",
+			"showVendor": true,
+			"quickAdd": true
+		}
 	}
 }

@@ -21,6 +21,7 @@
 		headingLevel = 'h3',
 		showVendor = false,
 		showBadge = true,
+		pictureFit = 'crop',
 		quickAdd = false,
 		quickAddLabel = '',
 		emptyMessage = '',
@@ -29,6 +30,7 @@
 		retryLabel = '',
 		variant_tone = 'default',
 		variant_layout = 'card',
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -40,7 +42,7 @@
 </script>
 
 <section
-	class={['product-feature', 'so-section', `product-feature--tone-${variant_tone}`, `product-feature--layout-${variant_layout}`, so_o?.root, className]}
+	class={['product-feature', 'so-section', `product-feature--tone-${variant_tone}`, `product-feature--layout-${variant_layout}`, pictureFit === 'whole' && 'product-feature--whole', so_editing && 'product-feature--editing', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<ShopNote status={card.status} sampled={card.unreached} retry={card.retry} {loadingMessage} {emptyMessage} {errorMessage} retryLabel={has(retryLabel) ? retryLabel : ''} />
@@ -102,8 +104,8 @@
 	}
 
 	/*
-	 * The cover's ground while it has no picture, and the sold-out or sale tab, square: the runtime reads these tokens,
-	 * so they are steered here rather than fought. On a soft or dark ground the empty cover stays a visible frame.
+	 * The mat under a whole cover, and the sold-out or sale tab, square: the runtime reads these tokens,
+	 * so they are steered here rather than fought. On a soft or dark ground the mat stays visible.
 	 */
 	:where(.product-feature) :global(.shop-card__frame) {
 		--so-radius-pill: var(--so-radius-sm);
@@ -210,14 +212,6 @@
 			color: var(--so-color-accent);
 		}
 	}
-	/* The title's link is a 44 px target on a touch screen, without moving a line. */
-	@media (any-pointer: coarse) {
-		:where(.product-feature) :global(.shop-card__link) {
-			display: inline-block;
-			padding-block: var(--so-space-md);
-			margin-block: calc(var(--so-space-md) * -1);
-		}
-	}
 
 	/*
 	 * Featured, large: a listing. The runtime sets two equal columns; the body spans a third the grid adds, so the cover
@@ -277,5 +271,69 @@
 			font-weight: var(--so-text-h1-weight);
 			letter-spacing: var(--so-text-h1-tracking);
 		}
+	}
+
+	/* One destination for the cover and title. The cart control keeps its own hit area and focus ring. */
+	:where(.product-feature) :global(.shop-card) {
+		position: relative;
+		isolation: isolate;
+		max-inline-size: 100%;
+	}
+	:where(.product-feature) :global(.shop-card__link) {
+		display: inline-block;
+		min-inline-size: 44px;
+		padding-block: max(0px, calc((44px - 1lh) / 2));
+		margin-block: min(0px, calc((1lh - 44px) / 2));
+		max-inline-size: 100%;
+	}
+	:where(.product-feature:not(.product-feature--editing)) :global(.shop-card__link)::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+	}
+	:where(.product-feature) :global(.shop-card__add) {
+		position: relative;
+		z-index: 2;
+		max-inline-size: 100%;
+		white-space: normal;
+		overflow-wrap: anywhere;
+	}
+	:where(.product-feature) :global(.shop-card:where(:has(.shop-card__link:focus-visible))) {
+		outline: 2px solid currentColor;
+		outline-offset: 3px;
+	}
+	:where(.product-feature) :global(.shop-card__link:where(:focus-visible)) {
+		outline: none;
+	}
+	:where(.product-feature--whole) :global(.shop-card__image) {
+		object-fit: contain !important;
+	}
+	/* The store sends a placeholder div when it has no image. Let that card start with its text. */
+	:where(.product-feature) :global(.shop-card__image:where(div)) {
+		display: none !important;
+	}
+	:where(.product-feature) :global(.shop-card:where(:not(:has(img)))) {
+		display: flex !important;
+	}
+	/* Without an image a badge has no plate to sit on. Keep it over the title, in the flow. */
+	:where(.product-feature) :global(.shop-card__frame:where(:not(:has(img, .shop-card__badge)))) {
+		display: none;
+	}
+	:where(.product-feature) :global(.shop-card__badge) {
+		max-inline-size: calc(100% - 2 * var(--so-space-xs));
+		overflow-wrap: anywhere;
+	}
+	:where(.product-feature) :global(:where(.shop-card__frame:not(:has(img))) .shop-card__badge) {
+		position: static !important;
+		display: inline-block;
+		max-inline-size: 100%;
+	}
+	:where(.product-feature) :global(.shop-card__vendor),
+	:where(.product-feature) :global(.shop-card__title),
+	:where(.product-feature) :global(.shop-price) {
+		min-inline-size: 0;
+		max-inline-size: 100%;
+		overflow-wrap: anywhere;
 	}
 </style>

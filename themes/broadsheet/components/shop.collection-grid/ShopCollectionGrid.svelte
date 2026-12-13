@@ -20,6 +20,8 @@
 		lead = 'Back issues, subscriptions, and the prints and totes we make in small runs.',
 		collections = [],
 		count = 6,
+		pictureFit = 'crop',
+		showNumbers = true,
 		emptyMessage = '',
 		loadingMessage = '',
 		errorMessage = '',
@@ -36,15 +38,16 @@
 
 	const uid = $props.id();
 	const list = collectionList(() => ({ collections, count }));
-	const found = $derived(list.value ?? []);
+	// The preview store may return every shelf even for a single-collection layout.
+	const found = $derived(collections?.length ? list.value ?? [] : (list.value ?? []).slice(0, count));
 	const SIZES = '(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 40vw';
 	/** No entry has a picture: the plates give way to a small square for each initial. */
-	const bare = $derived(found.length > 0 && found.every((item) => !picture(item.image, SIZES)));
+	const bare = $derived(variant_layout === 'index' || (found.length > 0 && found.every((item) => !picture(item.image, SIZES))));
 
 </script>
 
 <section
-	class={['collection-grid', 'so-section', `collection-grid--tone-${variant_tone}`, `collection-grid--layout-${variant_layout}`, bare && 'collection-grid--bare', so_o?.root, className]}
+	class={['collection-grid', 'so-section', `collection-grid--tone-${variant_tone}`, `collection-grid--layout-${variant_layout}`, bare && 'collection-grid--bare', pictureFit === 'whole' && 'collection-grid--whole', !showNumbers && 'collection-grid--plain', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	{#if has(heading) || has(lead)}
@@ -60,7 +63,7 @@
 		{#if found.length}
 			<ul class={['collection-grid__grid', so_o?.grid]}>
 				{#each found as item (item.id)}
-					{@const image = picture(item.image, SIZES)}
+					{@const image = !bare && picture(item.image, SIZES)}
 					<li class="collection-grid__card">
 						<!-- One link for the whole row, named by its title alone; the picture is decorative. -->
 						<a class={['so-card-link', 'collection-grid__link', so_o?.card]} href={collectionHref(item.handle)} aria-labelledby="{uid}-{item.id}">
@@ -269,5 +272,19 @@
 		.collection-grid__title:where(.collection-grid--tone-inverse .collection-grid__link:hover *) {
 			color: var(--so-color-accent);
 		}
+	}
+
+	.collection-grid__entry:where(.collection-grid--plain *)::before {
+		content: none;
+	}
+	.collection-grid__image:where(.collection-grid--whole *) {
+		object-fit: contain;
+	}
+	.collection-grid__entry {
+		min-inline-size: 0;
+		overflow-wrap: anywhere;
+	}
+	.collection-grid__lead:where(:first-child) {
+		margin-block-start: 0;
 	}
 </style>

@@ -100,5 +100,153 @@
 				}
 			}
 		}
+	},
+	"whole-cover": {
+		"props": {
+			"pictureFit": "whole",
+			"quickAdd": true,
+			"showVendor": true,
+			"quickAddLabel": "Add to basket"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"quiet": {
+		"props": {
+			"pictureFit": "whole",
+			"quickAdd": false,
+			"showVendor": false,
+			"quickAddLabel": "Add to basket",
+			"showBadge": false
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"long-order": {
+		"props": {
+			"pictureFit": "whole",
+			"quickAdd": true,
+			"showVendor": true,
+			"quickAddLabel": "Waaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"arabic": {
+		"props": {
+			"pictureFit": "whole",
+			"quickAdd": true,
+			"showVendor": true,
+			"quickAddLabel": "أضف إلى السلة",
+			"heading": "مكتبة المجلة",
+			"lead": "الأعداد المتاحة والاشتراكات."
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"lang": "ar"
+	},
+	"square-cover": {
+		"props": {
+			"pictureFit": "whole",
+			"quickAdd": true,
+			"showVendor": true,
+			"quickAddLabel": "Add to basket"
+		},
+		"variants": {
+			"tone": "default"
+		},
+		"overrides": {
+			"cardImage": {
+				"base": {
+					"aspectRatio": "1 / 1"
+				}
+			}
+		}
+	},
+	"catalogue": {
+		"props": {
+			"pictureFit": "whole",
+			"quickAdd": true,
+			"showVendor": true,
+			"quickAddLabel": "Add to basket",
+			"showCollections": true,
+			"shelfCount": 2
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "list"
+		}
+	},
+	"catalogue-sale": {
+		"props": {
+			"showCollections": true,
+			"showVendor": true
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "list"
+		}
+	},
+	"catalogue-in-full": {
+		"props": {
+			"pictureFit": "whole",
+			"quickAdd": true,
+			"showVendor": true,
+			"quickAddLabel": "Add to basket",
+			"sort": "newest"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "list"
+		},
+		"slots": {
+			"filters": [
+				{
+					"component": "shop.collection-filters"
+				}
+			]
+		}
+	},
+	"manual": {
+		"props": {
+			"pictureFit": "whole",
+			"quickAdd": true,
+			"showVendor": true,
+			"quickAddLabel": "Add to basket",
+			"source": "manual",
+			"pageSize": 1
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "two-columns"
+		}
+	},
+	"long-shelf": {
+		"props": {
+			"heading": "",
+			"lead": "Back issues, sent by post every Friday.",
+			"showCollections": true,
+			"shelfCount": 24
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "four-columns"
+		}
+	},
+	"one-shelf": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"showCollections": true,
+			"shelfCount": 1
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "list"
+		}
 	}
 }

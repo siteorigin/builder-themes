@@ -532,8 +532,8 @@ export const BROADSHEET_EXAMPLES: AiExample[] = [
     id: 'shop-product-grid-new',
     componentId: 'shop.product-grid',
     keywords: ['shop', 'shopify', 'products', 'grid', 'browse', 'catalogue', 'catalog', 'store'],
-    description: 'A product grid from the connected shop, newest first. Choose a collection in the Inspector.',
-    props: { heading: 'New in the shop', source: 'collection', sort: 'newest', pageSize: 12 }
+    description: 'A product grid from the connected shop. Use the catalogue list for runs of back issues and show printed covers whole. Choose a collection in the Inspector.',
+    props: { heading: 'New in the shop', source: 'collection', sort: 'newest', pageSize: 12, pictureFit: 'whole' }
   },
   {
     id: 'shop-product-card-one',
@@ -546,7 +546,7 @@ export const BROADSHEET_EXAMPLES: AiExample[] = [
     id: 'shop-collection-grid-browse',
     componentId: 'shop.collection-grid',
     keywords: ['shop', 'shopify', 'collections', 'categories', 'browse', 'departments'],
-    description: 'Links to collections from the connected shop. Choose collections in the Inspector to show a particular selection.',
+    description: 'Links to collections from the connected shop. The index layout uses initials when no pictures are needed.',
     props: { heading: 'Browse by department', count: 4 }
   },
   {
