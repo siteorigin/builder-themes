@@ -1,5 +1,5 @@
 /**
- * The checks on a signed release run (/release, .claude/skills/release/scripts): verify.mjs holds a `sopack-release`
+ * The checks on a signed release run (/release, .agents/skills/release/scripts): verify.mjs holds a `sopack-release`
  * artifact to the plan, picture by picture, and records its result with `--json`, as the Sopack workflow's `verify` job
  * runs it on GitHub after signing.
  */
@@ -10,7 +10,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
-const SCRIPTS = resolve('.claude/skills/release/scripts');
+const SCRIPTS = resolve('.agents/skills/release/scripts');
 const COMMIT = 'a'.repeat(40);
 const BUILDER = 'b'.repeat(40);
 const KEY = 'siteorigin-release-1';

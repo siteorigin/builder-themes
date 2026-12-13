@@ -24,12 +24,12 @@ name: Sopack
 # The `verify` job checks the signed releases on GitHub, against the plan the run was given: every published theme at
 # its version, less those the catalogue snapshot the `themes` job read already lists, signed under the environment's key
 # ID, built twice to the same bytes from this commit and its Builder pin, each archive, cover and full-length capture
-# its recorded size and SHA-256 (.claude/skills/release/scripts/verify.mjs, the check /release ran on a download). It
+# its recorded size and SHA-256 (.agents/skills/release/scripts/verify.mjs, the check /release ran on a download). It
 # reads the `sopack-release` artifact by the ID the signing job uploaded it under, and its bytes by the digest that
 # upload gave, and uploads `sopack-verification` only when every check passed: `verification.json` (the result, with
 # that artifact's ID and digest) and each release's `release.json`, a few kilobytes. The Catalogue workflow publishes
 # only a run whose `verify` job passed, and only the artifact it verified; /release reads the same result instead of
-# downloading the pictures (.claude/skills/release/scripts/verified.mjs).
+# downloading the pictures (.agents/skills/release/scripts/verified.mjs).
 on:
   workflow_dispatch:
     inputs:
@@ -290,7 +290,7 @@ jobs:
           KEY_ID: ${{ needs.release-key.outputs.key-id }}
           CATALOGUE: ${{ needs.themes.outputs.catalogue }}
         run: |
-          npx tsx --tsconfig tsconfig.json .claude/skills/release/scripts/published.ts > .tmp/verify/published.json
+          npx tsx --tsconfig tsconfig.json .agents/skills/release/scripts/published.ts > .tmp/verify/published.json
           test -n "$KEY_ID" || { echo "::error::The signing job names no key ID."; exit 1; }
           jq -e --arg id "$KEY_ID" '.trustedKeyIds | index($id)' .tmp/verify/published.json > /dev/null \
             || { echo "::error::The pinned Builder does not trust $KEY_ID."; exit 1; }
@@ -302,7 +302,7 @@ jobs:
           RELEASE: ${{ needs.themes.outputs.release }}
           ARTIFACT_ID: ${{ needs.release-key.outputs.artifact-id }}
         run: |
-          node .claude/skills/release/scripts/verify.mjs .tmp/verify/releases "$GITHUB_SHA" "$(git rev-parse HEAD:builder)" "$KEY_ID" \
+          node .agents/skills/release/scripts/verify.mjs .tmp/verify/releases "$GITHUB_SHA" "$(git rev-parse HEAD:builder)" "$KEY_ID" \
             .tmp/verify/published.json .tmp/verify/catalogue.json --json .tmp/verify/result.json
           # Exactly the themes the run chose to build, each verified.
           jq -e --argjson want "$RELEASE" '([.releases[].id] | sort) == ($want | sort)' .tmp/verify/result.json > /dev/null \

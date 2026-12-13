@@ -1,8 +1,8 @@
 # Component build playbook
 
-Use this sequence to build, port or refine a component before its scored design review. The design standard
-is in `docs/DESIGN.md`. This playbook carries forward what recursive reviews of the early PageSugar component
-catalogue taught us about structure, content and interaction states.
+Use [theme-component](../.agents/skills/theme-component/SKILL.md) and this sequence to build, port or
+refine a component. Read [DESIGN](DESIGN.md) for judgement and [SVELTE](SVELTE.md) for implementation.
+The [case studies](research/README.md) let you trace an idea through actual changes and see its limits.
 
 Keep the mission in view the whole way: a person who is not a designer will insert this
 section, type their own copy into it and publish, and their site might be a clinic, a bakery,
@@ -11,15 +11,12 @@ builder's default.
 
 ## Before you start
 
-- **Name the theme.** Every component belongs to one theme (`themes/<theme>/components/`), and
-  the issue says which. Two themes can each have a `hero.split` of their own design.
-- **One issue per target.** Collect the relevant examples in one issue so they inform a coherent design.
-- **Branch** from `develop` and open the pull request against `develop`. Make Builder changes in the Builder
-  repository and update the submodule once they land.
-- **Tooling** is `npm run typecheck`, `npm test` (every theme builds into a release Builder
-  loads, and the fixture shares every contract), `npm run build` (releases and
-  Insert thumbnails in `dist/`; `-- --only <theme>` for one) and `npm run capture` (design
-  review captures, step 10).
+- Name the theme, component ID, visitor task, owner edit and existing placements to protect. Use the
+  current issue or brief if one exists. Collect references that solve the same problem differently.
+- Keep work inside the assigned branch. For standalone implementation branch from `develop`. Make
+  Builder changes upstream and update the submodule once they land.
+- Capture the existing result before editing. Record the source, host, viewports, variation, fixtures and
+  actual pages affected, including generated ones. Use the [capture recipes](../.agents/skills/theme-design/references/captures.md).
 
 ## Step 1: Read the brief and relevant components
 
@@ -32,6 +29,17 @@ Review its captures if they are available, especially at a phone width and with 
   rules. Carry forward deliberate owner decisions and their reasons.
 - In the fixtures, look for the sample and stress cases. Give the new design content from its own theme
   and exercise the same kinds of edge cases.
+
+Find the places a change reaches. For example, run the following from the repository root.
+
+```sh
+node --import tsx .agents/skills/theme-design/scripts/examples.mjs --component hero.split
+npm run capture -- --component hero.split --theme foundation --site broadsheet --out .tmp/hero-before
+```
+
+The second command renders Foundation's contract on Broadsheet's site. To see Broadsheet's own design
+use `--theme broadsheet` without `--site`. Compare actual [compositions](research/decisions.md) at the
+same width. Inspect the source of any helper or runtime state the placement list cannot describe.
 
 Record the component's strong move in one sentence and list the techniques that create it. Find the Builder
 equivalent for each technique (DESIGN §3.10) and record gaps under “When the editor can't do something”.
@@ -58,10 +66,13 @@ Decide inside the target theme, against its code.
   and `tests/themes.test.ts` checks the pair). Nothing has shipped, so change the contract
   directly, with no migration or compatibility shim, but say why in the pull request.
 - **Every component is Svelte** (`docs/SVELTE.md`). A new one is a new folder with its
-  `.svelte` file and `component.json`, and an entry in `components/order.json`.
+  `.svelte` file, `component.json` and `fixtures.json`, plus an entry in `components/order.json`.
+  `npm run new-component -- <theme> <componentId>` creates them. If Foundation gains an ID or changes
+  its contract, update [its plain template](../scaffold/README.md) in the same change.
 
-_Skipped, this cost:_ PageSugar's full-width header sheet, built to escape a "generic" cap and
-reverted (DESIGN §2 House taste).
+**Try the boundary.** Foundation's [Business layout](../themes/foundation/kits/business.ts) needed
+controls for the model's position, type and margins ([`23a29ea6a`](https://github.com/siteorigin/builder-themes/commit/23a29ea6a474dd74e6a0df6c4bce60eada90b81e)). Change a proportion in the
+inspector. If the need belongs to one arrangement, try a placement override before adding an axis.
 
 ## Step 3: Write the defaults before the markup
 
@@ -80,8 +91,9 @@ The property defaults are the Insert thumbnail, the pitch and what the reviewer 
   type-heavy sections. Fixtures may show the theme's sample pictures as `@media:<id>`
   (`@media:hero`, `@media:studio`, ...). Decide what an empty list renders.
 
-_Skipped, this cost:_ every one of PageSugar's first seven components lost at least one review
-round to copy.
+**Try an imported caption.** Mullion needed different treatment for short labels and imported
+captions ([`dac1a0ac5`](https://github.com/siteorigin/builder-themes/commit/dac1a0ac58f39a2cbb493447cc2e6881e667c93e)). Carry both through an edit. A writer should be able to replace the sample
+with a real credit without losing its final words.
 
 ## Step 4: Name the structure and the refinement
 
@@ -121,26 +133,28 @@ one class with every context in `:where()`, the runtime helpers for links, image
 - **Variant options** for alternatives an author chooses (tone, layout), as `<block>--<axis>-<option>` classes.
 - **Comments** explain each non-obvious decision and record any owner override.
 
-_Skipped, this cost:_ PageSugar's first forty components solved hover, reduced motion and RTL
-two ways each and needed a cleanup pass across the whole catalogue.
+**Check the same role on two grounds.** Cruet revisited focus, control edges and type across looks
+([`9616cfb96`](https://github.com/siteorigin/builder-themes/commit/9616cfb9658fc8292c24606d357222fed8c97cbd)). If several controls lose the same edge, inspect the host style before adding
+component-specific CSS.
 
 ## Step 6: Design every state
 
 - **Hover** changes tone, never opacity, only on what a click lands on (a link, a button, a linked card), under
-  `@media (hover: hover)`. 120 to 150 ms, `transition: 'colors'`
-  or `'shadow'`, `transitionEasing: 'smooth'`.
+  `@media (hover: hover)`. Transition the properties that change over 120 to 150 ms, with the easing
+  and motion guard in [DESIGN §3.6](DESIGN.md#36-motion).
 - **Focus** is the theme's (DESIGN §3.8). Check it on every tone, including inside cards.
-- **Pressed** is the theme's `.so-btn` rule for buttons. Other elements cannot move in their own
-  state (`docs/builder-gaps.md` §4); do not fake it.
+- **Pressed** uses the theme's `.so-btn` rule for buttons. Keep the target stable under the pointer
+  and check that disabled or unlinked states do not suggest a working action.
 - **UI state** (tabs, steps, disclosures, billing period) in the component, with `$state`
   (`docs/SVELTE.md`). Give tab and step media a fixed `aspectRatio` so switching does not move
   the page.
 - **Tones and layouts:** every option of every axis is a state. Check the dark tone's ink on
   every part, including icons and eyebrows.
-- **Reduced motion** is the generator's; check the section still reads with no transitions.
+- **Reduced motion.** Guard local motion and check the state is legible with no transition.
 
-_Skipped, this cost:_ PageSugar's site header needed seven commits for press, close timing and
-reduced motion; four components shipped a layout shift to review.
+**Move focus into the last column.** [Solway's comparison](../themes/solway/components/pricing.compare/)
+needed to keep both the column and keyboard focus in view ([`f89298e3c`](https://github.com/siteorigin/builder-themes/commit/f89298e3cb6a8e5663a325c16c5c3eb660b1b27d)). Reach the last choice,
+change it and return to the first without a pointer.
 
 ## Step 7: Make it work in other languages
 
@@ -150,9 +164,18 @@ reduced motion; four components shipped a layout shift to review.
   runs (the theme's baseCss flips `.so-btn--text` arrows and carousel steps), and phone numbers
   and emails keep their own order.
 - Check Japanese or Chinese headings for mid-word breaks.
-- Tighten the measure for Arabic, which runs wider.
+- Set `lang` on the fixture as Bramwell did ([`12ddbfaa5`](https://github.com/siteorigin/builder-themes/commit/12ddbfaa5dbffd1b10908a58f976ab33b359e973)). A translated string in an English page
+  will not exercise the language rules. Check the measure with the rendered face.
 
-_Skipped, this cost:_ six of PageSugar's first seven components.
+**Read the numbers aloud.** [Cruet's stat card](../themes/cruet/components/block.stat/) needed to
+preserve the order of a price range in RTL ([`b5e6f7e8b`](https://github.com/siteorigin/builder-themes/commit/b5e6f7e8b332c6d58a9f7b5ac39eb55ab6808af0)). Verify both ends, currency and separator.
+
+**Keep the arrow with the last word.** A text button can pass at one and three lines while its
+arrow falls alone at an intermediate width. The [shared correction](https://github.com/siteorigin/builder-themes/commit/96bcb3c2e2cb6706696af7b684b8081b45a7a310)
+keeps the arrow out of the underline and leaves room for its glyph. Try the component's own spacing
+over that base. Sweep the widths in [the browser test](../tests/text-button-arrow.test.ts) both ways,
+hover the label and include [a phone number in a right-to-left link](https://github.com/siteorigin/builder-themes/commit/572bffeeb90ab61752dcfb8c872fe9479591c554).
+When a component removes the arrow, give back the reserved room too.
 
 ## Step 8: Make it work at 360 px
 
@@ -164,14 +187,16 @@ _Skipped, this cost:_ six of PageSugar's first seven components.
 - Use the `phone` scope for what changes on a phone, and container ranges for a block whose
   column width is unknown.
 
-_Skipped, this cost:_ five rounds of 360 px crowding on PageSugar's site header, and overflow
-fixes on its FAQ and pricing grid.
+**Try the long address.** Foundation made contact methods fit beneath a narrow introduction and
+extended the target across the linked row ([`15c93ea8e`](https://github.com/siteorigin/builder-themes/commit/15c93ea8e89f6f7af24334c3e4efd78440791ae0)). Tap the row edges and the gap between
+two methods. Verify the [active area](research/README.md#which-small-boxes-actually-take-a-tap) on a working site.
 
 ## Step 9: Tests
 
-- `npm run typecheck` and `npm test` pass: every theme builds into a release Builder loads,
-  every component keeps the theme contract, and the fixture implements Foundation's contracts
-  both ways.
+- Use [the repository checks](CREATION.md#choose-the-checks). Select affected tests against the merge
+  base, then run `sx test <files>` and `sx verify` where supported. Cover the manifest, portability,
+  default content and every kit the change affects. Within the global design review run these at its
+  verification stage.
 - A new component has its entry in `themes/<theme>/components/order.json`, in catalogue order.
 - Add a test for behaviour that can break: a contract change, a
   dependency between components, a property default that another part of the theme reads.
@@ -190,13 +215,13 @@ fixes on its FAQ and pricing grid.
    belongs to no one declaration), so the review reads why rather than filing it again. Read
    the warnings: they are the review's first questions, and each one fixed or explained saves
    it a round. `npm test` holds every theme to no errors.
-2. `npm run capture -- --component <componentId> --theme <theme> --states` renders the
-   defaults, every variant option and every fixture through Builder's real generator, at 360,
-   768 and 1280 px with hover and keyboard focus on the first visible link or button, into
-   `.tmp/captures/<theme>/<componentId>/`. Read its `measurements.json` (horizontal overflow,
-   touch targets under 44 px, page height) before claiming any of those from a screenshot.
-   States it does not capture (pressed, every tab or step open, reduced motion) are checked in
-   the built app.
+2. `npm run capture -- --component <componentId> --theme <theme> --states` renders the default, each
+   non-default option in isolation and every fixture at 360, 768 and 1280 px. It requests reduced motion.
+   It can add hover and focus on the first visible link, button or summary in `#main`. Read
+   `.tmp/captures/<theme>/<componentId>/measurements.json` for overflow, target rectangles, failed
+   pictures and height. Inspect flagged controls on the built site. Check real keyboard order, pressed
+   states, every panel, normal motion and runtime transitions with [a browser audit](../.agents/skills/theme-audit/SKILL.md)
+   and manual input. A static case cannot exercise those controls.
 3. Run the rest of DESIGN §7's measurable checks, the ones that need the captures (squint,
    measure, edge lines, contrast, states, stability), and fix what they find, or write down why
    it stays.
@@ -206,21 +231,21 @@ fixes on its FAQ and pricing grid.
    A capture proves the rendering; that the handle appears and writes that style is seen in the
    Builder's canvas. A split (SVELTE.md, "Splits") gets a case at each end of its range, in each
    layout that mirrors it: both parts still read, and their edges still meet the grid's lines.
-4. Review against DESIGN §7 and §2 House taste. Use the existing captures or reviewed reference when
-   available to judge whether the new rendering carries forward the intended structure. Re-score the final
-   round's fixes before ending. `/recursive-design-improvement <theme> --component <componentId>`
-   (`.claude/skills/recursive-design-improvement/`) runs this step: it captures the component on its own theme
-   and on the other themes' sites (`npm run capture -- --site <theme>`), runs the measurable gates, has Codex
-   score each round, and lands one commit.
-5. Open a pull request into `develop` with the strong move, before and after captures at 360 and
-   1280 px, relevant design references, any contract change and any gap filed.
+4. Use [theme-design](../.agents/skills/theme-design/SKILL.md) to frame the global `/design-review`
+   or a scoped in-place critique. Carry forward house taste, the author's decisions, the contract,
+   foreign hosts, worst stress case and a real page. Ask what breaks for the owner as well as the reader.
+   Reproduce each accepted finding, correct its source, then compare the same cases and consumers. Name
+   the last revision scored and the final revision verified.
+5. Report what improved, the host and cases checked at 360 and 1280 px, the viewing route, any contract
+   change or open gap and a meaningful edit to try. For a requested PR use `develop`. Inside whole-theme
+   work hand the evidence back to the parent workflow.
 
 ## When the editor can't do something
 
-A component can do anything Svelte and CSS can. What may lag is the editor's handle on it: inline text editing, styling
-one list item, the assistant changing the source (`docs/builder-gaps.md` lists what is open). Build the component
-right anyway, and when it needs something new from the Builder, check it is really missing, open an issue on
-`siteorigin/builder` under #1071 (the `github-create-issue` skill), and add it to `docs/builder-gaps.md`.
+Show a minimal case in the [editor](BUILDER.md#agents-driving-the-editor) on the pinned Builder.
+Separate the component's own rendering from an editing capability the app lacks. Check
+[builder-gaps](builder-gaps.md), record the missing operation, effect on owners and any working
+alternative. When issue filing is authorised, include the reproducer and link the upstream issue.
 
 A rule in the theme's stylesheet that reaches into one component by its class names is never the answer: that rule
 belongs in the component.

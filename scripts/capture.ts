@@ -3,15 +3,16 @@
  * generator and photograph them at phone, tablet and desktop widths. Writes PNGs and a measurements.json (horizontal
  * overflow, undersized touch targets, page height, line length by paragraph) to `.tmp/captures/<theme>/<subject>/`, or the folder `--out` names.
  *
- *   npm run capture -- --component hero.split                     Foundation: default + each variant option + fixtures
+ *   npm run capture -- --component hero.split --theme foundation   default + non-default options + fixtures
  *   npm run capture -- --component hero.split --theme foundation-alt   the switching fixture instead
  *   npm run capture -- --component hero.split --theme foundation-alt --site foundation
  *                                                                 one theme's component on another theme's site
  *   npm run capture -- --starter business --theme foundation      every page of a site kit (or blank, showcase)
- *   npm run capture -- --starter studio --shell --variation harbour   with the shared header and footer, in a variation
+ *   npm run capture -- --theme foundation --starter studio --shell --variation harbour   with the shell in a variation
  *   npm run capture -- ... --widths 360,1280                      other widths
  *   npm run capture -- ... --states                               also hover and focus of the first link, button or summary
- *   npm run capture -- ... --out .tmp/rdi/run/r1/native            into a new or empty folder (one theme only)
+ *   npm run capture -- ... --out .tmp/captures/run/native         into a new or empty folder (one theme only)
+ *   npm run capture -- ... --review-out native                    below the global review's DESIGN_CAPTURE_DIR
  *
  * `--theme` names whose component, fixtures and sample pictures are captured (every non-development theme when left
  * out). `--site` names the theme whose tokens, base styles and fonts the page draws with, as when a site places another
@@ -44,7 +45,7 @@ import { THEMES } from '../themes/index';
 import { sampleFiles } from '../shared/media';
 import { packOf } from '../shared/release';
 import { TEXT_MEASUREMENT } from '../shared/text-measurement';
-import { componentProject, defaultOut, explicitOut, renderCases, starterProject } from './capture-project';
+import { componentProject, defaultOut, explicitOut, renderCases, reviewOut, starterProject } from './capture-project';
 
 const ORIGIN = 'http://capture.local';
 const root = process.cwd();
@@ -68,6 +69,11 @@ const siteId = opt('site');
 const shell = args.includes('--shell');
 const variation = args.includes('--no-variation') ? null : opt('variation');
 const outArg = opt('out');
+const reviewArg = opt('review-out');
+if (outArg && reviewArg) throw new Error('Pass --out or --review-out, not both.');
+const namedOut = reviewArg
+  ? () => reviewOut(root, reviewArg, process.env.DESIGN_CAPTURE_DIR)
+  : outArg ? () => explicitOut(root, outArg) : undefined;
 if (!componentId === !starter) throw new Error('Pass exactly one of --component <componentId> or --starter <starterId>.');
 if (siteId && !componentId) throw new Error('--site goes with --component: a starter is captured on its own theme.');
 if ((shell || variation !== undefined) && !starter) throw new Error('--shell, --variation and --no-variation go with --starter.');
@@ -76,7 +82,7 @@ if (variation && starter === 'showcase') throw new Error('The showcase has no st
 const themes = THEMES.filter((t) => (opt('theme') ? t.id === opt('theme') : !t.devOnly));
 if (!themes.length) throw new Error(`No theme has the ID "${opt('theme')}".`);
 if (siteId && !THEMES.some((t) => t.id === siteId)) throw new Error(`No theme has the ID "${siteId}" (--site).`);
-if (outArg && themes.length !== 1) throw new Error('--out takes one theme\'s capture: name it with --theme.');
+if (namedOut && themes.length !== 1) throw new Error('A named capture folder takes one theme. Name it with --theme.');
 
 const MEASURE = `(() => {
   const vw = document.documentElement.clientWidth;
@@ -112,7 +118,7 @@ try {
       throw new Error(`${theme.name} has no style variation "${variation}" (it has ${(pack.styleVariations ?? []).map((v) => v.id).join(', ') || 'none'}).`);
     const subject = componentId ?? [`starter-${starter}`, ...(shell ? ['shell'] : []), ...(variation ? [variation] : variation === null ? ['unvaried'] : [])].join('+');
     // The folder is settled, and refused, before anything is rendered.
-    const out = outArg ? explicitOut(root, outArg) : defaultOut(root, { source: theme.id, site, subject });
+    const out = namedOut ? namedOut() : defaultOut(root, { source: theme.id, site, subject });
     const project = componentId ? componentProject(root, pack, site, componentId) : starterProject(theme.id, starter!, variation);
     const { state, cases } = project;
     // The look the pages are drawn in: the one asked for, or the kit's own choice.
@@ -121,7 +127,7 @@ try {
     try {
       // Checked again just before clearing: a folder on the way may have been swapped for a link while the pages bundled.
       // A named folder is checked again too, for the same reason.
-      if (outArg) explicitOut(root, outArg);
+      if (namedOut) namedOut();
       else rmSync(defaultOut(root, { source: theme.id, site, subject }), { recursive: true, force: true });
       mkdirSync(out, { recursive: true });
       // The site's fonts; the source theme's sample pictures, whose records name the release's WebP copies and whose

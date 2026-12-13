@@ -3,13 +3,13 @@
 A theme made here runs in SiteOrigin Builder straight from this checkout, at any stage, with no published release: no
 signature, no catalogue entry, nothing installed. The Builder reads the folders of built themes on this machine and
 offers each theme in them in New project, Insert and Site styles, for that launch only. A person can click through it
-(`npm run builder`), and an agent can check it end to end with no one at the screen (`npm run builder:check`, the
-`/builder-test` skill).
+(`npm run builder`). The [builder-test skill](../.agents/skills/builder-test/SKILL.md) checks imports and
+exports with `npm run builder:check`. Pair it with a [browser audit](../.agents/skills/theme-audit/SKILL.md)
+for interactions and a [real edit](#agents-driving-the-editor) for the owner's part of the spec.
 
 ## How it works
 
-- Both commands build the chosen themes through the same build as `npm run build`, so a theme that builds there loads
-  in the app: `npm run builder` into `.tmp/dev-packs/`, `npm run builder:check` into `.tmp/theme-check-packs/` (its own
+- Both commands use the `npm run build` pipeline. `npm run builder` builds into `.tmp/dev-packs/`, `npm run builder:check` into `.tmp/theme-check-packs/` (its own
   folder, so a check never takes themes away from a Builder the other command opened). Each folder holds only the
   themes chosen, in `packs/` (and `packs-dev/` for the development fixture, `foundation-alt`).
 - The Builder is given those `packs/` and `packs-dev/` folders in `SITEORIGIN_DEV_PACKS` (siteorigin/builder#3781,
@@ -23,7 +23,7 @@ offers each theme in them in New project, Insert and Site styles, for that launc
 - **Which themes.** With no theme named, both commands take the themes in progress (`IN_PROGRESS_THEMES` in
   `themes/index.ts`), and stop with an error when there are none: then name themes (`npm run builder -- foundation`),
   or pass `--all` on its own for every theme.
-- **Published themes.** A theme the catalogue offers (Foundation) can be loaded too. Where the Builder already has the
+- **Published themes.** Name a published theme explicitly, for example Foundation. Where the Builder already has the
   catalogue's release of it installed, that installed release keeps the ID and the development build is listed as
   refused: remove it in App settings → Themes to load the build. The check runs in a profile of its own, where nothing
   is installed, and fails unless the theme loaded from the development folders.
@@ -31,8 +31,9 @@ offers each theme in them in New project, Insert and Site styles, for that launc
   version), so a person's Builder edits them only while a development build of that theme is loaded, never with the
   catalogue's installed copy. Make throwaway projects with it, not real sites.
 - **Versions.** The themes are built against the Builder pinned in `builder/`, and run in whichever Builder is started.
-  When that Builder is newer than the pin and the pack format moved, the loader refuses the release and says why: move
-  the submodule forward (`AGENTS.md`, "The Builder's test releases", step 3).
+  Check both revisions and the app build before changing a theme. Reproduce on an external checkout at
+  the pin. Follow [the submodule procedure](../AGENTS.md#the-builders-test-releases) only for a genuine
+  upstream change that has landed.
 
 ## Which Builder
 
@@ -103,11 +104,30 @@ afterwards, a page error, a page that did not load or could not be screenshotted
 request to the export. **Warnings** are listed: the export's own notes (many are about the sample content: a form not
 connected to a form service, no public URL, an empty video block), console errors, a page wider than its screen, and a
 page with no text. A run that fails before a theme's check starts (the build, the Builder's own build) writes no new
-report: read the command's output. A failed check keeps its projects and exports in `.tmp/theme-check-work/`. A kit
-takes 10 to 40 seconds; Foundation's whole default set about two minutes.
+report. Check the time and command output before reading a previous run. A failed check keeps its
+projects and exports in `.tmp/theme-check-work/`.
 
-The `/builder-test` skill runs the check, reads the report and the screenshots, fixes what is the theme's and files what
-is the Builder's. `/new-theme` and `/recursive-design-improvement` run it at their stages.
+Try this comparison on a checkout set up as above. Preserve each result before the next run writes to
+the same path. Use `--no-previews` while isolating an import problem. Omit it for Insert and handover.
+
+```sh
+mkdir -p .tmp
+pair=$(mktemp -d .tmp/imports-XXXXXX)
+npm run builder:check -- pavilion --starters conference --variations none &&
+  cp -R .tmp/theme-check/pavilion "$pair/without"
+npm run builder:check -- pavilion --starters conference --variations none --sample-images &&
+  cp -R .tmp/theme-check/pavilion "$pair/with"
+```
+
+- `--variations none` keeps the kit's own choice, Civic here. With the default variation sweep and an
+  explicit starter list omitting the default kit, the first non-showcase starter gets the extra looks.
+  To see the unvaried base use `npm run capture -- --theme pavilion --starter conference --shell --no-variation`.
+- Compare the same route in both reports, including an archive and a detail. Check `otherHosts`, console
+  and page errors, failed requests, overflow and the actual shots. Compare [the Speakers page](research/README.md#the-same-site-without-pictures).
+  A missing form endpoint is a setup requirement. A success message for an unsent form is a bug.
+- Compare the route list with the expected site, including entry, category and pagination routes. Increase
+  `--max-pages` for truncated cases. At [handover](CREATION.md#hand-it-over), check every kit with
+  `--variations all` in both import modes. Note the cases the run did not cover.
 
 ## Agents: driving the editor
 
@@ -140,6 +160,22 @@ MCP client waits by default: start Claude Code with `MCP_TOOL_TIMEOUT=300000` in
 - After a rebuild, start a new session (or reload the development themes in the open one's App settings → Themes):
   `session.themes` describes the themes as the session found them when it started.
 
+### A short edit worth doing
+
+Create a disposable project. Insert the component from blank and compare it with the kit placement.
+Select a nested part, edit a long label, replace its picture, drag a handle to both limits, change the
+narrow override, then reset. Reorder a list and check whether its link and per-item styling followed the
+item. Save, reopen and export. For a connected list, move a date and inspect Home, the archive and the
+entry. A capture with hard-coded overrides proves only the rendering. Record which controls the owner
+could reach and what persisted.
+
+[This Conference edit](research/places.md#move-the-keynote-once) found a mismatch the untouched
+site did not show. To reproduce it, select the hours in the native time control and press Arrow Up.
+In the driver, a control labelled as a textbox may still be a native time field. If `ui_fill` reports
+that it cannot take text, focus the hour, use `ui_press`, tab out and read the value in a fresh snapshot.
+Wait for `save.settled` after the change. Reopen the project, verify the value and export website files
+to a local folder. Inspect both the visible schedule and every promise made around it.
+
 ## Troubleshooting
 
 - **"No SiteOrigin Builder found"**: name one with `--builder` or `SITEORIGIN_BUILDER`, or clone it to `../builder`.
@@ -147,5 +183,9 @@ MCP client waits by default: start Claude Code with `MCP_TOOL_TIMEOUT=300000` in
 - **The theme isn't in New project**: App settings → Themes lists refused releases with their reasons; `npm run
   builder:check -- <id>` prints them. A Builder that was already open never read the folder: quit it and run again.
 - **"has no tests/e2e/theme-check.mjs"**: the Builder checkout is older than the check; pull its `develop`.
+- **An unknown field that the source accepts.** Compare the schema at the pin with the running build.
+  In the Conference import above an old app build rejected `sampleSiteName` even though its checkout
+  already accepted that field. Rebuilding the matching app with `--build-builder` let all 18 routes
+  export. Removing the field from the kit would also have removed its name from catalogue pictures.
 - **The Builder's app is out of date** after pulling it: `npm run builder:check -- <id> --build-builder`, or `npm run
   build` in the checkout (`npm run builder` starts a checkout with `npm run dev`, which always builds).

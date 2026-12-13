@@ -1,13 +1,15 @@
 # The themes, side by side
 
-A short ledger of every theme in this repository: who it is for, how it feels, its signature, its faces, how it builds
-a surface, its site kits and the look each ships in, and the structural move it makes in each component family. A new
-theme is checked against it before its brief is approved, so no two themes are the same theme in different colours
-(`/new-theme`, `.claude/skills/new-theme/`), and the skill updates it twice: the brief's intent when the author
-approves the brief, and what was actually built when the theme is handed over.
+Compare audiences, materials, site kits and structural choices before deciding to make another theme.
+[New-theme](../.agents/skills/new-theme/SKILL.md) records the intent here when the brief is approved
+and updates it with the built design at handover. Keep entries short and update them as kits change.
+A theme's `BRIEF.md` explains its original intent. The [research](research/README.md) traces the work
+and [design decisions](research/decisions.md). Check the current pack for the actual offer.
 
-Keep each entry short: it is read whole every time a theme is planned. The detail belongs in the theme's own
-`BRIEF.md` and its components.
+```sh
+node --import tsx .agents/skills/theme-design/scripts/examples.mjs
+node --import tsx .agents/skills/theme-design/scripts/examples.mjs --component hero.split
+```
 
 A **look** is the theme's own token values or one of its style variations. Each kit ships in one, and any kit can be
 switched to any other. A family an entry leaves out follows the theme's surface model with no move of its own.
@@ -131,8 +133,10 @@ Published, MIT-0. Brief: `themes/octavo/BRIEF.md`.
   - Mara Linden (`author`, Paper): the new novel's cover spread across the page, its title very large in the sky.
   - The Open Notebook (`podcast`, Evening): the new episode's numeral, waveform and title beside two
     microphones at a table, earlier episodes in a row under it.
+  - [Quay Row Press](../themes/octavo/kits/small-press.ts) (small press, Almanac) puts three jackets on a
+    publisher's counter. Browse the list, read a sample or enquire about trade orders.
 - **Looks:** its own; Paper (salmon and burgundy); Modern (cream letter paper and cobalt); Evening (aubergine-black,
-  apricot links).
+  apricot links). Almanac has pale green pages, petrol ink, a double rule and Libre Franklin titles.
 - **Its own components:** `nav.topics` (a row of topic links with a selected state), `book.feature` (a cover with its
   facts and retailers), `edition.preview` (a sample edition shown before the ask).
 - **Layouts worth knowing:** entry layouts for an episode (its waveform runs into the artwork), an edition (a sheet on
@@ -318,7 +322,7 @@ Published, MIT-0. Brief: `themes/rondo/BRIEF.md`.
 
 Published, MIT-0. Brief: `themes/barrow/BRIEF.md`.
 
-- **Audience:** small shops with a connected Shopify store: clothing, homeware, skin care, coffee and packaged goods.
+- **Audience:** small shops with a connected Shopify store: clothing, homeware, skin care, coffee and audio.
 - **Mood:** direct, confident and current: large photographs, and a flat, quiet interface around them.
 - **Signature:** the campaign and the shelf: one photograph joined to priced products in the first screen, showing what
   the shelf sells. Each product page then opens on the one fact its trade sells by. Until a store is connected the
@@ -336,8 +340,10 @@ Published, MIT-0. Brief: `themes/barrow/BRIEF.md`.
   - Kindred Form (skin care; Fresh goods): three products with their ingredients on the labels, beside the same three
     priced.
   - Ember Parcel Coffee (coffee; Bright goods): orange over a pour-over, beside a wall of six bags.
+  - [Relay Sound](../themes/barrow/kits/relay-sound.ts) (audio, Cool goods) pairs headphones and players
+    on a midnight shelf with the connectors and accessories that fit them.
 - **Looks:** Neutral (the theme's own values); Warm goods (sand and walnut); Fresh goods (mineral blue, pill buttons);
-  Bright goods (ember orange, square); Cool goods (dark denim and ice blue, no kit's).
+  Bright goods (ember orange, square); Cool goods (dark denim and ice blue).
 - **Its own components:** `content.guide` (an article as plain text, a room, a counter or a landscape).
 - **Layouts worth knowing:** four more category pages (title on a picture, in a side column, beside a picture or over a
   wall); Stories, Titles, Windows and Column for the index of a collection.
@@ -574,7 +580,9 @@ Published, MIT-0. Brief: `themes/waypost/BRIEF.md`.
   - Open Trail Experiences (tours; Headland): five numbered routes on one map, beside a lichen column that is its key.
   - Harbour & Hill Property (estate agent; City Residence): a harbour town with a price standing over each home.
   - Stonewater Residences (development; Slate): the building, with one apartment's plan laid into its corner.
-- **Looks:** its own (limestone, no kit's); Coastal; Countryside (linen and olive); Headland (white, pine and lichen);
+  - [Tern Quay](../themes/waypost/kits/tern-quay.ts) (residential watercolour course, the theme's
+    own look) pairs a view and a sketch of the same boat. Compare tuition alone with a stay.
+- **Looks:** its own (limestone); Coastal; Countryside (linen and olive); Headland (white, pine and lichen);
   City Residence (navy over mineral white); Slate (dark, with limestone lettering).
 - **Its own components:** `hero.panorama`, `hero.town`, `hero.inset`, `hero.plans`, `hero.ground`, `stay.cutaway`,
   `stay.beds`, `stay.shelf`, `stay.welcome`, `listing.cards`, `listing.room`, `listing.house`, `listing.unit`,
