@@ -66,7 +66,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence on what people receive when they sign up, and how often.",
+			"default": "Once a month, get the dates for garden days, shared lunches and repair workshops.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -80,7 +80,8 @@
 					"type": "string",
 					"label": "Label",
 					"default": "Field",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"description": "Give each question a clear label. It stays visible after someone starts typing."
 				},
 				"name": {
 					"type": "string",
@@ -177,7 +178,7 @@
 					"type": "string",
 					"label": "Hint",
 					"default": "",
-					"description": "Shown under the file chooser, such as “PDF or Word, up to 5 MB”. The form service sets the real limit."
+					"description": "A short line of help under the field. For a file upload, say which files the service accepts."
 				},
 				"value": {
 					"type": "string",
@@ -224,14 +225,32 @@
 			"label": "Form endpoint URL",
 			"default": "",
 			"description": "The HTTPS address your form service gives you, such as https://formspree.io/f/abc123, or one of the site’s own API endpoints, such as /api/contact, on a Node.js server.",
-			"group": "Sending"
+			"group": "Sending",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "provider",
+						"equals": "endpoint"
+					}
+				}
+			]
 		},
 		"accessKey": {
 			"type": "string",
 			"label": "Web3Forms access key",
 			"default": "",
 			"description": "Only used with Web3Forms.",
-			"group": "Sending"
+			"group": "Sending",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "provider",
+						"equals": "web3forms"
+					}
+				}
+			]
 		},
 		"formName": {
 			"type": "string",
@@ -246,7 +265,16 @@
 			"maxLength": 32,
 			"default": "",
 			"description": "The public site key of a Cloudflare Turnstile widget, for a form that sends to a form service’s HTTPS endpoint or Web3Forms. Its secret key goes in the form service’s settings, never here. Empty: no check.",
-			"group": "Sending"
+			"group": "Sending",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "provider",
+						"equals": "netlify"
+					}
+				}
+			]
 		},
 		"submitLabel": {
 			"type": "string",
@@ -276,7 +304,7 @@
 			"label": "Privacy notice",
 			"default": [],
 			"codeForm": "blocks",
-			"description": "Shown above the send button: how the answers are used, with a link to the privacy policy or terms.",
+			"description": "Explain what you’ll use the details for. You can also link to your privacy policy here. This appears above the button.",
 			"group": "Messages"
 		},
 		"redirect": {
@@ -418,6 +446,14 @@
 				"minHeight"
 			]
 		},
+		"privacy": {
+			"nodeId": "privacy",
+			"label": "Privacy notice",
+			"styleControls": [
+				"color",
+				"textStyle"
+			]
+		},
 		"submit": {
 			"nodeId": "submit",
 			"label": "Send button",
@@ -464,6 +500,28 @@
 					"label": "Dark"
 				}
 			}
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead"
+	],
+	"shownWhen": {
+		"privacyNotice": {
+			"parts": [
+				[
+					"root",
+					"inner",
+					"split",
+					"formColumn",
+					"form",
+					"privacy"
+				]
+			],
+			"has": [
+				"fields"
+			]
 		}
 	}
 }

@@ -66,7 +66,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence on what to include in a message and how soon you reply.",
+			"default": "Ask us about a session, tell us when you’d like to visit or offer a hand in the garden.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -120,7 +120,8 @@
 					"type": "string",
 					"label": "Label",
 					"default": "Field",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"description": "Give each question a clear label. It stays visible after someone starts typing."
 				},
 				"name": {
 					"type": "string",
@@ -313,14 +314,32 @@
 			"label": "Form endpoint URL",
 			"default": "",
 			"description": "The HTTPS address your form service gives you, such as https://formspree.io/f/abc123, or one of the site’s own API endpoints, such as /api/contact, on a Node.js server.",
-			"group": "Sending"
+			"group": "Sending",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "provider",
+						"equals": "endpoint"
+					}
+				}
+			]
 		},
 		"accessKey": {
 			"type": "string",
 			"label": "Web3Forms access key",
 			"default": "",
 			"description": "Only used with Web3Forms.",
-			"group": "Sending"
+			"group": "Sending",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "provider",
+						"equals": "web3forms"
+					}
+				}
+			]
 		},
 		"formName": {
 			"type": "string",
@@ -335,7 +354,16 @@
 			"maxLength": 32,
 			"default": "",
 			"description": "The public site key of a Cloudflare Turnstile widget, for a form that sends to a form service’s HTTPS endpoint or Web3Forms. Its secret key goes in the form service’s settings, never here. Empty: no check.",
-			"group": "Sending"
+			"group": "Sending",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "provider",
+						"equals": "netlify"
+					}
+				}
+			]
 		},
 		"submitLabel": {
 			"type": "string",
@@ -365,7 +393,7 @@
 			"label": "Privacy notice",
 			"default": [],
 			"codeForm": "blocks",
-			"description": "Shown above the send button: how the answers are used, with a link to the privacy policy or terms.",
+			"description": "Explain what you’ll use the details for. You can also link to your privacy policy here. This appears above the button.",
 			"group": "Messages"
 		},
 		"redirect": {
@@ -464,6 +492,22 @@
 				"maxWidth"
 			]
 		},
+		"contactLabel": {
+			"nodeId": "contactLabel",
+			"label": "Contact label",
+			"styleControls": [
+				"color",
+				"textStyle"
+			]
+		},
+		"contactValue": {
+			"nodeId": "contactValue",
+			"label": "Contact detail",
+			"styleControls": [
+				"color",
+				"textStyle"
+			]
+		},
 		"contactRow": {
 			"nodeId": "contactRow",
 			"label": "Ways to reach you",
@@ -500,6 +544,22 @@
 				"paddingBlock",
 				"paddingInline",
 				"minHeight"
+			]
+		},
+		"privacy": {
+			"nodeId": "privacy",
+			"label": "Privacy notice",
+			"styleControls": [
+				"color",
+				"textStyle"
+			]
+		},
+		"nextStep": {
+			"nodeId": "nextStep",
+			"label": "What happens next",
+			"styleControls": [
+				"color",
+				"textStyle"
 			]
 		},
 		"submit": {
@@ -548,7 +608,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -569,6 +629,9 @@
 				"default": {
 					"label": "Introduction beside the form"
 				},
+				"stacked": {
+					"label": "Introduction above the form"
+				},
 				"board": {
 					"label": "One joined board"
 				},
@@ -582,6 +645,47 @@
 					"label": "Note through a letterbox"
 				}
 			}
+		}
+	},
+	"shownWhen": {
+		"privacyNotice": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"panel",
+					"form",
+					"privacy"
+				]
+			],
+			"has": [
+				"fields"
+			]
+		},
+		"contacts.label": {
+			"has": [
+				"contacts.value"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"intro",
+					"contactRow",
+					"contactLabel"
+				]
+			]
+		},
+		"contacts.value": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"intro",
+					"contactRow",
+					"contactValue"
+				]
+			]
 		}
 	}
 }

@@ -1,4 +1,19 @@
 {
+	"hall-enquiry": {
+		"props": {
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We’ll use your email address to send the monthly hall newsletter."
+						}
+					]
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample"
+		}
+	},
 	"not-connected": {
 		"props": {
 			"eyebrow": "Stay in touch",
@@ -350,6 +365,594 @@
 					"maxWidth": "18rem"
 				}
 			}
+		}
+	},
+	"disconnected-with-privacy": {
+		"props": {
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We’ll use your email address to send the monthly hall newsletter."
+						}
+					]
+				}
+			],
+			"endpoint": ""
+		}
+	},
+	"label-fallbacks": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"fields": [
+				{
+					"id": "field-email",
+					"label": "",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"hint": "Use an address you check regularly.",
+					"placeholder": "Email address"
+				},
+				{
+					"id": "field-topic",
+					"label": "",
+					"name": "topic",
+					"type": "choice",
+					"required": true,
+					"options": [
+						{
+							"id": "answer-1",
+							"label": "The lunch table",
+							"value": "lunch"
+						},
+						{
+							"id": "answer-2",
+							"label": "The garden",
+							"value": "garden"
+						},
+						{
+							"id": "answer-3",
+							"label": "The repair bench",
+							"value": "repair"
+						}
+					],
+					"hint": "Choose one group."
+				}
+			],
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We’ll use your email address to send the monthly hall newsletter."
+						}
+					]
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample"
+		}
+	},
+	"answers-with-hints": {
+		"props": {
+			"fields": [
+				{
+					"id": "field-email",
+					"label": "Email address",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"hint": "Use an address you check regularly."
+				},
+				{
+					"id": "field-topic",
+					"label": "Which group would you like to hear from?",
+					"name": "topic",
+					"type": "choice",
+					"required": true,
+					"options": [
+						{
+							"id": "answer-1",
+							"label": "The lunch table",
+							"value": "lunch"
+						},
+						{
+							"id": "answer-2",
+							"label": "The garden",
+							"value": "garden"
+						},
+						{
+							"id": "answer-3",
+							"label": "The repair bench",
+							"value": "repair"
+						}
+					],
+					"hint": "Choose one group."
+				},
+				{
+					"id": "field-topics",
+					"label": "Which sessions are you interested in?",
+					"name": "topics",
+					"type": "checkboxes",
+					"required": true,
+					"options": [
+						{
+							"id": "answer-1",
+							"label": "The lunch table",
+							"value": "lunch"
+						},
+						{
+							"id": "answer-2",
+							"label": "The garden",
+							"value": "garden"
+						},
+						{
+							"id": "answer-3",
+							"label": "The repair bench",
+							"value": "repair"
+						}
+					],
+					"hint": "Choose all that interest you."
+				},
+				{
+					"id": "field-list",
+					"label": "Include occasional calls for volunteers.",
+					"name": "list",
+					"type": "checkbox",
+					"required": false,
+					"hint": "Leave this unticked for the regular newsletter only."
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample",
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We’ll use your email address to send the monthly hall newsletter."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"rtl-linked": {
+		"lang": "ar",
+		"props": {
+			"heading": "أخبار الحي",
+			"lead": "مواعيد اللقاءات مرة كل شهر.",
+			"submitLabel": "إرسال",
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "سنستخدم عنوانك لإرسال النشرة كل شهر."
+						}
+					]
+				}
+			],
+			"fields": [
+				{
+					"id": "field-email",
+					"label": "البريد الإلكتروني",
+					"name": "email",
+					"type": "email",
+					"required": true
+				},
+				{
+					"id": "field-list",
+					"label": "أرغب في تلقي أخبار الحي.",
+					"name": "list",
+					"type": "checkbox",
+					"required": true
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample",
+			"successMessage": "شكرًا، أُرسلت رسالتك.",
+			"errorMessage": "تعذّر إرسال الرسالة. حاول مرة أخرى."
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"all-fields": {
+		"props": {
+			"fields": [
+				{
+					"id": "field-name",
+					"label": "Your name",
+					"name": "name",
+					"type": "text",
+					"required": true
+				},
+				{
+					"id": "field-email",
+					"label": "Email address",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"hint": "Use an address you check regularly."
+				},
+				{
+					"id": "field-phone",
+					"label": "Daytime phone",
+					"name": "phone",
+					"type": "tel",
+					"required": false
+				},
+				{
+					"id": "field-topic",
+					"label": "Which group would you like to hear from?",
+					"name": "topic",
+					"type": "choice",
+					"required": true,
+					"options": [
+						{
+							"id": "answer-1",
+							"label": "The lunch table",
+							"value": "lunch"
+						},
+						{
+							"id": "answer-2",
+							"label": "The garden",
+							"value": "garden"
+						},
+						{
+							"id": "answer-3",
+							"label": "The repair bench",
+							"value": "repair"
+						}
+					],
+					"hint": "Choose one group."
+				},
+				{
+					"id": "field-topics",
+					"label": "Which sessions are you interested in?",
+					"name": "topics",
+					"type": "checkboxes",
+					"required": true,
+					"options": [
+						{
+							"id": "answer-1",
+							"label": "The lunch table",
+							"value": "lunch"
+						},
+						{
+							"id": "answer-2",
+							"label": "The garden",
+							"value": "garden"
+						},
+						{
+							"id": "answer-3",
+							"label": "The repair bench",
+							"value": "repair"
+						}
+					],
+					"hint": "Choose all that interest you."
+				},
+				{
+					"id": "field-meeting",
+					"label": "First visit",
+					"name": "meeting",
+					"type": "select",
+					"required": true,
+					"options": [
+						{
+							"id": "answer-1",
+							"label": "The lunch table",
+							"value": "lunch"
+						},
+						{
+							"id": "answer-2",
+							"label": "The garden",
+							"value": "garden"
+						},
+						{
+							"id": "answer-3",
+							"label": "The repair bench",
+							"value": "repair"
+						}
+					]
+				},
+				{
+					"id": "field-url",
+					"label": "Your group’s website",
+					"name": "url",
+					"type": "url",
+					"required": false
+				},
+				{
+					"id": "field-notes",
+					"label": "Your question",
+					"name": "notes",
+					"type": "textarea",
+					"required": false
+				},
+				{
+					"id": "field-attachment",
+					"label": "Room plan",
+					"name": "attachment",
+					"type": "file",
+					"required": false,
+					"accept": ".pdf",
+					"hint": "A PDF of your room layout."
+				},
+				{
+					"id": "field-list",
+					"label": "Include occasional calls for volunteers.",
+					"name": "list",
+					"type": "checkbox",
+					"required": false,
+					"hint": "Leave this unticked for the regular newsletter only."
+				},
+				{
+					"id": "field-reply",
+					"label": "How should we reply?",
+					"name": "reply",
+					"type": "choice",
+					"required": false,
+					"options": [
+						{
+							"id": "email",
+							"label": "Email",
+							"value": "email"
+						},
+						{
+							"id": "phone",
+							"label": "Phone",
+							"value": "phone"
+						}
+					]
+				},
+				{
+					"id": "field-origin",
+					"label": "Page",
+					"name": "origin",
+					"type": "hidden",
+					"required": false
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample",
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We’ll use your email address to send the monthly hall newsletter."
+						}
+					]
+				}
+			]
+		}
+	},
+	"netlify-enquiry": {
+		"props": {
+			"provider": "netlify",
+			"formName": "newsletter",
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We’ll use your email address to send the monthly hall newsletter."
+						}
+					]
+				}
+			]
+		}
+	},
+	"web3forms-unconnected": {
+		"props": {
+			"provider": "web3forms",
+			"accessKey": "",
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We’ll use your email address to send the monthly hall newsletter."
+						}
+					]
+				}
+			]
+		}
+	},
+	"mixed-twice": {
+		"props": {
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We’ll use your email address to send the monthly hall newsletter."
+						}
+					]
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample"
+		},
+		"after": [
+			{
+				"component": "block.signup",
+				"props": {
+					"privacyNotice": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We’ll use your email address to send the monthly hall newsletter."
+								}
+							]
+						}
+					],
+					"endpoint": "https://forms.example.com/f/sample",
+					"formName": "signup-again"
+				}
+			}
+		]
+	},
+	"two-fields-one-name": {
+		"props": {
+			"fields": [
+				{
+					"id": "field-email",
+					"label": "Email address",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"hint": "Use an address you check regularly."
+				},
+				{
+					"id": "field-other",
+					"label": "Your email",
+					"name": "email",
+					"type": "email",
+					"required": true
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample"
+		}
+	},
+	"dark-answers": {
+		"props": {
+			"fields": [
+				{
+					"id": "field-email",
+					"label": "Email address",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"hint": "Use an address you check regularly."
+				},
+				{
+					"id": "field-topic",
+					"label": "Which group would you like to hear from?",
+					"name": "topic",
+					"type": "choice",
+					"required": true,
+					"options": [
+						{
+							"id": "answer-1",
+							"label": "The lunch table",
+							"value": "lunch"
+						},
+						{
+							"id": "answer-2",
+							"label": "The garden",
+							"value": "garden"
+						},
+						{
+							"id": "answer-3",
+							"label": "The repair bench",
+							"value": "repair"
+						}
+					],
+					"hint": "Choose one group."
+				},
+				{
+					"id": "field-topics",
+					"label": "Which sessions are you interested in?",
+					"name": "topics",
+					"type": "checkboxes",
+					"required": true,
+					"options": [
+						{
+							"id": "answer-1",
+							"label": "The lunch table",
+							"value": "lunch"
+						},
+						{
+							"id": "answer-2",
+							"label": "The garden",
+							"value": "garden"
+						},
+						{
+							"id": "answer-3",
+							"label": "The repair bench",
+							"value": "repair"
+						}
+					],
+					"hint": "Choose all that interest you."
+				},
+				{
+					"id": "field-list",
+					"label": "Include occasional calls for volunteers.",
+					"name": "list",
+					"type": "checkbox",
+					"required": false,
+					"hint": "Leave this unticked for the regular newsletter only."
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample",
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We’ll use your email address to send the monthly hall newsletter."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"missing-agreement": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"fields": [
+				{
+					"id": "field-email",
+					"label": "",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"hint": "Use an address you check regularly.",
+					"placeholder": "Email address"
+				},
+				{
+					"id": "field-list",
+					"label": "",
+					"name": "list",
+					"type": "checkbox",
+					"required": true,
+					"hint": ""
+				}
+			],
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We’ll use your email address to send the monthly hall newsletter."
+						}
+					]
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample"
+		}
+	},
+	"empty-fields": {
+		"props": {
+			"fields": [],
+			"endpoint": "https://forms.example.com/f/sample"
+		}
+	},
+	"cleared-form": {
+		"props": {
+			"fields": [],
+			"heading": "",
+			"lead": "",
+			"eyebrow": ""
 		}
 	}
 }
