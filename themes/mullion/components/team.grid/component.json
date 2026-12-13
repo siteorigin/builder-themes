@@ -2,7 +2,7 @@
 	"componentId": "team.grid",
 	"contractVersion": 1,
 	"name": "Team",
-	"description": "People with portraits, names, roles and a short bio.",
+	"description": "Introduce a studio as a row of portraits or a list of people and their work. One profile takes its own spread. Each name can link to a page or email address.",
 	"category": "social-proof",
 	"tags": [
 		"team",
@@ -10,7 +10,10 @@
 		"staff",
 		"about",
 		"founders",
-		"employees"
+		"employees",
+		"studio list",
+		"contributors",
+		"credits"
 	],
 	"icon": "users",
 	"properties": {
@@ -61,9 +64,51 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A small studio: the people you meet at the first visit are the people who do the work.",
+			"default": "The people at the first meeting are the ones who see the work through.",
 			"multiline": true,
 			"sampleDefault": true
+		},
+		"showPortraits": {
+			"type": "boolean",
+			"label": "Show portraits",
+			"default": true
+		},
+		"pictureShape": {
+			"type": "enum",
+			"label": "Portrait shape",
+			"default": "portrait",
+			"options": [
+				{
+					"value": "portrait",
+					"label": "Portrait (4:5)"
+				},
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "whole",
+					"label": "Whole picture"
+				}
+			],
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "list"
+					},
+					"value": "square"
+				}
+			],
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showPortraits",
+						"equals": true
+					}
+				}
+			]
 		},
 		"people": {
 			"type": "list",
@@ -81,7 +126,7 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Name",
+					"default": "Alex Marsh",
 					"required": true,
 					"sampleDefault": true
 				},
@@ -103,7 +148,7 @@
 						"type": "none",
 						"target": ""
 					},
-					"description": "Where the name goes when it is clicked: a profile page, a mailto: address or a professional profile. Leave it empty for a name that is not a link."
+					"description": "Link the name and portrait to a profile or email address. Leave empty for a plain name."
 				}
 			},
 			"default": [
@@ -113,9 +158,9 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "Founder’s name",
-					"role": "Founder and principal",
-					"bio": "Leads every project from the first visit to handover.",
+					"name": "Mira Field",
+					"role": "Photographer",
+					"bio": "Makes the portraits and spends printing days in the darkroom.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -127,9 +172,9 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "Designer’s name",
-					"role": "Senior designer",
-					"bio": "Draws and details the work, and visits site through the build.",
+					"name": "Ida Vale",
+					"role": "Interior designer",
+					"bio": "Draws rooms and works with the joiners who build them.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -141,9 +186,9 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "Studio manager’s name",
-					"role": "Studio manager",
-					"bio": "Looks after enquiries, schedules and the paperwork.",
+					"name": "Rowan Vale",
+					"role": "Illustrator",
+					"bio": "Cuts lino blocks and prints the first proofs by hand.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -171,98 +216,118 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "grid",
-					"tag": "ul",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-people",
-							"list": "people",
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "element",
-									"id": "card",
-									"tag": "li",
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									},
+									"when": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "grid",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-people",
+									"list": "people",
 									"children": [
 										{
 											"kind": "element",
-											"id": "name",
-											"tag": "div",
+											"id": "card",
+											"tag": "li",
 											"children": [
 												{
-													"kind": "text",
-													"id": "md-name",
-													"tag": "h3",
-													"text": {
-														"$item": "name"
-													},
-													"unless": {
-														"$item": "link"
-													},
-													"itemHeading": true
+													"kind": "element",
+													"id": "name",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-name",
+															"tag": "h3",
+															"text": {
+																"$item": "name"
+															},
+															"unless": {
+																"$item": "link"
+															},
+															"itemHeading": true
+														},
+														{
+															"kind": "link",
+															"id": "md-name-link",
+															"link": {
+																"$item": "link"
+															},
+															"label": {
+																"$item": "name"
+															},
+															"appearance": "plain",
+															"when": {
+																"$item": "link"
+															},
+															"itemHeading": true
+														}
+													]
 												},
 												{
-													"kind": "link",
-													"id": "md-name-link",
-													"link": {
-														"$item": "link"
-													},
-													"label": {
-														"$item": "name"
-													},
-													"appearance": "plain",
-													"when": {
-														"$item": "link"
-													},
-													"itemHeading": true
+													"kind": "text",
+													"id": "role",
+													"tag": "p",
+													"text": {
+														"$item": "role"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "bio",
+													"tag": "p",
+													"text": {
+														"$item": "bio"
+													}
 												}
 											]
-										},
-										{
-											"kind": "text",
-											"id": "md-role",
-											"tag": "p",
-											"text": {
-												"$item": "role"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "md-bio",
-											"tag": "p",
-											"text": {
-												"$item": "bio"
-											}
 										}
 									]
 								}
@@ -352,7 +417,33 @@
 				"gridAutoRows",
 				"gridAutoColumns",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"listPortrait": {
+					"css": "--team-thumb",
+					"kind": "number",
+					"label": "Portrait width in the list",
+					"description": "Width in pixels beside the names, limited to a third of the row on a narrow screen.",
+					"min": 56,
+					"max": 152,
+					"step": 8,
+					"default": 96,
+					"presets": [
+						{
+							"value": 64,
+							"label": "Small"
+						},
+						{
+							"value": 96,
+							"label": "Original"
+						},
+						{
+							"value": 144,
+							"label": "Large"
+						}
+					]
+				}
+			}
 		},
 		"card": {
 			"nodeId": "card",
@@ -379,6 +470,7 @@
 			"label": "Portrait",
 			"styleControls": [
 				"aspectRatio",
+				"objectPosition",
 				"width",
 				"radius",
 				"scale",
@@ -404,6 +496,25 @@
 			"styleControls": [
 				"maxWidth"
 			]
+		},
+		"role": {
+			"nodeId": "role",
+			"label": "Role",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "people"
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
 		}
 	},
 	"handles": [
@@ -427,7 +538,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -436,6 +547,22 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Portrait grid"
+				},
+				"list": {
+					"label": "Studio list"
+				}
+			}
 		}
-	}
+	},
+	"clippedPictures": [
+		"portrait"
+	]
 }
