@@ -67,29 +67,23 @@ export const TEXT_MEASUREMENT = String.raw`(() => {
   const INVISIBLE = /^[­​-‍⁠﻿]+$/;
 
   /**
-   * Glyphs, in the order the text runs, into lines: each glyph is { mid, height, ch } (its box's vertical middle and
-   * height, and its characters, a space as ' '). A glyph whose middle sits more than half a line below the line's first
-   * glyph starts a new line. One taller than two lines (a drop initial) joins the line it is in without moving it.
-   * Returns each line's text, its edges trimmed.
+   * Glyphs, in the order the text runs, into lines: each glyph is { top, bottom, ch } (its box's vertical extent and its
+   * characters, a space as ' '). A glyph stays on the line of the glyph before it while their boxes overlap by at least
+   * half the shorter one, as glyphs of one line box do whatever their size (a superscript, a word set large, a drop
+   * initial beside the first line); a glyph clear of the one before starts the next line, as does the first glyph of a
+   * new column. Returns each line's text, its edges trimmed; a line of nothing but spaces is no line.
    */
-  function groupLines(glyphs, lineHeight) {
+  function groupLines(glyphs) {
     const lines = [];
-    let pending = '';
+    let prev = null;
     for (const g of glyphs) {
-      if (g.height > lineHeight * 1.8) {
-        if (lines.length) lines[lines.length - 1].text += g.ch;
-        else pending += g.ch;
-        continue;
-      }
-      const line = lines[lines.length - 1];
-      if (line && g.mid - line.mid <= lineHeight / 2) line.text += g.ch;
-      else {
-        lines.push({ mid: g.mid, text: pending + g.ch });
-        pending = '';
-      }
+      const overlap = prev ? Math.min(prev.bottom, g.bottom) - Math.max(prev.top, g.top) : -1;
+      const shorter = prev ? Math.min(prev.bottom - prev.top, g.bottom - g.top) : 0;
+      if (prev && overlap >= shorter / 2) lines[lines.length - 1] += g.ch;
+      else lines.push(g.ch);
+      prev = g;
     }
-    if (pending) lines.push({ mid: 0, text: pending });
-    return lines.map((l) => l.text.replace(/ {2,}/g, ' ').trim()).filter((t) => t.length);
+    return lines.map((l) => l.trim()).filter((t) => t.length);
   }
 
   /** Lines' character counts into the numbers a paragraph of three lines or more is judged on; null under three. */
@@ -125,7 +119,7 @@ export const TEXT_MEASUREMENT = String.raw`(() => {
         // A space the browser collapsed, or one a line ends on, has no box worth counting.
         const space = /^\s+$/.test(g);
         if (!rect || (space && rect.width === 0)) continue;
-        glyphs.push({ mid: (rect.top + rect.bottom) / 2, height: rect.height, ch: space ? ' ' : g });
+        glyphs.push({ top: rect.top, bottom: rect.bottom, ch: space ? ' ' : g });
       }
     }
     return glyphs;
@@ -188,10 +182,12 @@ export const TEXT_MEASUREMENT = String.raw`(() => {
     const named = tagged && tagged.getAttribute('data-measure-role');
     if (ROLES.includes(named)) return [named, 'attribute'];
     if (p.closest('.so-rich')) return ['prose', 'rich text'];
-    // The component the paragraph is part of: the first scope class on it or above it.
+    // The component the paragraph is part of: the first scope class on it or above it. A paragraph the Builder placed
+    // itself (an element in a slot, classed so-n-*) is no component's, and the component holding it is not its own.
     let scope;
     for (let el = p; el && !scope; el = el.parentElement) scope = scopeOf(el);
-    for (let el = p.parentElement; !boundary(el); el = el.parentElement) {
+    const placed = [...p.classList].some((c) => c.startsWith('so-n-'));
+    for (let el = p.parentElement; !placed && !boundary(el); el = el.parentElement) {
       const own = scopeOf(el);
       if (own && scope && own !== scope) break;
       if (repeated(el)) return ['card-text', 'repeated item'];
@@ -216,7 +212,7 @@ export const TEXT_MEASUREMENT = String.raw`(() => {
       const lineHeight = lineHeightOf(style);
       const inner = box.height - px(style.paddingTop) - px(style.paddingBottom) - px(style.borderTopWidth) - px(style.borderBottomWidth);
       if (inner < lineHeight * 2.5) return;
-      const lineChars = groupLines(glyphsOf(p), lineHeight).map((line) => graphemes(line).length);
+      const lineChars = groupLines(glyphsOf(p)).map((line) => graphemes(line).length);
       const stats = lineStats(lineChars);
       if (!stats) return;
       const width = box.width - px(style.paddingLeft) - px(style.paddingRight) - px(style.borderLeftWidth) - px(style.borderRightWidth);
@@ -241,7 +237,8 @@ export const TEXT_MEASUREMENT = String.raw`(() => {
     document.body.appendChild(probe);
     try {
       const s = getComputedStyle(probe);
-      await document.fonts.load(s.fontStyle + ' ' + s.fontWeight + ' ' + s.fontSize + ' ' + s.fontFamily, text);
+      // A face in the stack that fails to load leaves the ones that did: the width is read from what is drawn.
+      await document.fonts.load(s.fontStyle + ' ' + s.fontWeight + ' ' + s.fontSize + ' ' + s.fontFamily, text).catch(() => null);
       const size = px(getComputedStyle(probe).fontSize);
       return { emPerChar: probe.getBoundingClientRect().width / (graphemes(text).length * size), fontSize: size, family: getComputedStyle(probe).fontFamily };
     } finally {

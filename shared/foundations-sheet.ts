@@ -110,7 +110,9 @@ function contrastSection(theme: SheetTheme): string {
 function measureBlock(face?: FaceMetrics): string {
   if (!face) return `<div class="fs-measure"><p class="fs-note">The body face's average character width, and the prose and lead measures it gives, are measured from <code class="fs-code">text.body</code> when <code class="fs-code">npm run foundations</code> draws this sheet.</p></div>`;
   const w = face.emPerChar.toFixed(3);
-  const family = face.family.split(',')[0].trim().replace(/^["']|["']$/g, '');
+  // The first family of the computed stack, quoted or not: a quoted name may hold a comma.
+  const first = /^\s*(?:"((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)'|([^,]*))/.exec(face.family);
+  const family = (first?.[1] ?? first?.[2] ?? first?.[3] ?? face.family).trim();
   return `<div class="fs-measure"><span class="fs-swatch__name">Measure</span><dl class="fs-measure__list"><div><dt>Body face</dt><dd><strong class="fs-measure__value">${w} em</strong> a character: ${esc(family)} at ${esc(face.fontSize.toFixed(1))} px, read at ${face.viewport} px</dd></div><div><dt>Prose</dt><dd><strong class="fs-measure__value">${measureEm(PROSE_TARGET_CHARS, face.emPerChar).toFixed(1)}em</strong> for ${PROSE_TARGET_CHARS} characters on the median line</dd></div><div><dt>Lead</dt><dd><strong class="fs-measure__value">${measureEm(LEAD_TARGET_CHARS, face.emPerChar).toFixed(1)}em</strong> for ${LEAD_TARGET_CHARS} characters</dd></div></dl><p class="fs-note">Characters × width ÷ 0.95, the share of the box a median line fills.</p></div>`;
 }
 

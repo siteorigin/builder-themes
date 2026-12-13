@@ -15,26 +15,40 @@ import { FACE_SAMPLE, LEAD_TARGET_CHARS, PROSE_TARGET_CHARS, TEXT_MEASUREMENT, m
 import { componentProject, renderCases } from '../scripts/capture-project';
 
 interface Glyph {
-  mid: number;
-  height: number;
+  top: number;
+  bottom: number;
   ch: string;
 }
 const measurement = runInNewContext(TEXT_MEASUREMENT) as {
-  groupLines: (glyphs: Glyph[], lineHeight: number) => string[];
+  groupLines: (glyphs: Glyph[]) => string[];
   lineStats: (counts: number[]) => { medianFullLine: number; longestLine: number } | null;
 };
-/** Glyphs for lines of text on a 24 px line, each character its own glyph. */
-const glyphs = (...lines: string[]): Glyph[] => lines.flatMap((line, i) => [...line].map((ch) => ({ mid: 12 + i * 24, height: 18, ch })));
+/** Glyphs for lines of 16 px text on a 24 px line, each character its own glyph. */
+const glyphs = (lines: string[], lineHeight = 24, first = 0): Glyph[] =>
+  lines.flatMap((line, i) => [...line].map((ch) => ({ top: first + i * lineHeight + 4, bottom: first + i * lineHeight + 20, ch })));
 
 describe('lines and their numbers', () => {
-  it('groups glyphs into lines by where they sit, trimming the spaces a line ends on', () => {
-    expect(measurement.groupLines(glyphs('One two ', 'three four', ' five'), 24)).toEqual(['One two', 'three four', 'five']);
-    // A superscript sits higher than its line, and a drop initial spans three: both stay on their line.
-    const sup = glyphs('Area m', 'next line');
-    sup.splice(6, 0, { mid: 6, height: 10, ch: '2' });
-    expect(measurement.groupLines(sup, 24)).toEqual(['Area m2', 'next line']);
-    const drop = [{ mid: 36, height: 72, ch: 'O' }, ...glyphs('nce upon', 'a time', 'there')];
-    expect(measurement.groupLines(drop, 24)).toEqual(['Once upon', 'a time', 'there']);
+  it('groups glyphs into lines by where they sit, trimming the spaces a line ends on and keeping those it holds', () => {
+    expect(measurement.groupLines(glyphs(['One two ', 'three four', ' five']))).toEqual(['One two', 'three four', 'five']);
+    // Spaces kept by white-space: pre count, one each.
+    expect(measurement.groupLines(glyphs(['a    b', 'c']))).toEqual(['a    b', 'c']);
+    // Tight leading: a 16 px face's boxes on a 14 px line overlap the line above a little, not by half.
+    expect(measurement.groupLines(glyphs(['first', 'second', 'third'], 14))).toEqual(['first', 'second', 'third']);
+  });
+
+  it('keeps a superscript, a word set large and a drop initial on their own line', () => {
+    // A superscript opens the paragraph, raised above the line it sits on.
+    const sup = [{ top: 0, bottom: 12, ch: '1' }, ...glyphs(['Area', 'next line'])];
+    expect(measurement.groupLines(sup)).toEqual(['1Area', 'next line']);
+    // A drop initial three lines tall beside the first line, then the first line's rest.
+    const drop = [{ top: 4, bottom: 68, ch: 'O' }, ...glyphs(['nce upon', 'a time', 'there'])];
+    expect(measurement.groupLines(drop)).toEqual(['Once upon', 'a time', 'there']);
+    // An opening set large on lines of its own (48 px boxes on a 56 px line), then the body below it.
+    const large = [...'First words'].map((ch) => ({ top: 4, bottom: 52, ch }));
+    const big = [...large, ...[...'set large'].map((ch) => ({ top: 60, bottom: 108, ch })), ...glyphs(['then body', 'text', 'ends'], 24, 112)];
+    expect(measurement.groupLines(big)).toEqual(['First words', 'set large', 'then body', 'text', 'ends']);
+    // A second column starts higher than the first ends: it is a new line all the same.
+    expect(measurement.groupLines([...glyphs(['left one', 'left two']), ...glyphs(['right one'])])).toEqual(['left one', 'left two', 'right one']);
   });
 
   it('judges three lines or more on the median of every line but the last, and the longest of all', () => {
@@ -103,8 +117,8 @@ async function paragraphsOf(html: string, width = 1280): Promise<ParagraphMeasur
  * inline markup stays as it was, and the spans grouped by their tops, with a space wherever words were apart on a line.
  * A word never breaks across lines in the text this is used on.
  */
-async function countedByWords(): Promise<number[][]> {
-  return (await page!.evaluate(`[...document.querySelectorAll('p[data-counted]')].filter((p) => {
+async function countedByWords(selector = 'p[data-counted]'): Promise<number[][]> {
+  return (await page!.evaluate(`[...document.querySelectorAll(${JSON.stringify(selector)})].filter((p) => {
     const box = p.getBoundingClientRect();
     return box.width > 1 && box.height > 1 && !p.closest('.so-visually-hidden, [hidden]');
   }).map((p) => {
@@ -192,7 +206,11 @@ describe('in the browser', () => {
         <table><tbody><tr class="x__tr svelte-a"><td><p class="svelte-a">${long}</p></td></tr><tr class="x__tr svelte-a"></tr></tbody></table>
         <div class="x__single svelte-a"><p class="svelte-a">${long}</p></div>
         <div class="x--quiet"><p class="x__note svelte-a">${long}</p></div>
+        <div class="x__faq svelte-a"><div class="x__answer svelte-a" data-measure-role="section-copy"><div class="so-rich"><p>${long}</p></div></div><div class="x__faq svelte-a"></div></div>
+        <ul class="x__grid svelte-a"><li class="x__card svelte-a"><p class="x__lead svelte-a">${long}</p></li><li class="x__card svelte-a"></li></ul>
+        <div class="so-rich svelte-r"><p class="x__lead svelte-a">${long}</p></div>
       </section>
+      <section class="spread so-section svelte-s"><div class="spread__column svelte-s"><p class="so-n-n_1">${long}</p></div><div class="spread__column svelte-s"></div></section>
       <section class="split so-section svelte-l"><div class="split__column svelte-l"><div class="y svelte-b"><p class="y__copy svelte-b">${long}</p></div></div><div class="split__column svelte-l"></div></section>
     </main></body></html>`);
     expect(rows.map((r) => [r.role, r.roleFrom])).toEqual([
@@ -207,7 +225,12 @@ describe('in the browser', () => {
       ['section-copy', 'default'],
       ['section-copy', 'default'],
       ['section-copy', 'default'],
-      // The columns of a layout holding another component are not that component's items.
+      // The author's word wins over rich text; a card's text and rich text win over the lead style.
+      ['section-copy', 'attribute'],
+      ['card-text', 'repeated item'],
+      ['prose', 'rich text'],
+      // The columns of a layout holding another component, or holding what the Builder placed, are not items.
+      ['section-copy', 'default'],
       ['section-copy', 'default']
     ]);
   });
@@ -223,10 +246,37 @@ describe('in the browser', () => {
       const project = componentProject(root, pack, 'foundation', componentId);
       const rendered = await renderCases(project);
       try {
-        return await paragraphsOf(rendered.html(0).replace(/(<p\b)/g, '$1 data-counted'), width);
+        const rows = await paragraphsOf(rendered.html(0), width);
+        // The site's own faces drew the text, not a fallback.
+        expect(await page!.evaluate(`[...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family).join()`)).toMatch(/Inter/);
+        return rows;
       } finally {
         rendered.dispose();
       }
+    }
+
+    /** Each measured paragraph's content width, read here from its client box and padding. */
+    const contentWidths = async (rows: ParagraphMeasure[]) =>
+      (await page!.evaluate(`[${rows.map((r) => r.index).join(',')}].map((i) => {
+        const p = document.querySelectorAll('p')[i];
+        const s = getComputedStyle(p);
+        return Math.round(p.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight));
+      })`)) as number[];
+
+    /** The numbers a paragraph is judged on, worked out here from a count of its lines. */
+    const judged = (lines: number[]) => {
+      const full = lines.slice(0, -1).sort((a, b) => a - b);
+      const m = Math.floor(full.length / 2);
+      return { medianFullLine: full.length % 2 ? full[m] : (full[m - 1] + full[m]) / 2, longestLine: Math.max(...lines) };
+    };
+
+    async function expectCounted(rows: ParagraphMeasure[]) {
+      const widths = await contentWidths(rows);
+      // Counted after the measurement, which reads the page as it is: the counter wraps its words in spans.
+      const counted = (await countedByWords('p')).filter((lines) => lines.length >= 3);
+      expect(rows.map((r) => r.lineChars)).toEqual(counted);
+      expect(rows.map((r) => ({ medianFullLine: r.medianFullLine, longestLine: r.longestLine }))).toEqual(counted.map(judged));
+      expect(rows.map((r) => r.width)).toEqual(widths);
     }
 
     for (const width of [1280, 390])
@@ -235,14 +285,12 @@ describe('in the browser', () => {
         const prose = await captured('content.text', width);
         expect(prose.length).toBeGreaterThan(0);
         expect(new Set(prose.map((r) => r.role))).toEqual(new Set(['prose']));
-        const counted = (await countedByWords()).filter((lines) => lines.length >= 3);
-        expect(prose.map((r) => r.lineChars)).toEqual(counted);
+        await expectCounted(prose);
 
         const cards = await captured('features.grid', width);
         expect(cards.filter((r) => r.role === 'card-text').length).toBeGreaterThan(1);
         expect(cards.find((r) => r.role === 'lead')?.text).toMatch(/^Take one service/);
-        const cardCounts = (await countedByWords()).filter((lines) => lines.length >= 3);
-        expect(cards.map((r) => r.lineChars)).toEqual(cardCounts);
+        await expectCounted(cards);
       });
   });
 
@@ -251,10 +299,14 @@ describe('in the browser', () => {
     current = `<!doctype html><html><head><style>${FACES}</style></head><body></body></html>`;
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(`${ORIGIN}/page.html`, { waitUntil: 'load' });
-    const width = async (family: string) =>
-      ((await page!.evaluate(`(${TEXT_MEASUREMENT}).faceWidth(${JSON.stringify(`font-family:'${family}';font-size:18px;font-weight:400;letter-spacing:0`)}, ${JSON.stringify(FACE_SAMPLE)})`)) as { emPerChar: number; fontSize: number }).emPerChar;
-    const inter = await width('T Inter');
-    const garamond = await width('T Garamond');
+    const read = async (family: string, size: number) =>
+      (await page!.evaluate(`(${TEXT_MEASUREMENT}).faceWidth(${JSON.stringify(`font-family:'${family}';font-size:${size}px;font-weight:400;letter-spacing:0`)}, ${JSON.stringify(FACE_SAMPLE)})`)) as { emPerChar: number; fontSize: number; family: string };
+    const inter = (await read('T Inter', 18)).emPerChar;
+    const garamond = (await read('T Garamond', 18)).emPerChar;
+    // A width in em is the same at any size: the advance is divided by the size it was set at.
+    const larger = await read('T Inter', 27);
+    expect(larger).toMatchObject({ fontSize: 27, family: '"T Inter"' });
+    expect(larger.emPerChar).toBeCloseTo(inter, 2);
     // About #102's range: a Garamond near 0.36 to 0.39 em, the widest sans near 0.49.
     expect(garamond).toBeGreaterThan(0.33);
     expect(garamond).toBeLessThan(0.43);
