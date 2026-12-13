@@ -122,7 +122,7 @@
 		grid-row: 1 / span 2;
 		width: 3rem;
 		aspect-ratio: 1;
-		border-radius: var(--so-radius-sm);
+		border-radius: var(--so-radius-picture, var(--so-radius-sm));
 		object-fit: cover;
 	}
 	.testimonial__initials {
@@ -132,7 +132,7 @@
 		width: 3rem;
 		aspect-ratio: 1;
 		border: 1px solid var(--testimonial-line);
-		border-radius: var(--so-radius-sm);
+		border-radius: var(--so-radius-picture, var(--so-radius-sm));
 		font-weight: var(--so-text-eyebrow-weight);
 		color: var(--testimonial-quiet);
 	}

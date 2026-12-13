@@ -222,7 +222,7 @@
 	:where(.tabs__frame) :global(.tabs__image) {
 		width: 100%;
 		aspect-ratio: 3 / 2;
-		border-radius: var(--so-radius-sm);
+		border-radius: var(--so-radius-picture, var(--so-radius-sm));
 		object-fit: cover;
 	}
 	.tabs__content {

@@ -177,7 +177,7 @@
 		grid-row: span 2;
 		width: 3rem;
 		aspect-ratio: 1;
-		border-radius: var(--so-radius-sm);
+		border-radius: var(--so-radius-picture, var(--so-radius-sm));
 		object-fit: cover;
 	}
 	.testimonials__name {

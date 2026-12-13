@@ -189,7 +189,7 @@
 	/* design-lint-allow selector-weight: the runtime card's rules weigh a class and the scoping class; these name the section too, so they win */
 	.product-grid :global(.shop-card__image) {
 		aspect-ratio: 4 / 5;
-		border-radius: var(--so-radius-sm);
+		border-radius: var(--so-radius-picture, var(--so-radius-sm));
 	}
 	/* design-lint-allow selector-weight: as above: a square label, not the runtime's pill */
 	.product-grid :global(.shop-card__badge) {

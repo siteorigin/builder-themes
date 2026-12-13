@@ -184,7 +184,7 @@
 	:where(.bento__featured, .bento__card) :global(.bento__card-image) {
 		order: -1;
 		width: 100%;
-		border-radius: var(--so-radius-sm);
+		border-radius: var(--so-radius-picture, var(--so-radius-sm));
 		object-fit: cover;
 		object-position: 50% 30%;
 	}

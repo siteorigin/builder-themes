@@ -166,7 +166,7 @@
 		height: auto;
 		aspect-ratio: 4 / 3;
 		object-fit: cover;
-		border-radius: var(--so-radius-sm);
+		border-radius: var(--so-radius-picture, var(--so-radius-sm));
 		background: var(--so-color-surface-alt);
 	}
 	.collection-grid__title {

@@ -196,7 +196,7 @@
 		width: 100%;
 		aspect-ratio: 3 / 2;
 		margin-block-end: var(--so-space-xs);
-		border-radius: var(--so-radius-sm);
+		border-radius: var(--so-radius-picture, var(--so-radius-sm));
 		object-fit: cover;
 		object-position: 50% 30%;
 	}

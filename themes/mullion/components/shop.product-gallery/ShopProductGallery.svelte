@@ -36,6 +36,6 @@
 	}
 	/* design-lint-allow selector-weight: the runtime gallery's rules weigh a class and its scoping class, so these name the block too */
 	.product-gallery :global(.shop-gallery__image) {
-		border-radius: var(--so-radius-sm);
+		border-radius: var(--so-radius-picture, var(--so-radius-sm));
 	}
 </style>

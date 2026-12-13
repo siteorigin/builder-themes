@@ -163,7 +163,7 @@
 		aspect-ratio: var(--featured-ratio, 3 / 2);
 		object-fit: cover;
 		object-position: 50% 30%;
-		border-radius: var(--so-radius-sm);
+		border-radius: var(--so-radius-picture, var(--so-radius-sm));
 	}
 	:where(.featured-post--layout-standard) {
 		--featured-ratio: 2 / 1;

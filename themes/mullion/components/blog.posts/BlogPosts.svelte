@@ -483,7 +483,7 @@
 	:where(.posts--layout-sequence .posts__card:has(:global(.posts__title:focus-visible))) {
 		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
 		outline-offset: var(--so-space-xs);
-		border-radius: var(--so-radius-sm);
+		border-radius: var(--so-radius-picture, var(--so-radius-sm));
 	}
 
 	/* Under a pointer the picture's tone lowers and the title underlines; nothing moves. */

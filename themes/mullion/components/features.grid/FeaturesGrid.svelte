@@ -199,7 +199,7 @@
 		display: block;
 		width: 100%;
 		aspect-ratio: inherit;
-		border-radius: var(--so-radius-sm);
+		border-radius: var(--so-radius-picture, var(--so-radius-sm));
 		object-fit: cover;
 	}
 	.features__title {

@@ -270,7 +270,7 @@
 	:where(.tour__figure) :global(.tour__picture) {
 		width: 100%;
 		aspect-ratio: 3 / 2;
-		border-radius: var(--so-radius-sm);
+		border-radius: var(--so-radius-picture, var(--so-radius-sm));
 		object-fit: cover;
 	}
 

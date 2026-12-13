@@ -175,7 +175,7 @@
 		aspect-ratio: var(--carousel-ratio);
 		object-fit: cover;
 		object-position: 50% 30%;
-		border-radius: var(--so-radius-sm);
+		border-radius: var(--so-radius-picture, var(--so-radius-sm));
 	}
 	.carousel__caption {
 		max-width: 60ch;
