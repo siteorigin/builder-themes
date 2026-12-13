@@ -1,22 +1,31 @@
 {
 	"card-in-full": {
+		"variants": {
+			"tone": "default",
+			"layout": "card"
+		},
 		"props": {
 			"showVendor": true,
 			"showBadge": true,
 			"quickAdd": true,
-			"quickAddLabel": "A quick add label"
+			"quickAddLabel": "Add to order",
+			"eyebrow": "From the workshop",
+			"heading": "Check the fit first",
+			"lead": "Compare the three dimensions shown on the drawing with your original part. Contact the workshop if they differ."
 		}
 	},
 	"featured-in-full": {
+		"variants": {
+			"tone": "default",
+			"layout": "featured"
+		},
 		"props": {
 			"showVendor": true,
 			"showBadge": true,
 			"quickAdd": true,
-			"quickAddLabel": "A quick add label",
+			"quickAddLabel": "Add to order",
+			"imageShape": "landscape",
 			"headingLevel": "h2"
-		},
-		"variants": {
-			"layout": "featured"
 		}
 	},
 	"no-badge": {
@@ -26,10 +35,105 @@
 	},
 	"own-messages": {
 		"props": {
-			"loadingMessage": "A loading message of your own",
-			"emptyMessage": "A message for when nothing is found",
-			"errorMessage": "A message for when the store cannot be reached",
-			"retryLabel": "Try once more"
+			"loadingMessage": "Checking stock…",
+			"emptyMessage": "We couldn’t find this item. Check the reference and try again.",
+			"errorMessage": "We couldn’t reach the shop. Please try again in a moment.",
+			"retryLabel": "Check again"
 		}
+	},
+	"recommended": {
+		"variants": {
+			"tone": "muted",
+			"layout": "featured"
+		},
+		"props": {
+			"eyebrow": "Trade catalogue",
+			"heading": "Standard parts and workshop services",
+			"lead": "We supply small batches in standard sizes. If you need a different finish or a non-standard part, send a drawing to the workshop.",
+			"showVendor": true,
+			"showBadge": true,
+			"quickAdd": true,
+			"quickAddLabel": "Add to order",
+			"imageShape": "square"
+		}
+	},
+	"cropped": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "card"
+		},
+		"props": {
+			"showVendor": true,
+			"showBadge": true,
+			"quickAdd": true,
+			"quickAddLabel": "Add to order",
+			"fitImage": false,
+			"imageShape": "portrait",
+			"eyebrow": "A closer look",
+			"heading": "Workshop finish",
+			"lead": "See the surface finish at full size and choose a sample."
+		}
+	},
+	"text-only": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"showVendor": true,
+			"showBadge": true,
+			"quickAdd": true,
+			"quickAddLabel": "Add to order",
+			"imageShape": "none"
+		}
+	},
+	"long-copy": {
+		"variants": {
+			"tone": "muted",
+			"layout": "card"
+		},
+		"props": {
+			"eyebrow": "Supply and installation",
+			"heading": "Replacement parts and fittings for older machines that are still in service",
+			"lead": "Check the reference on the original part before you order. For parts that no longer carry a reference, we can work from a photograph and a few measurements. The drawing for each range shows the dimensions that matter.",
+			"showVendor": true,
+			"showBadge": true,
+			"quickAdd": true,
+			"quickAddLabel": "Add the selected set of finishes to your order"
+		}
+	},
+	"sold-out": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"showVendor": true,
+			"showBadge": true,
+			"quickAdd": true,
+			"quickAddLabel": "Add to order",
+			"product": {
+				"kind": "product",
+				"id": "gid://shopify/Product/2",
+				"handle": "sample-2",
+				"connectionId": "sample-store"
+			},
+			"fitImage": false,
+			"imageShape": "landscape"
+		}
+	},
+	"rtl": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "featured"
+		},
+		"props": {
+			"eyebrow": "كتالوج المنتجات",
+			"heading": "القطع والخدمات المتاحة",
+			"lead": "اختر المجموعة المناسبة أو اتصل بنا لمناقشة احتياجاتك.",
+			"showVendor": true,
+			"showBadge": true,
+			"quickAdd": true,
+			"quickAddLabel": "أضف إلى الطلب"
+		},
+		"lang": "ar"
 	}
 }
