@@ -129,7 +129,7 @@ export const TENURE_LAYOUTS: PageLayout[] = [
 
   // The way the firm works.
   pageLayout(
-    { id: 'tenure-approach', name: 'How we work', description: 'An introduction, the first meetings as numbered steps, the yearly review that follows, the questions people ask and a way to begin.', category: 'services', tags: ['approach', 'process', 'how we work', 'steps', 'review'] },
+    { id: 'tenure-approach', name: 'How we work', description: 'An introduction, the first meetings in order with the first on a deep panel, the yearly review that follows, the questions people ask and a way to begin.', category: 'services', tags: ['approach', 'process', 'how we work', 'steps', 'review'] },
     (b) => [intro(b), b.place('content.steps', {}, { variant: { layout: 'first' } }), b.place('content.cycle', {}, muted), b.place('faq.list', {}), conversation(b)]
   ),
 

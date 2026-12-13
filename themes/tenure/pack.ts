@@ -13,7 +13,7 @@ export const TENURE = createPack({
   version: '0.1.0',
   license: 'MIT-0',
   description:
-    'A warm, stately serif theme for private-client firms: financial planners, wealth managers and family offices, insurance brokers, and wills and estate practices. A solid plaque, deep in colour, stands on a photograph and says the first words; the same material names the advisers, closes each page and becomes the footer. Large serif headings, linen grounds, fine rules.',
+    'A warm, stately serif theme for private-client firms: financial planners, wealth managers and family offices, insurance brokers, and wills and estate practices. Each kit opens on one plain sentence set large, with the thing it is about: a violin, shoes on a path, a year of pay. Solid plaques name the advisers and close most pages. Large serif headings, linen grounds, fine rules.',
   tokens: TENURE_TOKENS,
   contrastPairs: TENURE_CONTRAST_PAIRS,
   baseCss: TENURE_BASE_CSS,

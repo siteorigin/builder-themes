@@ -160,7 +160,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
     id: 'estate-practice',
     name: 'Wills and estates practice',
     description:
-      'A wills, trusts and probate practice or estate planning solicitor. Leads with one plain statement, two ways in (planning ahead, or someone has died) and the people who will help, then how a will is made; with a calm page for the first days after a death, executor and estate administration services, documents to gather, fixed fees compared level by level, solicitor profiles and a consultation form.',
+      'For a wills, trusts and probate practice. Opens on “The violin goes to Ruth.” and two ways in: planning ahead, or after a death. With a calm page for the first days, help for executors, lists of documents to gather, fixed fees by who pays them, solicitor profiles and a form that asks where to meet.',
     siteTypes: ['business'],
     tags: ['wills', 'probate', 'estate planning', 'trusts', 'lasting power of attorney', 'estate administration', 'executor', 'solicitor', 'law firm'],
     variation: 'oxford-ink',

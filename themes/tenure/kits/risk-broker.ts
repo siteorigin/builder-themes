@@ -115,7 +115,7 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
     id: 'risk-broker',
     name: 'Insurance broker',
     description:
-      'An insurance broker for life cover, income protection, critical illness and business protection. Leads with the situations people arrive with, cover by life stage and the brokers who handle it, then what happens when you claim as timed steps; with a page each for life cover, income protection and critical illness cover, a business protection guide to key person and shareholder cover, broker or insurer explained, how the broker is paid, broker profiles and a cover review form.',
+      'For an insurance broker arranging life, income protection, critical illness and business cover. Opens on a year of pay that stops, with the cover that bridges the gap, then the number to call for a claim. With each kind of cover drawn month by month, who does what in a claim, broker profiles and a review form.',
     siteTypes: ['business'],
     tags: ['insurance broker', 'life insurance', 'income protection', 'critical illness', 'business protection', 'key person insurance', 'mortgage protection', 'claims', 'insurance'],
     variation: 'spruce',

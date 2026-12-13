@@ -120,7 +120,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
     id: 'planner',
     name: 'Financial planner',
     description:
-      'An independent financial planner or financial adviser firm for families, retirement and business owners. Leads with the question of where you want to get to and four pictured ways on, figures that link to the process and fees, the planners by name, services with who advises on each, and what happens in the first meeting; then how we work, investment portfolios with a risk notice, a fee schedule with a worked bill, an adviser directory with profiles, an insights blog, disclosures and an enquiry form.',
+      'For an independent financial planner or adviser. Opens on “Where do you want to get to?” over four pairs of shoes on a path, each a way in, then the planners by name. With how the work runs, portfolios by level of risk, fees with a worked bill, adviser profiles, articles and an enquiry form.',
     siteTypes: ['business'],
     variation: 'claret',
     tags: ['financial planner', 'financial adviser', 'financial advisor', 'retirement planning', 'pensions', 'investments', 'independent advice', 'fee schedule', 'adviser profiles', 'blog'],

@@ -144,7 +144,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
     id: 'private-office',
     name: 'Private office',
     description:
-      'A small wealth manager, private office or family office looking after a few households. Leads with who the office is for (after a business sale, wealth across generations, trustees) and its principals, then why it stays small and the reporting year; with a philosophy page, minimums, an investment approach with mandates and a risk notice, quarterly reporting, a banded fee schedule, people profiles, an insights blog and an introduction form.',
+      'For a small wealth manager, private office or family office. Opens in type on what one family has to keep track of, then who the office is for and its four people. With a philosophy page, investment mandates, reporting through the year, a fee drawn in steps, articles as letters and an introduction form.',
     siteTypes: ['business'],
     tags: ['wealth manager', 'wealth management', 'private office', 'family office', 'investment manager', 'portfolio management', 'trustees', 'private client', 'blog'],
     variation: 'graphite',
