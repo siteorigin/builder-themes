@@ -97,17 +97,15 @@ export function privacyPage(o: {
     b.place('content.text', {
       eyebrow: '',
       heading: 'What to send',
-      body: [paragraph(o.question), paragraph(o.leaveOut)]
-    }),
-    b.place('content.text', {
-      eyebrow: '',
-      heading: 'Who reads your message?',
       body: [
+        paragraph(o.question),
+        paragraph(o.leaveOut),
+        { type: 'h3', spans: [{ text: 'Who reads your message?' }] },
         paragraph('The office at {siteName} uses the details you give us to put you in touch with the right person. If you name someone on the form, we pass your question to them.'),
-        paragraph('If you would prefer a call, give us your number and a good time to ring. If you share a phone, tell us whether we can leave a message.'),
-        paragraph(`${EXAMPLE_NOTICE} A live notice would also name the services that handle the form, explain how long the firm keeps messages and set out your choices.`)
-      ]
-    }, { variant: { tone: 'muted' } }),
+        paragraph('If you would prefer a call, give us your number and a good time to ring. If you share a phone, tell us whether we can leave a message.')
+      ],
+      note: `${EXAMPLE_NOTICE} A live notice would also name the services that handle the form, explain how long the firm keeps messages and set out your choices.`
+    }, { variant: { layout: 'reading', tone: 'muted' } }),
     b.place('contact.details', {
       eyebrow: 'The office',
       heading: 'A question about your details?',
