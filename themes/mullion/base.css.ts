@@ -479,6 +479,14 @@ ${ALL_PANELS(':root:not(.so-js)')}
   /* Colours print as designed. Without their backgrounds, light text on a dark band (the footer, a dark section,
      a button) would print pale grey on white. */
   html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  /* Use the paper's margins. A screen's worth of space above and below a short
+     section can strand a heading or the last line of a caption on another sheet. */
+  body {
+    --so-container-gutter: var(--so-space-sm);
+    --so-space-section: var(--so-space-lg);
+    --so-space-3xl: var(--so-space-xl);
+    --so-space-2xl: var(--so-space-lg);
+  }
   /* Every disclosure prints its content without being opened, so the questions a visitor opened are still the
      ones open after printing, or after cancelling the print dialog. */
   details::details-content { content-visibility: visible; display: block; }

@@ -811,4 +811,23 @@
 	.hero:where(:not(:has(.hero__eyebrow, .hero__heading, .hero__lead, .hero__plate, :global(.hero__action)))) {
 		display: none;
 	}
+	@media print {
+		/* Leave enough of the first sheet for the title beneath an upright.
+		   Its label starts on the same line as the edge of the picture. */
+		:where(.hero__plate--upright) .hero__figure,
+		:where(.hero__plate--upright) .hero__caption {
+			width: 100%;
+			margin-inline: auto;
+		}
+		:where(.hero__plate--upright) .hero__caption {
+			max-width: max(12rem, calc(54vh * var(--hero-own, 1)));
+		}
+		:where(.hero__plate--upright) .hero__figure {
+			max-width: calc(54vh * var(--hero-own, 1));
+			aspect-ratio: var(--hero-own, 1);
+		}
+		.hero__content {
+			break-inside: avoid;
+		}
+	}
 </style>

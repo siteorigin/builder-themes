@@ -329,4 +329,12 @@
 			grid-row: auto;
 		}
 	}
+	@media print {
+		.intro__inner {
+			break-inside: avoid;
+		}
+		.intro__figure:where(:not(:last-child)) {
+			margin-block-end: var(--so-space-sm);
+		}
+	}
 </style>

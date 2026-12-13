@@ -614,4 +614,22 @@
 			padding-block: calc((44px - 1em * var(--so-text-small-line-height)) / 2);
 		}
 	}
+	@media print {
+		/* On paper keep the studio and its address together. Navigation
+		   around the site drops out as it does in the header. */
+		.footer__links {
+			display: none;
+		}
+		.footer__inner {
+			break-inside: avoid;
+			padding-block-start: var(--so-space-sm);
+			row-gap: var(--so-space-sm);
+		}
+		.footer__pair {
+			gap: var(--so-space-xs);
+		}
+		:where(.footer__list) :global(.footer__link) {
+			min-height: 0;
+		}
+	}
 </style>

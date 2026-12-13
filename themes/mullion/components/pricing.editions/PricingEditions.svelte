@@ -331,7 +331,7 @@
 	/* On a phone up to four sheets can stay in one line above the list.
 	   The two numbers come from the same item. Keep the picture next to
 	   its own caption in the reading order. */
-	@container editions (width < 44rem) {
+	@container editions (width < 42rem) {
 		:where(.editions--strip) .editions__list {
 			grid-template-columns: var(--editions-tracks);
 			column-gap: var(--so-space-sm);
@@ -373,7 +373,7 @@
 
 	/* Where all the captions fit beneath the prints, subgrid lines their
 	   feet up across the row. Five or six works hang in two ranks of three. */
-	@container editions (min-width: 44rem) {
+	@container editions (min-width: 42rem) {
 		:where(.editions--line) .editions__list {
 			--editions-limit: 24rem;
 			grid-template-columns: repeat(var(--editions-columns), minmax(0, 1fr));
@@ -398,5 +398,26 @@
 	.editions__list:where([hidden]),
 	.editions__item:where([hidden]) {
 		display: none;
+	}
+	@media print {
+		/* Keep the paper sizes and their names on one sheet. A long price
+		   list can span sheets, with each item's label beside its proof. */
+		.editions__inner,
+		.editions__item,
+		.editions__label,
+		.editions__foot {
+			break-inside: avoid;
+		}
+		.editions__inner {
+			gap: var(--so-space-md);
+		}
+		.editions__list {
+			row-gap: var(--so-space-sm);
+			--editions-limit: 8rem;
+		}
+		.editions__label,
+		.editions__foot {
+			padding-block-start: var(--so-space-xs);
+		}
 	}
 </style>
