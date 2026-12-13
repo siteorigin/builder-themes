@@ -258,12 +258,12 @@
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
-		font-weight: var(--so-text-h3-weight);
+		font-weight: var(--so-text-h2-weight);
 		letter-spacing: var(--so-text-h3-tracking);
 		text-transform: var(--so-text-h3-transform, none);
 		text-wrap: balance;
 	}
-	:where(a.shelf__book) .shelf__title {
+	:where(:global(a.shelf__book)) .shelf__title {
 		text-decoration: underline;
 		text-decoration-thickness: max(1px, 0.05em);
 		text-underline-offset: 0.15em;
@@ -292,12 +292,12 @@
 		}
 	}
 	/* Links to an issue are a single target, even if both cover and caption show. */
-	:where(.shelf__volume) :global(a.shelf__book:focus-visible) {
+	:where(.shelf__volume) :global(a.shelf__book:where(:focus-visible)) {
 		outline: 2px solid currentColor;
 		outline-offset: 3px;
 	}
 	@media (hover: hover) {
-		:where(.shelf__volume) :global(a.shelf__book:hover) {
+		:where(.shelf__volume) :global(a.shelf__book:where(:hover:not(:focus-visible))) {
 			outline: 1px solid currentColor;
 			outline-offset: 3px;
 		}
