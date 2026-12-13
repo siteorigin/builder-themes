@@ -1,10 +1,7 @@
 <script>
 	/**
-	 * Collection grid, plain: a heading and supporting copy, then the collections chosen (else the store's own list, up
-	 * to the number set), each with its picture and its title linked to its page. While the store is read, or when
-	 * nothing is found or it cannot be reached, it says so, with a button to try again. Its options (tone, and two,
-	 * three or four columns) are modifier classes for the theme to design. It keeps the contract and carries no design:
-	 * redesign it in the theme's own language.
+	 * An index of collections. Each picture and numbered caption open the same collection.
+	 * The store supplies the order when the author leaves the list empty.
 	 */
 	import { has } from '../runtime/util.js';
 	import ShopNote from '../runtime/ShopNote.svelte';
@@ -16,6 +13,8 @@
 		lead = '',
 		collections = [],
 		count = 6,
+		pictureShape = 'landscape',
+		pictureFit = 'cover',
 		emptyMessage = '',
 		loadingMessage = '',
 		errorMessage = '',
@@ -36,6 +35,8 @@
 
 <section
 	class={['collection-grid', 'so-section', `collection-grid--tone-${variant_tone}`, `collection-grid--layout-${variant_layout}`, so_o?.root, className]}
+	data-shape={pictureShape}
+	data-fit={pictureFit}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['collection-grid__inner', so_o?.container]}>
@@ -47,11 +48,15 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['collection-grid__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<ShopNote status={list.status} empty={!found.length} sampled={list.unreached} retry={list.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
+		<ShopNote
+			status={list.status} empty={!found.length} sampled={list.unreached} retry={list.retry}
+			loadingMessage={loadingMessage?.trim()} emptyMessage={emptyMessage?.trim()}
+			errorMessage={errorMessage?.trim()} retryLabel={retryLabel?.trim()}
+		/>
 		{#if found.length}
 			<ul class={['collection-grid__grid', so_o?.grid]}>
 				{#each found as item, i (item.id)}
-					{@const image = picture(item.image, '(min-width: 1024px) 33vw, 50vw')}
+					{@const image = picture(item.image, '(min-width: 768px) 50vw, 100vw')}
 					<li class={['collection-grid__card', so_o?.card]}>
 						<!-- The title names the link, so the picture beside it is decorative. -->
 						{#if image}<img class={['collection-grid__image', so_o?.cardImage]} {...image} alt="" loading="lazy" decoding="async" />{:else}<div class={['collection-grid__image', so_o?.cardImage]}></div>{/if}
@@ -68,8 +73,6 @@
 </section>
 
 <style>
-	/* design-lint-allow-component selector-weight: the runtime's shop pieces carry a scoped class of their own (a class and Svelte's hash), so restyling a piece's part takes this component's class beside the part's: it is not a copy of the theme's rule, and a placement's part classes still arrive after it */
-	/* Tone options paint the ground from core tokens, at no specificity. */
 	:where(.collection-grid--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -83,11 +86,18 @@
 		color: var(--so-color-on-inverse);
 	}
 	.collection-grid {
+		--shop-ratio: 4 / 3;
+		--shop-fit: cover;
+		overflow-wrap: anywhere;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 		align-content: center;
 	}
+	:where(.collection-grid)[data-shape='square'] { --shop-ratio: 1; }
+	:where(.collection-grid)[data-shape='portrait'] { --shop-ratio: 4 / 5; }
+	:where(.collection-grid)[data-fit='contain'] { --shop-fit: contain; }
 	.collection-grid__inner {
+		container-type: inline-size;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xl);
@@ -130,12 +140,11 @@
 		padding: 0;
 		list-style: none;
 	}
-	@media (min-width: 560px) {
-		.collection-grid__grid {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
+	/* Choose columns by the space left for the cards, including beside a filter rail. */
+	@container (min-width: 30rem) {
+		.collection-grid__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	}
-	@media (min-width: 768px) {
+	@container (min-width: 44rem) {
 		.collection-grid__grid {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 			gap: var(--so-space-lg);
@@ -144,10 +153,8 @@
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
-	@media (min-width: 1024px) {
-		:where(.collection-grid--layout-four-columns) .collection-grid__grid {
-			grid-template-columns: repeat(4, minmax(0, 1fr));
-		}
+	@container (min-width: 58rem) {
+		:where(.collection-grid--layout-four-columns) .collection-grid__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 	}
 	/* One tile: a picture on one ratio, then a ruled row with a mono index, the linked title and an arrow. */
 	.collection-grid__card {
@@ -155,7 +162,7 @@
 		display: flex;
 		flex-direction: column;
 		min-width: 0;
-		overflow: hidden;
+		overflow: clip;
 		border: var(--so-border-default);
 		border-radius: var(--so-radius-md);
 		background: var(--so-color-surface);
@@ -165,24 +172,11 @@
 		display: block;
 		width: 100%;
 		height: auto;
-		aspect-ratio: 4 / 3;
-		object-fit: cover;
-		object-position: top left;
+		aspect-ratio: var(--shop-ratio);
+		object-fit: var(--shop-fit);
+		object-position: center;
 		border-block-end: var(--so-border-default);
 		background: var(--so-color-surface-alt);
-	}
-	/* No picture: a quiet frame with a mono label. */
-	.collection-grid__image:where(div) {
-		display: grid;
-		place-items: center;
-		color: var(--so-color-muted);
-		font-family: var(--so-text-eyebrow-family);
-		font-size: var(--so-text-eyebrow-size);
-		letter-spacing: var(--so-text-eyebrow-tracking);
-		text-transform: var(--so-text-eyebrow-transform);
-	}
-	.collection-grid__image:where(div)::after {
-		content: 'Image';
 	}
 	.collection-grid__row {
 		display: flex;
@@ -212,6 +206,7 @@
 		text-decoration: none;
 		overflow-wrap: anywhere;
 	}
+	.collection-grid__arrow:where(:dir(rtl)) { transform: scaleX(-1); }
 	/* The whole tile is the link's target; its focus ring is drawn around the tile. */
 	.collection-grid__title::after {
 		content: '';
@@ -230,9 +225,9 @@
 			transition: border-color 0.15s ease;
 		}
 		.collection-grid__card:where(:hover) {
-			border-color: color-mix(in srgb, var(--so-color-text) 40%, var(--so-color-border));
+			border-color: color-mix(in srgb, currentColor 45%, transparent);
 		}
-		.collection-grid__card:where(:hover) .collection-grid__arrow {
+		:where(.collection-grid__card:hover) .collection-grid__arrow {
 			color: var(--so-color-brand);
 		}
 	}

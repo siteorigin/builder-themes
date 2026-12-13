@@ -7,8 +7,8 @@
 	},
 	"own-labels": {
 		"props": {
-			"label": "A search box label",
-			"placeholder": "A placeholder"
+			"label": "Find a template",
+			"placeholder": "Try “planning”"
 		}
 	},
 	"cards-in-full": {
@@ -16,7 +16,7 @@
 			"showVendor": true,
 			"showBadge": true,
 			"quickAdd": true,
-			"quickAddLabel": "A quick add label",
+			"quickAddLabel": "Add to basket",
 			"pageSize": 4
 		}
 	},
@@ -36,8 +36,8 @@
 	},
 	"handles-set": {
 		"props": {
-			"label": "A search box label",
-			"placeholder": "A placeholder"
+			"label": "Find a template",
+			"placeholder": "Try “planning”"
 		},
 		"overrides": {
 			"intro": {
@@ -67,6 +67,87 @@
 					"minHeight": "3rem"
 				}
 			}
+		}
+	},
+	"square": {
+		"props": {
+			"pictureShape": "square",
+			"pictureFit": "contain",
+			"showVendor": true,
+			"quickAdd": true
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "results"
+		}
+	},
+	"portrait": {
+		"props": {
+			"pictureShape": "portrait",
+			"showVendor": true,
+			"quickAdd": true,
+			"quickAddLabel": "Add a copy to your team’s shopping basket before checkout"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "results"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "البحث عن منتجات",
+			"lead": "اختر من بين القوالب المعدة لمديري الفرق والمصممين والمطورين.",
+			"label": "ابحث في المتجر",
+			"placeholder": "ابحث باسم المنتج",
+			"quickAdd": true,
+			"quickAddLabel": "أضف إلى السلة",
+			"showVendor": true,
+			"pictureFit": "contain"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "results"
+		}
+	},
+	"suggestions": {
+		"props": {
+			"label": "Search for a product or a collection",
+			"placeholder": "Try “field notes”",
+			"showBadge": true,
+			"quickAdd": true
+		},
+		"variants": {
+			"layout": "suggestions",
+			"tone": "inverse"
+		}
+	},
+	"long-label": {
+		"props": {
+			"heading": "",
+			"label": "Enter a word or two from the name of a product, set of templates or collection",
+			"pageSize": 1,
+			"quickAdd": true,
+			"quickAddLabel": " "
+		}
+	},
+	"full-list": {
+		"props": {
+			"pageSize": 48,
+			"pictureFit": "contain"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"rtl-links": {
+		"lang": "ar",
+		"props": {
+			"heading": "ابحث في المتجر",
+			"label": "الكلمات الرئيسية"
+		},
+		"variants": {
+			"layout": "suggestions"
 		}
 	}
 }
