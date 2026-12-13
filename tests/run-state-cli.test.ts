@@ -10,7 +10,7 @@ import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSy
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { themeTreeDigest } from '../shared/run-state-tree';
+import { rendererDigest, themeTreeDigest } from '../shared/run-state-tree';
 import { GATE_OPTIONS, type RunState } from '../shared/run-state';
 
 const FILES = ['scripts/run-state.ts', 'scripts/run-state-hook.mjs', 'scripts/run-state-hook.ts', 'shared/run-state.ts', 'shared/run-state-io.ts', 'shared/run-state-tree.ts'];
@@ -231,6 +231,15 @@ describe('a new-theme run, held to its steps', () => {
     expect(denied(bash('rsync -an .tmp/staged/ .tmp/new-theme/'))).toBe(false);
     expect(denied(bash('cp .tmp/staged/active .tmp/scratch/'))).toBe(false);
     expect(denied(bash('git restore --staged .'))).toBe(false);
+    expect(denied(bash('cp -R .tmp/staged/ .tmp/new-theme/'))).toBe(true);
+    write('.tmp/scratch-only/note.txt', 'scratch\n');
+    expect(denied(bash('rsync -a --delete .tmp/scratch-only/ .tmp/new-theme/'))).toBe(true);
+    expect(denied(bash('rsync -a .tmp/scratch-only/ .tmp/new-theme/'))).toBe(false);
+    // A copy counts for the files it writes, not for everything already beside them.
+    write(`.tmp/copy/${T}/BRIEF.md`, '# Quill\n');
+    expect(denied(bash('cp -R .tmp/copy/quill themes/'))).toBe(false);
+    write(`.tmp/copy/${T}/tokens.ts`, 'export const T = 2;\n');
+    expect(denied(bash('cp -R .tmp/copy/quill themes/'))).toBe(true);
     // A session working elsewhere still meets the run of the checkout it edits.
     expect(denied(hook({ hook_event_name: 'PreToolUse', tool_name: 'Edit', cwd: tmpdir(), tool_input: { file_path: join(dir, `themes/${T}/tokens.ts`) } }))).toBe(true);
   });
@@ -259,6 +268,9 @@ describe('a new-theme run, held to its steps', () => {
     // Reverting files counts for the files it reverts: here the step's own, and one it may not change.
     expect(denied(bash(`git restore themes/${T}/BRIEF.md`))).toBe(false);
     expect(denied(bash('git checkout -- docs'))).toBe(true);
+    expect(denied(bash('git checkout HEAD -- docs/THEMES.md'))).toBe(true);
+    expect(denied(bash('git restore -s HEAD docs/THEMES.md'))).toBe(true);
+    expect(denied(bash('cd docs && git restore --source=HEAD -- THEMES.md'))).toBe(true);
     sh('git', ['reset', '-q']);
     sh('git', ['checkout', '--', 'docs/THEMES.md', `themes/${T}/BRIEF.md`]);
     rmSync(join(dir, `themes/${T}/tokens.ts`));
@@ -389,16 +401,18 @@ describe('a new-theme run, held to its steps', () => {
     expect(state().step).toBe('gate-A2');
 
     write(`.tmp/new-theme/${T}/previews.json`, JSON.stringify([{ url: `${origin}/` }]));
-    stamp({ theme: T, starter: null, variation: null, tree: 'another revision', kits: [] });
+    stamp({ theme: T, starter: null, variation: null, tree: 'another revision', kits: [], renderer: rendererDigest(dir), mix: null });
     let r = auditAndPacket();
     expect(r.out).toMatch(/D1 leaves a value open/);
     expect(r.out).toMatch(/no design-loop score/);
     expect(r.out).toMatch(/serves another revision/);
+    stamp({ theme: T, starter: null, variation: null, tree: themeTreeDigest(dir, T), kits: [], renderer: 'an older Builder', mix: null });
+    expect(auditAndPacket().out).toMatch(/drawn by another Builder or shared helpers/);
 
     write(`themes/${T}/REVIEW.md`, '# Quill: review\n\n## Decisions\n\n| ID | Decision | From |\n|---|---|---|\n| D1 | Body (`text.body`) is 18 px, so a phone line keeps 45 characters | A2 |\n');
     commit('settle D1');
     expect(cli('score', T, '8.4', '--commit', foundations, '--surface', 'foundations').code).toBe(0);
-    stamp({ theme: T, starter: null, variation: null, tree: themeTreeDigest(dir, T), kits: [] });
+    stamp({ theme: T, starter: null, variation: null, tree: themeTreeDigest(dir, T), kits: [], renderer: rendererDigest(dir), mix: null });
     r = auditAndPacket();
     expect(r.code, r.out).toBe(0);
     gateAnswer('Tighten the measure on phones', 'q3');
@@ -443,7 +457,7 @@ describe('a new-theme run, held to its steps', () => {
   });
 
   it('refuses an answer that came after the packet moved', () => {
-    stamp({ theme: T, starter: null, variation: null, tree: themeTreeDigest(dir, T), kits: [] });
+    stamp({ theme: T, starter: null, variation: null, tree: themeTreeDigest(dir, T), kits: [], renderer: rendererDigest(dir), mix: null });
     let r = auditAndPacket();
     expect(r.code, r.out).toBe(0);
     const q = state().packet!.question;
@@ -456,13 +470,13 @@ describe('a new-theme run, held to its steps', () => {
     expect(r.code, r.out).toBe(0);
     // An answer counts for the packet it was asked about, and an approval for the sites it showed.
     gateAnswer('Approve', 'q4b');
-    stamp({ theme: T, starter: null, variation: 'night', tree: themeTreeDigest(dir, T), kits: [] });
+    stamp({ theme: T, starter: null, variation: 'night', tree: themeTreeDigest(dir, T), kits: [], renderer: rendererDigest(dir), mix: null });
     expect(cli('next', T).out).toMatch(/previews no longer show/);
     expect(denied(ask(state().packet!.question, 'q4c'))).toBe(true);
     r = auditAndPacket();
     expect(r.code, r.out).toBe(0);
     expect(cli('next', T).out).toMatch(/no answer from the author to this packet/);
-    stamp({ theme: T, starter: null, variation: null, tree: themeTreeDigest(dir, T), kits: [] });
+    stamp({ theme: T, starter: null, variation: null, tree: themeTreeDigest(dir, T), kits: [], renderer: rendererDigest(dir), mix: null });
     r = auditAndPacket();
     expect(r.code, r.out).toBe(0);
     gateAnswer('Approve', 'q5');
@@ -491,7 +505,7 @@ describe('a new-theme run, held to its steps', () => {
     r = cli('next', T);
     expect(r.code, r.out).toBe(0);
     expect(state().step).toBe('gate-A2');
-    stamp({ theme: T, starter: null, variation: null, tree: themeTreeDigest(dir, T), kits: [] });
+    stamp({ theme: T, starter: null, variation: null, tree: themeTreeDigest(dir, T), kits: [], renderer: rendererDigest(dir), mix: null });
     expect(auditAndPacket().out).toMatch(/tokens\.ts changed text\.body since Gate A2 with no Decisions row changed that names it/);
     write(`themes/${T}/REVIEW.md`, readFileSync(join(dir, `themes/${T}/REVIEW.md`), 'utf8').replace('is 18 px', 'is 19 px'));
     commit('D1 in the usage map');
@@ -541,6 +555,13 @@ describe('a new-theme run, held to its steps', () => {
     sh('git', ['merge', '-q', '--no-ff', '-m', 'merge a topic', 'topic']);
     out = cli('packet', T).out;
     expect(out).toMatch(new RegExp(`themes/${T}/tokens\\.ts (is outside what step|carries the theme's values)`));
+    // Pushing the run branch, or the topic, doesn't hide the topic's edits.
+    sh('git', ['update-ref', 'refs/remotes/origin/topic', 'topic']);
+    sh('git', ['update-ref', `refs/remotes/origin/${branch}`, 'HEAD']);
+    out = cli('packet', T).out;
+    expect(out).toMatch(new RegExp(`themes/${T}/tokens\\.ts (is outside what step|carries the theme's values)`));
+    sh('git', ['update-ref', '-d', `refs/remotes/origin/${branch}`]);
+    sh('git', ['update-ref', '-d', 'refs/remotes/origin/topic']);
     sh('git', ['reset', '-q', '--hard', start]);
   });
 });

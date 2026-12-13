@@ -6,8 +6,9 @@
  *
  * Node built-ins only, so a hook can load it under plain `node`.
  */
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 export const REVISION_FILE = 'showcase-revision.json';
@@ -17,6 +18,10 @@ export interface ShowcaseStamp {
   starter: string | null;
   variation: string | null;
   tree: string;
+  /** The code outside the theme that drew it: the pinned Builder and this repository's shared helpers. */
+  renderer: string;
+  /** The other themes the showcase's Mixed page draws from, if any. */
+  mix: string[] | null;
   /** The site kits the theme registers, so a gate can ask for a preview of each. */
   kits: string[];
 }
@@ -43,6 +48,33 @@ export function themeTreeDigest(root: string, theme: string): string {
     hash.update(f);
     hash.update('\0');
     hash.update(readFileSync(join(dir, f)));
+    hash.update('\0');
+  }
+  return hash.digest('hex');
+}
+
+/**
+ * A digest of what renders a theme besides its own files: the Builder submodule's checked-out commit (its generator,
+ * runtime and templates) and every file under `shared/`. A preview drawn before either moved no longer shows the theme
+ * as it renders now, even when the theme itself is unchanged.
+ */
+export function rendererDigest(root: string): string {
+  const hash = createHash('sha256');
+  let builder = 'none';
+  if (existsSync(join(root, 'builder', '.git'))) {
+    try {
+      builder = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: join(root, 'builder'), encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+    } catch {
+      builder = 'unreadable';
+    }
+  }
+  hash.update(`builder ${builder}\0`);
+  const files: string[] = [];
+  if (existsSync(join(root, 'shared'))) walk(join(root, 'shared'), '', files);
+  for (const f of files.sort()) {
+    hash.update(f);
+    hash.update('\0');
+    hash.update(readFileSync(join(root, 'shared', f)));
     hash.update('\0');
   }
   return hash.digest('hex');

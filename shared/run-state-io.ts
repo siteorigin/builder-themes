@@ -33,7 +33,7 @@ import {
   type RunState,
   type SynthesisQuestion,
 } from './run-state.ts';
-import { REVISION_FILE, isRecord, themeTreeDigest, type ShowcaseStamp } from './run-state-tree.ts';
+import { REVISION_FILE, isRecord, rendererDigest, themeTreeDigest, type ShowcaseStamp } from './run-state-tree.ts';
 
 export const RUN_DIR = '.tmp/new-theme';
 
@@ -206,15 +206,18 @@ export function dirtyPaths(root: string): string[] {
 
 /**
  * Paths the branch changed since a commit, along its first-parent line, a change made then undone included. A merge
- * counts for what it resolved and for the commits it brought in that no remote-tracking branch has (a local topic's
- * edits); a merge of the base brings in commits the remote already has, and counts only for its resolutions.
+ * counts for what it resolved and for the commits it brought in that no remote base branch (`develop`, `main`,
+ * `master`, or the remote's default) has: a topic's edits count whether or not it, or the run branch, was pushed, and a
+ * merge of the base counts only for its resolutions.
  */
 export function committedPathsSince(root: string, since: string): string[] {
   const names = (args: string[]) => git(root, args).split(/[\0\n]/).filter(Boolean);
+  // The remote base branches: a commit one of them has came from the base, not from the run.
+  const bases = names(['for-each-ref', '--format=%(refname)', 'refs/remotes']).filter((r) => /\/(develop|main|master|HEAD)$/.test(r));
   const paths = names(['log', '--first-parent', '--no-merges', '--format=', '--name-only', '-z', '--no-renames', `${since}..HEAD`]);
   for (const merge of names(['log', '--first-parent', '--merges', '--format=%H', `${since}..HEAD`])) {
     paths.push(...names(['diff-tree', '--cc', '--no-commit-id', '--name-only', '-z', '-r', merge]));
-    paths.push(...names(['log', '--no-merges', '--format=', '--name-only', '-z', '--no-renames', `${merge}^1..${merge}`, '--not', '--remotes']));
+    paths.push(...names(['log', '--no-merges', '--format=', '--name-only', '-z', '--no-renames', `${merge}^1..${merge}`, '--not', ...bases]));
   }
   return [...new Set(paths)];
 }
@@ -276,6 +279,8 @@ export interface PacketInputs {
   head: string;
   tree: string;
   pool?: Pool;
+  /** The SHA-256 of the pool.json bytes the packet shows. */
+  poolSha: string;
   synthesis?: { questions?: SynthesisQuestion[] };
   previews: { url: string }[];
   problems: string[];
@@ -331,7 +336,7 @@ export function packetInputs(root: string, state: RunState, gate: Gate): PacketI
       score: state.score ?? null,
     }),
   );
-  return { digest, head, tree, pool, synthesis, previews, problems };
+  return { digest, head, tree, pool, poolSha: sha256(poolText ?? ''), synthesis, previews, problems };
 }
 
 export async function fetchStamp(url: string, timeoutMs = 4000): Promise<ShowcaseStamp | string> {
@@ -367,18 +372,20 @@ export async function checkPreviews(
   if (!inputs.previews.length) failures.push(`previews.json lists no live preview; Gate ${gate} shows the real pages`);
   const served = new Set<string>();
   const kits = new Set<string>();
+  let renderer: string | undefined;
   for (const p of inputs.previews) {
     const stamp = await fetchStamp(p.url);
     if (typeof stamp === 'string') {
       failures.push(stamp);
       continue;
     }
-    const id: PreviewIdentity = { url: p.url, starter: stamp.starter ?? null, variation: stamp.variation ?? null };
+    const id: PreviewIdentity = { url: p.url, starter: stamp.starter ?? null, variation: stamp.variation ?? null, mix: stamp.mix?.length ? stamp.mix : null };
     identities.push(id);
     const was = expected?.find((e) => e.url === p.url);
     if (stamp.theme !== state.theme) failures.push(`${p.url} serves ${stamp.theme}, not ${state.theme}`);
     else if (stamp.tree !== inputs.tree) failures.push(`${p.url} serves another revision of ${state.theme}: rebuild it or run it with --watch`);
-    else if (expected && (!was || was.starter !== id.starter || was.variation !== id.variation)) failures.push(`${p.url} serves another site than the packet showed`);
+    else if (stamp.renderer !== (renderer ??= rendererDigest(root))) failures.push(`${p.url} was drawn by another Builder or shared helpers than this checkout has: restart it`);
+    else if (expected && (!was || JSON.stringify(was) !== JSON.stringify(id))) failures.push(`${p.url} serves another site than the packet showed`);
     else served.add(id.starter ?? 'showcase');
     for (const k of stamp.kits ?? []) kits.add(k);
     lines.push(`- ${p.url}: ${id.starter ? `kit ${id.starter}` : 'the showcase'}${id.variation ? `, ${id.variation}` : ''}`);
@@ -460,7 +467,7 @@ export async function buildPacket(root: string, state: RunState): Promise<BuiltP
     if (!decisions(review).size) failures.push(`${t}/REVIEW.md has no Decisions: the usage map comes before Gate A2`);
     const approvedPool = state.approvals.A1?.pool;
     if (!approvedPool) failures.push('no reference pool was approved at Gate A1');
-    else if (sha256(readIf(runPaths(root, theme).pool) ?? '') !== approvedPool) {
+    else if (inputs.poolSha !== approvedPool) {
       failures.push(`pool.json changed after Gate A1 approved it: restore it from ${runPaths(root, theme).approvedPool}, or take a new pool through a round that reopens A1`);
     }
     if (inputs.synthesis) failures.push(...checkSynthesis(inputs.synthesis, inputs.pool, state.round));

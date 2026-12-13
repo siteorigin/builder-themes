@@ -170,7 +170,7 @@ export async function run(input: HookInput, root: string, theme: string): Promis
     if (input.stop_hook_active) return;
     const gate = rs.STEPS[state.step].gate;
     if (!gate || !state.packet?.ok || io.packetStale(root, state).length) return;
-    const answered = state.receipts.some((r) => r.gate === gate && r.round === state.round && r.inputs === state.packet!.inputs && r.packet === state.packet!.digest);
+    const answered = state.receipts.some((r) => r.gate === gate && r.round === state.round && r.inputs === state.packet!.inputs && r.packet === state.packet!.digest && r.current);
     if (answered || state.pending) return;
     emit({ decision: 'block', reason: `new-theme run: Gate ${gate}'s packet passes. Ask the author its question with AskUserQuestion (\`npm run run-state -- show ${theme}\` prints it) before ending the turn.` });
   }
@@ -352,7 +352,7 @@ function commitFiles(gitDir: string, rest: string[]): string[] {
     } else paths.push(a);
   }
   // Run where the command runs, so its pathspecs resolve as Git resolves them; Git names the files from the top.
-  const list = (args: string[]) => io.git(gitDir, args).split('\0').filter(Boolean);
+  const list = (args: string[]) => io.git(gitDir, [args[0], '--no-relative', ...args.slice(1)]).split('\0').filter(Boolean);
   const files = new Set<string>();
   if (!paths.length || include) for (const f of list(['diff', '--cached', '--name-only', '--no-renames', '-z'])) files.add(f);
   if (all) for (const f of list(['diff', '--name-only', '--no-renames', '-z'])) files.add(f);
@@ -401,34 +401,69 @@ export function bashProblem(
     if (!statSync(real).isDirectory()) return check(target, what);
     const rel = repoRelative(root, dir, abs);
     if (rel === undefined) return undefined;
-    const inside = [...anchors.filter((a) => a.startsWith(`${rel}/`)), ...io.git(root, ['ls-files', '-z', '--', rel]).split('\0').filter(Boolean)];
+    const inside = [
+      ...(rs.protectedPath(rel) ? [rel] : []),
+      ...anchors.filter((a) => a.startsWith(`${rel}/`)),
+      ...io.git(root, ['ls-files', '-z', '--full-name', '--', rel]).split('\0').filter(Boolean),
+    ];
     for (const f of inside) {
       const r = may(f);
       if (!r.ok) return `${what} ${r.reason}`;
     }
     return undefined;
   };
-  /** Where a copy or move lands: inside the destination when it is a folder. */
-  const landing = (name: string, sources: string[], dest: string): string[] => {
-    let isDir = false;
+  /** The files under a folder, relative to it (a copy writes these), up to a bound past which only the folder counts. */
+  const filesIn = (folder: string): string[] | undefined => {
+    const out: string[] = [];
+    const walk = (d: string, rel: string): boolean => {
+      for (const e of readdirSync(d, { withFileTypes: true })) {
+        const r = rel ? `${rel}/${e.name}` : e.name;
+        if (e.isDirectory()) {
+          if (!walk(join(d, e.name), r)) return false;
+        } else out.push(r);
+        if (out.length > 5000) return false;
+      }
+      return true;
+    };
     try {
-      isDir = statSync(expand(dest)).isDirectory();
+      return walk(folder, '') ? out : undefined;
+    } catch {
+      return [];
+    }
+  };
+  /**
+   * Every path a copy or move writes: each source file at the place it lands, a folder's files under it. Into a folder
+   * that exists a source lands inside it, and with a trailing slash (`rsync src/`, BSD `cp -R src/`, `cp -R src/.`) what
+   * it holds lands there instead; both readings count, since `cp` reads a trailing slash differently on Linux.
+   */
+  const writes = (name: string, sources: string[], dest: string): string[] => {
+    let into = false;
+    try {
+      into = statSync(expand(dest)).isDirectory();
     } catch {
       // Not there yet: it is what is written.
     }
-    if (!isDir) return [dest];
-    return sources.flatMap((src) => {
-      // `rsync src/ dest` and `cp -R src/. dest` copy what the folder holds, not the folder.
-      const contents = (name === 'rsync' && src.endsWith('/')) || /\/\.$/.test(src);
-      if (contents) {
-        try {
-          return readdirSync(expand(src)).map((entry) => join(dest, entry));
-        } catch {
-          return [dest];
-        }
+    const out: string[] = [];
+    for (const src of sources) {
+      const bare = src.replace(/\/(\.)?\/*$/, '');
+      const places = !into ? [dest] : /\/\.?\/*$/.test(src) ? [dest, join(dest, basename(bare))] : [join(dest, basename(bare))];
+      let isDir = false;
+      try {
+        isDir = statSync(expand(bare)).isDirectory();
+      } catch {
+        // A source that isn't there writes nothing; its name still counts.
       }
-      return [join(dest, basename(src.replace(/\/+$/, '')))];
-    });
+      for (const place of places) {
+        if (!isDir) {
+          out.push(place);
+          continue;
+        }
+        const files = filesIn(expand(bare));
+        if (files === undefined) out.push(place);
+        else out.push(...files.map((f) => join(place, f)));
+      }
+    }
+    return out;
   };
   let staged = false;
   for (const seg of segments(command)) {
@@ -454,8 +489,10 @@ export function bashProblem(
       const sources = paths.slice(0, -1);
       const dest = paths.at(-1)!;
       if (name === 'mv') for (const a of sources) problems.push(checkTree(a, 'mv would change'));
-      // A copy into a folder that exists replaces what it holds of the same names: everything in it counts.
-      for (const a of landing(name, sources, dest)) problems.push(checkTree(a, `${name} would change`));
+      // rsync --delete removes what the destination holds beyond the source's files: everything in it counts.
+      if (name === 'rsync' && args.some((a) => a.startsWith('--delete') || a === '--del')) problems.push(checkTree(dest, 'rsync --delete would change'));
+      // A path that is itself a folder at the destination is replaced or merged into: what it holds counts too.
+      for (const a of writes(name, sources, dest)) problems.push(checkTree(a, `${name} would change`));
     } else if (name === 'dd') for (const a of args.filter((x) => x.startsWith('of='))) problems.push(check(a.slice(3), 'dd would change'));
     else if ((name === 'sed' || name === 'perl') && args.some((a) => /^-[a-zA-Z]*i/.test(a) || a.startsWith('--in-place'))) {
       for (const a of paths.filter((x) => existsSync(expand(x)))) problems.push(check(a, `${name} -i would change`));
@@ -474,11 +511,30 @@ export function bashProblem(
       // Only this checkout's own repository: the Builder submodule or another clone keeps its own history.
       if (topLevel(gitDir) !== realRoot) continue;
       if (sub === 'add' || sub === 'rm' || sub === 'mv') staged = true;
-      const specs = rest.filter((x) => !x.startsWith('-'));
       const indexOnly = rest.some((x) => x === '--staged' || x === '-S' || x === '--cached') && !rest.some((x) => x === '--worktree' || x === '-W');
-      if (!indexOnly && specs.length && (sub === 'rm' || sub === 'restore' || (sub === 'checkout' && rest.includes('--')))) {
-        // The files the command would touch: tracked ones it deletes, or ones it reverts because they differ.
-        const files = sub === 'rm' ? io.git(gitDir, ['ls-files', '--full-name', '-z', '--', ...specs]) : io.git(gitDir, ['diff', 'HEAD', '--name-only', '--no-renames', '-z', '--', ...specs]);
+      // Where a revert takes its files from: `--source`/`-s` for restore, the tree-ish before `--` for checkout, else
+      // the index. The pathspecs: what follows `--`, or for restore every bare word.
+      let source: string | undefined;
+      let specs: string[] = [];
+      const dd = rest.indexOf('--');
+      if (sub === 'restore') {
+        for (let k = 0; k < rest.length; k++) {
+          const a = rest[k];
+          if (k > dd && dd >= 0) specs.push(a);
+          else if (a === '-s' || a === '--source') source = rest[++k];
+          else if (a.startsWith('--source=')) source = a.slice('--source='.length);
+          else if (a !== '--' && !a.startsWith('-')) specs.push(a);
+        }
+      } else if (sub === 'checkout' && dd >= 0) {
+        source = rest.slice(0, dd).find((a) => !a.startsWith('-'));
+        specs = rest.slice(dd + 1);
+      } else specs = rest.filter((x) => !x.startsWith('-'));
+      if (!indexOnly && specs.length && (sub === 'rm' || sub === 'restore' || (sub === 'checkout' && dd >= 0))) {
+        // The files the command would touch: tracked ones it deletes, or ones that differ from where it reverts them to.
+        const files =
+          sub === 'rm'
+            ? io.git(gitDir, ['ls-files', '--full-name', '-z', '--', ...specs])
+            : io.git(gitDir, ['diff', '--no-relative', '--name-only', '--no-renames', '-z', ...(source ? [source] : []), '--', ...specs]);
         for (const rel of files.split('\0').filter(Boolean)) {
           const r = may(rel);
           if (!r.ok) problems.push(`git ${sub} would change ${r.reason}`);

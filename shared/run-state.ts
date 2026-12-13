@@ -100,6 +100,8 @@ export interface PreviewIdentity {
   url: string;
   starter: string | null;
   variation: string | null;
+  /** The other themes a showcase's Mixed page draws from, if any. */
+  mix: string[] | null;
 }
 
 export interface PacketRecord {
