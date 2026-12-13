@@ -178,8 +178,10 @@ function ringsSection(b: ContentBuilder): string {
     ['two', ['min(15rem, 21vw)', '13rem', '10rem'], 'color.on-brand'],
     ['rest', ['6.75rem', '6rem', '5rem'], 'color.on-brand']
   ];
+  // The nearest and the farthest are what the map compares, so their distances are lettered to be read from across a room.
+  const ends = new Set(['near', 'rest']);
   // The nearest rent stands on the base line, where its small ring is widest.
-  const place = (height: string, first: boolean) => `height: ${height}; display: flex; flex-direction: column; align-items: center; justify-content: ${first ? 'flex-end; padding-block-end: 0.375rem' : 'center'}`;
+  const place = (height: string, first: boolean) => `height: ${height}; display: flex; flex-direction: column; align-items: center; justify-content: ${first ? 'flex-end; padding-block-end: 0.25rem' : 'center'}`;
   return b.place('layout.section', {}, {
     variant: { tone: 'brand', spacing: 'none' },
     overrides: { root: { base: { paddingBlockStart: tok('space.md'), paddingBlockEnd: tok('space.xl'), overflow: 'hidden' }, phone: { paddingBlockStart: tok('space.lg') } }, container: { base: { gap: tok('space.md') } } },
@@ -196,8 +198,12 @@ function ringsSection(b: ContentBuilder): string {
           ring('half', 'Half a mile', 100, ['min(15rem, 21vw)', '13rem', '10rem']),
           b.el('rings-rents', 'ol', { name: 'Rents, nearest the terminal first', ariaLabel: 'Asking rent for a one-bedroom apartment in January 2026, nearest the container terminal first', styles: { base: { customCss: 'grid-column: 1; grid-row: 1; place-self: end stretch; display: flex; flex-direction: column-reverse; list-style-type: none; margin: 0; padding: 0; text-align: center' } } },
             lines.map(([id, height, ink], i) => b.el(`rent-${id}`, 'li', { name: RENTS[i][0], styles: { base: { color: tok(ink), customCss: place(height[0], i === 0) }, tablet: { customCss: place(height[1], i === 0) }, phone: { customCss: place(height[2], i === 0) } } }, [
-              b.text(`rent-${id}-sum`, 'span', RENTS[i].at(-1)!, { name: 'Rent', styles: { base: { textStyle: tok('text.h1'), customCss: 'font-size: min(3.5rem, 4.6vw); line-height: 1.1; font-variant-numeric: lining-nums; white-space: nowrap' }, tablet: { textStyle: tok('text.h2'), customCss: 'line-height: 1.1; font-variant-numeric: lining-nums; white-space: nowrap' }, phone: { textStyle: tok('text.h2'), customCss: 'line-height: 1.1; font-variant-numeric: lining-nums; white-space: nowrap' } } }),
-              b.text(`rent-${id}-place`, 'span', RENTS[i][0], { name: 'Distance', styles: { textStyle: tok('text.small'), customCss: 'line-height: 1.25' } })
+              b.text(`rent-${id}-sum`, 'span', RENTS[i].at(-1)!, { name: 'Rent', styles: { base: { textStyle: tok('text.h1'), customCss: `font-size: ${id === 'near' ? 'min(2.9375rem, 3.8vw); line-height: 0.95' : 'min(3.5rem, 4.6vw); line-height: 1.1'}; font-variant-numeric: lining-nums; white-space: nowrap` }, tablet: { textStyle: tok('text.h2'), customCss: 'line-height: 1.1; font-variant-numeric: lining-nums; white-space: nowrap' }, phone: { textStyle: tok('text.h2'), customCss: 'line-height: 1.1; font-variant-numeric: lining-nums; white-space: nowrap' } } }),
+              b.text(`rent-${id}-place`, 'span', id === 'near' ? 'Under ½ mile' : RENTS[i][0], { name: 'Distance', styles: ends.has(id) ? {
+                base: { textStyle: tok('text.h3'), customCss: `font-size: ${id === 'near' ? 'min(1.875rem, 2.35vw)' : 'min(2.125rem, 2.65vw)'}; line-height: 1.1; white-space: nowrap` },
+                tablet: { textStyle: tok('text.h3'), customCss: 'font-size: 1.375rem; line-height: 1.15; white-space: nowrap' },
+                phone: { textStyle: tok('text.h3'), customCss: 'font-size: 1.125rem; line-height: 1.2; white-space: nowrap' }
+              } : { base: { textStyle: tok('text.h3'), customCss: 'font-size: min(1.5rem, 1.9vw); font-weight: 400; line-height: 1.2' }, tablet: { textStyle: tok('text.body'), customCss: 'line-height: 1.2' }, phone: { textStyle: tok('text.small'), customCss: 'line-height: 1.25' } } })
             ]))
           )
         ])

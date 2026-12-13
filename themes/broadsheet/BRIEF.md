@@ -237,8 +237,8 @@ strength of its column rules (`border.column`); Ink only also rules between sect
 ## Kits
 
 Each kit ships in a look of its own, shared with no other kit, and opens on a first screen of its own composition, its
-loudest mark its own: the Review on its issue's cover, the lead story as its line over five round spans of the
-bridge and their reflection in the river, whole in the first screen, the
+loudest mark its own: the Review on its issue's cover, the lead story as its line over five spans of the
+bridge, a sculler under the widest, and their reflection in the river, whole in the first screen, the
 Newsletter on a navy letter ("Dear gardener") signed at its foot, a tall field the color of its paper under it and a sun print of fennel opposite, or under the field on a phone (the field takes that side with no picture), the Institute on its city as rings round the
 terminal, drawn to scale on the brand color, the dearest rent in the one solid ring. Inside, a page opens on its own business instead of a title band:
 

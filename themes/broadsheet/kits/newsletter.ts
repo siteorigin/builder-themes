@@ -275,15 +275,15 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
         // Two people writing to each other: each question comes from the start side in a reader's italic, and the reply
         // steps in under it from the other, signed once at the end.
         b.el('correspondence', 'section', { name: 'Readers’ questions', styles: { base: { paddingInline: tok('container.gutter'), paddingBlockStart: tok('space.section'), paddingBlockEnd: tok('space.section'), background: tok('color.inverse'), color: tok('color.on-inverse') } } }, [
-          b.el('correspondence-column', 'div', { name: 'Column', styles: { base: { layout: 'stack', gap: tok('space.2xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, [
-            b.text('questions-title', 'h1', 'The letter goes both ways', { name: 'Heading', styles: { base: { textStyle: tok('text.display'), paddingBlockEnd: tok('space.xl'), customCss: 'font-size: calc(var(--so-text-display-size) * 1.55); line-height: 0.98; max-width: 9em; text-wrap: balance' }, phone: { paddingBlockEnd: '0', customCss: 'font-size: var(--so-text-display-size)' } } }),
+          b.el('correspondence-column', 'div', { name: 'Column', styles: { base: { layout: 'stack', gap: tok('space.xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, [
+            b.text('questions-title', 'h1', 'The letter goes both ways', { name: 'Heading', styles: { base: { textStyle: tok('text.display'), paddingBlockEnd: tok('space.md'), customCss: 'font-size: calc(var(--so-text-display-size) * 1.55); line-height: 0.98; max-width: 9em; text-wrap: balance' }, phone: { paddingBlockEnd: '0', customCss: 'font-size: var(--so-text-display-size)' } } }),
             ...QUESTIONS.map(([id, question, answer]) =>
-              b.el(id, 'div', { name: question, styles: { base: { layout: 'grid', gridTemplate: '5fr 7fr', rowGap: tok('space.md') }, phone: { customCss: 'grid-template-columns: 2.5rem minmax(0, 1fr)' } } }, [
+              b.el(id, 'div', { name: question, styles: { base: { layout: 'grid', gridTemplate: 'minmax(0, 2fr) minmax(0, 10fr)', rowGap: tok('space.2xs') }, phone: { customCss: 'grid-template-columns: 2.5rem minmax(0, 1fr)' } } }, [
                 b.text(`${id}-question`, 'h2', question, { name: 'Reader’s question', styles: { base: { textStyle: tok('text.h1'), color: tok('color.accent'), customCss: 'grid-column: 1 / -1; font-style: italic; font-weight: 400' }, phone: { textStyle: tok('text.h2') } } }),
                 b.text(`${id}-answer`, 'p', answer, { name: 'Reply', styles: { base: { textStyle: tok('text.lead'), customCss: 'grid-column: 2; max-width: 36rem; text-wrap: pretty' }, phone: { textStyle: tok('text.body'), customCss: 'grid-column: 2' } } })
               ])
             ),
-            b.el('sign-off', 'div', { name: 'Signature and address', styles: { base: { layout: 'grid', gridTemplate: '5fr 7fr' }, phone: { customCss: 'grid-template-columns: 2.5rem minmax(0, 1fr)' } } }, [
+            b.el('sign-off', 'div', { name: 'Signature and address', styles: { base: { layout: 'grid', gridTemplate: 'minmax(0, 2fr) minmax(0, 10fr)', paddingBlockStart: tok('space.md') }, phone: { customCss: 'grid-template-columns: 2.5rem minmax(0, 1fr)' } } }, [
               b.el('sign-off-words', 'div', { name: 'Text', styles: { base: { layout: 'stack', gap: tok('space.sm'), customCss: 'grid-column: 2' }, phone: { customCss: 'grid-column: 2' } } }, [
                 b.text('signature', 'p', WRITER, { name: 'Signature', styles: { textStyle: tok('text.h1'), customCss: 'font-style: italic; font-weight: 400' } }),
                 b.text('invitation', 'p', 'If your question is not here, reply to any letter or write to me. I read every one.', { name: 'Invitation', styles: { textStyle: tok('text.body'), customCss: 'max-width: 30rem; text-wrap: pretty' } }),
