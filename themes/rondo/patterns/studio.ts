@@ -45,7 +45,7 @@ export const WORK_PATTERNS: Pattern[] = [
     category: 'content', tags: ['case study', 'project', 'brief', 'credits', 'detail']
   }, (b) => {
     const print = b.place('block.feature', {
-      title: 'The double fold', badge: '', icon: '', headingLevel: 'h3', image: sampleImage('fs-kettle-detail'),
+      title: 'The double fold', badge: '', icon: 'layers', headingLevel: 'h3', image: sampleImage('fs-kettle-detail'),
       description: 'The mark clears both folds, even on the smallest bag.', linkLabel: ''
     });
     return [b.place('portfolio.brief', {}, { slots: { story: [print] } })];
