@@ -10,10 +10,16 @@
 		headingLevel = 'h1',
 		lead = 'A day on the clifftop path between two bays, with a guide who knows the geology and the birds.',
 		image = { src: null, alt: '' },
+		imageCaption = '',
 		length = '',
 		pace = '',
 		jumpLabel = '',
 		map = { src: null, alt: '' },
+		openMap = true,
+		showBrief = true,
+		customLine = false,
+		lineColour = 'var(--so-color-brand)',
+		variant_layout = 'line',
 		itinerary,
 		timing = '',
 		facts,
@@ -23,11 +29,17 @@
 		priceNote = '',
 		actionLabel = '',
 		actionLink = null,
+		secondaryLabel = '',
+		secondaryLink = null,
 		note = '',
 		images = [],
 		items = [],
 		body = [],
+		openPhotos = true,
+		fitPhotos = false,
+		variant_tone = 'default',
 		so_text,
+		so_editing,
 		so_eager = false,
 		so_o,
 		so_oi,
@@ -44,7 +56,9 @@
 	const groupOf = (item) => item.group?.trim() || '';
 	const groups = $derived([...new Set((items ?? []).filter((item) => has(item.title)).map(groupOf))]);
 	const factList = $derived((facts ?? []).filter((fact) => has(fact.label) && has(fact.value)));
-	const action = $derived(has(actionLabel) && has(actionLink));
+	const primary = $derived(has(actionLabel) && (has(actionLink) || so_editing));
+	const secondary = $derived(has(secondaryLabel) && (has(secondaryLink) || so_editing));
+	const action = $derived(primary || secondary);
 	const CLOSED = /^(?:(?:sold|withdrawn|fully booked|unavailable|not available|no availability)\b|let$)/i;
 	const PENDING = /^(?:(?:under offer|sold subject to contract|sold stc|sstc|let agreed)\b|(?:reserved|pending)$)/i;
 	const OPEN = /^(available|for sale|to let)$/i;
@@ -56,9 +70,12 @@
 	const offer = $derived(has(status) || has(price) || action);
 	const summary = $derived(factList.length || offer);
 	const stops = $derived((itinerary ?? []).filter((step) => has(step.title)));
-	/** With a map of this route, the map and its numbered stops take the place of the drawn line. */
-	const mapped = $derived(has(map) && stops.length > 0);
-	const brief = $derived(mapped && (has(length) || has(pace) || has(price)));
+	// Always keep a supplied map. The numbered layout can also stand on its own without a map.
+	const numbered = $derived(has(map) || (variant_layout === 'numbered' && stops.length > 0));
+	const brief = $derived(showBrief && (has(length) || has(pace) || (has(map) && has(price))));
+	const credited = $derived(has(image) ? has(imageCaption) : has(pictures[0]?.caption));
+	const intro = $derived(has(heading) || has(lead) || brief || credited);
+	const galleryStart = $derived(groups.length ? 1 : 0);
 	const clock = /^[\p{N}:.,\s–—-]+$/u;
 
 	// Four stops fit across the sheet. Share a short final row with the one above
@@ -110,26 +127,36 @@
 	</svg>
 {/snippet}
 
-{#snippet photo(item)}
-	<figure class="route__figure">
-		<SoAction mode="image" image={item.image} group={[uid, 'photos']}>
-			<SoImage image={item.image} sizes="auto, 100vw" class={['route__photo', so_o?.photo]} />
-		</SoAction>
-		{#if has(item.caption)}<figcaption class={['route__caption', so_o?.caption]} data-so-text={so_text?.('images.caption', item.id)}>{item.caption}</figcaption>{/if}
-	</figure>
+{#snippet photographs(from, to)}
+	{#each images ?? [] as item (item.id)}
+		{@const position = details.indexOf(item)}
+		{#if position >= from && position < to}
+			<SoAction mode={openPhotos ? 'image' : 'none'} image={item.image} group={[uid, 'photos']}>
+				<figure class="route__figure">
+					<div class="route__frame">
+						<SoImage image={item.image} sizes="auto, 100vw" class={['route__photo', so_o?.photo]} />
+					</div>
+					{#if has(item.caption)}<figcaption class={['route__caption', so_o?.caption]} data-so-text={so_text?.('images.caption', item.id)}>{item.caption}</figcaption>{/if}
+				</figure>
+			</SoAction>
+		{/if}
+	{/each}
 {/snippet}
 
-{#if has(heading) || has(lead) || has(cover) || stops.length || summary || groups.length || has(body)}
-	<section class={['route', 'so-section', 'route--tone-default', so_o?.root, className]} id={so_id}>
-		{#if has(heading) || has(lead) || has(cover) || stops.length}
-			<div class={['route__field', long && 'route__field--long', !has(cover) && 'route__field--bare', stops.length && 'route__field--path', mapped && 'route__field--mapped', so_o?.field]}>
+{#if intro || has(cover) || numbered || stops.length || summary || groups.length || has(body) || so_editing}
+	<section class={['route', 'so-section', `route--tone-${variant_tone}`, fitPhotos && 'route--fit', variant_layout === 'numbered' && 'route--numbered', so_o?.root, className]} id={so_id}>
+		{#if intro || has(cover) || numbered || stops.length}
+			<div
+				class={['route__field', long && 'route__field--long', !has(cover) && 'route__field--bare', (stops.length || numbered) && 'route__field--path', numbered && 'route__field--mapped', so_o?.field]}
+				style:--route-line={customLine ? lineColour : undefined}
+			>
 				<div class="route__opening">
 					{#if has(cover)}
 						<div class={['route__view', so_o?.coverFrame]}>
 							<SoImage image={cover} eager={so_eager} sizes={long ? '100vw' : '(min-width: 1024px) 66vw, 100vw'} class={['route__image', so_o?.image]} />
 						</div>
 					{/if}
-					{#if has(heading) || has(lead)}
+					{#if intro}
 						<div class={['route__intro', so_o?.intro]}>
 							{#if has(heading)}<svelte:element this={headingLevel} class={['route__heading', so_o?.heading]} data-so-text={so_text?.('heading')}>{heading}</svelte:element>{/if}
 							{#if has(lead)}<div class="route__lead-cell"><p class={['route__lead', so_o?.lead]} data-so-text={so_text?.('lead')}>{lead}</p></div>{/if}
@@ -143,42 +170,53 @@
 							{#if stops.length && summary && has(jumpLabel)}
 								<SoLink link={{ href: `#${uid}-facts` }} appearance="plain" class="route__jump" data-so-text={so_text?.('jumpLabel')}>{jumpLabel}<span aria-hidden="true">↓</span></SoLink>
 							{/if}
-							{#if stops.length && !mapped && (!long || !has(cover))}
+							{#if credited}
+								{#if has(image)}
+									<p class={['route__credit', so_o?.credit]} data-so-text={so_text?.('imageCaption')}>{imageCaption}</p>
+								{:else}
+									<p class={['route__credit', so_o?.caption]} data-so-text={so_text?.('images.caption', pictures[0].id)}>{pictures[0].caption}</p>
+								{/if}
+							{/if}
+							{#if stops.length && !numbered && (!long || !has(cover))}
 								{#if has(cover)}{@render stroke('exit', 'M0 0 C0 65 100 12 100 100')}{/if}
 								{@render stroke('side', 'M50 0 C50 24 98 28 72 54 S50 84 50 100')}
 							{/if}
 						</div>
 					{/if}
 				</div>
-				{#if mapped}
-					<div class={['route__day', so_o?.day]}>
-						<div class="route__map">
-							<SoAction mode="image" image={map} group={[uid, 'photos']}>
-								<SoImage image={map} sizes="(min-width: 1024px) 50vw, 100vw" class={['route__sheet', so_o?.map]} />
-							</SoAction>
-						</div>
-						<div class="route__course">
-							<ol class={['route__stops', so_o?.stops]} role="list">
-								{#each itinerary as step (step.id)}
-									{#if stops.includes(step)}
-										<li class="route__call">
-											<span class={['route__number', so_o?.number]} aria-hidden="true">{stops.indexOf(step) + 1}</span>
-											<div class={['route__words', so_o?.words]}>
-												{#if has(step.time)}
-													<p data-so-text={so_text?.('itinerary.time', step.id)} class={['route__time', so_o?.time, so_oi?.[step.id]?.time]}>
-														{#if clock.test(step.time)}<bdo dir="ltr">{step.time}</bdo>{:else}{step.time}{/if}
-													</p>
-												{/if}
-												<svelte:element this={level} data-so-text={so_text?.('itinerary.title', step.id)} class={['route__title', so_o?.title, so_oi?.[step.id]?.title]}>{step.title}</svelte:element>
-												{#if has(step.place)}<p class={['route__place', so_o?.place]} data-so-text={so_text?.('itinerary.place', step.id)}>{step.place}</p>{/if}
-												{#if has(step.text)}<p class={['route__text', so_o?.text]} data-so-text={so_text?.('itinerary.text', step.id)}>{step.text}</p>{/if}
-											</div>
-										</li>
-									{/if}
-								{/each}
-							</ol>
-							{#if has(timing)}<p class={['route__timing', so_o?.timing]} data-so-text={so_text?.('timing')}>{timing}</p>{/if}
-						</div>
+				{#if numbered}
+					<div class={['route__day', stops.length > 5 && variant_layout === 'line' && 'route__day--long', so_o?.day]}>
+						{#if has(map)}
+							<div class="route__map">
+								<SoAction mode={openMap ? 'image' : 'none'} image={map} group={[uid, 'photos']}>
+									<SoImage image={map} eager={!has(cover) && so_eager} sizes={variant_layout === 'line' && stops.length ? '(min-width: 1024px) 66vw, 100vw' : '100vw'} class={['route__sheet', so_o?.map]} />
+								</SoAction>
+							</div>
+						{/if}
+						{#if stops.length}
+							<div class="route__course">
+								<ol class={['route__stops', so_o?.stops]} role="list">
+									{#each itinerary as step (step.id)}
+										{#if stops.includes(step)}
+											<li class="route__call">
+												<span class={['route__number', so_o?.number, so_oi?.[step.id]?.number]}>{stops.indexOf(step) + 1}</span>
+												<div class={['route__words', so_o?.words, so_oi?.[step.id]?.words]}>
+													{#if has(step.time)}
+														<p data-so-text={so_text?.('itinerary.time', step.id)} class={['route__time', so_o?.time, so_oi?.[step.id]?.time]}>
+															{#if clock.test(step.time)}<bdo dir="ltr">{step.time}</bdo>{:else}{step.time}{/if}
+														</p>
+													{/if}
+													<svelte:element this={level} data-so-text={so_text?.('itinerary.title', step.id)} class={['route__title', so_o?.title, so_oi?.[step.id]?.title]}>{step.title}</svelte:element>
+													{#if has(step.place)}<p class={['route__place', so_o?.place, so_oi?.[step.id]?.place]} data-so-text={so_text?.('itinerary.place', step.id)}>{step.place}</p>{/if}
+													{#if has(step.text)}<p class={['route__text', so_o?.text, so_oi?.[step.id]?.text]} data-so-text={so_text?.('itinerary.text', step.id)}>{step.text}</p>{/if}
+												</div>
+											</li>
+										{/if}
+									{/each}
+								</ol>
+								{#if has(timing)}<p class={['route__timing', so_o?.timing]} data-so-text={so_text?.('timing')}>{timing}</p>{/if}
+							</div>
+						{/if}
 					</div>
 				{:else if stops.length}
 					<div class="route__approach" style:--route-span={positions[0].span}>
@@ -206,15 +244,15 @@
 									{#if p.leave && i < stops.length - 1}
 										{@render stroke('leave', 'M0 0 C0 36 70 50 70 100')}
 									{/if}
-									<div class={['route__words', so_o?.words]}>
+									<div class={['route__words', so_o?.words, so_oi?.[step.id]?.words]}>
 										{#if has(step.time)}
 											<p data-so-text={so_text?.('itinerary.time', step.id)} class={['route__time', so_o?.time, so_oi?.[step.id]?.time]}>
 												{#if clock.test(step.time)}<bdo dir="ltr">{step.time}</bdo>{:else}{step.time}{/if}
 											</p>
 										{/if}
 										<svelte:element this={level} data-so-text={so_text?.('itinerary.title', step.id)} class={['route__title', so_o?.title, so_oi?.[step.id]?.title]}>{step.title}</svelte:element>
-										{#if has(step.place)}<p class={['route__place', so_o?.place]} data-so-text={so_text?.('itinerary.place', step.id)}>{step.place}</p>{/if}
-										{#if has(step.text)}<p class={['route__text', so_o?.text]} data-so-text={so_text?.('itinerary.text', step.id)}>{step.text}</p>{/if}
+										{#if has(step.place)}<p class={['route__place', so_o?.place, so_oi?.[step.id]?.place]} data-so-text={so_text?.('itinerary.place', step.id)}>{step.place}</p>{/if}
+										{#if has(step.text)}<p class={['route__text', so_o?.text, so_oi?.[step.id]?.text]} data-so-text={so_text?.('itinerary.text', step.id)}>{step.text}</p>{/if}
 									</div>
 								</li>
 							{/if}
@@ -226,7 +264,7 @@
 		{/if}
 
 		{#if summary}
-			<div class={['route__summary', so_o?.summary]} id={`${uid}-facts`}>
+			<div class={['route__summary', so_o?.summary]} id={`${uid}-facts`} tabindex="-1">
 				{#if factList.length}
 					{@const first = factList[0]}
 					<dl class="route__pace">
@@ -256,7 +294,14 @@
 							</p>
 						{/if}
 						{#if action}
-							<SoLink link={actionLink} appearance="primary" class={['route__action', so_o?.action]} data-so-text={so_text?.('actionLabel')}>{actionLabel}</SoLink>
+							<div class="route__actions">
+								{#if primary}
+									<SoLink link={actionLink} appearance="primary" class={['route__action', so_o?.action]} data-so-text={so_text?.('actionLabel')}>{actionLabel}</SoLink>
+								{/if}
+								{#if secondary}
+									<SoLink link={secondaryLink} appearance={primary ? 'secondary' : 'primary'} class={['route__action', so_o?.secondaryAction]} data-so-text={so_text?.('secondaryLabel')}>{secondaryLabel}</SoLink>
+								{/if}
+							</div>
 							{#if has(note)}<p class={['route__note', so_o?.note]} data-so-text={so_text?.('note')}>{note}</p>{/if}
 						{/if}
 					</div>
@@ -268,7 +313,7 @@
 			<div class="route__more">
 				{#if groups.length}
 					<div class="route__packing">
-						{#if details.length}<div class="route__kit">{@render photo(details[0])}</div>{/if}
+						{#if details.length}<div class="route__kit">{@render photographs(0, 1)}</div>{/if}
 						{#each groups as name (name)}
 							<div class="route__group">
 								{#if name}<svelte:element this={level} class={['route__name', so_o?.group]}>{name}</svelte:element>{/if}
@@ -287,12 +332,16 @@
 					</div>
 				{/if}
 				{#if has(body)}<div class="route__body-cell"><SoRichText value={body} class={['route__body', so_o?.body]} data-so-text={so_text?.('body')} /></div>{/if}
-				{#each details.slice(groups.length ? 1 : 0) as item (item.id)}
-					<div class="route__wide">{@render photo(item)}</div>
-				{/each}
+				{#if details.length > galleryStart}
+					<div class={['route__gallery', details.length === galleryStart + 1 && 'route__wide', so_o?.gallery]}>
+						{@render photographs(galleryStart, details.length)}
+					</div>
+				{/if}
 			</div>
 		{/if}
 	</section>
+{:else if so_id}
+	<span id={so_id}></span>
 {/if}
 
 <style>
@@ -310,11 +359,24 @@
 		line-height: var(--so-text-body-line-height);
 		letter-spacing: var(--so-text-body-tracking);
 	}
+	.route:where(.route--tone-muted) {
+		background: var(--so-color-surface-alt);
+	}
+	.route:where(.route--tone-inverse) {
+		background: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+		--route-muted: var(--so-color-on-inverse);
+		--route-strong: var(--so-color-accent);
+	}
 	.route__field {
 		--route-cover-width: 65;
 		background: var(--so-color-intro, var(--so-color-surface-alt));
 		color: var(--so-color-intro-text, var(--so-color-text));
 		padding-block-end: var(--so-space-2xl);
+	}
+	:where(.route--tone-inverse) .route__field {
+		background: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
 	}
 	.route__opening {
 		display: flex;
@@ -389,6 +451,7 @@
 	/* On a phone the first bend turns round the name. All the stops use the
 	   same reading edge and the same join, half a rail from the margin. */
 	.route__stroke {
+		color: var(--route-line, currentColor);
 		display: block;
 		position: absolute;
 		inline-size: 100%;
@@ -404,7 +467,7 @@
 	.route__brief {
 		display: flex;
 		flex-wrap: wrap;
-		gap: var(--so-space-2xs) var(--so-space-lg);
+		gap: var(--so-space-xs) var(--so-space-lg);
 	}
 	.route__from {
 		font-weight: var(--so-text-button-weight);
@@ -425,8 +488,10 @@
 	:where(.route__map) :global(.route__sheet) {
 		display: block;
 		inline-size: 100%;
-		aspect-ratio: 5 / 4;
-		object-fit: cover;
+		aspect-ratio: auto 5 / 4;
+		max-block-size: 52rem;
+		object-fit: contain;
+		object-position: center top;
 	}
 	.route__course {
 		min-inline-size: 0;
@@ -456,6 +521,10 @@
 		font-weight: var(--so-text-button-weight);
 		line-height: 1;
 		font-variant-numeric: lining-nums tabular-nums;
+	}
+	:where(.route--tone-inverse) .route__number {
+		background: var(--so-color-on-inverse);
+		color: var(--so-color-inverse);
 	}
 	.route__stroke--exit {
 		inset-block-start: 0;
@@ -502,7 +571,7 @@
 		inset-block-end: 100%;
 		inline-size: 3px;
 		block-size: calc(var(--so-text-lead-size) * var(--so-text-lead-line-height) / 2);
-		background: currentColor;
+		background: var(--route-line, currentColor);
 	}
 	.route__stroke--across,
 	.route__stroke--enter,
@@ -554,6 +623,7 @@
 		text-wrap: balance;
 	}
 	.route__timing,
+	.route__credit,
 	.route__label,
 	.route__note,
 	.route__basis,
@@ -581,7 +651,10 @@
 	   below the stroke. Outside turns span the copy tracks in the page margin. */
 	@media (min-width: 1024px) {
 		.route__field {
-			--route-view: calc(var(--route-cover-width) * 1% - var(--route-edge) * 0.3);
+			--route-view: min(
+				calc(var(--route-cover-width) * 1% - var(--route-edge) * 0.3),
+				calc(100% - var(--route-edge) - 18rem)
+			);
 		}
 		.route__field:where(.route__field--long:not(.route__field--bare), :not(:has(.route__intro))) {
 			--route-view: 100%;
@@ -723,7 +796,7 @@
 	.route__label,
 	.route__status {
 		font-weight: var(--so-text-button-weight);
-		color: var(--so-color-brand);
+		color: var(--route-strong, var(--so-color-brand));
 	}
 	.route__value {
 		margin: 0;
@@ -744,6 +817,7 @@
 	}
 	.route__offer {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		align-content: start;
 		justify-items: start;
 		gap: var(--so-space-xs);
@@ -763,7 +837,7 @@
 	.route__note,
 	.route__caption,
 	.route__detail {
-		color: var(--so-color-muted);
+		color: var(--route-muted, var(--so-color-muted));
 	}
 	.route__rate {
 		display: flex;
@@ -793,6 +867,14 @@
 	.route__group:where(.route__kit + *) {
 		grid-column: 1;
 		grid-row: 1;
+	}
+	.route__gallery {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+		gap: var(--so-space-lg);
+	}
+	.route__frame {
+		overflow: clip;
 	}
 	.route__figure {
 		margin: 0;
@@ -893,5 +975,37 @@
 	}
 	.route__timing:where(.route__course *) {
 		margin-block-start: var(--so-space-xl);
+	}
+	.route__actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--so-space-xs);
+		max-inline-size: 100%;
+	}
+	@media (min-width: 1024px) and (min-height: 35rem) {
+		:where(.route__day--long) .route__map {
+			align-self: start;
+			position: sticky;
+			inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg));
+		}
+		:where(.route__day--long) :global(.route__sheet) {
+			max-block-size: calc(100svh - var(--so-header-offset, 4.5rem) - var(--so-space-2xl));
+		}
+	}
+	:where(.route--fit) :global(.route__image),
+	:where(.route--fit) :global(.route__photo) {
+		object-fit: contain;
+	}
+	:where(.route--fit) :global(.route__photo) {
+		aspect-ratio: auto;
+		max-block-size: 52rem;
+	}
+	.route__day:where(.route--numbered *, :has(> :only-child)) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	:where(.route--numbered, .route__course:only-child) .route__stops {
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+		column-gap: var(--so-space-xl);
 	}
 </style>
