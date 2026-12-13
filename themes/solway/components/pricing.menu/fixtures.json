@@ -542,7 +542,13 @@
 						"target": ""
 					}
 				}
-			]
+			],
+			"note": "تُدفع الرسوم يوم الموعد."
+		},
+		"lang": "ar",
+		"variants": {
+			"layout": "default",
+			"tone": "default"
 		}
 	},
 	"inverse": {
@@ -1026,5 +1032,1072 @@
 				}
 			}
 		}
+	},
+	"maximum": {
+		"props": {
+			"items": [
+				{
+					"id": "service-0",
+					"category": "Hands",
+					"name": "Hands with Anna",
+					"price": "£22",
+					"duration": "15 min"
+				},
+				{
+					"id": "service-1",
+					"category": "Hands",
+					"name": "Hands with Leo",
+					"price": "£27",
+					"duration": "20 min"
+				},
+				{
+					"id": "service-2",
+					"category": "Hands",
+					"name": "Hands with Beth",
+					"price": "£32",
+					"duration": "25 min"
+				},
+				{
+					"id": "service-3",
+					"category": "Hands",
+					"name": "Hands with Fran",
+					"price": "£37",
+					"duration": "30 min"
+				},
+				{
+					"id": "service-4",
+					"category": "Hands",
+					"name": "Hands with Sam",
+					"price": "£42",
+					"duration": "35 min"
+				},
+				{
+					"id": "service-5",
+					"category": "Hands",
+					"name": "Hands with Otto",
+					"price": "£47",
+					"duration": "40 min"
+				},
+				{
+					"id": "service-6",
+					"category": "Hands",
+					"name": "Hands with Sally",
+					"price": "£52",
+					"duration": "45 min"
+				},
+				{
+					"id": "service-7",
+					"category": "Hands",
+					"name": "Hands with Mel",
+					"price": "£57",
+					"duration": "50 min"
+				},
+				{
+					"id": "service-8",
+					"category": "Hands",
+					"name": "Hands with Jill",
+					"price": "£62",
+					"duration": "55 min"
+				},
+				{
+					"id": "service-9",
+					"category": "Hands",
+					"name": "Hands with Olive",
+					"price": "£67",
+					"duration": "60 min"
+				},
+				{
+					"id": "service-10",
+					"category": "Feet",
+					"name": "Feet with Anna",
+					"price": "£22",
+					"duration": "15 min"
+				},
+				{
+					"id": "service-11",
+					"category": "Feet",
+					"name": "Feet with Leo",
+					"price": "£27",
+					"duration": "20 min"
+				},
+				{
+					"id": "service-12",
+					"category": "Feet",
+					"name": "Feet with Beth",
+					"price": "£32",
+					"duration": "25 min"
+				},
+				{
+					"id": "service-13",
+					"category": "Feet",
+					"name": "Feet with Fran",
+					"price": "£37",
+					"duration": "30 min"
+				},
+				{
+					"id": "service-14",
+					"category": "Feet",
+					"name": "Feet with Sam",
+					"price": "£42",
+					"duration": "35 min"
+				},
+				{
+					"id": "service-15",
+					"category": "Feet",
+					"name": "Feet with Otto",
+					"price": "£47",
+					"duration": "40 min"
+				},
+				{
+					"id": "service-16",
+					"category": "Feet",
+					"name": "Feet with Sally",
+					"price": "£52",
+					"duration": "45 min"
+				},
+				{
+					"id": "service-17",
+					"category": "Feet",
+					"name": "Feet with Mel",
+					"price": "£57",
+					"duration": "50 min"
+				},
+				{
+					"id": "service-18",
+					"category": "Feet",
+					"name": "Feet with Jill",
+					"price": "£62",
+					"duration": "55 min"
+				},
+				{
+					"id": "service-19",
+					"category": "Feet",
+					"name": "Feet with Olive",
+					"price": "£67",
+					"duration": "60 min"
+				},
+				{
+					"id": "service-20",
+					"category": "Cutting",
+					"name": "Cutting with Anna",
+					"price": "£22",
+					"duration": "15 min"
+				},
+				{
+					"id": "service-21",
+					"category": "Cutting",
+					"name": "Cutting with Leo",
+					"price": "£27",
+					"duration": "20 min"
+				},
+				{
+					"id": "service-22",
+					"category": "Cutting",
+					"name": "Cutting with Beth",
+					"price": "£32",
+					"duration": "25 min"
+				},
+				{
+					"id": "service-23",
+					"category": "Cutting",
+					"name": "Cutting with Fran",
+					"price": "£37",
+					"duration": "30 min"
+				},
+				{
+					"id": "service-24",
+					"category": "Cutting",
+					"name": "Cutting with Sam",
+					"price": "£42",
+					"duration": "35 min"
+				},
+				{
+					"id": "service-25",
+					"category": "Cutting",
+					"name": "Cutting with Otto",
+					"price": "£47",
+					"duration": "40 min"
+				},
+				{
+					"id": "service-26",
+					"category": "Cutting",
+					"name": "Cutting with Sally",
+					"price": "£52",
+					"duration": "45 min"
+				},
+				{
+					"id": "service-27",
+					"category": "Cutting",
+					"name": "Cutting with Mel",
+					"price": "£57",
+					"duration": "50 min"
+				},
+				{
+					"id": "service-28",
+					"category": "Cutting",
+					"name": "Cutting with Jill",
+					"price": "£62",
+					"duration": "55 min"
+				},
+				{
+					"id": "service-29",
+					"category": "Cutting",
+					"name": "Cutting with Olive",
+					"price": "£67",
+					"duration": "60 min"
+				},
+				{
+					"id": "service-30",
+					"category": "Colour",
+					"name": "Colour with Anna",
+					"price": "£22",
+					"duration": "15 min"
+				},
+				{
+					"id": "service-31",
+					"category": "Colour",
+					"name": "Colour with Leo",
+					"price": "£27",
+					"duration": "20 min"
+				},
+				{
+					"id": "service-32",
+					"category": "Colour",
+					"name": "Colour with Beth",
+					"price": "£32",
+					"duration": "25 min"
+				},
+				{
+					"id": "service-33",
+					"category": "Colour",
+					"name": "Colour with Fran",
+					"price": "£37",
+					"duration": "30 min"
+				},
+				{
+					"id": "service-34",
+					"category": "Colour",
+					"name": "Colour with Sam",
+					"price": "£42",
+					"duration": "35 min"
+				},
+				{
+					"id": "service-35",
+					"category": "Colour",
+					"name": "Colour with Otto",
+					"price": "£47",
+					"duration": "40 min"
+				},
+				{
+					"id": "service-36",
+					"category": "Colour",
+					"name": "Colour with Sally",
+					"price": "£52",
+					"duration": "45 min"
+				},
+				{
+					"id": "service-37",
+					"category": "Colour",
+					"name": "Colour with Mel",
+					"price": "£57",
+					"duration": "50 min"
+				},
+				{
+					"id": "service-38",
+					"category": "Colour",
+					"name": "Colour with Jill",
+					"price": "£62",
+					"duration": "55 min"
+				},
+				{
+					"id": "service-39",
+					"category": "Colour",
+					"name": "Colour with Olive",
+					"price": "£67",
+					"duration": "60 min"
+				},
+				{
+					"id": "service-40",
+					"category": "Care",
+					"name": "Care with Anna",
+					"price": "£22",
+					"duration": "15 min"
+				},
+				{
+					"id": "service-41",
+					"category": "Care",
+					"name": "Care with Leo",
+					"price": "£27",
+					"duration": "20 min"
+				},
+				{
+					"id": "service-42",
+					"category": "Care",
+					"name": "Care with Beth",
+					"price": "£32",
+					"duration": "25 min"
+				},
+				{
+					"id": "service-43",
+					"category": "Care",
+					"name": "Care with Fran",
+					"price": "£37",
+					"duration": "30 min"
+				},
+				{
+					"id": "service-44",
+					"category": "Care",
+					"name": "Care with Sam",
+					"price": "£42",
+					"duration": "35 min"
+				},
+				{
+					"id": "service-45",
+					"category": "Care",
+					"name": "Care with Otto",
+					"price": "£47",
+					"duration": "40 min"
+				},
+				{
+					"id": "service-46",
+					"category": "Care",
+					"name": "Care with Sally",
+					"price": "£52",
+					"duration": "45 min"
+				},
+				{
+					"id": "service-47",
+					"category": "Care",
+					"name": "Care with Mel",
+					"price": "£57",
+					"duration": "50 min"
+				},
+				{
+					"id": "service-48",
+					"category": "Care",
+					"name": "Care with Jill",
+					"price": "£62",
+					"duration": "55 min"
+				},
+				{
+					"id": "service-49",
+					"category": "Care",
+					"name": "Care with Olive",
+					"price": "£67",
+					"duration": "60 min"
+				},
+				{
+					"id": "service-50",
+					"category": "Finishing",
+					"name": "Finishing with Anna",
+					"price": "£22",
+					"duration": "15 min"
+				},
+				{
+					"id": "service-51",
+					"category": "Finishing",
+					"name": "Finishing with Leo",
+					"price": "£27",
+					"duration": "20 min"
+				},
+				{
+					"id": "service-52",
+					"category": "Finishing",
+					"name": "Finishing with Beth",
+					"price": "£32",
+					"duration": "25 min"
+				},
+				{
+					"id": "service-53",
+					"category": "Finishing",
+					"name": "Finishing with Fran",
+					"price": "£37",
+					"duration": "30 min"
+				},
+				{
+					"id": "service-54",
+					"category": "Finishing",
+					"name": "Finishing with Sam",
+					"price": "£42",
+					"duration": "35 min"
+				},
+				{
+					"id": "service-55",
+					"category": "Finishing",
+					"name": "Finishing with Otto",
+					"price": "£47",
+					"duration": "40 min"
+				},
+				{
+					"id": "service-56",
+					"category": "Finishing",
+					"name": "Finishing with Sally",
+					"price": "£52",
+					"duration": "45 min"
+				},
+				{
+					"id": "service-57",
+					"category": "Finishing",
+					"name": "Finishing with Mel",
+					"price": "£57",
+					"duration": "50 min"
+				},
+				{
+					"id": "service-58",
+					"category": "Finishing",
+					"name": "Finishing with Jill",
+					"price": "£62",
+					"duration": "55 min"
+				},
+				{
+					"id": "service-59",
+					"category": "Finishing",
+					"name": "Finishing with Olive",
+					"price": "£67",
+					"duration": "60 min"
+				},
+				{
+					"id": "service-60",
+					"category": "Bridal",
+					"name": "Bridal with Anna",
+					"price": "£22",
+					"duration": "15 min"
+				},
+				{
+					"id": "service-61",
+					"category": "Bridal",
+					"name": "Bridal with Leo",
+					"price": "£27",
+					"duration": "20 min"
+				},
+				{
+					"id": "service-62",
+					"category": "Bridal",
+					"name": "Bridal with Beth",
+					"price": "£32",
+					"duration": "25 min"
+				},
+				{
+					"id": "service-63",
+					"category": "Bridal",
+					"name": "Bridal with Fran",
+					"price": "£37",
+					"duration": "30 min"
+				},
+				{
+					"id": "service-64",
+					"category": "Bridal",
+					"name": "Bridal with Sam",
+					"price": "£42",
+					"duration": "35 min"
+				},
+				{
+					"id": "service-65",
+					"category": "Bridal",
+					"name": "Bridal with Otto",
+					"price": "£47",
+					"duration": "40 min"
+				},
+				{
+					"id": "service-66",
+					"category": "Bridal",
+					"name": "Bridal with Sally",
+					"price": "£52",
+					"duration": "45 min"
+				},
+				{
+					"id": "service-67",
+					"category": "Bridal",
+					"name": "Bridal with Mel",
+					"price": "£57",
+					"duration": "50 min"
+				},
+				{
+					"id": "service-68",
+					"category": "Bridal",
+					"name": "Bridal with Jill",
+					"price": "£62",
+					"duration": "55 min"
+				},
+				{
+					"id": "service-69",
+					"category": "Bridal",
+					"name": "Bridal with Olive",
+					"price": "£67",
+					"duration": "60 min"
+				},
+				{
+					"id": "service-70",
+					"category": "Brows",
+					"name": "Brows with Anna",
+					"price": "£22",
+					"duration": "15 min"
+				},
+				{
+					"id": "service-71",
+					"category": "Brows",
+					"name": "Brows with Leo",
+					"price": "£27",
+					"duration": "20 min"
+				},
+				{
+					"id": "service-72",
+					"category": "Brows",
+					"name": "Brows with Beth",
+					"price": "£32",
+					"duration": "25 min"
+				},
+				{
+					"id": "service-73",
+					"category": "Brows",
+					"name": "Brows with Fran",
+					"price": "£37",
+					"duration": "30 min"
+				},
+				{
+					"id": "service-74",
+					"category": "Brows",
+					"name": "Brows with Sam",
+					"price": "£42",
+					"duration": "35 min"
+				},
+				{
+					"id": "service-75",
+					"category": "Brows",
+					"name": "Brows with Otto",
+					"price": "£47",
+					"duration": "40 min"
+				},
+				{
+					"id": "service-76",
+					"category": "Brows",
+					"name": "Brows with Sally",
+					"price": "£52",
+					"duration": "45 min"
+				},
+				{
+					"id": "service-77",
+					"category": "Brows",
+					"name": "Brows with Mel",
+					"price": "£57",
+					"duration": "50 min"
+				},
+				{
+					"id": "service-78",
+					"category": "Brows",
+					"name": "Brows with Jill",
+					"price": "£62",
+					"duration": "55 min"
+				},
+				{
+					"id": "service-79",
+					"category": "Brows",
+					"name": "Brows with Olive",
+					"price": "£67",
+					"duration": "60 min"
+				},
+				{
+					"id": "service-80",
+					"category": "Lashes",
+					"name": "Lashes with Anna",
+					"price": "£22",
+					"duration": "15 min"
+				},
+				{
+					"id": "service-81",
+					"category": "Lashes",
+					"name": "Lashes with Leo",
+					"price": "£27",
+					"duration": "20 min"
+				},
+				{
+					"id": "service-82",
+					"category": "Lashes",
+					"name": "Lashes with Beth",
+					"price": "£32",
+					"duration": "25 min"
+				},
+				{
+					"id": "service-83",
+					"category": "Lashes",
+					"name": "Lashes with Fran",
+					"price": "£37",
+					"duration": "30 min"
+				},
+				{
+					"id": "service-84",
+					"category": "Lashes",
+					"name": "Lashes with Sam",
+					"price": "£42",
+					"duration": "35 min"
+				},
+				{
+					"id": "service-85",
+					"category": "Lashes",
+					"name": "Lashes with Otto",
+					"price": "£47",
+					"duration": "40 min"
+				},
+				{
+					"id": "service-86",
+					"category": "Lashes",
+					"name": "Lashes with Sally",
+					"price": "£52",
+					"duration": "45 min"
+				},
+				{
+					"id": "service-87",
+					"category": "Lashes",
+					"name": "Lashes with Mel",
+					"price": "£57",
+					"duration": "50 min"
+				},
+				{
+					"id": "service-88",
+					"category": "Lashes",
+					"name": "Lashes with Jill",
+					"price": "£62",
+					"duration": "55 min"
+				},
+				{
+					"id": "service-89",
+					"category": "Lashes",
+					"name": "Lashes with Olive",
+					"price": "£67",
+					"duration": "60 min"
+				},
+				{
+					"id": "service-90",
+					"category": "Make-up",
+					"name": "Make-up with Anna",
+					"price": "£22",
+					"duration": "15 min"
+				},
+				{
+					"id": "service-91",
+					"category": "Make-up",
+					"name": "Make-up with Leo",
+					"price": "£27",
+					"duration": "20 min"
+				},
+				{
+					"id": "service-92",
+					"category": "Make-up",
+					"name": "Make-up with Beth",
+					"price": "£32",
+					"duration": "25 min"
+				},
+				{
+					"id": "service-93",
+					"category": "Make-up",
+					"name": "Make-up with Fran",
+					"price": "£37",
+					"duration": "30 min"
+				},
+				{
+					"id": "service-94",
+					"category": "Make-up",
+					"name": "Make-up with Sam",
+					"price": "£42",
+					"duration": "35 min"
+				},
+				{
+					"id": "service-95",
+					"category": "Make-up",
+					"name": "Make-up with Otto",
+					"price": "£47",
+					"duration": "40 min"
+				},
+				{
+					"id": "service-96",
+					"category": "Make-up",
+					"name": "Make-up with Sally",
+					"price": "£52",
+					"duration": "45 min"
+				},
+				{
+					"id": "service-97",
+					"category": "Make-up",
+					"name": "Make-up with Mel",
+					"price": "£57",
+					"duration": "50 min"
+				},
+				{
+					"id": "service-98",
+					"category": "Make-up",
+					"name": "Make-up with Jill",
+					"price": "£62",
+					"duration": "55 min"
+				},
+				{
+					"id": "service-99",
+					"category": "Make-up",
+					"name": "Make-up with Olive",
+					"price": "£67",
+					"duration": "60 min"
+				}
+			],
+			"heading": "The salon price list",
+			"lead": "Prices vary by stylist.",
+			"note": ""
+		},
+		"variants": {
+			"layout": "columns",
+			"tone": "muted"
+		}
+	},
+	"compact-with-details": {
+		"props": {
+			"items": [
+				{
+					"id": "s1",
+					"category": "Cutting",
+					"name": "Cut and finish",
+					"description": "Wash, cut and blow-dry.",
+					"duration": "60 min",
+					"qualifier": "from",
+					"price": "$62",
+					"unit": "",
+					"tags": "",
+					"linkLabel": "Book",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/book"
+					}
+				},
+				{
+					"id": "s2",
+					"category": "Cutting",
+					"name": "Children’s cut (under 12)",
+					"description": "",
+					"duration": "30 min",
+					"qualifier": "",
+					"price": "$28",
+					"unit": "",
+					"tags": "Under 12",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s3",
+					"category": "Cutting",
+					"name": "Fringe trim",
+					"description": "",
+					"duration": "15 min",
+					"qualifier": "",
+					"price": "$15",
+					"unit": "",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"showDescriptions": true,
+			"linkLabel": "All services",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/services"
+			}
+		},
+		"variants": {
+			"layout": "tight",
+			"tone": "opening"
+		}
+	},
+	"simple": {
+		"props": {
+			"items": [
+				{
+					"id": "s1",
+					"category": "Cutting",
+					"name": "Cut and finish",
+					"description": "Wash, cut and blow-dry.",
+					"duration": "60 min",
+					"qualifier": "from",
+					"price": "$62",
+					"unit": "",
+					"tags": "",
+					"linkLabel": "Book",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/book"
+					}
+				},
+				{
+					"id": "s2",
+					"category": "Cutting",
+					"name": "Children’s cut (under 12)",
+					"description": "",
+					"duration": "30 min",
+					"qualifier": "",
+					"price": "$28",
+					"unit": "",
+					"tags": "Under 12",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"linkLabel": "Ask a question",
+			"link": {
+				"type": "none",
+				"target": ""
+			},
+			"showDescriptions": false
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "default"
+		}
+	},
+	"large-amounts": {
+		"props": {
+			"items": [
+				{
+					"id": "s1",
+					"category": "Cutting",
+					"name": "A fee paid in full in advance",
+					"description": "Wash, cut and blow-dry.",
+					"duration": "1 hour and 45 minutes including setup",
+					"qualifier": "",
+					"price": "£98,765.00",
+					"unit": "per person, per appointment",
+					"tags": "",
+					"linkLabel": "Book",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s2",
+					"category": "Cutting",
+					"name": "Children’s cut (under 12)",
+					"description": "",
+					"duration": "30 min",
+					"qualifier": "from",
+					"price": "1 234 567,89 €",
+					"unit": "",
+					"tags": "Under 12",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s3",
+					"category": "Cutting",
+					"name": "Fringe trim",
+					"description": "",
+					"duration": "15 min",
+					"qualifier": "",
+					"price": "£",
+					"unit": "",
+					"tags": "",
+					"linkLabel": "Enquire",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "figures",
+			"tone": "inverse"
+		}
+	},
+	"narrow-list": {
+		"props": {
+			"items": [
+				{
+					"id": "s1",
+					"category": "Cutting",
+					"name": "A fee paid in full in advance",
+					"description": "Wash, cut and blow-dry.",
+					"duration": "1 hour and 45 minutes including setup",
+					"qualifier": "",
+					"price": "£98,765.00",
+					"unit": "per person, per appointment",
+					"tags": "",
+					"linkLabel": "Book",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s2",
+					"category": "Cutting",
+					"name": "Children’s cut (under 12)",
+					"description": "",
+					"duration": "30 min",
+					"qualifier": "from",
+					"price": "1 234 567,89 €",
+					"unit": "",
+					"tags": "Under 12",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s3",
+					"category": "Cutting",
+					"name": "Fringe trim",
+					"description": "",
+					"duration": "15 min",
+					"qualifier": "",
+					"price": "£",
+					"unit": "",
+					"tags": "",
+					"linkLabel": "Enquire",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "columns"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "34rem"
+				}
+			}
+		}
+	},
+	"figures-no-prices": {
+		"props": {
+			"items": [
+				{
+					"id": "n1",
+					"category": "Appointments",
+					"name": "First appointment",
+					"description": "We agree the fee when you enquire.",
+					"duration": "60 min",
+					"qualifier": "",
+					"price": "",
+					"unit": "",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "n2",
+					"category": "Appointments",
+					"name": "Follow-up session",
+					"description": "",
+					"duration": "45 min",
+					"qualifier": "from",
+					"price": "",
+					"unit": "per session",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "n3",
+					"category": "Appointments",
+					"name": "Group workshop",
+					"description": "Dates are announced on the timetable.",
+					"duration": "",
+					"qualifier": "",
+					"price": "",
+					"unit": "",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "figures",
+			"tone": "muted"
+		}
+	},
+	"rtl-figures": {
+		"props": {
+			"heading": "الأسعار",
+			"lead": "ما تكلفة كل موعد ومدته وكيفية الحجز.",
+			"items": [
+				{
+					"id": "a1",
+					"category": "المواعيد",
+					"name": "الموعد الأول",
+					"description": "نتحدث عمّا أتى بك ونتفق على خطة معًا.",
+					"duration": "60 دقيقة",
+					"qualifier": "ابتداءً من",
+					"price": "٨٥ $",
+					"unit": "",
+					"tags": "",
+					"linkLabel": "احجز",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/book"
+					}
+				},
+				{
+					"id": "a2",
+					"category": "المواعيد",
+					"name": "جلسة متابعة",
+					"description": "جلسة منتظمة مع الممارس نفسه.",
+					"duration": "45 دقيقة",
+					"qualifier": "",
+					"price": "٧٠ $",
+					"unit": "للجلسة",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "a3",
+					"category": "أخرى",
+					"name": "جلسة عبر الإنترنت",
+					"description": "",
+					"duration": "50 دقيقة",
+					"qualifier": "",
+					"price": "٧٠–٩٠ $",
+					"unit": "",
+					"tags": "عبر الإنترنت",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"note": "تُدفع الرسوم يوم الموعد."
+		},
+		"variants": {
+			"layout": "figures",
+			"tone": "opening"
+		},
+		"lang": "ar"
 	}
 }
