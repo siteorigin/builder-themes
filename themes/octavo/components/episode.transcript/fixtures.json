@@ -1,0 +1,3664 @@
+{
+	"captions": {
+		"props": {
+			"turns": [
+				{
+					"id": "turn-1",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "What is the first thing you write in a new notebook?"
+								}
+							]
+						}
+					],
+					"chapter": "The first page",
+					"timecode": "0:00"
+				},
+				{
+					"id": "turn-2",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The date, and a sentence about why I started it. Not a plan, just a sentence."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "0:12"
+				},
+				{
+					"id": "turn-3",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "And when it is full?"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "0:44"
+				},
+				{
+					"id": "turn-4",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "I read it from the beginning, once, and write one page about it. Then it goes on the shelf."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "1:03"
+				},
+				{
+					"id": "turn-5",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Do you ever take one down again?"
+								}
+							]
+						}
+					],
+					"chapter": "The green cover",
+					"timecode": "1:20"
+				},
+				{
+					"id": "turn-6",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "More than I open anything on my phone. I know roughly where things are. It was the year of the green cover, near the back, on the left."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "1:27"
+				}
+			]
+		}
+	},
+	"one-line": {
+		"props": {
+			"turns": [
+				{
+					"id": "turn-1",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "What is the first thing you write in a new notebook?"
+								}
+							]
+						}
+					],
+					"chapter": "The first page",
+					"timecode": ""
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"without-heading": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"turns": [
+				{
+					"id": "turn-1",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "What is the first thing you write in a new notebook?"
+								}
+							]
+						}
+					],
+					"chapter": "The first page",
+					"timecode": "0:00"
+				},
+				{
+					"id": "turn-2",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The date, and a sentence about why I started it. Not a plan, just a sentence."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "0:12"
+				},
+				{
+					"id": "turn-3",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "And when it is full?"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "0:44"
+				},
+				{
+					"id": "turn-4",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "I read it from the beginning, once, and write one page about it. Then it goes on the shelf."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "1:03"
+				},
+				{
+					"id": "turn-5",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Do you ever take one down again?"
+								}
+							]
+						}
+					],
+					"chapter": "The green cover",
+					"timecode": "1:20"
+				},
+				{
+					"id": "turn-6",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "More than I open anything on my phone. I know roughly where things are. It was the year of the green cover, near the back, on the left."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "1:27"
+				}
+			],
+			"audio": {
+				"url": ""
+			},
+			"showChapters": false
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"turns": [],
+			"audio": {
+				"url": ""
+			}
+		}
+	},
+	"stage-directions": {
+		"props": {
+			"heading": "The kitchen drawer",
+			"lead": "One slip of paper that Suri Hale kept.",
+			"turns": [
+				{
+					"id": "turn-opening",
+					"speaker": "",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "[A drawer slides open.]"
+								}
+							]
+						}
+					],
+					"chapter": "At the table",
+					"timecode": "0:04"
+				},
+				{
+					"id": "turn-line",
+					"speaker": "Ellis Marlow",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "What are we looking at here?"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "0:08"
+				},
+				{
+					"id": "turn-noise",
+					"speaker": "",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "[Paper rustles.]"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": ""
+				},
+				{
+					"id": "turn-reply",
+					"speaker": "Suri Hale",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A list of things to do before moving house. Two of them are still not done."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "0:14"
+				}
+			]
+		},
+		"variants": {
+			"layout": "reading",
+			"tone": "muted"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "From an envelope of lists in an upstairs drawer to the cupboard that held five years of fieldwork",
+			"turns": [
+				{
+					"id": "turn-1",
+					"speaker": "AnUnusuallyLongUnbrokenSpeakerNameFromTheOtherSideOfTown",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Every label began with the same three letters. You had to lift each lid, check the date on the inside, and put the box on the right shelf before you opened another one."
+								}
+							]
+						}
+					],
+					"chapter": "The first person to put a card index in the hall cupboard and the reason it stayed there for another twenty years",
+					"timecode": "112:27:08"
+				},
+				{
+					"id": "turn-2",
+					"speaker": "The author and illustrator of the original notebooks",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "MeetMeAtTheCornerOfTheStreetWhereTheOldBusUsedToStopBeforeTheWinterTimetableCameIn"
+								}
+							]
+						}
+					],
+					"chapter": "TheLongestPossibleChapterHeadingInOneUnbrokenRunOfLetters",
+					"timecode": "00:00:09"
+				}
+			],
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"layout": "rail",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 3
+				}
+			}
+		}
+	},
+	"one-word": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"turns": [
+				{
+					"id": "turn-yes",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "00:58"
+				}
+			],
+			"audio": {
+				"url": ""
+			}
+		},
+		"variants": {
+			"layout": "reading",
+			"names": "above"
+		}
+	},
+	"max-turns": {
+		"props": {
+			"turns": [
+				{
+					"id": "turn-0",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "What else did you find on page 1?"
+								}
+							]
+						}
+					],
+					"chapter": "Notebook 1",
+					"timecode": "0:00"
+				},
+				{
+					"id": "turn-1",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "An address, a sketch of a shop window and a note to take the early bus."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "0:10"
+				},
+				{
+					"id": "turn-2",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "What else did you find on page 3?"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "0:20"
+				},
+				{
+					"id": "turn-3",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "An address, a sketch of a shop window and a note to take the early bus."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "0:30"
+				},
+				{
+					"id": "turn-4",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "What else did you find on page 5?"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "0:40"
+				},
+				{
+					"id": "turn-5",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "An address, a sketch of a shop window and a note to take the early bus."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "0:50"
+				},
+				{
+					"id": "turn-6",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "What else did you find on page 7?"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "1:00"
+				},
+				{
+					"id": "turn-7",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "An address, a sketch of a shop window and a note to take the early bus."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "1:10"
+				},
+				{
+					"id": "turn-8",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "What else did you find on page 9?"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "1:20"
+				},
+				{
+					"id": "turn-9",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "An address, a sketch of a shop window and a note to take the early bus."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "1:30"
+				},
+				{
+					"id": "turn-10",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "What else did you find on page 11?"
+								}
+							]
+						}
+					],
+					"chapter": "Notebook 2",
+					"timecode": "1:40"
+				},
+				{
+					"id": "turn-11",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "An address, a sketch of a shop window and a note to take the early bus."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "1:50"
+				},
+				{
+					"id": "turn-12",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "What else did you find on page 13?"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "2:00"
+				},
+				{
+					"id": "turn-13",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "An address, a sketch of a shop window and a note to take the early bus."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "2:10"
+				},
+				{
+					"id": "turn-14",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "What else did you find on page 15?"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "2:20"
+				},
+				{
+					"id": "turn-15",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "An address, a sketch of a shop window and a note to take the early bus."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "2:30"
+				},
+				{
+					"id": "turn-16",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "What else did you find on page 17?"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "2:40"
+				},
+				{
+					"id": "turn-17",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "An address, a sketch of a shop window and a note to take the early bus."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "2:50"
+				},
+				{
+					"id": "turn-18",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "What else did you find on page 19?"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "3:00"
+				},
+				{
+					"id": "turn-19",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "An address, a sketch of a shop window and a note to take the early bus."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "3:10"
+				},
+				{
+					"id": "turn-20",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "What else did you find on page 21?"
+								}
+							]
+						}
+					],
+					"chapter": "Notebook 3",
+					"timecode": "3:20"
+				},
+				{
+					"id": "turn-21",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "An address, a sketch of a shop window and a note to take the early bus."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "3:30"
+				},
+				{
+					"id": "turn-22",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "What else did you find on page 23?"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "3:40"
+				},
+				{
+					"id": "turn-23",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "An address, a sketch of a shop window and a note to take the early bus."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "3:50"
+				},
+				{
+					"id": "turn-24",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "What else did you find on page 25?"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "4:00"
+				},
+				{
+					"id": "turn-25",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "An address, a sketch of a shop window and a note to take the early bus."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "4:10"
+				},
+				{
+					"id": "turn-26",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "What else did you find on page 27?"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "4:20"
+				},
+				{
+					"id": "turn-27",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "An address, a sketch of a shop window and a note to take the early bus."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "4:30"
+				},
+				{
+					"id": "turn-28",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "What else did you find on page 29?"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "4:40"
+				},
+				{
+					"id": "turn-29",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "An address, a sketch of a shop window and a note to take the early bus."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "4:50"
+				},
+				{
+					"id": "turn-30",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "What else did you find on page 31?"
+								}
+							]
+						}
+					],
+					"chapter": "Notebook 4",
+					"timecode": "5:00"
+				},
+				{
+					"id": "turn-31",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "An address, a sketch of a shop window and a note to take the early bus."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "5:10"
+				},
+				{
+					"id": "turn-32",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "What else did you find on page 33?"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "5:20"
+				},
+				{
+					"id": "turn-33",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "An address, a sketch of a shop window and a note to take the early bus."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "5:30"
+				},
+				{
+					"id": "turn-34",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "What else did you find on page 35?"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "5:40"
+				},
+				{
+					"id": "turn-35",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "An address, a sketch of a shop window and a note to take the early bus."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "5:50"
+				},
+				{
+					"id": "turn-36",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "What else did you find on page 37?"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "6:00"
+				},
+				{
+					"id": "turn-37",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "An address, a sketch of a shop window and a note to take the early bus."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "6:10"
+				},
+				{
+					"id": "turn-38",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "What else did you find on page 39?"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "6:20"
+				},
+				{
+					"id": "turn-39",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "An address, a sketch of a shop window and a note to take the early bus."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "6:30"
+				},
+				{
+					"id": "turn-40",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "What else did you find on page 41?"
+								}
+							]
+						}
+					],
+					"chapter": "Notebook 5",
+					"timecode": "6:40"
+				},
+				{
+					"id": "turn-41",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "An address, a sketch of a shop window and a note to take the early bus."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "6:50"
+				},
+				{
+					"id": "turn-42",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "What else did you find on page 43?"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "7:00"
+				},
+				{
+					"id": "turn-43",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "An address, a sketch of a shop window and a note to take the early bus."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "7:10"
+				},
+				{
+					"id": "turn-44",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "What else did you find on page 45?"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "7:20"
+				},
+				{
+					"id": "turn-45",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "An address, a sketch of a shop window and a note to take the early bus."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "7:30"
+				},
+				{
+					"id": "turn-46",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "What else did you find on page 47?"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "7:40"
+				},
+				{
+					"id": "turn-47",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "An address, a sketch of a shop window and a note to take the early bus."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "7:50"
+				},
+				{
+					"id": "turn-48",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "What else did you find on page 49?"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "8:00"
+				},
+				{
+					"id": "turn-49",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "An address, a sketch of a shop window and a note to take the early bus."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "8:10"
+				},
+				{
+					"id": "turn-50",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "What else did you find on page 51?"
+								}
+							]
+						}
+					],
+					"chapter": "Notebook 6",
+					"timecode": "8:20"
+				},
+				{
+					"id": "turn-51",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "An address, a sketch of a shop window and a note to take the early bus."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "8:30"
+				},
+				{
+					"id": "turn-52",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "What else did you find on page 53?"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "8:40"
+				},
+				{
+					"id": "turn-53",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "An address, a sketch of a shop window and a note to take the early bus."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "8:50"
+				},
+				{
+					"id": "turn-54",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "What else did you find on page 55?"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "9:00"
+				},
+				{
+					"id": "turn-55",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "An address, a sketch of a shop window and a note to take the early bus."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "9:10"
+				},
+				{
+					"id": "turn-56",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "What else did you find on page 57?"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "9:20"
+				},
+				{
+					"id": "turn-57",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "An address, a sketch of a shop window and a note to take the early bus."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "9:30"
+				},
+				{
+					"id": "turn-58",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "What else did you find on page 59?"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "9:40"
+				},
+				{
+					"id": "turn-59",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "An address, a sketch of a shop window and a note to take the early bus."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "9:50"
+				},
+				{
+					"id": "turn-60",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "What else did you find on page 61?"
+								}
+							]
+						}
+					],
+					"chapter": "Notebook 7",
+					"timecode": "10:00"
+				},
+				{
+					"id": "turn-61",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "An address, a sketch of a shop window and a note to take the early bus."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "10:10"
+				},
+				{
+					"id": "turn-62",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "What else did you find on page 63?"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "10:20"
+				},
+				{
+					"id": "turn-63",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "An address, a sketch of a shop window and a note to take the early bus."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "10:30"
+				},
+				{
+					"id": "turn-64",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "What else did you find on page 65?"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "10:40"
+				},
+				{
+					"id": "turn-65",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "An address, a sketch of a shop window and a note to take the early bus."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "10:50"
+				},
+				{
+					"id": "turn-66",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "What else did you find on page 67?"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "11:00"
+				},
+				{
+					"id": "turn-67",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "An address, a sketch of a shop window and a note to take the early bus."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "11:10"
+				},
+				{
+					"id": "turn-68",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "What else did you find on page 69?"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "11:20"
+				},
+				{
+					"id": "turn-69",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "An address, a sketch of a shop window and a note to take the early bus."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "11:30"
+				},
+				{
+					"id": "turn-70",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "What else did you find on page 71?"
+								}
+							]
+						}
+					],
+					"chapter": "Notebook 8",
+					"timecode": "11:40"
+				},
+				{
+					"id": "turn-71",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "An address, a sketch of a shop window and a note to take the early bus."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "11:50"
+				},
+				{
+					"id": "turn-72",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "What else did you find on page 73?"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "12:00"
+				},
+				{
+					"id": "turn-73",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "An address, a sketch of a shop window and a note to take the early bus."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "12:10"
+				},
+				{
+					"id": "turn-74",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "What else did you find on page 75?"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "12:20"
+				},
+				{
+					"id": "turn-75",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "An address, a sketch of a shop window and a note to take the early bus."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "12:30"
+				},
+				{
+					"id": "turn-76",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "What else did you find on page 77?"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "12:40"
+				},
+				{
+					"id": "turn-77",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "An address, a sketch of a shop window and a note to take the early bus."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "12:50"
+				},
+				{
+					"id": "turn-78",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "What else did you find on page 79?"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "13:00"
+				},
+				{
+					"id": "turn-79",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "An address, a sketch of a shop window and a note to take the early bus."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "13:10"
+				}
+			]
+		},
+		"variants": {
+			"layout": "rail",
+			"names": "margin",
+			"tone": "muted"
+		}
+	},
+	"narrow-label": {
+		"props": {
+			"turns": [
+				{
+					"id": "turn-1",
+					"speaker": "AnUnusuallyLongUnbrokenSpeakerNameFromTheOtherSideOfTown",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Every label began with the same three letters. You had to lift each lid, check the date on the inside, and put the box on the right shelf before you opened another one."
+								}
+							]
+						}
+					],
+					"chapter": "The first person to put a card index in the hall cupboard and the reason it stayed there for another twenty years",
+					"timecode": "112:27:08"
+				},
+				{
+					"id": "turn-2",
+					"speaker": "The author and illustrator of the original notebooks",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "MeetMeAtTheCornerOfTheStreetWhereTheOldBusUsedToStopBeforeTheWinterTimetableCameIn"
+								}
+							]
+						}
+					],
+					"chapter": "TheLongestPossibleChapterHeadingInOneUnbrokenRunOfLetters",
+					"timecode": "00:00:09"
+				}
+			]
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:nameShare": 18
+				}
+			}
+		}
+	},
+	"wide-label": {
+		"props": {
+			"turns": [
+				{
+					"id": "turn-1",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "What is the first thing you write in a new notebook?"
+								}
+							]
+						}
+					],
+					"chapter": "The first page",
+					"timecode": "0:00"
+				},
+				{
+					"id": "turn-2",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The date, and a sentence about why I started it. Not a plan, just a sentence."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "0:12"
+				},
+				{
+					"id": "turn-3",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "And when it is full?"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "0:44"
+				},
+				{
+					"id": "turn-4",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "I read it from the beginning, once, and write one page about it. Then it goes on the shelf."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "1:03"
+				},
+				{
+					"id": "turn-5",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Do you ever take one down again?"
+								}
+							]
+						}
+					],
+					"chapter": "The green cover",
+					"timecode": "1:20"
+				},
+				{
+					"id": "turn-6",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "More than I open anything on my phone. I know roughly where things are. It was the year of the green cover, near the back, on the left."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "1:27"
+				}
+			]
+		},
+		"variants": {
+			"layout": "reading"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:nameShare": 40
+				}
+			}
+		}
+	},
+	"wide-rail": {
+		"props": {
+			"turns": [
+				{
+					"id": "turn-1",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "What is the first thing you write in a new notebook?"
+								}
+							]
+						}
+					],
+					"chapter": "The first page",
+					"timecode": "0:00"
+				},
+				{
+					"id": "turn-2",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The date, and a sentence about why I started it. Not a plan, just a sentence."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "0:12"
+				},
+				{
+					"id": "turn-3",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "And when it is full?"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "0:44"
+				},
+				{
+					"id": "turn-4",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "I read it from the beginning, once, and write one page about it. Then it goes on the shelf."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "1:03"
+				},
+				{
+					"id": "turn-5",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Do you ever take one down again?"
+								}
+							]
+						}
+					],
+					"chapter": "The green cover",
+					"timecode": "1:20"
+				},
+				{
+					"id": "turn-6",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "More than I open anything on my phone. I know roughly where things are. It was the year of the green cover, near the back, on the left."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "1:27"
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 6
+				}
+			}
+		}
+	},
+	"reading-ruled": {
+		"props": {
+			"turns": [
+				{
+					"id": "turn-1",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "What is the first thing you write in a new notebook?"
+								}
+							]
+						}
+					],
+					"chapter": "The first page",
+					"timecode": "0:00"
+				},
+				{
+					"id": "turn-2",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The date, and a sentence about why I started it. Not a plan, just a sentence."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "0:12"
+				},
+				{
+					"id": "turn-3",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "And when it is full?"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "0:44"
+				},
+				{
+					"id": "turn-4",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "I read it from the beginning, once, and write one page about it. Then it goes on the shelf."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "1:03"
+				},
+				{
+					"id": "turn-5",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Do you ever take one down again?"
+								}
+							]
+						}
+					],
+					"chapter": "The green cover",
+					"timecode": "1:20"
+				},
+				{
+					"id": "turn-6",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "More than I open anything on my phone. I know roughly where things are. It was the year of the green cover, near the back, on the left."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "1:27"
+				}
+			],
+			"showRules": true
+		},
+		"variants": {
+			"layout": "reading",
+			"names": "above",
+			"tone": "inverse"
+		}
+	},
+	"names-unruled": {
+		"props": {
+			"turns": [
+				{
+					"id": "turn-1",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "What is the first thing you write in a new notebook?"
+								}
+							]
+						}
+					],
+					"chapter": "The first page",
+					"timecode": "0:00"
+				},
+				{
+					"id": "turn-2",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The date, and a sentence about why I started it. Not a plan, just a sentence."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "0:12"
+				},
+				{
+					"id": "turn-3",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "And when it is full?"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "0:44"
+				},
+				{
+					"id": "turn-4",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "I read it from the beginning, once, and write one page about it. Then it goes on the shelf."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "1:03"
+				},
+				{
+					"id": "turn-5",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Do you ever take one down again?"
+								}
+							]
+						}
+					],
+					"chapter": "The green cover",
+					"timecode": "1:20"
+				},
+				{
+					"id": "turn-6",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "More than I open anything on my phone. I know roughly where things are. It was the year of the green cover, near the back, on the left."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "1:27"
+				}
+			],
+			"showRules": false
+		},
+		"variants": {
+			"layout": "rail",
+			"names": "above"
+		}
+	},
+	"just-the-words": {
+		"props": {
+			"turns": [
+				{
+					"id": "turn-1",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "What is the first thing you write in a new notebook?"
+								}
+							]
+						}
+					],
+					"chapter": "The first page",
+					"timecode": "0:00"
+				},
+				{
+					"id": "turn-2",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The date, and a sentence about why I started it. Not a plan, just a sentence."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "0:12"
+				},
+				{
+					"id": "turn-3",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "And when it is full?"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "0:44"
+				},
+				{
+					"id": "turn-4",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "I read it from the beginning, once, and write one page about it. Then it goes on the shelf."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "1:03"
+				},
+				{
+					"id": "turn-5",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Do you ever take one down again?"
+								}
+							]
+						}
+					],
+					"chapter": "The green cover",
+					"timecode": "1:20"
+				},
+				{
+					"id": "turn-6",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "More than I open anything on my phone. I know roughly where things are. It was the year of the green cover, near the back, on the left."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "1:27"
+				}
+			],
+			"showSpeakers": false,
+			"showTimes": false
+		},
+		"variants": {
+			"layout": "reading"
+		}
+	},
+	"excerpt": {
+		"props": {
+			"turns": [
+				{
+					"id": "turn-1",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We found three things in the front pocket."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "One was the ticket from the morning she started the notebook."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Find the drawing in "
+								},
+								{
+									"text": "the archive",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/drawing"
+									}
+								},
+								{
+									"text": "."
+								}
+							]
+						}
+					],
+					"chapter": "The first page",
+					"timecode": ""
+				},
+				{
+					"id": "turn-2",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The date, and a sentence about why I started it. Not a plan, just a sentence."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": ""
+				}
+			],
+			"showTimes": false
+		},
+		"variants": {
+			"layout": "reading",
+			"tone": "inverse"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "الحلقة السادسة",
+			"heading": "دفتر الملاحظات الأخضر",
+			"lead": "حوار عن الورق وما نحتفظ به على الرف.",
+			"turns": [
+				{
+					"id": "turn-a",
+					"speaker": "سليم",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "ماذا تكتبين في أول صفحة من كل دفتر؟"
+								}
+							]
+						}
+					],
+					"chapter": "صفحة جديدة",
+					"timecode": "0:00"
+				},
+				{
+					"id": "turn-b",
+					"speaker": "مريم",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "التاريخ وجملة قصيرة عن سبب اختياري لهذا الدفتر."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "0:03"
+				},
+				{
+					"id": "turn-c",
+					"speaker": "",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "[حفيف الورق]"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "0:07"
+				}
+			]
+		},
+		"variants": {
+			"layout": "rail",
+			"tone": "inverse"
+		}
+	},
+	"rtl-stacked": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "الحلقة السادسة",
+			"heading": "دفتر الملاحظات الأخضر",
+			"lead": "حوار عن الورق وما نحتفظ به على الرف.",
+			"turns": [
+				{
+					"id": "turn-a",
+					"speaker": "سليم",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "ماذا تكتبين في أول صفحة من كل دفتر؟"
+								}
+							]
+						}
+					],
+					"chapter": "صفحة جديدة",
+					"timecode": "0:00"
+				},
+				{
+					"id": "turn-b",
+					"speaker": "مريم",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "التاريخ وجملة قصيرة عن سبب اختياري لهذا الدفتر."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "0:03"
+				},
+				{
+					"id": "turn-c",
+					"speaker": "",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "[حفيف الورق]"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "0:07"
+				}
+			]
+		},
+		"variants": {
+			"layout": "reading",
+			"names": "above"
+		}
+	},
+	"incomplete": {
+		"props": {
+			"turns": [
+				{
+					"id": "turn-lost",
+					"speaker": "Untold",
+					"words": [],
+					"chapter": "Cut section",
+					"timecode": "2:18"
+				},
+				{
+					"id": "turn-1",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "What is the first thing you write in a new notebook?"
+								}
+							]
+						}
+					],
+					"chapter": "The first page",
+					"timecode": "0:00"
+				},
+				{
+					"id": "turn-2",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The date, and a sentence about why I started it. Not a plan, just a sentence."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "0:12"
+				}
+			]
+		}
+	},
+	"no-lines": {
+		"props": {
+			"turns": []
+		}
+	},
+	"only-chapter": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"turns": [
+				{
+					"id": "turn-empty",
+					"speaker": "",
+					"words": [],
+					"chapter": "Back cover",
+					"timecode": ""
+				}
+			],
+			"audio": {
+				"url": ""
+			}
+		}
+	},
+	"with-recording": {
+		"props": {
+			"eyebrow": "Sound check",
+			"heading": "A sound effect",
+			"lead": "Listen for the change in pitch.",
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"turns": [
+				{
+					"id": "turn-a",
+					"speaker": "",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "[A low growl builds.]"
+								}
+							]
+						}
+					],
+					"chapter": "Opening",
+					"timecode": "0:00"
+				},
+				{
+					"id": "turn-b",
+					"speaker": "",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "[A roar.]"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "0:01"
+				}
+			]
+		}
+	},
+	"player-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"turns": [],
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			}
+		}
+	},
+	"no-timestamps": {
+		"props": {
+			"eyebrow": "Sound check",
+			"heading": "A sound effect",
+			"lead": "Listen for the change in pitch.",
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"turns": [
+				{
+					"id": "turn-a",
+					"speaker": "",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "[A low growl builds.]"
+								}
+							]
+						}
+					],
+					"chapter": "Opening",
+					"timecode": "0:00"
+				},
+				{
+					"id": "turn-b",
+					"speaker": "",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "[A roar.]"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "0:01"
+				}
+			],
+			"showTimes": false
+		},
+		"variants": {
+			"layout": "reading"
+		}
+	},
+	"no-highlight": {
+		"props": {
+			"eyebrow": "Sound check",
+			"heading": "A sound effect",
+			"lead": "Listen for the change in pitch.",
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"turns": [
+				{
+					"id": "turn-a",
+					"speaker": "",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "[A low growl builds.]"
+								}
+							]
+						}
+					],
+					"chapter": "Opening",
+					"timecode": "0:00"
+				},
+				{
+					"id": "turn-b",
+					"speaker": "",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "[A roar.]"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "0:01"
+				}
+			],
+			"highlight": false
+		},
+		"variants": {
+			"layout": "rail",
+			"tone": "inverse"
+		}
+	},
+	"unpinned": {
+		"props": {
+			"eyebrow": "Sound check",
+			"heading": "A sound effect",
+			"lead": "Listen for the change in pitch.",
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"turns": [
+				{
+					"id": "turn-0",
+					"speaker": "",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "[Sound continues.]"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "0:00"
+				},
+				{
+					"id": "turn-1",
+					"speaker": "",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "[Sound continues.]"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "0:01"
+				},
+				{
+					"id": "turn-2",
+					"speaker": "",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "[Sound continues.]"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "0:06"
+				},
+				{
+					"id": "turn-3",
+					"speaker": "",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "[Sound continues.]"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "0:12"
+				},
+				{
+					"id": "turn-4",
+					"speaker": "",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "[Sound continues.]"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "0:16"
+				},
+				{
+					"id": "turn-5",
+					"speaker": "",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "[Sound continues.]"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "0:37"
+				},
+				{
+					"id": "turn-6",
+					"speaker": "",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "[Sound continues.]"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "03:90"
+				},
+				{
+					"id": "turn-7",
+					"speaker": "",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "[Sound continues.]"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "1:02:03"
+				},
+				{
+					"id": "turn-8",
+					"speaker": "",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "[Sound continues.]"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "0:1"
+				},
+				{
+					"id": "turn-9",
+					"speaker": "",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "[Sound continues.]"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": ""
+				},
+				{
+					"id": "turn-10",
+					"speaker": "",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "[Sound continues.]"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": ":10"
+				},
+				{
+					"id": "turn-11",
+					"speaker": "",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "[Sound continues.]"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "09.30"
+				}
+			],
+			"pinPlayer": false
+		},
+		"variants": {
+			"layout": "rail",
+			"tone": "muted"
+		}
+	},
+	"ranges": {
+		"props": {
+			"eyebrow": "Sound check",
+			"heading": "A sound effect",
+			"lead": "Listen for the change in pitch.",
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"turns": [
+				{
+					"id": "turn-0",
+					"speaker": "",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "[Sound continues.]"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "0:00"
+				},
+				{
+					"id": "turn-1",
+					"speaker": "",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "[Sound continues.]"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "0:01"
+				},
+				{
+					"id": "turn-2",
+					"speaker": "",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "[Sound continues.]"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "0:06"
+				},
+				{
+					"id": "turn-3",
+					"speaker": "",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "[Sound continues.]"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "0:12"
+				},
+				{
+					"id": "turn-4",
+					"speaker": "",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "[Sound continues.]"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "0:16"
+				},
+				{
+					"id": "turn-5",
+					"speaker": "",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "[Sound continues.]"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "0:37"
+				},
+				{
+					"id": "turn-6",
+					"speaker": "",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "[Sound continues.]"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "03:90"
+				},
+				{
+					"id": "turn-7",
+					"speaker": "",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "[Sound continues.]"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "1:02:03"
+				},
+				{
+					"id": "turn-8",
+					"speaker": "",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "[Sound continues.]"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "0:1"
+				},
+				{
+					"id": "turn-9",
+					"speaker": "",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "[Sound continues.]"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": ""
+				},
+				{
+					"id": "turn-10",
+					"speaker": "",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "[Sound continues.]"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": ":10"
+				},
+				{
+					"id": "turn-11",
+					"speaker": "",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "[Sound continues.]"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "09.30"
+				}
+			]
+		}
+	},
+	"custom-labels": {
+		"props": {
+			"eyebrow": "Sound check",
+			"heading": "A sound effect",
+			"lead": "Listen for the change in pitch.",
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"turns": [
+				{
+					"id": "turn-0",
+					"speaker": "",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "[Sound continues.]"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "0:00"
+				},
+				{
+					"id": "turn-1",
+					"speaker": "",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "[Sound continues.]"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "0:01"
+				},
+				{
+					"id": "turn-2",
+					"speaker": "",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "[Sound continues.]"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "0:06"
+				},
+				{
+					"id": "turn-3",
+					"speaker": "",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "[Sound continues.]"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "0:12"
+				},
+				{
+					"id": "turn-4",
+					"speaker": "",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "[Sound continues.]"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "0:16"
+				},
+				{
+					"id": "turn-5",
+					"speaker": "",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "[Sound continues.]"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "0:37"
+				},
+				{
+					"id": "turn-6",
+					"speaker": "",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "[Sound continues.]"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "03:90"
+				},
+				{
+					"id": "turn-7",
+					"speaker": "",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "[Sound continues.]"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "1:02:03"
+				},
+				{
+					"id": "turn-8",
+					"speaker": "",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "[Sound continues.]"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "0:1"
+				},
+				{
+					"id": "turn-9",
+					"speaker": "",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "[Sound continues.]"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": ""
+				},
+				{
+					"id": "turn-10",
+					"speaker": "",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "[Sound continues.]"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": ":10"
+				},
+				{
+					"id": "turn-11",
+					"speaker": "",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "[Sound continues.]"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "09.30"
+				}
+			],
+			"playLabel": "Play the recording from",
+			"unavailableLabel": "We could not load the sound effect. The transcript is below."
+		},
+		"variants": {
+			"layout": "reading",
+			"tone": "inverse",
+			"names": "above"
+		}
+	},
+	"changed-order": {
+		"props": {
+			"eyebrow": "Sound check",
+			"heading": "A sound effect",
+			"lead": "Listen for the change in pitch.",
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"turns": [
+				{
+					"id": "turn-0",
+					"speaker": "Foley",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "[A rising growl.]"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "0:06"
+				},
+				{
+					"id": "turn-1",
+					"speaker": "Foley",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "[A rising growl.]"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "0:01"
+				},
+				{
+					"id": "turn-2",
+					"speaker": "Foley",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "[A rising growl.]"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "0:12"
+				},
+				{
+					"id": "turn-3",
+					"speaker": "Foley",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "[A rising growl.]"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "0:04"
+				}
+			]
+		}
+	},
+	"time-only": {
+		"props": {
+			"eyebrow": "Sound check",
+			"heading": "",
+			"lead": "Listen for the change in pitch.",
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"turns": [
+				{
+					"id": "turn-a",
+					"speaker": "",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "[A low growl builds.]"
+								}
+							]
+						}
+					],
+					"chapter": "Opening",
+					"timecode": "0:00"
+				},
+				{
+					"id": "turn-b",
+					"speaker": "",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "[A roar.]"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "0:01"
+				}
+			],
+			"showSpeakers": false,
+			"playLabel": "",
+			"playerLabel": "Field recording"
+		},
+		"variants": {
+			"layout": "rail",
+			"tone": "inverse",
+			"names": "above"
+		}
+	},
+	"recording-rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "الحلقة السادسة",
+			"heading": "اختبار الصوت",
+			"lead": "",
+			"turns": [
+				{
+					"id": "turn-1",
+					"speaker": "",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "[صوت منخفض]"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "0:00"
+				},
+				{
+					"id": "turn-2",
+					"speaker": "",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "[صوت مرتفع]"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "0:01"
+				}
+			],
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"playLabel": "استمع من"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"no-index": {
+		"props": {
+			"showChapters": false
+		}
+	},
+	"index-reading": {
+		"props": {
+			"showChapters": true,
+			"chapterLabel": "Jump to a chapter",
+			"turns": [
+				{
+					"id": "turn-1",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "What is the first thing you write in a new notebook?"
+								}
+							]
+						}
+					],
+					"chapter": "The first page",
+					"timecode": "0:00"
+				},
+				{
+					"id": "turn-2",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The date, and a sentence about why I started it. Not a plan, just a sentence."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "0:12"
+				},
+				{
+					"id": "turn-3",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "And when it is full?"
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "0:44"
+				},
+				{
+					"id": "turn-4",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "I read it from the beginning, once, and write one page about it. Then it goes on the shelf."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "1:03"
+				},
+				{
+					"id": "turn-5",
+					"speaker": "Ellis",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Do you ever take one down again?"
+								}
+							]
+						}
+					],
+					"chapter": "The green cover",
+					"timecode": "1:20"
+				},
+				{
+					"id": "turn-6",
+					"speaker": "Ada",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "More than I open anything on my phone. I know roughly where things are. It was the year of the green cover, near the back, on the left."
+								}
+							]
+						}
+					],
+					"chapter": "",
+					"timecode": "1:27"
+				}
+			]
+		},
+		"variants": {
+			"layout": "reading",
+			"tone": "muted"
+		}
+	},
+	"index-rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "الحلقة السادسة",
+			"heading": "دفتر الملاحظات الأخضر",
+			"lead": "حوار عن الورق وما نحتفظ به على الرف.",
+			"turns": [
+				{
+					"id": "turn-a",
+					"speaker": "سليم",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "ماذا تكتبين في أول صفحة من كل دفتر؟"
+								}
+							]
+						}
+					],
+					"chapter": "صفحة جديدة",
+					"timecode": "0:00"
+				},
+				{
+					"id": "turn-b",
+					"speaker": "مريم",
+					"words": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "التاريخ وجملة قصيرة عن سبب اختياري لهذا الدفتر."
+								}
+							]
+						}
+					],
+					"chapter": "المفكرة الخضراء",
+					"timecode": "0:03"
+				}
+			],
+			"chapterLabel": "المحتويات"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	}
+}
