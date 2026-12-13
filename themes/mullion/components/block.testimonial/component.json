@@ -232,6 +232,9 @@
 							},
 							"size-featured": {
 								"textStyle": "text.h1"
+							},
+							"size-featured@phone": {
+								"textStyle": "text.h2"
 							}
 						},
 						"text": {

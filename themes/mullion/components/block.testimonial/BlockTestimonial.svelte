@@ -92,6 +92,8 @@
 		margin: 0;
 	}
 	.testimonial__quote {
+		text-wrap: pretty;
+		hyphens: auto;
 		max-width: 30em;
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
@@ -106,6 +108,15 @@
 		line-height: var(--so-text-h1-line-height);
 		font-weight: var(--so-text-h1-weight);
 		letter-spacing: var(--so-text-h1-tracking);
+	}
+	@media (max-width: 767.98px) {
+		:where(.testimonial--size-featured) .testimonial__quote {
+			font-family: var(--so-text-h2-family);
+			font-size: var(--so-text-h2-size);
+			line-height: var(--so-text-h2-line-height);
+			font-weight: var(--so-text-h2-weight);
+			letter-spacing: var(--so-text-h2-tracking);
+		}
 	}
 
 	/* Who said it, beneath: a square portrait (or initials) beside the name and what they had done. */
