@@ -8,6 +8,7 @@
 	import { afterNavigate, beforeNavigate } from '$app/navigation';
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
+	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
 	import { fillParts, visitorHome, visitorSearch, visitorText, visitorTextLang } from '../runtime/visitor-text.js';
 
@@ -56,9 +57,17 @@
 	// with none before it stays at the top level.
 	const groups = $derived.by(() => {
 		const out = [];
+		let parent;
 		for (const item of Array.isArray(links) ? links : []) {
-			if (item?.sub === true && out.length) out[out.length - 1].children.push(item);
-			else out.push({ item, children: [] });
+			// A blank parent ends the previous group. Keep its named children in reach at the top level.
+			if (!item?.sub) parent = undefined;
+			if (!has(item?.label)) continue;
+			if (item.sub && parent) parent.children.push(item);
+			else {
+				const group = { item, children: [] };
+				out.push(group);
+				if (!item.sub) parent = group;
+			}
 		}
 		return out;
 	});
@@ -106,11 +115,12 @@
 	 * long name starts compact, so it never shows wrapped. The script measures the row once it starts and again
 	 * whenever its width or contents change (see measureFit).
 	 */
+	const showAction = $derived(has(ctaLabel) && has(ctaLink));
 	const estimate = $derived.by(() => {
 		const words = (value) => (typeof value === 'string' ? value.trim().length : 0);
 		let width = (nameShown ? words(name) * 12.5 : 0) + (logo?.src ? LOGO_BOXES[logoBox][1] + 10 : 0);
 		if (groups.length) width += 24 + groups.reduce((sum, { item, children }) => sum + words(item?.label) * 8.5 + (children.length ? 30 : 0), 0) + (groups.length - 1) * 24;
-		if (ctaLabel && ctaLink?.href) width += 24 + 32 + words(ctaLabel) * 8.8 + 37;
+		if (showAction) width += 24 + 32 + words(ctaLabel) * 8.8 + 37;
 		if (searchRoute) width += 32 + 44;
 		return width;
 	});
@@ -123,7 +133,7 @@
 	let fits = $state(null);
 	const compact = $derived(fits === null ? crowded : !fits);
 
-	const hasMenu = $derived(groups.length > 0 || !!(ctaLabel && ctaLink?.href));
+	const hasMenu = $derived(groups.length > 0 || showAction);
 
 	/** Site-relative links go through resolve() so the site works under a sub-path. */
 	const href = (link) => (link?.href?.startsWith('/') && !link.href.startsWith('//') ? resolve(link.href) : link?.href);
@@ -199,8 +209,12 @@
 			else el.style.removeProperty('--so-header-notice');
 		}
 		const root = el.ownerDocument.documentElement;
-		const style = getComputedStyle(el);
 		const box = el.getBoundingClientRect();
+		// A long name at enlarged type can take most of a short screen. Let the whole row scroll away
+		// if pinning it would leave less than half the screen for reading or for the open menu.
+		const rowHeight = box.height - (parseFloat(noticeHeight) || 0);
+		el.toggleAttribute('data-tall', rowHeight > el.ownerDocument.defaultView.innerHeight / 2);
+		const style = getComputedStyle(el);
 		const top = parseFloat(style.top);
 		const pinned = style.position === 'sticky' && Number.isFinite(top) ? top : style.position === 'fixed' ? box.top : NaN;
 		const bottom = pinned + box.height;
@@ -240,6 +254,7 @@
 			win.cancelAnimationFrame(frame);
 			el.ownerDocument.documentElement.style.removeProperty('--so-header-offset');
 			el.style.removeProperty('--so-header-notice');
+			el.removeAttribute('data-tall');
 		};
 	});
 
@@ -557,6 +572,7 @@
 					>{#if noticeLinkText}<wbr /><a
 							class="so-header__notice-action"
 							href={href(noticeLink)}
+							download={download(noticeLink)}
 							target={noticeLink.newTab ? '_blank' : undefined}
 							rel={relOf(noticeLink)}
 							data-siteorigin-event={noticeLink.event}
@@ -579,7 +595,9 @@
 				<SoImage image={nameShown ? { ...logo, decorative: true } : logo} class={['so-header__logo', `so-header__logo--${logoBox}`, so_o?.logo]} sizes={logoSizes} eager />
 			{/if}
 			{#if nameShown}
-				<span class={['so-header__name', String(name).trim().length <= 14 && 'so-header__name--short', so_o?.brand]}>{name}</span>
+				<span class={['so-header__name', so_o?.brand]}>{name}</span>
+			{:else if !logo?.src}
+				<span class={['so-header__name', so_o?.brand]} lang={textLang('home')}>{text().home}</span>
 			{/if}
 		</a>
 
@@ -643,7 +661,7 @@
 					{/if}
 				{/each}
 			</ul>
-			{#if ctaLabel && ctaLink?.href}
+			{#if showAction}
 				<a data-so-text={so_text?.('ctaLabel')}
 					class={['so-btn', ctaStyle === 'secondary' ? 'so-btn--secondary' : 'so-btn--primary', 'so-header__cta', so_o?.action]}
 					href={href(ctaLink)}
@@ -705,6 +723,7 @@
 	}
 	/* While the keyboard is on the notice's link, the header scrolls with the page like the rest of it, so the browser
 	   can bring the link into view however long the notice is. */
+	.so-header:where(.so-header--sticky:global([data-tall])),
 	.so-header:where(.so-header--sticky:has(.so-header__notice-action:focus-visible)) {
 		position: relative;
 		inset-block-start: 0;
@@ -744,7 +763,7 @@
 	.so-header__notice-inner {
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
 		margin-inline: auto;
-		padding-block: 12px;
+		padding-block: var(--so-space-sm);
 		padding-inline: var(--so-container-gutter);
 	}
 	/* PageSugar's announcement bar: one sentence, then a dot and the link with its arrow, centred on the band and
@@ -773,15 +792,15 @@
 	}
 	/* The link's own inline padding (for its focus ring) makes up the space after the dot. */
 	.so-header__notice-dot {
-		margin-inline: 0.5em calc(0.5em - 12px);
+		margin-inline: 0.5em calc(0.5em - var(--so-space-sm));
 	}
 	/* The link, in the band's ink at the button weight with an arrow that leans forward under the pointer, needs no
 	   resting underline: the underline comes with the hover. It keeps its line's height, and the band's padding
 	   holds a 44 px target. The arrow is joined to the last word, so it never starts a line alone. */
 	.so-header__notice-action {
-		margin-inline-end: -12px;
+		margin-inline-end: calc(-1 * var(--so-space-sm));
 		padding-block: max(0px, calc((44px - 1em) / 2));
-		padding-inline: 12px;
+		padding-inline: var(--so-space-sm);
 		color: inherit;
 		font-weight: var(--so-text-button-weight);
 		text-decoration: none;
@@ -791,7 +810,7 @@
 		display: inline-block;
 		width: 0.875rem;
 		height: 0.875rem;
-		margin-inline-start: 0.25rem;
+		margin-inline-start: var(--so-space-2xs);
 		vertical-align: -0.125em;
 	}
 	.so-header__notice-arrow:where(:dir(rtl)) {
@@ -806,8 +825,8 @@
 		align-items: center;
 		width: fit-content;
 		min-height: 44px;
-		margin-block-end: -12px;
-		margin-inline-start: -12px;
+		margin-block-end: calc(-1 * var(--so-space-sm));
+		margin-inline-start: calc(-1 * var(--so-space-sm));
 		padding-block: 0;
 	}
 	/* The theme's focus colour can match the band (or nearly): the outline takes the band's text colour instead. The
@@ -830,7 +849,7 @@
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
 		min-height: 76px;
 		margin-inline: auto;
-		/* Air above and below a brand that wraps past the row's height; a one-line row is the 72 px it was. */
+		/* Air above and below a brand that wraps past the row's height; a single line keeps the usual row height. */
 		padding-block: var(--so-space-sm);
 		padding-inline: var(--so-container-gutter);
 	}
@@ -840,9 +859,9 @@
 		--so-header-mark: 34px;
 		display: inline-flex;
 		align-items: center;
-		gap: 12px;
-		min-width: 0;
-		/* A whole 44 px target however short the name, inside the 72 px row. */
+		gap: var(--so-space-sm);
+		min-width: 44px;
+		/* A whole 44 px target even for a single initial. */
 		min-height: 44px;
 		overflow-wrap: anywhere;
 		color: inherit;
@@ -857,29 +876,26 @@
 	}
 	.so-header__brand:where(.so-header__brand--small) {
 		--so-header-mark: 26px;
-		gap: 8px;
+		gap: var(--so-space-xs);
 	}
 	.so-header__brand:where(.so-header__brand--large) {
 		--so-header-mark: 46px;
-		gap: 16px;
+		gap: var(--so-space-md);
 	}
 	/* With a logo and the name, one line of the name is padded to the logo's height, so the two centre on each other
 	   and the logo stays level with the first line when a long name wraps. The link's own padding makes up the 44 px
 	   target a small logo leaves. */
 	.so-header__brand:where(.so-header__brand--lockup) {
 		align-items: flex-start;
-		min-height: 0;
 		padding-block: max(0px, calc((44px - var(--so-header-mark)) / 2));
 	}
-	/* On a narrow phone a logo shrinks, letterboxed, to leave the menu and the switch their room: only once the name
-	   beside it has wrapped as far as it can (it gives up its room first), so a logo that fits keeps its size. */
+	/* A short name can still be wide in a display face or at enlarged type. Let it wrap inside the room
+	   left by the logo, search and menu. The measured row still asks for its full width on one line. */
 	.so-header__name {
 		flex-shrink: 1000;
-	}
-	/* A short name never gives way to the menu: it would break inside its one word. */
-	.so-header__name:where(.so-header__name--short) {
-		flex-shrink: 0;
-		white-space: nowrap;
+		min-width: 0;
+		overflow-wrap: anywhere;
+		text-wrap: balance;
 	}
 	:where(.so-header__brand--lockup) > .so-header__name {
 		padding-block: max(0px, calc((var(--so-header-mark) - 1.1em) / 2));
@@ -906,6 +922,47 @@
 	:where(.so-header__brand) :global(.so-header__logo--large) {
 		max-width: 220px;
 		height: 46px;
+	}
+
+	@media (max-width: 767.98px) {
+		.so-header__inner {
+			container: brand-row / inline-size;
+			flex-wrap: wrap;
+			gap: var(--so-space-2xs) var(--so-space-sm);
+		}
+		.so-header__brand {
+			flex: 1 1 0;
+			max-width: max-content;
+		}
+		:where(.so-header__brand--lockup) > .so-header__name {
+			padding-block: 0;
+		}
+		.so-header__brand:where(.so-header__brand--lockup) {
+			flex-wrap: wrap;
+			align-items: center;
+			row-gap: var(--so-space-2xs);
+		}
+		:where(.so-header__brand--lockup) .so-header__name {
+			flex: 1 1 5em;
+		}
+		:where(.so-header__brand--lockup) :global(.so-header__logo) {
+			max-width: min(60%, 160px);
+		}
+		:where(.so-header__inner:has(.so-header__search) .so-header__brand--lockup) :global(.so-header__logo) {
+			max-width: min(30%, var(--so-header-mark));
+		}
+	}
+
+	/* When there is barely room for a few enlarged letters beside the controls, give the name the whole line. */
+	@container brand-row (width < 14rem) {
+		.so-header__brand:where(:has(.so-header__name)) {
+			font-size: var(--so-text-h3-size);
+			flex-basis: 100%;
+			max-width: none;
+		}
+		:where(.so-header__brand) + .so-header__menu {
+			margin-inline-start: auto;
+		}
 	}
 
 	/* The search link: a whole 44 × 44 target on the brand row at every width, quiet like the links until it is
@@ -942,11 +999,11 @@
 	}
 
 	/* The menu button keeps its whole 44 × 44 target beside the brand, however long the name: the brand wraps instead.
-	   Pulled out by its own padding, so the icon ends on the page's edge. */
+	   The bars sit close to the page edge, with room for a focus outline. */
 	.so-header__menu {
 		display: none;
 		flex: none;
-		margin-inline-end: -10px;
+		margin-inline-end: calc(-1 * var(--so-space-xs));
 	}
 	.so-header__toggle {
 		display: flex;
@@ -1030,7 +1087,7 @@
 		line-height: 1.35;
 		text-decoration: none;
 	}
-	/* The current page, or the section holding it, is set in the ink at the button weight (filled: see the end).
+	/* The current page, or the section holding it, takes the button weight and a short rule (below).
 	   Every label reserves its heavier width (an invisible copy at that weight sharing its cell), so marking another
 	   page never moves the links after it. */
 	.so-header__link:where([aria-current='page']),
@@ -1039,6 +1096,7 @@
 		font-weight: var(--so-text-button-weight);
 	}
 	.so-header__label {
+		position: relative;
 		display: grid;
 		justify-items: start;
 		min-width: 0;
@@ -1060,7 +1118,7 @@
 		gap: 0;
 	}
 	:where(.so-header__group) > .so-header__link {
-		padding-inline-end: 4px;
+		padding-inline-end: var(--so-space-2xs);
 	}
 	.so-header__sub-toggle {
 		display: inline-flex;
@@ -1096,7 +1154,7 @@
 		display: flex;
 		flex-direction: column;
 		gap: 2px;
-		min-width: 15rem;
+		min-width: min(15rem, calc(100vw - 2 * var(--so-container-gutter)));
 		max-width: min(20rem, calc(100vw - 2 * var(--so-container-gutter)));
 		max-height: min(70vh, 480px);
 		overflow-y: auto;
@@ -1154,7 +1212,7 @@
 	:where(.so-header__sub) .so-header__link {
 		padding-block: var(--so-space-xs);
 		padding-inline: var(--so-space-sm);
-		border-radius: max(0px, calc(var(--so-radius-md) - var(--so-space-xs)));
+		border-radius: calc(var(--so-radius-md) - var(--so-space-xs));
 		color: inherit;
 		overflow-wrap: anywhere;
 	}
@@ -1195,7 +1253,8 @@
 		.so-header {
 			--so-header-sub-toggle: 44px;
 		}
-		:where(.so-header__item) > .so-header__link {
+		:where(.so-header__item) > .so-header__link,
+		:where(.so-header__sub) .so-header__link {
 			display: flex;
 			align-items: center;
 			min-height: 44px;
@@ -1291,6 +1350,9 @@
 			text-align: start;
 			text-wrap: pretty;
 		}
+		.so-header__notice-last {
+			white-space: normal;
+		}
 		.so-header__notice-dot {
 			display: none;
 		}
@@ -1299,8 +1361,8 @@
 			align-items: center;
 			width: fit-content;
 			min-height: 44px;
-			margin-block-end: -12px;
-			margin-inline-start: -12px;
+			margin-block-end: calc(-1 * var(--so-space-sm));
+			margin-inline-start: calc(-1 * var(--so-space-sm));
 			padding-block: 0;
 		}
 	}
@@ -1328,7 +1390,7 @@
 			align-items: stretch;
 			gap: var(--so-space-lg);
 			max-height: calc(100vh - 100% + var(--so-header-notice, 0px));
-			max-height: calc(100dvh - 100% + var(--so-header-notice, 0px));
+			max-height: max(132px, calc(100dvh - 100% + var(--so-header-notice, 0px)));
 			overflow-y: auto;
 			padding-block: var(--so-space-xs) var(--so-space-lg);
 			padding-inline: max(5px, calc(var(--so-container-gutter) - var(--so-space-sm)));
@@ -1434,7 +1496,7 @@
 		align-items: stretch;
 		gap: var(--so-space-lg);
 		max-height: calc(100vh - 100% + var(--so-header-notice, 0px));
-		max-height: calc(100dvh - 100% + var(--so-header-notice, 0px));
+		max-height: max(132px, calc(100dvh - 100% + var(--so-header-notice, 0px)));
 		overflow-y: auto;
 		padding-block: var(--so-space-xs) var(--so-space-lg);
 		padding-inline: max(5px, calc(var(--so-container-gutter) - var(--so-space-sm)));
@@ -1594,21 +1656,23 @@
 	}
 	:where(.so-header__link[aria-current='page']) > .so-header__label::after {
 		content: '';
-		grid-area: 2 / 1;
-		width: 1.25em;
+		position: absolute;
+		inset-block-start: calc(100% + var(--so-space-2xs));
+		inset-inline-start: 0;
+		width: min(100%, 1.25em);
 		height: 2px;
-		margin-block: 3px -5px;
-		border-radius: 1px;
+		border-radius: var(--so-radius-pill);
 		background: var(--so-surface-ink, var(--so-color-brand));
 	}
 	@media (min-width: 768px) {
 		:where(.so-header:not(.so-header--compact) .so-header__group--current > .so-header__link) > .so-header__label::after {
 			content: '';
-			grid-area: 2 / 1;
-			width: 1.25em;
+			position: absolute;
+			inset-block-start: calc(100% + var(--so-space-2xs));
+			inset-inline-start: 0;
+			width: min(100%, 1.25em);
 			height: 2px;
-			margin-block: 3px -5px;
-			border-radius: 1px;
+			border-radius: var(--so-radius-pill);
 			background: var(--so-surface-ink, var(--so-color-brand));
 		}
 	}

@@ -659,7 +659,7 @@
           "label": "Projects",
           "link": {
             "type": "page",
-            "target": "pg_capture1"
+            "target": "pg_capture12"
           }
         },
         {
@@ -887,6 +887,557 @@
           "minHeight": "3.5rem"
         }
       }
+    }
+  },
+  "brand-only": {
+    "props": { "siteName": "The Mill House" }
+  },
+  "empty": {
+    "props": {
+      "siteName": "",
+      "showSiteName": false,
+      "ctaLabel": "",
+      "ctaLink": { "type": "none", "target": "" },
+      "links": [],
+      "notice": ""
+    }
+  },
+  "not-sticky": {
+    "props": {
+      "sticky": false,
+      "links": [
+        { "id": "l1", "label": "Rooms", "link": { "type": "url", "target": "https://example.com/rooms" } },
+        { "id": "l2", "label": "Visits", "link": { "type": "url", "target": "https://example.com/visits" } },
+        { "id": "l3", "label": "Journal", "link": { "type": "url", "target": "https://example.com/journal" } }
+      ],
+      "notice": "We open the workshop on the first Saturday of each month.",
+      "noticeLabel": "See upcoming dates",
+      "noticeLink": { "type": "url", "target": "https://example.com/visit" }
+    },
+    "after": [
+      {
+        "component": "intro.page",
+        "props": { "eyebrow": "Next section", "heading": "Where we work", "lead": "" },
+        "variants": { "tone": "default" }
+      }
+    ]
+  },
+  "one-item": {
+    "props": { "links": [ { "id": "l1", "label": "About", "link": { "type": "url", "target": "https://example.com/about" } } ] }
+  },
+  "action-only": {
+    "props": {
+      "siteName": "Room by Room",
+      "ctaLabel": "Plan a visit",
+      "ctaLink": { "type": "url", "target": "https://example.com/visits" },
+      "ctaStyle": "secondary"
+    }
+  },
+  "unlinked": {
+    "props": {
+      "links": [
+        { "id": "l1", "label": "Rooms", "link": { "type": "none", "target": "" } },
+        { "id": "l3", "label": "Rooms at home", "link": { "type": "url", "target": "https://example.com/home" }, "sub": true },
+        { "id": "l4", "label": "Workspaces", "link": { "type": "url", "target": "https://example.com/office" }, "sub": true },
+        { "id": "l5", "label": "Contact", "link": { "type": "url", "target": "https://example.com/contact" } }
+      ],
+      "ctaLabel": "Book a visit",
+      "ctaLink": { "type": "none", "target": "" },
+      "notice": "Open by appointment.",
+      "noticeLink": { "type": "none", "target": "" },
+      "noticeLabel": "Make a booking"
+    }
+  },
+  "blank-labels": {
+    "props": {
+      "links": [
+        { "id": "l1", "label": "", "link": { "type": "url", "target": "https://example.com/empty" } },
+        { "id": "l2", "label": "  ", "link": { "type": "url", "target": "https://example.com/--" }, "sub": true },
+        { "id": "l3", "label": "Projects", "link": { "type": "url", "target": "https://example.com/projects" }, "sub": true },
+        { "id": "l4", "label": "Studio", "link": { "type": "url", "target": "https://example.com/studio" } },
+        { "id": "l5", "label": "", "link": { "type": "url", "target": "https://example.com/" }, "sub": true }
+      ],
+      "ctaLabel": "  ",
+      "ctaLink": { "type": "url", "target": "https://example.com/contact" }
+    }
+  },
+  "inverse": {
+    "props": {
+      "surface": "inverse",
+      "links": [
+        { "id": "l1", "label": "Visits", "link": { "type": "url", "target": "https://example.com/visits" } },
+        { "id": "l2", "label": "Our work", "link": { "type": "url", "target": "https://example.com/our-work" } },
+        { "id": "l3", "label": "Rooms at home", "link": { "type": "url", "target": "https://example.com/home" }, "sub": true },
+        { "id": "l4", "label": "Workspaces", "link": { "type": "url", "target": "https://example.com/office" }, "sub": true },
+        { "id": "l5", "label": "Contact", "link": { "type": "url", "target": "https://example.com/contact" } }
+      ],
+      "ctaLabel": "Plan a visit",
+      "ctaLink": { "type": "url", "target": "https://example.com/visits" },
+      "ctaStyle": "secondary"
+    }
+  },
+  "paper": {
+    "props": {
+      "surface": "surface",
+      "links": [
+        { "id": "l1", "label": "Rooms", "link": { "type": "url", "target": "https://example.com/rooms" } },
+        { "id": "l2", "label": "Visits", "link": { "type": "url", "target": "https://example.com/visits" } },
+        { "id": "l3", "label": "Journal", "link": { "type": "url", "target": "https://example.com/journal" } }
+      ],
+      "ctaLabel": "Plan a visit",
+      "ctaLink": { "type": "url", "target": "https://example.com/visits" },
+      "ctaStyle": "secondary"
+    }
+  },
+  "subtle": {
+    "props": {
+      "surface": "subtle",
+      "links": [
+        { "id": "l1", "label": "Rooms", "link": { "type": "url", "target": "https://example.com/rooms" } },
+        { "id": "l2", "label": "Visits", "link": { "type": "url", "target": "https://example.com/visits" } },
+        { "id": "l3", "label": "Journal", "link": { "type": "url", "target": "https://example.com/journal" } }
+      ],
+      "ctaLabel": "Start a conversation",
+      "ctaLink": { "type": "url", "target": "https://example.com/contact" }
+    }
+  },
+  "menu": {
+    "props": {
+      "links": [
+        { "id": "l1", "label": "Visits", "link": { "type": "url", "target": "https://example.com/visits" } },
+        { "id": "l2", "label": "Our work", "link": { "type": "url", "target": "https://example.com/our-work" } },
+        { "id": "l3", "label": "Rooms at home", "link": { "type": "url", "target": "https://example.com/home" }, "sub": true },
+        { "id": "l4", "label": "Workspaces", "link": { "type": "url", "target": "https://example.com/office" }, "sub": true },
+        { "id": "l5", "label": "Contact", "link": { "type": "url", "target": "https://example.com/contact" } }
+      ],
+      "surface": "subtle"
+    },
+    "after": [
+      {
+        "component": "intro.page",
+        "props": { "eyebrow": "Next section", "heading": "Where we work", "lead": "" },
+        "variants": { "tone": "default" }
+      }
+    ]
+  },
+  "last-menu": {
+    "props": {
+      "links": [
+        { "id": "l1", "label": "Rooms", "link": { "type": "url", "target": "https://example.com/rooms" } },
+        { "id": "l2", "label": "Visits", "link": { "type": "url", "target": "https://example.com/visits" } },
+        { "id": "l3", "label": "Journal", "link": { "type": "url", "target": "https://example.com/journal" } },
+        { "id": "l4", "label": "Rooms", "link": { "type": "url", "target": "https://example.com/rooms" } },
+        {
+          "id": "l5",
+          "label": "Dining rooms and kitchens for large families",
+          "link": { "type": "url", "target": "https://example.com/kitchens" },
+          "sub": true
+        },
+        {
+          "id": "l6",
+          "label": "WorkroomDesignAndArchitectureCollective",
+          "link": { "type": "url", "target": "https://example.com/workroomdesignandarchitecturecollective" },
+          "sub": true
+        }
+      ]
+    }
+  },
+  "max-items": {
+    "props": {
+      "links": [
+        { "id": "l1", "label": "Studio", "link": { "type": "url", "target": "https://example.com/studio" } },
+        { "id": "l2", "label": "Overview", "link": { "type": "url", "target": "https://example.com/studio/overview" }, "sub": true },
+        {
+          "id": "l3",
+          "label": "Our approach",
+          "link": { "type": "url", "target": "https://example.com/studio/our-approach" },
+          "sub": true
+        },
+        {
+          "id": "l4",
+          "label": "What to expect",
+          "link": { "type": "url", "target": "https://example.com/studio/what-to-expect" },
+          "sub": true
+        },
+        { "id": "l5", "label": "Homes", "link": { "type": "url", "target": "https://example.com/homes" } },
+        { "id": "l6", "label": "Overview", "link": { "type": "url", "target": "https://example.com/homes/overview" }, "sub": true },
+        {
+          "id": "l7",
+          "label": "Our approach",
+          "link": { "type": "url", "target": "https://example.com/homes/our-approach" },
+          "sub": true
+        },
+        {
+          "id": "l8",
+          "label": "What to expect",
+          "link": { "type": "url", "target": "https://example.com/homes/what-to-expect" },
+          "sub": true
+        },
+        { "id": "l9", "label": "Workplaces", "link": { "type": "url", "target": "https://example.com/workplaces" } },
+        {
+          "id": "l10",
+          "label": "Overview",
+          "link": { "type": "url", "target": "https://example.com/workplaces/overview" },
+          "sub": true
+        },
+        {
+          "id": "l11",
+          "label": "Our approach",
+          "link": { "type": "url", "target": "https://example.com/workplaces/our-approach" },
+          "sub": true
+        },
+        {
+          "id": "l12",
+          "label": "What to expect",
+          "link": { "type": "url", "target": "https://example.com/workplaces/what-to-expect" },
+          "sub": true
+        },
+        { "id": "l13", "label": "Projects", "link": { "type": "url", "target": "https://example.com/projects" } },
+        { "id": "l14", "label": "Overview", "link": { "type": "url", "target": "https://example.com/projects/overview" }, "sub": true },
+        {
+          "id": "l15",
+          "label": "Our approach",
+          "link": { "type": "url", "target": "https://example.com/projects/our-approach" },
+          "sub": true
+        },
+        {
+          "id": "l16",
+          "label": "What to expect",
+          "link": { "type": "url", "target": "https://example.com/projects/what-to-expect" },
+          "sub": true
+        },
+        { "id": "l17", "label": "Materials", "link": { "type": "url", "target": "https://example.com/materials" } },
+        {
+          "id": "l18",
+          "label": "Overview",
+          "link": { "type": "url", "target": "https://example.com/materials/overview" },
+          "sub": true
+        },
+        {
+          "id": "l19",
+          "label": "Our approach",
+          "link": { "type": "url", "target": "https://example.com/materials/our-approach" },
+          "sub": true
+        },
+        {
+          "id": "l20",
+          "label": "What to expect",
+          "link": { "type": "url", "target": "https://example.com/materials/what-to-expect" },
+          "sub": true
+        },
+        { "id": "l21", "label": "Journal", "link": { "type": "url", "target": "https://example.com/journal" } },
+        { "id": "l22", "label": "Overview", "link": { "type": "url", "target": "https://example.com/journal/overview" }, "sub": true },
+        {
+          "id": "l23",
+          "label": "Our approach",
+          "link": { "type": "url", "target": "https://example.com/journal/our-approach" },
+          "sub": true
+        },
+        {
+          "id": "l24",
+          "label": "What to expect",
+          "link": { "type": "url", "target": "https://example.com/journal/what-to-expect" },
+          "sub": true
+        },
+        { "id": "l25", "label": "Trade", "link": { "type": "url", "target": "https://example.com/trade" } },
+        { "id": "l26", "label": "Overview", "link": { "type": "url", "target": "https://example.com/trade/overview" }, "sub": true },
+        {
+          "id": "l27",
+          "label": "Our approach",
+          "link": { "type": "url", "target": "https://example.com/trade/our-approach" },
+          "sub": true
+        },
+        {
+          "id": "l28",
+          "label": "What to expect",
+          "link": { "type": "url", "target": "https://example.com/trade/what-to-expect" },
+          "sub": true
+        },
+        { "id": "l29", "label": "Visit", "link": { "type": "url", "target": "https://example.com/visit" } },
+        { "id": "l30", "label": "Overview", "link": { "type": "url", "target": "https://example.com/visit/overview" }, "sub": true },
+        {
+          "id": "l31",
+          "label": "Our approach",
+          "link": { "type": "url", "target": "https://example.com/visit/our-approach" },
+          "sub": true
+        },
+        {
+          "id": "l32",
+          "label": "What to expect",
+          "link": { "type": "url", "target": "https://example.com/visit/what-to-expect" },
+          "sub": true
+        },
+        { "id": "l33", "label": "About", "link": { "type": "url", "target": "https://example.com/about" } },
+        { "id": "l34", "label": "Overview", "link": { "type": "url", "target": "https://example.com/about/overview" }, "sub": true },
+        {
+          "id": "l35",
+          "label": "Our approach",
+          "link": { "type": "url", "target": "https://example.com/about/our-approach" },
+          "sub": true
+        },
+        {
+          "id": "l36",
+          "label": "What to expect",
+          "link": { "type": "url", "target": "https://example.com/about/what-to-expect" },
+          "sub": true
+        },
+        { "id": "l37", "label": "Contact", "link": { "type": "url", "target": "https://example.com/contact" } },
+        { "id": "l38", "label": "Overview", "link": { "type": "url", "target": "https://example.com/contact/overview" }, "sub": true },
+        {
+          "id": "l39",
+          "label": "Our approach",
+          "link": { "type": "url", "target": "https://example.com/contact/our-approach" },
+          "sub": true
+        },
+        {
+          "id": "l40",
+          "label": "What to expect",
+          "link": { "type": "url", "target": "https://example.com/contact/what-to-expect" },
+          "sub": true
+        }
+      ],
+      "surface": "inverse",
+      "ctaLabel": "Plan a visit",
+      "ctaLink": { "type": "url", "target": "https://example.com/visits" },
+      "ctaStyle": "secondary",
+      "notice": "We open the workshop on the first Saturday of each month.",
+      "noticeLabel": "See upcoming dates",
+      "noticeLink": { "type": "url", "target": "https://example.com/visit" }
+    },
+    "after": [
+      {
+        "component": "intro.page",
+        "props": { "eyebrow": "Next section", "heading": "Where we work", "lead": "" },
+        "variants": { "tone": "default" }
+      }
+    ]
+  },
+  "max-submenu": {
+    "props": {
+      "links": [
+        { "id": "l1", "label": "Work", "link": { "type": "url", "target": "https://example.com/work" } },
+        { "id": "l2", "label": "Study 01", "link": { "type": "url", "target": "https://example.com/room-2" }, "sub": true },
+        { "id": "l3", "label": "Study 02", "link": { "type": "url", "target": "https://example.com/room-3" }, "sub": true },
+        { "id": "l4", "label": "Study 03", "link": { "type": "url", "target": "https://example.com/room-4" }, "sub": true },
+        { "id": "l5", "label": "Study 04", "link": { "type": "url", "target": "https://example.com/room-5" }, "sub": true },
+        { "id": "l6", "label": "Study 05", "link": { "type": "url", "target": "https://example.com/room-6" }, "sub": true },
+        { "id": "l7", "label": "Study 06", "link": { "type": "url", "target": "https://example.com/room-7" }, "sub": true },
+        { "id": "l8", "label": "Study 07", "link": { "type": "url", "target": "https://example.com/room-8" }, "sub": true },
+        { "id": "l9", "label": "Study 08", "link": { "type": "url", "target": "https://example.com/room-9" }, "sub": true },
+        { "id": "l10", "label": "Study 09", "link": { "type": "url", "target": "https://example.com/room-10" }, "sub": true },
+        { "id": "l11", "label": "Study 10", "link": { "type": "url", "target": "https://example.com/room-11" }, "sub": true },
+        { "id": "l12", "label": "Study 11", "link": { "type": "url", "target": "https://example.com/room-12" }, "sub": true },
+        { "id": "l13", "label": "Study 12", "link": { "type": "url", "target": "https://example.com/room-13" }, "sub": true },
+        { "id": "l14", "label": "Study 13", "link": { "type": "url", "target": "https://example.com/room-14" }, "sub": true },
+        { "id": "l15", "label": "Study 14", "link": { "type": "url", "target": "https://example.com/room-15" }, "sub": true },
+        { "id": "l16", "label": "Study 15", "link": { "type": "url", "target": "https://example.com/room-16" }, "sub": true },
+        { "id": "l17", "label": "Study 16", "link": { "type": "url", "target": "https://example.com/room-17" }, "sub": true },
+        { "id": "l18", "label": "Study 17", "link": { "type": "url", "target": "https://example.com/room-18" }, "sub": true },
+        { "id": "l19", "label": "Study 18", "link": { "type": "url", "target": "https://example.com/room-19" }, "sub": true },
+        { "id": "l20", "label": "Study 19", "link": { "type": "url", "target": "https://example.com/room-20" }, "sub": true },
+        { "id": "l21", "label": "Study 20", "link": { "type": "url", "target": "https://example.com/room-21" }, "sub": true },
+        { "id": "l22", "label": "Study 21", "link": { "type": "url", "target": "https://example.com/room-22" }, "sub": true },
+        { "id": "l23", "label": "Study 22", "link": { "type": "url", "target": "https://example.com/room-23" }, "sub": true },
+        { "id": "l24", "label": "Study 23", "link": { "type": "url", "target": "https://example.com/room-24" }, "sub": true },
+        { "id": "l25", "label": "Study 24", "link": { "type": "url", "target": "https://example.com/room-25" }, "sub": true },
+        { "id": "l26", "label": "Study 25", "link": { "type": "url", "target": "https://example.com/room-26" }, "sub": true },
+        { "id": "l27", "label": "Study 26", "link": { "type": "url", "target": "https://example.com/room-27" }, "sub": true },
+        { "id": "l28", "label": "Study 27", "link": { "type": "url", "target": "https://example.com/room-28" }, "sub": true },
+        { "id": "l29", "label": "Study 28", "link": { "type": "url", "target": "https://example.com/room-29" }, "sub": true },
+        { "id": "l30", "label": "Study 29", "link": { "type": "url", "target": "https://example.com/room-30" }, "sub": true },
+        { "id": "l31", "label": "Study 30", "link": { "type": "url", "target": "https://example.com/room-31" }, "sub": true },
+        { "id": "l32", "label": "Study 31", "link": { "type": "url", "target": "https://example.com/room-32" }, "sub": true },
+        { "id": "l33", "label": "Study 32", "link": { "type": "url", "target": "https://example.com/room-33" }, "sub": true },
+        { "id": "l34", "label": "Study 33", "link": { "type": "url", "target": "https://example.com/room-34" }, "sub": true },
+        { "id": "l35", "label": "Study 34", "link": { "type": "url", "target": "https://example.com/room-35" }, "sub": true },
+        { "id": "l36", "label": "Study 35", "link": { "type": "url", "target": "https://example.com/room-36" }, "sub": true },
+        { "id": "l37", "label": "Study 36", "link": { "type": "url", "target": "https://example.com/room-37" }, "sub": true },
+        { "id": "l38", "label": "Study 37", "link": { "type": "url", "target": "https://example.com/room-38" }, "sub": true },
+        { "id": "l39", "label": "Study 38", "link": { "type": "url", "target": "https://example.com/room-39" }, "sub": true },
+        { "id": "l40", "label": "Study 39", "link": { "type": "url", "target": "https://example.com/room-40" }, "sub": true }
+      ],
+      "ctaLabel": "Plan a visit",
+      "ctaLink": { "type": "url", "target": "https://example.com/visits" },
+      "ctaStyle": "secondary"
+    }
+  },
+  "search": {
+    "props": {
+      "showSearch": true,
+      "links": [
+        { "id": "l1", "label": "Rooms", "link": { "type": "url", "target": "https://example.com/rooms" } },
+        { "id": "l2", "label": "Visits", "link": { "type": "url", "target": "https://example.com/visits" } },
+        { "id": "l3", "label": "Journal", "link": { "type": "url", "target": "https://example.com/journal" } }
+      ]
+    },
+    "after": [ { "component": "site.search", "props": { "heading": "Search the studio", "headingLevel": "h1" } } ]
+  },
+  "search-only": {
+    "props": { "showSearch": true, "siteName": "Millbrook" }
+  },
+  "search-notice": {
+    "props": {
+      "siteName": "Open Studios",
+      "showSearch": true,
+      "surface": "inverse",
+      "links": [
+        { "id": "l1", "label": "Visits", "link": { "type": "url", "target": "https://example.com/visits" } },
+        { "id": "l2", "label": "Our work", "link": { "type": "url", "target": "https://example.com/our-work" } },
+        { "id": "l3", "label": "Rooms at home", "link": { "type": "url", "target": "https://example.com/home" }, "sub": true },
+        { "id": "l4", "label": "Workspaces", "link": { "type": "url", "target": "https://example.com/office" }, "sub": true },
+        { "id": "l5", "label": "Contact", "link": { "type": "url", "target": "https://example.com/contact" } }
+      ],
+      "notice": "We open the workshop on the first Saturday of each month.",
+      "noticeLabel": "See upcoming dates",
+      "noticeLink": { "type": "url", "target": "https://example.com/visit" },
+      "ctaLabel": "Plan a visit",
+      "ctaLink": { "type": "url", "target": "https://example.com/visits" },
+      "ctaStyle": "secondary"
+    }
+  },
+  "unbroken": {
+    "props": {
+      "siteName": "WorkroomDesignAndArchitectureCollective",
+      "notice": "The room list for our next open day is ready.",
+      "noticeLabel": "RequestTheCompleteRoomAndMaterialsSchedule",
+      "noticeLink": { "type": "url", "target": "https://example.com/contact" },
+      "ctaLabel": "TalkToTheWorkshopAboutAnAppointment",
+      "ctaLink": { "type": "url", "target": "https://example.com/contact" },
+      "links": [
+        {
+          "id": "l1",
+          "label": "WorkroomDesignAndArchitectureCollective",
+          "link": { "type": "url", "target": "https://example.com/workroomdesignandarchitecturecollective" }
+        }
+      ]
+    }
+  },
+  "wide-letters": {
+    "props": {
+      "siteName": "MILLWORK HOUSE",
+      "showSearch": true,
+      "links": [
+        { "id": "l1", "label": "Rooms", "link": { "type": "url", "target": "https://example.com/rooms" } },
+        { "id": "l2", "label": "Visits", "link": { "type": "url", "target": "https://example.com/visits" } },
+        { "id": "l3", "label": "Journal", "link": { "type": "url", "target": "https://example.com/journal" } }
+      ],
+      "ctaLabel": "Plan a visit",
+      "ctaLink": { "type": "url", "target": "https://example.com/visits" },
+      "ctaStyle": "secondary"
+    }
+  },
+  "logo-only": {
+    "props": {
+      "siteName": "Mill House",
+      "logo": { "assetId": "@media:studio", "alt": "Mill House" },
+      "showSiteName": false,
+      "logoSize": "large",
+      "links": [
+        { "id": "l1", "label": "Rooms", "link": { "type": "url", "target": "https://example.com/rooms" } },
+        { "id": "l2", "label": "Visits", "link": { "type": "url", "target": "https://example.com/visits" } },
+        { "id": "l3", "label": "Journal", "link": { "type": "url", "target": "https://example.com/journal" } }
+      ]
+    }
+  },
+  "small-logo": {
+    "props": {
+      "siteName": "Mill House",
+      "logo": { "assetId": "@media:person-2", "alt": "" },
+      "logoSize": "small",
+      "showSearch": true,
+      "links": [
+        { "id": "l1", "label": "Rooms", "link": { "type": "url", "target": "https://example.com/rooms" } },
+        { "id": "l2", "label": "Visits", "link": { "type": "url", "target": "https://example.com/visits" } },
+        { "id": "l3", "label": "Journal", "link": { "type": "url", "target": "https://example.com/journal" } }
+      ]
+    }
+  },
+  "large-logo": {
+    "props": {
+      "siteName": "Open Workrooms",
+      "logo": { "assetId": "@media:studio", "alt": "" },
+      "logoSize": "large",
+      "showSearch": true,
+      "links": [
+        { "id": "l1", "label": "Rooms", "link": { "type": "url", "target": "https://example.com/rooms" } },
+        { "id": "l2", "label": "Visits", "link": { "type": "url", "target": "https://example.com/visits" } },
+        { "id": "l3", "label": "Journal", "link": { "type": "url", "target": "https://example.com/journal" } }
+      ],
+      "ctaLabel": "Plan a visit",
+      "ctaLink": { "type": "url", "target": "https://example.com/visits" },
+      "ctaStyle": "secondary"
+    }
+  },
+  "logo-fallback": {
+    "props": {
+      "siteName": "Mill House",
+      "logo": { "assetId": null, "alt": "" },
+      "showSiteName": false,
+      "links": [
+        { "id": "l1", "label": "Rooms", "link": { "type": "url", "target": "https://example.com/rooms" } },
+        { "id": "l2", "label": "Visits", "link": { "type": "url", "target": "https://example.com/visits" } },
+        { "id": "l3", "label": "Journal", "link": { "type": "url", "target": "https://example.com/journal" } }
+      ]
+    }
+  },
+  "notice-only": {
+    "props": { "notice": "Book by Friday for a Saturday visit.", "noticeEndDate": "2030-11-08", "surface": "inverse" }
+  },
+  "rtl-menu": {
+    "lang": "ar",
+    "props": {
+      "siteName": "غرف ومنازل",
+      "surface": "inverse",
+      "showSearch": true,
+      "links": [
+        { "id": "l1", "label": "المشاريع", "link": { "type": "url", "target": "https://example.com/المشاريع" } },
+        {
+          "id": "l2",
+          "label": "المطبخ والغرف العائلية",
+          "link": { "type": "url", "target": "https://example.com/kitchens" },
+          "sub": true
+        },
+        { "id": "l3", "label": "غرف الدراسة والعمل", "link": { "type": "url", "target": "https://example.com/work" }, "sub": true },
+        { "id": "l4", "label": "عن الاستوديو", "link": { "type": "url", "target": "https://example.com/عن-الاستوديو" } }
+      ],
+      "ctaLabel": "احجز زيارة",
+      "ctaLink": { "type": "url", "target": "https://example.com/contact" },
+      "ctaStyle": "secondary"
+    }
+  },
+  "cjk-search": {
+    "lang": "ja",
+    "props": {
+      "siteName": "暮らしと仕事の設計室",
+      "showSearch": true,
+      "links": [
+        { "id": "l1", "label": "事例紹介", "link": { "type": "url", "target": "https://example.com/事例紹介" } },
+        { "id": "l2", "label": "私たちについて", "link": { "type": "url", "target": "https://example.com/私たちについて" } },
+        { "id": "l3", "label": "ご相談", "link": { "type": "url", "target": "https://example.com/ご相談" } }
+      ]
+    }
+  },
+  "current-page": {
+    "props": {
+      "links": [
+        { "id": "l1", "label": "Work", "link": { "type": "url", "target": "https://example.com/work" } },
+        { "id": "l2", "label": "The studio", "link": { "type": "page", "target": "pg_capture42" } },
+        { "id": "l3", "label": "Visits", "link": { "type": "url", "target": "https://example.com/visits" } }
+      ],
+      "surface": "inverse",
+      "ctaLabel": "Plan a visit",
+      "ctaLink": { "type": "url", "target": "https://example.com/visits" },
+      "ctaStyle": "secondary"
+    }
+  },
+  "current-submenu": {
+    "props": {
+      "links": [
+        { "id": "l1", "label": "Studio", "link": { "type": "url", "target": "https://example.com/studio" } },
+        { "id": "l2", "label": "Rooms", "link": { "type": "page", "target": "pg_capture43" }, "sub": true },
+        { "id": "l3", "label": "Visits", "link": { "type": "url", "target": "https://example.com/visits" }, "sub": true },
+        { "id": "l4", "label": "Journal", "link": { "type": "url", "target": "https://example.com/journal" } }
+      ]
     }
   }
 }
