@@ -2,7 +2,7 @@
 	"componentId": "block.map",
 	"contractVersion": 1,
 	"name": "Compact map",
-	"description": "One place on an OpenStreetMap or Google Maps map with its address, a Get directions link and an optional caption, sized to its column. The map loads from the provider only when a visitor presses Show map. Use beside contact details or opening hours.",
+	"description": "A compact location map with room for a caption. Show the address and directions before a visitor chooses to load OpenStreetMap or Google Maps.",
 	"category": "media",
 	"tags": [
 		"map",
@@ -50,14 +50,14 @@
 			"label": "Latitude",
 			"default": "",
 			"maxLength": 24,
-			"description": "How far north or south the place is, such as 51.4545. OpenStreetMap needs it: on openstreetmap.org, right-click the place and choose Show address, or copy it from Google Maps."
+			"description": "How far north or south, for example 51.4545. OpenStreetMap needs both coordinates. Google Maps also accepts an address alone."
 		},
 		"longitude": {
 			"type": "string",
 			"label": "Longitude",
 			"default": "",
 			"maxLength": 24,
-			"description": "How far east or west the place is, such as -2.5879. OpenStreetMap needs it with the latitude."
+			"description": "How far east or west, for example -2.5879. Enter both coordinates together, using a minus sign for south or west."
 		},
 		"title": {
 			"type": "string",
@@ -103,6 +103,7 @@
 			"label": "Caption",
 			"styleControls": [
 				"textStyle",
+				"color",
 				"maxWidth"
 			]
 		}

@@ -1,0 +1,59 @@
+{
+	"sound-study": {
+		"props": {
+			"title": "Effects library · Dinosaur roar",
+			"artist": "MDN audio sample",
+			"audio": { "url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3" },
+			"transcript": "[A low roar. It rises in pitch, then trails away.]"
+		},
+		"variants": { "tone": "default" }
+	},
+	"open-transcript": {
+		"props": {
+			"title": "One sound, three cuts",
+			"artist": "Sound notes",
+			"audio": { "url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3" },
+			"transcriptLabel": "Read the sound notes",
+			"transcript": "[A low roar grows louder, then fades.]",
+			"openTranscript": true,
+			"showDownload": true,
+			"downloadLabel": "Download the effects track"
+		},
+		"variants": { "tone": "card" }
+	},
+	"transcript-only": {
+		"props": {
+			"title": "How the book took shape",
+			"artist": "Printing room transcripts",
+			"transcript": "We were looking for a sheet that would let the ink sink in just a little. The first test left a faint mark on the page behind it.",
+			"openTranscript": true
+		},
+		"variants": { "tone": "inverse" }
+	},
+	"no-titles": {
+		"props": { "title": "", "artist": "", "audio": { "url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3" } },
+		"variants": { "tone": "default" }
+	},
+	"empty": { "props": { "title": "", "artist": "", "audio": { "url": "" }, "showDownload": true }, "variants": { "tone": "inverse" } },
+	"unbroken": {
+		"props": {
+			"title": "SoundLibrary_FieldRecording_FoldedSheetsOfPaperOnThePressAndTheSoundOfTheMachine",
+			"artist": "Sound design and field recordings for the autumn programme",
+			"audio": { "url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3" },
+			"transcript": "[Paper rustles.]",
+			"transcriptLabel": "TranscriptForTheAutumnProgrammeAndAccompanyingScenes"
+		},
+		"variants": { "tone": "card" }
+	},
+	"arabic": {
+		"lang": "ar",
+		"props": {
+			"title": "دراسة في تصميم الصوت",
+			"audio": { "url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3" },
+			"artist": "استوديو الصوت",
+			"transcriptLabel": "قراءة النص",
+			"transcript": "[يزداد الصوت ثم يتلاشى تدريجياً.]"
+		},
+		"variants": { "tone": "inverse" }
+	}
+}

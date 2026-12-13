@@ -1,0 +1,61 @@
+{
+	"with-credit": {
+		"props": {
+			"title": "A study in movement",
+			"url": { "url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ" },
+			"poster": { "assetId": "@media:fc-tidewater-still", "alt": "Dark water below the harbour wall" },
+			"caption": "Sample film · 16:9 · stereo",
+			"transcriptLabel": "Read the film transcript",
+			"transcript": "[Opening music] Replace this sample text with a transcript of your film."
+		},
+		"variants": { "tone": "default" }
+	},
+	"vimeo": {
+		"props": {
+			"title": "Light on the water",
+			"url": { "url": "https://vimeo.com/76979871" },
+			"caption": "A short study of the minutes before the sun reaches the quay."
+		},
+		"variants": { "tone": "card" }
+	},
+	"text-first": {
+		"props": {
+			"title": "Drift",
+			"url": { "url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ" },
+			"openTranscript": true,
+			"transcript": "[Music fades in] Replace this description with the first shot, dialogue and any sound the audience needs to follow the scene.",
+			"transcriptLabel": "Transcript and scene notes"
+		},
+		"variants": { "tone": "inverse" }
+	},
+	"loop": {
+		"props": {
+			"title": "A silent loop of a book turning on its spine",
+			"poster": { "assetId": "@media:fc-tidewater-still", "alt": "Dark water below the harbour wall" },
+			"url": { "url": "https://example.com/edition.webm" },
+			"playback": "loop"
+		},
+		"variants": { "tone": "default" }
+	},
+	"file": {
+		"props": { "title": "", "url": { "url": "https://example.com/short.mp4" }, "playback": "controls", "caption": "A file with playback controls." },
+		"variants": { "tone": "card" }
+	},
+	"transcript-only": {
+		"props": { "title": "", "transcript": "The projectionist turns on a work light. A second voice asks for the next reel.", "openTranscript": true },
+		"variants": { "tone": "card" }
+	},
+	"empty": { "props": { "title": "", "url": { "url": "" }, "caption": "" }, "variants": { "tone": "inverse" } },
+	"arabic": {
+		"lang": "ar",
+		"props": {
+			"url": { "url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ" },
+			"title": "كيف صنعنا الهوية البصرية للمعرض من الخطوة الأولى حتى الافتتاح",
+			"caption": "فيلم قصير عن تصميم الهوية",
+			"poster": { "assetId": "@media:fc-tidewater-still", "alt": "Dark water below the harbour wall" },
+			"transcript": "يفتح المصمم دفتر الرسم ويضعه على الطاولة.",
+			"transcriptLabel": "النص الكامل"
+		},
+		"variants": { "tone": "inverse" }
+	}
+}

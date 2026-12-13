@@ -10,6 +10,7 @@
 	 */
 	import { resolve } from '$app/paths';
 	import { has } from '../runtime/util.js';
+	import { visitorText } from '../runtime/visitor-text.js';
 	import SoIcon from '../runtime/Icon.svelte';
 	import SoLink from '../runtime/Link.svelte';
 	import SoRichText from '../runtime/RichText.svelte';
@@ -20,6 +21,7 @@
 		audio = null,
 		transcript = [],
 		transcriptLabel = 'Transcript',
+		openTranscript = false,
 		showDownload = false,
 		downloadLabel = 'Download',
 		variant_tone = 'default',
@@ -31,13 +33,15 @@
 		class: className = ''
 	} = $props();
 
+	const text = visitorText();
 	const raw = $derived(typeof audio?.src === 'string' ? audio.src : '');
 	const src = $derived(/^\/(?!\/)/.test(raw) ? resolve(raw) : /^https:\/\//i.test(raw) ? raw : '');
 	// Only a library recording has a file name to save it under; the link downloads it rather than opening it.
 	const download = $derived(showDownload && src && /^\/(?!\/)/.test(raw) && has(audio?.download) ? { href: raw, download: audio.download } : null);
+	const empty = $derived(!src && !has(title) && !has(artist) && !has(transcript));
 </script>
 
-<figure class={['so-audio-block', `so-audio-block--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<figure class={['so-audio-block', `so-audio-block--tone-${variant_tone}`, empty && 'so-audio-block--empty', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	{#if has(title) || has(artist)}
 		<figcaption class="so-audio-block__caption">
 			{#if has(title)}<p data-so-text={so_text?.('title')} class={['so-audio-block__title', so_o?.title]}>{title}</p>{/if}
@@ -45,12 +49,12 @@
 		</figcaption>
 	{/if}
 	{#if src}
-		<audio class={['so-audio-block__player', so_o?.player]} controls preload="metadata" {src} aria-label={has(title) ? title : undefined}></audio>
+		<audio class={['so-audio-block__player', so_o?.player]} controls preload="metadata" {src} aria-label={has(title) ? title : has(artist) ? artist : text().audioLabel}></audio>
 	{/if}
 	{#if has(transcript) || download}
 		<div class="so-audio-block__extras">
 			{#if has(transcript)}
-				<details class="so-audio-block__transcript">
+				<details class="so-audio-block__transcript" open={openTranscript}>
 					<summary class={['so-audio-block__summary', so_o?.transcriptLabel]}><SoIcon name="plus" class="so-audio-block__toggle-icon" /><span data-so-text={so_text?.('transcriptLabel')}>{has(transcriptLabel) ? transcriptLabel : 'Transcript'}</span></summary>
 					<SoRichText data-so-text={so_text?.('transcript')} value={transcript} class={['so-audio-block__transcript-text', so_o?.transcript]} />
 				</details>
@@ -130,7 +134,9 @@
 	}
 	/* The theme hides the browser's own marker: a plus turns to a cross when the transcript is open. */
 	.so-audio-block__summary {
-		display: inline-flex;
+		display: flex;
+		max-inline-size: 100%;
+		overflow-wrap: anywhere;
 		align-items: center;
 		gap: var(--so-space-xs);
 		min-height: 44px;
@@ -153,6 +159,11 @@
 	:where(.so-audio-block__extras) :global(.so-audio-block__download) {
 		display: inline-flex;
 		align-items: center;
+		max-inline-size: 100%;
+		overflow-wrap: anywhere;
 		min-height: 44px;
+	}
+	:global(:where(html:not([data-so-editing]))) .so-audio-block--empty {
+		display: none !important;
 	}
 </style>

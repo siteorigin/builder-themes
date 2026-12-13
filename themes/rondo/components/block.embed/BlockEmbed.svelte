@@ -69,7 +69,80 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: inherit;
-		opacity: 0.8;
+		overflow-wrap: anywhere;
+	}
+	/* The square frame reserves room for the provider's name as well as the work. */
+	.so-embed-block :global(div:where(.so-embed__frame)) {
+		border: var(--so-space-rule, 2px) solid currentColor;
+		border-radius: 0;
+	}
+	/* A fixed height applies to the loaded frame. Before activation, allow enough height for
+	   the button, even when a 100px player has a long title or the text is enlarged. */
+	.so-embed-block :global(div:where(.so-embed__frame:has(.so-embed__show))) {
+		container-type: inline-size;
+		min-height: min-content;
+	}
+	.so-embed-block :global(div:where(.so-embed__show--waiting)) {
+		position: static;
+		height: auto;
+		text-align: start;
+	}
+	.so-embed-block :global(button:where(.so-embed__show)) {
+		align-items: start;
+		justify-content: end;
+		gap: var(--so-space-xs);
+		padding: var(--so-space-md);
+		text-align: start;
+	}
+	.so-embed-block :global(button:where(.so-embed__show:focus-visible)) {
+		outline: 3px solid currentColor;
+		outline-offset: -6px;
+	}
+	.so-embed-block :global(svg:where(.so-embed__icon)) {
+		width: 3rem;
+		height: 3rem;
+		padding: var(--so-space-sm);
+		border-radius: 0;
+		background: var(--so-color-brand);
+		color: var(--so-color-on-brand);
+	}
+	.so-embed-block :global(span:where(.so-embed__label, .so-embed__note)) {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		max-inline-size: 100%;
+		opacity: 1;
+	}
+	.so-embed-block :global(span:where(.so-embed__title)) {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+		max-inline-size: 100%;
+		overflow-wrap: anywhere;
+		text-wrap: balance;
+	}
+	.so-embed-block :global(p:where(.so-embed__links)) {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+	}
+	.so-embed-block :global(a:where(.so-embed__open)) {
+		max-inline-size: 100%;
+		overflow-wrap: anywhere;
+	}
+	@media (hover: hover) {
+		.so-embed-block :global(button:where(.so-embed__show:hover) svg:where(.so-embed__icon)) {
+			background: var(--so-color-brand-strong);
+		}
 	}
 	/* Nothing to show: nothing at all outside Edit, where the box and its note stay for the author. Important, since a
 	   placement's own layout would otherwise bring the box back. */

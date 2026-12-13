@@ -6,9 +6,12 @@
 	 *
 	 * The player (../runtime/VideoPlayer.svelte) shows a hosted video's Play button, naming the video and its host over
 	 * the poster, and loads the host's player only when a visitor presses it; a video file plays in the browser's own
-	 * player, with controls or as a muted loop (playback). An empty or unsupported video shows no player.
+	 * player, with controls or as a muted loop. A transcript can stand alone if the film is unavailable.
 	 */
 	import { has } from '../runtime/util.js';
+	import { parseVideoUrl } from '../runtime/video.js';
+	import SoIcon from '../runtime/Icon.svelte';
+	import SoRichText from '../runtime/RichText.svelte';
 	import VideoPlayer from '../runtime/VideoPlayer.svelte';
 
 	let {
@@ -20,6 +23,11 @@
 		url = '',
 		poster = null,
 		playback = 'controls',
+		caption = '',
+		showStep = true,
+		transcript = [],
+		transcriptLabel = 'Transcript',
+		openTranscript = false,
 		variant_tone = 'default',
 		so_text,
 		so_o = undefined,
@@ -30,9 +38,10 @@
 	} = $props();
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	const empty = $derived(!hasIntro && !parseVideoUrl(url) && !has(transcript));
 </script>
 
-<section class={['video', 'so-section', `video--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['video', 'so-section', `video--tone-${variant_tone}`, empty && 'video--empty', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['video__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['video__intro', so_o?.intro]}>
@@ -50,10 +59,20 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['video__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<div class="video__stage">
-			<div class="video__stage">
-			<VideoPlayer {url} {title} {poster} {playback} class={so_o?.player} />
-		</div>
+		<div class="video__reel">
+			<div class={['video__stage', showStep && 'video__stage--stepped']}>
+				<VideoPlayer {url} title={has(title) ? title : heading} {poster} {playback} class={so_o?.player} />
+			</div>
+			{#if has(caption) && parseVideoUrl(url)}<p class={['video__caption', so_o?.caption]} data-so-text={so_text?.('caption')}>{caption}</p>{/if}
+			{#if has(transcript)}
+				<details class="video__transcript" open={openTranscript}>
+					<summary class={['video__summary', so_o?.transcriptLabel]}>
+						<SoIcon name="plus" class="video__toggle-icon" />
+						<span data-so-text={so_text?.('transcriptLabel')}>{has(transcriptLabel) ? transcriptLabel : 'Transcript'}</span>
+					</summary>
+					<SoRichText data-so-text={so_text?.('transcript')} value={transcript} class={['video__transcript-text', so_o?.transcript]} />
+				</details>
+			{/if}
 		</div>
 	</div>
 </section>
@@ -62,6 +81,7 @@
 	.video {
 		min-width: 0;
 		max-width: 100%;
+		overflow-x: clip;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-background);
@@ -115,7 +135,7 @@
 		letter-spacing: var(--so-text-h1-tracking);
 		text-transform: var(--so-text-h1-transform, none);
 		text-wrap: balance;
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 	}
 	.video__lead {
 		max-width: 34rem;
@@ -149,47 +169,59 @@
 		}
 	}
 
-	/* The player stands on a solid field it steps off, like a print laid on a coloured board. */
+	.video__reel {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		min-width: 0;
+		gap: var(--so-space-sm);
+	}
+	:global(:where(html:not([data-so-editing]))) .video__reel:where(:not(:has(:global(.so-video), .video__transcript, .video__caption))) {
+		display: none;
+	}
 	.video__stage {
 		position: relative;
 		min-width: 0;
 		isolation: isolate;
 	}
-	.video__stage::before {
+	.video__stage:where(:empty) {
+		display: none;
+	}
+	/* One field, behind the film only. Its lower step clears the credit and transcript. */
+	.video__stage--stepped {
+		padding-block-end: min(5vw, var(--so-space-lg));
+	}
+	.video__stage--stepped::before {
 		content: '';
 		position: absolute;
-		inset-block: var(--so-space-lg) calc(var(--so-space-lg) * -1);
-		inset-inline: calc(var(--so-space-lg) * -1) var(--so-space-lg);
+		inset-block: var(--so-space-lg) 0;
+		inset-inline: -100vi var(--so-space-lg);
 		z-index: -1;
 		background: var(--so-color-brand);
+		pointer-events: none;
 	}
-	:where(.video--tone-inverse) .video__stage::before {
+	:where(.video--tone-inverse) .video__stage--stepped::before {
 		background: var(--so-color-accent);
 	}
-
-	/* The runtime's play control, drawn square and set at the foot of the poster: a lime square, the label in the marker
-	   face and the video's title in display type. These rules outweigh the runtime's own scoped ones. */
-	/* design-lint-allow selector-weight: the runtime's player styles itself with a scoped class; Rondo draws its play control over them */
-	.video__stage :global(.so-video__play) {
-		align-items: start;
-		justify-content: end;
+	.video__caption {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: inherit;
+		overflow-wrap: anywhere;
+	}
+	.video__transcript {
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
+		min-inline-size: 0;
+	}
+	.video__summary {
+		display: flex;
+		align-items: center;
+		min-block-size: 44px;
 		gap: var(--so-space-xs);
-		padding: var(--so-space-lg);
-		text-align: start;
-	}
-	/* design-lint-allow selector-weight: outweighs the runtime's circle */
-	.video__stage :global(.so-video__icon) {
-		width: 5rem;
-		height: 5rem;
-		margin-block-end: var(--so-space-xs);
-		padding: var(--so-space-sm);
-		border-radius: 0;
-		background: var(--so-color-accent);
-		color: var(--so-color-inverse);
-	}
-	/* design-lint-allow selector-weight: outweighs the runtime's label */
-	.video__stage :global(.so-video__label),
-	.video__stage :global(.so-video__note) {
+		overflow-wrap: anywhere;
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -197,24 +229,68 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
 	}
-	/* design-lint-allow selector-weight: outweighs the runtime's title */
-	.video__stage :global(.so-video__title) {
-		max-width: 20ch;
+	:where(.video__summary) :global(.video__toggle-icon) {
+		flex: none;
+		inline-size: 1em;
+		block-size: 1em;
+	}
+	:where(.video__transcript) :global(.video__transcript-text) {
+		max-width: var(--so-container-reading);
+		padding-block-start: var(--so-space-xs);
+		overflow-wrap: anywhere;
+	}
+	/* The same square play mark on a hosted film and its no-script link. Keeping the poster
+	   a little darker also holds the host name legible over a white frame on hover. */
+	.video__stage :global(img:where(.so-video__poster)) {
+		opacity: 0.76;
+	}
+	.video__stage :global(button:where(.so-video__play)),
+	.video__stage :global(a:where(.so-video__play)) {
+		align-items: start;
+		justify-content: end;
+		gap: var(--so-space-xs);
+		padding: var(--so-space-lg);
+		text-align: start;
+	}
+	.video__stage :global(svg:where(.so-video__icon)) {
+		width: 5rem;
+		height: 5rem;
+		padding: var(--so-space-sm);
+		margin-block-end: var(--so-space-xs);
+		border-radius: 0;
+		background: var(--so-color-accent);
+		color: var(--so-color-inverse);
+	}
+	.video__stage :global(span:where(.so-video__label, .so-video__note)) {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		opacity: 1;
+	}
+	.video__stage :global(span:where(.so-video__title)) {
+		max-width: min(100%, 24ch);
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
 		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+		overflow-wrap: anywhere;
 		text-wrap: balance;
 	}
-	/* design-lint-allow selector-weight: outweighs the runtime's round pause button */
-	.video__stage :global(.so-video__toggle) {
+	.video__stage :global(button:where(.so-video__toggle)) {
 		border-radius: 0;
+		min-inline-size: 44px;
+		min-block-size: 44px;
 	}
 	@media (hover: hover) {
-		/* design-lint-allow selector-weight: outweighs the runtime's hover */
+		/* design-lint-allow selector-weight: the player sets the hovered icon background on two scoped classes */
 		.video__stage :global(.so-video__play:hover .so-video__icon) {
-			background: var(--so-color-surface);
+			background: var(--so-color-on-inverse);
+			color: var(--so-color-inverse);
 		}
 	}
 
@@ -227,11 +303,14 @@
 		.video__intro {
 			grid-column: 1 / -1;
 		}
-		.video__stage {
-			grid-column: 2 / -1;
+		.video__reel {
+			grid-column: min(2, var(--so-grid-columns)) / -1;
 		}
-		.video__stage:where(:only-child) {
+		.video__reel:where(:only-child) {
 			grid-column: 1 / -1;
 		}
+	}
+	:global(:where(html:not([data-so-editing]))) .video--empty {
+		display: none !important;
 	}
 </style>

@@ -2,7 +2,7 @@
 	"componentId": "media.audio",
 	"contractVersion": 1,
 	"name": "Audio player",
-	"description": "One recording in the browser’s own audio player under an optional heading, with its title, an artist or subtitle, an optional transcript visitors can open and an optional download link. Choose an MP3, M4A, Ogg, Opus or WAV recording from Assets, or paste the address of one. Use for a podcast episode, a song preview, a sermon or a pronunciation sample.",
+	"description": "A recording beside an introduction with the title and credit under a rule. Include a transcript or offer a file from Assets to download.",
 	"category": "media",
 	"tags": [
 		"audio",
@@ -99,13 +99,15 @@
 			"label": "Transcript",
 			"default": [],
 			"codeForm": "blocks",
-			"description": "What is said in the recording, for visitors who can’t listen or would rather read. It opens under the player."
+			"description": "What is said in the recording, for visitors who can’t listen or would rather read. It opens under the player.",
+			"group": "Transcript"
 		},
 		"transcriptLabel": {
 			"type": "string",
 			"label": "Transcript button",
 			"default": "Transcript",
-			"maxLength": 60
+			"maxLength": 60,
+			"group": "Transcript"
 		},
 		"showDownload": {
 			"type": "boolean",
@@ -117,7 +119,23 @@
 			"type": "string",
 			"label": "Download link",
 			"default": "Download",
-			"maxLength": 60
+			"maxLength": 60,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showDownload",
+						"equals": true
+					}
+				}
+			]
+		},
+		"openTranscript": {
+			"type": "boolean",
+			"label": "Open transcript on load",
+			"default": false,
+			"group": "Transcript",
+			"description": "Let visitors read along from the start. They can still collapse the transcript."
 		}
 	},
 	"copyFields": [

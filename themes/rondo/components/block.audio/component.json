@@ -2,7 +2,7 @@
 	"componentId": "block.audio",
 	"contractVersion": 1,
 	"name": "Compact audio",
-	"description": "One recording in the browser’s own audio player that fills the width it is given, with its title, an artist or subtitle, an optional transcript and an optional download link. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "A recording, title and credit sized to a column. Include a transcript or offer a file from Assets to download.",
 	"category": "media",
 	"tags": [
 		"audio",
@@ -54,13 +54,15 @@
 			"label": "Transcript",
 			"default": [],
 			"codeForm": "blocks",
-			"description": "What is said in the recording, for visitors who can’t listen or would rather read. It opens under the player."
+			"description": "What is said in the recording, for visitors who can’t listen or would rather read. It opens under the player.",
+			"group": "Transcript"
 		},
 		"transcriptLabel": {
 			"type": "string",
 			"label": "Transcript button",
 			"default": "Transcript",
-			"maxLength": 60
+			"maxLength": 60,
+			"group": "Transcript"
 		},
 		"showDownload": {
 			"type": "boolean",
@@ -72,7 +74,23 @@
 			"type": "string",
 			"label": "Download link",
 			"default": "Download",
-			"maxLength": 60
+			"maxLength": 60,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showDownload",
+						"equals": true
+					}
+				}
+			]
+		},
+		"openTranscript": {
+			"type": "boolean",
+			"label": "Open transcript on load",
+			"default": false,
+			"group": "Transcript",
+			"description": "Let visitors read along from the start. They can still collapse the transcript."
 		}
 	},
 	"copyFields": [

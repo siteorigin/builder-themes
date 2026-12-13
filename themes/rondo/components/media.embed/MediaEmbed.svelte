@@ -9,6 +9,7 @@
 	 * address shows nothing.
 	 */
 	import { has } from '../runtime/util.js';
+	import { parseEmbedUrl } from '../runtime/embed.js';
 	import EmbedFrame from '../runtime/EmbedFrame.svelte';
 
 	let {
@@ -31,9 +32,10 @@
 	} = $props();
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	const empty = $derived(!hasIntro && !parseEmbedUrl(url));
 </script>
 
-<section class={['embed-section', 'so-section', `embed-section--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['embed-section', 'so-section', `embed-section--tone-${variant_tone}`, empty && 'embed-section--empty', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['embed-section__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['embed-section__intro', so_o?.intro]}>
@@ -112,7 +114,7 @@
 		letter-spacing: var(--so-text-h1-tracking);
 		text-transform: var(--so-text-h1-transform, none);
 		text-wrap: balance;
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 	}
 	.embed-section__lead {
 		max-width: 34rem;
@@ -146,23 +148,34 @@
 		}
 	}
 
-	/* The runtime's frame, drawn square with a heavy edge, its show control set at the foot in the label face with a
-	   square mark. These rules outweigh the runtime's own scoped ones. */
-	/* design-lint-allow selector-weight: the runtime frame styles itself with a scoped class; Rondo draws it over them */
-	.embed-section__inner :global(.so-embed__frame) {
-		border: 2px solid currentColor;
+	/* The square frame reserves room for the provider's name as well as the work. */
+	.embed-section__inner :global(div:where(.so-embed__frame)) {
+		border: var(--so-space-rule, 2px) solid currentColor;
 		border-radius: 0;
 	}
-	/* design-lint-allow selector-weight: outweighs the runtime's button */
-	.embed-section__inner :global(.so-embed__show) {
+	/* A fixed height applies to the loaded frame. Before activation, allow enough height for
+	   the button, even when a 100px player has a long title or the text is enlarged. */
+	.embed-section__inner :global(div:where(.so-embed__frame:has(.so-embed__show))) {
+		container-type: inline-size;
+		min-height: min-content;
+	}
+	.embed-section__inner :global(div:where(.so-embed__show--waiting)) {
+		position: static;
+		height: auto;
+		text-align: start;
+	}
+	.embed-section__inner :global(button:where(.so-embed__show)) {
 		align-items: start;
 		justify-content: end;
 		gap: var(--so-space-xs);
 		padding: var(--so-space-lg);
 		text-align: start;
 	}
-	/* design-lint-allow selector-weight: outweighs the runtime's round mark */
-	.embed-section__inner :global(.so-embed__icon) {
+	.embed-section__inner :global(button:where(.so-embed__show:focus-visible)) {
+		outline: 3px solid currentColor;
+		outline-offset: -6px;
+	}
+	.embed-section__inner :global(svg:where(.so-embed__icon)) {
 		width: 4rem;
 		height: 4rem;
 		padding: var(--so-space-sm);
@@ -170,9 +183,28 @@
 		background: var(--so-color-brand);
 		color: var(--so-color-on-brand);
 	}
-	/* design-lint-allow selector-weight: outweighs the runtime's label */
-	.embed-section__inner :global(.so-embed__label),
-	.embed-section__inner :global(.so-embed__note) {
+	.embed-section__inner :global(span:where(.so-embed__label, .so-embed__note)) {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		max-inline-size: 100%;
+		opacity: 1;
+	}
+	.embed-section__inner :global(span:where(.so-embed__title)) {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+		max-inline-size: 100%;
+		overflow-wrap: anywhere;
+		text-wrap: balance;
+	}
+	.embed-section__inner :global(p:where(.so-embed__links)) {
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -180,14 +212,14 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
 	}
-	/* design-lint-allow selector-weight: outweighs the runtime's title */
-	.embed-section__inner :global(.so-embed__title) {
-		font-family: var(--so-text-h3-family);
-		font-size: var(--so-text-h3-size);
-		line-height: var(--so-text-h3-line-height);
-		font-weight: var(--so-text-h3-weight);
-		letter-spacing: var(--so-text-h3-tracking);
-		text-wrap: balance;
+	.embed-section__inner :global(a:where(.so-embed__open)) {
+		max-inline-size: 100%;
+		overflow-wrap: anywhere;
+	}
+	@media (hover: hover) {
+		.embed-section__inner :global(button:where(.so-embed__show:hover) svg:where(.so-embed__icon)) {
+			background: var(--so-color-brand-strong);
+		}
 	}
 
 	/* From desktop the frame steps in from the edge, a column or two under the statement. */
@@ -206,5 +238,8 @@
 		:where(.embed-section__inner) :global(.embed-section__frame):where(:only-child) {
 			grid-column: 1 / -1;
 		}
+	}
+	:global(:where(html:not([data-so-editing]))) .embed-section--empty {
+		display: none !important;
 	}
 </style>
