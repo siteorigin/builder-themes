@@ -146,6 +146,7 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
           lead: 'Three trades that share one bench. Each has a fixed fee, quoted after we have talked.'
         }, { variant: { tone: 'default', layout: 'split' } }),
         b.place('features.alternating', {
+          joinPrevious: true,
           eyebrow: '',
           heading: '',
           lead: '',
