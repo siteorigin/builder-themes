@@ -79,7 +79,12 @@
 			"url": {
 				"url": ""
 			},
-			"lead": "A sentence or two that sets out what the recording, film or map shows, and why it is here."
+			"lead": "Write to us to arrange a call.",
+			"actionLabel": "Request a call",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			}
 		}
 	},
 	"no-intro": {
@@ -102,7 +107,18 @@
 			"url": {
 				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
 			},
-			"caption": "4分。要点は本ページにも掲載しています。"
+			"caption": "4分。要点は本ページにも掲載しています。",
+			"transcriptLabel": "文字起こし",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "最初に、ご相談の目的を伺います。一緒に資料を確認し、次に必要なことをご説明します。"
+						}
+					]
+				}
+			]
 		}
 	},
 	"rtl": {
@@ -115,7 +131,18 @@
 			"url": {
 				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
 			},
-			"caption": "أربع دقائق."
+			"caption": "أربع دقائق.",
+			"transcriptLabel": "نص الفيديو",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "نبدأ بالسؤال عن هدفك من الاجتماع ثم نراجع المستندات معًا."
+						}
+					]
+				}
+			]
 		}
 	},
 	"narrow-intro": {
@@ -148,6 +175,171 @@
 					"var:introShare": 6
 				}
 			}
+		}
+	},
+	"with-transcript": {
+		"variants": {
+			"layout": "rail",
+			"tone": "default"
+		},
+		"props": {
+			"title": "What to bring to the first meeting",
+			"url": {
+				"url": "https://example.com/first-meeting.webm"
+			},
+			"playback": "controls",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Our first question is what you would like to decide by the end of the meeting. Perhaps you need to choose between two premises or work out when to hire a new colleague."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Bring the figures you use to run the business. We’ll go through one month together, marking the amounts you know and the ones you still need to check. We’ll send the list back to you after the call."
+						}
+					]
+				}
+			],
+			"caption": "Nadia Okafor on preparing for a first meeting.",
+			"actionLabel": "Get the checklist",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			}
+		}
+	},
+	"open-transcript": {
+		"variants": {
+			"layout": "stacked",
+			"tone": "muted"
+		},
+		"props": {
+			"title": "What to bring to the first meeting",
+			"url": {
+				"url": "https://example.com/first-meeting.webm"
+			},
+			"playback": "controls",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Our first question is what you would like to decide by the end of the meeting. Perhaps you need to choose between two premises or work out when to hire a new colleague."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Bring the figures you use to run the business. We’ll go through one month together, marking the amounts you know and the ones you still need to check. We’ll send the list back to you after the call."
+						}
+					]
+				}
+			],
+			"caption": "Nadia Okafor on preparing for a first meeting.",
+			"actionLabel": "Get the checklist",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			},
+			"transcriptOpen": true,
+			"transcriptLabel": "Read the conversation"
+		}
+	},
+	"loop": {
+		"variants": {
+			"layout": "rail",
+			"tone": "inverse"
+		},
+		"props": {
+			"url": {
+				"url": "https://example.com/first-meeting.webm"
+			},
+			"title": "A view of our offices",
+			"playback": "loop"
+		}
+	},
+	"no-link": {
+		"variants": {
+			"layout": "stacked",
+			"tone": "default"
+		},
+		"props": {
+			"title": "What to bring to the first meeting",
+			"url": {
+				"url": "https://example.com/first-meeting.webm"
+			},
+			"playback": "controls",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Our first question is what you would like to decide by the end of the meeting. Perhaps you need to choose between two premises or work out when to hire a new colleague."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Bring the figures you use to run the business. We’ll go through one month together, marking the amounts you know and the ones you still need to check. We’ll send the list back to you after the call."
+						}
+					]
+				}
+			],
+			"actionLabel": "Unlinked action",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"transcript-only": {
+		"variants": {
+			"layout": "stacked",
+			"tone": "inverse"
+		},
+		"props": {
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Our first question is what you would like to decide by the end of the meeting. Perhaps you need to choose between two premises or work out when to hire a new colleague."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Bring the figures you use to run the business. We’ll go through one month together, marking the amounts you know and the ones you still need to check. We’ll send the list back to you after the call."
+						}
+					]
+				}
+			],
+			"transcriptLabel": "",
+			"caption": "Hidden caption"
+		}
+	},
+	"empty-content": {
+		"variants": {
+			"layout": "rail",
+			"tone": "default"
+		},
+		"props": {
+			"title": "",
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
 		}
 	}
 }
