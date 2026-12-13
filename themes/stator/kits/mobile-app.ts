@@ -333,6 +333,7 @@ export const MOBILE_APP_KIT: SiteKit = siteKit(
           topics: [['Something is not working', 'bug'], ['An idea for the app', 'idea']],
           topicLabel: 'What is it about?',
           first: 'topic',
+          privacy: 'We use your details to reply and investigate the issue. You can leave out your home address and exact route.',
           message: 'What happened, or what would you like it to do?'
         }, { tone: 'default', layout: 'options' })
       ])

@@ -331,6 +331,7 @@ export const AI_PRODUCT_KIT: SiteKit = siteKit(
           lead: 'Say what it is and who reads it. A person will tell you by email whether {siteName} helps.',
           contacts: [['General questions, plans and privacy', 'hello@draftwise.example'], ['Help with a draft or your account', 'support@draftwise.example']],
           topics: [['Plans and the trial', 'pricing'], ['Privacy and your briefs', 'privacy'], ['Whether it suits what you write', 'fit']],
+          privacy: 'We use your email to reply. Describe the document in general terms and leave out private drafts and client details.',
           message: 'What are you trying to write?'
         }, { tone: 'stage', layout: 'page' })
       ])

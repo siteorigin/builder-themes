@@ -294,6 +294,7 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
           extra: [{ label: 'Team or company', name: 'company' }],
           topics: [['Plans and pricing', 'pricing'], ['Moving a project over', 'migration'], ['Using {siteName}', 'support']],
           first: 'question',
+          privacy: 'We use your details to answer your question. Leave customer names and private project links out of your message.',
           message: 'Where could you use a hand?'
         }, {
           tone: 'default',

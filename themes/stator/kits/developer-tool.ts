@@ -392,6 +392,7 @@ export const DEVELOPER_TOOL_KIT: SiteKit = siteKit(
           lead: 'Questions and bugs belong in Discussions and the issue tracker, where others can find the answer. Use this for anything else that should stay private.',
           contacts: [['Maintainers', 'maintainers@branchkit.example']],
           topics: [['Using it at work', 'work'], ['Talks, articles or interviews', 'press']],
+          privacy: 'The maintainers use your email to reply. Remove access tokens and private repository names from any examples.',
           message: 'What would you like to ask?'
         }, { tone: 'default', layout: 'prompt' })
       ])

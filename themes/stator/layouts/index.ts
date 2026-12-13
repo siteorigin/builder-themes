@@ -88,7 +88,7 @@ export const STATOR_LAYOUTS: PageLayout[] = [
     intro(b),
     b.place('contact.details', { eyebrow: '' }),
     // Not connected to any form service until the author connects it.
-    b.place('contact.form', { eyebrow: '', endpoint: '', accessKey: '' }, muted)
+    b.place('contact.form', { eyebrow: '', privacyNotice: paragraphs('We use your name, email and message to answer your enquiry.'), endpoint: '', accessKey: '' }, muted)
   ]),
   pageLayout({ id: 'pricing', name: 'Pricing', description: 'An introduction, the plans side by side and the questions people ask about them.', category: 'pricing', tags: ['pricing', 'plans', 'prices', 'subscription'] }, (b) => [
     intro(b),
@@ -174,7 +174,7 @@ export const STATOR_LAYOUTS: PageLayout[] = [
     b.place('hero.screenshot', { primaryLabel: 'Join the waitlist', primaryLink: { type: 'anchor', target: 'join' }, secondaryLabel: '', image: sampleImage('taskline-hero'), imagePhone: sampleImage('taskline-hero-phone'), frameTitle: '' }),
     b.place('content.steps', {}, muted),
     b.place('faq.list'),
-    b.place('layout.section', {}, { anchor: 'join', variant: { tone: 'default', spacing: 'compact' }, slots: { content: [b.place('block.signup', { eyebrow: 'Waitlist', heading: 'Hear when it opens', lead: 'One email on the day you can start.', endpoint: '', accessKey: '' }, { variant: { tone: 'inverse' } })] } })
+    b.place('layout.section', {}, { anchor: 'join', variant: { tone: 'default', spacing: 'compact' }, slots: { content: [b.place('block.signup', { eyebrow: 'Waitlist', heading: 'Hear when it opens', lead: 'One email on the day you can start.', submitLabel: 'Join the waitlist', successMessage: 'You’re on the list. We’ll email you when it opens.', privacyNotice: paragraphs('We use this address for the launch invitation.'), endpoint: '', accessKey: '' }, { variant: { tone: 'inverse', layout: 'centered' } })] } })
   ]),
   pageLayout({ id: 'legal', name: 'Policy', description: 'A plain page for a privacy policy, terms or another policy: the title and the text in one reading column.', category: 'legal', tags: ['privacy', 'terms', 'policy', 'legal', 'cookies'] }, (b) => [
     intro(b),
