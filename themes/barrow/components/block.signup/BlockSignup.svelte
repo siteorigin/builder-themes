@@ -65,6 +65,8 @@
 		errorMessage = '',
 		privacyNotice = [],
 		redirect = null,
+		pairFields = false,
+		variant_layout = 'default',
 		variant_tone = 'default',
 		so_text,
 		so_o = undefined,
@@ -159,7 +161,7 @@
 	// A hidden field is no control of its own: one short field beside it still makes one row.
 	const shown = $derived((fields ?? []).filter((field) => !isHidden(field)));
 	// A privacy notice speaks of the button, and Turnstile's check comes before it, so either stacks them.
-	const oneRow = $derived(shown.length === 1 && isShort(shown[0]) && !has(privacyNotice) && !hintOf(shown[0]) && !siteKey);
+	const oneRow = $derived(variant_layout !== 'stacked' && buttonLabel.length <= 22 && shown.length === 1 && isShort(shown[0]) && !has(privacyNotice) && !hintOf(shown[0]) && !siteKey);
 
 	// The line under the form: why it cannot send yet, or how sending went.
 	const notice = $derived.by(() => {
@@ -535,8 +537,8 @@
 	</button>
 {/snippet}
 
-<div class={['so-form', `so-form--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<div class={['so-form__inner', intro && 'so-form__inner--split', so_o?.inner]}>
+<div class={['so-form', `so-form--tone-${variant_tone}`, `so-form--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+	<div class={['so-form__inner', variant_layout === 'default' && intro && 'so-form__inner--split', so_o?.inner]}>
 		{#if intro}
 			<div class={['so-form__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
@@ -641,7 +643,7 @@
 							{@render fieldError(i)}
 						</div>
 					{:else}
-						<div class={['so-form__field', paired[i] && 'so-form__field--paired']}>
+						<div class={['so-form__field', pairFields && paired[i] && 'so-form__field--paired']}>
 							<label class={['so-form__label', so_o?.label]} for={uid + '-' + i}>{labelOf(field, i)}{@render required(field)}</label>
 							{#if oneRow}
 								<div class={['so-form__row', so_o?.fieldRow]}>
@@ -665,7 +667,7 @@
 						<label>{text().formHoneypot} <input class="so-form__bait" type="text" name={honeypot} tabindex="-1" autocomplete="off" /></label>
 					{/if}
 				</div>
-				{#if has(privacyNotice)}<SoRichText data-so-text={so_text?.('privacyNotice')} value={privacyNotice} class="so-form__privacy" />{/if}
+				{#if has(privacyNotice)}<SoRichText data-so-text={so_text?.('privacyNotice')} value={privacyNotice} class={['so-form__privacy', so_o?.privacy]} />{/if}
 				{#if siteKey && has(fields)}<SoTurnstile bind:this={check} {siteKey} />{/if}
 				{#if !oneRow && has(fields)}
 					<div class="so-form__actions">{@render send()}</div>
@@ -704,7 +706,7 @@
 		width: 100%;
 		min-width: 0;
 		border: var(--so-border-default);
-		border-radius: var(--so-radius-lg);
+		border-radius: var(--so-radius-sm);
 		background: var(--so-color-surface);
 		color: var(--so-form-ink);
 	}
@@ -750,11 +752,26 @@
 		gap: var(--so-space-lg);
 		padding: var(--so-space-lg);
 	}
+	:where(.so-form--layout-stacked, .so-form--layout-centred) .so-form__inner {
+		max-width: calc(34rem + 2 * var(--so-space-2xl));
+		margin-inline: auto;
+	}
+	:where(.so-form--layout-stacked, .so-form--layout-centred) .so-form__intro,
+	:where(.so-form--layout-stacked, .so-form--layout-centred) .so-form__body {
+		width: 100%;
+		max-width: 34rem;
+		margin-inline: auto;
+	}
 	/* The eyebrow sits on the heading, and the lead under it. */
 	.so-form__intro {
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xs);
+	}
+	:where(.so-form--layout-centred) .so-form__intro {
+		align-items: center;
+		text-align: center;
+		text-wrap: balance;
 	}
 	.so-form__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
@@ -781,6 +798,7 @@
 		color: var(--so-form-muted);
 	}
 	.so-form__body {
+		container: form-body / inline-size;
 		min-width: 0;
 	}
 	/* An email field needs no more than this, however wide the card: past it the form keeps to the start edge. */
@@ -797,7 +815,7 @@
 	/*
 	 * Label to control 8px, the error 4px under the control, and fields 24px apart (the 8px gap before the error's
 	 * line and 16px under it), so each control groups with its own label. Every field takes three rows of the form
-	 * (label, control, error), and one column whatever the screen.
+	 * (label, control, error) so short answers with long labels still line up when paired.
 	 */
 	.so-form__field {
 		display: grid;
@@ -816,6 +834,11 @@
 	.so-form__field:where(:has(> .so-form__row)) {
 		margin-block-end: 0;
 	}
+	@container form-body (min-width: 28rem) {
+		.so-form__field:where(.so-form__field--paired) {
+			grid-column: span 1;
+		}
+	}
 	.so-form__label {
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -827,7 +850,7 @@
 		align-self: end;
 	}
 	.so-form__required {
-		margin-inline-start: 0.2em;
+		margin-inline-start: var(--so-space-2xs);
 		font-weight: var(--so-text-body-weight);
 		color: var(--so-form-muted);
 	}
@@ -961,9 +984,9 @@
 	}
 	.so-form__control:where([type='file'])::file-selector-button {
 		margin-block: 0;
-		margin-inline: 0 var(--so-space-sm);
+		margin-inline: 0 var(--so-space-xs);
 		padding-block: var(--so-space-2xs);
-		padding-inline: var(--so-space-sm);
+		padding-inline: var(--so-space-xs);
 		border: 1px solid var(--so-form-edge);
 		border-radius: min(var(--so-radius-sm), 4px);
 		background: var(--so-form-raised);
@@ -990,7 +1013,7 @@
 	/* The privacy notice, across the form above its button: small and quiet, its links the theme's own. */
 	:where(.so-form__form) > :global(.so-form__privacy) {
 		grid-column: 1 / -1;
-		margin-block: 0 var(--so-space-sm);
+		margin-block: 0 var(--so-space-xs);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 		color: var(--so-form-muted);
@@ -1048,7 +1071,7 @@
 		position: relative;
 		display: flex;
 		align-items: flex-start;
-		gap: var(--so-space-sm);
+		gap: var(--so-space-xs);
 		min-height: 44px;
 		padding-block: var(--so-space-xs);
 		cursor: pointer;
@@ -1098,7 +1121,7 @@
 			scale 150ms cubic-bezier(0.2, 0, 0, 1);
 	}
 	.so-form__box:where(.so-form__box--radio) {
-		border-radius: 50%;
+		border-radius: var(--so-radius-pill);
 	}
 	.so-form__box:where(.so-form__toggle:checked + *) {
 		border-color: var(--so-form-tick);
@@ -1297,7 +1320,7 @@
 	.so-form__row {
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-sm);
+		gap: var(--so-space-xs);
 	}
 	/* Stacked, the field is its own shape, so it takes the read-only fill itself (wide, the row takes it). */
 	.so-form__control:where(.so-form__row > [readonly]) {
@@ -1305,9 +1328,6 @@
 	}
 
 	@container so-form (min-width: 26rem) {
-		.so-form__inner {
-			padding: var(--so-space-xl);
-		}
 		:where(.so-form__actions) .so-form__send {
 			width: fit-content;
 		}
@@ -1373,7 +1393,7 @@
 			flex: 0 1 auto;
 			min-width: 0;
 			width: auto;
-			border-radius: max(0px, calc(var(--so-radius-button) - var(--so-space-2xs) - 1px));
+			border-radius: calc(var(--so-radius-button) - var(--so-space-2xs) - 1px);
 			translate: none;
 			box-shadow: none;
 		}
@@ -1402,23 +1422,10 @@
 			max-width: 32em;
 			margin-block-start: var(--so-space-xs);
 		}
-		/*
-		 * The one-row form is centred on the offer, so the space under the row keeps two lines' room, and the row's
-		 * own problem and the form's messages both appear in it: neither moves the row the visitor is typing in. (A
-		 * problem and a message never show together: checking the fields clears the last attempt's message.)
-		 */
-		:where(.so-form__inner--split .so-form__body:has(.so-form__row)) .so-form__messages {
+		/* Reserve a line under the row for feedback. Longer translations must still grow the band. */
+		:where(.so-form__inner--split .so-form__body:has(.so-form__row):not(:has(.so-form__error))) .so-form__messages {
 			display: flow-root;
-			min-height: calc(var(--so-space-xs) + 2lh);
-		}
-		:where(.so-form__inner--split) .so-form__field:where(:has(> .so-form__row)) {
-			position: relative;
-		}
-		.so-form__error:where(.so-form__inner--split .so-form__field:has(> .so-form__row) > *) {
-			position: absolute;
-			inset-block-start: 100%;
-			inset-inline: 0;
-			margin-block-start: var(--so-space-xs);
+			min-height: calc(var(--so-space-xs) + 1lh);
 		}
 		/* With nothing beside it, the form keeps a width it needs, in the middle of the band, rather than an email
 		   field a page wide. */

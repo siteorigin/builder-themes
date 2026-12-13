@@ -4,7 +4,8 @@
 			"endpoint": "https://forms.example.com/f/sample"
 		},
 		"variants": {
-			"tone": "default"
+			"tone": "default",
+			"layout": "default"
 		}
 	},
 	"name-and-email": {
@@ -121,10 +122,12 @@
 					]
 				}
 			],
-			"successMessage": "A sentence that says the signup went through and what happens next."
+			"successMessage": "You’re on the list. Look out for the next shop letter.",
+			"errorMessage": "We couldn’t add your email. Check the address and try again."
 		},
 		"variants": {
-			"tone": "muted"
+			"tone": "muted",
+			"layout": "centred"
 		}
 	},
 	"long-copy": {
@@ -683,6 +686,82 @@
 			"endpoint": "https://forms.example.com/f/sample",
 			"heading": "A note with each new roast",
 			"lead": "Brewing advice and a first look at new coffees."
+		}
+	},
+	"stacked": {
+		"variants": {
+			"tone": "muted",
+			"layout": "stacked"
+		},
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{
+					"id": "field-1",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"id": "field-2",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "name@example.com"
+				},
+				{
+					"id": "field-3",
+					"label": "Include details of workshops near me",
+					"name": "optional-checkbox",
+					"type": "checkbox",
+					"required": false
+				}
+			],
+			"pairFields": false,
+			"eyebrow": "From the studio",
+			"heading": "Notes from the cutting table",
+			"lead": "Sign up for new colours, small runs and our monthly repair clinic."
+		}
+	},
+	"paired": {
+		"variants": {
+			"tone": "default",
+			"layout": "centred"
+		},
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{
+					"id": "field-1",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"id": "field-2",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "name@example.com"
+				},
+				{
+					"id": "field-3",
+					"label": "Email me about other workshops, too",
+					"name": "optional-checkbox",
+					"type": "checkbox",
+					"required": false
+				}
+			],
+			"pairFields": true,
+			"submitLabel": "Join the waiting list",
+			"heading": "April repair clinic",
+			"lead": "Leave your email and we’ll let you know if a place opens up."
 		}
 	}
 }

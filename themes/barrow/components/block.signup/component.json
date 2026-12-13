@@ -347,6 +347,11 @@
 			},
 			"description": "A page of the site or a web address visitors go to once their message is sent, such as a thank-you page. It opens in the same tab. None: they stay and read the sent message.",
 			"group": "Messages"
+		},
+		"pairFields": {
+			"type": "boolean",
+			"label": "Pair short answers when there’s room",
+			"default": false
 		}
 	},
 	"parts": {
@@ -482,6 +487,15 @@
 				"paddingInline",
 				"minHeight"
 			]
+		},
+		"privacy": {
+			"nodeId": "privacy",
+			"label": "Privacy notice",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
 		}
 	},
 	"variantAxes": {
@@ -501,6 +515,22 @@
 				},
 				"campaign": {
 					"label": "Campaign panel"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Automatic"
+				},
+				"stacked": {
+					"label": "Stacked"
+				},
+				"centred": {
+					"label": "Centred introduction"
 				}
 			}
 		}

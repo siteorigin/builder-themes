@@ -5,7 +5,8 @@
 		},
 		"variants": {
 			"tone": "default",
-			"choices": "default"
+			"choices": "default",
+			"layout": "default"
 		}
 	},
 	"short-answers": {
@@ -208,11 +209,12 @@
 				}
 			],
 			"submitLabel": "Send message",
-			"successMessage": "A sentence that says the message was sent and what happens next.",
-			"errorMessage": "A sentence that says the message was not sent and what to do instead."
+			"successMessage": "Your message is on its way. We’ll reply by email.",
+			"errorMessage": "Your message didn’t go through. Try again, or email the shop."
 		},
 		"variants": {
-			"tone": "muted"
+			"tone": "muted",
+			"layout": "centred"
 		}
 	},
 	"long-labels": {
@@ -1430,6 +1432,199 @@
 			"endpoint": "https://forms.example.com/f/sample",
 			"submitLabel": "Request a fitting",
 			"directLabel": "No link yet"
+		}
+	},
+	"stacked": {
+		"variants": {
+			"tone": "muted",
+			"layout": "stacked"
+		},
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{
+					"id": "item-1",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-2",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-3",
+					"label": "Phone",
+					"name": "phone",
+					"type": "tel",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"id": "day",
+					"label": "Preferred date",
+					"name": "date",
+					"type": "date",
+					"required": true
+				},
+				{
+					"id": "item-4",
+					"label": "Which pieces would you like to try?",
+					"name": "message",
+					"type": "textarea",
+					"required": true,
+					"placeholder": ""
+				}
+			],
+			"pairFields": false,
+			"eyebrow": "In the shop",
+			"heading": "Arrange a fitting",
+			"lead": "Tell us which pieces you’d like to try and when you can come by."
+		}
+	},
+	"help-beside": {
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		},
+		"props": {
+			"heading": "Collect an order",
+			"lead": "Include the order number and the day you plan to stop by.",
+			"directLabel": "Email the counter",
+			"directLink": {
+				"type": "email",
+				"target": "counter@example.com"
+			}
+		},
+		"slots": {
+			"help": [
+				{
+					"component": "block.facts",
+					"props": {
+						"heading": "Market Hall",
+						"items": [
+							{
+								"id": "door",
+								"label": "Entrance",
+								"value": "Third floor, by the lift"
+							},
+							{
+								"id": "open",
+								"label": "Tuesday to Saturday",
+								"value": "10 am – 5 pm"
+							}
+						]
+					}
+				}
+			]
+		}
+	},
+	"full-width": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "wide",
+			"choices": "default"
+		},
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{
+					"id": "item-1",
+					"label": "Your name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-2",
+					"label": "Work email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "shop",
+					"label": "Shop name",
+					"name": "company",
+					"type": "text",
+					"required": true
+				},
+				{
+					"id": "site",
+					"label": "Shop website",
+					"name": "website",
+					"type": "url"
+				},
+				{
+					"id": "item-4",
+					"label": "Which collection interests you?",
+					"name": "message",
+					"type": "textarea",
+					"required": true,
+					"placeholder": ""
+				}
+			],
+			"eyebrow": "For stockists",
+			"heading": "Request the line sheet",
+			"lead": "Tell us where you sell and which collection you’d like to see."
+		}
+	},
+	"words-hint": {
+		"variants": {
+			"tone": "campaign",
+			"layout": "stacked",
+			"choices": "words"
+		},
+		"props": {
+			"heading": "What do you need help with?",
+			"lead": "",
+			"fields": [
+				{
+					"id": "help",
+					"type": "checkboxes",
+					"label": "Choose a topic",
+					"options": [
+						{
+							"id": "option-0",
+							"label": "Fit",
+							"value": "Fit"
+						},
+						{
+							"id": "option-1",
+							"label": "Care",
+							"value": "Care"
+						},
+						{
+							"id": "option-2",
+							"label": "An order",
+							"value": "An order"
+						},
+						{
+							"id": "option-3",
+							"label": "Returns",
+							"value": "Returns"
+						}
+					],
+					"name": "topic",
+					"required": true,
+					"hint": "Select all that apply."
+				},
+				{
+					"id": "reply",
+					"type": "email",
+					"name": "reply",
+					"label": "Where can we reach you?",
+					"required": true
+				}
+			]
 		}
 	}
 }

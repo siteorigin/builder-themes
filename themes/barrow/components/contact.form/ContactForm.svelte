@@ -68,6 +68,9 @@
 		errorMessage = '',
 		privacyNotice = [],
 		redirect = null,
+		slot_help = undefined,
+		pairFields = true,
+		variant_layout = 'default',
 		variant_tone = 'default',
 		variant_choices = 'default',
 		so_text,
@@ -141,7 +144,7 @@
 		if (has(field.name)) return field.name.replace(/[-_]+/g, ' ');
 		return fill(text().formField, { number: i + 1 });
 	}
-	const intro = $derived(has(eyebrow) || has(heading) || has(lead));
+	const intro = $derived(!!slot_help || has(eyebrow) || has(heading) || has(lead));
 
 	// Short answers (a name, an email address, a phone number) pair up side by side on a wide form. In a run of an odd
 	// number of them the first takes the whole row, so no field is left alone in half of one.
@@ -532,8 +535,8 @@
 	</button>
 {/snippet}
 
-<section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<div class={['so-form__inner', intro && variant_choices !== 'words' && 'so-form__inner--split', variant_choices === 'words' && 'so-form__inner--words', so_o?.container]}>
+<section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, `so-form--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+	<div class={['so-form__inner', variant_layout === 'default' && intro && variant_choices !== 'words' && 'so-form__inner--split', variant_choices === 'words' && 'so-form__inner--words', so_o?.container]}>
 		{#if intro}
 			<div class={['so-form__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
@@ -548,6 +551,7 @@
 					{/if}
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if slot_help}<div class="so-form__help">{@render slot_help()}</div>{/if}
 			</div>
 		{/if}
 		<div class={['so-form__body', so_o?.body]}>
@@ -638,7 +642,7 @@
 							{@render fieldError(i)}
 						</div>
 					{:else}
-						<div class={['so-form__field', paired[i] && 'so-form__field--paired', so_o?.fieldGroup]}>
+						<div class={['so-form__field', pairFields && paired[i] && 'so-form__field--paired', so_o?.fieldGroup]}>
 							<label class={['so-form__label', so_o?.label]} for={uid + '-' + i}>{labelOf(field, i)}{@render required(field)}</label>
 							<!-- A hint shares the control's row of the field, as a file's shares its chooser's. -->
 							{#if field.type !== 'file' && hintOf(field)}<div class="so-form__hinted">{@render control(field, i)}{@render hint(field, i)}</div>{:else}{@render control(field, i)}{/if}
@@ -654,11 +658,11 @@
 						<label>{text().formHoneypot} <input class="so-form__bait" type="text" name={honeypot} tabindex="-1" autocomplete="off" /></label>
 					{/if}
 				</div>
-				{#if has(privacyNotice)}<SoRichText data-so-text={so_text?.('privacyNotice')} value={privacyNotice} class="so-form__privacy" />{/if}
+				{#if has(privacyNotice)}<SoRichText data-so-text={so_text?.('privacyNotice')} value={privacyNotice} class={['so-form__privacy', so_o?.privacy]} />{/if}
 				{#if siteKey && has(fields)}<SoTurnstile bind:this={check} {siteKey} />{/if}
 				<div class="so-form__actions">
 					{#if has(fields)}{@render send()}{/if}
-					{#if has(directLabel) && has(directLink)}<SoLink data-so-text={so_text?.('directLabel')} link={directLink} appearance={ready ? 'text' : 'primary'} class="so-form__direct">{directLabel}</SoLink>{/if}
+					{#if has(directLabel) && has(directLink)}<SoLink data-so-text={so_text?.('directLabel')} link={directLink} appearance={ready ? 'text' : 'primary'} class={['so-form__direct', so_o?.direct]}>{directLabel}</SoLink>{/if}
 				</div>
 			</form>
 			<!-- Live regions stay in the page, outside the busy form, so their changes are announced. Empty, they take no room. -->
@@ -727,6 +731,7 @@
 	.so-form__inner {
 		--form-split: 5;
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-2xl);
 		max-width: var(--so-container-reading);
 		margin-inline: auto;
@@ -749,6 +754,11 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xs);
+	}
+	:where(.so-form--layout-centred) .so-form__intro {
+		align-items: center;
+		text-align: center;
+		text-wrap: balance;
 	}
 	.so-form__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
@@ -786,6 +796,7 @@
 	}
 
 	.so-form__body {
+		container: form-body / inline-size;
 		min-width: 0;
 	}
 	.so-form__form {
@@ -812,7 +823,7 @@
 	.so-form__field:where(:has(> .so-form__check)) {
 		margin-block-end: var(--so-space-xs);
 	}
-	@media (min-width: 768px) {
+	@container form-body (min-width: 28rem) {
 		.so-form__field:where(.so-form__field--paired) {
 			grid-column: span 1;
 		}
@@ -828,7 +839,7 @@
 		align-self: end;
 	}
 	.so-form__required {
-		margin-inline-start: 0.2em;
+		margin-inline-start: var(--so-space-2xs);
 		font-weight: var(--so-text-body-weight);
 		color: var(--so-form-muted);
 	}
@@ -957,9 +968,9 @@
 	}
 	.so-form__control:where([type='file'])::file-selector-button {
 		margin-block: 0;
-		margin-inline: 0 var(--so-space-sm);
+		margin-inline: 0 var(--so-space-xs);
 		padding-block: var(--so-space-2xs);
-		padding-inline: var(--so-space-sm);
+		padding-inline: var(--so-space-xs);
 		border: 1px solid var(--so-form-edge);
 		border-radius: min(var(--so-radius-sm), 4px);
 		background: var(--so-form-raised);
@@ -986,7 +997,7 @@
 	/* The privacy notice, across the form above its button: small and quiet, its links the theme's own. */
 	:where(.so-form__form) > :global(.so-form__privacy) {
 		grid-column: 1 / -1;
-		margin-block: 0 var(--so-space-sm);
+		margin-block: 0 var(--so-space-xs);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 		color: var(--so-form-muted);
@@ -1046,7 +1057,7 @@
 		position: relative;
 		display: flex;
 		align-items: flex-start;
-		gap: var(--so-space-sm);
+		gap: var(--so-space-xs);
 		min-height: 44px;
 		padding-block: var(--so-space-xs);
 		cursor: pointer;
@@ -1179,7 +1190,20 @@
 	   box. Picked, a word is marked as a pen would mark it, in the tick's colour, and its comma goes. */
 	.so-form__inner:where(.so-form__inner--words) {
 		max-width: var(--so-container-content);
-		gap: var(--so-space-xl);
+		gap: var(--so-space-lg);
+	}
+	:where(.so-form--layout-wide) .so-form__inner {
+		max-width: var(--so-container-content);
+	}
+	:where(.so-form--layout-stacked, .so-form--layout-centred) .so-form__inner {
+		max-width: var(--so-container-reading);
+		gap: var(--so-space-lg);
+	}
+	.so-form__help {
+		min-width: 0;
+		width: 100%;
+		text-align: start;
+		margin-block-start: var(--so-space-lg);
 	}
 	.so-form__heading:where(.so-form__inner--words *) {
 		font-family: var(--so-text-display-family);
@@ -1194,22 +1218,32 @@
 	.so-form__options:where(.so-form__options--words) {
 		flex-flow: row wrap;
 		align-items: baseline;
-		gap: 0 0.34em;
-		margin-block: var(--so-space-sm) var(--so-space-xl);
+		gap: 0 var(--so-space-md);
+		margin-block: var(--so-space-xs) var(--so-space-lg);
 		font-family: var(--so-text-h1-family);
 		font-size: calc(var(--so-text-h1-size) * var(--form-words) / 100);
 		font-weight: var(--so-text-h1-weight);
 		letter-spacing: var(--so-text-h1-tracking);
-		line-height: 1.15;
+		line-height: var(--so-text-h1-line-height);
+	}
+	:where(.so-form__options--words) > .so-form__hint {
+		flex-basis: 100%;
+		font-family: var(--so-text-body-family);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-small-tracking);
 	}
 	.so-form__option:where(.so-form__options--words *) {
 		display: block;
-		min-width: 0;
+		min-width: min(44px, 100%);
 		max-width: 100%;
-		padding-block: 0.16em;
+		padding: var(--so-space-xs) var(--so-space-2xs);
+		margin-inline: calc(-1 * var(--so-space-2xs));
 	}
-	.so-form__option:where(.so-form__options--words *):where(:not(:last-child))::after {
+	.so-form__option:where(.so-form__options--words *):where(:has(+ .so-form__option))::after {
 		content: ',';
+	}
+	.so-form__option:where(.so-form__options--words *):where(:has(+ .so-form__option):lang(ar, fa, ur))::after {
+		content: '،';
 	}
 	.so-form__option:where(.so-form__options--words *):where(:has(.so-form__toggle:checked))::after {
 		visibility: hidden;
@@ -1218,8 +1252,8 @@
 		display: none;
 	}
 	.so-form__option-text:where(.so-form__options--words *) {
-		padding-inline: 0.1em;
-		margin-inline: -0.1em;
+		padding-inline: var(--so-space-2xs);
+		margin-inline: calc(-1 * var(--so-space-2xs));
 		border-radius: var(--so-radius-sm);
 		box-decoration-break: clone;
 		overflow-wrap: anywhere;
@@ -1233,7 +1267,7 @@
 		color: var(--so-form-on-tick);
 		text-decoration-color: transparent;
 	}
-	.so-form__option-text:where(.so-form__options--words .so-form__toggle:focus-visible ~ *) {
+	.so-form__option:where(.so-form__options--words *):where(:has(.so-form__toggle:focus-visible)) {
 		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
 		outline-offset: 2px;
 	}
@@ -1269,6 +1303,9 @@
 	}
 
 	/* The action a step further from the last field than the fields are from each other. */
+	.so-form__actions:where(:empty) {
+		display: none;
+	}
 	.so-form__actions {
 		grid-column: 1 / -1;
 		display: flex;

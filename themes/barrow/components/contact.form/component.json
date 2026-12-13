@@ -388,6 +388,11 @@
 			},
 			"description": "A page of the site or a web address visitors go to once their message is sent, such as a thank-you page. It opens in the same tab. None: they stay and read the sent message.",
 			"group": "Messages"
+		},
+		"pairFields": {
+			"type": "boolean",
+			"label": "Pair short answers when there’s room",
+			"default": true
 		}
 	},
 	"copyFields": [
@@ -560,6 +565,24 @@
 					]
 				}
 			}
+		},
+		"privacy": {
+			"nodeId": "privacy",
+			"label": "Privacy notice",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"direct": {
+			"nodeId": "direct",
+			"label": "Direct contact link",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"radius"
+			]
 		}
 	},
 	"handles": [
@@ -608,6 +631,38 @@
 					"label": "Words to pick from"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Automatic"
+				},
+				"stacked": {
+					"label": "Stacked"
+				},
+				"centred": {
+					"label": "Centred introduction"
+				},
+				"wide": {
+					"label": "Full width"
+				}
+			}
+		}
+	},
+	"slots": {
+		"help": {
+			"label": "Shop information",
+			"description": "Add collection hours, directions or a returns form below the introduction.",
+			"componentIds": [
+				"block.facts",
+				"block.map",
+				"block.callout",
+				"block.download"
+			],
+			"max": 1
 		}
 	}
 }
