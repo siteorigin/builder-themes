@@ -684,7 +684,7 @@
 		--sx-error: var(--so-color-error-on-inverse);
 	}
 	:where(.so-form--tone-opening) {
-		background-color: var(--so-color-opening, color-mix(in srgb, var(--so-color-brand) 16%, var(--so-color-surface-alt)));
+		background-color: var(--so-color-opening, var(--so-color-surface-alt));
 		color: var(--so-color-on-opening, var(--so-color-text));
 		--sx-quiet: var(--so-color-on-opening-muted, var(--so-color-muted));
 		--sx-error: var(--so-color-on-opening, var(--so-color-text));
@@ -767,7 +767,7 @@
 		background: linear-gradient(var(--form-ground), var(--form-ground)) top / 100% calc(100% - var(--form-hang)) no-repeat var(--so-color-background);
 	}
 	.so-form:where(.so-form--tone-opening:not(.so-form--layout-default)) {
-		--form-ground: var(--so-color-opening, color-mix(in srgb, var(--so-color-brand) 16%, var(--so-color-surface-alt)));
+		--form-ground: var(--so-color-opening, var(--so-color-surface-alt));
 	}
 	.so-form:where(.so-form--tone-muted:not(.so-form--layout-default)) {
 		--form-ground: var(--so-color-surface-alt);

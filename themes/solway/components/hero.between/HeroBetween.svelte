@@ -73,7 +73,7 @@
 		align-content: center;
 		position: relative;
 		display: grid;
-		background: var(--so-color-opening, color-mix(in srgb, var(--so-color-brand) 16%, var(--so-color-surface-alt)));
+		background: var(--so-color-opening, var(--so-color-surface-alt));
 		color: var(--so-color-on-opening, var(--so-color-text));
 		overflow: clip;
 	}

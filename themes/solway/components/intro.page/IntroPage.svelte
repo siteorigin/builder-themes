@@ -216,7 +216,7 @@
 		color: var(--so-color-text);
 	}
 	.intro:where(.intro--tone-opening) {
-		--intro-ground: var(--so-color-opening, color-mix(in srgb, var(--so-color-brand) 16%, var(--so-color-surface-alt)));
+		--intro-ground: var(--so-color-opening, var(--so-color-surface-alt));
 		color: var(--so-color-on-opening, var(--so-color-text));
 	}
 	.intro:where(.intro--tone-muted) {
@@ -509,7 +509,7 @@
 	/* Split: the words stand on the page's own ground. On a phone the colour begins behind the picture, which is framed
 	   by it, and runs to the card's foot. */
 	.intro:where(.intro--layout-split) {
-		--intro-panel: var(--so-color-opening, color-mix(in srgb, var(--so-color-brand) 16%, var(--so-color-surface-alt)));
+		--intro-panel: var(--so-color-opening, var(--so-color-surface-alt));
 	}
 	.intro:where(.intro--layout-split.intro--tone-opening) {
 		--intro-ground: var(--so-color-background);

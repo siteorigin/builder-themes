@@ -176,7 +176,7 @@
 		--menu-rule: color-mix(in srgb, var(--so-color-on-inverse) 22%, transparent);
 	}
 	.menu:where(.menu--tone-opening) {
-		background-color: var(--so-color-opening, color-mix(in srgb, var(--so-color-brand) 16%, var(--so-color-surface-alt)));
+		background-color: var(--so-color-opening, var(--so-color-surface-alt));
 		color: var(--so-color-on-opening, var(--so-color-text));
 		--menu-quiet: var(--so-color-on-opening-muted, var(--so-color-muted));
 		--menu-rule: color-mix(in srgb, currentColor 26%, transparent);

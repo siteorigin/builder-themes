@@ -75,7 +75,7 @@
 	}
 	.locks:where(.locks--tone-opening) {
 		--locks-figure: var(--so-color-opening-figure, var(--so-color-brand));
-		background: var(--so-color-opening, color-mix(in srgb, var(--so-color-brand) 16%, var(--so-color-surface-alt)));
+		background: var(--so-color-opening, var(--so-color-surface-alt));
 		color: var(--so-color-on-opening, var(--so-color-text));
 	}
 	.locks:where(.locks--tone-muted) {

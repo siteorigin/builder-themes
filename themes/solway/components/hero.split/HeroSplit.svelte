@@ -174,7 +174,7 @@
 		color: var(--so-color-text);
 	}
 	.hero:where(.hero--tone-opening) {
-		--hero-ground: var(--so-color-opening, color-mix(in srgb, var(--so-color-brand) 16%, var(--so-color-surface-alt)));
+		--hero-ground: var(--so-color-opening, var(--so-color-surface-alt));
 		color: var(--so-color-on-opening, var(--so-color-text));
 	}
 	.hero:where(.hero--tone-muted) {

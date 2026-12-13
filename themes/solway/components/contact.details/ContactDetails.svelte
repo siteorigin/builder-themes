@@ -156,7 +156,7 @@
 		--sx-panel: color-mix(in srgb, var(--so-color-on-inverse) 7%, transparent);
 	}
 	:where(.contact--tone-opening) {
-		background-color: var(--so-color-opening, color-mix(in srgb, var(--so-color-brand) 16%, var(--so-color-surface-alt)));
+		background-color: var(--so-color-opening, var(--so-color-surface-alt));
 		color: var(--so-color-on-opening, var(--so-color-text));
 		--sx-quiet: var(--so-color-on-opening-muted, var(--so-color-muted));
 		--sx-rule: color-mix(in srgb, currentColor 24%, transparent);
@@ -462,7 +462,7 @@
 			grid-column: calc(8 + var(--contact-panel-shift)) / -1;
 			margin-block-start: calc(-1 * var(--so-space-3xl));
 			margin-inline-end: calc(-1 * (var(--so-container-gutter) + max(0px, (100cqw - var(--so-container-content)) / 2)));
-			background: var(--so-color-opening, color-mix(in srgb, var(--so-color-brand) 16%, var(--so-color-surface-alt)));
+			background: var(--so-color-opening, var(--so-color-surface-alt));
 		}
 		.contact__details:where(.contact--layout-panel .contact__details) {
 			display: contents;

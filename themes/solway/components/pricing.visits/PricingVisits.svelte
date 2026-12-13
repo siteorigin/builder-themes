@@ -127,7 +127,7 @@
 		min-height: calc(17rem * var(--visits-share));
 		padding: var(--so-space-lg);
 		border-radius: var(--so-radius-md);
-		background: var(--so-color-opening, color-mix(in srgb, var(--so-color-brand) 16%, var(--so-color-surface-alt)));
+		background: var(--so-color-opening, var(--so-color-surface-alt));
 		color: var(--so-color-on-opening, var(--so-color-text));
 	}
 	.visits__visit:where(:first-child) {

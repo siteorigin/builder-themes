@@ -46,7 +46,7 @@
 		overflow: clip;
 	}
 	.pause:where(.pause--tone-opening) {
-		background: var(--so-color-opening, color-mix(in srgb, var(--so-color-brand) 16%, var(--so-color-surface-alt)));
+		background: var(--so-color-opening, var(--so-color-surface-alt));
 		color: var(--so-color-on-opening, var(--so-color-text));
 	}
 	.pause:where(.pause--tone-muted) {
@@ -80,7 +80,7 @@
 		gap: var(--so-space-xs);
 		margin-inline: calc(-1 * var(--so-container-gutter));
 		padding: var(--so-space-xl) var(--so-container-gutter);
-		background: var(--so-color-opening, color-mix(in srgb, var(--so-color-brand) 16%, var(--so-color-surface-alt)));
+		background: var(--so-color-opening, var(--so-color-surface-alt));
 		color: var(--so-color-on-opening, var(--so-color-text));
 	}
 	.pause__pool:where(.pause--tone-opening *) {

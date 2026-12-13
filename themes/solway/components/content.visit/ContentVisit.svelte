@@ -124,7 +124,7 @@
 		--visit-ground: var(--so-color-background);
 		--visit-quiet: var(--so-color-muted);
 		--visit-label: var(--so-color-brand);
-		--visit-mark: var(--so-color-opening, color-mix(in srgb, var(--so-color-brand) 16%, var(--so-color-surface-alt)));
+		--visit-mark: var(--so-color-opening, var(--so-color-surface-alt));
 		--visit-on-mark: var(--so-color-on-opening, var(--so-color-text));
 		container: visit-section / inline-size;
 		align-content: center;
@@ -137,7 +137,7 @@
 		--visit-ground: var(--so-color-surface-alt);
 	}
 	.visit:where(.visit--tone-opening) {
-		--visit-ground: var(--so-color-opening, color-mix(in srgb, var(--so-color-brand) 16%, var(--so-color-surface-alt)));
+		--visit-ground: var(--so-color-opening, var(--so-color-surface-alt));
 		--visit-quiet: var(--so-color-on-opening-muted, var(--so-color-muted));
 		--visit-label: var(--so-color-opening-label, var(--so-color-brand));
 		--visit-mark: var(--so-color-background);

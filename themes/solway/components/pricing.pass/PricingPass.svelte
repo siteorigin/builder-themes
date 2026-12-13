@@ -106,7 +106,7 @@
 		--pass-ink: var(--so-color-on-opening, var(--so-color-brand));
 		--pass-on-ink: var(--so-color-opening, var(--so-color-on-brand));
 		--pass-quiet: var(--so-color-on-opening-muted, var(--so-color-muted));
-		background: var(--so-color-opening, color-mix(in srgb, var(--so-color-brand) 16%, var(--so-color-surface-alt)));
+		background: var(--so-color-opening, var(--so-color-surface-alt));
 		color: var(--so-color-on-opening, var(--so-color-text));
 	}
 	.pass:where(.pass--tone-muted) {

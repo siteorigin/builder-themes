@@ -154,7 +154,7 @@
 		gap: var(--so-space-xl);
 		padding: var(--so-space-lg);
 		border-radius: var(--so-radius-lg);
-		background: var(--so-color-opening, color-mix(in srgb, var(--so-color-brand) 16%, var(--so-color-surface-alt)));
+		background: var(--so-color-opening, var(--so-color-surface-alt));
 		color: var(--so-color-on-opening, var(--so-color-text));
 	}
 	:where(.cta--tone-default) .cta__panel {
@@ -465,7 +465,7 @@
 	}
 	/* With no panel the tone paints the band behind the whole invitation. */
 	.cta:where(:is(.cta--layout-quiet, .cta--layout-strip, .cta--layout-phone, .cta--layout-question).cta--tone-opening) {
-		background: var(--so-color-opening, color-mix(in srgb, var(--so-color-brand) 16%, var(--so-color-surface-alt)));
+		background: var(--so-color-opening, var(--so-color-surface-alt));
 	}
 	.cta:where(:is(.cta--layout-quiet, .cta--layout-strip, .cta--layout-phone, .cta--layout-question).cta--tone-muted) {
 		background: var(--so-color-surface-alt);

@@ -233,7 +233,7 @@
 		height: var(--steps-marker);
 		/* The opening ground again: the numbers and the page's first colour read as one family. */
 		color: var(--so-color-on-opening, var(--so-color-brand-strong));
-		background: var(--so-color-opening, color-mix(in srgb, var(--so-color-brand) 16%, var(--so-color-surface-alt)));
+		background: var(--so-color-opening, var(--so-color-surface-alt));
 		border-radius: calc(var(--so-radius-lg) * 4);
 		font-size: var(--so-text-lead-size);
 	}
