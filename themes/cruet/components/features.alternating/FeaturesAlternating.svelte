@@ -17,14 +17,17 @@
 		eyebrow = 'How we cook',
 		heading = 'From the market to the pass',
 		headingLevel = 'h2',
-		lead = 'Three habits that shape every plate we send out.',
+		lead = 'A day in the kitchen, from the first delivery to the last plate.',
 		items,
+		numberRows = true,
+		phoneOrder = 'picture',
 		variant_tone = 'default',
 		variant_shape = 'default',
 		variant_layout = 'default',
 		so_text,
 		so_oi,
 		so_editing,
+		so_eager = false,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -38,6 +41,10 @@
 		const level = Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2);
 		return `h${has(heading) ? Math.min(level + 1, 6) : level}`;
 	});
+	const hasWords = (item) => has(item.title) || has(item.text) || has(item.eyebrow) || (has(item.linkLabel) && has(item.link));
+	const shown = $derived((items ?? []).filter((item) => so_editing || has(item.image) || hasWords(item)));
+	const side = (item) => item.side === 'start' || item.side === 'end' ? item.side : shown.indexOf(item) % 2 ? 'start' : 'end';
+	const light = (i) => i === 0 ? 'evening' : i === 1 ? 'night' : 'day';
 	const overnight = $derived(variant_layout === 'overnight');
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
@@ -46,91 +53,78 @@
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
-{#if overnight}
 <section
-	class={['alternating', 'overnight', 'so-section', `overnight--tone-${variant_tone}`, so_o?.root, className]}
+	class={[
+		'alternating', 'so-section', overnight && 'overnight',
+		overnight ? `overnight--tone-${variant_tone}` : `alternating--tone-${variant_tone}`,
+		`alternating--shape-${variant_shape}`, !numberRows && 'alternating--unnumbered',
+		phoneOrder === 'words' && 'alternating--words-first', so_o?.root, className
+	]}
+	hidden={!so_editing && !hasIntro && !shown.length}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	{#if hasIntro}
-		<div class={['overnight__opening', so_o?.intro]}>
-			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="alternating__eyebrow">{eyebrow}</p>{/if}
-			{#if has(heading)}<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['overnight__heading', so_o?.heading]}>{heading}</svelte:element>{/if}
-			{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['overnight__lead', so_o?.lead]}>{lead}</p>{/if}
-		</div>
-	{/if}
-	{#if has(items)}
-		<ul class={['alternating__rows', 'overnight__rows', so_o?.rows]}>
-			{#each items as item, i (item.id)}
-				<li class={['alternating__row', 'overnight__row', i === 0 ? 'overnight__row--evening' : i === 1 ? 'overnight__row--night' : 'overnight__row--day', so_o?.row, so_oi?.[item.id]?.row]}>
-					{#if has(item.image) || so_editing}
-						<div class={['alternating__photo', so_o?.rowFrame, so_oi?.[item.id]?.rowFrame]}>
-							<SoImage image={item.image} eager={i === 0} sizes="100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
-						</div>
-					{/if}
-					<div class={['overnight__words', so_o?.rowCopy, so_oi?.[item.id]?.rowCopy]}>
-						<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['alternating__title', so_o?.rowTitle, so_oi?.[item.id]?.rowTitle]}>{item.title}</svelte:element>
-						{#if has(item.eyebrow)}<p data-so-text={so_text?.('items.eyebrow', item.id)} class="alternating__row-eyebrow">{item.eyebrow}</p>{/if}
-						{#if has(item.text)}<p data-so-text={so_text?.('items.text', item.id)} class={['alternating__text', so_o?.rowText, so_oi?.[item.id]?.rowText]}>{@render prose(item.text)}</p>{/if}
-						{#if has(item.linkLabel)}
-							<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="alternating__link">{item.linkLabel}</SoLink>
-						{/if}
-					</div>
-				</li>
-			{/each}
-		</ul>
-	{/if}
-</section>
-{:else}
-<section
-	class={['alternating', 'so-section', `alternating--tone-${variant_tone}`, `alternating--shape-${variant_shape}`, so_o?.root, className]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
->
-	<div class={['alternating__inner', so_o?.container]}>
+	<div class={[overnight ? 'overnight__inner' : 'alternating__inner', so_o?.container]}>
 		{#if hasIntro}
-			<div class={['alternating__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="alternating__eyebrow">{eyebrow}</p>{/if}
+			<div class={['alternating__intro', overnight && 'overnight__opening', so_o?.intro]}>
+				{#if has(eyebrow)}
+					<p data-so-text={so_text?.('eyebrow')} class={['alternating__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>
+				{/if}
 				{#if has(heading)}
 					<div class="alternating__heading-box">
-						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['alternating__heading', so_o?.heading]}>{heading}</svelte:element>
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={[overnight ? 'overnight__heading' : 'alternating__heading', so_o?.heading]}>{heading}</svelte:element>
 					</div>
 				{/if}
 				{#if has(lead)}
 					<div class="alternating__lead-box">
-						<p data-so-text={so_text?.('lead')} class={['alternating__lead', so_o?.lead]}>{lead}</p>
+						<p data-so-text={so_text?.('lead')} class={[overnight ? 'overnight__lead' : 'alternating__lead', so_o?.lead]}>{lead}</p>
 					</div>
 				{/if}
 			</div>
 		{/if}
-		{#if has(items)}
-			<ul class={['alternating__rows', so_o?.rows]}>
-				{#each items as item (item.id)}
-					<li class={['alternating__row', `alternating__row--side-${item.side === 'start' ? 'start' : 'end'}`, so_o?.row, so_oi?.[item.id]?.row]}>
-						{#if has(item.image) || so_editing}
-							<div class={['alternating__figure', so_o?.rowFrame, so_oi?.[item.id]?.rowFrame]}>
-								<SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
-							</div>
-						{/if}
-						<div class={['alternating__copy', so_o?.rowCopy, so_oi?.[item.id]?.rowCopy]}>
-							{#if has(item.eyebrow)}<p data-so-text={so_text?.('items.eyebrow', item.id)} class="alternating__row-eyebrow">{item.eyebrow}</p>{/if}
-							<div class="alternating__name">
-								<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['alternating__title', so_o?.rowTitle, so_oi?.[item.id]?.rowTitle]}>{item.title}</svelte:element>
-							</div>
-							{#if has(item.text)}
-								<div class="alternating__words">
-									<p data-so-text={so_text?.('items.text', item.id)} class={['alternating__text', so_o?.rowText, so_oi?.[item.id]?.rowText]}>{@render prose(item.text)}</p>
+		{#if shown.length}
+			<ul role="list" class={['alternating__rows', so_o?.rows]}>
+				{#each items ?? [] as item (item.id)}
+					{@const i = shown.indexOf(item)}
+					{#if i >= 0}
+						<li class={[
+							'alternating__row', overnight && 'overnight__row',
+							overnight ? `overnight__row--${light(i)}` : `alternating__row--side-${side(item)}`,
+							so_o?.row, so_oi?.[item.id]?.row
+						]}>
+							{#if has(item.image) || so_editing}
+								<div class={[overnight ? 'alternating__photo' : 'alternating__figure', so_o?.rowFrame, so_oi?.[item.id]?.rowFrame]}>
+									<div class="alternating__crop">
+										<SoImage image={item.image} eager={so_eager && i === 0} sizes="auto, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
+									</div>
 								</div>
 							{/if}
-							{#if has(item.linkLabel)}
-								<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="alternating__link">{item.linkLabel}</SoLink>
+							{#if hasWords(item) || so_editing}
+								<div class={['alternating__copy', overnight && 'overnight__words', so_o?.rowCopy, so_oi?.[item.id]?.rowCopy]}>
+									{#if has(item.eyebrow)}
+										<p data-so-text={so_text?.('items.eyebrow', item.id)} class={['alternating__row-eyebrow', so_o?.rowLabel, so_oi?.[item.id]?.rowLabel]}>{item.eyebrow}</p>
+									{/if}
+									{#if has(item.title)}
+										<div class="alternating__name">
+											<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['alternating__title', so_o?.rowTitle, so_oi?.[item.id]?.rowTitle]}>{item.title}</svelte:element>
+										</div>
+									{/if}
+									{#if has(item.text)}
+										<div class="alternating__words">
+											<p data-so-text={so_text?.('items.text', item.id)} class={['alternating__text', so_o?.rowText, so_oi?.[item.id]?.rowText]}>{@render prose(item.text)}</p>
+										</div>
+									{/if}
+									{#if has(item.linkLabel) && has(item.link)}
+										<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class={['alternating__link', so_o?.rowLink, so_oi?.[item.id]?.rowLink]}>{item.linkLabel}</SoLink>
+									{/if}
+								</div>
 							{/if}
-						</div>
-					</li>
+						</li>
+					{/if}
 				{/each}
 			</ul>
 		{/if}
 	</div>
 </section>
-{/if}
 
 <style>
 	:where(.alternating--tone-default) {
@@ -195,13 +189,17 @@
 		color: var(--so-color-muted);
 	}
 	@media (min-width: 1024px) {
-		:where(.alternating__intro:has(.alternating__lead)) {
+		.alternating__intro:where(:has(.alternating__lead):has(.alternating__heading, .alternating__eyebrow)) {
 			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
 			column-gap: var(--so-grid-gutter);
 		}
-		.alternating__lead-box {
+		.alternating__heading-box,
+		:where(.alternating__intro) .alternating__eyebrow {
+			grid-column: 1;
+		}
+		:where(.alternating__intro:has(.alternating__heading, .alternating__eyebrow)) .alternating__lead-box {
 			grid-column: 2;
-			grid-row: 2 / span 2;
+			grid-row: 1 / span 2;
 			align-self: end;
 		}
 		.alternating__lead {
@@ -209,6 +207,9 @@
 		}
 	}
 
+	.alternating__intro:where(:last-child) {
+		margin-block-end: 0;
+	}
 	/* The Rows' split: how many of twelve columns each row's copy takes beside its picture, from tablet up. */
 	.alternating__rows {
 		--alternating-split: 5;
@@ -247,6 +248,14 @@
 		}
 	}
 
+	@media (max-width: 767.98px) {
+		:where(.alternating--words-first) .alternating__figure {
+			order: 1;
+		}
+	}
+	.alternating__crop {
+		overflow: hidden;
+	}
 	/* A paper mat; 4:3 by default, square or wide by the shape option. */
 	.alternating__figure {
 		padding: var(--so-space-mat, var(--so-space-xs));
@@ -273,6 +282,9 @@
 	:where(.alternating--shape-wide .alternating__figure) :global(.alternating__picture) {
 		aspect-ratio: 3 / 2;
 	}
+	:where(.alternating--shape-portrait .alternating__figure) :global(.alternating__picture) {
+		aspect-ratio: 4 / 5;
+	}
 	:where(.alternating__figure) :global(.so-img--placeholder) {
 		display: grid;
 		place-items: center;
@@ -287,7 +299,7 @@
 		flex-direction: column;
 		align-items: flex-start;
 	}
-	.alternating__copy::before {
+	:where(.alternating:not(.overnight, .alternating--unnumbered)) .alternating__copy::before {
 		content: counter(row, decimal-leading-zero);
 		content: counter(row, decimal-leading-zero) / '';
 		margin-block-end: var(--so-space-sm);
@@ -344,24 +356,24 @@
 
 	/* No picture: from tablet up the numeral, eyebrow and title keep the start, and the text and link stand beside them. */
 	@media (min-width: 768px) {
-		.alternating__copy:where(:first-child) {
+		.alternating__copy:where(:first-child:not(.overnight__words)) {
 			display: grid;
 			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
 			grid-template-rows: auto auto auto 1fr;
 			column-gap: var(--alternating-gap);
 		}
-		.alternating__copy:where(:first-child)::before,
-		:where(.alternating__copy:first-child) > :is(.alternating__row-eyebrow, .alternating__name) {
+		.alternating__copy:where(:first-child:not(.overnight__words))::before,
+		:where(.alternating__copy:first-child:not(.overnight__words)) > :is(.alternating__row-eyebrow, .alternating__name) {
 			grid-column: 1;
 		}
-		.alternating__words:where(.alternating__copy:first-child > *) {
+		.alternating__words:where(.alternating__copy:first-child:not(.overnight__words) > *) {
 			grid-column: 2;
 			grid-row: 1 / span 3;
 		}
-		.alternating__text:where(.alternating__copy:first-child *) {
+		.alternating__text:where(.alternating__copy:first-child:not(.overnight__words) *) {
 			margin-block-start: 0;
 		}
-		:where(.alternating__copy:first-child) > :global(.alternating__link) {
+		:where(.alternating__copy:first-child:not(.overnight__words)) > :global(.alternating__link) {
 			grid-column: 2;
 			grid-row: 4;
 			justify-self: start;
@@ -379,11 +391,22 @@
 		color: var(--so-color-text);
 		text-align: center;
 	}
-	:where(.overnight--tone-muted) {
+	.overnight:where(.overnight--tone-muted) {
 		--overnight-day: var(--so-color-surface-alt);
+	}
+	.overnight__inner {
+		margin-inline: auto;
+	}
+	:where(.overnight__opening) :is(.alternating__heading-box, .alternating__lead-box),
+	:where(.overnight__words) :is(.alternating__name, .alternating__words) {
+		display: grid;
+		justify-items: center;
+		max-inline-size: 100%;
 	}
 	.overnight__opening {
 		display: flex;
+		margin: 0 auto;
+		row-gap: 0;
 		flex-direction: column;
 		align-items: center;
 		padding: clamp(var(--so-space-lg), 4vw, var(--so-space-2xl)) var(--so-container-gutter);
@@ -391,15 +414,26 @@
 		color: var(--so-color-on-opening, var(--so-color-text));
 		container-type: inline-size;
 	}
+	:where(.overnight__opening) .alternating__eyebrow {
+		color: var(--so-color-opening-accent, var(--so-color-on-opening, var(--so-color-text)));
+		margin-block-end: var(--so-space-md);
+	}
+	:where(.overnight--tone-inverse) .overnight__opening {
+		background-color: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+	:where(.overnight--tone-inverse .overnight__opening) .alternating__eyebrow {
+		color: var(--so-color-on-inverse);
+	}
 	.overnight__heading {
-		max-inline-size: 11em;
+		max-inline-size: min(11em, 100%);
 		font-family: var(--so-text-display-family);
-		font-size: calc(var(--so-text-display-size) * 1.25);
+		font-size: min(calc(var(--so-text-display-size) * 1.25), 19cqi);
 		line-height: 0.98;
 		font-weight: var(--so-text-display-weight);
 		letter-spacing: var(--so-text-display-tracking);
 		text-wrap: balance;
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 	}
 	.overnight__lead {
 		max-inline-size: 30em;
@@ -417,6 +451,7 @@
 	}
 	.overnight__words {
 		display: flex;
+		flex: none;
 		flex-direction: column;
 		align-items: center;
 		inline-size: 100%;
@@ -460,6 +495,10 @@
 	}
 	/* The dark: the evening's words, then nothing but a thin moon while the dough is left alone. */
 	.overnight__row--evening {
+		--so-surface-ink: var(--so-color-on-inverse);
+		--so-surface-ink-text: var(--so-color-inverse);
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 62%, transparent);
 		padding-block-end: var(--so-space-3xl);
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
@@ -479,15 +518,24 @@
 		padding-block-start: var(--so-space-2xl);
 	}
 	/* The dough: a dome in the page's ground, standing on it. */
+	.overnight__row--night,
+	.overnight__row--day {
+		--so-surface-ink: var(--so-color-brand);
+		--so-surface-ink-text: var(--so-color-on-brand);
+		--so-surface-ink-secondary: var(--so-color-brand);
+		--so-surface-ink-secondary-edge: var(--so-color-brand);
+	}
 	.overnight__row--night {
-		background-color: var(--so-color-inverse);
+		--dome-height: calc(clamp(7rem, 21vw, 18rem) * var(--overnight-dome) / 100);
+		--dome-lift: calc(clamp(3rem, 12vw, 11rem) * var(--overnight-dome) / 100);
+		background: var(--overnight-day) linear-gradient(var(--so-color-inverse), var(--so-color-inverse)) no-repeat 0 0 / 100% var(--dome-height);
 	}
 	.overnight__row--night::before {
 		content: '';
 		display: block;
 		flex: none;
 		inline-size: min(100%, 74rem);
-		block-size: calc(clamp(7rem, 21vw, 18rem) * var(--overnight-dome) / 100);
+		block-size: var(--dome-height);
 		margin-inline: auto;
 		margin-block-end: -1px;
 		border-radius: 50% 50% 0 0 / 100% 100% 0 0;
@@ -496,12 +544,12 @@
 	:where(.overnight__row--night) .overnight__words {
 		position: relative;
 		max-inline-size: none;
-		margin-block-start: calc(clamp(3rem, 12vw, 11rem) * -1 * var(--overnight-dome) / 100);
+		margin-block-start: calc(-1 * var(--dome-lift));
 		padding-block-end: var(--so-space-2xl);
-		background: linear-gradient(var(--overnight-day), var(--overnight-day)) no-repeat 0 100% / 100% calc(100% - clamp(3rem, 12vw, 11rem) * var(--overnight-dome) / 100);
+		background: linear-gradient(var(--overnight-day), var(--overnight-day)) no-repeat 0 100% / 100% calc(100% - var(--dome-lift));
 	}
-	:where(.overnight__row--night) :is(.alternating__text, .alternating__title) {
-		max-inline-size: 34rem;
+	:where(.overnight__row--night) :is(.alternating__text, .alternating__title, .alternating__row-eyebrow) {
+		max-inline-size: min(34rem, 90%);
 	}
 	/* A pixel under the dough, so no seam of the dark shows between them. */
 	.overnight__row--day {
@@ -535,5 +583,15 @@
 		:where(:is(.overnight__row--day, .overnight__row--night) .alternating__photo) :global(.alternating__picture) {
 			aspect-ratio: 2 / 1;
 		}
+	}
+	/* In Overnight the first picture keeps its panoramic crop. Later photographs take the chosen shape. */
+	:where(.alternating--shape-square .overnight__row:not(.overnight__row--evening)) :global(.alternating__picture) {
+		aspect-ratio: 1;
+	}
+	:where(.alternating--shape-wide .overnight__row:not(.overnight__row--evening)) :global(.alternating__picture) {
+		aspect-ratio: 3 / 2;
+	}
+	:where(.alternating--shape-portrait .overnight__row:not(.overnight__row--evening)) :global(.alternating__picture) {
+		aspect-ratio: 4 / 5;
 	}
 </style>

@@ -280,7 +280,7 @@
 		"overrides": {
 			"intro": {
 				"base": {
-					"gap": "24px"
+					"rowGap": "24px"
 				}
 			},
 			"heading": {
@@ -424,6 +424,130 @@
 		"variants": {
 			"layout": "overnight",
 			"tone": "muted"
+		}
+	},
+	"automatic": {
+		"props": {
+			"items": [
+				{"id": "item-1", "eyebrow": "Morning", "title": "We shop before we open", "text": "Most of what we cook arrives by hand from two farms and a fish stall within a few miles. If it is not good, it is not on the menu that day.", "image": {"assetId": "@media:dish-fish", "alt": "Crisp-skinned fish with greens and lemon"}, "side": "alternate", "linkLabel": "View the menu", "link": {"type": "url", "target": "https://example.com/menu"}},
+				{"id": "item-2", "eyebrow": "Afternoon", "title": "Bread and stocks take their time", "text": "Dough is shaped the day before and stocks simmer through the afternoon. Nothing here is hurried, and you can taste the difference.", "image": {"assetId": "@media:dish-pasta", "alt": "Ribbons of pasta in a tomato sauce"}, "side": "alternate", "linkLabel": "View the menu", "link": {"type": "url", "target": "https://example.com/menu"}},
+				{"id": "item-3", "eyebrow": "Evening", "title": "Plates leave the pass warm", "text": "Short menu, cooked to order, sent out as soon as it is ready. Ask us anything about what is in a dish.", "image": {"assetId": "@media:dish-squash", "alt": "Squash with toasted seeds and sage"}, "side": "alternate", "linkLabel": "View the menu", "link": {"type": "url", "target": "https://example.com/menu"}}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"shape": "portrait"
+		}
+	},
+	"words-first": {
+		"props": {
+			"items": [
+				{"id": "item-1", "eyebrow": "Morning", "title": "We shop before we open", "text": "Most of what we cook arrives by hand from two farms and a fish stall within a few miles. If it is not good, it is not on the menu that day.", "image": {"assetId": "@media:dish-fish", "alt": "Crisp-skinned fish with greens and lemon"}, "side": "alternate", "linkLabel": "View the menu", "link": {"type": "url", "target": "https://example.com/menu"}},
+				{"id": "item-2", "eyebrow": "Afternoon", "title": "Bread and stocks take their time", "text": "Dough is shaped the day before and stocks simmer through the afternoon. Nothing here is hurried, and you can taste the difference.", "image": {"assetId": "@media:dish-pasta", "alt": "Ribbons of pasta in a tomato sauce"}, "side": "alternate", "linkLabel": "View the menu", "link": {"type": "url", "target": "https://example.com/menu"}},
+				{"id": "item-3", "eyebrow": "Evening", "title": "Plates leave the pass warm", "text": "Short menu, cooked to order, sent out as soon as it is ready. Ask us anything about what is in a dish.", "image": {"assetId": "@media:dish-squash", "alt": "Squash with toasted seeds and sage"}, "side": "alternate", "linkLabel": "View the menu", "link": {"type": "url", "target": "https://example.com/menu"}}
+			],
+			"numberRows": false,
+			"phoneOrder": "words"
+		},
+		"variants": {
+			"tone": "inverse",
+			"shape": "wide"
+		}
+	},
+	"all-six": {
+		"props": {
+			"items": [
+				{"id": "item-1", "eyebrow": "Morning", "title": "We shop before we open", "text": "Most of what we cook arrives by hand from two farms and a fish stall within a few miles. If it is not good, it is not on the menu that day.", "image": {"assetId": "@media:dish-fish", "alt": "Crisp-skinned fish with greens and lemon"}, "side": "alternate", "linkLabel": "View the menu", "link": {"type": "url", "target": "https://example.com/menu"}},
+				{"id": "item-2", "eyebrow": "Afternoon", "title": "Bread and stocks take their time", "text": "Dough is shaped the day before and stocks simmer through the afternoon. Nothing here is hurried, and you can taste the difference.", "image": {"assetId": "@media:dish-pasta", "alt": "Ribbons of pasta in a tomato sauce"}, "side": "alternate", "linkLabel": "View the menu", "link": {"type": "url", "target": "https://example.com/menu"}},
+				{"id": "item-3", "eyebrow": "Evening", "title": "Plates leave the pass warm", "text": "Short menu, cooked to order, sent out as soon as it is ready. Ask us anything about what is in a dish.", "image": {"assetId": "@media:dish-squash", "alt": "Squash with toasted seeds and sage"}, "side": "alternate", "linkLabel": "View the menu", "link": {"type": "url", "target": "https://example.com/menu"}},
+				{"id": "bake-item-1", "eyebrow": "Evening", "title": "We mix the dough", "text": "The last job before the lights go out.", "image": {"assetId": "@media:dough-hands", "alt": "Hands shaping a ball of dough"}, "side": "alternate", "linkLabel": "More about our bread", "link": {"type": "url", "target": "https://example.com/bread"}},
+				{"id": "bake-item-2", "eyebrow": "At night", "title": "The loaves rise slowly", "text": "The pastry rests in the cool room until dawn.", "image": {"assetId": "@media:buns", "alt": "A tray of glazed cardamom buns"}, "side": "alternate", "linkLabel": "More about our bread", "link": {"type": "url", "target": "https://example.com/bread"}},
+				{"id": "bake-item-3", "eyebrow": "The morning after", "title": "First out of the oven", "text": "The first batch reaches the counter by seven.", "image": {"assetId": "@media:oven-loaves", "alt": "Sourdough loaves beside an oven"}, "side": "alternate", "linkLabel": "More about our bread", "link": {"type": "url", "target": "https://example.com/bread"}}
+			]
+		},
+		"variants": {
+			"shape": "square"
+		}
+	},
+	"half-filled": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"items": [
+				{"id": "item-1", "eyebrow": "", "title": "", "text": "", "image": {"assetId": "@media:dish-fish", "alt": "Crisp-skinned fish with greens and lemon"}, "side": "alternate", "linkLabel": "", "link": {"type": "url", "target": "https://example.com/menu"}},
+				{"id": "item-2", "eyebrow": "Afternoon", "title": "", "text": "Dough is shaped the day before and stocks simmer through the afternoon. Nothing here is hurried, and you can taste the difference.", "image": {"assetId": "@media:dish-pasta", "alt": "Ribbons of pasta in a tomato sauce"}, "side": "alternate", "linkLabel": "View the menu", "link": {"type": "none", "target": ""}},
+				{"id": "item-3", "eyebrow": "Evening", "title": "Plates leave the pass warm", "text": "Short menu, cooked to order, sent out as soon as it is ready. Ask us anything about what is in a dish.", "image": {"assetId": null, "alt": ""}, "side": "alternate", "linkLabel": "", "link": {"type": "url", "target": "https://example.com/menu"}}
+			]
+		}
+	},
+	"no-row-numbers": {
+		"props": {
+			"numberRows": false,
+			"items": [
+				{"id": "item-1", "eyebrow": "Morning", "title": "We shop before we open", "text": "Most of what we cook arrives by hand from two farms and a fish stall within a few miles. If it is not good, it is not on the menu that day.", "image": {"assetId": null, "alt": ""}, "side": "alternate", "linkLabel": "Ask us", "link": {"type": "url", "target": "https://example.com"}},
+				{"id": "item-2", "eyebrow": "", "title": "", "text": "Dough is shaped the day before and stocks simmer through the afternoon. Nothing here is hurried, and you can taste the difference.", "image": {"assetId": null, "alt": ""}, "side": "alternate", "linkLabel": "Ask us", "link": {"type": "none", "target": ""}},
+				{"id": "item-3", "eyebrow": "", "title": "Plates leave the pass warm", "text": "Short menu, cooked to order, sent out as soon as it is ready. Ask us anything about what is in a dish.", "image": {"assetId": null, "alt": ""}, "side": "alternate", "linkLabel": "Ask us", "link": {"type": "none", "target": ""}}
+			]
+		}
+	},
+	"one-blank": {
+		"props": {
+			"items": [
+				{"id": "a", "title": "", "eyebrow": "", "text": "", "image": {"assetId": null, "alt": ""}, "linkLabel": "Read more", "link": {"type": "none", "target": ""}, "side": "alternate"},
+				{"id": "item-1", "eyebrow": "Evening", "title": "We mix the dough", "text": "The last job before the lights go out.", "image": {"assetId": "@media:dough-hands", "alt": "Hands shaping a ball of dough"}, "side": "alternate", "linkLabel": "More about our bread", "link": {"type": "url", "target": "https://example.com/bread"}},
+				{"id": "item-2", "eyebrow": "At night", "title": "The loaves rise slowly", "text": "The pastry rests in the cool room until dawn.", "image": {"assetId": "@media:buns", "alt": "A tray of glazed cardamom buns"}, "side": "alternate", "linkLabel": "More about our bread", "link": {"type": "url", "target": "https://example.com/bread"}},
+				{"id": "item-3", "eyebrow": "The morning after", "title": "First out of the oven", "text": "The first batch reaches the counter by seven.", "image": {"assetId": "@media:oven-loaves", "alt": "Sourdough loaves beside an oven"}, "side": "alternate", "linkLabel": "More about our bread", "link": {"type": "url", "target": "https://example.com/bread"}}
+			]
+		},
+		"variants": {
+			"layout": "overnight",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"var:domeHeight": 70
+				}
+			}
+		}
+	},
+	"high-dome": {
+		"props": {
+			"eyebrow": "How the bread is made",
+			"heading": "Two days and a night",
+			"lead": "It starts the afternoon before.",
+			"items": [
+				{"id": "item-1", "eyebrow": "Evening", "title": "We mix the dough", "text": "The last job before the lights go out.", "image": {"assetId": "@media:dough-hands", "alt": "Hands shaping a ball of dough"}, "side": "alternate", "linkLabel": "More about our bread", "link": {"type": "url", "target": "https://example.com/bread"}},
+				{"id": "item-2", "eyebrow": "At night", "title": "The loaves rise slowly", "text": "The pastry rests in the cool room until dawn.", "image": {"assetId": "@media:buns", "alt": "A tray of glazed cardamom buns"}, "side": "alternate", "linkLabel": "More about our bread", "link": {"type": "url", "target": "https://example.com/bread"}},
+				{"id": "item-3", "eyebrow": "The morning after", "title": "First out of the oven", "text": "The first batch reaches the counter by seven.", "image": {"assetId": "@media:oven-loaves", "alt": "Sourdough loaves beside an oven"}, "side": "alternate", "linkLabel": "More about our bread", "link": {"type": "url", "target": "https://example.com/bread"}}
+			]
+		},
+		"variants": {
+			"layout": "overnight",
+			"tone": "muted"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"var:domeHeight": 140
+				}
+			}
+		}
+	},
+	"right-to-left": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "من المخبز",
+			"heading": "يومان وليلة",
+			"lead": "من أول المساء إلى الصباح",
+			"items": [
+				{"id": "item-1", "eyebrow": "في المساء", "title": "نجهز العجين", "text": "ننتظر حتى يأتي الوقت المناسب", "image": {"assetId": "@media:dough-hands", "alt": "Hands shaping a ball of dough"}, "side": "alternate", "linkLabel": "المزيد عن الخبز", "link": {"type": "url", "target": "https://example.com/bread"}},
+				{"id": "item-2", "eyebrow": "طوال الليل", "title": "يختمر العجين بهدوء في الغرفة الباردة", "text": "ننتظر حتى يأتي الوقت المناسب", "image": {"assetId": "@media:buns", "alt": "A tray of glazed cardamom buns"}, "side": "alternate", "linkLabel": "المزيد عن الخبز", "link": {"type": "url", "target": "https://example.com/bread"}},
+				{"id": "item-3", "eyebrow": "في الصباح", "title": "نخبز مع شروق الشمس", "text": "ننتظر حتى يأتي الوقت المناسب", "image": {"assetId": "@media:oven-loaves", "alt": "Sourdough loaves beside an oven"}, "side": "alternate", "linkLabel": "المزيد عن الخبز", "link": {"type": "url", "target": "https://example.com/bread"}}
+			]
+		},
+		"variants": {
+			"layout": "overnight"
 		}
 	}
 }
