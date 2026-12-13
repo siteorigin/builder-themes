@@ -15,6 +15,8 @@ type Fact = 'practitioner' | 'level' | 'feeLink';
 interface Look {
   id: string;
   name: string;
+  /** What the page leads with, down to its practical facts: the middle of the layout's description. */
+  leads: string;
   opening: 'default' | 'media-start' | 'split' | 'centered' | 'headline';
   /**
    * How the practical facts are set, each kit its own way, so the visit card is not the one idea on every inner page:
@@ -33,7 +35,7 @@ const serviceEntry = (look: Look) => collectionLayout(
   {
     id: look.id,
     name: look.name,
-    description: 'One service on its own page: the title and summary in the soft inner-page panel with a way back to the index, the practical facts (duration, format, who it suits, owner-supplied fee), the explanation, one next step and the collection’s other entries.',
+    description: `One service on its own page: ${look.leads}, the explanation, one next step and the collection’s other entries.`,
     tags: ['service', 'treatment', 'class', 'programme', 'support', 'appointment'],
     target: 'entry',
     kind: 'structured'
@@ -189,12 +191,12 @@ const serviceEntry = (look: Look) => collectionLayout(
 );
 
 /** The theme's own: the opening's words first, the facts along one line and who it suits leading the words. A counsellor's. */
-export const SERVICE_ENTRY_LAYOUT = serviceEntry({ id: 'service-entry', name: 'Service', opening: 'default', facts: 'line', others: 'Other things people bring', without: ['practitioner', 'level', 'feeLink'] });
+export const SERVICE_ENTRY_LAYOUT = serviceEntry({ id: 'service-entry', name: 'Service', leads: 'the title and summary on the opening colour with a way back to the index, the practical facts (duration, format, owner-supplied fee) along one line, who it suits', opening: 'default', facts: 'line', others: 'Other things people bring', without: ['practitioner', 'level', 'feeLink'] });
 /** A split ground, the appointment as a ruled record beside the words: a dental practice's. */
-export const SERVICE_ENTRY_SPLIT_LAYOUT = serviceEntry({ id: 'service-entry-framed', name: 'Service, ruled record', opening: 'split', facts: 'record', others: 'Other treatments', without: ['level'] });
+export const SERVICE_ENTRY_SPLIT_LAYOUT = serviceEntry({ id: 'service-entry-framed', name: 'Service, ruled record', leads: 'the title and summary beside a framed picture with a way back to the index, a raised hand and what is left to the patient, the practical facts as a ruled record', opening: 'split', facts: 'record', others: 'Other treatments', without: ['level'] });
 /** Picture first, then the appointments drawn to their length: a clinic's. */
-export const SERVICE_ENTRY_MEDIA_LAYOUT = serviceEntry({ id: 'service-entry-picture-first', name: 'Service, picture first', opening: 'media-start', facts: 'visits', others: 'Other services', without: ['level'] });
+export const SERVICE_ENTRY_MEDIA_LAYOUT = serviceEntry({ id: 'service-entry-picture-first', name: 'Service, picture first', leads: 'a picture beside the title and summary with a way back to the index, the first visit and each one after drawn to their length with their fees, who it suits', opening: 'media-start', facts: 'visits', others: 'Other services', without: ['level'] });
 /** Centred, the facts set down the middle: a class's. */
-export const SERVICE_ENTRY_CENTERED_LAYOUT = serviceEntry({ id: 'service-entry-centered', name: 'Service, centred', opening: 'centered', facts: 'centred', others: 'Other classes', without: [] });
+export const SERVICE_ENTRY_CENTERED_LAYOUT = serviceEntry({ id: 'service-entry-centered', name: 'Service, centred', leads: 'the title and summary centred over a wide picture with a way back to the index, a line of reassurance, the practical facts and who it suits down the middle', opening: 'centered', facts: 'centred', others: 'Other classes', without: [] });
 /** A full-width headline over the picture, the facts large on a dark band: a programme's. */
-export const SERVICE_ENTRY_HEADLINE_LAYOUT = serviceEntry({ id: 'service-entry-headline', name: 'Service, headline', opening: 'headline', facts: 'band', others: 'Other programmes', without: ['practitioner'] });
+export const SERVICE_ENTRY_HEADLINE_LAYOUT = serviceEntry({ id: 'service-entry-headline', name: 'Service, headline', leads: 'a large title beside a slanted picture with a way back to the index, the week as a set on a dark band, who it suits and the practical facts', opening: 'headline', facts: 'band', others: 'Other programmes', without: ['practitioner'] });

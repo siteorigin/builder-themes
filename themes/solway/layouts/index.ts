@@ -67,7 +67,7 @@ export const SOLWAY_LAYOUTS: PageLayout[] = [
     b.place('faq.list', { eyebrow: '' }),
     b.place('cta.banner', { ...enquiryLinks }, muted)
   ]),
-  pageLayout({ id: 'home-solo', name: 'Home: solo practice', description: 'For one practitioner: the proposition beside a portrait, how the work goes, the practitioner in full, the first session and an enquiry panel. Nothing in it needs a team.', category: 'home', tags: ['home', 'therapist', 'counsellor', 'solo', 'independent', 'practitioner'] }, (b) => [
+  pageLayout({ id: 'home-solo', name: 'Home: solo practice', description: 'For one practitioner: the proposition beside a picture of the room, how the work goes, the practitioner in full, the first session and an enquiry panel. Nothing in it needs a team.', category: 'home', tags: ['home', 'therapist', 'counsellor', 'solo', 'independent', 'practitioner'] }, (b) => [
     b.place('hero.split', {
       eyebrow: 'Individual sessions',
       heading: 'A quiet room, and time to think things through',
@@ -142,7 +142,7 @@ export const SOLWAY_LAYOUTS: PageLayout[] = [
   ]),
 
   // Pages a care or appointment site needs.
-  pageLayout({ id: 'first-visit', name: 'First visit', description: 'What to expect at a first appointment: the steps with a note on preparation for each, the practical facts beside them, a reassurance and the questions people ask.', category: 'services', tags: ['first visit', 'first appointment', 'what to expect', 'new patients', 'new clients'] }, (b) => [
+  pageLayout({ id: 'first-visit', name: 'First visit', description: 'What to expect at a first appointment: the steps with a note on preparation for each, the practical facts below them, the questions people ask and an appointment panel.', category: 'services', tags: ['first visit', 'first appointment', 'what to expect', 'new patients', 'new clients'] }, (b) => [
     intro(b, { lead: 'What happens at a first appointment, how long it takes and what to bring, so there are no surprises on the day.' }),
     b.place('content.steps', { eyebrow: '', heading: 'How your first appointment goes', actionLabel: '', actionLink: { type: 'none', target: '' } }),
     b.place('layout.section', {}, { slots: { content: [b.place('block.facts', {}, { variant: { layout: 'grid', tone: 'muted' } })] }, variant: { spacing: 'compact' } }),

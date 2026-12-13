@@ -165,7 +165,7 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
     id: 'solway-yoga-pilates',
     name: 'Open Form Studio',
     description:
-      'For a small yoga and Pilates studio: leads with a beginner’s way in, then classes with their levels in plain words, a weekly timetable, instructor profiles, passes and membership pricing and a class enquiry form (no online booking).',
+      'For a small yoga and Pilates studio: leads with someone lying down and “Resting counts as joining in.”, then a beginner’s way in, classes with their levels in plain words, a weekly timetable, instructor profiles, passes and membership pricing and a class enquiry form (no online booking).',
     siteTypes: ['business'],
     tags: ['yoga', 'pilates', 'yoga studio', 'pilates studio', 'reformer', 'classes', 'timetable', 'beginners', 'memberships', 'instructors'],
     variation: 'first-light',

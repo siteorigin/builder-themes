@@ -490,7 +490,7 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
     id: 'solway-physiotherapist',
     name: 'Move Well Practice',
     description:
-      'For an independent physiotherapy clinic: leads with appointment facts and a service guide, with a page for each service and physiotherapist, a first-appointment guide, a fees page and a location and appointment-request page.',
+      'For an independent physiotherapy clinic: leads with someone getting up from a chair in three drawings and a guide by where it hurts, with a page for each service and physiotherapist, a first-appointment guide, a fees page and a location and appointment-request page.',
     siteTypes: ['business'],
     variation: 'morning-light',
     tags: ['physiotherapy', 'physio', 'physiotherapist', 'rehabilitation', 'injury', 'back pain', 'clinic', 'practitioners', 'fees'],

@@ -36,7 +36,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
     id: 'solway-personal-trainer',
     name: 'Steady Strength',
     description:
-      'For a solo personal trainer or strength coach: leads with the coach and how sessions work, with in-person, outdoor and online coaching fees, programmes with a page each, an honest client-stories page and a consultation enquiry form.',
+      'For a solo personal trainer or strength coach: leads with strength for everyday life and a twelve-week plan drawn week by week, with in-person, outdoor and online coaching fees, programmes with a page each, an honest client-stories page and a consultation enquiry form.',
     siteTypes: ['business'],
     variation: 'track-day',
     tags: ['personal trainer', 'fitness coach', 'strength training', 'online coaching', 'outdoor training', 'programmes', 'gym', 'fitness'],

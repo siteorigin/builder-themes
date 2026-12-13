@@ -40,7 +40,7 @@ export const THERAPIST_KIT: SiteKit = siteKit(
     id: 'solway-therapist',
     name: 'Willow Counselling',
     description:
-      'For a solo counsellor, psychotherapist or small therapy practice: leads with the practitioner’s introduction and areas of support, then first-session steps, a fees and practical-information page and an introductory-call enquiry form.',
+      'For a solo counsellor, psychotherapist or small therapy practice: leads with “Say as much or as little as you like.” between two faces, then the practitioner, areas of support and the first session, a fees and practical-information page and an introductory-call enquiry form.',
     siteTypes: ['business'],
     tags: ['counsellor', 'counselling', 'therapist', 'psychotherapy', 'mental health', 'therapy practice', 'solo practitioner', 'introductory call', 'fees'],
     variation: 'sage-practice',
