@@ -164,7 +164,13 @@ export const BROADSHEET_LAYOUTS: PageLayout[] = [
   // Other kinds of page.
   // One feed: a featured entry above an index of the latest would show the newest twice.
   pageLayout({ id: 'blog', name: 'Index', description: 'The latest entries as an index under the page’s title: datelines, headlines, standfirsts and bylines.', category: 'blog', tags: ['blog', 'news', 'journal', 'essays', 'archive', 'index'] }, (b) => [
-    b.place('blog.posts', { ...title, lead: '', count: 10 }, { variant: { layout: 'standard' } })
+    b.place('blog.posts', {
+      ...title,
+      lead: '',
+      count: 10,
+      filterBy: 'category',
+      emptyMessage: 'New articles will appear here as they are published.'
+    }, { variant: { layout: 'standard' } })
   ]),
   pageLayout({ id: 'issues', name: 'Back issues', description: 'A searchable archive under the page’s title, its number larger than any headline, with its date and contents, and a subscription notice.', category: 'blog', tags: ['issues', 'archive', 'back issues', 'magazine', 'contents'] }, (b) => [
     b.place('blog.issues', {
