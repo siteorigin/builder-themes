@@ -55,6 +55,24 @@ export const BRAMWELL_EXAMPLES: AiExample[] = [
     props: { eyebrow: 'Our approach', heading: 'How we work with you from the first call', lead: 'Four steps, the same for every matter, so you know what comes next.' }
   },
   {
+    id: 'brief-shortlist',
+    componentId: 'content.brief',
+    keywords: ['brief', 'prospectus', 'recruitment', 'shortlist', 'scope', 'facts', 'project', 'hiring'],
+    description: 'A hiring brief with a question for the employer and a short list of things to bring',
+    variants: { layout: 'band', tone: 'muted' },
+    props: {
+      eyebrow: 'Hiring brief',
+      reference: 'Role review',
+      heading: 'What will the new hire do in their first month?',
+      lead: 'Talk us through a week in the role. We use that account to draft the advert and agree what to look for in applications.',
+      facts: [
+        { label: 'Bring', value: 'The last job description, if there is one' },
+        { label: 'Invite', value: 'The person who will manage the role' },
+        { label: 'Decide', value: 'Which skills the team can teach on the job' }
+      ]
+    }
+  },
+  {
     id: 'features-service-index',
     componentId: 'features.grid',
     keywords: ['services', 'practice', 'areas', 'capabilities', 'offer', 'what', 'we', 'do', 'index', 'list', 'site', 'website'],

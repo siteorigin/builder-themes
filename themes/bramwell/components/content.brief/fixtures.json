@@ -1,0 +1,390 @@
+{
+	"project-sheet": {
+		"variants": {
+			"tone": "default",
+			"layout": "default",
+			"size": "default"
+		},
+		"props": {
+			"actionLabel": "Arrange a review",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			}
+		}
+	},
+	"prospectus": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "band",
+			"size": "large"
+		},
+		"props": {
+			"eyebrow": "Drawing review",
+			"reference": "Before machining",
+			"heading": "Can this part be made as drawn?",
+			"lead": "We read the drawing with the person who will set up the first cut. We mark anything that needs another view or a dimension before we can quote.",
+			"facts": [
+				{
+					"label": "Supply",
+					"value": "A drawing with its revision number",
+					"id": "example-0"
+				},
+				{
+					"label": "Add",
+					"value": "The material and quantity",
+					"id": "example-1"
+				},
+				{
+					"label": "We return",
+					"value": "A marked copy and a list of questions",
+					"id": "example-2"
+				}
+			],
+			"headingLevel": "h1",
+			"actionLabel": "Send a drawing",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			}
+		}
+	},
+	"one-fact": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"facts": [
+				{
+					"id": "fact-1",
+					"label": "Start with",
+					"value": "A recent quote and the original enquiry"
+				}
+			],
+			"eyebrow": "",
+			"reference": "Office visit",
+			"lead": "",
+			"showMark": false
+		}
+	},
+	"full-register": {
+		"variants": {
+			"layout": "band",
+			"tone": "muted"
+		},
+		"props": {
+			"facts": [
+				{
+					"id": "fact-1",
+					"label": "Question",
+					"value": "Who can make the final call on a price?"
+				},
+				{
+					"id": "fact-2",
+					"label": "Owner",
+					"value": "The sales manager"
+				},
+				{
+					"id": "fact-3",
+					"label": "First step",
+					"value": "Pull up a recent quote"
+				},
+				{
+					"id": "fact-4",
+					"label": "Records",
+					"value": "The enquiry and the price sent"
+				},
+				{
+					"id": "fact-5",
+					"label": "Location",
+					"value": "At the office or on a call"
+				},
+				{
+					"id": "fact-6",
+					"label": "Format",
+					"value": "A working session"
+				},
+				{
+					"id": "fact-7",
+					"label": "Output",
+					"value": "An annotated example"
+				},
+				{
+					"id": "fact-8",
+					"label": "Review",
+					"value": "When the next enquiry comes in"
+				}
+			],
+			"markColor": {
+				"token": "color.brand"
+			}
+		}
+	},
+	"short-facts": {
+		"props": {
+			"showNumbers": true,
+			"facts": [
+				{
+					"id": "fact-1",
+					"label": "Where",
+					"value": "On site"
+				},
+				{
+					"id": "fact-2",
+					"label": "When",
+					"value": "09:30–11:00"
+				},
+				{
+					"id": "fact-3",
+					"label": "With",
+					"value": "The estimator"
+				}
+			]
+		},
+		"overrides": {
+			"sheet": {
+				"base": {
+					"var:introShare": 9
+				}
+			}
+		}
+	},
+	"long-facts": {
+		"props": {
+			"facts": [
+				{
+					"id": "fact-1",
+					"label": "Question",
+					"value": "Who can make the final call on a price?"
+				},
+				{
+					"id": "fact-2",
+					"label": "Owner",
+					"value": "The sales manager"
+				},
+				{
+					"id": "fact-3",
+					"label": "First step",
+					"value": "Pull up a recent quote"
+				},
+				{
+					"id": "fact-4",
+					"label": "Records",
+					"value": "The enquiry and the price sent"
+				},
+				{
+					"id": "fact-5",
+					"label": "Location",
+					"value": "At the office or on a call"
+				},
+				{
+					"id": "fact-6",
+					"label": "Format",
+					"value": "A working session"
+				},
+				{
+					"id": "fact-7",
+					"label": "Output",
+					"value": "An annotated example"
+				},
+				{
+					"id": "fact-8",
+					"label": "Review",
+					"value": "When the next enquiry comes in"
+				}
+			],
+			"reference": "Questions to answer at the first meeting with the estimating team",
+			"actionLabel": "Talk to the person who will look at your current quotes",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			}
+		},
+		"overrides": {
+			"sheet": {
+				"base": {
+					"var:introShare": 5
+				}
+			}
+		}
+	},
+	"facts-alone": {
+		"props": {
+			"eyebrow": "",
+			"reference": "",
+			"heading": "",
+			"lead": "",
+			"facts": [
+				{
+					"id": "fact-1",
+					"label": "Start with",
+					"value": "A recent quote and the original enquiry"
+				},
+				{
+					"id": "fact-2",
+					"label": "Who joins",
+					"value": "The people who put the price together"
+				},
+				{
+					"id": "fact-3",
+					"label": "You leave with",
+					"value": "A handover map and a named owner for each step"
+				}
+			]
+		}
+	},
+	"copy-alone": {
+		"props": {
+			"facts": [],
+			"heading": "A short note before we start",
+			"reference": "",
+			"actionLabel": "No destination"
+		}
+	},
+	"with-note": {
+		"props": {
+			"eyebrow": "Drawing review",
+			"reference": "Before machining",
+			"heading": "Can this part be made as drawn?",
+			"lead": "We read the drawing with the person who will set up the first cut. We mark anything that needs another view or a dimension before we can quote.",
+			"facts": [
+				{
+					"label": "Supply",
+					"value": "A drawing with its revision number",
+					"id": "example-0"
+				},
+				{
+					"label": "Add",
+					"value": "The material and quantity",
+					"id": "example-1"
+				},
+				{
+					"label": "We return",
+					"value": "A marked copy and a list of questions",
+					"id": "example-2"
+				}
+			],
+			"showNumbers": false
+		},
+		"variants": {
+			"layout": "band"
+		},
+		"slots": {
+			"note": [
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A sketch is enough for the first conversation. Remove customer names and drawing numbers if you need to."
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"variants": {
+			"size": "large"
+		},
+		"props": {
+			"heading": "What happens when the price changes between the first estimate and the day the job leaves the workshop?",
+			"reference": "ENQUIRY2027REVISIONWITHAVERYLONGUNBROKENREFERENCEANDVERSIONNUMBER",
+			"eyebrow": "Questions for your first review meeting with the estimating team",
+			"lead": "Bring an estimate that changed after it was sent and one that stayed the same. We go through the request, each revision and the work order with the people who handled them. We can then decide where to record a change and who needs to hear about it.",
+			"facts": [
+				{
+					"id": "fact-1",
+					"label": "File reference",
+					"value": "MEASUREMENTRECORDWITHANUNBROKENIDENTIFIERANDDOCUMENTNUMBER"
+				},
+				{
+					"id": "fact-2",
+					"label": "Please bring a recent example",
+					"value": "Choose one where the estimate changed between the original conversation and the final invoice."
+				}
+			]
+		}
+	},
+	"some-empty": {
+		"props": {
+			"facts": [
+				{
+					"id": "fact-1",
+					"label": "Status",
+					"value": ""
+				},
+				{
+					"id": "fact-2",
+					"label": "",
+					"value": ""
+				},
+				{
+					"id": "fact-3",
+					"label": "Next step",
+					"value": "Arrange a call"
+				}
+			],
+			"showNumbers": true
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "موجز المشروع",
+			"reference": "العمليات / ٠١",
+			"heading": "أين تتأخر عروض الأسعار؟",
+			"lead": "نتابع طلباً من المكالمة الأولى وحتى إرسال السعر إلى العميل، ونسأل في كل خطوة عمّن يستطيع اتخاذ القرار.",
+			"facts": [
+				{
+					"id": "fact-1",
+					"label": "الموعد",
+					"value": "09:30–11:00"
+				},
+				{
+					"id": "fact-2",
+					"label": "المطلوب",
+					"value": "نسخة من عرض سعر حديث"
+				},
+				{
+					"id": "fact-3",
+					"label": "المكان",
+					"value": "مكتبكم"
+				}
+			],
+			"actionLabel": "رتب موعداً",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			}
+		}
+	},
+	"japanese": {
+		"lang": "ja",
+		"variants": {
+			"layout": "band"
+		},
+		"props": {
+			"eyebrow": "案件概要",
+			"reference": "工程 / 01",
+			"heading": "見積もりに時間がかかるのはなぜですか",
+			"lead": "実例をたどり、手順ごとに必要な情報と担当者を確認します。",
+			"facts": [
+				{
+					"id": "fact-1",
+					"label": "資料",
+					"value": "最近の見積書"
+				},
+				{
+					"id": "fact-2",
+					"label": "場所",
+					"value": "事務所"
+				},
+				{
+					"id": "fact-3",
+					"label": "成果",
+					"value": "担当者と手順の一覧"
+				}
+			]
+		}
+	}
+}
