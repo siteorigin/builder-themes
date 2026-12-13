@@ -272,7 +272,7 @@ export const CLEAR_DAY_CLEANING_KIT: SiteKit = siteKit(
               { label: 'Approximate size', name: 'size', type: 'text', required: false, placeholder: '', hint: 'Bedrooms, rooms or floor area' },
               { label: 'Area', name: 'area', type: 'select', required: true, placeholder: 'Choose one', options: choices([...AREAS, 'Somewhere else']), hint: 'Somewhere else? Name the town in your notes.' },
               { label: 'Preferred day or time', name: 'preferred_time', type: 'text', required: false, placeholder: '', hint: 'This is a request. We confirm a time with you.' },
-              { label: 'Anything else we should know?', name: 'message', type: 'textarea', required: false, placeholder: '', hint: 'Say if you want a deep clean, and how we get in.' },
+              { label: 'Anything else we should know?', name: 'message', type: 'textarea', required: false, placeholder: '', hint: 'Mention any rooms that need a deep clean or days that suit you.' },
               { label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
               { label: 'Phone', name: 'phone', type: 'tel', required: true, placeholder: '' },
               { label: 'Email', name: 'email', type: 'email', required: false, placeholder: '' }

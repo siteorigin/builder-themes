@@ -1,8 +1,7 @@
 <script>
 	/**
-	 * Contact form, plain: an eyebrow, a heading and supporting copy, then the form's fields, an optional privacy notice
-	 * and the send button, with the form's own messages under it. It keeps the contract and carries no design: redesign
-	 * it in the theme's own language.
+	 * An open enquiry, a request sheet or a job drawn in the language of the trade. Before the first field a
+	 * disconnected form gives another way to get in touch. Once connected, the service answers below the button.
 	 *
 	 * Its behaviour is the contract's, and the Builder reads parts of this source as written (the service settings, how
 	 * fields are named, the refusals, the WebMCP pieces): keep them as they are when restyling. The form sends to a form
@@ -29,7 +28,7 @@
 		eyebrow = '',
 		heading = 'Send us a message',
 		headingLevel = 'h2',
-		lead = 'A sentence on what to include in a message and how soon you reply.',
+		lead = 'Tell us what needs doing, where the job is and how to reach you.',
 		provider = 'endpoint',
 		endpoint = '',
 		accessKey = '',
@@ -39,7 +38,7 @@
 		submitLabel = '',
 		successMessage = '',
 		errorMessage = '',
-		privacyNotice = [],
+		privacyNotice,
 		redirect = null,
 		fallbackLabel = '',
 		fallbackLink = null,
@@ -149,7 +148,7 @@
 	});
 	const placeOf = (field, i) => [i === mainChoice && 'so-form__field--main', i >= ownFrom && 'so-form__field--own', i === ownFrom && 'so-form__field--own-first', field?.type === 'textarea' && 'so-form__field--long', names[i] === 'registration' && 'so-form__field--plate'];
 
-	// The line under the form: why it cannot send yet, or how sending went.
+	// Why the form cannot send yet, or how sending went.
 	const notice = $derived(!connected ? text().formNotConnected : ambiguous ? text().formDuplicateNames : unchoosable ? text().formNoChoices : status === 'sending' ? text().formSendingStatus : status === 'sent' ? successMessage || text().formSent : '');
 	const noticeKind = $derived(!ready ? 'setup' : status);
 
@@ -295,7 +294,6 @@
 	const hintOf = (field) => (isHidden(field) ? '' : String(field?.hint ?? '').trim());
 	// The first field a visitor fills in: while the form cannot send, it is described by the reason too.
 	const firstShown = $derived((fields ?? []).findIndex((field) => !isHidden(field)));
-	// A sheet with an introduction carries the not-connected notice under its heading rather than above its first field.
 	// The ids of what describes a field's control: why the form cannot send yet (first field only), its hint, then what
 	// is wrong with it.
 	const describedBy = (field, i) => [!ready && i === firstShown && uid + '-setup', hintOf(field) && uid + '-' + i + '-hint', problems[i] && uid + '-' + i + '-error'].filter(Boolean).join(' ') || undefined;
@@ -497,7 +495,7 @@
 	{/if}
 {/snippet}
 
-<!-- The dogs stand in this order, all to one scale: small, medium, large, then one only outlined for "not sure". The
+<!-- The sizes share a scale. An outlined dog stands for the unsure answer. The
      chosen one wears a neckerchief. -->
 {#snippet dog(n)}
 	{@const [left, width, top, body, scarf] = DOGS[n === 3 ? 1 : n]}
@@ -818,6 +816,7 @@
 		</div>
 		{/if}
 		<div class={['so-form__body', so_o?.body]}>
+		{#if !ready}{@render messages()}{/if}
 		<form
 			class={['so-form__form', so_o?.form]}
 			method="POST"
@@ -923,7 +922,7 @@
 				</button>
 			</div>
 		</form>
-		{@render messages()}
+		{#if ready}{@render messages()}{/if}
 		</div>
 	</div>
 </section>
@@ -1166,7 +1165,7 @@
 		cursor: not-allowed;
 	}
 	.so-form__send:where([aria-disabled='true']) { cursor: progress; }
-	@media (max-width: 599.98px) { :where(.so-form__actions) .so-form__send { width: 100%; } }
+	@container (max-width: 37.49rem) { :where(.so-form__actions) .so-form__send { width: 100%; } }
 
 	/* Both live regions stay in the page; only one with something to say takes room. */
 	.so-form__messages { display: grid; gap: 0; }
@@ -1181,13 +1180,23 @@
 		background: var(--so-form-raised);
 		color: var(--so-form-ink);
 	}
-	/* Why the button cannot be used is one quiet line under it, and the other way to ask is a link after it. */
+	/* Show the alternative before someone starts filling in a form that cannot send. */
+	.so-form__messages:where(:first-child:has(.so-form__status--setup)) {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		column-gap: var(--so-space-md);
+		margin-block: 0 var(--so-space-md);
+		border-block-end: 1px solid var(--so-form-rule);
+		padding-block-end: var(--so-space-xs);
+	}
 	.so-form__status:where(.so-form__status--setup) { color: var(--so-form-muted); }
 	:where(.so-form__messages) :global(.so-form__fallback) {
 		display: inline-flex;
 		align-items: center;
 		justify-self: start;
 		min-height: 44px;
+		min-inline-size: 0;
 		color: var(--so-form-ink);
 		font-weight: var(--so-text-h3-weight);
 		font-variant-numeric: tabular-nums;
@@ -1280,7 +1289,7 @@
 	:where(.so-form--frame-ticket, .so-form--frame-board, .so-form--frame-valves, .so-form--frame-control, .so-form--frame-rota, .so-form--frame-dogs) .so-form__form { grid-template-columns: minmax(0, 1fr); gap: var(--so-space-lg) var(--so-space-md); }
 	@container (min-width: 46rem) {
 		:where(.so-form--frame-ticket, .so-form--frame-board, .so-form--frame-valves, .so-form--frame-control, .so-form--frame-rota, .so-form--frame-dogs) .so-form__intro { grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); column-gap: var(--so-space-xl); align-items: end; }
-		:where(.so-form--frame-ticket, .so-form--frame-board, .so-form--frame-valves, .so-form--frame-control, .so-form--frame-rota, .so-form--frame-dogs, .so-form--frame-drawing) .so-form__eyebrow { grid-column: 1 / -1; }
+		:where(.so-form--frame-ticket, .so-form--frame-board, .so-form--frame-valves, .so-form--frame-control, .so-form--frame-rota, .so-form--frame-dogs) .so-form__eyebrow { grid-column: 1 / -1; }
 		:where(.so-form--frame-ticket, .so-form--frame-board, .so-form--frame-valves, .so-form--frame-control, .so-form--frame-rota, .so-form--frame-dogs) .so-form__heading { font-size: min(calc(1.15 * var(--so-text-display-size)), 7cqi); }
 		:where(.so-form--frame-ticket, .so-form--frame-board, .so-form--frame-valves, .so-form--frame-control, .so-form--frame-rota, .so-form--frame-dogs) .so-form__form { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 		:where(:is(.so-form--frame-ticket, .so-form--frame-board, .so-form--frame-valves, .so-form--frame-control, .so-form--frame-rota, .so-form--frame-dogs) .so-form__form) > :global(*) { grid-column: 1 / -1; }
@@ -1478,7 +1487,7 @@
 	:where(:is(.so-form--frame-control, .so-form--frame-rota, .so-form--frame-dogs).so-form--tone-default) { --so-form-ground: var(--so-color-background); --so-form-lit: var(--so-color-brand); }
 	:where(:is(.so-form--frame-control, .so-form--frame-rota, .so-form--frame-dogs).so-form--tone-muted) { --so-form-ground: var(--so-color-surface-alt); --so-form-lit: var(--so-color-brand); }
 	:where(:is(.so-form--frame-control, .so-form--frame-rota, .so-form--frame-dogs).so-form--tone-inverse) { --so-form-ground: var(--so-color-inverse); --so-form-lit: var(--so-color-accent); }
-	:where(.so-form--frame-control, .so-form--frame-rota, .so-form--frame-dogs) .so-form__eyebrow { color: inherit; }
+	:where(.so-form--frame-control, .so-form--frame-rota, .so-form--frame-dogs, .so-form--frame-drawing) .so-form__eyebrow { color: inherit; }
 	.so-form:where(.so-form--frame-control, .so-form--frame-rota, .so-form--frame-dogs) { overflow-x: clip; padding-block: clamp(var(--so-space-lg), 4cqi, var(--so-space-2xl)); }
 	:where(:is(.so-form--frame-control, .so-form--frame-rota, .so-form--frame-dogs) .so-form__field--main) > .so-form__label { float: none; margin: 0; padding-block-end: var(--so-space-sm); font-size: var(--so-text-h3-size); }
 	:where(:is(.so-form--frame-control, .so-form--frame-rota, .so-form--frame-dogs) .so-form__field--main) > :is(.so-form__hint, .so-form__error) { grid-column: 1 / -1; padding-block-start: var(--so-space-sm); }
@@ -1552,19 +1561,25 @@
 	:where(.so-form--frame-control) .so-form__field--main:where(:has(> :nth-child(11 of .so-form__option) :checked)) { --so-form-at: 10; }
 	:where(.so-form--frame-control) .so-form__field--main:where(:has(> :nth-child(12 of .so-form__option) :checked)) { --so-form-at: 11; }
 	@container (min-width: 46rem) {
-		:where(.so-form--frame-control .so-form__form) > .so-form__field:where(:not(.so-form__field--main, .so-form__field--own)) { grid-column: span 3; }
-		:where(.so-form--frame-control .so-form__form) > .so-form__field--long { grid-column: 1 / -1; grid-row: auto; }
+		:where(.so-form--frame-control .so-form__form:has(.so-form__field--main)) > .so-form__field:where(:not(.so-form__field--main, .so-form__field--own)) { grid-column: span 3; }
+		:where(.so-form--frame-control .so-form__form:has(.so-form__field--main)) > .so-form__field--long { grid-column: 1 / -1; grid-row: auto; }
 	}
 	@container (min-width: 64rem) {
-		/* The knob takes the start half and the rest is filled in beside it. */
+		/* When there is a dial, the other fields sit beside it. Without a single-choice question use the whole sheet. */
 		:where(.so-form--frame-control) .so-form__form { grid-template-columns: minmax(0, 7fr) minmax(0, 3fr) minmax(0, 3fr); grid-template-rows: auto auto auto auto auto 1fr; row-gap: var(--so-space-md); }
-		:where(.so-form--frame-control .so-form__form) > :global(*) { grid-column: 2 / -1; }
-		:where(.so-form--frame-control .so-form__form) > .so-form__field:where(:not(.so-form__field--main, .so-form__field--long)) { grid-column: auto / span 1; }
-		:where(.so-form--frame-control .so-form__form) > .so-form__field--long { grid-column: 2 / -1; grid-row: auto; }
-		:where(.so-form--frame-control .so-form__form) > .so-form__field--own-first { grid-column: 2 / -1; }
-		:where(.so-form--frame-control .so-form__form) > .so-form__field--main { --so-form-row: calc(6 * var(--form-object-scale) / 100); --so-form-reach: calc(16 * var(--form-object-scale) / 100); grid-area: 1 / 1 / -1 / 2; align-self: start; padding-block: var(--so-space-md) var(--so-space-xl); }
+		:where(.so-form--frame-control .so-form__form:has(.so-form__field--main)) > :global(*) { grid-column: 2 / -1; }
+		:where(.so-form--frame-control .so-form__form:has(.so-form__field--main)) > .so-form__field:where(:not(.so-form__field--main, .so-form__field--long)) { grid-column: auto / span 1; }
+		:where(.so-form--frame-control .so-form__form:has(.so-form__field--main)) > .so-form__field--long { grid-column: 2 / -1; grid-row: auto; }
+		:where(.so-form--frame-control .so-form__form:has(.so-form__field--main)) > .so-form__field--own-first { grid-column: 2 / -1; }
+		:where(.so-form--frame-control .so-form__form:has(.so-form__field--main)) > .so-form__field--main { --so-form-row: calc(6 * var(--form-object-scale) / 100); --so-form-reach: calc(16 * var(--form-object-scale) / 100); grid-area: 1 / 1 / -1 / 2; align-self: start; padding-block: var(--so-space-md) var(--so-space-xl); }
 		:where(.so-form--frame-control .so-form__field--main) > .so-form__option { font-size: calc(1.15 * var(--so-text-h3-size)); }
 		:where(.so-form--frame-control .so-form__field--main) .so-form__box { width: 1.75rem; height: 1.75rem; }
+		:where(.so-form--frame-control) .so-form__form:where(:not(:has(.so-form__field--main))) {
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-rows: none;
+			max-inline-size: 46rem;
+		}
+		:where(.so-form--frame-control .so-form__form:not(:has(.so-form__field--main))) > :global(*) { grid-column: 1; }
 	}
 	@media (prefers-reduced-motion: no-preference) {
 		:where(.so-form--frame-control) .so-form__field--main::after { transition: rotate 320ms cubic-bezier(0.3, 1.3, 0.5, 1); }
@@ -1633,7 +1648,7 @@
 	:where(.so-form__dog--unsure) .so-form__dog-body { fill: none; stroke: currentColor; stroke-width: 7; stroke-dasharray: 16 12; }
 	@media (hover: hover) { :where(.so-form__option:hover .so-form__toggle:not(:checked, :disabled) ~ .so-form__dog) .so-form__dog-scarf { visibility: visible; fill: color-mix(in srgb, var(--so-form-lit) 45%, var(--so-form-ground)); } }
 	@container (min-width: 46rem) {
-		:where(.so-form--frame-dogs) .so-form__field--main { --so-form-dog-unit: calc(min(0.025rem, 0.037cqi) * var(--form-object-scale) / 100); grid-template-columns: repeat(min(var(--so-form-count), 4), minmax(0, 1fr)); row-gap: var(--so-space-md); }
+		:where(.so-form--frame-dogs) .so-form__field--main { --so-form-dog-unit: calc(min(0.025rem, 0.037cqi) * var(--form-object-scale) / 100); grid-template-columns: repeat(clamp(1, var(--so-form-count), 4), minmax(0, 1fr)); row-gap: var(--so-space-md); }
 		:where(.so-form--frame-dogs .so-form__field--main) > .so-form__label { grid-column: 1 / -1; }
 		:where(.so-form--frame-dogs .so-form__field--main) > .so-form__option { display: grid; grid-row: span 2; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: subgrid; align-items: start; gap: var(--so-space-sm) var(--so-space-xs); padding: 0; border: 0; font-size: clamp(0.9 * var(--so-text-body-size), 1.5cqi, var(--so-text-h3-size)); }
 		:where(.so-form--frame-dogs .so-form__field--main) .so-form__dog { box-sizing: content-box; grid-area: 1 / 1 / 2 / 3; align-self: end; }
@@ -1678,7 +1693,7 @@
 		line-height: var(--so-text-body-line-height);
 	}
 	:where(.so-form--frame-drawing) .so-form__form { grid-template-columns: minmax(0, 1fr); gap: 0; }
-	:where(.so-form--frame-drawing) .so-form__form > :where(:global(*)) { grid-column: 1 / -1; }
+	:where(.so-form--frame-drawing .so-form__form) > :global(*) { grid-column: 1 / -1; }
 	:where(.so-form--frame-drawing) .so-form__field,
 	:where(.so-form--frame-drawing) .so-form__actions {
 		margin: 0;
@@ -1712,6 +1727,7 @@
 		padding-inline: var(--drawing-inset);
 		padding-block-end: var(--so-space-md);
 	}
+	:where(.so-form--frame-drawing) .so-form__messages:where(:first-child) { border: 0; padding-block-end: var(--so-space-xs); }
 	:where(.so-form--frame-drawing .so-form__form) > :global(.so-form__privacy) { padding: var(--drawing-inset); }
 	:where(.so-form--frame-drawing) .so-form__field--main {
 		grid-template-columns: repeat(clamp(1, var(--so-form-count, 1), 2), minmax(0, 1fr));
@@ -1820,11 +1836,21 @@
 		:where(.so-form--frame-drawing .so-form__field--leaders) .so-form__option:where(:nth-of-type(3), :nth-of-type(6)) { grid-row: 4; }
 	}
 	@container (min-width: 60rem) {
-		:where(.so-form--frame-drawing) .so-form__intro { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); column-gap: var(--so-space-lg); }
-		:where(.so-form--frame-drawing) .so-form__lead { grid-area: 1 / 2 / 3; align-self: end; }
+		:where(.so-form--frame-drawing) .so-form__intro:where(:has(.so-form__heading, .so-form__eyebrow):has(.so-form__lead)) { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); column-gap: var(--so-space-lg); }
+		:where(.so-form--frame-drawing) .so-form__lead:where(:not(:only-child)) { grid-area: 1 / 2 / 3; align-self: end; }
 		:where(.so-form--frame-drawing) .so-form__heading { font-size: min(var(--so-text-h1-size), 4.5cqi, calc(var(--so-container-content) * .05)); }
 		:where(.so-form--frame-drawing .so-form__field--main) .so-form__option-text { font-size: min(var(--so-text-h3-size), 1.8cqi); }
 
+		/* The note and action share the last ruled row when nothing needs to sit between them. */
+		:where(.so-form--frame-drawing .so-form__form:has(:global(.so-form__privacy) + .so-form__actions)) > :global(.so-form__privacy) {
+			grid-column: 1 / span 9;
+			align-content: center;
+			border-block-start: 1px solid var(--drawing-rule);
+		}
+		:where(.so-form--frame-drawing :global(.so-form__privacy)) + .so-form__actions {
+			grid-column: span 3;
+			border-inline-start: 1px solid var(--drawing-rule);
+		}
 		/* With three contact fields and nothing intervening, the button takes the fourth cell.
 		   Share the control row so wrapping labels and validation messages cannot push it out of line. */
 		:where(.so-form--frame-drawing .so-form__form:has(.so-form__field--own-first + .so-form__field--own + .so-form__field--own + .so-form__trap + .so-form__actions)) .so-form__field--own { grid-column: span 3; border-block-start-color: currentColor; }

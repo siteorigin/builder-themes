@@ -276,6 +276,7 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
           fallbackLabel: `Call ${PHONE}`,
           fallbackLink: PHONE_LINK,
           submitLabel: 'Send request',
+          privacyNotice: ['We use these details to discuss your project and arrange a visit. Please leave out access codes and payment details.'],
           fields: [
             {
               label: 'Project type',

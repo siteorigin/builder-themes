@@ -8,9 +8,29 @@
 		"props": {
 			"endpoint": "https://forms.example.com/f/sample",
 			"fields": [
-				{ "id": "field-1", "label": "Name", "name": "name", "type": "text", "required": false, "placeholder": "" },
-				{ "id": "field-2", "label": "Email", "name": "email", "type": "email", "required": true, "placeholder": "name@example.com" },
-				{ "id": "field-3", "label": "A checkbox the visitor may tick", "name": "optional-checkbox", "type": "checkbox", "required": false }
+				{
+					"id": "field-1",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"id": "field-2",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "name@example.com"
+				},
+				{
+					"id": "field-3",
+					"label": "A checkbox the visitor may tick",
+					"name": "optional-checkbox",
+					"type": "checkbox",
+					"required": false
+				}
 			]
 		}
 	},
@@ -18,7 +38,14 @@
 		"props": {
 			"endpoint": "https://forms.example.com/f/sample",
 			"fields": [
-				{ "id": "field-1", "label": "Email", "name": "email", "type": "email", "required": true, "placeholder": "" },
+				{
+					"id": "field-1",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				},
 				{
 					"id": "field-2",
 					"label": "Any number of choices",
@@ -26,8 +53,16 @@
 					"type": "checkboxes",
 					"required": false,
 					"options": [
-						{ "id": "choice-1", "label": "The first choice", "value": "first" },
-						{ "id": "choice-2", "label": "The second choice", "value": "second" }
+						{
+							"id": "choice-1",
+							"label": "The first choice",
+							"value": "first"
+						},
+						{
+							"id": "choice-2",
+							"label": "The second choice",
+							"value": "second"
+						}
 					]
 				},
 				{
@@ -38,11 +73,25 @@
 					"required": true,
 					"placeholder": "",
 					"options": [
-						{ "id": "choice-1", "label": "The first choice", "value": "first" },
-						{ "id": "choice-2", "label": "The second choice", "value": "second" }
+						{
+							"id": "choice-1",
+							"label": "The first choice",
+							"value": "first"
+						},
+						{
+							"id": "choice-2",
+							"label": "The second choice",
+							"value": "second"
+						}
 					]
 				},
-				{ "id": "field-4", "label": "Page", "name": "page", "type": "hidden", "value": "" }
+				{
+					"id": "field-4",
+					"label": "Page",
+					"name": "page",
+					"type": "hidden",
+					"value": ""
+				}
 			]
 		}
 	},
@@ -53,9 +102,19 @@
 				{
 					"type": "p",
 					"spans": [
-						{ "text": "A line on how the address is used, with a link to the " },
-						{ "text": "privacy policy", "link": { "type": "url", "target": "https://example.com/privacy" } },
-						{ "text": "." }
+						{
+							"text": "A line on how the address is used, with a link to the "
+						},
+						{
+							"text": "privacy policy",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/privacy"
+							}
+						},
+						{
+							"text": "."
+						}
 					]
 				}
 			],
@@ -69,7 +128,14 @@
 			"lead": "A longer passage that runs to three or four sentences, to show how the block holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
 			"endpoint": "https://forms.example.com/f/sample",
 			"fields": [
-				{ "id": "field-1", "label": "The email address the updates should go to, written in full", "name": "email", "type": "email", "required": true, "placeholder": "A placeholder long enough to run past the end of the field" }
+				{
+					"id": "field-1",
+					"label": "The email address the updates should go to, written in full",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "A placeholder long enough to run past the end of the field"
+				}
 			],
 			"submitLabel": "A send button with a much longer label"
 		}
@@ -79,15 +145,30 @@
 			"eyebrow": "",
 			"heading": "",
 			"lead": "",
-			"endpoint": "https://forms.example.com/f/sample"
+			"endpoint": "https://forms.example.com/f/sample",
+			"privacyNotice": []
 		}
 	},
 	"question-without-choices": {
 		"props": {
 			"endpoint": "https://forms.example.com/f/sample",
 			"fields": [
-				{ "id": "field-1", "label": "Email", "name": "email", "type": "email", "required": true, "placeholder": "" },
-				{ "id": "field-2", "label": "A question with nothing to choose", "name": "question", "type": "choice", "required": false, "options": [] }
+				{
+					"id": "field-1",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "field-2",
+					"label": "A question with nothing to choose",
+					"name": "question",
+					"type": "choice",
+					"required": false,
+					"options": []
+				}
 			]
 		}
 	},
@@ -163,6 +244,540 @@
 					"var:introShare": 7
 				}
 			}
+		}
+	},
+	"netlify": {
+		"props": {
+			"provider": "netlify",
+			"formName": "repairs-list",
+			"fields": [
+				{
+					"id": "item-1",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				}
+			],
+			"successMessage": "Thank you. We have your details."
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"service-setup": {
+		"props": {
+			"provider": "web3forms"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"full-form": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"heading": "Apply for a place at the repair workshop",
+			"lead": "Tell us what you want to bring along.",
+			"fields": [
+				{
+					"id": "item-1",
+					"name": "field-1",
+					"label": "Which job describes the work you need?",
+					"type": "choice",
+					"placeholder": "",
+					"required": true,
+					"options": [
+						{
+							"id": "o0",
+							"label": "A leak in a kitchen, bathroom or outside tap",
+							"value": "v0"
+						},
+						{
+							"id": "o1",
+							"label": "Replacing a fitting with one you supply",
+							"value": "v1"
+						},
+						{
+							"id": "o2",
+							"label": "Repairs to pipework inside a wall or ceiling",
+							"value": "v2"
+						},
+						{
+							"id": "o3",
+							"label": "A new bathroom and hot water cylinder",
+							"value": "v3"
+						},
+						{
+							"id": "o4",
+							"label": "A boiler and all the radiators in a three-storey home",
+							"value": "v4"
+						},
+						{
+							"id": "o5",
+							"label": "A new kitchen",
+							"value": "v5"
+						},
+						{
+							"id": "o6",
+							"label": "A routine visit",
+							"value": "v6"
+						},
+						{
+							"id": "o7",
+							"label": "Checking a noisy pump",
+							"value": "v7"
+						},
+						{
+							"id": "o8",
+							"label": "An inspection after a home purchase",
+							"value": "v8"
+						},
+						{
+							"id": "o9",
+							"label": "A replacement part",
+							"value": "v9"
+						},
+						{
+							"id": "o10",
+							"label": "A water tank",
+							"value": "v10"
+						},
+						{
+							"id": "o11",
+							"label": "I am not sure",
+							"value": "v11"
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"name": "field-2",
+					"label": "Describe the problem and when you first noticed it.",
+					"type": "textarea",
+					"placeholder": "",
+					"required": true,
+					"hint": "Please leave out any access codes and payment details."
+				},
+				{
+					"id": "item-3",
+					"name": "field-3",
+					"label": "Supporting photos (optional)",
+					"type": "file",
+					"placeholder": "",
+					"required": false,
+					"accept": "image/*"
+				},
+				{
+					"id": "item-4",
+					"name": "field-4",
+					"label": "How many rooms?",
+					"type": "number",
+					"placeholder": "",
+					"required": true,
+					"minNumber": "1",
+					"maxNumber": "16"
+				},
+				{
+					"id": "item-5",
+					"name": "field-5",
+					"label": "Which day is best?",
+					"type": "date",
+					"placeholder": "",
+					"required": true,
+					"minDate": "today"
+				},
+				{
+					"id": "item-6",
+					"name": "field-6",
+					"label": "Time to call",
+					"type": "time",
+					"placeholder": "",
+					"required": true
+				},
+				{
+					"id": "item-7",
+					"name": "field-7",
+					"label": "Link to a plan or photograph",
+					"type": "url",
+					"placeholder": "",
+					"required": false
+				},
+				{
+					"id": "item-8",
+					"name": "field-8",
+					"label": "Who can authorise the work?",
+					"type": "select",
+					"placeholder": "",
+					"required": true,
+					"options": [
+						{
+							"id": "o0",
+							"label": "Owner",
+							"value": "v0"
+						},
+						{
+							"id": "o1",
+							"label": "Agent",
+							"value": "v1"
+						},
+						{
+							"id": "o2",
+							"label": "Tenant",
+							"value": "v2"
+						}
+					]
+				},
+				{
+					"id": "item-9",
+					"name": "field-9",
+					"label": "First line of the address",
+					"type": "text",
+					"placeholder": "",
+					"required": true
+				},
+				{
+					"id": "item-10",
+					"name": "name",
+					"label": "Name",
+					"type": "text",
+					"placeholder": "",
+					"required": true
+				},
+				{
+					"id": "item-11",
+					"name": "field-11",
+					"label": "Phone",
+					"type": "tel",
+					"placeholder": "",
+					"required": true
+				},
+				{
+					"id": "item-12",
+					"name": "field-12",
+					"label": "Email",
+					"type": "email",
+					"placeholder": "",
+					"required": true
+				}
+			],
+			"submitLabel": "Send my workshop request",
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We use this information to plan the session and confirm your place."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"stacked": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{
+					"id": "field-1",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "field-2",
+					"label": "Any number of choices",
+					"name": "topics",
+					"type": "checkboxes",
+					"required": false,
+					"options": [
+						{
+							"id": "choice-1",
+							"label": "The first choice",
+							"value": "first"
+						},
+						{
+							"id": "choice-2",
+							"label": "The second choice",
+							"value": "second"
+						}
+					]
+				},
+				{
+					"id": "field-3",
+					"label": "A dropdown",
+					"name": "dropdown",
+					"type": "select",
+					"required": true,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "choice-1",
+							"label": "The first choice",
+							"value": "first"
+						},
+						{
+							"id": "choice-2",
+							"label": "The second choice",
+							"value": "second"
+						}
+					]
+				},
+				{
+					"id": "field-4",
+					"label": "Page",
+					"name": "page",
+					"type": "hidden",
+					"value": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "stacked",
+			"tone": "muted"
+		}
+	},
+	"hidden-first": {
+		"props": {
+			"fields": [
+				{
+					"id": "page",
+					"label": "Sent from",
+					"type": "hidden",
+					"name": "source",
+					"value": ""
+				},
+				{
+					"id": "item-1",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "",
+					"hint": "Where should we send the workshop notes?"
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "band"
+		}
+	},
+	"all-hints": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{
+					"id": "item-1",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "",
+					"hint": "Use a personal address."
+				},
+				{
+					"id": "item-8",
+					"name": "field-8",
+					"label": "Who can authorise the work?",
+					"type": "select",
+					"placeholder": "",
+					"required": true,
+					"options": [
+						{
+							"id": "o0",
+							"label": "Owner",
+							"value": "v0"
+						},
+						{
+							"id": "o1",
+							"label": "Agent",
+							"value": "v1"
+						},
+						{
+							"id": "o2",
+							"label": "Tenant",
+							"value": "v2"
+						}
+					],
+					"hint": "Pick one."
+				},
+				{
+					"id": "item-1",
+					"name": "field-1",
+					"label": "Which job describes the work you need?",
+					"type": "choice",
+					"placeholder": "",
+					"required": true,
+					"options": [
+						{
+							"id": "o0",
+							"label": "A leak in a kitchen, bathroom or outside tap",
+							"value": "v0"
+						},
+						{
+							"id": "o1",
+							"label": "Replacing a fitting with one you supply",
+							"value": "v1"
+						},
+						{
+							"id": "o2",
+							"label": "Repairs to pipework inside a wall or ceiling",
+							"value": "v2"
+						}
+					],
+					"hint": "Choose one."
+				},
+				{
+					"id": "item-3",
+					"name": "field-3",
+					"label": "Supporting photos (optional)",
+					"type": "file",
+					"placeholder": "",
+					"required": false,
+					"accept": "image/*",
+					"hint": "A photo of the room, up to 1 MB."
+				},
+				{
+					"id": "item-2",
+					"name": "field-2",
+					"label": "Describe the problem and when you first noticed it.",
+					"type": "textarea",
+					"placeholder": "",
+					"required": true,
+					"hint": "A few words are enough."
+				},
+				{
+					"id": "last",
+					"label": "A checkbox the visitor may tick",
+					"name": "optional-checkbox",
+					"type": "checkbox",
+					"required": false,
+					"hint": "Optional."
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "stacked"
+		}
+	},
+	"two-fields-one-name": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{
+					"id": "item-1",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-2",
+					"label": "Second email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "stacked"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "أخبار الورشة",
+			"heading": "نشرة شهرية",
+			"lead": "نرسل لك آخر الأخبار والنصائح.",
+			"fields": [
+				{
+					"id": "item-1",
+					"label": "البريد الإلكتروني",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "",
+					"hint": "أدخل عنوان البريد الإلكتروني."
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample",
+			"submitLabel": "اشتراك",
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "نستخدم هذا العنوان لإرسال النشرة."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"visit-notices": {
+		"props": {
+			"provider": "netlify",
+			"formName": "reminders",
+			"heading": "Get a service reminder",
+			"lead": "Tell us when you last booked a service and where we should send the reminder.",
+			"fields": [
+				{
+					"id": "visits",
+					"type": "number",
+					"name": "months",
+					"required": true,
+					"label": "Months between visits",
+					"minNumber": "1",
+					"maxNumber": "24",
+					"hint": "From 1 to 24 months."
+				},
+				{
+					"id": "date",
+					"type": "date",
+					"name": "last-visit",
+					"required": true,
+					"label": "Last service",
+					"minDate": "2020-01-01",
+					"maxDate": "2029-12-31"
+				},
+				{
+					"id": "item-1",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				}
+			],
+			"submitLabel": "Request a reminder",
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We use these details to send your service reminder."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"layout": "band",
+			"tone": "inverse"
 		}
 	}
 }

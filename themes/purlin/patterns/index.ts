@@ -37,7 +37,7 @@ export const PURLIN_PATTERNS: Pattern[] = [
     b.place('layout.split', {}, {
       slots: {
         primary: [b.place('contact.details', { eyebrow: '', heading: 'Call or visit' })],
-        secondary: [b.place('contact.form', { eyebrow: '', heading: 'Send the details' })]
+        secondary: [b.place('contact.form', { eyebrow: '', heading: 'Send the details', privacyNotice: ['We use these details to reply to your request. Please leave out payment details and access codes.'] })]
       }
     })
   ]),

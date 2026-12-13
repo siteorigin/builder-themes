@@ -300,7 +300,8 @@
 					"required": true,
 					"placeholder": ""
 				}
-			]
+			],
+			"privacyNotice": []
 		}
 	},
 	"two-fields-one-name": {
@@ -381,7 +382,8 @@
 					"required": true,
 					"placeholder": ""
 				}
-			]
+			],
+			"privacyNotice": []
 		}
 	},
 	"narrow-intro": {
@@ -3034,6 +3036,742 @@
 		"variants": {
 			"frame": "rota",
 			"tone": "default"
+		}
+	},
+	"netlify": {
+		"props": {
+			"provider": "netlify",
+			"formName": "repair-enquiries",
+			"fields": [
+				{
+					"id": "item-1",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-2",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-3",
+					"label": "Phone",
+					"name": "phone",
+					"type": "tel",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"id": "item-4",
+					"label": "Message",
+					"name": "message",
+					"type": "textarea",
+					"required": true,
+					"placeholder": ""
+				}
+			],
+			"successMessage": "Thank you. We have your details."
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"service-setup": {
+		"props": {
+			"provider": "web3forms",
+			"fallbackLabel": "Call (555) 010-0142",
+			"fallbackLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"full-form": {
+		"props": {
+			"eyebrow": "Booking enquiries",
+			"heading": "Tell us what needs fixing",
+			"lead": "Include your suburb and a number where we can reach you.",
+			"fallbackLabel": "Call (555) 010-0142",
+			"fallbackLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We use these details to arrange a call or a visit. Leave out payment details and access codes."
+						}
+					]
+				}
+			],
+			"headingLevel": "h1",
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{
+					"id": "item-1",
+					"name": "field-1",
+					"label": "Which job describes the work you need?",
+					"type": "choice",
+					"placeholder": "",
+					"required": true,
+					"options": [
+						{
+							"id": "o0",
+							"label": "A leak in a kitchen, bathroom or outside tap",
+							"value": "v0"
+						},
+						{
+							"id": "o1",
+							"label": "Replacing a fitting with one you supply",
+							"value": "v1"
+						},
+						{
+							"id": "o2",
+							"label": "Repairs to pipework inside a wall or ceiling",
+							"value": "v2"
+						},
+						{
+							"id": "o3",
+							"label": "A new bathroom and hot water cylinder",
+							"value": "v3"
+						},
+						{
+							"id": "o4",
+							"label": "A boiler and all the radiators in a three-storey home",
+							"value": "v4"
+						},
+						{
+							"id": "o5",
+							"label": "A new kitchen",
+							"value": "v5"
+						},
+						{
+							"id": "o6",
+							"label": "A routine visit",
+							"value": "v6"
+						},
+						{
+							"id": "o7",
+							"label": "Checking a noisy pump",
+							"value": "v7"
+						},
+						{
+							"id": "o8",
+							"label": "An inspection after a home purchase",
+							"value": "v8"
+						},
+						{
+							"id": "o9",
+							"label": "A replacement part",
+							"value": "v9"
+						},
+						{
+							"id": "o10",
+							"label": "A water tank",
+							"value": "v10"
+						},
+						{
+							"id": "o11",
+							"label": "I am not sure",
+							"value": "v11"
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"name": "field-2",
+					"label": "Describe the problem and when you first noticed it.",
+					"type": "textarea",
+					"placeholder": "",
+					"required": true,
+					"hint": "Please leave out any access codes and payment details."
+				},
+				{
+					"id": "item-3",
+					"name": "field-3",
+					"label": "Supporting photos (optional)",
+					"type": "file",
+					"placeholder": "",
+					"required": false,
+					"accept": "image/*"
+				},
+				{
+					"id": "item-4",
+					"name": "field-4",
+					"label": "How many rooms?",
+					"type": "number",
+					"placeholder": "",
+					"required": true,
+					"minNumber": "1",
+					"maxNumber": "16"
+				},
+				{
+					"id": "item-5",
+					"name": "field-5",
+					"label": "Which day is best?",
+					"type": "date",
+					"placeholder": "",
+					"required": true,
+					"minDate": "today"
+				},
+				{
+					"id": "item-6",
+					"name": "field-6",
+					"label": "Time to call",
+					"type": "time",
+					"placeholder": "",
+					"required": true
+				},
+				{
+					"id": "item-7",
+					"name": "field-7",
+					"label": "Link to a plan or photograph",
+					"type": "url",
+					"placeholder": "",
+					"required": false
+				},
+				{
+					"id": "item-8",
+					"name": "field-8",
+					"label": "Who can authorise the work?",
+					"type": "select",
+					"placeholder": "",
+					"required": true,
+					"options": [
+						{
+							"id": "o0",
+							"label": "Owner",
+							"value": "v0"
+						},
+						{
+							"id": "o1",
+							"label": "Agent",
+							"value": "v1"
+						},
+						{
+							"id": "o2",
+							"label": "Tenant",
+							"value": "v2"
+						}
+					]
+				},
+				{
+					"id": "item-9",
+					"name": "field-9",
+					"label": "First line of the address",
+					"type": "text",
+					"placeholder": "",
+					"required": true
+				},
+				{
+					"id": "item-10",
+					"name": "name",
+					"label": "Name",
+					"type": "text",
+					"placeholder": "",
+					"required": true
+				},
+				{
+					"id": "item-11",
+					"name": "field-11",
+					"label": "Phone",
+					"type": "tel",
+					"placeholder": "",
+					"required": true
+				},
+				{
+					"id": "item-12",
+					"name": "field-12",
+					"label": "Email",
+					"type": "email",
+					"placeholder": "",
+					"required": true
+				}
+			],
+			"submitLabel": "Send a repair request to the workshop"
+		},
+		"variants": {
+			"frame": "control",
+			"tone": "default"
+		}
+	},
+	"dial-no-choice": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"fallbackLabel": "Call (555) 010-0142",
+			"fallbackLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We use these details to arrange a call or a visit. Leave out payment details and access codes."
+						}
+					]
+				}
+			],
+			"headingLevel": "h1",
+			"fields": [
+				{
+					"id": "item-4",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-5",
+					"label": "Phone",
+					"name": "phone",
+					"type": "tel",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-6",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": false,
+					"placeholder": "",
+					"hint": "Optional"
+				}
+			]
+		},
+		"variants": {
+			"frame": "control",
+			"tone": "muted"
+		}
+	},
+	"one-valve": {
+		"props": {
+			"eyebrow": "Booking enquiries",
+			"heading": "Tell us what needs fixing",
+			"lead": "Include your suburb and a number where we can reach you.",
+			"fallbackLabel": "Call (555) 010-0142",
+			"fallbackLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We use these details to arrange a call or a visit. Leave out payment details and access codes."
+						}
+					]
+				}
+			],
+			"headingLevel": "h1",
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{
+					"id": "item-1",
+					"label": "Type of job",
+					"name": "job",
+					"type": "choice",
+					"required": true,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "o0",
+							"label": "A leak in a kitchen, bathroom or outside tap",
+							"value": "v0"
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"frame": "valves",
+			"tone": "brand"
+		}
+	},
+	"other-question-first": {
+		"props": {
+			"fields": [
+				{
+					"id": "different",
+					"name": "field-1",
+					"label": "Which job describes the work you need?",
+					"type": "choice",
+					"placeholder": "",
+					"required": true,
+					"options": [
+						{
+							"id": "o0",
+							"label": "A leak in a kitchen, bathroom or outside tap",
+							"value": "v0"
+						},
+						{
+							"id": "o1",
+							"label": "Replacing a fitting with one you supply",
+							"value": "v1"
+						},
+						{
+							"id": "o2",
+							"label": "Repairs to pipework inside a wall or ceiling",
+							"value": "v2"
+						},
+						{
+							"id": "o3",
+							"label": "A new bathroom and hot water cylinder",
+							"value": "v3"
+						},
+						{
+							"id": "o4",
+							"label": "A boiler and all the radiators in a three-storey home",
+							"value": "v4"
+						},
+						{
+							"id": "o5",
+							"label": "A new kitchen",
+							"value": "v5"
+						},
+						{
+							"id": "o6",
+							"label": "A routine visit",
+							"value": "v6"
+						},
+						{
+							"id": "o7",
+							"label": "Checking a noisy pump",
+							"value": "v7"
+						},
+						{
+							"id": "o8",
+							"label": "An inspection after a home purchase",
+							"value": "v8"
+						},
+						{
+							"id": "o9",
+							"label": "A replacement part",
+							"value": "v9"
+						},
+						{
+							"id": "o10",
+							"label": "A water tank",
+							"value": "v10"
+						},
+						{
+							"id": "o11",
+							"label": "I am not sure",
+							"value": "v11"
+						}
+					]
+				},
+				{
+					"id": "service",
+					"label": "What does the garden need?",
+					"name": "service",
+					"type": "choice",
+					"required": true,
+					"hint": "Choose one. Questions marked * need an answer.",
+					"options": [
+						{
+							"id": "garden-design",
+							"label": "Garden design",
+							"value": "Garden design"
+						},
+						{
+							"id": "garden-patio",
+							"label": "Patio, wall or paving",
+							"value": "Patio, wall or paving"
+						},
+						{
+							"id": "garden-lawn",
+							"label": "Lawn and planting",
+							"value": "Lawn and planting"
+						},
+						{
+							"id": "garden-maintenance",
+							"label": "Regular maintenance",
+							"value": "Regular maintenance"
+						},
+						{
+							"id": "garden-seasonal",
+							"label": "Seasonal clear-up",
+							"value": "Seasonal clear-up"
+						},
+						{
+							"id": "garden-other",
+							"label": "Not sure yet",
+							"value": "Not sure yet"
+						}
+					]
+				},
+				{
+					"id": "item-4",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-5",
+					"label": "Phone",
+					"name": "phone",
+					"type": "tel",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-6",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": false,
+					"placeholder": "",
+					"hint": "Optional"
+				}
+			],
+			"fallbackLabel": "Call (555) 010-0142",
+			"fallbackLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			}
+		},
+		"variants": {
+			"frame": "plan",
+			"tone": "brand"
+		}
+	},
+	"right-to-left-valves": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "زيارة منزلية",
+			"heading": "طلب موعد",
+			"headingLevel": "h1",
+			"lead": "سنستخدم التفاصيل لترتيب موعد غير مؤكد.",
+			"fields": [
+				{
+					"id": "item-1",
+					"name": "field-1",
+					"label": "ما نوع العمل الذي تحتاجه؟",
+					"type": "choice",
+					"placeholder": "",
+					"required": true,
+					"options": [
+						{
+							"id": "o0",
+							"label": "إصلاح تسرب في المطبخ",
+							"value": "v0"
+						},
+						{
+							"id": "o1",
+							"label": "استبدال وصلة قديمة في الحمام",
+							"value": "v1"
+						},
+						{
+							"id": "o2",
+							"label": "تركيب صنبور جديد",
+							"value": "v2"
+						},
+						{
+							"id": "o3",
+							"label": "فحص أنابيب المياه في المنزل",
+							"value": "v3"
+						},
+						{
+							"id": "o4",
+							"label": "غير ذلك",
+							"value": "v4"
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"name": "field-2",
+					"label": "أخبرنا عن المشكلة",
+					"type": "textarea",
+					"placeholder": "",
+					"required": true
+				},
+				{
+					"id": "item-3",
+					"name": "name",
+					"label": "الاسم",
+					"type": "text",
+					"placeholder": "",
+					"required": true
+				},
+				{
+					"id": "item-4",
+					"name": "field-4",
+					"label": "الهاتف",
+					"type": "tel",
+					"placeholder": "",
+					"required": true
+				},
+				{
+					"id": "item-5",
+					"name": "field-5",
+					"label": "البريد الإلكتروني",
+					"type": "email",
+					"placeholder": "",
+					"required": true
+				}
+			],
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "نستخدم المعلومات للرد على طلبك وترتيب الزيارة."
+						}
+					]
+				}
+			],
+			"fallbackLabel": "اتصل بنا",
+			"fallbackLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"submitLabel": "إرسال الطلب"
+		},
+		"variants": {
+			"frame": "valves",
+			"tone": "inverse"
+		}
+	},
+	"alternative": {
+		"props": {
+			"eyebrow": "Booking enquiries",
+			"heading": "Tell us what needs fixing",
+			"lead": "Include your suburb and a number where we can reach you.",
+			"fallbackLabel": "Call (555) 010-0142",
+			"fallbackLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We use these details to arrange a call or a visit. Leave out payment details and access codes."
+						}
+					]
+				}
+			],
+			"headingLevel": "h1",
+			"fields": [
+				{
+					"id": "item-4",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-5",
+					"label": "Phone",
+					"name": "phone",
+					"type": "tel",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-6",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": false,
+					"placeholder": "",
+					"hint": "Optional"
+				}
+			]
+		},
+		"variants": {
+			"frame": "sheet",
+			"tone": "brand"
+		}
+	},
+	"hidden-first": {
+		"props": {
+			"fallbackLabel": "Call (555) 010-0142",
+			"fallbackLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"fields": [
+				{
+					"id": "ref",
+					"name": "source",
+					"type": "hidden",
+					"label": "Sent from",
+					"value": ""
+				},
+				{
+					"id": "item-1",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-2",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-3",
+					"label": "Phone",
+					"name": "phone",
+					"type": "tel",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"id": "item-4",
+					"label": "Message",
+					"name": "message",
+					"type": "textarea",
+					"required": true,
+					"placeholder": ""
+				}
+			]
+		},
+		"variants": {
+			"frame": "open",
+			"tone": "muted"
+		}
+	},
+	"no-fallback": {
+		"props": {
+			"fallbackLabel": "Call us",
+			"fallbackLink": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"frame": "open",
+			"tone": "brand"
 		}
 	}
 }

@@ -2,7 +2,7 @@
 	"componentId": "block.signup",
 	"contractVersion": 1,
 	"name": "Signup form",
-	"description": "A compact signup card with a heading, a sentence and an email field, for a newsletter or a waiting list. It sends to an external form service (a Formspree-style HTTPS endpoint, Web3Forms or Netlify Forms) and cannot send until it is connected to one. A block: it goes inside a column, a grid cell or a component’s slot. Its fields can be text, numbers, web addresses, dates and times, single and multiple choices, dropdowns, checkboxes, file uploads, and hidden fields that send the page a message came from. A privacy notice with links can sit above its button, and once sent it can take visitors to a thank-you page.",
+	"description": "An email signup for a newsletter or a waiting list, in a band or a single column. Add questions, hints and a privacy notice. Connect a form service to start accepting signups.",
 	"category": "conversion",
 	"tags": [
 		"signup",
@@ -22,13 +22,15 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 90
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
 			"default": "Get our newsletter",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 185
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -66,10 +68,11 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence on what people receive when they sign up, and how often.",
+			"default": "A job from the workshop and a home maintenance tip, once a month.",
 			"multiline": true,
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 500
 		},
 		"fields": {
 			"type": "list",
@@ -167,6 +170,31 @@
 					"label": "Placeholder",
 					"default": ""
 				},
+				"minDate": {
+					"type": "string",
+					"label": "Earliest date",
+					"default": "",
+					"description": "The first date a visitor can choose, written like 2026-03-14, or today for the day they fill in the form. Today needs JavaScript in the visitor’s browser. Empty: no earliest date."
+				},
+				"maxDate": {
+					"type": "string",
+					"label": "Latest date",
+					"default": "",
+					"format": "date",
+					"description": "The last date a visitor can choose. Empty: no latest date."
+				},
+				"minNumber": {
+					"type": "string",
+					"label": "Minimum",
+					"default": "",
+					"description": "The smallest number a visitor can enter, such as 1 or 0.5. Empty: no minimum."
+				},
+				"maxNumber": {
+					"type": "string",
+					"label": "Maximum",
+					"default": "",
+					"description": "The largest number a visitor can enter, such as 12. Empty: no maximum."
+				},
 				"accept": {
 					"type": "string",
 					"label": "Accepted files",
@@ -177,7 +205,7 @@
 					"type": "string",
 					"label": "Hint",
 					"default": "",
-					"description": "Shown under the file chooser, such as “PDF or Word, up to 5 MB”. The form service sets the real limit."
+					"description": "A short note under this field. For a file upload, give the allowed formats and the limit set by your form service."
 				},
 				"value": {
 					"type": "string",
@@ -224,20 +252,38 @@
 			"label": "Form endpoint URL",
 			"default": "",
 			"description": "The HTTPS address your form service gives you, such as https://formspree.io/f/abc123, or one of the site’s own API endpoints, such as /api/contact, on a Node.js server.",
-			"group": "Sending"
+			"group": "Sending",
+			"rules": [
+				{
+					"when": {
+						"prop": "provider",
+						"equals": "endpoint"
+					},
+					"effect": "show"
+				}
+			]
 		},
 		"accessKey": {
 			"type": "string",
 			"label": "Web3Forms access key",
 			"default": "",
 			"description": "Only used with Web3Forms.",
-			"group": "Sending"
+			"group": "Sending",
+			"rules": [
+				{
+					"when": {
+						"prop": "provider",
+						"equals": "web3forms"
+					},
+					"effect": "show"
+				}
+			]
 		},
 		"formName": {
 			"type": "string",
 			"label": "Form name",
 			"default": "newsletter",
-			"description": "Names the form: the site’s analytics count its submissions by it, and Netlify Forms lists its messages under it. Give each form on the site its own.",
+			"description": "Use a different name for each form. The site counts submissions under this name and Netlify Forms lists the messages under it.",
 			"group": "Sending"
 		},
 		"turnstileSiteKey": {
@@ -246,38 +292,60 @@
 			"maxLength": 32,
 			"default": "",
 			"description": "The public site key of a Cloudflare Turnstile widget, for a form that sends to a form service’s HTTPS endpoint or Web3Forms. Its secret key goes in the form service’s settings, never here. Empty: no check.",
-			"group": "Sending"
+			"group": "Sending",
+			"rules": [
+				{
+					"when": {
+						"prop": "provider",
+						"equals": "netlify"
+					},
+					"effect": "hide"
+				}
+			]
 		},
 		"submitLabel": {
 			"type": "string",
 			"label": "Button label",
 			"default": "Sign up",
-			"description": "Empty: the send button of the site’s visitor text, in the page’s language.",
-			"group": "Messages"
+			"description": "Leave blank to use the default send button text in the page’s language.",
+			"group": "Messages",
+			"maxLength": 80
 		},
 		"successMessage": {
 			"type": "string",
 			"label": "Sent message",
 			"default": "",
 			"multiline": true,
-			"description": "Empty: the sent message of the site’s visitor text, in the page’s language.",
-			"group": "Messages"
+			"description": "Leave blank to use the default confirmation in the page’s language.",
+			"group": "Messages",
+			"maxLength": 500
 		},
 		"errorMessage": {
 			"type": "string",
 			"label": "Error message",
 			"default": "",
 			"multiline": true,
-			"description": "Empty: the not-sent message of the site’s visitor text, in the page’s language.",
-			"group": "Messages"
+			"description": "Leave blank to use the default error message in the page’s language.",
+			"group": "Messages",
+			"maxLength": 500
 		},
 		"privacyNotice": {
 			"type": "richtext",
 			"label": "Privacy notice",
-			"default": [],
+			"default": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We use your email address to send the newsletter."
+						}
+					]
+				}
+			],
 			"codeForm": "blocks",
-			"description": "Shown above the send button: how the answers are used, with a link to the privacy policy or terms.",
-			"group": "Messages"
+			"description": "Explain how you use these details. Include a link to your privacy policy if you have one.",
+			"group": "Messages",
+			"sampleDefault": true
 		},
 		"redirect": {
 			"type": "link",
@@ -456,6 +524,25 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Arrangement",
+			"prop": "variant_layout",
+			"default": "band",
+			"options": {
+				"band": {
+					"label": "Side by side"
+				},
+				"stacked": {
+					"label": "Single column"
+				}
+			}
 		}
-	}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"privacyNotice"
+	]
 }
