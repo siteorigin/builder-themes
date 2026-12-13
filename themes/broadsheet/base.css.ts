@@ -509,6 +509,8 @@ ${SAME_TONE} { padding-block-start: var(--so-space-join, 0); scroll-margin-top: 
 /* Over pictures that run the width of the page (the Index with pictures, Findings), the heading starts on the page's own edge and
    stands close over them, so the first is high in the first screen, and a picture opens its entry as the headline does. */
 .so-archive:has(+ section > div > article > .so-img, + section > div > article > div:first-child > :is(.so-img, .so-section)) { padding-block: var(--so-space-lg) var(--so-space-md); }
+/* A contents page has its pictures beside the words, so its title keeps a step more above the first page number. */
+.so-archive.so-archive.so-archive:has(+ section > div > article > div:first-child + div + div) { padding-block: var(--so-space-xl) var(--so-space-lg); }
 .so-archive:has(+ section > div > article > .so-img, + section > div > article > div:first-child > :is(.so-img, .so-section)) .so-archive__inner > .so-archive__header:only-child { max-inline-size: none; }
 /* The last sheet of the Index with pictures is as tall as a picture, which is a share of this width. */
 .so-archive + section:has(> div > article > .so-img, > div > article > div:first-child > .so-section) { container-type: inline-size; }

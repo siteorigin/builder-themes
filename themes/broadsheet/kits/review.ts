@@ -310,7 +310,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
         // The page is a postcard to the editors: the letter on its ruled lines, and across the rule the current issue's
         // cover as the stamp, over who it is from. Not connected to any form service until the author connects it.
         b.place('contact.form', {
-          eyebrow: 'Letters',
+          eyebrow: '',
           heading: 'Write back to any essay',
           headingLevel: 'h1',
           lead: 'Agree, disagree or tell us what we missed. Say which essay you are answering. Letters we print carry the writer’s name and town, and may be cut for length.',
@@ -325,7 +325,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
           privacyNotice: [{ type: 'p', spans: [{ text: 'Or email your letter to ' }, { text: 'letters@example.com', link: { type: 'email', target: 'letters@example.com' } }, { text: '. We keep your name and town only to print what you allow.' }] }],
           endpoint: '',
           accessKey: ''
-        }, { variant: { layout: 'postcard', tone: 'muted' }, overrides: { root: { base: { paddingBlockStart: tok('space.2xl') } } } }),
+        }, { variant: { layout: 'postcard', tone: 'muted' }, overrides: { root: { base: { paddingBlockStart: tok('space.2xl') }, phone: { paddingBlock: tok('space.xl') } } } }),
         postscript(b)
       ]),
       // The search page the masthead's start side links to (REVIEW.md D13); it is not in the menu.

@@ -1276,6 +1276,14 @@
 	.so-form__form:where(.so-form--postcard.so-form--tone-inverse *) {
 		--so-form-field: color-mix(in srgb, var(--so-color-on-inverse) 6%, var(--so-color-inverse));
 	}
+	/* On a phone the card is held: it comes to the screen's edges, with a stamp that can be read on it and a button as wide. */
+	@media (max-width: 599.98px) {
+		.so-form__form:where(.so-form--postcard *) {
+			--form-stamp: calc(7rem * var(--postcard-stamp-scale) / 100);
+			margin-inline: calc(-1 * var(--so-container-gutter) + var(--so-space-xs));
+			padding: calc(var(--so-container-gutter) - var(--so-space-xs));
+		}
+	}
 	.so-form__stamp {
 		position: absolute;
 		inset-block-start: var(--so-space-lg);

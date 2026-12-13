@@ -437,7 +437,7 @@ export const CONTENTS_LAYOUT = collectionLayout(
   {
     id: 'contents',
     name: 'Contents page',
-    description: 'The entries as a magazine’s contents page: the page each piece starts on, large in the brand color, beside its headline, its writer in italic and its standfirst, with the department and date in small type under them. Reads the collection’s Page it starts on field; an entry without one leaves the number out.',
+    description: 'The entries as a magazine’s contents page: the page each piece starts on, large in the brand color, beside its headline, its writer in italic and its standfirst, with the department and date in small type under them and its picture across from them, or over them on a phone. Reads the collection’s Page it starts on field; an entry without one leaves the number out.',
     tags: ['magazine', 'contents', 'archive', 'index', 'essays'],
     target: 'archive',
     kind: 'editorial'
@@ -445,7 +445,7 @@ export const CONTENTS_LAYOUT = collectionLayout(
   (b) => {
     const italic = 'font-style: italic; font-weight: 400';
     const number = b.el('folio', 'div', { name: 'Page number', styles: { base: { minWidth: '0' } } }, [
-      b.text('page', 'p', { $item: 'field.startPage' }, { name: 'Page', when: { $item: 'field.startPage' }, styles: { base: { textStyle: tok('text.display'), color: tok('color.brand'), customCss: 'font-variant-numeric: lining-nums tabular-nums; line-height: 0.9' }, phone: { textStyle: tok('text.h2'), customCss: 'line-height: 1' } } })
+      b.text('page', 'p', { $item: 'field.startPage' }, { name: 'Page', when: { $item: 'field.startPage' }, styles: { base: { textStyle: tok('text.display'), color: tok('color.brand'), customCss: 'font-variant-numeric: lining-nums tabular-nums; line-height: 0.9; white-space: nowrap' }, tablet: { textStyle: tok('text.h1') }, phone: { textStyle: tok('text.h2'), customCss: 'line-height: 1' } } })
     ]);
     const words = b.el('words', 'div', { name: 'Text', styles: { base: { layout: 'stack', gap: tok('space.xs'), minWidth: '0' } } }, [
       b.el('headline', 'div', { name: 'Headline', styles: { base: { textStyle: tok('text.h2'), customCss: 'text-wrap: balance' }, phone: { textStyle: tok('text.story') } } }, [
@@ -458,7 +458,12 @@ export const CONTENTS_LAYOUT = collectionLayout(
         b.text('date', 'p', { $item: 'publishedAt' }, { name: 'Date', datetime: { $item: 'publishedAt' }, when: { $item: 'publishedAt' }, styles: SMALL })
       ])
     ]);
-    const row = b.el('entry', 'article', { name: 'Entry', styles: { base: { layout: 'grid', gridTemplate: '8rem minmax(0, 1fr)', columnGap: tok('space.lg'), align: 'start' }, phone: { columnGap: tok('space.sm'), customCss: 'grid-template-columns: 3.25rem minmax(0, 1fr)' } } }, [number, words]);
+    // The piece's own plate: across the page from the words on a desktop, over them on a phone. It leads the source, so it is
+    // over its headline wherever there is one column.
+    const plateOf = b.el('entry-plate', 'div', { name: 'Picture', when: { $item: 'featuredImage' }, styles: { base: { minWidth: '0', customCss: 'grid-column: 3; grid-row: 1' }, phone: { paddingBlockEnd: tok('space.md'), customCss: 'grid-column: 1 / -1; grid-row: auto' } } }, [
+      b.image('entry-image', { $item: 'featuredImage' }, { name: 'Picture', styles: { width: 'fill', aspectRatio: '2/1', objectFit: 'cover' } })
+    ]);
+    const row = b.el('entry', 'article', { name: 'Entry', styles: { base: { layout: 'grid', gridTemplate: '7rem minmax(0, 1fr) minmax(0, 1.1fr)', columnGap: tok('space.lg'), align: 'start' }, tablet: { customCss: 'grid-template-columns: 5rem minmax(0, 1fr) minmax(0, 1fr)' }, phone: { columnGap: tok('space.sm'), customCss: 'grid-template-columns: 3.25rem minmax(0, 1fr)' } } }, [plateOf, number, words]);
     const nodes = b.nodes as Record<string, GraphNode>;
     nodes.loop = { id: 'loop', kind: 'repeat', name: 'Entries on this page', list: { $archive: true }, children: [row] } as GraphNode;
     // As on the Index: a collection with nothing in it says so.
@@ -470,7 +475,7 @@ export const CONTENTS_LAYOUT = collectionLayout(
       list: { $query: { collectionId: '$current', limit: 1 }, empty: 'Nothing has been published here yet. The first piece will appear on this page.' },
       children: [blank]
     } as GraphNode;
-    const column = b.el('index-column', 'div', { name: 'Column', styles: { base: { ...COLUMN, maxWidth: 'calc(52rem + var(--so-space-xl))', gap: tok('space.2xl') } } }, ['loop', 'none']);
+    const column = b.el('index-column', 'div', { name: 'Column', styles: { base: { ...COLUMN, maxWidth: tok('container.content'), gap: tok('space.2xl') } } }, ['loop', 'none']);
     return [b.el('index', 'section', { name: 'Contents', styles: { base: { ...PAGE, paddingBlockEnd: tok('space.section') } } }, [column])];
   }
 );
