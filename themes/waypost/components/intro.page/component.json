@@ -2,7 +2,7 @@
 	"componentId": "intro.page",
 	"contractVersion": 1,
 	"name": "Page introduction",
-	"description": "A compact title for the top of an inner page, on a band of the site's introduction colour: the location as a small eyebrow, a large title at the start and a one-line summary in a rail beside it. An optional breadcrumb leads back up to Home.",
+	"description": "A compact title for an inner page. Put a short summary alongside it, give the summary a column of colour or set it above a ruled title. A breadcrumb, a photograph or a plan can lead into the page.",
 	"category": "hero",
 	"tags": [
 		"breadcrumb",
@@ -14,21 +14,24 @@
 		"page header",
 		"page title",
 		"property",
-		"title"
+		"title",
+		"picture",
+		"panorama",
+		"map"
 	],
 	"icon": "heading-1",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Alder House, River Valley",
+			"default": "The house and grounds",
 			"sampleDefault": true,
 			"description": "The place or section the page belongs to. Keep it to a few words."
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Rooms at Alder House",
+			"default": "Rooms with a view",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -66,7 +69,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Description",
-			"default": "Fourteen rooms in a country house above the river, each with a view of the garden or the valley.",
+			"default": "The rooms at the front look across the valley. The quieter rooms at the back open onto the walled garden.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -74,13 +77,64 @@
 			"type": "boolean",
 			"label": "Show breadcrumb",
 			"default": false,
-			"description": "Links back up to Home above the eyebrow (Home / Systems / Flight control), from the pages this one sits under. Nothing shows on Home."
+			"description": "Show the path from Home to this page, for example Home / Rooms / Garden Room. The trail stays hidden on Home."
+		},
+		"image": {
+			"type": "image",
+			"label": "Picture",
+			"group": "Media",
+			"description": "An optional view of the place after the title. For a map or plan choose Whole picture.",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			}
+		},
+		"imageShape": {
+			"type": "enum",
+			"label": "Picture shape",
+			"default": "strip",
+			"options": [
+				{
+					"value": "strip",
+					"label": "Shallow strip"
+				},
+				{
+					"value": "landscape",
+					"label": "Landscape"
+				},
+				{
+					"value": "whole",
+					"label": "Whole picture"
+				}
+			],
+			"group": "Media",
+			"description": "A shallow strip keeps the introduction short. Whole picture keeps every edge in view.",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "sheet"
+					},
+					"value": "whole"
+				}
+			]
+		},
+		"caption": {
+			"type": "string",
+			"label": "Picture caption",
+			"group": "Media",
+			"multiline": true,
+			"description": "A location, a credit or a note about a drawing. Only shown with a picture.",
+			"default": "",
+			"maxLength": 220
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead"
+		"lead",
+		"image",
+		"caption"
 	],
 	"outline": {
 		"root": {
@@ -115,6 +169,17 @@
 					"tag": "p",
 					"text": {
 						"$prop": "lead"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "caption",
+					"tag": "figcaption",
+					"text": {
+						"$prop": "caption"
+					},
+					"when": {
+						"$prop": "image"
 					}
 				}
 			]
@@ -244,6 +309,27 @@
 			"nodeId": "keyLead",
 			"label": "Key summary",
 			"styleControls": []
+		},
+		"picture": {
+			"nodeId": "picture",
+			"label": "Picture",
+			"styleControls": [
+				"aspectRatio",
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Picture caption",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
 		}
 	},
 	"variantAxes": {
@@ -256,7 +342,7 @@
 					"label": "Introduction colour"
 				},
 				"default": {
-					"label": "Page"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -326,5 +412,15 @@
 			"of": 12,
 			"sizing": "space"
 		}
-	]
+	],
+	"clippedPictures": [
+		"picture"
+	],
+	"shownWhen": {
+		"caption": {
+			"has": [
+				"image"
+			]
+		}
+	}
 }
