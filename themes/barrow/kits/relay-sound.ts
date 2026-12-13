@@ -223,6 +223,20 @@ function listing(b: ContentBuilder, category?: typeof categories[number]): strin
       unavailableMessage: 'The online shop is unavailable right now.'
     }, { variant: { layout: 'three-columns' }, slots: { filters: [b.place('shop.collection-filters')] } }),
     ...(category?.handle === 'headphones' ? [
+      b.place('pricing.compare', {
+        eyebrow: 'Headphones', heading: 'Which pair fits?', lead: 'Compare the fit first. Then check the connection on your player.',
+        planOne: { name: 'Monitor', price: '', period: '', actionLabel: 'See Monitor', actionLink: productRoute('monitor') },
+        planTwo: { name: 'Light', price: '', period: '', actionLabel: 'See Light', actionLink: productRoute('light') },
+        planThree: { name: 'Pocket', price: '', period: '', actionLabel: 'See Pocket', actionLink: productRoute('pocket-buds') },
+        features: [
+          { feature: 'Fit', one: 'text', oneNote: 'Over the ear', two: 'text', twoNote: 'On the ear', three: 'text', threeNote: 'In the ear' },
+          { feature: 'At the ear', one: 'text', oneNote: 'Velour cushions', two: 'text', twoNote: 'Foam pads', three: 'text', threeNote: 'Three tip sizes' },
+          { feature: 'Lead', one: 'text', oneNote: 'Detachable', two: 'text', twoNote: 'Fixed', three: 'text', threeNote: 'Wireless' },
+          { feature: '3.5 mm socket', detail: 'On our Pocket tape player and Table radio.', one: 'included', two: 'included', three: 'excluded' },
+          { feature: 'Bluetooth', one: 'excluded', two: 'excluded', three: 'included' }
+        ],
+        includedLabel: 'Yes', excludedLabel: 'No', note: 'The Pocket earbuds charge in their case. The other two pairs take their power from the player.'
+      }, { variant: { highlight: 'none', marks: 'words' } }),
       b.place('features.bento', {
         eyebrow: 'Monitor',
         heading: 'On the train and in the bag',
