@@ -60,10 +60,11 @@ try {
     );
     entry.matched_pre = Boolean(pre);
     if (pre) {
-      entry.pre_had_answers = Boolean(pre.prefilled_answers);
+      const preAnswers = pre.tool_input && typeof pre.tool_input === 'object' && 'answers' in pre.tool_input;
+      entry.pre_had_answers = preAnswers;
       entry.answers_vs_pre = !('answers' in toolInput)
         ? 'absent'
-        : !pre.prefilled_answers
+        : !preAnswers
           ? 'added after PreToolUse'
           : canonical(pre.tool_input?.answers) === canonical(toolInput.answers)
             ? 'unchanged from the pre-filled answers'
