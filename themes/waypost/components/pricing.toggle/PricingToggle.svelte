@@ -1,13 +1,7 @@
 <script>
 	/**
-	 * A rate sheet with a switch between two ways of pricing the same plans (by the night or by the week, low or high
-	 * season): a ruled list where each plan is one row, with its name and description at the start, what it includes in
-	 * the middle, and its price for the period chosen and its action at the end. A plan with a badge is the recommended
-	 * one: its rule is marked with a short heavier bar and its action is the primary button.
-	 *
-	 * The switch is a pair of toggle buttons (aria-pressed) in a named group. The prices of the period not chosen stay
-	 * in the page with `so-choice-off`, which the theme hides while scripts run: without them every price shows with
-	 * its own note, and a printed page shows the period chosen.
+	 * A visitor can compare the same places by any two price bases. Both columns stay in
+	 * the document and carry their own labels in print or with scripts switched off.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
@@ -17,13 +11,21 @@
 		eyebrow = '',
 		heading = 'Rates by the night or the week',
 		headingLevel = 'h2',
-		lead = 'Illustrative rates for Alder House. Choose how you want to see them.',
-		monthlyLabel = 'By the night',
-		annualLabel = 'By the week',
+		lead = 'Compare a single night with a seven-night stay. The rates below are examples for two guests.',
+		firstLabel = 'By the night',
+		secondLabel = 'By the week',
 		switchLabel = 'Show rates',
+		initialRate = 'first',
+		showTogether = false,
+		missingLabel = 'No rate listed',
 		plans,
+		note = '',
+		termsLabel = '',
+		termsLink = null,
+		variant_layout = 'rows',
 		variant_tone = 'default',
 		so_text,
+		so_editing,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -32,11 +34,20 @@
 		class: className = ''
 	} = $props();
 
-	/** The pricing whose rates show: 'monthly' (the first option) or 'annual' (the second). */
-	let billing = $state('monthly');
-
-	/** Each plan's name sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	const level = $derived(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2));
+	const itemHeading = $derived(`h${Math.min(has(heading) ? level + 1 : level, 6)}`);
+	const entries = $derived((plans ?? []).filter((plan) => has(plan.name)));
+	const columns = $derived(variant_layout === 'columns' && entries.length > 1);
+	const linked = (plan) => has(plan.actionLabel) && (has(plan.actionLink) || so_editing);
+	const terms = $derived(has(termsLabel) && (has(termsLink) || so_editing));
+	const uid = $props.id();
+	const first = $derived(entries.some((plan) => has(plan.firstPrice)));
+	const second = $derived(entries.some((plan) => has(plan.secondPrice)));
+	// A single period, or two indistinguishable buttons, needs no switch.
+	const switchable = $derived(!showTogether && first && second && has(firstLabel) && has(secondLabel)
+		&& firstLabel.trim() !== secondLabel.trim());
+	let chosen = $state(null);
+	const selected = $derived(chosen ?? initialRate);
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
@@ -45,83 +56,123 @@
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
-{#snippet price(period, amount, note)}
-	{#if has(amount) || has(note)}
-		<p class={['billing__price-row', billing !== period && 'so-choice-off']}>
-			{#if has(amount)}<span class="billing__price">{amount}</span>{/if}
-			{#if has(note)}<span class="billing__price-note">{note}</span>{/if}
-		</p>
-	{/if}
-{/snippet}
-
-<section
-	class={['billing', 'so-section', `billing--tone-${variant_tone}`, so_o?.root, className]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
->
-	<div class={['billing__inner', so_o?.container]}>
-		{#if hasIntro}
-			<div class="billing__intro-cell">
-				<div class={['billing__intro', so_o?.intro]}>
-					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="billing__eyebrow">{eyebrow}</p>{/if}
-					{#if has(heading)}
-						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['billing__heading', so_o?.heading]}>{heading}</svelte:element>
-					{/if}
-					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['billing__lead', so_o?.lead]}>{lead}</p>{/if}
-				</div>
-			</div>
-		{/if}
-		<div class={['billing__switch', 'so-choice-group', so_o?.switch]} hidden={!has(plans)} role="group" aria-label={has(switchLabel) ? switchLabel : 'Show rates'}>
-			<SoLink
-				data-so-text={so_text?.('monthlyLabel')}
-				link={null}
-				appearance="secondary"
-				so_control
-				aria-pressed={billing === 'monthly'}
-				onclick={() => (billing = 'monthly')}
-				class={['billing__option', so_o?.option]}>{has(monthlyLabel) ? monthlyLabel : 'By the night'}</SoLink
-			>
-			<SoLink
-				data-so-text={so_text?.('annualLabel')}
-				link={null}
-				appearance="secondary"
-				so_control
-				aria-pressed={billing === 'annual'}
-				onclick={() => (billing = 'annual')}
-				class={['billing__option', so_o?.option]}>{has(annualLabel) ? annualLabel : 'By the week'}</SoLink
-			>
-		</div>
-		{#if has(plans)}
-			<div class="billing__plans-cell">
-				<ul class={['billing__plans', so_o?.grid]}>
-					{#each plans as plan (plan.id)}
-						{@const featured = has(plan.badge)}
-						<li class={['billing__plan', featured && 'billing__plan--featured', !has(plan.features) && 'billing__plan--bare', so_o?.plan, so_oi?.[plan.id]?.plan]}>
-							<div class={['billing__head', so_o?.planHeader, so_oi?.[plan.id]?.planHeader]}>
-								<svelte:element this={itemHeading} data-so-text={so_text?.('plans.name', plan.id)} class="billing__name">{plan.name}</svelte:element>
-								{#if featured}<p data-so-text={so_text?.('plans.badge', plan.id)} class="billing__badge">{plan.badge}</p>{/if}
-								{#if has(plan.description)}<p data-so-text={so_text?.('plans.description', plan.id)} class="billing__description">{@render prose(plan.description)}</p>{/if}
-							</div>
-							<div class={['billing__buy', so_o?.purchaseStack, so_oi?.[plan.id]?.purchaseStack]}>
-								{@render price('monthly', plan.monthlyPrice, plan.monthlyNote)}
-								{@render price('annual', plan.annualPrice, plan.annualNote)}
-								{#if has(plan.actionLabel)}
-									<SoLink data-so-text={so_text?.('plans.actionLabel', plan.id)} link={plan.actionLink} appearance={featured ? 'primary' : 'secondary'} class={['billing__action', so_o?.action, so_oi?.[plan.id]?.action]}>{plan.actionLabel}</SoLink>
+{#if hasIntro || entries.length || so_editing}
+	<section
+		class={['billing', 'so-section', `billing--tone-${variant_tone}`, columns && 'billing--columns', so_o?.root, className]}
+		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	>
+		<div class={['billing__inner', so_o?.container]}>
+			{#if hasIntro || switchable}
+				<div class={['billing__top', !hasIntro && 'billing__top--switch', hasIntro && switchable && 'billing__top--split']}>
+					{#if hasIntro}
+						<div class="billing__intro-cell">
+							<div class={['billing__intro', so_o?.intro]}>
+								{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['billing__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+								{#if has(heading)}
+									<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['billing__heading', so_o?.heading]}>{heading}</svelte:element>
 								{/if}
+								{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['billing__lead', so_o?.lead]}>{lead}</p>{/if}
 							</div>
-							{#if has(plan.features)}<SoRichText data-so-text={so_text?.('plans.features', plan.id)} value={plan.features} class="billing__features" />{/if}
-						</li>
+						</div>
+					{/if}
+					{#if switchable}
+						<div class={['billing__switch', 'so-choice-group', so_o?.switch]} role="group" aria-label={has(switchLabel) ? switchLabel : 'Show rates'}>
+							<SoLink
+								data-so-text={so_text?.('firstLabel')}
+								link={null}
+								appearance="secondary"
+								so_control
+								aria-pressed={selected === 'first'}
+								aria-controls={uid}
+								onclick={() => (chosen = 'first')}
+								class={['billing__option', so_o?.option]}>{firstLabel}</SoLink
+							>
+							<SoLink
+								data-so-text={so_text?.('secondLabel')}
+								link={null}
+								appearance="secondary"
+								so_control
+								aria-pressed={selected === 'second'}
+								aria-controls={uid}
+								onclick={() => (chosen = 'second')}
+								class={['billing__option', so_o?.option]}>{secondLabel}</SoLink
+							>
+						</div>
+					{/if}
+				</div>
+			{/if}
+			{#if entries.length}
+				<ul
+					class={['billing__plans', so_o?.grid]} role="list" id={uid}
+					style:--billing-columns={columns && entries.length !== 2 && entries.length !== 4 ? 3 : 2}
+				>
+					{#each plans as plan (plan.id)}
+						{#if has(plan.name)}
+							{@const featured = has(plan.badge)}
+							{@const buy = linked(plan) || has(plan.firstPrice) || has(plan.secondPrice) || ((first || second) && has(missingLabel))}
+							<li class={[
+								'billing__plan', featured && 'billing__plan--featured',
+								!has(plan.features) && 'billing__plan--bare', !buy && 'billing__plan--details',
+								so_o?.plan, so_oi?.[plan.id]?.plan
+							]}>
+								<div class={['billing__head', so_o?.planHeader, so_oi?.[plan.id]?.planHeader]}>
+									<svelte:element this={itemHeading} data-so-text={so_text?.('plans.name', plan.id)} class={['billing__name', so_o?.name, so_oi?.[plan.id]?.name]}>{plan.name}</svelte:element>
+									{#if featured}<p data-so-text={so_text?.('plans.badge', plan.id)} class={['billing__badge', so_o?.badge, so_oi?.[plan.id]?.badge]}>{plan.badge}</p>{/if}
+									{#if has(plan.description)}<p data-so-text={so_text?.('plans.description', plan.id)} class={['billing__description', so_o?.description, so_oi?.[plan.id]?.description]}>{@render prose(plan.description)}</p>{/if}
+								</div>
+								{#if has(plan.features)}<SoRichText data-so-text={so_text?.('plans.features', plan.id)} value={plan.features} class="billing__features" />{/if}
+								{#if buy}
+									<div class={['billing__buy', so_o?.purchaseStack, so_oi?.[plan.id]?.purchaseStack]}>
+										{#if first && (has(plan.firstPrice) || has(missingLabel))}
+											<p class={['billing__price-row', switchable && selected !== 'first' && 'so-state-off']}>
+												{#if has(firstLabel)}<span class={['billing__basis', switchable && 'billing__basis--switched']}>{firstLabel}</span>{/if}
+												{#if has(plan.firstPrice)}
+													<span data-so-text={so_text?.('plans.firstPrice', plan.id)} dir="auto" class={['billing__price', so_o?.price, so_oi?.[plan.id]?.price]}>{plan.firstPrice}</span>
+													{#if has(plan.firstNote)}<span data-so-text={so_text?.('plans.firstNote', plan.id)} class={['billing__price-note', so_o?.priceNote, so_oi?.[plan.id]?.priceNote]}>{plan.firstNote}</span>{/if}
+												{:else}
+													<span class="billing__price-note">{missingLabel}</span>
+												{/if}
+											</p>
+										{/if}
+										{#if second && (has(plan.secondPrice) || has(missingLabel))}
+											<p class={['billing__price-row', switchable && selected !== 'second' && 'so-state-off']}>
+												{#if has(secondLabel)}<span class={['billing__basis', switchable && 'billing__basis--switched']}>{secondLabel}</span>{/if}
+												{#if has(plan.secondPrice)}
+													<span data-so-text={so_text?.('plans.secondPrice', plan.id)} dir="auto" class={['billing__price', so_o?.price, so_oi?.[plan.id]?.price]}>{plan.secondPrice}</span>
+													{#if has(plan.secondNote)}<span data-so-text={so_text?.('plans.secondNote', plan.id)} class={['billing__price-note', so_o?.priceNote, so_oi?.[plan.id]?.priceNote]}>{plan.secondNote}</span>{/if}
+												{:else}
+													<span class="billing__price-note">{missingLabel}</span>
+												{/if}
+											</p>
+										{/if}
+										{#if linked(plan)}
+											<SoLink data-so-text={so_text?.('plans.actionLabel', plan.id)} link={plan.actionLink} appearance={featured ? 'primary' : 'secondary'} class={['billing__action', so_o?.action, so_oi?.[plan.id]?.action]}>{plan.actionLabel}</SoLink>
+										{/if}
+									</div>
+								{/if}
+							</li>
+						{/if}
 					{/each}
 				</ul>
-			</div>
-		{/if}
-	</div>
-</section>
+				{#if has(note) || terms}
+					<div class="billing__terms">
+						{#if has(note)}<p data-so-text={so_text?.('note')} class={['billing__note', so_o?.note]}>{note}</p>{/if}
+						{#if terms}<SoLink data-so-text={so_text?.('termsLabel')} link={termsLink} appearance="text" class={['billing__terms-link', so_o?.terms]}>{termsLabel}</SoLink>{/if}
+					</div>
+				{/if}
+			{/if}
+		</div>
+	</section>
+{:else if so_id}
+	<span id={so_id}></span>
+{/if}
 
 <style>
 	.billing {
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 		align-content: center;
+		overflow-wrap: anywhere;
 		background: var(--so-color-background);
 		color: var(--so-color-text);
 		--billing-rule: var(--so-color-border);
@@ -143,6 +194,7 @@
 	}
 
 	.billing__inner {
+		container-type: inline-size;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-2xl);
@@ -150,8 +202,12 @@
 		max-width: var(--so-container-content);
 		margin-inline: auto;
 	}
-	.billing__intro-cell,
-	.billing__plans-cell {
+	.billing__top {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xl);
+	}
+	.billing__intro-cell {
 		min-inline-size: 0;
 	}
 	.billing__intro {
@@ -179,7 +235,7 @@
 	}
 	.billing__lead {
 		max-width: 32em;
-		margin-block-start: var(--so-space-md);
+		margin-block-start: var(--so-space-lg);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -189,11 +245,7 @@
 		color: var(--billing-muted);
 	}
 
-	/*
-	 * The switch: one square track holding both options, the theme's choice group filling the one chosen. Without
-	 * scripts it would do nothing (every price shows with its own note), and a printed page shows the one chosen: either
-	 * way it is left out.
-	 */
+	/* The switch is optional. Print and script-free pages keep both labelled prices. */
 	.billing__switch {
 		display: flex;
 		flex-wrap: wrap;
@@ -204,13 +256,24 @@
 		border: 1px solid var(--billing-rule);
 		border-radius: var(--so-radius-button);
 	}
-	.billing__switch:where([hidden]) {
-		display: none;
-	}
+	:where(:global(:root:not(.so-js))) .billing__top--switch,
 	:where(:global(:root:not(.so-js))) .billing__switch {
 		display: none;
 	}
+	.billing__basis {
+		flex-basis: 100%;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-button-weight);
+	}
+	@media screen {
+		:global(:where(.so-js)) .billing__basis--switched {
+			display: none;
+		}
+	}
 	@media print {
+		.billing__top--switch,
 		.billing__switch {
 			display: none;
 		}
@@ -218,6 +281,9 @@
 
 	/* The rate sheet: a strong rule over the list, a hairline under every row. */
 	.billing__plans {
+		--billing-share: 3;
+		container: waypost-billing / inline-size;
+		inline-size: 100%;
 		margin: 0;
 		padding: 0;
 		list-style: none;
@@ -272,7 +338,7 @@
 		display: inline-block;
 		inline-size: 0.6em;
 		block-size: 0.6em;
-		margin-inline-end: 0.6em;
+		margin-inline-end: var(--so-space-xs);
 		background: currentColor;
 	}
 	.billing__description {
@@ -294,6 +360,7 @@
 		min-width: 0;
 	}
 	.billing__price-row {
+		max-inline-size: 100%;
 		display: flex;
 		flex-wrap: wrap;
 		align-items: baseline;
@@ -330,53 +397,102 @@
 		text-transform: var(--so-text-small-transform, none);
 	}
 
-	@media (min-width: 768px) {
-		.billing__plan {
+	@container (min-width: 54rem) {
+		.billing__top--split {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) fit-content(44%);
+			align-items: end;
+			gap: var(--so-space-2xl);
+		}
+	}
+	.billing__terms {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--so-space-xs) var(--so-space-lg);
+	}
+	.billing__note {
+		max-inline-size: var(--so-container-reading);
+		color: var(--billing-muted);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+	:where(.billing__terms) :global(.billing__terms-link) {
+		min-block-size: 44px;
+	}
+	@container waypost-billing (min-width: 36rem) {
+		:where(.billing:not(.billing--columns)) .billing__plan {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 			column-gap: var(--so-space-xl);
 		}
-		:where(.billing__plan) :global(.billing__features) {
+		:where(.billing:not(.billing--columns) .billing__plan) :global(.billing__features) {
+			grid-column: 1;
+		}
+		:where(.billing:not(.billing--columns)) .billing__buy {
+			grid-column: 2;
+			grid-row: 1 / span 2;
+		}
+		:where(.billing__plan--details.billing__plan--bare) .billing__head {
 			grid-column: 1 / -1;
 		}
+		:where(.billing:not(.billing--columns) .billing__plan--details) :global(.billing__features) {
+			grid-column: 2;
+			grid-row: 1;
+		}
 	}
-	@media (min-width: 1024px) {
-		.billing__plan {
-			grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr);
+	@container waypost-billing (min-width: 56rem) {
+		:where(.billing:not(.billing--columns)) .billing__plan {
+			--billing-end: calc((100% - 2 * var(--so-space-2xl)) * var(--billing-share) / 12);
+			grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, var(--billing-end));
 			column-gap: var(--so-space-2xl);
 			padding-block: var(--so-space-2xl);
 		}
-		.billing__plan:where(.billing__plan--bare) {
-			grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+		:where(.billing:not(.billing--columns)) .billing__plan:where(.billing__plan--bare) {
+			grid-template-columns: minmax(0, 1fr) minmax(0, var(--billing-end));
 		}
-		.billing__inner {
-			display: grid;
-			grid-template-columns: minmax(0, 1fr) auto;
-			align-items: end;
-			column-gap: var(--so-space-2xl);
+		:where(.billing:not(.billing--columns)) .billing__plan:where(.billing__plan--details) {
+			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
 		}
-		.billing__intro-cell {
-			grid-column: 1;
-		}
-		.billing__switch {
-			grid-column: 2;
-		}
-		.billing__plans-cell {
-			grid-column: 1 / -1;
-		}
-		.billing__head {
-			grid-column: 1;
-			grid-row: 1;
-		}
-		:where(.billing__plan) :global(.billing__features) {
+		:where(.billing:not(.billing--columns) .billing__plan) :global(.billing__features) {
 			grid-column: 2;
 			grid-row: 1;
 		}
-		.billing__buy {
-			grid-column: 3;
+		:where(.billing:not(.billing--columns)) .billing__buy {
+			grid-column: -2;
 			grid-row: 1;
 		}
-		:where(.billing__plan--bare) .billing__buy {
-			grid-column: 2;
+	}
+
+	/* Each column keeps a separate rule. Align inclusions and price rows across a shelf. */
+	:where(.billing--columns) .billing__plans {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, max(17rem,
+			(100% - (var(--billing-columns) - 1) * var(--so-grid-gutter)) / var(--billing-columns)
+		)), 1fr));
+		column-gap: var(--so-grid-gutter);
+		border: 0;
+	}
+	:where(.billing--columns) .billing__plan {
+		border-block-start: 1px solid var(--billing-strong);
+		border-block-end: 0;
+		align-content: start;
+	}
+	:where(.billing--columns) .billing__badge {
+		order: 1;
+	}
+	:where(.billing--columns) :global(.billing__action) {
+		margin-block-start: auto;
+	}
+	@supports (grid-template-rows: subgrid) {
+		@container waypost-billing (min-width: 36rem) {
+			:where(.billing--columns) .billing__plan {
+				grid-template-rows: subgrid;
+				grid-row: span 3;
+			}
+			:where(.billing--columns) .billing__buy {
+				grid-row: 3;
+			}
 		}
 	}
 </style>

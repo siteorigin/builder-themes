@@ -35,7 +35,7 @@ export const WAYPOST_LAYOUTS: PageLayout[] = [
   ]),
   pageLayout({ id: 'pricing', name: 'Rates', description: 'An introduction, the rates side by side, and the questions people ask before a stay.', category: 'pricing', tags: ['pricing', 'rates', 'prices', 'packages'] }, (b) => [
     intro(b),
-    b.place('pricing.plans', { eyebrow: '' }),
+    b.place('pricing.plans', { eyebrow: '' }, { variant: { layout: 'columns' } }),
     b.place('faq.list', { eyebrow: '', heading: 'Before your stay' }, muted)
   ]),
   pageLayout({ id: 'faq', name: 'Questions', description: 'An introduction and a list of questions with their answers.', category: 'faq', tags: ['faq', 'questions', 'answers', 'help'] }, (b) => [intro(b), b.place('faq.list', { eyebrow: '' })]),
