@@ -2,7 +2,7 @@
 	"componentId": "features.bento",
 	"contractVersion": 1,
 	"name": "Feature bento",
-	"description": "A heading, then one large interface panel beside a ruled stack of smaller features. Use for a product overview where one capability leads and three to five support it.",
+	"description": "A product overview led by one large screenshot, with smaller features beside it or in pairs below. Use colour panels for an app tour.",
 	"category": "content",
 	"tags": [
 		"features",
@@ -69,75 +69,62 @@
 			"group": "Text",
 			"sampleDefault": true
 		},
-		"featured": {
-			"type": "object",
-			"label": "Featured card",
-			"fields": {
-				"title": {
-					"type": "string",
-					"label": "Title",
-					"default": "A plan you can read at a glance",
-					"sampleDefault": true
-				},
-				"description": {
-					"type": "string",
-					"label": "Description",
-					"default": "Tasks, owners and dates on one screen. Switch between board, list and timeline without losing your place.",
-					"multiline": true,
-					"sampleDefault": true
-				},
-				"image": {
-					"type": "image",
-					"label": "Picture",
-					"default": {
-						"assetId": null,
-						"alt": ""
-					}
-				},
-				"linkLabel": {
-					"type": "string",
-					"label": "Link label",
-					"default": ""
-				},
-				"link": {
-					"type": "link",
-					"label": "Link",
-					"default": {
-						"type": "none",
-						"target": ""
-					}
-				}
-			},
+		"featuredTitle": {
+			"type": "string",
+			"label": "Title",
+			"default": "A plan you can read at a glance",
+			"sampleDefault": true,
+			"group": "Featured panel"
+		},
+		"featuredDescription": {
+			"type": "string",
+			"label": "Description",
+			"default": "Tasks, owners and dates on one screen. Switch between board, list and timeline without losing your place.",
+			"multiline": true,
+			"sampleDefault": true,
+			"group": "Featured panel"
+		},
+		"featuredImage": {
+			"type": "image",
+			"label": "Picture",
 			"default": {
-				"title": "A plan you can read at a glance",
-				"description": "Tasks, owners and dates on one screen. Switch between board, list and timeline without losing your place.",
-				"image": {
-					"assetId": null,
-					"alt": ""
-				},
-				"linkLabel": "",
-				"link": {
-					"type": "none",
-					"target": ""
-				}
+				"assetId": null,
+				"alt": ""
 			},
-			"description": "The card the section leads with, before the others, with its picture."
+			"group": "Featured panel",
+			"description": "Use a product screenshot. With no picture, the feature sits on the same rules as the others."
+		},
+		"featuredLabel": {
+			"type": "string",
+			"label": "Link label",
+			"default": "",
+			"group": "Featured panel",
+			"maxLength": 100
+		},
+		"featuredLink": {
+			"type": "link",
+			"label": "Link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Featured panel"
 		},
 		"items": {
 			"type": "list",
-			"label": "Cards",
-			"itemLabel": "Card",
+			"label": "Supporting features",
+			"itemLabel": "Feature",
 			"fields": {
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "Feature",
+					"default": "View the week",
 					"sampleDefault": true
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
-					"default": "Say what this does and who it is for, in a sentence.",
+					"default": "Group tasks by due date and see what needs attention first.",
 					"multiline": true,
 					"sampleDefault": true
 				},
@@ -152,7 +139,8 @@
 				"linkLabel": {
 					"type": "string",
 					"label": "Link label",
-					"default": ""
+					"default": "",
+					"maxLength": 100
 				},
 				"link": {
 					"type": "link",
@@ -223,14 +211,106 @@
 			],
 			"max": 8,
 			"titleField": "title",
-			"min": 2,
-			"sampleDefault": true
+			"min": 0,
+			"sampleDefault": true,
+			"group": "Features"
+		},
+		"pictureFit": {
+			"type": "enum",
+			"default": "cover",
+			"label": "Picture fit",
+			"options": [
+				{
+					"value": "cover",
+					"label": "Fill the frame"
+				},
+				{
+					"value": "contain",
+					"label": "Show the whole picture"
+				}
+			],
+			"description": "Crop to show interface detail, or keep the entire screenshot in view.",
+			"group": "Pictures"
+		},
+		"panelShape": {
+			"type": "enum",
+			"label": "Screen shape",
+			"default": "phone",
+			"options": [
+				{
+					"value": "phone",
+					"label": "Phone"
+				},
+				{
+					"value": "wide",
+					"label": "Wide screen"
+				}
+			],
+			"group": "Pictures",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "panels"
+					}
+				}
+			]
+		},
+		"stageRings": {
+			"type": "enum",
+			"label": "Stage rings",
+			"description": "Place the centre of the rings under the copy or towards the end of the section. Turn them off for a solid background.",
+			"group": "Stage",
+			"default": "end",
+			"options": [
+				{
+					"value": "center",
+					"label": "Centred"
+				},
+				{
+					"value": "end",
+					"label": "At the end"
+				},
+				{
+					"value": "off",
+					"label": "Off"
+				}
+			],
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "panels"
+					}
+				}
+			]
+		},
+		"numbered": {
+			"type": "boolean",
+			"label": "Number features",
+			"default": true,
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "panels"
+					},
+					"value": false
+				}
+			],
+			"group": "Features"
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
 		"lead",
+		"featuredTitle",
+		"featuredDescription",
+		"featuredImage",
+		"featuredLabel",
 		"items.title",
 		"items.description",
 		"items.image",
@@ -283,38 +363,33 @@
 							"children": [
 								{
 									"kind": "text",
-									"id": "md-featured-title",
+									"id": "featuredTitle",
 									"tag": "h3",
 									"text": {
-										"$prop": "featured",
-										"field": "title"
+										"$prop": "featuredTitle"
 									},
 									"itemHeading": true
 								},
 								{
 									"kind": "text",
-									"id": "md-featured-description",
+									"id": "featuredText",
 									"tag": "p",
 									"text": {
-										"$prop": "featured",
-										"field": "description"
+										"$prop": "featuredDescription"
 									}
 								},
 								{
 									"kind": "link",
-									"id": "md-featured-link",
+									"id": "featuredAction",
 									"link": {
-										"$prop": "featured",
-										"field": "link"
+										"$prop": "featuredLink"
 									},
 									"label": {
-										"$prop": "featured",
-										"field": "linkLabel"
+										"$prop": "featuredLabel"
 									},
 									"appearance": "text",
 									"when": {
-										"$prop": "featured",
-										"field": "linkLabel"
+										"$prop": "featuredLabel"
 									}
 								}
 							]
@@ -340,7 +415,7 @@
 										},
 										{
 											"kind": "text",
-											"id": "md-description",
+											"id": "cardText",
 											"tag": "p",
 											"text": {
 												"$item": "description"
@@ -348,7 +423,7 @@
 										},
 										{
 											"kind": "link",
-											"id": "md-link",
+											"id": "cardLink",
 											"link": {
 												"$item": "link"
 											},
@@ -443,8 +518,6 @@
 			"nodeId": "grid",
 			"label": "Card grid",
 			"styleControls": [
-				"columns",
-				"gridAutoFlow",
 				"rowGap"
 			],
 			"variables": {
@@ -497,7 +570,7 @@
 					"css": "--bento-featured-split",
 					"kind": "number",
 					"label": "Copy width",
-					"description": "How many twelfths of the available width the copy takes beside the picture in the Panels layout.",
+					"description": "How many twelfths the words take beside the picture in a full-width panel.",
 					"min": 4,
 					"max": 8,
 					"step": 1,
@@ -531,6 +604,7 @@
 			"nodeId": "featuredImage",
 			"label": "Featured picture",
 			"styleControls": [
+				"aspectRatio",
 				"objectPosition",
 				"scale",
 				"transition",
@@ -542,7 +616,6 @@
 			"nodeId": "card",
 			"label": "Card",
 			"styleControls": [
-				"rowSpan",
 				"background",
 				"border",
 				"radius",
@@ -594,13 +667,6 @@
 			"label": "Featured picture column",
 			"styleControls": []
 		},
-		"panelPicture": {
-			"nodeId": "panelPicture",
-			"label": "Featured panel picture",
-			"styleControls": [
-				"aspectRatio"
-			]
-		},
 		"titleColumn": {
 			"nodeId": "titleColumn",
 			"label": "Heading column",
@@ -610,6 +676,56 @@
 			"nodeId": "leadColumn",
 			"label": "Lead column",
 			"styleControls": []
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"featuredTitle": {
+			"nodeId": "featuredTitle",
+			"label": "Featured title",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"featuredText": {
+			"nodeId": "featuredText",
+			"label": "Featured description",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"featuredAction": {
+			"nodeId": "featuredAction",
+			"label": "Featured link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"cardText": {
+			"nodeId": "cardText",
+			"label": "Feature description",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"cardLink": {
+			"nodeId": "cardLink",
+			"label": "Feature link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
 		}
 	},
 	"variantAxes": {
@@ -641,7 +757,7 @@
 					"label": "Featured card on the end side"
 				},
 				"panels": {
-					"label": "Colour panels, for phone screens"
+					"label": "Colour panels"
 				}
 			}
 		}
@@ -671,5 +787,20 @@
 			"of": 12,
 			"sizing": "space"
 		}
+	],
+	"shownWhen": {
+		"featuredLabel": {
+			"has": [
+				"featuredLink"
+			]
+		},
+		"items.linkLabel": {
+			"has": [
+				"items.link"
+			]
+		}
+	},
+	"clippedPictures": [
+		"featuredImage"
 	]
 }

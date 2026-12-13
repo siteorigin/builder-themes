@@ -1,18 +1,16 @@
 {
 	"with-links": {
 		"props": {
-			"featured": {
-				"title": "A plan you can read at a glance",
-				"description": "Tasks, owners and dates on one screen. Switch between board, list and timeline without losing your place.",
-				"image": {
-					"assetId": null,
-					"alt": ""
-				},
-				"linkLabel": "See the plan view",
-				"link": {
-					"type": "url",
-					"target": "https://example.com/features/plans"
-				}
+			"featuredTitle": "A plan you can read at a glance",
+			"featuredDescription": "Tasks, owners and dates on one screen. Switch between board, list and timeline without losing your place.",
+			"featuredImage": {
+				"assetId": null,
+				"alt": ""
+			},
+			"featuredLabel": "See the plan view",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/features/plans"
 			},
 			"items": [
 				{
@@ -76,18 +74,16 @@
 	},
 	"featured-end-links": {
 		"props": {
-			"featured": {
-				"title": "A plan you can read at a glance",
-				"description": "Tasks, owners and dates on one screen. Switch between board, list and timeline without losing your place.",
-				"image": {
-					"assetId": null,
-					"alt": ""
-				},
-				"linkLabel": "See the plan view",
-				"link": {
-					"type": "url",
-					"target": "https://example.com/features/plans"
-				}
+			"featuredTitle": "A plan you can read at a glance",
+			"featuredDescription": "Tasks, owners and dates on one screen. Switch between board, list and timeline without losing your place.",
+			"featuredImage": {
+				"assetId": null,
+				"alt": ""
+			},
+			"featuredLabel": "See the plan view",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/features/plans"
 			},
 			"items": [
 				{
@@ -154,18 +150,16 @@
 	},
 	"dark": {
 		"props": {
-			"featured": {
-				"title": "A plan you can read at a glance",
-				"description": "Tasks, owners and dates on one screen. Switch between board, list and timeline without losing your place.",
-				"image": {
-					"assetId": null,
-					"alt": ""
-				},
-				"linkLabel": "See the plan view",
-				"link": {
-					"type": "url",
-					"target": "https://example.com/features/plans"
-				}
+			"featuredTitle": "A plan you can read at a glance",
+			"featuredDescription": "Tasks, owners and dates on one screen. Switch between board, list and timeline without losing your place.",
+			"featuredImage": {
+				"assetId": null,
+				"alt": ""
+			},
+			"featuredLabel": "See the plan view",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/features/plans"
 			},
 			"items": [
 				{
@@ -232,18 +226,16 @@
 	},
 	"soft": {
 		"props": {
-			"featured": {
-				"title": "A plan you can read at a glance",
-				"description": "Tasks, owners and dates on one screen. Switch between board, list and timeline without losing your place.",
-				"image": {
-					"assetId": null,
-					"alt": ""
-				},
-				"linkLabel": "See the plan view",
-				"link": {
-					"type": "url",
-					"target": "https://example.com/features/plans"
-				}
+			"featuredTitle": "A plan you can read at a glance",
+			"featuredDescription": "Tasks, owners and dates on one screen. Switch between board, list and timeline without losing your place.",
+			"featuredImage": {
+				"assetId": null,
+				"alt": ""
+			},
+			"featuredLabel": "See the plan view",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/features/plans"
 			},
 			"items": [
 				{
@@ -310,18 +302,16 @@
 	},
 	"two-items": {
 		"props": {
-			"featured": {
-				"title": "A plan you can read at a glance",
-				"description": "Tasks, owners and dates on one screen. Switch between board, list and timeline without losing your place.",
-				"image": {
-					"assetId": null,
-					"alt": ""
-				},
-				"linkLabel": "See the plan view",
-				"link": {
-					"type": "url",
-					"target": "https://example.com/features/plans"
-				}
+			"featuredTitle": "A plan you can read at a glance",
+			"featuredDescription": "Tasks, owners and dates on one screen. Switch between board, list and timeline without losing your place.",
+			"featuredImage": {
+				"assetId": null,
+				"alt": ""
+			},
+			"featuredLabel": "See the plan view",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/features/plans"
 			},
 			"items": [
 				{
@@ -357,18 +347,16 @@
 	},
 	"eight-items": {
 		"props": {
-			"featured": {
-				"title": "A plan you can read at a glance",
-				"description": "Tasks, owners and dates on one screen. Switch between board, list and timeline without losing your place.",
-				"image": {
-					"assetId": null,
-					"alt": ""
-				},
-				"linkLabel": "See the plan view",
-				"link": {
-					"type": "url",
-					"target": "https://example.com/features/plans"
-				}
+			"featuredTitle": "A plan you can read at a glance",
+			"featuredDescription": "Tasks, owners and dates on one screen. Switch between board, list and timeline without losing your place.",
+			"featuredImage": {
+				"assetId": null,
+				"alt": ""
+			},
+			"featuredLabel": "See the plan view",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/features/plans"
 			},
 			"items": [
 				{
@@ -490,18 +478,16 @@
 		"props": {
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it before the panel",
 			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words such as interoperability wrap as they should.",
-			"featured": {
-				"title": "A featured title long enough to run to three lines in the panel on a narrow phone screen",
-				"description": "A longer description that runs to four or five sentences, to show how the panel holds more words than the default gives. It stays inside its measure and the frame still sits at the panel foot.",
-				"image": {
-					"assetId": null,
-					"alt": ""
-				},
-				"linkLabel": "See the plan view",
-				"link": {
-					"type": "url",
-					"target": "https://example.com/features/plans"
-				}
+			"featuredTitle": "A featured title long enough to run to three lines in the panel on a narrow phone screen",
+			"featuredDescription": "A longer description that runs to four or five sentences, to show how the panel holds more words than the default gives. It stays inside its measure and the frame still sits at the panel foot.",
+			"featuredImage": {
+				"assetId": null,
+				"alt": ""
+			},
+			"featuredLabel": "See the plan view",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/features/plans"
 			},
 			"items": [
 				{
@@ -565,18 +551,16 @@
 	},
 	"empty-featured": {
 		"props": {
-			"featured": {
-				"title": "",
-				"description": "",
-				"image": {
-					"assetId": null,
-					"alt": ""
-				},
-				"linkLabel": "",
-				"link": {
-					"type": "none",
-					"target": ""
-				}
+			"featuredTitle": "",
+			"featuredDescription": "",
+			"featuredImage": {
+				"assetId": null,
+				"alt": ""
+			},
+			"featuredLabel": "",
+			"featuredLink": {
+				"type": "none",
+				"target": ""
 			},
 			"items": [
 				{
@@ -643,18 +627,16 @@
 		"props": {
 			"heading": "كل خطة في متناول اليد",
 			"lead": "افتح خطة وانظر إلى لوحتها وقائمتها وجدولها الزمني معا.",
-			"featured": {
-				"title": "خطة تقرأها بنظرة واحدة",
-				"description": "المهام والمسؤولون والتواريخ في شاشة واحدة.",
-				"image": {
-					"assetId": null,
-					"alt": ""
-				},
-				"linkLabel": "اقرأ المزيد",
-				"link": {
-					"type": "url",
-					"target": "https://example.com/features/plans"
-				}
+			"featuredTitle": "خطة تقرأها بنظرة واحدة",
+			"featuredDescription": "المهام والمسؤولون والتواريخ في شاشة واحدة.",
+			"featuredImage": {
+				"assetId": null,
+				"alt": ""
+			},
+			"featuredLabel": "اقرأ المزيد",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/features/plans"
 			},
 			"items": [
 				{
@@ -714,18 +696,16 @@
 		"props": {
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it before the panel",
 			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words such as interoperability wrap as they should.",
-			"featured": {
-				"title": "A featured title long enough to run to three lines in the panel on a narrow phone screen",
-				"description": "A longer description that runs to four or five sentences, to show how the panel holds more words than the default gives. It stays inside its measure and the frame still sits at the panel foot.",
-				"image": {
-					"assetId": null,
-					"alt": ""
-				},
-				"linkLabel": "See the plan view",
-				"link": {
-					"type": "url",
-					"target": "https://example.com/features/plans"
-				}
+			"featuredTitle": "A featured title long enough to run to three lines in the panel on a narrow phone screen",
+			"featuredDescription": "A longer description that runs to four or five sentences, to show how the panel holds more words than the default gives. It stays inside its measure and the frame still sits at the panel foot.",
+			"featuredImage": {
+				"assetId": null,
+				"alt": ""
+			},
+			"featuredLabel": "See the plan view",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/features/plans"
 			},
 			"items": [
 				{
@@ -798,18 +778,16 @@
 		"props": {
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it before the panel",
 			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words such as interoperability wrap as they should.",
-			"featured": {
-				"title": "A featured title long enough to run to three lines in the panel on a narrow phone screen",
-				"description": "A longer description that runs to four or five sentences, to show how the panel holds more words than the default gives. It stays inside its measure and the frame still sits at the panel foot.",
-				"image": {
-					"assetId": null,
-					"alt": ""
-				},
-				"linkLabel": "See the plan view",
-				"link": {
-					"type": "url",
-					"target": "https://example.com/features/plans"
-				}
+			"featuredTitle": "A featured title long enough to run to three lines in the panel on a narrow phone screen",
+			"featuredDescription": "A longer description that runs to four or five sentences, to show how the panel holds more words than the default gives. It stays inside its measure and the frame still sits at the panel foot.",
+			"featuredImage": {
+				"assetId": null,
+				"alt": ""
+			},
+			"featuredLabel": "See the plan view",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/features/plans"
 			},
 			"items": [
 				{
@@ -881,49 +859,50 @@
 	"copyShare-min": {
 		"props": {
 			"headingLevel": "h1",
-			"featured": {
-				"title": "A plan you can read at a glance",
-				"description": "Tasks, owners and dates on one screen. Switch between board, list and timeline without losing your place.",
-				"image": {
-					"assetId": "@media:trailnote-note",
-					"alt": "A pinned note in Trailnote"
-				},
-				"linkLabel": "See the plan view",
-				"link": {
-					"type": "url",
-					"target": "https://example.com/features/plans"
-				}
+			"featuredTitle": "Mark a find",
+			"featuredDescription": "Pin a photo to the map. Add what you noticed while the details are fresh.",
+			"featuredImage": {
+				"assetId": "@media:trailnote-note",
+				"alt": "A pinned note in Trailnote"
+			},
+			"featuredLabel": "Save a note",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/note"
 			},
 			"items": [
 				{
 					"id": "item-1",
-					"title": "Hand a task over with a note",
-					"description": "Give a task one owner and a due date. When someone else picks it up, the note goes with it.",
+					"title": "Take a map offline",
+					"description": "Save the patch you need before you leave.",
 					"image": {
 						"assetId": "@media:trailnote-offline",
 						"alt": "Offline maps in Trailnote"
 					},
-					"linkLabel": "About handovers",
+					"linkLabel": "Save a map",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/features/handover"
+						"target": "https://example.com/maps"
 					}
 				},
 				{
 					"id": "item-2",
-					"title": "Review in place",
-					"description": "Request a review on the task, and approve or send it back from the inbox.",
+					"title": "Share a walk",
+					"description": "Choose the notes to send with the route.",
 					"image": {
 						"assetId": "@media:trailnote-share",
 						"alt": "Sharing a walk in Trailnote"
 					},
-					"linkLabel": "About reviews",
+					"linkLabel": "Share a route",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/features/reviews"
+						"target": "https://example.com/routes"
 					}
 				}
-			]
+			],
+			"eyebrow": "Trailnote",
+			"heading": "The path, the stops and a map to keep",
+			"lead": "Take a map with you, save a place as you walk and share the route when you get home."
 		},
 		"variants": {
 			"layout": "panels"
@@ -939,49 +918,50 @@
 	"copyShare-max": {
 		"props": {
 			"headingLevel": "h1",
-			"featured": {
-				"title": "A plan you can read at a glance",
-				"description": "Tasks, owners and dates on one screen. Switch between board, list and timeline without losing your place.",
-				"image": {
-					"assetId": "@media:trailnote-note",
-					"alt": "A pinned note in Trailnote"
-				},
-				"linkLabel": "See the plan view",
-				"link": {
-					"type": "url",
-					"target": "https://example.com/features/plans"
-				}
+			"featuredTitle": "Mark a find",
+			"featuredDescription": "Pin a photo to the map. Add what you noticed while the details are fresh.",
+			"featuredImage": {
+				"assetId": "@media:trailnote-note",
+				"alt": "A pinned note in Trailnote"
+			},
+			"featuredLabel": "Save a note",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/note"
 			},
 			"items": [
 				{
 					"id": "item-1",
-					"title": "Hand a task over with a note",
-					"description": "Give a task one owner and a due date. When someone else picks it up, the note goes with it.",
+					"title": "Take a map offline",
+					"description": "Save the patch you need before you leave.",
 					"image": {
 						"assetId": "@media:trailnote-offline",
 						"alt": "Offline maps in Trailnote"
 					},
-					"linkLabel": "About handovers",
+					"linkLabel": "Save a map",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/features/handover"
+						"target": "https://example.com/maps"
 					}
 				},
 				{
 					"id": "item-2",
-					"title": "Review in place",
-					"description": "Request a review on the task, and approve or send it back from the inbox.",
+					"title": "Share a walk",
+					"description": "Choose the notes to send with the route.",
 					"image": {
 						"assetId": "@media:trailnote-share",
 						"alt": "Sharing a walk in Trailnote"
 					},
-					"linkLabel": "About reviews",
+					"linkLabel": "Share a route",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/features/reviews"
+						"target": "https://example.com/routes"
 					}
 				}
-			]
+			],
+			"eyebrow": "Trailnote",
+			"heading": "The path, the stops and a map to keep",
+			"lead": "Take a map with you, save a place as you walk and share the route when you get home."
 		},
 		"variants": {
 			"layout": "panels"
@@ -997,49 +977,50 @@
 	"handles-set": {
 		"props": {
 			"headingLevel": "h1",
-			"featured": {
-				"title": "A plan you can read at a glance",
-				"description": "Tasks, owners and dates on one screen. Switch between board, list and timeline without losing your place.",
-				"image": {
-					"assetId": "@media:trailnote-note",
-					"alt": "A pinned note in Trailnote"
-				},
-				"linkLabel": "See the plan view",
-				"link": {
-					"type": "url",
-					"target": "https://example.com/features/plans"
-				}
+			"featuredTitle": "Mark a find",
+			"featuredDescription": "Pin a photo to the map. Add what you noticed while the details are fresh.",
+			"featuredImage": {
+				"assetId": "@media:trailnote-note",
+				"alt": "A pinned note in Trailnote"
+			},
+			"featuredLabel": "Save a note",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/note"
 			},
 			"items": [
 				{
 					"id": "item-1",
-					"title": "Hand a task over with a note",
-					"description": "Give a task one owner and a due date. When someone else picks it up, the note goes with it.",
+					"title": "Take a map offline",
+					"description": "Save the patch you need before you leave.",
 					"image": {
 						"assetId": "@media:trailnote-offline",
 						"alt": "Offline maps in Trailnote"
 					},
-					"linkLabel": "About handovers",
+					"linkLabel": "Save a map",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/features/handover"
+						"target": "https://example.com/maps"
 					}
 				},
 				{
 					"id": "item-2",
-					"title": "Review in place",
-					"description": "Request a review on the task, and approve or send it back from the inbox.",
+					"title": "Share a walk",
+					"description": "Choose the notes to send with the route.",
 					"image": {
 						"assetId": "@media:trailnote-share",
 						"alt": "Sharing a walk in Trailnote"
 					},
-					"linkLabel": "About reviews",
+					"linkLabel": "Share a route",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/features/reviews"
+						"target": "https://example.com/routes"
 					}
 				}
-			]
+			],
+			"eyebrow": "Trailnote",
+			"heading": "The path, the stops and a map to keep",
+			"lead": "Take a map with you, save a place as you walk and share the route when you get home."
 		},
 		"variants": {
 			"layout": "panels"
@@ -1082,18 +1063,16 @@
 	},
 	"featured-width-set": {
 		"props": {
-			"featured": {
-				"title": "A plan you can read at a glance",
-				"description": "Tasks, owners and dates on one screen. Switch between board, list and timeline without losing your place.",
-				"image": {
-					"assetId": "@media:trailnote-note",
-					"alt": "A pinned note in Trailnote"
-				},
-				"linkLabel": "See the plan view",
-				"link": {
-					"type": "url",
-					"target": "https://example.com/features/plans"
-				}
+			"featuredTitle": "A plan you can read at a glance",
+			"featuredDescription": "Tasks, owners and dates on one screen. Switch between board, list and timeline without losing your place.",
+			"featuredImage": {
+				"assetId": "@media:taskline-board-focus",
+				"alt": "The Taskline board with owners and due dates"
+			},
+			"featuredLabel": "See the plan view",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/features/plans"
 			},
 			"items": [
 				{
@@ -1163,6 +1142,582 @@
 					"var:featuredShare": 8
 				}
 			}
+		}
+	},
+	"one-feature": {
+		"props": {
+			"featuredTitle": "A plan you can read at a glance",
+			"featuredDescription": "Tasks, owners and dates on one screen. Switch between board, list and timeline without losing your place.",
+			"featuredImage": {
+				"assetId": "@media:taskline-board-focus",
+				"alt": "The Taskline board with owners and due dates"
+			},
+			"featuredLabel": "See the plan view",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/features/plans"
+			},
+			"items": []
+		}
+	},
+	"one-supporting": {
+		"props": {
+			"featuredTitle": "A plan you can read at a glance",
+			"featuredDescription": "Tasks, owners and dates on one screen. Switch between board, list and timeline without losing your place.",
+			"featuredImage": {
+				"assetId": "@media:taskline-board-focus",
+				"alt": "The Taskline board with owners and due dates"
+			},
+			"featuredLabel": "See the plan view",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/features/plans"
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Hand a task over with a note",
+					"description": "Give a task one owner and a due date. When someone else picks it up, the note goes with it.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "About handovers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/handover"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "featured-end"
+		}
+	},
+	"only-supporting": {
+		"props": {
+			"featuredTitle": "",
+			"featuredDescription": "",
+			"featuredImage": {
+				"assetId": null,
+				"alt": ""
+			},
+			"featuredLabel": "",
+			"featuredLink": {
+				"type": "none",
+				"target": ""
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Spot a clash on the timeline",
+					"description": "Move a task to a quieter day without opening its details.",
+					"image": {
+						"assetId": "@media:taskline-timeline-focus",
+						"alt": "The same tasks grouped by date"
+					},
+					"linkLabel": "About handovers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/handover"
+					}
+				}
+			]
+		}
+	},
+	"picture-only": {
+		"props": {
+			"featuredTitle": "",
+			"featuredDescription": "",
+			"featuredImage": {
+				"assetId": "@media:taskline-board-focus",
+				"alt": "The Taskline board with owners and due dates"
+			},
+			"featuredLabel": "",
+			"featuredLink": {
+				"type": "none",
+				"target": ""
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Hand a task over with a note",
+					"description": "Give a task one owner and a due date. When someone else picks it up, the note goes with it.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "About handovers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/handover"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Review in place",
+					"description": "Request a review on the task, and approve or send it back from the inbox.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "About reviews",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/reviews"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Export when asked",
+					"description": "Export a plan or its history as a CSV for anyone who needs the record.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Export formats",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/export"
+					}
+				}
+			]
+		}
+	},
+	"wide-panels": {
+		"props": {
+			"featuredTitle": "A plan you can read at a glance",
+			"featuredDescription": "Tasks, owners and dates on one screen. Switch between board, list and timeline without losing your place.",
+			"featuredImage": {
+				"assetId": "@media:taskline-board-focus",
+				"alt": "The Taskline board with owners and due dates"
+			},
+			"featuredLabel": "See the plan view",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/features/plans"
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Spot a clash on the timeline",
+					"description": "Move a task to a quieter day without opening its details.",
+					"image": {
+						"assetId": "@media:taskline-timeline-focus",
+						"alt": "The same tasks grouped by date"
+					},
+					"linkLabel": "About handovers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/handover"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Review the week",
+					"description": "See how many tasks are waiting for a review before you make plans for next week.",
+					"image": {
+						"assetId": "@media:taskline-weekly-focus",
+						"alt": "Work completed and still in progress by project"
+					},
+					"linkLabel": "About reviews",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/reviews"
+					}
+				}
+			],
+			"panelShape": "wide",
+			"stageRings": "center"
+		},
+		"variants": {
+			"layout": "panels",
+			"tone": "inverse"
+		}
+	},
+	"full-screens": {
+		"props": {
+			"featuredTitle": "A plan you can read at a glance",
+			"featuredDescription": "Tasks, owners and dates on one screen. Switch between board, list and timeline without losing your place.",
+			"featuredImage": {
+				"assetId": "@media:taskline-board-focus",
+				"alt": "The Taskline board with owners and due dates"
+			},
+			"featuredLabel": "See the plan view",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/features/plans"
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Spot a clash on the timeline",
+					"description": "Move a task to a quieter day without opening its details.",
+					"image": {
+						"assetId": "@media:taskline-timeline-focus",
+						"alt": "The same tasks grouped by date"
+					},
+					"linkLabel": "About handovers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/handover"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Review the week",
+					"description": "See how many tasks are waiting for a review before you make plans for next week.",
+					"image": {
+						"assetId": "@media:taskline-weekly-focus",
+						"alt": "Work completed and still in progress by project"
+					},
+					"linkLabel": "About reviews",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/reviews"
+					}
+				}
+			],
+			"pictureFit": "contain",
+			"numbered": false
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"portrait-panels": {
+		"props": {
+			"headingLevel": "h1",
+			"featuredTitle": "Mark a find",
+			"featuredDescription": "Pin a photo to the map. Add what you noticed while the details are fresh.",
+			"featuredImage": {
+				"assetId": "@media:trailnote-note",
+				"alt": "A pinned note in Trailnote"
+			},
+			"featuredLabel": "Save a note",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/note"
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Take a map offline",
+					"description": "Save the patch you need before you leave.",
+					"image": {
+						"assetId": "@media:trailnote-offline",
+						"alt": "Offline maps in Trailnote"
+					},
+					"linkLabel": "Save a map",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/maps"
+					}
+				}
+			],
+			"eyebrow": "Trailnote",
+			"heading": "The path, the stops and a map to keep",
+			"lead": "Take a map with you, save a place as you walk and share the route when you get home.",
+			"stageRings": "off",
+			"numbered": true,
+			"pictureFit": "contain"
+		},
+		"variants": {
+			"layout": "panels",
+			"tone": "inverse"
+		}
+	},
+	"rtl-panels": {
+		"lang": "ar",
+		"props": {
+			"heading": "كل خطة في متناول اليد",
+			"lead": "افتح خطة وانظر إلى لوحتها وقائمتها وجدولها الزمني معا.",
+			"featuredTitle": "خطة تقرأها بنظرة واحدة",
+			"featuredDescription": "المهام والمسؤولون والتواريخ في شاشة واحدة.",
+			"featuredImage": {
+				"assetId": "@media:taskline-board-focus",
+				"alt": "The Taskline board with owners and due dates"
+			},
+			"featuredLabel": "اقرأ المزيد",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/features/plans"
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"title": "تسليم مهمة",
+					"description": "وصف قصير لهذه الميزة.",
+					"image": {
+						"assetId": "@media:taskline-timeline-focus",
+						"alt": "The same tasks grouped by date"
+					},
+					"linkLabel": "اقرأ المزيد",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/handover"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "مراجعة داخلية",
+					"description": "وصف قصير لهذه الميزة.",
+					"image": {
+						"assetId": "@media:taskline-board-focus",
+						"alt": "The Taskline board with owners and due dates"
+					},
+					"linkLabel": "اقرأ المزيد",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/reviews"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "تصدير",
+					"description": "وصف قصير لهذه الميزة.",
+					"image": {
+						"assetId": "@media:taskline-weekly-focus",
+						"alt": "Work completed and still in progress by project"
+					},
+					"linkLabel": "اقرأ المزيد",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/export"
+					}
+				}
+			],
+			"panelShape": "wide"
+		},
+		"variants": {
+			"layout": "panels"
+		}
+	},
+	"seven-supporting": {
+		"props": {
+			"featuredTitle": "A plan you can read at a glance",
+			"featuredDescription": "Tasks, owners and dates on one screen. Switch between board, list and timeline without losing your place.",
+			"featuredImage": {
+				"assetId": "@media:taskline-board-focus",
+				"alt": "The Taskline board with owners and due dates"
+			},
+			"featuredLabel": "See the plan view",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/features/plans"
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Hand a task over with a note",
+					"description": "Give a task one owner and a due date. When someone else picks it up, the note goes with it.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "About handovers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/handover"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Review in place",
+					"description": "Request a review on the task, and approve or send it back from the inbox.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "About reviews",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/reviews"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Export when asked",
+					"description": "Export a plan or its history as a CSV for anyone who needs the record.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Export formats",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/export"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Stay on top of due dates",
+					"description": "Today, this week and overdue, in one list sorted by date.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Due dates",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/due"
+					}
+				},
+				{
+					"id": "item-5",
+					"title": "Hand a task over with a note",
+					"description": "Give a task one owner and a due date. When someone else picks it up, the note goes with it.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "About handovers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/handover"
+					}
+				},
+				{
+					"id": "item-6",
+					"title": "Review in place",
+					"description": "Request a review on the task, and approve or send it back from the inbox.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "About reviews",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/reviews"
+					}
+				},
+				{
+					"id": "item-7",
+					"title": "Export when asked",
+					"description": "Export a plan or its history as a CSV for anyone who needs the record.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Export formats",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/export"
+					}
+				}
+			]
+		}
+	},
+	"no-destinations": {
+		"props": {
+			"featuredTitle": "A plan you can read at a glance",
+			"featuredDescription": "Tasks, owners and dates on one screen. Switch between board, list and timeline without losing your place.",
+			"featuredImage": {
+				"assetId": null,
+				"alt": ""
+			},
+			"featuredLabel": "See the plan view",
+			"featuredLink": {
+				"type": "none",
+				"target": ""
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Hand a task over with a note",
+					"description": "Give a task one owner and a due date. When someone else picks it up, the note goes with it.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "About handovers",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "About reviews",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"just-an-intro": {
+		"props": {
+			"featuredTitle": "",
+			"featuredDescription": "",
+			"featuredImage": {
+				"assetId": null,
+				"alt": ""
+			},
+			"featuredLabel": "",
+			"featuredLink": {
+				"type": "none",
+				"target": ""
+			},
+			"items": []
+		}
+	},
+	"long-screen": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it before the panel",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words such as interoperability wrap as they should.",
+			"featuredTitle": "A featured title long enough to run to three lines in the panel on a narrow phone screen",
+			"featuredDescription": "A longer description that runs to four or five sentences, to show how the panel holds more words than the default gives. It stays inside its measure and the frame still sits at the panel foot.",
+			"featuredImage": {
+				"assetId": "@media:taskline-timeline-focus",
+				"alt": "The same tasks grouped by date"
+			},
+			"featuredLabel": "See the plan view",
+			"featuredLink": {
+				"type": "url",
+				"target": "https://example.com/features/plans"
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"title": "LaunchScheduleForTheNewPublishingWorkspaceWithoutAnyOpportunityToWrapTheHeading",
+					"description": "Move a task to a quieter day without opening its details.",
+					"image": {
+						"assetId": "@media:taskline-timeline-focus",
+						"alt": "The same tasks grouped by date"
+					},
+					"linkLabel": "About handovers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/handover"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Review the week",
+					"description": "RevisionRevisionRevisionRevisionRevisionRevisionRevisionRevisionRevisionRevisionRevisionRevisionRevisionRevisionRevisionRevisionRevisionRevisionRevisionRevisionRevisionRevisionRevisionRevision",
+					"image": {
+						"assetId": "@media:taskline-weekly-focus",
+						"alt": "Work completed and still in progress by project"
+					},
+					"linkLabel": "About reviews",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/reviews"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "panels",
+			"tone": "inverse"
 		}
 	}
 }
