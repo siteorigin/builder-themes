@@ -4,6 +4,7 @@
  * sample words are plain language for no particular organisation and claim nothing (no number, rating, place left or
  * name), and none uses a picture. The newsletter sign-up is not connected to any service until its author connects it.
  */
+import { tok } from '@catalogue/dsl';
 import type { Pattern } from '@catalogue/content';
 import { pageLink, pattern } from '@catalogue/content-dsl';
 import { defaultItems } from '../defaults';
@@ -146,17 +147,21 @@ export const PAVILION_PATTERNS: Pattern[] = [
     }),
     b.place('team.grid', { heading: 'The people behind it', lead: '', people: PEOPLE }, muted)
   ]),
-  pattern({ id: 'facts-and-callout', name: 'Facts beside a note', description: 'Two columns: the key facts on one side, a callout with a button on the other.', category: 'layout', tags: ['split', 'facts', 'callout', 'columns', 'note'] }, (b) => {
+  pattern({ id: 'facts-and-callout', name: 'Facts beside a note', description: 'A day in the garden, with practical details and a note for first-time visitors.', category: 'layout', tags: ['split', 'facts', 'callout', 'columns', 'note'] }, (b) => {
+    const heading = b.text('garden-heading', 'h2', 'Saturday in the garden', { name: 'Heading', styles: { textStyle: tok('text.h2') } });
     const facts = b.place('block.facts', {
-      heading: 'Key facts',
+      heading: 'Where to meet',
       items: [
-        { label: 'Where', value: '12 Cedar Lane', link: NO_LINK },
-        { label: 'When', value: 'Monday to Saturday, 9:30 to 17:00', link: NO_LINK },
-        { label: 'Cost', value: 'Free. Tea and materials are included', link: NO_LINK }
+        { label: 'Where', value: 'The raised beds beside Millbrook Community Hall, 12 Cedar Lane', link: NO_LINK },
+        { label: 'When', value: 'Saturdays, 10:00–13:00', emphasis: 'accent', link: NO_LINK },
+        { label: 'Bring', value: 'Gloves if you have them. We have spares.', link: NO_LINK }
       ]
     });
-    const callout = b.place('block.callout', { heading: 'Questions first?', text: 'Ask us anything before you come. We reply within a few days.', actionLabel: 'Get in touch', actionLink: pageLink('contact') });
-    return [b.place('layout.split', {}, { slots: { primary: [facts], secondary: [callout] } })];
+    const callout = b.place('block.callout', {
+      heading: 'First time?', text: 'Tell us what you’d like to try. We can pair you with someone who knows the garden.',
+      actionLabel: 'Ask about the garden', actionLink: pageLink('contact')
+    });
+    return [b.place('layout.split', {}, { variant: { tone: 'muted' }, slots: { intro: [heading], primary: [facts], secondary: [callout] } })];
   }),
 
   // Asking people to take part.
