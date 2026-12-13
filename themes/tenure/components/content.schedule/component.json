@@ -2,7 +2,7 @@
 	"componentId": "content.schedule",
 	"contractVersion": 1,
 	"name": "Schedule",
-	"description": "A timetable set like a ledger: times in a column of their own, a serif title, a sentence and the place, grouped under each day, with a button after. Use for a talk, an open day or a client event.",
+	"description": "A timetable with a rule under each day. Group consecutive appointments by date, or compare days in columns. Add a place, time zone and optional booking links.",
 	"category": "content",
 	"tags": [
 		"schedule",
@@ -18,23 +18,28 @@
 		"wedding",
 		"festival",
 		"workshop",
-		"times"
+		"times",
+		"appointment",
+		"opening hours",
+		"workshop"
 	],
 	"icon": "calendar-clock",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Free talk",
+			"default": "At the practice",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 96
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "An evening on retirement",
+			"default": "Two days to talk about retirement",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 220
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -72,48 +77,65 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A short talk at our office for anyone within ten years of stopping work. No sales, and no obligation.",
+			"default": "Bring a question about retirement. Join us on Thursday for a short talk or take a seat with a planner on Saturday morning.",
 			"multiline": true,
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 720
 		},
 		"items": {
 			"type": "list",
-			"label": "Items",
-			"itemLabel": "Item",
+			"label": "Programme",
+			"itemLabel": "Session",
 			"fields": {
 				"day": {
 					"type": "string",
 					"label": "Day",
 					"default": "",
-					"description": "Each run of items in a row with the same day is listed under it as a heading, in the order the items are in. Items without one are listed without a heading."
+					"description": "Consecutive entries with the same day share a heading. Enter a date, a day or a room, or leave it blank.",
+					"maxLength": 180
 				},
 				"time": {
 					"type": "string",
 					"label": "Time or time range",
-					"default": "09:00",
+					"default": "",
 					"description": "As visitors should read it, such as 9:00, 10:30–11:15 or Evening.",
-					"sampleDefault": true,
-					"required": true
+					"maxLength": 110
 				},
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "Item title",
-					"required": true,
-					"sampleDefault": true
+					"default": "",
+					"maxLength": 240
 				},
 				"details": {
 					"type": "string",
 					"label": "Details",
 					"default": "",
-					"multiline": true
+					"multiline": true,
+					"maxLength": 720
 				},
 				"place": {
 					"type": "string",
 					"label": "Place",
 					"default": "",
-					"description": "Where it happens, such as a room or a stage. Leave it empty to show none."
+					"description": "Where it happens, such as a room or a stage. Leave it empty to show none.",
+					"maxLength": 200
+				},
+				"linkLabel": {
+					"type": "string",
+					"label": "Session link label",
+					"description": "Only shown with a destination.",
+					"default": "",
+					"maxLength": 96
+				},
+				"link": {
+					"type": "link",
+					"label": "Destination",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			},
 			"default": [
@@ -129,15 +151,15 @@
 					"id": "item-2",
 					"day": "Thursday",
 					"time": "18:30–19:15",
-					"title": "When can I stop?",
-					"details": "How much you need, where it comes from and the order to draw on it, with a worked example.",
+					"title": "Choosing a retirement date",
+					"details": "A planner takes one example and shows how the figures change when the date moves forward a year.",
 					"place": ""
 				},
 				{
 					"id": "item-3",
 					"day": "Thursday",
 					"time": "19:15–19:45",
-					"title": "Your questions, answered plainly",
+					"title": "Questions from the room",
 					"details": "Ask in the room or write a question on a card beforehand.",
 					"place": ""
 				},
@@ -145,8 +167,8 @@
 					"id": "item-4",
 					"day": "Saturday",
 					"time": "10:00–12:00",
-					"title": "Drop-in conversations",
-					"details": "Twenty minutes with a planner about your own situation. Book a time when you reserve your seat.",
+					"title": "Conversations with a planner",
+					"details": "Ask the office to set aside twenty minutes for you. You are welcome to bring someone.",
 					"place": "Meeting rooms, ground floor"
 				}
 			],
@@ -158,7 +180,8 @@
 			"type": "string",
 			"label": "Action label",
 			"default": "",
-			"group": "Action"
+			"group": "Action",
+			"maxLength": 96
 		},
 		"actionLink": {
 			"type": "link",
@@ -168,20 +191,46 @@
 				"target": ""
 			},
 			"group": "Action"
+		},
+		"zone": {
+			"label": "Time zone or venue",
+			"group": "Introduction",
+			"type": "string",
+			"default": "",
+			"description": "Shown above the programme. Useful when people can join online.",
+			"maxLength": 180
+		},
+		"pinDay": {
+			"label": "Keep the day in view",
+			"group": "Programme",
+			"type": "boolean",
+			"default": true,
+			"description": "On wide screens a day in the margin stays in view beside a long list of times.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
 		"lead",
+		"zone",
+		"items.day",
 		"items.time",
 		"items.title",
 		"items.details",
 		"items.place",
+		"items.linkLabel",
 		"actionLabel"
 	],
 	"outline": {
-		"buttonsOnly": true,
 		"root": {
 			"kind": "element",
 			"id": "root",
@@ -194,21 +243,164 @@
 					"children": [
 						{
 							"kind": "element",
-							"id": "md-body",
+							"id": "intro",
 							"tag": "div",
 							"children": [
 								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									},
+									"when": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "zone",
+									"tag": "p",
+									"text": {
+										"$prop": "zone"
+									},
+									"when": {
+										"$prop": "zone"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "days",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "md-programme",
+									"tag": "ol",
+									"children": [
+										{
+											"kind": "repeat",
+											"id": "md-items",
+											"list": "items",
+											"children": [
+												{
+													"kind": "element",
+													"id": "item",
+													"tag": "li",
+													"children": [
+														{
+															"kind": "text",
+															"id": "day",
+															"tag": "span",
+															"text": {
+																"$item": "day"
+															},
+															"when": {
+																"$item": "day"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "time",
+															"tag": "span",
+															"text": {
+																"$item": "time"
+															},
+															"when": {
+																"$item": "time"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "title",
+															"tag": "p",
+															"text": {
+																"$item": "title"
+															},
+															"when": {
+																"$item": "title"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "details",
+															"tag": "p",
+															"text": {
+																"$item": "details"
+															},
+															"when": {
+																"$item": "details"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "place",
+															"tag": "p",
+															"text": {
+																"$item": "place"
+															},
+															"when": {
+																"$item": "place"
+															}
+														},
+														{
+															"kind": "link",
+															"id": "link",
+															"label": {
+																"$item": "linkLabel"
+															},
+															"link": {
+																"$item": "link"
+															},
+															"appearance": "text",
+															"when": {
+																"$item": "link"
+															}
+														}
+													]
+												}
+											]
+										}
+									]
+								},
+								{
 									"kind": "link",
 									"id": "action",
-									"link": {
-										"$prop": "actionLink"
-									},
 									"label": {
 										"$prop": "actionLabel"
 									},
+									"link": {
+										"$prop": "actionLink"
+									},
 									"appearance": "primary",
 									"when": {
-										"$prop": "actionLabel"
+										"$prop": "actionLink"
 									}
 								}
 							]
@@ -266,7 +458,33 @@
 			"label": "Days",
 			"styleControls": [
 				"rowGap"
-			]
+			],
+			"variables": {
+				"timeWidth": {
+					"css": "--schedule-time",
+					"label": "Time width",
+					"kind": "number",
+					"description": "Width of the time column, in rem, when times sit beside the text.",
+					"min": 7,
+					"max": 14,
+					"default": 9,
+					"step": 1,
+					"presets": [
+						{
+							"value": 7,
+							"label": "Single time"
+						},
+						{
+							"value": 9,
+							"label": "Time range"
+						},
+						{
+							"value": 12,
+							"label": "With a time zone"
+						}
+					]
+				}
+			}
 		},
 		"dayGroup": {
 			"nodeId": "dayGroup",
@@ -296,7 +514,8 @@
 			"label": "Times",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"title": {
@@ -304,13 +523,16 @@
 			"label": "Item titles",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"details": {
 			"nodeId": "details",
 			"label": "Item details",
 			"styleControls": [
+				"textStyle",
+				"color",
 				"maxWidth"
 			]
 		},
@@ -332,6 +554,45 @@
 				"paddingInline",
 				"minHeight"
 			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"zone": {
+			"nodeId": "zone",
+			"label": "Time zone or venue",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"place": {
+			"nodeId": "place",
+			"label": "Places",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"link": {
+			"nodeId": "link",
+			"label": "Session links",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color"
+			]
 		}
 	},
 	"variantAxes": {
@@ -348,8 +609,302 @@
 				},
 				"inverse": {
 					"label": "Deep"
+				},
+				"sheet": {
+					"label": "Light sheet"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Days in the margin"
+				},
+				"columns": {
+					"label": "Days side by side"
 				}
 			}
 		}
+	},
+	"shownWhen": {
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		},
+		"items.linkLabel": {
+			"has": [
+				"items.link"
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"schedule",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"tone-default": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			},
+			"tone-sheet": {
+				"background": {
+					"token": "color.on-inverse"
+				},
+				"color": {
+					"token": "color.inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"schedule__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"schedule__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"schedule__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									},
+									"tone-sheet": {
+										"color": {
+											"token": "color.inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"schedule__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"schedule__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead"
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"schedule__zone"
+								],
+								"part": "zone",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									},
+									"tone-sheet": {
+										"color": {
+											"token": "color.inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "zone"
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"schedule__body"
+						],
+						"part": "days",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"schedule__day"
+								],
+								"part": "dayGroup",
+								"each": "items",
+								"children": [
+									{
+										"tag": "h3",
+										"classes": [
+											"schedule__day-heading"
+										],
+										"part": "day",
+										"rules": {
+											"base": {
+												"textStyle": "text.h3"
+											}
+										},
+										"text": {
+											"field": "day",
+											"itemHeading": true
+										}
+									},
+									{
+										"tag": "li",
+										"classes": [
+											"schedule__item"
+										],
+										"part": "item",
+										"children": [
+											{
+												"tag": "p",
+												"classes": [
+													"schedule__time"
+												],
+												"part": "time",
+												"rules": {
+													"base": {
+														"textStyle": "text.body"
+													}
+												},
+												"text": {
+													"field": "time"
+												}
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"schedule__title"
+												],
+												"part": "title",
+												"rules": {
+													"base": {
+														"textStyle": "text.h3"
+													}
+												},
+												"text": {
+													"field": "title"
+												}
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"schedule__details"
+												],
+												"part": "details",
+												"rules": {
+													"base": {
+														"textStyle": "text.body"
+													}
+												},
+												"text": {
+													"field": "details"
+												}
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"schedule__place"
+												],
+												"part": "place",
+												"rules": {
+													"base": {
+														"textStyle": "text.small",
+														"color": {
+															"token": "color.brand"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.accent"
+														}
+													},
+													"tone-sheet": {
+														"color": {
+															"token": "color.inverse"
+														}
+													}
+												},
+												"text": {
+													"field": "place"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }
