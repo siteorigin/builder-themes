@@ -283,6 +283,24 @@ export function scaffoldedAt(root: string, state: RunState): boolean {
   }
 }
 
+/** The motion default a theme's content sets (`motion: { … }`), whitespace aside: a foundation decision kept in content.ts. */
+function motionOf(text: string): string {
+  return (/\bmotion\s*:\s*\{[^{}]*\}/.exec(text)?.[0] ?? '').replace(/\s+/g, '');
+}
+
+/**
+ * What of the foundations changed since Gate A2 approved them: the value files, and the motion default. A round that
+ * changes any of it goes back through A2, and Gate B shows only foundations A2 approved.
+ */
+export function foundationsMoved(root: string, state: RunState): string[] {
+  const a2 = state.approvals.A2?.commit;
+  if (!a2) return [];
+  const t = `themes/${state.theme}`;
+  const files = git(root, ['diff', '--name-only', a2, 'HEAD', '--', ...FOUNDATION_FILES.map((f) => `:(glob)${f.replace(/^T/, t)}`)]).split('\n').filter(Boolean);
+  if (motionOf(readAt(root, a2, `${t}/content.ts`)) !== motionOf(readAt(root, 'HEAD', `${t}/content.ts`))) files.push(`${t}/content.ts (motion)`);
+  return files;
+}
+
 /** Every path changed since the step began, committed or not, that the step may not change. */
 export function stepViolations(root: string, state: RunState): string[] {
   const scaffolded = scaffoldedAt(root, state);
@@ -483,10 +501,11 @@ export async function buildPacket(root: string, state: RunState): Promise<BuiltP
   const changedFiles = git(root, ['diff', '--name-status', base, 'HEAD', '--', t]).trim();
   const dec = changedDecisions(readAt(root, base, `${t}/REVIEW.md`), review);
   const a2 = state.approvals.A2?.commit;
-  if (gate === 'B' && a2) {
-    // The foundations Gate B shows are the ones Gate A2 approved: a round that changes them reopens A2.
-    const moved = git(root, ['diff', '--name-only', a2, 'HEAD', '--', ...FOUNDATION_FILES.map((f) => `:(glob)${f.replace(/^T/, t)}`)]).trim();
-    if (moved) failures.push(`the foundations changed since Gate A2 approved them (${moved.split('\n').slice(0, 3).join(', ')}): name A2 in a round's findings so it reopens`);
+  if (gate === 'B') {
+    // The foundations Gate B shows are the ones Gate A2 approved. A round that changes them goes back through A2 on its
+    // own; a change made outside a round (the motion default in content) is put back.
+    const moved = foundationsMoved(root, state);
+    if (moved.length) failures.push(`the foundations changed since Gate A2 approved them (${moved.slice(0, 3).join(', ')}): put them back as A2 approved them (git checkout ${a2!.slice(0, 7)} -- <file>), or make the change in a round, which takes it back through A2`);
   }
   if (gate !== 'A1' && a2) {
     // Once Gate A2 has approved the foundations, every token whose value changes has a Decisions row, changed in the

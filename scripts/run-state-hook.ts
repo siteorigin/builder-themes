@@ -589,7 +589,8 @@ export function bashProblem(
         // Tracked files these change show up at the Git checks. The run's own code takes effect at once, so a command
         // that could reach it is refused when it would change it: discarding its uncommitted changes, or bringing in
         // another revision's.
-        const dd = rest.indexOf('--');
+        // `switch` takes no paths: a word after `--` is still its branch.
+        const dd = sub === 'switch' ? -1 : rest.indexOf('--');
         const flags = rest.filter((x) => x.startsWith('-') && x !== '--');
         const valueFlags = new Set(['-s', '--source', '-b', '-B', '-c', '-C', '--orphan', '-m', '--message', '--pathspec-from-file']);
         const plain: string[] = [];

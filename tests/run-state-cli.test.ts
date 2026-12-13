@@ -6,7 +6,7 @@
  * shows changes, at the same commit or not.
  */
 import { execFileSync, spawn, spawnSync, type ChildProcess } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, dirname, join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -541,10 +541,14 @@ describe('a new-theme run, held to its steps', () => {
     commit('D1 in the usage map');
     r = auditAndPacket();
     expect(r.code, r.out).toBe(0);
+    const atGate = state().stepCommit;
     gateAnswer('Stop here', 'q6');
     r = cli('next', T);
     expect(r.code, r.out).toBe(0);
     expect(state().step).toBe('stopped');
+    // What is committed while stopped is held to the step the run resumes.
+    write('docs/while-stopped.md', 'notes\n');
+    commit('while stopped');
     expect(edit(`themes/${T}/tokens.ts`)).toBeUndefined();
     write(MARKER, 'other\n');
     expect(cli('next', T).out).toMatch(/holds other's run/);
@@ -553,6 +557,9 @@ describe('a new-theme run, held to its steps', () => {
     r = cli('next', T);
     expect(r.code, r.out).toBe(0);
     expect(state().step).toBe('gate-A2');
+    expect(state().stepCommit).toBe(atGate);
+    expect(cli('packet', T).out).toMatch(/docs\/while-stopped\.md/);
+    sh('git', ['reset', '-q', '--hard', 'HEAD~1']);
     expect(readFileSync(join(dir, MARKER), 'utf8').trim()).toBe(T);
     expect(denied(edit(`themes/${T}/tokens.ts`))).toBe(true);
   });
@@ -579,16 +586,37 @@ describe('a new-theme run, held to its steps', () => {
       expect(denied(edit(`themes/${T}/components.ts`))).toBe(true);
       put({ step: 'apply', stepCommit: sh('git', ['rev-parse', 'HEAD']).trim() });
       expect(denied(edit(`themes/${T}/components.ts`))).toBe(false);
-      // A foundation file changed after Gate A2 approved them stops Gate B, whatever the round's findings named.
-      const head = sh('git', ['rev-parse', 'HEAD']).trim();
+      // The foundations Gate B shows are the ones A2 approved: the value files and the motion default.
+      const content = join(dir, `themes/${T}/content.ts`);
+      const text = existsSync(content) ? readFileSync(content, 'utf8') : 'export const CONTENT = {};\n';
+      write(`themes/${T}/content.ts`, `${text}// defaults: { motion: { entrance: 'none', speed: 'standard' } }\n`);
+      const head = commit('a motion default');
       const approvals = { ...JSON.parse(saved).approvals, A2: { ...JSON.parse(saved).approvals.A2, commit: head } };
       put({ step: 'gate-B', stepCommit: head, approvals });
       expect(cli('packet', T).out).not.toMatch(/foundations changed since Gate A2/);
       write(`themes/${T}/base.css.ts`, 'export const BASE_CSS = "p { line-height: 1.7 }";\n');
-      const after = commit('a line-height correction');
+      write(`themes/${T}/content.ts`, `${text}// defaults: { motion: { entrance: 'rise', speed: 'standard' } }\n`);
+      const after = commit('a line-height correction and an entrance');
       put({ step: 'gate-B', stepCommit: after, approvals });
-      expect(cli('packet', T).out).toMatch(/foundations changed since Gate A2 approved them \(themes\/quill\/base\.css\.ts\)/);
-      sh('git', ['reset', '-q', '--hard', 'HEAD~1']);
+      expect(cli('packet', T).out).toMatch(/foundations changed since Gate A2 approved them \(themes\/quill\/base\.css\.ts, themes\/quill\/content\.ts \(motion\)\): put them back/);
+      // A round that changed them goes back through A2 from the rescore, whatever its findings named.
+      put({ step: 'rescore', stepCommit: after, approvals, outstanding: ['B'] });
+      const routed = cli('next', T);
+      expect(`${routed.out} ${state().step}`).toMatch(/rescore can't move to gate-A2|gate-A2$/);
+      expect(routed.out).not.toMatch(/move to gate-B/);
+      // An adopted run whose foundations moved since the revision A2 approved shows A2 again.
+      renameSync(join(dir, '.git/new-theme', T), join(dir, '.git/new-theme', `${T}-saved`));
+      rmSync(join(dir, MARKER));
+      try {
+        const adopted = cli('start', T, '--at', 'content', '--approved', `A1=${head},A2=${head}`);
+        expect(adopted.code, adopted.out).toBe(0);
+        expect(state().outstanding).toEqual(['A1', 'A2']);
+      } finally {
+        rmSync(join(dir, '.git/new-theme', T), { recursive: true, force: true });
+        renameSync(join(dir, '.git/new-theme', `${T}-saved`), join(dir, '.git/new-theme', T));
+        write(MARKER, `${T}\n`);
+      }
+      sh('git', ['reset', '-q', '--hard', 'HEAD~2']);
     } finally {
       writeFileSync(file, saved);
     }
@@ -612,6 +640,7 @@ describe('a new-theme run, held to its steps', () => {
     sh('git', ['update-ref', 'refs/remotes/origin/remote-tooling', 'old-tooling']);
     expect(denied(bash('git switch remote-tooling'))).toBe(true);
     expect(denied(bash('git checkout remote-tooling'))).toBe(true);
+    expect(denied(bash('git switch -- remote-tooling'))).toBe(true);
     sh('git', ['update-ref', '-d', 'refs/remotes/origin/remote-tooling']);
     sh('git', ['stash', 'drop', '-q']);
     // A deleted tracked file is a path, not a revision.
@@ -706,6 +735,13 @@ describe('a new-theme run, held to its steps', () => {
       env: { ...process.env, CLAUDE_PROJECT_DIR: main },
     }).stdout;
     expect(shell).toMatch(/holds the run/);
+    const dd = spawnSync('node', [join(linked, 'scripts/run-state-hook.mjs')], {
+      cwd: main,
+      encoding: 'utf8',
+      input: JSON.stringify({ hook_event_name: 'PreToolUse', session_id: 'S', tool_name: 'Bash', cwd: main, tool_input: { command: `dd if=/dev/zero "of=${join(linked, 'scripts/run-state.ts')}" count=1` } }),
+      env: { ...process.env, CLAUDE_PROJECT_DIR: main },
+    }).stdout;
+    expect(dd).toMatch(/holds the run/);
     rmSync(linked, { recursive: true, force: true });
     rmSync(main, { recursive: true, force: true });
   });

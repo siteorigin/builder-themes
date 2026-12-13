@@ -52,6 +52,7 @@ import {
   headOf,
   isAncestor,
   loadState,
+  foundationsMoved,
   packetFileProblems,
   packetInputs,
   positionProblems,
@@ -125,6 +126,12 @@ function readPool(theme: string): Pool | undefined {
   }
 }
 
+/** The state with Gate A2 outstanding when the foundations changed since it approved them. */
+function withA2(state: RunState): RunState {
+  if (state.outstanding.includes('A2') || !foundationsMoved(root, state).length) return state;
+  return { ...state, outstanding: GATES.filter((g) => g === 'A2' || state.outstanding.includes(g)) };
+}
+
 function moveTo(state: RunState, to: Step): void {
   const head = headOf(root);
   state.history.push({ from: state.step, to, at: now(), commit: head });
@@ -172,9 +179,11 @@ function start(args: string[]): void {
         if (!commitExists(root, commit) || !isAncestor(root, commit, 'HEAD')) refuse(`${commit} is not a commit in this branch.`);
         state.approvals[g as Gate] = { commit: git(root, ['rev-parse', commit]).trim(), at: now(), provenance: 'adopted' };
       }
-      // No reference pool was approved at A1 before run state, so the adopted run opens A1 once, then carries on.
+      // No reference pool was approved at A1 before run state, so the adopted run opens A1 once, then carries on; and
+      // A2 again when the foundations changed since the revision it approved.
       state.step = 'gate-A1';
       state.outstanding = ['A1'];
+      state.outstanding = withA2(state).outstanding;
       state.continuation = at;
     }
     saveState(root, state);
@@ -300,7 +309,7 @@ async function next(args: string[]): Promise<void> {
   let to: Step;
   if (before.step === 'done') refuse('The run is done.');
   if (before.step === 'stopped') to = before.stoppedAt ?? 'gate-A1';
-  else if (before.step === 'rescore') to = afterRescore(before);
+  else if (before.step === 'rescore') to = afterRescore(withA2(before));
   else {
     const allowed = STEPS[before.step].next;
     to = want ?? allowed[0];
@@ -311,6 +320,11 @@ async function next(args: string[]): Promise<void> {
   if (problems.length) refuse([`${before.step} can't move to ${to} yet:`, ...problems.map((p) => `- ${p}`)]);
   const state = updateState(root, theme, (s) => {
     if (s.step !== before.step) refuse('The state changed while checking; run next again.');
+    if (s.step !== 'stopped' && activeTheme(root) !== theme) refuse(`The run was released while checking: npm run run-state -- start ${theme} to resume.`);
+    if (s.step === 'rescore') {
+      s.outstanding = withA2(s).outstanding;
+      if (afterRescore(s) !== to) refuse('The state changed while checking; run next again.');
+    }
     if (to === 'notes') {
       s.round = Math.max(s.round, maxRound(review(theme))) + 1;
       s.opened = s.step;
@@ -334,7 +348,13 @@ async function next(args: string[]): Promise<void> {
       s.stoppedAt = undefined;
       writeFileSync(activeFile(root), theme + '\n');
     }
+    const resumedFrom = s.step === 'stopped' ? s.stoppedCommit : undefined;
     moveTo(s, to);
+    if (resumedFrom) {
+      // Resuming continues the step that stopped: what was committed while the hooks were off is held to it too.
+      s.stepCommit = resumedFrom;
+      s.stoppedCommit = undefined;
+    }
     if (!STEPS[to].gate && to !== 'notes' && !['trace', 'synthesis', 'decide', 'apply', 'rescore'].includes(to) && !s.outstanding.length) {
       s.continuation = undefined;
       s.opened = undefined;
@@ -373,6 +393,7 @@ async function nextFromGate(theme: string, gate: Gate, want: Step | undefined): 
     // The checkout is still the one the packet showed: committed, on the run's line.
     const moved = [...positionProblems(root, s), ...dirtyPaths(root).slice(0, 3).map((f) => `${f} has uncommitted changes`)];
     if (moved.length) refuse(['The checkout changed while checking:', ...moved.map((m) => `- ${m}`)]);
+    if (activeTheme(root) !== theme) refuse(`The run was released while checking: npm run run-state -- start ${theme} to resume.`);
     r.consumed = true;
     let to: Step;
     if (r.answer === 'Approve') {
@@ -409,6 +430,7 @@ async function nextFromGate(theme: string, gate: Gate, want: Step | undefined): 
       to = 'notes';
     } else {
       s.stoppedAt = s.step;
+      s.stoppedCommit = s.stepCommit;
       to = 'stopped';
     }
     if (want && want !== to) refuse(`The author's answer (${r.answer}) moves Gate ${gate} to ${to}, not ${want}.`);

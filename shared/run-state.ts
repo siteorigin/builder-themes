@@ -137,8 +137,9 @@ export interface RunState {
   continuation?: Step;
   /** The gate or step a round of notes was opened from. */
   opened?: Step;
-  /** The step a Stop here left, for resuming. */
+  /** The step a Stop here left, and the commit it began at, for resuming. */
   stoppedAt?: Step;
+  stoppedCommit?: string;
   score?: Score;
   audit?: AuditRecord;
   packet?: PacketRecord;

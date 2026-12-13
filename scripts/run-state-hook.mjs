@@ -75,7 +75,9 @@ if (typeof input.tool_input?.command === 'string') {
   // Words as the shell splits them, quotes keeping spaces in.
   const words = [];
   for (const m of input.tool_input.command.matchAll(/'([^']*)'|"((?:[^"\\]|\\.)*)"|([^\s;&|()<>'"`=]+)/g)) words.push(m[1] ?? m[2] ?? m[3]);
-  words.forEach((w, k) => {
+  words.forEach((word, k) => {
+    // `of=/path`, `--target=/path`: the value after the name.
+    const w = word.replace(/^[\w-]+=(?=[/~])/, '');
     if (w.startsWith('/') || w.startsWith('~/')) named.push(resolve(base, w.replace(/^~/, process.env.HOME ?? '~')));
     else if (words[k - 1] === '-C') named.push(resolve(base, w));
   });
