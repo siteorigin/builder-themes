@@ -1,6 +1,6 @@
 /**
- * The Studio kit: a portfolio site for a design practice, in the Dusk look. Home, Work, Process,
- * About and Contact, with the shared header and footer listing them.
+ * The Studio kit follows the light through one house, shows how the practice
+ * works and invites visitors to try a session at its table.
  */
 import { tok } from '@catalogue/dsl';
 import type { SiteKit } from '@catalogue/content';
@@ -142,16 +142,32 @@ const lit = (b: ContentBuilder, id: string) => {
   return id;
 };
 
+// Seed the programme and its form together. Each remains independently editable in the site.
+const EVENINGS = [
+  {
+    date: 'First Thursday', host: 'Hannah', title: 'Draw the route with Hannah',
+    summary: 'Bring a floor plan, however rough. Draw the walk from your front door to the kitchen and see what gets in the way.'
+  },
+  {
+    date: 'Second Thursday', host: 'Sofia', title: 'Test the light with Sofia',
+    summary: 'Bring two scraps of fabric or two paint cards. We’ll try each one by the window and then under a lamp.'
+  },
+  {
+    date: 'Third Thursday', host: 'Marcus', title: 'Put a job in order with Marcus',
+    summary: 'Bring a list of jobs for one room. Put the trades on a calendar and work out when the room will be yours again.'
+  }
+];
+
 export const STUDIO_KIT: SiteKit = siteKit(
   {
     id: 'studio',
     name: 'Studio',
     description:
-      'A portfolio for a design or architecture practice: Home opens on one corner of a room by day and by night, a Work page tells one house through a day, growing darker as it goes, a Process page takes one room through four hours, About sets the team round a table under a lamp, and Contact has a consultation enquiry form.',
+      'A design portfolio that follows one house from first light to the last lamp. Compare the same corner by day and night, try a lighting study at home or book a seat at the studio table.',
     siteTypes: ['portfolio', 'business'],
-    tags: ['portfolio', 'design studio', 'interior design', 'architect', 'architecture', 'photography', 'creative agency', 'project gallery', 'case studies', 'consultation'],
+    tags: ['portfolio', 'design studio', 'interior design', 'architect', 'architecture', 'photography', 'creative agency', 'project gallery', 'case studies', 'consultation', 'workshops', 'events', 'lighting'],
     sampleSiteName: 'Hollis & Wren',
-    siteDescription: '{siteName} is a design studio. See the work, how we go about it, and how to start a project.',
+    siteDescription: '{siteName} designs rooms around the hours you spend in them. Tour a house through the day or join an evening at the studio in Millbrook.',
     // The blue outside the window as the lamps come on: between the kit's day and its night.
     variation: 'dusk',
     pages: [
@@ -213,8 +229,70 @@ export const STUDIO_KIT: SiteKit = siteKit(
         b.el('invitation', 'section', { name: 'Invitation', styles: { base: { layout: 'stack', align: 'center', gap: tok('space.md'), paddingBlock: tok('space.3xl'), paddingInline: tok('container.gutter'), background: tok('color.inverse'), color: tok('color.on-inverse'), textAlign: 'center' } } }, [
           b.text('invitation-title', 'h2', 'Show us your room', { name: 'Heading', styles: { base: { textStyle: tok('text.h2'), color: tok('color.on-inverse') } } }),
           b.text('invitation-text', 'p', 'Tell us where it is and when you use it. We reply within two working days.', { name: 'Text', styles: { base: { textStyle: tok('text.lead'), color: tok('color.on-inverse'), maxWidth: '30em', paddingBlockEnd: tok('space.sm') } } }),
-          b.link('invitation-button', pageLink('contact'), 'Start a project', 'light', { name: 'Button', styles: { base: { background: tok('color.on-inverse'), color: tok('color.inverse') } } })
+          b.link('invitation-button', pageLink('contact'), 'Start a project', 'light', { name: 'Button', styles: { base: { background: tok('color.on-inverse'), color: tok('color.inverse') } } }),
+          b.link('see-study', pageLink('light-study'), 'See how we chose the light', 'link', { name: 'Light study', styles: { base: { color: tok('color.on-inverse'), minHeight: '44px', align: 'center' } } })
         ])
+      ]),
+      // The two pictures from Home meet on a movable line. A separate reading lamp puts the test within reach at home.
+      kitPage({ key: 'light-study', title: 'Light study', route: '/light-study/', description: 'See the breakfast corner at Ashford by day and at night, then test a reading lamp at home with {siteName}.' }, (b) => [
+        b.place('media.compare', {
+          eyebrow: 'Ashford, the breakfast corner',
+          heading: 'Where the window leaves off',
+          headingLevel: 'h1',
+          lead: 'At eight in the morning the sun falls across the book. At eight in the evening the lamp picks up on the same page.',
+          firstImage: sampleImage('corner-morning'),
+          firstLabel: '8am',
+          firstCaption: 'The light comes over your shoulder.',
+          secondImage: sampleImage('corner-night'),
+          secondLabel: '8pm',
+          secondCaption: 'The globe brings it down to the table.',
+          sliderLabel: 'Show more of the morning light',
+          startPosition: 46
+        }, {
+          variant: { layout: 'split', tone: 'inverse' },
+          overrides: {
+            root: { base: { paddingBlock: tok('space.2xl') } },
+            heading: { base: { textStyle: tok('text.display'), maxWidth: '10em' } },
+            lead: { base: { maxWidth: '25em' } },
+            frame: { base: { radius: '0px' } }
+          }
+        }),
+        b.place('media.guide', {
+          eyebrow: 'A lamp for reading',
+          heading: 'Start at the arm of the chair',
+          lead: 'A narrow stool was all that would fit here. We sat down with a book to find out how high the lamp should be.',
+          image: sampleImage('lamp-on'),
+          controlsLabel: 'Three things to check from the chair',
+          notes: [
+            { x: 29, y: 31, title: 'The bottom of the shade', description: 'Sit back. You should see the cloth glowing all round, with the bulb just out of sight.' },
+            { x: 63, y: 39, title: 'The fold of the book', description: 'Hold a page open in your lap. If your hand casts a shadow across the type, move the stool a little closer.' },
+            { x: 34, y: 49, title: 'The books under the lamp', description: 'The stack told us how much taller to make the stool. We took that measurement to the joiner.' }
+          ]
+        }, {
+          overrides: { heading: { base: { textStyle: tok('text.h1') } }, frame: { base: { radius: '0px' } } }
+        }),
+        b.place('layout.split', {}, {
+          variant: { tone: 'muted' },
+          slots: {
+            primary: [
+              b.text('try-title', 'h2', 'Try it tonight', { name: 'Heading', styles: { base: { textStyle: tok('text.display') } } }),
+              b.text('try-text', 'p', 'All you need is the lamp you have and something to read. If the light is still wrong, bring a photo to our next evening at the studio.', { name: 'Invitation', styles: { base: { textStyle: tok('text.lead'), maxWidth: '25em' } } }),
+              b.link('try-link', pageLink('open-studio'), 'Choose an evening', 'primary', { name: 'Open studio', styles: { base: { alignSelf: 'start' } } })
+            ],
+            secondary: [b.place('block.checklist', {
+              heading: 'From your chair',
+              lead: '',
+              completeLabel: 'Ready to read',
+              items: [
+                { task: 'Turn off the ceiling light', note: 'Give your eyes a moment to settle.' },
+                { task: 'Look up from the page', note: 'Can you see the bulb from where you sit?' },
+                { task: 'Read the last line on both pages', note: 'Notice where your hand’s shadow falls.' },
+                { task: 'Reach for the switch', note: 'Can you do it without getting up?' }
+              ]
+            })]
+          },
+          overrides: { container: { base: { 'var:primaryShare': 5, align: 'center' } } }
+        })
       ]),
       kitPage({ key: 'process', title: 'Process', route: '/process/', description: 'How {siteName} takes a project from the first conversation to handover.' }, (b) => [
         // One room, one day: four strips of the same photograph from first light to after dark, edge to edge, and each
@@ -231,9 +309,11 @@ export const STUDIO_KIT: SiteKit = siteKit(
           heading: { base: { textStyle: tok('text.h1') } },
           media: { base: { aspectRatio: '5/2' }, tablet: { aspectRatio: '2/1' }, phone: { aspectRatio: '2/1' } }
         } }),
+        // The page title above introduces these four hours. Without a title of its own, the grid starts with H2 items.
         lit(b, b.place('features.grid', {
           eyebrow: '',
           heading: '',
+          headingLevel: 'h1',
           lead: '',
           items: [
             { id: 'dawn', icon: 'phone', title: 'First light', description: 'The first call. Fifteen minutes, free. You say which room matters most and when you are usually in it.', linkLabel: '' },
@@ -291,9 +371,68 @@ export const STUDIO_KIT: SiteKit = siteKit(
           b.el('fourth', 'div', { name: 'Invitation', styles: { base: { ...ACROSS, layout: 'stack', gap: tok('space.lg'), align: 'center', paddingBlock: tok('space.section'), textAlign: 'center' } } }, [
             b.text('fourth-title', 'h2', 'Bring a fourth chair', { name: 'Heading', styles: { base: { textStyle: tok('text.display'), color: tok('color.on-inverse') } } }),
             b.text('fourth-text', 'p', 'We take one house at a time, and whoever walks your rooms on the first day hands them back on the last. Tell us when you use yours. We reply within two working days.', { name: 'Text', styles: { base: { textStyle: tok('text.lead'), color: tok('color.on-inverse'), maxWidth: '36em' } } }),
-            b.link('fourth-button', pageLink('contact'), 'Start a project', 'light', { name: 'Button', styles: { base: { background: tok('color.on-inverse'), color: tok('color.inverse') } } })
+            b.link('fourth-button', pageLink('contact'), 'Start a project', 'light', { name: 'Button', styles: { base: { background: tok('color.on-inverse'), color: tok('color.inverse') } } }),
+            b.link('take-a-seat', pageLink('open-studio'), 'Join us for an evening', 'link', { name: 'Open studio', styles: { base: { color: tok('color.on-inverse'), minHeight: '44px', align: 'center' } } })
           ])
         ])
+      ]),
+      kitPage({ key: 'open-studio', title: 'Open studio', route: '/open-studio/', description: 'Join a free Thursday evening at {siteName} in Millbrook. Bring a plan, a paint sample or a list of jobs for one room.' }, (b) => [
+        // The fourth chair from About. Let the round table keep its edge.
+        b.place('hero.split', {
+          eyebrow: 'Open studio',
+          heading: 'A seat at our table',
+          lead: 'Three Thursdays a month we put the day’s work away at six. Come in for an hour with one question about your room. The evenings are free.',
+          image: sampleImage('round-table'),
+          pictureFormat: 'natural',
+          primaryLabel: 'Find an evening',
+          primaryLink: { type: 'anchor', target: 'evenings' }
+        }, {
+          variant: { tone: 'inverse' },
+          overrides: {
+            container: { base: { 'var:copyShare': 6 } },
+            media: { base: { radius: '50%' } }
+          }
+        }),
+        b.place('content.events', {
+          eyebrow: 'Every month',
+          heading: 'Take your pick',
+          lead: 'We meet at 12 Harbor Lane in Millbrook. Each evening stands on its own.',
+          events: EVENINGS.map(({ date, title, summary }) => ({ date, title, summary, time: '6pm to 7pm' }))
+        }, { anchor: 'evenings', variant: { layout: 'compact' } }),
+        b.place('contact.form', {
+          eyebrow: '',
+          heading: 'Which Thursday suits you?',
+          lead: 'Pick a session and tell us which month you have in mind. We’ll email you the date and let you know if there’s a seat.',
+          fields: [
+            { name: 'session', type: 'select', label: 'Evening', required: true, options: EVENINGS.map(({ date, host }) => `${date} · ${host}`) },
+            { name: 'month', type: 'text', label: 'Preferred month', required: true, placeholder: 'April, or next available' },
+            { name: 'name', type: 'text', label: 'Your name', required: true },
+            { name: 'email', type: 'email', label: 'Your email', required: true },
+            { name: 'message', type: 'textarea', label: 'Your question about the room', required: false, hint: 'You can leave this until the evening.' }
+          ],
+          formName: 'studio-evenings',
+          fieldStyle: 'underline',
+          submitLabel: 'Request a seat',
+          privacyNotice: ['We use your name and email to arrange your place. Your question goes to the person leading the evening.'],
+          successMessage: 'Thank you. We’ll email you about your place before the session.'
+        }, { anchor: 'request', variant: { tone: 'muted' } }),
+        b.place('contact.visit', {
+          eyebrow: 'On the night',
+          heading: 'Look for the four windows',
+          lead: 'Our study of the window seat hangs in the shopfront. Come in when the lamp goes on.',
+          address: '12 Harbor Lane\nMillbrook',
+          access: 'Call ahead if you need help getting here or would like to ask about access.',
+          hoursHeading: 'Thursday evenings',
+          hours: [
+            { day: 'Doors open', time: '5:45pm', note: 'Come a few minutes early to spread your work out.' },
+            { day: 'At the table', time: '6pm to 7pm', note: 'First, second and third Thursdays of each month.' }
+          ],
+          actionLabel: 'Call +1 555 0134',
+          actionLink: { type: 'tel', target: '+15550134' }
+        }, {
+          variant: { tone: 'inverse' },
+          slots: { location: [b.image('window-study', sampleImage('four-lights'), { name: 'Print in the studio window', styles: { base: { width: 'fill', aspectRatio: '2/1', objectFit: 'cover' } } })] }
+        })
       ]),
       // The Contact layout, opening on the visit every other page's button offers.
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Start a project with {siteName}.' }, (b) => [
