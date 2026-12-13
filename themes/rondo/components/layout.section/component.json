@@ -2,7 +2,7 @@
 	"componentId": "layout.section",
 	"contractVersion": 1,
 	"name": "Section",
-	"description": "A flexible empty section with a content area. Add headings, text, images, buttons and components inside it. Choose its tone, its spacing (standard, compact, spacious or none), its width (content, reading or full), its height (its content, medium, tall or the screen) and where the content sits in a band taller than it (the top, the middle or the bottom), which a Min height in its styles also makes room for. Give it a background picture with a scrim in its styles.",
+	"description": "An open section for your own headings, pictures, buttons and blocks. Stack them, put them in columns or step alternate blocks down the page. Leave the area empty for a band of colour or a background picture.",
 	"category": "layout",
 	"tags": [
 		"section",
@@ -42,13 +42,41 @@
 				"gridAutoFlow",
 				"gridAutoRows",
 				"gridAutoColumns",
-				"gap",
 				"rowGap",
-				"columnGap",
 				"align",
 				"justify",
 				"textAlign"
-			]
+			],
+			"variables": {
+				"rise": {
+					"css": "--section-step",
+					"label": "Drop on alternate blocks",
+					"kind": "number",
+					"default": 100,
+					"min": 0,
+					"max": 200,
+					"step": 10,
+					"description": "How far the second column steps down in a stepped pair, as a percentage of one step.",
+					"presets": [
+						{
+							"value": 0,
+							"label": "Level"
+						},
+						{
+							"value": 50,
+							"label": "Half a step"
+						},
+						{
+							"value": 100,
+							"label": "One step"
+						},
+						{
+							"value": 200,
+							"label": "Two steps"
+						}
+					]
+				}
+			}
 		}
 	},
 	"slots": {
@@ -73,7 +101,7 @@
 					"label": "Dark"
 				},
 				"brand": {
-					"label": "Brand"
+					"label": "Solid field"
 				}
 			}
 		},
@@ -109,6 +137,9 @@
 				},
 				"full": {
 					"label": "Full width"
+				},
+				"inset": {
+					"label": "Inset one quarter"
 				}
 			}
 		},
@@ -144,6 +175,25 @@
 				},
 				"end": {
 					"label": "Bottom"
+				}
+			}
+		},
+		"arrangement": {
+			"label": "Arrange content",
+			"prop": "variant_arrangement",
+			"default": "stack",
+			"options": {
+				"stack": {
+					"label": "Stack"
+				},
+				"pair": {
+					"label": "Two columns"
+				},
+				"steps": {
+					"label": "Stepped pair"
+				},
+				"three": {
+					"label": "Three columns"
 				}
 			}
 		}

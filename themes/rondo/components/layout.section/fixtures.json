@@ -1460,5 +1460,227 @@
         { "component": "block.signup", "variants": { "layout": "compact" } }
       ]
     }
+  },
+  "two-blocks": {
+    "variants": { "tone": "default", "arrangement": "pair", "height": "default", "position": "start", "spacing": "default", "width": "default" },
+    "slots": {
+      "content": [
+        {
+          "component": "block.feature",
+          "props": {
+            "title": "Choose a face",
+            "badge": "01",
+            "description": "Test the name in three sizes before choosing a line to set.",
+            "image": { "assetId": "@media:fs-wall", "alt": "Posters and abstract type specimens in violet, lime and black pinned to a studio wall" },
+            "linkLabel": "Look at the proofs",
+            "link": { "type": "url", "target": "https://example.com/proofs" }
+          },
+          "variants": {}
+        },
+        {
+          "component": "block.feature",
+          "props": {
+            "title": "Mix one ink",
+            "badge": "02",
+            "description": "Work from a dry sample. Wet ink on the bed can look several shades darker.",
+            "image": {
+              "assetId": "@media:fs-kettle-cover",
+              "alt": "Bakery carrier bag, paper bag and cake box carrying one brown mark, an upright and two leaves forming a K, beside an almond croissant"
+            }
+          },
+          "variants": {}
+        }
+      ]
+    }
+  },
+  "steps": {
+    "variants": { "tone": "brand", "arrangement": "steps" },
+    "slots": {
+      "content": [
+        {
+          "component": "block.feature",
+          "props": {
+            "title": "Choose a face",
+            "badge": "01",
+            "description": "Test the name in three sizes before choosing a line to set.",
+            "image": { "assetId": "@media:fs-wall", "alt": "Posters and abstract type specimens in violet, lime and black pinned to a studio wall" },
+            "linkLabel": "Look at the proofs",
+            "link": { "type": "url", "target": "https://example.com/proofs" }
+          },
+          "variants": {}
+        },
+        {
+          "component": "block.feature",
+          "props": {
+            "title": "Mix one ink",
+            "badge": "02",
+            "description": "Work from a dry sample. Wet ink on the bed can look several shades darker.",
+            "image": {
+              "assetId": "@media:fs-kettle-cover",
+              "alt": "Bakery carrier bag, paper bag and cake box carrying one brown mark, an upright and two leaves forming a K, beside an almond croissant"
+            }
+          },
+          "variants": {}
+        }
+      ]
+    }
+  },
+  "three-blocks": {
+    "variants": { "tone": "muted", "arrangement": "three" },
+    "slots": {
+      "content": [
+        {
+          "component": "block.feature",
+          "props": {
+            "title": "Choose a face",
+            "badge": "01",
+            "description": "Test the name in three sizes before choosing a line to set.",
+            "image": { "assetId": "@media:fs-wall", "alt": "Posters and abstract type specimens in violet, lime and black pinned to a studio wall" },
+            "linkLabel": "Look at the proofs",
+            "link": { "type": "url", "target": "https://example.com/proofs" }
+          },
+          "variants": {}
+        },
+        {
+          "component": "block.feature",
+          "props": {
+            "title": "Mix one ink",
+            "badge": "02",
+            "description": "Work from a dry sample. Wet ink on the bed can look several shades darker.",
+            "image": {
+              "assetId": "@media:fs-kettle-cover",
+              "alt": "Bakery carrier bag, paper bag and cake box carrying one brown mark, an upright and two leaves forming a K, beside an almond croissant"
+            }
+          },
+          "variants": {}
+        },
+        {
+          "component": "block.feature",
+          "props": {
+            "title": "Pull a proof",
+            "badge": "03",
+            "description": "Read the first impression together and mark up a copy for the printer.",
+            "image": { "assetId": "@media:fs-person-1", "alt": "Portrait of Maya Lindqvist, creative director" }
+          },
+          "variants": {}
+        }
+      ]
+    }
+  },
+  "inset": {
+    "variants": { "tone": "inverse", "width": "inset", "arrangement": "stack" },
+    "slots": { "content": [ { "component": "block.testimonial", "props": { "showMark": false }, "variants": { "size": "featured" } } ] }
+  },
+  "stepped-rtl": {
+    "variants": { "tone": "default", "arrangement": "steps" },
+    "slots": {
+      "content": [
+        {
+          "component": "block.feature",
+          "props": {
+            "title": "ورشة هوية لمدة ساعتين",
+            "badge": "رسوم ثابتة",
+            "description": "نتحدث عمّا تصنعه ولمن تبيعه وما الذي لا تقوله هويتك الحالية، ثم نرسل إليك موجزًا مكتوبًا خلال الأسبوع.",
+            "linkLabel": "ما الذي تشمله الورشة",
+            "link": { "type": "url", "target": "https://example.com/workshop" }
+          },
+          "variants": {}
+        },
+        {
+          "component": "block.callout",
+          "props": {
+            "heading": "المكالمة الأولى مجانية",
+            "text": "أخبرنا ماذا تصنع ومتى يجب أن يصدر، وسنقول لك إن كنا الاستوديو المناسب.",
+            "actionLabel": "ابدأ مشروعًا",
+            "actionLink": { "type": "url", "target": "https://example.com/contact" }
+          },
+          "variants": {}
+        }
+      ]
+    },
+    "lang": "ar",
+    "overrides": { "container": { "base": { "var:rise": 200 } } }
+  },
+  "one-in-three": {
+    "variants": { "width": "reading", "arrangement": "three" },
+    "slots": {
+      "content": [
+        {
+          "component": "block.feature",
+          "props": {
+            "title": "Choose a face",
+            "badge": "01",
+            "description": "Test the name in three sizes before choosing a line to set.",
+            "image": { "assetId": "@media:fs-wall", "alt": "Posters and abstract type specimens in violet, lime and black pinned to a studio wall" },
+            "linkLabel": "Look at the proofs",
+            "link": { "type": "url", "target": "https://example.com/proofs" }
+          },
+          "variants": {}
+        }
+      ]
+    }
+  },
+  "level": {
+    "variants": { "arrangement": "steps", "width": "inset" },
+    "slots": {
+      "content": [
+        {
+          "component": "block.feature",
+          "props": {
+            "title": "Mix one ink",
+            "badge": "02",
+            "description": "Work from a dry sample. Wet ink on the bed can look several shades darker.",
+            "image": {
+              "assetId": "@media:fs-kettle-cover",
+              "alt": "Bakery carrier bag, paper bag and cake box carrying one brown mark, an upright and two leaves forming a K, beside an almond croissant"
+            }
+          },
+          "variants": {}
+        },
+        {
+          "component": "block.feature",
+          "props": {
+            "title": "Pull a proof",
+            "badge": "03",
+            "description": "Read the first impression together and mark up a copy for the printer.",
+            "image": { "assetId": "@media:fs-person-1", "alt": "Portrait of Maya Lindqvist, creative director" }
+          },
+          "variants": {}
+        }
+      ]
+    },
+    "overrides": { "container": { "base": { "var:rise": 0 } } }
+  },
+  "narrow-steps": {
+    "variants": { "arrangement": "steps", "width": "inset" },
+    "slots": {
+      "content": [
+        {
+          "component": "block.feature",
+          "props": {
+            "title": "Choose a face",
+            "badge": "01",
+            "description": "Test the name in three sizes before choosing a line to set.",
+            "image": { "assetId": "@media:fs-wall", "alt": "Posters and abstract type specimens in violet, lime and black pinned to a studio wall" },
+            "linkLabel": "Look at the proofs",
+            "link": { "type": "url", "target": "https://example.com/proofs" }
+          },
+          "variants": {}
+        },
+        {
+          "component": "block.feature",
+          "props": {
+            "title": "Mix one ink",
+            "badge": "02",
+            "description": "Work from a dry sample. Wet ink on the bed can look several shades darker.",
+            "image": {
+              "assetId": "@media:fs-kettle-cover",
+              "alt": "Bakery carrier bag, paper bag and cake box carrying one brown mark, an upright and two leaves forming a K, beside an almond croissant"
+            }
+          },
+          "variants": {}
+        }
+      ]
+    }
   }
 }

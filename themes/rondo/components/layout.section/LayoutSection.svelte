@@ -11,6 +11,7 @@
 		variant_width = 'default',
 		variant_height = 'default',
 		variant_position = 'start',
+		variant_arrangement = 'stack',
 		slot_content = undefined,
 		so_o = undefined,
 		so_px = undefined,
@@ -30,6 +31,7 @@
 		`section--width-${variant_width}`,
 		`section--height-${variant_height}`,
 		`section--position-${variant_position}`,
+		`section--arrangement-${variant_arrangement}`,
 		so_px?.root && 'so-px',
 		so_o?.root,
 		className
@@ -118,6 +120,7 @@
 	}
 
 	.section__inner {
+		--section-step: 100;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-lg);
@@ -132,6 +135,30 @@
 		max-width: 100%;
 	}
 
+	/* Fit the columns to this band. In particular a reading-width section never has
+	   three narrow cards competing for the same line. */
+	@media (min-width: 768px) {
+		:where(.section--width-inset) .section__inner {
+			padding-inline-start: calc((min(100%, var(--so-container-content)) + var(--so-grid-gutter)) / 4);
+		}
+		:where(.section--arrangement-pair, .section--arrangement-steps, .section--arrangement-three) .section__inner {
+			display: grid;
+			align-items: start;
+			column-gap: var(--so-grid-gutter);
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, (max(100%, 37rem) - var(--so-grid-gutter)) / 2), 1fr));
+		}
+		:where(.section--arrangement-steps) .section__inner {
+			container: section-steps / inline-size;
+		}
+		@container section-steps (min-width: 37rem) {
+			:where(.section--arrangement-steps) .section__inner > :global(:where(:nth-child(even of :not([hidden])))) {
+				margin-block-start: calc(var(--so-space-step, var(--so-space-2xl)) * var(--section-step) / 100);
+			}
+		}
+		:where(.section--arrangement-three) .section__inner {
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, max(17rem, (100% - 2 * var(--so-grid-gutter)) / 3)), 1fr));
+		}
+	}
 	@media (min-width: 1024px) {
 		.section:where(.section--height-tall) {
 			min-height: 40rem;

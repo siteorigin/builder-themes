@@ -1,17 +1,15 @@
 <script>
-	/**
-	 * Split layout: two areas side by side from tablet up, Primary across the share of twelve columns the owner drags
-	 * (half by default), first or, with the end side, last, on the site's grid lines. A ruled line can part them, and
-	 * Secondary can stay in view while a longer Primary scrolls. Phones stack them, Primary first whichever side it
-	 * takes on wider screens. Square and flat: the area styles an owner sets (a field, a rule) are all the decoration.
-	 */
+	/** The same two slots on every screen. Only the grid changes their visual order. */
 	let {
 		variant_tone = 'default',
 		variant_divider = 'none',
 		variant_sticky = 'flow',
 		variant_side = 'start',
+		variant_single = 'fill',
+		variant_align = 'start',
 		slot_primary = undefined,
 		slot_secondary = undefined,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -28,10 +26,12 @@
 		`split--divider-${variant_divider}`,
 		`split--sticky-${variant_sticky}`,
 		`split--side-${variant_side}`,
+		`split--single-${variant_single}`,
+		`split--align-${variant_align}`,
 		so_o?.root,
 		className
 	]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	hidden={!slot_primary && !slot_secondary && so_editing !== true} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['split__inner', so_o?.container]}>
 		<div class={['split__primary', so_o?.primary]}>
@@ -60,6 +60,29 @@
 		color: var(--so-color-on-inverse);
 	}
 
+	/* A solid field: the theme's field colour where it has one (violet, ink or plum), else the brand's. */
+	.split:where(.split--tone-brand) {
+		--so-surface-ink: var(--so-color-on-field, var(--so-color-on-brand));
+		--so-surface-ink-text: var(--so-color-field, var(--so-color-brand));
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-surface-ink) 88%, var(--so-color-field, var(--so-color-brand)));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+		--so-table-pin-fill: var(--so-color-field, var(--so-color-brand));
+		--so-surface-action: var(--so-color-field-action, var(--so-color-on-field, var(--so-color-on-brand)));
+		--so-surface-action-text: var(--so-color-on-field-action, var(--so-color-field, var(--so-color-brand)));
+		--so-surface-action-hover: color-mix(in srgb, var(--so-surface-action) 88%, var(--so-color-field, var(--so-color-brand)));
+		background: var(--so-color-field, var(--so-color-brand));
+		color: var(--so-color-on-field, var(--so-color-on-brand));
+	}
+	.split:where(.split--divider-line) {
+		--split-rule: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+		--split-rule-width: 1px;
+	}
+	.split:where(.split--divider-rule) {
+		--split-rule: var(--so-space-rule, 2px) solid currentColor;
+		--split-rule-width: var(--so-space-rule, 2px);
+	}
+
 	/* The Container part: its row gap spaces the columns stacked on a phone; from tablet up its column gap is the site
 	   grid's gutter. Its split is how many of twelve columns Primary takes beside Secondary from tablet up: the owner
 	   drags it between the two. */
@@ -82,19 +105,19 @@
 		min-width: 0;
 	}
 
-	/* Stacked on a phone, a column left empty takes no gap. From tablet up it keeps its place, so what is in the other
-	   column keeps its side. (The editor's own copy puts a drop target in an empty column.) */
+	/* The editor supplies a drop target in a blank slot. On the page an unused
+	   column only reserves space when the site owner chooses to keep it. */
 	@media (max-width: 767.98px) {
 		.split__primary:where(:empty),
 		.split__secondary:where(:empty) {
 			display: none;
 		}
-		:where(.split--divider-line) > .split__inner {
+		:where(.split--divider-line, .split--divider-rule) > .split__inner {
 			row-gap: var(--so-space-lg);
 		}
-		:where(.split--divider-line > .split__inner:has(.split__secondary:not(:empty))) > .split__primary {
+		:where(.split--divider-line, .split--divider-rule) > :where(.split__inner:has(.split__secondary:not(:empty))) > .split__primary {
 			padding-block-end: var(--so-space-lg);
-			border-block-end: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+			border-block-end: var(--split-rule);
 		}
 	}
 
@@ -107,6 +130,7 @@
 			container-type: inline-size;
 		}
 		.split__inner {
+			position: relative;
 			--split-columns: max(2, var(--so-grid-columns));
 			/* Keep the divider and gutter together even if the requested gaps alone would use the full width. */
 			--split-gutter: min(var(--so-grid-gutter), min(100cqi, var(--so-container-content)) * 0.85 / var(--split-columns));
@@ -126,21 +150,24 @@
 			grid-column: var(--split-line) / -1;
 		}
 
-		/* A hairline the full height of the taller column, down the middle of the gutter between the two: Primary
-		   reaches half a gutter into it and draws the line on that edge, so both columns' content keeps to its grid
-		   lines. */
-		:where(.split--divider-line) > .split__inner {
-			align-items: stretch;
+		/* Place the rule directly on the grid. Neither column needs a negative
+		   margin, and the rule keeps its full height even beside a pinned slot. */
+		:where(.split--divider-line, .split--divider-rule) > .split__inner:where(:not(:has(> :empty)))::before {
+			content: '';
+			position: absolute;
+			grid-column: var(--split-line) / -1;
+			inset-block: 0;
+			inset-inline-start: calc((var(--split-gutter) + var(--split-rule-width)) / -2);
+			border-inline-start: var(--split-rule);
+			pointer-events: none;
 		}
-		:where(.split--divider-line:not(.split--side-end) > .split__inner) > .split__primary {
-			margin-inline-end: calc(var(--split-gutter) / -2);
-			padding-inline-end: max(0px, var(--split-gutter) / 2 - 1px);
-			border-inline-end: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+		:where(.split--align-center) .split__inner {
+			align-items: center;
+		}
+		:where(.split--align-end) .split__inner {
+			align-items: end;
 		}
 
-		/* Primary on the end side: Secondary takes the first column, Primary keeping its share on the other side, and
-		   the hairline moves to Primary's other edge, still between the two. The markup keeps Primary first, so
-		   phones still stack it on top. */
 		:where(.split--side-end > .split__inner) > .split__primary {
 			order: 1;
 			grid-column: var(--split-line) / -1;
@@ -148,12 +175,16 @@
 		:where(.split--side-end > .split__inner) > .split__secondary {
 			grid-column: 1 / var(--split-line);
 		}
-		:where(.split--divider-line.split--side-end > .split__inner) > .split__primary {
-			margin-inline-start: calc(var(--split-gutter) / -2);
-			padding-inline-start: max(0px, var(--split-gutter) / 2 - 1px);
-			border-inline-start: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+		:where(.split--single-fill > .split__inner) > .split__primary:where(:empty),
+		:where(.split--single-fill > .split__inner) > .split__secondary:where(:empty) {
+			display: none;
+		}
+		:where(.split--single-fill > .split__inner:has(> :empty)) > .split__primary,
+		:where(.split--single-fill > .split__inner:has(> :empty)) > .split__secondary {
+			grid-column: 1 / -1;
 		}
 
+		:where(.split--sticky-pin-primary > .split__inner) > .split__primary,
 		:where(.split--sticky-pin-secondary > .split__inner) > .split__secondary {
 			position: sticky;
 			inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg));
@@ -171,6 +202,7 @@
 
 	/* Printed, the pinned column takes its place after the other. */
 	@media print {
+		:where(.split--sticky-pin-primary > .split__inner) > .split__primary,
 		:where(.split--sticky-pin-secondary > .split__inner) > .split__secondary {
 			position: static;
 		}
