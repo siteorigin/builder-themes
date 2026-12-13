@@ -227,8 +227,13 @@
 		cursor: pointer;
 		padding-inline-end: var(--so-space-xl);
 	}
-	:where(summary:hover, summary:focus-visible).audio-block__label {
+	:where(summary:focus-visible).audio-block__label {
 		color: var(--audio-block-mark);
+	}
+	@media (hover: hover) {
+		:where(summary:hover).audio-block__label {
+			color: var(--audio-block-mark);
+		}
 	}
 	:where(summary).audio-block__label::before,
 	:where(summary).audio-block__label::after {

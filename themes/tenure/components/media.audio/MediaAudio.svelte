@@ -319,8 +319,13 @@
 		cursor: pointer;
 		padding-inline-end: var(--so-space-xl);
 	}
-	:where(summary:hover, summary:focus-visible).audio__label {
+	:where(summary:focus-visible).audio__label {
 		color: var(--audio-mark);
+	}
+	@media (hover: hover) {
+		:where(summary:hover).audio__label {
+			color: var(--audio-mark);
+		}
 	}
 	:where(summary).audio__label::before,
 	:where(summary).audio__label::after {

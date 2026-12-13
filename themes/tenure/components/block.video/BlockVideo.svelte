@@ -155,8 +155,13 @@
 		cursor: pointer;
 		padding-inline-end: var(--so-space-xl);
 	}
-	:where(summary:hover, summary:focus-visible).video-block__label {
+	:where(summary:focus-visible).video-block__label {
 		color: var(--video-block-mark);
+	}
+	@media (hover: hover) {
+		:where(summary:hover).video-block__label {
+			color: var(--video-block-mark);
+		}
 	}
 	:where(summary).video-block__label::before,
 	:where(summary).video-block__label::after {
