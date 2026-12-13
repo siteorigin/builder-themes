@@ -2,7 +2,7 @@
 	"componentId": "content.media",
 	"contractVersion": 1,
 	"name": "Content with image",
-	"description": "A large framed image beside a heading, text, an optional list of check-marked points and up to two actions. The image side can be swapped.",
+	"description": "Tell the story behind a piece of work, beside one print or above a wide picture. Add a credit, a ruled list of details and up to two actions. Choose the crop and the colour of the step behind the picture.",
 	"category": "content",
 	"tags": [
 		"image",
@@ -80,6 +80,100 @@
 			"codeForm": "blocks",
 			"sampleDefault": true
 		},
+		"image": {
+			"type": "image",
+			"label": "Image",
+			"default": {
+				"assetId": null,
+				"alt": "Two people reviewing printed logo sketches at a table"
+			},
+			"group": "Media"
+		},
+		"caption": {
+			"type": "string",
+			"label": "Caption or credit",
+			"default": "",
+			"group": "Media",
+			"multiline": true,
+			"maxLength": 320,
+			"description": "Printed on the page beside the foot of the picture. Include who made it or where it was shown."
+		},
+		"crop": {
+			"type": "enum",
+			"label": "Picture shape",
+			"group": "Media",
+			"default": "landscape",
+			"options": [
+				{
+					"value": "landscape",
+					"label": "Landscape · 4:3"
+				},
+				{
+					"value": "widescreen",
+					"label": "Wide · 16:9"
+				},
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "upright",
+					"label": "Portrait · 4:5"
+				},
+				{
+					"value": "natural",
+					"label": "Whole picture"
+				}
+			],
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "wide"
+					},
+					"value": "widescreen"
+				}
+			]
+		},
+		"board": {
+			"type": "enum",
+			"label": "Step behind the picture",
+			"group": "Media",
+			"default": "field",
+			"options": [
+				{
+					"value": "field",
+					"label": "Solid field"
+				},
+				{
+					"value": "custom",
+					"label": "Choose a site colour"
+				},
+				{
+					"value": "plain",
+					"label": "No step"
+				}
+			]
+		},
+		"boardColor": {
+			"type": "token",
+			"tokenGroup": "color",
+			"label": "Step colour",
+			"default": {
+				"token": "color.brand"
+			},
+			"group": "Media",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "board",
+						"equals": "custom"
+					}
+				}
+			],
+			"description": "The step follows this site colour when the palette changes."
+		},
 		"points": {
 			"type": "list",
 			"label": "Points",
@@ -111,20 +205,36 @@
 			"group": "Text",
 			"sampleDefault": true
 		},
-		"image": {
-			"type": "image",
-			"label": "Image",
-			"default": {
-				"assetId": null,
-				"alt": "Two people reviewing printed logo sketches at a table"
-			},
-			"group": "Media"
+		"pointStyle": {
+			"type": "enum",
+			"label": "List markers",
+			"group": "Details",
+			"default": "both",
+			"options": [
+				{
+					"value": "both",
+					"label": "Numbers and ticks"
+				},
+				{
+					"value": "number",
+					"label": "Numbers"
+				},
+				{
+					"value": "check",
+					"label": "Ticks"
+				},
+				{
+					"value": "plain",
+					"label": "Ruled text"
+				}
+			]
 		},
 		"actionLabel": {
 			"type": "string",
 			"label": "Button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"maxLength": 96
 		},
 		"actionLink": {
 			"type": "link",
@@ -139,7 +249,8 @@
 			"type": "string",
 			"label": "Text link label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"maxLength": 96
 		},
 		"link": {
 			"type": "link",
@@ -156,6 +267,7 @@
 		"heading",
 		"body",
 		"image",
+		"caption",
 		"points.text",
 		"actionLabel",
 		"linkLabel"
@@ -202,6 +314,27 @@
 									"id": "body",
 									"text": {
 										"$prop": "body"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"tag": "figure",
+							"id": "frame",
+							"when": {
+								"$prop": "image"
+							},
+							"children": [
+								{
+									"kind": "text",
+									"id": "caption",
+									"tag": "p",
+									"text": {
+										"$prop": "caption"
+									},
+									"when": {
+										"$prop": "caption"
 									}
 								}
 							]
@@ -389,14 +522,45 @@
 				"shadow",
 				"paddingBlock",
 				"paddingInline"
-			]
+			],
+			"variables": {
+				"backing": {
+					"css": "--media-backing",
+					"kind": "number",
+					"label": "Step depth",
+					"description": "Set the depth of the coloured step below the picture, as a percentage of the usual depth.",
+					"min": 25,
+					"max": 150,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 40,
+							"label": "Shallow"
+						},
+						{
+							"value": 100,
+							"label": "Usual"
+						},
+						{
+							"value": 150,
+							"label": "Deep"
+						}
+					]
+				}
+			}
 		},
 		"media": {
 			"nodeId": "media",
 			"label": "Image",
 			"styleControls": [
 				"aspectRatio",
-				"radius"
+				"objectPosition",
+				"radius",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			]
 		},
 		"action": {
@@ -428,6 +592,15 @@
 				"letterSpacing",
 				"textTransform",
 				"color"
+			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Picture caption",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
 			]
 		}
 	},
@@ -472,6 +645,9 @@
 				},
 				"media-end": {
 					"label": "Image last"
+				},
+				"wide": {
+					"label": "Wide picture under the text"
 				}
 			}
 		}
@@ -519,6 +695,14 @@
 					"link"
 				]
 			]
+		},
+		"caption": {
+			"has": [
+				"image"
+			]
 		}
-	}
+	},
+	"clippedPictures": [
+		"media"
+	]
 }
