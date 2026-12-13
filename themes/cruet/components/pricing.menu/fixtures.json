@@ -2131,10 +2131,10 @@
 	},
 	"unpriced-folio": {
 		"variants": {
-			"layout": "folio",
-			"prices": "hide"
+			"layout": "folio"
 		},
 		"props": {
+			"showPrices": false,
 			"heading": "A sample menu",
 			"items": [
 				{"id": "a", "category": "Supper", "name": "Hake", "price": "Market price, ask your server about tonight’s fish and the suggested portion for your table"},
@@ -2150,10 +2150,10 @@
 	"unpriced-board": {
 		"variants": {
 			"layout": "board",
-			"prices": "hide",
 			"tone": "inverse"
 		},
 		"props": {
+			"showPrices": false,
 			"showNav": false
 		}
 	},

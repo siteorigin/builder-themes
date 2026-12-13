@@ -56,7 +56,7 @@
 		navLabel = 'Menu categories',
 		customMarks = false,
 		markColor = 'var(--so-color-brand)',
-		variant_prices = 'show',
+		showPrices = true,
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
@@ -81,7 +81,7 @@
 	const worded = (price) => has(price) && (String(price).trim().length > 12 || !/\p{N}/u.test(String(price)));
 	// Isolate numeric ranges in reading order, including those written with Arabic-Indic digits.
 	const numericRange = (value) => /\p{Nd}.*[–—-].*\p{Nd}/u.test(value) && !/\p{L}/u.test(value);
-	const priced = (item) => variant_prices === 'show' && words(item?.price) !== '';
+	const priced = (item) => showPrices && words(item?.price) !== '';
 	/** An item's badges, each of the words between its commas (Arabic, Chinese and Japanese ones too). */
 	const badges = (tags) => words(tags).split(/[,،，、]/).map(words).filter(Boolean);
 	/**
@@ -96,7 +96,7 @@
 			const label = words(item.category);
 			const key = label.toLowerCase();
 			let group = key ? named.find((g) => g.key === key) : plain;
-			if (!group) named.push((group = { key, label, items: [] }));
+			if (!group) named.push((group = { key, label, id: item.id, items: [] }));
 			group.items.push(item);
 		}
 		return [plain, ...named].filter((g) => g.items.length).map((g, i) => ({ ...g, anchor: g.label ? `${uid}-c${i}` : '' }));
@@ -168,25 +168,37 @@
 		{#each column as group (group.key)}
 			<div class={['menu__group', so_o?.courseGroup]}>
 				{#if has(group.label) && !echoes(group)}
-					<svelte:element this={courseHeading} id={group.anchor} tabindex="-1" class={['menu__category', so_o?.category]}><span class="menu__course">{group.label}</span></svelte:element>
+					<svelte:element this={courseHeading} id={group.anchor} tabindex="-1" class={['menu__category', so_o?.category]}>
+						<!-- A shared heading belongs to several rows. Only a single dish can rename it in place. -->
+						{#if group.items.length === 1}
+							<span class="menu__course" data-so-text={so_text?.('items.category', group.id)}>{group.label}</span>
+						{:else}
+							<span class="menu__course">{group.label}</span>
+						{/if}
+					</svelte:element>
 				{/if}
 				<ul class={['menu__items', flows && 'menu__items--flow']} role="list" aria-labelledby={has(group.label) && !echoes(group) ? group.anchor : undefined}>
 					{#each group.items as item (item.id)}
+						{@const labels = badges(item.tags)}
 						{@const amount = priced(item) ? words(item.price) : ''}
 						<li class={['menu__item', so_o?.item]}>
 							<!-- A long figure can need the whole line even where a price in words still fits. -->
 							<div class={['menu__line', amount && 'menu__line--priced', worded(amount) && 'menu__line--worded', amount.length > 7 && 'menu__line--long']}>
 								{#if has(item.name)}<p class={['menu__name', so_o?.name]}><span class="menu__dish" data-so-text={so_text?.('items.name', item.id)}>{item.name}</span></p>{/if}
 								<!-- A price reads in its own direction, so "$12–$15" never runs backwards in right-to-left text. -->
-								{#if variant_prices === 'show' && amount}
+								{#if has(showPrices) && amount}
 									<p class={['menu__price', amount.length > 18 && 'menu__price--detail', so_o?.price]}
 										style:--menu-price-length={sized && !worded(amount) ? Math.max(3, amount.length) : undefined}>
 										<bdi dir={numericRange(amount) ? 'ltr' : 'auto'} data-so-text={so_text?.('items.price', item.id)}>{amount}</bdi>
 									</p>
 								{/if}
-								{#if has(badges(item.tags))}
+								{#if has(labels)}
 									<ul class="menu__badges" role="list">
-										{#each badges(item.tags) as badge, i (i)}<li class={['menu__badge', so_o?.badge]}><bdi>{badge}</bdi></li>{/each}
+										{#if labels.length === 1 && labels[0] === item.tags}
+											<li class={['menu__badge', so_o?.badge]}><bdi data-so-text={so_text?.('items.tags', item.id)}>{item.tags}</bdi></li>
+										{:else}
+											{#each labels as badge, i (i)}<li class={['menu__badge', so_o?.badge]}><bdi>{badge}</bdi></li>{/each}
+										{/if}
 									</ul>
 								{/if}
 							</div>

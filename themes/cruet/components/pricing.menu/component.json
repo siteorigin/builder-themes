@@ -77,6 +77,13 @@
 			"sampleDefault": true,
 			"group": "Text"
 		},
+		"showPrices": {
+			"type": "boolean",
+			"label": "Show prices",
+			"default": true,
+			"group": "Menu",
+			"description": "Turn off the prices for a sample menu. Keep the amounts in the list for later."
+		},
 		"showNav": {
 			"type": "boolean",
 			"label": "Category links",
@@ -739,31 +746,213 @@
 					"label": "Order board"
 				}
 			}
-		},
-		"prices": {
-			"label": "Prices",
-			"prop": "variant_prices",
-			"default": "show",
-			"options": {
-				"show": {
-					"label": "Show prices"
-				},
-				"hide": {
-					"label": "Hide prices"
-				}
-			}
 		}
 	},
 	"shownWhen": {
 		"items.price": {
-			"variant": {
-				"prices": [
-					"show"
-				]
-			}
+			"has": [
+				"showPrices"
+			]
 		}
 	},
 	"clippedPictures": [
 		"media"
-	]
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "body",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "courseColumns",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "element",
+											"id": "courseGroup",
+											"tag": "ul",
+											"children": [
+												{
+													"kind": "repeat",
+													"id": "md-items",
+													"list": "items",
+													"children": [
+														{
+															"kind": "element",
+															"id": "item",
+															"tag": "li",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "category",
+																	"tag": "h3",
+																	"text": {
+																		"$item": "category"
+																	},
+																	"itemHeading": true,
+																	"when": {
+																		"$item": "category"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "name",
+																	"tag": "p",
+																	"text": {
+																		"$item": "name"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "price",
+																	"tag": "p",
+																	"text": {
+																		"$item": "price"
+																	},
+																	"when": {
+																		"$prop": "showPrices"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "badge",
+																	"tag": "p",
+																	"text": {
+																		"$item": "tags"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "description",
+																	"tag": "p",
+																	"text": {
+																		"$item": "description"
+																	}
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								},
+								{
+									"kind": "text",
+									"id": "note",
+									"tag": "p",
+									"text": {
+										"$prop": "note"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "links",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "md-md-primary",
+									"tag": "div",
+									"when": {
+										"$prop": "link"
+									},
+									"children": [
+										{
+											"kind": "link",
+											"id": "md-primary",
+											"link": {
+												"$prop": "link"
+											},
+											"label": {
+												"$prop": "linkLabel"
+											},
+											"appearance": "text",
+											"when": {
+												"$prop": "linkLabel"
+											}
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "md-md-secondary",
+									"tag": "div",
+									"when": {
+										"$prop": "secondaryLink"
+									},
+									"children": [
+										{
+											"kind": "link",
+											"id": "md-secondary",
+											"link": {
+												"$prop": "secondaryLink"
+											},
+											"label": {
+												"$prop": "secondaryLinkLabel"
+											},
+											"appearance": "text",
+											"when": {
+												"$prop": "secondaryLinkLabel"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	}
 }
