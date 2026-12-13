@@ -327,5 +327,163 @@
         }
       }
     }
-  }
+  },
+  "studio-marks": {
+    "props": {
+      "heading": "Selected identities",
+      "logos": [
+        {
+          "id": "kettle",
+          "name": "Kettle & Fold",
+          "logo": { "assetId": "@media:fs-kettle-mark", "alt": "The Kettle & Fold mark, an upright and two leaves forming a K, in brown on kraft" }
+        },
+        {
+          "id": "marrow",
+          "name": "Marrow Health Co-op",
+          "logo": { "assetId": "@media:fs-marrow-mark", "alt": "The Marrow mark, three overlapping circles in teal, red and violet on near-black" }
+        },
+        {
+          "id": "lowtide",
+          "name": "Lowtide Cycles",
+          "logo": { "assetId": "@media:fs-lowtide-mark", "alt": "The Lowtide mark, half a spoked wheel over two waves, in orange on navy" }
+        },
+        {
+          "id": "orchard",
+          "name": "Orchard Row",
+          "logo": { "assetId": "@media:fs-orchard-mark", "alt": "The Orchard Row mark, three houses in a row, in cream on deep green" }
+        }
+      ],
+      "logoColour": "original"
+    },
+    "variants": { "tone": "default", "layout": "wrap" },
+    "overrides": { "row": { "base": { "var:logoSize": 200 } } }
+  },
+  "dark-art": {
+    "props": {
+      "heading": "Selected identities",
+      "logos": [
+        {
+          "id": "kettle",
+          "name": "Kettle & Fold",
+          "logo": { "assetId": "@media:fs-kettle-mark", "alt": "The Kettle & Fold mark, an upright and two leaves forming a K, in brown on kraft" }
+        },
+        {
+          "id": "marrow",
+          "name": "Marrow Health Co-op",
+          "logo": { "assetId": "@media:fs-marrow-mark", "alt": "The Marrow mark, three overlapping circles in teal, red and violet on near-black" }
+        },
+        {
+          "id": "lowtide",
+          "name": "Lowtide Cycles",
+          "logo": { "assetId": "@media:fs-lowtide-mark", "alt": "The Lowtide mark, half a spoked wheel over two waves, in orange on navy" }
+        },
+        {
+          "id": "orchard",
+          "name": "Orchard Row",
+          "logo": { "assetId": "@media:fs-orchard-mark", "alt": "The Orchard Row mark, three houses in a row, in cream on deep green" }
+        }
+      ]
+    },
+    "variants": { "tone": "inverse", "layout": "wrap" }
+  },
+  "ticker-marks": {
+    "props": {
+      "heading": "Selected identities",
+      "logos": [
+        {
+          "id": "kettle",
+          "name": "Kettle & Fold",
+          "logo": { "assetId": "@media:fs-kettle-mark", "alt": "The Kettle & Fold mark, an upright and two leaves forming a K, in brown on kraft" }
+        },
+        {
+          "id": "marrow",
+          "name": "Marrow Health Co-op",
+          "logo": { "assetId": "@media:fs-marrow-mark", "alt": "The Marrow mark, three overlapping circles in teal, red and violet on near-black" }
+        },
+        {
+          "id": "lowtide",
+          "name": "Lowtide Cycles",
+          "logo": { "assetId": "@media:fs-lowtide-mark", "alt": "The Lowtide mark, half a spoked wheel over two waves, in orange on navy" }
+        },
+        {
+          "id": "orchard",
+          "name": "Orchard Row",
+          "logo": { "assetId": "@media:fs-orchard-mark", "alt": "The Orchard Row mark, three houses in a row, in cream on deep green" }
+        },
+        { "name": "" },
+        { "name": "A studio with a long name" },
+        { "name": "Independent Press" }
+      ],
+      "logoColour": "original",
+      "showNumbers": false
+    },
+    "variants": { "tone": "muted", "layout": "ticker" }
+  },
+  "links": {
+    "props": {
+      "heading": "Open a case study",
+      "logos": [
+        {
+          "id": "kettle",
+          "name": "Kettle & Fold",
+          "logo": { "assetId": "@media:fs-kettle-mark", "alt": "The Kettle & Fold mark, an upright and two leaves forming a K, in brown on kraft" },
+          "link": { "type": "url", "target": "https://example.com/work/kettle" }
+        },
+        {
+          "id": "marrow",
+          "name": "Marrow Health Co-op",
+          "logo": { "assetId": "@media:fs-marrow-mark", "alt": "The Marrow mark, three overlapping circles in teal, red and violet on near-black" },
+          "link": { "type": "url", "target": "https://example.com/work/marrow" }
+        },
+        { "id": "lowtide", "name": "Lowtide Cycles", "logo": null, "link": { "type": "url", "target": "https://example.com/work/lowtide" } },
+        {
+          "id": "orchard",
+          "name": "Orchard Row",
+          "logo": { "assetId": "@media:fs-orchard-mark", "alt": "The Orchard Row mark, three houses in a row, in cream on deep green" },
+          "link": { "type": "url", "target": "https://example.com/work/orchard" }
+        }
+      ]
+    },
+    "variants": { "tone": "inverse", "layout": "ticker" }
+  },
+  "mixed": {
+    "props": {
+      "heading": "",
+      "logos": [
+        {
+          "id": "kettle",
+          "name": "Kettle & Fold",
+          "logo": { "assetId": "@media:fs-kettle-mark", "alt": "The Kettle & Fold mark, an upright and two leaves forming a K, in brown on kraft" }
+        },
+        { "name": "", "logo": null },
+        { "name": "Open Print Studio", "link": { "type": "url", "target": "https://example.com/work" } },
+        {
+          "id": "lowtide",
+          "name": "Lowtide Cycles",
+          "logo": { "assetId": "@media:fs-lowtide-mark", "alt": "The Lowtide mark, half a spoked wheel over two waves, in orange on navy" }
+        },
+        { "name": "East Bank Paper and Packaging Cooperative" }
+      ],
+      "showNumbers": false,
+      "logoColour": "original"
+    },
+    "variants": { "tone": "muted" }
+  },
+  "ticker-rtl": {
+    "lang": "ar",
+    "props": {
+      "heading": "",
+      "logos": [
+        { "name": "فيرنهيل يوغا" },
+        { "name": "مقهى كوبرلاين" },
+        { "name": "مارلو وشركاه" },
+        { "name": "عيادة أولد ميل" },
+        { "name": "برايت هاربر" }
+      ],
+      "direction": "end",
+      "speed": "slow"
+    },
+    "variants": { "layout": "ticker" }
+  },
+  "cleared": { "props": { "heading": "", "logos": [ { "name": "", "logo": null, "link": { "type": "url", "target": "https://example.com/work" } } ] } }
 }
