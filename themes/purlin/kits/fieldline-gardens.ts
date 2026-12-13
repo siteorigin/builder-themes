@@ -117,35 +117,34 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'design-and-installation', title: 'Design and installation', route: '/design-and-installation/', description: 'Garden design, paving, walls, lawns and planting built to a plan, in Meadowvale and nearby.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Design and installation', heading: 'A garden planned, then built', image: sampleImage('fieldline-survey'), lead: 'We draw up what the garden will be, then build it ourselves, in a sensible order.' }, { variant: { layout: 'default' }, overrides: { image: { tablet: { objectPosition: '50% 34%' }, phone: { objectPosition: '50% 30%' } } } }),
-        FACTS(b, [
-          { label: 'How it starts', value: 'A site visit to measure and look at the soil and light' },
-          { label: 'The quote', value: 'Priced from the plan, area by area' },
-          { label: 'Order of work', value: 'Groundwork, then paving and walls, then planting' }
-        ]),
-        b.place('features.grid', {
-          eyebrow: 'What we build',
-          heading: 'Design and installation services',
-          lead: 'Each job is quoted after we have seen the garden.',
-          items: [
-            { icon: 'ruler', title: 'Garden design', description: 'A plan that fits the space, the soil and how you use the garden, with the planting named.', linkLabel: '', link: NO_LINK },
-            { icon: 'layers', title: 'Patios and paving', description: 'Stone and paving laid on a firm base, set to fall away from the house.', linkLabel: '', link: NO_LINK },
-            { icon: 'grid-3x3', title: 'Walls, steps and edging', description: 'Dry stone and block walls, steps and raised beds that hold their line.', linkLabel: '', link: NO_LINK },
-            { icon: 'flower-2', title: 'Planting and borders', description: 'Borders planted for the light they get, with the bed prepared first.', linkLabel: '', link: NO_LINK }
+        // The garden cut down through the ground: what each job is built on, named under it.
+        b.place('intro.page', {
+          eyebrow: '',
+          heading: 'A garden planned, then built',
+          lead: 'Most of the work is in the ground, where you never see it.',
+          image: sampleImage('fieldline-ground'),
+          choices: [
+            { label: 'Planting and borders', note: 'The bed dug and fed first, then planted for the light it gets.', link: NO_LINK },
+            { label: 'Walls and steps', note: 'Dry stone or block, on a footing wider than the wall.', link: NO_LINK },
+            { label: 'Patios and paving', note: 'Stone on sand, on crushed stone, set to fall away from the house.', link: NO_LINK },
+            { label: 'Lawns and drains', note: 'A drain where the ground lies wet, then the lawn.', link: NO_LINK }
           ]
-        }, { variant: { layout: 'two-columns' } }),
-        b.place('content.steps', {
-          eyebrow: 'Process',
-          heading: 'From plan to finished garden',
-          steps: [
-            { icon: 'map-pin', title: 'Site visit', description: 'We measure, look at the soil and light, and hear what you want.' },
-            { icon: 'ruler', title: 'Plan and quote', description: 'You get the plan and a written quote for the work.' },
-            { icon: 'shovel', title: 'Groundwork', description: 'Clearing, levels, drainage and bases go in before anything is laid.' },
-            { icon: 'sprout', title: 'Build and plant', description: 'Paving and walls first, then lawn and planting at the right time of year.' }
-          ]
-        }, { variant: { tone: 'muted' } }),
+        }, { variant: { layout: 'ground' } }),
+        b.place('content.media', {
+          eyebrow: '',
+          heading: 'It starts with a tape measure',
+          body: [
+            'We visit, measure, look at the soil and the light, and hear what you want. You get a drawn plan with the planting named, and a written quote for it, area by area.',
+            'Then we build it ourselves: levels, drains and bases, then paving and walls, then the lawn and planting at the right time of year.'
+          ],
+          points: [],
+          image: sampleImage('fieldline-survey'),
+          actionLabel: 'Request a site visit',
+          actionLink: pageLink('contact'),
+          linkLabel: ''
+        }, { variant: { layout: 'default' } }),
         b.place('media.gallery', {
-          eyebrow: 'Recent work',
+          eyebrow: '',
           heading: 'Built to a plan',
           images: [
             { image: sampleImage('fieldline-patio'), caption: 'Sandstone patio, Meadowvale', action: 'image' },

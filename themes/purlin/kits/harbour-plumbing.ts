@@ -20,6 +20,7 @@ type KitEntry = KitCollection['entries'][number];
 /** A link to one of this kit's own entries, by the entry's ID. */
 const entryLink = (id: string) => ({ type: 'entry', target: id }) as const;
 
+const NO_LINK = { type: 'none', target: '' } as const;
 const SERVICES = '@collection:services';
 const JOBS = '@collection:jobs';
 
@@ -154,7 +155,7 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
 
       kitPage({ key: 'services', title: 'Services', route: '/services/', description: 'The plumbing jobs {siteName} takes on, from blocked drains to bathroom pipework.' }, (b) => [
         b.place('intro.page', {
-          eyebrow: 'Plumbing services',
+          eyebrow: '',
           heading: 'Every pipe in the house', image: sampleImage('harbour-house'),
           lead: 'Repairs, replacements and new pipework, from the taps to the drains. Open a service to see what it covers.',
           actionLabel: `Call ${PHONE}`,
@@ -164,7 +165,7 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
         b.place(
           'content.steps',
           {
-            eyebrow: 'How a job runs',
+            eyebrow: '',
             heading: 'From first call to finished work',
             lead: '',
             steps: [
@@ -199,26 +200,31 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
       ),
 
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'How {siteName} works: the people who answer the phone and turn up.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'About us', heading: 'A local plumbing business', lead: 'We fix and fit plumbing for homes around Harbour Bay. When you call, you talk to us, and we are the ones who turn up.', image: sampleImage('harbour-team') }, { variant: { layout: 'media-start' } }),
+        // The back of the van with its doors open, the words on the doors.
+        b.place('intro.page', {
+          eyebrow: '',
+          heading: 'A local plumbing business',
+          lead: 'We fix and fit plumbing for homes around Harbour Bay. When you call, you talk to the people who turn up.',
+          image: sampleImage('harbour-van'),
+          choices: [
+            { label: 'We look first', note: 'We see the job before we quote it.', link: NO_LINK },
+            { label: 'We say it plainly', note: 'What is wrong, what can be done about it and what each way costs.', link: NO_LINK },
+            { label: 'We leave it tidy', note: 'We test the work and clean up before we go.', link: NO_LINK }
+          ]
+        }, { variant: { layout: 'van' } }),
         b.place(
           'content.media',
           {
-            eyebrow: 'How we work',
+            eyebrow: '',
             heading: 'You deal with the people who do the work',
-            body: ['We tell you what is wrong, what can be done about it and what each way costs. If we find something else on the way, we stop and tell you first.'],
-            points: [{ text: 'We look at the job before we quote it.' }, { text: 'We explain the work without the trade terms.' }, { text: 'We tidy up when we are done.' }],
+            body: ['You call, we come and look, and the same people do the job. If we find something else on the way, we stop and tell you before we touch it.'],
+            points: [],
             image: sampleImage('harbour-visit'),
             actionLabel: '',
             linkLabel: ''
           },
           { variant: { layout: 'media-end' } }
         ),
-        b.place('content.steps', { eyebrow: 'Our approach', heading: 'How a job runs', lead: '', steps: [
-          { icon: 'phone', title: 'Tell us the problem', description: 'Call or use the form.' },
-          { icon: 'clipboard-list', title: 'We look and quote', description: 'We see the job first.' },
-          { icon: 'wrench', title: 'We do the work', description: 'Tidy, and explained as we go.' },
-          { icon: 'circle-check', title: 'We check it', description: 'We test it and clean up.' }
-        ] }, { variant: { tone: 'muted', layout: 'split' } }),
         b.place('cta.banner', { eyebrow: '', heading: 'Have a job in mind?', lead: 'Tell us what needs doing and where.', primaryLabel: 'Request a quote', primaryLink: pageLink('contact') })
       ]),
 

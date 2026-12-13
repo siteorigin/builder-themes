@@ -39,7 +39,7 @@
 	const trail = getContext('siteorigin:breadcrumb');
 	const steps = $derived(showBreadcrumbs === true && Array.isArray(trail) && trail.length > 1 ? trail : []);
 	// These layouts run the photograph across the page; the others stand it beside the title from desktop up.
-	const sizes = $derived(['stacked', 'across', 'photo-first', 'plate', 'centered', 'signs', 'painted'].includes(variant_layout) ? '100vw' : variant_layout === 'whole' ? '(min-width: 1024px) 64vw, 100vw' : '(min-width: 1024px) 45vw, 100vw');
+	const sizes = $derived(['stacked', 'across', 'photo-first', 'plate', 'centered', 'signs', 'painted', 'ground'].includes(variant_layout) ? '100vw' : variant_layout === 'whole' ? '(min-width: 1024px) 64vw, 100vw' : '(min-width: 1024px) 45vw, 100vw');
 	const hasContent = $derived(steps.length > 0 || has(eyebrow) || has(heading) || has(lead) || has(actionLabel));
 	// The layouts that stand the words beside a picture, or beside the choices, share the width between two sides.
 	const split = $derived(
@@ -48,7 +48,7 @@
 			: has(image) && { default: 'end', framed: 'end', 'media-start': 'start', whole: 'whole' }[variant_layout]
 	);
 	// These two show the picture at its own shape.
-	const sizable = $derived(!['whole', 'across', 'signs', 'panels', 'painted'].includes(variant_layout));
+	const sizable = $derived(!['whole', 'across', 'signs', 'panels', 'painted', 'van', 'ground'].includes(variant_layout));
 	// The canvas also supplies a class for picking an unstyled part.
 	const styled = (classes) => typeof classes === 'string' && classes.split(/\s+/).some((c) => c && !c.startsWith('so-part--'));
 	// The breadcrumb's name and Home's, in the language of the page.
@@ -523,6 +523,99 @@
 		.intro__figure:where(.intro--layout-painted *)::after { background: linear-gradient(to right, color-mix(in srgb, var(--so-color-sign, var(--so-color-brand)) 88%, transparent) calc(0.8% * var(--intro-paint)), transparent calc(1.15% * var(--intro-paint))); }
 		.intro__figure:where(.intro--layout-painted *):where(:dir(rtl))::after { transform: scaleX(-1); }
 		.intro__choice-note:where(.intro--layout-painted *) { font-size: clamp(var(--so-text-h3-size), 3.6cqi, 1.25 * var(--so-text-h2-size)); }
+	}
+	/*
+	 * Van: the back of a works van with its doors open. The picture is the load space; the doors are drawn either side in
+	 * the sign's own colour, the title lettered on one and the points on the other. On a phone the words stand over and
+	 * under the load space, with the edges of the doors beside it.
+	 */
+	.intro { --intro-van: 40; --intro-ground: 100; }
+	.intro:where(.intro--layout-van) { --van-line: color-mix(in srgb, currentColor 26%, transparent); --van-seal: color-mix(in srgb, var(--so-color-inverse) 86%, black); overflow: clip; }
+	.intro__inner:where(.intro--layout-van *) { grid-template-columns: minmax(0, 1fr); }
+	.intro__content:where(.intro--layout-van *) { grid-area: auto; max-width: none; padding-block: var(--so-space-lg); }
+	.intro__figure:where(.intro--layout-van *) { grid-area: auto; margin-inline: calc(var(--so-space-lg) - var(--intro-edge)); aspect-ratio: 1 / 1; overflow: visible; background: var(--van-seal); border-inline: 0.5rem solid var(--van-seal); }
+	:where(.intro--layout-van .intro__figure) :global(:is(picture, img)) { object-position: 50% 62%; }
+	/* Two hinges to a door, across the gap it turns on. */
+	.intro__figure:where(.intro--layout-van *)::before {
+		--van-hinge: linear-gradient(color-mix(in srgb, white 70%, var(--so-color-inverse)), color-mix(in srgb, white 34%, var(--so-color-inverse)));
+		content: '';
+		position: absolute;
+		z-index: 1;
+		inset-block: 0;
+		inset-inline: -0.9rem;
+		background: var(--van-hinge) 0 14% / 0.8rem 2.25rem, var(--van-hinge) 0 86% / 0.8rem 2.25rem, var(--van-hinge) 100% 14% / 0.8rem 2.25rem, var(--van-hinge) 100% 86% / 0.8rem 2.25rem;
+		background-repeat: no-repeat;
+		pointer-events: none;
+	}
+	.intro__choices:where(.intro--layout-van *) { grid-area: auto; grid-template-columns: minmax(0, 1fr); gap: var(--so-space-md); margin: 0; padding-block: var(--so-space-lg); padding-inline: 0; border: 0; background: none; color: inherit; }
+	.intro__choices:where(.intro--layout-van *)::before { display: none; }
+	.intro__choice:where(.intro--layout-van *) { min-height: 0; margin: 0; padding: 0; border: 0; background: none; color: inherit; }
+	.intro__choice-copy:where(.intro--layout-van *) { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--so-space-2xs); margin: 0; padding: 0; }
+	.intro__choice-copy:where(.intro--layout-van *)::before { display: none; }
+	:where(.intro--layout-van .intro__choice) :global(.intro__choice-name) { grid-column: 1; font-size: calc(1.15 * var(--so-text-h3-size)); line-height: 1.1; }
+	.intro__choice-note:where(.intro--layout-van *) { grid-column: 1; font-size: var(--so-text-body-size); line-height: var(--so-text-body-line-height); color: inherit; }
+	@media (min-width: 768px) {
+		.intro__figure:where(.intro--layout-van *) { aspect-ratio: 4 / 3; }
+		.intro__choices:where(.intro--layout-van *) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
+	}
+	@media (min-width: 1024px) {
+		.intro__inner--pictured:where(.intro--layout-van *) { --van-open: min(1cqi * var(--intro-van), 0.9rem * var(--intro-van)); position: relative; grid-template: minmax(0, 1fr) / minmax(0, 1fr) var(--van-open) minmax(0, 1fr); column-gap: 0; min-height: min(51cqi, 46rem); }
+		/* Each door's pressed panel, drawn from the opening to the edge of the screen. */
+		.intro__inner--pictured:where(.intro--layout-van *)::before, .intro__inner--pictured:where(.intro--layout-van *)::after {
+			content: '';
+			position: absolute;
+			inset-block: var(--so-space-sm);
+			inset-inline: calc(var(--so-container-gutter) - var(--intro-edge) + var(--so-space-sm)) calc(50% + var(--van-open) / 2 + var(--so-space-sm));
+			border: 2px solid var(--van-line);
+			border-radius: var(--so-radius-lg);
+			pointer-events: none;
+		}
+		.intro__inner--pictured:where(.intro--layout-van *)::after { inset-inline: calc(50% + var(--van-open) / 2 + var(--so-space-sm)) calc(var(--so-container-gutter) - var(--intro-edge) + var(--so-space-sm)); }
+		.intro__content:where(.intro--layout-van .intro__inner--pictured *) { grid-area: 1 / 1; align-content: space-between; padding-block: calc(var(--so-space-sm) + var(--so-space-lg)); padding-inline: 0 calc(var(--so-space-sm) + var(--so-space-lg)); }
+		.intro__figure:where(.intro--layout-van *) { grid-area: 1 / 2; margin: 0; width: auto; height: 100%; aspect-ratio: auto; }
+		:where(.intro--layout-van .intro__figure) :global(:is(picture, img)) { object-position: 50% 50%; }
+		.intro__choices:where(.intro--layout-van .intro__inner--pictured *) { grid-area: 1 / 3; grid-template-columns: minmax(0, 1fr); align-content: space-between; gap: var(--so-space-lg); padding-block: calc(var(--so-space-sm) + var(--so-space-lg)); padding-inline: calc(var(--so-space-sm) + var(--so-space-lg)) 0; }
+		:where(.intro--layout-van .intro__inner--pictured .intro__choice) :global(.intro__choice-name) { font-size: clamp(var(--so-text-h3-size), 2.2cqi, 1.6 * var(--so-text-h3-size)); }
+		.intro__heading:where(.intro--layout-van .intro__inner--pictured *) { --van-title: clamp(1.75rem, ((min(100cqi, var(--so-container-content) + 2 * var(--so-container-gutter)) - var(--van-open)) / 2 - var(--so-container-gutter) - var(--so-space-sm) - var(--so-space-lg)) / 5.6, var(--so-text-display-size)); font-size: var(--van-title); line-height: 1; hyphens: auto; }
+	}
+	/*
+	 * Ground: a garden, or anything else that is built, cut down through the ground. The title stands in the sky over
+	 * it, and each choice is named under the part it belongs to, with a line up to that part from the width of a laptop.
+	 */
+	.intro:where(.intro--layout-ground) { --ground-deep: var(--so-color-inverse); --ground-sky: var(--so-color-sign, var(--so-color-brand)); overflow: clip; }
+	.intro__inner:where(.intro--layout-ground *) { grid-template-columns: minmax(0, 1fr); }
+	.intro__content:where(.intro--layout-ground *) { position: relative; z-index: 1; grid-area: auto; max-width: none; padding-block: var(--so-space-lg) 0; }
+	.intro__content:where(.intro--layout-ground .intro__inner:not(.intro__inner--pictured) *) { padding-block-end: var(--so-space-lg); }
+	.intro__choices:where(.intro--layout-ground .intro__inner:not(.intro__inner--pictured) *) { padding-block-start: var(--so-space-lg); }
+	.intro__figure:where(.intro--layout-ground *) { grid-area: auto; margin-inline: calc(-1 * var(--intro-edge)); aspect-ratio: 1 / 1; background: none; }
+	:where(.intro--layout-ground .intro__figure) :global(:is(picture, img)) { object-position: 42% 50%; }
+	.intro__figure:where(.intro--layout-ground *)::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 70%, var(--ground-deep) 93%); }
+	.intro__choices:where(.intro--layout-ground *) { position: relative; grid-area: auto; grid-template-columns: minmax(0, 1fr); gap: var(--so-space-md); padding-block: var(--so-space-md) var(--so-space-xl); border: 0; background: var(--ground-deep); color: var(--so-color-on-inverse); }
+	.intro__choices:where(.intro--layout-ground *)::before { display: none; }
+	.intro__choice:where(.intro--layout-ground *) { position: relative; min-height: 0; margin: 0; padding: 0; border: 0; background: none; color: inherit; }
+	.intro__choice-copy:where(.intro--layout-ground *) { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--so-space-2xs); margin: 0; padding: 0; }
+	.intro__choice-copy:where(.intro--layout-ground *)::before { display: none; }
+	:where(.intro--layout-ground .intro__choice) :global(.intro__choice-name) { grid-column: 1; font-size: calc(1.15 * var(--so-text-h3-size)); line-height: 1.15; }
+	.intro__choice-note:where(.intro--layout-ground *) { grid-column: 1; max-width: 30em; font-size: var(--so-text-body-size); line-height: var(--so-text-body-line-height); color: color-mix(in srgb, currentColor 84%, transparent); }
+	@media (min-width: 768px) {
+		.intro__figure:where(.intro--layout-ground *) { aspect-ratio: 3 / 2; }
+		.intro__choices:where(.intro--layout-ground *) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--so-space-lg); }
+	}
+	@media (min-width: 1024px) {
+		/* The picture is as wide as the screen up to a point, then stands in the middle of its own ground. */
+		.intro__inner--pictured:where(.intro--layout-ground *) { --ground-wide: min(1cqi * var(--intro-ground), 1.1rem * var(--intro-ground)); --ground-start: calc((100cqi - var(--ground-wide)) / 2); }
+		.intro__content:where(.intro--layout-ground .intro__inner--pictured *) { width: auto; margin-inline-start: max(0px, calc(var(--ground-start) + 0.295 * var(--ground-wide) - var(--intro-edge))); align-content: start; min-height: 0; padding-block: var(--so-space-lg) 0; }
+		.intro__figure:where(.intro--layout-ground *) { height: auto; aspect-ratio: auto; margin-block-start: calc(-0.1 * var(--ground-wide)); background: linear-gradient(to bottom, transparent 47.5%, var(--ground-deep) 47.5%); }
+		:where(.intro--layout-ground .intro__figure) :global(:is(picture, img, .so-img--placeholder)) { position: static; display: block; width: var(--ground-wide); height: auto; margin-inline: auto; aspect-ratio: 3 / 2; }
+		.intro__choices:where(.intro--layout-ground .intro__inner--pictured *) { margin-block-start: calc(-0.09 * var(--ground-wide)); padding-block: 0 var(--so-space-xl); background: none; }
+		.intro__choices:where(.intro--layout-ground .intro__inner--pictured *)::before { content: ''; display: block; position: absolute; z-index: -1; inset: calc(0.09 * var(--ground-wide)) 0 0; background: var(--ground-deep); }
+		.intro__choices:where(.intro--layout-ground .intro__inner--pictured *) { isolation: isolate; }
+	}
+	@media (min-width: 1024px) {
+		.intro__choices:where(.intro--layout-ground .intro__inner--pictured *):where(:has(> :nth-child(4):last-child)) { grid-template-columns: 27fr 21.5fr 29.5fr 22fr; column-gap: 0; padding-inline: calc(var(--ground-start) + 0.03 * var(--ground-wide)) calc(var(--ground-start) + 0.01 * var(--ground-wide)); }
+		.intro__choice:where(.intro--layout-ground .intro__inner--pictured *):where(:has(~ :last-child), :last-child) { align-items: start; padding-inline-end: var(--so-space-lg); }
+		.intro__choice:where(.intro--layout-ground .intro__inner--pictured .intro__choices:has(> :nth-child(4):last-child) > *)::before, .intro__choice:where(.intro--layout-ground .intro__inner--pictured .intro__choices:has(> :nth-child(4):last-child) > *)::after { content: ''; position: absolute; inset-inline-start: 0.4rem; inset-block-end: calc(100% + var(--so-space-sm)); width: 2px; height: calc(var(--ground-rise, 0.14) * var(--ground-wide)); background: var(--so-color-on-inverse); }
+		.intro__choice:where(.intro--layout-ground .intro__inner--pictured .intro__choices:has(> :nth-child(4):last-child) > *)::after { box-sizing: border-box; inset-inline-start: calc(0.4rem + 1px - 0.5rem); margin-block-end: calc(var(--ground-rise, 0.14) * var(--ground-wide) - 0.5rem); width: 1rem; height: 1rem; border: 3px solid var(--so-color-on-inverse); border-radius: 50%; background: var(--so-color-accent); }
 	}
 	@media (forced-colors: active) { .intro__choice:where(:is(.intro--layout-signs, .intro--layout-panels) *) { border: 1px solid CanvasText; } }
 	@media (forced-colors: active) { .intro__eyebrow::before, .intro__choice-copy::before { background: Highlight; } }

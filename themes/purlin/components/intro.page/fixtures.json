@@ -1652,5 +1652,458 @@
 		"variants": {
 			"layout": "painted"
 		}
+	},
+	"van": {
+		"props": {
+			"eyebrow": "",
+			"heading": "A local plumbing business",
+			"lead": "When you call, you talk to the people who turn up.",
+			"image": {
+				"assetId": "@media:harbour-van",
+				"alt": "The load space of a plumber’s van"
+			},
+			"choices": [
+				{
+					"id": "a",
+					"label": "We look first",
+					"note": "We see the job before we quote it.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "b",
+					"label": "We say it plainly",
+					"note": "What is wrong, what can be done and what each way costs.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c",
+					"label": "We leave it tidy",
+					"note": "Tested, and cleaned up before we go.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "van"
+		}
+	},
+	"van-long": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Plumbing and heating repairs for Harbourside and the surrounding villages",
+			"lead": "We fix and fit plumbing for homes around the bay. When you call, you talk to us, and we are the ones who turn up.",
+			"image": {
+				"assetId": "@media:harbour-van",
+				"alt": "The load space of a plumber’s van"
+			},
+			"choices": [
+				{
+					"id": "a",
+					"label": "We look first",
+					"note": "We see the job before we quote it.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "b",
+					"label": "We say it plainly",
+					"note": "What is wrong, what can be done and what each way costs.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c",
+					"label": "We leave it tidy",
+					"note": "Tested, and cleaned up before we go.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "van"
+		}
+	},
+	"van-plain": {
+		"props": {
+			"eyebrow": "",
+			"heading": "A local plumbing business",
+			"lead": "When you call, you talk to the people who turn up.",
+			"image": null,
+			"choices": []
+		},
+		"variants": {
+			"layout": "van"
+		}
+	},
+	"van-narrow": {
+		"props": {
+			"eyebrow": "",
+			"heading": "A local plumbing business",
+			"lead": "When you call, you talk to the people who turn up.",
+			"image": {
+				"assetId": "@media:harbour-van",
+				"alt": "The load space of a plumber’s van"
+			},
+			"choices": [
+				{
+					"id": "a",
+					"label": "We look first",
+					"note": "We see the job before we quote it.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "b",
+					"label": "We say it plainly",
+					"note": "What is wrong, what can be done and what each way costs.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c",
+					"label": "We leave it tidy",
+					"note": "Tested, and cleaned up before we go.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "van"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"var:vanWidth": 36
+				}
+			}
+		}
+	},
+	"van-wide": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Plumbing and heating repairs for Harbourside and the surrounding villages",
+			"lead": "We fix and fit plumbing for homes around the bay. When you call, you talk to us, and we are the ones who turn up.",
+			"image": {
+				"assetId": "@media:harbour-van",
+				"alt": "The load space of a plumber’s van"
+			},
+			"choices": [
+				{
+					"id": "a",
+					"label": "We look first",
+					"note": "We see the job before we quote it.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "b",
+					"label": "We say it plainly",
+					"note": "What is wrong, what can be done and what each way costs.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c",
+					"label": "We leave it tidy",
+					"note": "Tested, and cleaned up before we go.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "van"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"var:vanWidth": 48
+				}
+			}
+		}
+	},
+	"ground": {
+		"props": {
+			"eyebrow": "",
+			"heading": "A garden planned, then built",
+			"lead": "Most of the work is in the ground, where you never see it.",
+			"image": {
+				"assetId": "@media:fieldline-ground",
+				"alt": "A garden cut down through the ground"
+			},
+			"choices": [
+				{
+					"id": "a",
+					"label": "Planting",
+					"note": "The bed is dug and fed first, then planted for the light it gets.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "b",
+					"label": "Walls and steps",
+					"note": "Built up from a footing wider than the wall.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c",
+					"label": "Patios and paving",
+					"note": "Stone on sand, on crushed stone, set to fall away from the house.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "d",
+					"label": "Lawns and drains",
+					"note": "A drain where the ground lies wet.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "ground"
+		}
+	},
+	"ground-long": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Garden design, paving, walls and planting for Meadowvale and nearby",
+			"lead": "We draw up what the garden will be, then build it ourselves, in a sensible order, from the groundwork up to the last plant.",
+			"image": {
+				"assetId": "@media:fieldline-ground",
+				"alt": "A garden cut down through the ground"
+			},
+			"choices": [
+				{
+					"id": "a",
+					"label": "Planting",
+					"note": "The bed is dug and fed first, then planted for the light it gets.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "b",
+					"label": "Walls and steps",
+					"note": "Built up from a footing wider than the wall.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c",
+					"label": "Patios and paving",
+					"note": "Stone on sand, on crushed stone, set to fall away from the house.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "d",
+					"label": "Lawns and drains",
+					"note": "A drain where the ground lies wet.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "ground"
+		}
+	},
+	"ground-three": {
+		"props": {
+			"eyebrow": "",
+			"heading": "A garden planned, then built",
+			"lead": "Most of the work is in the ground, where you never see it.",
+			"image": {
+				"assetId": "@media:fieldline-ground",
+				"alt": "A garden cut down through the ground"
+			},
+			"choices": [
+				{
+					"id": "a",
+					"label": "Planting",
+					"note": "The bed is dug and fed first, then planted for the light it gets.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "b",
+					"label": "Walls and steps",
+					"note": "Built up from a footing wider than the wall.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c",
+					"label": "Patios and paving",
+					"note": "Stone on sand, on crushed stone, set to fall away from the house.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "ground"
+		}
+	},
+	"ground-plain": {
+		"props": {
+			"eyebrow": "",
+			"heading": "A garden planned, then built",
+			"lead": "Most of the work is in the ground, where you never see it.",
+			"image": null,
+			"choices": [
+				{
+					"id": "a",
+					"label": "Planting",
+					"note": "The bed is dug and fed first, then planted for the light it gets.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "b",
+					"label": "Walls and steps",
+					"note": "Built up from a footing wider than the wall.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c",
+					"label": "Patios and paving",
+					"note": "Stone on sand, on crushed stone, set to fall away from the house.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "d",
+					"label": "Lawns and drains",
+					"note": "A drain where the ground lies wet.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "ground"
+		}
+	},
+	"ground-small": {
+		"props": {
+			"eyebrow": "",
+			"heading": "A garden planned, then built",
+			"lead": "Most of the work is in the ground, where you never see it.",
+			"image": {
+				"assetId": "@media:fieldline-ground",
+				"alt": "A garden cut down through the ground"
+			},
+			"choices": [
+				{
+					"id": "a",
+					"label": "Planting",
+					"note": "The bed is dug and fed first, then planted for the light it gets.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "b",
+					"label": "Walls and steps",
+					"note": "Built up from a footing wider than the wall.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c",
+					"label": "Patios and paving",
+					"note": "Stone on sand, on crushed stone, set to fall away from the house.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "d",
+					"label": "Lawns and drains",
+					"note": "A drain where the ground lies wet.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "ground"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"var:groundWidth": 80
+				}
+			}
+		}
 	}
 }

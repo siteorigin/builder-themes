@@ -238,7 +238,29 @@
 				"paddingBlock",
 				"background",
 				"minHeight"
-			]
+			],
+			"variables": {
+				"vanWidth": {
+					"css": "--intro-van",
+					"kind": "number",
+					"label": "Van opening",
+					"description": "How much of the width the open back of the van takes, in percent, from the width of a laptop. The doors take the rest. Only the layout on a van’s doors has it.",
+					"min": 36,
+					"max": 48,
+					"step": 2,
+					"default": 40
+				},
+				"groundWidth": {
+					"css": "--intro-ground",
+					"kind": "number",
+					"label": "Picture size",
+					"description": "How wide the cut-through picture stands, in percent of the screen, from the width of a laptop. Only the layout cut through the ground has it.",
+					"min": 80,
+					"max": 100,
+					"step": 5,
+					"default": 100
+				}
+			}
 		},
 		"container": {
 			"nodeId": "container",
@@ -661,6 +683,12 @@
 				},
 				"painted": {
 					"label": "Painted on the picture"
+				},
+				"van": {
+					"label": "On the doors of a van"
+				},
+				"ground": {
+					"label": "Cut through the ground"
 				}
 			}
 		},
