@@ -1,9 +1,7 @@
 <script>
 	/**
-	 * Pricing with a billing switch, as service rows: the same hairline rows as Pricing, each with a monthly and an annual
-	 * price on its end edge, and a square-cornered segmented switch above them that shows one period's prices at a time.
-	 * The prices not chosen stay in the page; without scripts every price shows with its own note and the switch is left
-	 * out, and a printed page shows the period chosen. The recommended plan carries a small square mark, not a lift.
+	 * Prices on the end of each ruled service row. The two periods can be read together or
+	 * compared with a switch. Keep both labelled prices available on paper and without scripts.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
@@ -13,12 +11,16 @@
 		eyebrow = '',
 		heading = 'Retainers for regular work',
 		headingLevel = 'h2',
-		lead = 'For shops, studios and restaurants that need new pictures through the year. Pay monthly, or once for the year and save a tenth.',
+		lead = 'Regular photography for shops, studios and restaurants. Compare the fee for one month with the cost of booking a year in advance.',
 		monthlyLabel = 'Monthly',
 		annualLabel = 'Annual',
 		switchLabel = 'Billing period',
-		plans = [],
+		plans,
+		note = '',
+		so_editing,
 		variant_tone = 'default',
+		variant_layout = 'switch',
+		initialPeriod = 'monthly',
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -28,9 +30,13 @@
 		class: className = ''
 	} = $props();
 
-	/** The billing period whose prices show: 'monthly' or 'annual'. */
-	let billing = $state('monthly');
-
+	let selected = $state(null);
+	const billing = $derived(selected ?? initialPeriod);
+	const monthly = (plan) => has(plan.monthlyPrice) || has(plan.monthlyNote);
+	const annual = (plan) => has(plan.annualPrice) || has(plan.annualNote);
+	const shown = (plan) => so_editing || has(plan.name) || has(plan.description) || monthly(plan) || annual(plan) || has(plan.features) || (has(plan.actionLabel) && has(plan.actionLink));
+	const hasPlans = $derived(plans?.some(shown));
+	const canSwitch = $derived(variant_layout === 'switch' && plans?.some(monthly) && plans.some(annual));
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	/** Each plan's name sits one level below the section's heading (Heading 6 at most), so the page's outline skips none. */
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
@@ -45,60 +51,77 @@
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
-{#snippet price(period, amount, note)}
-	{#if has(amount) || has(note)}
-		<p class={['billing__price-row', billing !== period && 'so-choice-off']}>
-			{#if has(amount)}<span class="billing__price">{amount}</span>{/if}
-			{#if has(note)}<span class="billing__price-note">{note}</span>{/if}
-		</p>
-	{/if}
-{/snippet}
-
-<section class={['billing', 'so-section', `billing--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['billing', 'so-section', !(so_editing || hasIntro || hasPlans || has(note)) && 'billing--empty', canSwitch && 'billing--switch', `billing--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['billing__inner', so_o?.container]}>
-		<div class="billing__top">
-			{#if hasIntro}
-				<div class={['billing__intro', so_o?.intro]}>
-					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="billing__eyebrow">{eyebrow}</p>{/if}
-					{#if has(heading)}
-						<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['billing__heading', so_o?.heading]}>{heading}</svelte:element>
-					{/if}
-					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['billing__lead', so_o?.lead]}>{lead}</p>{/if}
-				</div>
-			{/if}
-			<div
-				class={['billing__switch', 'so-choice-group', so_o?.switch]}
-				role="group"
-				aria-label={has(switchLabel) ? switchLabel : 'Billing period'}
-			>
-				{#each periods as period (period.id)}
-					<SoLink
-						link={null}
-						appearance="secondary"
-						class={['billing__option', so_o?.option]}
-						so_control
-						onclick={() => (billing = period.id)}
-						aria-pressed={billing === period.id}>{period.label}</SoLink
+		{#if hasIntro || canSwitch}
+			<div class="billing__top">
+				{#if hasIntro}
+					<div class={['billing__intro', so_o?.intro]}>
+						{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['billing__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+						{#if has(heading)}
+							<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['billing__heading', so_o?.heading]}>{heading}</svelte:element>
+						{/if}
+						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['billing__lead', so_o?.lead]}>{lead}</p>{/if}
+					</div>
+				{/if}
+				{#if canSwitch}
+					<div
+						class={['billing__switch', 'so-choice-group', so_o?.switch]}
+						role="group"
+						aria-label={has(switchLabel) ? switchLabel : 'Billing period'}
 					>
-				{/each}
+						{#each periods as period (period.id)}
+							<SoLink
+								link={null}
+								appearance="secondary"
+								class={['billing__option', so_o?.option]}
+								so_control
+								onclick={() => (selected = period.id)}
+								aria-pressed={billing === period.id}>{period.label}</SoLink
+							>
+						{/each}
+					</div>
+				{/if}
 			</div>
-		</div>
+		{/if}
 		{#if has(plans)}
-			<ul class={['billing__grid', so_o?.grid]}>
+			<ul role="list" class={['billing__grid', so_o?.grid]}>
 				{#each plans as plan (plan.id)}
 					{@const featured = has(plan.badge)}
-					<li class={['billing__plan', featured && 'billing__plan--featured', so_o?.plan, so_oi?.[plan.id]?.plan]}>
+					<li class={['billing__plan', !shown(plan) && 'billing__plan--empty', featured && 'billing__plan--featured', so_o?.plan, so_oi?.[plan.id]?.plan]}>
 						<div class="billing__plan-head">
 							<div class="billing__title-row">
-								<svelte:element this={itemHeading} data-so-text={so_text?.('plans.name', plan.id)} class="billing__name">{plan.name}</svelte:element>
-								{#if featured}<span data-so-text={so_text?.('plans.badge', plan.id)} class="billing__badge">{plan.badge}</span>{/if}
+								{#if has(plan.name)}<svelte:element this={itemHeading} data-so-text={so_text?.('plans.name', plan.id)} class={['billing__name', so_o?.name, so_oi?.[plan.id]?.name]}>{plan.name}</svelte:element>{/if}
+								{#if featured}<span data-so-text={so_text?.('plans.badge', plan.id)} class={['billing__badge', so_o?.badge, so_oi?.[plan.id]?.badge]}>{plan.badge}</span>{/if}
 							</div>
 							{#if has(plan.description)}<p data-so-text={so_text?.('plans.description', plan.id)} class={['billing__description', so_o?.description, so_oi?.[plan.id]?.description]}>{@render prose(plan.description)}</p>{/if}
 						</div>
-						<div class="billing__prices">
-							{@render price('monthly', plan.monthlyPrice, plan.monthlyNote)}
-							{@render price('annual', plan.annualPrice, plan.annualNote)}
-						</div>
+						{#if monthly(plan) || annual(plan)}
+							<div class="billing__prices">
+								{#if monthly(plan)}
+									<p class={['billing__price-row', canSwitch && billing !== 'monthly' && 'so-state-off']}>
+										<span class="billing__period">{periods[0].label}</span>
+										{#if has(plan.monthlyPrice)}
+											<span data-so-text={so_text?.('plans.monthlyPrice', plan.id)} class={['billing__price', so_o?.price, so_oi?.[plan.id]?.price]}>{plan.monthlyPrice}</span>
+										{/if}
+										{#if has(plan.monthlyNote)}
+											<span data-so-text={so_text?.('plans.monthlyNote', plan.id)} class={['billing__price-note', so_o?.priceNote, so_oi?.[plan.id]?.priceNote]}>{plan.monthlyNote}</span>
+										{/if}
+									</p>
+								{/if}
+								{#if annual(plan)}
+									<p class={['billing__price-row', canSwitch && billing !== 'annual' && 'so-state-off']}>
+										<span class="billing__period">{periods[1].label}</span>
+										{#if has(plan.annualPrice)}
+											<span data-so-text={so_text?.('plans.annualPrice', plan.id)} class={['billing__price', so_o?.price, so_oi?.[plan.id]?.price]}>{plan.annualPrice}</span>
+										{/if}
+										{#if has(plan.annualNote)}
+											<span data-so-text={so_text?.('plans.annualNote', plan.id)} class={['billing__price-note', so_o?.priceNote, so_oi?.[plan.id]?.priceNote]}>{plan.annualNote}</span>
+										{/if}
+									</p>
+								{/if}
+							</div>
+						{/if}
 						{#if has(plan.features)}<SoRichText data-so-text={so_text?.('plans.features', plan.id)} value={plan.features} class={['billing__features', so_o?.features]} />{/if}
 						{#if has(plan.actionLabel)}
 							<div class="billing__actions">
@@ -111,6 +134,7 @@
 				{/each}
 			</ul>
 		{/if}
+		{#if has(note)}<p data-so-text={so_text?.('note')} class={['billing__note', so_o?.note]}>{note}</p>{/if}
 	</div>
 </section>
 
@@ -137,6 +161,7 @@
 	}
 
 	.billing__inner {
+		container: rates / inline-size;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-lg);
@@ -188,30 +213,56 @@
 		color: var(--billing-muted);
 	}
 
-	/* One track around both options, square-cornered; the theme's choice group fills the one chosen. */
 	.billing__switch {
-		display: flex;
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		max-width: 100%;
 		border: 1px solid color-mix(in srgb, currentColor 60%, transparent);
 		border-radius: var(--so-radius-sm);
 	}
 	:where(.billing__switch) :global(.billing__option) {
-		min-width: 6.5rem;
+		min-width: min(6.5rem, 100%);
+		max-width: 100%;
+		min-height: 44px;
 		border-radius: 0;
 	}
-	/* Without scripts the switch would do nothing (every price shows, with its own note), and a printed page shows the
-	   period chosen, which its note names: either way the switch is left out. */
+	/* A missing rate never borrows the amount from the other period. With no alternative
+	   in the whole list, omit the switch and show the one available period by name. */
 	:where(:global(:root:not(.so-js))) .billing__switch {
 		display: none;
+	}
+	@media not print {
+		:where(:global(.so-js) .billing--switch) .billing__period {
+			display: none;
+		}
+		:where(:global(.so-js)) .billing__prices:where(:not(:has(.billing__price-row:not(.so-state-off)))) {
+			display: none;
+		}
 	}
 	@media print {
 		.billing__switch {
 			display: none;
 		}
+		.billing__plan {
+			break-inside: avoid;
+		}
+	}
+	@container rates (width < 17rem) {
+		.billing__switch {
+			grid-template-columns: minmax(0, 1fr);
+			width: 100%;
+		}
 	}
 
 	.billing__grid {
+		border-block-end: 1px solid var(--billing-rule);
+		list-style: none;
+		padding: 0;
+		margin: 0;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
+	}
+	.billing__grid:where(.billing__top + *) {
 		margin-block-start: var(--so-space-lg);
 	}
 
@@ -223,9 +274,6 @@
 		row-gap: var(--so-space-md);
 		padding-block: var(--so-space-lg);
 		border-block-start: 1px solid var(--billing-rule);
-	}
-	.billing__plan:where(:last-child) {
-		border-block-end: 1px solid var(--billing-rule);
 	}
 
 	.billing__plan-head {
@@ -280,6 +328,8 @@
 
 	/* The amount in the heading's weight on a shared baseline, the words around it ("From", "per session") small. */
 	.billing__prices {
+		display: grid;
+		row-gap: var(--so-space-md);
 		min-width: 0;
 	}
 	.billing__price-row {
@@ -298,7 +348,9 @@
 		letter-spacing: var(--so-text-h3-tracking);
 		font-variant-numeric: tabular-nums;
 	}
-	.billing__prefix,
+	.billing__period {
+		flex-basis: 100%;
+	}
 	.billing__period,
 	.billing__price-note {
 		min-width: 0;
@@ -328,10 +380,13 @@
 	}
 	/* The text action is a line of words: padded to a fingertip's height, and optically level with the list's text. */
 	:where(.billing__actions) :global(.billing__action) {
-		padding-block: calc((2.75rem - 1lh) / 2);
+		min-width: min(44px, 100%);
+		max-width: 100%;
+		min-height: 44px;
+		padding-block: max(0px, (2.75rem - 1lh) / 2);
 	}
 
-	@media (min-width: 768px) {
+	@container rates (width >= 40rem) {
 		.billing__intro {
 			grid-template-columns: repeat(12, minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
@@ -375,7 +430,7 @@
 	}
 
 	/* From desktop the row is the site's twelve columns: what it is, what it includes, then the price and action. */
-	@media (min-width: 1024px) {
+	@container rates (width >= 56rem) {
 		.billing__plan {
 			grid-template-columns: repeat(12, minmax(0, 1fr));
 		}
@@ -392,6 +447,29 @@
 		}
 		.billing__actions {
 			grid-column: 10 / -1;
+		}
+	}
+
+	.billing--empty,
+	.billing__plan--empty,
+	.billing__grid:where(:not(:has(> .billing__plan:not(.billing__plan--empty)))),
+	.billing__actions:where(:not(:has(:global(.billing__action)))),
+	.billing__title-row:where(:not(:has(.billing__name, .billing__badge))),
+	.billing__plan-head:where(:not(:has(.billing__name, .billing__badge, .billing__description))) {
+		display: none;
+	}
+	.billing__note {
+		max-width: 52em;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		color: var(--billing-muted);
+	}
+	@container rates (width >= 40rem) {
+		:where(.billing__intro:not(:has(.billing__heading, .billing__eyebrow))) .billing__lead {
+			grid-column: 1 / -1;
 		}
 	}
 </style>
