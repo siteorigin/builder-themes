@@ -72,7 +72,7 @@
 				</div>
 			{/if}
 			{#if has(days) || actionShown}
-				<div class={['schedule__body', so_o?.days]}>
+				<div class={['schedule__body', days.length % 3 === 0 && 'schedule__body--thirds', so_o?.days]}>
 					{#each days as day (day.id)}
 						<div class={['schedule__day', !has(day.label) && 'schedule__day--bare', so_o?.dayGroup]}>
 							{#if has(day.label)}
@@ -137,6 +137,7 @@
 		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
+		container: schedule / inline-size;
 	}
 	.schedule__intro {
 		display: flex;
@@ -321,14 +322,41 @@
 
 	.schedule__body:where(.schedule--layout-columns *) {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+		grid-template-columns: minmax(0, 1fr);
+		column-gap: var(--so-grid-gutter, var(--so-space-lg));
 	}
-	.schedule__day:where(.schedule--layout-columns *):where(:only-of-type),
+	.schedule__day:where(.schedule--layout-columns *):where(:last-of-type:nth-of-type(odd)),
 	:where(.schedule--layout-columns) :global(.schedule__action) {
 		grid-column: 1 / -1;
 	}
 	:where(.schedule--layout-columns) :global(.schedule__action) {
 		justify-self: start;
+	}
+	@container schedule (min-width: 46rem) {
+		.schedule__body:where(.schedule--layout-columns *) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.schedule__intro:where(.schedule--layout-columns *):where(:has(.schedule__heading + .schedule__lead)) {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.schedule__eyebrow:where(.schedule--layout-columns *) {
+			grid-column: 1 / -1;
+		}
+		.schedule__lead:where(.schedule--layout-columns *):where(.schedule__heading + *) {
+			align-self: end;
+			margin-block-start: 0;
+		}
+	}
+	/* A Friday to Sunday programme fits in one row. Keep a weekend
+	   of two days in equal halves even when a button spans the foot. */
+	@container schedule (min-width: 65rem) {
+		.schedule__body--thirds:where(.schedule--layout-columns *) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		.schedule__day:where(.schedule--layout-columns .schedule__body--thirds *) {
+			grid-column: auto;
+		}
 	}
 	.schedule__body:where(.schedule--layout-agenda *) {
 		gap: var(--so-space-lg);
