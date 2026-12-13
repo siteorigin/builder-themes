@@ -1423,7 +1423,7 @@
 		min-block-size: 4rem;
 		border-block-end: 3px solid var(--form-mark);
 		font-family: var(--so-text-display-family);
-		font-size: min(var(--so-text-h1-size), max(1rem, 10cqi));
+		font-size: min(var(--so-text-h1-size), max(var(--so-text-body-size), 10cqi));
 		line-height: 1.2;
 		font-weight: var(--so-text-display-weight);
 		color: var(--form-mark);
@@ -1534,7 +1534,7 @@
 		min-block-size: 60px;
 		border-block-end: 4px double var(--form-label);
 		color: var(--form-label);
-		font-size: min(var(--so-text-h2-size), max(1rem, 9cqi));
+		font-size: min(var(--so-text-h2-size), max(var(--so-text-body-size), 9cqi));
 		line-height: 1.2;
 		background-size: 0.5rem 0.5rem;
 	}

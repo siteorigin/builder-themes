@@ -247,6 +247,7 @@
 
 	/* The table: an ink rule over the column heads (or the first row), dotted hairlines between rows, ink at the foot. */
 	.compare__table {
+		--compare-name: 100;
 		border-block-start: 1px solid currentColor;
 		border-block-end: 1px solid currentColor;
 	}
@@ -370,7 +371,6 @@
 	/* Wide: one grid for the heads and every row, so each fact sits in a column of its own. */
 	@container (min-width: 46rem) {
 		:where(.compare__table) {
-			--compare-name: 100;
 			/* A modest adjustment to the share of the row left after the gaps. */
 			--name-adjust: calc((var(--compare-name) - 100) * 0.2%);
 			--compare-template: minmax(0, calc((100% - 3 * var(--so-space-lg)) / 3 + var(--name-adjust))) repeat(3, minmax(0, 1fr));
