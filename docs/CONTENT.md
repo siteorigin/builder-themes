@@ -3,7 +3,9 @@
 A theme is more than its components. Beside them it ships **content**: page layouts, patterns, site kits, style
 variations, collection layouts and the sample pictures they show. The Builder offers all of it in the editor:
 Add page offers the layouts, Insert the patterns, New project the kits, Site styles the variations, and a new blog
-starts on the entry layout. This file covers how to write it. `docs/SVELTE.md` covers the components themselves.
+starts on the entry layout. Begin with [the journey](CREATION.md#make-one-journey-work-first) and
+[theme-page](../.agents/skills/theme-page/SKILL.md). See [SVELTE](SVELTE.md) for reusable components
+and [IMAGES](IMAGES.md) for producing the artwork.
 
 Foundation's content is the worked example: `themes/foundation/{layouts,patterns,kits,variations,collections,media}/`,
 gathered in `themes/foundation/content.ts` and spread into its `createPack` meta in `pack.ts`.
@@ -27,13 +29,12 @@ faq, portfolio, team, landing, legal, blog, other); a pattern's `category` is on
 
 ### Descriptions and tags for the theme finder
 
-The Welcome screen's AI design finder searches themes and site kits by substring across **theme name, theme
-description, theme tags, kit name, kit description, kit tags, `siteTypes`, page titles, font names, and style variation
-names and descriptions**. Write these fields as factual, discriminating copy—not generic marketing:
+Help a person find the right starting point. Try the terms a prospective owner would use against the
+name, description, tags, site types and page titles, then check that the fonts and looks match the promise.
 
 - **Theme `description` (`pack.ts`)**: 1–2 sentences naming the visual character, typography/surface feel, and the
   kinds of sites it fits best. Avoid empty filler like *"modern, clean, responsive, versatile, great for any website"*.
-- **Theme `tags` (`pack.ts`, once Builder's `tags` field lands)**: 4–8 lowercase aesthetic and structural tags that
+- **Theme `tags`** in `pack.ts` can include 4–8 lowercase aesthetic and structural tags that
   describe the whole theme (e.g. `editorial`, `serif`, `minimal`, `warm`, `storefront`, `dark`, `high-contrast`,
   `directory`, `magazine`).
 - **Site kit `description` (`kits/*.ts`)**: 1–2 sentences stating who the kit is for, what pages/sections it leads
@@ -44,6 +45,11 @@ names and descriptions**. Write these fields as factual, discriminating copy—n
 - **Style variation `description` (`variations/*.ts`)**: Always write a concrete 1-sentence description naming the
   background polarity (`light` or `dark`), palette mood (e.g. warm cream, cool slate, monochrome, burnt-orange), and
   any font change (e.g. serif vs. sans-serif headings). The design finder reads and searches this directly.
+
+Choose at least one `siteTypes` value for every published kit from `SITE_TYPES` in the pinned Builder's
+`src/catalogue/content.ts`. These are shared filters across themes. The free-text tags describe
+particular trades or features. A site's menu of dishes and a site's navigation menu have different
+search audiences. Verify the actual [business fit](RATING.md#business-reach) before adding a claim.
 
 The theme's `defaults` name the kit New project selects first (`siteKit`) and the layout a new blog's entries start
 on (`entryLayout`). `switchFamily` names the family of themes a project can switch between in place; themes outside
@@ -74,8 +80,11 @@ pageLayout({ id: 'services', name: 'Services', description: '…', category: 'se
   `themes/foundation/defaults.ts` restates a component's own items with only some of their fields changed.
 - **Slots** take the node IDs of other placements:
   `b.place('layout.split', {}, { slots: { primary: [facts], secondary: [callout] } })`.
-- Elements (`b.el`, `b.text`, `b.image`, `b.link`, `b.rich`) are for collection layouts, which bind to the entry
-  (`{ $entry: 'title' }`). Pages and patterns are made of components.
+- Elements (`b.el`, `b.text`, `b.image`, `b.link`, `b.rich`) can also make an editable one-off composition.
+  [Bramwell's Consultant](../themes/bramwell/kits/consultant.ts) names the wall, live heading and action
+  separately. Give each element a meaningful name and unique ID within its tree. Check its reading order,
+  breakpoint styles and behaviour with no image. For repeated content with inspector choices use a component.
+  In a collection layout bind elements to data such as `{ $entry: 'title' }`.
 - The shell components (`shell.header`, `shell.footer`) are placed only in a kit's `header` and `footer`.
 
 ## Placeholders
@@ -103,11 +112,23 @@ ID or its own sections), its site description, the shared header and footer, and
 and a style variation.
 
 ```ts
+// A minimal illustration using Foundation's contracts. Its full Studio kit has its own page trees.
 siteKit(
-  { id: 'studio', name: 'Studio', description: '…', tags: [...], sampleSiteName: 'Hollis & Wren',
-    siteDescription: '{siteName} is a design studio.',
-    pages: [kitPage({ key: 'home', title: 'Home', route: '/', layout: 'home-studio' }), ...] },
-  { header: (b) => [b.place('shell.header', { siteName: '{siteName}' })], footer: (b) => [...] }
+  {
+    id: 'workshop', name: 'Workshop', siteTypes: ['business'], tags: ['studio', 'print'],
+    description: 'An introduction to a print workshop with a page for enquiries.',
+    sampleSiteName: 'Pressroom', siteDescription: 'Discover the print workshop at {siteName}.',
+    pages: [
+      kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
+        b.place('intro.page', { eyebrow: '', heading: 'Print in two colours', lead: 'An evening at {siteName}.' })
+      ]),
+      kitPage({ key: 'contact', title: 'Contact', route: '/contact/', layout: 'contact' })
+    ]
+  },
+  {
+    header: (b) => [b.place('shell.header', { siteName: '{siteName}' })],
+    footer: (b) => [b.place('shell.footer', { siteName: '{siteName}' })]
+  }
 );
 ```
 
@@ -115,8 +136,12 @@ siteKit(
   captures and this repository's own captures. Every kit has one of its own, no two the same across the themes
   (`tests/sample-names.test.ts`), matching any name its copy and email addresses already use. It never reaches a site made
   from the kit, which takes the name its author types.
-- The header's and footer's `links` are left out: the Builder fills them with the kit's pages, then the collections
-  marked `inMenu`, in order.
+- Omit `links` on a shell placement to get automatic navigation. The Builder takes pages in order unless
+  `inMenu: false`, then collections with `inMenu: true`, up to that list's maximum. An explicit `links`
+  property, even an empty list, takes precedence. [Conference](../themes/pavilion/kits/conference.ts)
+  puts Programme and Speakers first and gives Registration its own action. Header and footer can differ.
+  Check labels, current-page state, mobile disclosure, footer columns and pages outside the menu. A
+  page can also set `showHeader` and `showFooter` independently.
 - Routes must be valid site routes (`/`, `/about/`); the first page with route `/` is Home.
 - A collection's `settings` and `entries` are read through the `collection.create` and `entry.create` operations:
   unknown fields are dropped and an invalid one fails, naming the field. New entries are drafts: set `draft: false`
@@ -127,6 +152,35 @@ siteKit(
 
 Foundation's Business kit is its default (`siteKit` in its `content.ts`). Change its copy only on purpose.
 
+## When a list must follow an edit
+
+A TypeScript helper can populate several pages at creation. Once the owner is editing a project, those
+copies can drift. Use a collection and a connected list for facts that must stay together. A deliberate
+editorial selection can stay static if the owner knows where to maintain it.
+
+Trace [Pavilion's conference](../themes/pavilion/kits/conference.ts) from `connectSessions` to
+[the list helper](../themes/pavilion/connections.ts) and [the entry and archive layouts](../themes/pavilion/collections/conference.ts).
+
+1. Speakers are declared before sessions. A session refers to speaker **entry IDs**. Two people can
+   have the same name. Names are labels, not keys.
+2. `connectLists` puts a `listSources` mapping on the component instance. The authored example rows
+   help previews. On the site, `items` queries `sessions` sorted by `field.start` ascending, with a limit
+   of 24. Decide which page will offer the rest before setting a limit.
+3. Both `day` and `time` map to `field.start`. A single edit can move a talk between days and change
+   its position. `title` comes from the entry, `link` from `entryLink`, `people` from `field.speakers`
+   and `place` from `field.room`. Preserve these associations when the list becomes a stack.
+4. A first visit through a category, a speaker's page or a session should explain the same programme.
+   Change the time across midnight, move a speaker, withdraw an entry and try an empty day. Inspect
+   the list, archive ordering, empty message and entry links after saving. Check any fixed date in
+   the hero separately. It does not follow the query. See [the conflicting times after one edit](research/places.md#move-the-keynote-once).
+5. Test generated routes. Conference declares four pages, but its [built site has 18](research/README.md#what-the-captures-showed).
+   A screenshot of every `kitPage` would miss every speaker, session, index and category.
+
+For shops, keep product records, accessories and sample pictures coherent. Compare
+[Relay Sound](../themes/barrow/kits/relay-sound.ts) with [the store cases](research/products.md#barrow).
+Run the built-site audit with and without `--shop-samples`. A working sample catalogue cannot establish
+that stock, checkout or a payment provider is connected.
+
 ## Style variations
 
 A variation gives other values for some of the theme's own tokens (any token the theme defines; nothing else). What
@@ -136,19 +190,22 @@ it leaves out keeps the theme's value. Every pair in the theme's `contrast.ts` m
 
 ## Sample pictures
 
-Pictures live in `media/` with an `index.ts` listing each one: `id`, `src` (the file's absolute path, from
-`import.meta.url`), `name`, `alt` and `license`. Every theme's pictures are original, fictional and AI-generated, and
-dedicated to the public domain: `license` is always `CC0-1.0`. The Builder refuses any other licence in a first-party
-theme (a release SiteOrigin signs, as it signs every published theme, or one committed to the Builder), so one
-public-domain notice (Foundation's `media/NOTICE.md`) covers them all. No picture of a real person or a real place, or of a real client's work presented as such. The build makes each one `media/<id>.webp`, at most 2400 pixels a side.
+Plan the [shot list, production and replacements](IMAGES.md) with the first page. List every picture in
+`media/index.ts` with `id`, `src` (absolute path derived from `import.meta.url`), `name`, `alt` and `license`.
+First-party sample pictures need `CC0-1.0`. Confirm the right to dedicate them and keep the theme's own
+`media/NOTICE.md` accurate. Use original fictional subjects, including code-rendered material such as
+[Stator's screens](../themes/stator/media/screens/). Keep real people, places and client work out of
+the sample world. The build writes `media/<id>.webp`, at most 2400 pixels a side.
 
-Fixtures (`components/<id>/fixtures.json`) show the same pictures as `"@media:<id>"`.
+Fixtures (`components/<id>/fixtures.json`) reference the same pictures as `"@media:<id>"`. Test with
+the shipping crop, another aspect ratio and no sample media. Check the surrounding words when the
+image disappears.
 
 ## No fabricated proof
 
-Content ships into real websites. Testimonials, logos, figures and names in it are the components' clearly sample
-defaults, or fictional people in a fictional business (the Business kit's studio). Never a real company's logo, a
-real person's quote, an award or a statistic stated as fact.
+Use fictional businesses and people for sample content. Keep invented testimonials, endorsements,
+ratings, client logos, awards, impact figures, sales counts and scarcity out of every surface. Show
+a process, scope, example deliverable, relevant detail or honest next step instead.
 
 ## Checking it
 
@@ -157,10 +214,19 @@ a page layout or sample picture, that the pack does not have; a kit that links t
 make; and a picture whose licence does not allow publishing. Placing the content refuses a prop or variant the
 component's manifest does not have.
 
-`npm test` does both: it builds every theme into a release, loads it with the Builder's own loader, registers it, and
+[The content tests](../tests/content.test.ts) build, load and register each theme. The suite
 then uses every layout, pattern, variation and kit through the Builder's operations, generating each result
 (`tests/content.test.ts`, each theme on its own content, with the checks in `tests/helpers/theme-checks.ts`; a theme
 with no content yet has nothing to fail). Whatever it makes must keep no placeholder, link to no missing page or section, and leave no
-button with a label and nowhere to go. To see a kit, `npm run capture -- --starter <kit>` photographs its pages (its
-sections only, not a collection's entries); add `--shell` for the shared header and footer around each page, and
-`--variation <id>` for one of the theme's style variations. `npm run showcase` builds the component showcase.
+button with a label and nowhere to go. Run the [affected checks](CREATION.md#choose-the-checks).
+Compare coverage using these commands.
+
+```sh
+npm run capture -- --theme pavilion --starter conference --shell
+npm run audit -- --theme pavilion --starter conference
+npm run builder:check -- pavilion --starters conference --variations none
+```
+
+The first renders authored pages in the shipping look with sample pictures. Add `--variation <id>` or
+`--no-variation` to compare. The second opens generated routes and interacts with the built site.
+The third imports a real project without sample photos by default. [Repeat with them](BUILDER.md#checking-a-theme-agents-or-before-a-pull-request).

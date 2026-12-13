@@ -15,7 +15,7 @@ SiteOrigin Builder generator, clicking through pages and interactive controls in
 Playwright Chromium, and visually reviewing full-page and interactive-state screenshots
 from an independent third-party perspective.
 
-## Mindset: Third-Party Perspective
+## Evaluate the visitor journey
 
 Evaluate the rendered site as a first-time visitor and a discerning SiteOrigin Builder
 user deciding whether to build their site on this theme — not as the author defending
@@ -27,6 +27,12 @@ implementation choices. Judge what actually renders in the browser:
 - Do dark and alternate style variations hold contrast, surface separation, and polish?
 - Does mobile (`360px`, touch) feel genuinely designed for a phone rather than squished?
 
+Before running, state the theme, question, revision, starter, appearance and data needed to reproduce
+the concern. Work read-only for a requested audit. When fixes are requested, keep the baseline evidence
+before making changes. Use [theme-design](../theme-design/SKILL.md) for visual direction and
+[builder-test](../builder-test/SKILL.md) to check imports and authoring in the app. These answer
+different questions.
+
 ## Workflow
 
 ### 1. Preflight & Contract Checks
@@ -37,13 +43,10 @@ Confirm Playwright Chromium is installed once per machine so browser tests and a
 npx playwright install chromium
 ```
 
-Then confirm the theme compiles cleanly and passes mechanical Builder and design contracts:
-
-```sh
-npm run typecheck
-npm test
-npm run lint:design -- --theme <id>
-```
+Read [AGENTS](../../../AGENTS.md#commands) and the relevant brief and owner decisions.
+For a change, follow [the affected checks](../../../docs/CREATION.md#choose-the-checks), including
+`npm run lint:design -- --theme <id>`, selected tests through `sx test <files>` and `sx verify`
+where supported. Keep verification outside the global design review's visual rounds.
 
 ### 2. Automated Interactive Click-Audit
 
@@ -58,6 +61,19 @@ Also audit style variations (especially dark and high-contrast variations):
 
 ```sh
 npm run audit -- --theme <id> --starter <kitId> --all-variations
+```
+
+The shipping look and each named variation are separate runs. The shipping look may itself be a
+variation. Include `--starter <kitId> --no-variation` separately in that case to see the unvaried base.
+A showcase has no variation. Always specify the source theme. A complete run can be large, so reproduce
+a specific finding on its smallest case first.
+
+For a shop run the same kit once without the sample catalogue, then with it. This tests the local
+experience only. Do not submit forms, place orders or exercise external providers.
+
+```sh
+npm run audit -- --theme barrow --starter alder-thread
+npm run audit -- --theme barrow --starter alder-thread --shop-samples
 ```
 
 Useful flags:
@@ -85,8 +101,17 @@ What `npm run audit` checks automatically (and what still needs manual/visual at
 - **Manual/visual review still matters for**: visual craft, contrast nuance, form submission
   UX, hover/focus styling, and keyboard arrow-key navigation inside complex widgets.
 
-Inspect `.tmp/audit/<id>/summary.json` and per-target `report.json` for any failures or
-warnings.
+Read the [runner](../../../scripts/audit-runner.ts) when interpreting a result. It samples up to three
+accordion summaries, the second tab of a tablist, up to two carousel next controls and the first matching
+viewer trigger. A carousel click can pass without establishing that the intended slide was visible. Check
+actual movement, focus return, the last item, reversal and the remaining states yourself.
+
+Inspect `.tmp/audit/<id>/summary.json` and each target's `report.json`. With `--shop-samples` the root is
+`.tmp/audit/<id>-shop-samples/`. A run replaces the summary and clears the individual targets it visits.
+Preserve any comparison first. Unrelated old folders may still be present. Count distinct `pages[].route`
+values as well as page-width results. Compare them with the promised routes, including entries and
+categories. See [Pavilion's 4-page, 18-route example](../../../docs/research/README.md#what-the-captures-showed).
+A missing route or control can produce zero checks. List what was skipped.
 
 ### 3. Visual Audit of Rendered Screenshots
 
@@ -124,10 +149,10 @@ mixing, or exact token spacing diagnostics):
   ```sh
   npm run showcase -- --theme <id> --starter <kitId> --variation <variationId>
   ```
-- Test cross-theme composition on a mixed page (pass two distinct theme IDs, e.g.
-  `foundation,foundation-alt` or `foundation,<otherTheme>`):
+- Test a mixed page with two independent themes. Use the
+  [capture matrix](../theme-design/references/captures.md) to isolate a host or variation problem.
   ```sh
-  npm run showcase -- --theme foundation --mix foundation,foundation-alt
+  npm run showcase -- --theme foundation --mix foundation,broadsheet
   ```
 - Measure computed vertical gaps, font sizes, and line widths against theme tokens:
   ```sh
@@ -143,16 +168,17 @@ Structure audit findings clearly from a third-party perspective:
   variation parity, or copy/media roughness.
 - **What works well**: call out genuine strengths so fixes don't regress them.
 
-When applying fixes, put each fix at the right layer per `docs/DESIGN.md` (tokens/base
-CSS for theme-wide issues, component `.svelte` for component issues, kit/layout files
-for content issues), then re-verify with the **same** `--starter` and `--variation` flags
-where the issue was found (plus the full baseline):
+Investigate measured small targets with a real touch at the visible edges and the next target.
+Compare [the measured phone cases](../../../docs/research/README.md#which-small-boxes-actually-take-a-tap)
+with [Purlin's live test](../../../docs/research/services.md#purlin).
+Include the actual focus path and destination. Read warnings even when the exit status is zero.
 
-```sh
-npm run audit -- --theme <id> [--starter <kitId> --variation <variationId>]
-npm run audit -- --theme <id>
-npm run lint:design -- --theme <id>
-npm run typecheck
-npm test
-npm run build:fast
-```
+For each finding give the kit, route, look, state, width, repeatable action, observed effect, likely
+owner and evidence path. Distinguish observed failures, manual concerns and untested paths. Report
+numbers as page-widths and interactions with the source revision. A green run alone cannot establish
+visual quality, actual form delivery, connected-store behaviour or editability.
+
+For authorised changes, use [theme-page](../theme-page/SKILL.md) to repair a composition or data path,
+[theme-component](../theme-component/SKILL.md) for a component or [theme-design](../theme-design/SKILL.md)
+for shared material decisions. Re-run the same case with the same image, variation, shop and width settings,
+then the broader baseline and the affected checks. Preserve the original finding and the result of the recheck.

@@ -3,6 +3,27 @@
 The themes for [SiteOrigin Builder](https://github.com/siteorigin/builder): their components, and the tooling for
 making components and themes. Every theme is authored here and built into the release files the app loads.
 
+## Theme work and design review
+
+For any theme design work start with [theme-design](.agents/skills/theme-design/SKILL.md). Use the relevant
+skill for the job. Edit skills in [`.agents/skills/`](.agents/skills/) only. `.claude/skills` is a relative
+link to that directory. A client without slash commands can read the same files.
+
+| Job | Skill |
+| --- | --- |
+| Build or refine a component, its contract, fixtures and editing | [theme-component](.agents/skills/theme-component/SKILL.md) |
+| Compose a page, pattern, kit, collection, variation or its pictures | [theme-page](.agents/skills/theme-page/SKILL.md) |
+| Start or resume a whole theme, including the author's decisions | [new-theme](.agents/skills/new-theme/SKILL.md) |
+| Click through the built sites and inspect generated routes | [theme-audit](.agents/skills/theme-audit/SKILL.md) |
+| Test real imports, editor changes and exports | [builder-test](.agents/skills/builder-test/SKILL.md) |
+| Rate a theme or a single site kit against [the shared rubric](docs/RATING.md) | [theme-rating](.agents/skills/theme-rating/SKILL.md) |
+| Run an authorised production release | [release](.agents/skills/release/SKILL.md) |
+
+For a global `/design-review` of a theme, load the [specialist brief](.agents/skills/theme-design/references/review-brief.md)
+at Step 0 and use the [capture recipes](.agents/skills/theme-design/references/captures.md). The installed
+workflow owns the rounds, branch and PR. Use its diagnostic mode or an in-place critique for work inside
+another task. Read the theme's `BRIEF.md` and `REVIEW.md` where present before proposing changes.
+
 ## Themes
 
 SiteOrigin Builder offers themes. A theme is a big, coherent starting point: a set of components, page layouts,
@@ -44,10 +65,8 @@ themes, then those in progress. This repository's build, scripts and tests use i
   `@themes/*`.
 - When this repository needs something the Builder can't do (an editing capability for Svelte components, a
   pack-format field), the change is made in the Builder through an issue on `siteorigin/builder`, and the submodule is
-  moved forward once it lands. Never patch `builder/` in place. `docs/builder-gaps.md` lists what is open.
-- `builder/` is the only submodule. PageSugar was an early reference for component structure. Its reviewed components
-  were developed through recursive design, and the lessons still inform `docs/DESIGN.md`, `docs/PLAYBOOK.md`, and
-  the recursive design improvement workflow. The Builder themes own their component sources, fixtures and previews.
+  moved forward once it lands. Never patch `builder/` in place. [Builder gaps](docs/builder-gaps.md) records current and resolved limitations.
+- `builder/` is the only submodule. The themes own their component sources, fixtures and previews.
 
 ## Where things live
 
@@ -97,30 +116,21 @@ docs/
   Foundation's contract with neutral sample text and a rendering with no design, which `npm run new-theme` copies
   into a new theme to be redesigned. `tests/scaffold.test.ts` holds each to Foundation's contract, so a change to a
   Foundation contract (or a new Foundation component) changes its template in the same pull request.
-- The content folders (`layouts/` … `media/`) hold the theme's content in the Builder's pack format, gathered in
-  the theme's `content.ts`. `docs/CONTENT.md`: **how content is written** (placing components, placeholders, kits,
-  variations, sample pictures).
-- `docs/SVELTE.md`: **how a component is written**: the manifest, the props the editor passes, class names, styles
-  and specificity, tokens, the theme contract, runtime helpers. `docs/DESIGN.md`: the design language and review
-  rubric. `docs/THEMES.md`: every theme side by side (audience, mood, faces, surfaces, the move in each family), which
-  a new theme is checked against. `docs/PLAYBOOK.md`: how to port or refine one component. `docs/builder-gaps.md`: what the Builder still
-  needs.
-- `docs/BUILDER.md`: **trying and testing a theme in SiteOrigin Builder** from this checkout, with no release (below,
-  "Trying a theme in SiteOrigin Builder").
-- **The design step** is the `/recursive-design-improvement` skill (`.claude/skills/recursive-design-improvement/`):
-  Codex scores captures of a component, a family, a site kit or a whole theme against `docs/DESIGN.md` §7, on every
-  theme it can be placed on, and Claude Code fixes what holds up, round after round, landing one commit per subject.
-  It needs only Node, Playwright's Chromium and a signed-in Codex CLI (and `gh` for its pull request, unless
-  `--no-pr`).
+- [CREATION](docs/CREATION.md) covers the whole process. Use [THEMES](docs/THEMES.md) for current designs and
+  [the research](docs/research/README.md) for earlier decisions, source examples and changes worth avoiding.
+- [DESIGN](docs/DESIGN.md) sets the design language and review rubric. [PLAYBOOK](docs/PLAYBOOK.md) and
+  [SVELTE](docs/SVELTE.md) cover the component sequence and contract. [CONTENT](docs/CONTENT.md) and
+  [IMAGES](docs/IMAGES.md) cover authoring sites and producing their sample media.
+- [BUILDER](docs/BUILDER.md) covers trying and testing the theme. [Builder gaps](docs/builder-gaps.md)
+  tracks missing capabilities.
 
 ## The theme contract
 
 So that any theme's component renders on any theme's site, `shared/core-contract.ts` fixes what every theme provides
 and what every component may rely on:
 
-- **Core tokens** (`CORE_TOKEN_IDS`): the Builder's list in `catalogue/pack.ts` (49 tokens, from `color.background`
-  to `shadow.lg`) and the site grid's `grid.columns` and `grid.gutter` (`SITE_GRID_TOKEN_IDS`, until the Builder lists
-  them), all of which Foundation defines. Every theme defines all of them; it may define more.
+- **Core tokens** (`CORE_TOKEN_IDS`) include the pinned Builder's 51 tokens, among them `grid.columns` and
+  `grid.gutter`. Every theme defines the full set and may define more.
 - **Core classes** (`CORE_CLASSES`): the classes every theme's base stylesheet styles: buttons (`so-btn`,
   `so-btn--primary|secondary|light|text`), links (`so-link`, `so-plain-link`, `so-link__icon*`, `so-card-link`),
   section hooks (`so-section`, `so-surface`, `so-container`, `so-divider`), rich text (`so-rich*`), state and
@@ -144,11 +154,12 @@ npm run build                          # every theme, with thumbnails drawn by t
 npm run build -- --only foundation     # one theme
 npm run build:fast                     # no thumbnails: format and validation only
 npm run lint:design -- --component hero.split --theme foundation   # DESIGN.md's mechanical checks (one, a theme, or all)
-npm run capture -- --component hero.split                     # review captures at 360/768/1280
-npm run capture -- --component hero.split --theme <theme>     # another theme's component
+npm run capture -- --component hero.split --theme foundation  # captures at 360/768/1280
+npm run capture -- --component hero.split                     # same ID on all non-fixture themes
 npm run capture -- --component hero.split --theme <theme> --site foundation   # on another theme's site
-npm run capture -- --starter business                         # every page of a site kit (or blank, showcase)
-npm run capture -- --starter studio --shell --variation night  # with the header and footer, in a style variation
+npm run capture -- --theme foundation --starter business --shell   # declared kit pages in their shell
+npm run capture -- --theme foundation --starter studio --shell --variation night
+npm run audit -- --theme <id>          # interact with sites, including generated routes, and the showcase
 npm run builder                        # the themes in progress, built and opened in SiteOrigin Builder (docs/BUILDER.md)
 npm run builder -- <id> --watch        # one theme, rebuilt on every change (then App settings → Themes → Reload development themes)
 npm run builder:check -- <id>          # the theme made into sites by the Builder, exported, its pages opened: .tmp/theme-check/<id>/
@@ -193,44 +204,28 @@ minute. `.github/workflows/sopack.yml` builds every published theme's signed `.s
 
 ## Making a theme
 
-`/new-theme <id> "<Name>"` (`.claude/skills/new-theme/`) runs the whole sequence below from a brief, with the author
-approving the brief, the foundations sheet and the finished showcase and kits; it can be resumed, or run one stage at a
-time. By hand:
+`/new-theme <id> "<Name>"` runs the [creation guide](docs/CREATION.md) in stages. `--status` reads progress.
+A page or component in an existing theme can start with its own skill above.
 
-1. `npm run new-theme -- <id> "<Name>"` creates `themes/<id>/` from Foundation's tokens, base stylesheet, contrast
-   pairs and fonts (so it meets the contract from its first build), every one of Foundation's component IDs from its
-   plain template in `scaffold/components/` (so the Builder's features that look components up by ID work on it), and
-   its content, defaults and assistant examples wired into the pack, all empty, and adds it to `IN_PROGRESS_THEMES`
-   (MIT-0 unless `--license` says otherwise). It builds, captures and passes `npm test` as it stands. It stays in
-   progress, never published, until it is moved into `PUBLISHED_THEMES` (below).
-2. Restyle `tokens.ts` and `base.css.ts` within the contract, set its fonts and AI guidance in `pack.ts`, and look
-   at the result with `npm run foundations -- --theme <id>`.
-3. Redesign each plain component in the theme's own language, from its contract and fixtures rather than another
-   theme's markup, and add components of its own with `npm run new-component -- <id> <componentId>`. Component IDs
-   name the job (`hero.split`), so two themes each have a `hero.split` of their own design.
-4. `npm run build:fast`, `npm test`, then `npm run capture` and `npm run showcase -- --theme <id>` to look at it, and
-   `npm run builder -- <id>` to use it in SiteOrigin Builder itself.
-5. Design it with `/recursive-design-improvement <id> --component <componentId>` (or `--family`, `--kit`, `--theme`).
-6. Check it in the Builder: `/builder-test <id> --variations all` (`npm run builder:check`, read and fixed).
-7. When it is finished, publish it (below).
+1. Write the [spec](.agents/skills/new-theme/references/brief.md). Agree the goal, vision, visitor journey,
+   owner edits, differences from the existing themes and [shot list](docs/IMAGES.md) with the author.
+2. `npm run new-theme -- <id> "<Name>"` keeps `BRIEF.md`, uses Foundation's foundations and plain contracts,
+   wires up empty content and registers the theme in progress (MIT-0 unless `--license` says otherwise).
+3. Set tokens, fonts, contrast, base CSS and motion. Show `npm run foundations -- --theme <id>` beside
+   a page. Agree the usage decisions in `REVIEW.md`.
+4. Build the shell and one real journey with pictures, replacements and none. Extend to every family,
+   reusable layout and kit. Check insertion, edits, variations and portability on other sites.
+5. Review the rendered journeys, audit built routes and run the Builder checks. Show the author the sites,
+   showcase and gaps. Rate the theme and each kit at [handover](docs/CREATION.md#hand-it-over).
 
 ## Trying a theme in SiteOrigin Builder
 
-Any theme here, in progress or published, runs in SiteOrigin Builder from this checkout with no published release:
-`npm run builder` builds it into `.tmp/dev-packs/` and starts a Builder with that build's `packs/` (and `packs-dev/`)
-named in `SITEORIGIN_DEV_PACKS`, and the Builder offers it as an available theme (a **development theme**: its own code
-trusted for that launch, nothing installed, signed or published). With no theme named, both commands take the themes in
-progress, and stop when there are none. The Builder started is the one `--builder` or `SITEORIGIN_BUILDER` names (a checkout,
-run with its `npm run dev`, or an app), else a checkout at `../builder`, else the installed app.
-
-`npm run builder:check` is the same with no one at the screen, for agents and before a pull request: a checkout of the
-Builder (headless, in a profile of its own) loads the theme from its own build folder (and fails unless it did), makes a
-project from each of the theme's kits and the showcase, and from its default kit in each style variation, exports each
-as a website (which builds it), opens the exported pages (up to 40 each) at 1280 and 390 pixels, and writes
-`.tmp/theme-check/<id>/report.json` with the screenshots. Errors (the theme not loaded, a project not made, an export
-that failed, a page error or failed request) fail it. The `/builder-test` skill runs it, reads it and fixes what is the theme's; an
-agent that drives the editor itself uses the Builder's test driver (MCP) with `SITEORIGIN_DRIVER_DEV_PACKS`.
-`docs/BUILDER.md` has the options, how it works and what to do when a theme is refused.
+See [BUILDER](docs/BUILDER.md) for choosing the app, development themes, the editor driver and import
+diagnostics. `npm run builder -- <id>` opens a local build without installing, signing or publishing it.
+`npm run builder:check -- <id>` imports projects in a separate profile, exports and opens their pages
+at 1280 and 390 px (default limit 40 pages per case). Read `.tmp/theme-check/<id>/report.json` and inspect
+the screenshots. Use `--variations all` for every kit in every look and repeat with `--sample-images`.
+Preserve the report between runs. Without IDs both commands take the themes in progress.
 
 ## What the Builder requires
 
@@ -295,7 +290,7 @@ release run builds only the published themes whose version the live catalogue do
 (`scripts/published-themes.ts --unreleased`): a version is published once, so an unchanged theme is not built again,
 and a changed one needs a new version.
 After signing, the run's `verify` job checks the signed releases on GitHub, as uploaded (by the artifact's ID and
-digest), with `.claude/skills/release/scripts/verify.mjs`: every published theme at its version, less those the
+digest), with `.agents/skills/release/scripts/verify.mjs`: every published theme at its version, less those the
 catalogue snapshot the run was planned on lists, signed under the environment's key ID, built twice to the same bytes
 from the run's commit and Builder pin, and each archive, cover and full-length capture its recorded size and SHA-256. It
 uploads its result, `sopack-verification` (a few kilobytes), only when every check passed; the Catalogue workflow
@@ -340,14 +335,14 @@ weekly renewal never moves), so the bucket holds each theme's current release an
 environment (the catalogue key, never the release key), re-signs the index alone with a fresh 30-day expiry.
 
 The Cloudflare Worker in `catalogue/site/` serves the gallery at `/` and the decoded signed payload at `/themes.json`.
-The bucket serves everything else. The gallery shows each theme's newest listed, unrevoked release. Add an entry to
-`catalogue/ratings.json` when moving a theme to `PUBLISHED_THEMES`. Each theme ID has one internal score from 0 to 10.
+The bucket serves everything else. The gallery shows each theme's newest listed, unrevoked release. Use [theme-rating](.agents/skills/theme-rating/SKILL.md)
+for the `catalogue/ratings.json` entry when moving a theme to `PUBLISHED_THEMES`. Each theme ID has one internal score from 0 to 10.
 Higher scores come first, using the full decimal value. Ties keep catalogue order and themes without scores appear
 last. Visitors see the order only. The scores are compiled into the Worker, so changing them takes a Worker deploy
-(`npx wrangler deploy` from `catalogue/site/`) and needs no theme release. Builder support is tracked in
-[siteorigin/builder#5566](https://github.com/siteorigin/builder/issues/5566).
+(`npx wrangler deploy` from `catalogue/site/`) and needs no theme release. The pinned Builder can read ratings.
+[The index publisher](docs/builder-gaps.md#boundaries-that-still-matter) does not read this file.
 
-`/release` (`.claude/skills/release/`) runs a release from `develop`'s head: it checks the commit, the `theme-release`
+[`/release`](.agents/skills/release/SKILL.md) runs a release from `develop`'s head: it checks the commit, the `theme-release`
 environment, the key ID the pinned Builder trusts and the versions against the live catalogue, runs the full checks,
 dispatches the production run, waits for it to sign and verify (no approval step), reads what the run verified, publishes it to
 the catalogue and checks the live catalogue lists it.
@@ -396,7 +391,7 @@ commit here:
 - **No fabricated proof.** No invented testimonials, ratings, client logos, counts or scarcity in defaults,
   fixtures, layouts, kits or starter pages.
 - **No AI attribution** in commits, PRs, code comments or docs.
-- Temporary output goes in `.tmp/` (gitignored).
+- Local scratch output goes in `.tmp/`. Global design review evidence stays in its external run folder.
 
 ## Pre-release
 

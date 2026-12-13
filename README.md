@@ -94,7 +94,14 @@ npm run builder -- waypost
 `npm test`, `npm run typecheck` and `npm run build:fast` are what CI runs on every pull request. Review captures, the
 foundations sheet, the design lint and the rest are in [the full command list](AGENTS.md#commands).
 
-## Make a theme or component
+## Make a theme, page or component
+
+Start with [the creation guide](docs/CREATION.md). It follows a print workshop from its first brief to a
+working visitor journey and the edits the owner will make. [Explore the research](docs/research/README.md)
+for fourteen desktop and phone comparisons, the decisions behind them and the commits that changed them.
+[Making the pictures](docs/IMAGES.md) covers art direction, production, crops and replacements.
+
+For a whole theme agree the spec first. Then scaffold the pack and look at its plain components.
 
 ```sh
 npm run new-theme -- elm "Elm"
@@ -109,8 +116,12 @@ then redesign each component in the theme's own language. To add a component of 
 npm run new-component -- elm hero.quiet
 ```
 
-In Claude Code, `/new-theme` runs the whole sequence from a brief, and `/recursive-design-improvement` designs a
-component, kit or whole theme round by round. The steps are in [Making a theme](AGENTS.md#making-a-theme).
+Use [theme-design](.agents/skills/theme-design/SKILL.md) for design direction and specialist context for
+the global `/design-review` workflow. Choose [theme-component](.agents/skills/theme-component/SKILL.md),
+[theme-page](.agents/skills/theme-page/SKILL.md) or [new-theme](.agents/skills/new-theme/SKILL.md) for
+the size of the job. [The workflow map](AGENTS.md#theme-work-and-design-review) includes the browser audit
+and Builder checks. [Theme rating](.agents/skills/theme-rating/SKILL.md) assesses a finished pack or
+a single site kit. Claude Code uses the same project skills through `.claude/skills`.
 
 ## Publish a theme
 
@@ -131,9 +142,14 @@ keeps Foundation and Foundation Alt for its tests, as [`themes/bundled.ts`](them
 | Read | For |
 |---|---|
 | [`AGENTS.md`](AGENTS.md) | How the repository works: the theme contract, every command, publishing |
+| [Creation guide](docs/CREATION.md) | Spec, workflow, a worked example and handover |
+| [Theme research](docs/research/README.md) | Decisions and visual examples from fourteen theme histories |
+| [`docs/IMAGES.md`](docs/IMAGES.md) | Planning, producing and testing sample pictures |
+| [`docs/BUILDER.md`](docs/BUILDER.md) | Real projects, editing and export |
 | [`docs/SVELTE.md`](docs/SVELTE.md) | Writing a component |
 | [`docs/CONTENT.md`](docs/CONTENT.md) | Writing layouts, patterns, site kits, style variations and sample pictures |
 | [`docs/DESIGN.md`](docs/DESIGN.md) | The design language and review rubric |
+| [`docs/RATING.md`](docs/RATING.md) | Evidence and scoring for a theme and its site kits |
 | [`docs/THEMES.md`](docs/THEMES.md) | Every theme side by side |
 | [`docs/PLAYBOOK.md`](docs/PLAYBOOK.md) | Porting or refining one component |
 

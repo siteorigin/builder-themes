@@ -1,62 +1,48 @@
-# What the Builder still needs
+# When the Builder seems to lack something
 
-Every theme's components are Svelte 5 components (`docs/SVELTE.md`). SiteOrigin Builder already places, previews,
-exports and theme-switches them: they load as code components, their parts take the styles a site owner sets through
-`so_o`, and slots arrive as `slot_<name>` snippets. What a component can look like is no longer limited by the Builder:
-anything Svelte and CSS can do, a component can do.
+First check the [pinned Builder](https://github.com/siteorigin/builder/commit/e1977f9637ba997d76d75511ab215c828f57cc1a)
+and the app build actually being used. A historical limitation may already have a solution. The entries
+below were checked against that revision and their linked issues. **All the issues previously listed here
+are closed.** Keep this page current when a Builder pin or the publishing pipeline changes.
 
-What is limited is **editing parity** with the managed components the theme used to be made of. These are open on
-`siteorigin/builder`, under [#1071](https://github.com/siteorigin/builder/issues/1071):
+## Separate the layers
 
-| Issue | What a Svelte component can't do in the editor yet |
+1. Find a minimal example in a [component fixture](SVELTE.md#write-a-fixture-that-would-catch-the-regression)
+   or a single kit. Name the control, input, expected outcome and what the person saw. Record both commits.
+2. Compare the static rendering, an actual [editor action](BUILDER.md#agents-driving-the-editor) and
+   its saved export. A valid placement can render before the canvas exposes a way to make it. A stale
+   app build can also reject a valid field. Rebuild the matching external checkout and try another theme.
+3. Check the target manifest, source, generated runtime and pinned schema or editor operation. If supported,
+   correct the theme and retest. For a new upstream capability, record the evidence, what it blocks and
+   the smallest useful operation. Check for an existing upstream issue. File one when authorised and link
+   it here. Leave `builder/` unchanged until the upstream change lands and the pin is updated.
+
+## Boundaries that still matter
+
+- **Catalogue ordering.** The [Builder's priority rules](https://github.com/siteorigin/builder/blob/e1977f9637ba997d76d75511ab215c828f57cc1a/src/catalogue/design-priority.ts)
+  support an optional theme rating ([#5566](https://github.com/siteorigin/builder/issues/5566)).
+  The [web gallery](../catalogue/site/page.ts) reads `catalogue/ratings.json`. The [publisher](../scripts/catalogue-run.ts)
+  and [index builder](../shared/catalogue.ts) do not take scores from that file. A gallery change
+  alone cannot update the app's index. See [rating and publication](RATING.md#record-and-publish-separately).
+- **A component's declared outline.** The Builder's
+  [shipped outlines](https://github.com/siteorigin/builder/blob/e1977f9637ba997d76d75511ab215c828f57cc1a/src/generator/shipped-outlines.ts)
+  distinguish first-party release content from development or changed code. Markdown can read more
+  themes than search and button checks. Keep labels and destinations together in every kit. Test
+  missing targets by looking at the real page even when the automated check passes.
+- **Source and site responsibilities.** The component ships its own Svelte. Its host supplies core
+  classes, fonts and tokens. The editor supplies part styles. A theme-wide CSS selector that reaches
+  into one component breaks this division. See [portability](SVELTE.md#portability-the-theme-contract).
+  A release must define even the custom `--so-*` variables its own code reads with fallbacks.
+
+## Resolved limitations and what to use now
+
+| Former limitation | Current action |
 | --- | --- |
-| [#1077](https://github.com/siteorigin/builder/issues/1077) | Be checked for slot content a theme switch would drop |
-| [#1076](https://github.com/siteorigin/builder/issues/1076) | Have the editor's part markers stripped from a published site (today only a project's own code components are) |
-| [#1078](https://github.com/siteorigin/builder/issues/1078) | Be changed by the assistant (today it may edit only project-owned code) |
-| [#1079](https://github.com/siteorigin/builder/issues/1079) | Be checked for `--so-*` tokens the theme doesn't define |
-| [#1080](https://github.com/siteorigin/builder/issues/1080) | Be checked for a manifest that disagrees with its source |
-| [#1072](https://github.com/siteorigin/builder/issues/1072) | Be described as the main kind of component in the spec |
-
-Theme-level needs, open on their own:
-
-- [siteorigin/builder#5566](https://github.com/siteorigin/builder/issues/5566) tracks using the web gallery’s theme
-  ratings in the Builder. Its strict catalogue schema must accept a per-theme `rating` before the publisher can put
-  `catalogue/ratings.json` values into the signed index on publication and renewal.
-
-- [#1006](https://github.com/siteorigin/builder/issues/1006): the built-in fonts ship no italic faces, so italics are
-  synthesised. Don't set an italic in a component's CSS until it lands.
-
-- [siteorigin/builder#4899](https://github.com/siteorigin/builder/issues/4899): the site grid tokens (`grid.columns`,
-  `grid.gutter`) have no group of their own in the Builder, which accepts only its eight, so the count is filed with
-  the page widths (`container`) and the gutter with the spacing sizes (`space`). The Builder reads a token's group from
-  its ID in places (a style value's token must start with the group's name, `validateStyleValue`; a component package's
-  tokens likewise, `tokenShapeOk`), and edits a `container` or `space` token as a length. Until #4899 lands, its menus
-  offer the grid tokens for gaps, padding and widths but refuse them when chosen, Site styles refuses a bare column
-  count, and a project component that reads a grid variable is refused on import. Components may read
-  `--so-grid-columns` and `--so-grid-gutter` in their own CSS meanwhile; refresh Foundation's release into the Builder
-  together with #4899.
-
-- [siteorigin/builder#5490](https://github.com/siteorigin/builder/issues/5490): the carousel's count calls a slide
-  showing once half of it is in view, so a carousel that lets the next slide show at the end (Broadsheet's, one at a
-  time, `REVIEW.md` D52) can read "Slides 1–2 of 8" before anyone moves it. Nothing to do in a theme meanwhile.
-
-- [siteorigin/builder#5548](https://github.com/siteorigin/builder/issues/5548): the visitor text has no words for a
-  theme's own audio controls (play, pause, position in the recording). Broadsheet's audio section names its Play button
-  and seek bar by the recording's title meanwhile, with `aria-pressed` and the time as their state (`REVIEW.md` D54);
-  give them the words once they land.
-
-When something new turns up, check the Builder really can't do it, open an issue on `siteorigin/builder` under #1071,
-and add it here.
-
-## Things to know while those are open
-
-- A placement passes a code component every declared property, resolved (links, images, and rich text as blocks when
-  the property sets `"codeForm": "blocks"`), plus `variant_<axis>`, `so_o`, `so_id` and `class`.
-- The editor's part-style classes weigh one class more than a component's own scoped rule, which is why every rule in a
-  component weighs exactly one class (`docs/SVELTE.md`, "Styles").
-- The theme hides content a component's state switches off (`so-state-off`) while scripts run. The generator used to
-  emit that rule only for managed components, so it now lives in the theme's stylesheet.
-- The Builder finds a button with a label and nowhere to go (`unlinkedButtons`, which the editor flags and
-  `tests/helpers/theme-checks.ts` holds every theme's content to) inside a code component only for the definitions it
-  bundles, which it reads through outlines of Foundation's sections. In another theme's code component it finds none,
-  so that theme's layouts, patterns and kits must give each button's label and link together without the check's help.
+| [Move to Svelte](https://github.com/siteorigin/builder/issues/1071) and [the component spec](https://github.com/siteorigin/builder/issues/1072) | Use [the Svelte contract](SVELTE.md) and the Builder's `docs/themes.md`. Keep source and manifest together. |
+| [Slot loss on switching](https://github.com/siteorigin/builder/issues/1077) | Test a populated slot before switching between Foundation and its fixture. Keep contracts compatible within a switch family. |
+| [Editor markers](https://github.com/siteorigin/builder/issues/1076) and [editing placed code](https://github.com/siteorigin/builder/issues/1078) | Compare the editor with the export. A change to a project copy is distinct from an update to the authored pack. Check both versions when investigating drift. |
+| [Unknown tokens](https://github.com/siteorigin/builder/issues/1079) and [manifest drift](https://github.com/siteorigin/builder/issues/1080) | Check [release requirements](../shared/builder-requirements.ts), [portability](../tests/portability.test.ts) and [ship readiness](../tests/ship-readiness.test.ts). In-progress themes need attention before entering the published list. |
+| [Italics](https://github.com/siteorigin/builder/issues/1006) | Check the family's actual `italicCss` and exported faces. Some families offer upright styles only. [Foundation](../themes/foundation/fonts.ts) shows a family with the files. |
+| [Grid controls](https://github.com/siteorigin/builder/issues/4899) | The pinned core includes `grid.columns` and `grid.gutter`. Try Site styles → Layout, narrower parents and a wide gutter. Check [the grid tests](../tests/site-grid.test.ts). |
+| [Carousel count](https://github.com/siteorigin/builder/issues/5490) | A sliver of the next slide should not add a slide to the visible count. Check first, intermediate and last positions, including after resizing. |
+| [Audio labels](https://github.com/siteorigin/builder/issues/5548) | The pinned `src/shared/visitor-text.ts` supplies `audioPlay`, `audioPause` and `audioSeek`. Check the control's name as playback changes and provide track context. |

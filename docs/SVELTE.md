@@ -3,7 +3,8 @@
 Every component of every theme is a real Svelte 5 component. It is what SiteOrigin Builder places, previews and exports,
 what the assistant reads and edits, and what the project's own model learns to write. So the source is written for
 a reader: idiomatic, small, consistent from one component to the next. This document is the contract and the house
-style; `docs/DESIGN.md` is how it should look, `docs/PLAYBOOK.md` the order of work.
+style. Use [DESIGN](DESIGN.md) for visual judgement, [the playbook](PLAYBOOK.md) for the order of
+work and [theme-component](../.agents/skills/theme-component/SKILL.md) to run a component task.
 
 ## The files
 
@@ -186,6 +187,70 @@ do). Keyboard behaviour follows the WAI-ARIA pattern for the widget (tabs, discl
 **Markup.** Semantic elements first (`section`, `h1`–`h6` from `headingLevel`, `ul`/`ol`, `dl`, `table`,
 `details`/`summary`, `figure`). Lists render with `{#each items as item (item.id)}`. Empty values render nothing (`{#if
 has(x)}`), never an empty wrapper. Unique IDs come from `$props.id()`.
+
+## Follow a change through a real component
+
+Start at what the owner can change. Locate its declaration, the code that reads it, the element that
+paints it and the evidence that the change survives a second edit. Two useful examples follow.
+
+### A tab that moves
+
+Open [Rondo's contract](../themes/rondo/components/tabs.showcase/component.json),
+[the component](../themes/rondo/components/tabs.showcase/TabsShowcase.svelte) and
+[the cases](../themes/rondo/components/tabs.showcase/fixtures.json) together.
+
+- The owner supplies the `tabs` list and `initialTab`. The visitor's choice is `$state(null)` until a
+  click sets `chosen` to a **tab ID**. An array position would silently pick a different item after a move.
+- `panels` derives from the visible entries. `activeItem` resolves the choice against them, with the
+  one-based initial setting converted to a zero-based index. One panel needs no switcher. The editor
+  still exposes empty material the owner needs to fill.
+- A control and panel share the component's `uid` and an item key. Inspect `aria-controls`,
+  `aria-selected`, `tabindex`, the keyboard helper, the panel's label and `so-state-off` together.
+  The same ID selects the per-item override from `so_oi`.
+
+Choose the second tab, move it, delete it and remove the last picture. Put two copies on a page.
+Check which item is open, where focus goes, whether the right item's styles moved and what happens
+without scripting. A picture of the initially selected state covers just the first frame.
+
+### A picture that changes shape
+
+In [Mullion's split hero](../themes/mullion/components/hero.split/HeroSplit.svelte) follow the
+`media` part through the [manifest](../themes/mullion/components/hero.split/component.json) to the
+main `SoImage`. The image receives the placement's `so_eager`, responsive `sizes`, `so_px?.media` for
+the moving frame and the `so_o?.media` class. A secondary detail has its own frame and size calculation.
+Read the actual grid and crop beside `cropped(...)`. When a landscape is covering a tall opening the
+source width needed can exceed the width of its box. Use [the sizing exercise](IMAGES.md#choose-the-crop) to check
+which file the browser selects. Change the crop and the owner override separately, then reset each.
+
+## Write a fixture that would catch the regression
+
+The [capture project](../scripts/capture-project.ts) adds `default` and `<axis>-<option>` for every
+non-default option in isolation. Reserve those names. Use unique filenames even ignoring case,
+starting with a letter or digit and using only letters, digits, dots, underscores and hyphens.
+Add combinations where two individually sensible settings could collide. For example this additional
+[Foundation split](../themes/foundation/components/hero.split/fixtures.json) case pairs a wide
+translated heading with a mirrored layout, another tone and a neighbouring section.
+
+```json
+{
+  "workshop-wide-title": {
+    "lang": "de",
+    "props": {
+      "eyebrow": "Druckwerkstatt",
+      "heading": "Zweifarbiger Siebdruck für Anfängerinnen und Anfänger am Donnerstagabend",
+      "lead": "Papier und Farben sind im Kurspreis enthalten."
+    },
+    "variants": { "layout": "media-start", "tone": "inverse" },
+    "after": [{ "component": "content.text", "variants": { "tone": "muted" } }]
+  }
+}
+```
+
+Use `variants` in fixtures and `variant` in [a DSL placement](CONTENT.md#placing-components).
+Add `slots` for nested placements and `overrides` for the actual part and breakpoint the inspector
+writes. For image references use a source-theme media ID. The same fixture on a different host still
+supplies the source theme's components and pictures. The host supplies the typography, grid and
+shared styles. Compare at 360, 768 and 1280, then [perform the edit](BUILDER.md#agents-driving-the-editor).
 
 ## Tables
 
@@ -372,8 +437,8 @@ on the part's class and its reader, and each split to its parts and to a layout 
 A site can place a component from any installed theme, so a component renders on a site whose theme is not its own.
 It relies on its site's theme only for what every theme provides (`shared/core-contract.ts`):
 
-- **Core tokens** (`CORE_TOKEN_IDS`: the Builder's 49 and the site grid's `grid.columns` and `grid.gutter`): read
-  them freely, without a fallback. `grid.columns` is the desktop column count, a bare number for `repeat()` or
+- **Core tokens** in `CORE_TOKEN_IDS` include the site grid's `grid.columns` and `grid.gutter`. Read
+  them freely without a fallback. `grid.columns` is the desktop column count, a bare number for `repeat()` or
   `calc()`; a section that lays out on it narrows it on tablet and phone itself. `grid.gutter` is the space between
   grid columns, not the page's edge margin (`container.gutter`).
 - **Core classes** (`CORE_CLASSES`): `so-section`, `so-surface`, `so-btn` and its appearances, `so-link`,
@@ -389,7 +454,7 @@ lacks keeps it to its own base stylesheet, or its components read it with a fall
 
 ## Where the components came from
 
-They were first written out of the theme's older managed definitions by the Builder's generator, then each was
-rewritten by hand to this document with its rendering checked pixel for pixel against the original
+Early Foundation components were generated from the Builder's managed definitions and rewritten by hand
+with the rendering checked pixel for pixel against the original
 (`scripts/shoot-showcase.mjs`, `scripts/compare-shots.mjs`). Use the same check for any change that should not move
 anything.

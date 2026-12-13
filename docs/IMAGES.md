@@ -1,0 +1,258 @@
+# Making the pictures for a theme
+
+[Creation guide](CREATION.md) · [Placing content](CONTENT.md) · [Svelte components](SVELTE.md) · [Case studies](research/README.md)
+
+A sample picture has two audiences. Someone choosing a kit wants to see what the business does. Someone
+replacing the picture wants the page to keep working with the photo they have. Test both experiences while
+there is still only one picture to change.
+
+## Start with the claim
+
+Describe the one thing the viewer must notice. “An interior” could mean any of a thousand rooms.
+[Foundation](research/services.md#foundation) needs a hand adjusting a stool *in a model of a kitchen*.
+The cut edge of the model tells the viewer what the business offers. If the phone crop loses that edge,
+more pixels in the stool will do little good.
+
+For each site, decide what is fixed across its pictures. Choose the subject, location, light direction,
+viewpoint, palette, recurring shapes and any marks, people or products which have to match. Give the lead
+picture a job and each supporting one a different question. Hunt for actual placements in the kit, layouts,
+patterns, fixtures, collections, shop samples and gallery. Where a card opens an enlarged work, inspect
+both the crop and the whole original.
+
+### A working shot list
+
+Here is a possible set for the [Pressroom exercise](CREATION.md#worked-spec-for-pressroom). These are
+proposed IDs and directions, separate from the live catalogue. Keep the essential plan in the brief.
+Put prompts, reference images, trials and rejects in `.tmp/new-theme/<id>/art/`. Check the source and rights
+of each input before including it in a brief or sending it to a tool.
+
+| ID and use | What has to read | Frame and safe area | If omitted or replaced |
+| --- | --- | --- | --- |
+| `two-pulls`, Home | Two ink colours meet in one print | Wide overhead view. Keep the overlap and a white paper corner within the central square. Words in the adjacent column | Facts and action start earlier. A single ordinary photo uses the same figure |
+| `first-pull`, class step | The same blue arc before the red pass | Match camera, arc, paper edge, bench and shadows. Leave the opposite half plain | Order and step description stay in live text |
+| `finished-print`, session and list | The thing a beginner takes home | Full sheet on detail. Central overlap alone works on a small square card | The list still names level, date and fee |
+| `studio-entrance`, visit | Which entrance faces the courtyard | Horizontal photo, keep the door and threshold together | Directions and access information remain on the page |
+
+Add columns for source, reference version, actual file, intrinsic dimensions, alt text, people accountable
+for approvals, reuse sites and the state of each crop. Plot where copy, controls and masks *could* extend
+under long text. A useful shot list also says **what can be lost**. Here a corner of the bench may go,
+the intersection of the inks must stay.
+
+## Choose the medium
+
+| Need | Make | Study |
+| --- | --- | --- |
+| Proof of scale, an object in use, a process or a particular place | An original fictional scene with one legible incident | [Waypost's listing](research/places.md#waypost), [Bramwell's queue](research/services.md#bramwell) |
+| Art that changes silhouette with the layout | A cutout with real transparency and a safe alternate layout | [Cruet's fork](research/places.md#cruet), [Solway's openings](research/services.md#solway) |
+| A controlled shape, mark, map or repeatable graphic | Draw it once, reuse the same source, keep destinations in live links | [Rondo](research/products.md#rondo), [Purlin](research/services.md#purlin) |
+| Legible software, exact annotations or a consistent sequence | Render a specimen from structured data in the browser | [Stator](research/products.md#stator) |
+| A selectable date, price, menu, heading or action | Use editable type, elements or a component with real state | [Tenure](research/services.md#tenure), [Pavilion](research/places.md#pavilion) |
+
+### Direct a photograph
+
+For a new fictional scene, use the available image generation skill. With Codex, use the built-in image tool
+by default. Describe one deliverable per image. Generate the difficult shot first. Open the result, put it in
+the actual frame, inspect, then change one variable at a time. Copy just the selected source into the theme.
+If the tool is unavailable, keep the shot list, prove the empty state, record the missing art and follow
+the tool's fallback instructions. Never put an unapproved substitute in the pack.
+
+A prompt should specify the **picture**. Let the page provide its own type, framing and surrounding colour.
+Here is a first direction.
+
+> A single overhead photograph of an unbranded printmaker's bench. One warm white sheet, its deckled
+> bottom edge visible, carries a cobalt arc crossed by a vermilion circle. A translucent dark crescent
+> is visible exactly where the inks overlap. The print is freshly pulled. One small blue ink roller at the
+> far right establishes scale. Soft daylight from the upper left, short shadows, a little paper fibre.
+> Landscape framing. Keep the intersection and the near corner of the sheet inside the centre square.
+> The bench continues out of frame. No lettering, logo, interface, border or collage.
+
+Read the image at thumbnail size and again at full size. If the inks appear to be two opaque discs, adjust
+that physical detail before changing the whole composition. Compare the drawing to the actual technique an
+owner would describe.
+
+### Make a companion shot
+
+Use the approved image as an **edit reference** when identity matters. State what is invariant and which
+part changes. Preserve a clean copy of the reference. An independent generation from the same words can
+produce a different room, hand, product or mark.
+
+> Keep this exact camera position, deckled sheet, blue arc, bench grain, roller, crop and lighting. Show
+> the earlier step. Remove the vermilion pass and its dark intersection, leaving the blue arc uninterrupted
+> and the paper beneath otherwise blank. Nothing else moves.
+
+Alternate the two shots at the same size. Check the corners, shadows, scale, number of objects and geometry.
+Where registration must be exact, draw the shapes once as separate layers and produce both states from
+the same source. [Rondo](../themes/rondo/media/) corrected identities across applications and reconciled
+the corresponding names, captions and descriptions ([`a82f3c196`](https://github.com/siteorigin/builder-themes/commit/a82f3c196969c2f9c3c338b7af4c72a2d1e7dd76)). Redrawing the mark from a description
+for each mockup invites drift.
+
+### Cutouts and illustrations
+
+Ask for a transparent background explicitly and request transparency in the tool. Describe the silhouette,
+direction of entry, where the shadow belongs, and the area that must stay clear. Preserve the alpha channel.
+Inspect against white, black, the brand ground and a dark variation. Check for a solid rectangle, a painted
+checkerboard, white fringe, clipped handle, missing contact shadow and transparent padding that displaces
+the subject. Inspect actual pixels after the release conversion too.
+
+[The forkful source](../themes/cruet/media/forkful.webp) measures 2124 × 708. The
+[component](../themes/cruet/components/hero.split/HeroSplit.svelte) uses its roughly 3:1 shape as a signal
+in the automatic treatment. Food occupies the first third and type fits under the handle. Another shape
+sits above the words. A replacement panorama might also be 3:1, so try one **without** that clear space and
+check the manual choice to separate the two. For a laid table the same component accepts a separate tall
+`phoneImage`. Use a second composition when the story needs it and the inspector can explain it.
+
+For an illustration, start with the essential contour. Reduce the number of shapes until the subject reads
+in the smallest view. Compare [Broadsheet's bridge](../themes/broadsheet/media/crossings-bridge.png) with
+[the finished phone opening](research/publications.md#broadsheet). An art direction for a companion could
+specify one flat ink, no text, a single strong span and a boat far enough from the extremities to survive
+the crop. Keep any title, link and dynamic label editable.
+
+### Draw software as software
+
+[Stator's screen sources](../themes/stator/media/screens/) share invented data and draw real type in HTML
+and CSS. The same product needs different views for an opening, feature row, tab, phone and detail. Pick the
+task, number of visible columns, one changed value, selected item and clipping boundary for each view.
+At small sizes, show a smaller part of the task at readable scale.
+
+```sh
+mkdir -p .tmp/stator-proof
+npx tsx --tsconfig tsconfig.json themes/stator/media/screens/render.ts timeline --out .tmp/stator-proof
+```
+
+Inspect `.tmp/stator-proof/taskline-timeline.jpg` beside
+[the registered image](../themes/stator/media/taskline-timeline.jpg). The selector matches an ID suffix.
+With no `--out` the renderer writes into the theme. Use the comparison folder when learning from it.
+The [source](../themes/stator/media/screens/render.ts) waits for the fonts, renders at the intended CSS
+size and captures a larger raster. Keep the same task names and counts on the surrounding pages. A picture
+of a control should read as an example. A visitor action needs a working control outside the picture.
+
+## Choose the crop
+
+1. Measure the **frame** at the widths where the layout changes, including the narrowest column into
+   which the component can be inserted. Record width, height, fit, focal point, overlay and breakpoint.
+   A full-width section can contain a very narrow picture.
+2. For `cover`, place a rectangle of the frame's shape over the source. Mark what gets cut on both axes.
+   Aim first at the part that explains the claim. Use a placement's focal point for a specific shot. For
+   a fixed work such as a print, plan or product interface, consider showing the whole image with space
+   around it. A helpful [Foundation example](../themes/foundation/kits/business.ts) gives two images of
+   a corner different phone positions.
+3. **Estimate the pixels being painted.** For a source of width `W` and height `H` covering a frame
+   `w` by `h`, the uncropped picture occupies `max(w, h × W / H)` CSS pixels across. Multiply that by
+   device pixel ratio to estimate the ideal source width. A 3:1 panorama covering a 320 × 320 square
+   paints 960 CSS pixels across. At 2× that asks for about 1920 source pixels, although the visible
+   frame is only 320 wide. This estimate assumes uniform scaling and no additional zoom.
+4. Inspect the generated `srcset`, `sizes` and `currentSrc` on a built site. Compare the **encoded
+   dimensions of the selected file** with that estimate and what the original can supply. Check a fresh
+   load at each width so the browser has a fair choice. Avoid both blurry crops and downloading a
+   full-page photograph for a small uncropped thumbnail. [Mullion's hero](../themes/mullion/components/hero.split/HeroSplit.svelte)
+   accounts for the extra width ([`74a47ffc6`](https://github.com/siteorigin/builder-themes/commit/74a47ffc6c10275b2708c5ef881d22f77a0184ce)). Its full artwork view also needed an original when
+   the available copies were too small ([`7907222b9`](https://github.com/siteorigin/builder-themes/commit/7907222b9395ffe8535c3ade1983cef341081924)).
+5. If the overlap, face or explanatory part still disappears, change the crop, art direction or layout.
+   Let the phone use a different shot when a placement supports it. When the picture needs to say two
+   different things, put the second detail on the next page. Do not assume the owner has a second file.
+
+For Pressroom, mark the central intersection, arc end and paper corner in the first proof. Try it at the
+catalogue size, as a full-width banner, in a square card and in a narrow column. If the step sequence
+loses the blue arc, show each step whole. On the card the overlap alone may be enough.
+
+## Put it in the pack
+
+### Files and rights
+
+Use original, fictional material cleared for redistribution and dedication under **CC0-1.0**. This is the
+[Builder's first-party sample licence](https://github.com/siteorigin/builder/blob/e1977f9637ba997d76d75511ab215c828f57cc1a/src/catalogue/content.ts#L104), independent of the theme's
+code licence and the fonts' licences. The files become assets people can publish and reuse elsewhere.
+
+- Keep the theme self-contained. No real clients, people, products, locations, endorsements or borrowed
+  logos. A reference for lighting does not give permission to redistribute the photograph. If rights or
+  provenance are unresolved, keep that asset out and record the gap.
+- Write `themes/<id>/media/NOTICE.md` to match the actual set. Identify original drawings, rendered screens
+  and their source material accurately. See [Stator's notice](../themes/stator/media/NOTICE.md) and
+  [Cruet's notice](../themes/cruet/media/NOTICE.md). A media notice covers the media it describes.
+- Use a JPEG, PNG or WebP with the right extension. Keep transparency where needed. Set orientation
+  correctly in the pixels, strip private metadata, keep enough resolution for the largest intended crop
+  and avoid repeated lossy saves. Keep the useful source and any reproducible drawing code. Exclude
+  alternates, large unused originals, private inputs and contact sheets.
+- Use stable, unique IDs describing the subject. Prefer `finished-print` to `hero-3-final-new`. If replacing
+  a file in place, find **every** use of the ID and reconsider alt text, visible captions and crop settings.
+
+### Register once
+
+An illustrative record for the finished sheet in `media/index.ts` follows. Add it to the scaffold's exported
+media array. Resolve from the module so it works when built from another directory.
+
+```ts
+import { fileURLToPath } from 'node:url';
+import type { PackMediaSource } from '@catalogue/pack';
+
+export const PRESSROOM_MEDIA: PackMediaSource[] = [
+  {
+    id: 'finished-print',
+    src: fileURLToPath(new URL('./finished-print.jpg', import.meta.url)),
+    name: 'Two-colour print',
+    alt: 'A cobalt arc and a vermilion circle meet in a dark crescent on white paper',
+    license: 'CC0-1.0'
+  }
+];
+```
+
+Trace [Foundation's registry](../themes/foundation/media/index.ts) through
+[content](../themes/foundation/content.ts) into [the pack](../themes/foundation/pack.ts).
+Use the field's actual type.
+
+| Context | Value |
+| --- | --- |
+| Image property in a kit, layout or pattern | `sampleImage('finished-print')` from `@catalogue/content-dsl` |
+| A different meaning in this placement | `sampleImage('finished-print', 'The final print after the red pass')` |
+| Field expecting an asset ID, such as an entry's featured image | `sampleRef('finished-print')` or `'@media:finished-print'` |
+| Image property inside `fixtures.json` | `"image": { "assetId": "@media:finished-print", "alt": "The final print after the red pass" }` |
+| A component just inserted into an empty project | A valid empty image value, with a considered empty arrangement |
+
+Describe what the picture contributes here. A caption can name the work, year or price. Alt text might
+describe what the viewer needs to compare. Check the result in the DOM. The Builder's reference resolver
+fills missing **or empty** placement alt text from the media record. Passing an empty string alone will
+not make an informative sample decorative. Check that a genuinely decorative treatment contributes no
+duplicate spoken label and a linked image still has an accessible destination.
+
+Use `SoImage` and the [runtime contract](SVELTE.md). Supply an honest `sizes`, pass the placement's
+`so_eager` where appropriate and bind `frame={so_px?.media}` for a compatible picture part named `media`.
+Keep the part, actual visible frame and editor target together. Reserve a stable shape for loaded content.
+Without an asset, release unnecessary space, restore the reading order and maintain contrast. A special
+treatment must survive switching to an unrelated ordinary photo.
+
+## Inspect the delivered result
+
+The quick capture uses [source dimensions and source files](../shared/media.ts). The
+[Builder build](https://github.com/siteorigin/builder/blob/e1977f9637ba997d76d75511ab215c828f57cc1a/src/main/packs/build.ts#L132-L152) rotates as needed, fits inside 2400 × 2400 without
+enlarging, then encodes `media/<id>.webp` at quality 80. Compare the shipped file too. Small type, brush
+edges, transparent shadows, fine ink lines and cropped originals are particularly sensitive. A source
+larger than 2400 or rotated by metadata can look different in these two paths.
+
+```sh
+npm run capture -- --theme cruet --component hero.split
+npm run capture -- --theme cruet --starter juniper-table --shell
+npm run capture -- --theme cruet --starter juniper-table --shell --no-variation
+npm run audit -- --theme cruet --starter juniper-table
+npm run build -- --only cruet
+```
+
+Then use [both Builder imports](BUILDER.md#checking-a-theme-agents-or-before-a-pull-request).
+`builder:check` omits samples by default. Repeat with `--sample-images`, preserving the first report before
+the next run. `--no-variation` changes tokens. It does **not** remove images. A shop's sample catalogue is
+a separate [audit choice](../.agents/skills/theme-audit/SKILL.md).
+
+Before accepting a set, compare the following at actual size, on a phone and as small thumbnails.
+
+- **Physical plausibility.** Count hands and trace objects to their ends. Check mirrors, contact points,
+  shadows, perspective and continuity. The Solway correction ([`9f8ea215f`](https://github.com/siteorigin/builder-themes/commit/9f8ea215f65912cbe7a38e238075bfaf71ebd714)) and Purlin's revisions
+  ([`a429f558b`](https://github.com/siteorigin/builder-themes/commit/a429f558baf1894a0aa626a9ac0ffc0ddf5ff7e5), [`f12afa559`](https://github.com/siteorigin/builder-themes/commit/f12afa559992d176eade9d9fd8bd02e5eed78a57)) are reasons to zoom in even on secondary pictures.
+- **Truth across pages.** Match the picture to the menu, dish, room, product, map, material, stated colour
+  and opening hours. Compare the listing, gallery, entry, caption and alt text together ([`94eddee75`](https://github.com/siteorigin/builder-themes/commit/94eddee7558eacbc8a25e6f2f393a76b3f53639b)).
+- **Reading and interaction.** Check every overlay on the darkest and lightest likely replacement. Try the
+  actual viewer, next and previous items, close, keyboard focus, touch, a long caption and a missing one.
+- **Import and export.** Test a new project twice. Replace a sample with a portrait and a wide image.
+  Clear it. Look for a blank strip, stranded shadow, orphan caption, stale alt text or hidden action.
+  Inspect network failures, the real generated file, the gallery cover and the full exported page.
+
+Record the picture ID, placement, look, width and decision after a correction. That lets a future change
+preserve what the viewer needs to see without preserving an accident of this particular crop.

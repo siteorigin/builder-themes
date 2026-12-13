@@ -1,7 +1,7 @@
 # Broadsheet: review
 
 The theme's design decisions and the author's notes, gate by gate, with what the run made of them
-(`.claude/skills/new-theme/references/owner-review.md`). The Decisions section is pasted into every design review's
+(`.agents/skills/new-theme/references/owner-review.md`). The Decisions section is pasted into every design review's
 brief for this theme.
 
 ## Decisions

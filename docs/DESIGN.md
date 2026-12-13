@@ -1,23 +1,17 @@
 # Component design language
 
-This is the standard every theme uses to build and score components. PageSugar's recursively reviewed catalogue was
-an early reference for component structure. The Builder themes express that design practice in Svelte 5 components
-with scoped styles on a theme's `--so-*` tokens and a manifest of properties, parts and variant axes
-(`docs/SVELTE.md`).
+This is the design standard for SiteOrigin Builder themes. Read it while deciding what to build,
+while reviewing a rendering and when two precedents disagree. The author's explicit decisions and the
+shared contracts matter more than a preference inferred from a neighbouring theme.
 
-It is read in three places:
-
-- **Before a component is built or ported.** `docs/PLAYBOOK.md` reads it before the first line of
-  markup is written. The build gets a component to _good_; it does not have to get it to excellent.
-- **During the design review.** The reviewer receives this document as the standard, its brief
-  is written from §7, and it scores against §7, never against whatever components happen to
-  ship already.
-- **When two rules collide.** This document outranks sibling precedent. If a theme's
-  existing components disagree with a rule here, the rule wins and they get refined.
-
-This document covers one component in one theme, and `npm run showcase` shows every component of
-a theme together as a site. Foundation is the first theme, so its tokens and components are the
-worked examples; they are examples, not the template other themes follow.
+- **Build.** Start with [a goal and one real journey](CREATION.md). Use [the playbook](PLAYBOOK.md)
+  and [Svelte contract](SVELTE.md) for one component. Compare [the current designs](THEMES.md) and
+  [the changes that made them work](research/README.md).
+- **Review.** Load [theme-design](../.agents/skills/theme-design/SKILL.md) as specialist context for the
+  global `/design-review`. Use §7 for local component judgement. Bring the standards and ranked questions
+  into the global brief. The installed workflow owns its own scoring and stopping rules.
+- **Rate a finished site kit or whole theme.** Use [RATING](RATING.md). The usefulness of a starting
+  website depends on the path through it and the work involved in changing it.
 
 ### Theme-level and component-level rules
 
@@ -88,12 +82,10 @@ the tells in full.
 
 ### Where the design happens
 
-The build produces a component that keeps the contract, uses these foundations and has a
-compositional idea. The design review then runs rounds of capture, adversarial review against
-§7, fix and re-score, in the component's theme (and its switch family), until the score stops
-moving. That loop is where
-the quality comes from. Nobody should expect a first build to be excellent, and nobody should
-let a review end while it is merely fine.
+Test the compositional idea with real copy, a credible picture, no picture and a first owner edit.
+Capture the weakest state in the actual page. Rank changes by what someone will notice or be able to do.
+Change the layer responsible and revisit the same view, the next section and another consumer.
+A reviewer who cannot name the improvement in the resulting page has no evidence for a higher score.
 
 ---
 
@@ -421,7 +413,8 @@ theme's `.so-btn` rules in its stylesheet: height, padding, weight, tone-change 
 (`color.brand-strong`, never an opacity fade), press, and the colours on dark and brand
 grounds.
 
-- **[Component]** Exactly one primary per state. Secondary actions are `secondary` or `text`.
+- **[Component]** One primary per action state. Secondary actions are `secondary` or `text`.
+  A passage, index or passive illustration can have a clear focal point without any primary button.
 - Touch targets are at least 24 px by WCAG 2.2 and 44 px wherever a coarse pointer is likely;
   links in running prose are the exception.
 
@@ -461,15 +454,16 @@ findings.
   (`ai-examples.ts`) carry other businesses: a trade, a garden service, a clinic, a charity.
   Every section is reviewed with at least one of them. If the layout only looks right with the
   house business's copy, that is a finding.
-- **No fabricated proof.** No invented ratings, customer counts, press quotes or scarcity.
-  Testimonial defaults are clearly illustrative and structured so real provenance fits; logo
-  defaults are fictional wordmarks.
+- **No fabricated proof.** Keep invented testimonials, ratings, customer counts, client logos, press
+  quotes and scarcity out of defaults, examples and kits. Demonstrate work with a real process,
+  an example deliverable or a useful detail. A field for provenance should accept the owner's own material.
 - **Stress cases.** Every section has fixtures (its folder's `fixtures.json`) for
   long copy, one item, the list's maximum, a missing image and right-to-left text. Stress
   fixtures can be blunt; the defaults cannot.
-- **Imagery** is the owner's. Defaults use Builder's empty-image placeholder or the starter's
-  sample photographs; never stock clichés, clay figures or gradient blobs. The placeholder is
-  the theme's to restyle, and stays quiet.
+- **Imagery.** Give the picture a job and decide what can be cropped before producing it. Keep titles
+  and calls to action live. Try an ordinary replacement and an empty import. A meaningful alternative
+  may be initials, a useful text arrangement or the complete removal of an optional panel.
+  See [the image guide](IMAGES.md) and [Pavilion's two imports](research/README.md#the-same-site-without-pictures).
 
 ### 3.10 Where styles live
 
@@ -605,11 +599,28 @@ family (`tests/themes.test.ts`).
 faces, colours, radii, shadows and movement. A component never names a theme's identity (no
 "Fraunces" in a component, no hex colour), so it reads on another theme's site.
 
-**What that means for a review.** A component review captures the theme that owns it (and the
-other themes of its switch family). A finding that comes from a token (a colour, a face, a
-radius) is a theme finding, fixed in the token; one that comes from the structure is a component
-finding. A structure that depends on its theme's look (a layout that only balances with a serif
-display, a card that only separates because of a tint) fails §7 dimension 2.
+**What that means for a review.** Capture the source component on its own site, its switch family
+and, for a full review, every published host. Test the reverse when changing a host's foundations.
+If the same role fails across unrelated components, check the host token, surface or class first.
+If only this structure loses balance in a different face, correct its own layout. A single misplaced
+crop may belong to the kit. [Trace it before changing a default](CREATION.md#read-failures-back-to-their-source).
+
+### Judging pages and site kits
+
+1. **Start at gallery size.** Describe what this business offers from the opening, including the real
+   name and navigation. Cover its photo. If the offer vanishes, find the fact that belongs in live text.
+   [Cruet](research/places.md#cruet) gives food the stage while keeping the next visit practical.
+2. **Read the joins.** Look at the bottom of the first screen and the top of the next. Two beautiful
+   section captures can produce two competing headings, a double gap or an unbroken wall of callouts.
+   Identify a change of pace between the opening, comparison, detail and end. Review the footer from
+   a deep link as well as from Home.
+3. **Test the relationship that matters.** Keep the right price with its item, time with its speaker,
+   heading with its image and action with its consequence. Check at 360, 768 and 1280, then resize
+   between them. Try a longer label, another language and an empty list.
+4. **Leave the prepared path.** Land directly on an entry. Move to its archive, filter, choose another
+   entry and go back. Inspect the unavailable service or missing image state. Try the same route with
+   an ordinary owner's materials. [Barrow](research/products.md#barrow) has to remain useful even
+   when no store is connected.
 
 ---
 
@@ -653,12 +664,13 @@ theme of its switch family), and commits to a number.
 
 ### Dimensions
 
-Eight dimensions, each scored 0 to 10, averaged into the round score. The first five carry
-most of the weight because they are where placeholders fail.
+For a local component score give each of the eight dimensions 0 to 10. Average them equally and
+apply the calibration rules below. When the global workflow supplies an overall score, keep it as
+reported. Do not recompute it using this mean.
 
 | #   | Dimension                  | The question                                                                                                                                         |
 | --- | -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | Hierarchy and focus        | Blur the capture. Is exactly one thing dominant, and is it the right thing? Is there exactly one primary action per state?                           |
+| 1   | Hierarchy and focus        | Blur the capture. Is exactly one thing dominant, and is it the right thing? Is there one primary where the state calls for action?                           |
 | 2   | Composition and the move   | Can you name the one structural move in a sentence? Does it survive at 360 px, and with another theme's tokens? Does the layout use the width at 1280 px? Is it this theme's own (§4)? |
 | 3   | Typography                 | Is every element's type from a text style, with weight contrast, tracking that tightens with size, bounded measure, balanced headings, tabular numerals? |
 | 4   | Spacing and rhythm         | Five or fewer space values? Do gaps group by proximity at 1:3 or better? Does everything share one start edge?                                      |
@@ -723,7 +735,8 @@ writes `measurements.json` beside the captures: read it before claiming overflow
 or a height change from a screenshot.
 
 - **Squint test.** Blur the 1280 px default capture by 8 px. One element must remain dominant.
-- **Primary count.** Count `SoLink`s with `appearance="primary"` per state. The answer is one.
+- **Primary count.** Inspect visible actions together per state, including buttons. Expect one
+  primary in a decision and none in a passive section. Check the neighbours for competing actions.
 - **Spacing entropy.** List every space token and literal length in padding, margin and gap
   inside the root. More than five distinct values, or a literal off the 4 px grid, is a finding.
 - **Weight count.** The weights of the text tokens used, plus any literal `font-weight`. More
@@ -749,21 +762,23 @@ or a height change from a screenshot.
   testimonials.
 - **Thumbnail check.** The Insert thumbnail (photographed at 1280 px by `npm run build`) shows
   the strong move in every option.
-- **Overflow and targets.** `measurements.json` reports no horizontal overflow at 360 px and no
-  touch target under 44 px in any fixture.
+- **Overflow and targets.** Expect no document overflow at 360 px. Investigate every rectangle under
+  44 px. Test the live label, corners and adjacent controls before concluding the hit area is small.
+  Preserve evidence for a [verified exception](research/services.md#purlin).
 - **Other business.** Render one of the component's examples from outside the house business.
   If the layout only works with the house business's copy, that is a composition finding.
 
 ### What the reviewer is told
 
-The brief always includes: this document as the standard; the component's stated strong move;
-the issue's requirements as commitments rather than the rubric; the §6 list as a checklist; the
-calibration rules; the captures in the component's theme and the rest of its switch family; and the instruction that existing
-components are not the reference. It is told to rank findings by what they would move the
-score, to write each as a change with a predicted delta, to say whether each is a theme or a
-component finding, and to run the one-change test before awarding a 10. It receives §2 House
-taste as constraints it prices around rather than against. The last round of fixes is always
-re-scored: a review that ends with changes nobody scored has not ended.
+Include the task, the component's strongest idea, what must survive, actual design decisions and
+house taste. Bring the §6 failure modes, §7 criteria and calibration, the same cases on the relevant
+hosts and one page showing the neighbours. Use existing work to teach a technique. It sets no ceiling.
+Ask for the most consequential finding, the evidence, the likely owning layer and a change whose
+effect can be seen. Apply the one-change test before awarding 10.
+
+Follow [the specialist brief](../.agents/skills/theme-design/references/review-brief.md) for a global
+review. Record which revision was scored and which was finally verified. Check the last changes with
+fresh captures. A final unscored comparison can demonstrate a fix but cannot earn a new score.
 
 ---
 

@@ -8,7 +8,7 @@ name: Catalogue
 # of it could differ. A run is refused unless that job (`Verify signed releases`) passed and uploaded its result,
 # `sopack-verification`, while it ran; the releases published are the `sopack-release` artifact it names, by ID, and
 # only if its bytes are the digest it verified, each release one for one with a verified row
-# (.claude/skills/release/scripts/verified.mjs). `npm run catalogue` (scripts/catalogue.ts) builds the next index from the one published now and those
+# (.agents/skills/release/scripts/verified.mjs). `npm run catalogue` (scripts/catalogue.ts) builds the next index from the one published now and those
 # releases, checks each from its own archive, and signs it with the catalogue key; scripts/catalogue-upload.ts writes
 # each new archive and cover to its content-addressed path where nothing is, then the index, only over the index it was
 # built from. It runs in `theme-release`, the environment that holds the catalogue key for publishing, which allows
@@ -157,7 +157,7 @@ jobs:
           done
           echo "Every release was built from $head_sha on Builder $pin."
           test -n "$SOPACK_RELEASE_KEY_ID" || { echo "::error::The environment names no SOPACK_RELEASE_KEY_ID."; exit 1; }
-          node .claude/skills/release/scripts/verified.mjs .tmp/publish/verification \
+          node .agents/skills/release/scripts/verified.mjs .tmp/publish/verification \
             --commit "$head_sha" --builder "$pin" --key-id "$SOPACK_RELEASE_KEY_ID" --releases .tmp/publish/releases
       - name: The index published now
         id: current
