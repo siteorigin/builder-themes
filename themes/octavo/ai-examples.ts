@@ -55,6 +55,14 @@ export const OCTAVO_EXAMPLES: AiExample[] = [
     props: { eyebrow: 'A sample edition', issue: 'No. 12', date: '14 November 2026', heading: 'Six questions before you sign a contract', lead: 'What to ask, and in what order.', actionLabel: 'Read the full edition', actionLink: '/editions/' }
   },
   {
+    id: 'newsletter-opening',
+    componentId: 'hero.split',
+    keywords: ['newsletter', 'email', 'weekly', 'opening', 'hero', 'home', 'promise'],
+    description: 'A newsletter’s home page opening: its promise very large, one action and room for a cut-out picture across the page under it',
+    variants: { layout: 'scene', tone: 'cover-3' },
+    props: { eyebrow: 'An email newsletter', heading: 'Useful letters about everyday things', lead: 'What to buy, what to keep and what to read before you sign.', primaryLabel: 'Subscribe', primaryLink: '/subscribe/' }
+  },
+  {
     id: 'newsletter-signup',
     componentId: 'block.signup',
     keywords: ['newsletter', 'subscribe', 'signup', 'email', 'list', 'updates', 'join'],
