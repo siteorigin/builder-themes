@@ -172,6 +172,11 @@ export const BROADSHEET_LAYOUTS: PageLayout[] = [
       emptyMessage: 'New articles will appear here as they are published.'
     }, { variant: { layout: 'standard' } })
   ]),
+  // Only Home is certain to exist. Further links can follow the titles and descriptions of the pages chosen.
+  pageLayout({ id: 'directory', name: 'Site index', description: 'A page directory starting with Home, followed by the latest published articles. Add pages in reading order and their titles and summaries will follow.', category: 'other', tags: ['directory', 'index', 'pages', 'sitemap', 'contents'] }, (b) => [
+    b.place('content.pages', { ...title, showImages: false, items: [{ pageLink: pageLink('home'), group: 'Start here' }] }),
+    b.place('blog.posts', { heading: 'Latest articles', count: 8, filterBy: 'category' }, { variant: { layout: 'text', tone: 'muted' } })
+  ]),
   pageLayout({ id: 'issues', name: 'Back issues', description: 'A searchable archive under the page’s title, its number larger than any headline, with its date and contents, and a subscription notice.', category: 'blog', tags: ['issues', 'archive', 'back issues', 'magazine', 'contents'] }, (b) => [
     b.place('blog.issues', {
       ...title,
