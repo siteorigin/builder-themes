@@ -21,6 +21,7 @@
 		caption = 'Class times, in local time',
 		table,
 		rowHeaders = false,
+		shortLabels = false,
 		density = 'default',
 		tableStyle = 'default',
 		highlightLast = false,
@@ -45,6 +46,7 @@
 		`so-table--layout-${variant_layout}`,
 		`so-table--style-${tableStyle}`,
 		`so-table--density-${density}`,
+		shortLabels && rowHeaders && table?.columns?.length > 1 && 'so-table--short',
 		highlightLast && 'so-table--total',
 		so_o?.root,
 		className
@@ -68,6 +70,7 @@
 				<SoTable
 					{table} {caption} {rowHeaders}
 					label={String(heading ?? '').trim()}
+					tableClass={so_o?.table}
 					columnHeadClass={so_o?.columnHead}
 					rowHeadClass={so_o?.rowHead}
 					groupHeadClass={so_o?.groupHead}
@@ -189,7 +192,6 @@
 	}
 	:where(.so-table--tone-inverse) .so-table__lead {
 		color: var(--so-color-on-inverse);
-		opacity: 0.78;
 	}
 
 	/* Keep the same spacing in the scrolling and pinned columns, including
@@ -219,8 +221,33 @@
 		border-block-start: 2px solid currentColor;
 	}
 
+	/* A few letters or a number can give their space to the values. Follow the
+	   runtime's 40% limit at high zoom so the pinned cell never covers them.
+	   Keep normal column widths for wide tables. */
+	@media screen {
+		@scope (.so-table--short) {
+			:scope :global(:where([role="region"])) {
+				scroll-padding-inline-start: min(4.25em, 40%);
+			}
+			:scope :global(:where(tr > th[scope="row"], tr > th[scope="col"]:first-child)) {
+				width: min(4.25em, 40cqi);
+				min-width: min(4.25em, 40cqi);
+				padding-inline-end: min(0.4em, 2cqi);
+			}
+			:scope :global(:where(tr:has(> :last-child:nth-child(-n+3)) > :not(:first-child))) {
+				min-width: min(5.5em, 60cqi);
+				padding-inline: min(var(--so-table-cell-padding-inline, 1em), 2cqi);
+			}
+		}
+	}
+
 	/* Keep all twelve columns on a narrow print page, including their insets. */
 	@media print {
+		/* On narrow paper let even a twelve-column row fit its largest letters.
+		   Preserve the reader’s type size on wider sheets. */
+		.so-table__body :global(:where(table:has(thead th:nth-child(9)))) {
+			font-size: min(1em, max(10pt, 4.5vw));
+		}
 		.so-table__body :global(:is(th, td)) {
 			padding-inline: min(0.5em, 0.75vw);
 		}

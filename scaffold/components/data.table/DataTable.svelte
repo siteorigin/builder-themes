@@ -18,6 +18,7 @@
 		caption = 'What the table lists',
 		table,
 		rowHeaders = false,
+		shortLabels = false,
 		density = 'default',
 		tableStyle = 'default',
 		highlightLast = false,
@@ -41,6 +42,7 @@
 		`data-table--layout-${variant_layout}`,
 		`data-table--style-${tableStyle}`,
 		`data-table--density-${density}`,
+		shortLabels && rowHeaders && table?.columns?.length > 1 && 'data-table--short',
 		highlightLast && 'data-table--total',
 		so_o?.root,
 		className
@@ -63,6 +65,7 @@
 			<SoTable
 				{table} {caption} {rowHeaders}
 				label={String(heading ?? '').trim()}
+				tableClass={so_o?.table}
 				columnHeadClass={so_o?.columnHead}
 				rowHeadClass={so_o?.rowHead}
 				groupHeadClass={so_o?.groupHead}

@@ -897,5 +897,198 @@
       "rowHeaders": true
     },
     "variants": { "layout": "reading" }
+  },
+  "short": {
+    "props": {
+      "table": {
+        "columns": [ { "id": "c0", "label": "Week" }, { "id": "c1", "label": "We bring" }, { "id": "c2", "label": "You choose" } ],
+        "rows": [
+          {
+            "id": "r0",
+            "cells": { "c0": [ { "text": "One" } ], "c1": [ { "text": "A model and two plans" } ], "c2": [ { "text": "A layout" } ] }
+          },
+          {
+            "id": "r1",
+            "cells": { "c0": [ { "text": "Two" } ], "c1": [ { "text": "Paint samples" } ], "c2": [ { "text": "A color" } ] }
+          },
+          {
+            "id": "r2",
+            "cells": { "c0": [ { "text": "Three" } ], "c1": [ { "text": "A list of costs" } ], "c2": [ { "text": "What to keep" } ] }
+          }
+        ]
+      },
+      "caption": "A room in three weeks",
+      "rowHeaders": true,
+      "shortLabels": true,
+      "heading": "Drawing up the design"
+    }
+  },
+  "short-roomy": {
+    "props": {
+      "table": {
+        "columns": [ { "id": "c0", "label": "Week" }, { "id": "c1", "label": "We bring" }, { "id": "c2", "label": "You choose" } ],
+        "rows": [
+          {
+            "id": "r0",
+            "cells": { "c0": [ { "text": "One" } ], "c1": [ { "text": "A model and two plans" } ], "c2": [ { "text": "A layout" } ] }
+          },
+          {
+            "id": "r1",
+            "cells": { "c0": [ { "text": "Two" } ], "c1": [ { "text": "Paint samples" } ], "c2": [ { "text": "A color" } ] }
+          },
+          {
+            "id": "r2",
+            "cells": { "c0": [ { "text": "Three" } ], "c1": [ { "text": "A list of costs" } ], "c2": [ { "text": "What to keep" } ] }
+          }
+        ]
+      },
+      "caption": "A room in three weeks",
+      "rowHeaders": true,
+      "shortLabels": true,
+      "heading": "Drawing up the design",
+      "density": "relaxed"
+    }
+  },
+  "short-striped": {
+    "props": {
+      "table": {
+        "columns": [ { "id": "c0", "label": "Week" }, { "id": "c1", "label": "We bring" }, { "id": "c2", "label": "You choose" } ],
+        "rows": [
+          {
+            "id": "r0",
+            "cells": { "c0": [ { "text": "One" } ], "c1": [ { "text": "A model and two plans" } ], "c2": [ { "text": "A layout" } ] }
+          },
+          {
+            "id": "r1",
+            "cells": { "c0": [ { "text": "Two" } ], "c1": [ { "text": "Paint samples" } ], "c2": [ { "text": "A color" } ] }
+          },
+          {
+            "id": "r2",
+            "cells": { "c0": [ { "text": "Three" } ], "c1": [ { "text": "A list of costs" } ], "c2": [ { "text": "What to keep" } ] }
+          }
+        ]
+      },
+      "caption": "A room in three weeks",
+      "rowHeaders": true,
+      "shortLabels": true,
+      "heading": "Drawing up the design",
+      "tableStyle": "striped",
+      "density": "compact"
+    }
+  },
+  "short-rtl": {
+    "lang": "ar",
+    "props": {
+      "table": {
+        "columns": [
+          { "id": "c0", "label": "اليوم" },
+          { "id": "c1", "label": "صباحًا", "align": "center" },
+          { "id": "c2", "label": "مساءً", "align": "end" }
+        ],
+        "rows": [
+          { "id": "r0", "cells": { "c0": [ { "text": "الاثنين" } ], "c1": [ { "text": "09:00" } ], "c2": [ { "text": "18:00" } ] } },
+          { "id": "r1", "cells": { "c0": [ { "text": "الثلاثاء" } ], "c1": [ { "text": "10:00" } ], "c2": [ { "text": "19:00" } ] } },
+          { "id": "r2", "cells": { "c0": [ { "text": "الأربعاء" } ], "c1": [ { "text": "09:00" } ], "c2": [ { "text": "16:00" } ] } }
+        ]
+      },
+      "caption": "أوقات العمل",
+      "rowHeaders": true,
+      "shortLabels": true,
+      "heading": "الجدول"
+    }
+  },
+  "short-wide": {
+    "props": {
+      "table": {
+        "columns": [
+          { "id": "c0", "label": "Day" },
+          { "id": "c1", "label": "Subject" },
+          { "id": "c2", "label": "Starts", "align": "center" },
+          { "id": "c3", "label": "Booking", "align": "end" }
+        ],
+        "rows": [
+          { "id": "r0", "cells": { "c0": [ { "text": "Around the table" } ] }, "groupColumnId": "c0" },
+          {
+            "id": "r1",
+            "cells": {
+              "c0": [ { "text": "Monday" } ],
+              "c1": [ { "text": "Plan to scale", "strong": true } ],
+              "c2": [ { "text": "10:30" } ],
+              "c3": [ { "text": "See dates", "link": { "type": "url", "target": "https://example.com/plan" } } ]
+            }
+          },
+          {
+            "id": "r2",
+            "cells": {
+              "c0": [ { "text": "Wednesday" } ],
+              "c1": [ { "text": "Making room for more chairs" } ],
+              "c2": [ { "text": "16:30" } ],
+              "c3": [ { "text": "Ask us", "link": { "type": "email", "target": "studio@example.com" } } ]
+            }
+          },
+          { "id": "r3", "cells": { "c0": [ { "text": "Working with light" } ] }, "groupColumnId": "c0" },
+          {
+            "id": "r4",
+            "cells": {
+              "c0": [ { "text": "Thursday" } ],
+              "c1": [ { "text": "Bring a sketch", "em": true } ],
+              "c2": [ { "text": "14:00" } ],
+              "c3": [ { "text": "Drop in" } ]
+            }
+          },
+          {
+            "id": "r5",
+            "cells": {
+              "c0": [ { "text": "Saturday" } ],
+              "c1": [ { "text": "Reading a shadow" } ],
+              "c2": [ { "text": "19:30" } ],
+              "c3": [ { "text": "No places left" } ]
+            }
+          }
+        ]
+      },
+      "caption": "Sessions this week",
+      "rowHeaders": true,
+      "shortLabels": true,
+      "heading": "Drawing up the design",
+      "tableStyle": "grid"
+    }
+  },
+  "short-inactive": {
+    "props": {
+      "table": {
+        "columns": [ { "id": "c0", "label": "Week" }, { "id": "c1", "label": "We bring" }, { "id": "c2", "label": "You choose" } ],
+        "rows": [
+          {
+            "id": "r0",
+            "cells": { "c0": [ { "text": "One" } ], "c1": [ { "text": "A model and two plans" } ], "c2": [ { "text": "A layout" } ] }
+          },
+          {
+            "id": "r1",
+            "cells": { "c0": [ { "text": "Two" } ], "c1": [ { "text": "Paint samples" } ], "c2": [ { "text": "A color" } ] }
+          },
+          {
+            "id": "r2",
+            "cells": { "c0": [ { "text": "Three" } ], "c1": [ { "text": "A list of costs" } ], "c2": [ { "text": "What to keep" } ] }
+          }
+        ]
+      },
+      "caption": "A room in three weeks",
+      "rowHeaders": false,
+      "shortLabels": true,
+      "heading": "Drawing up the design"
+    }
+  },
+  "short-solo": {
+    "props": {
+      "table": {
+        "columns": [ { "id": "c0", "label": "Day" } ],
+        "rows": [ { "id": "r0", "cells": { "c0": [ { "text": "Mon" } ] } }, { "id": "r1", "cells": { "c0": [ { "text": "Tue" } ] } } ]
+      },
+      "caption": "Next meeting",
+      "rowHeaders": true,
+      "shortLabels": true,
+      "heading": "Drawing up the design"
+    }
   }
 }

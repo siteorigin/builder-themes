@@ -22,7 +22,9 @@
 			"type": "string",
 			"label": "Caption",
 			"default": "",
-			"description": "A short title for the table, shown above it and read out before it. It also names the table’s scrolling area. Leave it empty when a heading beside the table already says what it is."
+			"description": "A short title for the table, shown above it and read out before it. It also names the table’s scrolling area. Leave it empty when a heading beside the table already says what it is.",
+			"maxLength": 240,
+			"group": "Table"
 		},
 		"table": {
 			"type": "table",
@@ -107,12 +109,58 @@
 					}
 				]
 			},
-			"sampleDefault": true
+			"sampleDefault": true,
+			"group": "Table"
 		},
 		"rowHeaders": {
 			"type": "boolean",
 			"label": "Use the first column as row headings",
-			"default": false
+			"default": false,
+			"description": "Pin a name or date at the start as the other columns scroll past. Screen readers use it to identify the row.",
+			"group": "Table"
+		},
+		"shortLabels": {
+			"type": "boolean",
+			"label": "Narrow first column",
+			"default": false,
+			"description": "Use for short labels such as a day, size or week number. Up to three columns can share a narrow screen. Longer tables still scroll.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "rowHeaders",
+						"equals": true
+					}
+				}
+			],
+			"group": "Table"
+		},
+		"tableStyle": {
+			"type": "enum",
+			"label": "Dividers",
+			"default": "default",
+			"options": [
+				{
+					"value": "default",
+					"label": "Ruled rows"
+				},
+				{
+					"value": "striped",
+					"label": "Striped rows"
+				},
+				{
+					"value": "grid",
+					"label": "Rows and columns"
+				}
+			],
+			"group": "Display"
+		},
+		"highlightLast": {
+			"type": "boolean",
+			"label": "Emphasise the final row",
+			"default": false,
+			"group": "Display",
+			"description": "Use this for the total or the final step. Group headings keep their own style."
 		}
 	},
 	"parts": {
@@ -142,7 +190,7 @@
 		},
 		"columnHead": {
 			"nodeId": "columnHead",
-			"label": "Column heading",
+			"label": "Column and group headings",
 			"styleControls": [
 				"textStyle",
 				"color",
@@ -179,7 +227,7 @@
 	},
 	"variantAxes": {
 		"density": {
-			"label": "Density",
+			"label": "Cell spacing",
 			"prop": "variant_density",
 			"default": "default",
 			"options": {
@@ -188,6 +236,9 @@
 				},
 				"compact": {
 					"label": "Compact"
+				},
+				"relaxed": {
+					"label": "Roomy"
 				}
 			}
 		}

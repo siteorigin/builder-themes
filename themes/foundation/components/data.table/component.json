@@ -232,6 +232,22 @@
 			"default": false,
 			"group": "Display",
 			"description": "Use this for the total or the final step. Group headings keep their own style."
+		},
+		"shortLabels": {
+			"type": "boolean",
+			"label": "Narrow first column",
+			"default": false,
+			"description": "Use for short labels such as a day, size or week number. Up to three columns can share a narrow screen. Longer tables still scroll.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "rowHeaders",
+						"equals": true
+					}
+				}
+			],
+			"group": "Table"
 		}
 	},
 	"parts": {
@@ -335,7 +351,7 @@
 		},
 		"body": {
 			"nodeId": "body",
-			"label": "Table",
+			"label": "Space around the table",
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline"
@@ -349,6 +365,16 @@
 				"color",
 				"paddingBlock",
 				"paddingInline"
+			]
+		},
+		"table": {
+			"nodeId": "table",
+			"label": "Table",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border"
 			]
 		}
 	},

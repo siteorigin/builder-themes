@@ -96,8 +96,8 @@
 	},
 	"data.table": {
 		"check": "static",
-		"shipped": "88ae1f563bccb878909e5341617988361787b651213df9efdfb6e4ea97cca7f3",
-		"unmarked": "e4c8318a811400624c93ebf3b2f3c91cb0e73c8f336cfa32ff45b0fe200665ee"
+		"shipped": "f58c2957b672e3946336352db8f40b2f8ab668b67d0b47dc80ac8ffb41892d74",
+		"unmarked": "246d2982d2cfeb8bf244e8ad018ae5d759a42b011f3c77b9d991e36785f6f9e4"
 	},
 	"faq.list": {
 		"check": "static",
@@ -156,8 +156,8 @@
 	},
 	"block.table": {
 		"check": "static",
-		"shipped": "4b2e42fc089871a56c39ab959e44a39a09d4141b52c427f53d33ddb2bd34ad57",
-		"unmarked": "4b2e42fc089871a56c39ab959e44a39a09d4141b52c427f53d33ddb2bd34ad57"
+		"shipped": "af82ea5976d4acc19df25eda87d0d30c013a33b29d578c27e117875a73af7d09",
+		"unmarked": "af82ea5976d4acc19df25eda87d0d30c013a33b29d578c27e117875a73af7d09"
 	},
 	"media.audio": {
 		"check": "static",
