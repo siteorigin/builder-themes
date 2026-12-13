@@ -27,6 +27,9 @@
 	} = $props();
 
 	const listed = $derived(items?.some((item) => has(item.label) || has(item.value)));
+
+	// A range such as $12–$15 has no letters for dir="auto" to follow.
+	const direction = (value) => (/\p{Nd}.*[–—-].*\p{Nd}/u.test(value) && !/\p{L}/u.test(value) ? 'ltr' : 'auto');
 </script>
 
 {#if has(heading) || listed || so_editing}
@@ -50,9 +53,9 @@
 								{#if !has(item.value)}
 									—
 								{:else if has(item.link)}
-									<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="link" dir="auto" class="facts__link">{item.value}</SoLink>
+									<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="link" dir={direction(item.value)} class="facts__link">{item.value}</SoLink>
 								{:else}
-									<span data-so-text={so_text?.('items.value', item.id)} dir="auto">{item.value}</span>
+									<span data-so-text={so_text?.('items.value', item.id)} dir={direction(item.value)}>{item.value}</span>
 								{/if}
 							</dd>
 						</div>
@@ -194,5 +197,33 @@
 	}
 	:where(.facts--layout-grid) .facts__row:where(:last-child) {
 		border-block-end: 1px dotted var(--facts-rule);
+	}
+	/* A portion and a price can fit side by side even in a narrow card.
+	   A longer amount may take the whole next line, still aligned with the prices above. */
+	:where(.facts--layout-prices) .facts__row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		column-gap: var(--so-space-md);
+	}
+	:where(.facts--layout-prices) .facts__label {
+		flex: 1 1 min(8rem, 100%);
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		font-weight: var(--so-text-body-weight);
+		line-height: var(--so-text-body-line-height);
+		letter-spacing: var(--so-text-body-tracking);
+		text-transform: none;
+		color: inherit;
+	}
+	:where(.facts--layout-prices) .facts__value {
+		font-weight: var(--so-text-eyebrow-weight);
+		margin-inline-start: auto;
+		text-align: end;
+	}
+	.facts__label,
+	.facts__value,
+	.facts__heading {
+		overflow-wrap: anywhere;
 	}
 </style>

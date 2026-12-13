@@ -2,7 +2,7 @@
 	"componentId": "block.facts",
 	"contractVersion": 1,
 	"name": "Key facts",
-	"description": "Opening times, ingredients or booking details in a ruled list. Link a value to a phone number, a map or a page. An empty value prints a dash. Use the surrounding section’s colors or choose a panel with its own background.",
+	"description": "Pair opening times, portions or ingredients with their details. Use Price list for short amounts aligned at the far edge. Link a value to a phone number, a map or a page. An empty value prints a dash.",
 	"category": "content",
 	"tags": [
 		"facts",
@@ -402,6 +402,9 @@
 				},
 				"grid": {
 					"label": "Grid of pairs"
+				},
+				"prices": {
+					"label": "Price list"
 				}
 			}
 		}
