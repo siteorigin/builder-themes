@@ -72,5 +72,20 @@
 			"lastLabel": "",
 			"event": ""
 		}
+	},
+	"a-week": {
+		"props": {
+			"heading": "If we let you down",
+			"lead": "Someone who was not involved reads the file and replies within five working days.",
+			"months": "Mon, Tue, Wed, Thu, Fri, Mon",
+			"firstLabel": "You tell us",
+			"dropLabel": "Someone else here looks into it",
+			"lastLabel": "We reply",
+			"dropFrom": 2,
+			"dropTo": 5,
+			"event": "",
+			"eventMonth": 0,
+			"items": []
+		}
 	}
 }

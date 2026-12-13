@@ -2,7 +2,7 @@
 	"componentId": "hero.year",
 	"contractVersion": 1,
 	"name": "The year, and who pays",
-	"description": "An opening drawn as one year in twelve solid months across the screen: the months one source pays for stand on the line, and the months another takes over drop below it in the bright colour, each group named beside its blocks. The example in words, ways on and an action share the foot.",
+	"description": "An opening drawn as one year in twelve solid months across the screen: the months one source pays for stand on the line, and the months another takes over drop below it in the bright colour, each group named beside its blocks. The example in words, ways on and an action share the foot. Seven names or fewer draw a week instead.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -13,7 +13,8 @@
 		"timeline",
 		"months",
 		"example",
-		"top"
+		"top",
+		"week"
 	],
 	"icon": "calendar-range",
 	"properties": {

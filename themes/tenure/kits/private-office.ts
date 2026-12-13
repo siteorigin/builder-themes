@@ -415,7 +415,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
               ]
             ),
             note: 'The value of investments, and the income from them, can fall as well as rise, and you may get back less than you invest. Past performance is not a reliable guide to future returns.'
-          }, { variant: { tone: 'sheet', narrow: 'rows' } }),
+          }, { variant: { tone: 'sheet', narrow: 'brief' } }),
           b.place('faq.list', {
             eyebrow: 'Questions',
             heading: 'About investing with us',
@@ -431,7 +431,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
       }),
 
       kitPage({ key: 'reporting', title: 'Reporting and reviews', route: '/reporting/', description: 'What {siteName} sends you and when: quarterly reports and two review meetings a year.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: 'You will always know where things stand', lead: 'A written report every quarter, two meetings a year, and a principal you can ring in between.', image: sampleImage('quarterly-letter') }, { variant: { tone: 'inverse', layout: 'photo' } }),
+        b.place('intro.page', { eyebrow: '', heading: 'You will always know where things stand', lead: 'A written report every quarter, two meetings a year, and a principal you can ring in between.', image: sampleImage('quarterly-letter') }, { variant: { tone: 'inverse', layout: 'panorama' } }),
         b.place(
           'content.cycle',
           {
@@ -454,7 +454,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
           eyebrow: 'What you receive',
           heading: 'Reports, meetings and records',
           lead: '',
-          caption: 'What we send and how often',
+          caption: '',
           levelColumn: '',
           table: table(
             [{ label: 'What' }, { label: 'How often' }, { label: 'In what form' }],
@@ -467,7 +467,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
             ]
           ),
           note: ''
-        }, { variant: { narrow: 'rows' } }),
+        }, { variant: { narrow: 'brief' } }),
         b.place('cta.banner', { ...introduction('See a sample report', 'Ask at your introductory meeting and we will walk you through one, with the names taken out.', HUGO) }, closing)
       ]),
 

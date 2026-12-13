@@ -447,20 +447,28 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
       }),
 
       kitPage({ key: 'disclosures', title: 'Disclosures', route: '/disclosures/', description: 'The regulatory information {siteName} publishes: registration, complaints and client documents.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: 'Who we act for, and who we answer to', lead: 'We act for you, not for an insurer. This page says how we are regulated, and what to do if we let you down.' }, muted),
-        // What a client of a broker most often needs here is the way to complain, so it is the page's main thing, as steps.
-        b.place('content.steps', {
-          eyebrow: 'Complaints',
-          heading: 'If we have let you down',
-          lead: 'It does not affect any claim or any cover you have with us.',
-          steps: [
-            step('Tell us', 'Call or write, to your broker or to anyone else here.', 'Whenever you like'),
-            step('We look into it', 'Someone who was not involved reads the file and replies to you in writing.', 'Within five working days'),
-            step('Take it further', 'If you disagree with our answer, the independent complaints service for insurance can look at it, at no charge to you.', 'If you are not satisfied')
-          ],
-          actionLabel: '',
-          actionLink: null
-        }, { variant: { layout: 'split', numbering: 'plain' } }),
+        // What a client of a broker most often needs here is the way to complain, so it is the page's main thing: the
+        // working days it takes, drawn in the blocks the kit draws a year in.
+        b.place('hero.year', {
+          heading: 'If we let you down',
+          lead: 'Call or write, to your broker or to anyone else here. Someone who was not involved reads the file and replies to you in writing within five working days. It does not affect any claim, or any cover you have with us.',
+          months: 'Mon, Tue, Wed, Thu, Fri, Mon',
+          firstLabel: 'You tell us',
+          dropLabel: 'Someone else here looks into it',
+          lastLabel: 'We reply',
+          dropFrom: 2,
+          dropTo: 5,
+          event: '',
+          eventMonth: 0,
+          items: [],
+          primaryLabel: `Call ${PHONE}`,
+          primaryLink: tel
+        }, { name: 'A complaint, day by day' }),
+        b.place('content.text', {
+          eyebrow: '',
+          heading: 'If you disagree with our answer',
+          body: ['The independent complaints service for insurance can look at it, at no charge to you. We will tell you how to reach them when we reply.', 'We act for you, not for an insurer, and that is the least you should expect of us.']
+        }, { name: 'Taking it further' }),
         b.place('layout.split', {}, {
           variant: { tone: 'muted' },
           slots: {

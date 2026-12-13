@@ -221,6 +221,27 @@
 		margin-block-start: var(--so-space-xs);
 	}
 
+	/* Until there are columns, when it happens and what it is called share a line, its name at the end. */
+	@media (max-width: 1023.98px) {
+		.cycle__words:where(.cycle__stages--timed .cycle__words) {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: baseline;
+			justify-content: space-between;
+			column-gap: var(--so-space-md);
+		}
+		.cycle__title:where(.cycle__stages--timed .cycle__title) {
+			color: var(--cycle-quiet);
+			font-size: var(--so-text-body-size);
+		}
+		.cycle__text:where(.cycle__stages--timed .cycle__text) {
+			flex-basis: 100%;
+		}
+		.cycle__stage:where(.cycle__stages--timed .cycle__stage) {
+			padding-block: var(--so-space-md);
+		}
+	}
+
 	@media (min-width: 768px) {
 		.cycle__intro {
 			margin-block-end: var(--so-space-2xl);

@@ -50,7 +50,7 @@
 	<div class={['year__inner', so_o?.container]}>
 		{#if has(heading)}<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['year__heading', so_o?.heading]}>{heading}</svelte:element>{/if}
 		{#if count}
-			<div class={['year__months', !drops && 'year__months--level', so_o?.year]} style:--year-count={count}>
+			<div class={['year__months', !drops && 'year__months--level', count <= 7 && 'year__months--few', so_o?.year]} style:--year-count={count}>
 				{#each names as name, i (i)}
 					<div class={['year__month', dropped(i + 1) && 'year__month--dropped']} style:grid-column={i + 1} aria-hidden="true">
 						{#if i + 1 === eventMonth && has(event)}<span class="year__event">{event}</span>{/if}
@@ -178,6 +178,14 @@
 	/* A group of one month is too narrow for a line of words, so they stand up beside it. */
 	.year__label:where(.year__label--upright) {
 		writing-mode: vertical-rl;
+	}
+	/* A week has broader blocks than a year, so its names are whole and one block has room for a few words under it. */
+	.year__label:where(.year__months--few .year__label) {
+		writing-mode: horizontal-tb;
+		hyphens: manual;
+	}
+	.year__rest:where(.year__months--few .year__rest) {
+		display: inline;
 	}
 	.year__label:where(.year__label--under) {
 		grid-row: 3;

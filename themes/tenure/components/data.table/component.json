@@ -345,6 +345,9 @@
 				},
 				"rows": {
 					"label": "One ruled entry per row"
+				},
+				"brief": {
+					"label": "A short entry per row, without column names"
 				}
 			}
 		},

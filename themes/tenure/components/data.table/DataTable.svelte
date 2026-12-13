@@ -55,7 +55,7 @@
 	} = $props();
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	const asRows = $derived(variant_narrow === 'rows');
+	const asRows = $derived((variant_narrow === 'rows' || variant_narrow === 'brief'));
 	/** A word or two, which the facing sheets can set very large. */
 	const isShort = (cell) => Array.isArray(cell) && cell.map((part) => part?.text ?? '').join('').trim().length <= 10;
 	/** Two facing sheets: only for a comparison of two, so a table of any other shape stays a table. */
@@ -167,6 +167,7 @@
 		`data-table--tone-${variant_tone}`,
 		`data-table--narrow-${asRows && columns.length && rowList.length ? 'rows' : 'scroll'}`,
 		`data-table--measure-${(variant_measure === 'facing' && !facing) || (variant_measure === 'steps' && !stepped) ? 'full' : variant_measure}`,
+		variant_narrow === 'brief' && 'data-table--brief',
 		captionFromHeading && 'data-table--caption-from-heading',
 		totalsFrom >= 0 && 'data-table--totals',
 		levelAt > 0 && levelAt <= 8 && `data-table--level-${levelAt}`,
@@ -959,6 +960,39 @@
 	@media (forced-colors: active) {
 		.data-table__step {
 			border: 1px solid;
+		}
+	}
+
+	@media (max-width: 639.98px) {
+		/* Brief: the values run on under the name as one line, their columns named to a screen reader only, and a level
+		   stands at the end of the name's line. */
+		.data-table__entry:where(.data-table--brief .data-table__entry) {
+			position: relative;
+		}
+		.data-table__pairs:where(.data-table--brief .data-table__pairs) {
+			display: block;
+		}
+		.data-table__pair:where(.data-table--brief .data-table__pair),
+		.data-table__value:where(.data-table--brief .data-table__value) {
+			display: inline;
+		}
+		:where(.data-table--brief .data-table__pair + .data-table__pair:not(:has(.data-table__level)))::before {
+			content: ' · ';
+		}
+		.data-table__key:where(.data-table--brief .data-table__key) {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+		}
+		.data-table__level:where(.data-table--brief .data-table__level) {
+			position: absolute;
+			inset-block-start: var(--so-space-md);
+			inset-inline-end: 0;
+		}
+		.data-table__entry-title:where(.data-table--brief .data-table__entry:has(.data-table__level) .data-table__entry-title) {
+			padding-inline-end: 7rem;
 		}
 	}
 </style>
