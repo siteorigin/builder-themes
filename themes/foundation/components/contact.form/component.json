@@ -66,7 +66,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Tell us which rooms you are planning and roughly when, and we will reply within two working days.",
+			"default": "Which rooms are you working on? Tell us what you’d like to change and when you hope to start.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -80,7 +80,8 @@
 					"type": "string",
 					"label": "Label",
 					"default": "Field",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"description": "Give each field a short question or label. A checkbox needs the exact statement visitors will agree to."
 				},
 				"name": {
 					"type": "string",
@@ -208,7 +209,7 @@
 					"type": "string",
 					"label": "Hint",
 					"default": "",
-					"description": "Shown under the field and read with it, such as “Weekdays only” or “We’ll text to confirm”. For a file, what it takes, such as “PDF or Word, up to 5 MB”: the form service sets the real limit."
+					"description": "Add a note below the answer, such as “Include the area code”. For uploads, describe the kinds and sizes of files your service accepts."
 				},
 				"value": {
 					"type": "string",
@@ -331,7 +332,7 @@
 			"label": "Privacy notice",
 			"default": [],
 			"codeForm": "blocks",
-			"description": "Shown above the send button: how the answers are used, with a link to the privacy policy or terms.",
+			"description": "Tell visitors how you will use their answers. You can include a link to your privacy policy. This appears above the button.",
 			"group": "Messages"
 		},
 		"redirect": {

@@ -66,7 +66,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A short note when there is something new. No spam, and you can leave at any time.",
+			"default": "A letter about the rooms we’re working on and the materials we’re trying.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -80,7 +80,8 @@
 					"type": "string",
 					"label": "Label",
 					"default": "Field",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"description": "Give each field a short question or label. A checkbox needs the exact statement visitors will agree to."
 				},
 				"name": {
 					"type": "string",
@@ -177,7 +178,7 @@
 					"type": "string",
 					"label": "Hint",
 					"default": "",
-					"description": "Shown under the file chooser, such as “PDF or Word, up to 5 MB”. The form service sets the real limit."
+					"description": "Add a note below the answer, such as “Include the area code”. For uploads, describe the kinds and sizes of files your service accepts."
 				},
 				"value": {
 					"type": "string",
@@ -276,7 +277,7 @@
 			"label": "Privacy notice",
 			"default": [],
 			"codeForm": "blocks",
-			"description": "Shown above the send button: how the answers are used, with a link to the privacy policy or terms.",
+			"description": "Explain what you will send and how to unsubscribe. You can include a link to your privacy policy.",
 			"group": "Messages"
 		},
 		"redirect": {
