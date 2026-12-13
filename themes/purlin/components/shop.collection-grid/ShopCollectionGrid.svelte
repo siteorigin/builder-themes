@@ -64,7 +64,7 @@
 	/*
 	 * Purlin's collection grid: a heading and a line of copy at the start, then each collection as a squared 3:2
 	 * picture with its name under a hairline, the whole card one link. Two columns on a phone, three from tablet (two or
-	 * four by option). Without a picture the frame is the soft ground with the base stylesheet's hatch.
+	 * four by option). Collections without a photo keep their name and link in the same grid.
 	 */
 	:where(.collection-grid--tone-default) { background-color: var(--so-color-background); color: var(--so-color-text); }
 	:where(.collection-grid--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
@@ -78,8 +78,7 @@
 		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
 	}
 
-	.collection-grid { container-type: inline-size;
-		align-content: center; padding-block: var(--so-space-section); }
+	.collection-grid { container-type: inline-size; align-content: center; padding-block: var(--so-space-section); }
 	.collection-grid__inner {
 		display: grid;
 		gap: var(--so-space-sm);
@@ -127,9 +126,8 @@
 		aspect-ratio: 3 / 2;
 		object-fit: cover;
 		border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
-		border-radius: var(--so-radius-lg);
+		border-radius: var(--so-radius-md);
 		background-color: var(--so-color-surface-alt);
-
 	}
 	:where(.collection-grid--tone-muted) .collection-grid__image { background-color: var(--so-color-surface); }
 	.collection-grid__title {
