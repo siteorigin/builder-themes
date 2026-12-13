@@ -182,10 +182,11 @@ export const FOUNDATION_EXAMPLES: AiExample[] = [
     id: 'tabs-showcase-services',
     componentId: 'tabs.showcase',
     keywords: ['tabs', 'tabbed', 'showcase', 'services', 'process', 'stages', 'steps', 'compare', 'options', 'features', 'tour'],
-    description: 'Two to six tabs that each open an image beside a heading, text and an optional action. Each tab: label, icon, heading, copy, actionLabel, actionLink, image',
+    description: 'A service comparison with short tab labels, an optional picture and caption, and a next step for each service.',
     props: {
       eyebrow: 'What we offer',
       heading: 'One studio, three ways to work with us',
+      tabListLabel: 'Design services',
       tabs: [
         { label: 'Consult', icon: 'compass', heading: 'A clear plan in one visit', copy: 'We walk the space with you and talk through what matters.\n\nYou leave with a **written plan** and a budget range.', actionLabel: 'Book a consultation', actionLink: '/contact/', image: NO_IMAGE },
         { label: 'Design', icon: 'pen-tool', heading: 'Drawings you can build from', copy: 'Layouts, finishes and lighting, refined over three reviews.', actionLabel: '', actionLink: '', image: NO_IMAGE },

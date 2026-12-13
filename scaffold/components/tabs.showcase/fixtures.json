@@ -289,5 +289,17 @@
 			"lead": "",
 			"tabs": []
 		}
+	},
+	"index": {
+		"props": { "startTab": 2 },
+		"variants": { "layout": "index" }
+	},
+	"stacked": {
+		"props": { "imageShape": "wide", "tabListLabel": "Examples" },
+		"variants": { "layout": "stacked" }
+	},
+	"reverse": {
+		"props": { "frameStyle": "plain", "actionStyle": "secondary" },
+		"variants": { "layout": "media-first" }
 	}
 }

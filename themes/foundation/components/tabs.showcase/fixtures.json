@@ -62,7 +62,7 @@
               "type": "p",
               "spans": [
                 {
-                  "text": "Every project comes with a two-year workmanship guarantee and a check-in visit after the first winter."
+                  "text": "Keep the paint colours, spare fittings and care notes together. We show you which oil to use on the worktop and when to apply it."
                 }
               ]
             }
@@ -457,7 +457,7 @@
               "type": "p",
               "spans": [
                 {
-                  "text": "Every project comes with a two-year workmanship guarantee and a check-in visit after the first winter."
+                  "text": "Keep the paint colours, spare fittings and care notes together. We show you which oil to use on the worktop and when to apply it."
                 }
               ]
             }
@@ -708,7 +708,7 @@
               "type": "p",
               "spans": [
                 {
-                  "text": "Every project comes with a two-year workmanship guarantee and a check-in visit after the first winter."
+                  "text": "Keep the paint colours, spare fittings and care notes together. We show you which oil to use on the worktop and when to apply it."
                 }
               ]
             }
@@ -796,7 +796,7 @@
               "type": "p",
               "spans": [
                 {
-                  "text": "Every project comes with a two-year workmanship guarantee and a check-in visit after the first winter."
+                  "text": "Keep the paint colours, spare fittings and care notes together. We show you which oil to use on the worktop and when to apply it."
                 }
               ]
             }
@@ -884,7 +884,7 @@
               "type": "p",
               "spans": [
                 {
-                  "text": "Every project comes with a two-year workmanship guarantee and a check-in visit after the first winter."
+                  "text": "Keep the paint colours, spare fittings and care notes together. We show you which oil to use on the worktop and when to apply it."
                 }
               ]
             }
@@ -975,5 +975,1148 @@
         }
       }
     }
+  },
+  "empty": {
+    "props": { "tabs": [], "lead": "", "heading": "", "eyebrow": "" },
+    "variants": { "layout": "default", "tone": "default" },
+    "after": [
+      {
+        "component": "intro.page",
+        "props": { "eyebrow": "Next section", "heading": "Where we work", "lead": "" },
+        "variants": { "tone": "default" }
+      }
+    ]
+  },
+  "empty-rows": {
+    "props": {
+      "tabs": [
+        {
+          "label": "",
+          "heading": "",
+          "actionLabel": "",
+          "caption": "",
+          "copy": [],
+          "image": { "assetId": null, "alt": "" },
+          "actionLink": { "type": "none", "target": "" },
+          "icon": "sun"
+        },
+        {
+          "label": "",
+          "heading": "",
+          "actionLabel": "",
+          "caption": "",
+          "copy": [],
+          "image": { "assetId": null, "alt": "" },
+          "actionLink": { "type": "none", "target": "" },
+          "icon": "sun"
+        }
+      ],
+      "lead": "",
+      "heading": "",
+      "eyebrow": ""
+    },
+    "variants": { "layout": "default", "tone": "default" },
+    "after": [
+      {
+        "component": "intro.page",
+        "props": { "eyebrow": "Next section", "heading": "Where we work", "lead": "" },
+        "variants": { "tone": "default" }
+      }
+    ]
+  },
+  "one": {
+    "props": {
+      "tabs": [
+        {
+          "id": "item-1",
+          "label": "Design",
+          "icon": "pen-tool",
+          "heading": "Plans drawn around how you live",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [ { "text": "We measure, listen and sketch until the layout feels right, then turn it into drawings builders can price." } ]
+            }
+          ],
+          "actionLabel": "See the drawing set",
+          "actionLink": { "type": "url", "target": "https://example.com/visit-1" },
+          "image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+          "caption": "An early set of drawings."
+        }
+      ],
+      "heading": "A drawing to take home",
+      "lead": "",
+      "startTab": 6
+    },
+    "variants": { "layout": "default", "tone": "default" }
+  },
+  "one-label": {
+    "props": {
+      "tabs": [
+        {
+          "id": "item-1",
+          "label": "Design",
+          "icon": "pen-tool",
+          "heading": "",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [ { "text": "We measure, listen and sketch until the layout feels right, then turn it into drawings builders can price." } ]
+            }
+          ],
+          "actionLabel": "See the drawing set",
+          "actionLink": { "type": "url", "target": "https://example.com/visit-1" },
+          "image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+          "caption": "An early set of drawings."
+        }
+      ],
+      "lead": "",
+      "heading": "",
+      "eyebrow": ""
+    },
+    "variants": { "layout": "default", "tone": "default" }
+  },
+  "blank-before": {
+    "props": {
+      "tabs": [
+        {
+          "label": "",
+          "heading": "",
+          "actionLabel": "",
+          "caption": "",
+          "copy": [],
+          "image": { "assetId": null, "alt": "" },
+          "actionLink": { "type": "none", "target": "" },
+          "icon": "sun"
+        },
+        {
+          "id": "item-2",
+          "label": "Build",
+          "icon": "hammer",
+          "heading": "One team from demolition to handover",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [ { "text": "Our own carpenters, plumbers and electricians work to one schedule, with a site lead you can always reach." } ]
+            }
+          ],
+          "actionLabel": "Plan a visit",
+          "actionLink": { "type": "url", "target": "https://example.com/visit-2" },
+          "image": { "assetId": "@media:kitchen", "alt": "A calm kitchen with timber cabinets and a stone worktop" },
+          "caption": "Fitted cupboards make room for a long run of worktop."
+        },
+        {
+          "id": "item-3",
+          "label": "",
+          "icon": "shield-check",
+          "heading": "Looked after long after we leave",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [ { "text": "Keep the paint colours, spare fittings and care notes together. We show you which oil to use on the worktop and when to apply it." } ]
+            }
+          ],
+          "actionLabel": "Ask about aftercare",
+          "actionLink": { "type": "url", "target": "https://example.com/visit-3" },
+          "image": { "assetId": "@media:reading", "alt": "A reading corner with an armchair and shelves of books" },
+          "caption": "The shelves finish low enough to reach from the chair."
+        }
+      ],
+      "lead": "",
+      "heading": "",
+      "eyebrow": ""
+    },
+    "variants": { "layout": "default", "tone": "default" }
+  },
+  "missing-labels": {
+    "props": {
+      "tabs": [
+        {
+          "id": "item-1",
+          "label": "",
+          "icon": "pen-tool",
+          "heading": "Plans drawn around how you live",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [ { "text": "We measure, listen and sketch until the layout feels right, then turn it into drawings builders can price." } ]
+            }
+          ],
+          "actionLabel": "See the drawing set",
+          "actionLink": { "type": "url", "target": "https://example.com/visit-1" },
+          "image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+          "caption": "An early set of drawings."
+        },
+        {
+          "id": "item-2",
+          "label": "",
+          "icon": "hammer",
+          "heading": "One team from demolition to handover",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [ { "text": "Our own carpenters, plumbers and electricians work to one schedule, with a site lead you can always reach." } ]
+            }
+          ],
+          "actionLabel": "Plan a visit",
+          "actionLink": { "type": "url", "target": "https://example.com/visit-2" },
+          "image": { "assetId": "@media:kitchen", "alt": "A calm kitchen with timber cabinets and a stone worktop" },
+          "caption": "Fitted cupboards make room for a long run of worktop."
+        },
+        {
+          "id": "item-3",
+          "label": "",
+          "icon": "shield-check",
+          "heading": "Looked after long after we leave",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [ { "text": "Keep the paint colours, spare fittings and care notes together. We show you which oil to use on the worktop and when to apply it." } ]
+            }
+          ],
+          "actionLabel": "Ask about aftercare",
+          "actionLink": { "type": "url", "target": "https://example.com/visit-3" },
+          "image": { "assetId": "@media:reading", "alt": "A reading corner with an armchair and shelves of books" },
+          "caption": "The shelves finish low enough to reach from the chair."
+        }
+      ],
+      "lead": "",
+      "startTab": 3
+    },
+    "variants": { "layout": "default", "tone": "default" }
+  },
+  "just-pictures": {
+    "props": {
+      "tabs": [
+        {
+          "label": "Design",
+          "heading": "",
+          "actionLabel": "",
+          "caption": "An early set of drawings.",
+          "copy": [],
+          "image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+          "actionLink": { "type": "none", "target": "" },
+          "icon": "sun"
+        },
+        {
+          "label": "Build",
+          "heading": "",
+          "actionLabel": "",
+          "caption": "Fitted cupboards make room for a long run of worktop.",
+          "copy": [],
+          "image": { "assetId": "@media:kitchen", "alt": "A calm kitchen with timber cabinets and a stone worktop" },
+          "actionLink": { "type": "none", "target": "" },
+          "icon": "sun"
+        },
+        {
+          "label": "Care",
+          "heading": "",
+          "actionLabel": "",
+          "caption": "The shelves finish low enough to reach from the chair.",
+          "copy": [],
+          "image": { "assetId": "@media:reading", "alt": "A reading corner with an armchair and shelves of books" },
+          "actionLink": { "type": "none", "target": "" },
+          "icon": "sun"
+        }
+      ],
+      "tabIcons": false,
+      "imageShape": "wide",
+      "heading": "Materials",
+      "lead": ""
+    },
+    "variants": { "layout": "default", "tone": "default" }
+  },
+  "only-photo": {
+    "props": {
+      "tabs": [
+        {
+          "label": "",
+          "heading": "",
+          "actionLabel": "",
+          "caption": "",
+          "copy": [],
+          "image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+          "actionLink": { "type": "none", "target": "" },
+          "icon": "sun"
+        },
+        {
+          "label": "",
+          "heading": "",
+          "actionLabel": "",
+          "caption": "",
+          "copy": [],
+          "image": { "assetId": "@media:kitchen", "alt": "A calm kitchen with timber cabinets and a stone worktop" },
+          "actionLink": { "type": "none", "target": "" },
+          "icon": "sun"
+        },
+        {
+          "label": "",
+          "heading": "",
+          "actionLabel": "",
+          "caption": "",
+          "copy": [],
+          "image": { "assetId": "@media:reading", "alt": "A reading corner with an armchair and shelves of books" },
+          "actionLink": { "type": "none", "target": "" },
+          "icon": "sun"
+        }
+      ],
+      "tabIcons": false,
+      "tabListLabel": "Project photographs",
+      "heading": "The flat",
+      "lead": ""
+    },
+    "variants": { "layout": "media-first", "tone": "default" }
+  },
+  "partial": {
+    "props": {
+      "tabs": [
+        {
+          "id": "item-1",
+          "label": "Design",
+          "icon": "pen-tool",
+          "heading": "Plans drawn around how you live",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [ { "text": "We measure, listen and sketch until the layout feels right, then turn it into drawings builders can price." } ]
+            }
+          ],
+          "actionLabel": "See the drawing set",
+          "actionLink": { "type": "url", "target": "https://example.com/visit-1" },
+          "image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+          "caption": "An early set of drawings."
+        },
+        {
+          "id": "item-2",
+          "label": "Build",
+          "icon": "hammer",
+          "heading": "One team from demolition to handover",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [ { "text": "Our own carpenters, plumbers and electricians work to one schedule, with a site lead you can always reach." } ]
+            }
+          ],
+          "actionLabel": "Plan a visit",
+          "actionLink": { "type": "url", "target": "https://example.com/visit-2" },
+          "image": { "assetId": null, "alt": "" },
+          "caption": "Fitted cupboards make room for a long run of worktop."
+        },
+        {
+          "id": "item-3",
+          "label": "Care",
+          "icon": "shield-check",
+          "heading": "Looked after long after we leave",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [ { "text": "Keep the paint colours, spare fittings and care notes together. We show you which oil to use on the worktop and when to apply it." } ]
+            }
+          ],
+          "actionLabel": "Ask about aftercare",
+          "actionLink": { "type": "url", "target": "https://example.com/visit-3" },
+          "image": { "assetId": "@media:reading", "alt": "A reading corner with an armchair and shelves of books" },
+          "caption": "The shelves finish low enough to reach from the chair."
+        }
+      ],
+      "startTab": 2
+    },
+    "variants": { "layout": "media-first", "tone": "inverse" }
+  },
+  "unlinked": {
+    "props": {
+      "tabs": [
+        {
+          "id": "item-1",
+          "label": "Design",
+          "icon": "pen-tool",
+          "heading": "Plans drawn around how you live",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [ { "text": "We measure, listen and sketch until the layout feels right, then turn it into drawings builders can price." } ]
+            }
+          ],
+          "actionLabel": "See the drawing set",
+          "actionLink": { "type": "none", "target": "" },
+          "image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+          "caption": "An early set of drawings."
+        },
+        {
+          "id": "item-2",
+          "label": "Build",
+          "icon": "hammer",
+          "heading": "One team from demolition to handover",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [ { "text": "Our own carpenters, plumbers and electricians work to one schedule, with a site lead you can always reach." } ]
+            }
+          ],
+          "actionLabel": "Plan a visit",
+          "actionLink": { "type": "none", "target": "" },
+          "image": { "assetId": "@media:kitchen", "alt": "A calm kitchen with timber cabinets and a stone worktop" },
+          "caption": "Fitted cupboards make room for a long run of worktop."
+        },
+        {
+          "id": "item-3",
+          "label": "Care",
+          "icon": "shield-check",
+          "heading": "Looked after long after we leave",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [ { "text": "Keep the paint colours, spare fittings and care notes together. We show you which oil to use on the worktop and when to apply it." } ]
+            }
+          ],
+          "actionLabel": "Ask about aftercare",
+          "actionLink": { "type": "none", "target": "" },
+          "image": { "assetId": "@media:reading", "alt": "A reading corner with an armchair and shelves of books" },
+          "caption": "The shelves finish low enough to reach from the chair."
+        }
+      ],
+      "actionStyle": "primary",
+      "imageShape": "square",
+      "startTab": 2
+    },
+    "variants": { "layout": "media-first", "tone": "default" }
+  },
+  "index": {
+    "props": {
+      "frameStyle": "inset",
+      "tabs": [
+        {
+          "id": "item-1",
+          "label": "Design",
+          "icon": "pen-tool",
+          "heading": "Plans drawn around how you live",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [ { "text": "We measure, listen and sketch until the layout feels right, then turn it into drawings builders can price." } ]
+            }
+          ],
+          "actionLabel": "See the drawing set",
+          "actionLink": { "type": "url", "target": "https://example.com/visit-1" },
+          "image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+          "caption": "An early set of drawings."
+        },
+        {
+          "id": "item-2",
+          "label": "Build",
+          "icon": "hammer",
+          "heading": "One team from demolition to handover",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [ { "text": "Our own carpenters, plumbers and electricians work to one schedule, with a site lead you can always reach." } ]
+            }
+          ],
+          "actionLabel": "Plan a visit",
+          "actionLink": { "type": "url", "target": "https://example.com/visit-2" },
+          "image": { "assetId": "@media:kitchen", "alt": "A calm kitchen with timber cabinets and a stone worktop" },
+          "caption": "Fitted cupboards make room for a long run of worktop."
+        },
+        {
+          "id": "item-3",
+          "label": "Care",
+          "icon": "shield-check",
+          "heading": "Looked after long after we leave",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [ { "text": "Keep the paint colours, spare fittings and care notes together. We show you which oil to use on the worktop and when to apply it." } ]
+            }
+          ],
+          "actionLabel": "Ask about aftercare",
+          "actionLink": { "type": "url", "target": "https://example.com/visit-3" },
+          "image": { "assetId": "@media:reading", "alt": "A reading corner with an armchair and shelves of books" },
+          "caption": "The shelves finish low enough to reach from the chair."
+        }
+      ],
+      "startTab": 2,
+      "actionStyle": "secondary"
+    },
+    "variants": { "layout": "index", "tone": "muted" }
+  },
+  "media-first": {
+    "props": {
+      "tabs": [
+        {
+          "id": "item-1",
+          "label": "Design",
+          "icon": "pen-tool",
+          "heading": "Plans drawn around how you live",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [ { "text": "We measure, listen and sketch until the layout feels right, then turn it into drawings builders can price." } ]
+            }
+          ],
+          "actionLabel": "See the drawing set",
+          "actionLink": { "type": "url", "target": "https://example.com/visit-1" },
+          "image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+          "caption": "An early set of drawings."
+        },
+        {
+          "id": "item-2",
+          "label": "Build",
+          "icon": "hammer",
+          "heading": "One team from demolition to handover",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [ { "text": "Our own carpenters, plumbers and electricians work to one schedule, with a site lead you can always reach." } ]
+            }
+          ],
+          "actionLabel": "Plan a visit",
+          "actionLink": { "type": "url", "target": "https://example.com/visit-2" },
+          "image": { "assetId": "@media:kitchen", "alt": "A calm kitchen with timber cabinets and a stone worktop" },
+          "caption": "Fitted cupboards make room for a long run of worktop."
+        },
+        {
+          "id": "item-3",
+          "label": "Care",
+          "icon": "shield-check",
+          "heading": "Looked after long after we leave",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [ { "text": "Keep the paint colours, spare fittings and care notes together. We show you which oil to use on the worktop and when to apply it." } ]
+            }
+          ],
+          "actionLabel": "Ask about aftercare",
+          "actionLink": { "type": "url", "target": "https://example.com/visit-3" },
+          "image": { "assetId": "@media:reading", "alt": "A reading corner with an armchair and shelves of books" },
+          "caption": "The shelves finish low enough to reach from the chair."
+        }
+      ],
+      "imageShape": "portrait",
+      "actionStyle": "primary"
+    },
+    "variants": { "layout": "media-first", "tone": "default" }
+  },
+  "stacked": {
+    "props": {
+      "tabs": [
+        {
+          "id": "item-1",
+          "label": "Design",
+          "icon": "pen-tool",
+          "heading": "Plans drawn around how you live",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [ { "text": "We measure, listen and sketch until the layout feels right, then turn it into drawings builders can price." } ]
+            }
+          ],
+          "actionLabel": "See the drawing set",
+          "actionLink": { "type": "url", "target": "https://example.com/visit-1" },
+          "image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+          "caption": "An early set of drawings."
+        },
+        {
+          "id": "item-2",
+          "label": "Build",
+          "icon": "hammer",
+          "heading": "One team from demolition to handover",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [ { "text": "Our own carpenters, plumbers and electricians work to one schedule, with a site lead you can always reach." } ]
+            }
+          ],
+          "actionLabel": "Plan a visit",
+          "actionLink": { "type": "url", "target": "https://example.com/visit-2" },
+          "image": { "assetId": "@media:kitchen", "alt": "A calm kitchen with timber cabinets and a stone worktop" },
+          "caption": "Fitted cupboards make room for a long run of worktop."
+        },
+        {
+          "id": "item-3",
+          "label": "Care",
+          "icon": "shield-check",
+          "heading": "Looked after long after we leave",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [ { "text": "Keep the paint colours, spare fittings and care notes together. We show you which oil to use on the worktop and when to apply it." } ]
+            }
+          ],
+          "actionLabel": "Ask about aftercare",
+          "actionLink": { "type": "url", "target": "https://example.com/visit-3" },
+          "image": { "assetId": "@media:reading", "alt": "A reading corner with an armchair and shelves of books" },
+          "caption": "The shelves finish low enough to reach from the chair."
+        }
+      ],
+      "startTab": 6,
+      "frameStyle": "plain"
+    },
+    "variants": { "layout": "stacked", "tone": "inverse" }
+  },
+  "no-intro": {
+    "props": {
+      "tabs": [
+        {
+          "id": "item-1",
+          "label": "Design",
+          "icon": "pen-tool",
+          "heading": "Plans drawn around how you live",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [ { "text": "We measure, listen and sketch until the layout feels right, then turn it into drawings builders can price." } ]
+            }
+          ],
+          "actionLabel": "See the drawing set",
+          "actionLink": { "type": "url", "target": "https://example.com/visit-1" },
+          "image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+          "caption": "An early set of drawings."
+        },
+        {
+          "id": "item-2",
+          "label": "Build",
+          "icon": "hammer",
+          "heading": "One team from demolition to handover",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [ { "text": "Our own carpenters, plumbers and electricians work to one schedule, with a site lead you can always reach." } ]
+            }
+          ],
+          "actionLabel": "Plan a visit",
+          "actionLink": { "type": "url", "target": "https://example.com/visit-2" },
+          "image": { "assetId": "@media:kitchen", "alt": "A calm kitchen with timber cabinets and a stone worktop" },
+          "caption": "Fitted cupboards make room for a long run of worktop."
+        },
+        {
+          "id": "item-3",
+          "label": "Care",
+          "icon": "shield-check",
+          "heading": "Looked after long after we leave",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [ { "text": "Keep the paint colours, spare fittings and care notes together. We show you which oil to use on the worktop and when to apply it." } ]
+            }
+          ],
+          "actionLabel": "Ask about aftercare",
+          "actionLink": { "type": "url", "target": "https://example.com/visit-3" },
+          "image": { "assetId": "@media:reading", "alt": "A reading corner with an armchair and shelves of books" },
+          "caption": "The shelves finish low enough to reach from the chair."
+        }
+      ],
+      "lead": "",
+      "heading": "",
+      "eyebrow": "",
+      "tabListLabel": "Services",
+      "imageShape": "original",
+      "actionStyle": "secondary"
+    },
+    "variants": { "layout": "default", "tone": "default" }
+  },
+  "without-icons": {
+    "props": {
+      "tabs": [
+        {
+          "id": "item-1",
+          "label": "Design",
+          "icon": "pen-tool",
+          "heading": "Plans drawn around how you live",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [ { "text": "We measure, listen and sketch until the layout feels right, then turn it into drawings builders can price." } ]
+            }
+          ],
+          "actionLabel": "See the drawing set",
+          "actionLink": { "type": "url", "target": "https://example.com/visit-1" },
+          "image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+          "caption": "An early set of drawings."
+        },
+        {
+          "id": "item-2",
+          "label": "Build",
+          "icon": "hammer",
+          "heading": "One team from demolition to handover",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [ { "text": "Our own carpenters, plumbers and electricians work to one schedule, with a site lead you can always reach." } ]
+            }
+          ],
+          "actionLabel": "Plan a visit",
+          "actionLink": { "type": "url", "target": "https://example.com/visit-2" },
+          "image": { "assetId": "@media:kitchen", "alt": "A calm kitchen with timber cabinets and a stone worktop" },
+          "caption": "Fitted cupboards make room for a long run of worktop."
+        },
+        {
+          "id": "item-3",
+          "label": "Care",
+          "icon": "shield-check",
+          "heading": "Looked after long after we leave",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [ { "text": "Keep the paint colours, spare fittings and care notes together. We show you which oil to use on the worktop and when to apply it." } ]
+            }
+          ],
+          "actionLabel": "Ask about aftercare",
+          "actionLink": { "type": "url", "target": "https://example.com/visit-3" },
+          "image": { "assetId": "@media:reading", "alt": "A reading corner with an armchair and shelves of books" },
+          "caption": "The shelves finish low enough to reach from the chair."
+        }
+      ],
+      "tabIcons": false,
+      "imageShape": "square",
+      "actionStyle": "primary"
+    },
+    "variants": { "layout": "media-first", "tone": "inverse" }
+  },
+  "narrow": {
+    "props": {
+      "tabs": [
+        {
+          "id": "item-1",
+          "label": "Design",
+          "icon": "pen-tool",
+          "heading": "Plans drawn around how you live",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [ { "text": "We measure, listen and sketch until the layout feels right, then turn it into drawings builders can price." } ]
+            }
+          ],
+          "actionLabel": "See the drawing set",
+          "actionLink": { "type": "url", "target": "https://example.com/visit-1" },
+          "image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+          "caption": "An early set of drawings."
+        },
+        {
+          "id": "item-2",
+          "label": "Build",
+          "icon": "hammer",
+          "heading": "One team from demolition to handover",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [ { "text": "Our own carpenters, plumbers and electricians work to one schedule, with a site lead you can always reach." } ]
+            }
+          ],
+          "actionLabel": "Plan a visit",
+          "actionLink": { "type": "url", "target": "https://example.com/visit-2" },
+          "image": { "assetId": "@media:kitchen", "alt": "A calm kitchen with timber cabinets and a stone worktop" },
+          "caption": "Fitted cupboards make room for a long run of worktop."
+        },
+        {
+          "id": "item-3",
+          "label": "Care",
+          "icon": "shield-check",
+          "heading": "Looked after long after we leave",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [ { "text": "Keep the paint colours, spare fittings and care notes together. We show you which oil to use on the worktop and when to apply it." } ]
+            }
+          ],
+          "actionLabel": "Ask about aftercare",
+          "actionLink": { "type": "url", "target": "https://example.com/visit-3" },
+          "image": { "assetId": "@media:reading", "alt": "A reading corner with an armchair and shelves of books" },
+          "caption": "The shelves finish low enough to reach from the chair."
+        }
+      ]
+    },
+    "variants": { "layout": "default", "tone": "default" },
+    "overrides": { "container": { "base": { "maxWidth": "35rem" } } }
+  },
+  "equal": {
+    "props": {
+      "tabs": [
+        {
+          "id": "item-1",
+          "label": "Design",
+          "icon": "pen-tool",
+          "heading": "Plans drawn around how you live",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [ { "text": "We measure, listen and sketch until the layout feels right, then turn it into drawings builders can price." } ]
+            }
+          ],
+          "actionLabel": "See the drawing set",
+          "actionLink": { "type": "url", "target": "https://example.com/visit-1" },
+          "image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+          "caption": "An early set of drawings."
+        },
+        {
+          "id": "item-2",
+          "label": "Build",
+          "icon": "hammer",
+          "heading": "One team from demolition to handover",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [ { "text": "Our own carpenters, plumbers and electricians work to one schedule, with a site lead you can always reach." } ]
+            }
+          ],
+          "actionLabel": "Plan a visit",
+          "actionLink": { "type": "url", "target": "https://example.com/visit-2" },
+          "image": { "assetId": "@media:kitchen", "alt": "A calm kitchen with timber cabinets and a stone worktop" },
+          "caption": "Fitted cupboards make room for a long run of worktop."
+        },
+        {
+          "id": "item-3",
+          "label": "Care",
+          "icon": "shield-check",
+          "heading": "Looked after long after we leave",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [ { "text": "Keep the paint colours, spare fittings and care notes together. We show you which oil to use on the worktop and when to apply it." } ]
+            }
+          ],
+          "actionLabel": "Ask about aftercare",
+          "actionLink": { "type": "url", "target": "https://example.com/visit-3" },
+          "image": { "assetId": "@media:reading", "alt": "A reading corner with an armchair and shelves of books" },
+          "caption": "The shelves finish low enough to reach from the chair."
+        }
+      ],
+      "frameStyle": "plain"
+    },
+    "variants": { "layout": "media-first", "tone": "muted" },
+    "overrides": { "panels": { "base": { "var:copyShare": 6 } } }
+  },
+  "long-index": {
+    "props": {
+      "tabs": [
+        {
+          "id": "item-1",
+          "label": "Beginners on the wheel",
+          "icon": "coffee",
+          "heading": "Six Tuesday evenings",
+          "copy": [ { "type": "p", "spans": [ { "text": "Centre, throw and trim a set of bowls, two hours a week." } ] } ],
+          "actionLabel": "",
+          "actionLink": { "type": "none", "target": "" },
+          "image": { "assetId": null, "alt": "" }
+        },
+        {
+          "id": "item-2",
+          "label": "Hand building",
+          "icon": "palette",
+          "heading": "Pinch, coil and slab",
+          "copy": [ { "type": "p", "spans": [ { "text": "A weekend course for anyone who would rather not use the wheel." } ] } ],
+          "actionLabel": "",
+          "actionLink": { "type": "none", "target": "" },
+          "image": { "assetId": null, "alt": "" }
+        },
+        {
+          "id": "item-3",
+          "label": "Glazing day",
+          "icon": "sparkles",
+          "heading": "Colour and finish",
+          "copy": [ { "type": "p", "spans": [ { "text": "One Saturday on glazes, for anyone who has thrown before." } ] } ],
+          "actionLabel": "",
+          "actionLink": { "type": "none", "target": "" },
+          "image": { "assetId": null, "alt": "" }
+        },
+        {
+          "id": "item-4",
+          "label": "Private sessions",
+          "icon": "users",
+          "heading": "Up to four people",
+          "copy": [ { "type": "p", "spans": [ { "text": "At a time that suits you, with a potter to yourselves." } ] } ],
+          "actionLabel": "",
+          "actionLink": { "type": "none", "target": "" },
+          "image": { "assetId": null, "alt": "" }
+        },
+        {
+          "id": "item-5",
+          "label": "Children's club",
+          "icon": "heart",
+          "heading": "Saturday mornings",
+          "copy": [ { "type": "p", "spans": [ { "text": "Ages eight to twelve, with everything fired and ready in three weeks." } ] } ],
+          "actionLabel": "",
+          "actionLink": { "type": "none", "target": "" },
+          "image": { "assetId": null, "alt": "" }
+        },
+        {
+          "id": "item-6",
+          "label": "Open studio",
+          "icon": "clock",
+          "heading": "Members' hours",
+          "copy": [ { "type": "p", "spans": [ { "text": "Wheels, kiln space and clay for members, four evenings a week." } ] } ],
+          "actionLabel": "",
+          "actionLink": { "type": "none", "target": "" },
+          "image": { "assetId": null, "alt": "" }
+        }
+      ],
+      "heading": "Pottery classes",
+      "lead": "",
+      "startTab": 4
+    },
+    "variants": { "layout": "index", "tone": "inverse" }
+  },
+  "long-words": {
+    "props": {
+      "tabs": [
+        {
+          "id": "tab-0",
+          "label": "NorthwardNorthward",
+          "icon": "pen-tool",
+          "heading": "JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [ { "text": "We measure, listen and sketch until the layout feels right, then turn it into drawings builders can price." } ]
+            }
+          ],
+          "actionLabel": "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+          "actionLink": { "type": "url", "target": "https://example.com/visit-1" },
+          "image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+          "caption": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+        },
+        {
+          "id": "tab-1",
+          "label": "NorthwardNorthwardNorthward",
+          "icon": "hammer",
+          "heading": "JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [ { "text": "Our own carpenters, plumbers and electricians work to one schedule, with a site lead you can always reach." } ]
+            }
+          ],
+          "actionLabel": "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+          "actionLink": { "type": "url", "target": "https://example.com/visit-2" },
+          "image": { "assetId": "@media:kitchen", "alt": "A calm kitchen with timber cabinets and a stone worktop" },
+          "caption": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+        },
+        {
+          "id": "tab-2",
+          "label": "NorthwardNorthwardNorthwardNorthward",
+          "icon": "shield-check",
+          "heading": "JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [ { "text": "Keep the paint colours, spare fittings and care notes together. We show you which oil to use on the worktop and when to apply it." } ]
+            }
+          ],
+          "actionLabel": "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+          "actionLink": { "type": "url", "target": "https://example.com/visit-3" },
+          "image": { "assetId": "@media:reading", "alt": "A reading corner with an armchair and shelves of books" },
+          "caption": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+        },
+        {
+          "id": "tab-3",
+          "label": "NorthwardNorthwardNorthwardNorthwardNorthward",
+          "icon": "pen-tool",
+          "heading": "JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [ { "text": "We measure, listen and sketch until the layout feels right, then turn it into drawings builders can price." } ]
+            }
+          ],
+          "actionLabel": "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+          "actionLink": { "type": "url", "target": "https://example.com/visit-1" },
+          "image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+          "caption": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+        },
+        {
+          "id": "tab-4",
+          "label": "NorthwardNorthwardNorthwardNorthwardNorthwardNorthward",
+          "icon": "hammer",
+          "heading": "JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [ { "text": "Our own carpenters, plumbers and electricians work to one schedule, with a site lead you can always reach." } ]
+            }
+          ],
+          "actionLabel": "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+          "actionLink": { "type": "url", "target": "https://example.com/visit-2" },
+          "image": { "assetId": "@media:kitchen", "alt": "A calm kitchen with timber cabinets and a stone worktop" },
+          "caption": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+        },
+        {
+          "id": "tab-5",
+          "label": "NorthwardNorthwardNorthwardNorthwardNorthwardNorthwardNorthward",
+          "icon": "shield-check",
+          "heading": "JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [ { "text": "Keep the paint colours, spare fittings and care notes together. We show you which oil to use on the worktop and when to apply it." } ]
+            }
+          ],
+          "actionLabel": "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+          "actionLink": { "type": "url", "target": "https://example.com/visit-3" },
+          "image": { "assetId": "@media:reading", "alt": "A reading corner with an armchair and shelves of books" },
+          "caption": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+        }
+      ],
+      "startTab": 6
+    },
+    "variants": { "layout": "default", "tone": "default" }
+  },
+  "tall-index": {
+    "props": {
+      "tabs": [
+        {
+          "id": "tab-0",
+          "label": "NorthwardNorthward",
+          "icon": "pen-tool",
+          "heading": "JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [ { "text": "We measure, listen and sketch until the layout feels right, then turn it into drawings builders can price." } ]
+            }
+          ],
+          "actionLabel": "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+          "actionLink": { "type": "url", "target": "https://example.com/visit-1" },
+          "image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+          "caption": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+        },
+        {
+          "id": "tab-1",
+          "label": "NorthwardNorthwardNorthward",
+          "icon": "hammer",
+          "heading": "JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [ { "text": "Our own carpenters, plumbers and electricians work to one schedule, with a site lead you can always reach." } ]
+            }
+          ],
+          "actionLabel": "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+          "actionLink": { "type": "url", "target": "https://example.com/visit-2" },
+          "image": { "assetId": "@media:kitchen", "alt": "A calm kitchen with timber cabinets and a stone worktop" },
+          "caption": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+        },
+        {
+          "id": "tab-2",
+          "label": "NorthwardNorthwardNorthwardNorthward",
+          "icon": "shield-check",
+          "heading": "JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [ { "text": "Keep the paint colours, spare fittings and care notes together. We show you which oil to use on the worktop and when to apply it." } ]
+            }
+          ],
+          "actionLabel": "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+          "actionLink": { "type": "url", "target": "https://example.com/visit-3" },
+          "image": { "assetId": "@media:reading", "alt": "A reading corner with an armchair and shelves of books" },
+          "caption": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+        },
+        {
+          "id": "tab-3",
+          "label": "NorthwardNorthwardNorthwardNorthwardNorthward",
+          "icon": "pen-tool",
+          "heading": "JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [ { "text": "We measure, listen and sketch until the layout feels right, then turn it into drawings builders can price." } ]
+            }
+          ],
+          "actionLabel": "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+          "actionLink": { "type": "url", "target": "https://example.com/visit-1" },
+          "image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+          "caption": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+        },
+        {
+          "id": "tab-4",
+          "label": "NorthwardNorthwardNorthwardNorthwardNorthwardNorthward",
+          "icon": "hammer",
+          "heading": "JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [ { "text": "Our own carpenters, plumbers and electricians work to one schedule, with a site lead you can always reach." } ]
+            }
+          ],
+          "actionLabel": "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+          "actionLink": { "type": "url", "target": "https://example.com/visit-2" },
+          "image": { "assetId": "@media:kitchen", "alt": "A calm kitchen with timber cabinets and a stone worktop" },
+          "caption": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+        },
+        {
+          "id": "tab-5",
+          "label": "NorthwardNorthwardNorthwardNorthwardNorthwardNorthwardNorthward",
+          "icon": "shield-check",
+          "heading": "JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [ { "text": "Keep the paint colours, spare fittings and care notes together. We show you which oil to use on the worktop and when to apply it." } ]
+            }
+          ],
+          "actionLabel": "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+          "actionLink": { "type": "url", "target": "https://example.com/visit-3" },
+          "image": { "assetId": "@media:reading", "alt": "A reading corner with an armchair and shelves of books" },
+          "caption": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+        }
+      ],
+      "startTab": 6,
+      "actionStyle": "secondary"
+    },
+    "variants": { "layout": "index", "tone": "inverse" }
+  },
+  "rtl-index": {
+    "lang": "ar",
+    "props": {
+      "tabs": [
+        {
+          "id": "item-1",
+          "label": "التصميم",
+          "icon": "pen-tool",
+          "heading": "مخططات مرسومة حول طريقة عيشك",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [ { "text": "نقيس ونستمع ونرسم حتى يبدو التصميم مناسبًا، ثم نحوله إلى رسومات يستطيع المقاولون تسعيرها." } ]
+            }
+          ],
+          "actionLabel": "شاهد مشاريعنا",
+          "actionLink": { "type": "url", "target": "https://example.com/projects" },
+          "image": { "assetId": "@media:studio", "alt": "Material samples and drawings spread across a studio table" },
+          "caption": "المخطط الأول"
+        },
+        {
+          "id": "item-2",
+          "label": "التنفيذ",
+          "icon": "hammer",
+          "heading": "فريق واحد من الهدم حتى التسليم",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [ { "text": "نجارونا وسباكونا وكهربائيونا يعملون وفق جدول واحد، مع مشرف موقع يمكنك الوصول إليه دائمًا." } ]
+            }
+          ],
+          "actionLabel": "",
+          "actionLink": { "type": "none", "target": "" },
+          "image": { "assetId": "@media:kitchen", "alt": "A calm kitchen with timber cabinets and a stone worktop" },
+          "caption": "المخطط الأول"
+        },
+        {
+          "id": "item-3",
+          "label": "الرعاية",
+          "icon": "shield-check",
+          "heading": "نعتني بك بعد رحيلنا بوقت طويل",
+          "copy": [ { "type": "p", "spans": [ { "text": "يأتي كل مشروع مع ضمان عمل لمدة عامين وزيارة متابعة بعد الشتاء الأول." } ] } ],
+          "actionLabel": "",
+          "actionLink": { "type": "none", "target": "" },
+          "image": { "assetId": "@media:reading", "alt": "A reading corner with an armchair and shelves of books" },
+          "caption": "المخطط الأول"
+        }
+      ],
+      "heading": "خطوات العمل",
+      "eyebrow": "",
+      "lead": "",
+      "startTab": 2
+    },
+    "variants": { "layout": "index", "tone": "muted" }
   }
 }
