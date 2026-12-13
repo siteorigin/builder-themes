@@ -27,11 +27,7 @@ import type { LinkValue, ResponsiveStyles } from '@shared/types';
 export type B = ContentBuilder;
 type Binding = Record<string, unknown>;
 
-/**
- * A text link set as a row with its icon. On a touch screen or a narrow one the base stylesheet's text button is already a
- * 44px target (its padding, centred on the words); on a desktop it keeps the line's own height, level with the eyebrow
- * beside it.
- */
+/** A link set as a row with its icon, on the base stylesheet's 44px target. */
 export const TAP_TARGET = 'display: inline-flex; align-items: center';
 
 /** The arrow of a row that is a link: an icon, so it turns round with the page on a right-to-left site (base.css). */
@@ -51,6 +47,19 @@ export const wayBack = (b: B, collection: string, label: string) =>
 export function each(b: B, id: string, name: string, list: unknown, row: string): string {
   (b.nodes as Record<string, unknown>)[id] = { id, kind: 'repeat', name, list, children: [row] };
   return id;
+}
+
+/** A reference field in the record rail. The Builder supplies the titles and links in the
+ * order the author selected. Hide the label along with an empty reference. */
+export function linkedNames(b: B, field: string, label: string): string {
+  const names = { $entry: `field.${field}.links` };
+  return b.el(field, 'div', {
+    name: label, when: names,
+    styles: { base: { layout: 'stack', gap: tok('space.2xs'), borderBlockStart: tok('border.default'), paddingBlockStart: tok('space.sm'), maxWidth: '34rem' } }
+  }, [
+    b.text(`${field}-label`, 'p', label, { name: 'Label', styles: { textStyle: tok('text.body'), fontWeight: '600' } }),
+    b.rich(`${field}-names`, names, { name: label, styles: { textStyle: tok('text.lead') } })
+  ]);
 }
 
 /** The collection's other entries, in the order the index lists them. */

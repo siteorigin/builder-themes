@@ -10,13 +10,13 @@
  *   /our-approach/             Our approach               static page (key `our-approach`)
  *   /insights/                 Insights index             collection `insights` (editorial), archive layout
  *   /insights/<slug>/          Article (3 entries)        collection `insights`, entry layout
+ *   /first-enquiry/           First enquiry              static page (key `first-enquiry`), practice and person links
  *   /contact/                  Contact                    static page (key `contact`)
  *   /legal-notice/             Legal notice               static page (key `legal-notice`), footer only
  *   /privacy/                  Privacy                    static page (key `privacy`), footer only
  *
- * Linked from: the header (Practice areas, People, Our approach, Insights, and the action "Contact the firm" to
- * /contact/), the footer (the same, grouped, plus Legal notice and Privacy), Home (practice areas and people lists are connected to
- * their collections, so every entry's link goes to its own page and a new entry appears without editing Home).
+ * A new practice area appears on Home automatically. The portraits on Home and the examples on First enquiry
+ * go to specific records. A practice area or article names the people it links to through references to People.
  *
  * Honest content: no admissions, outcomes, win statistics, awards or superlatives; the contact form carries the chosen
  * practice area, says that sending it creates no lawyer-client relationship and asks the visitor not to send
@@ -33,6 +33,21 @@ import { entryTitle } from '../collections/entry';
 const INSIGHTS = '@collection:insights';
 
 const NO_LINK = { type: 'none', target: '' };
+
+const SOLICITORS = {
+  type: 'reference' as const, label: 'Who to ask for', collection: 'people', multiple: true, default: [],
+  description: 'Select the people who handle this work. Each name leads to their profile.'
+};
+
+/** Each row gives readers two paths from a question, to the kind of work or the solicitor. */
+const enquiry = (id: string, words: string, area: string, practiceId: string, person: string, personId: string) => ({
+  id: `row_${id}`,
+  cells: {
+    col_words: [{ text: words }],
+    col_area: [{ text: area, link: entry(practiceId) }],
+    col_person: [{ text: person, link: entry(personId) }]
+  }
+});
 
 const CONTACT = [
   { icon: 'mail', label: 'Email', value: 'hello@alderpractice.example', link: { type: 'email', target: 'hello@alderpractice.example' } },
@@ -86,9 +101,9 @@ function theDoor(b: ContentBuilder): string[] {
 /** The three solicitors, each where their work is done, and each a way to their own page. */
 function theThree(b: ContentBuilder): string {
   const person = (id: string, entryId: string, picture: string, name: string, work: string) =>
-    b.el(id, 'div', { name, link: entry(entryId), interactionGroup: true, styles: { base: { layout: 'stack', gap: tok('space.sm'), color: 'inherit', textDecorationLine: 'none' }, phone: { customCss: 'display: grid; grid-template-columns: 38vw minmax(0, 1fr); gap: 1rem; align-items: center' } } }, [
-      b.image(`${id}-picture`, sampleImage(picture), { name: 'Portrait', styles: { base: { width: 'fill', aspectRatio: '4/5', objectFit: 'cover', objectPosition: '50% 20%' }, phone: { aspectRatio: '1/1' } } }),
-      b.el(`${id}-words`, 'div', { name: 'Who it is', styles: { base: { layout: 'stack', gap: tok('space.2xs') } } }, [
+    b.el(id, 'div', { name, link: entry(entryId), interactionGroup: true, styles: { base: { layout: 'stack', gap: tok('space.sm'), color: 'inherit', textDecorationLine: 'none' }, phone: { customCss: 'display: flex; flex-direction: row; gap: var(--so-space-sm); align-items: center' } } }, [
+      b.image(`${id}-picture`, sampleImage(picture), { name: 'Portrait', styles: { base: { width: 'fill', aspectRatio: '4/5', objectFit: 'cover', objectPosition: '50% 20%' }, phone: { aspectRatio: '1/1', customCss: 'width: 33vw; flex: none' } } }),
+      b.el(`${id}-words`, 'div', { name: 'Who it is', styles: { base: { minWidth: '0', layout: 'stack', gap: tok('space.2xs') } } }, [
         b.text(`${id}-name`, 'h3', name, { name: 'Name', styles: entryTitle({ textStyle: tok('text.h2') }) }),
         b.text(`${id}-work`, 'p', work, { name: 'Work', styles: { textStyle: tok('text.body'), customCss: 'text-wrap: balance' } })
       ])
@@ -98,7 +113,7 @@ function theThree(b: ContentBuilder): string {
       b.text('three-title', 'h2', 'Ring Helen, Oluwaseun or Ingrid', { name: 'Heading', styles: { textStyle: tok('text.h1'), customCss: 'text-wrap: balance' } }),
       b.el('three-people', 'div', { name: 'People', styles: { base: { customCss: 'display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--so-grid-gutter)' }, phone: { customCss: 'display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem' } } }, [
         person('helen', 'en_helen', 'helen-doorstep', 'Helen Marsh', 'Property, tenancy and business agreements'),
-        person('oluwaseun', 'en_seun', 'bello-canteen', 'Oluwaseun Bello', 'Employment, and disputes at work'),
+        person('oluwaseun', 'en_seun', 'bello-canteen', 'Oluwaseun Bello', 'Employment and disputes at work'),
         person('ingrid', 'en_ingrid', 'solberg-kitchen', 'Ingrid Solberg', 'Wills, powers of attorney and estates')
       ])
     ])
@@ -110,7 +125,7 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
     id: 'law-firm',
     name: 'Law firm',
     description:
-      'For small law firms and solicitors: leads with a note to ring a solicitor by name, the three solicitors and the areas of law, with practice areas and lawyer profiles as collections, how an engagement works, practical articles and an enquiry form that asks for the practice area.',
+      'A small firm where clients can ask for a solicitor by name. Follow a question to a practice area and a profile, read articles from the firm and make a first enquiry.',
     siteTypes: ['business'],
     variation: 'paper',
     tags: ['law firm', 'lawyer', 'solicitor', 'attorney', 'legal services', 'practice areas', 'wills and estates', 'property law', 'employment law'],
@@ -165,10 +180,10 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
           {
             eyebrow: '',
             heading: 'Write to us, call or visit',
-            lead: 'We are at 2 Alder Court, Millbrook, Monday to Friday. The contact form lets you choose the practice area your matter falls under; please keep confidential detail for the conversation that follows.',
+            lead: 'We are at 2 Alder Court, Millbrook, Monday to Friday. Ring before you visit so we can set aside time for you.',
             primaryLabel: 'Contact the firm',
             primaryLink: pageLink('contact'),
-            secondaryLabel: '',
+            secondaryLabel: 'Who should I ask for?', secondaryLink: pageLink('first-enquiry'),
             note: ''
           },
           { variant: { tone: 'close' } }
@@ -183,23 +198,23 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
           lead: 'How we work with clients, what we ask of you, and what you can expect from us at each stage.',
           ground: { color: tok('color.text') }
         }),
-        // The promise of the page, shown: phrases people meet in legal papers, and what the firm would write instead.
+        // The promise of the page, shown: phrases people meet in letters, and what the firm would write instead.
         b.place(
           'hero.split',
           {
             eyebrow: '',
-            heading: 'What the papers say, and what we tell you',
+            heading: 'How we would write that letter',
             headingLevel: 'h2',
-            lead: 'Three phrases that turn up in ordinary letters and contracts. General explanations, not advice on yours.',
+            lead: 'What we want to know, what we will do and when you can expect to hear from us.',
             primaryLabel: '',
             secondaryLabel: '',
-            factsHeading: 'Legal phrases in ordinary words',
+            factsHeading: 'Letters in ordinary words',
             beforeLabel: 'The phrase',
             afterLabel: 'In ordinary words',
             facts: [
-              { label: 'In a letter', value: '“Without prejudice”', after: 'We can talk about settling without it being held against either of us later' },
-              { label: 'In a contract', value: '“Time is of the essence”', after: 'Miss this date and the other side may be able to walk away' },
-              { label: 'In a lease or a loan', value: '“Jointly and severally liable”', after: 'Each of you can be asked for all of it, not only a share' }
+              { label: 'A request', value: '“We await your instructions.”', after: 'Would you like us to send the letter?' },
+              { label: 'An enclosure', value: '“Please find enclosed the aforementioned document.”', after: 'Here is the draft we discussed on Monday.' },
+              { label: 'An update', value: '“We shall revert in due course.”', after: 'I’ll ring on Friday, even if we’re still waiting for a reply.' }
             ]
           },
           { variant: { tone: 'default', panel: 'compare', layout: 'foot', size: 'compact' } }
@@ -234,7 +249,7 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
           {
             eyebrow: 'What we ask of you',
             heading: 'A little preparation makes the first call count',
-            body: ['You do not need to arrive with the answer. These help us help you from the first conversation.'],
+            body: ['Keep these to hand for the conversation. Please don’t send documents or confidential details with the enquiry. We’ll tell you when and how to share them.'],
             points: [
               { text: 'Every document you have, including emails and anything you have signed' },
               { text: 'A one-page timeline of what happened and when' },
@@ -242,28 +257,70 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
               { text: 'What you would count as a good result, even if you are not sure it is possible' }
             ],
             image: sampleImage('working-hands'),
-            actionLabel: 'Contact the firm',
-            actionLink: pageLink('contact')
+            linkLabel: 'What to gather before a call',
+            link: entry('en_firstcall')
           },
           { variant: { layout: 'media-end' } }
         ),
-        b.place(
-          'faq.list',
-          {
-            eyebrow: 'Questions',
-            heading: 'Before you get in touch',
-            lead: 'Short answers to what people ask before they contact a firm.',
-            items: [
-              { question: 'What happens after I send the contact form?', answer: ['Someone from the firm reads it and replies by email, usually to arrange a short call. Sending the form does not make us your lawyers and does not start any work.'] },
-              { question: 'Should I put the details of my matter in the form?', answer: ['Please keep it to a few lines: the practice area and what the matter is about in general terms. Do not send documents, names of other people involved or anything confidential. We ask for that in the first conversation.'] },
-              { question: 'Will you tell me what it will cost?', answer: ['Before work starts we explain how the work is charged and, where we can, give an estimate in writing. We do not quote a figure before we understand the matter.'] },
-              { question: 'Can you act for me wherever I live?', answer: ['That depends on the matter and where it is. We say so early, and if another firm is better placed we tell you.'] },
-              { question: 'What if I am not sure which practice area my matter belongs to?', answer: ['Choose the closest one, or choose “Not sure” on the form. We will sort it out in the first conversation.'] }
+        b.place('cta.banner', {
+          eyebrow: '', heading: 'Tell us what you are dealing with', lead: 'A short message is enough to start. We reply by email.',
+          primaryLabel: 'Contact the firm', primaryLink: pageLink('contact'),
+          secondaryLabel: 'Questions about a first enquiry', secondaryLink: pageLink('first-enquiry'), note: ''
+        }, { variant: { tone: 'close' } })
+      ]),
+      kitPage({ key: 'first-enquiry', title: 'First enquiry', route: '/first-enquiry/', description: 'Who to ask for at {siteName}, what to include in a first message and when to expect a reply.' }, (b) => [
+        b.place('content.brief', {
+          eyebrow: 'Your first enquiry', reference: 'A note before you write',
+          heading: 'Who should I ask for?', headingLevel: 'h1',
+          lead: 'You can start with the thing on your desk. A letter from the landlord. A new contract. A folder of papers that belonged to someone else. A few words will help us put you through to the right person.',
+          facts: [
+            { label: 'Write', value: 'A line about the matter and any date you have in mind' },
+            { label: 'Leave out', value: 'Other people’s names, addresses, documents and confidential details' },
+            { label: 'Include', value: 'Your own name and an email address we can use to reply' }
+          ],
+          actionLabel: 'Start a message', actionLink: pageLink('contact')
+        }, { variant: { size: 'large' } }),
+        b.place('data.table', {
+          eyebrow: 'The first call',
+          heading: 'Where to begin',
+          lead: 'The form has a “Not sure” option. Use it if your question touches on more than one area.',
+          caption: 'Four examples and the people to ask for', rowWidth: 'wide',
+          table: {
+            columns: [
+              { id: 'col_words', label: 'You might say' },
+              { id: 'col_area', label: 'Choose' },
+              { id: 'col_person', label: 'Ask for' }
+            ],
+            rows: [
+              enquiry('flat', '“We’re buying a flat.”', 'Property', 'en_property', 'Helen Marsh', 'en_helen'),
+              enquiry('work', '“My working hours are changing.”', 'Employment', 'en_employment', 'Oluwaseun Bello', 'en_seun'),
+              enquiry('will', '“I’d like to make a will.”', 'Wills and estates', 'en_wills', 'Ingrid Solberg', 'en_ingrid'),
+              enquiry('business', '“A friend is joining the business.”', 'Business agreements', 'en_business', 'Helen Marsh', 'en_helen')
             ]
           },
-          { variant: { tone: 'muted' } }
-        ),
-        b.place('cta.banner', { eyebrow: '', heading: 'Tell us what you are dealing with', lead: 'A short message is enough to start. We reply by email.', primaryLabel: 'Contact the firm', primaryLink: pageLink('contact'), secondaryLabel: '', note: '' }, { variant: { tone: 'close' } })
+          note: 'We check whether we can act for you before we take the details.',
+          source: 'Meet all three solicitors', sourceLink: collectionLink('people')
+        }, { variant: { tone: 'muted' } }),
+        b.place('faq.list', {
+          eyebrow: 'Questions',
+          heading: 'What happens next?',
+          lead: 'If a date is close, ring the office during opening hours. We read messages on working days.',
+          items: [
+            { question: 'How will I hear from you?', answer: ['We reply by email, usually to arrange a short call. If it matters when we ring, tell us a good time in your message.'] },
+            { question: 'Have I instructed the firm by sending the form?', answer: ['No. We agree the work, who will do it and how we charge in a letter to you before we start.', { type: 'p', spans: [{ text: 'Read our legal notice', link: pageLink('legal-notice') }] }] },
+            { question: 'What should I do with my paperwork?', answer: ['Keep it with you. After we have checked whether we can act for you, we’ll tell you which papers we need and how to share them.', { type: 'p', spans: [{ text: 'What to gather before a call', link: entry('en_firstcall') }] }] },
+            { question: 'Can I bring someone to the meeting?', answer: ['Tell us when we arrange the meeting. We can talk about who you would like to bring and what would help you take part.'] },
+            { question: 'Will you tell me what it will cost?', answer: ['We explain how we charge and, where we can, give an estimate in writing. We need to understand the matter first.'] },
+            { question: 'Can you act for me wherever I live?', answer: ['That depends on the matter and where it is. We’ll tell you early if another firm is better placed to help.'] },
+            { question: 'How do you use my details?', answer: ['We use them to reply and check whether we can help.', { type: 'p', spans: [{ text: 'How we handle an enquiry', link: pageLink('privacy') }] }] }
+          ]
+        }, { variant: { opening: 'first' } }),
+        b.place('cta.banner', {
+          eyebrow: '', heading: 'Tell us in a line or two',
+          lead: 'There is an example above the form. Keep the papers with you for now.',
+          primaryLabel: 'Contact the firm', primaryLink: pageLink('contact'),
+          secondaryLabel: 'Our approach', secondaryLink: pageLink('our-approach'), note: ''
+        }, { variant: { tone: 'close' } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact {siteName}: choose a practice area and tell us briefly what the matter is about.' }, (b) => [
         ...namesLeftOut(b),
@@ -276,13 +333,13 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
           steps: [
             { title: 'We reply by email', text: 'Someone from the firm reads your message, usually to arrange a short call.' },
             { title: 'First conversation', text: 'We hear what has happened, what you want and any dates that matter. We tell you if we are not the right firm.' },
-            { title: 'Your client care letter', text: 'Before work starts: what we will do, who will do it and how it is charged.' }
+            { title: 'Your client care letter', text: 'We agree the work, who will do it and how we charge in writing before we start.' }
           ],
           contacts: CONTACT.slice(0, 2),
           fields: [
             { label: 'Your name', name: 'name', type: 'text', required: true, placeholder: '' },
             { label: 'Your email', name: 'email', type: 'email', required: true, placeholder: '' },
-            { label: 'Your phone', name: 'phone', type: 'tel', required: false, placeholder: '', hint: 'Optional. Say if there is a time of day we should avoid.' },
+            { label: 'Your phone', name: 'phone', type: 'tel', required: false, placeholder: '', hint: 'Optional. Tell us in your message if some times suit you better.' },
             {
               label: 'Practice area',
               name: 'practice-area',
@@ -327,138 +384,7 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
       ])
     ],
     collections: [
-      {
-        key: 'practice-areas',
-        settings: {
-          name: 'Practice areas',
-          singularName: 'Practice area',
-          kind: 'structured',
-          route: '/practice-areas/',
-          description: 'The practice areas of {siteName}: property and tenancy, employment, wills and estates, and business agreements.',
-          fields: {
-            ending: { type: 'string', label: 'How the sentence ends', description: 'On the practice areas page, the end of “I’m leaving …”: “the flat.”' },
-            door: { type: 'image', label: 'The door', default: { assetId: null, alt: '' }, description: 'On the practice areas page, an upright picture of an open door with what is being left, or taken, beside it.' },
-            sight: { type: 'string', label: 'What the picture shows', multiline: true, description: 'A sentence or two under the picture: an ordinary thing, and why it ends up on a solicitor’s desk.' },
-            forWhom: { type: 'string', label: 'Who we act for' },
-            typicalMatters: { type: 'string', label: 'Typical matters' },
-            firstStep: { type: 'string', label: 'First step' }
-          },
-          cardFields: ['forWhom']
-        },
-        entryLayout: 'law-firm-practice-entry',
-        archiveLayout: 'law-firm-practice-archive',
-        inMenu: true,
-        entries: [
-          known('en_property', {
-            title: 'Property purchases, leases and tenancy disputes',
-            slug: 'property-and-tenancy',
-            draft: false,
-            publishedAt: '2026-06-04',
-            excerpt: 'Help with buying or selling a home, taking or granting a lease, and disagreements between landlords and tenants.',
-            featuredImage: sampleRef('side-gate'),
-            values: {
-              ending: 'the flat.',
-              door: sampleRef('door-flat'),
-              sight: 'There is one gate into the gardens. Both houses have always had a key. One of them is now for sale.',
-              forWhom: 'Home owners, landlords, tenants and small businesses that rent premises',
-              typicalMatters: 'Purchases and sales, residential and commercial leases, deposits, repairs, rent and service charge disagreements',
-              firstStep: 'A short call to confirm what you hold or want to sign, and any dates that cannot move'
-            },
-            body: [
-              'Property matters usually run to a calendar: a completion date, a lease start, a notice period. We start by finding out which dates are fixed and which can move, because that decides how the work is planned.',
-              '## Buying and selling',
-              'We read the contract and the documents behind it, raise questions with the other side, and explain in plain words what you are agreeing to before you sign. If something in the title or the terms needs a decision from you, we tell you early, not on the day.',
-              '## Leases and tenancies',
-              'For landlords and tenants alike, we review proposed leases, negotiate terms that are unclear or one-sided, and prepare the paperwork that follows. If you already hold a lease, we can explain what it requires of you, including repairs, rent reviews and what happens at the end of the term.',
-              '## When there is a disagreement',
-              'Many disagreements about deposits, repairs or service charges can be settled by a clear letter and a realistic proposal. We try that first, tell you honestly what the alternatives would involve, and take formal steps only when you have chosen to.',
-              '## What we ask of you',
-              'Bring every document you have, including emails and anything you have signed. A rough timeline on one page helps more than you would expect.'
-            ].join('\n\n')
-          }),
-          known('en_employment', {
-            title: 'Employment agreements and workplace disputes',
-            slug: 'employment',
-            draft: false,
-            publishedAt: '2026-06-03',
-            excerpt: 'Advice for employees and for owners of small businesses on contracts, changes to terms, and disagreements at work.',
-            featuredImage: sampleRef('factory-bus-stop'),
-            values: {
-              ending: 'my job.',
-              door: sampleRef('door-job'),
-              sight: 'The new shift starts at six. The first bus gets in at ten past.',
-              forWhom: 'Employees, and owners of small businesses who employ staff',
-              typicalMatters: 'Employment contracts and handbooks, changes to terms, redundancy and settlement agreements, disciplinary and grievance processes',
-              firstStep: 'A call to set out what has happened, what is in writing and what you would like to change'
-            },
-            body: [
-              'Work disagreements are rarely just legal. They involve people who will still see each other on Monday. We keep that in view, and we start with the question that decides most of the advice: what do you want to happen next?',
-              '## For employees',
-              'We help you read a contract or offer before you sign it, understand a proposed change to your terms, and prepare for a disciplinary or grievance meeting. If you are offered a settlement agreement, we explain what you would be giving up and what you would receive, and whether there is room to ask for more.',
-              '## For employers',
-              'We help owners put clear contracts and policies in place, handle a difficult conversation fairly and record it properly, and follow a sensible process when a role changes or ends. Getting the steps right early is usually cheaper than correcting them later.',
-              '## Agreements and settlements',
-              'Where both sides want to part on agreed terms, we draft or review the agreement and make sure each term does what you think it does, including references, confidentiality and any payments.',
-              '## Before you act',
-              'If a deadline is running, tell us first. Some steps are time-limited, and we would rather you heard that on the first call than after it has passed.'
-            ].join('\n\n')
-          }),
-          known('en_wills', {
-            title: 'Wills, powers of attorney and estate administration',
-            slug: 'wills-and-estates',
-            draft: false,
-            publishedAt: '2026-06-02',
-            excerpt: 'Planning ahead with a will or a power of attorney, and practical help when you are dealing with the estate of someone who has died.',
-            featuredImage: sampleRef('landing-piano'),
-            values: {
-              ending: 'the piano to Jo.',
-              door: sampleRef('door-piano'),
-              sight: 'The piano goes to Jo. Nobody has said who gets it down the stairs.',
-              forWhom: 'Individuals and families planning ahead, and people dealing with the estate of someone who has died',
-              typicalMatters: 'Wills, powers of attorney, trusts, applying for authority to deal with an estate, collecting and distributing what is left',
-              firstStep: 'A conversation about who and what is involved, in your own words, without forms'
-            },
-            body: [
-              'This work is personal, and it is rarely urgent until it suddenly is. We take it at your pace, and we write everything in language you can read back to your family.',
-              '## Planning ahead',
-              'A will says who receives what and who looks after it. We ask about your family, your property and any worries, such as a child with particular needs or a second marriage, then draft a will that deals with them. We explain each clause before you sign.',
-              '## Powers of attorney',
-              'A power of attorney lets someone you trust make decisions if you cannot. We explain the choices, help you decide whom to appoint and what limits to set, and make sure the document is completed correctly so that it can be used when needed.',
-              '## When someone has died',
-              'Dealing with an estate means finding out what there is, who is owed and who inherits, and then following the steps in the right order. We handle the paperwork and the correspondence, keep you informed, and tell you which decisions are yours to make.',
-              '## Taking your time',
-              'There is usually less hurry than it feels like. We will tell you which dates matter and leave the rest for when you are ready.'
-            ].join('\n\n')
-          }),
-          known('en_business', {
-            title: 'Business formation, contracts and shareholder agreements',
-            slug: 'business-agreements',
-            draft: false,
-            publishedAt: '2026-06-01',
-            excerpt: 'Setting up a business, agreeing terms between owners, and the contracts a small business signs with its customers and suppliers.',
-            featuredImage: sampleRef('shared-van'),
-            values: {
-              ending: 'the business.',
-              door: sampleRef('door-business'),
-              sight: 'The van belongs to both of you. One of you is leaving.',
-              forWhom: 'Founders, partners and owners of small and medium-sized businesses',
-              typicalMatters: 'Choosing a structure, founder and shareholder agreements, customer and supplier terms, buying into, selling or leaving a business',
-              firstStep: 'A call on what the business does, who owns it and what is about to change'
-            },
-            body: [
-              'Small businesses tend to run on handshakes until a handshake is no longer enough. Our work is to put the important agreements on paper, early, while everyone still agrees what they meant.',
-              '## Setting up',
-              'We explain the usual ways to set up a business, what each means for your liability, tax filing and control, and help you choose. We then prepare the documents that bring it into being and the records you will need to keep.',
-              '## Agreements between owners',
-              'Owners should agree in writing how decisions are made, what happens if one wants to leave, and how the business is valued if someone sells. We help you talk through those questions before they are urgent, then record the answers.',
-              '## Contracts with customers and suppliers',
-              'We prepare and review the terms you rely on every day, so that payment, delivery, responsibility and ending the arrangement are clear to both sides. We read what you are being asked to sign as carefully as what you are sending.',
-              '## Changing ownership',
-              'Buying into, selling or leaving a business involves many documents and a fixed order of events. We map the steps, deal with the other side and keep you informed throughout.'
-            ].join('\n\n')
-          })
-        ]
-      },
+      // Practice areas and articles can refer to the people once their collection exists.
       {
         key: 'people',
         settings: {
@@ -521,6 +447,143 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
         ]
       },
       {
+        key: 'practice-areas',
+        settings: {
+          name: 'Practice areas',
+          singularName: 'Practice area',
+          kind: 'structured',
+          route: '/practice-areas/',
+          description: 'The practice areas of {siteName}: property and tenancy, employment, wills and estates, and business agreements.',
+          fields: {
+            solicitors: SOLICITORS,
+            ending: { type: 'string', label: 'How the sentence ends', description: 'On the practice areas page, the end of “I’m leaving …”: “the flat.”' },
+            door: { type: 'image', label: 'The door', default: { assetId: null, alt: '' }, description: 'On the practice areas page, an upright picture of an open door with what is being left, or taken, beside it.' },
+            sight: { type: 'string', label: 'What the picture shows', multiline: true, description: 'A sentence or two under the picture: an ordinary thing, and why it ends up on a solicitor’s desk.' },
+            forWhom: { type: 'string', label: 'Who we act for' },
+            typicalMatters: { type: 'string', label: 'Typical matters' },
+            firstStep: { type: 'string', label: 'First step' }
+          },
+          cardFields: ['forWhom']
+        },
+        entryLayout: 'law-firm-practice-entry',
+        archiveLayout: 'law-firm-practice-archive',
+        inMenu: true,
+        entries: [
+          known('en_property', {
+            title: 'Property purchases, leases and tenancy disputes',
+            slug: 'property-and-tenancy',
+            draft: false,
+            publishedAt: '2026-06-04',
+            excerpt: 'Help with buying or selling a home, taking or granting a lease, and disagreements between landlords and tenants.',
+            featuredImage: sampleRef('side-gate'),
+            values: {
+              solicitors: ['en_helen'],
+              ending: 'the flat.',
+              door: sampleRef('door-flat'),
+              sight: 'There is one gate into the gardens. Both houses have always had a key. One of them is now for sale.',
+              forWhom: 'Home owners, landlords, tenants and small businesses that rent premises',
+              typicalMatters: 'Purchases and sales, residential and commercial leases, deposits, repairs, rent and service charge disagreements',
+              firstStep: 'A short call to confirm what you hold or want to sign, and any dates that cannot move'
+            },
+            body: [
+              'Property matters usually run to a calendar: a completion date, a lease start, a notice period. We start by finding out which dates are fixed and which can move, because that decides how the work is planned.',
+              '## Buying and selling',
+              'We read the contract and the documents behind it, raise questions with the other side, and explain in plain words what you are agreeing to before you sign. If something in the title or the terms needs a decision from you, we tell you early, not on the day.',
+              '## Leases and tenancies',
+              'For landlords and tenants alike, we review proposed leases, negotiate terms that are unclear or one-sided, and prepare the paperwork that follows. If you already hold a lease, we can explain what it requires of you, including repairs, rent reviews and what happens at the end of the term.',
+              '## When there is a disagreement',
+              'Many disagreements about deposits, repairs or service charges can be settled by a clear letter and a realistic proposal. We try that first, tell you honestly what the alternatives would involve, and take formal steps only when you have chosen to.',
+              '## What we ask of you',
+              'Bring every document you have, including emails and anything you have signed. A rough timeline on one page helps more than you would expect.'
+            ].join('\n\n')
+          }),
+          known('en_employment', {
+            title: 'Employment agreements and workplace disputes',
+            slug: 'employment',
+            draft: false,
+            publishedAt: '2026-06-03',
+            excerpt: 'Advice for employees and for owners of small businesses on contracts, changes to terms, and disagreements at work.',
+            featuredImage: sampleRef('factory-bus-stop'),
+            values: {
+              solicitors: ['en_seun'],
+              ending: 'my job.',
+              door: sampleRef('door-job'),
+              sight: 'The new shift starts at six. The first bus gets in at ten past.',
+              forWhom: 'Employees, and owners of small businesses who employ staff',
+              typicalMatters: 'Employment contracts and handbooks, changes to terms, redundancy and settlement agreements, disciplinary and grievance processes',
+              firstStep: 'A call to set out what has happened, what is in writing and what you would like to change'
+            },
+            body: [
+              'Work disagreements are rarely just legal. They involve people who will still see each other on Monday. We keep that in view, and we start with the question that decides most of the advice: what do you want to happen next?',
+              '## For employees',
+              'We help you read a contract or offer before you sign it, understand a proposed change to your terms, and prepare for a disciplinary or grievance meeting. If you are offered a settlement agreement, we explain what you would be giving up and what you would receive, and whether there is room to ask for more.',
+              '## For employers',
+              'We help owners put clear contracts and policies in place, handle a difficult conversation fairly and record it properly, and follow a sensible process when a role changes or ends. Getting the steps right early is usually cheaper than correcting them later.',
+              '## Agreements and settlements',
+              'Where both sides want to part on agreed terms, we draft or review the agreement and make sure each term does what you think it does, including references, confidentiality and any payments.',
+              '## Before you act',
+              'If a deadline is running, tell us first. Some steps are time-limited, and we would rather you heard that on the first call than after it has passed.'
+            ].join('\n\n')
+          }),
+          known('en_wills', {
+            title: 'Wills, powers of attorney and estate administration',
+            slug: 'wills-and-estates',
+            draft: false,
+            publishedAt: '2026-06-02',
+            excerpt: 'Planning ahead with a will or a power of attorney, and practical help when you are dealing with the estate of someone who has died.',
+            featuredImage: sampleRef('landing-piano'),
+            values: {
+              solicitors: ['en_ingrid'],
+              ending: 'the piano to Jo.',
+              door: sampleRef('door-piano'),
+              sight: 'The piano goes to Jo. Nobody has said who gets it down the stairs.',
+              forWhom: 'Individuals and families planning ahead, and people dealing with the estate of someone who has died',
+              typicalMatters: 'Wills, powers of attorney, trusts, applying for authority to deal with an estate, collecting and distributing what is left',
+              firstStep: 'A conversation about who and what is involved, in your own words, without forms'
+            },
+            body: [
+              'This work is personal, and it is rarely urgent until it suddenly is. We take it at your pace, and we write everything in language you can read back to your family.',
+              '## Planning ahead',
+              'A will says who receives what and who looks after it. We ask about your family, your property and any worries, such as a child with particular needs or a second marriage, then draft a will that deals with them. We explain each clause before you sign.',
+              '## Powers of attorney',
+              'A power of attorney lets someone you trust make decisions if you cannot. We explain the choices, help you decide whom to appoint and what limits to set, and make sure the document is completed correctly so that it can be used when needed.',
+              '## When someone has died',
+              'Dealing with an estate means finding out what there is, who is owed and who inherits, and then following the steps in the right order. We handle the paperwork and the correspondence, keep you informed, and tell you which decisions are yours to make.',
+              '## Taking your time',
+              'There is usually less hurry than it feels like. We will tell you which dates matter and leave the rest for when you are ready.'
+            ].join('\n\n')
+          }),
+          known('en_business', {
+            title: 'Business formation, contracts and shareholder agreements',
+            slug: 'business-agreements',
+            draft: false,
+            publishedAt: '2026-06-01',
+            excerpt: 'Setting up a business, agreeing terms between owners, and the contracts a small business signs with its customers and suppliers.',
+            featuredImage: sampleRef('shared-van'),
+            values: {
+              solicitors: ['en_helen', 'en_seun'],
+              ending: 'the business.',
+              door: sampleRef('door-business'),
+              sight: 'The van belongs to both of you. One of you is leaving.',
+              forWhom: 'Founders, partners and owners of small and medium-sized businesses',
+              typicalMatters: 'Choosing a structure, founder and shareholder agreements, customer and supplier terms, buying into, selling or leaving a business',
+              firstStep: 'A call on what the business does, who owns it and what is about to change'
+            },
+            body: [
+              'Small businesses tend to run on handshakes until a handshake is no longer enough. Our work is to put the important agreements on paper, early, while everyone still agrees what they meant.',
+              '## Setting up',
+              'We explain the usual ways to set up a business, what each means for your liability, tax filing and control, and help you choose. We then prepare the documents that bring it into being and the records you will need to keep.',
+              '## Agreements between owners',
+              'Owners should agree in writing how decisions are made, what happens if one wants to leave, and how the business is valued if someone sells. We help you talk through those questions before they are urgent, then record the answers.',
+              '## Contracts with customers and suppliers',
+              'We prepare and review the terms you rely on every day, so that payment, delivery, responsibility and ending the arrangement are clear to both sides. We read what you are being asked to sign as carefully as what you are sending.',
+              '## Changing ownership',
+              'Buying into, selling or leaving a business involves many documents and a fixed order of events. We map the steps, deal with the other side and keep you informed throughout.'
+            ].join('\n\n')
+          })
+        ]
+      },
+      {
         key: 'insights',
         settings: {
           name: 'Insights',
@@ -535,6 +598,7 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
             }
           },
           fields: {
+            solicitors: SOLICITORS,
             passage: { type: 'string', label: 'One paragraph', multiline: true, description: 'The paragraph worth having if they read no further. Set large on the insights page.' },
             object: { type: 'image', label: 'What it looks like', default: { assetId: null, alt: '' }, description: 'On the insights page, the paragraph’s picture: an ordinary thing that shows what it means.' },
             sayLead: { type: 'string', label: 'Before the words', description: 'The line that introduces them: “You can begin with this.”' },
@@ -548,7 +612,7 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
         archiveLayout: 'law-firm-insight-archive',
         inMenu: true,
         entries: [
-          {
+          known('en_firstcall', {
             title: 'What to gather before your first call with a lawyer',
             slug: 'before-your-first-call',
             terms: { categories: ['preparing'] },
@@ -558,6 +622,7 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
             excerpt: 'Start with the agreement and the most recent email. If something has to happen by a particular date, have that to hand too.',
             featuredImage: sampleRef('bring-papers'),
             values: {
+              solicitors: ['en_helen'],
               object: sampleRef('march-ringed'),
               passage: 'If you are not sure when something happened, say so. A rough date is useful. A precise one you have had to guess can be rather unhelpful.',
               sayLead: 'You can begin with this.',
@@ -581,7 +646,7 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
               '## Ask about the arrangement',
               'It is reasonable to ask who will do the work, how it will be charged and what could change that. A good firm will answer before anything starts.'
             ].join('\n\n')
-          },
+          }),
           {
             title: 'Reading a commercial lease: five clauses worth a second look',
             slug: 'reading-a-commercial-lease',
@@ -591,6 +656,7 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
             authors: [{ credit: 'Helen Marsh' }],
             excerpt: 'The rent is usually easy to find. The cost of looking after the building can take a little longer. Here are five places worth a second read.',
             values: {
+              solicitors: ['en_helen'],
               object: sampleRef('roof-lift-bins'),
               passage: 'The rent may be perfectly clear. Find out what else you are being asked to pay towards the building, and how that amount is worked out.',
               sayLead: 'You can put it this plainly.',
@@ -621,6 +687,7 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
             authors: [{ credit: 'Ingrid Solberg' }],
             excerpt: 'Choosing somebody to carry out a will is a decision of its own. It is worth having the conversation before you put their name down.',
             values: {
+              solicitors: ['en_ingrid'],
               object: sampleRef('drawer-for-jo'),
               passage: 'Someone may be very happy to receive your piano and rather less keen to sort out your affairs. You can ask different people to do those two things.',
               sayLead: 'It is quite all right to say this.',
@@ -655,6 +722,7 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
           { label: 'Practice areas', link: collectionLink('practice-areas') },
           { label: 'People', link: collectionLink('people') },
           { label: 'Our approach', link: pageLink('our-approach') },
+          { label: 'First enquiry', link: pageLink('first-enquiry'), sub: true },
           { label: 'Insights', link: collectionLink('insights') }
         ],
         ctaLabel: 'Contact the firm',
@@ -670,6 +738,7 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
         links: [
           { label: 'Our approach', link: pageLink('our-approach'), column: '1' },
           { label: 'People', link: collectionLink('people'), column: '1' },
+          { label: 'First enquiry', link: pageLink('first-enquiry'), column: '1' },
           { label: 'Contact', link: pageLink('contact'), column: '1' },
           { label: 'Practice areas', link: collectionLink('practice-areas'), column: '2' },
           { label: 'Insights', link: collectionLink('insights'), column: '2' }
