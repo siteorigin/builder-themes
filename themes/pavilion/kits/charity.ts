@@ -20,10 +20,11 @@
  *   /get-involved/roles/<slug>/ Volunteer role            layout charity-role (2 seeded)
  *   /donate/                   Donate                     hero.shelves (the supplies, by programme), content.text,
  *                                                         info.panel, faq.list, cta.banner
- *   /contact/                  Contact                    contact.form (a joined board with the contacts), info.panel
+ *   /visit/                    Visit                      contact.arrival (a folded map), contact.hours, cta.banner
+ *   /contact/                  Contact                    contact.form (a letterbox with the contacts)
  *
- * Setup the owner still has to do (authoring notes, not public copy): the donation provider link (the Donate page
- * says where it goes), the two enquiry forms' endpoints, the real address, hours, fees and registration details, and
+ * Setup the owner still has to do (authoring notes, not public copy): any donation provider link,
+ * the two enquiry forms' endpoints, the real address, hours, fees and registration details, and
  * the sample times of the programmes.
  *
  * The collections are declared programmes first because a story names its programme. Entries have fixed IDs
@@ -107,6 +108,18 @@ const PROGRAMMES: KitCollection = {
         titleField: 'label',
         fields: { label: { type: 'string', label: 'Label', default: '' }, value: { type: 'string', label: 'Value', default: '' } },
         default: []
+      },
+      packing: {
+        type: 'list',
+        label: 'What to bring',
+        description: 'A list visitors can tick off before they leave home. Leave empty if they can come as they are.',
+        itemLabel: 'Item',
+        titleField: 'title',
+        fields: {
+          title: { type: 'string', label: 'Item', default: '', maxLength: 140 },
+          detail: { type: 'string', label: 'Note', default: '' }
+        },
+        default: []
       }
     }
   },
@@ -130,7 +143,7 @@ const PROGRAMMES: KitCollection = {
         'Neighbours of every age and experience. Nobody needs to know anything about growing first. Children come with an adult who stays with them.'
       ].join('\n\n'),
       values: {
-        purpose: 'A shared garden that neighbours look after together and take food from.',
+        purpose: 'Grow vegetables with your neighbours and take home a share of the harvest.',
         audience: 'Neighbours of every age and experience',
         location: 'The community garden behind Millbrook Community Hall',
         participation: 'drop-in',
@@ -147,10 +160,15 @@ const PROGRAMMES: KitCollection = {
           ['Where', 'The community garden behind Millbrook Community Hall'],
           ['Who it is for', 'Neighbours of every age and experience'],
           ['How to take part', 'Drop in. No booking is needed.'],
-          ['What to bring', 'Outdoor clothes and shoes. Tools are provided.'],
+          ['Provided', 'Tools and gloves'],
           ['Cost', NOT_SET],
           ['Access', NOT_SET]
-        )
+        ),
+        packing: [
+          { title: 'Outdoor shoes', detail: 'The paths can be muddy after rain.' },
+          { title: 'A hat or a rain jacket', detail: 'Dress for a morning outside.' },
+          { title: 'A bag for the walk home', detail: 'Bring one in case there’s a harvest to share.' }
+        ]
       }
     }),
     entry(PROGRAMME.meal, {
@@ -227,7 +245,12 @@ const PROGRAMMES: KitCollection = {
           ['How to take part', 'Drop in with the item. Some things cannot be mended safely, and we will say so.'],
           ['Cost', NOT_SET],
           ['Access', NOT_SET]
-        )
+        ),
+        packing: [
+          { title: 'The item you want to mend', detail: 'If it’s hard to carry, call before you set out.' },
+          { title: 'Any loose parts', detail: 'A small box will keep the pieces together.' },
+          { title: 'The manual, if you have it', detail: 'A picture or model number can help too.' }
+        ]
       }
     })
   ]
@@ -401,7 +424,7 @@ export const CHARITY_KIT: SiteKit = siteKit(
     id: 'charity',
     name: 'Open Hands Initiative',
     description:
-      'A small community charity that opens on its weekly programmes as three wide bands (garden days, a shared table, a repair workshop), with stories, volunteer roles with their hours on a clock and a sign-up form, a Donate page and a contact form.',
+      'A community charity with a garden, a shared table and a repair workshop. Three picture bands lead to the weekly programmes. Visitors can find the hall, read volunteer stories, compare shifts on a clock and ask about helping or giving.',
     siteTypes: ['community'],
     tags: ['charity', 'nonprofit', 'volunteering', 'donations', 'community garden', 'food sharing', 'repair cafe', 'stories'],
     siteDescription: '{siteName} runs community garden days, a shared table and a repair workshop, and welcomes volunteers and donations.',
@@ -485,7 +508,7 @@ export const CHARITY_KIT: SiteKit = siteKit(
               {
                 audience: 'Give money',
                 title: 'Donate',
-                description: 'Gifts pay for tools, seeds, ingredients, repair parts and the hire of the hall. The Donate page says how to give and where the money goes.',
+                description: 'Gifts pay for tools, seeds, ingredients, repair parts and the hire of the hall.',
                 linkLabel: 'How to give',
                 link: pageLink('donate')
               }
@@ -498,15 +521,15 @@ export const CHARITY_KIT: SiteKit = siteKit(
           {
             eyebrow: 'Visit us',
             heading: 'Getting to the hall',
-            lead: 'Every programme runs in the hall or in the garden behind it. Write or call before you come to ask about access or how to find the right door.',
+            lead: 'We meet in the hall and the garden behind it. Write or call if you have a question about access.',
             items: [
               { label: 'Where', value: HALL, link: NO_LINK },
               { label: 'Email', value: EMAIL, link: { type: 'email', target: EMAIL } },
               { label: 'Phone', value: PHONE, link: { type: 'tel', target: '+15550134' } },
               { label: 'Getting in', value: NOT_SET, link: NO_LINK }
             ],
-            actionLabel: '',
-            actionLink: NO_LINK
+            actionLabel: 'Plan your visit',
+            actionLink: pageLink('visit')
           },
           { variant: { tone: 'muted', layout: 'beside' } }
         ),
@@ -554,7 +577,7 @@ export const CHARITY_KIT: SiteKit = siteKit(
             items: [
               { label: 'Name', value: '{siteName}', link: NO_LINK },
               { label: 'What we do', value: 'Community garden days, a shared table and a repair workshop', link: NO_LINK },
-              { label: 'Where we work', value: HALL, link: NO_LINK },
+              { label: 'Where we work', value: HALL, link: pageLink('visit') },
               { label: 'Registration', value: NOT_SET, link: NO_LINK },
               { label: 'Reports', value: NOT_SET, link: NO_LINK },
               { label: 'Contact', value: EMAIL, link: { type: 'email', target: EMAIL } }
@@ -585,9 +608,9 @@ export const CHARITY_KIT: SiteKit = siteKit(
             heading: 'How we work',
             lead: '',
             items: [
-              { question: 'Do I need to sign up before I come?', answer: 'It depends on the programme. Each programme page says whether to drop in or tell us first.' },
-              { question: 'Can children come?', answer: 'Children are welcome at garden days with an adult who stays with them. The other programmes’ pages say who they are for.' },
-              { question: 'How is the work paid for?', answer: 'By donations and by the time volunteers give. The Donate page explains how to give, and funding details are published here once the organisation adds them.' },
+              { question: 'Do I need to sign up before I come?', answer: 'For Wednesday lunch, please call or email so we can cook enough. Drop in for a repair on Thursday or a morning in the garden on Saturday.' },
+              { question: 'Can children come?', answer: 'Children can join garden days with an adult who stays with them. Ask us about bringing children to the meal or the workshop.' },
+              { question: 'How is the work paid for?', answer: 'Volunteers give their time. Donations cover the hire of the hall, tools for the garden and workshop, and ingredients for lunch.' },
               { question: 'Can a school or group help?', answer: 'Yes. Write to us with what your group could offer and a coordinator will reply.' }
             ]
           },
@@ -606,7 +629,7 @@ export const CHARITY_KIT: SiteKit = siteKit(
             eyebrow: 'Get involved',
             heading: 'Dig, cook or mend',
             headingLevel: 'h1',
-            lead: 'Pick a day to see when it runs and how to join in. You can give a regular morning later, if you enjoy it.',
+            lead: 'Try one session to see how it feels. If you’d like a regular shift, we have roles in the garden and the workshop.',
             items: [
               { audience: '', title: 'Dig', day: 'Saturday', schedule: '10:00 to 13:00', description: 'Sow, weed and pick in the garden behind the hall. Tools and gloves are there.', image: sampleImage('charity-planting'), linkLabel: 'Garden days', link: entryLink(PROGRAMME.garden) },
               { audience: '', title: 'Cook', day: 'Wednesday', schedule: '10:00 to 14:00', description: 'Cook what the garden sends over, then sit down to eat it at 12:00. Tell us you are coming.', image: sampleImage('charity-hero'), linkLabel: 'Shared table', link: entryLink(PROGRAMME.meal) },
@@ -623,7 +646,7 @@ export const CHARITY_KIT: SiteKit = siteKit(
         b.place('content.steps', {
           eyebrow: 'How volunteering starts',
           heading: 'Three steps, no pressure',
-          lead: 'The first step is a conversation, not a commitment.',
+          lead: 'Talk it over with us before you decide.',
           steps: [
             { icon: 'mail', drawing: 'letter', title: 'Tell us what you could offer', description: 'Write to us by email or with the form below. A line or two is plenty.' },
             { icon: 'message-circle', drawing: 'talk', title: 'Have a short conversation', description: 'The volunteer coordinator gets in touch to talk about the roles and answer questions.' },
@@ -692,8 +715,7 @@ export const CHARITY_KIT: SiteKit = siteKit(
           eyebrow: '',
           heading: 'It keeps the hall open too',
           body: [
-            'The cupboard is the part you can see. Gifts also pay to hire the hall, which is the cost we cannot do without.',
-            'Giving does not buy a result for any one person. It keeps the garden days, the shared table and the repair workshop going.'
+            'A bag of compost or a box of screws is easy to spot. The rent is harder to see. It pays for the kitchen where we cook on Wednesday and the room where neighbours bring their repairs on Thursday.'
           ]
         }),
         b.place(
@@ -705,7 +727,7 @@ export const CHARITY_KIT: SiteKit = siteKit(
             items: [
               { label: 'How to give', value: 'Write or call, and we will tell you how to give and what your gift will pay for.', link: NO_LINK },
               { label: 'Other ways', value: NOT_SET, link: NO_LINK },
-              { label: 'Receipts and tax', value: 'Ask us for a receipt, and we will explain the tax rules that apply where you live.', link: NO_LINK },
+              { label: 'Receipts', value: 'Let us know if you need a receipt when you get in touch.', link: NO_LINK },
               { label: 'Questions', value: EMAIL, link: { type: 'email', target: EMAIL } }
             ],
             actionLabel: 'Ask about giving',
@@ -729,7 +751,44 @@ export const CHARITY_KIT: SiteKit = siteKit(
           { variant: { layout: 'band' } }
         )
       ]),
-      kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact {siteName}: email, phone, address and a message form.' }, (b) => [
+      kitPage({ key: 'visit', title: 'Visit', route: '/visit/', description: 'Find Millbrook Community Hall, check session times and see which door to use for each programme.' }, (b) => [
+        b.place('contact.arrival', {
+          eyebrow: 'Visit us',
+          heading: 'Finding the hall',
+          headingLevel: 'h1',
+          lead: 'Three ways to spend time at one address. Here’s where to meet us.',
+          venue: 'Millbrook Community Hall',
+          address: '12 Cedar Lane',
+          items: [
+            { icon: 'utensils', title: 'The main hall', detail: 'Come in from Cedar Lane. Look for the long table laid for lunch. If you’re early to help cook, ask for the kitchen.', linkLabel: 'Join the shared table', link: entryLink(PROGRAMME.meal) },
+            { icon: 'wrench', title: 'The workshop room', detail: 'Bring your item into the hall and ask for the repair team. A volunteer will take a look with you.', linkLabel: 'What we mend', link: entryLink(PROGRAMME.repair) },
+            { icon: 'sprout', title: 'The garden', detail: 'Go round the back of the hall to the vegetable beds. The garden host will show you where we keep the tools.', linkLabel: 'Garden days', link: entryLink(PROGRAMME.garden) }
+          ]
+        }, { variant: { size: 'page' } }),
+        b.place('contact.hours', {
+          eyebrow: 'Weekly programme',
+          heading: 'When to come',
+          lead: 'Let us know if you’re coming for lunch so we can set you a place. For the workshop and the garden, just come along.',
+          signTitle: 'At Millbrook Community Hall',
+          items: [
+            { day: 'Wednesday', weekday: 'wednesday', hours: '12:00–14:00', note: 'Shared table. Come at 10:00 to cook or from 11:30 for lunch.' },
+            { day: 'Thursday', weekday: 'thursday', hours: '18:00–20:30', note: 'Repair workshop. Stay to help mend your item.' },
+            { day: 'Saturday', weekday: 'saturday', hours: '10:00–13:00', note: 'Garden day. Join for the whole morning or just part of it.' }
+          ],
+          actionLabel: 'Tell us you’re coming',
+          actionLink: pageLink('contact')
+        }, { anchor: 'session-times', variant: { tone: 'muted', layout: 'beside' } }),
+        b.place('cta.banner', {
+          eyebrow: 'Access',
+          heading: 'Need a hand finding your way in?',
+          lead: 'Tell us which session you’re coming to and what would help.',
+          primaryLabel: `Call ${PHONE}`,
+          primaryLink: { type: 'tel', target: '+15550134' },
+          secondaryLabel: 'Email the team',
+          secondaryLink: { type: 'email', target: EMAIL }
+        }, { variant: { layout: 'band' } })
+      ]),
+      kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Email or call {siteName} to ask about visiting, volunteering or giving.' }, (b) => [
         b.place('contact.form', {
           eyebrow: 'Contact',
           heading: 'Write, call or come by',
@@ -738,10 +797,8 @@ export const CHARITY_KIT: SiteKit = siteKit(
           contacts: [
             { label: 'Email', value: EMAIL, link: { type: 'email', target: EMAIL } },
             { label: 'Phone', value: PHONE, link: { type: 'tel', target: '+15550134' } },
-            { label: 'Address', value: 'Millbrook Community Hall\n12 Cedar Lane', link: NO_LINK },
-            { label: 'Garden days', value: 'Saturdays, 10:00 to 13:00', link: NO_LINK },
-            { label: 'Shared table', value: 'Wednesdays, 12:00 to 14:00', link: NO_LINK },
-            { label: 'Repair workshop', value: 'Thursdays, 18:00 to 20:30', link: NO_LINK }
+            { label: 'Address', value: HALL, link: pageLink('visit') },
+            { label: 'Visiting', value: 'Weekly session times', link: { ...pageLink('visit'), anchor: 'session-times' } }
           ],
           fields: [
             ...WHO,
@@ -772,17 +829,17 @@ export const CHARITY_KIT: SiteKit = siteKit(
         links: [
           { label: 'Mission', link: pageLink('mission'), sub: false },
           { label: 'Programmes', link: collectionLink('programmes'), sub: false },
+          { label: 'Visit', link: pageLink('visit'), sub: false },
           { label: 'Stories', link: collectionLink('stories'), sub: false },
           { label: 'Donate', link: pageLink('donate'), sub: false },
           { label: 'Contact', link: pageLink('contact'), sub: false }
         ],
         ctaLabel: 'Get involved',
         ctaLink: pageLink('get-involved'),
-        // The hero carries the garden day; the notice names the next meal, so the two never repeat each other.
         noticeTag: 'Wednesday',
-        notice: 'Shared table at 12:00.',
+        notice: 'Lunch at 12:00. Tell us you’re coming.',
         noticeLabel: 'All times',
-        noticeLink: { ...pageLink('home'), anchor: 'weekly-programme' }
+        noticeLink: { ...pageLink('visit'), anchor: 'session-times' }
       })
     ],
     footer: (b) => [
@@ -791,8 +848,8 @@ export const CHARITY_KIT: SiteKit = siteKit(
         tagline: 'Practical help, shared between neighbours.',
         contactHeading: 'Contact and location',
         contact: [
-          { term: 'Where', label: 'Millbrook Community Hall, 12 Cedar Lane', link: NO_LINK },
-          { term: 'Sessions', label: 'Wednesdays, Thursdays and Saturdays', link: collectionLink('programmes') },
+          { term: 'Where', label: 'Millbrook Community Hall, 12 Cedar Lane', link: pageLink('visit') },
+          { term: 'Sessions', label: 'Wednesdays, Thursdays and Saturdays', link: { ...pageLink('visit'), anchor: 'session-times' } },
           { term: 'Phone', label: PHONE, link: { type: 'tel', target: '+15550134' } },
           { term: 'Email', label: EMAIL, link: { type: 'email', target: EMAIL } }
         ],
@@ -801,6 +858,7 @@ export const CHARITY_KIT: SiteKit = siteKit(
         links: [
           { label: 'Mission', link: pageLink('mission'), column: '1' },
           { label: 'Programmes', link: collectionLink('programmes'), column: '1' },
+          { label: 'Visit', link: pageLink('visit'), column: '1' },
           { label: 'Stories', link: collectionLink('stories'), column: '1' },
           { label: 'Get involved', link: pageLink('get-involved'), column: '2' },
           { label: 'Volunteer roles', link: collectionLink('roles'), column: '2' },

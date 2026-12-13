@@ -4,7 +4,7 @@
  * Entry layouts, each reading its entry through `{ $entry: field }` so an entry with no picture, no activities or no
  * practical rows still makes a clear page:
  * - `charity-programme`: a programme's activities around its picture, with the invitation to take part, then
- *   the visit details beside the text and the neighbouring programmes.
+ *   the visit details beside the text, an optional packing list and the neighbouring programmes.
  * - `charity-story`: a story told by the people in it: who tells it and the programme it is about beside the title, the
  *   picture, the text with its headings in the margin, and the other stories.
  * - `charity-role`: a volunteer role: its hours on a clock with an Offer to volunteer action that goes to the volunteer
@@ -104,7 +104,7 @@ export const CHARITY_PROGRAMME_LAYOUT = collectionLayout(
   {
     id: 'charity-programme',
     name: 'Programme',
-    description: 'A programme’s activities and photograph share a board with an invitation to take part. Visit details, the story of a session and other programmes follow.',
+    description: 'Activities and a photo share a board with an invitation to take part. Follow with visit details, a typical session and a checklist of what to bring.',
     tags: ['charity', 'programme', 'community', 'nonprofit'],
     target: 'entry',
     kind: 'structured'
@@ -122,21 +122,33 @@ export const CHARITY_PROGRAMME_LAYOUT = collectionLayout(
       actionLink: { $entry: 'field.participationLink' }
     });
     const visit = programmeVisit(b);
+    const packing = b.el('packing', 'div', {
+      name: 'Packing list',
+      when: { $entry: 'field.packing' } as never,
+      styles: { base: { paddingBlockEnd: tok('space.2xl') } }
+    }, [
+      b.place('content.checklist', {
+        eyebrow: 'Before you leave home',
+        heading: 'What to bring',
+        lead: '',
+        items: { $entry: 'field.packing' }
+      }, { variant: { tone: 'muted' } })
+    ]);
     const close = b.place(
       'cta.banner',
       {
         eyebrow: '',
-        heading: 'Not sure it is for you?',
-        lead: 'Ask us. We would rather answer a question than have you stay away.',
-        primaryLabel: 'Contact us',
-        primaryLink: pageLink('contact'),
-        secondaryLabel: 'Other ways to get involved',
-        secondaryLink: pageLink('get-involved')
+        heading: 'First time at the hall?',
+        lead: 'Find your meeting point or get in touch to ask about access.',
+        primaryLabel: 'Plan your visit',
+        primaryLink: pageLink('visit'),
+        secondaryLabel: 'Contact us',
+        secondaryLink: pageLink('contact')
       },
       { variant: { layout: 'band' } }
     );
     // The neighbours come before the closing band, so the band is the last thing above the footer.
-    return [intro, visit, neighbours(b, { newer: 'Another programme', older: 'Another programme' }), close];
+    return [intro, visit, packing, neighbours(b, { newer: 'Another programme', older: 'Another programme' }), close];
   }
 );
 
