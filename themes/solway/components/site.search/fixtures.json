@@ -72,5 +72,338 @@
 				}
 			}
 		}
+	},
+	"guides": {
+		"props": {
+			"heading": "What are you looking for?",
+			"lead": "Try a service, a name or a question about visiting us.",
+			"suggestions": [
+				{
+					"id": "item-0",
+					"query": "Studio"
+				},
+				{
+					"id": "item-1",
+					"query": "Fees"
+				},
+				{
+					"id": "item-2",
+					"query": "Access"
+				}
+			],
+			"helpLabel": "Ask the team",
+			"helpLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"tone": "opening",
+			"layout": "rail"
+		}
+	},
+	"one": {
+		"props": {
+			"heading": "Studio journal",
+			"lead": "",
+			"suggestions": [
+				{
+					"id": "item-0",
+					"query": "Studio"
+				}
+			],
+			"resultsLimit": 1,
+			"showExcerpts": false
+		}
+	},
+	"maximum": {
+		"props": {
+			"heading": "What are you looking for?",
+			"lead": "Try a service, a name or a question about visiting us.",
+			"suggestions": [
+				{
+					"id": "item-0",
+					"query": "Studio"
+				},
+				{
+					"id": "item-1",
+					"query": "Class times"
+				},
+				{
+					"id": "item-2",
+					"query": "First appointment"
+				},
+				{
+					"id": "item-3",
+					"query": "Teachers"
+				},
+				{
+					"id": "item-4",
+					"query": "Changing an appointment"
+				},
+				{
+					"id": "item-5",
+					"query": "Parking"
+				}
+			],
+			"helpLabel": "Ask the team",
+			"helpLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"resultsLimit": 4
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "rail"
+		}
+	},
+	"long-buttons": {
+		"props": {
+			"heading": "What are you looking for?",
+			"lead": "Try a service, a name or a question about visiting us.",
+			"suggestions": [
+				{
+					"id": "item-0",
+					"query": "What to bring to your first visit to the studio"
+				},
+				{
+					"id": "item-1",
+					"query": "Whenandwheretomeetthestudioteam"
+				}
+			],
+			"helpLabel": "Ask the team",
+			"helpLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"buttonLabel": "Search the practice website and journal",
+			"clearLabel": "Clear the words in this box and start again"
+		},
+		"overrides": {
+			"form": {
+				"base": {
+					"maxWidth": "21rem"
+				}
+			}
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"label": "  ",
+			"placeholder": "",
+			"buttonLabel": "   ",
+			"clearLabel": "   ",
+			"emptyMessage": " ",
+			"noResultsMessage": "  ",
+			"suggestions": [],
+			"helpLabel": "",
+			"helpLink": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"layout": "rail"
+		}
+	},
+	"no-suggestions": {
+		"props": {
+			"suggestions": [
+				{
+					"id": "item-0",
+					"query": " "
+				},
+				{
+					"id": "item-1",
+					"query": ""
+				},
+				{
+					"id": "item-2",
+					"query": "   "
+				}
+			],
+			"helpLabel": "Ask a question",
+			"helpLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"distinct-terms": {
+		"props": {
+			"suggestions": [
+				{
+					"id": "item-0",
+					"query": "Studio"
+				},
+				{
+					"id": "item-1",
+					"query": " studio "
+				},
+				{
+					"id": "item-2",
+					"query": " "
+				},
+				{
+					"id": "item-3",
+					"query": "STUDIO"
+				},
+				{
+					"id": "item-4",
+					"query": "Fees"
+				},
+				{
+					"id": "item-5",
+					"query": "fees"
+				}
+			],
+			"resultsLimit": 3
+		}
+	},
+	"rtl": {
+		"props": {
+			"eyebrow": "الزيارة الأولى",
+			"heading": "كيف نساعدك؟",
+			"lead": "ابحث عن المعلمين أو ساعات العمل.",
+			"label": "ابحث في الموقع",
+			"buttonLabel": "بحث",
+			"clearLabel": "مسح البحث",
+			"noResultsMessage": "جرّب كلمة أخرى.",
+			"emptyMessage": "اكتب كلمة.",
+			"suggestions": [
+				{
+					"id": "item-0",
+					"query": "ساعات العمل"
+				},
+				{
+					"id": "item-1",
+					"query": "الأسعار"
+				},
+				{
+					"id": "item-2",
+					"query": "الزيارة الأولى"
+				}
+			],
+			"helpLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"helpLabel": "اتصل بنا"
+		},
+		"variants": {
+			"layout": "rail",
+			"tone": "opening"
+		},
+		"lang": "ar"
+	},
+	"narrow": {
+		"props": {
+			"heading": "What are you looking for?",
+			"lead": "Try a service, a name or a question about visiting us.",
+			"suggestions": [
+				{
+					"id": "item-0",
+					"query": "Studio"
+				},
+				{
+					"id": "item-1",
+					"query": "Fees"
+				},
+				{
+					"id": "item-2",
+					"query": "Access"
+				}
+			],
+			"helpLabel": "Ask the team",
+			"helpLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"layout": "rail",
+			"tone": "muted"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "23rem"
+				}
+			}
+		}
+	},
+	"wide-title": {
+		"props": {
+			"heading": "What are you looking for?",
+			"lead": "Try a service, a name or a question about visiting us.",
+			"suggestions": [
+				{
+					"id": "item-0",
+					"query": "Studio"
+				},
+				{
+					"id": "item-1",
+					"query": "Fees"
+				},
+				{
+					"id": "item-2",
+					"query": "Access"
+				}
+			],
+			"helpLabel": "Ask the team",
+			"helpLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"layout": "rail"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
+		}
+	},
+	"narrow-title": {
+		"props": {
+			"heading": "What are you looking for?",
+			"lead": "Try a service, a name or a question about visiting us.",
+			"suggestions": [
+				{
+					"id": "item-0",
+					"query": "Studio"
+				},
+				{
+					"id": "item-1",
+					"query": "Fees"
+				},
+				{
+					"id": "item-2",
+					"query": "Access"
+				}
+			],
+			"helpLabel": "Ask the team",
+			"helpLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"layout": "rail"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 3
+				}
+			}
+		}
 	}
 }
