@@ -1,13 +1,13 @@
 /**
  * Oakline Build: a Purlin site kit for a local building and renovation firm (fictional, in the fictional Oakline
  * Valley). Home, Services, Projects (a page that lists the finished jobs, each with a detail page of its own),
- * Process, About and Request a quote.
+ * Process, On site, About and Request a quote.
  *
  * Everything the business "says about itself" here is sample data for the owner to replace: the phone number is a 555
  * number, the hours are invented, and there are no prices, licences, insurance claims, response times or guarantees.
- * Before and after pictures are shown as two labelled pictures, never as a slider.
+ * The kitchen shows both prints at once. The loft has a movable divider and prints as a labelled pair.
  */
-import { extensionStages } from '../sections';
+import { extensionStages, kitchenPair } from '../sections';
 import type { KitCollection, SiteKit } from '@catalogue/content';
 import { tok } from '@catalogue/dsl';
 import { kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
@@ -33,7 +33,7 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
   {
     id: 'oakline-build',
     name: 'Oakline Build',
-    description: 'A builder’s or renovation contractor’s website: it opens on a house going from drawing to finished brick and a before-and-after pair, then services, a portfolio of example projects with before and after pictures, a step-by-step process and a project enquiry form.',
+    description: 'A builder’s site that opens on a house going from drawing to finished brick. Compare rooms before and after, follow an extension from the garden to handover and plan for life on site.',
     siteTypes: ['business'],
     tags: ['builder', 'general contractor', 'renovation', 'home extension', 'loft conversion', 'kitchen renovation', 'bathroom renovation', 'portfolio', 'before and after'],
     sampleSiteName: 'Oakline Build',
@@ -57,19 +57,17 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
             { label: 'Bathrooms', note: '', link: entryLink('en_obbathroom') }
           ]
         }, { variant: { layout: 'stacked' }, overrides: { container: { base: { 'var:headlineScale': 92 } }, figure: { base: { aspectRatio: '2.9 / 1' }, phone: { aspectRatio: '1.5 / 1' } }, media: { phone: { objectPosition: '19% 50%' } } } }),
-        b.place('media.gallery', {
+        b.place('media.before-after', {
+          ...kitchenPair,
           eyebrow: 'Example project · Westmere',
           heading: 'A kitchen renovation',
-          lead: '',
-          images: [
-            { image: sampleImage('oakline-kitchen-before'), caption: 'Before', action: 'image' },
-            { image: sampleImage('oakline-kitchen-after'), caption: 'After', action: 'image' }
-          ]
+          actionLabel: 'Read the kitchen brief',
+          actionLink: entryLink('en_obkitchen')
         }),
         b.place('features.grid', {
           eyebrow: 'What we build',
           heading: 'Five kinds of building work',
-          lead: 'Tell us which is closest to your project. If it is somewhere between two, say so. Services has a section on each.',
+          lead: 'See how each job worked out in a local home, from the first brief to the finish.',
           items: [
             { icon: 'house', title: 'House extensions', description: 'More room at the back or the side, tied into the house you have.', linkLabel: 'See an extension', link: entryLink('en_obextension') },
             { icon: 'hammer', title: 'Loft conversions', description: 'An unused roof space turned into a bedroom or an office.', linkLabel: 'See a loft', link: entryLink('en_obloft') },
@@ -84,7 +82,7 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
           lead: '',
           people: [
             { portrait: sampleImage('oakline-team-1'), name: 'Tom Hale', role: 'Lead carpenter', bio: 'Leads the framing, roofs and joinery on each job.' },
-            { portrait: sampleImage('oakline-team-2'), name: 'Anna Brook', role: 'Site manager', bio: 'Your contact on site: schedules, deliveries and the daily plan.' },
+            { portrait: sampleImage('oakline-team-2'), name: 'Anna Brook', role: 'Site manager', bio: 'Your contact for schedules, deliveries and the daily plan.' },
             { portrait: sampleImage('oakline-team-3'), name: 'Sam Reid', role: 'Bricklayer', bio: 'Builds the walls, openings and brickwork for extensions.' }
           ]
         }, { variant: { tone: 'inverse', layout: 'rows' } }),
@@ -92,19 +90,21 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
           eyebrow: 'Questions',
           heading: 'Before you get in touch',
           lead: '',
+          actionLabel: 'Plan for living with the build',
+          actionLink: page('on-site'),
           items: [
-            { question: 'How big a job do you take on?', answer: 'From a single room to an extension or a loft conversion. If it is bigger or odder than that, ask.' },
+            { question: 'How big a job do you take on?', answer: 'From a single room to an extension or a loft conversion. Send a sketch if yours is hard to describe.' },
             { question: 'Do you do the design and the drawings?', answer: 'We can work from your plans or help you get them drawn. Tell us where you are in the process.' },
             { question: 'Can I see a finished job?', answer: 'The projects page shows examples of the kinds of job we take on. Ask us about work near you when we talk.' },
             { question: 'How do I get a quote?', answer: 'Send the project form. We will talk it through and arrange a visit to the site.' },
             { question: 'Do you handle permissions and building control?', answer: 'We tell you what a project needs, and help you with the paperwork where you want us to.' },
-            { question: 'Can we live in the house while you work?', answer: 'Often, depending on the job. We explain what to expect for yours before we begin.' }
+            { question: 'Can we live in the house while you work?', answer: 'It depends on the rooms you need. We agree how to get in and out, where to put deliveries and how long the kitchen or bathroom will be out of use.' }
           ]
         }),
         b.place('cta.banner', {
           eyebrow: 'Start here',
           heading: 'Tell us about your project',
-          lead: 'A few lines on what you want built and where is enough to start the conversation.',
+          lead: 'Tell us what you want built and where. We can work out the rest when we talk.',
           primaryLabel: 'Discuss a project',
           primaryLink: page('contact'),
           secondaryLabel: `Call ${PHONE}`,
@@ -122,12 +122,14 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
           featuredTitle: 'House extensions',
           featuredDescription: 'A kitchen that opens to the garden, a bigger living room or a ground-floor bedroom. We build the shell, the roof and the finish.',
           featuredImage: sampleImage('oakline-plan-extension'),
+          featuredLinkLabel: 'See the Kingsford extension',
+          featuredLink: entryLink('en_obextension'),
           wholePictures: true,
           items: [
-            { title: 'Loft conversions', description: 'A roof space turned into a bedroom or office, with new stairs, insulation and a rooflight.', image: sampleImage('oakline-plan-loft'), linkLabel: '', link: NO_LINK },
-            { title: 'Kitchen renovation', description: 'We take the old kitchen out, rebuild the room and fit the new one, arranging the trades as we go.', image: sampleImage('oakline-plan-kitchen'), linkLabel: '', link: NO_LINK },
-            { title: 'Bathroom renovation', description: 'Strip out, plaster, plumb and tile. One team, one schedule, one person to ask.', image: sampleImage('oakline-plan-bathroom'), linkLabel: '', link: NO_LINK },
-            { title: 'General refurbishment', description: 'Floors, walls, windows, doors and repairs, for a room or a whole house.', image: sampleImage('oakline-plan-house'), linkLabel: '', link: NO_LINK }
+            { title: 'Loft conversions', description: 'A roof space turned into a bedroom or office, with new stairs, insulation and a rooflight.', image: sampleImage('oakline-plan-loft'), linkLabel: 'See the Stonebridge loft', link: entryLink('en_obloft') },
+            { title: 'Kitchen renovation', description: 'We take the old kitchen out, rebuild the room and fit the new one, arranging the trades as we go.', image: sampleImage('oakline-plan-kitchen'), linkLabel: 'See the Westmere kitchen', link: entryLink('en_obkitchen') },
+            { title: 'Bathroom renovation', description: 'Strip out, plaster, plumb and tile. One team, one schedule, one person to ask.', image: sampleImage('oakline-plan-bathroom'), linkLabel: 'See the Oakline bathroom', link: entryLink('en_obbathroom') },
+            { title: 'General refurbishment', description: 'Floors, walls, windows, doors and repairs, for a room or a whole house.', image: sampleImage('oakline-plan-house'), linkLabel: 'Plan for work on site', link: page('on-site') }
           ]
         }),
         b.place('content.media', {
@@ -141,8 +143,8 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
             { text: 'Clients who want one contact on site' }
           ],
           image: sampleImage('oakline-loft-before'),
-          actionLabel: '',
-          actionLink: NO_LINK
+          actionLabel: 'How a project runs',
+          actionLink: page('process')
         }, { variant: { tone: 'muted' } }),
         b.place('cta.banner', {
           eyebrow: 'Services',
@@ -207,6 +209,8 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
         b.place('faq.list', {
           eyebrow: '',
           heading: 'What people ask next',
+          actionLabel: 'What to agree before work starts',
+          actionLink: page('on-site'),
           lead: '',
           items: [
             { question: 'Do I need drawings before I ask?', answer: 'No. Tell us what you want, and we will say whether drawings or permissions are needed.' },
@@ -218,9 +222,58 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
         b.place('cta.banner', {
           eyebrow: '',
           heading: 'Ready to talk it through?',
-          lead: 'Start with the project form. Include what you can; leave out what you do not know yet.',
+          lead: 'Send what you know so far, even if you’re still deciding on the details.',
           primaryLabel: 'Discuss a project',
           primaryLink: page('contact')
+        }, { variant: { tone: 'accent' } })
+      ]),
+
+      kitPage({ key: 'on-site', title: 'On site', route: '/on-site/', description: 'Plan for the days when the builders are in. Examples of kitchen and loft work, the rooms it affects and a checklist to agree with {siteName}.' }, (b) => [
+        // The temporary props stop at the photograph of the finished kitchen.
+        b.place('content.steps-media', {
+          eyebrow: 'On site · A kitchen in Westmere',
+          heading: 'Living with the build',
+          headingLevel: 'h1',
+          lead: 'Can you stay at home while we work? That depends on which rooms you’ll lose, and for how long. Here’s what to plan for on a kitchen refit.',
+          steps: [
+            { title: 'Packing up', description: 'Pick a spot for the kettle and fridge. Keep the things you use every day in one box.' },
+            { title: 'Strip out', description: 'We agree a route out for the old units and tell you when the sink will be disconnected.' },
+            { title: 'Fitting', description: 'Leave a dry space for the new units. We agree when deliveries can come through.' },
+            { title: 'Back in use', description: 'We check the fittings together and show you how to look after the new worktop.', image: kitchenPair.after }
+          ]
+        }, { variant: { layout: 'props', tone: 'inverse' } }),
+        b.place('media.before-after', {
+          eyebrow: 'Loft conversion · Stonebridge',
+          heading: 'The work reaches downstairs',
+          lead: 'The room was up in the roof, but the new stairs came through the landing. We agreed how the family would reach the bedrooms before we opened it up.',
+          before: sampleImage('oakline-loft-before'),
+          after: sampleImage('oakline-loft-after'),
+          beforeNote: 'Bare boards and rafters around the window at the end of the loft.',
+          afterNote: 'A bedroom with a new staircase, timber floor and a rooflight above the bed.',
+          actionLabel: 'See the loft project',
+          actionLink: entryLink('en_obloft')
+        }, { variant: { layout: 'reveal', shape: 'wide' } }),
+        b.place('content.checklist', {
+          eyebrow: 'The week before',
+          heading: 'Agree this with us',
+          lead: 'Make a note of anything still to settle. We’ll go through it with you before the first delivery.',
+          items: [
+            { title: 'Keys and a point of contact', detail: 'Who will let the team in and who should we call with a question?' },
+            { title: 'Routes through the house', detail: 'Which doors can the team use and where can we leave materials?' },
+            { title: 'Rooms you need each day', detail: 'Talk through access to the bathroom, the kitchen and anywhere you work from home.' },
+            { title: 'Changes to the plan', detail: 'Agree who can approve a change and how we’ll record the cost and time.' }
+          ],
+          actionLabel: 'Read about the full process',
+          actionLink: page('process')
+        }, { variant: { tone: 'muted' } }),
+        b.place('cta.banner', {
+          eyebrow: '',
+          heading: 'What do you need to keep using?',
+          lead: 'Tell us about your home and the rooms that matter most while the work is going on.',
+          primaryLabel: 'Discuss a project',
+          primaryLink: page('contact'),
+          secondaryLabel: `Call ${PHONE}`,
+          secondaryLink: PHONE_LINK
         }, { variant: { tone: 'accent' } })
       ]),
 
@@ -231,7 +284,7 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
           lead: 'You deal with the people who do the work.',
           people: [
             { portrait: sampleImage('oakline-team-1'), name: 'Tom Hale', role: 'Lead carpenter', bio: 'Leads the framing, roofs and joinery on each job.' },
-            { portrait: sampleImage('oakline-team-2'), name: 'Anna Brook', role: 'Site manager', bio: 'Your contact on site: schedules, deliveries and the daily plan.' },
+            { portrait: sampleImage('oakline-team-2'), name: 'Anna Brook', role: 'Site manager', bio: 'Your contact for schedules, deliveries and the daily plan.' },
             { portrait: sampleImage('oakline-team-3'), name: 'Sam Reid', role: 'Bricklayer', bio: 'Builds the walls, openings and brickwork for extensions.' }
           ],
           headingLevel: 'h1'
