@@ -229,20 +229,21 @@ describe('in the browser', () => {
       }
     }
 
-    it.each([1280, 390])('reports prose in rich text and card text in a grid, with the lines a word count finds (%i px)', async (width, ctx) => {
-      if (!page) return ctx.skip();
-      const prose = await captured('content.text', width);
-      expect(prose.length).toBeGreaterThan(0);
-      expect(new Set(prose.map((r) => r.role))).toEqual(new Set(['prose']));
-      const counted = (await countedByWords()).filter((lines) => lines.length >= 3);
-      expect(prose.map((r) => r.lineChars)).toEqual(counted);
+    for (const width of [1280, 390])
+      it(`reports prose in rich text and card text in a grid, with the lines a word count finds (${width} px)`, async (ctx) => {
+        if (!page) return ctx.skip();
+        const prose = await captured('content.text', width);
+        expect(prose.length).toBeGreaterThan(0);
+        expect(new Set(prose.map((r) => r.role))).toEqual(new Set(['prose']));
+        const counted = (await countedByWords()).filter((lines) => lines.length >= 3);
+        expect(prose.map((r) => r.lineChars)).toEqual(counted);
 
-      const cards = await captured('features.grid', width);
-      expect(cards.filter((r) => r.role === 'card-text').length).toBeGreaterThan(1);
-      expect(cards.find((r) => r.role === 'lead')?.text).toMatch(/^Take one service/);
-      const cardCounts = (await countedByWords()).filter((lines) => lines.length >= 3);
-      expect(cards.map((r) => r.lineChars)).toEqual(cardCounts);
-    });
+        const cards = await captured('features.grid', width);
+        expect(cards.filter((r) => r.role === 'card-text').length).toBeGreaterThan(1);
+        expect(cards.find((r) => r.role === 'lead')?.text).toMatch(/^Take one service/);
+        const cardCounts = (await countedByWords()).filter((lines) => lines.length >= 3);
+        expect(cards.map((r) => r.lineChars)).toEqual(cardCounts);
+      });
   });
 
   it('measures a narrow face narrower than a wide one, set the same way', async (ctx) => {
