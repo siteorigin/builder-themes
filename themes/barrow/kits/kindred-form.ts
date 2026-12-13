@@ -79,7 +79,40 @@ const routineLine = (caption: string, here: Step[] = []) => (b: ContentBuilder):
 };
 
 /** Its product pages: how wide the gallery stands, and how the other categories are offered. */
-const LOOK: ProductLook = { layout: 'label', browse: { tone: 'muted' } };
+/** How much of each to use, and what it looks like when it is out of the bottle; then what comes after it. */
+const AMOUNTS: Record<string, { much: string; how: string; picture: string; alt: string; then: [string, string] }> = {
+  'gel-cleanser': { much: 'One long squeeze', how: 'On damp skin, morning and evening. Rinse with water.', picture: 'cleanser', alt: 'Pale green gel cleanser in one long squeeze', then: ['Then Balancing toner', 'balancing-toner'] },
+  'balancing-toner': { much: 'A small pool', how: 'In the palm of your hand, or on a cotton pad. Press it onto clean skin.', picture: 'toner', alt: 'A small pool of clear toner', then: ['Then Daily serum', 'daily-serum'] },
+  'daily-serum': { much: 'Three drops', how: 'On clean skin, morning and evening, before moisturiser.', picture: 'serum', alt: 'Three clear drops of serum', then: ['Then Daily moisturiser', 'daily-moisturiser'] },
+  'daily-moisturiser': { much: 'One good dab', how: 'Over face and neck, morning and night, after everything else.', picture: 'cream', alt: 'A dab of white cream', then: ['Once a week, Clay mask', 'clay-mask'] },
+  'clay-mask': { much: 'A thick swipe', how: 'Once a week. Leave it on for ten minutes, then rinse.', picture: 'mask', alt: 'A thick swipe of terracotta clay mask', then: ['Then Daily moisturiser', 'daily-moisturiser'] },
+  'body-oil': { much: 'A pool the size of a coin', how: 'Over damp skin, after a shower.', picture: 'oil', alt: 'A round pool of golden body oil', then: ['For your hands, Hand balm', 'hand-balm'] },
+  'hand-balm': { much: 'One small scrape', how: 'Warm it between your palms first.', picture: 'balm', alt: 'A curl of pale yellow hand balm', then: ['For the rest of you, Body oil', 'body-oil'] },
+  'lip-balm': { much: 'One pass', how: 'As often as you like.', picture: 'lip', alt: 'A smear of pale lip balm', then: ['For your hands, Hand balm', 'hand-balm'] }
+};
+
+/** How much is enough: the amount itself on the shop's ground, the words for it, and the next thing in the routine. */
+const amount = (b: ContentBuilder, handle: string): string[] => {
+  const what = AMOUNTS[handle];
+  if (!what) return [];
+  return [
+    b.el('amount', 'section', { name: 'How much to use', styles: { base: { background: tok('color.campaign'), paddingInline: tok('container.gutter'), paddingBlock: tok('space.section') } } }, [
+      b.el('amount-columns', 'div', { name: 'Columns', styles: { base: { layout: 'grid', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', customCss: 'grid-template-columns: minmax(0, 1fr); gap: 2.5rem; align-items: center' }, tablet: { customCss: 'grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)' }, desktop: { customCss: 'grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); min-height: 30rem' } } }, [
+        b.el('amount-words', 'div', { name: 'Words', styles: { base: { layout: 'stack', gap: tok('space.lg'), align: 'start' } } }, [
+          b.el('amount-head', 'div', { name: 'Heading', styles: { base: { layout: 'stack', gap: tok('space.sm') } } }, [
+            b.text('amount-question', 'h2', 'How much?', { name: 'Question', styles: { textStyle: tok('text.lead') } }),
+            b.text('amount-answer', 'p', what.much, { name: 'Answer', styles: { textStyle: tok('text.display'), customCss: 'font-size: clamp(3.25rem, 8vw, 7.5rem); line-height: 0.98' } })
+          ]),
+          b.text('amount-how', 'p', what.how, { name: 'How to use it', styles: { textStyle: tok('text.lead'), maxWidth: '26rem' } }),
+          b.link('amount-next', productRoute(what.then[1]) as never, what.then[0], 'text', { name: 'What comes after', icon: 'arrow-right', iconPosition: 'end' })
+        ]),
+        b.image('amount-picture', sampleImage(`kindred-amount-${what.picture}`, what.alt), { name: 'The amount', styles: { base: { width: 'fill', maxWidth: '32rem', marginInline: 'auto', customCss: 'height: auto' }, phone: { maxWidth: '15rem', customCss: 'order: -1; margin-inline: 0' } } })
+      ])
+    ])
+  ];
+};
+
+const LOOK: ProductLook = { layout: 'label', after: amount };
 
 export const KINDRED_FORM_SHOP = {
   collections: [
@@ -169,7 +202,6 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
           choice: { note: 'The same serum in both sizes, with no fragrance added.', linkLabel: 'Ingredient guide', link: pageLink('ingredients') },
           facts: [
             { label: 'Size', value: '15 ml or 30 ml, in amber glass with a dropper' },
-            { label: 'How to use', value: 'A few drops on clean skin, before moisturiser, morning and evening' },
             { label: 'Fragrance', value: 'None added' },
             { label: 'Ingredient guide', value: 'Common ingredients', link: pageLink('ingredients') }
           ],
@@ -282,7 +314,7 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
           statement: 'Aqua, Glycerin, Decyl Glucoside, Coco-Glucoside, Xanthan Gum, Panthenol, Citric Acid, Phenoxyethanol', statementNote: 'Everything in it, in order, starting with the most.',
           note: 'Rinses clean and suits morning and evening.',
           facts: [
-            { label: 'How to use', value: 'Massage onto damp skin, then rinse with water' },
+            { label: 'Size', value: '100\u00a0ml or 200\u00a0ml' },
             { label: 'Ingredient guide', value: 'Common ingredients', link: pageLink('ingredients') }
           ],
           care: KEEP,
@@ -292,7 +324,7 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
           statement: 'Aqua, Glycerin, Propanediol, Panthenol, Allantoin, Citric Acid, Phenoxyethanol', statementNote: 'Everything in it, in order, starting with the most.',
           note: 'Optional, after cleansing and before serum.',
           facts: [
-            { label: 'How to use', value: 'Press onto clean skin with hands or a cotton pad' },
+            { label: 'Size', value: '100\u00a0ml or 200\u00a0ml' },
             { label: 'Ingredient guide', value: 'Common ingredients', link: pageLink('ingredients') }
           ],
           care: KEEP,
@@ -302,7 +334,7 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
           statement: 'Aqua, Glycerin, Caprylic/Capric Triglyceride, Butyrospermum Parkii Butter, Cetearyl Alcohol, Glyceryl Stearate, Tocopherol, Phenoxyethanol', statementNote: 'Everything in it, in order, starting with the most.',
           note: 'The same cream in both sizes, with no fragrance added.',
           facts: [
-            { label: 'How to use', value: 'Smooth over face and neck, morning and night' },
+            { label: 'Size', value: '50\u00a0ml or 100\u00a0ml' },
             { label: 'Ingredient guide', value: 'Common ingredients', link: pageLink('ingredients') }
           ],
           care: KEEP,
@@ -312,7 +344,7 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
           statement: 'Aqua, Kaolin, Glycerin, Illite, Avena Sativa Kernel Flour, Xanthan Gum, Panthenol, Phenoxyethanol', statementNote: 'Everything in it, in order, starting with the most.',
           note: 'For once a week.',
           facts: [
-            { label: 'How to use', value: 'Leave on for ten minutes, then rinse' },
+            { label: 'Size', value: '75\u00a0ml' },
             { label: 'Ingredient guide', value: 'Common ingredients', link: pageLink('ingredients') }
           ],
           care: KEEP,
@@ -322,7 +354,7 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
           statement: 'Helianthus Annuus Seed Oil, Simmondsia Chinensis Seed Oil, Squalane, Tocopherol', statementNote: 'Everything in it, in order, starting with the most.',
           note: 'A little goes a long way on damp skin.',
           facts: [
-            { label: 'How to use', value: 'Smooth over damp skin after a shower' },
+            { label: 'Size', value: '100\u00a0ml, with a pump' },
             { label: 'Ingredient guide', value: 'Common ingredients', link: pageLink('ingredients') }
           ],
           care: KEEP,
@@ -332,7 +364,7 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
           statement: 'Butyrospermum Parkii Butter, Helianthus Annuus Seed Oil, Cera Alba, Tocopherol', statementNote: 'Everything in it, in order, starting with the most.',
           note: 'Pocket size, with no fragrance added.',
           facts: [
-            { label: 'How to use', value: 'Warm a little between the palms' },
+            { label: 'Size', value: '50\u00a0ml, in an aluminium tin' },
             { label: 'Ingredient guide', value: 'Common ingredients', link: pageLink('ingredients') }
           ],
           care: KEEP,
@@ -342,7 +374,7 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
           statement: 'Ricinus Communis Seed Oil, Cera Alba, Butyrospermum Parkii Butter, Tocopherol', statementNote: 'Everything in it, in order, starting with the most.',
           note: 'Pocket size, with no fragrance added.',
           facts: [
-            { label: 'How to use', value: 'Apply as often as you like' },
+            { label: 'Size', value: 'A twist-up tube' },
             { label: 'Ingredient guide', value: 'Common ingredients', link: pageLink('ingredients') }
           ],
           care: KEEP,

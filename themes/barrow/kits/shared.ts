@@ -164,20 +164,21 @@ export const toolListing = (b: ContentBuilder, what: Listing): string[] => [
   ...ending(b, what)
 ];
 
-type NamedProduct = Pick<NonNullable<ShopSamples['products']>[number], 'title' | 'images'>;
+type NamedProduct = Pick<NonNullable<ShopSamples['products']>[number], 'handle' | 'title' | 'images'>;
 /** A product's name and first picture, as its page shows them while no store is connected. */
 const away = (product: NamedProduct) => {
   const picture = product.images?.[0];
   return { awayTitle: product.title, ...(picture && 'assetId' in picture ? { awayPicture: picture } : {}) };
 };
 
-/** How one shop sets its product pages: the room the gallery takes, and how its other categories are offered after it. */
+/** How one shop sets its product pages: the opening its trade needs, the room the gallery takes, and what it says under the product. */
 export interface ProductLook {
   /** The trade's own opening: the order on top (clothes), measured (furniture), a label (skin care), a counter (coffee). */
   layout?: 'order' | 'bay' | 'label' | 'counter';
   /** How many of twelve columns the gallery takes. */
   gallery?: number;
-  browse?: Record<string, string>;
+  /** What the shop says under each product, in place of its categories: the one question its trade gets asked. */
+  after?: (b: ContentBuilder, handle: string) => string[];
 }
 
 /**
@@ -244,7 +245,7 @@ export function productBody(
       },
       { ...(look.layout ? { variant: { layout: look.layout } } : {}), ...(look.gallery ? { overrides: { columns: { base: { 'var:galleryShare': look.gallery } } } } : {}), slots: { details: [facts] } }
     ),
-    b.place('shop.collection-grid', { heading: what.moreHeading, lead: '' }, { variant: look.browse ?? {} })
+    ...(look.after && what.product.handle ? look.after(b, what.product.handle) : [b.place('shop.collection-grid', { heading: what.moreHeading, lead: '' })])
   ];
 }
 

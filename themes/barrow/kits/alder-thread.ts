@@ -60,7 +60,73 @@ const worthKnowing = (what: { heading: string; lead: string; image: ReturnType<t
   });
 
 /** Its product pages: how wide the gallery stands, and how the other categories are offered. */
-const LOOK: ProductLook = { layout: 'order', browse: { layout: 'board' } };
+const TUCKED = ['alder-tucked', 'An off-white tee tucked into sand chinos with a brown leather belt, against a rust wall'] as const;
+const SHOULDER = ['alder-tote-worn', 'A person in a pale blue linen shirt seen from behind, a canvas tote on one shoulder, against an olive green wall'] as const;
+/** Words on a pale wall stay dark in every look; on a phone they stand under the picture, on the page's own ground. */
+const ON_PALE = { base: { color: '#1c211e' }, phone: { color: tok('color.text') } };
+const PULLED = ['alder-beanie-worn', 'A laughing person pulling a charcoal beanie down over their eyes, a rust scarf wrapped twice round their neck'] as const;
+type Other = [label: string, handle: string];
+
+/** Each piece as somebody wears it, and the two other pieces in the picture. */
+const WORN: Record<string, { picture: readonly [string, string]; heading: string; lead: string; others: [Other, Other] }> = {
+  'heavyweight-tee': { picture: TUCKED, heading: 'Thick enough to tuck in', lead: 'Worn with the straight chino and the leather belt.', others: [['See the chino', 'straight-chino'], ['See the belt', 'leather-belt']] },
+  'straight-chino': { picture: TUCKED, heading: 'Straight, with room to sit', lead: 'Worn with the heavyweight tee and the leather belt.', others: [['See the tee', 'heavyweight-tee'], ['See the belt', 'leather-belt']] },
+  'leather-belt': { picture: TUCKED, heading: 'Plain, so it goes with all of it', lead: 'Worn with the heavyweight tee and the straight chino.', others: [['See the tee', 'heavyweight-tee'], ['See the chino', 'straight-chino']] },
+  'linen-shirt': { picture: SHOULDER, heading: 'Untucked, on the way home', lead: 'Worn with the straight chino, and the canvas tote.', others: [['See the chino', 'straight-chino'], ['See the tote', 'canvas-tote']] },
+  'canvas-tote': { picture: SHOULDER, heading: 'Laptop, lunch, out', lead: 'Carried with the linen shirt and the straight chino.', others: [['See the shirt', 'linen-shirt'], ['See the chino', 'straight-chino']] },
+  'ribbed-beanie': { picture: PULLED, heading: 'It pulls right down', lead: 'Worn with the lambswool scarf and the merino crew.', others: [['See the scarf', 'lambswool-scarf'], ['See the sweater', 'merino-crew']] },
+  'lambswool-scarf': { picture: PULLED, heading: 'Wrapped twice, ends out', lead: 'Worn with the ribbed beanie and the merino crew.', others: [['See the beanie', 'ribbed-beanie'], ['See the sweater', 'merino-crew']] },
+  'merino-crew': { picture: PULLED, heading: 'Fine enough to wear under', lead: 'Here it is under the lambswool scarf, with the ribbed beanie.', others: [['See the scarf', 'lambswool-scarf'], ['See the beanie', 'ribbed-beanie']] }
+};
+
+/** The overshirt tried on: buttoned, from behind and open, side by side on a screen and one after another under a thumb. */
+const triedOn = (b: ContentBuilder): string[] => [
+  b.el('tried-on', 'section', { name: 'Tried on', styles: { base: { background: tok('color.background'), customCss: 'padding-block-start: var(--so-space-section)' } } }, [
+    b.el('tried-on-top', 'div', { name: 'Words', styles: { base: { maxWidth: 'calc(var(--so-container-content) + 2 * var(--so-container-gutter))', marginInline: 'auto', layout: 'row', wrap: true, width: 'fill', align: 'end', justify: 'space-between', columnGap: tok('space.xl'), rowGap: tok('space.md'), paddingInline: tok('container.gutter'), customCss: 'padding-block-end: 2rem' } } }, [
+      b.text('tried-on-heading', 'h2', 'Buttoned up, reaching, open', { name: 'Heading', styles: { textStyle: tok('text.h1'), maxWidth: '9em' } }),
+      b.el('tried-on-more', 'div', { name: 'What is with it', styles: { base: { layout: 'stack', gap: tok('space.sm'), align: 'start', maxWidth: '24rem' } } }, [
+        b.text('tried-on-fit', 'p', 'Room across the shoulders to move, and through the body for a knit.', { name: 'The fit', styles: { textStyle: tok('text.lead') } }),
+        b.el('tried-on-links', 'div', { name: 'Links', styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.lg'), rowGap: tok('space.xs') } } }, [
+          b.link('tried-on-knit', productRoute('merino-crew') as never, 'The knit underneath', 'text', { name: 'The knit', icon: 'arrow-right', iconPosition: 'end' }),
+          b.link('tried-on-chino', productRoute('straight-chino') as never, 'The chino', 'text', { name: 'The chino', icon: 'arrow-right', iconPosition: 'end' })
+        ])
+      ])
+    ]),
+    b.el('tried-on-row', 'div', { name: 'Three pictures', styles: { base: { layout: 'row', gap: '0px', customCss: 'flex-wrap: nowrap' }, phone: { customCss: 'overflow-x: auto' } } }, ([
+      ['buttoned', 'The olive field overshirt buttoned to the collar over sand chinos, from the front'],
+      ['behind', 'The olive field overshirt from behind, both arms reaching forward'],
+      ['open', 'The olive field overshirt worn open over an oat merino crew, one hand in a chino pocket']
+    ] as const).map(([id, alt]) => b.image(`tried-${id}`, sampleImage(`alder-${id}`, alt), { name: alt, styles: { base: { aspectRatio: '1/2', objectFit: 'cover', objectPosition: '50% 0%', customCss: 'flex: 1 1 0%; min-width: 0; max-height: 60rem' }, phone: { customCss: 'flex: 0 0 68%' } } })))
+  ])
+];
+
+/** Under every product: the piece on somebody, and what they have on with it. */
+const worn = (b: ContentBuilder, handle: string): string[] => {
+  const what = WORN[handle];
+  if (!what) return triedOn(b);
+  const [first, second] = what.others;
+  const light = what.picture === PULLED;
+  return [
+    b.place('hero.split', {
+      eyebrow: '', heading: what.heading, headingLevel: 'h2', lead: what.lead,
+      primaryLabel: first[0], primaryLink: productRoute(first[1]), secondaryLabel: second[0], secondaryLink: productRoute(second[1]),
+      image: sampleImage(what.picture[0], what.picture[1])
+    }, {
+      variant: { tone: light ? 'default' : 'inverse', layout: 'stage', height: 'story' },
+      overrides: {
+        container: { base: { minHeight: '30rem' }, desktop: { minHeight: 'clamp(38rem, 56vw, 64rem)' }, phone: { minHeight: 'auto' } },
+        heading: { base: { maxWidth: '7em', ...(light ? ON_PALE.base : {}) }, desktop: { textStyle: tok('text.display') }, ...(light ? { phone: ON_PALE.phone } : {}) },
+        lead: { base: { maxWidth: '22rem', ...(light ? ON_PALE.base : {}) }, ...(light ? { phone: ON_PALE.phone } : {}) },
+        ...(light ? { secondaryAction: ON_PALE } : {}),
+        content: { tablet: { maxWidth: '17rem' } },
+        figure: { base: { 'var:stageInset': 0, 'var:stageFade': 0 }, phone: { aspectRatio: '1/1' } },
+        media: { base: { objectPosition: light ? '100% 30%' : '100% 40%' } }
+      }
+    })
+  ];
+};
+
+const LOOK: ProductLook = { layout: 'order', after: worn };
 
 export const ALDER_THREAD_SHOP = {
   collections: [
@@ -132,7 +198,8 @@ export const ALDER_THREAD_KIT: SiteKit = siteKit(
           overrides: {
             container: { base: { minHeight: '36rem' }, desktop: { align: 'start', minHeight: 'clamp(38rem, 50vw, 58rem)' }, phone: { minHeight: 'auto' } },
             content: { base: { paddingBlock: tok('space.xl') }, tablet: { paddingBlock: '1.25rem 20rem' }, phone: { paddingBlock: tok('space.md') } },
-            heading: { tablet: { textStyle: tok('text.h3') } },
+            heading: { base: ON_PALE.base, tablet: { textStyle: tok('text.h3') }, phone: ON_PALE.phone },
+            lead: ON_PALE,
             figure: { base: { 'var:stageInset': 0, 'var:stageFade': 0 }, phone: { aspectRatio: '5/3' } },
             media: { base: { objectPosition: '50% 50%' } }
           }

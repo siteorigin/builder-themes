@@ -1207,10 +1207,19 @@
 		}
 	}
 
+	@media (max-width: 429.98px) {
+		/* Beside its picture on a phone, the longest tasting note keeps its comma. */
+		:where(.product-details--layout-counter) .product-details__statement:where(:not(.product-details__statement--long)) {
+			font-size: calc(var(--so-text-display-size) * 0.84);
+		}
+	}
 	@media (max-width: 359.98px) {
 		/* The narrowest phones: a unit and a long ingredient stay whole words. */
 		:where(.product-details--layout-bay) .product-details__statement:where(:not(.product-details__statement--long)) {
 			font-size: calc(var(--so-text-stat-size) * 1.05);
+		}
+		:where(.product-details--layout-counter) .product-details__statement {
+			font-size: var(--so-text-h2-size);
 		}
 		:where(.product-details--layout-label) .product-details__statement {
 			font-size: var(--so-text-lead-size);

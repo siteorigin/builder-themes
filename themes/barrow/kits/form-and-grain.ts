@@ -18,6 +18,7 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import type { ContentBuilder } from '@catalogue/content-dsl';
+import { tok } from '@catalogue/dsl';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import {
   NO_LINK,
@@ -59,8 +60,60 @@ const HELP = (b: ContentBuilder) =>
     link: pageLink('materials-and-care')
   }, { variant: { layout: 'media-end', tone: 'muted' } });
 
+/** Every piece in the shop as it stands on the floor, in centimetres, the tall half and the low half. */
+interface Standing { handle: string; title: string; picture: string; wide: number; size: string }
+const STANDING: Standing[][] = [
+  [
+    { handle: 'oak-coffee-table', title: 'Oak coffee table', picture: 'table', wide: 120, size: '32\u00a0cm high' },
+    { handle: 'tall-shelving', title: 'Tall shelving unit', picture: 'shelf', wide: 40, size: '190\u00a0cm high' },
+    { handle: 'oak-stool', title: 'Oak stool', picture: 'stool', wide: 35, size: '46\u00a0cm high' },
+    { handle: 'floor-lamp', title: 'Floor lamp', picture: 'lamp', wide: 38, size: '155\u00a0cm high' }
+  ],
+  [
+    { handle: 'linen-cushion', title: 'Linen cushion', picture: 'cushion', wide: 50, size: '50\u00a0cm square' },
+    { handle: 'stoneware-vase', title: 'Stoneware vase', picture: 'vase', wide: 16, size: 'about 34\u00a0cm high' },
+    { handle: 'round-mirror', title: 'Round mirror', picture: 'mirror', wide: 60, size: '60\u00a0cm across' },
+    { handle: 'serving-bowl', title: 'Serving bowl', picture: 'bowl', wide: 32, size: '32\u00a0cm across' },
+    { handle: 'wool-throw', title: 'Wool throw', picture: 'throw', wide: 45, size: '45\u00a0cm wide, folded' },
+    { handle: 'oak-tray', title: 'Oak tray', picture: 'tray', wide: 45, size: '45\u00a0cm long' }
+  ]
+];
+/** How many centimetres of floor each half shows, so both are at one scale. */
+const FLOOR = 310;
+
+/**
+ * How big is it? The whole shop on one floor at one scale, with the piece the page sells in full and the rest of the
+ * shop faint beside it, each of them the way to its own page; then the piece that comes next along the floor.
+ */
+const standing = (b: ContentBuilder, handle: string): string[] => {
+  const all = STANDING.flat();
+  const at = all.findIndex((piece) => piece.handle === handle);
+  const here = all[at];
+  const next = all[(at + 1) % all.length];
+  if (!here) return [];
+  const half = (pieces: Standing[], i: number) =>
+    b.el(`floor-${i}`, 'div', { name: i ? 'Low pieces' : 'Tall pieces', styles: { base: { layout: 'row', customCss: 'align-items: flex-end; justify-content: space-between; flex-wrap: nowrap; border-style: solid; border-width: 0 0 2px 0' }, desktop: { customCss: i ? 'padding-inline-start: 3%' : 'padding-inline-end: 3%' } } }, pieces.map((piece) => {
+      const self = piece.handle === handle;
+      const picture = b.image(`stands-${piece.picture}`, sampleImage(`form-piece-${piece.picture}`, self ? `${piece.title}, ${piece.size}` : piece.title), { name: piece.title, styles: { base: { width: 'fill', customCss: 'height: auto' } } });
+      const styles = { base: { layout: 'block', customCss: `flex: 0 0 ${((piece.wide / FLOOR) * 100).toFixed(2)}%` + (self ? '' : '; opacity: 0.42; transition: opacity 0.2s') }, ...(self ? {} : { 'base:hover': { customCss: 'opacity: 1' }, 'base:focus': { customCss: 'opacity: 1' } }) } as never;
+      return b.el(`piece-${piece.picture}`, 'div', { name: piece.title, styles, ...(self ? {} : { link: productRoute(piece.handle) as never, ariaLabel: piece.title }) }, [picture]);
+    }));
+  return [
+    b.el('standing', 'section', { name: 'How big is it?', styles: { base: { background: tok('color.surface-alt'), paddingInline: tok('container.gutter'), paddingBlock: tok('space.section') } } }, [
+      b.el('standing-column', 'div', { name: 'Column', styles: { base: { layout: 'stack', gap: tok('space.xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, [
+        b.text('standing-heading', 'h2', 'How big is it?', { name: 'Heading', styles: { textStyle: tok('text.h2') } }),
+        b.el('floor', 'div', { name: 'The floor', styles: { base: { layout: 'grid', customCss: 'grid-template-columns: minmax(0, 1fr); gap: 2rem 0px; align-items: end' }, desktop: { customCss: 'grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)' } } }, STANDING.map(half)),
+        b.el('standing-foot', 'div', { name: 'Under the floor', styles: { base: { layout: 'row', wrap: true, width: 'fill', justify: 'space-between', columnGap: tok('space.xl'), rowGap: tok('space.sm') } } }, [
+          b.text('standing-size', 'p', `${here.title}: ${here.size}, beside everything else we sell at the same scale.`, { name: 'Its size', styles: { textStyle: tok('text.lead'), maxWidth: '34rem' } }),
+          b.link('standing-next', productRoute(next.handle) as never, `Next along: ${next.title}`, 'text', { name: 'Next piece', icon: 'arrow-right', iconPosition: 'end' })
+        ])
+      ])
+    ])
+  ];
+};
+
 /** Its product pages: how wide the gallery stands, and how the other categories are offered. */
-const LOOK: ProductLook = { layout: 'bay', browse: { tone: 'muted' } };
+const LOOK: ProductLook = { layout: 'bay', after: standing };
 
 export const FORM_AND_GRAIN_SHOP = {
   collections: [

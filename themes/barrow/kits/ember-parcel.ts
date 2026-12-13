@@ -56,7 +56,59 @@ const STORE = 'Store in the bag, sealed, away from light and heat, and grind jus
 const HELP = (b: ContentBuilder) => b.place('blog.posts', { collection: BREW_GUIDES, eyebrow: '', heading: 'Then brew it well', lead: '', count: 3, showDate: false, showAuthor: false });
 
 /** Its product pages: how wide the gallery stands, and how the other categories are offered. */
-const LOOK: ProductLook = { layout: 'counter', browse: { tone: 'campaign' } };
+/** The coffees in stock by what they taste of, for whoever is choosing the next one. */
+const TASTES: Array<[taste: string, name: string, handle: string]> = [
+  ['Lemon, black tea, jasmine', 'Ridge, washed', 'ridge-washed'],
+  ['Red apple, caramel, almond', 'Lantern, honey process', 'lantern-honey'],
+  ['Red berries, honey, citrus', 'House filter', 'house-filter'],
+  ['Chocolate, hazelnut, dried fig', 'Harbour, natural', 'harbour-natural'],
+  ['Cocoa, toffee, almond', 'House espresso', 'house-espresso']
+];
+const FOR_ESPRESSO = ['harbour-natural', 'house-espresso', 'hand-grinder'];
+
+/** Words on the orange paper stay dark in every look; on a phone they stand under the picture, on the shop's own ground. */
+const ON_PAPER = '#2b140b';
+
+/** Under every product: the recipe, with its dose on the scale, then the shelf as a list of tastes. */
+const recipe = (b: ContentBuilder, handle: string): string[] => {
+  const espresso = FOR_ESPRESSO.includes(handle);
+  return [
+    b.place('hero.split', {
+      eyebrow: '',
+      heading: espresso ? '18\u00a0g in, 36\u00a0g\u00a0out' : '15\u00a0g of coffee, 240\u00a0g of water',
+      headingLevel: 'h2',
+      lead: espresso ? 'Ground very fine, in 25 to 30 seconds. Change the grind, never the weights.' : handle === 'stoneware-mug' ? 'Ground medium, poured over in three minutes. It fills the mug and leaves room for milk.' : 'Ground medium, poured over in three minutes. That is one good mug.',
+      primaryLabel: espresso ? 'Brewing by method' : 'Pour-over and the rest',
+      primaryLink: pageLink('brewing'),
+      secondaryLabel: '',
+      secondaryLink: NO_LINK,
+      image: espresso
+        ? sampleImage('ember-dose-espresso', 'A basket of finely ground coffee on a pocket scale that reads 18.0 grams, with a steel tamper beside it, on orange paper')
+        : sampleImage('ember-dose-filter', 'A dish of medium ground coffee on a pocket scale that reads 15.0 grams, with a paper filter beside it, on orange paper')
+    }, {
+      variant: { tone: 'muted', layout: 'stage', height: 'story' },
+      overrides: {
+        container: { base: { minHeight: '30rem' }, desktop: { minHeight: 'clamp(36rem, 48vw, 56rem)' }, phone: { minHeight: 'auto' } },
+        heading: { base: { textStyle: tok('text.display'), maxWidth: '7em', color: ON_PAPER, customCss: 'line-height: 1.04' }, phone: { color: tok('color.text') } },
+        lead: { base: { maxWidth: '24rem', color: ON_PAPER }, phone: { color: tok('color.text') } },
+        figure: { base: { 'var:stageInset': 0, 'var:stageFade': 0 }, phone: { aspectRatio: '1/1' } },
+        media: { base: { objectPosition: '100% 50%' } }
+      }
+    }),
+    b.el('tastes', 'section', { name: 'Coffees by taste', styles: { base: { background: tok('color.background'), paddingInline: tok('container.gutter'), paddingBlock: tok('space.section') } } }, [
+      b.el('tastes-column', 'div', { name: 'Column', styles: { base: { layout: 'stack', gap: tok('space.lg'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, [
+        b.text('tastes-heading', 'h2', 'What would you like to taste next?', { name: 'Heading', styles: { textStyle: tok('text.lead') } }),
+        b.el('tastes-list', 'div', { name: 'Tastes', styles: { base: { layout: 'stack', width: 'fill', gap: tok('space.md') } } }, TASTES.filter(([, , other]) => other !== handle).map(([taste, name, other]) =>
+          b.el(`taste-${other}`, 'div', { name, link: productRoute(other) as never, styles: { base: { layout: 'row', wrap: true, width: 'fill', align: 'baseline', justify: 'space-between', columnGap: tok('space.lg'), rowGap: '0.25rem' }, 'base:hover': { color: tok('color.brand') } } }, [
+            b.text(`taste-${other}-notes`, 'span', taste, { name: 'Notes', styles: { textStyle: tok('text.h1'), color: 'inherit' } }),
+            b.text(`taste-${other}-name`, 'span', name, { name: 'Coffee', styles: { textStyle: tok('text.lead'), color: 'inherit' } })
+          ])))
+      ])
+    ])
+  ];
+};
+
+const LOOK: ProductLook = { layout: 'counter', after: recipe };
 
 export const EMBER_PARCEL_SHOP = {
   collections: [
