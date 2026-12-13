@@ -138,7 +138,8 @@ critically:
    npm run foundations -- --theme <id>
    ```
    Inspect `.tmp/foundations/<id>/contrast.json`, `sheet--1280.png`, `sheet--360.png`,
-   and `focus--*.png`.
+   `type.json` and `focus--*.png`. [Compare rendered lines by role](../theme-design/references/captures.md#check-line-length-by-role)
+   at 1280 and 390 px when checking text.
 
 ### 4. Deep-Dive Exploratory Probing (When Needed)
 

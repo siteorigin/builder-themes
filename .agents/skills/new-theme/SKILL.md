@@ -53,6 +53,11 @@ revision reviewed in Progress. Keep private wording out of committed files. Proc
 through [owner review](references/owner-review.md). Before the scaffold, keep findings in the brief or
 local notes and transfer the decisions to `REVIEW.md` once the folder can hold it.
 
+For a choice dialog use **Approve**, **Change**, **Stop here** and accept written feedback. If the
+author dismisses it or the answer is ambiguous, leave the decision open. The [Claude Code gate study](references/gate-answers.md)
+documents a [diagnostic probe](scripts/gate-answer-probe.mjs) and a proposed recorder. The probe is
+optional research tooling. It grants no approval and is separate from running a theme.
+
 **An approval covers what it showed.** Compare the approved revision to the current tree, including
 uncommitted changes, before later gates. A changed purpose or family structure reopens A1. Changed
 foundations, motion or usage rules reopen A2. Show the difference beside the earlier approved rendering
@@ -151,9 +156,10 @@ Use [theme-rating](../theme-rating/SKILL.md) on the final committed design. Retu
 theme result and evidence, or identify the missing checks. Reuse verified evidence for that revision.
 If a consequential finding leads to changes, recheck them and revisit B for visible changes.
 
-When a completed theme is approved for the published list, include its registration, README and one
-gallery rating, check ship readiness and inspect the reproducible test-signed package, covers and captures. Keep
-an unfinished theme in progress. Neither path dispatches a production release.
+When a completed theme is approved for the published list, include its registration, README and
+[editorial rating and launch date](../../../docs/RATING.md#record-and-publish-separately). Check
+ship readiness and inspect the reproducible test-signed package, covers and captures. Keep an unfinished
+theme in progress. Neither path dispatches a production release.
 
 Summarise branch, commits, gate dates, family and kit coverage, changed contracts, failed or unverified
 checks, reasons and how to try the theme. Stage only intended files. Open or update the PR into `develop`

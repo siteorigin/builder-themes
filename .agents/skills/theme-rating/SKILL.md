@@ -75,5 +75,6 @@ Return the following compact report. For a kit omit the theme-only lines.
   show the old and new evidence for every changed mark and explain changes in coverage.
 
 Return the recommendation to the requester. For a new theme include it in handover or flag missing
-evidence. Apply only a separately authorised [gallery change](../../../docs/RATING.md#record-and-publish-separately).
+evidence. Apply only a separately authorised [editorial change](../../../docs/RATING.md#record-and-publish-separately).
+Keep `launchedAt` unchanged when re-rating. Only whole-theme values go in `catalogue/editorial.json`.
 A rating alone never requests a deploy, PR, review run or release.

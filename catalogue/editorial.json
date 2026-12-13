@@ -1,0 +1,16 @@
+{
+  "barrow": { "rating": 8.88, "launchedAt": "2026-12-12T04:27:15Z" },
+  "bramwell": { "rating": 8.79, "launchedAt": "2026-12-12T04:21:15Z" },
+  "broadsheet": { "rating": 8.8, "launchedAt": "2026-12-12T03:03:55Z" },
+  "cruet": { "rating": 8.94, "launchedAt": "2026-12-12T04:30:15Z" },
+  "foundation": { "rating": 8.91, "launchedAt": "2026-12-09T06:49:54Z" },
+  "mullion": { "rating": 8.93, "launchedAt": "2026-12-12T04:29:15Z" },
+  "octavo": { "rating": 8.84, "launchedAt": "2026-12-12T04:24:15Z" },
+  "pavilion": { "rating": 8.83, "launchedAt": "2026-12-12T04:23:15Z" },
+  "purlin": { "rating": 8.81, "launchedAt": "2026-12-12T04:22:15Z" },
+  "rondo": { "rating": 8.96, "launchedAt": "2026-12-12T04:31:15Z" },
+  "solway": { "rating": 8.86, "launchedAt": "2026-12-12T04:25:15Z" },
+  "stator": { "rating": 8.89, "launchedAt": "2026-12-12T04:28:15Z" },
+  "tenure": { "rating": 8.87, "launchedAt": "2026-12-12T04:26:15Z" },
+  "waypost": { "rating": 8.97, "launchedAt": "2026-12-12T04:32:15Z" }
+}

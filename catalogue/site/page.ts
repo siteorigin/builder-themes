@@ -3,16 +3,15 @@ import type { CatalogueIndex, CatalogueOffers, CatalogueRelease, CatalogueTheme 
 import type { SiteType } from '../../builder/src/catalogue/content';
 import { comparePackVersions } from '../../builder/src/catalogue/pack';
 import { addoMarkup } from '../../builder/src/shared/app-icon';
-import ratings from '../ratings.json';
 import { galleryScript } from './gallery';
 import { styles } from './styles';
 
 const escape = (s: unknown) =>
   String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 
-// A higher internal rating leads. The stable sort keeps catalogue order on ties, with any new, unrated themes last.
-const scores = new Map(Object.entries(ratings));
-const score = (theme: CatalogueTheme) => scores.get(theme.id) ?? -1;
+// A higher rating leads: the signed index's, as the Builder orders by it (catalogue/editorial.json, #195), never shown.
+// The stable sort keeps catalogue order on ties, with any unrated themes last.
+const score = (theme: CatalogueTheme) => theme.rating ?? -1;
 
 const siteTypes: Record<SiteType, string> = {
   business: 'Business',

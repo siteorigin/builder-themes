@@ -7,7 +7,8 @@
  *                                                                   list yet, and catalogue/revoked.json's revocations
  *   npm run catalogue -- --releases <dir> --first                  the first index, when none is published
  *   npm run catalogue -- --renew --current <index.json>            the published index re-signed at the next sequence
- *                                                                   with a fresh expiry, and nothing else changed
+ *                                                                   with a fresh expiry, the reviewed featured order,
+ *                                                                   ratings and launch dates, and no release changed
  *
  * Options: `--out <dir>` (default .tmp/catalogue), `--base-url <url>` (CATALOGUE_BASE_URL, or
  * https://themes.siteorigin.com/), `--key-id <id>` (siteorigin-catalogue-2026 unless given), `--key-file <file>`,

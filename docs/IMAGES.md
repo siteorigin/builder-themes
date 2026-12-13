@@ -220,6 +220,30 @@ Keep the part, actual visible frame and editor target together. Reserve a stable
 Without an asset, release unnecessary space, restore the reading order and maintain contrast. A special
 treatment must survive switching to an unrelated ordinary photo.
 
+## Check the catalogue pictures
+
+For [published themes](../themes/index.ts), reproduce the unsigned **Kit pictures** check before
+waiting for a release. It draws first screens and full pages with the release renderer, using the
+commit's UTC date. A session moving from upcoming to past can change the result on a later commit.
+Run the selector on committed changes and use the theme and shard it reports. Omit `--shard` to
+check a whole theme. The following runs the whole of Broadsheet.
+
+```sh
+npx tsx --tsconfig tsconfig.json scripts/kit-picture-themes.ts origin/develop
+npm run kit-pictures -- --only broadsheet
+```
+
+- [Selection](../shared/theme-reach.ts) takes the theme folder and imports, new publications and
+  shared rendering inputs into account. The Builder pin, lockfile, tsconfig or drawing code can
+  affect every theme. A green run with no selected themes has drawn nothing.
+- [Shards](../shared/kit-pictures.ts) contain whole kits. To repeat a job, copy its exact `--shard i/n`
+  after `--only <id>`. Check the failure's kit, page, style and screen. Keep the same inputs, inspect
+  the named page with its shell and repeat the failed job. The reusable picture cache lives under
+  `.tmp/kit-pictures/<id>/`.
+- A successful draw says nothing about a chopped headline or a misleading crop. Compare the first
+  screen with the rest of the page. For in-progress themes keep using the captures, Builder and
+  preview checks below. Once listed, check the actual catalogue pictures too.
+
 ## Inspect the delivered result
 
 The quick capture uses [source dimensions and source files](../shared/media.ts). The

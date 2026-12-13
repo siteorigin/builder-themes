@@ -83,6 +83,31 @@ bash "$tools/capture-matrix.sh" showcase pavilion .tmp/review/showcase-1
 - Plain `npm run capture` replaces its default subject folder. Use `--out .tmp/<new-path>` for preserved
   local comparisons. Always specify `--theme`. A source kit stays on its own theme.
 
+## Check line length by role
+
+For a type decision, add **390** to the usual widths. Use the same widths again in every round.
+For example, run the following locally. In a global review add `--review-out letters`.
+
+```sh
+npm run foundations -- --theme broadsheet
+npm run capture -- --theme broadsheet --starter review --shell --widths 360,390,768,1280
+```
+
+1. Read `.tmp/foundations/broadsheet/type.json`. Check the intended body face actually loaded.
+   The sheet estimates measure from its average advance, target characters and line fill.
+   It uses 76 characters for prose and 60 for a lead. These are starting widths. Apply the
+   [house rule](../../../../docs/DESIGN.md#7-measuring-it-the-review-rubric) to the **actual** longest
+   lines at 1280. An estimated measure can still produce lines over 70.
+2. In `measurements.json` open `cases["letters--1280"].paragraphs` and find the lead beginning
+   “Agree, disagree”. Compare the same text at 390. Verify the [role](../../../../docs/DESIGN.md#31-typography)
+   and `roleFrom` first. Use `data-measure-role` only to correct a wrong classification.
+   Fewer than three lines generate no record. Read those on screen as well.
+3. In the [study follow-up](../../../../docs/research/publications.md#measure-the-rendered-lead) the
+   lead wrapped onto three lines at desktop and four on the phone. Inspect `lineChars` including the
+   last line, `medianFullLine` excluding the last line, `longestLine` and the content width. Look for
+   a short isolated ending, a cramped label or a new overflow after changing the font or the owner’s
+   copy. The matrix helper leaves this judgement to the reviewer.
+
 ## Read the results before scoring
 
 1. Verify `sourceTheme`, `siteTheme`, `subject`, `shell`, `variation`, `widths` and `caseNames`. Reconcile the

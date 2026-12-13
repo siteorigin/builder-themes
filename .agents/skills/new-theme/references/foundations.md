@@ -67,7 +67,10 @@ Writes `.tmp/foundations/<id>/`:
   (four buttons, links, a checked list, a light card) on each ground a section paints: the page, the soft ground, the
   dark one and the brand one.
 - `focus--<tone>.png`: each ground with its primary action focused, to judge the focus ring.
-- `contrast.json`: every pair with its ratio. `sheet.html` is the page itself.
+- `contrast.json` gives every pair with its ratio. `sheet.html` is the page itself.
+- `type.json` estimates the prose and lead widths from the body face at 1280. Check `body.loaded`,
+  the family and the sample, then [measure actual lines](../../theme-design/references/captures.md#check-line-length-by-role).
+  Record the range that worked for each role and the case that set its limit.
 
 Before Gate A2: no failing pair, no horizontal overflow at 360 px, no missing core token (the sheet names any), and
 `tests/portability.test.ts` green. The [capture plan](../../theme-design/references/captures.md) covers the first hover and focus sample from `--states`.

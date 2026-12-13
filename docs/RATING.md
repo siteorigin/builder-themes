@@ -179,19 +179,30 @@ is the classes kit. The evidence must explain why it fell short.
   forward only verified unchanged evidence and explain every moved mark. Separate a change in kit mix from
   a design improvement. An unscored final recapture earns no automatic increase.
 - **Keep the baseline honest.** Change weights or task definitions only under a new rubric version.
-  Re-rate comparisons on the same version. The existing [gallery priorities](../catalogue/ratings.json)
+  Re-rate comparisons on the same version. The existing [editorial priorities](../catalogue/editorial.json)
   predate this method. They are neither calibration targets nor retrospective v1 results.
 
 ## Record and publish separately
 
 Use the [scorecard and report](../.agents/skills/theme-rating/SKILL.md) for a rating. Keep working cards
 and captures local. For a new theme, summarise the revision, rubric, evidence, per-kit results, trade-offs
-and outstanding checks in the handover. Preserve a durable rationale with any proposed gallery change.
-Only an authorised gallery update or adding a finished theme to the published list changes the **one**
-0–10 theme value in `catalogue/ratings.json`. Do not insert kit scores, versions or notes in that file.
+and outstanding checks in the handover. Preserve a durable rationale with any proposed editorial change.
 
-The [gallery](../catalogue/site/page.ts) sorts by those private values. A Worker deploy changes the live
-order. The pinned Builder supports an optional rating, but [the publisher](builder-gaps.md#boundaries-that-still-matter)
-does not feed this file into the signed index. [Gallery tests](../tests/catalogue-site.test.ts) cover
-the format and ordering. A rating never dispatches a release, deploys the gallery, alters featured
-selections or substitutes for approval to publish.
+The [editorial file](../catalogue/editorial.json) carries **one theme rating** per published theme.
+Both the [web gallery](../catalogue/site/page.ts) and Builder use the signed index for ordering.
+The number is in the index even though the gallery shows only the order. Keep research notes and
+per-kit results in the review report. Use the following procedure only for an authorised catalogue change.
+
+1. For an existing theme change only its `rating` (0–10) and retain `launchedAt` exactly. A better score
+   does not make a theme newer. Check the diff for changes outside that one field.
+2. When adding a finished theme to `PUBLISHED_THEMES`, include its rating and an agreed launch instant
+   in UTC (`launchedAt`, for example `2026-12-12T04:32:15Z`). Do not create an entry while it is in
+   progress. Resolve any blocked result or missing launch decision before proposing publication.
+3. Check [editorial coverage and sorting](../tests/catalogue-site.test.ts) and
+   [index behaviour](../tests/catalogue.test.ts). Record the rubric version, assessment revision,
+   any difference between recommendation and editorial choice, and its reason in the change description.
+4. The [publisher](../scripts/catalogue-run.ts) applies reviewed values on a publish or renewal.
+   Re-rating needs no theme release or Worker deploy. Verify the next signed index when that is part of
+   the request. Keep featured selections, launch dates and kit debut history separate.
+
+A rating request alone changes no editorial data and never dispatches a release or deployment.

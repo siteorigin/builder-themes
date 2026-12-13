@@ -31,6 +31,24 @@ headline. The reader can name the issue and the author before seeing the rest of
 lead, a stranded issue label or an invitation to an empty archive. Change the title to a long one and read
 the nameplate, subscription action and cover as one composition.
 
+### Measure the rendered lead
+
+A follow-up with the [paragraph measurements](../../shared/text-measurement.ts) at
+[`3f9549263`](https://github.com/siteorigin/builder-themes/commit/3f954926353ce35e4bd023c2887c6dd718ef653c)
+used the Review kit's Letters page. In the foundations sheet, Newsreader loaded at 20 px and the body
+sample averaged 0.3832 em per character. The sheet estimated a 24.2 em lead for 60 characters. The
+opening “Agree, disagree” uses the lead style. Its actual lines depend on both the copy and its column.
+
+| Viewport | Content width | Characters per line | Median excluding last | Longest |
+| ---: | ---: | --- | ---: | ---: |
+| 1280 | 474 | 52, 51, 50 | 51.5 | 52 |
+| 390 | 346 | 46, 47, 44, 15 | 46 | 47 |
+
+The desktop paragraph ends almost flush. On the phone the fourth line has 15 characters. A reviewer
+who reads just the median misses that difference. [Repeat the measurement](../../.agents/skills/theme-design/references/captures.md#check-line-length-by-role)
+with a longer subject and see where the introduction hands over to the letter form before changing the
+theme's reading width.
+
 ## Octavo
 
 **Start with the next story.** Field Notes Quarterly gives a reader two useful paths on the first screen.

@@ -21,9 +21,10 @@ are closed.** Keep this page current when a Builder pin or the publishing pipeli
 
 - **Catalogue ordering.** The [Builder's priority rules](https://github.com/siteorigin/builder/blob/e1977f9637ba997d76d75511ab215c828f57cc1a/src/catalogue/design-priority.ts)
   support an optional theme rating ([#5566](https://github.com/siteorigin/builder/issues/5566)).
-  The [web gallery](../catalogue/site/page.ts) reads `catalogue/ratings.json`. The [publisher](../scripts/catalogue-run.ts)
-  and [index builder](../shared/catalogue.ts) do not take scores from that file. A gallery change
-  alone cannot update the app's index. See [rating and publication](RATING.md#record-and-publish-separately).
+  The [publisher](../scripts/catalogue-run.ts) and [index builder](../shared/catalogue.ts) apply
+  [editorial entries](../catalogue/editorial.json) to the signed index at publication and renewal.
+  Both Builder and the [web gallery](../catalogue/site/page.ts) read the resulting priority.
+  See [rating and publication](RATING.md#record-and-publish-separately).
 - **A component's declared outline.** The Builder's
   [shipped outlines](https://github.com/siteorigin/builder/blob/e1977f9637ba997d76d75511ab215c828f57cc1a/src/generator/shipped-outlines.ts)
   distinguish first-party release content from development or changed code. Markdown can read more

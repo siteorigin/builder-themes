@@ -94,9 +94,8 @@ themes/
 shared/                 build-time helpers shared between themes (never Svelte components)
 scaffold/components/    the plain templates a new theme starts from: Foundation's contracts, rendered plainly
 catalogue/featured.json   the designs the Builder leads with, in order
-catalogue/ratings.json    internal priorities for the theme gallery on the web
+catalogue/editorial.json  each published theme's rating (editorial priority) and launch date, for the signed index
 catalogue/site/           the Cloudflare Worker that serves the gallery and the readable catalogue
-catalogue/debuts.json     when themes and kits first appeared, for releases the index no longer lists
 catalogue/revoked.json    withdrawn releases
 scripts/                build, capture, showcase, foundations, new-theme, new-component, builder (try and check in the Builder)
 tests/
@@ -177,10 +176,8 @@ npm run typecheck
 npm test
 ```
 
-`npm run build` writes `dist/packs/<id>/` (`dist/packs-dev/<id>/` for the fixture). The Builder does not read
-`dist/`: its `npm run build:packs -- --release-dir=<dir>` takes Foundation's signed release from a release run's
-output and builds the fixture from the commit of this repository it was built from, and records that commit in its
-`resources/packs.lock.json`.
+`npm run build` writes `dist/packs/<id>/` (`dist/packs-dev/<id>/` for the fixture). Builder's
+[test releases](#the-builders-test-releases) come from a release run and its source commit.
 
 **Run tests, the type check and the fast build through spotexec (`sx`) wherever it is available** (`spotexec supported`
 prints `true`), and locally only when it is not. They run on remote runners (`.spotexec.toml`, `.spotexec/Dockerfile`),
@@ -190,17 +187,12 @@ which is what pull request CI checked: `sx test <files>` (the tests a change rea
 there on each run, and `builder/` never comes back. Select the tests a change reaches here (`npx vitest list --filesOnly
 --changed <merge base>`), where there is a base to diff against, and send only those files to `sx test`.
 
-CI (`.github/workflows/ci.yml`) runs `npm run typecheck`, `npm test` and `npm run build:fast` on every push to a pull
-request, as one check, `Check`, on Linux and Node 24. It fetches only the `builder` submodule and uses no secrets. A red
-run names the theme, and the component when one is at fault: tests carry them in their names, and the build reports
-each failing theme and keeps building the rest. Beside it, a second check, `Kit pictures`, draws the kit covers and
-full-length captures of each published theme the change reaches (`npm run kit-pictures`, the release's own renderer,
-nothing signed), so a page that cannot be drawn stops the pull request rather than a release run, with an annotation
-naming the theme, kit, page, style and screen. A theme is reached by a change in its folder, in a file of this
-repository its `index.ts` imports, or to its line when it is published; every theme by the `builder` pin, the
-lockfile, `tsconfig.json` or the drawing code (`shared/theme-reach.ts`). A large theme is drawn in shards of whole kits,
-a job each (`scripts/kit-picture-themes.ts`). A change that reaches no theme draws nothing, and the check passes in a
-minute. `.github/workflows/sopack.yml` builds every published theme's signed `.sopack` ("Publishing a theme", below).
+[PR CI](.github/workflows/ci.yml) runs on Linux with Node 24 and the pinned Builder. `Check` runs
+`npm run typecheck`, `npm test` and `npm run build:fast`. `Kit pictures` draws unsigned covers and
+full-length captures for [affected published themes](shared/theme-reach.ts), split into
+[whole kits](scripts/kit-picture-themes.ts). It draws nothing when none are affected. Inspect the
+theme, kit, page, style and screen in each failure. [Reproduce a picture job](docs/IMAGES.md#check-the-catalogue-pictures)
+before the release.
 
 ## Making a theme
 
@@ -283,24 +275,18 @@ holds both files to the code it ships now.
 
 `--reproducible` builds each release twice from empty caches and fails unless the archives are the same bytes. The
 covers and captures, which no archive holds, are drawn by the first build alone.
-`.github/workflows/sopack.yml` runs it at release time only, on a manual dispatch, never on a pull request or a push
-(pull request CI is `Check` alone), and keeps the output as artifacts. Each published theme builds in a job of its own (`scripts/published-themes.ts` lists them), so a release takes about
-as long as its slowest theme however many are published, and the signing job gathers the builds and signs them together. A
-release run builds only the published themes whose version the live catalogue does not list yet
-(`scripts/published-themes.ts --unreleased`): a version is published once, so an unchanged theme is not built again,
-and a changed one needs a new version.
-After signing, the run's `verify` job checks the signed releases on GitHub, as uploaded (by the artifact's ID and
-digest), with `.agents/skills/release/scripts/verify.mjs`: every published theme at its version, less those the
-catalogue snapshot the run was planned on lists, signed under the environment's key ID, built twice to the same bytes
-from the run's commit and Builder pin, and each archive, cover and full-length capture its recorded size and SHA-256. It
-uploads its result, `sopack-verification` (a few kilobytes), only when every check passed; the Catalogue workflow
-publishes only a run whose verification passed, and only the artifact it verified, and `/release` reads that result
-(`verified.mjs`) instead of downloading the pictures.
-Foundation is always published, so the whole path always runs: its release installs back under its own ID. A dispatch
-without `production` signs with this repository's public test key, which no released Builder trusts: that output says
-`"publishable": false` and is never published. Only its `release-key` job, dispatched by hand with `production` ticked, signs with SiteOrigin's
-release key, from the `theme-release` environment, which only `develop` reaches (siteorigin/builder#4978); given a key the pinned Builder
-does not trust, it fails.
+[Sopack](.github/workflows/sopack.yml) runs on manual dispatch. Each published theme whose version
+is new to the live catalogue gets its own build job (`scripts/published-themes.ts --unreleased`).
+A changed theme needs a new version. Foundation installs back under its own ID when built.
+The signing job gathers the builds. The default test key yields `"publishable": false`. Only a
+production dispatch from `develop` can use the `theme-release` environment's release key. The pinned
+Builder must trust it (siteorigin/builder#4978).
+
+GitHub's `verify` job checks the uploaded artifact by ID and digest against the planned catalogue,
+commit, Builder pin and key ID. It verifies reproducibility and each archive, cover and long capture's
+size and SHA-256. Only success produces `sopack-verification`. The
+[release skill](.agents/skills/release/SKILL.md) reads that result and the Catalogue workflow accepts
+only the verified artifact.
 
 The catalogue (`https://themes.siteorigin.com/`, an R2 bucket) is where every published theme reaches people. The
 Builder reads one address, `index.json`, which is always the latest and is cached for a minute; every archive and cover
@@ -318,9 +304,14 @@ same version is left as it is, and another release at that version, or an older 
 saw a version remembers its digest and refuses an index that names it again as anything else, so a version is never
 overwritten: release the next one); revocations come only from `catalogue/revoked.json`, a reviewed change (a release no longer listed is
 named by its manifest digest), and are never dropped; the sequence always rises. A release the index already lists at the same digest gains the content counts and
-full-length captures it lacks (re-indexed), and keeps everything else as first published. Each theme and kit carries
-when it first appeared (`firstPublishedAt`, `kitDebuts`): kept from the published index, else from
-`catalogue/debuts.json` (reviewed dates of releases the index no longer lists), else the earliest release offering it.
+full-length captures it lacks (re-indexed), and keeps everything else as first published. Each theme carries its
+`rating` and its launch date (`firstPublishedAt`) from `catalogue/editorial.json`, and each kit when it first appeared
+(`kitDebuts`): a kit the theme launched with shares the launch date, and one a later release added keeps that
+release's date (kept from the published index, else the earliest release offering it). A theme with no entry keeps
+what the published index says. A publish and a renewal both apply the file, so re-rating the catalogue or moving a
+launch date reaches the Builder at the next renewal, with no theme release. A launch date at the very instant a later
+release added a kit the index keeps would make that kit look like a launch kit: a publish stops on it, and a renewal
+leaves that theme as the index had it and applies the rest. A publish also stops on a release whose theme has no entry.
 `catalogue/featured.json` is the order the Builder’s gallery leads with; a publish applies it and stops on a design no listed
 release offers, and a renewal applies it too (leaving such a design out), so a change to it reaches the catalogue at
 the next renewal or a dispatch of the workflow with no run, with no theme release. `npm run catalogue:upload`
@@ -335,17 +326,16 @@ weekly renewal never moves), so the bucket holds each theme's current release an
 environment (the catalogue key, never the release key), re-signs the index alone with a fresh 30-day expiry.
 
 The Cloudflare Worker in `catalogue/site/` serves the gallery at `/` and the decoded signed payload at `/themes.json`.
-The bucket serves everything else. The gallery shows each theme's newest listed, unrevoked release. Use [theme-rating](.agents/skills/theme-rating/SKILL.md)
-for the `catalogue/ratings.json` entry when moving a theme to `PUBLISHED_THEMES`. Each theme ID has one internal score from 0 to 10.
-Higher scores come first, using the full decimal value. Ties keep catalogue order and themes without scores appear
-last. Visitors see the order only. The scores are compiled into the Worker, so changing them takes a Worker deploy
-(`npx wrangler deploy` from `catalogue/site/`) and needs no theme release. The pinned Builder can read ratings.
-[The index publisher](docs/builder-gaps.md#boundaries-that-still-matter) does not read this file.
+The bucket serves everything else. The gallery shows each theme’s newest listed, unrevoked release.
+It and Builder use the signed index's `rating` for editorial order. Higher scores come first, using
+the full value. Ties keep catalogue order and unrated themes come last. Visitors see only the order.
+When adding a theme to `PUBLISHED_THEMES`, use [theme-rating](.agents/skills/theme-rating/SKILL.md)
+and add its 0–10 `rating` and agreed UTC instant `launchedAt` to `catalogue/editorial.json`. The date
+sets its place under Newest. Preserve it when re-rating. `tests/catalogue-site.test.ts` checks that
+every published theme and no other has both fields.
 
-[`/release`](.agents/skills/release/SKILL.md) runs a release from `develop`'s head: it checks the commit, the `theme-release`
-environment, the key ID the pinned Builder trusts and the versions against the live catalogue, runs the full checks,
-dispatches the production run, waits for it to sign and verify (no approval step), reads what the run verified, publishes it to
-the catalogue and checks the live catalogue lists it.
+An authorised `/release` run checks `develop`, versions, environment, key and build, dispatches production
+signing, reads the verification, publishes the exact result and checks the live catalogue.
 
 ## The Builder's test releases
 

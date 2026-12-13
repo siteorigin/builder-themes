@@ -170,6 +170,13 @@ change it and return to the first without a pointer.
 **Read the numbers aloud.** [Cruet's stat card](../themes/cruet/components/block.stat/) needed to
 preserve the order of a price range in RTL ([`b5e6f7e8b`](https://github.com/siteorigin/builder-themes/commit/b5e6f7e8b332c6d58a9f7b5ac39eb55ab6808af0)). Verify both ends, currency and separator.
 
+**Keep the arrow with the last word.** A text button can pass at one and three lines while its
+arrow falls alone at an intermediate width. The [shared correction](https://github.com/siteorigin/builder-themes/commit/96bcb3c2e2cb6706696af7b684b8081b45a7a310)
+keeps the arrow out of the underline and leaves room for its glyph. Try the component's own spacing
+over that base. Sweep the widths in [the browser test](../tests/text-button-arrow.test.ts) both ways,
+hover the label and include [a phone number in a right-to-left link](https://github.com/siteorigin/builder-themes/commit/572bffeeb90ab61752dcfb8c872fe9479591c554).
+When a component removes the arrow, give back the reserved room too.
+
 ## Step 8: Make it work at 360 px
 
 - No horizontal overflow with any stress case. The shared baseCss breaks long words; check that

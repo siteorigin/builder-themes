@@ -136,7 +136,8 @@ Set these together. [DESIGN §3](DESIGN.md#3-foundations) gives the house ranges
    sentence and a long paragraph in place. Set the default motion in `content.ts` so the page reads with
    movement off. Give the pack its identity and initial guidance.
 4. **Compare two pages and a specimen.** Draw the sheet. Inspect the focus captures and `contrast.json`.
-   Compare with Foundation and the closest rival. View a page with the real shell, a heading, a form and
+   Use `type.json` to estimate line length, then [measure the actual copy by role](../.agents/skills/theme-design/references/captures.md#check-line-length-by-role)
+   at 1280 and 390. Compare with Foundation and the closest rival. View a page with a real shell, a heading, a form and
    rows of facts. The same gap can look adequate between cards and detach a label from its field.
 
 ```sh
@@ -330,9 +331,9 @@ Leave the full suite to PR CI and the post-merge check. Choose additional eviden
 | Change | Useful tests under [tests/](../tests/) |
 | --- | --- |
 | Scaffold or Builder expectations | `scaffold`, `themes`, `ship-readiness`, `portability` |
-| Fonts, base, surfaces or spacing | `foundations-sheet`, `design-lint`, `content`, `site-grid` |
+| Fonts, base, surfaces or spacing | `foundations-sheet`, `design-lint`, `content`, `site-grid`, `text-measurement`, `text-button-arrow` |
 | Manifest, runtime or defaults | `compile`, `sample-defaults`, `forms`, `style-controls`, `static-html` where declared |
-| Kits, art and insertion | `content`, `sample-names`, `media`, `showcase`, `previews` |
+| Kits, art and insertion | `content`, `sample-names`, `media`, `showcase`, `previews`, `kit-pictures` |
 | Review and export tooling | `capture`, `audit`, `builder-launch`, `theme-rating`, `catalogue-site` |
 
 ## Hand it over
@@ -347,8 +348,9 @@ Leave the full suite to PR CI and the post-merge check. Choose additional eviden
    whole against the agreed tasks. Record business fit, the weakest journey, editing limits and any
    blocked or incomplete result. A surface review score cannot stand in for these marks.
 3. Keep unfinished work in `IN_PROGRESS_THEMES`. For a completed theme approved for inclusion, move
-   its line to `PUBLISHED_THEMES`, add the [README](../README.md) row and [gallery rating](../catalogue/ratings.json)
-   and check the version. The ready-theme tests now reach it. Re-run the affected checks and
+   its line to `PUBLISHED_THEMES`, add the [README](../README.md) row and record the agreed
+   [rating and launch date](RATING.md#record-and-publish-separately). Check the version. Run
+   [the catalogue picture check](IMAGES.md#check-the-catalogue-pictures), the ready-theme tests and
    `npm run sopack -- --only <id> --reproducible` using the local test key. Inspect the real covers,
    long captures, media and Insert previews. Revisit B if the visible result changed.
 4. Review the diff against `develop`. Leave raw shots, prompts, local logs and builds out of the change.
