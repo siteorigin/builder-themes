@@ -11,7 +11,6 @@ const ends = (suffix: string) => `:is([class$='${suffix}'], [class*='${suffix} '
  * colours. The cards are known by their list-item part names (features cards) or by so-surface (pricing plans,
  * contact methods), which a copy of the section keeps, in the part class the generator writes first; the sections'
  * transparent listing cards are not list items, and a code component's own list items keep the ground's colours.
- * A Call to action, whose tone paints its panel rather than its band, sets these on its own panel.
  * The ground's colour itself is the fill of a runtime table's pinned row headings (--so-table-pin-fill), which must
  * hide the values scrolling under them: a soft, dark or brand ground's own colour, and the page's elsewhere.
  * All four lists match with no specificity, in this order: light, soft, dark, brand.
@@ -44,8 +43,8 @@ const SURFACES = `:where(
 
 /**
  * A section's root (any component's, in any copy of it) whose tone paints the whole band, untouched by the placement's
- * own styles (which could give it another ground). A Call to action's tone colours its panel, not its band, so it is
- * never taken for a neighbour on the same ground.
+ * own styles (which could give it another ground). A Call to action has its own tighter spacing around
+ * the rule, so it always keeps that room.
  */
 const SECTION_ROOT = `section.so-section:not([class*='so-o-'], .cta)`;
 /**

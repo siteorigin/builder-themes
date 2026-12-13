@@ -158,8 +158,12 @@
 	"list-only": {
 		"props": {
 			"eyebrow": "",
+			"lead": "",
 			"heading": "",
-			"lead": ""
+			"actionLabel": "",
+			"actionLink": {
+				"type": "none"
+			}
 		}
 	},
 	"no-methods": {
@@ -496,6 +500,331 @@
 					"rowGap": "24px"
 				}
 			}
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"lead": "",
+			"heading": "",
+			"actionLabel": "",
+			"actionLink": {
+				"type": "none"
+			},
+			"items": []
+		}
+	},
+	"unlinked": {
+		"props": {
+			"eyebrow": "",
+			"lead": "",
+			"heading": "",
+			"actionLabel": "Send a message",
+			"actionLink": {
+				"type": "none"
+			}
+		}
+	},
+	"inverse": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "Visitors",
+			"heading": "At the studio",
+			"directions": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The blue gate faces the river. From the street, use the ramp beside the steps and ring the bell marked 14."
+						}
+					]
+				}
+			]
+		}
+	},
+	"columns": {
+		"variants": {
+			"tone": "muted",
+			"layout": "columns"
+		},
+		"props": {
+			"heading": "Visiting the studio",
+			"lead": "",
+			"actionLabel": "",
+			"actionLink": {
+				"type": "none"
+			},
+			"directions": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Leave bikes under the stairs in the courtyard. The step-free entrance is through the side gate."
+						}
+					]
+				}
+			]
+		}
+	},
+	"three-columns": {
+		"variants": {
+			"layout": "columns"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "mail",
+					"label": "Email",
+					"value": "hello@example.com",
+					"link": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "map-pin",
+					"label": "Address",
+					"value": "14 Lower Wharf, Salt Quay",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"showIcons": true
+		}
+	},
+	"full-columns": {
+		"variants": {
+			"layout": "columns"
+		},
+		"props": {
+			"eyebrow": "",
+			"lead": "",
+			"heading": "",
+			"actionLabel": "",
+			"actionLink": {
+				"type": "none"
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "mail",
+					"label": "Email",
+					"value": "hello@example.com",
+					"link": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "phone",
+					"label": "Second phone",
+					"value": "+1 555 0178",
+					"link": {
+						"type": "tel",
+						"target": "+15550178"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "map-pin",
+					"label": "Address",
+					"value": "Street address, Town",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "map-pin",
+					"label": "Second address",
+					"value": "Another street, Another town",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"icon": "clock",
+					"label": "Hours",
+					"value": "Weekdays, 9am to 5pm",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"icon": "mail",
+					"label": "Second email",
+					"value": "info@example.com",
+					"link": {
+						"type": "email",
+						"target": "info@example.com"
+					}
+				},
+				{
+					"id": "item-8",
+					"icon": "link",
+					"label": "Website",
+					"value": "example.com",
+					"link": {
+						"type": "url",
+						"target": "https://example.com"
+					}
+				}
+			]
+		}
+	},
+	"mixed": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "mail",
+					"label": "",
+					"value": "",
+					"link": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "map-pin",
+					"label": "",
+					"value": "14 Lower Wharf, Salt Quay",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "clock",
+					"label": "Hours",
+					"value": "Tuesday to Friday, 10:00 to 17:00, by appointment",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"showIcons": false
+		}
+	},
+	"note-only": {
+		"props": {
+			"eyebrow": "",
+			"lead": "",
+			"heading": "",
+			"actionLabel": "",
+			"actionLink": {
+				"type": "none"
+			},
+			"items": [],
+			"directions": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "There is a lift from street level to the first floor."
+						}
+					]
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"eyebrow": "الاستوديو",
+			"heading": "تواصل معنا",
+			"lead": "يمكنك زيارتنا في الصباح بموعد مسبق.",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "mail",
+					"label": "البريد الإلكتروني",
+					"value": "hello@example.com",
+					"link": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "phone",
+					"label": "الهاتف",
+					"value": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "map-pin",
+					"label": "العنوان",
+					"value": "شارع الفنون، الطابق الثاني",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"actionLabel": "راسلنا",
+			"directions": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "المدخل الجانبي بجوار الحديقة."
+						}
+					]
+				}
+			]
 		}
 	}
 }
