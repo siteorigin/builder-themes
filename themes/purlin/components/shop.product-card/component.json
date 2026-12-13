@@ -78,7 +78,17 @@
 			"label": "Quick add label",
 			"default": "",
 			"group": "Product cards",
-			"description": "Empty: the site’s own wording."
+			"description": "Empty: the site’s own wording.",
+			"maxLength": 60,
+			"rules": [
+				{
+					"when": {
+						"prop": "quickAdd",
+						"equals": true
+					},
+					"effect": "show"
+				}
+			]
 		},
 		"emptyMessage": {
 			"type": "string",
@@ -106,7 +116,35 @@
 			"label": "Try again button",
 			"default": "",
 			"group": "Messages",
-			"description": "Empty: the site’s own wording."
+			"description": "Empty: the site’s own wording.",
+			"maxLength": 60
+		},
+		"shape": {
+			"type": "enum",
+			"label": "Card picture",
+			"default": "portrait",
+			"options": [
+				{
+					"value": "portrait",
+					"label": "Portrait"
+				},
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "wide",
+					"label": "Landscape"
+				}
+			],
+			"group": "Pictures"
+		},
+		"wholePicture": {
+			"type": "boolean",
+			"label": "Show the whole picture",
+			"default": false,
+			"group": "Pictures",
+			"description": "Leave space around the image instead of cropping the edges."
 		}
 	},
 	"parts": {

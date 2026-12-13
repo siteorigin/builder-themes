@@ -1,14 +1,8 @@
 <script>
-	/**
-	 * Collection grid, plain: a heading and supporting copy, then the collections chosen (else the store's own list, up
-	 * to the number set), each with its picture and its title linked to its page. While the store is read, or when
-	 * nothing is found or it cannot be reached, it says so, with a button to try again. Its options (tone, and two,
-	 * three or four columns) are modifier classes for the theme to design. It keeps the contract and carries no design:
-	 * redesign it in the theme's own language.
-	 */
+	/** Collections on the same rules as the job directory. The title names the link, even without a photo. */
 	import { has } from '../runtime/util.js';
 	import ShopNote from '../runtime/ShopNote.svelte';
-	import { collectionHref, collectionList, picture } from '../runtime/shop.svelte.js';
+	import { collectionHref, collectionList, picture, shopOn } from '../runtime/shop.svelte.js';
 
 	let {
 		heading = 'Collections',
@@ -23,6 +17,7 @@
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -34,6 +29,7 @@
 	const found = $derived(list.value ?? []);
 </script>
 
+{#if (shopOn && list.status !== 'idle') || so_editing}
 <section
 	class={['collection-grid', 'so-section', `collection-grid--tone-${variant_tone}`, `collection-grid--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -43,14 +39,18 @@
 			<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['collection-grid__heading', so_o?.heading]}>{heading}</svelte:element>
 		{/if}
 		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['collection-grid__lead', so_o?.lead]}>{lead}</p>{/if}
-		<ShopNote status={list.status} empty={!found.length} sampled={list.unreached} retry={list.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
+		<ShopNote status={list.status} empty={!found.length} sampled={list.unreached} retry={list.retry} loadingMessage={loadingMessage?.trim() || ''} emptyMessage={emptyMessage?.trim() || ''} errorMessage={errorMessage?.trim() || ''} retryLabel={retryLabel?.trim() || ''} />
 		{#if found.length}
 			<ul class={['collection-grid__grid', so_o?.grid]}>
 				{#each found as item (item.id)}
 					{@const image = picture(item.image, '(min-width: 1024px) 33vw, 50vw')}
 					<li class={['collection-grid__card', so_o?.card]}>
 						<!-- The title names the link, so the picture beside it is decorative. -->
-						{#if image}<img class={['collection-grid__image', so_o?.cardImage]} {...image} alt="" loading="lazy" decoding="async" />{:else}<div class={['collection-grid__image', so_o?.cardImage]}></div>{/if}
+						{#if image}
+							<div class="collection-grid__frame">
+								<img class={['collection-grid__image', so_o?.cardImage]} {...image} alt="" loading="lazy" decoding="async" />
+							</div>
+						{/if}
 						<a class={['collection-grid__title', so_o?.cardTitle]} href={collectionHref(item.handle)}>{item.title}</a>
 					</li>
 				{/each}
@@ -58,6 +58,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	/*
@@ -77,7 +78,8 @@
 		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
 	}
 
-	.collection-grid { align-content: center; padding-block: var(--so-space-section); }
+	.collection-grid { container-type: inline-size;
+		align-content: center; padding-block: var(--so-space-section); }
 	.collection-grid__inner {
 		display: grid;
 		gap: var(--so-space-sm);
@@ -117,6 +119,7 @@
 		border-block-start: 1px solid var(--so-color-border);
 	}
 	:where(.collection-grid--tone-inverse) .collection-grid__card { border-block-start-color: color-mix(in srgb, currentColor 22%, transparent); }
+	.collection-grid__frame { overflow: hidden; border-radius: var(--so-radius-md); }
 	.collection-grid__image {
 		display: block;
 		width: 100%;
@@ -126,7 +129,7 @@
 		border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
 		border-radius: var(--so-radius-lg);
 		background-color: var(--so-color-surface-alt);
-		background-image: repeating-linear-gradient(135deg, transparent 0 14px, color-mix(in srgb, currentColor 5%, transparent) 14px 15px);
+
 	}
 	:where(.collection-grid--tone-muted) .collection-grid__image { background-color: var(--so-color-surface); }
 	.collection-grid__title {
@@ -145,15 +148,22 @@
 		text-wrap: balance;
 	}
 	/* The whole card is the link's target; the focus ring stays on the title. */
-	.collection-grid__title::after { content: ''; position: absolute; inset: 0; }
+	.collection-grid__title::after { content: ''; position: absolute; inset: 0; z-index: 1; }
 	@media (hover: hover) {
 		.collection-grid__title:where(:hover) { text-decoration: underline; text-underline-offset: 0.2em; }
 	}
-	@media (min-width: 768px) {
+	@container (max-width: 23rem) {
+		.collection-grid__grid { grid-template-columns: minmax(0, 1fr); }
+	}
+	@container (min-width: 768px) {
 		.collection-grid__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--so-space-lg); }
 		:where(.collection-grid--layout-two-columns) .collection-grid__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	}
-	@media (min-width: 1024px) {
+	@container (min-width: 1024px) {
 		:where(.collection-grid--layout-four-columns) .collection-grid__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+	}
+	.collection-grid__grid:where(:has(> :only-child)) { grid-template-columns: minmax(0, 24rem); }
+	@container (min-width: 40rem) {
+		.collection-grid__grid:where(:has(> :nth-child(2):last-child)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	}
 </style>

@@ -40,5 +40,137 @@
 			"heading": "",
 			"lead": ""
 		}
+	},
+	"square": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"quickAdd": true,
+			"quickAddLabel": "Add to my order for workshop collection",
+			"shape": "square",
+			"showVendor": true,
+			"wholePicture": true
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "المنتجات",
+			"quickAdd": true,
+			"quickAddLabel": "أضف إلى السلة",
+			"shape": "wide",
+			"showBadge": true
+		}
+	},
+	"sort-featured": {
+		"variants": {
+			"layout": "four-columns",
+			"tone": "inverse"
+		},
+		"props": {
+			"sort": "featured",
+			"pageSize": 1,
+			"shape": "portrait",
+			"quickAdd": true
+		}
+	},
+	"sort-best-selling": {
+		"variants": {
+			"layout": "two-columns",
+			"tone": "muted"
+		},
+		"props": {
+			"sort": "best-selling",
+			"pageSize": 48,
+			"shape": "square",
+			"quickAdd": false
+		}
+	},
+	"sort-newest": {
+		"variants": {
+			"layout": "four-columns",
+			"tone": "muted"
+		},
+		"props": {
+			"sort": "newest",
+			"pageSize": 48,
+			"shape": "wide",
+			"quickAdd": true
+		}
+	},
+	"sort-price-up": {
+		"variants": {
+			"layout": "two-columns",
+			"tone": "inverse"
+		},
+		"props": {
+			"sort": "price-up",
+			"pageSize": 48,
+			"shape": "portrait",
+			"quickAdd": false
+		}
+	},
+	"sort-price-down": {
+		"variants": {
+			"layout": "four-columns",
+			"tone": "muted"
+		},
+		"props": {
+			"sort": "price-down",
+			"pageSize": 48,
+			"shape": "square",
+			"quickAdd": true
+		}
+	},
+	"sort-title-up": {
+		"variants": {
+			"layout": "two-columns",
+			"tone": "muted"
+		},
+		"props": {
+			"sort": "title-up",
+			"pageSize": 48,
+			"shape": "wide",
+			"quickAdd": false
+		}
+	},
+	"sort-title-down": {
+		"variants": {
+			"layout": "four-columns",
+			"tone": "inverse"
+		},
+		"props": {
+			"sort": "title-down",
+			"pageSize": 48,
+			"shape": "portrait",
+			"quickAdd": true
+		}
+	},
+	"manual": {
+		"props": {
+			"source": "manual",
+			"heading": "Counter stock",
+			"products": [
+				{
+					"id": "part-a",
+					"product": {
+						"connectionId": "sample",
+						"kind": "product",
+						"id": "gid://shopify/Product/1",
+						"handle": "part-a"
+					}
+				}
+			]
+		}
+	},
+	"manual-empty": {
+		"props": {
+			"source": "manual",
+			"products": []
+		}
 	}
 }

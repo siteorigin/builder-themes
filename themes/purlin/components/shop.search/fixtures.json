@@ -33,5 +33,58 @@
 			"heading": "",
 			"lead": ""
 		}
+	},
+	"square": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"quickAdd": true,
+			"quickAddLabel": "Add to my order for workshop collection",
+			"shape": "square",
+			"showVendor": true,
+			"wholePicture": true
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "المنتجات",
+			"quickAdd": true,
+			"quickAddLabel": "أضف إلى السلة",
+			"shape": "wide",
+			"showBadge": true,
+			"label": "ابحث عن منتج"
+		}
+	},
+	"two-across": {
+		"props": {
+			"columns": "two-columns",
+			"shape": "wide",
+			"quickAdd": true
+		}
+	},
+	"four-across": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"columns": "four-columns",
+			"shape": "square",
+			"pageSize": 48
+		}
+	},
+	"suggestions": {
+		"variants": {
+			"tone": "muted",
+			"layout": "suggestions"
+		},
+		"props": {
+			"label": "Search by name or collection",
+			"placeholder": "Enter at least two letters"
+		}
 	}
 }

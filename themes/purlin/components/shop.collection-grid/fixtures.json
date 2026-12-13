@@ -23,5 +23,40 @@
 			"heading": "",
 			"lead": ""
 		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"variants": {
+			"tone": "inverse",
+			"layout": "two-columns"
+		},
+		"props": {
+			"heading": "المجموعات",
+			"count": 48
+		}
+	},
+	"one": {
+		"props": {
+			"heading": "Counter stock",
+			"count": 1
+		}
+	},
+	"manual-one": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"collections": [
+				{
+					"id": "set-a",
+					"collection": {
+						"connectionId": "sample",
+						"kind": "collection",
+						"id": "gid://shopify/Collection/1",
+						"handle": "set-a"
+					}
+				}
+			]
+		}
 	}
 }
